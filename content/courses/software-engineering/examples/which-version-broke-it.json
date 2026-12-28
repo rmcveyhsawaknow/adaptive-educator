@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "which-version-broke-it",
+  "title": "Which version broke the shop?",
+  "industry": "it-software",
+  "skills": ["engineering.computer.testing-review"],
+  "scenario": "An online shop worked last week. Today nobody can pay. In between, the team made many new versions, and one of them holds the fault. To try one version takes ten minutes.",
+  "input": {
+    "ask": "How many versions could hold the fault?",
+    "options": [
+      {
+        "label": "8 versions",
+        "result": 3,
+        "familiar": 8,
+        "says": "With 8 versions, both ways are quick."
+      },
+      {
+        "label": "32 versions",
+        "result": 5,
+        "familiar": 32,
+        "says": "Four times the versions need only two more tests."
+      },
+      {
+        "label": "128 versions",
+        "result": 7,
+        "familiar": 128,
+        "says": "About one hour of testing, or up to 21 hours."
+      },
+      {
+        "label": "512 versions",
+        "result": 9,
+        "familiar": 512,
+        "says": "Halving still takes only 90 minutes. The shop can take money again on the same day."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Most tests that you may need",
+    "unit": "tests",
+    "better": "less"
+  },
+  "method": {
+    "name": "Search by halves",
+    "about": "Try the version in the middle. Then go on with the half that holds the fault."
+  },
+  "familiar": {
+    "name": "One after the other",
+    "about": "Start with the oldest version and try each one, until one fails."
+  },
+  "leavesOut": [
+    "A fault that shows up only now and then needs several runs for each version.",
+    "A real team would first go back to the last version that worked.",
+    "Some versions may not start at all."
+  ],
+  "numbers": "made-up"
+}

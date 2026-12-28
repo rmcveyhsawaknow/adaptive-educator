@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "three-sensors-on-the-tank",
+  "title": "One sensor or three on the hot tank?",
+  "industry": "chemicals-materials",
+  "skills": ["engineering.computer.reliability-security"],
+  "scenario": "A factory heats a liquid in a tank. A sensor must stop the heater before it gets too hot. Now and then, a sensor is broken just when it is needed. The factory asks if it should buy three.",
+  "input": {
+    "ask": "How often is one sensor broken when it is needed?",
+    "options": [
+      {
+        "label": "1 in 100",
+        "result": 3,
+        "familiar": 100,
+        "says": "Two of three fail together far less often than one does."
+      },
+      {
+        "label": "2 in 100",
+        "result": 12,
+        "familiar": 200,
+        "says": "With sensors that are twice as bad, the vote fails four times as often."
+      },
+      {
+        "label": "5 in 100",
+        "result": 73,
+        "familiar": 500,
+        "says": "The vote still helps, but the gain is getting smaller."
+      },
+      {
+        "label": "10 in 100",
+        "result": 280,
+        "familiar": 1000,
+        "says": "Three bad sensors do not make a good one. Better sensors and regular checks come first."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Times in 10,000 that the danger is missed",
+    "better": "less"
+  },
+  "method": {
+    "name": "Two of three",
+    "about": "Use three sensors, and stop the heater when at least two are too hot."
+  },
+  "familiar": {
+    "name": "One sensor",
+    "about": "Trust a single sensor."
+  },
+  "leavesOut": [
+    "The numbers are true only if the sensors fail independently.",
+    "A shared cable or the same faulty chip can silence all three.",
+    "A real tank also has a valve that opens by itself when the pressure is too high."
+  ],
+  "numbers": "made-up"
+}

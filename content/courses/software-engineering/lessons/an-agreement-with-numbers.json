@@ -1,0 +1,308 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "an-agreement-with-numbers",
+  "title": "An agreement with numbers",
+  "summary": "Write down what goes in, what comes out, and what happens when it does not fit.",
+  "skills": ["engineering.computer.software-design"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-parts",
+        "type": "choice",
+        "skills": ["engineering.computer.software-design"],
+        "prompt": "A pump program reads the water level, decides, and switches the pump. Where should the rule “start at 80 cm” stand?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in all three parts, so that nobody can miss it",
+            "feedback": "Then a new rule means three changes, and one may be forgotten."
+          },
+          {
+            "id": "b",
+            "text": "only in the part that decides"
+          },
+          {
+            "id": "c",
+            "text": "in the part that reads the level",
+            "feedback": "Then a new sensor and a new rule would touch the same part."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Whose job is it to know the rule?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The rule has one home. The other parts work with any rule.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "37 seconds",
+      "body": "On June 4, 1996, a new rocket rose for the first time: Ariane 5. About 37 seconds after its main engine started, it lost its guidance. It broke up. The part that failed had worked well for years, on the rocket before it.",
+      "sources": ["ariane"]
+    },
+    {
+      "id": "range",
+      "type": "image",
+      "title": "The box was too small",
+      "image": {
+        "src": "media/sixteen.svg",
+        "alt": "A bar. From 0 to 32,767 it is green and says “fits in 16 bits”. After that, it is red and says “too large”."
+      },
+      "body": "What went wrong? The program turned a large, exact number into a small whole number of 16 bits. Such a number can only go up to 32,767. The new rocket flew a different path, and moved sideways much faster. The number became larger than the box it had to go into. The computer stopped. Its backup ran the same program, so it had stopped a moment before.",
+      "sources": ["ariane"]
+    },
+    {
+      "id": "contract",
+      "type": "text",
+      "title": "Write a contract",
+      "body": "The old part came with a hidden condition: “I work only up to this speed.” Nobody had written it where the new team would see it. An agreement between two parts, a **contract**, says this openly.\n\n1. *What goes in*: which numbers, in which *unit*, in which *range*?\n2. *What comes out*, also with its unit?\n3. *What happens when it does not fit?*\n\nThe third point is the one that people forget."
+    },
+    {
+      "id": "bits",
+      "type": "math",
+      "title": "Why 32,767?",
+      "tex": "2^{15} - 1 = 32{,}767",
+      "spoken": "2 to the power of 15, minus 1, equals 32,767",
+      "body": "One of the 16 bits is needed for plus or minus. So 15 bits are left for the size. The numbers go from −32,768 to 32,767."
+    },
+    {
+      "id": "misfit",
+      "type": "text",
+      "title": "When it does not fit",
+      "body": "What can a part do when a number does not fit?\n\n- *Refuse it* and say so. The caller must then have a plan.\n- *Use the largest value that fits*, and raise a flag that says “not exact”.\n- *Go on with a wrong number and tell nobody.* This is the worst of the three.\n\nWhich of the first two is right depends on the job. A cash register may refuse. A rocket in flight can’t just stop."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A part of a bus app is called `wait_time(distance, speed)`. Write its contract. (This example is made up.)",
+      "work": [
+        "What goes in? The distance in meters, 0 or more. The speed in meters per second, more than 0.",
+        "What comes out? The time in seconds.",
+        "What if the bus stands still? Then the speed is 0, and nobody can divide by 0. So the part answers “unknown”, and the screen shows “no forecast”."
+      ],
+      "answer": "Two numbers with units and ranges, a result with its unit, and one clear answer for the case that does not work."
+    },
+    {
+      "id": "try-contract",
+      "type": "check",
+      "title": "What is missing?",
+      "item": {
+        "id": "missing-line",
+        "type": "choice",
+        "skills": ["engineering.computer.software-design"],
+        "prompt": "A contract says: “`fill(volume)` takes a volume in liters, from 0 to 500, and gives back the seconds that the pump has to run.” What is still missing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the unit of the result",
+            "feedback": "Read again: it gives back seconds."
+          },
+          {
+            "id": "b",
+            "text": "the color of the pump",
+            "feedback": "This does not matter to anyone who calls the part."
+          },
+          {
+            "id": "c",
+            "text": "what happens when somebody asks for 600 liters"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Go through the three points of a contract.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Units and range are there. But the caller does not know what a number outside the range will do.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "max-eight",
+          "type": "numeric",
+          "skills": ["engineering.computer.software-design"],
+          "prompt": "A whole number is stored in 8 bits. One bit is for plus or minus, so 7 are left. What is the largest number that fits?",
+          "answer": 127,
+          "hints": [
+            {
+              "text": "Take 2 to the power of 7. Zero needs one of the places.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2^7 - 1 = 128 - 1 = 127$.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 128,
+              "feedback": "Zero takes one place, so the last number is one less."
+            },
+            {
+              "answer": 255,
+              "feedback": "This would use all 8 bits for the size."
+            },
+            {
+              "answer": 14,
+              "feedback": "You multiplied 2 by 7. Take 2 times itself, seven times."
+            }
+          ]
+        },
+        {
+          "id": "sixteen-speed",
+          "type": "choice",
+          "skills": ["engineering.computer.software-design"],
+          "prompt": "A counter for the turns of a wheel has 16 bits with plus and minus. The wheel turns 5 times a second. After about how long does the counter no longer fit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "after about 2 hours"
+            },
+            {
+              "id": "b",
+              "text": "after about 2 days",
+              "feedback": "32,767 turns ÷ 5 for each second gives seconds. Change them into hours."
+            },
+            {
+              "id": "c",
+              "text": "never, because the wheel is slow",
+              "feedback": "A slow wheel fills the counter too. It only takes longer."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many turns fit? How many seconds does this take?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$32767 \\div 5$ is about 6,550 seconds, or about 1.8 hours. A test of ten minutes would never show this.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "try-reuse",
+      "type": "check",
+      "title": "Use it again?",
+      "item": {
+        "id": "reuse-check",
+        "type": "choice",
+        "skills": ["engineering.computer.software-design"],
+        "prompt": "A team wants to use the elevator program of a small office in a tall hospital. What should they do first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use it as it is, because it ran for years without a fault.",
+            "feedback": "It ran for years in a low building. Ariane’s part had a good record as well."
+          },
+          {
+            "id": "b",
+            "text": "Compare the limits in its contract with the new building."
+          },
+          {
+            "id": "c",
+            "text": "Write everything anew, because old programs are bad.",
+            "feedback": "Reuse saves work and can be right. The limits decide."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is different in the new building?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A good record counts only for the conditions under which it was earned. More floors, more speed and heavier beds may lie outside.",
+        "difficulty": 2.9,
+        "sources": ["ariane", "therac-lessons"]
+      },
+      "others": [
+        {
+          "id": "silent",
+          "type": "choice",
+          "skills": ["engineering.computer.software-design"],
+          "prompt": "A thermometer part can measure up to 50 °C. It is 60 °C now. Which answer is the *worst*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“out of range”",
+              "feedback": "The caller knows that something is wrong and can act."
+            },
+            {
+              "id": "b",
+              "text": "“21 °C”, with no warning"
+            },
+            {
+              "id": "c",
+              "text": "“50 °C or more”",
+              "feedback": "This is not exact, but it is true."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which answer would fool you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A wrong number that looks normal is trusted by everyone who gets it.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "same-backup",
+          "type": "choice",
+          "skills": ["engineering.computer.software-design"],
+          "prompt": "Ariane 5 carried a second computer as a backup. It ran the same program with the same input. Why did it not help?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It was switched off, to save power in flight.",
+              "feedback": "It was running all the time."
+            },
+            {
+              "id": "b",
+              "text": "A backup is of no use in any machine.",
+              "feedback": "Against a broken wire or chip, it does help."
+            },
+            {
+              "id": "c",
+              "text": "It met the same number, and failed in the same way."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What was the same in both computers?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A copy protects you when *one part breaks*. It does not protect you from a mistake that is in both copies.",
+          "difficulty": 3.4,
+          "sources": ["ariane"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Contracts on things",
+      "body": "Look at a ladder, a plug or a battery near you. Which part of its “contract” is printed on it? Which part would you have to guess?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Tests that can fail”. You can’t try everything. So what do you try?"
+    }
+  ]
+}

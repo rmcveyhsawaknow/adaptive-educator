@@ -1,0 +1,325 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-someone-attacks",
+  "title": "When someone attacks it",
+  "summary": "Check what comes from outside, give away few rights, and test the trip of the power station.",
+  "skills": ["engineering.computer.reliability-security", "engineering.computer.testing-review"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-vote",
+        "type": "choice",
+        "skills": ["engineering.computer.reliability-security"],
+        "prompt": "A machine trips if two of three sensors say “high”. One sensor is broken and always says “low”. All is well. What does the machine do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It runs on, and somebody must be told about the sensor."
+          },
+          {
+            "id": "b",
+            "text": "It trips at once, because one of its sensors is broken.",
+            "feedback": "For a trip, two must say “high”. None does."
+          },
+          {
+            "id": "c",
+            "text": "It can never trip again, whatever may happen.",
+            "feedback": "The other two sensors can still trip it together."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many say “high” now? How many could?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The two good sensors still protect it. But there is no reserve left until the sensor is repaired.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Not a name",
+      "body": "A clinic has a search box: “Name of the patient”. Someone types a line of program code in place of a name. The computer runs it, and hands out every name in the store. Nobody broke a lock. The program simply did what it was told.\n\n(This example is made up.)"
+    },
+    {
+      "id": "border",
+      "type": "image",
+      "title": "Check at the border",
+      "image": {
+        "src": "media/border.svg",
+        "alt": "Three boxes with arrows: Outside, anything. Check, type and range. Inside, trusted."
+      },
+      "body": "Draw a line around the parts that you trust. Everything that crosses it is a guest: a form, a file, a message, even a sensor on a long cable. This line is a **trust boundary**. NIST, the US institute for standards, puts it simply: check *all* inputs.\n\nSay what is *allowed*, and refuse the rest. A list of what is *forbidden* always has a gap. “A whole number from 0 to 400” is a good check. “No strange signs” is not.",
+      "sources": ["nist-ssdf"]
+    },
+    {
+      "id": "injection",
+      "type": "text",
+      "title": "Keep commands and data apart",
+      "body": "What happened at the clinic is called **SQL injection**. SQL is the language of many data stores. The program glued the typed text into its own command. So the text became a part of the command.\n\nThe cure is to keep *commands* and *data* apart. The program sends the command first, with an empty place in it. The name goes into that place, and is never read as a command. US agencies call these *parameterized queries*. They warn that merely taking out bad signs can be tricked.",
+      "sources": ["cisa-sql"]
+    },
+    {
+      "id": "habits",
+      "type": "text",
+      "title": "Small damage",
+      "body": "Three more habits keep the damage small.\n\n- **Fewest rights.** Each person and each part may do only what the job needs. A screen that *shows* the pressure can’t *change* it.\n- **Safe from the start.** A new device comes with the safe settings switched on, and without a password that everyone knows.\n- **Know your parts.** Most programs use code from others. Keep a list, and update it when a hole is found.",
+      "sources": ["nist-ssdf"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A water company wants to see its pumps on a phone. An app could also start and stop them. What do you advise? (This example is made up.)",
+      "work": [
+        "Who is outside? Everyone with a phone. So the border runs between the app and the pump control.",
+        "What does the job need? To *see* the pumps. Starting them from a bus is a wish, and not a need.",
+        "So the app may read, and nothing else. Even a stolen phone can’t stop a pump."
+      ],
+      "answer": "Build it so that it can only read. If someone later needs more, that is a new requirement with its own review."
+    },
+    {
+      "id": "try-border",
+      "type": "check",
+      "title": "What gets in?",
+      "item": {
+        "id": "allow-list",
+        "type": "choice",
+        "skills": ["engineering.computer.reliability-security"],
+        "prompt": "A form asks for the number of tickets. Which check is the best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Refuse letters, minus signs and commas.",
+            "feedback": "What about 999999999, or an empty field? A list of what is forbidden has gaps."
+          },
+          {
+            "id": "b",
+            "text": "Accept only a whole number from 1 to 20."
+          },
+          {
+            "id": "c",
+            "text": "Trust it, because the page offers only a small menu.",
+            "feedback": "A message can be sent without the page. The border is where it arrives."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one also stops what you have not thought of?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what is allowed. All else is refused, also things that nobody thought of.",
+        "difficulty": 2.9,
+        "sources": ["nist-ssdf"]
+      },
+      "others": [
+        {
+          "id": "fewest",
+          "type": "choice",
+          "skills": ["engineering.computer.reliability-security"],
+          "prompt": "A program prints the lunch menu from a data store. Which rights does it need?",
+          "options": [
+            {
+              "id": "a",
+              "text": "all rights, so that it never gets stuck",
+              "feedback": "Then a mistake in it could delete the store."
+            },
+            {
+              "id": "b",
+              "text": "to read and change everything",
+              "feedback": "It never changes anything. Why should it be able to?"
+            },
+            {
+              "id": "c",
+              "text": "to read the menu, and nothing else"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the job need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If someone takes over this program, they can read a menu. That is all.",
+          "difficulty": 2.4,
+          "sources": ["nist-ssdf"]
+        },
+        {
+          "id": "glued",
+          "type": "choice",
+          "skills": ["engineering.computer.reliability-security"],
+          "prompt": "A shop searches with this command: “find product named” plus the text that the customer types. After an attack, a programmer removes all quotation marks from the text. What is the better repair?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Send the text apart from the command, so that it is never read as one."
+            },
+            {
+              "id": "b",
+              "text": "Remove semicolons and brackets from the text as well as the marks.",
+              "feedback": "This makes the list longer, but it is still a list with gaps."
+            },
+            {
+              "id": "c",
+              "text": "Hide the search box, so that only people who know it can use it.",
+              "feedback": "Attackers find it anyway, and customers do not."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How can the text never become a part of the command?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "As long as text is glued into a command, someone will find a way. Apart, the text can only ever be a name.",
+          "difficulty": 3.4,
+          "sources": ["cisa-sql"]
+        }
+      ]
+    },
+    {
+      "id": "station",
+      "type": "image",
+      "title": "The trip of the power station",
+      "image": {
+        "src": "media/trip-rule.svg",
+        "alt": "Three boxes lead to “or”: grid lost, overspeed, and 2 of 3 pressure sensors high. “Or” leads to “close gates”."
+      },
+      "body": "Now a real-sized job. All engineering courses in this app work on one machine: a **pumped-storage power station**. At night it pumps water up to a lake, and in the evening the water makes electricity. The station is made up.\n\n“From gates to a computer” hands you the **trip rule**: close the gates if the grid is lost, *or* the machine turns too fast, *or* at least two of three pressure sensors are high. Three questions, joined by “or”. One “yes” is enough."
+    },
+    {
+      "id": "station-tests",
+      "type": "example",
+      "problem": "One pressure sensor may be broken. Which tests show that the trip still works? Take the grid as present and the speed as normal, so that only the pressure decides.",
+      "work": [
+        "Sensor A is stuck at “low”, and the pressure is high. B and C say “high”. The gates must *close*.",
+        "Sensor A is stuck at “high”, and all is well. B and C say “low”. The gates must *stay open*.",
+        "The same can happen to B, and to C. So there are 3 × 2 = 6 tests.",
+        "Two more tests show that the other two reasons work alone: the grid is lost, and the machine turns too fast. In both, all three sensors are low."
+      ],
+      "answer": "Eight tests. Each one has an expected answer that comes from the rule, and not from the program."
+    },
+    {
+      "id": "try-station",
+      "type": "check",
+      "title": "One sensor is broken",
+      "item": {
+        "id": "station-expect",
+        "type": "choice",
+        "skills": ["engineering.computer.reliability-security", "engineering.computer.testing-review"],
+        "prompt": "The grid is there, and the speed is normal. Pressure sensor C is stuck at “high”. A and B say “low”. What must the trip do, and what else?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Close the gates, because one of the pressure sensors is high.",
+            "feedback": "One of three is not enough. A false trip takes the power from 25,000 homes."
+          },
+          {
+            "id": "b",
+            "text": "Leave the gates open, and report that C disagrees."
+          },
+          {
+            "id": "c",
+            "text": "Leave the gates open, and say nothing.",
+            "feedback": "Then nobody repairs C, and the reserve is gone."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Count the votes. Then think about tomorrow.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One vote is not enough for a trip. But a sensor that disagrees for a long time is most likely broken, and must be repaired.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "station-grid",
+          "type": "choice",
+          "skills": ["engineering.computer.reliability-security", "engineering.computer.testing-review"],
+          "prompt": "The grid is lost. The speed is still normal, and all three pressure sensors are low. What must the trip do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Close the gates."
+            },
+            {
+              "id": "b",
+              "text": "Wait until the pressure is high too.",
+              "feedback": "The three reasons are joined by “or”."
+            },
+            {
+              "id": "c",
+              "text": "Leave the gates open.",
+              "feedback": "Without the grid, nothing holds the machine back, and it speeds up."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is it “and” or “or”?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One reason is enough. Without the grid, the machine would turn faster and faster.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "station-rows",
+          "type": "numeric",
+          "skills": ["engineering.computer.reliability-security", "engineering.computer.testing-review"],
+          "prompt": "The trip rule has five yes-or-no inputs: grid lost, too fast, and three pressure sensors. How many rows would a *full* decision table have?",
+          "answer": 32,
+          "unit": "rows",
+          "hints": [
+            {
+              "text": "Each input doubles the number of rows.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2^5 = 32$. A computer can try all of them in a moment. So why choose? Do it.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "You multiplied 2 by 5. Each input *doubles* the rows."
+            },
+            {
+              "answer": 25,
+              "feedback": "You took 5 × 5. Each input has two answers, not five."
+            },
+            {
+              "answer": 8,
+              "feedback": "This is for the three sensors alone."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Meets the other disciplines",
+      "body": "*Meets the other disciplines.* You received the trip rule from “From gates to a computer”. You hand on something that others can build on: *tests that show the trip works with one sensor broken*. “Systems engineering” puts them beside the requirement as proof.\n\nFluids and machines have a word in this too. If the gates close faster than in 10 seconds, the water in the pipe pushes too hard. So “close” means: close, but not in one blow."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, the program of a canal gate fails its tests. You find out why, and you prove that your fix works."
+    }
+  ]
+}
