@@ -1,0 +1,270 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "four-systems-one-planet",
+  "title": "Four systems, one planet",
+  "summary": "Follow a change from one of Earth’s systems to the next.",
+  "skills": ["science.earth.earth-systems"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One mountain",
+      "body": "In June 1991, the volcano Pinatubo in the Philippines blew up. In the next three years, the *whole* Earth was cooler, by up to 1.3 °F (0.7 °C). How can one mountain cool a planet?",
+      "sources": ["usgs-volcano"]
+    },
+    {
+      "id": "spheres",
+      "type": "image",
+      "title": "Four spheres",
+      "image": {
+        "src": "media/spheres.svg",
+        "alt": "Four boxes joined by arrows in both directions: geosphere (rock, soil), atmosphere (air), biosphere (living things), hydrosphere (water, ice)."
+      },
+      "body": "Scientists sort Earth into four systems, or *spheres*. **Geosphere**: rock and soil. **Atmosphere**: the air. **Hydrosphere**: all water and ice. **Biosphere**: all living things.\n\nThe arrows matter most. The systems trade matter and energy all the time. So a change in one seldom stays there."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How did Pinatubo cool Earth? Name the system for each link of the chain.",
+      "work": [
+        "*Geosphere:* The eruption threw about 20 million tons of sulfur dioxide high up.",
+        "*Atmosphere:* The gas turned into tiny drops. They sent some sunlight back to space.",
+        "*All systems:* Less energy reached the ground, so land and sea cooled."
+      ],
+      "answer": "From rock to air, and then to land and water. The drops fell out of the air in a few years, and the cooling ended.",
+      "sources": ["usgs-volcano"]
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "Build a chain",
+      "item": {
+        "id": "fire-chain",
+        "type": "order",
+        "skills": ["science.earth.earth-systems"],
+        "prompt": "A wildfire burns all the plants on a steep hill. Then a storm comes. Put the chain in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "The fire burns the plants."
+          },
+          {
+            "id": "b",
+            "text": "Rain can’t soak in well, and it runs down the bare hill."
+          },
+          {
+            "id": "c",
+            "text": "The running water tears soil loose."
+          },
+          {
+            "id": "d",
+            "text": "Mud settles on the bed of the river below."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must happen before the soil can move?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From the biosphere to the hydrosphere, and then to the geosphere and the river.",
+        "difficulty": 1.7,
+        "sources": ["usgs-fire"]
+      },
+      "others": [
+        {
+          "id": "which-sphere",
+          "type": "choice",
+          "skills": ["science.earth.earth-systems"],
+          "prompt": "A river freezes over. In which system does this change happen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in the geosphere",
+              "feedback": "This is rock and soil."
+            },
+            {
+              "id": "b",
+              "text": "in the hydrosphere"
+            },
+            {
+              "id": "c",
+              "text": "in the biosphere",
+              "feedback": "These are living things."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does all water belong?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Ice is water, too.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "worm-chain",
+          "type": "choice",
+          "skills": ["science.earth.earth-systems"],
+          "prompt": "Earthworms move into a garden and dig many tunnels. Which chain fits best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "atmosphere → geosphere → biosphere",
+              "feedback": "What do the worms belong to?"
+            },
+            {
+              "id": "b",
+              "text": "geosphere → hydrosphere → atmosphere",
+              "feedback": "The worms are living things."
+            },
+            {
+              "id": "c",
+              "text": "biosphere → geosphere → hydrosphere"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Worms, then soil, and then what?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Living things open up the soil, so more rain soaks in.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "runoff",
+      "type": "image",
+      "title": "Look at the data",
+      "image": {
+        "src": "media/runoff.svg",
+        "alt": "Two lines. A, with plants: 20 mm of rain gives 3 mm of runoff, and 40 mm gives 10. B, bare after a fire: 20 mm gives 11, and 40 mm gives 30."
+      },
+      "body": "A chain is only an idea until data support it. Here are two hills with the same slope and the same soil. Hill A has plants. Hill B is bare after a fire. **Runoff** is the rain that does not soak in. (The data are made up.)"
+    },
+    {
+      "id": "try-runoff",
+      "type": "check",
+      "title": "Read two hills",
+      "item": {
+        "id": "runoff-times",
+        "type": "numeric",
+        "skills": ["science.earth.earth-systems"],
+        "prompt": "Look at the graph. After 40 mm of rain, how many times as much water runs off hill B as off hill A?",
+        "image": {
+          "src": "media/runoff.svg",
+          "alt": "Two lines. A, with plants: 20 mm of rain gives 3 mm of runoff, and 40 mm gives 10. B, bare after a fire: 20 mm gives 11, and 40 mm gives 30."
+        },
+        "answer": 3,
+        "unit": "times",
+        "hints": [
+          {
+            "text": "Read both lines at 40 mm.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 ÷ 10 = 3.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "This is the difference. How many *times* as much is it?"
+          },
+          {
+            "answer": 0.3,
+            "feedback": "You divided the other way around."
+          },
+          {
+            "answer": 0.33,
+            "feedback": "You divided the other way around."
+          },
+          {
+            "answer": 0.333,
+            "feedback": "You divided the other way around."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "soaked-in",
+          "type": "numeric",
+          "skills": ["science.earth.earth-systems"],
+          "prompt": "Look at the graph. 40 mm of rain fall on hill A. How many millimeters do **not** run off?",
+          "image": {
+            "src": "media/runoff.svg",
+            "alt": "Two lines. A, with plants: 20 mm of rain gives 3 mm of runoff, and 40 mm gives 10. B, bare after a fire: 20 mm gives 11, and 40 mm gives 30."
+          },
+          "answer": 30,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "Rain minus runoff.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "40 − 10 = 30.",
+          "difficulty": 1.25,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "This is the part that runs off."
+            }
+          ]
+        },
+        {
+          "id": "runoff-claim",
+          "type": "choice",
+          "skills": ["science.earth.earth-systems"],
+          "prompt": "Which claim do these data support?",
+          "image": {
+            "src": "media/runoff.svg",
+            "alt": "Two lines. A, with plants: 20 mm of rain gives 3 mm of runoff, and 40 mm gives 10. B, bare after a fire: 20 mm gives 11, and 40 mm gives 30."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Losing the plants makes more rain run off."
+            },
+            {
+              "id": "b",
+              "text": "Losing the plants makes less rain fall.",
+              "feedback": "The graph does not show how rain depends on plants."
+            },
+            {
+              "id": "c",
+              "text": "Hill B has softer rock than hill A.",
+              "feedback": "The soil and the slope are the same."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is different between the hills? What was measured?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At each amount of rain, more runs off the bare hill. All else is the same.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your own chain",
+      "body": "Think of a new parking lot where a meadow was. Which system changes first? Write a chain with at least three links. What could you measure to check it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A change that feeds itself”. Some chains bend around and come back to where they started."
+    }
+  ]
+}
