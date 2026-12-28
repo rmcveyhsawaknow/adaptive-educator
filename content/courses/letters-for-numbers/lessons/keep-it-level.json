@@ -1,0 +1,223 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "keep-it-level",
+  "title": "Keep it level",
+  "summary": "Solve equations with one step.",
+  "skills": ["math.algebra.one-step-equations"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-off",
+        "type": "choice",
+        "skills": ["math.algebra.simplify"],
+        "prompt": "A price p goes down by 35%. Which one is the new price?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$0.35p$",
+            "feedback": "That is the part that is taken off."
+          },
+          {
+            "id": "b",
+            "text": "$0.65p$"
+          },
+          {
+            "id": "c",
+            "text": "$p - 35$",
+            "feedback": "That takes off 35 dollars, not 35%."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How much of the price is left?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$1p - 0.35p = 0.65p$.",
+        "difficulty": 0.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "What is in the bag?",
+      "image": {
+        "src": "media/scale-add.svg",
+        "alt": "A level balance. On the left, a bag marked x and 4 ones. On the right, 9 ones."
+      },
+      "body": "This balance is level. You cannot look into the bag. Can you still find out what it weighs, without opening it?"
+    },
+    {
+      "id": "equation",
+      "type": "text",
+      "title": "Is it true?",
+      "body": "Both sides weigh the same, so we write $x + 4 = 9$. This is an **equation**. A number that makes it true is a **solution**. You can try numbers: 3 + 4 is 7, so 3 is wrong. 5 + 4 is 9, so 5 is a solution."
+    },
+    {
+      "id": "level",
+      "type": "text",
+      "title": "The same on both sides",
+      "body": "There is a surer way. Do the *same* on both sides, and the balance stays level. Take 4 from the left and 4 from the right: $x + 4 - 4 = 9 - 4$. So $x = 5$. Each operation can be undone. Plus and minus undo each other. Times and divided by undo each other. So for $\\frac{x}{3} = 5$, multiply both sides by 3: $x = 15$.",
+      "sources": ["os-equality"]
+    },
+    {
+      "id": "history",
+      "type": "text",
+      "title": "A very old book",
+      "body": "About 1,200 years ago, a scholar in Baghdad wrote a book about solving equations. His name was al-Khwarizmi. A word from its title, *al-jabr*, gave us the word “algebra”. He wrote everything in words, with no signs at all.",
+      "sources": ["mt-khwarizmi"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Six tickets cost \\$51. How much does one ticket cost?",
+      "work": [
+        "Let t be the price of one ticket. Then $6t = 51$.",
+        "Undo “times 6”: divide both sides by 6. $t = 51 \\div  6 = 8.5$.",
+        "Check: 6 × 8.5 = 51."
+      ],
+      "answer": "One ticket costs \\$8.50."
+    },
+    {
+      "id": "try-balance",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "four-bags",
+        "type": "numeric",
+        "skills": ["math.algebra.one-step-equations"],
+        "prompt": "The balance is level, and all bags weigh the same. How much does one bag weigh?",
+        "image": {
+          "src": "media/scale-times.svg",
+          "alt": "A level balance. On the left, 4 bags marked x. On the right, 10 ones."
+        },
+        "answer": 2.5,
+        "hints": [
+          {
+            "text": "Four equal bags weigh as much as 10 ones. Share them out.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$4x = 10$. Divide both sides by 4: x = 2.5.",
+        "difficulty": 0.6,
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "You took 4 away. But there are 4 *bags*, so divide by 4."
+          },
+          {
+            "answer": 40,
+            "feedback": "You multiplied. Four bags weigh 10 together."
+          }
+        ]
+      }
+    },
+    {
+      "id": "try-solve",
+      "type": "check",
+      "title": "With other steps",
+      "item": {
+        "id": "bike-route",
+        "type": "numeric",
+        "skills": ["math.algebra.one-step-equations"],
+        "prompt": "A bike route is 42 kilometers long. Nia has ridden 17.5 kilometers. How many kilometers r are left? Write an equation first.",
+        "answer": 24.5,
+        "unit": "kilometers",
+        "hints": [
+          {
+            "text": "What do you add to 17.5 to get 42?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$17.5 + r = 42$. Subtract 17.5 from both sides: r = 24.5.",
+        "difficulty": 0.5,
+        "mistakes": [
+          {
+            "answer": 59.5,
+            "feedback": "You added. But 42 is the whole route."
+          },
+          {
+            "answer": 25.5,
+            "feedback": "One whole is too many: 17.5 + 25.5 is 43. Subtract the 0.5 as well."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "try-numbers",
+          "type": "choice",
+          "skills": ["math.algebra.one-step-equations"],
+          "prompt": "Which number makes $3x = 21$ true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "18",
+              "feedback": "3 × 18 is 54. $3x$ means 3 *times* x."
+            },
+            {
+              "id": "b",
+              "text": "63",
+              "feedback": "3 × 63 is much more than 21."
+            },
+            {
+              "id": "c",
+              "text": "7"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Put each number in place of x.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 × 7 = 21.",
+          "difficulty": 0.1
+        },
+        {
+          "id": "two-thirds",
+          "type": "numeric",
+          "skills": ["math.algebra.one-step-equations"],
+          "prompt": "Solve $\\frac{2}{3}x = 14$. What is x?",
+          "answer": 21,
+          "hints": [
+            {
+              "text": "If two thirds are 14, how much is one third?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two thirds are 14, so one third is 7, and x is 21. In one step: 14 × $\\frac{3}{2}$ = 21.",
+          "difficulty": 0.95,
+          "mistakes": [
+            {
+              "answer": 7,
+              "feedback": "That is one third of x."
+            },
+            {
+              "answer": 42,
+              "feedback": "You multiplied by 3. There is one more step."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Explain it",
+      "body": "Why must you do the same on both sides? What happens to the balance if you do not?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “More than one answer”. Some questions have so many answers that you cannot list them."
+    }
+  ]
+}

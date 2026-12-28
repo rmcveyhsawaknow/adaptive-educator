@@ -1,0 +1,237 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-steps-back",
+  "title": "Two steps back",
+  "summary": "Solve equations with two steps, and check if the answer makes sense.",
+  "skills": ["math.algebra.two-step-equations"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sign",
+        "type": "choice",
+        "skills": ["math.algebra.two-step-equations"],
+        "prompt": "Bread dough must rest for at least 8 hours. The letter h is the number of hours. Which one says that?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$h > 8$",
+            "feedback": "Then exactly 8 hours would not be enough."
+          },
+          {
+            "id": "b",
+            "text": "$h \\le  8$",
+            "feedback": "That is “at most 8”."
+          },
+          {
+            "id": "c",
+            "text": "$h \\ge  8$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Are exactly 8 hours enough?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 hours or more are fine.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Think of a number",
+      "body": "“I think of a number. I multiply it by 5 and add 8. I get 43.” How can you find the number, without guessing?"
+    },
+    {
+      "id": "back",
+      "type": "image",
+      "title": "Work backward",
+      "image": {
+        "src": "media/there-and-back.svg",
+        "alt": "Top row: x, times 5, is 5x, plus 8, is 43. Bottom row, going back: 43, minus 8, is 35, divided by 5, is 7."
+      },
+      "body": "The equation is $5x + 8 = 43$. Work backward. The last thing that happened was “plus 8”, so undo it first: $5x = 35$. Then undo “times 5”: $x = 7$. It is like shoes and socks: what went on last comes off first."
+    },
+    {
+      "id": "balance",
+      "type": "image",
+      "title": "On the balance",
+      "image": {
+        "src": "media/scale-two.svg",
+        "alt": "A level balance. On the left, two bags marked x and 3 ones. On the right, 11 ones."
+      },
+      "body": "Here is another equation on a balance: $2x + 3 = 11$. Both bags weigh the same. Take 3 ones from both sides. Then 2 bags weigh 8, so one bag weighs 4."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A pool costs \\$15 to join and \\$9 for each month. Ivan has paid \\$69. For how many months?",
+      "work": [
+        "Let m be the months: $9m + 15 = 69$.",
+        "Subtract 15 from both sides: $9m = 54$. Divide by 9: $m = 6$.",
+        "Check: 9 × 6 + 15 = 54 + 15 = 69."
+      ],
+      "answer": "For 6 months."
+    },
+    {
+      "id": "try-two",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "plumber",
+        "type": "numeric",
+        "skills": ["math.algebra.two-step-equations"],
+        "prompt": "A plumber charges \\$40 to come to your home, and \\$55 for each hour of work. The bill is \\$205. How many hours did the work take?",
+        "answer": 3,
+        "unit": "hours",
+        "hints": [
+          {
+            "text": "Which part of the bill is for the hours?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$55h + 40 = 205$. So $55h = 165$, and h = 3.",
+        "difficulty": 0.9,
+        "mistakes": [
+          {
+            "answer": 165,
+            "feedback": "That is what the hours cost together. One hour costs \\$55."
+          },
+          {
+            "answer": 5.125,
+            "feedback": "You divided the bill by 40. The \\$40 are paid only once, so subtract them."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "undo-minus",
+          "type": "numeric",
+          "skills": ["math.algebra.two-step-equations"],
+          "prompt": "Solve $2x - 5 = 11$. What is x?",
+          "answer": 8,
+          "hints": [
+            {
+              "text": "What undoes “minus 5”?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Add 5 to both sides: $2x = 16$. So x = 8.",
+          "difficulty": 0.6,
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "You subtracted 5. To undo “minus 5”, add 5."
+            },
+            {
+              "answer": 16,
+              "feedback": "That is $2x$. One more step."
+            }
+          ]
+        },
+        {
+          "id": "minus-three-x",
+          "type": "numeric",
+          "skills": ["math.algebra.two-step-equations"],
+          "prompt": "Solve $-3x + 4 = 19$. What is x?",
+          "answer": -5,
+          "hints": [
+            {
+              "text": "After the first step, divide by −3, with its sign.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Subtract 4: $-3x = 15$. Divide by −3: x = −5.",
+          "difficulty": 1.3,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "You lost the minus sign. 15 ÷ (−3) is negative."
+            },
+            {
+              "answer": -45,
+              "feedback": "You multiplied by −3. What undoes “times −3”?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "worked-brackets",
+      "type": "example",
+      "problem": "A rectangle is 13 meters long. Its perimeter is 40 meters. How wide is it?",
+      "work": [
+        "Two times length and width: $2(w + 13) = 40$.",
+        "The last thing that happened is “times 2”. So divide by 2 first: $w + 13 = 20$. Then $w = 7$.",
+        "Or open the parentheses first: $2w + 26 = 40$, then $2w = 14$ and $w = 7$. Both ways work."
+      ],
+      "answer": "7 meters."
+    },
+    {
+      "id": "try-brackets",
+      "type": "check",
+      "title": "Tickets and drinks",
+      "item": {
+        "id": "tickets-drinks",
+        "type": "numeric",
+        "skills": ["math.algebra.two-step-equations"],
+        "prompt": "Three friends each buy a ticket. Each one also buys a drink that costs \\$3. Together, they pay \\$37.50. How much is one ticket, in dollars?",
+        "answer": 9.5,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "What does *one* friend pay for both things?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$3(t + 3) = 37.5$. Divide by 3: $t + 3 = 12.5$. So t = 9.5.",
+        "difficulty": 1.1,
+        "mistakes": [
+          {
+            "answer": 12.5,
+            "feedback": "That is a ticket *and* a drink."
+          },
+          {
+            "answer": 28.5,
+            "feedback": "That is what 3 tickets cost."
+          },
+          {
+            "answer": 11.5,
+            "feedback": "You took off only one drink. There are 3 drinks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixed",
+      "type": "text",
+      "title": "Fraction meets decimal",
+      "body": "Sometimes, one number is a fraction and another one is a decimal. Write both in the same way first. For $x + 1.3 = 2\\frac{1}{2}$, write 2$\\frac{1}{2}$ as 2.5. Then x = 1.2."
+    },
+    {
+      "id": "estimate",
+      "type": "text",
+      "title": "Is it about right?",
+      "body": "Does the answer make sense? Check it with easy numbers. A ticket is about \\$10 and a drink is \\$3, so one friend pays about \\$13. For three, that is about \\$39. This is close to \\$37.50. If you had got \\$95, you would know that something is wrong."
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Compare",
+      "body": "You can also solve the ticket problem without a letter. Try it. Which steps are the same as in the equation?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When the sign turns”. With inequalities, there is one trap."
+    }
+  ]
+}
