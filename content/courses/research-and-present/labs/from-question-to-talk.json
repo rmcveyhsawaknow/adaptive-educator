@@ -1,0 +1,287 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "from-question-to-talk",
+  "minutes": 20,
+  "title": "From question to talk",
+  "summary": "Choose a question, sort sources by what they can show, and build a short talk.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["ela.writing.research-project", "ela.speaking.present-findings"],
+  "difficulty": 2.0,
+  "goal": "Few students ride a bike to school in Lindale when it rains. Would a roof over the racks help? You want to talk to the school council. (The town and all numbers are made up.) Do parts 1 to 3 in order.\n\n1. Put the question that has the right size on the chart “Our question”. Two question cards are left over.\n2. Sort four sources. Put each one on “Shows what people did” or on “Shows what people say”.\n3. Build the talk. Put one card each on “Main message”, “Proof”, “Limit” and “The ask”. One card is left over.",
+  "materials": [
+    {
+      "id": "question",
+      "name": "Chart “Our question”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "behavior",
+      "name": "Chart “Shows what people did”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "opinion",
+      "name": "Chart “Shows what people say”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "message",
+      "name": "Chart “Main message”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "proof",
+      "name": "Chart “Proof”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "limit",
+      "name": "Chart “Limit”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "ask",
+      "name": "Chart “The ask”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "broad",
+      "name": "How can the world get more people to use bikes?",
+      "equipment": "card"
+    },
+    {
+      "id": "fits",
+      "name": "Does a roof over the racks bring more students to school by bike?",
+      "equipment": "card"
+    },
+    {
+      "id": "narrow",
+      "name": "Will Ben from 10th grade ride his blue bike this Thursday?",
+      "equipment": "card"
+    },
+    {
+      "id": "count",
+      "name": "A student counted bikes on ten rainy days. On a usual one, 6 of 90 bike owners came by bike.",
+      "equipment": "card"
+    },
+    {
+      "id": "locks",
+      "name": "The bike racks at the school in Tarn got a roof. One year later, twice as many bikes stood there.",
+      "equipment": "card"
+    },
+    {
+      "id": "poll",
+      "name": "In a poll, 61 of 90 bike owners said: “I do not ride because my bike gets wet.”",
+      "equipment": "card"
+    },
+    {
+      "id": "neighbors",
+      "name": "Three neighbors told the class that they fear a loud metal roof.",
+      "equipment": "card"
+    },
+    {
+      "id": "say",
+      "name": "A roof over our racks could bring more students to school by bike.",
+      "equipment": "card"
+    },
+    {
+      "id": "only-one",
+      "name": "We know of only one school that has tried it. So we can’t be sure.",
+      "equipment": "card"
+    },
+    {
+      "id": "please",
+      "name": "Please let us put up a roof over half of the racks until June.",
+      "equipment": "card"
+    },
+    {
+      "id": "proof-card",
+      "name": "In Tarn, twice as many bikes stood there one year after the roof.",
+      "equipment": "card"
+    },
+    {
+      "id": "fun",
+      "name": "The racks at our school are painted green.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "question-stage",
+      "title": "Choose the question",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-fits",
+          "instruction": "Which question can you answer with sources in three weeks? Put it on “Our question”.",
+          "action": "place",
+          "target": "fits",
+          "to": "question",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which one names a group, and a change that you can count?",
+          "feedback": "A question that is too broad fills a library. One that is too narrow has no sources.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "source-stage",
+      "title": "Sort the sources",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-count",
+          "instruction": "What can this source show? “A student counted bikes on ten rainy days. On a usual one, 6 of 90 bike owners came by bike.” Put it on “Shows what people did” or “Shows what people say”.",
+          "action": "place",
+          "target": "count",
+          "to": "behavior",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Did someone count what happened, or ask people?",
+          "feedback": "Look again. Was it counted, or did people say it?",
+          "find": true
+        },
+        {
+          "id": "put-locks",
+          "instruction": "What can this source show? “The bike racks at the school in Tarn got a roof. One year later, twice as many bikes stood there.” Put it on “Shows what people did” or “Shows what people say”.",
+          "action": "place",
+          "target": "locks",
+          "to": "behavior",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Did someone count what happened, or ask people?",
+          "feedback": "Look again. Was it counted, or did people say it?",
+          "find": true
+        },
+        {
+          "id": "put-poll",
+          "instruction": "What can this source show? In a poll, 61 of 90 bike owners said: “I do not ride because my bike gets wet.” Put it on “Shows what people did” or “Shows what people say”.",
+          "action": "place",
+          "target": "poll",
+          "to": "opinion",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Did someone count what happened, or ask people?",
+          "feedback": "Look again. Was it counted, or did people say it?",
+          "find": true
+        },
+        {
+          "id": "put-neighbors",
+          "instruction": "What can this source show? “Three neighbors told the class that they fear a loud metal roof.” Put it on “Shows what people did” or “Shows what people say”.",
+          "action": "place",
+          "target": "neighbors",
+          "to": "opinion",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Did someone count what happened, or ask people?",
+          "feedback": "Look again. Was it counted, or did people say it?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "talk-stage",
+      "title": "Build the talk",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-say",
+          "instruction": "Which card says your main message in one sentence? Put it on “Main message”.",
+          "action": "place",
+          "target": "say",
+          "to": "message",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What should the council still know tomorrow?",
+          "feedback": "It must answer the question.",
+          "find": true
+        },
+        {
+          "id": "put-proof",
+          "instruction": "Which card shows that a roof can work? Put it on “Proof”.",
+          "action": "place",
+          "target": "proof-card",
+          "to": "proof",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which card tells what happened at another school?",
+          "feedback": "Proof shows what happened. It is not a wish.",
+          "find": true
+        },
+        {
+          "id": "put-only-one",
+          "instruction": "Which card says honestly what you do not know? Put it on “Limit”.",
+          "action": "place",
+          "target": "only-one",
+          "to": "limit",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which card makes your proof sound less sure?",
+          "feedback": "A limit says where your knowledge ends.",
+          "find": true
+        },
+        {
+          "id": "put-please",
+          "instruction": "Which card tells the council what you want from it? Put it on “The ask”.",
+          "action": "place",
+          "target": "please",
+          "to": "ask",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What should the council do after your talk?",
+          "feedback": "The ask names something that the listeners can do.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  }
+}

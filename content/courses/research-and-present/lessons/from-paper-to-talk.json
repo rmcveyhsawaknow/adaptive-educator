@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-paper-to-talk",
+  "title": "From paper to talk",
+  "summary": "Choose what fits your listeners, and put it in an order that they can follow.",
+  "skills": ["ela.speaking.present-findings"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-synthesis",
+        "type": "choice",
+        "skills": ["ela.writing.research-project"],
+        "prompt": "Two made-up polls. Poll 1: “Most students want longer breaks.” Poll 2: “Most teachers want shorter days.” Which sentence joins both?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Longer breaks will meet resistance if they make the day longer."
+          },
+          {
+            "id": "b",
+            "text": "Most students want longer breaks, and most teachers want shorter days.",
+            "feedback": "This only repeats both."
+          },
+          {
+            "id": "c",
+            "text": "Students are always right about breaks.",
+            "feedback": "Where is Poll 2?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What happens to the day if breaks get longer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It shows that the two wishes pull against each other.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Five minutes",
+      "body": "You have worked for three weeks. You know everything about sleep and schools. Now you have five minutes with the school board. What do you leave out?"
+    },
+    {
+      "id": "listeners",
+      "type": "text",
+      "title": "They can’t turn back",
+      "body": "Readers can stop and go back. Listeners have “only one chance to comprehend the information”. (*Comprehend* means understand.) So before you plan a talk, ask:\n\n1. *Purpose:* what should they know or do afterwards?\n2. *Audience:* what do they know already? What do they care about?\n3. *Task:* how long, where, and with what tools?",
+      "sources": ["unc-speeches"]
+    },
+    {
+      "id": "message",
+      "type": "text",
+      "title": "One sentence",
+      "body": "Then write your **main message** in one sentence: “A later start can give our students more sleep, and we can solve the bus problem.” All that does not help this sentence stays at home. This hurts. But three points that people remember are better than ten that they forget."
+    },
+    {
+      "id": "talk-plan",
+      "type": "image",
+      "title": "A plan for a talk",
+      "image": {
+        "src": "media/talk-plan.svg",
+        "alt": "Five boxes from top to bottom. Hook: Why listen? Main message: one sentence. Three points: each with proof. Limits: what we don’t know. The ask: What now?"
+      },
+      "body": "The **hook** is a first sentence that makes people want to listen. This order works for many talks. Say your main message early, and do not save it as a surprise. Your listeners can then hang each new fact on it. *The ask* tells people what you want from them.",
+      "sources": ["unc-speeches"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The same research, three audiences. What do you tell each one first?",
+      "work": [
+        "Students: “How would you like 34 minutes more sleep?” They care about their mornings.",
+        "The school board: “Seattle did it. Here is what it brought.” It must decide, and it needs proof.",
+        "Bus drivers: “Your day would change. Here is how.” They want to know what it means for them."
+      ],
+      "answer": "The facts stay true and the same. But the first sentence, the examples and the details change with the audience."
+    },
+    {
+      "id": "try-audience",
+      "type": "check",
+      "title": "Who is listening?",
+      "item": {
+        "id": "fit-audience",
+        "type": "choice",
+        "skills": ["ela.speaking.present-findings"],
+        "prompt": "You talk about a new bike path to *owners of small shops*. Which point comes first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Cycling is a wonderful way to feel the wind.”",
+            "feedback": "Is this what they care about most?"
+          },
+          {
+            "id": "b",
+            "text": "“In another town, shops on a new path sold more.”"
+          },
+          {
+            "id": "c",
+            "text": "“The path is 9 feet wide and made of asphalt.”",
+            "feedback": "What does this mean for a shop?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do shop owners worry about?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They want to know if customers will still come. (This example is made up.)",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "main-message",
+          "type": "choice",
+          "skills": ["ela.speaking.present-findings"],
+          "prompt": "Which sentence works best as the main message of a talk?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Our school can save water with six new taps."
+            },
+            {
+              "id": "b",
+              "text": "I have looked at many things about water in our school.",
+              "feedback": "What should the listeners take home?"
+            },
+            {
+              "id": "c",
+              "text": "Water has two parts of hydrogen and one of oxygen.",
+              "feedback": "Is this what the talk is about?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one could a listener repeat at dinner?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is one clear sentence, and it says what is possible.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "what-to-cut",
+          "type": "choice",
+          "skills": ["ela.speaking.present-findings"],
+          "prompt": "You have five minutes for the school board. Your message: “A later start brings more sleep.” Which part do you cut?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how much longer the students in Seattle slept",
+              "feedback": "This is your best proof."
+            },
+            {
+              "id": "b",
+              "text": "what we do not know yet",
+              "feedback": "If you hide it, you lose their trust."
+            },
+            {
+              "id": "c",
+              "text": "how the wrist sensors save their data"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which part does not help the message?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Few people need it. Keep it ready in case somebody asks.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "type": "text",
+      "title": "Can they follow?",
+      "body": "Your listeners must be able to follow your **line of reasoning**: how one step leads to the next. Test it with the words “so” and “but”. “Teens sleep too little. *So* we looked at start times. In Seattle, they slept longer. *But* buses are a problem. *So* we suggest a test for one year.” If you can’t put “so” or “but” between two parts, one of them may be in the wrong place."
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "A clear line",
+      "item": {
+        "id": "order-talk",
+        "type": "order",
+        "skills": ["ela.speaking.present-findings"],
+        "prompt": "Put the parts of this talk in the order of the plan.",
+        "entries": [
+          {
+            "id": "hook-bins",
+            "text": "“Last Friday, we threw away 40 lunches.”"
+          },
+          {
+            "id": "message-table",
+            "text": "“A table where students swap food could cut this in half.”"
+          },
+          {
+            "id": "proof-town",
+            "text": "“At the school in Verin, waste fell from 40 to 18 lunches a day.”"
+          },
+          {
+            "id": "limit-short",
+            "text": "“They tried it for only one month, so we can’t be sure.”"
+          },
+          {
+            "id": "ask-test",
+            "text": "“Please let us test it until May.”"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which sentence makes people listen? Which one asks for something?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Hook, main message, proof, limits, ask. (All numbers are made up.)",
+        "difficulty": 1.75
+      },
+      "others": [
+        {
+          "id": "find-ask",
+          "type": "choice",
+          "skills": ["ela.speaking.present-findings"],
+          "prompt": "Which sentence is the *ask* at the end of a talk?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Our park has 300 trees.”",
+              "feedback": "This is a fact."
+            },
+            {
+              "id": "b",
+              "text": "“Did you know that trees can be thirsty?”",
+              "feedback": "This is a hook."
+            },
+            {
+              "id": "c",
+              "text": "“Please vote for the new pump on Monday.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one tells the listeners what to do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It says what the listeners should do.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "broken-line",
+          "type": "choice",
+          "skills": ["ela.speaking.present-findings"],
+          "prompt": "“(1) Our library closes at 5. (2) Many students finish sports at 5:30. (3) The library was built in 1932. (4) So they never get there on a school day.” Which sentence breaks the line of reasoning?",
+          "options": [
+            {
+              "id": "a",
+              "text": "sentence 1",
+              "feedback": "Sentence 4 needs it."
+            },
+            {
+              "id": "b",
+              "text": "sentence 3"
+            },
+            {
+              "id": "c",
+              "text": "sentence 2",
+              "feedback": "Sentence 4 needs it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one can you take out without a loss?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The year has nothing to do with closing times.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "What stayed with you",
+      "body": "Think of a talk or a lesson that you still remember. What was its one sentence?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Say it so that they follow”. Now you give the talk."
+    }
+  ]
+}
