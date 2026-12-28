@@ -54,7 +54,7 @@ stand.position.copy(center)
 scene.add(stand, contactShadows([{ at: [center.x, 0, center.z], size: [0.7, 0.7] }]))
 
 const detail = (query.get('detail') ?? 'medium') as 'low' | 'medium' | 'high'
-const finishes = new Finishes(detail === 'low' ? 'low' : 'full', renderer)
+const finishes = new Finishes(detail, renderer)
 const view = new StudyModelView(MODEL)
 view.dress(
   await loadShapes(new AssetCache().scope(), `/content/models/media/${id}/${detail}.glbz`),

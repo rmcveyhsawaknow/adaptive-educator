@@ -18,7 +18,7 @@ export const QUALITY: Readonly<Record<QualityTier, QualitySettings>> = {
   high: { tier: 'high', maxPixelRatio: 2, shadows: true },
 }
 
-const TIERS: readonly QualityTier[] = ['low', 'medium', 'high']
+export const TIERS: readonly QualityTier[] = ['low', 'medium', 'high']
 
 export interface DeviceCapability {
   /** Logical processor count. Undefined when the browser hides it. */
@@ -76,8 +76,11 @@ export class FrameGovernor {
     this.#fastWindows = 0
   }
 
-  /** Adds one frame. Returns true when the tier changed. */
-  sample(frameMs: number): boolean {
+  /**
+   * Adds one frame. Returns true when the tier changed. When frames are slow, `lighten` may first make something else
+   * lighter. It returns false when there is nothing left.
+   */
+  sample(frameMs: number, lighten: () => boolean = () => false): boolean {
     this.#frames.push(frameMs)
     this.#elapsed += frameMs
     if (this.#elapsed < WINDOW_MS || this.#frames.length < MIN_FRAMES) return false
@@ -88,6 +91,7 @@ export class FrameGovernor {
     this.#fastWindows = median <= FAST_FRAME_MS ? this.#fastWindows + 1 : 0
 
     const level = TIERS.indexOf(this.#tier)
+    if (median > SLOW_FRAME_MS && lighten()) return false
     if (median > SLOW_FRAME_MS && level > 0) {
       this.#ceiling = level - 1
       return this.#move(level - 1)

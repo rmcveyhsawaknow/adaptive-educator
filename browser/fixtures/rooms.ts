@@ -1,9 +1,12 @@
 // Test page that measures what each room in the registry costs to draw, from every station in it.
 import { Mesh, Texture, type Scene } from 'three'
 import type { EnvironmentId } from '../../src/engine/environment'
+import { STUDY_STAND } from '../../src/env/equipment/order'
 import { Stage } from '../../src/env/core/stage'
 import { interactive } from '../../src/env/interaction/interactive'
-import { ROOMS } from '../../src/env/registry'
+import type { QualityTier } from '../../src/env/core/quality'
+import { loadScene, openWorld, ROOMS } from '../../src/env/registry'
+import type { StudyModel } from '../../src/schema/content'
 import { JOURNEY } from './journey'
 import { MATERIALS } from './materials'
 import { media, WING } from './wing'
@@ -30,6 +33,19 @@ function textureMegabytes(scene: Scene): number {
   return bytes / 1024 ** 2
 }
 
+/** Waits until the detailed copy of a model has taken the place of the light one. */
+async function detailed(scene: Scene): Promise<void> {
+  const points = () => {
+    let count = 0
+    scene.traverse((node) => {
+      if (node instanceof Mesh && node.userData.part) count += node.geometry.attributes.position.count
+    })
+    return count
+  }
+  const before = points()
+  while (points() === before) await new Promise((done) => setTimeout(done, 50))
+}
+
 /** Script time counts four times, because a slow phone needs about that much longer than a build machine. */
 const SLOWDOWN = 4
 /** Frames in one round. The clock of the browser is too coarse to time a single one. */
@@ -38,35 +54,51 @@ const FRAMES = 5
 /**
  * The most expensive station of a room, and the time its scripts need for one frame. That is the fastest of several
  * rounds: other work on the machine can only make a round slower, and says nothing about the room. `burden` adds that
- * many milliseconds of work to each frame, to show that a slow room is noticed.
+ * many milliseconds of work to each frame, to show that a slow room is noticed. `study` puts a model in the room, at a
+ * level of detail, and then only its stand is measured.
  */
-async function measure(id: EnvironmentId, burden = 0) {
+async function measure(id: EnvironmentId, burden = 0, study?: { model: string; tier: QualityTier }) {
   const room = ROOMS[id]!
-  const [{ createWorld }, { create }] = await Promise.all([room.world(), room.scene()])
   // These two are empty without content. The samples fill them to their limits.
   const request = {
     // A full work table, in the rooms that have one only for labs. The others show all of their own equipment.
     ...(!['workshop', 'science-lab'].includes(id) && { materials: MATERIALS }),
     ...(id === 'museum' && { wing: WING, media }),
     ...(id === 'world-location' && { journey: JOURNEY }),
+    ...(study && {
+      materials: [],
+      study: {
+        id: 'thing',
+        model: (await (await fetch(`/content/models/${study.model}.json`)).json()) as StudyModel,
+        media: (file: string) => `/content/models/media/${study.model}/${file}`,
+      },
+    }),
   }
-  const world = createWorld(request)
+  const world = await openWorld(room, request)
+  const load = await loadScene(room, request, world)
+  stage.setQuality(study?.tier ?? 'high')
   let scene!: Scene
   await stage.goTo(
     interactive(async (context) => {
-      const environment = await create(context, request, world)
+      const environment = await load(context)
       scene = environment.scene
       return environment
     }, host),
   )
   stage.pause()
+  if (study && study.tier !== 'low') await detailed(scene)
   if (burden > 0) {
     scene.onBeforeRender = () => {
       for (const end = performance.now() + burden; performance.now() < end;);
     }
   }
   const cost = { drawCalls: 0, triangles: 0, textureMegabytes: textureMegabytes(scene), scriptMs: 0 }
-  for (const station of world.stations) {
+  if (study) {
+    // The most that it shows: the cut with all its faces, and a close-up.
+    world.preset('thing', 'view', 'cutaway')
+    world.preset('thing', 'step', 1)
+  }
+  for (const station of world.stations.filter(({ id }) => !study || id === STUDY_STAND)) {
     if (station.id !== world.station) world.perform(`travel:${station.id}`)
     for (let i = 0; i < 12; i++) stage.step(100) // arrive
     let best = Infinity

@@ -8,13 +8,14 @@ import {
   type WebGLRenderer,
   type WebGLRenderTarget,
 } from 'three'
+import type { QualityTier } from '../core/quality'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
 // The surfaces of study models. A room is a calm wooden model of a place, and the study model in it is the real
 // thing (docs/design/art-direction.md), so these are physical materials, lit by an environment that is made on
 // the device. On the low tier they are the flat colors of the rest of the room.
 
-export type Detail = 'low' | 'full'
+// The costly effects, clear coats and light that passes through tissue, are only on the high tier.
 
 export type Surface =
   | 'cast' // rough cast aluminum
@@ -28,6 +29,17 @@ export type Surface =
   | 'gas'
   | 'flame'
   | 'spark'
+  | 'plastic'
+  | 'glass'
+  | 'wood'
+  | 'muscle' // wet, with fine fibers
+  | 'vessel' // the smooth wall of a blood vessel or another tube of the body
+  | 'membrane' // thin and pale, such as the flap of a valve
+  | 'blood'
+  | 'fat'
+  | 'bone'
+  | 'skin'
+  | 'leaf'
 
 interface Grain {
   /** How wide one bump is, in meters. */
@@ -43,6 +55,8 @@ interface Recipe {
   /** Fine bumps, as on a casting. */
   grain?: Grain
   glow?: boolean
+  /** The color of light that has passed through the edge of it, as in an ear held against the sun. */
+  soft?: number
 }
 
 const RECIPES: Record<Surface, Recipe> = {
@@ -57,6 +71,29 @@ const RECIPES: Record<Surface, Recipe> = {
   gas: { roughness: 1, metalness: 0, opacity: 0.3, glow: true },
   flame: { roughness: 1, metalness: 0, opacity: 0.75, glow: true },
   spark: { roughness: 1, metalness: 0, glow: true },
+  plastic: { roughness: 0.38, metalness: 0, clearcoat: 0.3 },
+  glass: { roughness: 0.04, metalness: 0, clearcoat: 1, opacity: 0.35 },
+  wood: { roughness: 0.7, metalness: 0, grain: { size: 0.0009, depth: 0.12 } },
+  muscle: {
+    roughness: 0.46,
+    metalness: 0,
+    clearcoat: 0.45,
+    soft: 0xff5a3c,
+    grain: { size: 0.0007, depth: 0.06 },
+  },
+  vessel: { roughness: 0.4, metalness: 0, clearcoat: 0.4, soft: 0xff8a70 },
+  membrane: { roughness: 0.36, metalness: 0, clearcoat: 0.5, soft: 0xffd9b8 },
+  blood: { roughness: 0.16, metalness: 0, clearcoat: 1 },
+  fat: {
+    roughness: 0.42,
+    metalness: 0,
+    clearcoat: 0.35,
+    soft: 0xffd070,
+    grain: { size: 0.0022, depth: 0.12 },
+  },
+  bone: { roughness: 0.62, metalness: 0, grain: { size: 0.0007, depth: 0.08 } },
+  skin: { roughness: 0.52, metalness: 0, soft: 0xff7a5c, grain: { size: 0.0006, depth: 0.07 } },
+  leaf: { roughness: 0.5, metalness: 0, soft: 0xc6f060, grain: { size: 0.0011, depth: 0.06 } },
 }
 
 /**
@@ -122,13 +159,13 @@ function roughen(material: Material, { size, depth }: Grain): void {
 }
 
 export class Finishes {
-  readonly #detail: Detail
+  readonly #detail: QualityTier
   readonly #environment: WebGLRenderTarget | null
   readonly #made: Material[] = []
 
-  constructor(detail: Detail, renderer?: WebGLRenderer) {
+  constructor(detail: QualityTier, renderer?: WebGLRenderer) {
     this.#detail = detail
-    const full = detail === 'full' && renderer
+    const full = detail !== 'low' && renderer
     if (full) {
       const generator = new PMREMGenerator(renderer)
       const room = new RoomEnvironment()
@@ -140,7 +177,7 @@ export class Finishes {
     }
   }
 
-  get detail(): Detail {
+  get detail(): QualityTier {
     return this.#detail
   }
 
@@ -167,10 +204,14 @@ export class Finishes {
         ...common,
         roughness: recipe.roughness,
         metalness: recipe.metalness,
-        clearcoat: recipe.clearcoat ?? 0,
+        clearcoat: this.#detail === 'high' ? (recipe.clearcoat ?? 0) : 0,
         clearcoatRoughness: 0.15,
+        sheen: this.#detail === 'high' && recipe.soft !== undefined ? 0.3 : 0,
+        sheenColor: recipe.soft ?? 0,
+        sheenRoughness: 0.45,
         envMap: this.#environment.texture,
-        envMapIntensity: 0.9,
+        // Metal lives from what it mirrors. Other surfaces have their light from the lamps of the room already.
+        envMapIntensity: recipe.metalness > 0.5 ? 0.9 : 0.32,
       })
     if (recipe.grain && this.#environment) roughen(material, recipe.grain)
     this.#made.push(material)

@@ -6,16 +6,17 @@ import {
   Mesh,
   MeshBasicMaterial,
   Plane,
+  Raycaster,
   Vector3,
   type AnimationAction,
   type Material,
   type MeshLambertMaterial,
   type Object3D,
-  type Raycaster,
 } from 'three'
 import type { StudyModel } from '../../schema/content'
 import type { Finishes, Surface } from './finish'
 import { look, shellOf, toward, type Shell } from './model'
+import { Sight } from './sight'
 
 // Draws a study model in its views. It knows nothing about any one model: the file from art/study/ has one object for
 // each part, and this file fades, cuts and dims them by the rules in model.ts.
@@ -40,7 +41,8 @@ const HIGHLIGHT = 0xffd23f
 const GLOW = 0.22
 /** Below this a part does not take the pointer, throw a shadow or show its cut face. */
 const FAINT = 0.3
-
+/** The model is on this layer too, so that a close-up can leave out the room. */
+export const MODEL_LAYER = 1
 export class StudyModelView {
   readonly object = new Group()
   /** One for each part. They stay when the shapes change, so the room can keep pointing at them. */
@@ -51,6 +53,10 @@ export class StudyModelView {
   #mixer: AnimationMixer | undefined
   #cycle: AnimationAction | undefined
   #drawn = new Map<string, Drawn[]>()
+  /** Finds places for the labels. Made when labels are first asked for. */
+  #sight: Sight | undefined
+  /** A change of view is under way. */
+  #isMoving = false
   readonly #plane = new Plane()
   readonly #local = new Plane()
   /** How far the cut plane has to travel from outside the model to its place. */
@@ -122,6 +128,10 @@ export class StudyModelView {
           cap.morphTargetDictionary = child.morphTargetDictionary
           cap.frustumCulled = child.frustumCulled
           cap.visible = false
+          // Rays look at hidden meshes too, which would cost as much as the part itself.
+          cap.raycast = (ray, hits) => {
+            if (cap.visible) Mesh.prototype.raycast.call(cap, ray, hits)
+          }
           cap.userData.part = part.id
           cap.userData.resizes = true
           drawn.cap = cap
@@ -131,6 +141,7 @@ export class StudyModelView {
       // Added afterwards, so the walk above does not meet them.
       for (const { mesh, cap } of list) if (cap) mesh.add(cap)
       this.#drawn.set(part.id, list)
+      for (const { mesh, cap } of list) for (const node of [mesh, cap]) node?.layers.enable(MODEL_LAYER)
     }
     const [clip] = scene.animations
     if (clip) {
@@ -192,6 +203,50 @@ export class StudyModelView {
     return !(drawn.cap?.visible && this.#plane.distanceToPoint(point) < 0)
   }
 
+  /** Whether a part is there to be looked at in this view, from the outside or through the shell. */
+  isOpen(part: string): boolean {
+    const { layer } = this.#model.parts.find(({ id }) => id === part)!
+    if (layer === 'inside' && this.#view === 'complete') return false
+    return (this.#drawn.get(part) ?? []).some(({ there, own }) => there >= Math.min(FAINT, own))
+  }
+
+  /**
+   * A place on each of these parts that can be seen from the eye, in the room. It is looked for again after `pose` has
+   * changed, a little in each frame. A part that is hidden behind others has none.
+   */
+  anchors(parts: readonly string[], eye: Vector3, pose: string): Map<string, Vector3> {
+    if (!this.#drawn.size) return new Map()
+    // The model may have been turned in this frame, and its parts follow only when it is drawn.
+    this.object.updateWorldMatrix(true, true)
+    this.#sight ??= this.#look()
+    if (!this.#isMoving) this.#sight.look(eye, pose)
+    return new Map(
+      parts.flatMap((part) => {
+        const at = this.#sight!.of(part)
+        return at ? [[part, at]] : []
+      }),
+    )
+  }
+
+  /** Whether a mesh went pale for a step. The learner looks through it at the parts of the step. */
+  #isAside(mesh: Mesh): boolean {
+    if (!this.#step || this.#picked) return false
+    const part = this.#model.parts.find(({ id }) => id === mesh.userData.part)!
+    return look(this.#model, part, this.#shell, { step: this.#step }).pale
+  }
+
+  #look(): Sight {
+    const meshes = new Map([...this.#drawn].map(([part, list]) => [part, list.map(({ mesh }) => mesh)]))
+    const middle = this.bounds.getCenter(new Vector3()).applyMatrix4(this.object.matrixWorld)
+    const radius = this.bounds.getSize(new Vector3()).length() / 2
+    return new Sight(
+      meshes,
+      middle,
+      radius,
+      (mesh, place) => this.shows(mesh, place) && !this.#isAside(mesh),
+    )
+  }
+
   /** The part under the pointer. A clear shell, and what is cut away at that spot, are not hit. */
   hit(raycaster: Raycaster): string | undefined {
     return raycaster
@@ -208,7 +263,7 @@ export class StudyModelView {
     }
     const goal = shellOf(this.#model, this.#view)
     const { opacity, cut, off } = this.#shell
-    const moving = opacity !== goal.opacity || cut !== goal.cut || off !== goal.off
+    const moving = (this.#isMoving = opacity !== goal.opacity || cut !== goal.cut || off !== goal.off)
     if (moving) this.#shell = toward(this.#shell, goal, delta, still)
     // The plane is kept in the room's coordinates, and the model may have been turned.
     this.object.updateWorldMatrix(true, false)
@@ -252,6 +307,7 @@ export class StudyModelView {
     for (const list of this.#drawn.values())
       for (const { cap } of list) (cap?.material as Material | undefined)?.dispose()
     this.#drawn = new Map()
+    this.#sight = undefined
     this.#focused = undefined
     for (const part of Object.values(this.parts)) part.clear()
   }

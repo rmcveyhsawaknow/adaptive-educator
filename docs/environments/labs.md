@@ -91,6 +91,8 @@ A [study model](study-models.md) is the thing the course teaches, such as an eng
 - Its parts are `<material>-<part>`, such as `engine-piston`. A part can only be inspected.
 - A part inside a complete model cannot be looked at, and the learner reads why. Ask for a view first.
 - After a change of view the learner reads what can be seen now, and after a step they read its text. Do not repeat it in the instruction.
+- Turning and zooming are free and not part of a lab. No step can ask for them.
+- The explanations below the picture are hidden in an assessment.
 - Choosing a step stops the motion, and switching the motion on leaves the step.
 
 - The readings are in the description of the model at any time.

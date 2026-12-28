@@ -1,13 +1,15 @@
-import { Group, Object3D, Raycaster, Vector3 } from 'three'
+import { Box3, Group, Object3D, Raycaster, Vector3 } from 'three'
 import type { EnvironmentContext } from '../core/stage'
-import type { QualitySettings, QualityTier } from '../core/quality'
+import { TIERS, type QualitySettings, type QualityTier } from '../core/quality'
 import { STUDY_STAND } from '../equipment/order'
 import type { InteractiveEnvironment } from '../interaction/interactive'
 import type { World } from '../interaction/world'
 import { COLOR, contactShadows, Kit, SIZE } from '../look'
 import { loadShapes } from './asset'
+import { StudyCover } from './cover'
 import { Finishes } from './finish'
 import { advance, speed } from './model'
+import { StudyOrbit } from './orbit'
 import { StudyModelView } from './view'
 import type { StudyRequest } from './world'
 
@@ -67,17 +69,19 @@ export async function addStudyModel(
   let finishes: Finishes | undefined
   /** What is asked for, so that a slow download that was replaced does nothing. */
   let wanted: QualityTier | undefined
+  /** The best copy that this device has shown it can draw. */
+  let most: QualityTier = 'high'
+  const within = (tier: QualityTier) => TIERS[Math.min(TIERS.indexOf(tier), TIERS.indexOf(most))]
   let gone = false
   /** The copy that is drawn now. */
   let drawn: QualityTier | undefined
   const dress = async (file: QualityTier, tier: QualityTier) => {
     const shapes = await loadShapes(assets, media(`${file}.glbz`))
     if (gone || signal.aborted || wanted !== tier) return
-    const detail = tier === 'low' ? 'low' : 'full'
-    if (finishes?.detail === detail) finishes.clear()
+    if (finishes?.detail === tier) finishes.clear()
     else {
       finishes?.dispose()
-      finishes = new Finishes(detail, renderer)
+      finishes = new Finishes(tier, renderer)
     }
     view.dress(shapes, finishes)
     drawn = file
@@ -97,7 +101,40 @@ export async function addStudyModel(
   const top = kind === 'table' ? SIZE.deskHeight : SIZE.benchHeight
   const target = new Vector3(at[0], at[1] + top + 0.15, at[2])
   const eye = target.clone().add(new Vector3(0, 0.3, 1.2))
+  const center = target.clone()
+  let away = 1.2
+  /** Half the width of the model, however it is turned. */
+  let radius = 0.15
   interaction.views[STUDY_STAND] = { eye, target }
+  const turntable = new Group()
+  place.add(turntable)
+  turntable.add(view.object)
+  /** The part that a thing of the room is. */
+  const partOf = (thing: string | null) =>
+    thing?.startsWith(`${id}-`) && thing.slice(id.length + 1) in view.parts
+      ? thing.slice(id.length + 1)
+      : undefined
+
+  const orbit = new StudyOrbit(
+    TILT,
+    () => world.station === STUDY_STAND,
+    (subject) => subject === id || partOf(subject) !== undefined,
+  )
+  interaction.orbit = orbit
+  /** What is in the middle of the picture: the model, or from near by the part that was picked. */
+  const aim = center.clone()
+  /** Puts the model and the learner where the orbit says. */
+  const stand = () => {
+    const { turn, tilt, zoom } = orbit.now
+    turntable.rotation.y = turn
+    target.copy(aim)
+    eye
+      .set(0, Math.sin(tilt), Math.cos(tilt))
+      .multiplyScalar(away / zoom)
+      .add(aim)
+    // Not through the stand.
+    eye.y = Math.max(eye.y, at[1] + top + 0.03)
+  }
   let settled = false
   /** Puts the first copy that arrives on a stand of its size, and the learner in front of it. */
   const settle = () => {
@@ -110,13 +147,12 @@ export async function addStudyModel(
     const middle = view.bounds.getCenter(new Vector3()).applyEuler(view.object.rotation)
     view.object.position.set(-middle.x, top + lift - view.bounds.min.y, -middle.z)
     if (lift) place.add(holder(view, place, top))
-    target.set(at[0], at[1] + top + lift + size.y / 2, at[2])
+    center.set(at[0], at[1] + top + lift + size.y / 2, at[2])
     const halfUp = (camera.fov * Math.PI) / 360
-    const away = Math.max(
-      size.y / 2 / Math.tan(halfUp) / FILL.up,
-      wide / 2 / Math.tan(HALF_ACROSS) / FILL.across,
-    )
-    eye.set(0, Math.sin(TILT), Math.cos(TILT)).multiplyScalar(away).add(target)
+    radius = wide / 2
+    away = Math.max(size.y / 2 / Math.tan(halfUp) / FILL.up, wide / 2 / Math.tan(HALF_ACROSS) / FILL.across)
+    aim.copy(center)
+    stand()
   }
 
   try {
@@ -134,36 +170,73 @@ export async function addStudyModel(
 
   let phase = 0
   let waited = 0
+  /** The step that is shown while the process runs with less motion. */
+  let resting = -1
   const number = (property: string) => Number(world.value(id, property) ?? 0)
-  /** The part that a thing of the room is. */
-  const partOf = (thing: string | null) =>
-    thing?.startsWith(`${id}-`) && thing.slice(id.length + 1) in view.parts
-      ? thing.slice(id.length + 1)
-      : undefined
+  /** The middle of a part as it stands now. */
+  const middleOf = (part: string, otherwise: Vector3) => {
+    const box = new Box3().setFromObject(view.parts[part])
+    return box.isEmpty() ? otherwise : box.getCenter(otherwise)
+  }
+
+  let cover: StudyCover | undefined
 
   return {
     ...environment,
+    inset: () => cover?.closeUp,
+    cover(overlay) {
+      cover = new StudyCover(world, id, model, view, orbit, scene, camera)
+      overlay.append(cover.element)
+      return () => {
+        cover?.dispose()
+        cover = undefined
+      }
+    },
     update(frame) {
       environment.update?.(frame)
       place.visible = world.station === STUDY_STAND
-      if (!place.visible) return
+      if (cover) cover.element.hidden = !place.visible
+      if (!place.visible) {
+        orbit.reset()
+        orbit.update(0, true)
+        return
+      }
       const { delta, reducedMotion } = frame
       const running = world.value(id, 'running') === true
       const step = number('step')
+      if (!running) resting = step - 1
       if (running && reducedMotion) {
         waited += delta
         if (waited >= STEP_SECONDS) {
           waited = 0
-          const next = model.steps!.find(({ at }) => at > phase + 1e-6) ?? model.steps![0]
-          phase = next.at
+          // By their order, because a step may lie past the end of the cycle.
+          resting = (resting + 1) % model.steps!.length
+          phase = model.steps![resting].at
         }
       } else phase = advance(model, phase, { step, running, speed: speed(model, number), delta })
       const picked = world.value(id, 'part')
       view.set(String(world.value(id, 'view')))
       view.step(running ? 0 : step)
-      view.pick(picked === 'none' ? undefined : (picked as string))
-      view.focus(world.focus === id ? 'whole' : partOf(world.focus))
+      const subject = picked === 'none' ? undefined : (picked as string)
+      const pointed = partOf(world.focus)
+      view.pick(subject)
+      view.focus(world.focus === id ? 'whole' : pointed)
+      orbit.update(delta, reducedMotion)
+      const { zoom } = orbit.now
+      const goal = center.clone()
+      if (subject && zoom > 1.01) goal.lerp(middleOf(subject, goal.clone()), 1 - 1 / zoom)
+      aim.lerp(goal, reducedMotion ? 1 : 1 - Math.exp(-delta * 8))
+      stand()
       view.update(delta, reducedMotion, phase)
+      const shown = running ? undefined : model.steps?.[step - 1]
+      cover?.update({
+        subject: subject ?? pointed,
+        close: subject ?? shown?.closeUp,
+        parts: shown?.parts,
+        eye,
+        pose: `${world.value(id, 'view')} ${step} ${running} ${eye.toArray().map((x) => x.toFixed(2))} ${orbit.now.turn.toFixed(1)}`,
+        share: radius / away,
+      })
     },
     enter() {
       environment.enter?.()
@@ -175,7 +248,15 @@ export async function addStudyModel(
     },
     setQuality(quality: QualitySettings) {
       environment.setQuality?.(quality)
-      if (quality.tier !== wanted) void show(quality.tier)
+      const tier = within(quality.tier)
+      if (tier !== wanted) void show(tier)
+    },
+    lighten() {
+      const level = TIERS.indexOf(wanted ?? 'low')
+      if (!place.visible || level < 1) return environment.lighten?.() ?? false
+      most = TIERS[level - 1]
+      void show(most)
+      return true
     },
     contextRestored() {
       environment.contextRestored?.()

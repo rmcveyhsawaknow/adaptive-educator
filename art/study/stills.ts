@@ -16,7 +16,8 @@ import { Finishes } from '../../src/env/study/finish'
 import { StudyModelView } from '../../src/env/study/view'
 import type { StudyModel } from '../../src/schema/content'
 
-const SIZE = 640
+/** `?size=` makes a larger one, to look at a new model closely. */
+const SIZE = Number(new URLSearchParams(location.search).get('size') ?? 640)
 
 async function open(id: string) {
   const model = (await (await fetch(`/content/models/${id}.json`)).json()) as StudyModel
@@ -33,8 +34,11 @@ async function open(id: string) {
   sun.shadow.normalBias = 0.002
   scene.add(new HemisphereLight(0xffffff, 0xb9a88f, 1.6), sun)
   const view = new StudyModelView(model)
-  const shapes = await loadShapes(new AssetCache().scope(), `/content/models/media/${id}/medium.glbz`)
-  view.dress(shapes, new Finishes('full', renderer))
+  const shapes = await loadShapes(
+    new AssetCache().scope(),
+    `/content/models/media/${id}/${new URLSearchParams(location.search).get('tier') ?? 'medium'}.glbz`,
+  )
+  view.dress(shapes, new Finishes('high', renderer))
   view.object.rotation.y = -0.3
   scene.add(view.object)
   view.update(0, true, 0)

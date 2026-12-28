@@ -290,7 +290,7 @@ export class PlaceView {
     const { view, panel, canvas } = this.#host
     this.#keepingFocus(() => {
       this.#removeFlat?.()
-      this.#removeFlat = mountFlatView(view, panel, place.environment, place.world)
+      this.#removeFlat = mountFlatView(view, panel, place.environment, place.world, place.study)
     })
     canvas.hidden = true
     this.#arrive({ place, flat: this.#flat })
