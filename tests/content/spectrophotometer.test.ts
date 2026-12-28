@@ -60,8 +60,9 @@ describe('the spectrophotometer', () => {
   })
 
   it('reads what the law says for the dye at its strongest color', () => {
+    // 54.0 liters per gram and centimeter, and 496.43 grams per mole (FAO and WHO)
     const [reading] = model.readings
     const [setting] = model.settings
-    expect(reading!.to).toBeCloseTo(25_900 * setting!.max * 1e-6, 2)
+    expect(reading!.to).toBeCloseTo(54 * 496.43 * setting!.max * 1e-6, 2)
   })
 })

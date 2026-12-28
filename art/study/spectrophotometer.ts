@@ -54,12 +54,7 @@ export function build(tier: Tier): StudySource {
     w: number,
     h: number,
     from = Z - 0.009,
-  ) =>
-    make(
-      block(w, h, from - BACK - WALL - 0.0003, 0.0006).translate(x, y, (from + BACK + WALL + 0.0003) / 2),
-      'plastic',
-      COLORS.mount,
-    )
+  ) => make(block(w, h, from - BACK, 0.0006).translate(x, y, (from + BACK) / 2), 'plastic', COLORS.mount)
 
   // --- Case, with a gap in its top for the cuvette, and the lid over it ---
   const shell = body('case')
@@ -186,19 +181,15 @@ export function build(tier: Tier): StudySource {
         COLORS.black,
       )
     make(
-      block(
-        0.004,
-        2 * reach,
-        BACK + WALL - (Z - 0.0103) < 0 ? Z - 0.0103 - BACK - WALL - 0.0003 : 0.001,
-        0.0004,
-      )
+      block(0.004, 2 * reach, Z - 0.0103 - BACK, 0.0004)
         .rotateZ(angle)
-        .translate(x, y, (Z - 0.0103 + BACK + WALL + 0.0003) / 2),
+        .translate(x, y, (Z - 0.0103 + BACK) / 2),
       'plastic',
       COLORS.mount,
     )
   }
-  slit('first-slit', [-0.075, ly], 0, 0.017, 0.0042)
+  const SLIT = -0.075
+  slit('first-slit', [SLIT, ly], 0, 0.017, 0.0042)
 
   // --- Grating: a small mirror with fine lines ---
   const grating = body('grating')
@@ -294,7 +285,9 @@ export function build(tier: Tier): StudySource {
   // --- Light: thin lines that stay, and dots that move along them ---
   const thin = by(5, 8, 12)
   const white = body('white-light', 'white-light', true)
-  white(bar([lx + 0.0092, ly, Z], at(GRATING), 0.0013, 0.0013, thin), 'spark', COLORS.white)
+  // Wide in front of the first slit, thin behind it
+  white(bar([lx + 0.0092, ly, Z], [SLIT - 0.0012, ly, Z], 0.0032, 0.0032, thin), 'spark', COLORS.white)
+  white(bar([SLIT - 0.0012, ly, Z], at(GRATING), 0.0012, 0.0012, thin), 'spark', COLORS.white)
   const colors = body('colors', 'colors', true)
   for (const wave of WAVES) {
     if (wave === CHOSEN) continue
@@ -309,11 +302,10 @@ export function build(tier: Tier): StudySource {
   const ball = (size: number) => new SphereGeometry(size, by(7, 14, 22), by(5, 10, 16))
   const others = WAVES.filter((wave) => wave !== CHOSEN)
   for (let i = 0; i < DOTS; i++) {
-    body('white-light', `white-${i}`, true)(ball(0.003), 'spark', COLORS.white)
-    body('chosen-light', `chosen-${i}`, true)(ball(0.003), 'spark', tone)
+    body('white-light', `white-${i}`, true)(ball(0.002), 'spark', COLORS.white)
+    body('chosen-light', `chosen-${i}`, true)(ball(0.002), 'spark', tone)
   }
-  for (const wave of others)
-    body('colors', `color-${wave}`, true)(ball(0.0024), 'spark', COLORS.waves[wave])
+  for (const wave of others) body('colors', `color-${wave}`, true)(ball(0.002), 'spark', COLORS.waves[wave])
 
   const put = (place: Place | undefined): Pose =>
     place ? { position: new Vector3(place[0], place[1], Z), scale: new Vector3(1, 1, 1) } : HIDDEN

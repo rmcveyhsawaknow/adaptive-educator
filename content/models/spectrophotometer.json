@@ -8,7 +8,7 @@
     "axis": "z",
     "at": 0,
     "keeps": -1,
-    "removes": "the front half of the case and the lid"
+    "removes": "the front half of the case and the lid, and the front feet"
   },
   "groups": [
     {
@@ -32,7 +32,7 @@
     {
       "id": "case",
       "name": "Case",
-      "about": "A closed box. It keeps the light of the room out, because this would be counted, too.",
+      "about": "A closed box. It keeps out the light of the room, because the detector would measure that light, too.",
       "layer": "shell",
       "group": "rest",
       "sources": ["nist-glass"]
@@ -65,7 +65,7 @@
       "about": "A small, bright lamp at the lower left. It gives white light, which is a mix of all colors.",
       "layer": "inside",
       "group": "light",
-      "sources": ["nist-glass"]
+      "sources": ["low-cost", "nist-glass"]
     },
     {
       "id": "lens",
@@ -86,7 +86,7 @@
     {
       "id": "white-light",
       "name": "White light",
-      "about": "The pale beam from the lamp to the grating.",
+      "about": "The pale beam from the lamp to the grating. Behind the first slit it is thin.",
       "layer": "inside",
       "group": "light"
     },
@@ -109,7 +109,7 @@
     {
       "id": "second-slit",
       "name": "Second slit",
-      "about": "A black plate behind the grating. Its gap lets one color through and stops the others.",
+      "about": "A black plate above the grating, where the colors arrive. Its gap lets one color through and stops the others.",
       "layer": "inside",
       "group": "way",
       "sources": ["low-cost", "nist-glass"]
@@ -167,7 +167,7 @@
       "id": "choose",
       "name": "Pick one color",
       "body": "The second slit lets only blue-green light through. The other colors end at the black plate. A mirror turns the beam toward the sample.",
-      "parts": ["second-slit", "chosen-light", "mirror"],
+      "parts": ["second-slit", "colors", "chosen-light", "mirror"],
       "at": 0.48,
       "sources": ["low-cost", "nist-glass"]
     },
@@ -191,7 +191,7 @@
   "settings": [
     {
       "property": "dye-amount",
-      "name": "red dye in the liquid",
+      "name": "Red 40 dye in the liquid",
       "min": 0,
       "max": 40,
       "step": 5,
@@ -209,7 +209,7 @@
       "name": "absorbance",
       "setting": "dye-amount",
       "from": 0,
-      "to": 1.04
+      "to": 1.07
     }
   ],
   "facts": [
@@ -218,21 +218,25 @@
       "sources": ["low-cost"]
     },
     {
+      "text": "The reading is for the food dye Red 40 in a cuvette 1 centimeter wide. Another dye, another color of light or another width gives another number.",
+      "sources": ["fao-red"]
+    },
+    {
       "text": "If one tenth of the light gets through, the absorbance is 1. If one hundredth gets through, it is 2.",
       "sources": ["portable"]
     },
     {
-      "text": "An empty reading comes first: a cuvette with everything but the dye. It is called the blank.",
+      "text": "A first reading comes before the samples: a cuvette with the clear liquid, without the dye. It is called the blank.",
       "sources": ["portable"]
     }
   ],
   "simplifies": [
     "In a real instrument the way of the light mostly lies flat. Here it stands upright, so that you can see it from the front.",
-    "Light is far too fast to watch, and its beam cannot be seen from the side in clean air. The lines and dots only show the way.",
+    "Light is far too fast to watch, and its beam cannot be seen from the side in clean air. The lines and dots only show the way. Behind the sample, real light gets weaker, not thinner.",
     "Five dots stand for a huge number of tiny portions of light. The picture always shows two of five getting through. That fits an absorbance of 0.4, and it does not change with the setting.",
     "The five colors are examples. White light has all the colors between them, too.",
-    "A grating also throws back some white light that it does not spread. We leave it out.",
-    "In a real instrument, a motor turns the grating to choose another color. Here it stands still.",
+    "A grating also throws back some white light that it does not spread, and weaker fans of colors in other directions. We leave them out.",
+    "In many instruments, a motor or a knob turns the grating to choose another color. Here it stands still.",
     "The lines on a real grating are far too fine to see. There are hundreds in each millimeter.",
     "Many instruments have more mirrors and lenses, and a second way for the light, past the sample.",
     "The cuvette and the slits are drawn larger than real ones, compared with the case.",
@@ -261,7 +265,8 @@
       "accessed": "2026-12-28",
       "use": "reference",
       "quotes": [
-        "Stray radiant energy contributes to the degradation of optical transmittance measurements."
+        "Stray radiant energy contributes to the degradation of optical transmittance measurements.",
+        "located in the light-tight enclosure visible at the rear"
       ]
     },
     {
@@ -275,6 +280,15 @@
         "standard plastic cuvettes with a 10-mm optical path length",
         "A blank (reference) measurement was first acquired"
       ]
+    },
+    {
+      "id": "fao-red",
+      "title": "Allura Red AC, Compendium of Food Additive Specifications, Monographs 19",
+      "publisher": "Food and Agriculture Organization and World Health Organization",
+      "url": "https://openknowledge.fao.org/server/api/core/bitstreams/1d90f15f-858c-49bb-b72f-b2789f6269e7/content",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["wavelength of maximum absorbance = 501 nm"]
     }
   ]
 }
