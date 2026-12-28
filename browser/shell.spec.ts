@@ -105,6 +105,18 @@ test('the learner and the open question survive a reload', async ({ page }) => {
   await page.getByRole('button', { name: 'Next' }).click()
   // As a learner would. Without this, the page can be gone before the click has saved anything.
   await expect(page.getByRole('heading', { name: 'Question 2 of 7' })).toBeVisible()
+  // The question shows a moment before the place is saved, and a reload in between would drop it.
+  const savedPlaces = () =>
+    page.evaluate(async () => {
+      const path = '/src/app/storage/store.ts'
+      const { openStore } = await import(/* @vite-ignore */ path)
+      const store = await openStore()
+      const [{ id }] = await store.listProfiles()
+      const places = await store.bookmarks(id)
+      store.close()
+      return places.map(({ state }: { state: { position: number } }) => state.position)
+    })
+  await expect.poll(savedPlaces).toEqual([1])
   await page.reload()
   await page.getByRole('button', { name: 'Carry on at question 2' }).click()
   await expect(page.getByRole('heading', { name: 'Question 2 of 7' })).toBeFocused()
