@@ -1,0 +1,516 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "from-rock-to-gene",
+  "minutes": 26,
+  "title": "From rock to gene",
+  "summary": "Drill into old rock, look for signs of shared ancestors, change a gene, and tell two ways of choosing traits apart.",
+  "sources": ["ncbi-code", "ml-making", "ucmp-limbs", "ucmp-embryo"],
+  "guidance": ["guided", "hinted", "independent"],
+  "place": {
+    "bay": "discovery-table"
+  },
+  "skills": [
+    "science.life.fossil-record",
+    "science.life.body-evidence",
+    "science.life.gene-changes",
+    "science.life.chosen-traits"
+  ],
+  "difficulty": 1.35,
+  "goal": "Work from part 1 to part 5. The model of the cell stands on its own stand. Everything else is on the work table.\n\n1. *Into the rock.* Set the drill of the cliff to the *deepest* layer with a fossil, and look closely at it. Then drill up to the layer with the fish, and look closely again. Set the number line to the number of million years between the two finds.\n2. *What does the rock show?* Put each of the four cards on “The rock shows this” or “The rock does not show this”.\n3. *Relatives or not?* Put each of the four cards on “Sign of shared ancestors” or “Only the same job”.\n4. *Into the cell.* Cut the model of the cell open. Set the step in which the copy is read in threes, and press Check. Then look closely at the part that reads the copy. Now take the letter tiles. A codon reads GAG and stands for Glu. GAA also stands for Glu, and GUG stands for Val.\n - First, lay the codon on the rack that differs from GAG in one letter and leaves the protein the *same*. Press Check.\n - Then change the rack, so that it shows the codon that puts *Val* in the protein. Press Check.\n5. *Two ways to choose.* Put each of the four cards on “Choose the parents” or “Change the genes by hand”.",
+  "materials": [
+    {
+      "id": "cliff",
+      "name": "Cliff with a drill",
+      "equipment": "rock-layers"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 200,
+        "step": 10,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "yes",
+      "name": "Chart “The rock shows this”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "no",
+      "name": "Chart “The rock does not show this”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "k-only",
+      "name": "Card “Fish lived only at this place”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-before",
+      "name": "Card “Here, trilobites lived long before this fish”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-killed",
+      "name": "Card “The fish killed the trilobites”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-changed",
+      "name": "Card “The kinds in the rock changed over time”",
+      "equipment": "card"
+    },
+    {
+      "id": "kin",
+      "name": "Chart “Sign of shared ancestors”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "job",
+      "name": "Chart “Only the same job”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "r-fly",
+      "name": "Card “A butterfly and a bird both fly, but the butterfly has no bones”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-teeth",
+      "name": "Card “Baleen whales have teeth only before they are born”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-arm",
+      "name": "Card “The arm of a human and the wing of a bat have the same bones”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-shark",
+      "name": "Card “A shark and a dolphin have the same shape, but other bones”",
+      "equipment": "card"
+    },
+    {
+      "id": "cell",
+      "name": "Cell that builds a protein",
+      "equipment": "study-model",
+      "model": "gene-to-protein"
+    },
+    {
+      "id": "rack",
+      "name": "Rack",
+      "equipment": "row"
+    },
+    {
+      "id": "tile-u",
+      "name": "Tile “U”",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 21,
+        "capital": 1
+      },
+      "quantity": 1
+    },
+    {
+      "id": "tile-a",
+      "name": "Tile “A”",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 1,
+        "capital": 1
+      },
+      "quantity": 2
+    },
+    {
+      "id": "tile-g",
+      "name": "Tile “G”",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 7,
+        "capital": 1
+      },
+      "quantity": 2
+    },
+    {
+      "id": "parents",
+      "name": "Chart “Choose the parents”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "gene",
+      "name": "Chart “Change the genes by hand”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "w-insulin",
+      "name": "Card “Bacteria get the human gene for insulin”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-tulip",
+      "name": "Card “A gardener plants only the seeds of the tallest tulips”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-crispr",
+      "name": "Card “A tool swaps one letter in a gene of a wheat plant”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-goat",
+      "name": "Card “Only the two goats that give the most milk have young”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "rock",
+      "title": "Into the rock",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "drill-deep",
+          "instruction": "Set the drill to the deepest layer that holds a fossil.",
+          "action": "set",
+          "target": "cliff",
+          "check": {
+            "type": "range",
+            "property": "depth",
+            "min": 35,
+            "max": 40,
+            "unit": "m"
+          },
+          "hint": "Go down until the fossils stop. Then go up by one step.",
+          "feedback": "There is a layer with a fossil that lies deeper, or you are below the last one."
+        },
+        {
+          "id": "look-deep",
+          "instruction": "Look closely at the cliff. How old is this find?",
+          "action": "inspect",
+          "target": "cliff",
+          "check": {
+            "type": "equals",
+            "property": "fossil",
+            "value": "trilobite"
+          },
+          "hint": "Read the age.",
+          "feedback": "Set the drill back to the deepest layer with a fossil."
+        },
+        {
+          "id": "drill-fish",
+          "instruction": "Now drill up to the layer with the fish.",
+          "action": "set",
+          "target": "cliff",
+          "check": {
+            "type": "range",
+            "property": "depth",
+            "min": 25,
+            "max": 30,
+            "unit": "m"
+          },
+          "hint": "It lies above the first find.",
+          "feedback": "This is not the layer with the fish."
+        },
+        {
+          "id": "look-fish",
+          "instruction": "Look closely again. How old is the fish?",
+          "action": "inspect",
+          "target": "cliff",
+          "check": {
+            "type": "equals",
+            "property": "fossil",
+            "value": "fish"
+          },
+          "hint": "Read the age.",
+          "feedback": "Set the drill to the layer with the fish."
+        },
+        {
+          "id": "years-between",
+          "instruction": "How many million years lie between the two finds? Set the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 120
+          },
+          "hint": "Subtract the smaller age from the larger one.",
+          "feedback": "Read both ages again. Then subtract.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "claims",
+      "title": "What does the rock show?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-k-before",
+          "instruction": "Does this one cliff show it? Put the card on the right chart: “Here, trilobites lived long before this fish.”",
+          "action": "place",
+          "target": "k-before",
+          "to": "yes",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What did you see? What would be a guess?",
+          "feedback": "Can you see this in one cliff, or would you need to know more?",
+          "find": true
+        },
+        {
+          "id": "put-k-only",
+          "instruction": "Does this one cliff show it? Put the card on the right chart: “Fish lived only at this place.”",
+          "action": "place",
+          "target": "k-only",
+          "to": "no",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What did you see? What would be a guess?",
+          "feedback": "Can you see this in one cliff, or would you need to know more?",
+          "find": true
+        },
+        {
+          "id": "put-k-changed",
+          "instruction": "Does this one cliff show it? Put the card on the right chart: “The kinds in the rock changed over time.”",
+          "action": "place",
+          "target": "k-changed",
+          "to": "yes",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What did you see? What would be a guess?",
+          "feedback": "Can you see this in one cliff, or would you need to know more?",
+          "find": true
+        },
+        {
+          "id": "put-k-killed",
+          "instruction": "Does this one cliff show it? Put the card on the right chart: “The fish killed the trilobites.”",
+          "action": "place",
+          "target": "k-killed",
+          "to": "no",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What did you see? What would be a guess?",
+          "feedback": "Can you see this in one cliff, or would you need to know more?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "relatives",
+      "title": "Relatives or not?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-r-arm",
+          "instruction": "What does this likeness tell? Put the card on the right chart: “The arm of a human and the wing of a bat have the same bones.”",
+          "action": "place",
+          "target": "r-arm",
+          "to": "kin",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the plan of the body alike, or only the shape or the job?",
+          "feedback": "Look at the build. Is it the same plan or a start that comes from ancestors, or do both only do the same thing?",
+          "find": true
+        },
+        {
+          "id": "put-r-fly",
+          "instruction": "What does this likeness tell? Put the card on the right chart: “A butterfly and a bird both fly, but the butterfly has no bones.”",
+          "action": "place",
+          "target": "r-fly",
+          "to": "job",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the plan of the body alike, or only the shape or the job?",
+          "feedback": "Look at the build. Is it the same plan or a start that comes from ancestors, or do both only do the same thing?",
+          "find": true
+        },
+        {
+          "id": "put-r-teeth",
+          "instruction": "What does this likeness tell? Put the card on the right chart: “Baleen whales have teeth only before they are born.”",
+          "action": "place",
+          "target": "r-teeth",
+          "to": "kin",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the plan of the body alike, or only the shape or the job?",
+          "feedback": "Look at the build. Is it the same plan or a start that comes from ancestors, or do both only do the same thing?",
+          "find": true
+        },
+        {
+          "id": "put-r-shark",
+          "instruction": "What does this likeness tell? Put the card on the right chart: “A shark and a dolphin have the same shape, but other bones.”",
+          "action": "place",
+          "target": "r-shark",
+          "to": "job",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the plan of the body alike, or only the shape or the job?",
+          "feedback": "Look at the build. Is it the same plan or a start that comes from ancestors, or do both only do the same thing?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "cell-stage",
+      "title": "Into the cell",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-cell",
+          "instruction": "Cut the model of the cell open.",
+          "action": "set",
+          "target": "cell",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open. Leave it so.",
+          "stays": true
+        },
+        {
+          "id": "read-step",
+          "instruction": "Set the step in which the copy is read in threes, and press Check.",
+          "action": "set",
+          "target": "cell",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "Read the names of the steps.",
+          "feedback": "In which step is the copy read in threes?",
+          "stays": true
+        },
+        {
+          "id": "see-reader",
+          "instruction": "Look closely at the part that reads the copy.",
+          "action": "inspect",
+          "target": "cell-ribosome",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It closes around the copy, outside the nucleus.",
+          "feedback": "This is another part. What closes around the copy?",
+          "find": true
+        },
+        {
+          "id": "lay-same",
+          "instruction": "Lay the codon that differs from GAG in one letter and leaves the protein the same.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "gaa"
+          },
+          "hint": "Which other codon stands for Glu?",
+          "feedback": "The codon should stand for Glu, too, but it should not be GAG."
+        },
+        {
+          "id": "lay-val",
+          "instruction": "Now change the rack, so that it shows the codon that puts Val in the protein.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "gug"
+          },
+          "hint": "Look for Val in the goal.",
+          "feedback": "Which codon stands for Val?"
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "title": "Two ways to choose",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-w-tulip",
+          "instruction": "Which way is this? Put the card on the right chart: “A gardener plants only the seeds of the tallest tulips.”",
+          "action": "place",
+          "target": "w-tulip",
+          "to": "parents",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Do people pick the parents, or do they work on the DNA?",
+          "feedback": "Is a gene changed or put in by hand? Or do people only choose who has young?",
+          "find": true
+        },
+        {
+          "id": "put-w-insulin",
+          "instruction": "Which way is this? Put the card on the right chart: “Bacteria get the human gene for insulin.”",
+          "action": "place",
+          "target": "w-insulin",
+          "to": "gene",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Do people pick the parents, or do they work on the DNA?",
+          "feedback": "Is a gene changed or put in by hand? Or do people only choose who has young?",
+          "find": true
+        },
+        {
+          "id": "put-w-goat",
+          "instruction": "Which way is this? Put the card on the right chart: “Only the two goats that give the most milk have young.”",
+          "action": "place",
+          "target": "w-goat",
+          "to": "parents",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Do people pick the parents, or do they work on the DNA?",
+          "feedback": "Is a gene changed or put in by hand? Or do people only choose who has young?",
+          "find": true
+        },
+        {
+          "id": "put-w-crispr",
+          "instruction": "Which way is this? Put the card on the right chart: “A tool swaps one letter in a gene of a wheat plant.”",
+          "action": "place",
+          "target": "w-crispr",
+          "to": "gene",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Do people pick the parents, or do they work on the DNA?",
+          "feedback": "Is a gene changed or put in by hand? Or do people only choose who has young?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 26,
+    "passScore": 0.7
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "people-choose",
+  "title": "People choose",
+  "summary": "Compare breeding, genetic engineering and genome editing.",
+  "skills": ["science.life.chosen-traits"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-neutral",
+        "type": "choice",
+        "skills": ["science.life.gene-changes"],
+        "prompt": "Which mutation is *neutral*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "one that kills a plant before it can make seeds",
+            "feedback": "This is harmful."
+          },
+          {
+            "id": "b",
+            "text": "one that makes no difference to the living thing"
+          },
+          {
+            "id": "c",
+            "text": "one that helps a plant to live for longer in dry soil",
+            "feedback": "This is helpful."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one changes nothing for the plant?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Neutral means that it makes no difference.",
+        "difficulty": 0.9,
+        "sources": ["ucmp-mutations"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A grass as hard as stone",
+      "body": "About 9,000 years ago in Mexico, people picked the seeds of a wild grass called *teosinte*. Each grain sat in a case as hard as a nut. There were only two rows of grains. Today, this grass feeds a large part of the world. You know it as corn. Who did this?",
+      "sources": ["elife-maize"]
+    },
+    {
+      "id": "corn-way",
+      "type": "image",
+      "title": "Seed by seed",
+      "image": {
+        "src": "media/corn-way.svg",
+        "alt": "From teosinte with two rows of grains, to old corn with more rows, to corn of today with up to twenty rows or more."
+      },
+      "body": "Farmers did it, without knowing about genes. Each year, they saved the seeds of the plants that they liked best, and planted only those. This is **selective breeding**. People choose which plants or animals have young. After thousands of years, the case was soft, and an ear had up to 20 rows or more.",
+      "sources": ["elife-maize", "fda-history"]
+    },
+    {
+      "id": "fox",
+      "type": "text",
+      "title": "Tame foxes",
+      "body": "It can go fast, too. In a famous test, scientists let only the *tamest* foxes have young, the top 10 percent. After six generations, some foxes wagged their tails and licked people’s hands. Later, some had floppy ears. Nobody had chosen the ears!",
+      "sources": ["eeo-fox"]
+    },
+    {
+      "id": "limits",
+      "type": "text",
+      "title": "What breeding can’t do",
+      "body": "Breeding can only use what is already there. If no plant in your field can stand a certain disease, you have nothing to choose. And a breeder can’t take just one trait. Many others come along, like the ears of the foxes."
+    },
+    {
+      "id": "engineering",
+      "type": "text",
+      "title": "A gene moves",
+      "body": "In 1973, scientists put DNA from one bacterium into another. This is **genetic engineering**: a gene is put into a living thing by hand. In 1982, the first medicine made in this way was allowed. Tiny living things got the human gene for *insulin*. Now they make insulin for people with diabetes.",
+      "sources": ["fda-history", "si-insulin"]
+    },
+    {
+      "id": "ways-to-change",
+      "type": "image",
+      "title": "Three ways",
+      "image": {
+        "src": "media/ways-to-change.svg",
+        "alt": "Table. Breeding: choose the parents. Engineering: put a gene in. Editing: change some letters."
+      },
+      "body": "The newest way is **genome editing**. Tools such as CRISPR find a certain place in the DNA and change it there. It is faster and more exact than breeding. Compare the three ways in the table.",
+      "sources": ["fda-history"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Which way?",
+      "problem": "A farmer wants tomatoes that a certain worm does not eat. Which way could work?",
+      "work": [
+        "Is there any tomato plant that the worm leaves alone? Then cross it with a good one, and choose from the young plants for years.",
+        "Is there no such tomato? Then breeding has nothing to choose from.",
+        "Does another living thing have a gene that keeps the worm off? Then engineering could put it in."
+      ],
+      "answer": "If one kind of tomato already has the trait, breeding can work, but it takes years. If not, engineering could add a gene. Both need tests: does it work, and is the food safe?",
+      "sources": ["fda-history"]
+    },
+    {
+      "id": "try-sort",
+      "type": "check",
+      "title": "Which way is it?",
+      "item": {
+        "id": "three-ways",
+        "type": "match",
+        "skills": ["science.life.chosen-traits"],
+        "prompt": "Match each example with the way that was used.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "A shepherd lets only the sheep with the softest wool have lambs.",
+            "right": "selective breeding"
+          },
+          {
+            "id": "p2",
+            "left": "A lab puts a gene of a jellyfish into a mouse.",
+            "right": "genetic engineering"
+          },
+          {
+            "id": "p3",
+            "left": "A tool changes three letters inside a gene of a rice plant.",
+            "right": "genome editing"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who or what was changed: the choice of parents, a whole gene, or some letters?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The shepherd chooses parents. The lab moves a whole gene. The tool changes letters that are already there.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "breeding-is",
+          "type": "choice",
+          "skills": ["science.life.chosen-traits"],
+          "prompt": "Which one is selective breeding?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A farmer plants only the seeds of the largest pumpkins."
+            },
+            {
+              "id": "b",
+              "text": "A farmer gives each pumpkin more water, so that it grows larger.",
+              "feedback": "This changes the place, not the seeds."
+            },
+            {
+              "id": "c",
+              "text": "A bird drops pumpkin seeds in a field.",
+              "feedback": "Nobody chose these seeds."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who chooses, and what?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The farmer chooses which plants have offspring.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "breeding-limit",
+          "type": "choice",
+          "skills": ["science.life.chosen-traits"],
+          "prompt": "A breeder wants a blue rose. No rose has the gene for blue. Why does it not help to breed for 50 years?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Fifty years are never enough to change any plant at all.",
+              "feedback": "Foxes changed in a few years."
+            },
+            {
+              "id": "b",
+              "text": "Roses can’t have offspring if people choose.",
+              "feedback": "They can."
+            },
+            {
+              "id": "c",
+              "text": "There is no blue trait that the breeder could choose."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does a breeder choose from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Breeding chooses among traits that are there.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "try-breed",
+      "type": "check",
+      "title": "Think like a breeder",
+      "item": {
+        "id": "fox-ears",
+        "type": "choice",
+        "skills": ["science.life.chosen-traits"],
+        "prompt": "In the fox test, only tame foxes had young. Later, some had floppy ears. What does this show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Floppy ears make a fox tame.",
+            "feedback": "Nobody tested this."
+          },
+          {
+            "id": "b",
+            "text": "The scientists had chosen floppy ears from the start.",
+            "feedback": "They chose only tame ones."
+          },
+          {
+            "id": "c",
+            "text": "Choosing one trait can bring others with it."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What did they choose? What did they get?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You choose the whole animal, and not one trait alone.",
+        "difficulty": 1.35,
+        "sources": ["eeo-fox"]
+      },
+      "others": [
+        {
+          "id": "next-seeds",
+          "type": "choice",
+          "skills": ["science.life.chosen-traits"],
+          "prompt": "You want sweeter melons. Which seeds do you plant next year?",
+          "options": [
+            {
+              "id": "a",
+              "text": "seeds from all the melons, mixed together",
+              "feedback": "Then nothing is chosen."
+            },
+            {
+              "id": "b",
+              "text": "seeds from the sweetest melons"
+            },
+            {
+              "id": "c",
+              "text": "seeds from the melons that were first to rot",
+              "feedback": "This does not make them sweeter."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which plants should be the parents?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The young plants get genes from the plants that you choose.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "why-generations",
+          "type": "choice",
+          "skills": ["science.life.chosen-traits"],
+          "prompt": "Corn was not changed in one year. Why does breeding take many generations?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Each generation is only a little better, and you choose again and again."
+            },
+            {
+              "id": "b",
+              "text": "Seeds have to rest in a dry place for about a hundred years before you can plant them.",
+              "feedback": "Farmers plant seeds each year."
+            },
+            {
+              "id": "c",
+              "text": "Plants change only when people wish for it long enough.",
+              "feedback": "A wish does not change a plant."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happens in one year, and what happens in the next?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Small steps add up.",
+          "difficulty": 1.8,
+          "sources": ["elife-maize"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "A frost-proof potato",
+      "problem": "A plan says: “We want a potato that can stand frost.” What would you want to know before you choose between breeding and engineering?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Is the trait there already?", "How long may it take?", "What has to be tested?"],
+      "answer": "One answer: “I would ask if any wild potato can stand frost. If yes, we could cross it with ours, but this takes years, and other traits may come along. If no, a gene from another living thing might work. In both cases, I would test the taste, the harvest and if it is safe.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "We *can* choose traits. But what does it lead to? And should we always do it?"
+    }
+  ]
+}

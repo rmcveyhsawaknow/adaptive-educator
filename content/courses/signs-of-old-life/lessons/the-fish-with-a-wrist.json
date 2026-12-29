@@ -1,0 +1,312 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-fish-with-a-wrist",
+  "title": "The fish with a wrist",
+  "summary": "Use the pattern of fossils to predict where to look, and tell what a find can show.",
+  "skills": ["science.life.fossil-record", "science.life.body-evidence"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-order",
+        "type": "choice",
+        "skills": ["science.life.fossil-record"],
+        "prompt": "Two layers lie one on top of the other, and nothing has moved them. How do you know which one is older?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The darker one is older.",
+            "feedback": "Color does not tell the age."
+          },
+          {
+            "id": "b",
+            "text": "The thicker one is older.",
+            "feedback": "A thick layer can form fast."
+          },
+          {
+            "id": "c",
+            "text": "The lower one is older."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one had to be there first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The lower layer had to be there first.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A gap in the story",
+      "body": "In very old rock, you find many fish, but no animal with legs. In rock that is a bit younger, there are animals with four legs. What happened in between? And where would you look?",
+      "sources": ["uc-links"]
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "A good place to dig",
+      "body": "A team made a plan. *Time:* about 375 million years ago. *Place:* a river, because animals with legs may have come from shallow water. So they needed rock of just this age that was once the sand and mud of a river. They found such rock in the far north of Canada.",
+      "sources": ["ucmp-tiktaalik"]
+    },
+    {
+      "id": "find",
+      "type": "text",
+      "title": "Half and half",
+      "body": "In 2004, they found it: **Tiktaalik**. It had scales and gills, like a fish. But it had a neck that could move, and strong bones in its fins, with a *wrist*. No fish today has all of this. With such fins, it could push itself along in shallow water.",
+      "sources": ["ucmp-tiktaalik", "uc-links"]
+    },
+    {
+      "id": "transitional",
+      "type": "text",
+      "title": "A mix of two groups",
+      "body": "A fossil that shows traits of an older group *and* of a younger group is a **transitional fossil**. It does not have to be the grandparent of all animals with legs. It may be a cousin. But it shows that such a mix of traits was alive at that time.",
+      "sources": ["uc-links"]
+    },
+    {
+      "id": "prediction",
+      "type": "text",
+      "title": "Said before it was found",
+      "body": "The best part is not only the find. The team had said *before* they went what they would find, how old it would be, and in which kind of rock. A **prediction** that comes true is strong evidence for the idea behind it."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Now you predict",
+      "problem": "The ancestors of whales were land animals with four feet, more than 50 million years ago. Whales of today have no legs. What would you predict for a whale that lived 40 million years ago? Where would you look?",
+      "work": [
+        "What came first? Animals with four legs.",
+        "What is there today? No hind legs that you can see.",
+        "So in between, the hind legs should get smaller and smaller."
+      ],
+      "answer": "I would look in rock from the bottom of a sea that is about 40 million years old. I would expect a whale with small hind legs. (Such whales have been found. The legs got smaller over about 15 million years.)",
+      "sources": ["uf-whales"]
+    },
+    {
+      "id": "try-predict",
+      "type": "check",
+      "title": "Where to dig",
+      "item": {
+        "id": "where-dig",
+        "type": "choice",
+        "skills": ["science.life.fossil-record"],
+        "prompt": "A team looks for the first flowers. The oldest flowers known are in layer 8 of a cliff. Layer 1 is the lowest. Where should the team look for older ones?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in layers 9 to 12, because there are more flowers there",
+            "feedback": "Those layers are younger."
+          },
+          {
+            "id": "b",
+            "text": "in layers 5 to 7, which lie just below"
+          },
+          {
+            "id": "c",
+            "text": "in lava rock of any age",
+            "feedback": "Plants burn up in lava."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is older rock above or below?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Older means lower. Just below layer 8 is the best place for flowers that are a little older.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "older-below",
+          "type": "choice",
+          "skills": ["science.life.fossil-record"],
+          "prompt": "You want a fossil that is *older* than the one in layer 6. Layer 1 is the lowest. Which layer do you choose?",
+          "options": [
+            {
+              "id": "a",
+              "text": "layer 4"
+            },
+            {
+              "id": "b",
+              "text": "layer 6",
+              "feedback": "It has the same age."
+            },
+            {
+              "id": "c",
+              "text": "layer 9",
+              "feedback": "It lies above layer 6, so it is younger."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Older layers lie lower.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Layer 4 lies below layer 6, so it is older.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "wrong-age",
+          "type": "choice",
+          "skills": ["science.life.fossil-record"],
+          "prompt": "Suppose that someone found the bones of a rabbit in rock that is 500 million years old. Why would scientists be so surprised?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Rabbits have no bones that could last for such a long time in rock.",
+              "feedback": "They have bones like other mammals."
+            },
+            {
+              "id": "b",
+              "text": "Rabbits live only in warm places today.",
+              "feedback": "This says nothing about the age."
+            },
+            {
+              "id": "c",
+              "text": "Everywhere else, mammals show up only in much younger rock."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the pattern say about mammals?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It would break a pattern that holds all over the world. They would first check if the rabbit got there later.",
+          "difficulty": 1.8,
+          "sources": ["usgs-succession"]
+        }
+      ]
+    },
+    {
+      "id": "try-mix",
+      "type": "check",
+      "title": "A mix of traits",
+      "item": {
+        "id": "feather-lizard",
+        "type": "choice",
+        "skills": ["science.life.body-evidence"],
+        "prompt": "A fossil has feathers and wings like a bird, but teeth and a long, bony tail like a reptile. What does it show best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "that birds and reptiles share ancestors"
+          },
+          {
+            "id": "b",
+            "text": "that a bird once ate a reptile whole",
+            "feedback": "Then the bones would lie inside."
+          },
+          {
+            "id": "c",
+            "text": "that reptiles can grow feathers if they want to",
+            "feedback": "Nobody grows feathers by wishing."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which groups have which of these traits?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It has a mix of traits of both groups.",
+        "difficulty": 1.35,
+        "sources": ["usgs-succession"]
+      },
+      "others": [
+        {
+          "id": "which-mix",
+          "type": "choice",
+          "skills": ["science.life.body-evidence"],
+          "prompt": "Which find would be a *transitional* fossil between animals with legs and snakes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a snake that looks just like the snakes of today",
+              "feedback": "Where is the trait of the older group?"
+            },
+            {
+              "id": "b",
+              "text": "a lizard that has four strong legs and a short, thick body",
+              "feedback": "Where is the trait of the younger group?"
+            },
+            {
+              "id": "c",
+              "text": "an animal with the long body of a snake and tiny legs"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look for a mix.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It has traits of both groups.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "cousin",
+          "type": "choice",
+          "skills": ["science.life.body-evidence"],
+          "prompt": "“Tiktaalik is the direct ancestor of all animals with legs.” Why do scientists not say this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Because it had no bones at all in its fins.",
+              "feedback": "It had strong ones."
+            },
+            {
+              "id": "b",
+              "text": "Because it may be a cousin of the real ancestor."
+            },
+            {
+              "id": "c",
+              "text": "Because it lived after the first dinosaurs were gone.",
+              "feedback": "It lived long before them."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Can a bone tell who its children were?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A fossil shows which traits were there at a certain time. It does not carry a family tree with it.",
+          "difficulty": 1.8,
+          "sources": ["uc-links"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Mind the gap",
+      "problem": "A friend says: “There are gaps between the fossils, so nobody knows anything about old life.” What do you say?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Why are there gaps?", "What did the team do with a gap?"],
+      "answer": "One answer: “Most living things leave no fossil, so there will always be gaps. But the finds that we have show the same order everywhere. And a team used a gap to say what it would find, and where. Then it found Tiktaalik. So we know a lot, but not everything.”",
+      "sources": ["ucmp-tiktaalik"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Tiktaalik had bones in its fins that you have in your own arm. Is this only by chance?"
+    }
+  ]
+}

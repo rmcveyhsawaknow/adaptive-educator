@@ -1,0 +1,861 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "old-life-check",
+  "minutes": 30,
+  "title": "Show what you can do",
+  "summary": "Twenty-four questions about fossils, relatives, genes and chosen traits.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "discovery-table"
+  },
+  "parts": [
+    {
+      "id": "fossils",
+      "title": "What the rock tells",
+      "domains": ["science.life.fossil-record"],
+      "floor": 0.12
+    },
+    {
+      "id": "relatives",
+      "title": "Signs of relatives",
+      "domains": ["science.life.body-evidence"],
+      "floor": 0.12
+    },
+    {
+      "id": "genes",
+      "title": "Changes in genes",
+      "domains": ["science.life.gene-changes"],
+      "floor": 0.12
+    },
+    {
+      "id": "choosing",
+      "title": "Chosen traits",
+      "domains": ["science.life.chosen-traits"],
+      "floor": 0.12
+    }
+  ],
+  "items": [
+    {
+      "id": "check-mine-share",
+      "type": "choice",
+      "skills": ["science.life.fossil-record"],
+      "prompt": "Look at the chart. (It is made up.) In which layer were *all four* kinds found, or is there none?",
+      "image": {
+        "src": "media/mine.svg",
+        "alt": "Chart of five layers, layer 1 lowest. Kind A is in layers 3 to 5, B in 1 to 3, C in 1 to 5, and D only in 2."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "in layer 2",
+          "feedback": "A is not in this layer yet."
+        },
+        {
+          "id": "b",
+          "text": "in layer 3",
+          "feedback": "D is not in this layer any more."
+        },
+        {
+          "id": "c",
+          "text": "There is none."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where is D? Is A there, too?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "D is only in layer 2, and A starts in layer 3.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-mine-extinct",
+      "type": "choice",
+      "skills": ["science.life.fossil-record"],
+      "prompt": "Look at the chart. (It is made up.) What can you say about kind B?",
+      "image": {
+        "src": "media/mine.svg",
+        "alt": "Chart of five layers, layer 1 lowest. Kind A is in layers 3 to 5, B in 1 to 3, C in 1 to 5, and D only in 2."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It was there from layer 1 on, and is missing after layer 3."
+        },
+        {
+          "id": "b",
+          "text": "It first appeared after kind A, and it is in the top layer.",
+          "feedback": "A starts in layer 3."
+        },
+        {
+          "id": "c",
+          "text": "It is in all the layers, so it did not change at all.",
+          "feedback": "Its bar ends in layer 3."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Follow the bar from the lowest layer up.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bar of B runs from layer 1 to layer 3.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-mine-claim",
+      "type": "choice",
+      "skills": ["science.life.fossil-record"],
+      "prompt": "Look at the chart. (It is made up.) A student says: “D lived only for a short time everywhere on Earth.” What would be needed to support this?",
+      "image": {
+        "src": "media/mine.svg",
+        "alt": "Chart of five layers, layer 1 lowest. Kind A is in layers 3 to 5, B in 1 to 3, C in 1 to 5, and D only in 2."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "a larger picture of the same cliff",
+          "feedback": "It would show the same data."
+        },
+        {
+          "id": "b",
+          "text": "the same pattern in many other cliffs"
+        },
+        {
+          "id": "c",
+          "text": "more fossils of C from layer 5",
+          "feedback": "C says nothing about D."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many places does the chart show?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One cliff can miss much. If D shows up only at this level in many places, the claim gets strong.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "check-predict-dig",
+      "type": "choice",
+      "skills": ["science.life.fossil-record"],
+      "prompt": "You want to find an animal between early whales, which walked, and whales of today. Whales walked about 50 million years ago. What is the best plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Look in rock from a desert that is 200 million years old.",
+          "feedback": "This is far too old, and it was no sea."
+        },
+        {
+          "id": "b",
+          "text": "Look at many whales of today, and compare all of them with a dog or a cat.",
+          "feedback": "They have no hind legs that you can see."
+        },
+        {
+          "id": "c",
+          "text": "Look in rock from the sea that is a bit younger than 50 million years."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "When did it live, and where?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The time and the place both have to fit.",
+      "difficulty": 1.35,
+      "sources": ["uf-whales"]
+    },
+    {
+      "id": "check-new-kinds",
+      "type": "choice",
+      "skills": ["science.life.fossil-record"],
+      "prompt": "After a mass extinction, the next layers hold few kinds. Higher up, there are many kinds again, but *other* ones. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "New kinds appear in the course of time."
+        },
+        {
+          "id": "b",
+          "text": "The old kinds came back.",
+          "feedback": "They are other kinds."
+        },
+        {
+          "id": "c",
+          "text": "Fossils move up through the rock and change their shape.",
+          "feedback": "Fossils do not move by themselves."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Are they the same kinds as before?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What is gone stays gone. But life goes on and brings new kinds.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-two-cliffs",
+      "type": "choice",
+      "skills": ["science.life.fossil-record"],
+      "prompt": "Two cliffs stand 200 miles apart. One layer in each cliff holds the same kind of small shell. This kind lived all over the sea, but only for a short time. What does this tell you about the two layers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They must have been one cliff that broke apart.",
+          "feedback": "The shells lived all over the sea."
+        },
+        {
+          "id": "b",
+          "text": "They formed at about the same time."
+        },
+        {
+          "id": "c",
+          "text": "One layer is much older than the other one.",
+          "feedback": "Then this kind would have lived for a long time."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "When could such a shell get into the mud?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The kind lived only for a short time. So both layers must come from this time.",
+      "difficulty": 1.35,
+      "sources": ["usgs-succession"]
+    },
+    {
+      "id": "check-limb-pictures",
+      "type": "choice",
+      "skills": ["science.life.body-evidence"],
+      "prompt": "Look at the drawing of three animals. Which two are most likely the closest relatives?",
+      "image": {
+        "src": "media/three-limbs.svg",
+        "alt": "Bones of three animals. Animals 1 and 3 have one bone, two bones, small bones and fingers. Animal 2 has many thin rays."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1 and 2",
+          "feedback": "Compare the bones."
+        },
+        {
+          "id": "b",
+          "text": "1 and 3"
+        },
+        {
+          "id": "c",
+          "text": "2 and 3",
+          "feedback": "Compare the bones."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which two have the same plan?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Animals 1 and 3 have the same plan: one bone, two bones, small bones, fingers.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-buds-picture",
+      "type": "choice",
+      "skills": ["science.life.body-evidence"],
+      "prompt": "Look at the drawing. What do the *early* embryos show that the later animals do not?",
+      "image": {
+        "src": "media/buds.svg",
+        "alt": "Drawing. Early embryos: a lizard has two limb buds in view, and a snake has one near the tail. Later, the lizard has four legs and the snake has none."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "that lizards and snakes share ancestors with legs"
+        },
+        {
+          "id": "b",
+          "text": "that snakes turn into lizards when they are old enough",
+          "feedback": "They stay snakes."
+        },
+        {
+          "id": "c",
+          "text": "that lizards lose their legs",
+          "feedback": "Look at the lizard on the right."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do both have on the left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both start limb buds. In the snake, the buds do not grow into legs.",
+      "difficulty": 1.35,
+      "sources": ["ucmp-embryo"]
+    },
+    {
+      "id": "check-kin-signs",
+      "type": "multi",
+      "skills": ["science.life.body-evidence"],
+      "prompt": "Which of these are signs of *shared ancestors*? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The front legs of a frog and a lizard have the same row of bones."
+        },
+        {
+          "id": "b",
+          "text": "A bat and a moth both fly at night.",
+          "feedback": "This is about how they live."
+        },
+        {
+          "id": "c",
+          "text": "Embryos of two kinds have the same arches at the start."
+        },
+        {
+          "id": "d",
+          "text": "A duck and a boat both float on water.",
+          "feedback": "A boat has no ancestors."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which ones are about how a body is built?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A shared plan and shared early steps come from shared ancestors. Flying and floating are jobs.",
+      "difficulty": 1.35,
+      "sources": ["ucmp-limbs", "ucmp-baer"]
+    },
+    {
+      "id": "check-cave-fish",
+      "type": "choice",
+      "skills": ["science.life.body-evidence"],
+      "prompt": "A fish in a dark cave is blind. Its embryo starts to build eyes, and then stops. What is the best explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The embryo sees that it is dark, and it gives up its eyes.",
+          "feedback": "An embryo does not decide this."
+        },
+        {
+          "id": "b",
+          "text": "The fish will get its eyes back when it is old.",
+          "feedback": "The grown fish is blind."
+        },
+        {
+          "id": "c",
+          "text": "Its ancestors lived in light and had eyes that worked."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who could have used eyes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A start that is not finished makes sense if the ancestors finished it.",
+      "difficulty": 1.8,
+      "sources": ["nichd-cavefish"]
+    },
+    {
+      "id": "check-flippers",
+      "type": "choice",
+      "skills": ["science.life.body-evidence"],
+      "prompt": "Which one tells you the most about who is related to whom?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the color of the skin",
+          "feedback": "Color can change fast."
+        },
+        {
+          "id": "b",
+          "text": "the plan of the bones inside"
+        },
+        {
+          "id": "c",
+          "text": "the place where the animals live today",
+          "feedback": "Many kinds that are not related live in one place."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is hard to get twice by chance?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A plan with many parts is hardly the same by chance.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-turtle-ribs",
+      "type": "choice",
+      "skills": ["science.life.body-evidence"],
+      "prompt": "A fossil turtle from very old rock has a shell on its belly, but only wide ribs on its back. Turtles of today have a full shell. What does the fossil show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a step between animals without a shell and turtles of today"
+        },
+        {
+          "id": "b",
+          "text": "that turtles lose their shell when it gets too heavy for them",
+          "feedback": "A fossil of one animal does not show this."
+        },
+        {
+          "id": "c",
+          "text": "that it is not related to turtles of today",
+          "feedback": "It has a shell on its belly."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which parts are there, and which are still missing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has some traits of turtles, but not yet all of them.",
+      "difficulty": 1.8,
+      "sources": ["ls-turtle"]
+    },
+    {
+      "id": "check-codon-table",
+      "type": "choice",
+      "skills": ["science.life.gene-changes"],
+      "prompt": "Look at the table. In a gene copy, CCU changes to CCA. What happens to the protein?",
+      "image": {
+        "src": "media/codons.svg",
+        "alt": "Table. CCU stands for Pro. CCA stands for Pro. CAU stands for His. UAA means stop."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It ends too early.",
+          "feedback": "This would need UAA."
+        },
+        {
+          "id": "b",
+          "text": "It gets the amino acid His.",
+          "feedback": "This would need CAU."
+        },
+        {
+          "id": "c",
+          "text": "It stays the same."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look up both codons.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both codons stand for Pro.",
+      "difficulty": 1.35,
+      "sources": ["ncbi-code"]
+    },
+    {
+      "id": "check-codon-stop",
+      "type": "choice",
+      "skills": ["science.life.gene-changes"],
+      "prompt": "Look at the table. In three plants, one codon near the *start* of a gene copy has changed. In which plant does the protein most likely no longer work?",
+      "image": {
+        "src": "media/codons.svg",
+        "alt": "Table. CCU stands for Pro. CCA stands for Pro. CAU stands for His. UAA means stop."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Plant 1: CCU is now CCA.",
+          "feedback": "Both stand for Pro."
+        },
+        {
+          "id": "b",
+          "text": "Plant 2: CAU is now UAA."
+        },
+        {
+          "id": "c",
+          "text": "Plant 3: CCA is now CCU.",
+          "feedback": "Both stand for Pro."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which change ends the chain?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "UAA means stop. Near the start, almost the whole protein is missing.",
+      "difficulty": 1.8,
+      "sources": ["ncbi-code"]
+    },
+    {
+      "id": "check-chain-model",
+      "type": "task",
+      "skills": ["science.life.gene-changes"],
+      "prompt": "Show where the building blocks of a protein are joined, with no hints.",
+      "explanation": "While the chain grows, one amino acid after the other is added. Their order comes from the codons of the copy.",
+      "difficulty": 0.9,
+      "points": 1,
+      "sources": ["ml-making"],
+      "goal": "Make the model of the cell transparent. Set the step in which the chain grows, and press Check. Then look closely at the chain of building blocks that grows.",
+      "materials": [
+        {
+          "id": "test-cell",
+          "name": "Cell that builds a protein",
+          "equipment": "study-model",
+          "model": "gene-to-protein"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the model transparent.",
+              "action": "set",
+              "target": "test-cell",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings.",
+              "stays": true
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which the chain grows.",
+              "action": "set",
+              "target": "test-cell",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "Read the names of the steps.",
+              "stays": true
+            },
+            {
+              "id": "t-chain",
+              "instruction": "Look closely at the chain of building blocks that grows.",
+              "action": "inspect",
+              "target": "test-cell-amino-acids",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "What gets longer by one ball after the other?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-lizard-color",
+      "type": "choice",
+      "skills": ["science.life.gene-changes"],
+      "prompt": "A mutation makes a lizard lighter. On light sand, birds see it *less* often than its dark relatives. On dark rock, they see it more often. What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The mutation is always helpful.",
+          "feedback": "What happens on dark rock?"
+        },
+        {
+          "id": "b",
+          "text": "The mutation is neutral, because it is only a color.",
+          "feedback": "Birds see the color."
+        },
+        {
+          "id": "c",
+          "text": "It helps on sand and harms on dark rock."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look at both places.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If a change helps or harms can depend on the place.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-lost-letters",
+      "type": "choice",
+      "skills": ["science.life.gene-changes"],
+      "prompt": "A gene copy reads CCU CAU CCU. The first letter gets lost. Which codon is read *first* now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CUC"
+        },
+        {
+          "id": "b",
+          "text": "CCU",
+          "feedback": "The first C is gone."
+        },
+        {
+          "id": "c",
+          "text": "CAU",
+          "feedback": "Start with the letters that come right after the lost one."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Write down the letters without the first one. Then take three.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without the first C, the letters are CUCAUCCU. The first three are CUC.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "check-enzyme",
+      "type": "choice",
+      "skills": ["science.life.gene-changes"],
+      "prompt": "A protein in a plant fits to a sugar like a key to a lock, and cuts it. After a mutation, it no longer cuts the sugar. What most likely happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The plant forgot how to use the protein.",
+          "feedback": "A plant does not remember such things."
+        },
+        {
+          "id": "b",
+          "text": "One amino acid changed, and so did the shape of the protein."
+        },
+        {
+          "id": "c",
+          "text": "The sugar turned the gene off, because it did not like to be cut.",
+          "feedback": "A sugar likes nothing."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What must fit, so that a key works?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The shape decides what a protein can do.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-breed-chickens",
+      "type": "choice",
+      "skills": ["science.life.chosen-traits"],
+      "prompt": "A farmer lets only the hens that lay the most eggs have chicks. After ten generations, the hens lay more. What is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "genetic engineering",
+          "feedback": "No gene was put in."
+        },
+        {
+          "id": "b",
+          "text": "selective breeding"
+        },
+        {
+          "id": "c",
+          "text": "genome editing",
+          "feedback": "No letter was changed by hand."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Did anyone work on the DNA?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The farmer chose the parents.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-plum-virus",
+      "type": "choice",
+      "skills": ["science.life.chosen-traits"],
+      "prompt": "A virus kills all the plum trees of a region. No kind of plum can stand it. A lab puts one gene into a plum, and the new tree stays healthy. Why could breeding *not* do this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trees cannot be bred, because they grow too slowly.",
+          "feedback": "It takes long, but people do it."
+        },
+        {
+          "id": "b",
+          "text": "Breeding works only with animals.",
+          "feedback": "Corn was bred, too."
+        },
+        {
+          "id": "c",
+          "text": "No plum had the trait that a breeder could choose."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does a breeder need to start with?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Breeding needs a trait that is already there.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-edit-exact",
+      "type": "choice",
+      "skills": ["science.life.chosen-traits"],
+      "prompt": "What is special about genome editing, compared with breeding?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It changes a chosen place in the DNA."
+        },
+        {
+          "id": "b",
+          "text": "It needs no tests, because it is always safe.",
+          "feedback": "Each new food or medicine has to be tested."
+        },
+        {
+          "id": "c",
+          "text": "It works only if you wait for many generations.",
+          "feedback": "This is true for breeding."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the tool find?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A tool finds the place and changes it there. Breeding mixes many genes at once.",
+      "difficulty": 1.35,
+      "sources": ["fda-history"]
+    },
+    {
+      "id": "check-source-diet",
+      "type": "choice",
+      "skills": ["science.life.chosen-traits"],
+      "prompt": "Which source tells you best if a new kind of rice helps children to get more vitamins? (The sources are made up.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "a film by the company that sells the rice, with happy children",
+          "feedback": "It gains money if you believe it."
+        },
+        {
+          "id": "b",
+          "text": "a study that compared 500 children with and without the rice"
+        },
+        {
+          "id": "c",
+          "text": "a letter from a man who has eaten it once",
+          "feedback": "One meal of one person shows little."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who compared, and with how many?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It tells how they know, and it compares two large groups.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-wheat-field",
+      "type": "choice",
+      "skills": ["science.life.chosen-traits"],
+      "prompt": "All the farmers of a valley change to one kind of wheat, because it gives the most grain. What is the largest risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The wheat will turn back into wild grass after a few years.",
+          "feedback": "This does not happen in a few years."
+        },
+        {
+          "id": "b",
+          "text": "The grain will no longer fit into the mills.",
+          "feedback": "This has nothing to do with genes."
+        },
+        {
+          "id": "c",
+          "text": "One disease could destroy the harvest of the whole valley."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do all the plants have in common?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If all the plants are alike, they share the same weakness.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "check-weigh-treatment",
+      "type": "choice",
+      "skills": ["science.life.chosen-traits"],
+      "prompt": "A new gene treatment helps most people with a bad disease. It is hard on the body. For whom do the gains most likely outweigh the risks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "for people whose disease is very bad and has no easier treatment"
+        },
+        {
+          "id": "b",
+          "text": "for healthy people who want to be among the first to try something new",
+          "feedback": "They have nothing to gain."
+        },
+        {
+          "id": "c",
+          "text": "for nobody, because each treatment that has a risk is wrong",
+          "feedback": "Doctors weigh the gain against the risk."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who has much to gain?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The more someone suffers, the more there is to gain. A doctor and the patient decide together.",
+      "difficulty": 1.8
+    }
+  ]
+}
