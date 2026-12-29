@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-long-can-you-hold-out",
+  "title": "How long can you hold out?",
+  "summary": "Compare how long your stock lasts with how long a link is out, and find the most dangerous gap.",
+  "skills": ["practical.logistics.weak-links"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-fixed",
+        "type": "choice",
+        "skills": ["practical.logistics.choose-transport"],
+        "prompt": "Why is a full ship cheap for each box?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A full ship sails faster and uses less fuel.",
+            "feedback": "It does not."
+          },
+          {
+            "id": "b",
+            "text": "Many boxes share the cost of the trip."
+          },
+          {
+            "id": "c",
+            "text": "Full ships pay no fees.",
+            "feedback": "They do."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What costs the same in any case?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The trip costs almost the same, full or half empty.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A bridge falls",
+      "body": "On March 26, 2024, a container ship hit a bridge in Baltimore. Six workers died. The bridge lay in the channel that ships take to the port. Crews had to clear away 50,000 tons of wreckage. On June 10, the channel was fully open again. How long is that? And whose stock lasts that long?",
+      "sources": ["key-bridge"]
+    },
+    {
+      "id": "survive",
+      "type": "image",
+      "title": "Two times and a gap",
+      "image": {
+        "src": "media/survive.svg",
+        "alt": "A line of days from 0 to 100. The stock lasts 26 days. The port is closed for 70 days. So 44 days have no parts."
+      },
+      "body": "Two numbers tell you how dangerous a link is:\n\n- **Time to survive:** how long can you go on without it? Your stock decides.\n- **Time to recover:** how long until it works again, or until another way is ready?\n\nIf it takes longer to recover than you can survive, there is a *gap*. In the picture, it is 70 − 26 = 44 days. In Baltimore, it took 76 days until all was open again.",
+      "sources": ["survive", "key-bridge"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A maker of wheelchairs uses 40 tires a day and has 520 in stock. The maker of the tires has a fire. It needs 35 days to start again. Another one could deliver after 20 days. How long is the gap?",
+      "work": [
+        "Time to survive: 520 ÷ 40 = 13 days.",
+        "Time to recover: the second maker is faster, so 20 days.",
+        "Gap: 20 − 13 = 7 days."
+      ],
+      "answer": "7 days without tires. With 280 more in stock (7 × 40), there would be no gap. Or with a contract with the second maker, so that the first tires come after 13 days.",
+      "sources": ["survive"]
+    },
+    {
+      "id": "cheap",
+      "type": "text",
+      "title": "The 4-cent screw",
+      "body": "Which link is the most dangerous? Not the one with the most expensive part. A wheelchair for \\$900 stands still for a screw for 4 cents. Researchers at MIT found this at a real company: cheap parts from small suppliers can put a lot of income at risk. Nobody looks at them, because so little is spent on them.\n\nSo do not sort by price. Sort by the *gap*, and by what each day without the part costs.",
+      "sources": ["mit-risk"]
+    },
+    {
+      "id": "far",
+      "type": "text",
+      "title": "Three that are one",
+      "body": "And look further than your neighbor. You buy brakes from three makers, and feel safe. But if all three get their steel from the same mill, you have *one* supplier, and don’t know it. The same is true for roads, ports and canals: from Asia to Europe, the way around Africa takes ships about 12 days longer than the Suez Canal.",
+      "sources": ["unctad-24"]
+    },
+    {
+      "id": "try-gap",
+      "type": "check",
+      "title": "How long is the gap?",
+      "item": {
+        "id": "gap-days",
+        "type": "numeric",
+        "skills": ["practical.logistics.weak-links"],
+        "prompt": "A bakery uses 30 kg of yeast a day and has 270 kg. Its supplier is out for 24 days. A second one could start after 15 days. How many days is the gap?",
+        "answer": 6,
+        "unit": "days",
+        "hints": [
+          {
+            "text": "How long does it last, and when does the first new yeast come?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "270 ÷ 30 = 9 days. 15 − 9 = 6.",
+        "difficulty": 3.2,
+        "sources": ["survive"],
+        "mistakes": [
+          {
+            "answer": 15,
+            "feedback": "The bakery has stock for some days."
+          },
+          {
+            "answer": 9,
+            "feedback": "So long does the stock last."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "survive-days",
+          "type": "numeric",
+          "skills": ["practical.logistics.weak-links"],
+          "prompt": "A clinic has 900 masks and uses 60 a day. For how many days do they last?",
+          "answer": 15,
+          "unit": "days",
+          "hints": [
+            {
+              "text": "Divide the stock by the use of a day.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "900 ÷ 60 = 15.",
+          "difficulty": 2.7,
+          "sources": ["survive"],
+          "mistakes": [
+            {
+              "answer": 840,
+              "feedback": "Divide, do not subtract."
+            }
+          ]
+        },
+        {
+          "id": "extra-stock",
+          "type": "numeric",
+          "skills": ["practical.logistics.weak-links"],
+          "prompt": "A company uses 25 motors a day and has 300. If its supplier fails, it takes 32 days until a new one delivers. How many motors more does it need in stock to have no gap?",
+          "answer": 500,
+          "unit": "motors",
+          "hints": [
+            {
+              "text": "How many motors does it use in 32 days?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "32 × 25 = 800 are needed. 800 − 300 = 500.",
+          "difficulty": 3.7,
+          "sources": ["survive"],
+          "mistakes": [
+            {
+              "answer": 800,
+              "feedback": "It has 300 already."
+            },
+            {
+              "answer": 20,
+              "feedback": "These are the days of the gap. How many motors is that?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-danger",
+      "type": "check",
+      "title": "Which is the weakest?",
+      "item": {
+        "id": "most-dangerous",
+        "type": "choice",
+        "skills": ["practical.logistics.weak-links"],
+        "prompt": "A company makes lamps. Which part needs a plan most urgently?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the glass: costs \\$12, lasts 30 days, new source in 10 days",
+            "feedback": "There is no gap."
+          },
+          {
+            "id": "b",
+            "text": "the box: costs \\$1, lasts 20 days, new source in 20 days",
+            "feedback": "Just enough."
+          },
+          {
+            "id": "c",
+            "text": "the switch: costs \\$0.30, lasts 8 days, new source in 45 days"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "For which part is recovery much longer than survival?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The gap for the switch is 37 days. Its price does not matter: without it, there is no lamp.",
+        "difficulty": 3.2,
+        "sources": ["mit-risk"]
+      },
+      "others": [
+        {
+          "id": "hidden-one",
+          "type": "choice",
+          "skills": ["practical.logistics.weak-links"],
+          "prompt": "Three suppliers get their steel from the same mill. How many sources of steel do you have?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one"
+            },
+            {
+              "id": "b",
+              "text": "three",
+              "feedback": "If the mill stops, all three stop."
+            },
+            {
+              "id": "c",
+              "text": "four",
+              "feedback": "The mill counts, and the three hang on it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happens if the mill burns?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What looks like three is one. You only see it if you ask your suppliers whom they buy from.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "no-gap-risk",
+          "type": "choice",
+          "skills": ["practical.logistics.weak-links"],
+          "prompt": "Part A has a gap of 20 days, and each day costs \\$1,000. Part B has a gap of 5 days, and each day costs \\$9,000. You can protect only one. Both are equally likely to fail. Which one?",
+          "options": [
+            {
+              "id": "a",
+              "text": "part A, because its gap is longer",
+              "feedback": "20 × 1,000 = 20,000."
+            },
+            {
+              "id": "b",
+              "text": "part B, because its gap costs more"
+            },
+            {
+              "id": "c",
+              "text": "neither, because both are unlikely",
+              "feedback": "Both can happen."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Multiply the days by the cost of a day.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A: \\$20,000. B: 5 × 9,000 = \\$45,000.",
+          "difficulty": 3.7,
+          "sources": ["mit-risk"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you know the weak link. What do you do about it, and what may it cost? Next is “Pay a little, or risk a lot”."
+    }
+  ]
+}
