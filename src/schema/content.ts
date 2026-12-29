@@ -694,8 +694,8 @@ export const assessmentSchema = z.strictObject({
             z
               .string()
               .regex(
-                /^[a-z0-9-]+\.[a-z0-9-]+$/,
-                'Use a subject and a domain, such as "engineering.fluids"',
+                /^[a-z0-9-]+(\.[a-z0-9-]+){1,2}$/,
+                'Use a subject and a domain, such as "engineering.fluids", or the id of a skill',
               ),
           )
           .min(1)
@@ -706,7 +706,9 @@ export const assessmentSchema = z.strictObject({
     .min(2)
     .refine(uniqueIds, uniqueIdsMessage)
     .optional()
-    .describe('Disciplines with a result of their own. To pass, the learner reaches the floor of each'),
+    .describe(
+      'Disciplines or skills with a result of their own. To pass, the learner reaches the floor of each',
+    ),
   items: z.array(itemSchema).min(1).refine(uniqueIds, uniqueIdsMessage),
 })
 

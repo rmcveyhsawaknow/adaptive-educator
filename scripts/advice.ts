@@ -1,4 +1,5 @@
 // Compares courses with the parts of docs/content/authoring.md that a program can judge.
+import { partOf, type Part } from '../src/engine/parts.ts'
 import { difficultyOf } from '../src/engine/scale.ts'
 import type { Assessment, GradeBand, Item, Lab, Lesson } from '../src/schema/content.ts'
 import type { ContentLibrary, CourseContent } from '../src/schema/validate.ts'
@@ -70,6 +71,22 @@ const boldIn = (text: string) =>
 const quote = (words: readonly string[]) =>
   `"${words.slice(0, 8).join(' ')}${words.length > 8 ? '...' : ''}"`
 
+/** The skills of a check that a learner can get all wrong and still pass. */
+function skillsToMiss({ items, parts = [], passScore, delivery }: Assessment): string[] {
+  const skills = [...new Set(items.flatMap((item) => item.skills))]
+  if (delivery.mode !== 'fixed' || skills.length < 2) return []
+  const earned = (without: string | undefined, part?: Part) =>
+    items
+      .filter((item) => !part || partOf(parts, item.skills) === part)
+      .filter((item) => !item.skills.includes(without ?? ''))
+      .reduce((sum, { points = 1 }) => sum + points, 0)
+  const reaches = (skill: string, share: number, part?: Part) =>
+    earned(skill, part) >= share * earned(undefined, part) - 1e-9
+  return skills.filter(
+    (skill) => reaches(skill, passScore) && parts.every((part) => reaches(skill, part.floor, part)),
+  )
+}
+
 export function adviseOn(id: string, content: CourseContent, library: ContentLibrary): Advice[] {
   const { course, lessons, labs, assessments } = content
   const root = `courses/${id}`
@@ -121,8 +138,15 @@ export function adviseOn(id: string, content: CourseContent, library: ContentLib
 
   for (const [id, lesson] of lessons) adviseOnLesson(`lessons/${id}.json`, lesson)
   for (const [id, lab] of labs) adviseOnLab(`labs/${id}.json`, lab)
-  for (const [id, { items }] of assessments)
-    for (const item of items) adviseOnItem(`assessments/${id}.json`, item)
+  for (const [id, check] of assessments) {
+    for (const item of check.items) adviseOnItem(`assessments/${id}.json`, item)
+    const missed = skillsToMiss(check)
+    if (missed.length > 0)
+      suggest(
+        `assessments/${id}.json`,
+        `A learner can pass with no right answer about ${missed.join(', ')}. Give each skill a floor (docs/adaptive/parts.md)`,
+      )
+  }
   adviseOnCourse()
   return advice
 

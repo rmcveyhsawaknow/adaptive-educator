@@ -28,3 +28,22 @@
 - Tasks in several steps tell more than ones that are only right or wrong.
 - A skill that is in no part, such as one about the whole system, counts only for the whole.
 - A floor cannot be above the pass score.
+
+## A floor for each skill
+
+A check with several skills can be passed with every question on one of them wrong. To prevent that, give each skill a part of its own. `domains` takes the whole id of a skill too:
+
+```json
+"parts": [
+  { "id": "tens-ones", "title": "Tens and ones", "domains": ["math.place-value.tens-ones"], "floor": 0.25 },
+  { "id": "add-sub-100", "title": "Sums to 100", "domains": ["math.place-value.add-sub-100"], "floor": 0.25 }
+]
+```
+
+- **3 points are enough** when the floor asks for one of them at most, so 0.33 or less. Above that, a part needs 4.
+- **Use 0.25.** Then one right answer of three is enough, also with a hint that costs a quarter. A higher floor fails too many children by chance: with six skills of 3 questions each, a child who gets 8 of 10 right misses a floor of two right answers on some skill in about half of all tries, and a floor of one in about 1 of 20.
+- One right answer can be a guess, so a floor is a safety net and no proof of the skill. The estimates of the plan look at each skill by itself.
+- Write each `title` as words for the learner's age. The result says "Practice more: Tens and ones. Then try again."
+- `npm run content:lint` names the skills that a learner can get all wrong and still pass.
+
+Learners up to grade 5 see this result without percent (`partsResultInWords`). It names the two weakest skills to practice, also when the learner passed.

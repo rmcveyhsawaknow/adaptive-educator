@@ -28,4 +28,6 @@ A `task` item has a `goal`, `materials`, `stages` and `hazards`, as in a [lab](l
 
 A learner who comes back to a task sees that the work is saved and can do it again from the start. The room is new then. When the room cannot open, they can go on and come back.
 
+A check with several skills can ask for a floor in each, so that nobody passes with one skill all wrong. See [a floor for each skill](../adaptive/parts.md#a-floor-for-each-skill).
+
 Placement checks ask no practical tasks. A lesson check of type `task` still shows only its goal.
