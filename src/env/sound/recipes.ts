@@ -230,6 +230,12 @@ export const AMBIENCE: Record<EnvironmentId, Ambience> = {
       { type: 'hum', hz: 150, gain: 0.005 },
     ],
   },
+  cleanroom: {
+    layers: [
+      { type: 'noise', hz: 420, gain: 0.1 },
+      { type: 'hum', hz: 100, gain: 0.005 },
+    ],
+  },
   'grid-control': {
     layers: [
       { type: 'noise', hz: 500, gain: 0.06 },

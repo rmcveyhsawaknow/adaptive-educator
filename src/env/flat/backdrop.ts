@@ -114,6 +114,16 @@ const PLACES: Record<EnvironmentId, { wall: number; shapes: Shape[] }> = {
       ...room(COLOR.concrete, COLOR.slate),
     ],
   },
+  cleanroom: {
+    wall: COLOR.paper,
+    shapes: [
+      [COLOR.steel, rect(130, 22, 2, 120) + rect(262, 22, 2, 120) + rect(290, 62, 78, 88)],
+      [COLOR.daylight, rect(24, 36, 84, 54) + rect(300, 76, 58, 34)],
+      [COLOR.denim, rect(40, 104, 30, 46) + rect(78, 104, 30, 46)],
+      [COLOR.concrete, `M182 40h36l22 16-8 16-8-4v66h-20v-30h-8v30h-20v-66l-8 4-8-16z`],
+      ...room(COLOR.concrete, COLOR.steel),
+    ],
+  },
   'grid-control': {
     wall: COLOR.slate,
     shapes: [
