@@ -151,7 +151,7 @@
       "steps": [
         {
           "id": "put-clear-glass",
-          "instruction": "You hold clear glass in the light. Put it on the right tray.",
+          "instruction": "You hold clear glass in the light. Does the light go through, or does it stop? Put it on the tray that says so.",
           "action": "place",
           "target": "clear-glass",
           "to": "through-tray",
@@ -166,7 +166,7 @@
         },
         {
           "id": "put-wood-board",
-          "instruction": "You hold a board of wood in the light. Put it on the right tray.",
+          "instruction": "You hold a board of wood in the light. Does the light go through, or does it stop? Put it on the tray that says so.",
           "action": "place",
           "target": "wood-board",
           "to": "stop-tray",
@@ -181,7 +181,7 @@
         },
         {
           "id": "put-clear-water",
-          "instruction": "The light falls on clear water. Put it on the right tray.",
+          "instruction": "The light falls on clear water. Does the light go through, or does it stop? Put it on the tray that says so.",
           "action": "place",
           "target": "clear-water",
           "to": "through-tray",
@@ -196,7 +196,7 @@
         },
         {
           "id": "put-thick-book",
-          "instruction": "You hold a thick book in the light. Put it on the right tray.",
+          "instruction": "You hold a thick book in the light. Does the light go through, or does it stop? Put it on the tray that says so.",
           "action": "place",
           "target": "thick-book",
           "to": "stop-tray",
@@ -218,7 +218,7 @@
       "steps": [
         {
           "id": "put-sand-sun",
-          "instruction": "Sand lies in the sun. Put it on the right tray.",
+          "instruction": "Sand lies in the sun. Does it get warm, or does it stay cooler? Put it on the tray that says so.",
           "action": "place",
           "target": "sand-sun",
           "to": "warm-tray",
@@ -233,7 +233,7 @@
         },
         {
           "id": "put-under-umbrella",
-          "instruction": "Your lunch is under an umbrella. Put it on the right tray.",
+          "instruction": "Your lunch is under an umbrella. Does it get warm, or does it stay cooler? Put it on the tray that says so.",
           "action": "place",
           "target": "under-umbrella",
           "to": "cool-tray",
@@ -248,7 +248,7 @@
         },
         {
           "id": "put-rock-sun",
-          "instruction": "A rock lies in the sun. Put it on the right tray.",
+          "instruction": "A rock lies in the sun. Does it get warm, or does it stay cooler? Put it on the tray that says so.",
           "action": "place",
           "target": "rock-sun",
           "to": "warm-tray",
@@ -308,6 +308,21 @@
           },
           "hint": "Try more than 2 newtons.",
           "feedback": "Does the box move now? Try a push that is bigger.",
+          "stays": true
+        },
+        {
+          "id": "look-right",
+          "instruction": "Did it work? Look closely at the box. Does it go to the right?",
+          "action": "inspect",
+          "target": "push-box",
+          "check": {
+            "type": "equals",
+            "property": "moves",
+            "value": "right"
+          },
+          "hint": "Choose the box, and look closely.",
+          "feedback": "The box does not go to the right. Set the push from the right to 0. Is the push from the left big?",
+          "until": ["push-box"],
           "stays": true
         }
       ]
