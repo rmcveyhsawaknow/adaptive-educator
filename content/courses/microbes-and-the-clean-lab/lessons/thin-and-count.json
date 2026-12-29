@@ -1,0 +1,296 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "thin-and-count",
+  "title": "Thin it, then count",
+  "summary": "Find out how many living bacteria are in a sample.",
+  "skills": ["science.biology.count-microbes"],
+  "modalities": ["read", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-double",
+        "type": "numeric",
+        "skills": ["science.biology.count-microbes"],
+        "prompt": "A sample holds 300 bacteria. They double every 20 minutes. How many are there after 100 minutes?",
+        "answer": 9600,
+        "hints": [
+          {
+            "text": "How many doublings is this?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "100 ÷ 20 = 5 doublings. 2⁵ = 32. 300 × 32 = 9,600.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 3000,
+            "feedback": "Multiply by 2 for each doubling, not by 2 × 5."
+          },
+          {
+            "answer": 32,
+            "feedback": "You start with 300."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-double-easy",
+          "type": "choice",
+          "skills": ["science.biology.count-microbes"],
+          "prompt": "How many times as many are there after 3 doublings?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3 times",
+              "feedback": "Each doubling multiplies by 2."
+            },
+            {
+              "id": "b",
+              "text": "6 times",
+              "feedback": "2 × 2 × 2 is not 2 × 3."
+            },
+            {
+              "id": "c",
+              "text": "8 times"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Go step by step: 2, 4, …",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 × 2 × 2 = 8.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "recall-double-hard",
+          "type": "numeric",
+          "skills": ["science.biology.count-microbes"],
+          "prompt": "Milk may hold 80,000 bacteria per mL at most. It holds 5,000 now, and they double every 6 hours in the cold. After how many hours is the limit reached?",
+          "answer": 24,
+          "unit": "hours",
+          "hints": [
+            {
+              "text": "By what may the number multiply?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "80,000 ÷ 5,000 = 16 = 2⁴. 4 × 6 = 24.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 96,
+              "feedback": "16 is the factor. It takes only 4 doublings."
+            },
+            {
+              "answer": 4,
+              "feedback": "This is the number of doublings."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Count what you cannot see",
+      "body": "A drop of a cloudy culture holds a few million bacteria. You cannot count them under a microscope, and half of them may be dead. So let the living ones show themselves."
+    },
+    {
+      "id": "colony",
+      "type": "text",
+      "title": "One cell, one dot",
+      "body": "Spread a little of the sample on a plate with food in stiff jelly, called **agar**. Each living cell stays where it lands and divides. After a day at 37 °C, it has become a **colony**, a dot that you can see. So you count dots instead of cells. But two cells that lie side by side make only one dot. That is why the result is given in **colony-forming units**, *CFU*.",
+      "sources": ["plating"]
+    },
+    {
+      "id": "dilution-pic",
+      "type": "image",
+      "title": "Thin it in steps",
+      "image": {
+        "src": "media/dilution.svg",
+        "alt": "Four tubes in a row. From each one, 1 mL goes into the next, which holds 9 mL. They hold 1, 1/10, 1/100 and 1/1,000 of the first strength."
+      },
+      "body": "A plate from the pure culture would be one white lawn. So thin it first, in steps of ten. This is a **dilution series**. Take a fresh tip for each step. Otherwise, you carry germs along from the stronger tube.",
+      "sources": ["meat-lab"]
+    },
+    {
+      "id": "plates-pic",
+      "type": "image",
+      "title": "Which plate do you count?",
+      "image": {
+        "src": "media/three-plates.svg",
+        "alt": "Three plates. The one thinned to 1/1,000 is packed with dots, the one at 1/10,000 has 41, and the one at 1/100,000 has four."
+      },
+      "body": "Nobody can count the first plate. Where colonies crowd, they melt together. On the last one, four dots could as well have been two or seven, by chance. So count a plate with about 30 to 300 colonies. Some rules say 25 to 250.",
+      "sources": ["plating", "counting"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You spread 0.1 mL of the 1/10,000 dilution. The plate has 41 colonies. How many CFU are in 1 mL of the culture?",
+      "work": [
+        "*In 1 mL of the thinned liquid:* 41 ÷ 0.1 = 410.",
+        "*In 1 mL of the culture:* 410 × 10,000 = 4,100,000."
+      ],
+      "answer": "4.1 million CFU per mL.",
+      "sources": ["meat-lab"]
+    },
+    {
+      "id": "count-check",
+      "type": "check",
+      "item": {
+        "id": "count-now",
+        "type": "numeric",
+        "skills": ["science.biology.count-microbes"],
+        "prompt": "You spread 0.1 mL of the 1/1,000 dilution. The plate has 75 colonies. How many CFU are in 1 mL of the culture?",
+        "answer": 750000,
+        "hints": [
+          {
+            "text": "First go from 0.1 mL to 1 mL. Then undo the thinning.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "75 ÷ 0.1 = 750. 750 × 1,000 = 750,000.",
+        "difficulty": 2.4,
+        "sources": ["meat-lab"],
+        "mistakes": [
+          {
+            "answer": 75000,
+            "feedback": "You put only 0.1 mL on the plate. Divide by 0.1."
+          },
+          {
+            "answer": 7500,
+            "feedback": "Divide by 0.1. Do not multiply by it."
+          },
+          {
+            "answer": 750,
+            "feedback": "Now undo the thinning, too."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "count-easy",
+          "type": "choice",
+          "skills": ["science.biology.count-microbes"],
+          "prompt": "Three plates show 612, 58 and 5 colonies. Which one do you use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the one with 612",
+              "feedback": "They crowd and melt together."
+            },
+            {
+              "id": "b",
+              "text": "the one with 58"
+            },
+            {
+              "id": "c",
+              "text": "the one with 5",
+              "feedback": "Chance plays too large a part."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which number lies in the range?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It lies between 30 and 300.",
+          "difficulty": 1.9,
+          "sources": ["plating"]
+        },
+        {
+          "id": "count-hard",
+          "type": "numeric",
+          "skills": ["science.biology.count-microbes"],
+          "prompt": "You expect about 20 million CFU per mL. You spread 0.1 mL. How many steps of 1 to 10 give a plate with about 200 colonies?",
+          "answer": 4,
+          "unit": "steps",
+          "hints": [
+            {
+              "text": "How many cells would 0.1 mL of the pure culture hold?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.1 mL of the pure culture holds 2 million. 2 million ÷ 200 = 10,000 = 10⁴.",
+          "difficulty": 2.9,
+          "sources": ["meat-lab"],
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "You put on 0.1 mL, not 1 mL."
+            },
+            {
+              "answer": 10000,
+              "feedback": "This is the factor. How many steps of ten is it?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "upside-down",
+      "type": "text",
+      "title": "Name and turn",
+      "body": "Two small habits save your count. Put the name on the *bottom* of the plate, because lids get mixed up. And keep plates *upside down* in the incubator. Otherwise, water drips from the lid and washes the colonies into each other.",
+      "sources": ["plating"]
+    },
+    {
+      "id": "chance",
+      "type": "text",
+      "title": "Two plates, two numbers",
+      "body": "Take two plates from the same tube: one shows 41 colonies, and the other 36. Nobody made a mistake. Which cells end up in the drop is chance. A rough rule: a count of *n* easily varies by $\\sqrt{n}$. For 100 colonies, this is 10, or 10 %. For 4 colonies, it is 2, or 50 %. So make two plates of each, and take the average."
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-few",
+        "type": "choice",
+        "skills": ["science.biology.count-microbes"],
+        "prompt": "*Why* is a plate with 4 colonies a poor base for a count, even if you count them right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "One more or less by chance changes the result a lot."
+          },
+          {
+            "id": "b",
+            "text": "A colony cannot live alone on a plate for a whole day.",
+            "feedback": "It can."
+          },
+          {
+            "id": "c",
+            "text": "The bacteria are too thin to divide.",
+            "feedback": "Each one has plenty of food."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does one colony more do to your result?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 or 6 colonies: this is a difference of 50 %. With 100, two more hardly matter.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- One living cell gives one colony. Count colonies, and say CFU.\n- Thin in steps of ten, with a fresh tip for each.\n- Use the plate with 30 to 300 colonies.\n- CFU per mL = colonies ÷ volume on the plate × dilution factor."
+    }
+  ]
+}

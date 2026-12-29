@@ -1,0 +1,401 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "find-the-leak",
+  "title": "Where did it come from?",
+  "summary": "Plan controls, and trace a stray germ to its source.",
+  "skills": ["science.biology.aseptic-technique"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-clean",
+        "type": "choice",
+        "skills": ["science.biology.aseptic-technique"],
+        "prompt": "Which of these is sterile?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a bench that was wiped with alcohol",
+            "feedback": "Spores can live through it."
+          },
+          {
+            "id": "b",
+            "text": "hands that were washed with soap for a whole minute",
+            "feedback": "Many germs stay on the skin."
+          },
+          {
+            "id": "c",
+            "text": "a bottle of broth from the autoclave, still closed"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where is really nothing alive?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Steam under pressure kills spores, too.",
+        "difficulty": 2.4,
+        "sources": ["disinfectants", "steam"]
+      },
+      "others": [
+        {
+          "id": "recall-clean-easy",
+          "type": "choice",
+          "skills": ["science.biology.aseptic-technique"],
+          "prompt": "What do you do last, before you leave the lab?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wash your hands."
+            },
+            {
+              "id": "b",
+              "text": "Open the plates once more.",
+              "feedback": "Keep them shut."
+            },
+            {
+              "id": "c",
+              "text": "Put on fresh gloves.",
+              "feedback": "You take them off."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What could still be on your skin?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then you take no germs home.",
+          "difficulty": 1.9,
+          "sources": ["level-one"]
+        },
+        {
+          "id": "recall-clean-hard",
+          "type": "choice",
+          "skills": ["science.biology.aseptic-technique"],
+          "prompt": "You want single colonies, but all four parts of the plate are a dense lawn. What was most likely left out?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The plate was not kept in the cold.",
+              "feedback": "Then it would not have grown at all."
+            },
+            {
+              "id": "b",
+              "text": "Glowing the loop between the parts."
+            },
+            {
+              "id": "c",
+              "text": "Wiping the bench with alcohol.",
+              "feedback": "This would bring stray germs, but no dense lawn."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What makes the number go down from part to part?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then each part gets as many cells as the first.",
+          "difficulty": 2.9,
+          "sources": ["plating"]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A yellow stranger",
+      "body": "Large yellow colonies sit between your small white ones. Something got in. Was it the bottle, the loop, the plates, or the air? You could throw it all out and hope. Or you can ask with the right plates."
+    },
+    {
+      "id": "controls",
+      "type": "text",
+      "title": "Leave out one thing",
+      "body": "Many things touched your plate: the jelly, the loop, the culture. Make extra plates that each leave out *one* thing. Such a plate is a **control**. The simplest is an *empty* plate: only jelly, nothing on it. If something grows there, the plates themselves were not clean. Make the controls each time, and not only when something has gone wrong."
+    },
+    {
+      "id": "trace-pic",
+      "type": "image",
+      "title": "Read the table",
+      "image": {
+        "src": "media/trace.svg",
+        "alt": "A table. A plate touched by the bottle, the loop and jelly has 5 other colonies. One with fresh broth, loop and jelly has 0, and one with jelly only has 0."
+      },
+      "body": "The empty plate is clean, so it is not the jelly. The plate with fresh broth is clean, so it is not the loop. What is left is the bottle. You did not need to guess."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The empty plate shows 4 yellow colonies, the plate with fresh broth 5, and the plate from the bottle 5. Where is the leak?",
+      "work": [
+        "*Compare:* all three plates have about the same number.",
+        "*What do they share?* Only the jelly, and the air over it."
+      ],
+      "answer": "The plates, or the air in the room. About the bottle, you can say nothing yet. First get clean plates."
+    },
+    {
+      "id": "trace-check",
+      "type": "check",
+      "item": {
+        "id": "trace-now",
+        "type": "choice",
+        "skills": ["science.biology.aseptic-technique"],
+        "prompt": "The empty plate: 0 strangers. Fresh broth, put on with the loop: 6. The bottle, put on with a *new* pipette tip: 0. Where is the leak?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in the jelly of the plates, from the start",
+            "feedback": "Then the empty plate would show some, too."
+          },
+          {
+            "id": "b",
+            "text": "in the bottle",
+            "feedback": "The plate from the bottle is clean."
+          },
+          {
+            "id": "c",
+            "text": "in the loop, or in the fresh broth"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What touched the bad plate, but not the other two?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only these two touched the one bad plate. Next, test the fresh broth with a new tip.",
+        "difficulty": 2.4
+      },
+      "others": [
+        {
+          "id": "trace-easy",
+          "type": "choice",
+          "skills": ["science.biology.aseptic-technique"],
+          "prompt": "What is an empty control plate for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It shows whether the plates were clean."
+            },
+            {
+              "id": "b",
+              "text": "It feeds the other plates in the incubator.",
+              "feedback": "Plates do not feed each other."
+            },
+            {
+              "id": "c",
+              "text": "It tells how fast your bacteria grow.",
+              "feedback": "Nothing of yours is on it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What did you put on it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Nothing was put on it. So whatever grows was there before.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "trace-hard",
+          "type": "choice",
+          "skills": ["science.biology.aseptic-technique"],
+          "prompt": "You change the loop, the broth *and* the plates at the same time. The strangers are gone. What do you know now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It was the loop.",
+              "feedback": "You changed three things."
+            },
+            {
+              "id": "b",
+              "text": "It is solved, but you do not know what it was."
+            },
+            {
+              "id": "c",
+              "text": "It was all three, so you have to change all of them again.",
+              "feedback": "One of them may have been enough."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many things did you change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If you want to know the cause, change one thing at a time. If you only need clean plates fast, change them all.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "type": "text",
+      "title": "When one germ is too many",
+      "body": "In a plant that fills vaccines into bottles, one germ is too many. The drug, the glass and the stopper are made sterile one by one, and then brought together in very clean air. The largest risk that is left is the people. They wear sterile gowns, move slowly, and reach over nothing that is open. Fast movements stir up the air.",
+      "sources": ["filling"]
+    },
+    {
+      "id": "fill-test",
+      "type": "text",
+      "title": "A control with 5,000 bottles",
+      "body": "How do you test this? Fill the bottles with *food for germs* instead of the drug, thousands of them. Then keep them warm for two weeks. If the work was clean, all stay clear. A single cloudy bottle in 5,000 sets off a search for the leak. It is the empty control plate again, only much larger.",
+      "sources": ["filling"]
+    },
+    {
+      "id": "fill-check",
+      "type": "check",
+      "item": {
+        "id": "fill-now",
+        "type": "choice",
+        "skills": ["science.biology.aseptic-technique"],
+        "prompt": "Of 6,000 bottles with food for germs, one gets cloudy. What does the plant do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing, as 5,999 good ones are nearly all.",
+            "feedback": "A single one could make a patient very ill."
+          },
+          {
+            "id": "b",
+            "text": "It looks for the cause."
+          },
+          {
+            "id": "c",
+            "text": "It throws the one bottle away, and goes on.",
+            "feedback": "Then the leak is still there."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many are allowed to go wrong here?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One is enough for a search. Two would mean that the whole line has to be tested anew.",
+        "difficulty": 2.4,
+        "sources": ["filling"]
+      },
+      "others": [
+        {
+          "id": "fill-easy",
+          "type": "choice",
+          "skills": ["science.biology.aseptic-technique"],
+          "prompt": "Why do people in a clean room move slowly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "so that they do not get tired",
+              "feedback": "It is about the air."
+            },
+            {
+              "id": "b",
+              "text": "so that the machines can follow them",
+              "feedback": "It is about the air."
+            },
+            {
+              "id": "c",
+              "text": "so that they do not stir up the air"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does a fast movement do to the air?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Moving air carries germs from the gown to the open bottle.",
+          "difficulty": 1.9,
+          "sources": ["filling"]
+        },
+        {
+          "id": "fill-hard",
+          "type": "numeric",
+          "skills": ["science.biology.aseptic-technique"],
+          "prompt": "A line spoils 1 bottle in 2,000, on average. How many bad ones do you expect in a test with 6,000 bottles?",
+          "answer": 3,
+          "unit": "bottles",
+          "hints": [
+            {
+              "text": "How many times do 2,000 fit into 6,000?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6,000 ÷ 2,000 = 3. So such a line would most likely be caught.",
+          "difficulty": 2.9,
+          "sources": ["filling"],
+          "mistakes": [
+            {
+              "answer": 0.33,
+              "feedback": "It is the other way round."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-control-always",
+        "type": "choice",
+        "skills": ["science.biology.aseptic-technique"],
+        "prompt": "*Why* make an empty control plate also when all has gone well for months?",
+        "options": [
+          {
+            "id": "a",
+            "text": "because the jelly gets better with practice",
+            "feedback": "A plate does not learn."
+          },
+          {
+            "id": "b",
+            "text": "because an incubator has to be full",
+            "feedback": "It works with one plate, too."
+          },
+          {
+            "id": "c",
+            "text": "because only then can you trust a clean result"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does it tell you on a day when strangers do show up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without it, you could not tell a clean bottle from luck, or a leak in the bottle from bad plates.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "job",
+      "type": "text",
+      "title": "Who does this work",
+      "body": "Work like this is the daily job of a **biological technician**. They prepare samples of blood, food or cultures, run the tests, and write down each step. Their notes decide whether a leak can be found.",
+      "sources": ["job"]
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- A control leaves out one thing.\n- Compare what each bad plate has touched, and the good ones have not.\n- To find a cause, change one thing at a time.\n- Where one germ is too many, test the whole way of working."
+    }
+  ]
+}

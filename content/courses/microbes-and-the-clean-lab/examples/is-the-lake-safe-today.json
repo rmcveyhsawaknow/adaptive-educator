@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "is-the-lake-safe-today",
+  "title": "Can we swim today?",
+  "industry": "water-sanitation",
+  "skills": ["science.biology.count-microbes", "science.biology.microbe-types"],
+  "scenario": "A town in Finland tests the water at its beach. A sample takes a day to grow. The town can go by the last count of *E. coli*, or by a simple rule: close the beach for two days after heavy rain.",
+  "input": {
+    "ask": "What has the weather been like?",
+    "options": [
+      {
+        "label": "Dry for two weeks",
+        "result": 96,
+        "familiar": 93,
+        "says": "Little changes from day to day, so both work well."
+      },
+      {
+        "label": "Heavy rain last night",
+        "result": 58,
+        "familiar": 90,
+        "says": "The last sample is from before the rain. It does not know about it, and the simple rule wins."
+      },
+      {
+        "label": "Dry, but a pipe has broken",
+        "result": 84,
+        "familiar": 20,
+        "says": "The rule looks only at the rain. The count sees the leak, one day late."
+      },
+      {
+        "label": "Light rain each day",
+        "result": 88,
+        "familiar": 52,
+        "says": "The rule does not know what to do with light rain. The count does."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Days with the right decision",
+    "unit": "%",
+    "better": "more"
+  },
+  "method": {
+    "name": "Go by the count",
+    "about": "Filter 100 mL of water and count the colonies the next day."
+  },
+  "familiar": {
+    "name": "Go by the rain",
+    "about": "Rain washes dirt from streets and fields into the lake. So wait two days."
+  },
+  "leavesOut": [
+    "Germs that are not from a gut.",
+    "How long a sample stood in the sun before the test.",
+    "What people do if the beach is closed too often."
+  ],
+  "numbers": "made-up"
+}

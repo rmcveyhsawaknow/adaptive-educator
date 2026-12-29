@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "drugs-and-resistance",
+  "title": "What an antibiotic can do",
+  "summary": "Explain which microbes an antibiotic hits, and how resistance spreads.",
+  "skills": ["science.biology.microbe-types"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-part",
+        "type": "choice",
+        "skills": ["science.biology.microbe-types"],
+        "prompt": "Which part can pass from one bacterium to another?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a plasmid"
+          },
+          {
+            "id": "b",
+            "text": "a ribosome",
+            "feedback": "It stays in the cell."
+          },
+          {
+            "id": "c",
+            "text": "the cell wall",
+            "feedback": "It stays with the cell."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "It was pink in the model.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A plasmid is a small ring of extra DNA.",
+        "difficulty": 1.9,
+        "sources": ["plasmid"]
+      },
+      "others": [
+        {
+          "id": "recall-part-easy",
+          "type": "choice",
+          "skills": ["science.biology.microbe-types"],
+          "prompt": "What holds a bacterium in shape?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the flagella",
+              "feedback": "They push it."
+            },
+            {
+              "id": "b",
+              "text": "the cell wall"
+            },
+            {
+              "id": "c",
+              "text": "the ring of DNA",
+              "feedback": "It holds the recipes."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "It lies between the two membranes.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is a strong net around the cell.",
+          "difficulty": 1.4,
+          "sources": ["cell-parts"]
+        },
+        {
+          "id": "recall-part-hard",
+          "type": "choice",
+          "skills": ["science.biology.microbe-types"],
+          "prompt": "The motors of a cell can only turn counterclockwise. How does it swim?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It cannot move at all.",
+              "feedback": "This is the direction of a run."
+            },
+            {
+              "id": "b",
+              "text": "It only tumbles on the spot, and never gets away.",
+              "feedback": "For this, a motor has to switch."
+            },
+            {
+              "id": "c",
+              "text": "It runs on and on in one direction."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which direction belongs to the run?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without a switch, the bundle never falls apart.",
+          "difficulty": 2.4,
+          "sources": ["flagella"]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A spoiled plate",
+      "body": "In 1928, Alexander Fleming came back from vacation. On one of his plates, a mold had got in. Around it, no bacteria would grow. Another person might have thrown the plate away. He asked what the mold was doing. It made *penicillin*.",
+      "sources": ["penicillin"]
+    },
+    {
+      "id": "targets",
+      "type": "text",
+      "title": "Hit what only they have",
+      "body": "An **antibiotic** kills bacteria, or stops them. It hits parts that bacteria have and we do not. *Penicillin* stops the building of the cell wall. *Erythromycin* blocks the ribosomes of bacteria, which are built differently from ours. Others hit the enzymes that copy the DNA of bacteria.",
+      "sources": ["antibiotics"]
+    },
+    {
+      "id": "not-viruses",
+      "type": "text",
+      "title": "Nothing to hit",
+      "body": "A virus has no wall and no ribosomes. So there is nothing to hit. Antibiotics do *not* help against a cold or the flu. They do not kill fungi either. And they can harm the useful bacteria in your gut. Whether you need one is for a doctor to decide.",
+      "sources": ["antibiotics", "resistance"]
+    },
+    {
+      "id": "resistance",
+      "type": "text",
+      "title": "The survivors take over",
+      "body": "Among billions of bacteria, a few may live through a drug by a chance change in their DNA. The drug kills the others, and the few have all the room. This is **resistance**. The gene can go to the children, and on a plasmid also to neighbors. All over the world, more than a million people die of resistant germs each year.",
+      "sources": ["resistance", "plasmid"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A sore holds 1 billion bacteria. One in 100 million has a gene against the drug. The drug kills all others. Each day, the survivors become 100 times as many. How many are there after four days?",
+      "work": [
+        "*At the start:* 1,000,000,000 ÷ 100,000,000 = 10.",
+        "*After four days:* 10 × 100 × 100 × 100 × 100 = 1 billion."
+      ],
+      "answer": "1 billion, as many as before. But now all of them are resistant. The numbers are made up. In a real body, the immune system also fights them.",
+      "sources": ["resistance"]
+    },
+    {
+      "id": "drug-check",
+      "type": "check",
+      "item": {
+        "id": "drug-now",
+        "type": "choice",
+        "skills": ["science.biology.microbe-types"],
+        "prompt": "A person has the flu, which is a virus. A friend offers antibiotics that were left over. What is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take them, since they cannot do any harm.",
+            "feedback": "They can harm useful bacteria, and help resistance."
+          },
+          {
+            "id": "b",
+            "text": "Take half of them, to be on the safe side.",
+            "feedback": "They do nothing against a virus."
+          },
+          {
+            "id": "c",
+            "text": "They do not help. Leave them, and ask a doctor."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which parts does an antibiotic hit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A virus has none of the parts that an antibiotic hits.",
+        "difficulty": 1.9,
+        "sources": ["antibiotics", "resistance"]
+      },
+      "others": [
+        {
+          "id": "drug-easy",
+          "type": "choice",
+          "skills": ["science.biology.microbe-types"],
+          "prompt": "Why does penicillin hurt bacteria, but not our own cells?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Our cells are much larger.",
+              "feedback": "The size is not what counts."
+            },
+            {
+              "id": "b",
+              "text": "Our cells have no cell wall."
+            },
+            {
+              "id": "c",
+              "text": "Our cells have no ribosomes.",
+              "feedback": "They do have some."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does penicillin stop?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It hits the building of the wall.",
+          "difficulty": 1.4,
+          "sources": ["antibiotics"]
+        },
+        {
+          "id": "drug-hard",
+          "type": "choice",
+          "skills": ["science.biology.microbe-types"],
+          "prompt": "Resistance shows up in a *different* kind of bacterium in the same gut, after one week. What explains this best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A plasmid passed from one kind to the other."
+            },
+            {
+              "id": "b",
+              "text": "The same change came up in both, by chance.",
+              "feedback": "This is possible, but very unlikely in one week."
+            },
+            {
+              "id": "c",
+              "text": "The drug taught the bacteria how to defend themselves.",
+              "feedback": "A drug does not teach. It selects."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What can move from cell to cell?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Plasmids can pass from cell to cell, and may carry such genes.",
+          "difficulty": 2.4,
+          "sources": ["plasmid", "resistance"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-select",
+        "type": "choice",
+        "skills": ["science.biology.microbe-types"],
+        "prompt": "*Why* do resistant bacteria become common where a drug is used a lot?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The drug changes their genes on purpose.",
+            "feedback": "The change comes by chance, before or during the use."
+          },
+          {
+            "id": "b",
+            "text": "The drug makes bacteria grow faster.",
+            "feedback": "It kills most of them."
+          },
+          {
+            "id": "c",
+            "text": "The drug removes all those that compete with them."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who is left after the drug?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With the others gone, the resistant ones have food and room.",
+        "difficulty": 2.4,
+        "sources": ["resistance"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Antibiotics hit parts that only bacteria have.\n- They do nothing against viruses.\n- A drug selects those that can resist it. Plasmids can spread the gene.\n- A “spoiled” plate can be worth a second look."
+    }
+  ]
+}

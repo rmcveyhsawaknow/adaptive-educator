@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "where-is-the-leak",
+  "title": "Where do the germs get in?",
+  "industry": "pharma-life-sciences",
+  "skills": ["science.biology.aseptic-technique"],
+  "scenario": "A plant in India fills eye drops into small bottles. Now and then, a test bottle gets cloudy. The team can add controls that each leave out one step. Or it can clean the whole line, and hope.",
+  "input": {
+    "ask": "What is the cause?",
+    "options": [
+      {
+        "label": "One bad batch of stoppers",
+        "result": 3,
+        "familiar": 9,
+        "says": "The control without stoppers stays clear, and the case is closed."
+      },
+      {
+        "label": "A tiny hole in a glove",
+        "result": 5,
+        "familiar": 16,
+        "says": "Cleaning does not close a hole. The controls lead to the right place."
+      },
+      {
+        "label": "A dirty floor after a repair",
+        "result": 6,
+        "familiar": 2,
+        "says": "Everybody can see the dirt. Here, cleaning at once is the faster way."
+      },
+      {
+        "label": "Two causes at the same time",
+        "result": 12,
+        "familiar": 24,
+        "says": "The first control finds one. The second one needs another round."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Days until the line is clean again",
+    "unit": "days",
+    "better": "less"
+  },
+  "method": {
+    "name": "Trace it with controls",
+    "about": "Fill test bottles that each skip one part or one step. See which stay clear."
+  },
+  "familiar": {
+    "name": "Clean it all",
+    "about": "Stop the line, clean every surface, change all filters, and start again."
+  },
+  "leavesOut": [
+    "What each day without drops costs the patients.",
+    "How often each cause comes up.",
+    "Whether the workers dare to report a mistake."
+  ],
+  "numbers": "made-up"
+}

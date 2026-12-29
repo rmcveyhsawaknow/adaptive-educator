@@ -1,0 +1,530 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "microbe-check",
+  "minutes": 38,
+  "title": "Show what you can do",
+  "summary": "Thirteen questions about kinds of microbes, counting them and working clean, and one task at the model.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-spore",
+      "type": "choice",
+      "skills": ["science.biology.microbe-types"],
+      "prompt": "It floats in the air, lands on damp wood, and grows into long threads. What is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a virus",
+          "feedback": "It cannot grow on wood."
+        },
+        {
+          "id": "b",
+          "text": "the spore of a fungus"
+        },
+        {
+          "id": "c",
+          "text": "a bacterium with flagella",
+          "feedback": "It does not grow into long threads."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which kind grows as threads?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Molds spread by spores and grow as threads.",
+      "difficulty": 1.4,
+      "sources": ["fungi"]
+    },
+    {
+      "id": "check-pick",
+      "type": "choice",
+      "skills": ["science.biology.microbe-types"],
+      "prompt": "A sample has cells without a nucleus, about 1 µm wide. They have two membranes and a thin wall. What can you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are bacteria, with an outer membrane."
+        },
+        {
+          "id": "b",
+          "text": "They are yeasts.",
+          "feedback": "Yeasts have a nucleus."
+        },
+        {
+          "id": "c",
+          "text": "They are viruses with a second skin made of fat.",
+          "feedback": "Viruses are not cells."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Go through size, nucleus and skins.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "No nucleus means bacteria. Two membranes mean that one of them is the outer membrane.",
+      "difficulty": 1.9,
+      "sources": ["structure"]
+    },
+    {
+      "id": "check-target",
+      "type": "choice",
+      "skills": ["science.biology.microbe-types"],
+      "prompt": "A lab looks for a new antibiotic that does little harm to people. Which target is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the DNA letters, which all life shares",
+          "feedback": "We have the same letters."
+        },
+        {
+          "id": "b",
+          "text": "the membrane of fat around each cell",
+          "feedback": "Our cells have one, too."
+        },
+        {
+          "id": "c",
+          "text": "an enzyme that only bacteria have"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one do our cells lack?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What we do not have cannot be hit in us.",
+      "difficulty": 2.4,
+      "sources": ["antibiotics"]
+    },
+    {
+      "id": "check-flask",
+      "type": "choice",
+      "skills": ["science.biology.microbe-types"],
+      "prompt": "In flask 1, bacteria grow. In flask 2, you add a drop that went through a filter with holes of 0.2 µm. Hours later, the bacteria in flask 2 burst. What was most likely in the drop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a yeast from the bench",
+          "feedback": "It does not fit through the holes."
+        },
+        {
+          "id": "b",
+          "text": "a virus of bacteria"
+        },
+        {
+          "id": "c",
+          "text": "a mold",
+          "feedback": "Its threads and spores do not fit through."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is smaller than 0.2 µm, and needs cells?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is small enough for the filter, and it needs living cells.",
+      "difficulty": 2.4,
+      "sources": ["virus-size", "viruses"]
+    },
+    {
+      "id": "check-grow",
+      "type": "numeric",
+      "skills": ["science.biology.count-microbes"],
+      "prompt": "A flask starts with 250 cells. They double every 40 minutes. How many are there after 4 hours?",
+      "answer": 16000,
+      "hints": [
+        {
+          "text": "How many doublings fit into 240 minutes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "240 ÷ 40 = 6 doublings. 2⁶ = 64. 250 × 64 = 16,000.",
+      "difficulty": 1.9,
+      "mistakes": [
+        {
+          "answer": 3000,
+          "feedback": "Multiply by 2 for each doubling, not by 2 × 6."
+        },
+        {
+          "answer": 4000,
+          "feedback": "4 hours are 6 times 40 minutes."
+        }
+      ]
+    },
+    {
+      "id": "check-plate",
+      "type": "numeric",
+      "skills": ["science.biology.count-microbes"],
+      "prompt": "You spread 0.2 mL of the 1/1,000 dilution, and count 84 colonies. How many CFU are in 1 mL of the culture?",
+      "answer": 420000,
+      "hints": [
+        {
+          "text": "How much is on the plate? Go to 1 mL first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "84 ÷ 0.2 = 420. 420 × 1,000 = 420,000.",
+      "difficulty": 2.4,
+      "sources": ["meat-lab"],
+      "mistakes": [
+        {
+          "answer": 840000,
+          "feedback": "You spread 0.2 mL, not 0.1."
+        },
+        {
+          "answer": 84000,
+          "feedback": "You spread only 0.2 mL."
+        },
+        {
+          "answer": 16800,
+          "feedback": "Divide by 0.2. Do not multiply by it."
+        }
+      ]
+    },
+    {
+      "id": "check-crowd",
+      "type": "choice",
+      "skills": ["science.biology.count-microbes"],
+      "prompt": "The 1/100 plate has 290 colonies. The 1/1,000 plate from the same tube has 90, not about 29. What is the most likely mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The plates stood upside down for the whole day.",
+          "feedback": "This is right."
+        },
+        {
+          "id": "b",
+          "text": "It is only chance.",
+          "feedback": "29 would vary by about 5, not by 60."
+        },
+        {
+          "id": "c",
+          "text": "The same tip was used for both steps."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where could the extra cells come from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It carried cells from the stronger tube along.",
+      "difficulty": 2.4,
+      "sources": ["meat-lab"]
+    },
+    {
+      "id": "check-water",
+      "type": "numeric",
+      "skills": ["science.biology.count-microbes"],
+      "prompt": "A lab filters 50 mL from each of two bottles from a beach. It counts 30 and 44 *E. coli*. What is the average in 100 mL?",
+      "answer": 74,
+      "hints": [
+        {
+          "text": "First bring each count to 100 mL.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "30 × 2 = 60, and 44 × 2 = 88. The average is 74.",
+      "difficulty": 2.9,
+      "sources": ["swim"],
+      "mistakes": [
+        {
+          "answer": 37,
+          "feedback": "This is the average for 50 mL."
+        },
+        {
+          "answer": 148,
+          "feedback": "This is the sum. Divide by 2."
+        }
+      ]
+    },
+    {
+      "id": "check-order",
+      "type": "choice",
+      "skills": ["science.biology.aseptic-technique"],
+      "prompt": "You are going to streak a plate. What comes right after you take the loop out of the flame?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dip it into the culture at once.",
+          "feedback": "It is still hot enough to kill the cells."
+        },
+        {
+          "id": "b",
+          "text": "Let it cool for some seconds."
+        },
+        {
+          "id": "c",
+          "text": "Lay it on the bench for a while.",
+          "feedback": "There it picks up new germs."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How hot is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Hold it still in the air, or touch clean jelly.",
+      "difficulty": 1.9,
+      "sources": ["plating"]
+    },
+    {
+      "id": "check-spores",
+      "type": "choice",
+      "skills": ["science.biology.aseptic-technique"],
+      "prompt": "Broth was boiled for ten minutes, and stayed clear for a day. Then it got cloudy, with the lid closed. What happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Spores lived through it, and woke up."
+        },
+        {
+          "id": "b",
+          "text": "The heat made new germs out of the broth.",
+          "feedback": "Germs come only from other germs."
+        },
+        {
+          "id": "c",
+          "text": "Boiling took the air out.",
+          "feedback": "This does not make a broth cloudy."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can sleep through heat?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Spores can live through boiling. An autoclave reaches 121 °C.",
+      "difficulty": 2.4,
+      "sources": ["steam"]
+    },
+    {
+      "id": "check-lids",
+      "type": "choice",
+      "skills": ["science.biology.aseptic-technique"],
+      "prompt": "Two people pour plates. One leaves all the lids off until the last plate is done. What do you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "plates that are a little drier, but no more strangers",
+          "feedback": "Dust falls on open plates."
+        },
+        {
+          "id": "b",
+          "text": "no difference, if the bench was wiped",
+          "feedback": "The germs come from the air."
+        },
+        {
+          "id": "c",
+          "text": "more strangers on this person’s plates"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What falls out of the air?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The longer a plate is open, the more dust falls on it.",
+      "difficulty": 2.4,
+      "sources": ["plating"]
+    },
+    {
+      "id": "check-trace",
+      "type": "choice",
+      "skills": ["science.biology.aseptic-technique"],
+      "prompt": "Strangers show up on plates from bottles 1, 2 and 3, but not on those from 4, 5 and 6. The empty plate is clean. Bottles 1 to 3 were filled on Monday, the others on Tuesday. What do you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the plates and their jelly",
+          "feedback": "The empty one is clean."
+        },
+        {
+          "id": "b",
+          "text": "what was different on Monday"
+        },
+        {
+          "id": "c",
+          "text": "the incubator",
+          "feedback": "All plates stood in the same one."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do the three bad ones have in common?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The day is what the bad ones share, and the good ones do not.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-vaccine",
+      "type": "choice",
+      "skills": ["science.biology.aseptic-technique"],
+      "prompt": "A team changes the gloves, the air filter and the person at the line. The next test is clean. The boss says: “So it was the filter.” What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right, since filters are the usual cause of such leaks.",
+          "feedback": "The test does not show this."
+        },
+        {
+          "id": "b",
+          "text": "Wrong, it was the person.",
+          "feedback": "The test does not show this either."
+        },
+        {
+          "id": "c",
+          "text": "We do not know. Three things changed at once."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many things did they change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "To learn the cause, they would have to change one thing at a time.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["science.biology.microbe-types", "science.biology.count-microbes"],
+      "prompt": "Show that you know a bacterium and its numbers, with no hints.",
+      "explanation": "The cell wall gives the shape and keeps the cell from bursting. The view must be cut open to see it. From 1,000 to 32,000 is a factor of 32, so 5 doublings. In 100 minutes, this is 20 minutes for each. A drug against the cell wall does nothing to a virus.",
+      "difficulty": 2.4,
+      "points": 3,
+      "goal": "Cut the model open. Set the step in which the cell turns to a new direction. Then look closely at the part that keeps the cell from bursting. Next, a culture grows from 1,000 to 32,000 cells in 100 minutes. Set the line “Doubling time” to the right number of minutes. Last, put the card “Penicillin” on the chart of what it can treat.",
+      "materials": [
+        {
+          "id": "test-model",
+          "name": "Bacterium",
+          "equipment": "study-model",
+          "model": "bacterium"
+        },
+        {
+          "id": "time-line",
+          "name": "Line “Doubling time”",
+          "equipment": "number-line",
+          "values": {
+            "to": 60,
+            "step": 1,
+            "label-every": 10
+          }
+        },
+        {
+          "id": "for-flu",
+          "name": "Chart “The flu”",
+          "equipment": "chart"
+        },
+        {
+          "id": "for-bacteria",
+          "name": "Chart “Bacteria in a wound”",
+          "equipment": "chart"
+        },
+        {
+          "id": "for-mold",
+          "name": "Chart “A mold on the skin”",
+          "equipment": "chart"
+        },
+        {
+          "id": "the-card",
+          "name": "Card “Penicillin”",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the model open.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which the cell turns to a new direction.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 6
+              },
+              "feedback": "In this step, the flagella point apart."
+            },
+            {
+              "id": "t-part",
+              "instruction": "Look closely at the part that keeps the cell from bursting.",
+              "action": "inspect",
+              "target": "test-model-cell-wall",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It lies between the two membranes.",
+              "find": true
+            },
+            {
+              "id": "t-time",
+              "instruction": "Set the line “Doubling time” to the right number of minutes.",
+              "action": "set",
+              "target": "time-line",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 20
+              },
+              "feedback": "By what did the number multiply? How many doublings is this?"
+            },
+            {
+              "id": "t-card",
+              "instruction": "Put the card “Penicillin” on the right chart.",
+              "action": "place",
+              "target": "the-card",
+              "to": "for-bacteria",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which of the three has the wall that it hits?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
