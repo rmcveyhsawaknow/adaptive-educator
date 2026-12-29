@@ -141,6 +141,8 @@ The faces of a cut add up to one draw call for each mesh of the shell.
 
 The whole human body, with skin, muscles and bones, has [its own report](human-body.md): where the shapes come from, what was measured and what is missing.
 
+Why study models are drawn with WebGL and not with WebGPU is in [a report with measurements](webgpu.md).
+
 ## What is not shown yet
 
 - A frame rate on a real phone. The pictures were drawn by a software renderer.
