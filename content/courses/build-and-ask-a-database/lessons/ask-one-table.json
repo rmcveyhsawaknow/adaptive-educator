@@ -1,0 +1,300 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "ask-one-table",
+  "title": "Ask one table",
+  "summary": "Write a query that picks columns and rows, and handle cells without a value.",
+  "skills": ["computing.data-work.query"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-foreign",
+        "type": "choice",
+        "skills": ["computing.data-work.table-design"],
+        "prompt": "What does the column member_id in the table *loans* hold?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the name of the member",
+            "feedback": "The name stands in one place only."
+          },
+          {
+            "id": "b",
+            "text": "the key of a row in the table *members*"
+          },
+          {
+            "id": "c",
+            "text": "how many loans the member has",
+            "feedback": "This can be counted, so it isn’t stored."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What connects the two tables?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is a foreign key. It points to one member.",
+        "difficulty": 2.4,
+        "sources": ["pg-fk"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Say what you want",
+      "body": "It is Saturday morning, and someone asks: “Which of your tools are still out?” In a spreadsheet, you would scroll. In a database, you write down *what* you want, and it works out *how* to find it."
+    },
+    {
+      "id": "loans",
+      "type": "image",
+      "title": "The table",
+      "image": {
+        "src": "media/loans.svg",
+        "alt": "Table loans. 1: member 1, tool 10, back March 5. 2: member 2, tool 12, back March 4. 3: 1, 13, NULL. 4: 3, 10, back March 9. 5: 1, 10, NULL."
+      },
+      "body": "This is the table *loans*. If a tool is not back yet, day_back has no value: `NULL`."
+    },
+    {
+      "id": "select",
+      "type": "image",
+      "title": "A question in four lines",
+      "image": {
+        "src": "media/select.svg",
+        "alt": "Query: SELECT loan_id, tool_id FROM loans WHERE day_back IS NULL ORDER BY loan_id;"
+      },
+      "body": "Read the **query** like a sentence:\n\n- `SELECT` names the columns that you want to see. A star, `*`, means all.\n- `FROM` names the table.\n- `WHERE` is a test for each row. Only rows that pass get into the result.\n- `ORDER BY` sorts. Without it, the rows may come in any order.\n\nThe result is again a table: loan 3 with tool 13, and loan 5 with tool 10."
+    },
+    {
+      "id": "null",
+      "type": "text",
+      "title": "The trap with NULL",
+      "body": "Why `IS NULL`, and not `= NULL`? NULL means “not known”. Is an unknown value equal to another unknown one? Nobody can say. So `day_back = NULL` is never true, and the result is *empty, without any error*.\n\nThe same trap waits here: `WHERE day_back <> '2026-03-05'` means “not on March 5”. It leaves out the tools that are not back at all."
+    },
+    {
+      "id": "and-or",
+      "type": "text",
+      "title": "And, or, parentheses",
+      "body": "Join tests with `AND` and `OR`. With `AND`, both must be true, so you get fewer rows. With `OR`, one is enough. When you mix them, use parentheses: `AND` is worked out first, as × is before +.\n\nCompare: `kind = 'power' OR kind = 'garden' AND price < 50` gives you *all* power tools, also the expensive ones."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The table *tools* has the columns tool_id, name, kind and price. Write a query for the names of all garden tools under 50 dollars, the cheapest first.",
+      "work": [
+        "Which columns? `SELECT name`",
+        "Which table? `FROM tools`",
+        "Which rows? `WHERE kind = 'garden' AND price < 50`",
+        "In what order? `ORDER BY price`"
+      ],
+      "answer": "`SELECT name FROM tools WHERE kind = 'garden' AND price < 50 ORDER BY price;`"
+    },
+    {
+      "id": "try-rows",
+      "type": "check",
+      "title": "What comes back?",
+      "item": {
+        "id": "count-rows",
+        "type": "numeric",
+        "skills": ["computing.data-work.query"],
+        "prompt": "Look at the table of loans in this lesson. How many rows does `SELECT * FROM loans WHERE tool_id = 10` give?",
+        "image": {
+          "src": "media/loans.svg",
+          "alt": "Table loans. 1: member 1, tool 10, back March 5. 2: member 2, tool 12, back March 4. 3: 1, 13, NULL. 4: 3, 10, back March 9. 5: 1, 10, NULL."
+        },
+        "answer": 3,
+        "unit": "rows",
+        "hints": [
+          {
+            "text": "Go through the column tool_id.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Loans 1, 4 and 5 are for tool 10.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "These are all rows."
+          },
+          {
+            "answer": 1,
+            "feedback": "More than one loan is for tool 10."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "and-rows",
+          "type": "numeric",
+          "skills": ["computing.data-work.query"],
+          "prompt": "How many rows does `SELECT * FROM loans WHERE member_id = 1 AND day_back IS NULL` give?",
+          "image": {
+            "src": "media/loans.svg",
+            "alt": "Table loans. 1: member 1, tool 10, back March 5. 2: member 2, tool 12, back March 4. 3: 1, 13, NULL. 4: 3, 10, back March 9. 5: 1, 10, NULL."
+          },
+          "answer": 2,
+          "unit": "rows",
+          "hints": [
+            {
+              "text": "Both tests must be true.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Member 1 has loans 1, 3 and 5. Of these, 3 and 5 are still out.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "These are all loans of member 1."
+            },
+            {
+              "answer": 1,
+              "feedback": "Look at loans 3 and 5 again."
+            }
+          ]
+        },
+        {
+          "id": "not-equal-null",
+          "type": "numeric",
+          "skills": ["computing.data-work.query"],
+          "prompt": "How many rows does `SELECT * FROM loans WHERE day_back <> '2026-03-05'` give?",
+          "image": {
+            "src": "media/loans.svg",
+            "alt": "Table loans. 1: member 1, tool 10, back March 5. 2: member 2, tool 12, back March 4. 3: 1, 13, NULL. 4: 3, 10, back March 9. 5: 1, 10, NULL."
+          },
+          "answer": 2,
+          "unit": "rows",
+          "hints": [
+            {
+              "text": "What does the test say about a value that is not known?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Loans 2 and 4. For loans 3 and 5, day_back is NULL, so the test is not true.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "NULL is not “different”. It is unknown."
+            },
+            {
+              "answer": 1,
+              "feedback": "Loan 1 came back on that day. Which others came back on other days?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-write",
+      "type": "check",
+      "title": "Which query is it?",
+      "item": {
+        "id": "find-null",
+        "type": "choice",
+        "skills": ["computing.data-work.query"],
+        "prompt": "Some members gave no phone number. The cell is NULL. Which query finds them?",
+        "options": [
+          {
+            "id": "a",
+            "text": "SELECT name FROM members WHERE phone IS NULL"
+          },
+          {
+            "id": "b",
+            "text": "SELECT name FROM members WHERE phone = NULL",
+            "feedback": "This test is never true, so the result is empty."
+          },
+          {
+            "id": "c",
+            "text": "SELECT phone FROM members WHERE name IS NULL",
+            "feedback": "This looks for members without a name."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How do you test for “not known”?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "NULL is tested with IS NULL.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "which-clause",
+          "type": "choice",
+          "skills": ["computing.data-work.query"],
+          "prompt": "Which part of a query decides which *rows* you see?",
+          "options": [
+            {
+              "id": "a",
+              "text": "SELECT",
+              "feedback": "This picks the columns."
+            },
+            {
+              "id": "b",
+              "text": "WHERE"
+            },
+            {
+              "id": "c",
+              "text": "ORDER BY",
+              "feedback": "This only sorts them."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which word starts a test?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "WHERE tests each row.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "mixed-or",
+          "type": "choice",
+          "skills": ["computing.data-work.query"],
+          "prompt": "You want tents and ladders that cost less than 80 dollars. A coworker writes: `WHERE name = 'tent' OR name = 'ladder' AND price < 80`. What does the result contain?",
+          "options": [
+            {
+              "id": "a",
+              "text": "tents and ladders under 80 dollars",
+              "feedback": "AND is worked out before OR."
+            },
+            {
+              "id": "b",
+              "text": "only the ladders under 80 dollars",
+              "feedback": "The tents pass through the first test."
+            },
+            {
+              "id": "c",
+              "text": "all tents, and the ladders under 80 dollars"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which two tests does the AND tie together?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The price is only tested for ladders. With parentheses around the OR, it is tested for both.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "“Loan 3, member 1” is not a nice answer. You want to see “Ada”, and her name is in another table. Next is “Ask several tables”."
+    }
+  ]
+}

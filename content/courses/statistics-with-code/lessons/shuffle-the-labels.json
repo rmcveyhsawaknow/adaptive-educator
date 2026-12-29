@@ -1,0 +1,297 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "shuffle-the-labels",
+  "title": "Shuffle the labels",
+  "summary": "Test a difference between two groups by shuffling, and say what the result means.",
+  "skills": ["computing.data-work.simulate-chance"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-runs",
+        "type": "choice",
+        "skills": ["computing.data-work.simulate-chance"],
+        "prompt": "60 heads or more come up in 3% of the runs with a fair coin. What does this say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The coin is loaded with a chance of 97%.",
+            "feedback": "The simulation used only fair coins."
+          },
+          {
+            "id": "b",
+            "text": "A fair coin can’t do this.",
+            "feedback": "It can, in 3 of 100 runs."
+          },
+          {
+            "id": "c",
+            "text": "A fair coin seldom does this."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which coins were simulated?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what a fair coin does. It doesn’t say how likely it is that *this* coin is fair.",
+        "difficulty": 2.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "3 centimeters",
+      "body": "A coach tries a new warm-up. Six players do the new one, six do the old one. Lots decide who does which. Then all of them jump. The new group jumps 39 cm on average, and the old one 36. Is the new warm-up better? Or did the better jumpers happen to be in the new group?"
+    },
+    {
+      "id": "idea",
+      "type": "text",
+      "title": "If the labels mean nothing",
+      "body": "Here is the idea. *Suppose that the warm-up makes no difference.* Then each player would have jumped just as high in the other group. So the labels “new” and “old” would mean nothing, and you could deal them out again as you like.\n\nThis is what the program does: it shuffles all 12 jumps, calls the first six “new”, and works out the difference. Again and again.",
+      "sources": ["perm"]
+    },
+    {
+      "id": "shuffle",
+      "type": "image",
+      "title": "A test in ten lines",
+      "image": {
+        "src": "media/shuffle.svg",
+        "alt": "Lines 1 to 3 set seen, both and count. A loop of 10,000 runs shuffles both, takes the first 6 and the rest, and counts if d >= seen. Then print(count / 10000)."
+      },
+      "body": "- Line 1: the difference that was really seen, 3 cm.\n- Line 2: all 12 jumps in one list.\n- Line 5: shuffle. This is the heart of it.\n- Line 6: the first six, and the rest.\n- Lines 8 and 9: was chance alone as good as the coach’s result?\n\nThis is called a **permutation test**. The share at the end is a *p-value*.",
+      "sources": ["perm", "py-random"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The new group: 36, 38, 41, 37, 40, 42. The old group: 33, 37, 39, 34, 36, 37. In 10,000 shuffles, 321 gave a difference of 3 cm or more. What do you say?",
+      "work": [
+        "Seen: 234 ÷ 6 − 216 ÷ 6 = 39 − 36 = 3 cm.",
+        "Share: 321 ÷ 10,000 = 0.032, so about 3 of 100 shuffles."
+      ],
+      "answer": "If the warm-up made no difference, 3 cm or more would come up in about 3 of 100 cases. This speaks for the new warm-up. With only 12 players, the coach should repeat it.",
+      "sources": ["perm"]
+    },
+    {
+      "id": "means-not",
+      "type": "text",
+      "title": "What it does not say",
+      "body": "The American Statistical Association has warned about this number. A p-value of 0.03 does **not** mean:\n\n- that the warm-up works with a chance of 97%\n- that the result is due to chance with a probability of 3%\n- that the effect is large or important\n\nIt only says how well the data fit a world without any effect. And no decision should hang on one limit alone, such as 0.05.",
+      "sources": ["asa"]
+    },
+    {
+      "id": "many",
+      "type": "text",
+      "title": "Try twenty things",
+      "body": "Another trap: the coach tests 20 things, such as socks, music and bananas. None of them does anything. Still, each has a chance of 5% to land below 0.05. The chance that *at least one* of the 20 does is about 64%. So anyone who reports a find must also say how many things they tried.",
+      "sources": ["asa"]
+    },
+    {
+      "id": "try-shuffle",
+      "type": "check",
+      "title": "Shuffle and read",
+      "item": {
+        "id": "p-from-runs",
+        "type": "numeric",
+        "skills": ["computing.data-work.simulate-chance"],
+        "prompt": "A program shuffles 2,000 times. In 90 shuffles, the difference was at least as large as the real one. What share is this, in percent?",
+        "answer": 4.5,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Divide by the number of shuffles.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "90 ÷ 2,000 = 0.045.",
+        "difficulty": 2.7,
+        "sources": ["perm"],
+        "mistakes": [
+          {
+            "answer": 0.045,
+            "feedback": "Turn the share into percent."
+          },
+          {
+            "answer": 90,
+            "feedback": "This is the count."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "why-shuffle",
+          "type": "choice",
+          "skills": ["computing.data-work.simulate-chance"],
+          "prompt": "Why does the program put *both* groups into one list and shuffle it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "because in a world without an effect, the labels mean nothing"
+            },
+            {
+              "id": "b",
+              "text": "because a larger group gives a better average",
+              "feedback": "The groups stay as large as they were."
+            },
+            {
+              "id": "c",
+              "text": "because the players should change places in reality",
+              "feedback": "Nobody jumps again."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which world does the program imitate?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It builds the world in which only chance decides who is in which group.",
+          "difficulty": 3.2,
+          "sources": ["perm"]
+        },
+        {
+          "id": "no-difference",
+          "type": "choice",
+          "skills": ["computing.data-work.simulate-chance"],
+          "prompt": "In another test, 38% of the shuffles give a difference as large as the real one. What is the best sentence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The two warm-ups work equally well.",
+              "feedback": "A small test can miss a true difference."
+            },
+            {
+              "id": "b",
+              "text": "These data can’t tell the two warm-ups apart."
+            },
+            {
+              "id": "c",
+              "text": "The new warm-up works better with a chance of 62%.",
+              "feedback": "The share says nothing about this chance."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is “I saw nothing” the same as “there is nothing”?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Chance alone does this often. So there is no sign of a difference. But this is not proof that there is none.",
+          "difficulty": 3.7,
+          "sources": ["asa"]
+        }
+      ]
+    },
+    {
+      "id": "try-meaning",
+      "type": "check",
+      "title": "What does it mean?",
+      "item": {
+        "id": "p-meaning",
+        "type": "choice",
+        "skills": ["computing.data-work.simulate-chance"],
+        "prompt": "A test gives a p-value of 0.01. Which sentence is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The effect is large enough to matter in everyday life.",
+            "feedback": "A tiny effect can have a small p-value, if there are many data."
+          },
+          {
+            "id": "b",
+            "text": "The chance that there is no effect is 1%.",
+            "feedback": "It is worked out in a world *without* an effect."
+          },
+          {
+            "id": "c",
+            "text": "Without an effect, data like these would be rare."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "In which world is it worked out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It describes the data in a world without an effect, and nothing else.",
+        "difficulty": 3.2,
+        "sources": ["asa"]
+      },
+      "others": [
+        {
+          "id": "false-finds",
+          "type": "numeric",
+          "skills": ["computing.data-work.simulate-chance"],
+          "prompt": "A company tests 200 ideas, and none of them does anything. Each has a chance of 5% to look like a find. About how many finds do you expect?",
+          "answer": 10,
+          "unit": "finds",
+          "hints": [
+            {
+              "text": "Multiply.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "200 × 0.05 = 10.",
+          "difficulty": 2.7,
+          "sources": ["asa"],
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "This is the percent, not the number."
+            },
+            {
+              "answer": 190,
+              "feedback": "These are the ones that don’t look like a find."
+            }
+          ]
+        },
+        {
+          "id": "assignment",
+          "type": "choice",
+          "skills": ["computing.data-work.simulate-chance"],
+          "prompt": "In the test with the warm-up, the players had *chosen* their group themselves. The shuffle test gives 0.03. What can the coach conclude?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The new warm-up makes people jump higher.",
+              "feedback": "Perhaps the better jumpers were more eager to try it."
+            },
+            {
+              "id": "b",
+              "text": "The groups differ, but the reason may be who chose what."
+            },
+            {
+              "id": "c",
+              "text": "Nothing at all, because the test can’t be done then.",
+              "feedback": "It can be done. But what does it show?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What else could differ between the two groups?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The shuffle shows that the difference is hardly luck. It can’t show where it comes from. For this, lots have to decide.",
+          "difficulty": 3.7,
+          "sources": ["perm"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The program shuffles by chance. So if you run it twice, you get two slightly different numbers. How can anyone check you then? Next is “Run it again”."
+    }
+  ]
+}

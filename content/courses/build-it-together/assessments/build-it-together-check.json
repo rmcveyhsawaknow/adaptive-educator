@@ -1,0 +1,928 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "build-it-together-check",
+  "minutes": 27,
+  "title": "Show what you can do",
+  "summary": "Questions about ways to a solution, manuals, credit, code from a machine, data and fair rules, with new cases. Once, you test and repair a robot program.",
+  "place": {
+    "bay": "desk"
+  },
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "approach",
+      "title": "Choose a way",
+      "domains": ["computing.algorithms.choose-approach"],
+      "floor": 0.15
+    },
+    {
+      "id": "team",
+      "title": "Work with others",
+      "domains": ["computing.programming.work-with-others"],
+      "floor": 0.15
+    },
+    {
+      "id": "check",
+      "title": "Check and improve",
+      "domains": ["computing.programming.check-and-improve"],
+      "floor": 0.15
+    },
+    {
+      "id": "data",
+      "title": "Trust in data",
+      "domains": ["computing.data.trust-results"],
+      "floor": 0.15
+    },
+    {
+      "id": "fair",
+      "title": "Fair algorithms",
+      "domains": ["computing.algorithms.fair-algorithms"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "check-ways",
+      "type": "match",
+      "skills": ["computing.algorithms.choose-approach"],
+      "prompt": "Match each job with the way that fits best.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Print the same ten labels each evening",
+          "right": "fixed steps"
+        },
+        {
+          "id": "p2",
+          "left": "Under 5 or over 80: no ticket needed",
+          "right": "rules"
+        },
+        {
+          "id": "p3",
+          "left": "Tell bird songs apart in recordings from a forest",
+          "right": "data"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Can you write it down? As steps or as cases?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The labels never change. The ticket has clear cases. Songs vary too much for a list of rules.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-need-data",
+      "type": "choice",
+      "skills": ["computing.algorithms.choose-approach"],
+      "prompt": "Which job needs a solution based on *data*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ring a bell at noon",
+          "feedback": "How many cases are there?"
+        },
+        {
+          "id": "b",
+          "text": "add up the prices in a cart",
+          "feedback": "Are the steps known?"
+        },
+        {
+          "id": "c",
+          "text": "recognize handwriting"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "For which one can’t you write down the rule?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Everyone writes in a different way. No one can list all the rules.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-rule-breaks",
+      "type": "choice",
+      "skills": ["computing.algorithms.choose-approach"],
+      "prompt": "(Made up.) A rule for a parking lot: “If the car is longer than 5 meters, it can’t come in.” A motorcycle with a long trailer gets in, since it is not a “car.” What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rules fail when a case comes that nobody thought of."
+        },
+        {
+          "id": "b",
+          "text": "A machine should never use rules to decide about cars.",
+          "feedback": "Did it work for all other cars?"
+        },
+        {
+          "id": "c",
+          "text": "The parking lot is too small.",
+          "feedback": "What went wrong in the rule?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which case did the rule leave out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rule can be repaired: “if the vehicle with its trailer is longer than 5 meters.”",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-few-examples",
+      "type": "choice",
+      "skills": ["computing.algorithms.choose-approach"],
+      "prompt": "(Made up.) A shop wants a program that learns from data which bikes will soon break. It has records of three bikes. What is the best advice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Start now, since a program that learns can find a pattern in any three things.",
+          "feedback": "Would you trust a pattern in three things?"
+        },
+        {
+          "id": "b",
+          "text": "Use a simple rule, such as a check every six months, and collect more records."
+        },
+        {
+          "id": "c",
+          "text": "Make up 1,000 records.",
+          "feedback": "What would the program learn from them?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a solution based on data need most?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without enough real examples, a clear rule is more useful. Later, the records may be enough.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-explain-way",
+      "type": "choice",
+      "skills": ["computing.algorithms.choose-approach"],
+      "prompt": "(Made up.) A bank must be able to tell each person *why* they did not get a loan. A program based on data is right a bit more often than rules, but nobody can say how it decides. What speaks for the rules?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rules are always right.",
+          "feedback": "Was that said?"
+        },
+        {
+          "id": "b",
+          "text": "Rules need more examples.",
+          "feedback": "Do they?"
+        },
+        {
+          "id": "c",
+          "text": "Each answer can be explained and checked."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What must the bank be able to do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "When people have a right to a reason, a way that can be read may be worth more than a few more right answers.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-read-entry",
+      "type": "choice",
+      "skills": ["computing.programming.work-with-others"],
+      "prompt": "(This entry is made up.) A manual says: “`cut(text, n)`: Returns the first n letters of text. If n is larger than the text, returns the whole text.” What does `cut(\"cat\", 5)` give?",
+      "options": [
+        {
+          "id": "a",
+          "text": "cat"
+        },
+        {
+          "id": "b",
+          "text": "an error",
+          "feedback": "What does the last sentence say?"
+        },
+        {
+          "id": "c",
+          "text": "catca",
+          "feedback": "Does it start again?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many letters does “cat” have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 is larger than 3, so the whole text comes back.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-end-point",
+      "type": "choice",
+      "skills": ["computing.programming.work-with-others"],
+      "prompt": "The Python manual says about `range()`: “The given end point is never part of the generated sequence.” How many numbers does `range(3, 8)` give?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6",
+          "feedback": "Is 8 one of them?"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "8",
+          "feedback": "Where does it start?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Write them down, one by one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3, 4, 5, 6, 7: five numbers.",
+      "difficulty": 0.95,
+      "sources": ["py-functions"]
+    },
+    {
+      "id": "check-why-credit",
+      "type": "choice",
+      "skills": ["computing.programming.work-with-others"],
+      "prompt": "(Made up.) A team uses a free drawing. Its license does not ask for a name. One member says: “Then we leave it out.” What speaks for naming the maker all the same?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Without a name, the drawing can’t be printed.",
+          "feedback": "Can a printer tell?"
+        },
+        {
+          "id": "b",
+          "text": "A name makes the drawing belong to the team.",
+          "feedback": "Does thanks change who made it?"
+        },
+        {
+          "id": "c",
+          "text": "It is fair, and others can find the source and its later repairs."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who gains something from the name?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A license says what you must do. Giving credit is also about being fair and about helping the next reader.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-credit-parts",
+      "type": "multi",
+      "skills": ["computing.programming.work-with-others"],
+      "prompt": "(Made up.) You use a photo of a bridge by Dana Reyes. Her page says: “Free to use if you name me.” Which two lines belong in your credits? Pick both.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Photo by Dana Reyes, with the address of her page"
+        },
+        {
+          "id": "b",
+          "text": "Photo from the internet",
+          "feedback": "Would a reader find her?"
+        },
+        {
+          "id": "c",
+          "text": "We cut off the left side of the photo"
+        },
+        {
+          "id": "d",
+          "text": "Photo by our team",
+          "feedback": "Who took it?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What would Dana want to read? What would a reader want to know?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Say who made it, where it is, and what you changed.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-pair-switch",
+      "type": "choice",
+      "skills": ["computing.programming.work-with-others"],
+      "prompt": "Two people write a program at one computer. Why should they switch roles often?",
+      "options": [
+        {
+          "id": "a",
+          "text": "So that the keyboard does not wear out on one side.",
+          "feedback": "Is this about the keyboard?"
+        },
+        {
+          "id": "b",
+          "text": "So that no one has to talk.",
+          "feedback": "Do pairs talk less?"
+        },
+        {
+          "id": "c",
+          "text": "So that both of them learn it and know the code."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens if one of them never types?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The one who types and the one who reads along see different things.",
+      "difficulty": 0.45,
+      "sources": ["ncwit-pairs"]
+    },
+    {
+      "id": "check-include",
+      "type": "choice",
+      "skills": ["computing.programming.work-with-others"],
+      "prompt": "(Made up.) A team meets online. One member can’t hear well and often loses the thread. What helps the most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "captions, one person speaking at a time, and notes for all"
+        },
+        {
+          "id": "b",
+          "text": "everyone speaking louder, so that no word can get lost at all",
+          "feedback": "Can anyone follow that?"
+        },
+        {
+          "id": "c",
+          "text": "telling this person the result later",
+          "feedback": "Would this person have a say?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How can this person take part, and not only be told?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It makes it possible to join in, and it helps the others, too.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-edge-test",
+      "type": "choice",
+      "skills": ["computing.programming.check-and-improve"],
+      "prompt": "Look at the code. The request was: “Up to and including 12 years: \\$5. Older: \\$8.” What is true?",
+      "image": {
+        "src": "media/test-code.svg",
+        "alt": "Code (in = indented). 1: def ticket(age): 2 (in): if age > 12: 3 (in twice): return 8. 4 (in): return 5."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It is wrong for age 12.",
+          "feedback": "Is 12 greater than 12?"
+        },
+        {
+          "id": "b",
+          "text": "It does what was asked."
+        },
+        {
+          "id": "c",
+          "text": "It is wrong for age 13.",
+          "feedback": "Is 13 greater than 12?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Work out what comes back for 12 and for 13.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For 12, `12 > 12` is false, so it returns 5. For 13, it returns 8. Both are as asked.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-robot-task",
+      "type": "task",
+      "skills": ["computing.programming.check-and-improve"],
+      "prompt": "(Made up.) Test a program from an AI tool, and repair it, with no hints.",
+      "explanation": "The robot looks to the right. When it turns left, it looks up and bumps into the edge. With *turn right*, it looks down and gets from E5 to E2.",
+      "difficulty": 1.2,
+      "points": 1,
+      "goal": "The request was: “Start on A5, look to the right, and go to the charger on E2.” An AI tool gave this answer: *repeat 4, forward, end, turn left, repeat 3, forward, end*. Build exactly this program and switch the robot on. Then change it so that the robot ends on E2, and switch it on again.",
+      "materials": [
+        {
+          "id": "t-board",
+          "name": "Robot board",
+          "equipment": "program-board",
+          "values": {
+            "columns": 6,
+            "rows": 6,
+            "start-column": 1,
+            "start-row": 5,
+            "start-way": 1,
+            "goal-column": 5,
+            "goal-row": 2
+          }
+        },
+        {
+          "id": "t-repeat",
+          "name": "Repeat block",
+          "equipment": "block-repeat",
+          "quantity": 2
+        },
+        {
+          "id": "t-forward",
+          "name": "Forward block",
+          "equipment": "block-forward",
+          "quantity": 2
+        },
+        {
+          "id": "t-left",
+          "name": "Turn left block",
+          "equipment": "block-left",
+          "quantity": 2
+        },
+        {
+          "id": "t-right",
+          "name": "Turn right block",
+          "equipment": "block-right"
+        },
+        {
+          "id": "t-end",
+          "name": "End block",
+          "equipment": "block-end",
+          "quantity": 2
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-robot-stage",
+          "title": "Test and repair",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-run",
+              "instruction": "Build the program of the AI tool exactly, and switch the robot on.",
+              "action": "switch-on",
+              "target": "t-board",
+              "check": {
+                "type": "equals",
+                "property": "program",
+                "value": "repeat-4-forward-end-left-repeat-3-forward-end"
+              },
+              "feedback": "Lay it exactly as it is written, also if you see the mistake already."
+            },
+            {
+              "id": "t-fix",
+              "instruction": "Change the program so that the robot ends on E2. Switch it on again.",
+              "action": "switch-on",
+              "target": "t-board",
+              "check": {
+                "type": "equals",
+                "property": "at-goal",
+                "value": true
+              },
+              "feedback": "Compare the square where it stops with E2. Which way did it go from E5?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-ai-first",
+      "type": "choice",
+      "skills": ["computing.programming.check-and-improve"],
+      "prompt": "An AI tool gives you 20 lines of code that run without an error. What do you do next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Read them, and test them with cases whose answer you know."
+        },
+        {
+          "id": "b",
+          "text": "Hand them in, since code that runs without an error must be right.",
+          "feedback": "Can code run and still be wrong?"
+        },
+        {
+          "id": "c",
+          "text": "Ask the tool whether it is sure.",
+          "feedback": "Does being sure make it right?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How can you find out whether the results are right?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An error message shows only some mistakes. A wrong result comes without any message.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-judge-app",
+      "type": "choice",
+      "skills": ["computing.programming.check-and-improve"],
+      "prompt": "(Made up.) A town let 30 residents try its trash app, changed it, and let them try again. The map shows the trash days only by color, without words. Which question gets a yes, and which a no?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Was it tried out and changed: no. Can everyone use it: yes.",
+          "feedback": "What did the 30 residents do? Who can’t tell the colors apart?"
+        },
+        {
+          "id": "b",
+          "text": "Both get a yes.",
+          "feedback": "What about people who can’t tell the colors apart?"
+        },
+        {
+          "id": "c",
+          "text": "Was it tried out and changed: yes. Can everyone use it: no."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Go through both questions, one at a time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Testing twice is good design. But color alone shuts out people who can’t tell the colors apart. Words or shapes would help.",
+      "difficulty": 0.95,
+      "sources": ["hcd-principles"]
+    },
+    {
+      "id": "check-everyone",
+      "type": "choice",
+      "skills": ["computing.programming.check-and-improve"],
+      "prompt": "(Made up.) An app tells by a *sound* that food is ready. A user who can’t hear misses it. Which repair follows the idea “Can everyone use it?” best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a much louder sound that can be heard in the whole house",
+          "feedback": "Does it help someone who can’t hear?"
+        },
+        {
+          "id": "b",
+          "text": "a sound, a flash of light and a buzz, and users choose"
+        },
+        {
+          "id": "c",
+          "text": "a second app only for people who can’t hear",
+          "feedback": "Who would keep both up to date?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who else can’t always hear a sound?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More than one way to notice it also helps people in loud places, or with the sound off.",
+      "difficulty": 1.45,
+      "sources": ["wai-intro"]
+    },
+    {
+      "id": "check-meta-photo",
+      "type": "choice",
+      "skills": ["computing.data.trust-results"],
+      "prompt": "Which of these is *metadata* of a song file?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the voice of the singer",
+          "feedback": "That is the song itself."
+        },
+        {
+          "id": "b",
+          "text": "the year in which it was recorded"
+        },
+        {
+          "id": "c",
+          "text": "your feeling when you hear it",
+          "feedback": "Is it stored in the file?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one tells something *about* the song?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It describes the file and is not part of the music.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-bus-table",
+      "type": "choice",
+      "skills": ["computing.data.trust-results"],
+      "prompt": "Look at the table of a made-up bus app. A town wants to use the data to plan its buses for the *whole year*. Which problem do you see in the row “When?”",
+      "image": {
+        "src": "media/test-bus.svg",
+        "alt": "A table about a bus app. Who is in it? People with a new phone. When? June and July only. Unit of the wait: not written down."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "There are no data from the school year or from winter."
+        },
+        {
+          "id": "b",
+          "text": "June and July are too long.",
+          "feedback": "Would fewer months help?"
+        },
+        {
+          "id": "c",
+          "text": "The app does not know the names of the riders.",
+          "feedback": "Is this in the row “When?”"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which months are missing? What is different in them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In summer, there are no school buses, and people make other trips. The data can’t speak for the other ten months.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-grain",
+      "type": "choice",
+      "skills": ["computing.data.trust-results"],
+      "prompt": "(Made up.) A pool counts its visitors. The question is: “On which *weekday* do we need more lifeguards?” Which data fit best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "one number for each year",
+          "feedback": "Can you see the weekdays in it?"
+        },
+        {
+          "id": "b",
+          "text": "one number for each second",
+          "feedback": "Do you need it that fine?"
+        },
+        {
+          "id": "c",
+          "text": "one number for each day"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the question compare?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A day is as fine as the question needs. Seconds would only cost space.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-predict-line",
+      "type": "choice",
+      "skills": ["computing.data.trust-results"],
+      "prompt": "(Made up.) A line through many dots says: each hour of sun adds 20 visitors, and with no sun, 50 come. How many visitors does it predict for 6 hours of sun?",
+      "options": [
+        {
+          "id": "a",
+          "text": "120",
+          "feedback": "Who comes when there is no sun?"
+        },
+        {
+          "id": "b",
+          "text": "170"
+        },
+        {
+          "id": "c",
+          "text": "420",
+          "feedback": "Do the 50 come again each hour?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Begin with the 50, then add 20 for each hour.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 × 20 = 120, and 120 + 50 = 170.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-gap-summary",
+      "type": "choice",
+      "skills": ["computing.data.trust-results"],
+      "prompt": "(Made up.) A class asked 200 people at a train station how they get to work. Result: 80 percent go by train. Which sentence belongs in the summary?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“People who drive or walk to work were hardly at the station, so our number is too high for the town.”"
+        },
+        {
+          "id": "b",
+          "text": "“80 percent of the people in our town go to work by train, and only 20 percent drive or walk there.”",
+          "feedback": "Who was not at the station?"
+        },
+        {
+          "id": "c",
+          "text": "“We asked 200 people, which is a large number, so our result has no bias and is right for the whole town.”",
+          "feedback": "Does size repair a wrong place?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Whom do you meet at a train station?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The place decided who could answer. More people at the same station would not repair it.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-stand-in",
+      "type": "choice",
+      "skills": ["computing.algorithms.fair-algorithms"],
+      "prompt": "(Made up.) An app rates teachers by how many students click “like.” Strict but good teachers get few likes. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Teachers should not use apps.",
+          "feedback": "What does the app measure?"
+        },
+        {
+          "id": "b",
+          "text": "There are too few buttons.",
+          "feedback": "Would more buttons repair it?"
+        },
+        {
+          "id": "c",
+          "text": "Likes are a poor stand-in for good teaching."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is counted? What should be found out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The app measures what is easy to count, and not what it wants to know.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-groups",
+      "type": "choice",
+      "skills": ["computing.algorithms.fair-algorithms"],
+      "prompt": "(Made up.) A program reads forms. It is right for 99 of 100 typed forms and for 60 of 100 written by hand. For whom does it fail?",
+      "options": [
+        {
+          "id": "a",
+          "text": "people who write by hand"
+        },
+        {
+          "id": "b",
+          "text": "people who type",
+          "feedback": "How often is it right for them?"
+        },
+        {
+          "id": "c",
+          "text": "for all in the same way",
+          "feedback": "Compare 99 with 60."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which number is lower?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Four in ten of their forms are read wrong. One average would hide this.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-good-harm",
+      "type": "match",
+      "skills": ["computing.algorithms.fair-algorithms"],
+      "prompt": "An app shows short videos. Match each effect with the group that feels it.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "They sell more.",
+          "right": "shops that pay for ads"
+        },
+        {
+          "id": "p2",
+          "left": "They sleep less, since the next video starts by itself.",
+          "right": "young viewers"
+        },
+        {
+          "id": "p3",
+          "left": "Many people see their work at no cost to them.",
+          "right": "people who make videos"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who gains something? Who loses something?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One algorithm can help some and harm others at the same time.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-limits-model",
+      "type": "choice",
+      "skills": ["computing.algorithms.fair-algorithms"],
+      "prompt": "(Made up.) A model has learned from photos of roads in summer to tell a self-driving cart where the road is. Now it snows. What should you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It works as before, since a road is a road.",
+          "feedback": "Has it ever seen white roads?"
+        },
+        {
+          "id": "b",
+          "text": "It learns snow by itself in a minute.",
+          "feedback": "From which examples?"
+        },
+        {
+          "id": "c",
+          "text": "It may fail, since it has never seen such photos."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What was in the photos that it learned from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A model is only as good as the examples it had. It should be tested in snow before it drives there.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-repair-rule",
+      "type": "choice",
+      "skills": ["computing.algorithms.fair-algorithms"],
+      "prompt": "(Made up.) A library lends its ten laptops to those who return books on time. Children who depend on others for a ride are often late, so they never get one. Which change is the fairest, and how would you check it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lend the laptops to nobody. Then no one is treated unfairly.",
+          "feedback": "Who would be helped?"
+        },
+        {
+          "id": "b",
+          "text": "Lend them by who has none at home. After a month, see who got one and who did not."
+        },
+        {
+          "id": "c",
+          "text": "Keep the rule, but don’t tell anyone how it works, so that no one can complain about it.",
+          "feedback": "What would change for the children?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What should the rule find out? How do you know whether it works?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It asks about the need itself, and it is tested after the change.",
+      "difficulty": 1.45
+    }
+  ]
+}

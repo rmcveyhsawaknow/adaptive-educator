@@ -116,15 +116,35 @@ export function judge({ thickness, amperage, speed, angle, stickOut, clean }: We
 
 /** Boards, boxes and beads. Machines and safety gear have their rules in the catalog. */
 export function simulateWork(world: World): void {
+  for (const { id, equipment } of world.things)
+    if (equipment === 'pine-board') world.setValue(id, 'nailed', false)
+
   /** Undefined for stations, which can also be the target of a deed. */
   const kindOf = (id?: string) => world.things.find((thing) => thing.id === id)?.equipment
 
-  world.addGuard(({ action, target, with: tool }) => {
+  /** The board that the vise holds */
+  const inVise = () =>
+    world.things.find(({ id, equipment }) => {
+      const place = world.placeOf(id)
+      return equipment === 'pine-board' && place.at === 'on' && kindOf(place.id) === 'vise'
+    })?.id
+
+  world.addGuard(({ action, target, with: tool, property }) => {
     const kind = kindOf(target)
     if (kind === 'pine-board' && tool && ['hammer', 'combination-square'].includes(kindOf(tool)!)) {
       const place = world.placeOf(target)
       if (place.at === 'on' && kindOf(place.id) === 'box-base')
         return `It is a side of the box now. Use the ${world.thing(tool).name} on the ${world.thing(place.id).name}.`
+    }
+    // The board under the hammer may lie on the one that is held.
+    if (kind === 'pine-board' && action === 'use' && kindOf(tool) === 'hammer' && !inVise())
+      return 'Nothing holds the boards. Put one in the vise first, or the nail pushes them away and the hammer slips.'
+    if (kind === 'pine-board' && action === 'set' && property === 'piece') {
+      const place = world.placeOf(target)
+      if (place.at === 'on' && kindOf(place.id) === 'box-base')
+        return `It is a side of the box now. Take it off the ${world.thing(place.id).name} first.`
+      if (world.value(target, 'nailed') === true)
+        return `The ${world.thing(target).name} is nailed on already.`
     }
     if (kind === 'pine-board' && action === 'mark') {
       const [at, length] = [Number(world.value(target, 'mark-at')), boardLength(world, target)]
@@ -146,7 +166,7 @@ export function simulateWork(world: World): void {
     return null
   })
 
-  world.addEffect(({ action, target, with: tool }): Consequence | undefined => {
+  world.addEffect(({ action, target, with: tool, property, value }): Consequence | undefined => {
     if (action === 'travel') return undefined
     const { name } = world.thing(target)
     const [kind, using] = [kindOf(target), kindOf(tool)]
@@ -171,6 +191,35 @@ export function simulateWork(world: World): void {
         world.setValue(target, 'marked-at', at)
         return { message: `The line is ${inches(at)} from the left end.` }
       }
+      if (property === 'piece' && value === 'new-one') {
+        world.setValue(target, 'piece', 'this-one')
+        world.setValue(target, 'length', world.thing(target).values?.length ?? BOARD_LENGTH)
+        world.setValue(target, 'marked', false)
+        world.setValue(target, 'measured', false)
+        return { message: 'You take a new board from the stack, as long as the first one was.' }
+      }
+      if (using === 'hammer') {
+        if (world.value(target, 'nailed') === true) {
+          const crooked =
+            world.thing(target).values?.['joint-angle'] !== undefined && world.value(target, 'angle') !== 90
+          if (!crooked) return { message: 'The nails are in already.' }
+          world.setValue(target, 'angle', 90)
+          return { message: 'You tap the corner that sticks out, and it moves a little.' }
+        }
+        // The nails join it to the board in the vise. Of two boards, it is clear which one that is.
+        const boards = world.things
+          .filter(({ equipment }) => equipment === 'pine-board')
+          .map(({ id }) => id)
+        const joint = new Set(boards.length === 2 ? boards : [target, inVise() ?? target])
+        if (joint.size > 1 || boards.length > 2)
+          for (const id of joint) {
+            world.setValue(id, 'nailed', true)
+            // A lab can let the joint come out crooked.
+            const angle = world.thing(id).values?.['joint-angle']
+            if (angle !== undefined) world.setValue(id, 'angle', angle)
+          }
+        return { message: `The nails are in the ${name}.` }
+      }
       if (using === 'hand-saw') {
         const cut = Number(world.value(target, 'marked-at'))
         world.setValue(target, 'length', cut)
@@ -187,10 +236,10 @@ export function simulateWork(world: World): void {
       }
       if (using === 'combination-square') {
         const angle = numberOf(world, target, 'angle', 90)
+        // Before it is nailed, there is only the end of the board itself to check.
+        const what = world.value(target, 'nailed') === true ? 'The corner' : 'The end of this board'
         const message =
-          angle === 90
-            ? 'The corner is square, at 90°.'
-            : `The corner is ${angle}°, not 90°. It is not square.`
+          angle === 90 ? `${what} is square, at 90°.` : `${what} is ${angle}°, not 90°. It is not square.`
         return { message, readings: [reading('angle', angle, `${angle}°`)] }
       }
     }

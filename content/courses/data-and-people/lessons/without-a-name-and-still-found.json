@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "without-a-name-and-still-found",
+  "title": "Without a name, and still found",
+  "summary": "See how a few harmless facts point to one person, and make data coarser.",
+  "skills": ["computing.data-ethics.protect-people"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-less",
+        "type": "choice",
+        "skills": ["computing.data-ethics.protect-people"],
+        "prompt": "Why is it a protection to collect less?",
+        "options": [
+          {
+            "id": "a",
+            "text": "What isn’t there can’t be lost."
+          },
+          {
+            "id": "b",
+            "text": "Small files are faster to open.",
+            "feedback": "True, but it protects nobody."
+          },
+          {
+            "id": "c",
+            "text": "Then the data are always right.",
+            "feedback": "Few data can be wrong as well."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What can a thief take?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It works even if every lock fails.",
+        "difficulty": 2.4,
+        "sources": ["ftc-guide"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The neighbor",
+      "body": "A clinic publishes a table for research. No names, no phone numbers. One row says: born on March 14, 1961, female, ZIP code 10437, asthma. Your neighbor had a birthday on March 14. You have just learned something about her that you should not know."
+    },
+    {
+      "id": "combine",
+      "type": "text",
+      "title": "Three facts are enough",
+      "body": "Each fact by itself fits thousands of people. *Together* they fit one. Take the date of birth, the sex and the five digits of the ZIP code. For **more than half** of the people in the United States, this combination is unique, writes the US health department. And these three stand in many other lists, with the name beside them. Whoever puts two lists side by side finds the name again.",
+      "sources": ["hhs-deid"]
+    },
+    {
+      "id": "coarse",
+      "type": "image",
+      "title": "Make it coarser",
+      "image": {
+        "src": "media/coarse.svg",
+        "alt": "Exact row: born 03/14/1961, F, ZIP 10437, asthma. Coarser row: born 1960 to 69, F, ZIP 104 and two dots, asthma."
+      },
+      "body": "What helps is to make the data **coarser**: the decade in place of the day, three digits in place of five. Now the row fits many people.\n\nThe US rules for health data name 18 kinds of details that have to go under one of the two allowed ways. Dates, except for the year, and most places smaller than a state are among them. And all ages over 89 become one group, because there are so few.",
+      "sources": ["hhs-deid"]
+    },
+    {
+      "id": "k",
+      "type": "text",
+      "title": "At least five",
+      "body": "You can count how well this works. For each row, ask: *how many rows look just the same* in the facts that others could know? If there are always at least 5, nobody can point to fewer than five people. This is called **k-anonymity**, here with k = 5.\n\nBut careful: if all five have the same illness, you know it anyway.",
+      "sources": ["hhs-deid"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A table shows the age group, the town and the illness. For “60 to 69, Oak Hill”, there are 2 rows. For “60 to 69, Elm City”, there are 40. The rule is k = 5. What do you do?",
+      "work": [
+        "Oak Hill has only 2 rows. This is too few.",
+        "Put Oak Hill together with the next town, “Oak Hill and Elm City”: 42 rows.",
+        "Or leave out the 2 rows, and say so."
+      ],
+      "answer": "Put the towns together. You lose a little detail, and protect two people.",
+      "sources": ["hhs-deid"]
+    },
+    {
+      "id": "tradeoff",
+      "type": "text",
+      "title": "Safe or useful",
+      "body": "The coarser, the safer, and the less useful. There is no free way out. And the risk never becomes zero: the health department says so itself. Tomorrow, someone may publish a list that you don’t know today.\n\nSo decide by the stakes. For the open internet, very coarse. For a research team with a contract, finer. And sometimes, give out only the *results*, and not the rows.",
+      "sources": ["hhs-deid"]
+    },
+    {
+      "id": "try-which",
+      "type": "check",
+      "title": "What gives you away?",
+      "item": {
+        "id": "most-telling",
+        "type": "choice",
+        "skills": ["computing.data-ethics.protect-people"],
+        "prompt": "A table about a small company has no names. Which column gives a person away most easily?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the year they joined",
+            "feedback": "Often several people join in a year."
+          },
+          {
+            "id": "b",
+            "text": "the kind of contract",
+            "feedback": "Many have the same."
+          },
+          {
+            "id": "c",
+            "text": "the exact job title"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which value fits only one person?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There is only one head of accounting. Everyone in the company knows who it is.",
+        "difficulty": 2.9,
+        "sources": ["hhs-deid"]
+      },
+      "others": [
+        {
+          "id": "without-names",
+          "type": "choice",
+          "skills": ["computing.data-ethics.protect-people"],
+          "prompt": "“We have taken out the names, so nobody can be found.” What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Other facts together can point to one person."
+            },
+            {
+              "id": "b",
+              "text": "Right, without a name, nobody can be found any more.",
+              "feedback": "More than half of all people can, from three facts."
+            },
+            {
+              "id": "c",
+              "text": "Right, if the file has a password.",
+              "feedback": "The password is another protection."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What else is in the row?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Birthday, sex and place are enough for more than half of the people in the US.",
+          "difficulty": 2.4,
+          "sources": ["hhs-deid"]
+        },
+        {
+          "id": "two-reports",
+          "type": "choice",
+          "skills": ["computing.data-ethics.protect-people"],
+          "prompt": "In May, a school reports: “31 students get help, mean grade 2.4.” In June, one student joins, and it reports: “32 students, mean grade 2.45.” What is the danger?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The mean is not exact enough to say much.",
+              "feedback": "It is just exact enough for the trouble."
+            },
+            {
+              "id": "b",
+              "text": "One can work out the grade of the new student."
+            },
+            {
+              "id": "c",
+              "text": "There is none, because means show no person.",
+              "feedback": "One mean does not. But two of them?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What can you work out from both numbers together?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "32 × 2.45 − 31 × 2.4 = 78.4 − 74.4 = 4. Two harmless numbers give away one person.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "try-k",
+      "type": "check",
+      "title": "Count the lookalikes",
+      "item": {
+        "id": "smallest-group",
+        "type": "numeric",
+        "skills": ["computing.data-ethics.protect-people"],
+        "prompt": "A table has these groups of rows that look alike: 12, 7, 3, 25 and 9 rows. For which k does the table hold as it is?",
+        "answer": 3,
+        "hints": [
+          {
+            "text": "Which person is protected worst?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The smallest group decides: 3.",
+        "difficulty": 2.9,
+        "sources": ["hhs-deid"],
+        "mistakes": [
+          {
+            "answer": 56,
+            "feedback": "These are all rows."
+          },
+          {
+            "answer": 25,
+            "feedback": "This is the largest group. The smallest one counts."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "rows-too-few",
+          "type": "numeric",
+          "skills": ["computing.data-ethics.protect-people"],
+          "prompt": "The rule says: at least 5 rows that look alike. The groups have 12, 7, 3, 25 and 9 rows. How many rows are not protected enough?",
+          "answer": 3,
+          "unit": "rows",
+          "hints": [
+            {
+              "text": "Which groups have fewer than 5?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the group with 3 rows is too small.",
+          "difficulty": 2.4,
+          "sources": ["hhs-deid"],
+          "mistakes": [
+            {
+              "answer": 1,
+              "feedback": "This is the number of groups. How many rows are in it?"
+            }
+          ]
+        },
+        {
+          "id": "same-illness",
+          "type": "choice",
+          "skills": ["computing.data-ethics.protect-people"],
+          "prompt": "Eight rows look the same: “50 to 59, male, ZIP 104”. All eight have the entry “diabetes”. You know that your coworker is one of them. What do you know now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing, because there are eight people",
+              "feedback": "You don’t have to know which row is his."
+            },
+            {
+              "id": "b",
+              "text": "that he has it with a chance of 1 in 8",
+              "feedback": "All eight have it."
+            },
+            {
+              "id": "c",
+              "text": "that he has diabetes"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do all eight rows have in common?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The group hides the row, but not the secret. The values inside a group have to differ, too.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The data are protected. But one day, a system uses them to decide about a person, and it is wrong. Who answers for this? Next is “Who answers for it?”"
+    }
+  ]
+}

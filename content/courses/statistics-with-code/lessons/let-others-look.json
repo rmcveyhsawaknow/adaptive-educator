@@ -1,0 +1,267 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "let-others-look",
+  "title": "Let others look",
+  "summary": "Write down enough so that somebody else can check the work, and find what you missed.",
+  "skills": ["computing.data-work.repeatable-analysis"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A table with consequences",
+      "body": "In 2010, two well-known economists published a table. Countries with a very high public debt had economies that shrank by 0.1% a year on average. Politicians quoted it. Three years later, researchers from the University of Massachusetts Amherst rebuilt the table from the working files. They got +2.2%.",
+      "sources": ["debt"]
+    },
+    {
+      "id": "debt",
+      "type": "text",
+      "title": "What they found",
+      "body": "They named three reasons: a mistake in the spreadsheet, data that had been left out, and an unusual way of weighting the countries. The first authors admitted the mistake in the spreadsheet. They didn’t agree with all of the rest, and economists still argue about debt and growth.\n\nBut for us, something else counts: the mistake was found *because someone else could look into the file*.",
+      "sources": ["debt"]
+    },
+    {
+      "id": "readme",
+      "type": "text",
+      "title": "A letter to the next person",
+      "body": "So put a short text beside your program. It is often called **README**, “read me”. It says:\n\n- what question the analysis answers\n- where the raw data are from, and what the columns mean\n- how to run the program, and with which versions\n- what you decided on the way, and why\n- what you are not sure about",
+      "sources": ["ten"]
+    },
+    {
+      "id": "checks",
+      "type": "text",
+      "title": "Checks that never sleep",
+      "body": "And build checks into the program itself. `assert len(rows) == 977` stops it if the number of rows is another one than expected. An alarm that nobody has to think of is better than a good intention.\n\nFor important results, let a second person work out the same number on their own, without seeing your program. If both get the same, you can be much surer."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A report says: “Players with the new warm-up jump 8% higher (p = 0.03).” 39 cm against 36 cm, six players in each group, chosen by lot. What would you want to have beside this sentence?",
+      "work": [
+        "The numbers behind it: 39 and 36 cm, 6 players each. 3 ÷ 36 = 8.3%, so “8%” is right.",
+        "How it was tested: 10,000 shuffles, seed noted.",
+        "What else was tried: was the warm-up the only thing that was compared?",
+        "Where the data and the program are."
+      ],
+      "answer": "With these four, someone else can check the sentence, and also judge how much it is worth.",
+      "sources": ["ten", "asa"]
+    },
+    {
+      "id": "private",
+      "type": "text",
+      "title": "What not to share",
+      "body": "Openness has a limit: *people*. Health data or addresses don’t belong on the internet, even without the names. Then share the program, and made-up data in the same form, so that others can still check your steps."
+    },
+    {
+      "id": "job",
+      "type": "text",
+      "title": "Work with statistics",
+      "body": "Is this work for you? In the United States, a statistician had a median pay of \\$105,650 a year in May 2025. The Bureau of Labor Statistics expects 11% more jobs from 2025 to 2035. It is a small group: about 31,300 people. A projection is not a promise, and most of these jobs ask for a master’s degree. But reading a short program and asking “What was left out?” helps in a laboratory, a sports club and an insurance office as well.",
+      "sources": ["bls-stat"]
+    },
+    {
+      "id": "try-readme",
+      "type": "check",
+      "title": "Write it down",
+      "item": {
+        "id": "which-note",
+        "type": "choice",
+        "skills": ["computing.data-work.repeatable-analysis"],
+        "prompt": "Which note helps the next person most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Data cleaned, as usual.”",
+            "feedback": "What is usual?"
+          },
+          {
+            "id": "b",
+            "text": "“Left out 3 jumps above 200 cm (rows 4, 9, 31): mistakes in typing.”"
+          },
+          {
+            "id": "c",
+            "text": "“Some rows were deleted for good reasons. Ask me if you need to know.”",
+            "feedback": "And if you are no longer there?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "With which note could you do the same?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what, where and why.",
+        "difficulty": 2.7,
+        "sources": ["ten"]
+      },
+      "others": [
+        {
+          "id": "assert-line",
+          "type": "choice",
+          "skills": ["computing.data-work.repeatable-analysis"],
+          "prompt": "A program has the line `assert max(times) < 200`. Next month, someone enters 1,250. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The program stops at this line."
+            },
+            {
+              "id": "b",
+              "text": "The program corrects the number.",
+              "feedback": "It only checks."
+            },
+            {
+              "id": "c",
+              "text": "The program leaves out the number and goes on.",
+              "feedback": "It doesn’t go on."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does assert do if the test is false?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It stops before a wrong average can be worked out. Then a person decides what to do.",
+          "difficulty": 3.2
+        },
+        {
+          "id": "second-person",
+          "type": "choice",
+          "skills": ["computing.data-work.repeatable-analysis"],
+          "prompt": "Two people check an important number. Which way finds the most mistakes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both look at the same program together.",
+              "feedback": "They can overlook the same thing together."
+            },
+            {
+              "id": "b",
+              "text": "One runs the program of the other again, on a second and faster computer.",
+              "feedback": "It makes the same mistake again."
+            },
+            {
+              "id": "c",
+              "text": "Both work it out on their own from the raw data, and then compare."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "In which way can a mistake not be copied?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If they work on their own, they seldom make the same mistake. If the numbers differ, at least one is wrong.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "try-report",
+      "type": "check",
+      "title": "Tell the whole story",
+      "item": {
+        "id": "honest-report",
+        "type": "choice",
+        "skills": ["computing.data-work.repeatable-analysis"],
+        "prompt": "A team tested 12 diets on the speed of runners. One of them gave p = 0.04. What belongs in the report?",
+        "options": [
+          {
+            "id": "a",
+            "text": "only this diet with its p-value, because the others did nothing",
+            "feedback": "The reader must know that there were 12 tries."
+          },
+          {
+            "id": "b",
+            "text": "all 12, but without the p-values",
+            "feedback": "Then nobody can judge it."
+          },
+          {
+            "id": "c",
+            "text": "all 12, and that one in 12 can look good by chance"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many tries did it take?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With 12 tries, one such result is no surprise. So this diet should be tested again with new data.",
+        "difficulty": 3.2,
+        "sources": ["asa"]
+      },
+      "others": [
+        {
+          "id": "percent-check",
+          "type": "numeric",
+          "skills": ["computing.data-work.repeatable-analysis"],
+          "prompt": "A report says that the sales rose from 250 to 290, and calls it “14%”. What is the right number, in percent?",
+          "answer": 16,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Divide the change by the *old* number.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "40 ÷ 250 = 0.16. The 14% were worked out from 290.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 13.8,
+              "feedback": "This divides by the new number. So did the report."
+            },
+            {
+              "answer": 40,
+              "feedback": "This is the change itself."
+            }
+          ]
+        },
+        {
+          "id": "share-health",
+          "type": "choice",
+          "skills": ["computing.data-work.repeatable-analysis"],
+          "prompt": "Your analysis uses the illnesses of 80 patients from a small town. What can you put online so that others can check your steps?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the program, and made-up data with the same columns"
+            },
+            {
+              "id": "b",
+              "text": "the data of all patients, but with the names taken out",
+              "feedback": "In a small town, age and illness may be enough to know who it is."
+            },
+            {
+              "id": "c",
+              "text": "nothing, because the data are private",
+              "feedback": "The steps can still be checked."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What can be shown without showing a person?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The steps are open, and the people stay protected.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you put a shuffle test together from its lines, decide if a difference is more than luck, and pack the folder for the next person."
+    }
+  ]
+}

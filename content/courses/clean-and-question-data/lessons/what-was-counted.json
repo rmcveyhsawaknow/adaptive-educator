@@ -1,0 +1,262 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-was-counted",
+  "title": "What was counted?",
+  "summary": "Ask what a number means, how it was made and if it is good enough for your question.",
+  "skills": ["computing.data-work.question-data"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A wonderful March",
+      "body": "In March, the share of late buses at Linden Lines fell from 24% to 11%. The manager wants to thank the drivers. The drivers say: “We didn’t do anything new.” What else could have changed?"
+    },
+    {
+      "id": "definition",
+      "type": "text",
+      "title": "The rule changed",
+      "body": "In March, someone changed the rule. Until then, a bus was “late” after 3 minutes. Since then, it is late after 5. The buses run as before. Only the **definition** is new.\n\nSo when a line in a chart jumps, ask first: did the *world* change, or the *counting*? A new form, a new device or a new law can do it."
+    },
+    {
+      "id": "questions",
+      "type": "text",
+      "title": "Five questions",
+      "body": "Ask these questions about any table before you use it:\n\n1. **Who** made it, and **what for**? A table for billing leaves out what nobody pays for.\n2. **What** exactly was counted, and by which rule?\n3. **How:** by a device, by a person, from memory?\n4. **When?** Is it still true today?\n5. **Who** or what is missing?",
+      "sources": ["dqf"]
+    },
+    {
+      "id": "rates",
+      "type": "image",
+      "title": "Compared with what?",
+      "image": {
+        "src": "media/rates.svg",
+        "alt": "Line 4: 60 complaints, 30,000 riders, 2 for each 1,000. Line 9: 20 complaints, 5,000 riders, 4 for each 1,000."
+      },
+      "body": "And ask: *compared with what?* Line 4 gets three times as many complaints as line 9. But it also carries six times as many people. For each 1,000 riders, line 9 has twice as many. A count alone often only shows where most people are."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Line 2 had 45 complaints and 15,000 riders. Line 7 had 12 complaints and 3,000 riders. Which line does worse?",
+      "work": ["Line 2: 45 ÷ 15 = 3 for each 1,000 riders.", "Line 7: 12 ÷ 3 = 4 for each 1,000 riders."],
+      "answer": "Line 7, even though it has fewer complaints. But 12 is a small number. One group of friends who all write could change it."
+    },
+    {
+      "id": "enough",
+      "type": "text",
+      "title": "Good enough for what?",
+      "body": "No data are perfect. The question is: **good enough for what?** A table with 6% empty cells may do to choose which line needs a larger bus. It may not do to decide who loses their job.\n\nSay it openly with your result: what the data show, what they leave out, and what you would need to be sure.",
+      "sources": ["dqf"]
+    },
+    {
+      "id": "job",
+      "type": "text",
+      "title": "Work with data",
+      "body": "Is this work for you? In the United States, a data scientist had a median pay of \\$120,230 a year in May 2025. The Bureau of Labor Statistics expects 35% more jobs from 2025 to 2035. A projection is not a promise, and most of these jobs ask for a bachelor’s degree. But every clinic, shop and bus company also needs people who notice that something is wrong with a table.",
+      "sources": ["bls-data"]
+    },
+    {
+      "id": "try-jump",
+      "type": "check",
+      "title": "Did the world change?",
+      "item": {
+        "id": "new-form",
+        "type": "choice",
+        "skills": ["computing.data-work.question-data"],
+        "prompt": "A clinic counts falls of patients. In June, it gets a new form that is much quicker to fill in. In July, the number of falls in the table doubles. What is the most likely reason?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Twice as many patients fall.",
+            "feedback": "What else changed in June?"
+          },
+          {
+            "id": "b",
+            "text": "More falls are written down than before."
+          },
+          {
+            "id": "c",
+            "text": "The table has double rows, because the form is new.",
+            "feedback": "Nothing points to that."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Did the world change, or the counting?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "When it gets easier to report something, more is reported. To see if more people fall, count in the same way before and after.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "billing",
+          "type": "choice",
+          "skills": ["computing.data-work.question-data"],
+          "prompt": "A table lists each ticket that was *sold*. What can you not find in it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how many people rode without a ticket"
+            },
+            {
+              "id": "b",
+              "text": "how much money came in on the first Monday",
+              "feedback": "It has all tickets, so this is in there."
+            },
+            {
+              "id": "c",
+              "text": "which kind of ticket sells best",
+              "feedback": "It has all tickets, so this is in there."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What was the table made for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The table was made to count money. Whoever does not pay is not in it.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "same-rule",
+          "type": "numeric",
+          "skills": ["computing.data-work.question-data"],
+          "prompt": "In February, 24 of 100 buses were more than 3 minutes late, and 13 of those were more than 5 minutes late. In March, 11 of 100 were more than 5 minutes late. By how many percentage points did the share really fall, by the same rule?",
+          "answer": 2,
+          "unit": "points",
+          "hints": [
+            {
+              "text": "Use the rule of 5 minutes for both months.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "By the rule of 5 minutes: 13% in February and 11% in March. This is 2 points.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 13,
+              "feedback": "This compares two different rules."
+            },
+            {
+              "answer": 11,
+              "feedback": "This is the share in March."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-rate",
+      "type": "check",
+      "title": "Compare it fairly",
+      "item": {
+        "id": "per-thousand",
+        "type": "numeric",
+        "skills": ["computing.data-work.question-data"],
+        "prompt": "Line 5 had 36 complaints and 24,000 riders. How many complaints is this for each 1,000 riders?",
+        "answer": 1.5,
+        "unit": "complaints",
+        "hints": [
+          {
+            "text": "How many thousands of riders are there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "36 ÷ 24 = 1.5.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 36,
+            "feedback": "This is the count for all riders."
+          },
+          {
+            "answer": 0.0015,
+            "feedback": "This is for one rider."
+          },
+          {
+            "answer": 667,
+            "feedback": "You divided the riders by the complaints."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "most-accidents",
+          "type": "choice",
+          "skills": ["computing.data-work.question-data"],
+          "prompt": "Most accidents with buses happen on Main Street. Is it the most dangerous street?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You can’t tell without knowing how many buses drive there."
+            },
+            {
+              "id": "b",
+              "text": "Yes, because more accidents happen there than anywhere else.",
+              "feedback": "Perhaps it also has the most buses."
+            },
+            {
+              "id": "c",
+              "text": "No, because busy streets are always safer.",
+              "feedback": "Nothing shows that."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What would you divide by?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Compare accidents for the same number of trips.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "fit-for-use",
+          "type": "choice",
+          "skills": ["computing.data-work.question-data"],
+          "prompt": "You have the delays of all weekdays in May. For which question are these data good enough?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Are buses late more often in winter?",
+              "feedback": "They hold only one month."
+            },
+            {
+              "id": "b",
+              "text": "Which line needs help on Sundays?",
+              "feedback": "They hold only weekdays."
+            },
+            {
+              "id": "c",
+              "text": "On which weekday were buses late most often in May?"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which question asks only about what is in the table?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The data cover exactly what is asked. For the other two, the time that counts is missing.",
+          "difficulty": 3.4,
+          "sources": ["dqf"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, the table of Linden Lines is on your desk. You profile it, decide about six strange values, write the log, and work out what the survey really shows."
+    }
+  ]
+}

@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.life.body-structures", "science.life.habitats", "science.life.food-webs"],
   "difficulty": -0.5,
-  "goal": "First, put the slide with the leaf on the microscope. Set the magnification to 400 and the focus wheel to 70. Look for the tiny openings that let air in. Next, find out where a bean plant does well. Give it no light, as in a cave, and let 28 days pass. Then give it 12 hours of light a day, and compare. After that, use the body model. Show the system that takes in oxygen, and set the effort to 8. Then show the system that pumps the oxygen to the muscles. Last, use the food web. Take out one animal, so that the frogs have nothing to eat. Put it back. Then take out only the one animal that eats frogs, and look closely at the food web.",
+  "goal": "First, put the slide with the leaf on the microscope. Set the magnification to 400 and the focus wheel to 70. Look for the tiny openings that let air in. Next, find out where a bean plant does well. Give it no light, as in a cave, and let 28 days pass. Then give it 12 hours of light a day, and compare. After that, use the body model. Show the system that takes in oxygen, and set the effort to 8. Then show the system that pumps the oxygen to the muscles. Last, use the food web. Take out one animal, so that the frogs have nothing to eat. Look closely at the food web. Then put the animal back. Now take out only the one animal that eats frogs, and look closely again.",
   "materials": [
     {
       "id": "scope",
@@ -251,8 +251,7 @@
             "value": "breathing"
           },
           "hint": "What do you do with air?",
-          "feedback": "Look for the system with the lungs.",
-          "find": true
+          "feedback": "Look for the system with the lungs."
         },
         {
           "id": "work-hard",
@@ -279,8 +278,7 @@
             "value": "heart-and-blood"
           },
           "hint": "What carries the oxygen? What pumps it?",
-          "feedback": "Look for the system with the pump.",
-          "find": true
+          "feedback": "Look for the system with the pump."
         }
       ]
     },
@@ -300,12 +298,24 @@
             "value": "gone"
           },
           "hint": "What do the frogs eat?",
-          "feedback": "First, make sure that all the animals are there. Then take out the one that frogs eat.",
-          "find": true
+          "feedback": "Which animal do the frogs eat? Take out that one. All the others should be there."
+        },
+        {
+          "id": "look-hungry",
+          "instruction": "Look closely at the food web. What happened to the frogs and the snakes?",
+          "action": "inspect",
+          "target": "meadow",
+          "check": {
+            "type": "equals",
+            "property": "grasshoppers",
+            "value": "gone"
+          },
+          "hint": "The grasshoppers should be out. Choose the food web, and look closely.",
+          "feedback": "Take out the animal that frogs eat. Then look closely again."
         },
         {
           "id": "back-again",
-          "instruction": "See what happened to the frogs and the snakes. Then put that animal back.",
+          "instruction": "Now put that animal back.",
           "action": "set",
           "target": "meadow",
           "check": {
@@ -327,8 +337,7 @@
             "value": "gone"
           },
           "hint": "Read what the food web says about each animal.",
-          "feedback": "First, make sure that all the animals are there. Then take out the one that eats frogs.",
-          "find": true
+          "feedback": "First, make sure that all the animals are there. Then take out the one that eats frogs."
         },
         {
           "id": "look-meadow",

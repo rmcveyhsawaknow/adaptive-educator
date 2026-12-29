@@ -221,7 +221,7 @@ export const TRADES = {
   'wall-frame': {
     name: 'wall frame',
     about:
-      'A model of a wall that is 4 feet high, a fifth of its real size. It has a plate along the bottom and one along the top, and room for four studs. All measurements are those of the real wall.',
+      'A model of a wall that is 4 feet high, a fifth of its real size. It has a plate along the bottom and one along the top, and room for four studs. Its panels start at the middle of the first stud, as if the wall went on to the left. All measurements are those of the real wall.',
     holds: { action: 'place', only: ['stud'], capacity: 4 },
     controls: [
       number('spacing', 'distance from stud to stud', { min: 12, max: 24, step: 0.5, value: 19, ...inch }),
@@ -735,7 +735,7 @@ export function simulateTrades(world: World): void {
             studs ? `${studs} of ${STUDS} studs in place` : 'no studs in it yet',
             ...(is('fastened') ? ['screwed together'] : []),
             // Whether the edge of a panel has a stud behind it is for the learner to find out.
-            `the marks for the studs are at ${listed(Array.from({ length: STUDS }, (_, i) => rounded(i * spacing)))} inches, and a 4-foot panel reaches from 0 to 48`,
+            `counted from the middle of the first stud, the marks for the middles are at ${listed(Array.from({ length: STUDS }, (_, i) => rounded(i * spacing)))} inches, and a 4-foot panel that starts there reaches from 0 to 48`,
           ].join(', '),
         )
       } else if (equipment === 'car-battery') {

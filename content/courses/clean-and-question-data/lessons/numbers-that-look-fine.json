@@ -1,0 +1,281 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "numbers-that-look-fine",
+  "title": "Numbers that look fine",
+  "summary": "Find the codes, mixed units and changed dates that hide among normal values.",
+  "skills": ["computing.data-work.profile-table"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-first",
+        "type": "choice",
+        "skills": ["computing.data-work.profile-table"],
+        "prompt": "You get a table that you have never seen. What do you find out first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the average of each column",
+            "feedback": "You don’t know yet if it means anything."
+          },
+          {
+            "id": "b",
+            "text": "which chart shows it best",
+            "feedback": "That comes much later."
+          },
+          {
+            "id": "c",
+            "text": "what one row stands for"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do you need to know before you count anything?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Every count and every average depends on it.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three cells",
+      "body": "Three buses had no signal on their GPS. The computer wrote 999 for them, because the field could not stay empty. Three cells out of 100. Can three cells turn “5 minutes late” into “35 minutes late”?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "100 trips. 97 have a true delay, and those add up to 485 minutes. 3 have the code 999. What does the spreadsheet show? What is right?",
+      "work": [
+        "With the codes: 485 + 3 × 999 = 3,482, and 3,482 ÷ 100 = 34.8 minutes.",
+        "Without them: 485 ÷ 97 = 5 minutes."
+      ],
+      "answer": "The buses are 5 minutes late on average, and not 35. For 3 trips, nobody knows."
+    },
+    {
+      "id": "codes",
+      "type": "text",
+      "title": "A code in disguise",
+      "body": "A number that means “nothing here” is a **missing-value code**. Common ones are 999, −1, 0 or 9999. The computer doesn’t know that it is a code, so it adds it up.\n\nThat is why two authors of a well-known guide to spreadsheets say: never use a number for a missing value. Use one fixed text, such as NA, in the whole table.\n\nThe worst code is **0**, because 0 is often a true value as well. Did nobody ride, or did nobody count?",
+      "sources": ["sheets-paper"]
+    },
+    {
+      "id": "dates",
+      "type": "text",
+      "title": "Dates, and what programs do to them",
+      "body": "What day is 03/04/2026? In the US, it is March 4. In most of Europe, it is April 3. Both are valid, so no profile finds it if all days are under 13. The safe way is year, month, day: **2026-03-04**.\n\nPrograms change values, too. Some genes have names such as SEPT8, and spreadsheets turn them into a date. In a check of 11,117 research articles that came with lists of genes, about 31 in 100 had such errors.",
+      "sources": ["sheets-paper", "genes"]
+    },
+    {
+      "id": "shape",
+      "type": "text",
+      "title": "Look at the shape",
+      "body": "Look at the *shape* of a column, too, and not only at its ends:\n\n- **A spike** at one value: is it a code, or what the form fills in by itself?\n- **Round numbers** everywhere: people guessed. The US Census Bureau sees this with ages. When somebody answers for another person, 30, 40 and 50 come up too often.\n- **Two humps:** perhaps two units, such as miles and kilometers.",
+      "sources": ["census-how", "cleaning"]
+    },
+    {
+      "id": "try-code",
+      "type": "check",
+      "title": "Codes in the sum",
+      "item": {
+        "id": "strip-codes",
+        "type": "numeric",
+        "skills": ["computing.data-work.profile-table"],
+        "prompt": "50 trips. The delays add up to 2,190 minutes. Two of the 50 cells hold the code 999. What is the average delay of the other trips, in minutes?",
+        "answer": 4,
+        "unit": "min",
+        "hints": [
+          {
+            "text": "Take the codes out of the sum *and* out of the count.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2,190 − 2 × 999 = 192 minutes. And 192 ÷ 48 = 4.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 43.8,
+            "feedback": "The codes are still in there."
+          },
+          {
+            "answer": 3.84,
+            "feedback": "Two trips have no value, so divide by 48."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "zero-or-none",
+          "type": "choice",
+          "skills": ["computing.data-work.profile-table"],
+          "prompt": "In the column “riders”, 40 of 1,000 trips show 0. Other trips on the same lines had 20 to 60 riders. What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Delete them, because a bus is never empty.",
+              "feedback": "Some night trips may be."
+            },
+            {
+              "id": "b",
+              "text": "Find out if 0 can also mean “not counted”."
+            },
+            {
+              "id": "c",
+              "text": "Keep them, because 0 is a valid number.",
+              "feedback": "It is valid. But is it true?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What are the two things that a 0 can mean?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0 can be a value or a code. Only the people who built the table can tell you.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "hidden-zeros",
+          "type": "numeric",
+          "skills": ["computing.data-work.profile-table"],
+          "prompt": "The column “riders” has 200 rows, and its average is 27. Then you learn that 20 of the rows are 0 only because the counter was broken. What is the average of the trips that were counted?",
+          "answer": 30,
+          "unit": "riders",
+          "hints": [
+            {
+              "text": "The sum stays the same. What changes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The sum is 200 × 27 = 5,400. It belongs to 180 trips: 5,400 ÷ 180 = 30.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 27,
+              "feedback": "The broken rows are still in the count."
+            },
+            {
+              "answer": 24.3,
+              "feedback": "You divided 180 × 27 by 200. The sum is still 5,400."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-shape",
+      "type": "check",
+      "title": "What does the shape tell?",
+      "item": {
+        "id": "two-humps",
+        "type": "choice",
+        "skills": ["computing.data-work.profile-table"],
+        "prompt": "A table holds the length of 14 bus lines. Ten are between 5 and 12. Four are between 8,000 and 19,000. What is the best guess?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Four lines are extremely long.",
+            "feedback": "8,000 of what?"
+          },
+          {
+            "id": "b",
+            "text": "Four lengths were entered in meters, the others in kilometers."
+          },
+          {
+            "id": "c",
+            "text": "Four values are codes for “missing”.",
+            "feedback": "A code is one fixed value, and these differ."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What would turn 8,000 into 8?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8,000 meters are 8 kilometers, which fits the others. It is still only a guess until someone checks it.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "date-trap",
+          "type": "choice",
+          "skills": ["computing.data-work.profile-table"],
+          "prompt": "Which way to write a date can be read in only one way?",
+          "options": [
+            {
+              "id": "a",
+              "text": "2026-03-04"
+            },
+            {
+              "id": "b",
+              "text": "03/04/2026",
+              "feedback": "March 4 or April 3?"
+            },
+            {
+              "id": "c",
+              "text": "04.03.26",
+              "feedback": "Which number is the month?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one starts with the largest unit?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Year, month, day is the international standard, and it sorts correctly, too.",
+          "difficulty": 2.4,
+          "sources": ["sheets-paper"]
+        },
+        {
+          "id": "first-of-january",
+          "type": "choice",
+          "skills": ["computing.data-work.profile-table"],
+          "prompt": "In a list of 5,000 riders with a pass, 600 were born on January 1, 1990. What is the most likely reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Many people were born on that day.",
+              "feedback": "About 1 in 365 people has a birthday on any one day."
+            },
+            {
+              "id": "b",
+              "text": "The table has 600 double rows.",
+              "feedback": "Those would agree in the other columns as well."
+            },
+            {
+              "id": "c",
+              "text": "The form suggests this date, and people leave it."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who chose this date: the riders, or the form?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A spike at one value is often what the form fills in by itself. So for these 600, the date is unknown.",
+          "difficulty": 3.4,
+          "sources": ["cleaning"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you can find what is wrong. But what do you do with it? In “Fix it, empty it or leave it”, you decide case by case."
+    }
+  ]
+}
