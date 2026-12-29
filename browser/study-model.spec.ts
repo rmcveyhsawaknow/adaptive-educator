@@ -120,6 +120,28 @@ test('the detailed copy stands in the same place when the light one is missing',
   }).toPass()
 })
 
+test('the skin of a person can have another color, with the keyboard too', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, 'room=clinic&model=human-body')
+  const button = page.getByRole('button', { name: /^Change the color of the skin/ })
+  await expect(button).toHaveAccessibleName(/medium brown now$/)
+  const picture = () => page.locator('#stage').screenshot()
+  const before = await settled(picture)
+  await button.focus()
+  for (const name of ['brown', 'dark brown']) {
+    await page.keyboard.press('Enter')
+    await expect(button).toHaveAccessibleName(new RegExp(`is ${name} now$`))
+    await expect(page.getByRole('status').filter({ hasText: `The skin is ${name} now.` })).toHaveCount(1)
+  }
+  await pictures.poll(async () => (await picture()).equals(before)).toBe(false)
+})
+
+test('a model that is no person has no button for the skin', async ({ page }) => {
+  await open(page, 'room=workshop')
+  await expect(page.getByRole('button', { name: 'Turn the model to the left' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /color of the skin/ })).toHaveCount(0)
+})
+
 test('the model turns and comes closer with buttons, keys, the wheel and a drag', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page, 'room=workshop')

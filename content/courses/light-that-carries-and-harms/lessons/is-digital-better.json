@@ -1,0 +1,222 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "is-digital-better",
+  "title": "Is digital better?",
+  "summary": "Weigh the gains and the risks, and ask questions that can settle it.",
+  "skills": ["science.waves.digital-or-not"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-bits",
+        "type": "numeric",
+        "skills": ["science.waves.digital-or-not"],
+        "prompt": "5 volts mean 1, and 0 volts mean 0. You receive 0.9, 4.2, 0.3 and 3.8 volts. Which number is it?",
+        "answer": 5,
+        "hints": [
+          {
+            "text": "First make bits, and then add up the places 8, 4, 2 and 1.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0, 1, 0, 1: 4 + 1 = 5.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 10,
+            "feedback": "You read it from the wrong end. The first bit counts 8."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Letters and disks",
+      "body": "Your great-grandmother’s letters are 90 years old, and you can read them. Your aunt’s photos from 2003 are on a disk that no computer of yours can open. Which of the two was the better way to store something?"
+    },
+    {
+      "id": "gains",
+      "type": "text",
+      "title": "The gains",
+      "body": "What digital does well:\n\n- Copies are **exact**. The hundredth copy has the same bits as the first.\n- Errors can be found and **repaired**, if some bits are sent more than once.\n- It is easy to send, search and change by computer.",
+      "sources": ["digital"]
+    },
+    {
+      "id": "three",
+      "type": "example",
+      "title": "Repair by vote",
+      "problem": "Each bit is sent three times. You receive 1 1 0, then 0 0 0, then 0 1 1. What was sent?",
+      "work": ["Each group must have been three equal bits.", "Take the vote: two against one."],
+      "answer": "1, 0, 1. Two errors were found and repaired. The price: three times as much to send.",
+      "sources": ["digital"]
+    },
+    {
+      "id": "risks",
+      "type": "text",
+      "title": "The risks",
+      "body": "What can go wrong:\n\n- Something is **left out** when you turn a sound or picture into numbers. What falls between two measurements is lost.\n- It fails **all at once**. Analog gets worse slowly. Digital works perfectly, until it suddenly does not.\n- It can vanish or be stolen. One click erases or copies everything.\n- It needs a machine that still knows the format."
+    },
+    {
+      "id": "question",
+      "type": "text",
+      "title": "Ask a better question",
+      "body": "“Is digital better?” can’t be answered. Better for what? A good question names the **use** and something you can **measure** or check. “After 20 copies, can listeners still tell the copy from the original?” is one that a test can answer."
+    },
+    {
+      "id": "try-question",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "best-question",
+        "type": "choice",
+        "skills": ["science.waves.digital-or-not"],
+        "prompt": "A hospital wants to store its X-ray pictures digitally. Which question helps it the most to decide?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Do most people like a modern computer more than old film?",
+            "feedback": "That says nothing about how well the pictures are kept."
+          },
+          {
+            "id": "b",
+            "text": "Is digital the future?",
+            "feedback": "That can’t be checked."
+          },
+          {
+            "id": "c",
+            "text": "Can a doctor still open the file in 20 years?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one can be tested, and matters for this use?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It names the use, and it can be checked: with old files, and with the plans for new machines.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "copy-of-copy",
+          "type": "choice",
+          "skills": ["science.waves.digital-or-not"],
+          "prompt": "You copy a digital song, then copy the copy, and so on, 50 times. How does the last one sound?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Just like the first one"
+            },
+            {
+              "id": "b",
+              "text": "Much worse, with a lot of noise",
+              "feedback": "That is true for tapes."
+            },
+            {
+              "id": "c",
+              "text": "A bit slower",
+              "feedback": "Copying does not change the bits."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is copied: a wavy line, or numbers?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each copy has the same bits.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "vote-errors",
+          "type": "numeric",
+          "skills": ["science.waves.digital-or-not"],
+          "prompt": "Each bit is sent three times. You receive 1 0 1, then 0 0 1, then 1 1 1, then 1 1 0. The four bits that were sent make a number. Which one?",
+          "answer": 11,
+          "hints": [
+            {
+              "text": "First take the vote in each group.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "By vote: 1, 0, 1, 1. 8 + 2 + 1 = 11.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "Take the vote first. Then add up the places 8, 4, 2 and 1."
+            },
+            {
+              "answer": 13,
+              "feedback": "Look at the second and the third group again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "several",
+      "type": "check",
+      "title": "Gains and limits",
+      "item": {
+        "id": "digital-truths",
+        "type": "multi",
+        "skills": ["science.waves.digital-or-not"],
+        "prompt": "A museum turns its old sound tapes into digital files. Which statements are true? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Copies of the files will be exact."
+          },
+          {
+            "id": "b",
+            "text": "The files hold every detail of the tape.",
+            "feedback": "What falls between two measurements is lost."
+          },
+          {
+            "id": "c",
+            "text": "The noise on the old tapes is gone, once they are digital.",
+            "feedback": "Noise that was on the tape is measured along with the music."
+          },
+          {
+            "id": "d",
+            "text": "Somebody must make sure that the files can be opened later."
+          }
+        ],
+        "answers": ["a", "d"],
+        "hints": [
+          {
+            "text": "Think of the time before, during and after the measurement.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Digital copies are exact, but only from the moment of the measurement on.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A city wants to keep its records only as digital files and burn the paper. List one question that you would ask before you say yes. Say what answer would change your mind.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What could make the files useless?", "How could you check it?"],
+      "answer": "One good question: “How many copies are kept, in how many places, and when did somebody last test them?” If all copies stand in one building, I would say no, because one fire or one attack could take everything. If there are several, and they are tested each year, I would feel better about it. Other questions can be just as good, as long as they can be checked."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Signals often travel as light. But what **is** light? Next, you test the first model."
+    }
+  ]
+}

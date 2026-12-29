@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { gunzipSync } from 'node:zlib'
 import { readdirSync, readFileSync } from 'node:fs'
-import { Box3, Mesh, Raycaster, Vector3, type BufferGeometry, type Material, type Object3D } from 'three'
+import {
+  Box3,
+  Mesh,
+  Raycaster,
+  Vector3,
+  type BufferGeometry,
+  type Material,
+  type MeshLambertMaterial,
+  type Object3D,
+} from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { World } from '../../src/env/interaction/world'
 import {
@@ -17,6 +26,7 @@ import {
   viewsOf,
 } from '../../src/env/study/model'
 import { Finishes } from '../../src/env/study/finish'
+import { SKINS } from '../../src/env/study/skin'
 import { StudyModelView } from '../../src/env/study/view'
 import { build } from '../../art/study/petrol-engine'
 import { bump, CRANK, pose, ROD, VALVE_LIFT } from '../../art/study/petrol-engine-motion'
@@ -426,5 +436,69 @@ describe('the drawn petrol engine', async () => {
   it('refuses shapes that lack a part', () => {
     const more = { ...PETROL_ENGINE, parts: [...PETROL_ENGINE.parts, { ...part('piston'), id: 'turbo' }] }
     expect(() => new StudyModelView(more).dress(fresh, finishes)).toThrow(/no object for its part "turbo"/)
+  })
+})
+
+describe('the skin of a person', async () => {
+  const model = JSON.parse(readFileSync('content/models/human-body.json', 'utf8')) as StudyModel
+  const drawn = new StudyModelView(model)
+  const file = gunzipSync(readFileSync('content/models/media/human-body/low.glbz'))
+  const { scene } = await new GLTFLoader().parseAsync(new Uint8Array(file).buffer, '')
+  drawn.dress(scene, new Finishes('low'))
+  const materialOf = (part: string) => {
+    let found: MeshLambertMaterial | undefined
+    drawn.parts[part].traverse((node) => {
+      if (node instanceof Mesh && node.geometry.getAttribute('color')) found ??= node.material
+    })
+    return found!
+  }
+
+  it('takes each color that is offered, and gets its own back', () => {
+    const colors = SKINS.map(({ color }) => {
+      drawn.color(color)
+      return materialOf('skin').color.toArray().join()
+    })
+    expect(new Set(colors).size).toBe(SKINS.length)
+    drawn.color(undefined)
+    expect(materialOf('skin').color.getHex()).toBe(0xffffff)
+  })
+
+  it.each(['human-body', 'body-and-bones', 'body-and-organs', 'bending-arm'])(
+    'of %s hardly changes with the color that it was made with',
+    async (id) => {
+      const file = gunzipSync(readFileSync(`content/models/media/${id}/low.glbz`))
+      const { scene } = await new GLTFLoader().parseAsync(new Uint8Array(file).buffer, '')
+      const model = JSON.parse(readFileSync(`content/models/${id}.json`, 'utf8')) as StudyModel
+      expect(model.person).toBe(true)
+      const view = new StudyModelView(model)
+      view.dress(scene, new Finishes('low'))
+      view.color(SKINS.find(({ made }) => made)!.color)
+      const tints: number[] = []
+      view.object.traverse((node) => {
+        if (node instanceof Mesh && (node.material as Material).name === 'skin')
+          tints.push(...(node.material as MeshLambertMaterial).color.toArray())
+      })
+      expect(tints.length).toBeGreaterThan(0)
+      for (const tint of tints) expect(Math.abs(tint - 1)).toBeLessThan(0.03)
+    },
+  )
+
+  it('keeps the color when it gets a better copy of its shapes', async () => {
+    drawn.color(SKINS[0].color)
+    const before = materialOf('skin')
+    const better = gunzipSync(readFileSync('content/models/media/human-body/medium.glbz'))
+    drawn.dress(
+      (await new GLTFLoader().parseAsync(new Uint8Array(better).buffer, '')).scene,
+      new Finishes('low'),
+    )
+    const after = materialOf('skin')
+    expect(after).not.toBe(before)
+    for (const [i, share] of after.color.toArray().entries())
+      expect(share).toBeCloseTo(before.color.toArray()[i], 1)
+  })
+
+  it('leaves everything else as it is', () => {
+    drawn.color(SKINS[4].color)
+    for (const part of ['clothes', 'hair', 'eyes']) expect(materialOf(part).color.getHex()).toBe(0xffffff)
   })
 })

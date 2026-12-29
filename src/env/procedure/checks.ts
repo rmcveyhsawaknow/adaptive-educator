@@ -87,9 +87,10 @@ export class StepChecks {
         const isNext =
           wasDone(then.id) && this.#steps.some((step) => !wasDone(step.id) && this.matches(step, deed))
         if (isNext && ['place', 'connect'].includes(first.action)) return false
+        // Trying to start a locked machine leaves it off. What the try showed is what counts.
+        if (isSetting(first) || this.#showsMore(first)) return !this.passes(first)
         // Gear that was taken off again protects nobody.
         if (LASTING.has(first.action)) return !this.holds(first)
-        if (isSetting(first)) return !this.passes(first)
         return !wasDone(first.id)
       }
     }
@@ -142,6 +143,15 @@ export class StepChecks {
       tool === this.material(deed.target) &&
       target === this.material(deed.with) &&
       this.#world.thing(deed.target).equipment === this.#world.thing(deed.with).equipment
+    )
+  }
+
+  /** The step turns a switch to see something else, such as a press on start that tells if a machine is locked. */
+  #showsMore({ action, target, check }: Step): boolean {
+    return (
+      (action === 'switch-on' || action === 'switch-off') &&
+      check.type !== 'done' &&
+      !this.units(target).some((id) => this.#hasControl(id, check.property))
     )
   }
 

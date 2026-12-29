@@ -1,0 +1,213 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "both-ways-at-once",
+  "title": "Both ways at once",
+  "summary": "Explain what happens when a reaction can also go backward.",
+  "skills": ["science.matter.reversible-reactions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-backward",
+        "type": "choice",
+        "skills": ["science.matter.reaction-energy"],
+        "prompt": "A reaction gives out 40 kilojoules on its way forward. What about the way back?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It takes in 40 kilojoules."
+          },
+          {
+            "id": "b",
+            "text": "It also gives out 40.",
+            "feedback": "Then you could get energy from nothing by going back and forth."
+          },
+          {
+            "id": "c",
+            "text": "It takes in nothing, because a catalyst is missing.",
+            "feedback": "A catalyst changes only the hill."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Read the energy drawing from right to left.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The way back goes from the lower end up to the higher start.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Why does it never finish?",
+      "body": "You mix nitrogen and hydrogen in a closed steel vessel, and ammonia forms. You wait a day, a month, a year. But the gas never turns into pure ammonia. Did the reaction stop?"
+    },
+    {
+      "id": "reversible",
+      "type": "text",
+      "title": "There and back",
+      "body": "It did not stop. Ammonia also falls apart again into nitrogen and hydrogen. A reaction that can go both ways is **reversible**. We write it with two arrows: N₂ + 3 H₂ ⇌ 2 NH₃.",
+      "sources": ["equilibrium"]
+    },
+    {
+      "id": "game",
+      "type": "text",
+      "title": "A game with 16 squares",
+      "body": "You can play this with 16 paper squares, blue on one side and orange on the other. All start blue. In each round, roll a die for each square. A blue one turns orange with a 4, 5 or 6. An orange one turns blue only with a 6. So the way to orange is three times as easy.",
+      "sources": ["equilibrium"]
+    },
+    {
+      "id": "settles",
+      "type": "image",
+      "title": "It settles",
+      "image": {
+        "src": "media/settles.svg",
+        "alt": "A graph over ten rounds. The orange line climbs from 0 and levels off at 12 squares. The blue line falls from 16 and levels off at 4."
+      },
+      "body": "This is what you get on average. At first, many blue squares turn, and orange grows fast. Then there are more orange squares, so more of them turn **back**. After some rounds, the numbers settle at about 12 orange and 4 blue.",
+      "sources": ["equilibrium"]
+    },
+    {
+      "id": "balance",
+      "type": "example",
+      "title": "Two there, two back",
+      "problem": "Why does it settle at 12 and 4?",
+      "work": [
+        "Of 12 orange squares, one in six turns back: 2 in each round.",
+        "Of 4 blue squares, one in two turns orange: 2 in each round."
+      ],
+      "answer": "Two go there and two come back. The numbers stay the same, although squares still turn. This is **dynamic equilibrium**.",
+      "sources": ["equilibrium"]
+    },
+    {
+      "id": "closed",
+      "type": "text",
+      "title": "Equally fast, not equally much",
+      "body": "Two things to remember. In equilibrium, both ways go equally **fast**. That does not mean that there is equally **much** of both. And it works only in a **closed** vessel. If the product escapes, there is nothing that could turn back.",
+      "sources": ["equilibrium"]
+    },
+    {
+      "id": "try-settle",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "settle-other",
+        "type": "numeric",
+        "skills": ["science.matter.reversible-reactions"],
+        "prompt": "New rules for 20 squares: a blue one turns orange with the chance 1 in 6. An orange one turns blue with the chance 4 in 6. How many squares are **orange** once it has settled?",
+        "answer": 4,
+        "hints": [
+          {
+            "text": "The way back is four times as easy. So there must be four times as many blue ones.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With 4 orange and 16 blue, 16 ÷ 6 turn each way. That is the same as 4 × 4 ÷ 6.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 16,
+            "feedback": "Those are the blue ones. The way back to blue is easier."
+          },
+          {
+            "answer": 5,
+            "feedback": "There are four blue ones for each orange one. That makes five shares."
+          },
+          {
+            "answer": 10,
+            "feedback": "Equally fast does not mean equally many."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "what-is-equal",
+          "type": "choice",
+          "skills": ["science.matter.reversible-reactions"],
+          "prompt": "A reversible reaction in a closed vessel has reached equilibrium. What is the same?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How much there is of each substance",
+              "feedback": "There can be a lot of one and little of the other."
+            },
+            {
+              "id": "b",
+              "text": "Nothing moves any more",
+              "feedback": "Molecules go on reacting both ways."
+            },
+            {
+              "id": "c",
+              "text": "How fast it goes forward and backward"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What was the same in the game, once it had settled?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "As much forms each second as falls apart.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "start-orange",
+          "type": "choice",
+          "skills": ["science.matter.reversible-reactions"],
+          "prompt": "In the first game, you start with 16 **orange** squares instead of blue ones. The rules stay the same. Where does it settle?",
+          "options": [
+            {
+              "id": "a",
+              "text": "At about 12 orange and 4 blue"
+            },
+            {
+              "id": "b",
+              "text": "At about 4 orange and 12 blue",
+              "feedback": "The rules decide, not the start."
+            },
+            {
+              "id": "c",
+              "text": "It stays at 16 orange",
+              "feedback": "Each orange square turns blue with the chance 1 in 6."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What decides the balance: the start, or the rules?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The chances for each square are the same as before. So the balance is the same.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A soda bottle with a tight cap stays fizzy for months. Gas leaves the liquid, and gas goes back in. What changes once you take the cap off?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Is the bottle a closed vessel now?", "What happens to the way back?"],
+      "answer": "With the cap on, gas leaves the liquid just as fast as it goes back in. That is an equilibrium. Without the cap, the gas escapes into the room, so hardly any can go back. The way out goes on, and the soda goes flat.",
+      "sources": ["equilibrium"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The balance is no fate. Next, you learn how to push it."
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "light-in-packets",
+  "title": "Light in packets",
+  "summary": "Use photons to explain how light frees electrons from a metal.",
+  "skills": ["science.waves.two-models-of-light"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-stripes",
+        "type": "choice",
+        "skills": ["science.waves.two-models-of-light"],
+        "prompt": "Which finding speaks **for** the wave model of light?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Behind two slits, there are dark stripes."
+          },
+          {
+            "id": "b",
+            "text": "Light can be bright or weak, just as you like.",
+            "feedback": "Balls could do that, too: many or few."
+          },
+          {
+            "id": "c",
+            "text": "Light moves in straight lines.",
+            "feedback": "Balls could do that as well."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What can waves do that balls can’t?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only waves can cancel out.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The stubborn metal",
+      "body": "Shine light on a clean metal, and electrons can fly out. Now take a red lamp. Nothing. Take a red lamp a thousand times as bright. Still nothing. Then take a weak violet lamp. Electrons, at once! What is going on?",
+      "sources": ["two-models"]
+    },
+    {
+      "id": "brighter",
+      "type": "image",
+      "title": "Prediction and data",
+      "image": {
+        "src": "media/brighter.svg",
+        "alt": "A graph. The dashed line of the wave model climbs with the brightness of the lamp. Six measured dots all lie at the same height, 1.5."
+      },
+      "body": "A brighter wave carries more energy. So the wave model predicts that a brighter lamp gives each electron more energy: the dashed line. The dots show what you measure. The numbers are made up, but real ones behave like this. Brighter light frees more electrons, but none of them is faster. The model fails.",
+      "sources": ["two-models", "photon-notes"]
+    },
+    {
+      "id": "photon",
+      "type": "text",
+      "title": "One photon, one electron",
+      "body": "In 1905, Albert Einstein used another picture. Light gives off its energy only in packets, called **photons**. One photon gives all of its energy to one electron. The energy of a photon depends on the **frequency** of the light: twice the frequency, twice the energy.\n\n$E = h \\cdot f$\n\nHere, h is a fixed, very small number.",
+      "sources": ["photon-notes"]
+    },
+    {
+      "id": "ev",
+      "type": "text",
+      "title": "A tiny unit",
+      "body": "Such tiny energies are counted in **electron volts**, eV. If you know the wavelength in nanometers, there is a short way: energy in eV = 1,240 ÷ wavelength. For blue light of 450 nm, that is 1,240 ÷ 450 = 2.8 eV.",
+      "sources": ["light", "photon-notes"]
+    },
+    {
+      "id": "free",
+      "type": "image",
+      "title": "Sodium",
+      "image": {
+        "src": "media/free.svg",
+        "alt": "A table for sodium. Red photons have 1.9 eV and free no electron. Green 2.4 eV leaves 0.1 eV. Blue 2.8 eV leaves 0.5 eV. Violet 3.1 eV leaves 0.8 eV."
+      },
+      "body": "To free an electron from sodium takes 2.3 eV. A red photon has only 1.9. A million red photons don’t help, because each electron takes one photon at a time. A blue photon has 2.8. It frees an electron, and 0.5 eV are left over for its motion.",
+      "sources": ["metals", "photon-notes"]
+    },
+    {
+      "id": "zinc",
+      "type": "example",
+      "title": "Zinc needs more",
+      "problem": "To free an electron from zinc takes 4.3 eV. Can light of 400 nm do it? And light of 250 nm?",
+      "work": [
+        "400 nm: 1,240 ÷ 400 = 3.1 eV. Not enough.",
+        "250 nm: 1,240 ÷ 250 = 5.0 eV. 5.0 − 4.3 = 0.7 eV."
+      ],
+      "answer": "Only the light of 250 nm. It is ultraviolet. The fastest electrons have about 0.7 eV.",
+      "sources": ["metals"]
+    },
+    {
+      "id": "try-photon",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "left-over",
+        "type": "numeric",
+        "skills": ["science.waves.two-models-of-light"],
+        "prompt": "To free an electron from a metal takes 2.1 eV. A photon of violet light has 3.0 eV. How much energy is left for the motion of the electron?",
+        "answer": 0.9,
+        "unit": "eV",
+        "hints": [
+          {
+            "text": "One photon gives all its energy to one electron.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3.0 − 2.1.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 5.1,
+            "feedback": "Part of the energy is used up to free the electron."
+          },
+          {
+            "answer": 3,
+            "feedback": "It takes 2.1 eV just to get out."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "brighter-lamp",
+          "type": "choice",
+          "skills": ["science.waves.two-models-of-light"],
+          "prompt": "Blue light frees electrons from a metal. You make the blue lamp **brighter**. What changes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The electrons get faster.",
+              "feedback": "Each photon has the same energy as before."
+            },
+            {
+              "id": "b",
+              "text": "More electrons come out each second."
+            },
+            {
+              "id": "c",
+              "text": "Nothing at all.",
+              "feedback": "More photons arrive."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does a brighter lamp have more of?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More photons free more electrons. Each photon is as strong as before.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "threshold-wavelength",
+          "type": "numeric",
+          "skills": ["science.waves.two-models-of-light"],
+          "prompt": "To free an electron from a metal takes 2.48 eV. What is the **longest** wavelength that can do it, in nanometers?",
+          "answer": 500,
+          "unit": "nm",
+          "hints": [
+            {
+              "text": "At the limit, the photon has just 2.48 eV.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,240 ÷ 2.48 = 500.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 3075,
+              "feedback": "Divide 1,240 by the energy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Explain to a friend why a very bright red lamp frees no electrons from zinc, but a weak ultraviolet lamp does. Use the word photon.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What does brightness change?", "What does the color change?"],
+      "answer": "The bright red lamp sends out very many photons, but each one is too weak. An electron takes one photon at a time, so it never gets enough. The weak ultraviolet lamp sends only a few photons, but each one has enough energy to free an electron. So color decides **whether** electrons come out, and brightness decides **how many**.",
+      "sources": ["photon-notes"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "So is light a wave, or is it packets? Next, you decide test by test."
+    }
+  ]
+}

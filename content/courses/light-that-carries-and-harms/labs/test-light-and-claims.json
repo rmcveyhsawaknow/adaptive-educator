@@ -1,0 +1,545 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "test-light-and-claims",
+  "minutes": 30,
+  "title": "Test light, test claims",
+  "summary": "Read a message through noise, test two models of light against data, look into an X-ray tube, and judge five claims.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.waves.digital-or-not",
+    "science.waves.two-models-of-light",
+    "science.waves.radiation-claims"
+  ],
+  "difficulty": 2.2,
+  "goal": "On the work table are number lines, two graphs, charts and cards. The X-ray tube stands on its own stand. The data are made up, but they behave like real ones. Do the parts in order.\n\n1. **Read the message.** 5 volts mean 1, and 0 volts mean 0. These voltages arrive: 4.3, 0.8, 3.9 and 3.1. Turn them into bits. The places count 8, 4, 2 and 1. Show the number on the line “Message”. Then put the card with the copy that is still **exactly** like its original on the chart “Exact copy”.\n2. **Which model?** Put each of the four findings on the chart “Waves explain it” or “Photons explain it”.\n3. **Brighter light.** On the graph “Brighter”, across is how bright the lamp is, and up is the energy of the fastest electrons, in eV. The dots are data. Fit the line: set its slope, and then its height at 0.\n4. **Stronger photons.** On the graph “Stronger photons”, across is the energy of one photon, and up is the energy of the fastest electrons, both in eV. Fit the line again. Where it crosses zero, a photon can just free an electron. Show this energy on the line “Just enough”. Then put the card with the idea that fits **both** graphs on the chart “My model”.\n5. **Look into the tube.** Cut the X-ray tube open. Set the voltage at which the strongest photons have **90 keV**. Set the step in which the X-rays are made. Then look closely at the part that stops the electrons.\n6. **Judge the claims.** Put each of the five claims on the chart “Holds up” or “Does not hold up”.",
+  "materials": [
+    {
+      "id": "message",
+      "name": "Line “Message”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 15,
+        "step": 1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "exact",
+      "name": "Chart “Exact copy”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "file-card",
+      "name": "Card: The 100th copy of a digital photo file",
+      "equipment": "card"
+    },
+    {
+      "id": "tape-card",
+      "name": "Card: The 100th copy of a copy on tape",
+      "equipment": "card"
+    },
+    {
+      "id": "paper-card",
+      "name": "Card: A photocopy of a photocopy",
+      "equipment": "card"
+    },
+    {
+      "id": "wave-chart",
+      "name": "Chart “Waves explain it”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "photon-chart",
+      "name": "Chart “Photons explain it”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "dark-card",
+      "name": "Card: Light from two mirrors meets, and it gets dark",
+      "equipment": "card"
+    },
+    {
+      "id": "spread-card",
+      "name": "Card: Light spreads out behind a very narrow slit",
+      "equipment": "card"
+    },
+    {
+      "id": "dot-card",
+      "name": "Card: Very weak light makes single dots on a chip",
+      "equipment": "card"
+    },
+    {
+      "id": "uv-card",
+      "name": "Card: Weak UV frees electrons, bright yellow light does not",
+      "equipment": "card"
+    },
+    {
+      "id": "brighter-graph",
+      "name": "Graph “Brighter”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 6,
+        "x-step": 1,
+        "y-from": 0,
+        "y-to": 6,
+        "y-step": 1,
+        "points": 0,
+        "lines": 1,
+        "slope-step": 0.5,
+        "start-slope": 1,
+        "dot-1-x": 1,
+        "dot-1-y": 3,
+        "dot-2-x": 2,
+        "dot-2-y": 3,
+        "dot-3-x": 4,
+        "dot-3-y": 3,
+        "dot-4-x": 6,
+        "dot-4-y": 3
+      }
+    },
+    {
+      "id": "stronger-graph",
+      "name": "Graph “Stronger photons”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 8,
+        "x-step": 1,
+        "y-from": -4,
+        "y-to": 6,
+        "y-step": 1,
+        "points": 0,
+        "lines": 1,
+        "slope-step": 0.5,
+        "start-slope": 2,
+        "dot-1-x": 3,
+        "dot-1-y": 1,
+        "dot-2-x": 4,
+        "dot-2-y": 2,
+        "dot-3-x": 6,
+        "dot-3-y": 4,
+        "dot-4-x": 7,
+        "dot-4-y": 5
+      }
+    },
+    {
+      "id": "enough",
+      "name": "Line “Just enough”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 8,
+        "step": 0.5,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "my-model",
+      "name": "Chart “My model”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "packet-idea",
+      "name": "Card: Each electron takes one packet of energy",
+      "equipment": "card"
+    },
+    {
+      "id": "wave-idea",
+      "name": "Card: A brighter wave gives each electron more energy",
+      "equipment": "card"
+    },
+    {
+      "id": "tube",
+      "name": "X-ray tube",
+      "equipment": "study-model",
+      "model": "x-ray-tube"
+    },
+    {
+      "id": "holds",
+      "name": "Chart “Holds up”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "fails",
+      "name": "Chart “Does not hold up”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "warm-claim",
+      "name": "Card: Radio waves from a phone can warm the skin a little",
+      "equipment": "card"
+    },
+    {
+      "id": "red-claim",
+      "name": "Card: A very bright red lamp knocks electrons out of atoms in your body",
+      "equipment": "card"
+    },
+    {
+      "id": "sun-claim",
+      "name": "Card: Ultraviolet rays from the sun can change DNA",
+      "equipment": "card"
+    },
+    {
+      "id": "xray-claim",
+      "name": "Card: One X-ray photon can knock an electron out of an atom",
+      "equipment": "card"
+    },
+    {
+      "id": "fiveg-card",
+      "name": "Card: 5G waves are ionizing, because 5G is new and fast",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "read-stage",
+      "title": "Read the message",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "show-message",
+          "instruction": "5 volts mean 1. These voltages arrive: 4.3, 0.8, 3.9 and 3.1. Show the number on the line “Message”.",
+          "action": "set",
+          "target": "message",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 11
+          },
+          "hint": "Is each one above or below 2.5 volts? The places count 8, 4, 2 and 1.",
+          "feedback": "First make four bits. Then add up what the places count.",
+          "stays": true
+        },
+        {
+          "id": "put-copy",
+          "instruction": "Which copy is still exactly like its original? Put the card on the chart “Exact copy”.",
+          "action": "place",
+          "target": "file-card",
+          "to": "exact",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is copied: a picture or a sound, or bits?",
+          "feedback": "Here, a little gets lost or added each time.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "sort-stage",
+      "title": "Which model?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-dark-card",
+          "instruction": "Light from two mirrors meets, and it gets dark. Which model explains it? Put the card on its chart.",
+          "action": "place",
+          "target": "dark-card",
+          "to": "wave-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about how light travels, or about how it gives off energy?",
+          "feedback": "Can waves do this? Can single packets do it?"
+        },
+        {
+          "id": "put-dot-card",
+          "instruction": "Very weak light makes single dots on a chip. Which model explains it? Put the card on its chart.",
+          "action": "place",
+          "target": "dot-card",
+          "to": "photon-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about how light travels, or about how it gives off energy?",
+          "feedback": "Can waves do this? Can single packets do it?"
+        },
+        {
+          "id": "put-spread-card",
+          "instruction": "Light spreads out behind a very narrow slit. Which model explains it? Put the card on its chart.",
+          "action": "place",
+          "target": "spread-card",
+          "to": "wave-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about how light travels, or about how it gives off energy?",
+          "feedback": "Can waves do this? Can single packets do it?"
+        },
+        {
+          "id": "put-uv-card",
+          "instruction": "Weak UV frees electrons, bright yellow light does not. Which model explains it? Put the card on its chart.",
+          "action": "place",
+          "target": "uv-card",
+          "to": "photon-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about how light travels, or about how it gives off energy?",
+          "feedback": "Can waves do this? Can single packets do it?"
+        }
+      ]
+    },
+    {
+      "id": "fit-stage",
+      "title": "Test the models",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "flat-slope",
+          "instruction": "On the graph “Brighter”, set the slope of the line so that it runs like the dots.",
+          "action": "set",
+          "target": "brighter-graph",
+          "check": {
+            "type": "equals",
+            "property": "slope",
+            "value": 0
+          },
+          "hint": "Do the dots climb when the lamp gets brighter?",
+          "feedback": "Compare the first dot and the last one. Which is higher?"
+        },
+        {
+          "id": "flat-start",
+          "instruction": "Now set its height at 0, so that the line goes through the dots.",
+          "action": "set",
+          "target": "brighter-graph",
+          "check": {
+            "type": "equals",
+            "property": "start",
+            "value": 3
+          },
+          "hint": "How high do the dots lie?",
+          "feedback": "The line is above or below the dots."
+        },
+        {
+          "id": "climb-slope",
+          "instruction": "On the graph “Stronger photons”, set the slope of the line so that it runs like the dots.",
+          "action": "set",
+          "target": "stronger-graph",
+          "check": {
+            "type": "equals",
+            "property": "slope",
+            "value": 1
+          },
+          "hint": "Go 1 across. How far up do the dots go?",
+          "feedback": "Compare the dots at 3 and at 4."
+        },
+        {
+          "id": "climb-start",
+          "instruction": "Now set its height at 0, so that the line goes through the dots.",
+          "action": "set",
+          "target": "stronger-graph",
+          "check": {
+            "type": "equals",
+            "property": "start",
+            "value": -2
+          },
+          "hint": "Go back from the dot at 3, three steps to the left.",
+          "feedback": "The line is above or below the dots."
+        },
+        {
+          "id": "show-enough",
+          "instruction": "Which photon can just free an electron? Show its energy on the line “Just enough”.",
+          "action": "set",
+          "target": "enough",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 2
+          },
+          "hint": "Then nothing is left for the motion of the electron. Where does the line cross zero?",
+          "feedback": "Look for the place where the line is at height 0.",
+          "stays": true
+        },
+        {
+          "id": "put-idea",
+          "instruction": "Which idea fits both graphs? Put the card on the chart “My model”.",
+          "action": "place",
+          "target": "packet-idea",
+          "to": "my-model",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What did a brighter lamp change about the energy of an electron?",
+          "feedback": "Compare this idea with the first graph.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "tube-stage",
+      "title": "Look into the tube",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Cut the X-ray tube open.",
+          "action": "set",
+          "target": "tube",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the model.",
+          "feedback": "This is not the cut view yet.",
+          "stays": true
+        },
+        {
+          "id": "set-volts",
+          "instruction": "Set the voltage at which the strongest photons have 90 keV.",
+          "action": "set",
+          "target": "tube",
+          "check": {
+            "type": "equals",
+            "property": "voltage",
+            "value": 90
+          },
+          "hint": "One electron gives at most all its energy to one photon.",
+          "feedback": "Read the line about the photon again.",
+          "stays": true
+        },
+        {
+          "id": "go-stop",
+          "instruction": "Set the step in which the X-rays are made.",
+          "action": "set",
+          "target": "tube",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "X-rays are made when something very fast suddenly loses its speed.",
+          "feedback": "Not this step. Read what happens to the electrons.",
+          "stays": true
+        },
+        {
+          "id": "find-target",
+          "instruction": "Which part stops the electrons? Look closely at it.",
+          "action": "inspect",
+          "target": "tube-target",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is slanted, so that the X-rays go down.",
+          "feedback": "Follow the electrons to the end of their way.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "claim-stage",
+      "title": "Judge the claims",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-warm-claim",
+          "instruction": "“Radio waves from a phone can warm the skin a little.” Does this hold up? Put the card on its chart.",
+          "action": "place",
+          "target": "warm-claim",
+          "to": "holds",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How strong is one photon of this kind? What can it do?",
+          "feedback": "Ask which radiation it is, and what one of its photons can do."
+        },
+        {
+          "id": "put-red-claim",
+          "instruction": "“A very bright red lamp knocks electrons out of atoms in your body.” Does this hold up? Put the card on its chart.",
+          "action": "place",
+          "target": "red-claim",
+          "to": "fails",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How strong is one photon of this kind? What can it do?",
+          "feedback": "Ask which radiation it is, and what one of its photons can do."
+        },
+        {
+          "id": "put-xray-claim",
+          "instruction": "“One X-ray photon can knock an electron out of an atom.” Does this hold up? Put the card on its chart.",
+          "action": "place",
+          "target": "xray-claim",
+          "to": "holds",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How strong is one photon of this kind? What can it do?",
+          "feedback": "Ask which radiation it is, and what one of its photons can do."
+        },
+        {
+          "id": "put-fiveg-card",
+          "instruction": "“5G waves are ionizing, because 5G is new and fast.” Does this hold up? Put the card on its chart.",
+          "action": "place",
+          "target": "fiveg-card",
+          "to": "fails",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How strong is one photon of this kind? What can it do?",
+          "feedback": "Ask which radiation it is, and what one of its photons can do."
+        },
+        {
+          "id": "put-sun-claim",
+          "instruction": "“Ultraviolet rays from the sun can change DNA.” Does this hold up? Put the card on its chart.",
+          "action": "place",
+          "target": "sun-claim",
+          "to": "holds",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How strong is one photon of this kind? What can it do?",
+          "feedback": "Ask which radiation it is, and what one of its photons can do."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 30,
+    "passScore": 0.7
+  },
+  "sources": ["digital", "photon-notes", "tube", "matter", "phones"],
+  "place": {
+    "bay": "discovery-table"
+  }
+}
