@@ -1,0 +1,224 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-day-at-the-port",
+  "minutes": 15,
+  "title": "A day at the port",
+  "summary": "Load a ship so that the trip pays off, look inside, and find out who gains and who pays.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "social-studies.economics.linked-countries",
+    "social-studies.economics.side-effects",
+    "social-studies.economics.money-helpers"
+  ],
+  "difficulty": 0,
+  "goal": "Ghana sends bags and cocoa across the sea. We made up the numbers.\n\n1. *The ship.* A trip costs a lot, even if the ship is nearly empty. Load the ship with just enough containers so that the trip brings in **more** than it costs. Set it to the lowest number that works. Then open the ship, and find the engine.\n2. *Who feels it?* On the tray “Gains,” put the two who gain from this trade. On the tray “Pays, but does not trade,” put the two who have an **external cost**.\n3. *Helpers.* On the tray “Insurance pays,” put the one loss that insurance can cover. Cards that do not fit stay on the table.",
+  "materials": [
+    {
+      "id": "trade-ship",
+      "name": "Ship",
+      "equipment": "study-model",
+      "model": "container-ship"
+    },
+    {
+      "id": "gains",
+      "name": "Tray “Gains”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "outside",
+      "name": "Tray “Pays, but does not trade”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "insured",
+      "name": "Tray “Insurance pays”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "fisher",
+      "name": "A fisher: smoke from the port, and fewer fish",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sewer",
+      "name": "A bag maker who sells abroad",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sleeper",
+      "name": "A neighbor who cannot sleep because of the trucks",
+      "equipment": "word-card"
+    },
+    {
+      "id": "dock",
+      "name": "A dock worker with more ships to unload",
+      "equipment": "word-card"
+    },
+    {
+      "id": "fire",
+      "name": "A fire burns the bags. Mother has paid a premium.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "fashion",
+      "name": "Nobody likes the color of the bags.",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "load",
+      "title": "Load the ship",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-boxes",
+          "instruction": "The ship tells you what a trip costs and what it brings in. Set the containers to the **lowest** number at which it brings in more than it costs. Then check.",
+          "action": "set",
+          "target": "trade-ship",
+          "check": {
+            "type": "equals",
+            "property": "boxes",
+            "value": 6
+          },
+          "hint": "Start at 4, and go up one step at a time. Read both numbers each time.",
+          "feedback": "Compare the two numbers: the income has to be higher than the cost. And try one step lower: does it still work?"
+        },
+        {
+          "id": "open-ship",
+          "instruction": "Now look inside. Set the view to cut open.",
+          "action": "set",
+          "target": "trade-ship",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "Look for the setting for the view.",
+          "feedback": "Choose the view that cuts the ship open."
+        },
+        {
+          "id": "find-engine",
+          "instruction": "The engine costs money on each trip, full or empty. Find it.",
+          "action": "inspect",
+          "target": "trade-ship-engine",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is low, near the back.",
+          "feedback": "That is another part. The engine is low, near the back.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "touch",
+      "title": "Who feels it?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-sewer",
+          "instruction": "Does the bag maker gain from this trade? If so, put the card on the right tray.",
+          "action": "place",
+          "target": "sewer",
+          "to": "gains",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "She has more people who can buy her bags.",
+          "feedback": "Read the card again. Does this person gain or lose when bags are sold abroad?",
+          "stays": true
+        },
+        {
+          "id": "put-dock",
+          "instruction": "Does the dock worker gain? Put the card on the right tray.",
+          "action": "place",
+          "target": "dock",
+          "to": "gains",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "More ships mean more work.",
+          "feedback": "Read the card again. Does this person gain or lose when bags are sold abroad?",
+          "stays": true
+        },
+        {
+          "id": "put-fisher",
+          "instruction": "The fisher neither buys nor sells the bags. Put the card where it belongs.",
+          "action": "place",
+          "target": "fisher",
+          "to": "outside",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What happens to the fish?",
+          "feedback": "Who has a cost, but is not part of the trade?",
+          "stays": true
+        },
+        {
+          "id": "put-sleeper",
+          "instruction": "One more person pays with something, but does not trade. Find the card, and put it on the same tray.",
+          "action": "place",
+          "target": "sleeper",
+          "to": "outside",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Think of the noise.",
+          "feedback": "Who has a cost, but is not part of the trade?",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "title": "Insurance",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-fire",
+          "instruction": "Which loss can insurance cover? Put that card on the tray.",
+          "action": "place",
+          "target": "fire",
+          "to": "insured",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Look for the word “premium.”",
+          "feedback": "Insurance helps with a sudden loss that the plan covers. It does not make people like a color.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 15
+  },
+  "sources": ["fed-ext", "naic", "stl-trade"]
+}

@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "say-it-your-way",
+  "title": "Say it your way",
+  "summary": "Retell what you heard in your own words, short and true.",
+  "skills": ["ela.speaking.heard-main-ideas"],
+  "modalities": ["listen", "read", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-main",
+        "type": "choice",
+        "skills": ["ela.speaking.heard-main-ideas"],
+        "prompt": "A speaker says: “Our library lends tools. You can borrow a drill, a ladder, or a sewing machine. It is free.” What is the main idea?",
+        "options": [
+          {
+            "id": "a",
+            "text": "You can borrow a ladder if you need to climb up.",
+            "feedback": "That is one of the examples."
+          },
+          {
+            "id": "b",
+            "text": "You can borrow tools for free at the library."
+          },
+          {
+            "id": "c",
+            "text": "Drills are useful.",
+            "feedback": "Does the speaker say that?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do a drill, a ladder, and a sewing machine have in common?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The drill, the ladder and the sewing machine are examples of tools.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "talk",
+      "type": "narrated",
+      "title": "Listen: the sea otter",
+      "transcript": "A sea otter lives in cold water, but it has no thick layer of fat, as most sea mammals do. What keeps it warm? Its fur. The hair is so dense that the cold water stays out. An otter also has to eat a lot. Each day, it eats about one fourth of its own weight.",
+      "sources": ["doi-otter"]
+    },
+    {
+      "id": "para",
+      "type": "text",
+      "title": "In your own words",
+      "body": "To **paraphrase** is to say the same thing in your own words. Not: “The hair is so dense that the cold water stays out.” But: “Its thick fur works like a raincoat.” The fact stays. The words are yours.",
+      "sources": ["ccss-sl3", "ccss-sl4", "ccss-sl5"]
+    },
+    {
+      "id": "sum",
+      "type": "text",
+      "title": "Sum up",
+      "body": "To **sum up** is to tell only the main points. Ben sums up the talk about the kiwi: “A kiwi looks for food at night. It finds it by smell.” Two sentences for the whole talk.",
+      "sources": ["ccss-sl3", "ccss-sl4", "ccss-sl5"]
+    },
+    {
+      "id": "true",
+      "type": "text",
+      "title": "Keep it true",
+      "body": "Keep it true. Ben must not say, “Sea otters are always cold.” The talk did not say so. If you are not sure, ask, or listen once more.",
+      "sources": ["ccss-sl3", "ccss-sl4", "ccss-sl5"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Paraphrase: “Each day, it eats about one fourth of its own weight.”",
+      "work": [
+        "What does it mean? One fourth is a lot.",
+        "Think of something to compare it with: a child of 80 pounds would eat 20 pounds of food a day."
+      ],
+      "answer": "“An otter eats so much that a child of 80 pounds would have to eat 20 pounds a day to keep up.”",
+      "sources": ["doi-otter"]
+    },
+    {
+      "id": "try-para",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "para-otter",
+        "type": "choice",
+        "skills": ["ela.speaking.heard-main-ideas"],
+        "prompt": "Speaker: “A sea otter lives in cold water, but it has no thick layer of fat, as most sea mammals do. What keeps it warm? Its fur. The hair is so dense that the cold water stays out. An otter also has to eat a lot. Each day, it eats about one fourth of its own weight.” Which sentence sums this up in **new words** and stays true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The hair is so dense that the cold water stays out.",
+            "feedback": "Compare it with the talk, word by word."
+          },
+          {
+            "id": "b",
+            "text": "Sea otters freeze because they are so thin.",
+            "feedback": "Does the talk say that they freeze?"
+          },
+          {
+            "id": "c",
+            "text": "Thick fur keeps the otter warm, and it needs a lot of food."
+          },
+          {
+            "id": "d",
+            "text": "Otters like to swim in cold water all day long, and they are very cute.",
+            "feedback": "Did the speaker say that?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "It has to be true, and it has to be new.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It has both main points, and the words are new.",
+        "difficulty": -0.6,
+        "sources": ["doi-otter"]
+      },
+      "others": [
+        {
+          "id": "para-kiwi",
+          "type": "choice",
+          "skills": ["ela.speaking.heard-main-ideas"],
+          "prompt": "Speaker: “A kiwi comes out from dusk to dawn.” Which one says the **same** in other words?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is awake at night."
+            },
+            {
+              "id": "b",
+              "text": "It sleeps at night.",
+              "feedback": "When is “from dusk to dawn”?"
+            },
+            {
+              "id": "c",
+              "text": "It gets up at noon to eat.",
+              "feedback": "Is it dark at noon?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When is it dark?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From dusk to dawn it is night.",
+          "difficulty": -1.1,
+          "sources": ["zoo-kiwi"]
+        },
+        {
+          "id": "para-added",
+          "type": "choice",
+          "skills": ["ela.speaking.heard-main-ideas"],
+          "prompt": "Speaker: “Some tuatara live for up to 100 years.” Which student **changed** what the speaker said?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“There are tuatara that get to be 100.”",
+              "feedback": "That is what the speaker said."
+            },
+            {
+              "id": "b",
+              "text": "“Every tuatara lives for 100 years.”"
+            },
+            {
+              "id": "c",
+              "text": "“A few tuatara may live for a whole century.”",
+              "feedback": "A century is 100 years."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look for small words such as “some.”",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Some” and “up to” are gone. So the sentence is not true any more.",
+          "difficulty": -0.1,
+          "sources": ["doc-tuatara"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Two sentences",
+      "problem": "Sum up the talk about the sea otter in two sentences, in your own words.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["How does it stay warm?", "What does it have to do each day?"],
+      "answer": "“A sea otter has no thick fat, so its fur has to keep it warm. It eats a lot each day to have enough heat.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: is the speaker right?"
+    }
+  ]
+}

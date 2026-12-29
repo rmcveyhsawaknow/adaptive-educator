@@ -1,0 +1,219 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "places-change",
+  "title": "Places change",
+  "summary": "Explain how a place and its culture change over time.",
+  "skills": ["geography.regions.places-over-time"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-photo",
+        "type": "choice",
+        "skills": ["geography.maps.read-from-above"],
+        "prompt": "In a photo from space, most of the land is tan, but there is one bright green square. What is it most likely?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a very deep hole in the ground",
+            "feedback": "Why would it be green?"
+          },
+          {
+            "id": "b",
+            "text": "a park or a field that gets water"
+          },
+          {
+            "id": "c",
+            "text": "a gray parking lot",
+            "feedback": "What color is that from above?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is green, and what does it need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In dry land, plants stay green only where someone waters them.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "grows",
+      "type": "image",
+      "title": "The same place, twice",
+      "image": {
+        "src": "media/grows.svg",
+        "alt": "Two maps of one place. Long ago: a stream and three houses. Today: the same stream and many houses."
+      },
+      "body": "Here is one town, long ago and today. The stream is still there. The empty land has turned into streets and homes. To see what has *changed*, first look for what has stayed the *same*. We made up this town."
+    },
+    {
+      "id": "vegas",
+      "type": "text",
+      "title": "A real city grows",
+      "body": "NASA has done this with real photos. Las Vegas was photographed in 1984, and again and again until 2009. In each photo, there is more gray city and less tan desert.",
+      "sources": ["nasa-vegas"]
+    },
+    {
+      "id": "street",
+      "type": "scene",
+      "title": "What happens to the rain?",
+      "cue": "show",
+      "target": "city-street",
+      "model": "city-street",
+      "view": "cutaway",
+      "step": "run",
+      "body": "A growing town changes nature, too. Rain can soak into a park, but not into a street. The more ground is covered, the more rain runs off to the river. Follow the rain.",
+      "sources": ["usgs-paved"]
+    },
+    {
+      "id": "culture",
+      "type": "text",
+      "title": "Culture changes, too",
+      "body": "People change a place in other ways, too. New people bring their languages, their food, and their festivals. That is part of the **culture** of a place. In Lowell, a city in Massachusetts, many immigrants came to find work.",
+      "sources": ["nps-before", "c3"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A street had one bakery in 1980. Today it has a bakery, a Vietnamese soup shop, and a shop for phones. What has changed, and what has not?",
+      "work": [
+        "The same: people still buy bread there.",
+        "New: a new food, brought by new neighbors.",
+        "New: phones, because of a new invention."
+      ],
+      "answer": "The culture has grown, and so has technology. The bakery has stayed."
+    },
+    {
+      "id": "try-change",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "rain-street",
+        "type": "choice",
+        "skills": ["geography.regions.places-over-time"],
+        "prompt": "A town covers a meadow with a big parking lot. What changes for the **rain** that falls there?",
+        "options": [
+          {
+            "id": "a",
+            "text": "More of it runs off into the drains."
+          },
+          {
+            "id": "b",
+            "text": "More of it soaks slowly into the ground.",
+            "feedback": "Can water get through a parking lot?"
+          },
+          {
+            "id": "c",
+            "text": "No more rain falls there.",
+            "feedback": "Does a parking lot stop the clouds?"
+          },
+          {
+            "id": "d",
+            "text": "It turns to snow.",
+            "feedback": "Does the ground change the weather so much?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of a puddle on a street, and one on grass.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The hard ground keeps the water out. So it runs off to the drains and the river.",
+        "difficulty": -0.6,
+        "sources": ["usgs-paved"]
+      },
+      "others": [
+        {
+          "id": "stayed-same",
+          "type": "choice",
+          "skills": ["geography.regions.places-over-time"],
+          "prompt": "A map from 1950 and one from today show the same river, the same hill, and many new houses. What has **changed**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the river",
+              "feedback": "It is on both maps."
+            },
+            {
+              "id": "b",
+              "text": "the number of houses"
+            },
+            {
+              "id": "c",
+              "text": "the height of the hill",
+              "feedback": "It is on both maps."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is only on one of the maps?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "River and hill are on both maps. The houses are new.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "culture-change",
+          "type": "choice",
+          "skills": ["geography.regions.places-over-time"],
+          "prompt": "Which of these is a change in the **culture** of a town?",
+          "options": [
+            {
+              "id": "a",
+              "text": "After a week of rain, a flood makes the river twice as wide as it was.",
+              "feedback": "Is that made by people and how they live?"
+            },
+            {
+              "id": "b",
+              "text": "Families from Mexico start a festival that the whole town now joins."
+            },
+            {
+              "id": "c",
+              "text": "A hill gets lower because of rain.",
+              "feedback": "Is that made by people and how they live?"
+            },
+            {
+              "id": "d",
+              "text": "The winter is colder than last year.",
+              "feedback": "Is that how people live?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one tells how people live and celebrate?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Culture is how people live: their food, music, language, and festivals.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Ask an older person",
+      "problem": "Ask an older person in your family, or a teacher: what was here when you were a child? What has changed, and what is still the same?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Something about the land.", "Something about how people live."],
+      "answer": "“My grandfather says that our school was a field. The church is the same. There was one restaurant, and now there are four, with food from three countries.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: why are some places full of people, and others nearly empty?"
+    }
+  ]
+}
