@@ -523,7 +523,7 @@
       "difficulty": 0.9,
       "points": 1,
       "sources": ["ml-making", "ncbi-code"],
-      "goal": "First, make the model of the cell transparent. Set the step in which the chain grows, and press Check. Then look closely at the chain that grows. Now the tiles: the codons CCU and CCA stand for Pro, and CAU stands for His. The copy of a gene reads CCU, and *one* letter is swapped. On the rack, lay the codon that puts His in place of Pro.",
+      "goal": "First, make the model of the cell transparent. Set the step in which the chain grows, and press Check. Now the cards: the codons CCU and CCA stand for Pro, CAU stands for His, and CUU stands for Leu. The copy of a gene reads CCU, and *one* letter is swapped. Put the codon that brings His in place of Pro on the chart “His in place of Pro”.",
       "materials": [
         {
           "id": "test-cell",
@@ -532,39 +532,25 @@
           "model": "gene-to-protein"
         },
         {
-          "id": "test-rack",
-          "name": "Rack",
-          "equipment": "row"
+          "id": "his-chart",
+          "name": "Chart “His in place of Pro”",
+          "equipment": "chart",
+          "only": true
         },
         {
-          "id": "tile-a",
-          "name": "Tile “A”",
-          "equipment": "letter-tile",
-          "values": {
-            "letter": 1,
-            "capital": 1
-          },
-          "quantity": 1
+          "id": "codon-cca",
+          "name": "Card “CCA”",
+          "equipment": "card"
         },
         {
-          "id": "tile-u",
-          "name": "Tile “U”",
-          "equipment": "letter-tile",
-          "values": {
-            "letter": 21,
-            "capital": 1
-          },
-          "quantity": 1
+          "id": "codon-cuu",
+          "name": "Card “CUU”",
+          "equipment": "card"
         },
         {
-          "id": "tile-c",
-          "name": "Tile “C”",
-          "equipment": "letter-tile",
-          "values": {
-            "letter": 3,
-            "capital": 1
-          },
-          "quantity": 2
+          "id": "codon-cau",
+          "name": "Card “CAU”",
+          "equipment": "card"
         }
       ],
       "stages": [
@@ -600,24 +586,13 @@
               "stays": true
             },
             {
-              "id": "t-chain",
-              "instruction": "Look closely at the chain that grows.",
-              "action": "inspect",
-              "target": "test-cell-amino-acids",
+              "id": "t-codon",
+              "instruction": "Put the codon that brings His on the chart.",
+              "action": "place",
+              "target": "codon-cau",
+              "to": "his-chart",
               "check": {
                 "type": "done"
-              },
-              "feedback": "What gets longer by one ball after the other?"
-            },
-            {
-              "id": "t-codon",
-              "instruction": "Lay the codon that puts His in place of Pro.",
-              "action": "set",
-              "target": "test-rack",
-              "check": {
-                "type": "equals",
-                "property": "spells",
-                "value": "cau"
               },
               "feedback": "Which codon stands for His?"
             }
