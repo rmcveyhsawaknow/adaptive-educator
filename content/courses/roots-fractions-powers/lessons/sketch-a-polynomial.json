@@ -1,0 +1,188 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "sketch-a-polynomial",
+  "title": "Sketch it from its zeros",
+  "summary": "Draw the shape of a polynomial without a table.",
+  "skills": ["math.algebra.polynomial-zeros"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-remainder",
+        "type": "numeric",
+        "skills": ["math.algebra.polynomial-zeros"],
+        "prompt": "What is the remainder when you divide $x^2 + 3x - 1$ by x − 2?",
+        "answer": 9,
+        "hints": [
+          {
+            "text": "Put 2 in for x.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "p(2) = 4 + 6 − 1.",
+        "difficulty": 1.8,
+        "mistakes": [
+          {
+            "answer": -3,
+            "feedback": "That is p(−2). For x − 2, put in 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Four questions",
+      "body": "You could work out 50 points and join them. Or you could ask four questions, and draw the shape in ten seconds. Which four?"
+    },
+    {
+      "id": "three",
+      "type": "image",
+      "title": "Three factors, three zeros",
+      "image": {
+        "src": "media/three-zeros.svg",
+        "alt": "A curve comes from below on the left. It crosses the axis at −2, 1 and 3, meets the upright axis at 6, and goes up on the right."
+      },
+      "body": "This is y = (x − 1)(x − 3)(x + 2). It crosses the axis at each of its zeros."
+    },
+    {
+      "id": "four",
+      "type": "text",
+      "title": "The four questions",
+      "body": "1. **Zeros:** where is a factor 0?\n2. **Start:** what is y for x = 0?\n3. **Ends:** far out, only the term with the highest power counts. $x^3$ comes from below and goes up. $x^2$ and $x^4$ go up on both sides. A minus in front turns it over.\n4. **Double zeros:** does a factor come twice?",
+      "sources": ["im-a2-2-5", "im-a2-2-8", "im-a2-2-9", "im-a2-2-10"]
+    },
+    {
+      "id": "touch",
+      "type": "image",
+      "title": "A double zero",
+      "image": {
+        "src": "media/touch-and-turn.svg",
+        "alt": "A curve comes from below, crosses the axis at −1, meets the upright axis at 4, comes down to the axis at 2, touches it there and goes up again."
+      },
+      "body": "This is $y = (x + 1)(x - 2)^2$. The factor x − 2 comes twice. A square is never negative, so the curve only **touches** the axis at 2 and turns back."
+    },
+    {
+      "id": "sketch",
+      "type": "example",
+      "title": "Answer all four",
+      "problem": "Describe the graph of $y = -x(x - 4)^2$.",
+      "work": [
+        "Zeros: 0 and 4. The 4 is a double zero.",
+        "Ends: the highest term is $-x^3$. It comes from above and goes down."
+      ],
+      "answer": "It comes down from the left, crosses at 0, comes up again to touch the axis at 4, and goes down."
+    },
+    {
+      "id": "try-ends",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ends-minus",
+        "type": "choice",
+        "skills": ["math.algebra.polynomial-zeros"],
+        "prompt": "What does the graph of $y = -2x^3 + 5x^2 + 1$ do far out?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It goes up on both sides.",
+            "feedback": "That fits $x^2$ or $x^4$. Here the highest power is 3."
+          },
+          {
+            "id": "b",
+            "text": "It comes from above and goes down."
+          },
+          {
+            "id": "c",
+            "text": "It comes from below and goes up.",
+            "feedback": "Look at the minus in front of the highest term."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which term is largest far out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Far out, only $-2x^3$ counts.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "how-many-crossings",
+          "type": "numeric",
+          "skills": ["math.algebra.polynomial-zeros"],
+          "prompt": "How many times does the graph of y = (x − 1)(x − 5)(x + 2) cross the x-axis?",
+          "answer": 3,
+          "hints": [
+            {
+              "text": "Each factor comes once.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Once at each zero: 1, 5 and −2.",
+          "difficulty": 1.8,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "Count all three factors."
+            }
+          ]
+        },
+        {
+          "id": "from-words",
+          "type": "choice",
+          "skills": ["math.algebra.polynomial-zeros"],
+          "prompt": "A graph touches the x-axis at 3 and crosses it at −1. It goes up on the right. Which one can it be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y = (x - 1)(x + 3)^2$",
+              "feedback": "Its zeros are 1 and −3."
+            },
+            {
+              "id": "b",
+              "text": "$y = (x + 1)^2(x - 3)$",
+              "feedback": "This one touches at −1 and crosses at 3."
+            },
+            {
+              "id": "c",
+              "text": "$y = (x + 1)(x - 3)^2$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which factor must come twice?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The factor x − 3 comes twice, so the graph touches there.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Can the graph of a polynomial with the highest term $x^3$ miss the x-axis completely?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Where does it come from, and where does it go?", "Does it have gaps?"],
+      "answer": "No. It comes from far below and goes far up, and it has no gaps. So it must cross the axis at least once. With $x^4$ it is possible, because both ends go up: $x^4 + 1$ never gets to 0."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you solve equations with roots, and you catch a false answer."
+    }
+  ]
+}

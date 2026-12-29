@@ -1,0 +1,199 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-similar-means",
+  "title": "What “the same shape” means",
+  "summary": "Show that two figures are similar, and why two angles are enough.",
+  "skills": ["math.geometry.similar-figures"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-dilate",
+        "type": "numeric",
+        "skills": ["math.geometry.similar-figures"],
+        "prompt": "A dilation from (0, 0) takes (3, 2) to (15, 10). What is the factor?",
+        "answer": 5,
+        "hints": [
+          {
+            "text": "By what are both numbers multiplied?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "15 ÷ 3 = 5, and 10 ÷ 2 = 5.",
+        "difficulty": 1.5,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "That is 15 − 3. The factor multiplies."
+          },
+          {
+            "answer": 8,
+            "feedback": "That is 10 − 2. The factor multiplies."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Same shape?",
+      "body": "A map, a model car and an enlarged photo have something in common. They are not the same size as the original, but they are “the same shape”. A stretched photo is not. What exactly is the difference?"
+    },
+    {
+      "id": "define",
+      "type": "text",
+      "title": "Moves and one dilation",
+      "body": "Two figures are **similar** when a dilation, together with slides, turns and flips, carries one onto the other. So two things are true for triangles:\n\n- All matching **angles** are equal.\n\n- All matching **sides** have the same factor.\n\nWe write $\\triangle ABC \\sim  \\triangle DEF$.",
+      "sources": ["im-g-3-6"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "One factor for all",
+      "problem": "One triangle has the sides 4, 6 and 9. Another one has 6, 9 and 13.5. Are they similar?",
+      "work": [
+        "Match shortest with shortest: 6 ÷ 4 = 1.5.",
+        "Then 9 ÷ 6 = 1.5, and 13.5 ÷ 9 = 1.5.",
+        "So enlarge the first one by 1.5. It gets the sides 6, 9 and 13.5, and by SSS it is congruent to the second one."
+      ],
+      "answer": "Yes, with the factor 1.5. If one of the three quotients were different, they would not be similar."
+    },
+    {
+      "id": "two-angles",
+      "type": "image",
+      "title": "Only two angles",
+      "image": {
+        "src": "media/two-angles.svg",
+        "alt": "A small and a large triangle. Both have an angle of 67° on the left and one of 50° on the right."
+      },
+      "body": "Here you know only **two** angles of each triangle, and no side at all. The third angle is 180° − 67° − 50° = 63°, in both of them."
+    },
+    {
+      "id": "aa",
+      "type": "example",
+      "title": "The reason",
+      "problem": "Why must two triangles with two pairs of equal angles be similar?",
+      "work": [
+        "Enlarge the small triangle until its bottom side is as long as the one of the large triangle.",
+        "Its angles have not changed: 67° and 50°.",
+        "Now both triangles agree in two angles and the side between them. By ASA, they are congruent."
+      ],
+      "answer": "So a dilation and some moves carry the small one onto the large one. Two pairs of equal angles are enough. This is called **AA**."
+    },
+    {
+      "id": "try-similar",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "aa-check",
+        "type": "choice",
+        "skills": ["math.geometry.similar-figures"],
+        "prompt": "Triangle 1 has angles of 35° and 80°. Triangle 2 has angles of 80° and 65°. Are they similar?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, all three angles match."
+          },
+          {
+            "id": "b",
+            "text": "No, only one angle is the same.",
+            "feedback": "Work out the third angle of each triangle."
+          },
+          {
+            "id": "c",
+            "text": "You can’t tell without a side.",
+            "feedback": "Two equal angles are enough. Work out the third angle."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is the third angle of triangle 1?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "180° − 35° − 80° = 65°. So both triangles have 35°, 65° and 80°.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "scale-side",
+          "type": "numeric",
+          "skills": ["math.geometry.similar-figures"],
+          "prompt": "Two triangles are similar. One has the sides 3, 5 and 6. The shortest side of the other one is 12. How long is its **longest** side?",
+          "answer": 24,
+          "hints": [
+            {
+              "text": "Find the factor first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The factor is 12 ÷ 3 = 4. 6 × 4 = 24.",
+          "difficulty": 1.5,
+          "mistakes": [
+            {
+              "answer": 15,
+              "feedback": "You added 9. All sides are multiplied by the same factor."
+            },
+            {
+              "answer": 20,
+              "feedback": "That is the middle side."
+            }
+          ]
+        },
+        {
+          "id": "rectangles",
+          "type": "choice",
+          "skills": ["math.geometry.similar-figures"],
+          "prompt": "Two rectangles both have four right angles. Must they be similar?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, because all angles are equal",
+              "feedback": "For triangles that is enough. Try 1 by 2 and 1 by 5."
+            },
+            {
+              "id": "b",
+              "text": "Yes, by AA",
+              "feedback": "AA is about triangles."
+            },
+            {
+              "id": "c",
+              "text": "No, the factors can differ"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Compare 1 by 2 with 1 by 5.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 by 2 and 1 by 5 have equal angles. But one side has the factor 1, and the other one has 2.5. No dilation does that.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Are two congruent triangles also similar? And are all squares similar? Give reasons.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What if the factor is 1?", "How do you get from one square to another?"],
+      "answer": "Yes to both. Congruent triangles need only moves, and that is a dilation with the factor 1. For two squares, all angles are 90°, and all four sides have the same factor. So one dilation and some moves carry one square onto any other."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, you lay out a pattern: you turn, enlarge, check and construct."
+    }
+  ]
+}

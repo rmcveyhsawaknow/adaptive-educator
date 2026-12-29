@@ -1,0 +1,201 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "graphs-with-corners",
+  "title": "Graphs with corners",
+  "summary": "Write and draw a function that has different rules for different inputs.",
+  "skills": ["math.functions.pieces"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-kind",
+        "type": "choice",
+        "skills": ["math.functions.equal-steps"],
+        "prompt": "A town grows by 300 people each year. What kind of function is that?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Linear"
+          },
+          {
+            "id": "b",
+            "text": "Exponential",
+            "feedback": "That would be the same **percent** each year."
+          },
+          {
+            "id": "c",
+            "text": "Neither of the two",
+            "feedback": "Each year adds the same amount. What is that called?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Same amount, or same percent?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each step adds 300.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Overtime",
+      "body": "A worker gets \\$20 an hour. After 8 hours, each more hour pays \\$30. What does an 11-hour day pay? One formula with one slope can’t say that. You need two rules, and you need to know when each one counts."
+    },
+    {
+      "id": "corner",
+      "type": "image",
+      "title": "The slope changes",
+      "image": {
+        "src": "media/overtime.svg",
+        "alt": "A line from (0, 0) to (8, 160). From there, a steeper line goes on to (12, 280). Across: hours. Up: pay in dollars."
+      },
+      "body": "Up to 8 hours, the slope is 20. After that, it is 30. The graph has a **corner** at (8, 160). It has no gap: the pay does not jump, it only grows faster."
+    },
+    {
+      "id": "rule",
+      "type": "math",
+      "title": "Two rules, one function",
+      "tex": "p(h) = \\begin{cases} 20h & 0 \\le h \\le 8 \\\\ 160 + 30(h - 8) & h > 8 \\end{cases}",
+      "spoken": "p of h is 20 h, for h from 0 to 8. It is 160 plus 30 times h minus 8, for h greater than 8.",
+      "body": "This is a **piecewise** function. Look first which line your input belongs to. Then use only that rule. In the second rule, $h - 8$ counts the hours after the first 8.",
+      "sources": ["im-a1-4-12"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "First choose the rule",
+      "problem": "What do 11 hours pay?",
+      "work": ["11 is greater than 8. So use the second rule.", "160 + 30 × (11 − 8) = 160 + 90."],
+      "answer": "\\$250. Not 11 × 30: only the last 3 hours pay \\$30."
+    },
+    {
+      "id": "absolute",
+      "type": "image",
+      "title": "A corner from a distance",
+      "image": {
+        "src": "media/absolute.svg",
+        "alt": "A graph like the letter V. Its lowest point is at (3, 0). It falls to it with slope −1 and rises with slope 1."
+      },
+      "body": "The **absolute value** $|x - 3|$ is the distance from x to 3. It also has two rules: $x - 3$ from 3 on, and $3 - x$ before that. A distance is never negative, so the graph has a corner at (3, 0).",
+      "sources": ["im-a1-4-14"]
+    },
+    {
+      "id": "try-pieces",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "water-bill",
+        "type": "numeric",
+        "skills": ["math.functions.pieces"],
+        "prompt": "Water costs \\$2 for each unit up to 10 units. Each unit after that costs \\$5. What do 16 units cost?",
+        "answer": 50,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "How many units cost \\$5?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first 10 units cost \\$20. The other 6 cost 6 × 5 = 30.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 80,
+            "feedback": "Only the units after the first 10 cost \\$5."
+          },
+          {
+            "answer": 32,
+            "feedback": "Six of the units cost \\$5, not \\$2."
+          },
+          {
+            "answer": 30,
+            "feedback": "That is only the part after the first 10 units."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "abs-value",
+          "type": "numeric",
+          "skills": ["math.functions.pieces"],
+          "prompt": "Let $f(x) = |x - 6|$. What is f(2)?",
+          "answer": 4,
+          "hints": [
+            {
+              "text": "How far is 2 from 6?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 − 6 is −4. Its distance from 0 is 4.",
+          "difficulty": 1.2,
+          "mistakes": [
+            {
+              "answer": -4,
+              "feedback": "A distance is never negative."
+            },
+            {
+              "answer": 8,
+              "feedback": "It is 2 − 6, not 2 + 6."
+            }
+          ]
+        },
+        {
+          "id": "corner-place",
+          "type": "choice",
+          "skills": ["math.functions.pieces"],
+          "prompt": "Where is the corner of the graph of $y = |x + 5| + 2$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "At (5, 2)",
+              "feedback": "For which x is $x + 5$ equal to 0?"
+            },
+            {
+              "id": "b",
+              "text": "At (−5, 0)",
+              "feedback": "At the corner, the absolute value is 0. What is added?"
+            },
+            {
+              "id": "c",
+              "text": "At (−5, 2)"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "For which x is the absolute value 0?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$|x + 5|$ is smallest when $x + 5 = 0$, so at x = −5. There y is 0 + 2.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A friend writes the overtime rule as “20h up to 8 hours, and 30h after that”. What would a worker get after 8 hours and one minute? What is wrong?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["30 × 8 is 240.", "What did the worker have just before?"],
+      "answer": "One minute after 8 hours, the pay would jump from \\$160 to about \\$240. That is not what the story says. The first 8 hours keep their \\$20. So the second rule must start at 160 and count only the hours after 8."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Some graphs really do jump. That is next."
+    }
+  ]
+}

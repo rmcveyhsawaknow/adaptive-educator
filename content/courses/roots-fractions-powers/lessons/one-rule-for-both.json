@@ -1,0 +1,191 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-rule-for-both",
+  "title": "One rule for sine and cosine",
+  "summary": "Prove the rule for the squares, and use it.",
+  "skills": ["math.functions.unit-circle"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-unit",
+        "type": "numeric",
+        "skills": ["math.functions.unit-circle"],
+        "prompt": "What is cos 2π?",
+        "answer": 1,
+        "hints": [
+          {
+            "text": "Where are you after a full turn?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After a full turn, you are at (1, 0) again.",
+        "difficulty": 1.8,
+        "mistakes": [
+          {
+            "answer": 0,
+            "feedback": "That is the sine."
+          },
+          {
+            "answer": -1,
+            "feedback": "That is after half a turn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One is enough",
+      "body": "You know that the sine of an angle is 0.6. No angle, no triangle, no calculator. Can you still find the cosine?"
+    },
+    {
+      "id": "proof",
+      "type": "example",
+      "title": "A proof in three lines",
+      "problem": "Prove that $\\cos^2 \\theta  + \\sin^2 \\theta  = 1$ for each angle θ.",
+      "work": [
+        "The point (cos θ, sin θ) lies on the unit circle.",
+        "The unit circle has the equation $x^2 + y^2 = 1$.",
+        "Put in x = cos θ and y = sin θ."
+      ],
+      "answer": "That is the whole proof. This rule is known as the **Pythagorean identity**.",
+      "sources": ["im-a2-6-5"]
+    },
+    {
+      "id": "use",
+      "type": "example",
+      "title": "Two answers, one fits",
+      "problem": "The sine is 0.6, and the angle is between 90° and 180°. Find the cosine and the tangent.",
+      "work": [
+        "$\\cos^2 \\theta  = 1 - 0.36 = 0.64$, so the cosine is 0.8 or −0.8.",
+        "Between 90° and 180°, the point is on the left. So it is −0.8.",
+        "The tangent is sine divided by cosine."
+      ],
+      "answer": "cos θ = −0.8, and tan θ = −0.75."
+    },
+    {
+      "id": "waves",
+      "type": "image",
+      "title": "The circle, unrolled",
+      "image": {
+        "src": "media/two-waves.svg",
+        "alt": "Two waves between 1 and −1 over 0 to 4π. The sine starts at 0, and the cosine starts at 1. Both repeat after 2π."
+      },
+      "body": "Unroll the circle: angle across, height up. Sine and cosine make the same wave. Both swing between 1 and −1 around the middle line 0. Both repeat after 2π. The cosine is a quarter of a turn **ahead**."
+    },
+    {
+      "id": "check",
+      "type": "text",
+      "title": "See it on the graph",
+      "body": "Test the rule on the graph. Where the sine is at 1 or −1, the cosine is 0. Where the cosine is at 1 or −1, the sine is 0. The two squares always share the 1 between them."
+    },
+    {
+      "id": "try-identity",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "cos-from-sin",
+        "type": "numeric",
+        "skills": ["math.functions.unit-circle"],
+        "prompt": "$\\sin \\theta  = 0.8$, and θ is between 90° and 180°. What is cos θ?",
+        "answer": -0.6,
+        "hints": [
+          {
+            "text": "Find the square of the cosine. Then choose the sign.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$1 - 0.64 = 0.36$. The point is on the left, so the cosine is negative.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 0.6,
+            "feedback": "Between 90° and 180°, the point is on the left."
+          },
+          {
+            "answer": 0.36,
+            "feedback": "That is the square. Take the root, and choose the sign."
+          },
+          {
+            "answer": 0.2,
+            "feedback": "The **squares** add up to 1."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "sum-of-squares",
+          "type": "numeric",
+          "skills": ["math.functions.unit-circle"],
+          "prompt": "What is $\\sin^2 40^\\circ  + \\cos^2 40^\\circ $?",
+          "answer": 1,
+          "hints": [
+            {
+              "text": "Do you need a calculator?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is 1 for each angle.",
+          "difficulty": 1.8,
+          "mistakes": [
+            {
+              "answer": 80,
+              "feedback": "You added the angles."
+            }
+          ]
+        },
+        {
+          "id": "third-quarter",
+          "type": "numeric",
+          "skills": ["math.functions.unit-circle"],
+          "prompt": "$\\cos \\theta  = -0.28$, and θ is between 180° and 270°. What is sin θ?",
+          "answer": -0.96,
+          "hints": [
+            {
+              "text": "Is the point above or below the axis?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$1 - 0.0784 = 0.9216$, and the root is 0.96. The point is below the axis.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 0.96,
+              "feedback": "Between 180° and 270°, the point is below the axis."
+            },
+            {
+              "answer": 0.9216,
+              "feedback": "That is the square."
+            },
+            {
+              "answer": -0.72,
+              "feedback": "The **squares** add up to 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Why does the identity alone not tell you the sign of the cosine? What else do you need?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["How many points of the circle are 0.6 up?"],
+      "answer": "Two points of the circle are 0.6 up: one on the right and one on the left. Both have the same square of the cosine. You need to know in which quarter of the circle the angle lies."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, you solve real formulas and catch the answers that do not work."
+    }
+  ]
+}

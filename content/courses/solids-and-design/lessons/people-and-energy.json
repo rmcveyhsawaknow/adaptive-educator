@@ -1,0 +1,170 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "people-and-energy",
+  "title": "Density of people and energy",
+  "summary": "Use “for each” with areas and volumes of any kind.",
+  "skills": ["math.geometry.density-design"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-density",
+        "type": "numeric",
+        "skills": ["math.geometry.density-design"],
+        "prompt": "A stone has a mass of 150 grams and a volume of 60 cubic centimeters. How many grams for each cubic centimeter is its density?",
+        "answer": 2.5,
+        "hints": [
+          {
+            "text": "Divide the mass by the volume.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "150 ÷ 60.",
+        "difficulty": 1.5,
+        "mistakes": [
+          {
+            "answer": 0.4,
+            "feedback": "You divided the volume by the mass."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Which town is more crowded?",
+      "body": "Town A has 12,000 people. Town B has 9,000. In which one do people live closer together? You can’t know yet. What is missing?"
+    },
+    {
+      "id": "people",
+      "type": "text",
+      "title": "People for each square mile",
+      "body": "You need the area. **Population density** is the number of people for each square mile or square kilometer. If Town A has 6 square miles, it has 2,000 people for each square mile. If Town B has 3, it has 3,000. So the smaller town is more crowded."
+    },
+    {
+      "id": "circle",
+      "type": "example",
+      "title": "A round city",
+      "problem": "A made-up city is almost round, with a radius of 4 miles. About 5,000 people live on each square mile. About how many people is that?",
+      "work": ["The area is $\\pi  \\cdot  16$, or about 50.3 square miles.", "5,000 × 50.3."],
+      "answer": "About 251,000 people. Because the city is only almost round, “about 250,000” is honest."
+    },
+    {
+      "id": "energy",
+      "type": "example",
+      "title": "Energy in a volume",
+      "problem": "Suppose a gas gives 1,000 units of heat for each cubic foot. A round tank is 6 feet wide and 10 feet high. How much heat is in it?",
+      "work": ["Radius 3: $\\pi  \\cdot  9 \\cdot  10$, or about 283 cubic feet.", "1,000 × 283."],
+      "answer": "About 283,000 units of heat. The way of thinking is the same: an amount **for each** unit, times the number of units."
+    },
+    {
+      "id": "average",
+      "type": "text",
+      "title": "It is only an average",
+      "body": "A density is an average. A state can have 100 people for each square mile and still have wide empty land and crowded cities. The number says nothing about where in the state they live."
+    },
+    {
+      "id": "try-people",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "park-people",
+        "type": "numeric",
+        "skills": ["math.geometry.density-design"],
+        "prompt": "In a park, a round lawn has a radius of 20 meters. At a concert, there are 2 people on each square meter. About how many people are on the lawn? Use 3.14 for π, and round to whole numbers.",
+        "answer": 2512,
+        "hints": [
+          {
+            "text": "Find the area of the lawn first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3.14 × 400 = 1,256 square meters, times 2.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 628,
+            "feedback": "You divided by 2. There are 2 people on **each** square meter."
+          },
+          {
+            "answer": 1256,
+            "feedback": "That is the area. How many people is that?"
+          },
+          {
+            "answer": 251,
+            "feedback": "You used the way around, not the area."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "people-each",
+          "type": "numeric",
+          "skills": ["math.geometry.density-design"],
+          "prompt": "An island has 4,800 people on 32 square kilometers. How many people is that for each square kilometer?",
+          "answer": 150,
+          "hints": [
+            {
+              "text": "Share the people among the square kilometers.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4,800 ÷ 32.",
+          "difficulty": 1.5,
+          "mistakes": [
+            {
+              "answer": 153600,
+              "feedback": "You multiplied. Share the people among the squares."
+            }
+          ]
+        },
+        {
+          "id": "wider-tank",
+          "type": "numeric",
+          "skills": ["math.geometry.density-design"],
+          "prompt": "A round tank full of gas holds 50,000 units of heat. A second one with the same gas is just as high, but **twice** as wide. How many units of heat does it hold?",
+          "answer": 200000,
+          "hints": [
+            {
+              "text": "What happens to the base area?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Twice the radius makes four times the base area, and so four times the volume.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 100000,
+              "feedback": "The base grows in two directions."
+            },
+            {
+              "answer": 400000,
+              "feedback": "The height stays the same. Only the base grows."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A news report says: “Our state has 200 people for each square mile, so our cities are not crowded.” What is wrong with this?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What is a density for a whole state?", "What would you ask for?"],
+      "answer": "The number is an average for the whole state. If most of the land is empty, the cities can still be very crowded. You would ask for the density of the cities, and not of the state."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Last, you put it all together and choose a shape for a job."
+    }
+  ]
+}
