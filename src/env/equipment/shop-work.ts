@@ -185,8 +185,14 @@ export function simulateWork(world: World): void {
           readings: [reading('length', length, inches(length))],
         }
       }
-      if (using === 'combination-square')
-        return { message: 'The corner is square, at 90°.', readings: [reading('angle', 90, '90°')] }
+      if (using === 'combination-square') {
+        const angle = numberOf(world, target, 'angle', 90)
+        const message =
+          angle === 90
+            ? 'The corner is square, at 90°.'
+            : `The corner is ${angle}°, not 90°. It is not square.`
+        return { message, readings: [reading('angle', angle, `${angle}°`)] }
+      }
     }
 
     if (kind === 'box-base') {

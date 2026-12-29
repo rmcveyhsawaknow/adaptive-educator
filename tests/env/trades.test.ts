@@ -96,6 +96,8 @@ describe('plumbing', () => {
     const world = bench()
     expect(world.set('drain-pipe', 'fall', 0.25).message).toContain('takes the scraps along')
     expect(apply(world, 'measure', 'spirit-level', 'drain-pipe').message).toContain('1/4 in')
+    // That the water runs away from the scraps in a steep drain is a myth (#1076).
+    expect(world.set('drain-pipe', 'fall', 1).message).toContain('takes the scraps along, but')
   })
 })
 

@@ -269,6 +269,15 @@ export class ProcedureSession {
     }
     // It leads to the place, and the rest is the task. It says the same whatever the learner holds.
     const [unit] = this.#checks!.units(step.target)
+    if (unit && this.#isToolSought(step)) {
+      world.pointAt(unit)
+      this.#feedback = {
+        kind: 'find',
+        text: `Finding the right tool is your task. You need it for the ${world.thing(unit).name}.`,
+      }
+      this.#changed()
+      return
+    }
     const home = unit && world.thing(unit).station
     const station = world.stations.find(({ id }) => id === home)
     if (station) world.pointAt(station.id)
@@ -291,12 +300,24 @@ export class ProcedureSession {
     const { stage } = this
     if (!find || !to || !stage || stage.ordered) return false
     const others = stage.steps.flatMap((one) => (one.to && one.to !== to ? [one.to] : []))
-    const isNamed = (place: string) => {
-      const { name = place } = this.procedure.materials.find(({ id }) => id === place) ?? {}
-      const words = /[“"]([^”"]+)/.exec(name)?.[1] ?? name
-      return instruction.toLowerCase().includes(words.toLowerCase())
-    }
+    const isNamed = (place: string) => this.#names(instruction, place)
     return others.length > 0 && !(isNamed(to) && !others.some(isNamed))
+  }
+
+  #names(instruction: string, material: string): boolean {
+    const { name = material } = this.procedure.materials.find(({ id }) => id === material) ?? {}
+    const words = /[“"]([^”"]+)/.exec(name)?.[1] ?? name
+    return instruction.toLowerCase().includes(words.toLowerCase())
+  }
+
+  /**
+   * The tool is what the learner has to find: the step names the thing to work on, such as "the battery" for a car
+   * battery, and not what to use. With a mark, the thing itself is what they look for.
+   */
+  #isToolSought({ action, find, with: tool, target, instruction }: Step): boolean {
+    if (!find || !tool || action === 'mark' || this.#names(instruction, tool)) return false
+    const kind = this.#nameOf(target).split(' ').at(-1)!.toLowerCase()
+    return instruction.toLowerCase().includes(kind)
   }
 
   /** What the learner needs for the open step. Nothing when they have to find it themselves. */
@@ -306,7 +327,10 @@ export class ProcedureSession {
     const has = (id: string) => held !== null && this.#checks!.material(held) === id
     // First the tool, then the place for it, as the learner would do it.
     const order = step.find
-      ? [step.with, held && !(step.with && has(step.with)) && !this.#isSorting(step) ? step.to : undefined]
+      ? [
+          this.#isToolSought(step) ? undefined : step.with,
+          held && !(step.with && has(step.with)) && !this.#isSorting(step) ? step.to : undefined,
+        ]
       : [
           step.with,
           ['place', 'connect'].includes(step.action) ? step.target : undefined,
