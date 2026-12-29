@@ -177,8 +177,8 @@ A place is written `<folder>/<file>#<id>`, such as `lessons/same-amount#two-stri
 | Group                   | Results                                  | Courses           |
 | ----------------------- | ---------------------------------------- | ----------------- |
 | Kindergarten to grade 2 | [What was found](state-alignment/k-2.md) | 17, December 2026 |
-| Grades 3 to 5           | [What was found](state-alignment/3-5.md) | 24, December 2026 |
-| Grades 6 to 8           | [What was found](state-alignment/6-8.md) | 31, December 2026 |
+| Grades 3 to 5           | [What was found](state-alignment/3-5.md) | 25, December 2026 |
+| Grades 6 to 8           | [What was found](state-alignment/6-8.md) | 37, December 2026 |
 
 ## What the trial changed
 
