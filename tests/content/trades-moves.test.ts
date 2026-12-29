@@ -1654,3 +1654,46 @@ describe('a house with an alarm, a furnace and a duct', () => {
     }
   })
 })
+
+describe('a setting that a test asks for', () => {
+  const courses = [
+    'safe-on-the-site',
+    'floors-roofs-and-stairs',
+    'concrete-windows-and-doors',
+    'shape-metal',
+    'cut-and-choose-metals',
+    'under-the-car',
+    'conduit-and-the-code',
+    'sinks-toilets-water-heaters',
+    'heat-the-house',
+  ]
+  // Someone who leaves a right setting alone would be told that it is not done yet
+  it.each(courses)('is not right already at the start in %s', async (id) => {
+    const tasks = [...library.courses.get(id)!.assessments.values()]
+      .flatMap(({ items }) => items)
+      .filter((item) => item.type === 'task')
+    const right: string[] = []
+    let looked = 0
+    for (const task of tasks) {
+      const { world } = await start(id, task.id)
+      const changed = new Set<string>()
+      for (const { id: step, action, target, check } of task.stages.flatMap(({ steps }) => steps)) {
+        if (action !== 'set' || !target || !check || check.type === 'done') continue
+        // A step may put back what an earlier step changed
+        const setting = `${target}/${check.property}`
+        if (changed.has(setting)) continue
+        changed.add(setting)
+        for (const thing of piecesOf(task.materials, target)) {
+          looked++
+          if (check.type === 'range') {
+            const value = Number(world.value(thing, check.property))
+            if (value >= check.min && value <= check.max) right.push(`${task.id}/${step}`)
+          } else if (check.type === 'equals' && world.value(thing, check.property) === check.value)
+            right.push(`${task.id}/${step}`)
+        }
+      }
+    }
+    expect(right).toEqual([])
+    expect(looked).toBeGreaterThan(0)
+  })
+})
