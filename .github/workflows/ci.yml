@@ -44,11 +44,12 @@ jobs:
       - run: npm run check:assets
       - run: npm run check:size
 
+  # Five to ten minutes are normal. The rest is for days when the system packages download slowly.
   # Each part has a machine of its own. The room budgets measure time, so nothing else runs beside them.
   browser-part:
     name: Browser tests, ${{ matrix.part.name }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
