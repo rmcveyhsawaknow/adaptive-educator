@@ -1087,19 +1087,34 @@ describe('a conduit, and a box that has to be dead', () => {
       expect((task ?? session).alarm?.name, move).toMatch(name)
     }
   })
-  it.each(PLACES)('does not accept a wrong turn, a wrong mark or a small tube in %s', async (id, p) => {
-    for (const late of ['size', 'second', 'roll']) {
+  it.each(PLACES)('does not accept a wrong turn or a wrong mark in %s', async (id, p) => {
+    for (const late of ['second', 'roll']) {
       const { session, world, to, act, attempt } = await start('conduit-and-the-code', id)
       to(p + late)
       world.pointAt('conduit')
       if (late === 'second') world.set('conduit', 'mark-2', 60)
-      if (late === 'roll') act('conduit', 'set', 'roll', 'nearly-half')
-      for (const step of ['size', 'first', 'second', 'angle', 'bend-one', 'roll', 'bend-two'])
+      else act('conduit', 'set', 'roll', 'nearly-half')
+      for (const step of ['angle', 'bend-one', 'roll', 'bend-two'])
         if (step !== late && !session.isDone(p + step)) attempt(p + step)
-      if (late !== 'roll') attempt(`${p}check`)
-      for (const step of ['glasses-on', 'lock-on', 'meter-first', 'dead', 'meter-again', 'wires', 'final'])
-        attempt(p + step)
-      expect(session.isDone(`${p}final`), late).toBe(false)
+      if (late === 'second') attempt(`${p}check`)
+      expect(world.value('conduit', 'matches'), late).toBe(false)
+      expect(session.isDone(`${p}check`), late).toBe(false)
     }
+  })
+  it.each(PLACES)('sees one wire too many for the smaller tube in %s', async (id, p) => {
+    const { session, world, to, act, attempt } = await start('conduit-and-the-code', id)
+    to(`${p}size`)
+    act('conduit', 'set', 'size', id.startsWith('check') ? 'one-inch' : 'three-quarter-inch')
+    session.check()
+    expect(session.isDone(`${p}size`)).toBe(false)
+    attempt(`${p}first`)
+    expect(world.value('conduit', 'wires-fit')).toBe(false)
+  })
+  it.each(PLACES)('wants the glasses on until the box is dead in %s', async (id, p) => {
+    const { session, task, to, act, attempt } = await start('conduit-and-the-code', id)
+    to(`${p}dead`)
+    act('glasses', 'place')
+    attempt(`${p}dead`)
+    expect((task ?? session).alarm?.name).toMatch(/without safety glasses/)
   })
 })

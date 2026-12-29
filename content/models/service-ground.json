@@ -107,7 +107,7 @@
     {
       "id": "ground-bar",
       "name": "Ground bar",
-      "about": "The golden bar below. The green wire and the copper wire to the rods end here. It is screwed to the steel box.",
+      "about": "The golden bar below. The green wire and the copper wire to the rods end here.",
       "layer": "inside",
       "group": "panel",
       "sources": ["fhb"]
@@ -152,7 +152,7 @@
     {
       "id": "rods",
       "name": "Ground rods",
-      "about": "Long rods of steel with a copper skin. At the house, they are at least 8 feet long, and stand at least 6 feet apart.",
+      "about": "Long rods of steel with a copper skin. At a house in the US, they are at least 8 feet long, and stand at least 6 feet apart.",
       "layer": "inside",
       "group": "earth",
       "sources": ["fhb", "jlc"]
@@ -215,8 +215,17 @@
     {
       "id": "no-strap",
       "name": "The strap is missing",
-      "body": "Now the current can only go back through the earth. That is a poor way, so little current flows. The breaker stays closed, and the case stays live. This can kill.",
-      "parts": ["current", "hot-wire", "live-marks", "ground-bar", "neutral-bar", "rods"],
+      "body": "Now the current can only go back through the earth. That is a poor way, so little current flows. An ordinary breaker stays closed, and the case stays live. This can kill.",
+      "parts": [
+        "current",
+        "hot-wire",
+        "live-marks",
+        "case",
+        "green-wire",
+        "ground-bar",
+        "earth-wire",
+        "rods"
+      ],
       "at": 0.62,
       "sources": ["ecm", "iaei"]
     },
@@ -250,14 +259,15 @@
   "simplifies": [
     "The distances are not real. The pole stands much farther away, and the rods are longer.",
     "A home in the US has two hot wires. Only one is shown, so this is a circuit of 120 volts.",
-    "The meter, the main breaker and all other circuits are left out.",
+    "The meter, the main breaker, the water pipe and all other circuits are left out.",
     "The transformer has a second coil on the side of the power line. It is not shown.",
     "Real panels often have one bar for white and green wires, and the breaker sits on a hot bar.",
-    "The steel conduit can carry the current of a fault, too. Here only the green wire does.",
-    "The case also gives some current to the floor. This is not shown.",
+    "The steel conduit and the floor can carry some current of a fault, too. This is not shown.",
+    "Lightning would spread over all wires and rods. The dots show only one way.",
+    "The breaker is an ordinary one. A GFCI or RCD opens at a very small current.",
     "The dots only show the way. In a real wire, the current turns around 100 or 120 times a second.",
-    "The current of a fault is hundreds of times larger than the one through the earth. The dots only hint at this.",
-    "Other countries use other colors, and some join neutral and ground in another place."
+    "The current of a fault is very much larger than the one through the earth. The dots only hint at this.",
+    "Other countries use other colors. In some, the current of a fault does go back through the earth, and an RCD has to open."
   ],
   "sources": [
     {
@@ -288,7 +298,7 @@
       "url": "https://ecmweb.com/content/bringing-grounding-down-earth",
       "accessed": "2026-12-29",
       "use": "reference",
-      "quotes": ["ground-fault current"]
+      "quotes": ["seeks to return to its power source"]
     },
     {
       "id": "iaei",

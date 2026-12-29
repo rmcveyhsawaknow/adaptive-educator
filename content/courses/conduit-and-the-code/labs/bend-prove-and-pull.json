@@ -4,7 +4,16 @@
   "minutes": 28,
   "title": "Bend it, prove it, pull it",
   "summary": "Choose a conduit from a code page, bend an offset that fits, and prove a box dead before the wires go in.",
-  "sources": ["bender", "hand-bending", "fill-table", "pull", "cfr-333", "cfr-335", "raceways"],
+  "sources": [
+    "bender",
+    "hand-bending",
+    "fill-table",
+    "pull",
+    "live-dead",
+    "cfr-333",
+    "cfr-335",
+    "raceways"
+  ],
   "guidance": ["guided", "hinted", "independent"],
   "skills": [
     "practical.electrical.bend-conduit",
@@ -12,7 +21,7 @@
     "practical.electrical.code-rule"
   ],
   "difficulty": 1.7,
-  "goal": "A new line runs along the wall to an old box. The large model on its own stand is there to be looked at.\n\n1. *Look.* Cut the large model open. Look closely at the strap between the two bars. Then set the step in which it is missing.\n2. *Choose.* Five circuits go through one conduit. Each has its own black and its own white wire. All share one green wire. The way is long, so the wires have *gauge 10*. Open the right code page, and choose the smallest conduit that fits.\n3. *Bend.* The box is *5 inches* off the wall. Bend at *30 degrees*. The first mark is at *30 inches*. Work out the second one. Measure at the end.\n4. *Make it dead.* The breaker of the old box is off, but nobody has locked it. Lock it, and prove that the box is dead.\n5. *Fill.* Only now, put in the wires, and look closely.\n\nThis workshop leaves some things out. In a real one:\n\n- A tube that is cut has its sharp ends made smooth. You wear glasses and gloves for this.\n- The tube is fastened near each box, and then at least every 10 feet.\n- Two people pull the wires, with a fish tape and the right paste. Here you only set how many go in.\n- You test the boxes at both ends, not only one.\n- With more than three wires that carry current, each may carry less. Somebody has to check this.\n- A bend also takes up a little length, and the real tube is longer than it looks here.\n- The code pages here are short pages of our own. The real rules are in the code that your state uses.\n- A licensed electrician does this work, or watches it. In many places, an inspector looks at it, too.",
+  "goal": "A new line runs along the wall to an old box. The large model on its own stand is there to be looked at.\n\n1. *Look.* Cut the large model open. Look closely at the part that joins neutral and ground. Then set the step in which it is missing.\n2. *Choose.* Five circuits go through one conduit. Each has its own black and its own white wire. All share one green wire. The way is long, so the wires have *gauge 10*. Open the right code page, and choose the smallest conduit that fits.\n3. *Bend.* The box is *5 inches* off the wall. Bend at *30 degrees*. The first mark is at *30 inches* from the left end. The second one lies farther along, toward the box. Work out where. Measure at the end.\n4. *Make it dead.* The breaker of the old box is off, but nobody has locked it. Lock it, and prove that the box is dead.\n5. *Fill.* Leave the number of wires at 0 until now. Then put them in, and look closely.\n\nThis workshop leaves some things out. In a real one:\n\n- A tube that is cut has its sharp ends made smooth. You wear glasses and gloves for this.\n- The tube is fastened near each box, and then at least every 10 feet.\n- Two people pull the wires, with a fish tape and the right paste. Here you only set how many go in.\n- You test the boxes at both ends, not only one. Until then, a worker treats them as live, and wears the protection for it, such as insulated gloves.\n- A tag hangs beside the lock. It says that nobody may switch the breaker on.\n- An offset makes the tube a little shorter, and a worker allows for this.\n- With more than three wires that carry current, each may carry less. Somebody has to check this.\n- The code pages here are short pages of our own. The real rules are in the code that your state uses.\n- A licensed electrician does this work, or watches it. In many places, an inspector looks at it, too.",
   "materials": [
     {
       "id": "model",
@@ -99,19 +108,19 @@
         },
         {
           "id": "find-strap",
-          "instruction": "Look closely at the strip of metal that joins neutral and ground.",
+          "instruction": "Look closely at the part that joins neutral and ground.",
           "action": "inspect",
           "target": "model-strap",
           "check": {
             "type": "done"
           },
-          "hint": "It is short and green, and sits between two bars.",
+          "hint": "Look in the panel, where the white wires and the green wire end.",
           "feedback": "Look in the gray panel, between the silver bar and the golden bar.",
           "find": true
         },
         {
           "id": "see-missing",
-          "instruction": "Set the step in which this strip is missing.",
+          "instruction": "Set the step in which this part is missing.",
           "action": "set",
           "target": "model",
           "check": {
@@ -424,6 +433,18 @@
         "before": "meter-first"
       },
       "sources": ["cfr-335"]
+    },
+    {
+      "id": "bare-eyes-dead",
+      "name": "Testing without safety glasses",
+      "severity": "danger",
+      "teaching": "The box counts as live until the test is done. Keep your safety glasses on.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "dead"
+      },
+      "sources": ["cfr-335", "live-dead"]
     },
     {
       "id": "no-lock",

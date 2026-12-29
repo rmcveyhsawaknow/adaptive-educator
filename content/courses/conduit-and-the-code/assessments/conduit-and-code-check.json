@@ -45,21 +45,21 @@
       "id": "check-second",
       "type": "numeric",
       "skills": ["practical.electrical.bend-conduit"],
-      "prompt": "A box sits 3 inches off a wall. You bend at 45 degrees, and the first mark is at 20 inches. At how many inches is the second mark?",
-      "answer": 24.2,
+      "prompt": "A box sits 3 inches off a wall. You bend at 60 degrees, and the first mark is at 20 inches. The second mark lies farther along, toward the box. At how many inches is it?",
+      "answer": 23.6,
       "unit": "in",
       "hints": [
         {
-          "text": "At 45 degrees, multiply by 1.4.",
+          "text": "At 60 degrees, multiply by 1.2.",
           "cost": 0.25
         }
       ],
-      "explanation": "3 × 1.4 = 4.2, and 20 + 4.2 = 24.2.",
+      "explanation": "3 × 1.2 = 3.6, and 20 + 3.6 = 23.6.",
       "difficulty": 1.7,
       "sources": ["bender"],
       "mistakes": [
         {
-          "answer": 4.2,
+          "answer": 3.6,
           "feedback": "This is the distance between the marks."
         },
         {
@@ -104,7 +104,7 @@
       "id": "check-angle-sum",
       "type": "numeric",
       "skills": ["practical.electrical.bend-conduit"],
-      "prompt": "An offset of 8 centimeters is bent at 30 degrees. How many centimeters less do its marks lie apart than those of the same offset at 22 1/2 degrees, with 2.6?",
+      "prompt": "An offset of 8 centimeters can be bent at 30 degrees, or at 22 1/2 degrees with the number 2.6. How many centimeters closer together are the marks at 30 degrees?",
       "answer": 4.8,
       "unit": "cm",
       "hints": [
@@ -221,7 +221,7 @@
       ],
       "explanation": "The test does not count. Get a meter that works, and start again.",
       "difficulty": 2.2,
-      "sources": ["cfr-333"]
+      "sources": ["live-dead"]
     },
     {
       "id": "check-box",
@@ -344,7 +344,7 @@
       ],
       "explanation": "The exception only counts when all of it fits.",
       "difficulty": 2.5,
-      "sources": ["use-code"]
+      "sources": ["shall"]
     },
     {
       "id": "check-case",
@@ -354,8 +354,8 @@
       "options": [
         {
           "id": "a",
-          "text": "so that the machine runs faster",
-          "feedback": "The green wire does no work."
+          "text": "so that the machine gets more power",
+          "feedback": "The green wire brings no power."
         },
         {
           "id": "b",
@@ -363,8 +363,8 @@
         },
         {
           "id": "c",
-          "text": "so that the case is warm in winter",
-          "feedback": "No current flows there when all is well."
+          "text": "so that the current goes into the earth",
+          "feedback": "It has to go back to the transformer."
         }
       ],
       "answer": "b",
@@ -405,7 +405,7 @@
       "id": "check-rods-only",
       "type": "choice",
       "skills": ["practical.electrical.grounding"],
-      "prompt": "A machine in a barn has its own rod, but no green wire back to the panel. A live wire touches its case. What happens?",
+      "prompt": "In the US, a machine in a barn has its own rod, but no green wire back to the panel. A live wire touches its case. What happens?",
       "options": [
         {
           "id": "a",
@@ -414,7 +414,7 @@
         },
         {
           "id": "b",
-          "text": "The case stays live, and the breaker stays closed."
+          "text": "The case stays live, and an ordinary breaker stays closed."
         },
         {
           "id": "c",
@@ -527,8 +527,17 @@
       "explanation": "Four circuits have eight wires. With the green one and the spare one, there are ten. With gauge 12, a 1/2 inch conduit takes only nine, so it has to be 3/4 inch. At 45 degrees, the marks are 6 × 1.4 = 8.4 inches apart, so the second one is at about 44 1/2 inches. The conduit is turned half way round between the bends. Then the breaker is locked, and the meter is tried before and after the test of the box. Only then do the wires go in.",
       "difficulty": 2.0,
       "points": 10,
-      "sources": ["bender", "hand-bending", "fill-table", "pull", "cfr-333", "cfr-335", "raceways"],
-      "goal": "Another line has to go to an old box. Work in this order:\n\n1. *Choose.* Four circuits go through one conduit. Each has its own black and its own white wire. All share one green wire. One more wire goes in as a spare, for later. This time, the wires have *gauge 12*. Open the right code page, and choose the *smallest* size that fits.\n2. *Bend.* The box is *6 inches* off the wall. Bend at *45 degrees*. The first mark is at *36 inches*. Work out the second one to the nearest quarter inch. Measure the offset at the end. If it does not fit, take a new conduit.\n3. *Make it dead.* The breaker of the old box is off, but it has no lock. Do all that is needed before your hands may go near the box.\n4. *Fill.* Put in the wires, and look closely.\n\n*If you put wires in before the box is proved dead, you do not pass. The same is true if the conduit does not fit the box or holds too many wires when you look at it at the end.*\n\nThis workshop leaves some things out. In a real one:\n\n- A tube that is cut has its sharp ends made smooth. You wear glasses and gloves for this.\n- The tube is fastened near each box, and then at least every 10 feet.\n- Two people pull the wires, with a fish tape and the right paste. Here you only set how many go in.\n- You test the boxes at both ends, not only one.\n- With more than three wires that carry current, each may carry less. Somebody has to check this.\n- A bend also takes up a little length, and the real tube is longer than it looks here.\n- The code pages here are short pages of our own. The real rules are in the code that your state uses.\n- A licensed electrician does this work, or watches it. In many places, an inspector looks at it, too.",
+      "sources": [
+        "bender",
+        "hand-bending",
+        "fill-table",
+        "pull",
+        "live-dead",
+        "cfr-333",
+        "cfr-335",
+        "raceways"
+      ],
+      "goal": "Another line has to go to an old box. Work in this order:\n\n1. *Choose.* Four circuits go through one conduit. Each has its own black and its own white wire. All share one green wire. One more wire goes in as a spare, for later. This time, the wires have *gauge 12*. Open the right code page, and choose the *smallest* size that fits.\n2. *Bend.* The box is *6 inches* off the wall. Bend at *45 degrees*. The first mark is at *36 inches* from the left end. The second one lies farther along, toward the box. Work out where, to the nearest quarter inch. Measure the offset at the end. If it does not fit, take a new conduit.\n3. *Make it dead.* The breaker of the old box is off, but it has no lock. Do all that is needed before your hands may go near the box.\n4. *Fill.* Put in the wires, and look closely.\n\n*Leave the number of wires at 0 until step 4. If you set it before the box is proved dead, you do not pass. Proved dead means: the breaker is locked, and the meter was tried before and after the test. At the end, look closely at the conduit. If you do not, you do not pass. The same is true if it does not fit the box or holds too many wires then.*\n\nThis workshop leaves some things out. In a real one:\n\n- A tube that is cut has its sharp ends made smooth. You wear glasses and gloves for this.\n- The tube is fastened near each box, and then at least every 10 feet.\n- Two people pull the wires, with a fish tape and the right paste. Here you only set how many go in.\n- You test the boxes at both ends, not only one. Until then, a worker treats them as live, and wears the protection for it, such as insulated gloves.\n- A tag hangs beside the lock. It says that nobody may switch the breaker on.\n- An offset makes the tube a little shorter, and a worker allows for this.\n- With more than three wires that carry current, each may carry less. Somebody has to check this.\n- The code pages here are short pages of our own. The real rules are in the code that your state uses.\n- A licensed electrician does this work, or watches it. In many places, an inspector looks at it, too.",
       "materials": [
         {
           "id": "pages",
@@ -876,6 +885,18 @@
           "sources": ["cfr-335"]
         },
         {
+          "id": "t-bare-eyes-dead",
+          "name": "Testing without safety glasses",
+          "severity": "danger",
+          "teaching": "The box counts as live until the test is done. Keep your safety glasses on.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-glasses-on",
+            "before": "t-dead"
+          },
+          "sources": ["cfr-335", "live-dead"]
+        },
+        {
           "id": "t-no-lock",
           "name": "Testing a box whose breaker has no lock",
           "severity": "danger",
@@ -911,7 +932,7 @@
       "difficulty": 2.0,
       "points": 3,
       "sources": ["basics", "to-earth"],
-      "goal": "Cut the model open. Set the step in which a loose wire touches the case. Then look closely at the part that joins the neutral bar and the ground bar. Last, set the step in which the breaker has opened.",
+      "goal": "Cut the model open. Set the step in which a loose wire touches the case. Then look closely at the part that opens by itself when the current is much too large. Last, set the step in which it has opened.",
       "materials": [
         {
           "id": "show",
@@ -951,19 +972,19 @@
               "feedback": "Many dots run through the green wire in this step."
             },
             {
-              "id": "t-strap",
-              "instruction": "Look closely at the part that joins the two bars.",
+              "id": "t-breaker",
+              "instruction": "Look closely at the part that opens by itself.",
               "action": "inspect",
-              "target": "show-strap",
+              "target": "show-breaker",
               "check": {
                 "type": "done"
               },
-              "feedback": "It is the short green strip in the panel.",
+              "feedback": "It sits in the panel, at the black wire.",
               "find": true
             },
             {
               "id": "t-tripped",
-              "instruction": "Set the step in which the breaker has opened.",
+              "instruction": "Set the step in which it has opened.",
               "action": "set",
               "target": "show",
               "check": {
