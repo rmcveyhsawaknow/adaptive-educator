@@ -1,0 +1,398 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "switches-and-marks",
+  "title": "Switches and marks",
+  "summary": "Explain how a cell turns genes on and off.",
+  "skills": ["science.biology.inheritance"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-two",
+        "type": "numeric",
+        "skills": ["science.biology.inheritance"],
+        "prompt": "Both parents are carriers of a recessive disease. What is the chance that their child is a *girl* who has the disease, in %?",
+        "answer": 12.5,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Two things have to come together.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1/2 for a girl, times 1/4 for the disease.",
+        "difficulty": 2.4,
+        "sources": ["risk"],
+        "mistakes": [
+          {
+            "answer": 25,
+            "feedback": "This is for any child."
+          },
+          {
+            "answer": 75,
+            "feedback": "Multiply the two chances."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-two-easy",
+          "type": "choice",
+          "skills": ["science.biology.inheritance"],
+          "prompt": "A child has blood group AB. What does this show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It got both alleles from its mother.",
+              "feedback": "It gets one from each parent."
+            },
+            {
+              "id": "b",
+              "text": "A is stronger than B.",
+              "feedback": "Then the group would be A."
+            },
+            {
+              "id": "c",
+              "text": "Both alleles show at once."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which of the two alleles is hidden?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This is codominance.",
+          "difficulty": 1.9,
+          "sources": ["codominance"]
+        },
+        {
+          "id": "recall-two-hard",
+          "type": "numeric",
+          "skills": ["science.biology.inheritance"],
+          "prompt": "Both parent plants are *Rr Tt*, with *R* and *T* dominant. Out of 480 seeds, how many do you expect to be red *and short*?",
+          "answer": 90,
+          "hints": [
+            {
+              "text": "What share is red? What share is short?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3/4 × 1/4 = 3/16. 480 ÷ 16 × 3 = 90.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 30,
+              "feedback": "This is for yellow and short."
+            },
+            {
+              "answer": 270,
+              "feedback": "This is for red and tall."
+            },
+            {
+              "answer": 120,
+              "feedback": "This is for short plants of any color."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Only when it pays",
+      "body": "A bacterium in your gut meets milk sugar only now and then. The enzymes to digest it are expensive to build. If it built them all the time, it would starve beside faster neighbors. If it never did, it would miss a meal. So it needs a switch."
+    },
+    {
+      "id": "operon",
+      "type": "image",
+      "title": "The sugar is the key",
+      "image": {
+        "src": "media/switch.svg",
+        "alt": "Top: without lactose, a red repressor sits behind the promoter and blocks the road. Bottom: with lactose it lets go, and an enzyme copies the genes."
+      },
+      "body": "The genes for milk sugar, or **lactose**, lie side by side. In front of them sits a protein, the **repressor**. It blocks the road for the enzyme that copies genes. When lactose comes in, the cell turns a little of it into a substance that sticks to the repressor. It lets go, and the road is free. This group of genes is called the *lac* **operon**.",
+      "sources": ["operon"]
+    },
+    {
+      "id": "second",
+      "type": "text",
+      "title": "Two switches, one decision",
+      "body": "There is a second switch. Bacteria prefer glucose, a simpler sugar. As long as there is some, the genes for lactose run only a little. When glucose runs low, a helper protein sits down beside the promoter, and the copying enzyme holds on better. So the cell builds the enzymes in full only when lactose is there *and* glucose is gone.",
+      "sources": ["operon"]
+    },
+    {
+      "id": "operon-check",
+      "type": "check",
+      "item": {
+        "id": "operon-now",
+        "type": "choice",
+        "skills": ["science.biology.inheritance"],
+        "prompt": "A bacterium has a broken repressor that can no longer sit on the DNA. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The genes are never read again.",
+            "feedback": "The road is always free now."
+          },
+          {
+            "id": "b",
+            "text": "The genes are always read."
+          },
+          {
+            "id": "c",
+            "text": "The genes are read only with lactose.",
+            "feedback": "This was the job of the repressor."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the repressor do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Nothing blocks the road any more. The cell wastes energy.",
+        "difficulty": 2.4,
+        "sources": ["operon"]
+      },
+      "others": [
+        {
+          "id": "operon-easy",
+          "type": "choice",
+          "skills": ["science.biology.inheritance"],
+          "prompt": "What does the repressor do when there is *no* lactose?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It blocks the copying of the genes."
+            },
+            {
+              "id": "b",
+              "text": "It copies the genes.",
+              "feedback": "An enzyme does this."
+            },
+            {
+              "id": "c",
+              "text": "It breaks down lactose.",
+              "feedback": "The enzymes from the genes do this."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look at the top half of the picture.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It sits on the DNA like a parked car on a road.",
+          "difficulty": 1.9,
+          "sources": ["operon"]
+        },
+        {
+          "id": "operon-hard",
+          "type": "choice",
+          "skills": ["science.biology.inheritance"],
+          "prompt": "There is plenty of glucose *and* lactose. How much are the lactose genes read?",
+          "options": [
+            {
+              "id": "a",
+              "text": "as much as possible",
+              "feedback": "For this, glucose has to be gone."
+            },
+            {
+              "id": "b",
+              "text": "not at all, as the repressor still sits there and holds on",
+              "feedback": "Lactose has taken it off."
+            },
+            {
+              "id": "c",
+              "text": "only a little, as the helper protein is missing"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which of the two switches is on?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The road is free, but the copying enzyme holds on badly without the helper.",
+          "difficulty": 2.9,
+          "sources": ["operon"]
+        }
+      ]
+    },
+    {
+      "id": "marks",
+      "type": "text",
+      "title": "Marks on the DNA",
+      "body": "Your cells have the same DNA, but an eye cell reads other genes than a blood cell. Besides switches, they use *marks*. Small chemical tags, **methyl groups**, are fixed to the DNA, and can keep a gene off. DNA is also wound around proteins, the **histones**. Where it is wound tightly, it can hardly be read. All these marks together are the **epigenome**.",
+      "sources": ["epigenome"]
+    },
+    {
+      "id": "stay",
+      "type": "text",
+      "title": "What stays, and what goes",
+      "body": "When a cell divides, it hands most of its marks on. So a liver cell stays a liver cell. The *letters* of the DNA do not change. Smoking, food and illness can change some marks. But before a new child begins, most of them are wiped off. So do not believe ads that promise to “rewrite your genes” with a drink.",
+      "sources": ["epigenome"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You compare a gene in three tissues. Its messenger RNA: brain 2, liver 180, skin 4. How do you read this?",
+      "work": ["*Same DNA* in all three.", "*Liver:* 180 ÷ 2 = 90 times as much as in the brain."],
+      "answer": "The gene is switched on in the liver, and nearly off elsewhere. Its protein most likely does a job of the liver. The numbers are made up."
+    },
+    {
+      "id": "marks-check",
+      "type": "check",
+      "item": {
+        "id": "marks-now",
+        "type": "choice",
+        "skills": ["science.biology.inheritance"],
+        "prompt": "What do methyl groups on a gene change?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the letters of the gene",
+            "feedback": "The letters stay the same."
+          },
+          {
+            "id": "b",
+            "text": "how much the gene is read"
+          },
+          {
+            "id": "c",
+            "text": "which parent it comes from",
+            "feedback": "This is fixed from the start."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Do the letters change?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They are tags on the DNA. They can keep a gene off.",
+        "difficulty": 2.4,
+        "sources": ["epigenome"]
+      },
+      "others": [
+        {
+          "id": "marks-easy",
+          "type": "choice",
+          "skills": ["science.biology.inheritance"],
+          "prompt": "Why does a skin cell not make eye pigment for seeing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The genes for it are switched off there."
+            },
+            {
+              "id": "b",
+              "text": "The genes for it are missing in this kind of cell.",
+              "feedback": "Nearly all cells have the same genes."
+            },
+            {
+              "id": "c",
+              "text": "It has no ribosomes for it.",
+              "feedback": "It has many."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which genes does each cell have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It has the plan, but does not read it.",
+          "difficulty": 1.9,
+          "sources": ["epigenome"]
+        },
+        {
+          "id": "marks-hard",
+          "type": "choice",
+          "skills": ["science.biology.inheritance"],
+          "prompt": "Two twins with the same DNA are 60. One has a disease that the other does not have. What does this show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One of them must have other genes.",
+              "feedback": "They have the same DNA."
+            },
+            {
+              "id": "b",
+              "text": "The disease has nothing to do with genes.",
+              "feedback": "Genes may still raise the risk."
+            },
+            {
+              "id": "c",
+              "text": "Genes alone do not decide on this disease."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is the same in both, and what is not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Marks, food, smoke, germs and luck can differ, even with the same DNA.",
+          "difficulty": 2.9,
+          "sources": ["epigenome"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-liver",
+        "type": "choice",
+        "skills": ["science.biology.inheritance"],
+        "prompt": "*Why* does a liver cell not turn into a skin cell when it divides?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It loses the genes for skin.",
+            "feedback": "It keeps all genes."
+          },
+          {
+            "id": "b",
+            "text": "It passes its marks on to the new cells."
+          },
+          {
+            "id": "c",
+            "text": "The skin is too far away from the liver.",
+            "feedback": "This is not about the place."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does it hand on besides the DNA?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The same genes stay on, and the same ones stay off.",
+        "difficulty": 2.4,
+        "sources": ["epigenome"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- A repressor blocks genes until the right signal comes.\n- A helper protein makes the copying enzyme hold on better.\n- Marks on DNA and histones keep genes on or off, without a change of letters.\n- Cells hand their marks on when they divide."
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-decides",
+  "title": "Who decides?",
+  "summary": "Weigh the uses of gene editing with facts, chances and values.",
+  "skills": ["science.biology.gene-editing", "science.biology.inheritance"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-guide",
+        "type": "choice",
+        "skills": ["science.biology.gene-editing"],
+        "prompt": "A guide has 20 letters. In the genome, there are two more places where 19 of them fit. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing, as 19 is not 20.",
+            "feedback": "Cas9 also cuts where a letter or two do not fit."
+          },
+          {
+            "id": "b",
+            "text": "Look for another guide."
+          },
+          {
+            "id": "c",
+            "text": "Use more Cas9.",
+            "feedback": "This makes wrong cuts more likely."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How strict is Cas9?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Places that nearly fit are cut now and then.",
+        "difficulty": 2.9,
+        "sources": ["edit-safety"]
+      },
+      "others": [
+        {
+          "id": "recall-guide-easy",
+          "type": "choice",
+          "skills": ["science.biology.gene-editing"],
+          "prompt": "Who mends the DNA after the cut?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cas9",
+              "feedback": "It only cuts."
+            },
+            {
+              "id": "b",
+              "text": "the guide RNA",
+              "feedback": "It only shows the place."
+            },
+            {
+              "id": "c",
+              "text": "the cell itself"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which part was there before the tool came?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It has its own repair tools for broken DNA.",
+          "difficulty": 2.4,
+          "sources": ["edit-basics"]
+        },
+        {
+          "id": "recall-guide-hard",
+          "type": "numeric",
+          "skills": ["science.biology.gene-editing"],
+          "prompt": "A gene has two copies in each cell. A guide cuts and breaks each copy with a chance of 80 %, independently. In what share of the cells are *both* copies broken, in %?",
+          "answer": 64,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Multiply the chances.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.8 × 0.8 = 0.64.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 80,
+              "feedback": "This is for one copy."
+            },
+            {
+              "answer": 160,
+              "feedback": "Multiply. Do not add."
+            },
+            {
+              "answer": 96,
+              "feedback": "This is the chance for *at least* one."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The same scissors",
+      "body": "In December 2023, the U.S. approved the first medicine made with CRISPR. It is for people with sickle cell disease. The same scissors could also change an embryo, and all its children after it. One step was welcomed. The other is illegal in many countries. Where is the line?",
+      "sources": ["approval", "edit-basics"]
+    },
+    {
+      "id": "therapy",
+      "type": "text",
+      "title": "How the medicine works",
+      "body": "Doctors take blood stem cells out of the patient, and edit them *outside* the body. The cells then make more of a blood pigment that we have before birth. It keeps the red cells from bending. Before the cells go back, strong drugs have to clear the bone marrow. In the trial, 29 of 31 patients were free of severe pain attacks for at least a year.",
+      "sources": ["approval"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What do these numbers tell, and what not?",
+      "work": [
+        "*Share:* 29 ÷ 31 = 94 %.",
+        "*Before:* all of them had severe attacks again and again.",
+        "*Open:* only 31 people, and only the first years."
+      ],
+      "answer": "The effect is large. But what happens after 20 years, nobody can know yet. So the patients are followed for a long time.",
+      "sources": ["approval"]
+    },
+    {
+      "id": "gets-it",
+      "type": "image",
+      "title": "Who gets the change?",
+      "image": {
+        "src": "media/who-gets-it.svg",
+        "alt": "Top: body cells are edited, and only this one person changes. Bottom: an embryo is edited, and its children and their children change, too."
+      },
+      "body": "Here is the line that most countries draw. An edit in **body cells** ends with this person. An edit in egg cells, sperm or embryos, the **germline**, is passed on to children who were never asked. If it goes wrong, it goes wrong for generations. In the U.S. and many other countries, this is not allowed.",
+      "sources": ["edit-basics", "who"]
+    },
+    {
+      "id": "line-check",
+      "type": "check",
+      "item": {
+        "id": "line-now",
+        "type": "choice",
+        "skills": ["science.biology.gene-editing"],
+        "prompt": "A treatment edits the liver cells of an adult. Which worry does *not* fit it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Their future children inherit the change."
+          },
+          {
+            "id": "b",
+            "text": "Cas9 may cut in a wrong place.",
+            "feedback": "This can happen in any cell."
+          },
+          {
+            "id": "c",
+            "text": "Its effects after many years are unknown.",
+            "feedback": "This is true of each new treatment."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which cells become a child?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Liver cells are body cells. They are not passed on.",
+        "difficulty": 2.9,
+        "sources": ["edit-basics"]
+      },
+      "others": [
+        {
+          "id": "line-easy",
+          "type": "choice",
+          "skills": ["science.biology.gene-editing"],
+          "prompt": "Which edit is passed on to children?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one in blood stem cells",
+              "feedback": "They stay in this person."
+            },
+            {
+              "id": "b",
+              "text": "one in an embryo"
+            },
+            {
+              "id": "c",
+              "text": "one in the skin",
+              "feedback": "It stays in this person."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "From which cells does a child grow?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All cells of the later person come from the embryo, also their egg cells or sperm.",
+          "difficulty": 2.4,
+          "sources": ["edit-basics"]
+        },
+        {
+          "id": "line-hard",
+          "type": "choice",
+          "skills": ["science.biology.gene-editing"],
+          "prompt": "Both parents are carriers of sickle cell disease. Someone offers to edit their embryo. Which fact speaks *most* against doing this at all?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Editing always fails.",
+              "feedback": "It works in many cells."
+            },
+            {
+              "id": "b",
+              "text": "A carrier can never have a healthy child.",
+              "feedback": "Three of four children are healthy."
+            },
+            {
+              "id": "c",
+              "text": "A healthy child is possible without it."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is the chance of a healthy child without editing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Three of four embryos do not have the disease from the start. So the risk of an edit is hard to defend.",
+          "difficulty": 3.4,
+          "sources": ["risk", "edit-basics"]
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "type": "text",
+      "title": "Four questions",
+      "body": "For any use, ask four questions. *Need:* is there a serious illness or problem, and no better way? *Risk:* what can go wrong, and can it be undone? *Consent:* has everyone agreed who carries the risk? *Fairness:* who can get it, and who pays? The World Health Organization warns that such cures must not only reach the rich.",
+      "sources": ["who"]
+    },
+    {
+      "id": "plants",
+      "type": "text",
+      "title": "On the plate",
+      "body": "Editing is not only for people. In 2021, shops in Japan began to sell a tomato that was edited to hold more of a natural substance, GABA. The company says that it can help against high blood pressure. For a plant, the questions stay the same, but the answers differ. Does it help the eater, or only the seller? Can it spread? May farmers keep their own seeds?",
+      "sources": ["tomato"]
+    },
+    {
+      "id": "weigh-check",
+      "type": "check",
+      "item": {
+        "id": "weigh-now",
+        "type": "choice",
+        "skills": ["science.biology.gene-editing"],
+        "prompt": "A company wants to edit embryos so that children grow taller. Which argument is about *consent*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Height depends on many genes, so it will hardly work.",
+            "feedback": "This is about whether it works."
+          },
+          {
+            "id": "b",
+            "text": "Only rich families could pay for it.",
+            "feedback": "This is about fairness."
+          },
+          {
+            "id": "c",
+            "text": "The child cannot say yes or no to the risk."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who carries the risk?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Consent asks whether the people who carry the risk have agreed.",
+        "difficulty": 2.9,
+        "sources": ["edit-basics"]
+      },
+      "others": [
+        {
+          "id": "weigh-easy",
+          "type": "choice",
+          "skills": ["science.biology.gene-editing"],
+          "prompt": "Which question is about *fairness*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Who can get the treatment, and who cannot?"
+            },
+            {
+              "id": "b",
+              "text": "Does the guide also fit in another gene by chance?",
+              "feedback": "This is about risk."
+            },
+            {
+              "id": "c",
+              "text": "Is there another drug that works?",
+              "feedback": "This is about need."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one is about sharing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Fairness asks how good and bad are shared.",
+          "difficulty": 2.4,
+          "sources": ["who"]
+        },
+        {
+          "id": "weigh-hard",
+          "type": "choice",
+          "skills": ["science.biology.gene-editing"],
+          "prompt": "Two treatments cure the same disease. X edits blood cells outside the body, so each batch can be tested first. Y edits cells inside the body with one injection, and is much cheaper. Which statement is fair to both?",
+          "options": [
+            {
+              "id": "a",
+              "text": "X is better, as it is safe.",
+              "feedback": "It can be tested better, but it needs strong drugs and much money."
+            },
+            {
+              "id": "b",
+              "text": "X can be checked better, and Y could reach far more people."
+            },
+            {
+              "id": "c",
+              "text": "Y is better, as cheap is always fair.",
+              "feedback": "If it harms people, cheap does not help."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Go through the four questions for each.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Risk speaks for X, and fairness for Y. A good judgment names both sides.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-line",
+        "type": "choice",
+        "skills": ["science.biology.gene-editing"],
+        "prompt": "*Why* do many countries allow edits in body cells, but not in embryos?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Embryos have no DNA yet.",
+            "feedback": "They have all of it."
+          },
+          {
+            "id": "b",
+            "text": "Editing body cells carries no risk for anybody at all.",
+            "feedback": "It does, but only for this person."
+          },
+          {
+            "id": "c",
+            "text": "The change would go on to people who could not agree."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How far does each change reach?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A mistake would be passed on, and could hardly be taken back.",
+        "difficulty": 2.9,
+        "sources": ["edit-basics", "who"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Body cells: the change ends with this person. Germline: it is passed on.\n- The first CRISPR medicine helped 29 of 31 patients for at least a year. What comes after decades is open.\n- Ask about need, risk, consent and fairness.\n- Facts tell what can happen. What *should* happen, people have to decide together."
+    }
+  ]
+}

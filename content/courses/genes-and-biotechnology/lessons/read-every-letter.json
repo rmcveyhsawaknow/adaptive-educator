@@ -1,0 +1,381 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-every-letter",
+  "title": "Read every letter",
+  "summary": "Explain how DNA is read, and how sure a match is.",
+  "skills": ["science.biology.copy-read-dna"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-gel",
+        "type": "choice",
+        "skills": ["science.biology.copy-read-dna"],
+        "prompt": "A band lies halfway between the rungs 300 and 600. How long is the piece?",
+        "options": [
+          {
+            "id": "a",
+            "text": "450 base pairs",
+            "feedback": "This would be right on an even scale."
+          },
+          {
+            "id": "b",
+            "text": "570 base pairs",
+            "feedback": "This band would lie close to 600."
+          },
+          {
+            "id": "c",
+            "text": "about 420 base pairs"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look for the same factor to both sides.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "300 × 1.41 = 424, and 424 × 1.41 = 600.",
+        "difficulty": 2.4,
+        "sources": ["gel"]
+      },
+      "others": [
+        {
+          "id": "recall-gel-easy",
+          "type": "choice",
+          "skills": ["science.biology.copy-read-dna"],
+          "prompt": "To which side does DNA run in a gel?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to the negative side",
+              "feedback": "Like charges push each other away."
+            },
+            {
+              "id": "b",
+              "text": "to the positive side"
+            },
+            {
+              "id": "c",
+              "text": "to both sides",
+              "feedback": "All of it has the same charge."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which charge does DNA have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "DNA has a negative charge.",
+          "difficulty": 1.9,
+          "sources": ["gel"]
+        },
+        {
+          "id": "recall-gel-hard",
+          "type": "choice",
+          "skills": ["science.biology.copy-read-dna"],
+          "prompt": "A gel shows a carrier with bands at 500 and 350 base pairs. Two such carriers have a child. Which picture is *not* possible for the child?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a band at 425 only"
+            },
+            {
+              "id": "b",
+              "text": "a band at 350 only",
+              "feedback": "The child can get 350 from both."
+            },
+            {
+              "id": "c",
+              "text": "bands at 500 and 350",
+              "feedback": "The child can get one of each."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What can each parent pass on?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Alleles are passed on whole. They do not mix.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "From years to days",
+      "body": "The first human genome took years, and cost at least 500 million dollars. In 2015, one cost less than 1,500. Today, doctors read the genes of a sick newborn child within days. What changed is not the DNA. It is the way we read it.",
+      "sources": ["cost"]
+    },
+    {
+      "id": "reading",
+      "type": "text",
+      "title": "Two ways to read",
+      "body": "To read DNA is called **sequencing**. One way watches the copying. Each of the four letters carries a dye of its own color. A camera takes a picture each time a letter is added. Another way pulls a single strand through a tiny hole, a **nanopore**. Each letter changes the electric current through the hole in its own way.",
+      "sources": ["sequencing", "nanopore"]
+    },
+    {
+      "id": "reads-pic",
+      "type": "image",
+      "title": "A puzzle of pieces",
+      "image": {
+        "src": "media/reads.svg",
+        "alt": "Three rows of eight letters each. Each one overlaps the next by four letters. Together they give one line of sixteen letters."
+      },
+      "body": "No machine reads a whole chromosome in one go. It reads many pieces, called **reads**. A computer lays them over each other where they match. The more often each letter is read, the surer you are. The average number of reads on each letter is the **coverage**.",
+      "sources": ["cost", "nanopore"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A run gives 600 million reads of 150 letters each. The genome has 3 billion letters. How large is the coverage?",
+      "work": ["*Letters read:* 600 million × 150 = 90 billion.", "90 billion ÷ 3 billion = 30."],
+      "answer": "30. On average, each letter was read 30 times. A mistake in one read is then outvoted by the others.",
+      "sources": ["cost"]
+    },
+    {
+      "id": "cover-check",
+      "type": "check",
+      "item": {
+        "id": "cover-now",
+        "type": "numeric",
+        "skills": ["science.biology.copy-read-dna"],
+        "prompt": "A virus has 30,000 letters. A run gives 20,000 reads of 150 letters. How large is the coverage?",
+        "answer": 100,
+        "hints": [
+          {
+            "text": "How many letters were read in all?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "20,000 × 150 = 3 million. 3 million ÷ 30,000 = 100.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 0.67,
+            "feedback": "Count the letters, not the reads."
+          },
+          {
+            "answer": 1000,
+            "feedback": "Check the zeros."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "cover-easy",
+          "type": "choice",
+          "skills": ["science.biology.copy-read-dna"],
+          "prompt": "What does a coverage of 40 mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "On average, each letter was read 40 times."
+            },
+            {
+              "id": "b",
+              "text": "40 % of the letters were read.",
+              "feedback": "It is not a share."
+            },
+            {
+              "id": "c",
+              "text": "Each read of the machine has 40 letters in it.",
+              "feedback": "This is the length of a read."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is counted?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is the average number of reads on each letter.",
+          "difficulty": 1.9,
+          "sources": ["cost"]
+        },
+        {
+          "id": "cover-hard",
+          "type": "numeric",
+          "skills": ["science.biology.copy-read-dna"],
+          "prompt": "You want a coverage of 50 for a bacterium with 6 million letters. The reads are 150 letters long. How many *million* reads do you need?",
+          "answer": 2,
+          "hints": [
+            {
+              "text": "How many letters do you have to read in all?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "50 × 6 million = 300 million letters. ÷ 150 = 2 million.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 300,
+              "feedback": "These are the letters. Divide by the length of a read."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repeats-pic",
+      "type": "image",
+      "title": "Counting repeats",
+      "image": {
+        "src": "media/repeats.svg",
+        "alt": "One marker with blocks of four letters that repeat. The copy from the mother has 6 blocks, and the one from the father 9."
+      },
+      "body": "To tell people apart, nobody has to read a whole genome. At certain places, a short word of DNA is repeated. *How often* differs from person to person. Labs in the U.S. compare 20 such **markers**, and each one gives two numbers, one from each parent.",
+      "sources": ["repeats"]
+    },
+    {
+      "id": "sure",
+      "type": "text",
+      "title": "Multiply the chances",
+      "body": "How rare is a match? Say that 10 % of all copies at a marker have 6 repeats, and 20 % have 9. The chance to have one of each is 2 × 0.10 × 0.20 = 0.04. The 2 is there because either parent can give the 6. Markers that are passed on by themselves can be *multiplied*. With 20 of them, the number gets tiny.",
+      "sources": ["repeats"]
+    },
+    {
+      "id": "match-check",
+      "type": "check",
+      "item": {
+        "id": "match-now",
+        "type": "numeric",
+        "skills": ["science.biology.copy-read-dna"],
+        "prompt": "At one marker, 30 % of the copies have 7 repeats, and 10 % have 8. What share of people has one 7 and one 8, in %?",
+        "answer": 6,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Either parent can give the 7.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 × 0.30 × 0.10 = 0.06.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "Either parent can give the 7. So double it."
+          },
+          {
+            "answer": 40,
+            "feedback": "Multiply. Do not add."
+          },
+          {
+            "answer": 0.06,
+            "feedback": "This is the share as a number. Give it in %."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "match-easy",
+          "type": "numeric",
+          "skills": ["science.biology.copy-read-dna"],
+          "prompt": "At one marker, a pattern is found in 1 of 10 people. At a second, independent one, in 1 of 20. In one of how many people do you find *both*?",
+          "answer": 200,
+          "hints": [
+            {
+              "text": "Multiply.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10 × 20 = 200.",
+          "difficulty": 1.9,
+          "sources": ["repeats"],
+          "mistakes": [
+            {
+              "answer": 30,
+              "feedback": "Multiply. Do not add."
+            }
+          ]
+        },
+        {
+          "id": "match-hard",
+          "type": "choice",
+          "skills": ["science.biology.copy-read-dna"],
+          "prompt": "A pattern fits 1 in 1 million people. It matches a man who was found by searching a list of 5 million people. Nothing else points to him. How strong is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "He did it, with a chance of 999,999 in 1 million.",
+              "feedback": "The number tells how rare the pattern is, not whether he did it."
+            },
+            {
+              "id": "b",
+              "text": "Weak: in such a list, about 5 people fit by chance."
+            },
+            {
+              "id": "c",
+              "text": "Worth nothing, as DNA never helps to find out who was there.",
+              "feedback": "It rules out nearly everybody else."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many people in the list fit by chance?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 million ÷ 1 million = 5. More evidence is needed.",
+          "difficulty": 2.9,
+          "sources": ["repeats"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-often",
+        "type": "choice",
+        "skills": ["science.biology.copy-read-dna"],
+        "prompt": "*Why* read each letter 30 times, and not just once?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The others outvote its mistakes."
+          },
+          {
+            "id": "b",
+            "text": "The DNA gets longer with each read.",
+            "feedback": "Its length stays the same."
+          },
+          {
+            "id": "c",
+            "text": "The first 29 reads are thrown away.",
+            "feedback": "All of them are used."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What if a single read is wrong?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A real difference shows in many reads at the same place. A mistake stands alone.",
+        "difficulty": 2.4,
+        "sources": ["cost"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Sequencing reads the letters, by color or by current.\n- Coverage = letters read ÷ letters of the genome.\n- For a match, labs count repeats at 20 markers, and multiply the chances.\n- A rare pattern is strong evidence, but not the whole case."
+    }
+  ]
+}

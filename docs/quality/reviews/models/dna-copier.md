@@ -1,7 +1,7 @@
 # Review of the study model DNA copier and gel box
 
 - Verdict: passed
-- Fingerprint: b032e2e460b7f43b
+- Fingerprint: 31512da1c84374bc
 - Reviewed: 2026-12-29
 - Reviewer: a second agent that did not make the model, for the course issue #601
 
@@ -43,6 +43,8 @@ All were compared as text.
 | Lid and its plate       | Two faces at the same height showed a gray wedge in the cut              | Must fix | #601. The maker checked this last fix in the new picture          |
 | Close-ups, colors, fins | No close-up of the DNA, dark metal, a gap under the fins, no way for air | Can wait | #601                                                              |
 | `simplifies`, quotes    | Strands grow in jumps, number of rounds, a quote that carried no claim   | Can wait | #601                                                              |
+
+After the review, two texts were made shorter because the format allows no more: what the cut takes away, and the name of the reading. They say the same as before.
 
 ## Not checked
 

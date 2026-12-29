@@ -1,0 +1,433 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "copy-a-piece",
+  "title": "Copy a piece",
+  "summary": "Plan a run that copies one piece of DNA.",
+  "skills": ["science.biology.copy-read-dna"],
+  "modalities": ["read", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-switch",
+        "type": "choice",
+        "skills": ["science.biology.inheritance"],
+        "prompt": "A bacterium swims in pure lactose, with no glucose. What does it do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It reads the lactose genes at full speed."
+          },
+          {
+            "id": "b",
+            "text": "It reads the lactose genes only a little bit.",
+            "feedback": "This is so when glucose is there, too."
+          },
+          {
+            "id": "c",
+            "text": "It keeps the repressor on the DNA.",
+            "feedback": "Lactose takes it off."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Go through the two switches.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both switches are on.",
+        "difficulty": 2.4,
+        "sources": ["operon"]
+      },
+      "others": [
+        {
+          "id": "recall-switch-easy",
+          "type": "choice",
+          "skills": ["science.biology.inheritance"],
+          "prompt": "What does *not* change when a gene is switched off?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how much messenger RNA there is",
+              "feedback": "There is less of it."
+            },
+            {
+              "id": "b",
+              "text": "the letters of the gene"
+            },
+            {
+              "id": "c",
+              "text": "how much of the protein is made",
+              "feedback": "There is less of it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is written in the DNA?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The plan stays. It is just not read.",
+          "difficulty": 1.9,
+          "sources": ["epigenome"]
+        },
+        {
+          "id": "recall-switch-hard",
+          "type": "choice",
+          "skills": ["science.biology.inheritance"],
+          "prompt": "A bacterium lacks the *helper* protein. It gets lactose only. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing at all is read.",
+              "feedback": "The road is free, since the repressor is off."
+            },
+            {
+              "id": "b",
+              "text": "The genes are read at full speed.",
+              "feedback": "The copying enzyme holds on badly."
+            },
+            {
+              "id": "c",
+              "text": "The genes are read, but only a little."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which switch is still working?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One of the two switches is missing.",
+          "difficulty": 2.9,
+          "sources": ["operon"]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "From a hair to a billion",
+      "body": "Police find a single hair at a scene. A nurse has one drop of blood from a newborn child. In both, there is far too little DNA to work with. Three hours later, there are a billion copies of just the piece they need. The machine that does it looks like a toaster.",
+      "sources": ["copying"]
+    },
+    {
+      "id": "needs",
+      "type": "text",
+      "title": "What goes into the tube",
+      "body": "The method is called **PCR**. The tube holds the DNA, a heap of single letters, an enzyme called **Taq polymerase**, and two **primers**. A primer is a short piece of DNA, 15 to 30 letters long. One fits at each end of the piece you want. The enzyme can only add letters to a primer. So the primers decide *what* is copied.",
+      "sources": ["copying", "protocol"]
+    },
+    {
+      "id": "see-hot",
+      "type": "scene",
+      "title": "First: hot",
+      "cue": "show",
+      "target": "dna-copier",
+      "model": "dna-copier",
+      "view": "cutaway",
+      "step": "open-up",
+      "body": "The tube gets hot, about 95 °C. The two strands come apart. Our own enzymes would break down now. This one comes from bacteria in hot springs, and bears the heat.",
+      "sources": ["copying", "rounds"]
+    },
+    {
+      "id": "see-primers",
+      "type": "scene",
+      "title": "Second: cool",
+      "cue": "show",
+      "target": "dna-copier",
+      "model": "dna-copier",
+      "view": "cutaway",
+      "step": "start-here",
+      "body": "It cools down, to 50 or 60 °C. The primers find their places and hold on.",
+      "sources": ["protocol"]
+    },
+    {
+      "id": "see-copy",
+      "type": "scene",
+      "title": "Third: warm",
+      "cue": "show",
+      "target": "dna-copier",
+      "model": "dna-copier",
+      "view": "cutaway",
+      "step": "copy",
+      "body": "At 72 °C, the enzyme adds letter after letter to each primer. Now there are two pieces. The round begins again.",
+      "sources": ["protocol"]
+    },
+    {
+      "id": "double-pic",
+      "type": "image",
+      "title": "Two, four, eight",
+      "image": {
+        "src": "media/doubling.svg",
+        "alt": "A curve of copies over rounds. It stays low at first and then shoots up: 32 after 5 rounds, 256 after 8, 512 after 9."
+      },
+      "body": "Each round doubles the pieces, at best. After *n* rounds, one piece has become $2^n$. Ten rounds give about 1,000, twenty a million, thirty a billion. In truth, a round copies a little less than all. And after 35 rounds or so, more and more wrong products come up.",
+      "sources": ["copying", "protocol"]
+    },
+    {
+      "id": "double-check",
+      "type": "check",
+      "item": {
+        "id": "double-now",
+        "type": "numeric",
+        "skills": ["science.biology.copy-read-dna"],
+        "prompt": "A tube starts with 50 pieces. How many are there after 6 rounds, at best?",
+        "answer": 3200,
+        "hints": [
+          {
+            "text": "How often does the number double?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2⁶ = 64. 50 × 64 = 3,200.",
+        "difficulty": 2.4,
+        "sources": ["copying"],
+        "mistakes": [
+          {
+            "answer": 600,
+            "feedback": "It doubles each time. Do not multiply by 2 × 6."
+          },
+          {
+            "answer": 64,
+            "feedback": "You began with 50 pieces."
+          },
+          {
+            "answer": 300,
+            "feedback": "It doubles each time."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "double-easy",
+          "type": "choice",
+          "skills": ["science.biology.copy-read-dna"],
+          "prompt": "What decides which piece of the DNA is copied?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the temperature of the hot step",
+              "feedback": "This only opens the DNA."
+            },
+            {
+              "id": "b",
+              "text": "the two primers"
+            },
+            {
+              "id": "c",
+              "text": "the enzyme",
+              "feedback": "It copies whatever has a primer on it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does the enzyme begin?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The enzyme starts only where a primer sits.",
+          "difficulty": 1.9,
+          "sources": ["protocol"]
+        },
+        {
+          "id": "double-hard",
+          "type": "numeric",
+          "skills": ["science.biology.copy-read-dna"],
+          "prompt": "You begin with 1,000 pieces, and need at least a billion. How many rounds does it take, at best?",
+          "answer": 20,
+          "hints": [
+            {
+              "text": "By how much does the number have to grow?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A billion ÷ 1,000 = 1 million. 2²⁰ is a little more than 1 million.",
+          "difficulty": 2.9,
+          "sources": ["copying"],
+          "mistakes": [
+            {
+              "answer": 30,
+              "feedback": "This would be right if you began with *one* piece."
+            },
+            {
+              "answer": 10,
+              "feedback": "Ten rounds give only 1,000 times as many."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "type": "text",
+      "title": "Choose the settings",
+      "body": "How cool is “cool”? Each primer has a temperature at which half of the primers let go. A rough rule: 4 °C for each G or C, and 2 °C for each A or T. Set the cool step about 5 °C below that. Too warm, and the primers do not hold. Too cold, and they stick to wrong places, too. The warm step needs time. In our machine, the enzyme takes one minute for 1,000 letters.",
+      "sources": ["protocol"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A primer has 11 G or C and 9 A or T. The piece is 900 letters long. Which settings do you choose?",
+      "work": [
+        "*Lets go at:* 11 × 4 + 9 × 2 = 62 °C.",
+        "*Cool step:* 62 − 5 = 57 °C.",
+        "*Warm step:* 0.9 minutes = 54 s. Round *up*, to 60 s."
+      ],
+      "answer": "95 °C, then 57 °C, then 60 s at 72 °C.",
+      "sources": ["protocol"]
+    },
+    {
+      "id": "settings-check",
+      "type": "check",
+      "item": {
+        "id": "settings-now",
+        "type": "numeric",
+        "skills": ["science.biology.copy-read-dna"],
+        "prompt": "A primer has 10 G or C and 8 A or T. To what temperature do you set the cool step, in °C?",
+        "answer": 51,
+        "unit": "°C",
+        "hints": [
+          {
+            "text": "Work out where the primer lets go. Then take off 5.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10 × 4 + 8 × 2 = 56. 56 − 5 = 51.",
+        "difficulty": 2.4,
+        "sources": ["protocol"],
+        "mistakes": [
+          {
+            "answer": 56,
+            "feedback": "This is where half of them let go. Go 5 °C below."
+          },
+          {
+            "answer": 47,
+            "feedback": "Four degrees for G and C, two for A and T."
+          },
+          {
+            "answer": 52,
+            "feedback": "Four degrees for G and C, two for A and T. Then take off 5."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "settings-easy",
+          "type": "numeric",
+          "skills": ["science.biology.copy-read-dna"],
+          "prompt": "In our machine, the enzyme needs a minute for 1,000 letters. How many seconds does a piece of 1,500 letters need?",
+          "answer": 90,
+          "unit": "s",
+          "hints": [
+            {
+              "text": "How many thousands are there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1.5 minutes = 90 s.",
+          "difficulty": 1.9,
+          "mistakes": [
+            {
+              "answer": 1.5,
+              "feedback": "This is in minutes."
+            },
+            {
+              "answer": 40,
+              "feedback": "More letters take more time."
+            }
+          ]
+        },
+        {
+          "id": "settings-hard",
+          "type": "choice",
+          "skills": ["science.biology.copy-read-dna"],
+          "prompt": "After the run you find the right piece, and also several wrong ones. What do you try first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Add more rounds.",
+              "feedback": "This also makes more of the wrong ones."
+            },
+            {
+              "id": "b",
+              "text": "Make the hot step longer, so more DNA opens.",
+              "feedback": "This only wears out the enzyme."
+            },
+            {
+              "id": "c",
+              "text": "Make the cool step a few degrees warmer."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Why would a primer stick to a wrong place?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then the primers hold only where they fit exactly.",
+          "difficulty": 2.9,
+          "sources": ["protocol"]
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "type": "text",
+      "title": "The tube with nothing in it",
+      "body": "PCR copies *any* DNA that fits, even a trace from the last sample. So each run needs a tube with everything but the DNA, the **negative control**. If a piece shows up in it, something got in, and you cannot trust the other tubes either.",
+      "sources": ["protocol"]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-hot-enzyme",
+        "type": "choice",
+        "skills": ["science.biology.copy-read-dna"],
+        "prompt": "*Why* did PCR become easy only with an enzyme from hot springs?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It copies without any primers.",
+            "feedback": "It needs primers, too."
+          },
+          {
+            "id": "b",
+            "text": "It outlives the hot step."
+          },
+          {
+            "id": "c",
+            "text": "It makes no mistakes at all.",
+            "feedback": "It does make a few."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens to most enzymes at 95 °C?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Before, the heat of each round destroyed the enzyme.",
+        "difficulty": 2.4,
+        "sources": ["rounds"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Hot: strands apart. Cool: primers on. Warm: copy.\n- The primers decide what is copied.\n- *n* rounds give up to $2^n$ copies of each piece.\n- A tube without DNA shows whether something got in."
+    }
+  ]
+}

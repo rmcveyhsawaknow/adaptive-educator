@@ -1,0 +1,549 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "gene-check",
+  "minutes": 40,
+  "title": "Show what you can do",
+  "summary": "Fourteen questions about inheritance, copying, reading and editing genes, and one task at the model.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-cousins",
+      "type": "numeric",
+      "skills": ["science.biology.inheritance"],
+      "prompt": "A recessive disease: the mother is ill, and the father is a carrier. What is the chance that a child is ill, in %?",
+      "answer": 50,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "What can each parent give?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The mother always gives the allele. The father gives it in half of the cases.",
+      "difficulty": 1.9,
+      "sources": ["risk"],
+      "mistakes": [
+        {
+          "answer": 25,
+          "feedback": "This is for two carriers."
+        },
+        {
+          "answer": 100,
+          "feedback": "The father also has a usual copy."
+        }
+      ]
+    },
+    {
+      "id": "check-blood",
+      "type": "choice",
+      "skills": ["science.biology.inheritance"],
+      "prompt": "A child has group O. Its mother has group B. Which group can the father *not* have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "feedback": "He could be AO, and give O."
+        },
+        {
+          "id": "b",
+          "text": "O",
+          "feedback": "He gives O."
+        },
+        {
+          "id": "c",
+          "text": "AB"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which allele must the father give?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The child needs an O from him. A person with AB has no O to give.",
+      "difficulty": 2.4,
+      "sources": ["codominance"]
+    },
+    {
+      "id": "check-daughter",
+      "type": "choice",
+      "skills": ["science.biology.inheritance"],
+      "prompt": "A girl has hemophilia. What do you know about her father?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He has it, too."
+        },
+        {
+          "id": "b",
+          "text": "He is a healthy carrier.",
+          "feedback": "A man has one X. If the allele is on it, he is ill."
+        },
+        {
+          "id": "c",
+          "text": "Nothing, as it came from her mother.",
+          "feedback": "She needs a changed X from *both*."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which X does a father give to a daughter?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She got one changed X from each parent. It is the only X of her father.",
+      "difficulty": 2.4,
+      "sources": ["risk"]
+    },
+    {
+      "id": "check-operon",
+      "type": "choice",
+      "skills": ["science.biology.inheritance"],
+      "prompt": "You want bacteria to make a drug only when you add a harmless sugar. How do you build the gene?",
+      "options": [
+        {
+          "id": "a",
+          "text": "with no switch at all",
+          "feedback": "Then they make it all the time."
+        },
+        {
+          "id": "b",
+          "text": "with a repressor that this sugar takes off"
+        },
+        {
+          "id": "c",
+          "text": "with a repressor that nothing in the cell can take off",
+          "feedback": "Then they never make it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which switch do you know that a sugar opens?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is the switch of the *lac* operon, with another gene behind it.",
+      "difficulty": 2.9,
+      "sources": ["operon"]
+    },
+    {
+      "id": "check-peas",
+      "type": "numeric",
+      "skills": ["science.biology.inheritance"],
+      "prompt": "Two plants are *Aa Bb*, on different chromosomes. What share of the seeds is *AA bb*, in %?",
+      "answer": 6.25,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Take each gene by itself.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1/4 × 1/4 = 1/16 = 6.25 %.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 25,
+          "feedback": "This is for one gene."
+        },
+        {
+          "answer": 50,
+          "feedback": "Multiply. Do not add."
+        },
+        {
+          "answer": 12.5,
+          "feedback": "*AA* is one field of four, and so is *bb*."
+        }
+      ]
+    },
+    {
+      "id": "check-tube",
+      "type": "numeric",
+      "skills": ["science.biology.copy-read-dna"],
+      "prompt": "After 10 rounds, a tube has 1,024,000 pieces. How many were there at the start, at best?",
+      "answer": 1000,
+      "hints": [
+        {
+          "text": "By what did 10 rounds multiply them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2¹⁰ = 1,024. 1,024,000 ÷ 1,024 = 1,000.",
+      "difficulty": 1.9,
+      "sources": ["copying"],
+      "mistakes": [
+        {
+          "answer": 102400,
+          "feedback": "It doubles in each round: 2¹⁰, not 10."
+        },
+        {
+          "answer": 51200,
+          "feedback": "It doubles in each round: 2¹⁰, not 2 × 10."
+        }
+      ]
+    },
+    {
+      "id": "check-empty",
+      "type": "choice",
+      "skills": ["science.biology.copy-read-dna"],
+      "prompt": "A gel shows the ladder, but no band in any sample. In the run, the cool step was 72 °C. The primers let go at 60 °C. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The gel ran the wrong way.",
+          "feedback": "The ladder is where it should be."
+        },
+        {
+          "id": "b",
+          "text": "There were too many rounds in the machine.",
+          "feedback": "This gives more DNA, not less."
+        },
+        {
+          "id": "c",
+          "text": "The primers could not hold on."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Compare the two temperatures.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The cool step was 12 °C *above* the point at which half of them let go.",
+      "difficulty": 2.4,
+      "sources": ["protocol"]
+    },
+    {
+      "id": "check-lanes",
+      "type": "choice",
+      "skills": ["science.biology.copy-read-dna"],
+      "prompt": "The usual allele gives 900 base pairs. In the changed one, 300 are missing. A family: father 900 and 600, mother 900 and 600, child 600 only. What is the child?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a carrier like both parents",
+          "feedback": "Then it would show both bands."
+        },
+        {
+          "id": "b",
+          "text": "a child with two changed copies"
+        },
+        {
+          "id": "c",
+          "text": "not their child",
+          "feedback": "Both parents have a piece of 600 to give."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which piece did each parent give?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It got the short piece from both.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-reads",
+      "type": "numeric",
+      "skills": ["science.biology.copy-read-dna"],
+      "prompt": "A plant has a genome of 400 million letters. You have 100 million reads of 120 letters. How large is the coverage?",
+      "answer": 30,
+      "hints": [
+        {
+          "text": "How many letters were read in all?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 billion ÷ 400 million = 30.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 0.25,
+          "feedback": "Count the letters, not the reads."
+        },
+        {
+          "answer": 300,
+          "feedback": "Check the zeros."
+        }
+      ]
+    },
+    {
+      "id": "check-rare",
+      "type": "numeric",
+      "skills": ["science.biology.copy-read-dna"],
+      "prompt": "Three independent markers fit 1 in 10, 1 in 20 and 1 in 25 people. A city has 1 million people. How many of them fit all three by chance?",
+      "answer": 200,
+      "hints": [
+        {
+          "text": "Multiply the three first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10 × 20 × 25 = 5,000. 1 million ÷ 5,000 = 200.",
+      "difficulty": 2.9,
+      "sources": ["repeats"],
+      "mistakes": [
+        {
+          "answer": 5000,
+          "feedback": "This is how rare the pattern is. How many people is this in the city?"
+        },
+        {
+          "answer": 18182,
+          "feedback": "Multiply the three numbers. Do not add them."
+        }
+      ]
+    },
+    {
+      "id": "check-pattern",
+      "type": "choice",
+      "skills": ["science.biology.gene-editing"],
+      "prompt": "You want to *correct* one wrong letter in a gene. What do you need besides Cas9 and a guide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a piece of DNA with the right letter as a pattern"
+        },
+        {
+          "id": "b",
+          "text": "a second enzyme that takes out the whole gene",
+          "feedback": "You want to keep the gene."
+        },
+        {
+          "id": "c",
+          "text": "a guide for each of the genes that lie next to it",
+          "feedback": "You want to change only one place."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What tells the cell which letter is right?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without a pattern, the cell just glues the ends, and often loses letters.",
+      "difficulty": 2.4,
+      "sources": ["edit-basics"]
+    },
+    {
+      "id": "check-trial",
+      "type": "choice",
+      "skills": ["science.biology.gene-editing"],
+      "prompt": "In a trial of a gene therapy, 9 of 10 patients are healthy after six months. What is still open?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nothing, as 90 % is a clear result",
+          "feedback": "Ten people and six months are little."
+        },
+        {
+          "id": "b",
+          "text": "whether it can help anybody",
+          "feedback": "Nine people were helped."
+        },
+        {
+          "id": "c",
+          "text": "whether it lasts, and rare harm"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many people? How long?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With ten people, harm that hits one in a hundred stays hidden, most likely.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-both",
+      "type": "choice",
+      "skills": ["science.biology.gene-editing"],
+      "prompt": "A guide breaks each of the two copies of a gene with a chance of 50 %. For a cure, *one* broken copy is enough. In what share of the cells does it work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "25 %",
+          "feedback": "In these, *both* copies are broken."
+        },
+        {
+          "id": "b",
+          "text": "75 %"
+        },
+        {
+          "id": "c",
+          "text": "100 %",
+          "feedback": "In some cells, neither copy is broken."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "In what share of the cells is *neither* copy broken?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Neither copy is broken in 1/2 × 1/2 = 1/4. In all others, it works.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-mosquito",
+      "type": "choice",
+      "skills": ["science.biology.gene-editing"],
+      "prompt": "An edited mosquito passes a gene to nearly all its young, so that malaria cannot spread. Which question is the *hardest* to answer before you let it go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "What happens if we want to take it back?"
+        },
+        {
+          "id": "b",
+          "text": "Which letters were changed?",
+          "feedback": "You can sequence them."
+        },
+        {
+          "id": "c",
+          "text": "Does a gel show the edit?",
+          "feedback": "You can test this in an hour."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one cannot be tested in a lab?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It spreads by itself, over borders, too. A mistake cannot be called back. On the other side stand many lives.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["science.biology.copy-read-dna", "science.biology.gene-editing"],
+      "prompt": "Show that you know how DNA is copied and sorted, with no hints.",
+      "explanation": "The enzyme copies at 72 °C. The bands show the lengths. A primer with 8 G or C and 12 A or T lets go at 56 °C, so the cool step is 51 °C. A change of one letter does not change the length, so only sequencing shows it.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "Make the model transparent. Set the step in which the gel sorts the DNA. Look closely at the part that shows the lengths. A primer has 8 G or C and 12 A or T. Set the line “Cool step” to the right temperature. Last, an edit has changed one single letter. Put its card on the chart with the method that can prove it.",
+      "materials": [
+        {
+          "id": "test-model",
+          "name": "DNA copier and gel box",
+          "equipment": "study-model",
+          "model": "dna-copier"
+        },
+        {
+          "id": "cool-line",
+          "name": "Line “Cool step”",
+          "equipment": "number-line",
+          "values": {
+            "to": 80,
+            "step": 1,
+            "label-every": 10
+          }
+        },
+        {
+          "id": "by-gel",
+          "name": "Chart “Gel”",
+          "equipment": "chart"
+        },
+        {
+          "id": "by-reading",
+          "name": "Chart “Sequencing”",
+          "equipment": "chart"
+        },
+        {
+          "id": "by-colour",
+          "name": "Chart “Color of the plant”",
+          "equipment": "chart"
+        },
+        {
+          "id": "the-card",
+          "name": "Card “One letter changed”",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the model transparent.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which the gel sorts the DNA.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 6
+              },
+              "feedback": "In this step, the orange lines have moved away from the slots."
+            },
+            {
+              "id": "t-part",
+              "instruction": "Look closely at the part that shows the lengths.",
+              "action": "inspect",
+              "target": "test-model-bands",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "They are orange lines in the gel.",
+              "find": true
+            },
+            {
+              "id": "t-cool",
+              "instruction": "Set the line “Cool step” to the right temperature.",
+              "action": "set",
+              "target": "cool-line",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 51
+              },
+              "feedback": "4 °C for each G or C, 2 °C for each A or T. Then take off 5."
+            },
+            {
+              "id": "t-card",
+              "instruction": "Put the card “One letter changed” on the right chart.",
+              "action": "place",
+              "target": "the-card",
+              "to": "by-reading",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "The length of the piece stays the same."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
