@@ -1,0 +1,276 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "columns-that-jump-aside",
+  "title": "Columns that jump aside",
+  "summary": "Find the load at which a column buckles, and choose a shape and ends that help.",
+  "skills": ["engineering.civil.beams-columns"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sag",
+        "type": "numeric",
+        "skills": ["engineering.civil.beams-columns"],
+        "prompt": "A beam sags 8 mm under a load of 20 kN in its middle. You replace it with a beam of twice the $I$, and the load grows to 30 kN. How many millimeters does it sag now?",
+        "answer": 6,
+        "unit": "mm",
+        "hints": [
+          {
+            "text": "Which of the two stands above the line?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The load is 1.5 times as large, and $I$ twice: $8 \\times 1.5 \\div 2 = 6$ mm.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 24,
+            "feedback": "$I$ stands below the line."
+          },
+          {
+            "answer": 4,
+            "feedback": "The load has grown, too."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The straw",
+      "body": "Stand an empty soda can on the floor, and put a book on it. It holds. Now take a drinking straw of the same length and weight, and press on it. It jumps aside. In “Strength of materials”, you met **buckling**. Now you put a number on it."
+    },
+    {
+      "id": "euler",
+      "type": "math",
+      "title": "When does it jump?",
+      "tex": "P_{\\text{cr}} = \\frac{\\pi^2 \\, E I}{(K L)^2}",
+      "spoken": "The critical load P equals pi squared E I over K L squared.",
+      "body": "This is **Euler’s load**. $I$ and $E$ are the same as for the sag of a beam. $L$ is the length, and $K$ tells how the ends are held. The strength of the material is *not* in it! A slender column of strong steel buckles at the same load as one of weak steel.",
+      "sources": ["uw"]
+    },
+    {
+      "id": "ends-pic",
+      "type": "image",
+      "title": "How are the ends held?",
+      "image": {
+        "src": "media/ends.svg",
+        "alt": "Four columns that buckle, by their ends. Both ends can turn: K = 1. Foot clamped, top can turn: 0.7. Both clamped: 0.5. Foot clamped, top free: 2."
+      },
+      "body": "$K$ counts how much of the column bends like one with two free hinges. If you clamp both ends, only half of the length does: $K = 0.5$. So the column carries four times as much. If the top is free, like a flagpole, $K$ is 2, and it carries only a quarter. In the first three pictures, something also keeps the top from moving sideways. Without such braces, a column carries far less. Real ends are never perfectly clamped, so codes use somewhat larger numbers."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A steel column is 4 m long, and both ends can turn. Its $I$ is 2,000 cm⁴, or 20,000,000 mm⁴. At which load does it buckle?",
+      "work": [
+        "$\\pi^2 \\times 200{,}000 \\times 20{,}000{,}000 = 3.95 \\times 10^{13}$.",
+        "$(1 \\times 4{,}000)^2 = 16{,}000{,}000$.",
+        "$P = 2{,}467{,}000$ N."
+      ],
+      "answer": "About 2,470 kN. No real column is perfectly straight, so it may carry only a part of this."
+    },
+    {
+      "id": "try-euler",
+      "type": "check",
+      "title": "When does it buckle?",
+      "item": {
+        "id": "euler-find",
+        "type": "numeric",
+        "skills": ["engineering.civil.beams-columns"],
+        "prompt": "A steel column is 4 m long, and both ends can turn. Its $I$ is 1,200 cm⁴, or 12,000,000 mm⁴. At which load does it buckle, in kilonewtons? Take E as 200,000 MPa, and round to tens.",
+        "answer": 1480,
+        "unit": "kN",
+        "hints": [
+          {
+            "text": "Use newtons and millimeters.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\pi^2 \\times 200{,}000 \\times 12{,}000{,}000 \\div 4{,}000^2 = 1{,}480{,}000$ N.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 150,
+            "feedback": "You left out $\\pi^2$."
+          },
+          {
+            "answer": 1480000,
+            "feedback": "This is in newtons."
+          }
+        ],
+        "tolerance": 6
+      },
+      "others": [
+        {
+          "id": "euler-half",
+          "type": "numeric",
+          "skills": ["engineering.civil.beams-columns"],
+          "prompt": "A slender column buckles at 1,200 kN. The next one is of the same kind, but twice as long. At how many kilonewtons does it buckle?",
+          "answer": 300,
+          "unit": "kN",
+          "hints": [
+            {
+              "text": "What does twice the length do to $L^2$?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The length is squared. $1{,}200 \\div 4 = 300$ kN.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 600,
+              "feedback": "The length counts twice, because it is squared."
+            },
+            {
+              "answer": 4800,
+              "feedback": "A longer column carries less."
+            }
+          ]
+        },
+        {
+          "id": "euler-brace",
+          "type": "numeric",
+          "skills": ["engineering.civil.beams-columns"],
+          "prompt": "A column has $I = 1{,}800$ cm⁴ in its strong direction, and 300 cm⁴ in its weak one. Its ends can turn. A brace holds its middle, but only in the *weak* direction. Which $I$ would a column without a brace need, in cm⁴, to be just as strong?",
+          "answer": 1200,
+          "unit": "cm⁴",
+          "hints": [
+            {
+              "text": "Compare both directions. What does half the length do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In the weak direction, the free length is halved, so it counts four times: $4 \\times 300 = 1{,}200$. This is still less than 1,800, so the weak direction decides.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 1800,
+              "feedback": "The other direction gives way first."
+            },
+            {
+              "answer": 300,
+              "feedback": "The brace helps in the weak direction."
+            },
+            {
+              "answer": 600,
+              "feedback": "Half the length counts four times, not twice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shape",
+      "type": "text",
+      "title": "Which shape helps?",
+      "body": "A column jumps aside in the direction in which it is *weakest*. So a flat ruler is a bad column. A tube is a good one. Its steel lies far from the middle on all sides. For the same weight, a wide thin tube carries far more than a solid rod. But the wall must not get so thin that it wrinkles, like the soda can when you step on it."
+    },
+    {
+      "id": "try-shape",
+      "type": "check",
+      "title": "What helps?",
+      "item": {
+        "id": "shape-grade",
+        "type": "choice",
+        "skills": ["engineering.civil.beams-columns"],
+        "prompt": "A long, slender column would buckle. Your boss says: “Take a steel that is twice as strong.” What happens to the load at which it buckles?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It doubles.",
+            "feedback": "The strength is not in Euler’s formula."
+          },
+          {
+            "id": "b",
+            "text": "It grows by the root of two.",
+            "feedback": "The strength is not in Euler’s formula."
+          },
+          {
+            "id": "c",
+            "text": "It stays the same."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look for the strength in the formula.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only $E$, $I$, the length and the ends count. And $E$ is nearly the same for all steels.",
+        "difficulty": 3.2,
+        "sources": ["uw"]
+      },
+      "others": [
+        {
+          "id": "shape-tube",
+          "type": "choice",
+          "skills": ["engineering.civil.beams-columns"],
+          "prompt": "Three columns have the same length, the same weight and the same steel. Which one carries the most before it buckles?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a solid round rod",
+              "feedback": "Its steel lies close to the middle."
+            },
+            {
+              "id": "b",
+              "text": "a wide tube"
+            },
+            {
+              "id": "c",
+              "text": "a flat plate",
+              "feedback": "It buckles easily in its thin direction."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where should the steel lie?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The tube has its steel far from the middle in *all* directions.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "shape-short",
+          "type": "numeric",
+          "skills": ["engineering.civil.beams-columns"],
+          "prompt": "A short steel column has a cross section of 4,000 mm². Its steel yields at 250 MPa. It would buckle at 2,400 kN. Which load ends it, in kilonewtons?",
+          "answer": 1000,
+          "unit": "kN",
+          "hints": [
+            {
+              "text": "A column can also be crushed. What comes first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It yields at $4{,}000 \\times 250 = 1{,}000{,}000$ N. This comes before 2,400 kN.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 2400,
+              "feedback": "The steel gives way before that."
+            },
+            {
+              "answer": 3400,
+              "feedback": "The two do not add up. The smaller one decides."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What the code asks”. Nobody knows how heavy the next truck is."
+    }
+  ]
+}
