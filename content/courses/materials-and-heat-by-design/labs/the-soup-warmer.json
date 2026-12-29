@@ -15,7 +15,7 @@
     "science.matter.new-materials"
   ],
   "difficulty": 0.95,
-  "goal": "A hiker wants to keep soup warm. Here, 100 mL of hot water stands for the soup. *Criterion:* the water is heated to about 80 °C. After 5 minutes off the plate, it is still at 68 °C or more. *Constraint:* the lid and the wraps weigh 20 g or less.\n\nThe bottle is on its own stand. The cards and the charts are on the work table. Everything else is at the bench and the safety station.\n\n1. *Learn from a bottle.* Cut the insulated bottle open. Set the step in which heat is stopped at the gap, and press Check. Then find the only place where its two walls touch.\n2. *Test 1.* Put on the goggles. Pour 100 mL of water into the beaker, put it on the hot plate, and switch the plate on. Heat it for 5 minutes. Switch the plate off, and put on the heat gloves. Take the beaker off the plate, and put only the lid on it. Let 5 minutes pass, and measure.\n3. *Test 2.* The lid alone is not enough! Take the lid off, and put the beaker back on the plate. Switch it on for 1 minute, and switch it off. Take the beaker off, and put the lid on again. Add *one* wrap. The lid weighs 15 g, the foam wrap 4 g, the wool wrap 12 g. Choose one that keeps you within 20 g. Let 5 minutes pass, and measure.\n4. *Found or made?* Put each of the four cards on the chart “Found in nature” or “Made by a reaction”.",
+  "goal": "A hiker wants to keep soup warm. Here, 100 mL of hot water stands for the soup. *Criterion:* the water is heated to about 80 °C. After 5 minutes off the plate, it is still at 68 °C or more. *Constraint:* the lid and the wraps weigh 20 g or less.\n\nThe bottle is on its own stand. The cards and the charts are on the work table. Everything else is at the bench and the safety station.\n\n1. *Learn from a bottle.* Cut the insulated bottle open. Set the step in which heat is stopped at the gap, and press Check. Then find the only place where its two walls touch.\n2. *Test 1.* Put on the goggles. Pour 100 mL of water into the beaker, put it on the hot plate, and switch the plate on. Heat it for 5 minutes. Switch the plate off, and put on the heat gloves. Take the beaker off the plate, and put only the lid on it. Let 5 minutes pass, and measure.\n3. *Test 2.* The lid alone is not enough! Take the lid off, and put the beaker back on the plate. Switch it on for 1 minute, and switch it off. Take the beaker off, and put the lid on again. Add *one* wrap. The lid weighs 15 g, the foam wrap 4 g, the wool wrap 12 g. Choose one that keeps you within 20 g. Let 5 minutes pass, and measure.\n4. *Found or made?* Put each of the four cards on the chart “Found in nature” or “Made by a reaction”.\n5. *A last look.* Look closely at the beaker with its covers. The design that you tested should still be on it, within 20 g.",
   "materials": [
     {
       "id": "bottle",
@@ -371,7 +371,8 @@
             "type": "done"
           },
           "hint": "The lid weighs 15 g. How many grams are left for the wrap?",
-          "feedback": "15 g and 12 g are 27 g. This is too heavy. Take this wrap off again."
+          "feedback": "15 g and 12 g are 27 g. This is too heavy. Take this wrap off again.",
+          "stays": true
         },
         {
           "id": "wait-two",
@@ -476,6 +477,28 @@
           "hint": "Did it grow like this, or did people turn oil or gas into something new?",
           "feedback": "Think of where it comes from. Did it grow, or was it made from oil or gas?",
           "find": true
+        }
+      ]
+    },
+    {
+      "id": "last-look",
+      "title": "A last look",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "check-design",
+          "instruction": "Look closely at your soup warmer once more. Is it still within 20 g?",
+          "action": "inspect",
+          "target": "pot",
+          "check": {
+            "type": "range",
+            "property": "cover-mass",
+            "min": 19,
+            "max": 19,
+            "unit": "g"
+          },
+          "hint": "The lid weighs 15 g, and the foam wrap 4 g.",
+          "feedback": "The covers on the beaker should be the lid and the foam wrap, 19 g together. Put them on, and take the wool wrap off."
         }
       ]
     }
