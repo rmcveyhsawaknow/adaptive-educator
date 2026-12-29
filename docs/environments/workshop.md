@@ -26,6 +26,9 @@ A course names its bay, and a lesson or lab can name another one:
 | `site-corner` | The corner of a house with a roof edge, `extension-ladder`, `scaffold`, `hard-hat`, `site-path`, and a pad where deliveries stand |
 | `metal-shop` | Bench, `drill-press`, `bench-grinder`, `mill` |
 | `cutting-bay` | Small bench, `gas-cutting-set`, `plasma-cutter`, `cutting-goggles` |
+| `house-frame` | Small bench, `stair-frame`, `roof-frame`, `floor-frame` |
+| `slab-and-window` | Bench, `slab-form`, `window-unit`, `waterproof-gloves` |
+| `trench-site` | Small bench, up to two of `trench` |
 
 A lab's `materials` are its tool set. They replace the tools that usually lie there:
 
@@ -359,6 +362,66 @@ Where the numbers come from:
 - 30 psi of oxygen and 3 psi of acetylene for 1/4 inch steel, the look of the flames, the soapy water and what a wrong pressure does: [Fundamentals of gas cutting and welding](https://www.cedengineering.com/userfiles/D06-002%20-%20Fundamentals%20of%20Gas%20Cutting%20and%20Welding%20-%20US.pdf). How far the pressures can be off is our own choice. Every tip has its own table.
 - Plasma: [Hypertherm's cut charts for 45 A](https://xnet.hypertherm.com/Xnet/library/download/?file=HYP189352) give 48 in/min for the best cut in 1/4 inch steel and 72 for a fast one. Its [manual](https://stvcnc.com/wp-content/uploads/2021/02/Powermax45XP_Manual_R.pdf) asks for 80 to 100 psi of air. The limits of the current are ours.
 - The model leaves out heating the edge, which the message tells, the speed of a gas cut, bleeding the hoses, the clamp of the plasma cutter, the smoke, and clearing away what can burn. A course has to say those. Nobody who does this work has checked it yet.
+
+## The house frame
+
+The `drawing-set` has the sizes, and the learner builds what it says. Its `values` and those of the frame are separate. Give the frame only what its row lists, the same as on the drawing. Any other name, such as `run`, `pitch` or `spacing` on the frame, sets where that setting starts, and then the learner finds it done.
+
+| Equipment | Settings, with the start in bold | Values it takes | Results |
+| --- | --- | --- | --- |
+| `drawing-set` | `sheet` **`floor-plan`**, `section`, `stair-detail`, `roof-detail` | `length` 16 and `width` 12 ft, `depth` 4 in, `spacing` 16 in, `total-rise` 105 in, `run` 10 in, `span` 12 ft, `pitch` 6, `joist-span` 12 ft | The learner reads the sizes on the open sheet, in the picture and as text |
+| `stair-frame` | `risers` 3 to 20 (**12**), `rise` 4 to 10 in in steps of 1/16 (**8**), `run` 8 to 14 in in steps of 1/4 (**9**) | `total-rise` | `last-step`, how many inches higher the last step up is than the others. `even`, true up to 3/8 in either way. `within-limits`, true when the steps are `even`, none is higher than 7 3/4 in and the `run` is 10 in or more. `total-run` in inches |
+| `roof-frame` | `pitch` 2 to 12 in on 12 (**3**), `rafter` 36 to 240 in in steps of 1/8 (**72**) | `span` | `fits`, true within 1/8 in. `ridge-height` above the walls, in inches |
+| `floor-frame` | `spacing` 12 to 24 in in steps of 0.8 (**24**). `opening`, the hole for the stairs: **`open`**, `loose-board` or `marked-cover`. `place` the `joist` in it | | `panel-fits`, true with all joists in and one under the end of a 96 in panel: at 12, 16, 19.2 or 24 in. `flat`, true when the crown of the joist is up |
+| `joist` | `crown` **`down`** or `up` | | |
+
+- `measure` with the `tape-measure`: the `stair-frame` gives `total-rise`, and the `roof-frame` gives `span`.
+- The number of steps counts the steps up, with the last one onto the upper floor. So there is one board to step on less, and `total-run` is `risers` less one, times `run`.
+- The last step takes up what is left of the height. In sixteenths, 14 steps can be off by 7/16 in at worst, so choose a `total-rise` that works out, and check it.
+- The length of a rafter goes from the middle of the ridge to the outside of the wall. A rafter that is only as long as half of the span is the usual mistake, and for a `span` of 12 ft that is how it starts. For another one, `values` of `rafter` set the start. The longest rafter, 240 in, is enough for a `span` of 28 ft at any slope.
+- The trial of the roof stands close to the ground, so that nobody has to climb.
+- `panel-fits` and `flat` need the `joist`, so list it with the `floor-frame`.
+- The first distance between joists starts at the outer edge of the frame, and the others go from middle to middle. That is why every mark after the first is a full `spacing` further on, and the panel ends on the middle of a joist.
+
+## The slab, the window and the trench
+
+The first two are in the bay `slab-and-window`, and the trench has a bay of its own, `trench-site`.
+
+| Equipment | Settings, with the start in bold | Values it takes | Results |
+| --- | --- | --- | --- |
+| `slab-form` | `ground` **`loose`** or `packed`, `depth` 2 to 8 in in steps of 1/2 (**2**), `bars-up` 0 to 6 in in steps of 1/2 (**0**), `order` 0 to 12 cubic yards in steps of 1/4 (**0**), `pour` **`not-yet`** or `poured`, `curing` **`bare`** or `damp-sheet` | `length` 16 and `width` 12, in feet | `filled`: `nothing` until it is poured, then `short`, `right` or `too-much`. `bars`: `too-low`, `right` or `too-high`. `ready`, true with packed ground and the bars in a good place |
+| `window-unit` | `shim-left` and `shim-right` 0 to 8 sixteenths of an inch (**0**), `lean` 0 to 8 sixteenths (**0**), a push on the top to the right, `tape` **`none`**, `bottom-up` or `top-down`, `caulk` **`none`**, `sides-and-top` or `all-around` | In sixteenths: `low-left` 3, how much lower the left end of the opening is, and `skew` 4, how far the top is off to the left. In inches: `width` 36 and `height` 48 | `out-of-level`, how much one side is higher, `diagonal-1`, `diagonal-2` and their `difference`, all in inches. `level` and `square`, true or false. `dry`, true with tape `bottom-up` and caulk at `sides-and-top` |
+| `trench` | `barrier` **`open`** or `closed` | `depth` 6 and `soil` 1, how far the soil lies from the edge, in feet. 1 for what is there: `box`, `ladder`, `water` | `inspect` tells all of these. Nothing offers to go in |
+| `waterproof-gloves` | `wear` them | | |
+
+- `filled` is `right` from 4 in 100 more than the form holds, up to the first quarter yard past 10 in 100 more. For 16 by 12 ft at 4 in that is 2.5 or 2.75 cubic yards. An order that only just fills the form is `short`. The learner sees it only after the pour.
+- The room refuses the pour without `waterproof-gloves` and `safety-glasses`. They hang beside the form and at the gear wall, also when the lab does not list them. After the pour, only `curing` can be changed. With `pour` back at `not-yet` the learner starts again.
+- The bars are `right` from the middle of the slab up to 1 1/2 in below its top. At 4 in that is 2 or 2.5 in, at 3 in only 1.5 in, and at less there is no right place.
+- The slider for the order ends at 12 cubic yards, so choose a form that holds no more than 11.
+- No message says whether the window is level or square until someone measures. `measure` it with the `spirit-level`, which tells the higher side, and with the `tape-measure`, which gives both diagonals. Check `out-of-level` or `difference` for 0 in a `measure` step, because such a step needs a number.
+- The window is level when `shim-left` less `shim-right` is `low-left`, and square when `lean` is `skew`. `low-left` can be less than 0, when the right end is lower. `skew` goes from 0 to 8.
+- `square` is true when both diagonals are the same on a tape with sixteenths. In a tall and narrow window, 1/16 in of `lean` too much does not show.
+- While there is tape around the window, nothing else on it can be changed.
+- There is room for two trenches, side by side. A lab that asks for more gets the others on the bench.
+- The picture shows the thickness of the slab and the errors of the window larger than they are.
+
+Where the limits come from:
+
+| Limit | Source |
+| --- | --- |
+| Steps no higher than 7 3/4 in and no more than 3/8 in apart in height, in houses | The residential code, in [South Carolina's rules](https://www.law.cornell.edu/regulations/south-carolina/R-8-1210). States and towns can have others |
+| Steps at least 10 in deep, in houses | The same code, [section R311.7.5.2](https://www.jaspector.com/codes/irc-2021/ch03-building-planning/stairway-tread-riser-handrail-details/). Workplaces and public buildings have other limits |
+| Length of a rafter | A right triangle with half of the span and the rise. [JLC](https://www.jlconline.com/training-the-trades/framing-square-basics-rafter-layout_o) shows the same with a framing square, measured from the inside of the walls |
+| Joists 12, 16, 19.2 or 24 in apart | [JLC's field guide](https://www.jlconline.com/how-to/framing/dimensional-lumber-floors/dimensional-lumber-floors-field-guide) |
+| A cover over a hole that is strong, screwed down and marked | [29 CFR 1926.502](https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.502) (i) |
+| Panels that end on the middle of a joist, all crowns the same way | [Fine Homebuilding](https://www.finehomebuilding.com/project-guides/framing/installing-floor-joists) |
+| 4 to 10 in 100 more concrete than the drawing gives | [NRMCA, Ordering ready mixed concrete](https://www.nrmca.org/wp-content/uploads/2021/01/31pr.pdf) |
+| Bars not below the middle, 1 1/2 in or more of concrete above them, on supports | [How to reinforce a slab on ground](https://www.forconstructionpros.com/concrete/equipment-products/rebar-accessories-equipment/article/10116892/how-to-reinforce-concrete-slab-on-ground-to-control-cracking), for bars that hold small cracks together |
+| Trench: held back from 5 ft of depth, a ladder from 4 ft, soil 2 ft or more from the edge, and nobody in it while water stands there | [29 CFR 1926.652](https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.652) (a)(1) and [29 CFR 1926.651](https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.651) (c)(2), (j)(2) and (h). The room gives no verdict, so the course has to |
+| Waterproof gloves and glasses for wet concrete | [CPWR, wet concrete](https://stacks.cdc.gov/view/cdc/157126) and [Portland Cement Association](https://www.cement.org/basics/concretebasics_working.asp) |
+| Tape at the bottom first, then the sides, then the top. Caulk at the top and the sides, and none across the sill | [Building America Solution Center](https://basc.pnnl.gov/resource-guides/fully-flashed-window-and-door-openings) |
+
+The model leaves out the thickness of the ridge, the notch where a rafter sits on the wall, the overhang of the roof, the boards on the steps, headroom and handrails, nails, how far a joist can reach (the drawing gives `joist-span` for the course to use), the caps on bars that stand up, the pan under the window, how long concrete takes to get hard, and what to do before anyone digs. The course has to say what matters of these. Nobody who builds houses has checked it yet.
 
 ## Starting and gears
 

@@ -1,0 +1,321 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-when-what-for",
+  "title": "Who, when, and what for?",
+  "summary": "Ask an old source who made it, when, for whom, and what for.",
+  "skills": ["ela.informational.question-old-source"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-first-hand",
+        "type": "choice",
+        "skills": ["ela.informational.first-and-second-hand"],
+        "prompt": "Which one is a *first-hand* source on a fire in 1850?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a history book from 1990",
+            "feedback": "Was the writer there?"
+          },
+          {
+            "id": "b",
+            "text": "a letter by a neighbor who saw it"
+          },
+          {
+            "id": "c",
+            "text": "a film about the fire",
+            "feedback": "Who made it, and when?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who was there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The neighbor was there. The others came later and used what others had written.",
+        "difficulty": 1.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Shots in King Street",
+      "body": "Boston, March 5, 1770, a cold night. British soldiers stand in front of an angry crowd in King Street. Shots are fired. Five people die: Crispus Attucks, Samuel Gray, James Caldwell, Samuel Maverick and Patrick Carr. Did the officer give the order to fire? Within a month, the two sides had each written down their story.",
+      "sources": ["nps-massacre", "mhs-massacre"]
+    },
+    {
+      "id": "preston",
+      "type": "text",
+      "title": "The officer",
+      "body": "Captain Thomas Preston was the officer. He was in jail, waiting for his trial, when he told his side. After the shots, he wrote, “I assured the men that I gave no such order.” He says that he stood “between the soldiers and the mob.”",
+      "sources": ["dh-preston", "mhs-massacre"]
+    },
+    {
+      "id": "town",
+      "type": "text",
+      "title": "The town",
+      "body": "The town of Boston chose three men to write a report. They had it printed, and a ship took copies to London. It says: “Captain Preston is said to have ordered them to fire, and to have repeated that order.”",
+      "sources": ["rug-narrative", "ia-narrative"]
+    },
+    {
+      "id": "questions",
+      "type": "image",
+      "title": "Four questions",
+      "image": {
+        "src": "media/four-questions.svg",
+        "alt": "Table. Preston: the officer, March 1770, for officials, to save himself. The town: a committee, March 1770, for people in England, to accuse."
+      },
+      "body": "Before you ask *what* an old source says, ask four things: *Who* made it? *When?* *For whom?* And *what for?* Historians call this **sourcing**. Both writers were close in time. Both wanted something. Preston could lose his life. His account is still in the files of the British government. The town wanted people in England to take its side.",
+      "sources": ["dh-preston", "ia-narrative"]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "What each one stresses",
+      "body": "Look at the choice of words. Preston calls the people a “mob” with “heavy clubs.” The town calls the night a “horrid massacre.” It says that “some snowballs” were “the only provocation that was given.” To *provoke* is to make somebody angry on purpose. Each side puts in what helps it, and leaves out or plays down the rest.",
+      "sources": ["dh-preston", "rug-narrative"]
+    },
+    {
+      "id": "not-lies",
+      "type": "text",
+      "title": "A reason is not a lie",
+      "body": "Does a purpose make a source worthless? No. Every source is made by somebody, for something. A purpose tells you *where to be careful*. Preston has a reason to say “I gave no such order.” That is not proof that he did give one."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Three little words",
+      "problem": "The town’s report says that Preston “*is said* to have ordered them to fire.” What do these three little words tell you?",
+      "work": [
+        "“Is said” means that others say so.",
+        "It does not name who says it.",
+        "The writers do not claim that they heard it."
+      ],
+      "answer": "The report passes on what others said. It is honest about that, but it is easy to read past it. So the next question is: who said it, and where did that person stand? The report has a long list of witnesses at the end. That is where you would look.",
+      "sources": ["rug-narrative", "ia-narrative"]
+    },
+    {
+      "id": "try-source",
+      "type": "check",
+      "title": "Use it with care",
+      "item": {
+        "id": "source-purpose",
+        "type": "choice",
+        "skills": ["ela.informational.question-old-source"],
+        "prompt": "In 1770, Captain Preston tells his side from jail, before his trial. He writes that he told his men after the shots: “I gave no such order.” How should a historian use this line?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Throw it away, because a man in jail always lies.",
+            "feedback": "Is a reason to lie the same as a lie?"
+          },
+          {
+            "id": "b",
+            "text": "Use it, and look for others who can back it up."
+          },
+          {
+            "id": "c",
+            "text": "Take it as settled, because he was there and must know.",
+            "feedback": "He was there. But what could he lose?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What speaks for him, and what makes you careful?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He was close to the event, and that counts. He also had much to lose. So his word needs support from others.",
+        "difficulty": 2.0,
+        "sources": ["dh-preston"]
+      },
+      "others": [
+        {
+          "id": "source-who",
+          "type": "choice",
+          "skills": ["ela.informational.question-old-source"],
+          "prompt": "“Buy from Hall’s! Our lamps never break.” (A made-up advertisement, 1895) What was this source made *for*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to sell lamps"
+            },
+            {
+              "id": "b",
+              "text": "to teach how lamps work",
+              "feedback": "Does it explain anything?"
+            },
+            {
+              "id": "c",
+              "text": "to warn people about bad lamps",
+              "feedback": "Whose lamps does it talk about?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What should the reader do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Buy” says it openly. So “never break” needs other evidence.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "source-leaves-out",
+          "type": "choice",
+          "skills": ["ela.informational.question-old-source"],
+          "prompt": "A made-up diary of a ship’s captain, 1801: “A calm trip. Two men were punished. All is well.” What does the choice of words show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The men were happy on board, because the trip was calm.",
+              "feedback": "Did anybody ask them?"
+            },
+            {
+              "id": "b",
+              "text": "The captain wanted to hide the punishment from everybody.",
+              "feedback": "Then why would he write it down?"
+            },
+            {
+              "id": "c",
+              "text": "For the captain, punishment was nothing special."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How much room does he give to it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "He writes it in one short line between “calm” and “all is well.” One of the two men would tell it differently.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-compare-view",
+      "type": "check",
+      "title": "Two views",
+      "item": {
+        "id": "view-stress",
+        "type": "choice",
+        "skills": ["ela.informational.question-old-source"],
+        "prompt": "On the same night in 1770, the town of Boston writes of “some snowballs,” and Captain Preston of “a great number of heavy clubs and snowballs.” What do the two *stress*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both stress how cold the night was.",
+            "feedback": "Why would they talk about clubs, then?"
+          },
+          {
+            "id": "b",
+            "text": "The town stresses the danger to the soldiers, and Preston the harmless snow.",
+            "feedback": "Turn it around. Who mentions the clubs?"
+          },
+          {
+            "id": "c",
+            "text": "The town makes the attack look small, and Preston makes it look large."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Whom does each version help?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The same minutes, but other details. If the attack was small, the shots look worse.",
+        "difficulty": 2.0,
+        "sources": ["dh-preston", "rug-narrative"]
+      },
+      "others": [
+        {
+          "id": "view-words",
+          "type": "choice",
+          "skills": ["ela.informational.question-old-source"],
+          "prompt": "One old newspaper writes “the *mob*,” and another one “the *citizens*.” Both mean the same people. What does this tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "that the first paper counted more people",
+              "feedback": "Do the words give a number?"
+            },
+            {
+              "id": "b",
+              "text": "how each paper felt about these people"
+            },
+            {
+              "id": "c",
+              "text": "that one of them wrote about another day",
+              "feedback": "Both mean the same people."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which word would you like to be called?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Mob” makes you think of danger, and “citizens” of rights.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "view-missing",
+          "type": "choice",
+          "skills": ["ela.informational.question-old-source"],
+          "prompt": "A made-up report of 1888 by a railroad company: “The new line opened on time. The land had been empty.” Whose view is most likely *missing*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "that of the people who had lived on this land"
+            },
+            {
+              "id": "b",
+              "text": "that of the company, since it does not say what the line cost",
+              "feedback": "The company wrote the report."
+            },
+            {
+              "id": "c",
+              "text": "that of the passengers, since trains had no windows then",
+              "feedback": "Does the report say anything about windows?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which word in the report should make you ask a question?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Empty” is a judgment of the company. Look for sources by those who had lived or hunted there.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Four questions for today",
+      "problem": "Find something that was written to win you over, such as an ad or a message from a politician. Answer the four questions for it.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Who made it, when, and for whom?", "What does it leave out?"],
+      "answer": "One answer: “An ad for a phone. The company made it this month for young people, so that they buy one. It stresses the camera. It says nothing about how long the battery lasts.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You know who is speaking. But what is the source really telling you? The next lesson boils it down."
+    }
+  ]
+}
