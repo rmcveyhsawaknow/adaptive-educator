@@ -1,0 +1,293 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-hole-that-counts",
+  "title": "A hole that counts",
+  "summary": "See why a country needed a machine to count, and how it turned a hole into a number.",
+  "skills": ["computing.design.computing-history"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Eight years of counting",
+      "body": "Every ten years, the United States counts its people. In 1880, clerks did it by hand, with pen and paper. They needed more than eight years. By then, it was almost time to count again! And the country was growing fast. What would you do?",
+      "sources": ["ibm"]
+    },
+    {
+      "id": "contest",
+      "type": "image",
+      "title": "A contest",
+      "image": {
+        "src": "media/contest.svg",
+        "alt": "Three bars for the test of 1888. Hollerith 5.5 hours, the second man 44.5 hours, the third man 55.5 hours."
+      },
+      "body": "In 1888, the Census Office held a contest. Three men had to get the same facts ready and count them. Herman Hollerith brought *cards with holes* and an electric machine. First, the facts had to be copied. That took him 72.5 hours, and the others more than 100. Then they had to be counted. The other two needed more than 44 hours for this. He needed five and a half.",
+      "sources": ["census"]
+    },
+    {
+      "id": "press",
+      "type": "scene",
+      "title": "Pins look for holes",
+      "cue": "focus",
+      "target": "census-tabulator",
+      "model": "census-tabulator",
+      "view": "cutaway",
+      "step": "press",
+      "body": "This is his machine, with the front cut away. The card stands for one person. A hole at one place could mean “born in Ohio,” and at another one “farmer.” A clerk pulls the press down. Where there is paper, the pin stops. Where there is a hole, the pin goes through and dips into a cup of mercury, a liquid metal. (Mercury is poisonous.)",
+      "sources": ["census", "epa-mercury"]
+    },
+    {
+      "id": "count",
+      "type": "scene",
+      "title": "A circuit closes",
+      "cue": "focus",
+      "target": "census-tabulator",
+      "model": "census-tabulator",
+      "view": "transparent",
+      "step": "count",
+      "body": "Now look through the wood. Metal touches metal, so current can flow. It runs along a wire to a magnet, and the magnet moves the hand of a dial one step on. A bell rings: this card is done. A hole has become a number.\n\nThe dial keeps its number when the next card comes, so the numbers grow all day. In the evening, a clerk writes them down.",
+      "sources": ["census", "columbia"]
+    },
+    {
+      "id": "idea",
+      "type": "text",
+      "title": "Two ideas",
+      "body": "Two ideas in this machine are still with us.\n\n- **Facts as yes or no.** A hole is there, or it is not. Today’s computers store everything in this way, with tiny switches.\n- **One reading, many counts.** The card is read once, and up to 40 dials count at the same time.\n\nCards with holes were not new. In France, Joseph Marie Jacquard had used them to steer looms about 80 years before. Hollerith had the idea to use them for *data*.",
+      "sources": ["ibm", "census"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A card has holes for “lives in Texas,” “under 15” and “goes to school.” Dial 1 counts people in Texas, dial 2 counts farmers, dial 3 counts pupils. Which dials move on?",
+      "work": [
+        "Texas: there is a hole, so dial 1 moves.",
+        "Farmer: no hole. The pin stops at the paper, no current flows, and dial 2 stays.",
+        "School: there is a hole, so dial 3 moves."
+      ],
+      "answer": "Dials 1 and 3 each move one step on. Dial 2 does not."
+    },
+    {
+      "id": "try-pin",
+      "type": "check",
+      "title": "Hole or paper?",
+      "item": {
+        "id": "pin-stops",
+        "type": "choice",
+        "skills": ["computing.design.computing-history"],
+        "prompt": "A pin comes down on a place without a hole. What happens to its dial?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It moves back one step.",
+            "feedback": "What would push it back?"
+          },
+          {
+            "id": "b",
+            "text": "Nothing, since no current flows."
+          },
+          {
+            "id": "c",
+            "text": "It moves on by two steps, one for each side.",
+            "feedback": "Can current flow through paper?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What must the pin touch, so that current flows?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Paper is between the pin and the mercury. The circuit stays open.",
+        "difficulty": 0.95,
+        "sources": ["census"]
+      },
+      "others": [
+        {
+          "id": "card-is",
+          "type": "choice",
+          "skills": ["computing.design.computing-history"],
+          "prompt": "What did one card stand for in the census of 1890?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one whole state",
+              "feedback": "How many cards would there be then?"
+            },
+            {
+              "id": "b",
+              "text": "one day",
+              "feedback": "Did they count days?"
+            },
+            {
+              "id": "c",
+              "text": "one person"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did the country want to count?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Its holes told facts about that person.",
+          "difficulty": 0.45,
+          "sources": ["census"]
+        },
+        {
+          "id": "hole-idea",
+          "type": "choice",
+          "skills": ["computing.design.computing-history"],
+          "prompt": "What do the holes in a card have in common with the memory of today’s computers?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both store facts as one of two states."
+            },
+            {
+              "id": "b",
+              "text": "Both are read with a liquid metal, mercury.",
+              "feedback": "Is there mercury in a phone?"
+            },
+            {
+              "id": "c",
+              "text": "Both can hold only numbers.",
+              "feedback": "What did a hole mean here?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many possibilities are there at each place on the card?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Hole or no hole, on or off: with enough of these, you can store anything.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-why-fast",
+      "type": "check",
+      "title": "Why so fast?",
+      "item": {
+        "id": "why-faster",
+        "type": "choice",
+        "skills": ["computing.design.computing-history"],
+        "prompt": "Why was Hollerith’s way so much faster than tallying by hand?",
+        "options": [
+          {
+            "id": "a",
+            "text": "His clerks could write much faster than the clerks of the others.",
+            "feedback": "Did they write while counting?"
+          },
+          {
+            "id": "b",
+            "text": "He left out half of the people, so there was less to count.",
+            "feedback": "Would that win a contest?"
+          },
+          {
+            "id": "c",
+            "text": "One pull of the handle counted many facts of a person at once."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many dials can move with one card?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "By hand, each fact of each person was a mark on paper. The machine did many of them in one go.",
+        "difficulty": 0.95,
+        "sources": ["census"]
+      },
+      "others": [
+        {
+          "id": "contest-need",
+          "type": "choice",
+          "skills": ["computing.design.computing-history"],
+          "prompt": "Why did the Census Office look for a new way to count?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Counting by hand took too long."
+            },
+            {
+              "id": "b",
+              "text": "It had run out of paper for the clerks.",
+              "feedback": "What did the clerks use?"
+            },
+            {
+              "id": "c",
+              "text": "It wanted to count animals.",
+              "feedback": "Whom does a census count?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How long did the count of 1880 take?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The count of 1880 took more than eight years, and there were more people each time.",
+          "difficulty": 0.45,
+          "sources": ["ibm"]
+        },
+        {
+          "id": "not-new",
+          "type": "choice",
+          "skills": ["computing.design.computing-history"],
+          "prompt": "Hollerith did not invent the card with holes. What did he do that was new?",
+          "options": [
+            {
+              "id": "a",
+              "text": "He made the first card out of paper and cut the first hole into it.",
+              "feedback": "What did the looms use?"
+            },
+            {
+              "id": "b",
+              "text": "He used an older idea for a new purpose: to count facts about people."
+            },
+            {
+              "id": "c",
+              "text": "He built the first loom that could weave a pattern all by itself.",
+              "feedback": "Who used cards for looms?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What were cards with holes used for before?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Many inventions join ideas that are already there. Cards came from looms, and circuits from the telegraph age.",
+          "difficulty": 1.45,
+          "sources": ["ibm"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "What facts about you would a census card need? Which ones would you not want on it? Why?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Think of age, home, language, health.", "Who could read the card?"],
+      "answer": "For example: “My age and my town are fine, because the town must know how many schools it needs. I would not want my illnesses on it. Someone could treat me badly because of them.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The machine did what it was built for. It also did things that nobody had planned."
+    }
+  ]
+}
