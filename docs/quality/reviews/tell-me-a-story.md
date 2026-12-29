@@ -1,7 +1,7 @@
 # Review of Tell me a story
 
 - Verdict: passed
-- Fingerprint: 154a4d752147a0df
+- Fingerprint: 4c5b796b9f525e58
 - Reviewed: 2026-12-29
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#884](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/884)): a new step and check on telling a text again, and two new questions in the test. The changed lesson and the test were played again, by keyboard in flat view and in 3D. Facts, answers and pictures of the changed parts were checked again.
