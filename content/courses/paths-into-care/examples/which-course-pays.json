@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "which-course-pays",
+  "title": "Which training should the center offer?",
+  "industry": "education-training",
+  "skills": ["health.careers.compare-training"],
+  "scenario": "A training center wants to help people earn more. In this made-up case, a person earns \\$2,000 a month and gives that up for a course of 6 months. Then the new job pays more than the old one. The center looks at five years, counted from the first day of the course.",
+  "input": {
+    "ask": "How much more does the job pay each month?",
+    "options": [
+      {
+        "label": "$250 more",
+        "result": 1500,
+        "familiar": 15000,
+        "says": "After five years, almost nothing is left over. A flyer with the higher wage would not tell you that."
+      },
+      {
+        "label": "$350 more",
+        "result": 6900,
+        "familiar": 21000,
+        "says": "It pays off, but only after some years."
+      },
+      {
+        "label": "$500 more",
+        "result": 15000,
+        "familiar": 30000,
+        "says": "Now the course is clearly worth it."
+      },
+      {
+        "label": "$1,000 more",
+        "result": 42000,
+        "familiar": 60000,
+        "says": "A large raise makes up for the time without pay quickly."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Extra money after five years",
+    "unit": "$"
+  },
+  "method": {
+    "name": "Count the training, too",
+    "about": "Take off what the person did not earn during the course."
+  },
+  "familiar": {
+    "name": "Look at the wage only",
+    "about": "Multiply the raise by 60 months."
+  },
+  "leavesOut": [
+    "Fees, travel and child care cost money, too.",
+    "Money is not the only reason to choose a job.",
+    "Nobody can promise that a job will be open."
+  ],
+  "numbers": "made-up"
+}

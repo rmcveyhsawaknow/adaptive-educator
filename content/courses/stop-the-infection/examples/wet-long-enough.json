@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "wet-long-enough",
+  "title": "How long must it stay wet?",
+  "industry": "hospitality-travel",
+  "skills": ["health.infection-control.clean-and-sharps"],
+  "scenario": "A hotel cleans a bathroom after a guest with a stomach virus. The label of the product says how long the surface has to stay wet. The cleaner is in a hurry.",
+  "input": {
+    "ask": "What does the label say?",
+    "options": [
+      {
+        "label": "1 minute",
+        "result": 0,
+        "familiar": 0,
+        "says": "This product works as fast as the cleaner does."
+      },
+      {
+        "label": "3 minutes",
+        "result": 0,
+        "familiar": 2,
+        "says": "The surface looks clean, but the product was not done."
+      },
+      {
+        "label": "5 minutes",
+        "result": 0,
+        "familiar": 4,
+        "says": "A wait like this has to be part of the plan for the room."
+      },
+      {
+        "label": "10 minutes",
+        "result": 0,
+        "familiar": 9,
+        "says": "The surface may need more of the product to stay wet for so long."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Minutes missing",
+    "unit": "minutes",
+    "better": "less"
+  },
+  "method": {
+    "name": "Follow the label",
+    "about": "Clean first, and then let the product stay wet for as long as the label says."
+  },
+  "familiar": {
+    "name": "Spray and wipe",
+    "about": "Wipe it dry after one minute."
+  },
+  "leavesOut": [
+    "Not every product kills this virus. The label names the germs.",
+    "Never mix two products to make it faster."
+  ],
+  "numbers": "made-up"
+}

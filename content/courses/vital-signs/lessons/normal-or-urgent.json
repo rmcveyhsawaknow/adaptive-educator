@@ -1,0 +1,384 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "normal-or-urgent",
+  "title": "Normal, unusual and urgent",
+  "summary": "Decide in seconds: write it down, measure again, or call.",
+  "skills": ["health.vital-signs.repeat-report"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Which one first?",
+      "body": "Four people, four numbers: pulse 104, temperature 33.0 °C, pressure 118/76, breaths 30. For one of them, there is no time to look into a table. For which one?"
+    },
+    {
+      "id": "card",
+      "type": "image",
+      "title": "A card for the pocket",
+      "image": {
+        "src": "media/card.svg",
+        "alt": "Tell the nurse: above 38.0 °C, pulse not 60–100, breaths not 12–20, upper number below 90 or from 130, lower below 60 or from 90, oxygen below 94%."
+      },
+      "body": "Many workplaces have a card like this. This one is an example for adults at rest. Workplaces can have other limits, above all for blood pressure. So always use the card of your workplace. For one person, the doctor may set other limits. A temperature that is low, and still low when you measure again, goes to the nurse, too. For children, other numbers count: a baby breathes and its heart beats much faster.\n\nA number outside the limits is not an illness. It is a reason to tell the nurse *now*.",
+      "sources": ["ranges", "na-data"]
+    },
+    {
+      "id": "person",
+      "type": "text",
+      "title": "What needs no number",
+      "body": "**First the person, then the number.** Some things need no number at all. Call for help at once, and stay there, if somebody\n\n- struggles for air, or can’t finish a sentence\n- has pain or pressure in the chest\n- is suddenly confused, can’t be woken, or can’t speak properly\n- turns blue, gray or very pale, or is bleeding heavily.\n\nThen use the emergency call of your workplace. Outside of one, call the emergency number: 911 in the US. The numbers come after that.",
+      "sources": ["na-data", "rapid-response", "chest-pain", "crisis"]
+    },
+    {
+      "id": "try-person",
+      "type": "check",
+      "title": "Look at the person",
+      "item": {
+        "id": "good-number",
+        "type": "choice",
+        "skills": ["health.vital-signs.repeat-report"],
+        "prompt": "Mr. Banks has 96% oxygen and a pulse of 88. He sits bent forward and gasps after every third word. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Write it down, because both numbers are normal.",
+            "feedback": "Look at him, and not at the numbers."
+          },
+          {
+            "id": "b",
+            "text": "Call for help now, and stay with him."
+          },
+          {
+            "id": "c",
+            "text": "Come back in 15 minutes and measure once more.",
+            "feedback": "He may not have 15 minutes."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you see, without any device?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Trouble breathing is an emergency, whatever the clip on the finger says.",
+        "difficulty": 2.9,
+        "sources": ["na-data", "oximeter"]
+      },
+      "others": [
+        {
+          "id": "most-urgent",
+          "type": "choice",
+          "skills": ["health.vital-signs.repeat-report"],
+          "prompt": "Whom do you help first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the person who suddenly can’t speak properly"
+            },
+            {
+              "id": "b",
+              "text": "the person whose pulse was not written down at noon",
+              "feedback": "This can wait for some minutes."
+            },
+            {
+              "id": "c",
+              "text": "the person who has asked for a second blanket",
+              "feedback": "This can wait for some minutes."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What has changed suddenly?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Suddenly not being able to speak can be a sign of a stroke. Then every minute counts.",
+          "difficulty": 2.4,
+          "sources": ["crisis"]
+        },
+        {
+          "id": "worried",
+          "type": "choice",
+          "skills": ["health.vital-signs.repeat-report"],
+          "prompt": "All the numbers of Mrs. Reed are within the limits. But since this morning she has become very quiet, and you have a bad feeling. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing, because a feeling is not a number.",
+              "feedback": "What you notice counts as well."
+            },
+            {
+              "id": "b",
+              "text": "Wait for the next reading, and then decide.",
+              "feedback": "Until then, hours may pass."
+            },
+            {
+              "id": "c",
+              "text": "Tell the nurse now what you have noticed."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who has seen her today and can compare?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Many hospitals count “a member of the staff is worried” as a reason to call the emergency team. Say what is different: “She talked a lot this morning, and now she hardly answers.”",
+          "difficulty": 3.4,
+          "sources": ["rapid-response"]
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "title": "Five quick questions",
+      "body": "If the person looks well, go through these questions in order:\n\n1. **Is the number outside the limits?** Tell the nurse at once. Only *after* that, if you know what spoiled it, put it right and measure again.\n2. **Is a temperature so low that it does not fit**, such as 33.0 °C in someone warm and talking? Stay, and measure again now. Then tell the nurse both numbers, also if the second one is normal. If you can’t measure again right away, tell the nurse now.\n3. **Is it within the limits, but you know what spoiled it?** Put it right, measure again, and tell the nurse both.\n4. **Is it within the limits, but very different from before?** Tell the nurse at once.\n5. **None of these?** Write it down.\n\nIf you are not sure, tell the nurse. You never decide *what* somebody has. You decide who needs to know, and how fast.",
+      "sources": ["ranges", "na-data"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What about the four from the beginning? All of them look well, except the last one, who is gasping.",
+      "work": [
+        "Breaths 30, and gasping: call for help now, and stay. This one comes first.",
+        "Pulse 104, at rest: outside the limits. Tell the nurse at once.",
+        "33.0 °C, but warm and talking: measure again now, and tell the nurse both.",
+        "118/76: within the limits, and like yesterday. Write it down."
+      ],
+      "answer": "The order comes from the person, and not from how large the number is.",
+      "sources": ["ranges", "rapid-response"]
+    },
+    {
+      "id": "try-sort",
+      "type": "check",
+      "title": "Sort them",
+      "item": {
+        "id": "sort-four",
+        "type": "match",
+        "skills": ["health.vital-signs.repeat-report"],
+        "prompt": "All three look and feel well. What do you do first? Use the example card.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Temperature 38.7 °C",
+            "right": "Tell the nurse at once."
+          },
+          {
+            "id": "p2",
+            "left": "Upper number 128, legs crossed and talking",
+            "right": "Put that right, measure again now, and tell the nurse both."
+          },
+          {
+            "id": "p3",
+            "left": "Pulse 72, yesterday 70",
+            "right": "Write it down."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Outside the limits? Was something wrong with the measuring? Like before?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "38.7 °C is above the limit, so the nurse hears it at once. 128 is within the limits of the card, but you know what spoiled it, so a second reading is worth it. 72 is normal, and as usual.",
+        "difficulty": 2.9,
+        "sources": ["ranges", "tips"]
+      },
+      "others": [
+        {
+          "id": "below-limit",
+          "type": "choice",
+          "skills": ["health.vital-signs.repeat-report"],
+          "prompt": "Use the example card. Which number goes to the nurse at once?",
+          "options": [
+            {
+              "id": "a",
+              "text": "pulse 98 at rest",
+              "feedback": "The limit is 100."
+            },
+            {
+              "id": "b",
+              "text": "16 breaths a minute",
+              "feedback": "This lies between 12 and 20."
+            },
+            {
+              "id": "c",
+              "text": "upper number 86"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Compare each number with both limits.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is below 90. Too low is as important as too high.",
+          "difficulty": 2.4,
+          "sources": ["ranges", "bp-test"]
+        },
+        {
+          "id": "inside-but",
+          "type": "choice",
+          "skills": ["health.vital-signs.repeat-report"],
+          "prompt": "The upper number was always near 150. Today it is 104, and the person feels a bit dizzy. The card says: tell the nurse below 90. What now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tell the nurse at once, and let the person stay sitting or lying."
+            },
+            {
+              "id": "b",
+              "text": "Write it down, because 104 is above the limit.",
+              "feedback": "What was it before? And how does the person feel?"
+            },
+            {
+              "id": "c",
+              "text": "Ask the person to walk a little, and measure again.",
+              "feedback": "Somebody dizzy may fall."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is usual for this person?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A fall of 46 is a large change for this person, and dizziness goes with it. The card is a help and does not replace thinking.",
+          "difficulty": 3.4,
+          "sources": ["bp-test", "na-data"]
+        }
+      ]
+    },
+    {
+      "id": "high",
+      "type": "text",
+      "title": "Above 180",
+      "body": "**Very high:** above 180 for the upper or 120 for the lower number, tell the nurse at once, always. Do not measure again first. It is an emergency if there is also one of these signs: chest pain, trouble breathing, or a sudden bad headache. The same goes for sudden bad pain in the belly or back, weakness, numbness, or trouble seeing or speaking. Call for help at once, and stay with the person. Advice for people at home can differ. At work, the nurse decides about a second reading.\n\nThis course is about readings at work. If you worry about your own blood pressure, ask a doctor or a pharmacist.",
+      "sources": ["crisis", "bp-test"]
+    },
+    {
+      "id": "say",
+      "type": "text",
+      "title": "Four parts, ten seconds",
+      "body": "How do you say it? Who, what, how it was before, and what you see: “Mr. Lind in room 7 has a pulse of 118 at rest. This morning it was 80. He is pale. Can you come now?” Then write down the numbers, the time, and whom you told.\n\nIf nobody comes, ask again, or ask somebody else. You are not a bother. That is your job.",
+      "sources": ["na-data", "rapid-response"]
+    },
+    {
+      "id": "try-say",
+      "type": "check",
+      "title": "Say it",
+      "item": {
+        "id": "best-report",
+        "type": "choice",
+        "skills": ["health.vital-signs.repeat-report"],
+        "prompt": "Which report helps the nurse most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Could you maybe look at room 4 when you have time?”",
+            "feedback": "Why? And how urgent is it?"
+          },
+          {
+            "id": "b",
+            "text": "“Ms. Tran, room 4: 26 breaths, 16 at noon. She looks tired. Can you come now?”"
+          },
+          {
+            "id": "c",
+            "text": "“Ms. Tran in room 4 has caught pneumonia, I am quite sure about that, so she needs an antibiotic.”",
+            "feedback": "Report what you see and measure, and not what it might be."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one holds a number, a comparison and a request?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Who, what, before, what you see, and what you ask for.",
+        "difficulty": 2.9,
+        "sources": ["na-data"]
+      },
+      "others": [
+        {
+          "id": "after-report",
+          "type": "choice",
+          "skills": ["health.vital-signs.repeat-report"],
+          "prompt": "You have told the nurse about a pulse of 124. What do you write down afterward?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing, because the nurse knows it now",
+              "feedback": "Tomorrow, nobody will remember it."
+            },
+            {
+              "id": "b",
+              "text": "that the patient probably has a weak heart",
+              "feedback": "You can’t know this."
+            },
+            {
+              "id": "c",
+              "text": "the number, the time, and whom you told"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What would the next shift like to know?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "So others can see what was known, and when.",
+          "difficulty": 2.4,
+          "sources": ["na-data"]
+        },
+        {
+          "id": "nobody-comes",
+          "type": "choice",
+          "skills": ["health.vital-signs.repeat-report"],
+          "prompt": "Ten minutes ago, you reported 27 breaths a minute. The nurse said “I’m coming,” but is still with somebody else. The person is now breathing 31 times a minute. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Call the emergency team, as your workplace has taught you."
+            },
+            {
+              "id": "b",
+              "text": "Wait, because the nurse knows about it.",
+              "feedback": "The nurse knows about 27, and not about 31."
+            },
+            {
+              "id": "c",
+              "text": "Write down 31, and look in again in ten minutes.",
+              "feedback": "In four breaths more a minute, things can go fast."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the nurse not know yet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is getting worse, and more than 28 is a reason in many hospitals to call the emergency team. Stay with the person until help comes.",
+          "difficulty": 3.4,
+          "sources": ["rapid-response"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, you will look into an arm, work out the signs of a made-up patient, and decide about seven others."
+    }
+  ]
+}
