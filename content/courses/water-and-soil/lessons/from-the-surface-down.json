@@ -1,0 +1,309 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-the-surface-down",
+  "title": "From the surface down",
+  "summary": "Open a block of soil, name its layers, and follow the rain down.",
+  "skills": ["science.ecology.soil-profiles"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A hole into the past",
+      "body": "Dig a hole, and you go back in time. On top is last year’s grass. At the bottom is rock that may be millions of years old. In between, something made *soil* out of the two. A cut through all of it is a **soil profile**. If you can read it, you know where water goes, what will grow, and whether a house stays dry."
+    },
+    {
+      "id": "layers",
+      "type": "scene",
+      "title": "Five letters",
+      "cue": "show",
+      "target": "topsoil",
+      "model": "soil-profile",
+      "view": "cutaway",
+      "body": "Cut the block open. Each layer is called a **horizon** and has a letter. On top lies **O**, dead leaves and stems. Then comes **A**, the topsoil: dark, because rotted plants are mixed in, and full of roots. Below it is **B**, the subsoil, where clay and rust collect that water has washed down. **C** is loose, broken stuff that has hardly changed. **R** is the rock.",
+      "sources": ["nrcs-surface"]
+    },
+    {
+      "id": "factors",
+      "type": "text",
+      "title": "Five makers",
+      "body": "Why does your soil look different from the one in the model? Soil scientists name five reasons: the **parent material**, which is the stuff it was made from, the climate, the living things, the place on the slope, and time. In a wet, warm place, rain washes much out of the top. On a steep slope, soil slides away before it gets deep. Not every soil has all the letters. In some, a pale layer called E lies between A and B, where water has washed out clay and iron.",
+      "sources": ["nrcs-surface"]
+    },
+    {
+      "id": "soaks",
+      "type": "scene",
+      "title": "Rain soaks in",
+      "cue": "show",
+      "target": "moist",
+      "model": "soil-profile",
+      "view": "cutaway",
+      "step": "soaks",
+      "body": "Now it rains. The soil gets moist from the top down. The gaps between the crumbs take the water in. Plants and dead leaves help: they slow the drops, so that more can soak in.",
+      "sources": ["usgs-shed", "nrcs-surface"]
+    },
+    {
+      "id": "fast",
+      "type": "scene",
+      "title": "The shortcut",
+      "cue": "show",
+      "target": "burrow",
+      "model": "soil-profile",
+      "view": "cutaway",
+      "step": "fast",
+      "body": "Some water takes a shortcut. An earthworm has dug a channel from the ground deep into the soil. Water runs down it quickly. A field with many such channels takes in a storm better.",
+      "sources": ["psu-worm"]
+    },
+    {
+      "id": "off",
+      "type": "scene",
+      "title": "Too fast",
+      "cue": "show",
+      "target": "runoff",
+      "model": "soil-profile",
+      "view": "cutaway",
+      "step": "off",
+      "body": "When rain falls faster than the soil can take it in, the rest runs off. You know what comes next: it lands in the stream, with everything it took along.",
+      "sources": ["usgs-shed"]
+    },
+    {
+      "id": "held",
+      "type": "scene",
+      "title": "The store",
+      "cue": "show",
+      "target": "roots",
+      "model": "soil-profile",
+      "view": "cutaway",
+      "step": "held",
+      "body": "After the rain, water in the *large* gaps drains away, pulled down by its weight. Water in the *small* gaps stays. This is the store from which roots drink. When the store is full and no more drains away, the soil is at **field capacity**.",
+      "sources": ["osu-water", "sdsu-water"]
+    },
+    {
+      "id": "deep",
+      "type": "scene",
+      "title": "Down to the groundwater",
+      "cue": "show",
+      "target": "groundwater",
+      "model": "soil-profile",
+      "view": "cutaway",
+      "step": "deep",
+      "body": "In a wet season, more water comes than the soil can store. It sinks through B and C, slowly where there is much clay, and joins the **groundwater**. What is dissolved in it goes along. This is how nitrate from a field gets into a well.",
+      "sources": ["usgs-shed", "usgs-nitrate"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A dry silt loam can store 0.2 millimeters of water for plants in each millimeter of depth. 30 millimeters of rain soak in. How deep does the soil get moist?",
+      "work": [
+        "Each millimeter of soil takes up 0.2 millimeters of water.",
+        "30 ÷ 0.2 = 150 millimeters of soil.",
+        "That is 15 centimeters."
+      ],
+      "answer": "15 centimeters deep. Check it in the model: set the rain, and read the depth.",
+      "sources": ["uw-texture"]
+    },
+    {
+      "id": "try-layer",
+      "type": "check",
+      "title": "Name the layer",
+      "item": {
+        "id": "which-horizon",
+        "type": "choice",
+        "skills": ["science.ecology.soil-profiles"],
+        "prompt": "You dig and find a layer that is redder and stickier than the one above it. Roots are few. Which horizon is this most likely?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A",
+            "feedback": "A is darker, crumbly and full of roots."
+          },
+          {
+            "id": "b",
+            "text": "B"
+          },
+          {
+            "id": "c",
+            "text": "C",
+            "feedback": "C is loose and hardly changed."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where does the clay end up that rain washes down?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Water has carried clay and iron down from above, and they have collected here.",
+        "difficulty": 2.9,
+        "sources": ["nrcs-surface"]
+      },
+      "others": [
+        {
+          "id": "why-dark",
+          "type": "choice",
+          "skills": ["science.ecology.soil-profiles"],
+          "prompt": "Why is topsoil darker than the layers below?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Rotted plants are mixed into it."
+            },
+            {
+              "id": "b",
+              "text": "It is wetter than the layers below.",
+              "feedback": "It is dark even when dry."
+            },
+            {
+              "id": "c",
+              "text": "It is older than the layers below.",
+              "feedback": "Color does not come from age alone."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What falls on the ground every fall?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What is left of plants colors the grains dark.",
+          "difficulty": 2.4,
+          "sources": ["nrcs-surface"]
+        },
+        {
+          "id": "slope-soil",
+          "type": "choice",
+          "skills": ["science.ecology.soil-profiles"],
+          "prompt": "On a steep slope, A is 5 centimeters thick. At the foot of the slope, it is 60. What is the best explanation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The rock is harder at the foot, so more topsoil could form.",
+              "feedback": "This would not make more *topsoil*."
+            },
+            {
+              "id": "b",
+              "text": "More leaves fall at the foot.",
+              "feedback": "Not twelve times as many."
+            },
+            {
+              "id": "c",
+              "text": "Soil has washed down the slope and piled up."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does running water do on a slope?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The place on the slope is one of the five makers of soil.",
+          "difficulty": 3.4,
+          "sources": ["nrcs-surface"]
+        }
+      ]
+    },
+    {
+      "id": "try-depth",
+      "type": "check",
+      "title": "How deep does the rain get?",
+      "item": {
+        "id": "wet-depth",
+        "type": "numeric",
+        "skills": ["science.ecology.soil-profiles"],
+        "prompt": "A dry soil can store 0.15 millimeters of water in each millimeter of depth. 45 millimeters of rain soak in. How many *centimeters* deep does it get moist?",
+        "answer": 30,
+        "unit": "centimeters",
+        "hints": [
+          {
+            "text": "How many millimeters of soil take up 45 millimeters of water?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "45 ÷ 0.15 = 300 millimeters, or 30 centimeters.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 300,
+            "feedback": "This is in millimeters."
+          },
+          {
+            "answer": 6.75,
+            "feedback": "Divide by 0.15. Do not multiply."
+          },
+          {
+            "answer": 3,
+            "feedback": "10 millimeters are 1 centimeter."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "depth-easy",
+          "type": "numeric",
+          "skills": ["science.ecology.soil-profiles"],
+          "prompt": "A dry soil can store 0.1 millimeters of water in each millimeter of depth. 20 millimeters of rain soak in. How many *centimeters* deep does it get moist?",
+          "answer": 20,
+          "unit": "centimeters",
+          "hints": [
+            {
+              "text": "First find the depth in millimeters.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "20 ÷ 0.1 = 200 millimeters, or 20 centimeters.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 200,
+              "feedback": "This is in millimeters."
+            },
+            {
+              "answer": 2,
+              "feedback": "Divide by 0.1. Do not multiply."
+            }
+          ]
+        },
+        {
+          "id": "past-roots",
+          "type": "numeric",
+          "skills": ["science.ecology.soil-profiles"],
+          "prompt": "The roots reach 40 centimeters deep. The dry soil can store 0.2 millimeters in each millimeter of depth. 100 millimeters of rain soak in. How many millimeters sink below the roots?",
+          "answer": 20,
+          "unit": "millimeters",
+          "hints": [
+            {
+              "text": "How much can the soil store down to 40 centimeters?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The roots’ layer stores 400 × 0.2 = 80 millimeters, and 100 − 80 = 20.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 80,
+              "feedback": "This is what the roots’ layer stores."
+            },
+            {
+              "answer": 92,
+              "feedback": "40 centimeters are 400 millimeters."
+            },
+            {
+              "answer": 60,
+              "feedback": "First work out how much the 400 millimeters store."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What the soil tells”. How can color and touch tell you where to build and what to plant?"
+    }
+  ]
+}

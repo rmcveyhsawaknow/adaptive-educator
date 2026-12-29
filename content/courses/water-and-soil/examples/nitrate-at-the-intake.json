@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "nitrate-at-the-intake",
+  "title": "How much nitrate will reach the pipes of our water works?",
+  "industry": "water-sanitation",
+  "skills": ["science.ecology.watersheds"],
+  "scenario": "A city takes its water from a river with 4 cubic meters a second and 2 milligrams of nitrate per liter. After heavy rain, a creek with 12 milligrams per liter flows in just above. The water works must know what to expect.",
+  "input": {
+    "ask": "How much water does the creek bring?",
+    "options": [
+      {
+        "label": "0.5 m³/s",
+        "result": 3.11,
+        "familiar": 7,
+        "says": "Even this small creek raises the nitrate by more than half. But the plain average is far too high."
+      },
+      {
+        "label": "1 m³/s",
+        "result": 4,
+        "familiar": 7,
+        "says": "The river still thins the creek out."
+      },
+      {
+        "label": "4 m³/s",
+        "result": 7,
+        "familiar": 7,
+        "says": "Both streams are equally large, so the plain average is right."
+      },
+      {
+        "label": "12 m³/s",
+        "result": 9.5,
+        "familiar": 7,
+        "says": "Now the creek rules, and the plain average is far too low."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Nitrate below the place where they meet",
+    "unit": "mg/L"
+  },
+  "method": {
+    "name": "Add up the loads",
+    "about": "Add the loads, and divide by the flow of both."
+  },
+  "familiar": {
+    "name": "Take the plain average",
+    "about": "(2 + 12) ÷ 2."
+  },
+  "leavesOut": [
+    "The two waters need some distance to mix.",
+    "More nitrate may seep in from the banks.",
+    "The flow of the creek changes by the hour."
+  ],
+  "numbers": "made-up"
+}
