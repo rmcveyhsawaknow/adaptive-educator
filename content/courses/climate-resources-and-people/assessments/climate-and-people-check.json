@@ -63,6 +63,10 @@
         {
           "answer": 90,
           "feedback": "This is what bounces back."
+        },
+        {
+          "answer": 96,
+          "feedback": "You left out what bounces back."
         }
       ]
     },
@@ -477,7 +481,7 @@
       "id": "check-move",
       "type": "choice",
       "skills": ["science.earth.people-and-land"],
-      "prompt": "Tree rings show a dry time from 1130 to 1180 in a valley. Dates from house beams show: in 1100, there were 60 houses, in 1150, there were 40, and in 1200, there were 5. (Made-up numbers.) Which claim can these data carry?",
+      "prompt": "Tree rings show a dry time from 1130 to 1180 in a valley. Digs show how many houses were lived in: 60 in 1100, 40 in 1150, and 5 in 1200. (Made-up numbers.) Which claim can these data carry?",
       "options": [
         {
           "id": "a",
@@ -491,7 +495,7 @@
         },
         {
           "id": "c",
-          "text": "Many houses were given up during and after the drought."
+          "text": "Far fewer houses were lived in after the drought than before."
         }
       ],
       "answer": "c",
@@ -543,7 +547,7 @@
       "id": "check-gap",
       "type": "choice",
       "skills": ["science.earth.climate-forecast"],
-      "prompt": "Look at the forecast again. Why is there one bar for low and one for high emissions?",
+      "prompt": "Look at the forecast for a made-up town. What would help most to say which of the two bars will come true?",
       "image": {
         "src": "media/test-ranges.svg",
         "alt": "Made-up forecast for a town in 2080: days above 35 °C in a year. Low emissions: 12 to 20 days. High emissions: 28 to 50 days."
@@ -551,23 +555,23 @@
       "options": [
         {
           "id": "a",
-          "text": "It depends on what people will do."
+          "text": "knowing how much gas people will give off"
         },
         {
           "id": "b",
-          "text": "One bar is for summer, and one is for winter.",
-          "feedback": "Both count days in a whole year."
+          "text": "knowing how hot the last summer was",
+          "feedback": "One summer says little about the average of many years."
         },
         {
           "id": "c",
-          "text": "One of the two was made by a computer that is broken.",
-          "feedback": "Both come from models."
+          "text": "knowing the town’s height above the sea",
+          "feedback": "Both bars are for the same town."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "What is different between the two?",
+          "text": "What is different between the two bars?",
           "cost": 0.25
         }
       ],
@@ -654,7 +658,19 @@
         },
         {
           "answer": 12,
-          "feedback": "You used the second speed for all years."
+          "feedback": "This is only the second part."
+        },
+        {
+          "answer": 20,
+          "feedback": "You used the second speed for all 25 years."
+        },
+        {
+          "answer": 12.5,
+          "feedback": "You used the first speed for all 25 years."
+        },
+        {
+          "answer": 170,
+          "feedback": "This is in millimeters. How many centimeters is it?"
         }
       ]
     },
@@ -756,7 +772,7 @@
       "id": "check-lake",
       "type": "choice",
       "skills": ["science.earth.model-plans"],
-      "prompt": "Look at the simulation of a made-up lake after 40 years. Why do farms that take the *most* water not earn the most in the end?",
+      "prompt": "Look at the simulation of a made-up lake after 40 years. Which rule gives the farms the most income and still keeps at least 8 kinds of frogs?",
       "image": {
         "src": "media/test-lake.svg",
         "alt": "Made-up model of a lake after 40 years. Take 20 units: 90 left, income 20, 11 frog kinds. Take 35: 70, 35, 9. Take 60: 15, 18, 2."
@@ -764,58 +780,58 @@
       "options": [
         {
           "id": "a",
-          "text": "Frogs eat the harvest.",
-          "feedback": "There are fewer frogs there, and frogs do not eat crops."
+          "text": "20 units a year",
+          "feedback": "It keeps 11 kinds, but the income is only 20."
         },
         {
           "id": "b",
-          "text": "Little water is left for the later years."
+          "text": "35 units a year"
         },
         {
           "id": "c",
-          "text": "They sell the water to the towns and get little for it.",
-          "feedback": "The table does not say this."
+          "text": "60 units a year",
+          "feedback": "Only 2 kinds of frogs are left, and the income is only 18."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "What does the second column say about the last row?",
+          "text": "First cross out the rows with too few frogs.",
           "cost": 0.25
         }
       ],
-      "explanation": "What was taken in the first years was missing later.",
+      "explanation": "With 35 units, the income is 35, and 9 kinds of frogs are left.",
       "difficulty": 2.0
     },
     {
       "id": "check-constraint",
-      "type": "choice",
+      "type": "match",
       "skills": ["science.earth.model-plans"],
-      "prompt": "A city plans a new water supply. Which sentence is a constraint?",
-      "options": [
+      "prompt": "A city plans a new water supply. Match each sentence with what it is.",
+      "pairs": [
         {
-          "id": "a",
-          "text": "The water should taste as good as possible.",
-          "feedback": "This is something to reach."
+          "id": "p1",
+          "left": "The taps run dry on at most 2 days a year.",
+          "right": "a criterion with a number"
         },
         {
-          "id": "b",
-          "text": "It would be nice to use little power.",
-          "feedback": "This is something to reach."
+          "id": "p2",
+          "left": "The water tastes good.",
+          "right": "a criterion in words"
         },
         {
-          "id": "c",
-          "text": "The pipe must be no longer than 30 km."
+          "id": "p3",
+          "left": "The pipe must be no longer than 30 km.",
+          "right": "a constraint"
         }
       ],
-      "answer": "c",
       "hints": [
         {
-          "text": "Which sentence forbids something?",
+          "text": "Which sentence forbids something? Which one can be counted?",
           "cost": 0.25
         }
       ],
-      "explanation": "It is a limit that no plan may break.",
+      "explanation": "The first two say what should be reached. Only the first one can be counted. The last one is a limit that no plan may break.",
       "difficulty": 2.0
     },
     {
@@ -857,31 +873,31 @@
       "id": "check-missing",
       "type": "choice",
       "skills": ["science.earth.model-plans"],
-      "prompt": "A simulation says that a new dam gives a town power and water for 80 years. Below the dam, a marsh at the coast lives from the mud of the river. The simulation has only the town and the lake in it. What should be added first?",
+      "prompt": "A dam gives a town power and water. But it holds back the mud that a marsh at the coast needs to grow. Which change lowers this harm and still keeps the power?",
       "options": [
         {
           "id": "a",
-          "text": "the color of the dam",
-          "feedback": "It changes nothing."
+          "text": "Take the dam away.",
+          "feedback": "Then the power is gone, too."
         },
         {
           "id": "b",
-          "text": "a second run with the same numbers, but on a faster computer",
-          "feedback": "It gives the same answer again."
+          "text": "Build a second dam below the first one.",
+          "feedback": "It would hold back even more mud."
         },
         {
           "id": "c",
-          "text": "the mud that the dam holds back, and the marsh below"
+          "text": "Let mud pass through the dam at set times."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "Which system does the dam change that is not in the model?",
+          "text": "What does the marsh need, and what does the town need?",
           "cost": 0.25
         }
       ],
-      "explanation": "Without mud, the marsh can’t keep up with the sea. The model did not know about it.",
+      "explanation": "The marsh gets mud again and can keep up with the sea, and the dam still gives power.",
       "difficulty": 2.45,
       "sources": ["marsh-survival", "marsh-limit"]
     }
