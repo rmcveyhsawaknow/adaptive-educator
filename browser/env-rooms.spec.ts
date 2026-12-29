@@ -708,7 +708,7 @@ test('a science lab has a table for cards, which stays within the scene budget',
   await page.waitForFunction(() => window.room)
   const table = page.getByRole('button', { name: /work table/ }).first()
   await table.click()
-  await page.getByRole('button', { name: 'Pick up the makes food' }).first().click()
+  await page.getByRole('button', { name: 'Pick up the card “Makes food”' }).first().click()
   const calls = await page.evaluate(() => {
     const { stage, world } = window.room
     world.perform('receive:jobs')
