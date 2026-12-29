@@ -193,63 +193,63 @@
       "id": "check-order",
       "type": "order",
       "skills": ["computing.algorithms.design-and-choose"],
-      "prompt": "A program counts how many books in a list are late. Put the steps in order.",
+      "prompt": "An app looks for the first free seat in a list of seats. Put the steps in order.",
       "entries": [
         {
           "id": "e1",
-          "text": "Set the count to 0."
+          "text": "Start at the top of the list."
         },
         {
           "id": "e2",
-          "text": "Take the next book in the list."
+          "text": "Look at the seat you are at."
         },
         {
           "id": "e3",
-          "text": "If the book is late, add 1 to the count."
+          "text": "If it is free, show it and stop."
         },
         {
           "id": "e4",
-          "text": "At the end of the list, show the count."
+          "text": "If not, go to the next seat, and look again."
         }
       ],
       "hints": [
         {
-          "text": "What must be there before you can add 1?",
+          "text": "When may the app stop?",
           "cost": 0.25
         }
       ],
-      "explanation": "The second and third step are repeated for each book.",
+      "explanation": "The loop goes back to looking. It stops as soon as a free seat is found.",
       "difficulty": 2.0
     },
     {
       "id": "check-structure",
       "type": "choice",
       "skills": ["computing.algorithms.design-and-choose"],
-      "prompt": "A clinic calls patients in the order in which they came. How do you hold their names?",
+      "prompt": "A game shows the ten best scores, from the highest to the lowest. What fits to hold them?",
       "options": [
         {
           "id": "a",
-          "text": "In a table that is searched by name",
-          "feedback": "Here nobody searches for a name."
+          "text": "A queue that serves who came first",
+          "feedback": "The oldest score is not the best one."
         },
         {
           "id": "b",
-          "text": "In a cloud of dots",
-          "feedback": "That is a picture, not an order."
+          "text": "A single number with the sum of all",
+          "feedback": "Then you can’t show the ten scores."
         },
         {
           "id": "c",
-          "text": "In a queue"
+          "text": "A list that keeps its order"
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "What counts: the name or the order?",
+          "text": "What does the place of a score tell you?",
           "cost": 0.25
         }
       ],
-      "explanation": "Who came first is served first.",
+      "explanation": "The place in the list tells the rank.",
       "difficulty": 1.5
     },
     {
@@ -375,31 +375,31 @@
       "id": "check-os-job",
       "type": "choice",
       "skills": ["computing.systems.system-software-security"],
-      "prompt": "What does an operating system do that a game does not?",
+      "prompt": "Two sisters share a computer. Each has her own name to sign in. Who makes sure that one can’t open the private files of the other?",
       "options": [
         {
           "id": "a",
-          "text": "It shows pictures.",
-          "feedback": "A game does that, too."
+          "text": "Each app, one by one",
+          "feedback": "Then every app would have to know both sisters."
         },
         {
           "id": "b",
-          "text": "It gives other programs time and memory."
+          "text": "The operating system"
         },
         {
           "id": "c",
-          "text": "It consists of orders for the processor.",
-          "feedback": "That is true for each program."
+          "text": "The screen",
+          "feedback": "It only shows what it is sent."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "What does it do for the others?",
+          "text": "Which program knows who is signed in?",
           "cost": 0.25
         }
       ],
-      "explanation": "It manages all other programs.",
+      "explanation": "It knows who is signed in, and it decides who may open which file.",
       "difficulty": 1.5
     },
     {
@@ -420,7 +420,7 @@
         {
           "id": "c",
           "text": "All screens in the world work in exactly the same way.",
-          "feedback": "They are not. Something hides the difference."
+          "feedback": "They do not. Something hides the difference."
         }
       ],
       "answer": "a",
@@ -441,7 +441,7 @@
       "options": [
         {
           "id": "a",
-          "text": "If it is stolen, encryption keeps the data unread."
+          "text": "If it is stolen while it is switched off, encryption keeps the data unread."
         },
         {
           "id": "b",
@@ -472,31 +472,31 @@
       "id": "check-physical",
       "type": "choice",
       "skills": ["computing.systems.system-software-security"],
-      "prompt": "A server has the best software protection. But it stands in an open hallway. What is missing?",
+      "prompt": "A shop lets customers try tablets on a counter. They are up to date and have strong passwords. Still, two are gone. What was missing?",
       "options": [
         {
           "id": "a",
-          "text": "A longer password",
-          "feedback": "It does not help if someone pulls out the storage."
+          "text": "Longer passwords, changed each day",
+          "feedback": "They do not hold a tablet back."
         },
         {
           "id": "b",
           "text": "A second firewall for the network traffic",
-          "feedback": "It checks the network, not the hallway."
+          "feedback": "It checks the network, not the counter."
         },
         {
           "id": "c",
-          "text": "A physical protection, such as a locked room"
+          "text": "A cable that ties them to the counter"
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "What could a person in the hallway do?",
+          "text": "How did the tablets leave the shop?",
           "cost": 0.25
         }
       ],
-      "explanation": "Anyone could take it, or unplug it.",
+      "explanation": "This is a physical danger, so it needs a physical protection.",
       "difficulty": 2.0
     },
     {
@@ -538,27 +538,27 @@
       "options": [
         {
           "id": "a",
-          "text": "Nobody can read its rules in a list."
+          "text": "Its rule comes from examples. Nobody wrote it down."
         },
         {
           "id": "b",
-          "text": "It is never wrong, whatever you ask it.",
-          "feedback": "It makes mistakes, too, and mostly for those it saw little of."
+          "text": "It can no longer be changed once it is in use.",
+          "feedback": "It can be trained again with new examples."
         },
         {
           "id": "c",
-          "text": "It needs no electricity.",
-          "feedback": "It often needs a lot more."
+          "text": "It treats all people alike, because it is a machine.",
+          "feedback": "It can copy an unfair pattern from its examples."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "How would you check each of them?",
+          "text": "Where does each of them get its rule?",
           "cost": 0.25
         }
       ],
-      "explanation": "That is why it must be tested, group by group.",
+      "explanation": "So it is only as good as its examples, and it must be tested group by group.",
       "difficulty": 2.3
     },
     {
@@ -573,8 +573,8 @@
         },
         {
           "id": "b",
-          "text": "Build it in secret, and then surprise everybody.",
-          "feedback": "Then nobody can say what is missing."
+          "text": "Ask the drivers once, after the app is out.",
+          "feedback": "Then changes are slow and costly."
         },
         {
           "id": "c",
@@ -582,8 +582,8 @@
         },
         {
           "id": "d",
-          "text": "Let only the fastest programmer decide.",
-          "feedback": "One person can’t know what all others need."
+          "text": "Copy the app of a larger city as it is.",
+          "feedback": "Its drivers may need other things."
         }
       ],
       "answers": ["a", "c"],
