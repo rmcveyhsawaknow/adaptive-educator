@@ -43,6 +43,7 @@ const FIELD_PATHS = [
   'pharma',
   'ecology',
   'economics',
+  'skilled-technician',
 ]
 
 /** Other paths with tools, power or chemicals. */

@@ -1,0 +1,286 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-source-in-disguise",
+  "title": "One source in disguise",
+  "summary": "Replace a circuit by one source and one resistor, and predict how it sags.",
+  "skills": ["engineering.electrical.dc-circuits"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-node",
+        "type": "numeric",
+        "skills": ["engineering.electrical.dc-circuits"],
+        "prompt": "A source of 12 V feeds node A through 4 Ω. From A, 2 Ω lead to 0 V. How large is the voltage at A?",
+        "answer": 4,
+        "unit": "V",
+        "hints": [
+          {
+            "text": "What flows in must flow out.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$(12 - A) \\div 4 = A \\div 2$. So $12 - A = 2A$, and $A = 4$ V.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 8,
+            "feedback": "This is the voltage on the 4 Ω."
+          },
+          {
+            "answer": 6,
+            "feedback": "The two resistances are not equal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Dim lights",
+      "body": "You start your car, and the lights get dim for a moment. The battery still says 12 V on its label. Where have the volts gone?"
+    },
+    {
+      "id": "equal",
+      "type": "image",
+      "title": "What is in the box?",
+      "image": {
+        "src": "media/thevenin.svg",
+        "alt": "Left: a source of 12 V with 100 ohms in line and 300 ohms from A to B. Right: a source of 9 V with 75 ohms in line. Both end at two contacts A and B."
+      },
+      "body": "Think of a closed box with two contacts, A and B. Inside are sources and resistors. **Thevenin’s theorem** says: from outside, the box behaves like *one* source with *one* resistor in line. You can’t tell the two circuits in the picture apart by measuring at A and B.\n\nIt holds for circuits in which current grows in step with voltage. Such circuits are called **linear**.",
+      "sources": ["dc"]
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "Two steps",
+      "body": "How to find the two numbers:\n\n1. *The voltage.* Take the load away. Find the voltage between A and B. It is called the **open voltage**.\n2. *The resistance.* Replace each voltage source by a wire. Find the resistance between A and B.",
+      "sources": ["dc"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Check the picture. Then join a load of 225 Ω to A and B. Which voltage does it get?",
+      "work": [
+        "Without a load, 12 V drive a current through $100 + 300 = 400$ Ω. That is 0.03 A.",
+        "Voltage on the 300 Ω: $0.03 \\times 300 = 9$ V.",
+        "Source replaced by a wire: 100 Ω and 300 Ω now lie side by side. $100 \\times 300 \\div 400 = 75$ Ω.",
+        "With the load: $9 \\times 225 \\div (75 + 225) = 6.75$ V."
+      ],
+      "answer": "The load gets 6.75 V. For the next load, you need only the last line. That is the point of the trick."
+    },
+    {
+      "id": "try-thev",
+      "type": "check",
+      "title": "Into the box",
+      "item": {
+        "id": "thev-r",
+        "type": "numeric",
+        "skills": ["engineering.electrical.dc-circuits"],
+        "prompt": "A source of 10 V feeds A through 40 Ω. From A, 60 Ω lead to B, which is 0 V. How large is the resistance of the Thevenin circuit, seen from A and B?",
+        "answer": 24,
+        "unit": "Ω",
+        "hints": [
+          {
+            "text": "Replace the source by a wire. How do the two resistors lie then?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The source becomes a wire. $40 \\times 60 \\div 100 = 24$ Ω.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 100,
+            "feedback": "Seen from A and B, they lie side by side, not in line."
+          },
+          {
+            "answer": 6,
+            "feedback": "This is the open voltage."
+          },
+          {
+            "answer": 60,
+            "feedback": "The 40 Ω also lead from A to B, through the source."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "thev-v",
+          "type": "numeric",
+          "skills": ["engineering.electrical.dc-circuits"],
+          "prompt": "A source of 10 V feeds A through 40 Ω. From A, 60 Ω lead to B, which is 0 V. There is no load. How large is the voltage between A and B?",
+          "answer": 6,
+          "unit": "V",
+          "hints": [
+            {
+              "text": "The voltage is shared in step with the resistances.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The 60 Ω get 60 of 100 parts: $10 \\times 60 \\div 100 = 6$ V.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "This is on the 40 Ω."
+            },
+            {
+              "answer": 10,
+              "feedback": "The 40 Ω take a part."
+            }
+          ]
+        },
+        {
+          "id": "thev-load",
+          "type": "numeric",
+          "skills": ["engineering.electrical.dc-circuits"],
+          "prompt": "A box behaves like 6 V with 24 Ω in line. You join a load, and the voltage at the load is 4 V. How large is the resistance of the load?",
+          "answer": 48,
+          "unit": "Ω",
+          "hints": [
+            {
+              "text": "How many volts are lost inside the box?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 V are lost on the 24 Ω. So the current is $2 \\div 24 = 0.0833$ A. $4 \\div 0.0833 = 48$ Ω.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 16,
+              "feedback": "The load gets 4 of 6 V. Compare 4 V with the 2 V that are lost."
+            },
+            {
+              "answer": 12,
+              "feedback": "The load gets the *larger* part of the voltage. So it has the larger resistance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inside",
+      "type": "text",
+      "title": "Why the lights get dim",
+      "body": "A battery is such a box. It has an open voltage and an **inner resistance**. Take a car battery with 12.6 V and 0.01 Ω. Without a load, a meter shows 12.6 V. The starter takes 200 A. Then $200 \\times 0.01 = 2$ V are lost inside, and 10.6 V are left. That is why the lights get dim. (These are made-up but typical numbers.)\n\n*Safety:* A car battery can drive hundreds of amperes. A metal tool across its poles can get very hot very quickly, throw out molten metal and burn you. Never short a battery to test it.",
+      "sources": ["hse"]
+    },
+    {
+      "id": "try-battery",
+      "type": "check",
+      "title": "A tired battery",
+      "item": {
+        "id": "inner-r",
+        "type": "numeric",
+        "skills": ["engineering.electrical.dc-circuits"],
+        "prompt": "A battery shows 9.0 V without a load. When it gives 0.5 A, it shows 8.0 V. How large is its inner resistance?",
+        "answer": 2,
+        "unit": "Ω",
+        "hints": [
+          {
+            "text": "How many volts are lost inside?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 V is lost at 0.5 A. $1 \\div 0.5 = 2$ Ω.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 16,
+            "feedback": "This is the resistance of the load."
+          },
+          {
+            "answer": 18,
+            "feedback": "This is 9 V divided by 0.5 A. Only 1 V is lost inside."
+          },
+          {
+            "answer": 0.5,
+            "feedback": "This is the current."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "old-battery",
+          "type": "choice",
+          "skills": ["engineering.electrical.dc-circuits"],
+          "prompt": "An old battery shows almost 9 V on a meter. But a small motor joined to it does not start, and the voltage falls to 3 V. What has changed in the battery?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Its open voltage is now 3 V.",
+              "feedback": "Without a load, it still shows almost 9 V."
+            },
+            {
+              "id": "b",
+              "text": "Its inner resistance has grown."
+            },
+            {
+              "id": "c",
+              "text": "Its inner resistance has fallen.",
+              "feedback": "Then it would lose less voltage inside."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "When does the voltage fall?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A meter takes almost no current, so nothing is lost inside. The motor takes much, and most of the voltage is lost.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "most-power",
+          "type": "choice",
+          "skills": ["engineering.electrical.dc-circuits"],
+          "prompt": "A source has a fixed inner resistance. You choose the load so that it takes the *most power*: as large as the inner resistance. How much of all the power then reaches the load?",
+          "options": [
+            {
+              "id": "a",
+              "text": "all of it",
+              "feedback": "The same current also heats the inside of the source."
+            },
+            {
+              "id": "b",
+              "text": "half of it"
+            },
+            {
+              "id": "c",
+              "text": "three quarters of it",
+              "feedback": "Both resistances are equal, and the same current flows through both."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compare the two resistances.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Equal resistances and equal current mean equal power. So half heats the source. It is right for a weak radio signal, and wrong for a power station.",
+          "difficulty": 3.4,
+          "sources": ["dc"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Around you",
+      "body": "Which box in your home sags when something large starts? Look at the lamps when a vacuum cleaner or a pump turns on."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Arrows that turn”. The current from the wall changes its direction all the time."
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "hand-it-over",
+  "title": "Hand it over",
+  "summary": "Pass on a patient so that nothing important gets lost on the way.",
+  "skills": ["health.records.hand-over"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The telephone game",
+      "body": "A hospital never closes, so every patient is handed over at every change of shift. Each time, a whole day has to fit into a few minutes. Have you ever played telephone as a child? Then you know what happens to a sentence on its way through ten heads."
+    },
+    {
+      "id": "ipass",
+      "type": "image",
+      "title": "Five parts",
+      "image": {
+        "src": "media/ipass.svg",
+        "alt": "I: how ill? P: the person, what happened to them. A: to do, who does what. S: what if, what may happen. S: say it back, the other person repeats."
+      },
+      "body": "A **handover** passes on two things: what you know, and who is responsible from now on. **I-PASS** is one way to leave nothing out. Nine training programs for children’s doctors in North America tried it. There, medical errors fell by 23 percent, and preventable harm to patients by 30 percent. Handovers did not take longer.\n\nYour workplace may use other letters. The questions behind them are nearly the same.",
+      "sources": ["ipass", "signout", "pocket"]
+    },
+    {
+      "id": "order",
+      "type": "text",
+      "title": "From “how ill” to “what if”",
+      "body": "*How ill* comes first. Then the listener knows how closely to listen. *What if* is easy to forget, and you miss it at 3 in the morning: “If his temperature goes above 38.0 °C, tell the nurse at once. She will call the doctor.”\n\nAnd say what you do *not* know. “The result of the blood test is not back yet” is an important sentence."
+    },
+    {
+      "id": "try-part",
+      "type": "check",
+      "title": "Which part is it?",
+      "item": {
+        "id": "which-part-ho",
+        "type": "choice",
+        "skills": ["health.records.hand-over"],
+        "prompt": "“If she can’t keep any water down by midnight, tell the nurse in charge.” Which part of I-PASS is this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A, what has to be done",
+            "feedback": "It is only to be done if something happens."
+          },
+          {
+            "id": "b",
+            "text": "S, what if"
+          },
+          {
+            "id": "c",
+            "text": "I, how ill",
+            "feedback": "That would be: “She is stable.”"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is it certain, or does it depend on something?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what may happen and what to do then.",
+        "difficulty": 2.9,
+        "sources": ["ipass"]
+      },
+      "others": [
+        {
+          "id": "ipass-order",
+          "type": "order",
+          "skills": ["health.records.hand-over"],
+          "prompt": "Put the handover into the order of I-PASS.",
+          "entries": [
+            {
+              "id": "i",
+              "text": "“Mr. Rios needs watching tonight.”"
+            },
+            {
+              "id": "p",
+              "text": "“He is 58 and had his appendix taken out this morning.”"
+            },
+            {
+              "id": "a",
+              "text": "“Change his bandage at 2200.”"
+            },
+            {
+              "id": "s",
+              "text": "“If the bandage gets wet with blood before that, call me at once.”"
+            },
+            {
+              "id": "y",
+              "text": "“Can you repeat what you will do for him?”"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which sentence tells you how closely to listen?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "How ill, the person, to do, what if, say it back.",
+          "difficulty": 2.4,
+          "sources": ["ipass"]
+        },
+        {
+          "id": "missing-one",
+          "type": "choice",
+          "skills": ["health.records.hand-over"],
+          "prompt": "“Mr. Rios is stable. He had his appendix taken out this morning. Change his bandage at 2200. Any questions?” Which part is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "what may happen, and what to do then"
+            },
+            {
+              "id": "b",
+              "text": "how ill he is and how closely to watch him",
+              "feedback": "“Stable” says it."
+            },
+            {
+              "id": "c",
+              "text": "what has to be done",
+              "feedback": "The bandage at 2200 is that."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Go through the five parts one by one.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The night shift does not know what to look out for. “Any questions?” also does not show if everything was understood.",
+          "difficulty": 3.4,
+          "sources": ["ipass"]
+        }
+      ]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The night shift says: “Room 5 is fine, slept like a baby. Oh, and his wife is lovely. She had something with her foot, I think.” What do you ask?",
+      "work": [
+        "Who is in room 5? Name and birthday.",
+        "How ill is he, and why is he here?",
+        "What has to be done in this shift, and when?",
+        "What should I look out for, and whom do I call then?",
+        "Then I repeat it: “So I do… and if…, I call….”"
+      ],
+      "answer": "Four questions and one sentence turn small talk into a handover. You may ask for what is missing.",
+      "sources": ["ipass", "pocket"]
+    },
+    {
+      "id": "good",
+      "type": "text",
+      "title": "A good place, a quiet minute",
+      "body": "What else helps:\n\n- Look at the chart *together*. Then nobody has to rely on memory.\n- Do it where it is quiet, and where no visitors can hear it. In many places, it takes place at the bed. Then ask the patient if the visitors may stay.\n- Do not interrupt others, unless it is urgent.\n- The patient may add something. Nobody else has been there the whole time.",
+      "sources": ["bedside", "hhs-incidental", "na-documenting"]
+    },
+    {
+      "id": "try-say-back",
+      "type": "check",
+      "title": "The last sentence",
+      "item": {
+        "id": "best-ending",
+        "type": "choice",
+        "skills": ["health.records.hand-over"],
+        "prompt": "How do you end a handover?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Is everything clear? Then I’m off.”",
+            "feedback": "“Yes” is quickly said. How do you find out what was understood?"
+          },
+          {
+            "id": "b",
+            "text": "“It’s all in the chart anyway.”",
+            "feedback": "Then why talk? The listener can’t ask the chart."
+          },
+          {
+            "id": "c",
+            "text": "“Can you tell me what you will do first?”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which ending shows you a misunderstanding?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You hear what was understood, and you can still correct it before you leave.",
+        "difficulty": 2.9,
+        "sources": ["ipass", "signout"]
+      },
+      "others": [
+        {
+          "id": "still-mine",
+          "type": "choice",
+          "skills": ["health.records.hand-over"],
+          "prompt": "From when on is the next shift responsible for the patient?",
+          "options": [
+            {
+              "id": "a",
+              "text": "when they have taken over in the handover"
+            },
+            {
+              "id": "b",
+              "text": "when their shift begins on the clock in the hall",
+              "feedback": "Then nobody would have told them anything yet."
+            },
+            {
+              "id": "c",
+              "text": "when you have changed your clothes",
+              "feedback": "Your clothes do not matter here."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is passed on besides the facts?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A handover passes on the facts and the responsibility. Until then, the patient is yours.",
+          "difficulty": 2.4,
+          "sources": ["pocket"]
+        },
+        {
+          "id": "busy-colleague",
+          "type": "choice",
+          "skills": ["health.records.hand-over"],
+          "prompt": "You have to leave for the bus. The colleague who takes over is with a patient in an emergency. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave a note with the main facts on the desk and go.",
+              "feedback": "A note can’t be asked anything, and nobody has said yes."
+            },
+            {
+              "id": "b",
+              "text": "Call it across the room to the colleague.",
+              "feedback": "In an emergency, nobody can listen. And others can hear it."
+            },
+            {
+              "id": "c",
+              "text": "Ask the nurse in charge who can take over."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who is responsible in the meantime?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Someone has to say yes to the patient before you go. If nobody can do it now, the nurse in charge has to find a solution.",
+          "difficulty": 3.4,
+          "sources": ["pocket"]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "type": "check",
+      "item": {
+        "id": "back-trend",
+        "type": "choice",
+        "skills": ["health.records.see-trends"],
+        "prompt": "From the last lesson: which sentence belongs in the handover?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Her pulse is 94.”",
+            "feedback": "It lies within the normal range. What makes it important?"
+          },
+          {
+            "id": "b",
+            "text": "“Her pulse rose from 66 to 94 since noon.”"
+          },
+          {
+            "id": "c",
+            "text": "“Her pulse is a bit strange today, keep an eye on it.”",
+            "feedback": "What does the next shift do with that?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one shows a direction?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The movement is the news. A single number hides it. But do not wait for the handover with it: tell the nurse as soon as you see it.",
+        "difficulty": 2.9,
+        "sources": ["trends-study"]
+      }
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, you will read a made-up chart, find what has changed, and hand it over."
+    }
+  ]
+}

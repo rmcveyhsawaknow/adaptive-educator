@@ -1,0 +1,309 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "rivals-and-partners",
+  "title": "Rivals and partners",
+  "summary": "Tell competition, partnership and hidden links apart, and find the evidence for each.",
+  "skills": ["science.ecology.species-interactions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-lag",
+        "type": "choice",
+        "skills": ["science.ecology.species-interactions"],
+        "prompt": "A fox population peaks two years after the mouse population. What explains the delay best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Foxes live longer than mice.",
+            "feedback": "This alone does not shift the peak."
+          },
+          {
+            "id": "b",
+            "text": "Raising young foxes takes time."
+          },
+          {
+            "id": "c",
+            "text": "Foxes and mice eat the same food.",
+            "feedback": "Foxes eat the mice."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What has to happen before there are more foxes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The predator follows behind.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The new neighbor",
+      "body": "The northern spotted owl lives in old forests on the west coast of North America. Its numbers kept falling, although the species had been protected by law for more than 30 years. A second owl, the barred owl, had moved in from the east. Was the newcomer to blame, or was it just there at the same time?",
+      "sources": ["owls"]
+    },
+    {
+      "id": "compete",
+      "type": "text",
+      "title": "The same needs",
+      "body": "Two species **compete** when they need the same thing, and there is not enough for both: food, light, water, or a place to nest. Each one does worse because of the other. If they need *exactly* the same, one usually wins in the end. Two can live side by side if they divide things up, such as hunting by day and by night. What a species needs and does is called its **niche**."
+    },
+    {
+      "id": "test",
+      "type": "image",
+      "title": "An experiment, not a guess",
+      "image": {
+        "src": "media/owls.svg",
+        "alt": "Table of change in spotted owls. Where rivals were removed: −5% a year before, about 0% after. Where they were left: −5% before, −12% after."
+      },
+      "body": "To find out, scientists made an experiment. In five areas, barred owls were removed from one part and left alone in the other. Before, spotted owls fell by about 5% a year in both parts. Afterward, the number stayed nearly steady where the rivals were gone. Where they had been left, it fell by 12% a year. Removing them meant killing them. Whether that is right is a question that no graph can answer, and people answer it differently.",
+      "sources": ["owls"]
+    },
+    {
+      "id": "partner",
+      "type": "text",
+      "title": "Sugar for phosphorus",
+      "body": "In a **partnership**, or *mutualism*, both gain. Nearly all land plants work together with fungi at their roots. The fungus brings water and nutrients such as phosphorus and nitrogen. The plant pays with sugar. Without its fungi, many a young tree grows badly. So whoever wants to plant a forest must think about the soil, too.\n\nNot every close link is fair. In **parasitism**, one gains and the other is harmed, as with a tick on a moose. In **commensalism**, one gains and the other hardly notices, as with moss on a tree trunk.",
+      "sources": ["fungi"]
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "The hidden link",
+      "image": {
+        "src": "media/chain.svg",
+        "alt": "Otters eat urchins, and urchins eat kelp. Below: more otters, fewer urchins, more kelp."
+      },
+      "body": "Some links are hidden. Sea otters eat sea urchins, and sea urchins graze on kelp. (The arrows in the picture point to what is eaten.) Where there are otters, urchins are few, and there are thick forests of kelp. Otters never touch the kelp, and yet it needs them. A species whose effect is far larger than its number is called a **keystone species**.",
+      "sources": ["otters", "kelp"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Predict: disease kills most of the otters on a coast. Give the sign (+ or −) for urchins, for kelp, and for fish that hide in the kelp.",
+      "work": [
+        "Fewer otters eat fewer urchins: urchins +.",
+        "More urchins graze more kelp: kelp −.",
+        "Less kelp gives less shelter: fish −."
+      ],
+      "answer": "Urchins +, kelp −, fish −. Go along the chain one link at a time. Each “eats” turns the sign around, and each “needs” keeps it."
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "One link at a time",
+      "item": {
+        "id": "sign-chain",
+        "type": "choice",
+        "skills": ["science.ecology.species-interactions"],
+        "prompt": "Sea stars eat mussels. Mussels crowd out small seaweeds on the rock. The sea stars are taken away. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "mussels +, seaweeds −"
+          },
+          {
+            "id": "b",
+            "text": "mussels −, seaweeds +",
+            "feedback": "Who ate the mussels?"
+          },
+          {
+            "id": "c",
+            "text": "mussels +, seaweeds +",
+            "feedback": "More mussels take the space."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Go one link at a time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Here, eating keeps a strong competitor in check. So a predator can help many species to live side by side.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "name-it",
+          "type": "choice",
+          "skills": ["science.ecology.species-interactions"],
+          "prompt": "A small plant sits high on the branch of a rainforest tree. It gets light there and takes nothing from the tree, which is neither helped nor harmed. What kind of link is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a partnership, because the two live so close together",
+              "feedback": "Does the tree gain anything?"
+            },
+            {
+              "id": "b",
+              "text": "commensalism"
+            },
+            {
+              "id": "c",
+              "text": "parasitism",
+              "feedback": "Is the tree harmed?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who gains, who loses, and who does not care?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One gains, and the other hardly notices.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "owl-design",
+          "type": "choice",
+          "skills": ["science.ecology.species-interactions"],
+          "prompt": "Why did the owl study keep areas where nothing was removed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To save time and money on one half of the areas.",
+              "feedback": "They had to be counted as well."
+            },
+            {
+              "id": "b",
+              "text": "To have barred owls left at the end.",
+              "feedback": "This was not the reason for the design."
+            },
+            {
+              "id": "c",
+              "text": "To see what the numbers would have done anyway."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How do you know what would have happened without the removal?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without them, nobody could tell the removal from good weather or a good year for mice.",
+          "difficulty": 3.4,
+          "sources": ["owls"]
+        }
+      ]
+    },
+    {
+      "id": "try-owls",
+      "type": "check",
+      "title": "Numbers and names",
+      "item": {
+        "id": "owl-ten",
+        "type": "numeric",
+        "skills": ["science.ecology.species-interactions"],
+        "prompt": "Where the barred owls were left, spotted owls fell by 12% a year. Say that 1,000 live in such an area. How many are left after 2 years, if nothing changes? Round to a whole number.",
+        "answer": 774,
+        "hints": [
+          {
+            "text": "What part is left after one year?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,000 × 0.88 × 0.88 = 774.4.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 760,
+            "feedback": "The second 12% is taken from 880, and not from 1,000."
+          },
+          {
+            "answer": 880,
+            "feedback": "This is after one year."
+          },
+          {
+            "answer": 14,
+            "feedback": "0.12 is the part that is lost. Multiply by the part that is left."
+          },
+          {
+            "answer": 1254,
+            "feedback": "The number falls."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "match-links",
+          "type": "match",
+          "skills": ["science.ecology.species-interactions"],
+          "prompt": "Match each pair with its link.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "hawk and mouse",
+              "right": "one eats the other"
+            },
+            {
+              "id": "p2",
+              "left": "two trees that shade each other",
+              "right": "both do worse"
+            },
+            {
+              "id": "p3",
+              "left": "fungus and pine root",
+              "right": "both do better"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Who gains, and who loses?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Ask for each species: does it do better or worse because of the other?",
+          "difficulty": 2.4
+        },
+        {
+          "id": "compete-or-not",
+          "type": "choice",
+          "skills": ["science.ecology.species-interactions"],
+          "prompt": "Two warblers live in the same spruce trees and eat insects. One hunts in the tops, and the other near the trunk. Both do well. What is the best reading?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They share the tree by using different parts of it."
+            },
+            {
+              "id": "b",
+              "text": "They need exactly the same things, so one will soon push the other out.",
+              "feedback": "Both do well, so this does not happen."
+            },
+            {
+              "id": "c",
+              "text": "They are partners, since both do well.",
+              "feedback": "Neither one helps the other."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does each one use?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Their niches differ, so they compete less.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “From bare rock to forest”. How does a whole community come to be?"
+    }
+  ]
+}

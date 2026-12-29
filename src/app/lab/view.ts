@@ -5,6 +5,7 @@ import type { Course, Hazard, Lab } from '../../schema/content.ts'
 import { button, choices, el, note, progress, type Child } from '../../ui'
 import '../lesson/lesson.css'
 import type { Narrator } from '../narrator.ts'
+import { neededThings, thingsToLeave } from '../text/item-words.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
 import { speakable } from '../text/speakable.ts'
 
@@ -104,9 +105,10 @@ export function createLabView(options: LabViewOptions): LabView {
         el(
           'p',
           {},
-          `You need: ${lab.materials.map(({ name, quantity = 1 }) => (quantity > 1 ? `${name} (${quantity})` : name)).join(', ')}. `,
+          `You need: ${neededThings(lab)}. `,
           `Take the time you need. It is about ${duration(lab.minutes * 60)}.`,
         ),
+        thingsToLeave(lab) && el('p', {}, `Leave alone: ${thingsToLeave(lab)}.`),
         lab.guidance.length > 1 &&
           choices(
             'How much help do you want?',
@@ -294,7 +296,11 @@ export function createLabView(options: LabViewOptions): LabView {
     else {
       const { feedback, step } = session
       const alone = session.guidance === 'independent'
-      const said = feedback?.kind === 'miss' || (alone && feedback?.kind === 'good')
+      const said =
+        feedback?.kind === 'miss' ||
+        (alone && feedback?.kind === 'good') ||
+        // After Show me where, the focus goes to these words.
+        (!wasHere && feedback?.kind === 'find')
       const miss = said ? speakable(feedback.text) : ''
       const next = changed && !alone && step ? `Next: ${speakable(step.instruction)}` : ''
       if (miss || next) news.textContent = [miss, next].filter(Boolean).join(' ')

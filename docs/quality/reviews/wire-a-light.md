@@ -1,10 +1,10 @@
 # Review of Wiring
 
 - Verdict: passed
-- Fingerprint: 56201b8022d3788d
+- Fingerprint: beffc0e62629fef0
 - Reviewed: 2026-12-27
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/55#issuecomment-8132781871
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/55#issuecomment-8167734085
 
 ## Points
 
@@ -30,6 +30,8 @@
 | `holder-dead` in the lab and the task | The test counted with the breaker off | Fix first | [#333](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/333) |
 | The electrical bench | After a mistake it did not mention lock and test | Fix first | [#331](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/331) |
 
+The owner signed in three parts: the [first list](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/55#issuecomment-8132781871), [two new sentences](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/55#issuecomment-8167491240) and the last two, which is the link above.
+
 ## Not checked
 
 - No electrician has read the course.
@@ -39,4 +41,4 @@
 
 ## Later changes
 
-None.
+- 2026-12-28: an industry example and the study model `light-switch` were added. The whole course was played again, and the numbers of the example worked out. The four new safety sentences are signed off. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/55#issuecomment-8166683777).

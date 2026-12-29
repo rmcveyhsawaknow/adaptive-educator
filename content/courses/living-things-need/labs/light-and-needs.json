@@ -1,0 +1,271 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "light-and-needs",
+  "minutes": 9,
+  "title": "Light, food and young ones",
+  "summary": "Test a plant in the light and in the dark. Then sort who needs what.",
+  "skills": ["science.life.needs", "science.life.parents-offspring"],
+  "goal": "You grew a plant in the dark and in the light, and you saw what is different. Then all eight pictures lie on the right trays.",
+  "difficulty": -3.1,
+  "materials": [
+    {
+      "id": "test-plant",
+      "name": "Test plant",
+      "equipment": "plant"
+    },
+    {
+      "id": "eat-tray",
+      "name": "Tray “Must eat”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "light-tray",
+      "name": "Tray “Makes its own food”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "the-pig",
+      "name": "Pig",
+      "equipment": "picture-pig"
+    },
+    {
+      "id": "the-tree",
+      "name": "Tree",
+      "equipment": "picture-tree"
+    },
+    {
+      "id": "the-bee",
+      "name": "Bee",
+      "equipment": "picture-bee"
+    },
+    {
+      "id": "the-flower",
+      "name": "Flower",
+      "equipment": "picture-flower"
+    },
+    {
+      "id": "the-frog",
+      "name": "Frog",
+      "equipment": "picture-frog"
+    },
+    {
+      "id": "the-sprout",
+      "name": "Sprout",
+      "equipment": "picture-sprout"
+    },
+    {
+      "id": "bird-tray",
+      "name": "Tray “Will be a bird”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "tree-tray",
+      "name": "Tray “Will be a tree”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "the-egg",
+      "name": "Egg",
+      "equipment": "picture-egg"
+    },
+    {
+      "id": "the-seed",
+      "name": "Seed",
+      "equipment": "picture-seed"
+    }
+  ],
+  "stages": [
+    {
+      "id": "grow",
+      "title": "Grow a plant",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "dark",
+          "instruction": "First, a dark box. Set the light to 0.",
+          "action": "set",
+          "target": "test-plant",
+          "check": {
+            "type": "range",
+            "property": "light",
+            "min": 0,
+            "max": 0
+          },
+          "hint": "0 means: no light at all.",
+          "feedback": "The box is dark. Set the light to 0."
+        },
+        {
+          "id": "two-weeks",
+          "instruction": "Let 14 days go by. Look at the leaves. What color are they?",
+          "action": "set",
+          "target": "test-plant",
+          "check": {
+            "type": "range",
+            "property": "days",
+            "min": 14,
+            "max": 14
+          },
+          "hint": "14 days are two weeks.",
+          "feedback": "Set the days to 14."
+        },
+        {
+          "id": "sun",
+          "instruction": "Now see a plant that got light. Set the light to 12. It grew for 14 days, too. What is different?",
+          "action": "set",
+          "target": "test-plant",
+          "check": {
+            "type": "range",
+            "property": "light",
+            "min": 12,
+            "max": 12
+          },
+          "hint": "Set the light to 12.",
+          "feedback": "Set the light to 12. Then look at the leaves again."
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "title": "Who must eat?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-pig",
+          "instruction": "A pig: must it eat, or does it make its own food?",
+          "action": "place",
+          "target": "the-pig",
+          "to": "eat-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it an animal or a plant?",
+          "feedback": "A pig is an animal. Can it make its own food?"
+        },
+        {
+          "id": "put-tree",
+          "instruction": "A tree: must it eat, or does it make its own food?",
+          "action": "place",
+          "target": "the-tree",
+          "to": "light-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it an animal or a plant?",
+          "feedback": "A tree is a plant. Does it eat?"
+        },
+        {
+          "id": "put-bee",
+          "instruction": "A bee: must it eat, or does it make its own food?",
+          "action": "place",
+          "target": "the-bee",
+          "to": "eat-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it an animal or a plant?",
+          "feedback": "A bee is an animal. Can it make its own food?"
+        },
+        {
+          "id": "put-flower",
+          "instruction": "A flower: must it eat, or does it make its own food?",
+          "action": "place",
+          "target": "the-flower",
+          "to": "light-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it an animal or a plant?",
+          "feedback": "A flower is part of a plant. Does it eat?"
+        },
+        {
+          "id": "put-frog",
+          "instruction": "A frog: must it eat, or does it make its own food?",
+          "action": "place",
+          "target": "the-frog",
+          "to": "eat-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it an animal or a plant?",
+          "feedback": "A frog is an animal. Can it make its own food?"
+        },
+        {
+          "id": "put-sprout",
+          "instruction": "A sprout: must it eat, or does it make its own food?",
+          "action": "place",
+          "target": "the-sprout",
+          "to": "light-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What will a sprout be when it grows up?",
+          "feedback": "A sprout is a young plant. Does it eat?"
+        }
+      ]
+    },
+    {
+      "id": "grow-up",
+      "title": "What will it be?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-egg",
+          "instruction": "A hen laid this egg. Where does it go?",
+          "action": "place",
+          "target": "the-egg",
+          "to": "bird-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is its mother?",
+          "feedback": "A hen is a bird. What will come out of her egg?"
+        },
+        {
+          "id": "put-seed",
+          "instruction": "This seed fell from an oak. Where does it go?",
+          "action": "place",
+          "target": "the-seed",
+          "to": "tree-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is its parent?",
+          "feedback": "An oak is a tree. What will grow from its seed?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ngss-kls1", "asu-plant", "nparks-dark"]
+}

@@ -1,0 +1,306 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "long-ago-check",
+  "minutes": 10,
+  "title": "Show what you know about long ago",
+  "summary": "Eight questions, and one of them is with an old lamp.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "variant": "long-ago-and-now",
+    "bay": "day-room"
+  },
+  "items": [
+    {
+      "id": "a-ana-first",
+      "type": "choice",
+      "skills": ["social-studies.history.timeline"],
+      "prompt": "Look at Ana’s timeline. What came first?",
+      "image": {
+        "src": "media/ana-line.svg",
+        "alt": "A timeline. Ana is born: 2018. First bike: 2023. Gets a dog: 2025."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "She got a dog.",
+          "feedback": "That is the last one."
+        },
+        {
+          "id": "b",
+          "text": "She got a bike.",
+          "feedback": "What is on the left of the bike?"
+        },
+        {
+          "id": "c",
+          "text": "She was born."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look at the left end.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She was born in 2018. That is on the left.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-ana-bike",
+      "type": "choice",
+      "skills": ["social-studies.history.timeline"],
+      "prompt": "Ana learned to swim in 2024. Where does that go on her line?",
+      "image": {
+        "src": "media/ana-line.svg",
+        "alt": "A timeline. Ana is born: 2018. First bike: 2023. Gets a dog: 2025."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "between the bike and the dog"
+        },
+        {
+          "id": "b",
+          "text": "before the bike",
+          "feedback": "2024 comes after 2023."
+        },
+        {
+          "id": "c",
+          "text": "after the dog",
+          "feedback": "2024 comes before 2025."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Say the years in order.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2023, then 2024, then 2025.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-order-things",
+      "type": "order",
+      "skills": ["social-studies.history.timeline"],
+      "prompt": "Put these in order, old to new.",
+      "entries": [
+        {
+          "id": "lamp",
+          "text": "a lamp from Rome, 2,000 years ago"
+        },
+        {
+          "id": "train",
+          "text": "a toy train from 1905"
+        },
+        {
+          "id": "kite",
+          "text": "a kite from 1960"
+        },
+        {
+          "id": "game",
+          "text": "a game that came out this year"
+        }
+      ],
+      "hints": [
+        {
+          "text": "2,000 years ago is long before 1905. Then look for the smaller year.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2,000 years ago is the oldest. Then 1905, then 1960, then this year.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "a-old-school",
+      "type": "choice",
+      "skills": ["social-studies.history.past-present"],
+      "prompt": "Which thing did children write on at school long ago?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a slate"
+        },
+        {
+          "id": "b",
+          "text": "a tablet",
+          "feedback": "There were no tablets then."
+        },
+        {
+          "id": "c",
+          "text": "a big TV",
+          "feedback": "There was no TV then."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "They could wipe it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They wrote on a slate and wiped it off.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-same-now",
+      "type": "choice",
+      "skills": ["social-studies.history.past-present"],
+      "prompt": "What do children do now that they also did long ago?",
+      "options": [
+        {
+          "id": "a",
+          "text": "call from a car",
+          "feedback": "There were no cell phones long ago."
+        },
+        {
+          "id": "b",
+          "text": "help at home"
+        },
+        {
+          "id": "c",
+          "text": "watch a film on a phone",
+          "feedback": "Phones had no screens then."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one needs no power?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Children helped at home then, and they help now. The jobs are different.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-why-changed",
+      "type": "choice",
+      "skills": ["social-studies.history.past-present"],
+      "prompt": "Long ago, a letter took weeks. Now a call takes no time. What changed, and what is the same?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing changed from long ago to now.",
+          "feedback": "Is a letter as fast as a call?"
+        },
+        {
+          "id": "b",
+          "text": "People do not want to talk any more.",
+          "feedback": "They talk a lot on the phone."
+        },
+        {
+          "id": "c",
+          "text": "It is faster now. We still want to talk."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do both a letter and a call do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "How we talk has changed. That we want to talk is the same.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "a-lamp-task",
+      "type": "task",
+      "skills": ["social-studies.history.past-present"],
+      "prompt": "Now show it on the old lamp.",
+      "explanation": "The wick brings up the oil. When there is less and less oil, someone must fill the lamp again.",
+      "difficulty": -2.1,
+      "points": 2,
+      "goal": "Cut the lamp open. Stop when there is just a little oil left. Then find the part that gives light.",
+      "materials": [
+        {
+          "id": "test-lamp",
+          "name": "Oil lamp",
+          "equipment": "study-model",
+          "model": "oil-lamp"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-cut",
+              "instruction": "Cut the lamp open.",
+              "action": "set",
+              "target": "test-lamp",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is a setting of the lamp."
+            },
+            {
+              "id": "t-low",
+              "instruction": "Go through the steps. Stop when there is just a little oil left.",
+              "action": "set",
+              "target": "test-lamp",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "Look at the oil. Is there still a lot?"
+            },
+            {
+              "id": "t-flame",
+              "instruction": "Which part gives light? Look closely at it.",
+              "action": "inspect",
+              "target": "test-lamp-flame",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That is another part. What shines?",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "a-old-photo",
+      "type": "choice",
+      "skills": ["social-studies.history.past-present"],
+      "prompt": "You see an old picture. A girl holds a yoke with two buckets. What does it tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She did not need any water that day.",
+          "feedback": "What is in the buckets?"
+        },
+        {
+          "id": "b",
+          "text": "She had to go and get water."
+        },
+        {
+          "id": "c",
+          "text": "She had a tap in her room.",
+          "feedback": "Then she would not need the buckets."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What are the buckets for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Her home had no water inside. So she got it.",
+      "difficulty": -2.1
+    }
+  ]
+}

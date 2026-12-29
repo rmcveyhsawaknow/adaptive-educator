@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "museum-check",
-  "minutes": 18,
+  "minutes": 20,
   "title": "Museum check",
-  "summary": "Ten questions about the evidence that you have seen. You may walk back to any exhibit.",
+  "summary": "Ten questions about the evidence, and one hands-on task with the Great Pyramid. You may walk back to any exhibit.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -75,13 +75,13 @@
       ],
       "explanation": "Rich soil gives large harvests. Extra food frees some people for other work. Workers of many kinds then live and trade in towns.",
       "difficulty": 0.5,
-      "sources": ["os-early"]
+      "sources": ["ngs-civ"]
     },
     {
       "id": "check-indus",
       "type": "choice",
       "skills": ["social-studies.history.early-civilizations"],
-      "prompt": "Mohenjo-Daro, a city in the Indus valley, had straight streets and covered drains that ran through the whole city. What do these remains suggest?",
+      "prompt": "Mohenjo-Daro, a city in the Indus valley, had streets laid out like a grid. Drains with covers ran below them. What do these remains suggest?",
       "options": [
         {
           "id": "a",
@@ -107,7 +107,7 @@
       ],
       "explanation": "Streets and drains for a whole city need planning and many hands. Farmers had to feed those workers. So people here did many kinds of work, as in Egypt.",
       "difficulty": 1,
-      "sources": ["os-indus"]
+      "sources": ["ngs-indus"]
     },
     {
       "id": "check-kinds",
@@ -238,7 +238,7 @@
       ],
       "explanation": "Layer 3 lies below layer 2, so it was there first. What lies in it was left there earlier.",
       "difficulty": 0.95,
-      "sources": ["os-dating"]
+      "sources": ["nps-layers"]
     },
     {
       "id": "check-still",
@@ -334,6 +334,69 @@
       "explanation": "The board and the playing went on. What the game meant to people changed.",
       "difficulty": -0.1,
       "sources": ["met-games-essay"]
+    },
+    {
+      "id": "check-pyramid",
+      "type": "task",
+      "skills": ["social-studies.history.sources-kinds"],
+      "prompt": "Find evidence inside the pyramid, with no hints.",
+      "explanation": "The stone coffin speaks against the website. A store for grain needs no coffin. But the coffin is empty. So it shows what the room was made for, and not who lay in it.",
+      "difficulty": 1.45,
+      "points": 3,
+      "goal": "A website says: “The Great Pyramid was built to store grain.” Is that right? Cut the pyramid open. Look closely at the one object that was made to hold a body. Then set the step in which the king is buried.",
+      "materials": [
+        {
+          "id": "test-pyramid",
+          "name": "Pyramid of Khufu",
+          "equipment": "study-model",
+          "model": "khufu-pyramid"
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-pyramid-stage",
+          "title": "Is the website right?",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-open",
+              "instruction": "Cut the pyramid open.",
+              "action": "set",
+              "target": "test-pyramid",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-trace",
+              "instruction": "Look closely at the one object that was made to hold a body.",
+              "action": "inspect",
+              "target": "test-pyramid-coffer",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is an object, not a room. In which room would a king lie?",
+              "find": true
+            },
+            {
+              "id": "t-when",
+              "instruction": "Set the step in which the king is buried.",
+              "action": "set",
+              "target": "test-pyramid",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "Read the steps. Which one comes after the building work?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     }
   ]
 }

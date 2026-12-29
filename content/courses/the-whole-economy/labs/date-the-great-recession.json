@@ -1,0 +1,446 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "date-the-great-recession",
+  "minutes": 35,
+  "title": "Date the Great Recession",
+  "summary": "Read three years of real numbers, find where they turn, and compare your dates with the official ones.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "social-studies.economics.measure-economy",
+    "social-studies.economics.business-cycles",
+    "social-studies.economics.fiscal-monetary"
+  ],
+  "difficulty": 2.9,
+  "sources": [
+    "gdp-data",
+    "jobs-data",
+    "nber-faq",
+    "nber-dates",
+    "nber-news",
+    "cbo-auto",
+    "cbo-multi",
+    "fed-goals"
+  ],
+  "goal": "These are real US numbers, as shown in December 2026. For each quarter, you see the change of real GDP in percent, at an annual rate, and then the unemployment rate in its last month.\n\n- 1 (mid 2007): +2.3, 4.7%\n- 2 (end of 2007): +2.5, 5.0%\n- 3 (early 2008): −1.7, 5.1%\n- 4: +2.4, 5.6%\n- 5: −2.1, 6.1%\n- 6 (end of 2008): −8.5, 7.3%\n- 7 (early 2009): −4.5, 8.7%\n- 8: −0.7, 9.5%\n- 9: +1.4, 9.8%\n- 10 (end of 2009): +4.4, 9.9%\n- 11 (early 2010): +1.9, 9.9%\n- 12: +3.9, 9.4%\n\nDo parts 1 to 3 in order.\n\n1. *GDP.* Set the line “Quarter” to the start of the recession by the rule “GDP falls two quarters in a row”, and check. Then set it to the last quarter in which GDP falls.\n2. *Jobs.* Set “Quarter” to the first quarter in which unemployment is higher than in the one before, and check. Then set it to the first one in which it is lower.\n3. *The official dates.* A committee put the peak in December 2007, which is quarter 2, and the trough in June 2009. On the line “Months”, set how long the recession was, and check. The peak was announced on December 1, 2008. Set how many months after the peak that was, and check. Then set “Quarter” to the number of quarters from the official peak to your start in part 1.\n4. *Is it one?* Put each case on a chart.\n5. *Who acts?* Put each step against a slump on its chart. Then set bar 1 to what a purchase of \\$40 billion adds to output with a multiplier of 0.5, and bar 2 with 2.5.",
+  "materials": [
+    {
+      "id": "quarter",
+      "name": "Line “Quarter”",
+      "equipment": "number-line",
+      "values": {
+        "from": 1,
+        "to": 12,
+        "step": 1,
+        "start": 1,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "months",
+      "name": "Line “Months”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 24,
+        "step": 1,
+        "start": 0,
+        "label-every": 3
+      }
+    },
+    {
+      "id": "bars",
+      "name": "Effect of $40 billion",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 120,
+        "step": 10
+      }
+    },
+    {
+      "id": "yes",
+      "name": "Chart “Recession”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "no",
+      "name": "Chart “No recession”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "auto",
+      "name": "Chart “Works by itself”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "vote",
+      "name": "Chart “Congress votes”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "bank",
+      "name": "Chart “Central bank”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "e-covid",
+      "name": "Card “Early 2020: Within two months, unemployment goes from 3.5% to 14.8%, and activity falls in most of the economy”",
+      "equipment": "card"
+    },
+    {
+      "id": "e-nine",
+      "name": "Card “For nine months, output, jobs, incomes and sales all fall (made up)”",
+      "equipment": "card"
+    },
+    {
+      "id": "e-2011",
+      "name": "Card “Early 2011: GDP falls at an annual rate of 0.9% in one quarter. Unemployment falls, too”",
+      "equipment": "card"
+    },
+    {
+      "id": "e-plant",
+      "name": "Card “A carmaker leaves one state. The other 49 states grow (made up)”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-tax",
+      "name": "Card “People earn less, so they pay less income tax”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-claim",
+      "name": "Card “More people claim unemployment insurance”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-road",
+      "name": "Card “A new law pays for roads and bridges”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-once",
+      "name": "Card “A new law sends each retired person one payment”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-rate",
+      "name": "Card “The rate for loans between banks is cut”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-bond",
+      "name": "Card “Trillions of dollars of long-term bonds are bought to lower rates”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "gdp",
+      "title": "GDP",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "rule-start",
+          "instruction": "GDP change in quarters 1 to 12: 1: +2.3, 2: +2.5, 3: −1.7, 4: +2.4, 5: −2.1, 6: −8.5, 7: −4.5, 8: −0.7, 9: +1.4, 10: +4.4, 11: +1.9, 12: +3.9. Many people use a rule of thumb: a recession starts when GDP falls two quarters in a row. In which quarter would it start by this rule? Set the line “Quarter”.",
+          "action": "set",
+          "target": "quarter",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 5
+          },
+          "hint": "Quarter 3 is negative, but what about quarter 4?",
+          "feedback": "Look for the *first* of two negative quarters that follow each other."
+        },
+        {
+          "id": "gdp-end",
+          "instruction": "GDP change in quarters 1 to 12: 1: +2.3, 2: +2.5, 3: −1.7, 4: +2.4, 5: −2.1, 6: −8.5, 7: −4.5, 8: −0.7, 9: +1.4, 10: +4.4, 11: +1.9, 12: +3.9. In which quarter does GDP fall for the last time? Set the line “Quarter”.",
+          "action": "set",
+          "target": "quarter",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 8
+          },
+          "hint": "Look for the last minus sign.",
+          "feedback": "After this quarter, all changes must be positive."
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "title": "Jobs",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "jobs-start",
+          "instruction": "Unemployment in quarters 1 to 12: 1: 4.7%, 2: 5.0%, 3: 5.1%, 4: 5.6%, 5: 6.1%, 6: 7.3%, 7: 8.7%, 8: 9.5%, 9: 9.8%, 10: 9.9%, 11: 9.9%, 12: 9.4%. In which quarter is unemployment higher than in the quarter before, for the first time? Set the line “Quarter”.",
+          "action": "set",
+          "target": "quarter",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 2
+          },
+          "hint": "Compare each rate with the one before it.",
+          "feedback": "Start at quarter 1. Where does the rate rise first?"
+        },
+        {
+          "id": "jobs-end",
+          "instruction": "Unemployment in quarters 1 to 12: 1: 4.7%, 2: 5.0%, 3: 5.1%, 4: 5.6%, 5: 6.1%, 6: 7.3%, 7: 8.7%, 8: 9.5%, 9: 9.8%, 10: 9.9%, 11: 9.9%, 12: 9.4%. In which quarter does unemployment fall for the first time? Set the line “Quarter”.",
+          "action": "set",
+          "target": "quarter",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 12
+          },
+          "hint": "A rate that stays the same has not fallen yet.",
+          "feedback": "Compare with the quarter before. The rate must be lower."
+        }
+      ]
+    },
+    {
+      "id": "official",
+      "title": "The official dates",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "length",
+          "instruction": "How many months pass from the peak, December 2007, to the trough, June 2009? Set the line “Months”.",
+          "action": "set",
+          "target": "months",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 18
+          },
+          "hint": "First count to December 2008. Then go on to June.",
+          "feedback": "Count from December to December, and then on to June."
+        },
+        {
+          "id": "news",
+          "instruction": "The committee announced the peak on December 1, 2008. How many months after the peak month was that? Set the line “Months”.",
+          "action": "set",
+          "target": "months",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 12
+          },
+          "hint": "The peak was in December of the year before.",
+          "feedback": "Count from December 2007."
+        },
+        {
+          "id": "late",
+          "instruction": "By the rule of thumb, the recession starts in the quarter you found in part 1. The official peak was in quarter 2. How many quarters later is the start by the rule? Set the line “Quarter” to this number.",
+          "action": "set",
+          "target": "quarter",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 3
+          },
+          "hint": "Take the quarter from part 1, and subtract 2.",
+          "feedback": "From quarter 2 to the start by the rule of thumb."
+        }
+      ]
+    },
+    {
+      "id": "episodes",
+      "title": "Is it one?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-e-covid",
+          "instruction": "Is this a recession in the whole country? “Early 2020: Within two months, unemployment goes from 3.5% to 14.8%, and activity falls in most of the economy”. Put the card on its chart.",
+          "action": "place",
+          "target": "e-covid",
+          "to": "yes",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask three questions: How deep? How widely spread? How long?",
+          "feedback": "Check depth, spread and length. A very strong sign for one can partly make up for a weak one."
+        },
+        {
+          "id": "put-e-nine",
+          "instruction": "Is this a recession in the whole country? “For nine months, output, jobs, incomes and sales all fall (made up)”. Put the card on its chart.",
+          "action": "place",
+          "target": "e-nine",
+          "to": "yes",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask three questions: How deep? How widely spread? How long?",
+          "feedback": "Check depth, spread and length. A very strong sign for one can partly make up for a weak one."
+        },
+        {
+          "id": "put-e-2011",
+          "instruction": "Is this a recession in the whole country? “Early 2011: GDP falls at an annual rate of 0.9% in one quarter. Unemployment falls, too”. Put the card on its chart.",
+          "action": "place",
+          "target": "e-2011",
+          "to": "no",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask three questions: How deep? How widely spread? How long?",
+          "feedback": "Check depth, spread and length. A very strong sign for one can partly make up for a weak one."
+        },
+        {
+          "id": "put-e-plant",
+          "instruction": "Is this a recession in the whole country? “A carmaker leaves one state. The other 49 states grow (made up)”. Put the card on its chart.",
+          "action": "place",
+          "target": "e-plant",
+          "to": "no",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask three questions: How deep? How widely spread? How long?",
+          "feedback": "Check depth, spread and length. A very strong sign for one can partly make up for a weak one."
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "title": "Who acts?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-p-tax",
+          "instruction": "Who does this? “People earn less, so they pay less income tax”. Put the card on its chart.",
+          "action": "place",
+          "target": "p-tax",
+          "to": "auto",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it need a new decision? If so, whose?",
+          "feedback": "Ask first whether it happens without a new decision. If not, ask who can decide on it."
+        },
+        {
+          "id": "put-p-claim",
+          "instruction": "Who does this? “More people claim unemployment insurance”. Put the card on its chart.",
+          "action": "place",
+          "target": "p-claim",
+          "to": "auto",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it need a new decision? If so, whose?",
+          "feedback": "Ask first whether it happens without a new decision. If not, ask who can decide on it."
+        },
+        {
+          "id": "put-p-road",
+          "instruction": "Who does this? “A new law pays for roads and bridges”. Put the card on its chart.",
+          "action": "place",
+          "target": "p-road",
+          "to": "vote",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it need a new decision? If so, whose?",
+          "feedback": "Ask first whether it happens without a new decision. If not, ask who can decide on it."
+        },
+        {
+          "id": "put-p-once",
+          "instruction": "Who does this? “A new law sends each retired person one payment”. Put the card on its chart.",
+          "action": "place",
+          "target": "p-once",
+          "to": "vote",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it need a new decision? If so, whose?",
+          "feedback": "Ask first whether it happens without a new decision. If not, ask who can decide on it."
+        },
+        {
+          "id": "put-p-rate",
+          "instruction": "Who does this? “The rate for loans between banks is cut”. Put the card on its chart.",
+          "action": "place",
+          "target": "p-rate",
+          "to": "bank",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it need a new decision? If so, whose?",
+          "feedback": "Ask first whether it happens without a new decision. If not, ask who can decide on it."
+        },
+        {
+          "id": "put-p-bond",
+          "instruction": "Who does this? “Trillions of dollars of long-term bonds are bought to lower rates”. Put the card on its chart.",
+          "action": "place",
+          "target": "p-bond",
+          "to": "bank",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it need a new decision? If so, whose?",
+          "feedback": "Ask first whether it happens without a new decision. If not, ask who can decide on it."
+        },
+        {
+          "id": "low",
+          "instruction": "The government buys things for \\$40 billion. The low estimate of the multiplier is 0.5. Set bar 1 to the rise in output, in billion dollars.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 20
+          },
+          "hint": "Multiply the spending by the multiplier.",
+          "feedback": "40 × 0.5."
+        },
+        {
+          "id": "high",
+          "instruction": "The high estimate is 2.5. Set bar 2 to the rise in output, in billion dollars.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 100
+          },
+          "hint": "Multiply the spending by the multiplier.",
+          "feedback": "40 × 2.5."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 35,
+    "passScore": 0.7
+  }
+}

@@ -2,6 +2,9 @@ import type { Page } from '@playwright/test'
 import { DEV_URL, expect, openFixture, test } from './helpers'
 
 const LAB = `${DEV_URL}/#course=sample-fractions&lab=fraction-strips`
+/** The first room of a run has to be put together by the local server first, which takes a slow machine a while. */
+const drawn = (page: Page) =>
+  expect(page.locator('[data-scene=ready]')).toBeVisible({ timeout: 15_000 })
 /** What each part of the page has asked the sound of the device for. */
 const contexts = (page: Page) =>
   page.evaluate(() =>
@@ -25,7 +28,7 @@ test('rooms are silent until the learner turns sound on, and again after they tu
   page,
 }) => {
   await page.goto(LAB)
-  await expect(page.locator('[data-scene=ready]')).toBeVisible()
+  await drawn(page)
   await page.getByRole('button', { name: 'Start', exact: true }).click()
   expect(await contexts(page)).toEqual([])
   await page.getByRole('button', { name: 'Turn sound on' }).press('Enter')
@@ -46,12 +49,12 @@ test('the choice is kept, and waits for a touch on the next visit', async ({ pag
   })
   // The room behind the list of learners is only a picture, and has no switch.
   await page.goto(`${DEV_URL}/#home`)
-  await expect(page.locator('[data-scene=ready]')).toBeVisible()
+  await drawn(page)
   await page.getByRole('heading', { level: 1 }).click()
   expect(await contexts(page)).toEqual([])
   await page.goto('about:blank')
   await page.goto(LAB)
-  await expect(page.locator('[data-scene=ready]')).toBeVisible()
+  await drawn(page)
   await expect(page.getByRole('button', { name: 'Turn sound off' })).toBeVisible()
   // Chromium counts a page as untouched until the first real press.
   if (!(await page.evaluate(() => navigator.userActivation.hasBeenActive)))
@@ -89,7 +92,7 @@ test('sound starts with a later touch where a browser refuses it at first', asyn
     }
   })
   await page.goto(LAB)
-  await expect(page.locator('[data-scene=ready]')).toBeVisible()
+  await drawn(page)
   await page.getByRole('button', { name: 'Turn sound on' }).click()
   await expect.poll(() => contexts(page)).toEqual(['suspended'])
   await page.getByRole('button', { name: 'Start', exact: true }).click()
@@ -131,7 +134,7 @@ test('every sound can be heard and none is too loud', async ({ page }) => {
 
 test('captions show what a voice says, over the room and on a page without one', async ({ page }) => {
   await page.goto(LAB)
-  await expect(page.locator('[data-scene=ready]')).toBeVisible()
+  await drawn(page)
   const say = (text?: string) =>
     page.evaluate(async (text) => {
       const path = '/src/app/captions.ts'

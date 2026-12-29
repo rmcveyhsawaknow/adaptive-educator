@@ -1,0 +1,489 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "paths-check",
+  "minutes": 28,
+  "title": "Show what you can do",
+  "summary": "Fifteen questions about jobs in care, licenses, shifts and strain.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-median",
+      "type": "choice",
+      "skills": ["health.careers.compare-training"],
+      "prompt": "The median pay of registered nurses was \\$97,550 in May 2025. Which sentence is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Every registered nurse earned at least that much.",
+          "feedback": "That would be the lowest pay."
+        },
+        {
+          "id": "b",
+          "text": "Half of them earned more, and half earned less."
+        },
+        {
+          "id": "c",
+          "text": "Most new nurses start with that pay.",
+          "feedback": "Beginners often earn less than the middle."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the median split?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The median is the middle of all workers.",
+      "difficulty": 2.4,
+      "sources": ["ooh-rn"]
+    },
+    {
+      "id": "check-rate",
+      "type": "numeric",
+      "skills": ["health.careers.compare-training"],
+      "prompt": "About 343,000 people work as laboratory technicians or technologists, with 20,800 openings a year. How many openings is that for each 100 jobs? Round to one decimal place.",
+      "answer": 6.1,
+      "unit": "openings",
+      "hints": [
+        {
+          "text": "Divide openings by jobs, then multiply by 100.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20,800 ÷ 343,000 = 0.0606, so 6.1.",
+      "difficulty": 2.9,
+      "sources": ["ooh-lab"],
+      "mistakes": [
+        {
+          "answer": 16.5,
+          "feedback": "Turn the division around."
+        },
+        {
+          "answer": 0.061,
+          "feedback": "Multiply by 100 as well."
+        },
+        {
+          "answer": 0.06,
+          "feedback": "Multiply by 100 as well."
+        },
+        {
+          "answer": 0.1,
+          "feedback": "Multiply by 100 as well."
+        },
+        {
+          "answer": 6,
+          "feedback": "Give one decimal place."
+        }
+      ]
+    },
+    {
+      "id": "check-payoff",
+      "type": "numeric",
+      "skills": ["health.careers.compare-training"],
+      "prompt": "(Made-up numbers.) A program costs \\$9,000. While you study, you earn \\$21,000 less. Afterward, you earn \\$12,000 more a year. After how many years has it paid for itself?",
+      "answer": 2.5,
+      "unit": "years",
+      "hints": [
+        {
+          "text": "Add up the full cost first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "30,000 ÷ 12,000 = 2.5.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 0.75,
+          "feedback": "You left out the pay that you give up."
+        },
+        {
+          "answer": 1.75,
+          "feedback": "You left out the price of the program."
+        },
+        {
+          "answer": 1,
+          "feedback": "Add the two costs, and do not subtract."
+        }
+      ]
+    },
+    {
+      "id": "check-many-openings",
+      "type": "choice",
+      "skills": ["health.careers.compare-training"],
+      "prompt": "A care home always looks for new people. Of 100 workers, 40 leave each year. What do you want to know before you apply?",
+      "options": [
+        {
+          "id": "a",
+          "text": "why so many people leave"
+        },
+        {
+          "id": "b",
+          "text": "how fast the home grows",
+          "feedback": "The openings come from people who leave."
+        },
+        {
+          "id": "c",
+          "text": "nothing, because it is easy to get in",
+          "feedback": "It is easy to get in, but many people do not stay."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do the 40 people know that you don’t?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Many openings can mean low pay, strain or few chances. Or people may move up. Ask.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-ladder",
+      "type": "choice",
+      "skills": ["health.careers.compare-training"],
+      "prompt": "Two people become registered nurses. Rosa goes straight to a four-year degree. Tomasz works as a practical nurse in between. What is the fairest comparison of cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the price of the two schools",
+          "feedback": "A large part of the cost is not on any brochure."
+        },
+        {
+          "id": "b",
+          "text": "the pay that both of them get after ten years of work",
+          "feedback": "By then, both may earn the same. What did the way cost?"
+        },
+        {
+          "id": "c",
+          "text": "school costs and pay given up, for each whole way"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does each of them pay, and what do they not earn?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Tomasz pays for two programs, but he earns in between. Only the whole way shows which costs less.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-license",
+      "type": "choice",
+      "skills": ["health.careers.licenses"],
+      "prompt": "What is a license?",
+      "options": [
+        {
+          "id": "a",
+          "text": "permission from the state to do a job"
+        },
+        {
+          "id": "b",
+          "text": "proof that you finished a course and passed its test",
+          "feedback": "That is a certificate from a school."
+        },
+        {
+          "id": "c",
+          "text": "a list of all nurses in a hospital",
+          "feedback": "A list of people who may work is a registry."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who gives it, and what may you do with it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The state gives it, and the state can take it away.",
+      "difficulty": 2.4,
+      "sources": ["ooh-rn"]
+    },
+    {
+      "id": "check-order",
+      "type": "choice",
+      "skills": ["health.careers.licenses"],
+      "prompt": "In which order does a practical nurse in the US get to work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "exam, program, license",
+          "feedback": "The exam comes after the program."
+        },
+        {
+          "id": "b",
+          "text": "license, program, exam",
+          "feedback": "The license comes at the end."
+        },
+        {
+          "id": "c",
+          "text": "approved program, exam, license"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the state want to see first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First you learn, then you show it, and then you get permission.",
+      "difficulty": 2.9,
+      "sources": ["ooh-lpn"]
+    },
+    {
+      "id": "check-certificate",
+      "type": "choice",
+      "skills": ["health.careers.licenses"],
+      "prompt": "A website sells a “nursing certificate” after a weekend course. What may the buyer do with it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "work as a practical nurse",
+          "feedback": "That takes a state-approved program of about a year, an exam and a license."
+        },
+        {
+          "id": "b",
+          "text": "nothing that they could not do before"
+        },
+        {
+          "id": "c",
+          "text": "work as a nurse, but only in people’s own homes",
+          "feedback": "A nurse needs a license in every place of work."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which paper gives permission?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A certificate from a website is no permission. The state’s board of nursing lists the programs that count.",
+      "difficulty": 2.9,
+      "sources": ["ooh-lpn", "ncsbn"]
+    },
+    {
+      "id": "check-scope",
+      "type": "choice",
+      "skills": ["health.careers.licenses"],
+      "prompt": "In the old state, Ines, a practical nurse, was allowed to start infusions. Her license is valid in the new state as well. May she start infusions there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because a license that is valid covers all she has learned.",
+          "feedback": "A valid license lets her work. What she may do is set by the state."
+        },
+        {
+          "id": "b",
+          "text": "Yes, if she is good at it.",
+          "feedback": "Being able to do it is not the same as being allowed to."
+        },
+        {
+          "id": "c",
+          "text": "Only if the new state and the employer allow it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who draws the edge of a license?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What a practical nurse may do differs from state to state, and an employer can set tighter limits.",
+      "difficulty": 3.4,
+      "sources": ["ooh-lpn"]
+    },
+    {
+      "id": "check-uk",
+      "type": "choice",
+      "skills": ["health.careers.licenses"],
+      "prompt": "Which statement about nurses in the United Kingdom is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They need no permission, because hospitals decide.",
+          "feedback": "They have to be on the register."
+        },
+        {
+          "id": "b",
+          "text": "They join one register for the whole country."
+        },
+        {
+          "id": "c",
+          "text": "They train for a year at most.",
+          "feedback": "A program usually takes at least three years."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did the lesson say about other countries?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each country has its own way to make sure that a nurse is trained.",
+      "difficulty": 2.4,
+      "sources": ["nmc"]
+    },
+    {
+      "id": "check-window",
+      "type": "numeric",
+      "skills": ["health.careers.shifts-and-self-care"],
+      "prompt": "A shift ends at 6:30. You are in bed 90 minutes later. You have to get up at 15:30. How many hours can you sleep at most?",
+      "answer": 7.5,
+      "unit": "hours",
+      "hints": [
+        {
+          "text": "When are you in bed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In bed at 8:00, up at 15:30: 7.5 hours.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 9,
+          "feedback": "You left out the 90 minutes."
+        },
+        {
+          "answer": 8.5,
+          "feedback": "90 minutes are 1.5 hours."
+        },
+        {
+          "answer": 10.5,
+          "feedback": "Take the 90 minutes away, and do not add them."
+        }
+      ]
+    },
+    {
+      "id": "check-risk",
+      "type": "numeric",
+      "skills": ["health.careers.shifts-and-self-care"],
+      "prompt": "With 8-hour shifts, a (made-up) hospital counts 50 accidents a year. The risk is 28 percent higher with 12-hour shifts. How many accidents would you expect?",
+      "answer": 64,
+      "unit": "accidents",
+      "hints": [
+        {
+          "text": "What is 28 percent of 50?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "50 × 1.28 = 64.",
+      "difficulty": 2.9,
+      "sources": ["niosh-risk"],
+      "mistakes": [
+        {
+          "answer": 78,
+          "feedback": "28 percent of 50 is 14, and not 28."
+        },
+        {
+          "answer": 14,
+          "feedback": "This is the increase. Add the 50."
+        }
+      ]
+    },
+    {
+      "id": "check-sleepy",
+      "type": "choice",
+      "skills": ["health.careers.shifts-and-self-care"],
+      "prompt": "You have five miles left to drive after a night shift, and you notice that you are nodding off. What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop in a safe place and rest, or have someone pick you up."
+        },
+        {
+          "id": "b",
+          "text": "Turn the radio up, because it is not far.",
+          "feedback": "Loud music does not help, and five miles are enough for a crash."
+        },
+        {
+          "id": "c",
+          "text": "Call a friend and keep talking on the phone while you drive.",
+          "feedback": "A phone does not keep you awake, and it distracts you."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What helps against tiredness?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Sleepiness cannot be fought off. Only sleep helps.",
+      "difficulty": 2.4,
+      "sources": ["niosh-driving"]
+    },
+    {
+      "id": "check-workplace",
+      "type": "choice",
+      "skills": ["health.careers.shifts-and-self-care"],
+      "prompt": "Two hospitals pay the same. In which one would you expect less burnout?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in one with free fruit and a gym, but few people on each shift",
+          "feedback": "Fruit does not make up for too little time."
+        },
+        {
+          "id": "b",
+          "text": "in one with enough staff and a supervisor who helps"
+        },
+        {
+          "id": "c",
+          "text": "in one where each person has to find their own way to relax",
+          "feedback": "That leaves the cause in place."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did the survey connect with less burnout?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In the survey, enough time and a helpful supervisor went along with much less burnout.",
+      "difficulty": 3.4,
+      "sources": ["cdc-burnout"]
+    },
+    {
+      "id": "check-limits-data",
+      "type": "choice",
+      "skills": ["health.careers.shifts-and-self-care"],
+      "prompt": "In the survey, workers with helpful supervisors had less burnout. Does it *prove* that the supervisors are the reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because the difference is large.",
+          "feedback": "A large difference can still have another cause."
+        },
+        {
+          "id": "b",
+          "text": "Yes, because hundreds of health workers were asked.",
+          "feedback": "More people make the number more exact. They don’t show the cause."
+        },
+        {
+          "id": "c",
+          "text": "No, because other things could lie behind both."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Could a third thing lead to both?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A survey at one point in time shows what goes together. A well-run hospital may have both good supervisors and enough staff.",
+      "difficulty": 3.4,
+      "sources": ["cdc-burnout"]
+    }
+  ]
+}

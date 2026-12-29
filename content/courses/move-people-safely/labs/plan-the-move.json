@@ -1,0 +1,330 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "plan-the-move",
+  "minutes": 26,
+  "title": "Plan the move",
+  "summary": "See what a load does to your back, choose the aid for five people, and put the steps of a transfer in order.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "health.moving.protect-your-back",
+    "health.moving.choose-the-aid",
+    "health.moving.prevent-falls"
+  ],
+  "difficulty": 2.9,
+  "sources": ["niosh", "transfer", "checklist", "prevent"],
+  "goal": "All people here are made up. This lab trains your planning, and not your hands. Do parts 1 to 3 in order.\n\n1. *Test the back.* The model is on its own stand. Cut it open. Set the step in which the box is close to the body. Then set the step in which the back is bent. Last, set the step that comes after the bend, in which the lift has taken the box.\n2. *Choose the help.* Put each of the five cards on the chart of what fits: “Belt”, “Sit-to-stand lift”, “Full-body lift” or “Stop, call the nurse”.\n3. *From the bed to the chair.* Ms. Romero is shaky, and her plan says: belt, one helper. Put the five step cards on the chart “Transfer”, in the right order.",
+  "materials": [
+    {
+      "id": "back",
+      "name": "Lower back under a load",
+      "equipment": "study-model",
+      "model": "back-under-load"
+    },
+    {
+      "id": "belt",
+      "name": "Chart “Belt”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "stand",
+      "name": "Chart “Sit-to-stand lift”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "full",
+      "name": "Chart “Full-body lift”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "nurse",
+      "name": "Chart “Stop, call the nurse”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "move",
+      "name": "Chart “Transfer”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p-shaky",
+      "name": "Card “Walks, but is shaky”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-some",
+      "name": "Card “Bears some weight, holds on”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-none",
+      "name": "Card “Bears no weight”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-sleepy",
+      "name": "Card “Plan says belt, but too sleepy today”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-pale",
+      "name": "Card “Turned pale on the edge of the bed”",
+      "equipment": "card"
+    },
+    {
+      "id": "b-lock",
+      "name": "Card “Lock bed and wheelchair”",
+      "equipment": "card"
+    },
+    {
+      "id": "b-sit",
+      "name": "Card “Sit on the edge”",
+      "equipment": "card"
+    },
+    {
+      "id": "b-ask",
+      "name": "Card “Wait and ask: dizzy?”",
+      "equipment": "card"
+    },
+    {
+      "id": "b-belt",
+      "name": "Card “Shoes, then belt”",
+      "equipment": "card"
+    },
+    {
+      "id": "b-stand",
+      "name": "Card “Stand up on three”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "Test the back",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Go to the stand, and cut the back open.",
+          "action": "set",
+          "target": "back",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "see-near",
+          "instruction": "Set the step in which the box is close to the body.",
+          "action": "set",
+          "target": "back",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 2
+          },
+          "hint": "The purple arrow has 4 pieces there.",
+          "feedback": "Count the pieces of the bar. In which step are there only 4?"
+        },
+        {
+          "id": "see-bend",
+          "instruction": "Set the step in which the back is bent.",
+          "action": "set",
+          "target": "back",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "The discs are pressed together at the front.",
+          "feedback": "In which step does the trunk lean forward?"
+        },
+        {
+          "id": "see-free",
+          "instruction": "Set the step in which a machine has taken the box after the back was bent.",
+          "action": "set",
+          "target": "back",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "It is the last step. The purple arrow is gone, and a hook holds the box.",
+          "feedback": "The box hangs on the hook in two steps. Choose the one that comes after the bend."
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "title": "Choose the help",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-p-shaky",
+          "instruction": "Walks, but is shaky: what fits? Put the card on a chart.",
+          "action": "place",
+          "target": "p-shaky",
+          "to": "belt",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How much weight can the person bear? And has something changed?",
+          "feedback": "Ask two things: can they do what the plan says today? If so, how much of their weight can they bear?"
+        },
+        {
+          "id": "put-p-some",
+          "instruction": "Bears some weight, holds on: what fits? Put the card on a chart.",
+          "action": "place",
+          "target": "p-some",
+          "to": "stand",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How much weight can the person bear? And has something changed?",
+          "feedback": "Ask two things: can they do what the plan says today? If so, how much of their weight can they bear?"
+        },
+        {
+          "id": "put-p-none",
+          "instruction": "Bears no weight: what fits? Put the card on a chart.",
+          "action": "place",
+          "target": "p-none",
+          "to": "full",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How much weight can the person bear? And has something changed?",
+          "feedback": "Ask two things: can they do what the plan says today? If so, how much of their weight can they bear?"
+        },
+        {
+          "id": "put-p-sleepy",
+          "instruction": "Plan says belt, but too sleepy today: what fits? Put the card on a chart.",
+          "action": "place",
+          "target": "p-sleepy",
+          "to": "nurse",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How much weight can the person bear? And has something changed?",
+          "feedback": "Ask two things: can they do what the plan says today? If so, how much of their weight can they bear?"
+        },
+        {
+          "id": "put-p-pale",
+          "instruction": "Turned pale on the edge of the bed: what fits? Put the card on a chart.",
+          "action": "place",
+          "target": "p-pale",
+          "to": "nurse",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How much weight can the person bear? And has something changed?",
+          "feedback": "Ask two things: can they do what the plan says today? If so, how much of their weight can they bear?"
+        }
+      ]
+    },
+    {
+      "id": "transfer-stage",
+      "title": "From the bed to the chair",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-b-lock",
+          "instruction": "What comes first? Put its card on “Transfer”.",
+          "action": "place",
+          "target": "b-lock",
+          "to": "move",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of what has to be safe before the next thing happens.",
+          "feedback": "What could go wrong if this came later? The wheels, the dizziness, the shoes?"
+        },
+        {
+          "id": "put-b-sit",
+          "instruction": "What comes second? Put its card on “Transfer”.",
+          "action": "place",
+          "target": "b-sit",
+          "to": "move",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of what has to be safe before the next thing happens.",
+          "feedback": "What could go wrong if this came later? The wheels, the dizziness, the shoes?"
+        },
+        {
+          "id": "put-b-ask",
+          "instruction": "What comes third? Put its card on “Transfer”.",
+          "action": "place",
+          "target": "b-ask",
+          "to": "move",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of what has to be safe before the next thing happens.",
+          "feedback": "What could go wrong if this came later? The wheels, the dizziness, the shoes?"
+        },
+        {
+          "id": "put-b-belt",
+          "instruction": "What comes fourth? Put its card on “Transfer”.",
+          "action": "place",
+          "target": "b-belt",
+          "to": "move",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of what has to be safe before the next thing happens.",
+          "feedback": "What could go wrong if this came later? The wheels, the dizziness, the shoes?"
+        },
+        {
+          "id": "put-b-stand",
+          "instruction": "What comes fifth? Put its card on “Transfer”.",
+          "action": "place",
+          "target": "b-stand",
+          "to": "move",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of what has to be safe before the next thing happens.",
+          "feedback": "What could go wrong if this came later? The wheels, the dizziness, the shoes?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 26,
+    "passScore": 0.75
+  }
+}
