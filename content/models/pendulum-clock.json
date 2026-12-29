@@ -35,7 +35,7 @@
       "about": "A short, red hand in the small ring. It goes on a little with each tick, and once around in 60 seconds.",
       "layer": "outside",
       "group": "show",
-      "sources": ["wiki-anchor"]
+      "sources": ["clock-repair"]
     },
     {
       "id": "minute-hand",
@@ -71,7 +71,7 @@
       "about": "A long rod with a heavy, round piece of brass at its end. It swings from side to side.",
       "layer": "inside",
       "group": "beat",
-      "sources": ["wiki-clock"]
+      "sources": ["usc-clock"]
     },
     {
       "id": "anchor",
@@ -79,7 +79,7 @@
       "about": "A blue piece with two arms, at the top. It swings with the pendulum. First one arm stops the orange wheel, and then the other one.",
       "layer": "inside",
       "group": "beat",
-      "sources": ["wiki-anchor"]
+      "sources": ["clock-repair"]
     },
     {
       "id": "escape-wheel",
@@ -87,7 +87,7 @@
       "about": "A wheel with 30 pointed teeth. The anchor lets it go on by only half a tooth at a time.",
       "layer": "inside",
       "group": "beat",
-      "sources": ["wiki-anchor"]
+      "sources": ["clock-repair", "nist-pendulum"]
     },
     {
       "id": "middle-wheel",
@@ -109,7 +109,7 @@
       "about": "The largest brass wheel, with a wooden drum behind it. The cord of the weight is wound on the drum.",
       "layer": "inside",
       "group": "wheels",
-      "sources": ["wiki-clock"]
+      "sources": ["usc-clock"]
     },
     {
       "id": "weight",
@@ -117,7 +117,7 @@
       "about": "A heavy piece of brass on a cord. Gravity pulls it down very slowly. This pull turns the wheels.",
       "layer": "inside",
       "group": "wheels",
-      "sources": ["wiki-clock"]
+      "sources": ["usc-clock"]
     },
     {
       "id": "case",
@@ -154,7 +154,7 @@
         "back"
       ],
       "at": 0.016667,
-      "sources": ["wiki-clock"]
+      "sources": ["usc-clock"]
     },
     {
       "id": "tick",
@@ -176,7 +176,7 @@
       ],
       "at": 0.027083,
       "closeUp": "escape-wheel",
-      "sources": ["wiki-anchor", "wiki-clock"]
+      "sources": ["clock-repair", "nist-pendulum"]
     },
     {
       "id": "quarter",
@@ -197,7 +197,7 @@
         "back"
       ],
       "at": 0.25,
-      "sources": ["wiki-anchor"]
+      "sources": ["clock-repair"]
     },
     {
       "id": "half",
@@ -218,7 +218,7 @@
         "back"
       ],
       "at": 0.5,
-      "sources": ["wiki-anchor"]
+      "sources": ["clock-repair"]
     },
     {
       "id": "minute",
@@ -239,7 +239,7 @@
         "back"
       ],
       "at": 0.995833,
-      "sources": ["wiki-anchor"]
+      "sources": ["clock-repair"]
     }
   ],
   "speed": {
@@ -249,7 +249,7 @@
   "facts": [
     {
       "text": "A longer pendulum takes more time to go from one side to the other.",
-      "sources": ["wiki-clock"]
+      "sources": ["nist-pendulum"]
     }
   ],
   "simplifies": [
@@ -265,28 +265,39 @@
   ],
   "sources": [
     {
-      "id": "wiki-anchor",
-      "title": "Anchor escapement",
-      "publisher": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Anchor_escapement",
-      "accessed": "2026-12-28",
+      "id": "nist-pendulum",
+      "title": "Everyday Time and Atomic Time: Part 3",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://www.nist.gov/blogs/taking-measure/everyday-time-and-atomic-time-part-3",
+      "accessed": "2026-12-29",
       "use": "reference",
       "quotes": [
-        "the pallets alternately catching and releasing an escape wheel tooth on each side.",
-        "the escape wheel often had 30 teeth, which made the escape wheel rotate once per minute"
+        "a special toothed wheel that advances by one tooth each time the pendulum completes a swing",
+        "is proportional to the square root of the pendulum length"
       ]
     },
     {
-      "id": "wiki-clock",
-      "title": "Pendulum clock",
-      "publisher": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Pendulum_clock",
-      "accessed": "2026-12-28",
+      "id": "usc-clock",
+      "title": "The Long Case Clock: Engineering Behind a Grandfather Clock",
+      "publisher": "Illumin Magazine, USC Viterbi School of Engineering",
+      "url": "https://illumin.usc.edu/the-long-case-clock-engineering-behind-a-grandfather-clock/",
+      "accessed": "2026-12-29",
       "use": "reference",
       "quotes": [
-        "The pendulum swings with a period that varies with the square root of its effective length.",
-        "A power source; either a weight on a cord or chain that turns a pulley or sprocket, or a mainspring.",
-        "approximately one metre (39 inches) long from pivot to center of bob"
+        "a 39.1 inch long pendulum would complete its swing in precisely one second",
+        "A weight is attached to a chain that wraps around the gear farthest from the escapement gear"
+      ]
+    },
+    {
+      "id": "clock-repair",
+      "title": "The recoil anchor escapement: geometry, set-up and pallet repair",
+      "publisher": "Learn Clock Repair",
+      "url": "https://learnclockrepair.com/timekeeping-recoil-anchor.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The anchor's job is to hold one tooth on one pallet while the other pallet is clear of the wheel",
+        "usually 30 of them on a seconds-beat longcase, turning once a minute"
       ]
     }
   ]

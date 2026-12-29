@@ -1,0 +1,363 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "often-enough",
+  "title": "Often enough",
+  "summary": "Choose how often to measure, and spot a slow wave that does not exist.",
+  "skills": ["engineering.electrical.sampling"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 23,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-step",
+        "type": "numeric",
+        "skills": ["engineering.electrical.sampling"],
+        "prompt": "A converter with 12 bits covers 0 to 1,024 bar. How large is one step, in bar?",
+        "answer": 0.25,
+        "unit": "bar",
+        "hints": [
+          {
+            "text": "How many steps do 12 bits give?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$1{,}024 \\div 4{,}096 = 0.25$ bar.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "Divide the other way around."
+          },
+          {
+            "answer": 1,
+            "feedback": "This is with 10 bits."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Wheels that turn backward",
+      "body": "In an old movie, a stagecoach races off, and its wheels turn slowly *backward*. The camera took 24 pictures a second. Between two pictures, each wheel almost reached the next spoke. Nobody cheated. The camera just looked too seldom."
+    },
+    {
+      "id": "alias-pic",
+      "type": "image",
+      "title": "A wave that is not there",
+      "image": {
+        "src": "media/alias.svg",
+        "alt": "A thin wave swings 9 times in a second. Ten dots, a tenth of a second apart, mark when it is measured. A thick red line through the dots swings only once."
+      },
+      "body": "A controller also takes pictures: it measures, waits, and measures again. Each of these is a **sample**. Look at the dots. The real wave swings 9 times a second, and it is measured 10 times. Through the dots runs a calm wave with *one* swing. The computer sees only the dots, so it believes in the calm wave. Such a false wave is an **alias**."
+    },
+    {
+      "id": "nyquist",
+      "type": "math",
+      "title": "More than twice",
+      "tex": "f_s > 2 \\, f_{\\text{max}}",
+      "spoken": "The sampling rate f s is greater than 2 times f max.",
+      "body": "This is the **Nyquist** rule. Take more than two samples for each swing of the fastest wave in the signal. If you do not, an alias appears at $|f - f_s|$, or at the distance to the nearest whole multiple of $f_s$. Here it is $|9 - 10| = 1$ Hz.",
+      "sources": ["nyquist"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The rotor of your station turns 6 times a second, and shakes in this rhythm if it is out of balance. A sensor on its bearing is read 5 times a second. What does the screen show? How often must it be read?",
+      "work": [
+        "$|6 - 5| = 1$ Hz: a slow wave that does not exist.",
+        "$2 \\times 6 = 12$, so more than 12 times a second."
+      ],
+      "answer": "The screen shows 1 swing a second. For a good picture of the shape, read it about 60 times a second."
+    },
+    {
+      "id": "try-alias",
+      "type": "check",
+      "title": "What does the screen show?",
+      "item": {
+        "id": "alias-hum",
+        "type": "numeric",
+        "skills": ["engineering.electrical.sampling"],
+        "prompt": "A wire picks up a hum of 60 Hz. A chip reads it 50 times a second. At which frequency does the hum appear on the screen, in hertz?",
+        "answer": 10,
+        "unit": "Hz",
+        "hints": [
+          {
+            "text": "How far is 60 from 50?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$|60 - 50| = 10$ Hz.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 60,
+            "feedback": "The chip reads too seldom for that."
+          },
+          {
+            "answer": 110,
+            "feedback": "Take the difference, not the sum."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "alias-rate",
+          "type": "numeric",
+          "skills": ["engineering.electrical.sampling"],
+          "prompt": "The fastest wave in a sound has 8 kHz. More than how many thousand samples a second do you need?",
+          "answer": 16,
+          "hints": [
+            {
+              "text": "More than two samples for each swing.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More than twice: $2 \\times 8 = 16$ thousand.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "This gives only one sample for each swing."
+            },
+            {
+              "answer": 4,
+              "feedback": "Twice as many, not half as many."
+            }
+          ]
+        },
+        {
+          "id": "alias-far",
+          "type": "numeric",
+          "skills": ["engineering.electrical.sampling"],
+          "prompt": "A bearing shakes at 130 Hz. It is read 40 times a second. At which frequency does the alias appear, in hertz?",
+          "answer": 10,
+          "unit": "Hz",
+          "hints": [
+            {
+              "text": "Which multiple of 40 is closest to 130?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The nearest whole multiple of 40 is 120. $130 - 120 = 10$ Hz.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 90,
+              "feedback": "Go to the *nearest* multiple of 40, and not only to 40."
+            },
+            {
+              "answer": 30,
+              "feedback": "160 is farther away than 120."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter",
+      "type": "text",
+      "title": "Before, and not after",
+      "body": "Once an alias is in the data, no program can take it out again. The dots look just the same. So the fast waves must go *before* the samples are taken. A small electric circuit, a **filter**, lets the slow waves pass and stops the fast ones. It sits between the sensor and the converter.",
+      "sources": ["nyquist"]
+    },
+    {
+      "id": "try-filter",
+      "type": "check",
+      "title": "Stop the false wave",
+      "item": {
+        "id": "filter-where",
+        "type": "choice",
+        "skills": ["engineering.electrical.sampling"],
+        "prompt": "A scale is read 20 times a second. A motor beside it shakes at 21 Hz, and the weight on the screen drifts slowly up and down. What helps?",
+        "options": [
+          {
+            "id": "a",
+            "text": "an average in the program over 3 readings",
+            "feedback": "The false wave is slow. A short average lets it through."
+          },
+          {
+            "id": "b",
+            "text": "a converter with more bits",
+            "feedback": "Finer steps show the false wave even better."
+          },
+          {
+            "id": "c",
+            "text": "a filter before the converter"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where must the fast wave be stopped?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The motor appears as a wave of 1 Hz. Only a filter in front keeps it out, or more samples.",
+        "difficulty": 3.2,
+        "sources": ["nyquist"]
+      },
+      "others": [
+        {
+          "id": "filter-what",
+          "type": "choice",
+          "skills": ["engineering.electrical.sampling"],
+          "prompt": "What should a filter before the converter let through?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the slow waves that you want to see"
+            },
+            {
+              "id": "b",
+              "text": "only the fast waves",
+              "feedback": "These are the ones that turn into aliases."
+            },
+            {
+              "id": "c",
+              "text": "everything, but weaker",
+              "feedback": "Then the fast waves still turn into aliases."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which waves can the samples show truly?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It stops what is too fast for the sampling rate.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "filter-limit",
+          "type": "numeric",
+          "skills": ["engineering.electrical.sampling"],
+          "prompt": "A chip can take 500 samples a second. For the shape of a signal, you want 10 samples for each swing. Up to which frequency should the filter let waves pass, in hertz?",
+          "answer": 50,
+          "unit": "Hz",
+          "hints": [
+            {
+              "text": "How many swings a second get 10 samples each?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$500 \\div 10 = 50$ Hz.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 250,
+              "feedback": "This gives only 2 samples for each swing."
+            },
+            {
+              "answer": 5000,
+              "feedback": "Divide. Do not multiply."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-rate",
+      "type": "text",
+      "title": "How often is enough?",
+      "body": "Two samples for each swing are the bare minimum. To see the *shape*, take about ten. A controller also wants fresh news, because each wait between two samples is a delay. And you know what a delay does. But more is not always better. Each sample costs computing time and memory. A tank that needs minutes to change does not need a thousand readings a second.",
+      "sources": ["digit"]
+    },
+    {
+      "id": "try-rate",
+      "type": "check",
+      "title": "Choose a rate",
+      "item": {
+        "id": "rate-tank",
+        "type": "numeric",
+        "skills": ["engineering.electrical.sampling"],
+        "prompt": "The level in a tank swings once in 20 s at its fastest. You want 10 samples for each swing. How many seconds may pass between two samples?",
+        "answer": 2,
+        "unit": "s",
+        "hints": [
+          {
+            "text": "Ten samples share 20 s.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$20 \\div 10 = 2$ s.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 200,
+            "feedback": "Divide. Do not multiply."
+          },
+          {
+            "answer": 0.5,
+            "feedback": "This is the number of samples in a second."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "rate-day",
+          "type": "numeric",
+          "skills": ["engineering.electrical.sampling"],
+          "prompt": "The temperature of a lake goes up and down once a day. You want 24 samples for each swing. How many hours may pass between two samples?",
+          "answer": 1,
+          "unit": "h",
+          "hints": [
+            {
+              "text": "24 samples share one day.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A day has 24 hours.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 24,
+              "feedback": "This would be one sample a day."
+            }
+          ]
+        },
+        {
+          "id": "rate-memory",
+          "type": "numeric",
+          "skills": ["engineering.electrical.sampling"],
+          "prompt": "A logger must record a vibration of 40 Hz with 10 samples for each swing, for one hour. How many thousand samples is that?",
+          "answer": 1440,
+          "hints": [
+            {
+              "text": "How many samples in a second?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "400 samples a second, for 3,600 seconds, are 1,440,000.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 144,
+              "feedback": "You left out the 10 samples for each swing."
+            },
+            {
+              "answer": 24,
+              "feedback": "This is for one minute."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Meets the other disciplines",
+      "body": "Your settings go on. **Fluids** gave you the slow water, with 1.76 s. **Electrical** engineers gave you the heavy machine, with 9.2 s. You hand on a gain of 2.1 and a time of 8.8 s to the course on embedded systems. There they become numbers in a program that moves the gates. And **civil** engineers may sleep better, because gates that do not swing do not shake the pipe."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you hold the level of a tank. First with two cards, then with a gain, and then with memory."
+    }
+  ]
+}

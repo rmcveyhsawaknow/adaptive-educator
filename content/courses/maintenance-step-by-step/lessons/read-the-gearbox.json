@@ -1,0 +1,296 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-the-gearbox",
+  "title": "Read the gearbox",
+  "summary": "Judge a gearbox by its oil, its heat, its noise and what sticks to a magnet.",
+  "skills": ["practical.machine-care.bearings-belts-seals"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A box that talks",
+      "body": "You cannot look into a steel box that runs day and night. But it talks. It drips, hums, gets warm, and leaves small messages on a magnet. Inez reads them like a doctor."
+    },
+    {
+      "id": "ratio",
+      "type": "scene",
+      "title": "Why there is a gearbox",
+      "cue": "show",
+      "target": "gear-reducer",
+      "model": "gear-reducer",
+      "view": "cutaway",
+      "step": "slow-and-strong",
+      "body": "A small wheel, the **pinion**, has 15 teeth. It drives a large one with 45. So the slow shaft turns three times more slowly, and pushes three times as hard. The large wheel also carries oil up to all other parts.",
+      "sources": ["wiki-gear"]
+    },
+    {
+      "id": "oil",
+      "type": "text",
+      "title": "Not too little, not too much",
+      "body": "The oil keeps metal from touching metal, and carries heat away. Look at its level before each start, while the machine stands still.\n\n- **Too little:** the parts run dry and wear fast.\n- **Too much:** the wheels beat it to foam, and it gets hot.",
+      "sources": ["oil-level", "automation"]
+    },
+    {
+      "id": "breathing",
+      "type": "scene",
+      "title": "Why a good seal can leak",
+      "cue": "show",
+      "target": "gear-reducer",
+      "model": "gear-reducer",
+      "view": "cutaway",
+      "step": "no-air",
+      "body": "A gearbox that runs gets warm, and the air inside needs more room. It leaves through the breather. If dirt closes the breather, the pressure pushes oil out past the seal. So oil at a seal has at least three possible causes: the seal is worn, the breather is closed, or there is too much oil inside.",
+      "sources": ["sew-table"]
+    },
+    {
+      "id": "plug",
+      "type": "image",
+      "title": "The magnet tells you",
+      "image": {
+        "src": "media/plugs.svg",
+        "alt": "What sticks to the magnet. Fine gray paste: normal wear. A few coarse bits: look again sooner. Chips you can pick up: stop, and open it."
+      },
+      "body": "The drain plug often has a magnet. It catches bits of steel from the oil. Look at it at each oil change, always in the same way, so that you can compare.\n\nLock the machine out first. Let the gearbox cool until it cannot burn you. A little warm is good, because cold oil drains badly. Open a plug slowly, and stand to the side: there may be pressure inside.\n\nThis table is a short form. The maker of your machine has its own.",
+      "sources": ["cat", "automation", "sew-drain"]
+    },
+    {
+      "id": "pitted",
+      "type": "scene",
+      "title": "A bearing gives up",
+      "cue": "show",
+      "target": "gear-reducer",
+      "model": "gear-reducer",
+      "view": "cutaway",
+      "step": "worn-bearing",
+      "body": "Under too much load, or with dirt or poor oil, small pieces break out of the track. Each ball that rolls over a pit gives a knock. You hear grinding, the bearing gets warmer, and chips stick to the magnet. Three signs together are strong proof.",
+      "sources": ["nsk", "timken", "sew-table"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A gearbox leaks at the slow shaft. It got a new seal five weeks ago. The oil level is right. The breather is covered with flour and grease. What is the most likely cause?",
+      "work": [
+        "A worn seal? It is only five weeks old, so this is not likely.",
+        "Too much oil? No, the level is right.",
+        "A closed breather? Yes, it is full of dirt."
+      ],
+      "answer": "The breather. Clean or change it first, then put in a new seal. Otherwise the next seal leaks, too.",
+      "sources": ["sew-table"]
+    },
+    {
+      "id": "try-leak",
+      "type": "check",
+      "title": "Why does it leak?",
+      "item": {
+        "id": "leak-cause",
+        "type": "choice",
+        "skills": ["practical.machine-care.bearings-belts-seals"],
+        "prompt": "Oil comes out at the fast shaft. The breather is clean. The oil stands far above the window. The seal is two months old. What do you do first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Change the seal again.",
+            "feedback": "What pushes the oil out?"
+          },
+          {
+            "id": "b",
+            "text": "Bring the oil to the right level."
+          },
+          {
+            "id": "c",
+            "text": "Close the breather, so that nothing gets out.",
+            "feedback": "Then the pressure grows."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Go through the three causes.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Too much oil is one of the three causes, and it is the one you see here.",
+        "difficulty": 2.9,
+        "sources": ["sew-table", "oil-level"]
+      },
+      "others": [
+        {
+          "id": "what-breather",
+          "type": "choice",
+          "skills": ["practical.machine-care.bearings-belts-seals"],
+          "prompt": "What is the breather for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It lets warm air out, so that no pressure builds up."
+            },
+            {
+              "id": "b",
+              "text": "It blows cool air on the wheels, so that they do not get hot.",
+              "feedback": "No fan is in there."
+            },
+            {
+              "id": "c",
+              "text": "It is the hole for new oil.",
+              "feedback": "It has very fine holes."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happens to air that gets warm?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Warm air needs more room. The breather lets it out.",
+          "difficulty": 2.4,
+          "sources": ["sew-table"]
+        },
+        {
+          "id": "two-signs",
+          "type": "choice",
+          "skills": ["practical.machine-care.bearings-belts-seals"],
+          "prompt": "A gearbox has the right oil level. It grinds, and it is 40 °F warmer than last month. The magnet holds chips as large as grains of rice. What do you say?",
+          "image": {
+            "src": "media/plugs.svg",
+            "alt": "What sticks to the magnet. Fine gray paste: normal wear. A few coarse bits: look again sooner. Chips you can pick up: stop, and open it."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "“Change the oil, and look again in six months.”",
+              "feedback": "New oil does not repair a broken track."
+            },
+            {
+              "id": "b",
+              "text": "“Add oil until the noise stops.”",
+              "feedback": "The level is right."
+            },
+            {
+              "id": "c",
+              "text": "“Stop it now, and plan to open it.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many signs point the same way?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Noise, heat and chips all say the same: something inside is breaking. If it runs on, the broken pieces can damage the wheels, too.",
+          "difficulty": 3.4,
+          "sources": ["cat", "sew-table", "automation"]
+        }
+      ]
+    },
+    {
+      "id": "try-ratio",
+      "type": "check",
+      "title": "Count and compare",
+      "item": {
+        "id": "ratio-speed",
+        "type": "numeric",
+        "skills": ["practical.machine-care.bearings-belts-seals"],
+        "prompt": "A gearbox has a small wheel with 18 teeth and a large one with 72. The fast shaft makes 1,760 turns a minute. How many does the slow shaft make?",
+        "answer": 440,
+        "unit": "turns a minute",
+        "hints": [
+          {
+            "text": "How many times more teeth has the large wheel?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "72 ÷ 18 = 4. 1,760 ÷ 4 = 440 turns.",
+        "difficulty": 2.9,
+        "sources": ["wiki-gear"],
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "This is the ratio. Divide the speed by it."
+          },
+          {
+            "answer": 7040,
+            "feedback": "The large wheel turns more slowly."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "paste",
+          "type": "choice",
+          "skills": ["practical.machine-care.bearings-belts-seals"],
+          "prompt": "The magnet of the plug holds a little fine gray paste. What does it mean?",
+          "image": {
+            "src": "media/plugs.svg",
+            "alt": "What sticks to the magnet. Fine gray paste: normal wear. A few coarse bits: look again sooner. Chips you can pick up: stop, and open it."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "A wheel has broken.",
+              "feedback": "Then you would find chips."
+            },
+            {
+              "id": "b",
+              "text": "This is normal wear."
+            },
+            {
+              "id": "c",
+              "text": "Water got into the oil.",
+              "feedback": "Water does not stick to a magnet."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look at the table.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All steel parts lose a little. Fine paste is normal. Chips are not.",
+          "difficulty": 2.4,
+          "sources": ["cat"]
+        },
+        {
+          "id": "too-slow",
+          "type": "numeric",
+          "skills": ["practical.machine-care.bearings-belts-seals"],
+          "prompt": "The slow shaft should turn 440 times a minute. A mark on it passes only 418 times. By how many percent is it too slow?",
+          "answer": 5,
+          "unit": "percent",
+          "hints": [
+            {
+              "text": "What part of 440 is missing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "440 − 418 = 22. 22 ÷ 440 = 0.05, which is 5 percent.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 22,
+              "feedback": "This is in turns. What part of 440 is it?"
+            },
+            {
+              "answer": 95,
+              "feedback": "This is what is left."
+            },
+            {
+              "answer": 0.05,
+              "feedback": "Write it in percent."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Teeth cannot slip. So when the slow shaft is too slow, look in front of the gearbox. Next, in “Belts and heat”, you do."
+    }
+  ]
+}

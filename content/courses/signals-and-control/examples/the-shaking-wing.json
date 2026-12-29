@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-shaking-wing",
+  "title": "What does the screen show?",
+  "industry": "aerospace",
+  "skills": ["engineering.electrical.sampling"],
+  "scenario": "On a test flight, a wing shakes at 22 Hz. A recorder measures this and sends it to the ground. Fewer samples would save radio time.",
+  "input": {
+    "ask": "How many samples a second does the recorder take?",
+    "options": [
+      {
+        "label": "100",
+        "result": 22,
+        "familiar": 22,
+        "says": "The screen shows the true rhythm, and the crew can act."
+      },
+      {
+        "label": "25",
+        "result": 3,
+        "familiar": 22,
+        "says": "A calm, slow wave appears. It is not there."
+      },
+      {
+        "label": "20",
+        "result": 2,
+        "familiar": 22,
+        "says": "An even slower wave appears, and the danger stays hidden."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Rhythm to expect on the screen",
+    "unit": "Hz"
+  },
+  "method": {
+    "name": "Compare with the sampling rate",
+    "about": "Below two samples for each swing, a false wave appears at the difference."
+  },
+  "familiar": {
+    "name": "Trust the screen",
+    "about": "What the sensor feels is what the screen shows."
+  },
+  "leavesOut": [
+    "A filter before the recorder keeps false waves out.",
+    "Real wings shake in several rhythms at once.",
+    "A test crew sets a limit before the flight, and stops when it is reached."
+  ],
+  "numbers": "made-up"
+}
