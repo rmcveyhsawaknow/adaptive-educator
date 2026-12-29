@@ -63,7 +63,8 @@ export const TIMES = {
   meet: [0.2, 0.28],
   trade: [0.3, 0.37],
   part: [0.46, 0.57],
-  turn: [0.58, 0.66],
+  aside: [0.57, 0.63],
+  turn: [0.62, 0.66],
   split: [0.71, 0.8],
   rest: [0.73, 0.82],
   drift: [0.86, 0.9],
@@ -84,8 +85,8 @@ export interface Place {
 const START: Record<string, { at: Flat; turn: number }> = {
   'long-mother': { at: [-0.036, 0.024], turn: 0.5 },
   'long-father': { at: [0.036, 0.02], turn: -0.7 },
-  'short-father': { at: [-0.03, -0.046], turn: -0.9 },
-  'short-mother': { at: [0.028, -0.046], turn: 0.8 },
+  'short-father': { at: [-0.03, -0.042], turn: -0.9 },
+  'short-mother': { at: [0.028, -0.042], turn: 0.8 },
 }
 const LINE = { long: 0.034, short: -0.038 }
 /** From the middle to each chromosome of a pair. The ends of the inner arms meet. */
@@ -105,8 +106,8 @@ export function place(one: Strand, phase: number): Place {
   let at = mix(begin.at, [half * PAIR[size], LINE[size]], met)
   // First parting: the two of a pair go to different sides. Twins stay together.
   at = mix(at, [half * APART.two, LINE[size] * 0.9], during(phase, 'part'))
-  // In the new cell, the chromosomes turn and lie side by side.
-  at = mix(at, [half * APART.two + BESIDE[size], 0], turned)
+  // In the new cell, the chromosomes move side by side. Only then do they turn.
+  at = mix(at, [half * APART.two + BESIDE[size], 0], during(phase, 'aside'))
   const turn = begin.turn * (1 - met) + (PI / 2) * turned
   const gap = side * TWIN * during(phase, 'copy')
   let waist: Flat = [at[0] + gap * cos(turn), at[1] + gap * sin(turn)]
@@ -228,6 +229,6 @@ export function pull(one: Strand, phase: number): { from: Flat; size: number } {
     }
   return {
     from: [half * APART.two, one.side * (0.06 + 0.018 * during(phase, 'split'))],
-    size: ramp(phase, 0.66, 0.69) * (1 - ramp(phase, 0.78, 0.81)),
+    size: ramp(phase, 0.68, 0.7) * (1 - ramp(phase, 0.78, 0.81)),
   }
 }
