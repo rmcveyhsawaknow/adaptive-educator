@@ -1,0 +1,562 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "key-check",
+  "minutes": 32,
+  "title": "Show what you can do",
+  "summary": "Questions about clocks, sensors, keys and codes, and one key to judge.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "room": "research-lab",
+    "bay": "photons"
+  },
+  "items": [
+    {
+      "id": "check-clock",
+      "type": "numeric",
+      "skills": ["science.quantum.quantum-sensors"],
+      "prompt": "A clock runs fast by 1 part in 100,000. How many seconds is it ahead after one day (86,400 seconds)?",
+      "answer": 0.864,
+      "tolerance": 0.005,
+      "unit": "s",
+      "hints": [
+        {
+          "text": "Divide the seconds of the day.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "86,400 ÷ 100,000 = 0.864.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 8.64,
+          "feedback": "Check the zeros."
+        },
+        {
+          "answer": 0.0864,
+          "feedback": "Check the zeros."
+        }
+      ]
+    },
+    {
+      "id": "check-role",
+      "type": "choice",
+      "skills": ["science.quantum.quantum-sensors"],
+      "prompt": "A clock maker leaves out the atoms and keeps only the laser. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The clock stops at once.",
+          "feedback": "The beat comes from the laser, not from the atoms."
+        },
+        {
+          "id": "b",
+          "text": "It drifts, and nothing corrects it."
+        },
+        {
+          "id": "c",
+          "text": "It becomes better, because the atoms disturb it.",
+          "feedback": "The atoms are the measure for the right frequency."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which part makes the beat, and which part checks it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The laser goes on beating. But without the atoms, nobody notices when its frequency moves.",
+      "difficulty": 3.2,
+      "sources": ["atomic-clocks"]
+    },
+    {
+      "id": "check-field",
+      "type": "numeric",
+      "skills": ["science.quantum.quantum-sensors"],
+      "prompt": "A field of 1 microtesla turns the phase of a sensor by 10 degrees in each microsecond. It waits for 5 microseconds in a field of 0.4 microtesla. How far does the phase turn, in degrees?",
+      "answer": 20,
+      "unit": "°",
+      "hints": [
+        {
+          "text": "How far does it turn in one microsecond?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.4 · 10 = 4 degrees in each microsecond. And 4 · 5 = 20.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 4,
+          "feedback": "This is for one microsecond."
+        },
+        {
+          "answer": 50,
+          "feedback": "This is for 1 microtesla."
+        },
+        {
+          "answer": 2,
+          "feedback": "Take the 10 degrees into account."
+        }
+      ]
+    },
+    {
+      "id": "check-wait",
+      "type": "choice",
+      "skills": ["science.quantum.quantum-sensors"],
+      "prompt": "A sensor in a weak field waits 20 times as long as its qubit keeps the phase. It sees 50% zeros in X. What does this tell about the field?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has turned the phase by 90 degrees.",
+          "feedback": "A lost phase gives 50%, too."
+        },
+        {
+          "id": "b",
+          "text": "There is no field at all.",
+          "feedback": "Then the phase would stay at 0, if it were not lost."
+        },
+        {
+          "id": "c",
+          "text": "nothing, because the phase is lost"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is left of the arrow?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "After so long a wait, the arrow has shrunk to nothing. Then X gives 50% in any field.",
+      "difficulty": 3.7,
+      "sources": ["pauli", "diamond"]
+    },
+    {
+      "id": "check-raw",
+      "type": "numeric",
+      "skills": ["science.quantum.share-a-key"],
+      "prompt": "Two sides need a raw key of 300 digits. No photon gets lost, and both sides pick the two ways by chance. How many photons must the sender send, on average?",
+      "answer": 600,
+      "unit": "photons",
+      "hints": [
+        {
+          "text": "How often do the two ways agree?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The ways agree in half of the cases. So it takes twice as many photons.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 300,
+          "feedback": "For half of the photons, the ways differ."
+        },
+        {
+          "answer": 150,
+          "feedback": "It takes more photons than digits, not fewer."
+        },
+        {
+          "answer": 1200,
+          "feedback": "The ways agree in half of the cases, not in a quarter."
+        }
+      ]
+    },
+    {
+      "id": "check-part",
+      "type": "numeric",
+      "skills": ["science.quantum.share-a-key"],
+      "prompt": "Two sides find an error rate of 5%. Suppose that all errors come from a listener who reads some of the photons. How many percent of them does the listener read?",
+      "answer": 20,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Which rate would they see if all photons were read?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If all are read, the rate is 25%. And 5 ÷ 25 = 0.2.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "Many photons are read without leaving an error."
+        },
+        {
+          "answer": 10,
+          "feedback": "A read photon gives an error in a quarter of the cases, not in half."
+        }
+      ]
+    },
+    {
+      "id": "check-few",
+      "type": "choice",
+      "skills": ["science.quantum.share-a-key"],
+      "prompt": "Two sides compare 12 digits, and all agree. How likely is it to see this if a listener reads *every* photon?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0%, because each reading leaves an error",
+          "feedback": "Three quarters of the read digits are still right."
+        },
+        {
+          "id": "b",
+          "text": "about 75%",
+          "feedback": "This is for one digit."
+        },
+        {
+          "id": "c",
+          "text": "about 3%"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How likely is it for one digit to be right?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.75 multiplied by itself 12 times is about 0.03.",
+      "difficulty": 3.7
+    },
+    {
+      "id": "check-limit",
+      "type": "choice",
+      "skills": ["science.quantum.share-a-key"],
+      "prompt": "A key made of light shows an error rate of 3% on a long fiber. What do the two sides do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "repair the errors and shorten the key"
+        },
+        {
+          "id": "b",
+          "text": "throw the key away and check the whole link",
+          "feedback": "3% is well below the limit of 11%."
+        },
+        {
+          "id": "c",
+          "text": "use it as it is",
+          "feedback": "A listener may know a part of it, and some digits are wrong."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Compare 3% with the limit.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3% is below 11%. So the errors can be repaired, and a shorter key is safe.",
+      "difficulty": 2.7,
+      "sources": ["eleven-percent"]
+    },
+    {
+      "id": "check-years",
+      "type": "numeric",
+      "skills": ["science.quantum.quantum-safe-codes"],
+      "prompt": "An office needs 7 years for the change. Its files must stay secret for 10 years. Suppose that a code-breaking machine comes in 12 years. For how many years would some files lie open?",
+      "answer": 5,
+      "unit": "years",
+      "hints": [
+        {
+          "text": "Until when must the last file in the old code stay secret?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7 + 10 = 17, and 17 − 12 = 5.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 17,
+          "feedback": "Subtract the 12 years."
+        },
+        {
+          "answer": 0,
+          "feedback": "Add the 7 years of the change."
+        },
+        {
+          "answer": 2,
+          "feedback": "Add the 7 years of the change to the 10 years."
+        }
+      ]
+    },
+    {
+      "id": "check-order",
+      "type": "choice",
+      "skills": ["science.quantum.quantum-safe-codes"],
+      "prompt": "A firm wants to move to the new codes. What comes first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy a quantum computer.",
+          "feedback": "The new codes run on ordinary computers."
+        },
+        {
+          "id": "b",
+          "text": "List where old codes are used."
+        },
+        {
+          "id": "c",
+          "text": "Switch off all old codes at once.",
+          "feedback": "Then many things would stop working."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you need to know before you can plan?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can’t rank or replace what you do not know.",
+      "difficulty": 2.7,
+      "sources": ["migration-questions", "transition"]
+    },
+    {
+      "id": "check-risk",
+      "type": "choice",
+      "skills": ["science.quantum.quantum-safe-codes"],
+      "prompt": "Which part of a secure web page would a large quantum computer break?",
+      "options": [
+        {
+          "id": "a",
+          "text": "agreeing on a key with elliptic curves"
+        },
+        {
+          "id": "b",
+          "text": "hiding the text with AES-256",
+          "feedback": "It has one shared secret key. It stays in use."
+        },
+        {
+          "id": "c",
+          "text": "checking the text with SHA-256",
+          "feedback": "This is a hash function. It stays in use."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one is a public-key code?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Codes with elliptic curves are public-key codes, as RSA is. They would fall.",
+      "difficulty": 3.2,
+      "sources": ["transition"]
+    },
+    {
+      "id": "check-who",
+      "type": "choice",
+      "skills": ["science.quantum.share-a-key"],
+      "prompt": "Two sides find 0 errors in 2,000 digits. The sender still can’t be sure of one thing. Which one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that nobody has read all the photons",
+          "feedback": "With 2,000 digits, this would show."
+        },
+        {
+          "id": "b",
+          "text": "that the right person is at the other end"
+        },
+        {
+          "id": "c",
+          "text": "that the digits agree",
+          "feedback": "They have just compared them."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do the two need before they start?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The method shows if someone has listened. It does not show who sits at the other end.",
+      "difficulty": 3.2,
+      "sources": ["quantum-keys", "nsa-view"]
+    },
+    {
+      "id": "check-steep",
+      "type": "choice",
+      "skills": ["science.quantum.quantum-sensors"],
+      "prompt": "A sensor measures in X. At which phase do its counts change the most for a tiny turn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0 degrees",
+          "feedback": "The curve is flat there."
+        },
+        {
+          "id": "b",
+          "text": "180 degrees",
+          "feedback": "The curve is flat there."
+        },
+        {
+          "id": "c",
+          "text": "270 degrees"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Think of the wave. Where does it change fastest?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At 90 and at 270 degrees, the curve is steep.",
+      "difficulty": 2.7,
+      "sources": ["pauli"]
+    },
+    {
+      "id": "check-choice",
+      "type": "choice",
+      "skills": ["science.quantum.quantum-safe-codes"],
+      "prompt": "A hospital with 40 buildings asks: “New codes or keys made of light?” Which advice fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Light, because mathematics can always be broken.",
+          "feedback": "No fast attack on the new codes is known."
+        },
+        {
+          "id": "b",
+          "text": "The new codes, because they run on its own computers."
+        },
+        {
+          "id": "c",
+          "text": "Neither, as long as no quantum computer can break the old ones.",
+          "feedback": "Records that are recorded today could be opened then."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does each way need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Light would need special devices and lines to all 40 buildings. And it would still need a way to tell who is there.",
+      "difficulty": 3.7,
+      "sources": ["nsa-view", "migration-questions"]
+    },
+    {
+      "id": "judge-link",
+      "type": "task",
+      "skills": ["science.quantum.share-a-key"],
+      "prompt": "Judge a link by yourself, with no hints.",
+      "explanation": "Half of the digits are kept, and half of these are compared. So 2,000 photons give about 500 digits to compare. The error rate is about 25%, far above 11%. It does not matter who or what makes the errors. The key can’t be made safe.",
+      "difficulty": 3.7,
+      "points": 4,
+      "goal": "A new key bench stands in the photon corner. Nobody can tell you if someone listens. Leave both directions on random, and compare 50% of the kept digits. Send so many photons that you can expect to compare at least 500 digits. Switch the link on, and read it with the data logger. Then decide about the key.",
+      "materials": [
+        {
+          "id": "test-link",
+          "name": "New key bench",
+          "equipment": "key-bench",
+          "values": {
+            "listener": 1,
+            "noise": 2,
+            "seed": 21
+          }
+        },
+        {
+          "id": "logger",
+          "name": "Data logger",
+          "equipment": "data-logger"
+        }
+      ],
+      "stages": [
+        {
+          "id": "judge-stage",
+          "title": "Test and decide",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-photons",
+              "instruction": "Send enough photons to compare 500 digits or more.",
+              "action": "set",
+              "target": "test-link",
+              "check": {
+                "type": "range",
+                "property": "photons",
+                "min": 2000,
+                "max": 4000
+              },
+              "feedback": "How many digits are kept? How many of these are compared?"
+            },
+            {
+              "id": "t-link",
+              "instruction": "Switch the link on.",
+              "action": "switch-on",
+              "target": "test-link",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The link is a switch on the key bench."
+            },
+            {
+              "id": "t-read",
+              "instruction": "Read the link with the data logger.",
+              "action": "measure",
+              "target": "test-link",
+              "with": "logger",
+              "check": {
+                "type": "range",
+                "property": "compared",
+                "min": 400,
+                "max": 3600
+              },
+              "feedback": "Send more photons, or compare a larger share.",
+              "given": [
+                {
+                  "target": "test-link",
+                  "check": {
+                    "type": "equals",
+                    "property": "sender-basis",
+                    "value": "random"
+                  },
+                  "feedback": "Leave the sender on random."
+                },
+                {
+                  "target": "test-link",
+                  "check": {
+                    "type": "equals",
+                    "property": "receiver-basis",
+                    "value": "random"
+                  },
+                  "feedback": "Leave the receiver on random."
+                },
+                {
+                  "target": "test-link",
+                  "check": {
+                    "type": "equals",
+                    "property": "compare",
+                    "value": 50
+                  },
+                  "feedback": "Compare 50% of the kept digits, as the goal says."
+                }
+              ]
+            },
+            {
+              "id": "t-judge",
+              "instruction": "Decide what to do with the key.",
+              "action": "set",
+              "target": "test-link",
+              "check": {
+                "type": "equals",
+                "property": "decision",
+                "value": "throw-it-away"
+              },
+              "feedback": "Compare the error rate with the limit."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

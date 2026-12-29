@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-often-to-check",
+  "title": "How often to check",
+  "summary": "Plan how often an instrument has to be set again.",
+  "skills": ["science.quantum.correct-drift"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-steep",
+        "type": "choice",
+        "skills": ["science.quantum.correct-drift"],
+        "prompt": "At which phase do you see a small drift best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0 degrees",
+            "feedback": "The curve is flat there."
+          },
+          {
+            "id": "b",
+            "text": "90 degrees"
+          },
+          {
+            "id": "c",
+            "text": "180 degrees",
+            "feedback": "The curve is flat there."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where is the curve steep?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There, the counts change fastest.",
+        "difficulty": 2.7,
+        "sources": ["lock"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The clock on the wall",
+      "body": "You set a wall clock in spring. In fall, it is three minutes off. How often should you set it if it must never be more than one minute off?"
+    },
+    {
+      "id": "causes",
+      "type": "text",
+      "title": "It never ends",
+      "body": "You have corrected the bench, and it drifts again. Heat stretches the metal, voices and steps shake it, and screws give way slowly. So a correction is never done once and for all. The questions are: how *fast* does it drift, and how much can you *stand*?",
+      "sources": ["lock"]
+    },
+    {
+      "id": "saw",
+      "type": "image",
+      "title": "Two numbers",
+      "image": {
+        "src": "media/saw.svg",
+        "alt": "A line rises steadily, almost to a dashed line marked “too far off”. At each mark “set”, it drops back to zero and rises again."
+      },
+      "body": "To plan, take two numbers:\n\n1. Leave the bench alone, and write down the drift every few minutes. This gives the drift in one minute.\n2. Decide how far off it may be.\n\nDivide the second number by the first. Set the bench again *before* this time is over."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A bench drifts by 4 nm in a minute. The phase may be off by 9 degrees at most, with light of 800 nm. How often must it be set?",
+      "work": ["9 degrees are 800 · 9 ÷ 360 = 20 nm.", "20 ÷ 4 = 5 minutes."],
+      "answer": "At least every 5 minutes. Better every 3 or 4, because the drift is not always the same."
+    },
+    {
+      "id": "less",
+      "type": "text",
+      "title": "Drift less",
+      "body": "You can also make the drift smaller. A cover keeps out moving air. A heavy table with soft feet keeps out shaking. Or build both paths into *one* small, solid chip. If the whole chip gets warmer, both paths grow nearly alike. And a tiny heater on one path sets the phase.",
+      "sources": ["heated-guide", "ligo"]
+    },
+    {
+      "id": "auto",
+      "type": "text",
+      "title": "Let it correct itself",
+      "body": "Or let the machine do it. It watches the counts all the time and corrects the path after each photon by a tiny step. Labs call this a **lock**. It needs enough photons: with too few, chance looks like drift, and the machine corrects what was not wrong.",
+      "sources": ["lock"]
+    },
+    {
+      "id": "big",
+      "type": "text",
+      "title": "The largest one",
+      "body": "The largest interferometers have arms that are 4 kilometers long. They listen for waves in space itself, sent out when very heavy stars collide. A great part of the machine is there only to keep everything else still.",
+      "sources": ["what-is-ligo", "ligo"]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Make a plan",
+      "item": {
+        "id": "plan-minutes",
+        "type": "numeric",
+        "skills": ["science.quantum.correct-drift"],
+        "prompt": "A bench drifts by 5 nm in a minute. The phase may be off by at most 18 degrees, with light of 800 nm. After how many minutes at the latest must it be set again?",
+        "answer": 8,
+        "unit": "minutes",
+        "hints": [
+          {
+            "text": "Turn the 18 degrees into nanometers first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "18 degrees are 800 · 18 ÷ 360 = 40 nm. And 40 ÷ 5 = 8.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 3.6,
+            "feedback": "You divided degrees by nanometers. Turn the angle into a length first."
+          },
+          {
+            "answer": 40,
+            "feedback": "These are the nanometers. Divide by the drift."
+          },
+          {
+            "answer": 160,
+            "feedback": "800 nm are a full turn. You may lose only 18 degrees."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "plan-easy",
+          "type": "choice",
+          "skills": ["science.quantum.correct-drift"],
+          "prompt": "The heating in the room is switched on, and the bench drifts twice as fast. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Set it twice as often."
+            },
+            {
+              "id": "b",
+              "text": "Set it only half as often.",
+              "feedback": "Then it would be four times as far off."
+            },
+            {
+              "id": "c",
+              "text": "Send fewer photons.",
+              "feedback": "This does not change the drift."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When is the limit reached now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The same limit is reached in half the time.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "plan-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.correct-drift"],
+          "prompt": "A bench drifts by 2 nm in a minute. Each setting takes 1 minute, and the path may be off by 18 nm. Which part of the time is lost to setting, in percent, if you wait as long as you can?",
+          "answer": 10,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How long is one round, with the setting?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It lasts 18 ÷ 2 = 9 minutes, and then comes 1 minute of setting. This is 1 of 10 minutes.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 11,
+              "feedback": "One round lasts 9 + 1 minutes."
+            },
+            {
+              "answer": 11.1,
+              "feedback": "One round lasts 9 + 1 minutes."
+            },
+            {
+              "answer": 9,
+              "feedback": "These are the minutes between two settings."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-lock",
+      "type": "check",
+      "title": "Lock it",
+      "item": {
+        "id": "lock-few",
+        "type": "choice",
+        "skills": ["science.quantum.correct-drift"],
+        "prompt": "A machine sets the path by itself after every 25 photons, at a phase of 90 degrees. The path jumps back and forth, though nothing drifts. Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The light is far too bright for the detectors.",
+            "feedback": "More light would help here."
+          },
+          {
+            "id": "b",
+            "text": "The phase should be 0.",
+            "feedback": "There, it would hardly see a drift at all."
+          },
+          {
+            "id": "c",
+            "text": "The margin is 20%, so it corrects chance."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How large is the margin with 25 photons?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With 25 photons, the share is off by up to about 20% by chance alone. The machine takes this for a drift.",
+        "difficulty": 3.2,
+        "sources": ["proportion", "lock"]
+      },
+      "others": [
+        {
+          "id": "lock-easy",
+          "type": "choice",
+          "skills": ["science.quantum.correct-drift"],
+          "prompt": "Why does a cover over the bench help?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes the light brighter, so the counts grow.",
+              "feedback": "It keeps things out. It adds no light."
+            },
+            {
+              "id": "b",
+              "text": "It keeps moving air and changes of heat away."
+            },
+            {
+              "id": "c",
+              "text": "It makes the paths shorter.",
+              "feedback": "Their length stays the same."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What makes the bench drift?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Less change around the bench means less drift.",
+          "difficulty": 2.7,
+          "sources": ["lock"]
+        },
+        {
+          "id": "lock-hard",
+          "type": "choice",
+          "skills": ["science.quantum.correct-drift"],
+          "prompt": "Both paths are on one small chip, and the whole chip gets warmer. Why does the phase hardly change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both paths grow by nearly the same length."
+            },
+            {
+              "id": "b",
+              "text": "The chip does not get longer when it is warm.",
+              "feedback": "Nearly every solid does, a little."
+            },
+            {
+              "id": "c",
+              "text": "Light goes at the same speed in every solid.",
+              "feedback": "It does not. But both paths change alike."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What matters: the length of a path, or the difference?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the *difference* of the two paths counts. If both grow alike, it stays the same.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your own instrument",
+      "body": "Which instrument do you use that has to be set again from time to time? How would you find out how often?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now the lab: you look inside the model, and then you bring a bench back to zero."
+    }
+  ]
+}

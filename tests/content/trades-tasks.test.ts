@@ -14,6 +14,7 @@ const COURSES = [
   'look-after-a-car',
   'pipes-that-hold',
   'heat-and-cool-a-room',
+  'heating-and-cooling-systems',
 ]
 const tests = COURSES.flatMap((id) => {
   const content = library.courses.get(id)!

@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "waste-size-and-cost",
+  "title": "Waste, size and cost",
+  "summary": "Weigh the open questions of nuclear power: used fuel, small reactors and money.",
+  "skills": ["science.energy-systems.nuclear-safety"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-decay",
+        "type": "numeric",
+        "skills": ["science.energy-systems.nuclear-safety"],
+        "prompt": "A reactor makes 2,400 megawatts of heat. A day after shutdown, the decay heat is about 1% of this. How many megawatts is that?",
+        "answer": 24,
+        "unit": "MW",
+        "hints": [
+          {
+            "text": "1% of 2,400.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2,400 × 0.01 = 24.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 240,
+            "feedback": "1% is 0.01."
+          },
+          {
+            "answer": 2376,
+            "feedback": "This is what has gone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "spent",
+      "type": "text",
+      "title": "What is left",
+      "body": "After some years, too little uranium-235 is left in the fuel. The **spent fuel** is a solid: ceramic pellets in metal rods. The US makes about 2,000 metric tons of it each year. First, it cools under water for years. Then it goes into thick steel and concrete containers, called **dry casks**. They stand at more than 70 places in 35 states.",
+      "sources": ["doe-spent", "crs-waste"]
+    },
+    {
+      "id": "forever",
+      "type": "text",
+      "title": "Longer than any country",
+      "body": "The amount is small. The trouble is time: some of it stays dangerous for hundreds of thousands of years. Scientists have long advised putting it deep into solid rock. In the US, a law chose Yucca Mountain in Nevada in 1987, but the state and others fought it, and it was never opened. The government has paid the power companies more than \\$12 billion, because it did not take the fuel as promised. In Finland, holes for the first containers were being drilled in 2026, about 450 meters (1,480 feet) down.",
+      "sources": ["nrc-hlw", "cgep-waste", "crs-waste", "ans-onkalo"]
+    },
+    {
+      "id": "cost",
+      "type": "text",
+      "title": "Expensive to build, cheap to run",
+      "body": "The other question is money. The two newest large US reactors, at the Vogtle plant in Georgia, cost more than twice as much as planned and took more than twice as long. Once such a plant runs, its fuel is cheap, and it makes electricity day and night, with no smoke. In 2025, 94 reactors made about a sixth of US electricity.",
+      "sources": ["vogtle", "eia-us"]
+    },
+    {
+      "id": "smr",
+      "type": "text",
+      "title": "Small ones",
+      "body": "**Small modular reactors** are meant to change this. They have up to 300 megawatts, about a third of a large one. Many parts are to be made in a factory. Smaller cores have less decay heat and can often be cooled without pumps. In 2026, the first commercial one in the US got its permit to be *built*, at Clinch River in Tennessee. It still needs another one to run. Skeptics point out that earlier small ones abroad cost far more than planned, and that an approved US project was given up. They may also leave more waste for each unit of electricity.",
+      "sources": ["nrc-clinch", "stanford-smr"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A region must replace an old coal plant of 900 megawatts. It can build one large reactor of 1,000 megawatts for \\$14 billion, or small ones of 300 megawatts for \\$3 billion each. Compare. (The numbers are made up.)",
+      "work": [
+        "Large: 14,000 ÷ 1,000 = \\$14 million for each megawatt.",
+        "Three small ones: 900 megawatts for \\$9 billion, or \\$10 million for each megawatt.",
+        "But if the small ones cost twice as much as promised, it is \\$20 million.",
+        "Small ones can be built one at a time. If the first goes wrong, the region can stop."
+      ],
+      "answer": "On paper, the small ones win. The answer hangs on a price that nobody has proven yet. A careful region would ask: who pays if it gets more expensive?"
+    },
+    {
+      "id": "try-cost",
+      "type": "check",
+      "title": "What does a megawatt cost?",
+      "item": {
+        "id": "cost-per-mw",
+        "type": "numeric",
+        "skills": ["science.energy-systems.nuclear-safety"],
+        "prompt": "A reactor of 250 megawatts costs \\$3 billion. How many million dollars is that for each megawatt?",
+        "answer": 12,
+        "unit": "million dollars",
+        "hints": [
+          {
+            "text": "3 billion is 3,000 million.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3,000 million ÷ 250 = 12.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 0.012,
+            "feedback": "This is in billions. Write it in millions."
+          },
+          {
+            "answer": 83.3,
+            "feedback": "It is the other way around: 3,000 ÷ 250."
+          },
+          {
+            "answer": 750,
+            "feedback": "Divide, and do not multiply."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "spent-years",
+          "type": "numeric",
+          "skills": ["science.energy-systems.nuclear-safety"],
+          "prompt": "A country’s plants make 400 tons of spent fuel each year. How many tons is that in 25 years?",
+          "answer": 10000,
+          "unit": "tons",
+          "hints": [
+            {
+              "text": "Multiply.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "400 × 25 = 10,000.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 16,
+              "feedback": "Multiply, and do not divide."
+            },
+            {
+              "answer": 425,
+              "feedback": "Multiply, and do not add."
+            }
+          ]
+        },
+        {
+          "id": "cost-doubles",
+          "type": "numeric",
+          "skills": ["science.energy-systems.nuclear-safety"],
+          "prompt": "A plant of 1,200 megawatts was to cost \\$6 billion. In the end, it cost 2.4 times as much. How many million dollars is that for each megawatt?",
+          "answer": 12,
+          "unit": "million dollars",
+          "hints": [
+            {
+              "text": "First find the price in the end.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 × 2.4 = 14.4 billion, and 14,400 ÷ 1,200 = 12.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "This is the planned price for each megawatt."
+            },
+            {
+              "answer": 14.4,
+              "feedback": "This is the whole price in billions."
+            },
+            {
+              "answer": 2.4,
+              "feedback": "This is how many times as much it cost."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-judge",
+      "type": "check",
+      "title": "Weigh it up",
+      "item": {
+        "id": "best-argument",
+        "type": "choice",
+        "skills": ["science.energy-systems.nuclear-safety"],
+        "prompt": "Which statement about spent fuel is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Its amount is small, but the US has no permanent place for it yet."
+          },
+          {
+            "id": "b",
+            "text": "It is a green liquid that leaks from barrels.",
+            "feedback": "Spent fuel from power plants is solid."
+          },
+          {
+            "id": "c",
+            "text": "It is harmless as soon as it has cooled down under water for a few years.",
+            "feedback": "It stays dangerous for a very long time."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Is it a solid? Is there a place for it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The open question is less *how much* than *where* and *for how long*.",
+        "difficulty": 2.9,
+        "sources": ["doe-spent", "crs-waste"]
+      },
+      "others": [
+        {
+          "id": "smr-heat",
+          "type": "choice",
+          "skills": ["science.energy-systems.nuclear-safety"],
+          "prompt": "Why is a small core easier to cool after a shutdown?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Its fuel makes no decay heat after a stop.",
+              "feedback": "Every core has it."
+            },
+            {
+              "id": "b",
+              "text": "It never gets hot.",
+              "feedback": "It has to, or it could not make steam."
+            },
+            {
+              "id": "c",
+              "text": "It has less decay heat to get rid of."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the decay heat depend on?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1% of 900 megawatts is far less than 1% of 3,000.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "two-sides",
+          "type": "choice",
+          "skills": ["science.energy-systems.nuclear-safety"],
+          "prompt": "Two neighbors argue. One wants a reactor, because it makes no smoke. The other does not, because of the waste. Which question helps them most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Which of you is braver?",
+              "feedback": "Courage is not an argument."
+            },
+            {
+              "id": "b",
+              "text": "What would we build instead, and what would that leave behind?"
+            },
+            {
+              "id": "c",
+              "text": "Who of us has lived here longer, and so has more right to decide this?",
+              "feedback": "This does not tell them which is better."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compared with what?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Every source has a cost. A fair choice compares it with the real alternatives.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next is the lab. You balance the neutrons, open the reactor, and keep it cool after the stop."
+    }
+  ]
+}
