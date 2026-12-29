@@ -10,6 +10,7 @@ const COURSES = [
   'floors-roofs-and-stairs',
   'concrete-windows-and-doors',
   'shape-metal',
+  'cut-and-choose-metals',
   'measure-to-a-thousandth',
   'find-the-fault',
   'frame-a-wall',

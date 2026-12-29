@@ -987,3 +987,41 @@ describe('a trench and wet concrete', () => {
     expect((task ?? session).alarm?.name).toMatch(/Pouring concrete without/)
   })
 })
+
+describe('gas bottles and a torch', () => {
+  const PLACES = [
+    ['one-cut-with-gas-one-with-air', ''],
+    ['check-cut-task', 't-'],
+  ] as const
+  it.each(PLACES)('sees a bottle that is opened without a chain in %s', async (id, p) => {
+    const { session, task, to, attempt } = await start('cut-and-choose-metals', id)
+    to(`${p}chain`)
+    attempt(`${p}oxygen`)
+    expect((task ?? session).alarm?.name).toBe('Opening a bottle that is not chained')
+  })
+  it.each(PLACES)('sees gas that stays open before the plasma cutter in %s', async (id, p) => {
+    for (const [left, name] of [
+      ['close-fuel', /acetylene is still open/],
+      ['close-oxygen', /oxygen is still open/],
+    ] as const) {
+      const { session, task, to, attempt } = await start('cut-and-choose-metals', id)
+      to(p + left)
+      for (const step of ['face', 'plasma-on']) attempt(p + step)
+      expect((task ?? session).alarm?.name, left).toMatch(name)
+    }
+  })
+  it('does not light a torch that leaks, or that nobody has tested', async () => {
+    for (const step of ['bubbles', 'fuel-off', 'no-bubbles']) {
+      const { world, to, attempt } = await start('cut-and-choose-metals', 'one-cut-with-gas-one-with-air')
+      to(step)
+      for (const gear of ['hands', 'arms', 'eyes', 'light']) attempt(gear)
+      expect(world.value('torch', 'flame'), step).toBe('off')
+    }
+  })
+  it('does not start an arc in goggles for a gas flame', async () => {
+    const { world, to, attempt } = await start('cut-and-choose-metals', 'one-cut-with-gas-one-with-air')
+    to('face')
+    attempt('plasma-on')
+    expect(world.value('plasma', 'on')).not.toBe(true)
+  })
+})

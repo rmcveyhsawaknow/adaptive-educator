@@ -1,0 +1,1128 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "cut-and-choose-check",
+  "minutes": 45,
+  "title": "Show what you can do",
+  "summary": "Sixteen questions about metals, gas, plasma and filler, two cuts to make, and a look at the model.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "metals",
+      "title": "Three metals",
+      "domains": ["practical.welding.metals"],
+      "floor": 0.25
+    },
+    {
+      "id": "ready",
+      "title": "Before the flame",
+      "domains": ["practical.welding.gas-ready"],
+      "floor": 0.25
+    },
+    {
+      "id": "gas",
+      "title": "Cut with gas",
+      "domains": ["practical.welding.gas-cut"],
+      "floor": 0.25
+    },
+    {
+      "id": "plasma",
+      "title": "Cut with plasma",
+      "domains": ["practical.welding.plasma"],
+      "floor": 0.25
+    },
+    {
+      "id": "filler",
+      "title": "Filler and position",
+      "domains": ["practical.welding.filler"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-sort",
+      "type": "choice",
+      "skills": ["practical.welding.metals"],
+      "prompt": "A magnet sticks to a bright strip that has no rust, although it lay outside for years. What is it most likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "aluminum with a thin coat of paint",
+          "feedback": "A magnet does not stick to it."
+        },
+        {
+          "id": "b",
+          "text": "bare mild steel",
+          "feedback": "It would be rusty by now."
+        },
+        {
+          "id": "c",
+          "text": "a kind of stainless steel"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Two clues: the magnet, and no rust.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Some kinds of stainless steel hold a magnet. Bare mild steel would rust.",
+      "difficulty": 1.7,
+      "sources": ["stainless", "melb"]
+    },
+    {
+      "id": "check-weight",
+      "type": "numeric",
+      "skills": ["practical.welding.metals"],
+      "prompt": "A box of aluminum weighs 5.4 kilograms. How heavy is the same box of stainless steel, in kilograms? Use 2.7 and 8.0 grams for each cubic centimeter.",
+      "answer": 16,
+      "unit": "kg",
+      "hints": [
+        {
+          "text": "How many times 2.7 is in 5.4?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5.4 ÷ 2.7 = 2, and 2 × 8.0 = 16.",
+      "difficulty": 2.2,
+      "sources": ["dens"],
+      "mistakes": [
+        {
+          "answer": 1.8,
+          "feedback": "You turned the two metals around."
+        },
+        {
+          "answer": 10.7,
+          "feedback": "You added the difference. Compare by dividing."
+        }
+      ]
+    },
+    {
+      "id": "check-hot",
+      "type": "choice",
+      "skills": ["practical.welding.metals"],
+      "prompt": "Somebody has just welded two aluminum parts. They look cold. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pick them up, because they do not glow.",
+          "feedback": "Aluminum does not glow, and can still burn you."
+        },
+        {
+          "id": "b",
+          "text": "Touch them quickly with a finger.",
+          "feedback": "A short touch can burn, too."
+        },
+        {
+          "id": "c",
+          "text": "Treat them as hot, and mark them."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Does this metal change its color?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The look of aluminum does not tell how hot it is.",
+      "difficulty": 1.2,
+      "sources": ["bend", "rotary"]
+    },
+    {
+      "id": "check-gauge",
+      "type": "choice",
+      "skills": ["practical.welding.gas-ready"],
+      "prompt": "Your cut is slow. A coworker wants to turn the acetylene up from 5 to 20 psi. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No. It can explode by itself."
+        },
+        {
+          "id": "b",
+          "text": "Yes, but only for a minute.",
+          "feedback": "It does not need a minute to explode."
+        },
+        {
+          "id": "c",
+          "text": "Yes, if the joints are tight.",
+          "feedback": "The danger is in the gas, not in the joints."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which gas has a limit, and how high is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Acetylene is never used above 15 psi.",
+      "difficulty": 1.7,
+      "sources": ["gas-rules-2", "ced"]
+    },
+    {
+      "id": "check-glove",
+      "type": "choice",
+      "skills": ["practical.welding.gas-ready"],
+      "prompt": "You come from the car lift. Your gloves are full of grease. Now you should open the oxygen. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Open it slowly, with the gloves on.",
+          "feedback": "Slowly does not help. Grease must not touch it."
+        },
+        {
+          "id": "b",
+          "text": "Take clean gloves without grease."
+        },
+        {
+          "id": "c",
+          "text": "Wipe them on your pants.",
+          "feedback": "Then the grease is on your pants, too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does oxygen do to grease?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Grease can catch fire by itself in pure oxygen.",
+      "difficulty": 1.2,
+      "sources": ["gas-rules"]
+    },
+    {
+      "id": "check-color",
+      "type": "choice",
+      "skills": ["practical.welding.gas-ready"],
+      "prompt": "A ship brings a gas bottle from another country. It is green. At home, green is oxygen. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use it as oxygen, because green is always oxygen.",
+          "feedback": "There, green can mean something else."
+        },
+        {
+          "id": "b",
+          "text": "Open it, and smell.",
+          "feedback": "Many gases have no smell, and some are poisonous."
+        },
+        {
+          "id": "c",
+          "text": "Read the name on it. Without a name, nobody uses it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is the same in all countries?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Colors differ from country to country. Only the name counts.",
+      "difficulty": 2.2,
+      "sources": ["ced", "gas-rules-2"]
+    },
+    {
+      "id": "check-curtain",
+      "type": "choice",
+      "skills": ["practical.welding.gas-ready"],
+      "prompt": "You have to cut a bracket that is part of the wall. A wooden shelf is 10 feet away, and it is screwed on. What is the best plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cover it with something that does not burn, and have somebody watch."
+        },
+        {
+          "id": "b",
+          "text": "Work fast, so that few sparks fly.",
+          "feedback": "One spark is enough."
+        },
+        {
+          "id": "c",
+          "text": "Make the shelf wet once in the morning, and then cut all day.",
+          "feedback": "It dries, and nobody watches it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "It cannot be moved. What else can protect it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What is closer than 35 feet and cannot move gets a cover. The watch goes on after the last cut.",
+      "difficulty": 1.7,
+      "sources": ["hot-rules"]
+    },
+    {
+      "id": "check-start",
+      "type": "choice",
+      "skills": ["practical.welding.gas-cut"],
+      "prompt": "Kenji presses the lever as soon as the flame touches the steel. The steel gets dark and does not cut. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The edge was not hot enough yet."
+        },
+        {
+          "id": "b",
+          "text": "He used too much acetylene for this steel.",
+          "feedback": "The flame was not the problem."
+        },
+        {
+          "id": "c",
+          "text": "The steel is too soft.",
+          "feedback": "Soft steel cuts well."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What has to come before the jet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Iron burns in the jet only when it is bright red. The cold jet even cools it.",
+      "difficulty": 1.5,
+      "sources": ["twi"]
+    },
+    {
+      "id": "check-time",
+      "type": "numeric",
+      "skills": ["practical.welding.gas-cut"],
+      "prompt": "A chart gives 12 inches a minute for steel that is 3/4 inch thick. In this example, heating takes 2 minutes. How long does one cut of 42 inches take, with the heating, in minutes?",
+      "answer": 5.5,
+      "unit": "min",
+      "hints": [
+        {
+          "text": "Way divided by speed. Then add the heating.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "42 ÷ 12 = 3.5, and 3.5 + 2 = 5.5.",
+      "difficulty": 2.0,
+      "sources": ["ced"],
+      "mistakes": [
+        {
+          "answer": 3.5,
+          "feedback": "You left out the heating."
+        },
+        {
+          "answer": 504,
+          "feedback": "Divide by the speed. Do not multiply."
+        }
+      ]
+    },
+    {
+      "id": "check-squeal",
+      "type": "choice",
+      "skills": ["practical.welding.gas-cut"],
+      "prompt": "The flame disappears into the tip, and the torch squeals. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Close the valves at once."
+        },
+        {
+          "id": "b",
+          "text": "Hold the tip against the steel.",
+          "feedback": "It still burns inside."
+        },
+        {
+          "id": "c",
+          "text": "Turn up the acetylene.",
+          "feedback": "This feeds the fire inside."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where is the fire now, and what feeds it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The flame burns inside the torch. Close the torch valves, the oxygen first, and then both bottles. A trained person has to check the torch.",
+      "difficulty": 2.5,
+      "sources": ["ced", "set-up"]
+    },
+    {
+      "id": "check-plasma-sees",
+      "type": "choice",
+      "skills": ["practical.welding.plasma"],
+      "prompt": "Why can plasma cut aluminum, and a gas torch can’t?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Plasma is colder, so the aluminum does not drip away.",
+          "feedback": "It is much hotter."
+        },
+        {
+          "id": "b",
+          "text": "Plasma melts the metal, and does not have to burn it."
+        },
+        {
+          "id": "c",
+          "text": "Plasma uses more oxygen.",
+          "feedback": "It uses a current and a jet of air."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does each tool do to the metal?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For the gas torch, the metal has to burn in oxygen. The oxide on aluminum stops this.",
+      "difficulty": 1.5,
+      "sources": ["esab", "why-not"]
+    },
+    {
+      "id": "check-too-fast",
+      "type": "choice",
+      "skills": ["practical.welding.plasma"],
+      "prompt": "A plasma cut goes through on the first half of a plate. On the second half, sparks spray up. You have not changed a setting. What happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The plate got thinner.",
+          "feedback": "Then it would go through more easily."
+        },
+        {
+          "id": "b",
+          "text": "Your hand got faster."
+        },
+        {
+          "id": "c",
+          "text": "The air got warmer.",
+          "feedback": "This does not make sparks go up."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What can change without a setting?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "When you move too fast, the jet does not get through. It comes back up.",
+      "difficulty": 2.0,
+      "sources": ["hyper-tips"]
+    },
+    {
+      "id": "check-smoke",
+      "type": "choice",
+      "skills": ["practical.welding.plasma"],
+      "prompt": "In a small room, somebody wants to cut stainless steel for an hour. The door is open. Is that enough?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, the smoke goes out by itself.",
+          "feedback": "It passes the face first."
+        },
+        {
+          "id": "b",
+          "text": "Yes, because stainless steel does not burn or smoke.",
+          "feedback": "Hot stainless steel gives off harmful smoke."
+        },
+        {
+          "id": "c",
+          "text": "No. A fan or a hood has to pull the smoke away."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does stainless steel hold besides iron?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The smoke can hold a form of chromium that causes lung cancer.",
+      "difficulty": 2.5,
+      "sources": ["chromium", "hot-rules"]
+    },
+    {
+      "id": "check-rod",
+      "type": "choice",
+      "skills": ["practical.welding.filler"],
+      "prompt": "A plan asks for a rod with 70,000 psi or more that can be used overhead. Which one fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "E6011",
+          "feedback": "It is too weak."
+        },
+        {
+          "id": "b",
+          "text": "E7024",
+          "feedback": "The 2 allows only flat and level corner welds."
+        },
+        {
+          "id": "c",
+          "text": "E7016"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Check the first two digits, then the third one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "70 is the strength, and the 1 allows all positions.",
+      "difficulty": 2.0,
+      "sources": ["rods"]
+    },
+    {
+      "id": "check-damp",
+      "type": "choice",
+      "skills": ["practical.welding.filler"],
+      "prompt": "A box of E7018 stood open in a damp shed for a week. What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dry the rods in the sun for a day, and then use them.",
+          "feedback": "This does not get the water out of the coating."
+        },
+        {
+          "id": "b",
+          "text": "Do not use them for this job. Ask what to do with them."
+        },
+        {
+          "id": "c",
+          "text": "Use them, but weld hotter.",
+          "feedback": "The water is still in the coating."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What must stay dry?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Water in this coating can make the weld crack.",
+      "difficulty": 1.5,
+      "sources": ["rods"]
+    },
+    {
+      "id": "check-turn",
+      "type": "choice",
+      "skills": ["practical.welding.filler"],
+      "prompt": "You have to weld a frame that you can lift. One seam is in position 3G. What makes a good weld easiest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn the frame, so that the seam lies flat."
+        },
+        {
+          "id": "b",
+          "text": "Weld it hotter.",
+          "feedback": "The metal would run down."
+        },
+        {
+          "id": "c",
+          "text": "Weld it from top to bottom, and as slowly as you can.",
+          "feedback": "The puddle gets large and runs."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What makes position 1 easy?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If you can turn the part, gravity helps you.",
+      "difficulty": 2.5,
+      "sources": ["positions"]
+    },
+    {
+      "id": "check-cut-task",
+      "type": "task",
+      "skills": ["practical.welding.gas-ready", "practical.welding.gas-cut", "practical.welding.plasma"],
+      "prompt": "Cut two other strips, with no hints.",
+      "explanation": "First the bottles get a chain. With gas in the hoses, soap shows that a joint leaks. Both bottles are closed before the repair, and the soap comes once more. The steel is cut with a neutral flame, 30 psi of oxygen and 3 psi of acetylene. Then the flame goes out, and both bottles are closed. The aluminum is cut with 45 amps, 80 to 100 psi of air, and 60 to 70 inches a minute.",
+      "difficulty": 2.0,
+      "points": 10,
+      "sources": [
+        "gas-rules",
+        "gas-rules-2",
+        "set-up",
+        "ced",
+        "twi",
+        "hyper-chart",
+        "hyper-book",
+        "eye-rules"
+      ],
+      "goal": "One strip is mild steel, and the other one aluminum. Both are 1/4 inch thick. One of the two machines can cut only one of them. Work in this order:\n\n1. *Bottles and joints.* Set both pressures from the chart below. Test the joints, and act on what you find.\n2. *Cut the steel with gas*, and look closely at the cut.\n3. *Shut the gas down* before you go on.\n4. *Cut the aluminum with plasma*, and look closely at the cut. Then leave the machine safe.\n\n| Thickness | Oxygen | Acetylene |\n| --- | --- | --- |\n| 1/4 inch | 30 psi | 3 psi |\n| 1 inch | 50 psi | 3 psi |\n| 6 inches | 55 psi | 6 psi |\n\nFor the plasma cutter: 45 amps, and 80 to 100 psi of air. For aluminum, its chart says about 70 inches a minute.\n\n*If a gas bottle is still open when you switch on the plasma cutter, you do not pass.*\n\nThis shop leaves some things out. In a real one:\n\n- You clear away what can burn, and clamp the metal.\n- You stand beside the gauges when you open a bottle.\n- You clear each hose before you light the torch, and empty each one at the end.\n- You heat the edge until it glows.\n- For plasma, you put the work clamp on clean metal, and wear ear protection.\n- A fan pulls the smoke away, and somebody watches for fire.\n- A trained person stands beside you.",
+      "materials": [
+        {
+          "id": "gloves",
+          "name": "Welding gloves",
+          "equipment": "welding-gloves"
+        },
+        {
+          "id": "jacket",
+          "name": "Welding jacket",
+          "equipment": "welding-jacket"
+        },
+        {
+          "id": "goggles",
+          "name": "Cutting goggles",
+          "equipment": "cutting-goggles"
+        },
+        {
+          "id": "helmet",
+          "name": "Welding helmet",
+          "equipment": "welding-helmet"
+        },
+        {
+          "id": "torch",
+          "name": "Gas cutting set",
+          "equipment": "gas-cutting-set",
+          "values": {
+            "loose-joint": 1
+          }
+        },
+        {
+          "id": "spray",
+          "name": "Soapy spray",
+          "equipment": "leak-spray"
+        },
+        {
+          "id": "lighter",
+          "name": "Spark lighter",
+          "equipment": "spark-lighter"
+        },
+        {
+          "id": "plasma",
+          "name": "Plasma cutter",
+          "equipment": "plasma-cutter",
+          "values": {
+            "aluminum": 1
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-bottles",
+          "title": "Bottles and joints",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-chain",
+              "instruction": "Make sure that the bottles can’t fall.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "cylinders",
+                "value": "chained"
+              },
+              "feedback": "The bottles still stand loose.",
+              "stays": true
+            },
+            {
+              "id": "t-oxygen",
+              "instruction": "Open the oxygen bottle.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "oxygen-valve",
+                "value": "open"
+              },
+              "feedback": "The oxygen is still closed."
+            },
+            {
+              "id": "t-fuel",
+              "instruction": "Open the acetylene bottle.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "fuel-valve",
+                "value": "open"
+              },
+              "feedback": "The acetylene is still closed."
+            },
+            {
+              "id": "t-oxygen-push",
+              "instruction": "Set the pressure of the oxygen.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "range",
+                "property": "oxygen-pressure",
+                "min": 25,
+                "max": 40,
+                "unit": "psi"
+              },
+              "feedback": "The chart says 30 psi for this strip.",
+              "stays": true
+            },
+            {
+              "id": "t-fuel-push",
+              "instruction": "Set the pressure of the acetylene.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "range",
+                "property": "fuel-pressure",
+                "min": 3,
+                "max": 5,
+                "unit": "psi"
+              },
+              "feedback": "The chart says 3 psi for this strip.",
+              "stays": true
+            },
+            {
+              "id": "t-bubbles",
+              "instruction": "Find out if the joints are tight.",
+              "action": "use",
+              "target": "torch",
+              "with": "spray",
+              "check": {
+                "type": "equals",
+                "property": "leak",
+                "value": "found"
+              },
+              "feedback": "The joints were not tested with gas in the hoses."
+            },
+            {
+              "id": "t-fuel-off",
+              "instruction": "Close the acetylene.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "fuel-valve",
+                "value": "closed"
+              },
+              "feedback": "The acetylene was still open."
+            },
+            {
+              "id": "t-oxygen-off",
+              "instruction": "Close the oxygen.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "oxygen-valve",
+                "value": "closed"
+              },
+              "feedback": "The oxygen was still open."
+            },
+            {
+              "id": "t-tighten",
+              "instruction": "Repair the joint.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "joints",
+                "value": "tightened"
+              },
+              "feedback": "The joint is still loose.",
+              "stays": true
+            },
+            {
+              "id": "t-oxygen-again",
+              "instruction": "Open the oxygen again.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "oxygen-valve",
+                "value": "open"
+              },
+              "feedback": "The oxygen is still closed."
+            },
+            {
+              "id": "t-fuel-again",
+              "instruction": "Open the acetylene again.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "fuel-valve",
+                "value": "open"
+              },
+              "feedback": "The acetylene is still closed."
+            },
+            {
+              "id": "t-no-bubbles",
+              "instruction": "Find out if the repair worked.",
+              "action": "use",
+              "target": "torch",
+              "with": "spray",
+              "check": {
+                "type": "equals",
+                "property": "leak",
+                "value": "none"
+              },
+              "feedback": "Nobody knows yet if the joint is tight."
+            }
+          ]
+        },
+        {
+          "id": "t-gas-cut",
+          "title": "Cut with gas",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-hands",
+              "instruction": "Protect your hands.",
+              "action": "wear",
+              "target": "gloves",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Hot drops fly far."
+            },
+            {
+              "id": "t-arms",
+              "instruction": "Protect your arms and chest.",
+              "action": "wear",
+              "target": "jacket",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It has to be something that does not catch fire."
+            },
+            {
+              "id": "t-eyes",
+              "instruction": "Protect your eyes from the flame.",
+              "action": "wear",
+              "target": "goggles",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The goggles are made for the flame."
+            },
+            {
+              "id": "t-light",
+              "instruction": "Light the torch.",
+              "action": "use",
+              "target": "torch",
+              "with": "lighter",
+              "check": {
+                "type": "equals",
+                "property": "flame",
+                "value": "sooty"
+              },
+              "feedback": "The torch does not burn yet."
+            },
+            {
+              "id": "t-flame",
+              "instruction": "Set the flame.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "flame",
+                "value": "neutral"
+              },
+              "feedback": "The right flame is neither smoky nor sharp."
+            },
+            {
+              "id": "t-cut",
+              "instruction": "Heat the edge, and cut.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "cutting-lever",
+                "value": "pressed"
+              },
+              "feedback": "No oxygen shoots out yet."
+            },
+            {
+              "id": "t-look",
+              "instruction": "Look closely at the cut.",
+              "action": "inspect",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "cut-quality",
+                "value": "clean"
+              },
+              "feedback": "The cut is not clean. Look at the flame and at both pressures."
+            },
+            {
+              "id": "t-out",
+              "instruction": "Put the flame out.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "flame",
+                "value": "off"
+              },
+              "feedback": "The torch still burns.",
+              "stays": true
+            },
+            {
+              "id": "t-close-fuel",
+              "instruction": "Close the acetylene bottle.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "fuel-valve",
+                "value": "closed"
+              },
+              "feedback": "The acetylene was still open when you went on.",
+              "stays": true,
+              "critical": true
+            },
+            {
+              "id": "t-close-oxygen",
+              "instruction": "Close the oxygen bottle.",
+              "action": "set",
+              "target": "torch",
+              "check": {
+                "type": "equals",
+                "property": "oxygen-valve",
+                "value": "closed"
+              },
+              "feedback": "The oxygen was still open when you went on.",
+              "stays": true,
+              "critical": true
+            }
+          ]
+        },
+        {
+          "id": "t-plasma-cut",
+          "title": "Cut with plasma",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-face",
+              "instruction": "Protect your eyes and your face from the arc.",
+              "action": "wear",
+              "target": "helmet",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "An arc is much brighter than a gas flame."
+            },
+            {
+              "id": "t-amps",
+              "instruction": "Set the current.",
+              "action": "set",
+              "target": "plasma",
+              "check": {
+                "type": "range",
+                "property": "amperage",
+                "min": 40,
+                "max": 50,
+                "unit": "A"
+              },
+              "feedback": "The chart says 45 A.",
+              "stays": true
+            },
+            {
+              "id": "t-travel",
+              "instruction": "Set how fast the torch moves.",
+              "action": "set",
+              "target": "plasma",
+              "check": {
+                "type": "range",
+                "property": "travel-speed",
+                "min": 60,
+                "max": 70,
+                "unit": "in/min"
+              },
+              "feedback": "Look at the chart, and at the sparks.",
+              "stays": true
+            },
+            {
+              "id": "t-air",
+              "instruction": "Set the pressure of the air.",
+              "action": "set",
+              "target": "plasma",
+              "check": {
+                "type": "range",
+                "property": "air-pressure",
+                "min": 80,
+                "max": 100,
+                "unit": "psi"
+              },
+              "feedback": "The air has to blow the melted metal away. It needs 80 to 100 psi.",
+              "stays": true
+            },
+            {
+              "id": "t-plasma-on",
+              "instruction": "Switch on the plasma cutter.",
+              "action": "switch-on",
+              "target": "plasma",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The machine was not on."
+            },
+            {
+              "id": "t-pull",
+              "instruction": "Make the cut.",
+              "action": "set",
+              "target": "plasma",
+              "check": {
+                "type": "equals",
+                "property": "trigger",
+                "value": "pressed"
+              },
+              "feedback": "The arc did not start."
+            },
+            {
+              "id": "t-see",
+              "instruction": "Look closely at this cut.",
+              "action": "inspect",
+              "target": "plasma",
+              "check": {
+                "type": "equals",
+                "property": "cut-quality",
+                "value": "clean"
+              },
+              "feedback": "The cut is not clean. Look at the current, the speed and the air."
+            },
+            {
+              "id": "t-let-go",
+              "instruction": "Let go of the trigger.",
+              "action": "set",
+              "target": "plasma",
+              "check": {
+                "type": "equals",
+                "property": "trigger",
+                "value": "released"
+              },
+              "feedback": "The arc still burned."
+            },
+            {
+              "id": "t-plasma-off",
+              "instruction": "Leave the machine safe.",
+              "action": "switch-off",
+              "target": "plasma",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The machine was still on.",
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "id": "t-loose-bottle",
+          "name": "Opening a bottle that is not chained",
+          "severity": "danger",
+          "teaching": "If it falls, the valve can break off, and the bottle shoots away. Chain it first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-chain",
+            "before": "t-oxygen"
+          },
+          "sources": ["gas-rules"]
+        },
+        {
+          "id": "t-fuel-left-open",
+          "name": "Going on while the acetylene is still open",
+          "severity": "danger",
+          "teaching": "Gas can run out of the hose and fill the room. The arc would light it. Close the bottle first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-close-fuel",
+            "before": "t-plasma-on"
+          },
+          "sources": ["gas-rules", "set-up"],
+          "critical": true
+        },
+        {
+          "id": "t-oxygen-left-open",
+          "name": "Going on while the oxygen is still open",
+          "severity": "danger",
+          "teaching": "In air with too much oxygen, clothes and hair burn very fast. Close the bottle first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-close-oxygen",
+            "before": "t-plasma-on"
+          },
+          "sources": ["gas-rules", "set-up"],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "check-model-task",
+      "type": "task",
+      "skills": ["practical.welding.gas-cut"],
+      "prompt": "Show how the torch works, with no hints.",
+      "explanation": "Without extra oxygen, the flame is yellow and smoky. The six small holes feed the flame. The jet comes through the middle, when the lever pushes the pin down.",
+      "difficulty": 2.0,
+      "points": 3,
+      "sources": ["twi", "set-up"],
+      "goal": "Set the step in which only acetylene burns. Then look closely at the part that the hand presses to start the cut. Last, set the step in which the gas is closed.",
+      "materials": [
+        {
+          "id": "show",
+          "name": "Study model",
+          "equipment": "study-model",
+          "model": "cutting-torch"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-show",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-smoky",
+              "instruction": "Set the step in which only acetylene burns.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 1
+              },
+              "feedback": "This flame is yellow."
+            },
+            {
+              "id": "t-lever",
+              "instruction": "Look closely at the part that the hand presses.",
+              "action": "inspect",
+              "target": "show-lever",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is the long bar on top.",
+              "find": true
+            },
+            {
+              "id": "t-shut",
+              "instruction": "Set the step in which the gas is closed.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "In this step, the flame is out."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
