@@ -1,8 +1,8 @@
 # Review of Money for life and the economy
 
 - Verdict: passed
-- Fingerprint: c18e2f03a5492ced
-- Reviewed: 2026-12-28
+- Fingerprint: 43c08d928721aabe
+- Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -14,7 +14,7 @@
 - [x] Reading level, text length and new words fit the age band. Grade 1.6 to 3.6 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together. Tariffs and globalization are weighed from several sides
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
-- [x] Assessment items cover every skill at three difficulties, and none gives away another. Three questions on the budget, five each on choices and on indicators, seven and a task on trade
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. Three to nine questions for each skill, the task included
 - [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
 - [x] The whole course was finished in 3D
 - [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
@@ -33,3 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-28: three industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
+- 2026-12-29: corrections after the state evaluation (#1064, #1065). Every change was read again, every new source was opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/307#issuecomment-8183027932).

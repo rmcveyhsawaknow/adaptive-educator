@@ -15,7 +15,7 @@
     "social-studies.economics.global-trade"
   ],
   "difficulty": 2.2,
-  "sources": ["mi-container", "ftc-budget", "cfpb-fund", "os-choice", "os-gdp", "os-trade"],
+  "sources": ["mi-container", "ftc-budget", "cfpb-fund", "econlib-margin", "imf-gdp", "imf-trade"],
   "goal": "Do parts 1 to 5 in order. The ship is on its own stand, and all else is on the work table. All numbers are made up.\n\n1. *The ship.* Cut the ship open. Set the step in which a container goes into the hold. Then set the lowest number of containers at which the income of the trip covers its cost.\n2. *A bad month.* Dana usually takes home \\$1,800. Her needs cost \\$1,200, and she spends \\$350 on wants. This month, only \\$1,500 arrives, and a repair of her bike for work costs \\$180. Set bar 1 to what is left after her needs in this month. Set bar 2 to what is left after the repair, too. Then put the card with the best plan for the rest on “This month”.\n3. *One more?* A ferry can make extra trips. Each one costs \\$70. The first brings \\$160, the second \\$110, the third \\$80 and the fourth \\$50. Set the number line to the number of extra trips that pay off.\n4. *Read an economy.* Real growth went from 3% to 0.5%. Unemployment stayed at 5%. New orders fell by 15%. Put the card that describes now on “Now”, and the card for what may come on “Next”.\n5. *Plan a trade.* In a day, a worker in Pinia can make 30 cheeses or 10 pots. A worker in Quorra can make 12 cheeses or 6 pots. Put the card of what each country should make on its chart. Then put a price that helps both on “Our price”.",
   "materials": [
     {
@@ -188,11 +188,11 @@
     {
       "id": "month-stage",
       "title": "A bad month",
-      "ordered": true,
+      "ordered": false,
       "steps": [
         {
           "id": "bar-needs",
-          "instruction": "Set bar 1 to what is left after Dana’s needs in this month.",
+          "instruction": "This month, only \\$1,500 arrives. Dana’s needs cost \\$1,200. Set bar 1 to what is left after her needs.",
           "action": "set",
           "target": "bars",
           "check": {
@@ -205,7 +205,7 @@
         },
         {
           "id": "bar-repair",
-          "instruction": "Set bar 2 to what is left after the repair, too.",
+          "instruction": "A repair of her bike costs \\$180. Set bar 2 to what is left after the repair, too.",
           "action": "set",
           "target": "bars",
           "check": {
@@ -215,10 +215,17 @@
           },
           "hint": "Take the repair away from bar 1.",
           "feedback": "The repair costs \\$180."
-        },
+        }
+      ]
+    },
+    {
+      "id": "rest-stage",
+      "title": "A plan for the rest",
+      "ordered": true,
+      "steps": [
         {
           "id": "put-plan",
-          "instruction": "Which plan is the best for the rest of the month? Put its card on “This month”.",
+          "instruction": "Dana usually spends \\$350 on wants. Which plan is the best for the rest of this month? Put its card on “This month”.",
           "action": "place",
           "target": "b-pause",
           "to": "month",
@@ -240,7 +247,7 @@
       "steps": [
         {
           "id": "extra-trips",
-          "instruction": "How many extra trips of the ferry pay off? Set the number line.",
+          "instruction": "Each extra trip of the ferry costs \\$70. The first brings \\$160, the second \\$110, the third \\$80 and the fourth \\$50. How many extra trips pay off? Set the number line.",
           "action": "set",
           "target": "line",
           "check": {
@@ -249,7 +256,8 @@
             "value": 3
           },
           "hint": "Compare each trip with \\$70.",
-          "feedback": "Go on while the next trip brings more than it costs."
+          "feedback": "Go on while the next trip brings more than it costs.",
+          "stays": true
         }
       ]
     },
@@ -260,7 +268,7 @@
       "steps": [
         {
           "id": "put-now",
-          "instruction": "Which card describes the economy now? Put it on “Now”.",
+          "instruction": "Real growth went from 3% to 0.5%. Unemployment stayed at 5%. Which card describes the economy now? Put it on “Now”.",
           "action": "place",
           "target": "e-slow",
           "to": "now",
@@ -275,7 +283,7 @@
         },
         {
           "id": "put-next",
-          "instruction": "Which card tells what may come? Put it on “Next”.",
+          "instruction": "New orders fell by 15%. Which card tells what may come? Put it on “Next”.",
           "action": "place",
           "target": "e-fall",
           "to": "later",
@@ -293,11 +301,11 @@
     {
       "id": "trade-stage",
       "title": "Plan a trade",
-      "ordered": true,
+      "ordered": false,
       "steps": [
         {
           "id": "put-pinia",
-          "instruction": "What should Pinia make? Put that card on “Pinia makes”.",
+          "instruction": "In a day, a worker in Pinia can make 30 cheeses or 10 pots. A worker in Quorra can make 12 cheeses or 6 pots. What should Pinia make? Put that card on “Pinia makes”.",
           "action": "place",
           "target": "t-cheese",
           "to": "pinia",
@@ -307,12 +315,12 @@
             "value": 1
           },
           "hint": "What does one pot cost each country in cheeses?",
-          "feedback": "Compare what the two countries give up for one pot.",
+          "feedback": "What does this good cost this country? Compare how many cheeses each country gives up for one pot.",
           "find": true
         },
         {
           "id": "put-quorra",
-          "instruction": "What should Quorra make? Put that card on “Quorra makes”.",
+          "instruction": "In a day, a worker in Quorra can make 12 cheeses or 6 pots. In Pinia, it is 30 cheeses or 10 pots. What should Quorra make? Put that card on “Quorra makes”.",
           "action": "place",
           "target": "t-pots",
           "to": "quorra",
@@ -322,9 +330,16 @@
             "value": 1
           },
           "hint": "What does one pot cost each country in cheeses?",
-          "feedback": "Compare what the two countries give up for one pot.",
+          "feedback": "What does this good cost this country? Compare how many cheeses each country gives up for one pot.",
           "find": true
-        },
+        }
+      ]
+    },
+    {
+      "id": "price-stage",
+      "title": "A price for both",
+      "ordered": true,
+      "steps": [
         {
           "id": "put-price",
           "instruction": "Which price helps both? Put its card on “Our price”.",
