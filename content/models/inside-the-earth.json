@@ -47,7 +47,7 @@
     {
       "id": "stations",
       "name": "Stations",
-      "about": "Eleven dark boxes around the slice. A seismometer in each one writes down how the ground shakes.",
+      "about": "Eleven dark boxes around the slice. A seismometer in each one records how the ground shakes.",
       "layer": "outside",
       "group": "waves",
       "sources": ["iris-inside"]
@@ -57,7 +57,8 @@
       "name": "Volcano",
       "about": "A mountain above the plate that sinks. Water from that plate helps rock to melt, and the melted rock rises.",
       "layer": "outside",
-      "group": "ground"
+      "group": "ground",
+      "sources": ["nps-sinking"]
     },
     {
       "id": "crust",
@@ -70,7 +71,7 @@
     {
       "id": "plates",
       "name": "Plates",
-      "about": "Gray. A plate is the crust together with the cool, stiff top of the mantle. It is thin and young beside the ridge.",
+      "about": "The gray band just below the crust. A plate is the crust together with the cool, stiff top of the mantle. It is thin and young beside the ridge.",
       "layer": "inside",
       "group": "layers",
       "sources": ["usgs-inside"]
@@ -78,10 +79,10 @@
     {
       "id": "mantle",
       "name": "Mantle",
-      "about": "The thick, reddish layer. It is hot rock, and it is solid. But over millions of years, it flows like very stiff putty.",
+      "about": "The thick, reddish layer. It is hot rock, and nearly all of it is solid. But over millions of years, it flows like very stiff putty.",
       "layer": "inside",
       "group": "layers",
-      "sources": ["usgs-inside", "usgs-forces"]
+      "sources": ["usgs-inside", "nps-inner", "usgs-forces"]
     },
     {
       "id": "outer-core",
@@ -97,30 +98,31 @@
       "about": "The pale ball in the middle. It is metal, too, and it is hot. But the pressure is so high that it is solid.",
       "layer": "inside",
       "group": "layers",
-      "sources": ["usgs-inside", "usgs-interior"]
+      "sources": ["usgs-inside", "nps-inner", "iris-inside"]
     },
     {
       "id": "quake",
       "name": "Earthquake",
-      "about": "The bright spot beside the plate that sinks. Here, stuck rock breaks loose.",
+      "about": "The bright spot beside the plate that sinks. Here, two plates were stuck together, and suddenly slip.",
       "layer": "inside",
-      "group": "waves"
+      "group": "waves",
+      "sources": ["nps-sinking"]
     },
     {
       "id": "p-waves",
       "name": "P waves",
-      "about": "Dark lines with arrows. They push and pull the rock, and they go through solids and liquids. You see them in the first half of the time.",
+      "about": "Dark lines with arrows. They push and pull the rock in the direction in which they run. They go through solids and liquids. You see them in the first three steps.",
       "layer": "inside",
       "group": "waves",
-      "sources": ["usgs-interior", "iris-inside"]
+      "sources": ["noaa-waves", "usgs-interior"]
     },
     {
       "id": "s-waves",
       "name": "S waves",
-      "about": "White lines with arrows. They shake the rock from side to side, and liquids can’t pass that on. You see them in the first half of the time.",
+      "about": "Pale yellow lines with arrows. They shake the rock across the direction in which they run, and liquids can’t pass that on. You see them in the first three steps.",
       "layer": "inside",
       "group": "waves",
-      "sources": ["usgs-interior", "iris-inside"]
+      "sources": ["noaa-waves", "iris-inside"]
     },
     {
       "id": "shadow",
@@ -133,7 +135,7 @@
     {
       "id": "mantle-flow",
       "name": "Flow in the mantle",
-      "about": "Dark red loops with arrows. Hot rock rises, moves along below the plates, cools, and sinks. You see it in the second half of the time.",
+      "about": "Two dark red loops with arrows, one in the upper half and one in the lower half. Hot rock rises, moves along below the plates, cools, and sinks. You see it in the last three steps.",
       "layer": "inside",
       "group": "moves",
       "sources": ["usgs-forces"]
@@ -159,10 +161,10 @@
     {
       "id": "quake",
       "name": "The ground breaks",
-      "body": "A plate that sinks gets stuck, and then it suddenly slips. Waves run out from this place through the whole Earth. Stations on all sides write down which waves arrive, and when.",
+      "body": "A plate that sinks gets stuck, and then it suddenly slips. Waves run out from this place through the whole Earth. Stations on all sides record which waves arrive, and when.",
       "parts": ["quake", "slab", "plates", "stations"],
       "at": 0.0604,
-      "sources": ["iris-inside"]
+      "sources": ["nps-sinking", "iris-inside"]
     },
     {
       "id": "push",
@@ -175,10 +177,10 @@
     {
       "id": "stop",
       "name": "S waves stop",
-      "body": "S waves reach the stations nearby, but none come through the core. S waves can’t pass through a liquid. So the outer core has to be liquid.",
+      "body": "S waves reach the stations on this side of the Earth, but none come straight through the core. S waves can’t pass through a liquid. So the outer core has to be liquid.",
       "parts": ["s-waves", "outer-core", "stations"],
       "at": 0.3938,
-      "sources": ["usgs-interior", "iris-inside"]
+      "sources": ["noaa-waves", "iris-inside"]
     },
     {
       "id": "rise",
@@ -202,7 +204,7 @@
       "body": "Far from the ridge, the sea floor is old, cool and dense. It sinks into the mantle and pulls the rest of its plate along. Above it, volcanoes grow. In this way, the mantle turns over.",
       "parts": ["slab", "plates", "volcano", "mantle-flow"],
       "at": 0.8938,
-      "sources": ["usgs-forces"]
+      "sources": ["usgs-forces", "nps-sinking"]
     }
   ],
   "speed": {
@@ -212,7 +214,7 @@
   "facts": [
     {
       "text": "People have never drilled deeper than about 12 km. That is only a small scratch on a ball that is more than 6,000 km deep.",
-      "sources": ["usgs-interior"]
+      "sources": ["usgs-interior", "usgs-inside"]
     },
     {
       "text": "The plates move by less than 1 to more than 15 cm a year.",
@@ -224,15 +226,15 @@
     }
   ],
   "simplifies": [
-    "The mantle and the core have their real proportions. The crust, the plates and the volcano are drawn far too thick. On a globe 20 cm wide, the crust below the sea would be thinner than a hair is wide.",
+    "The mantle and the core have their real proportions. The crust, the plates and the volcano are drawn far too thick, and the volcano stands too far from the place where the plate bends down. On a globe 20 cm wide, the crust below the sea would be thinner than a hair is wide.",
     "The colors only tell the layers apart. Real rock and metal there glow, and nobody has seen them.",
     "The layers are drawn as flat disks in the slice. Really they are balls inside each other.",
-    "Both kinds of waves go out on all sides. To keep the picture clear, P waves are drawn on the upper side only, and S waves on the lower side. Only a few of very many ways are shown.",
+    "Both kinds of waves go out on all sides. To keep the picture clear, P waves are drawn on the upper side only, and S waves on the lower side. Only a few of very many paths are shown. The shadow zone is a ring around the whole globe, and one piece of it is drawn.",
     "Real P waves are faster than S waves. The arrows here all move at about the same speed. And the inner core bends P waves again, which is left out.",
-    "A few weak waves do reach the shadow zone, on detours.",
+    "A few weak waves do reach the shadow zone, by indirect paths.",
     "The real flow in the mantle has many loops, and scientists still work out how they lie. Below most ridges, the rock that rises comes from not very deep.",
     "The ridge is where the middle of the Atlantic really has one, and there are real trenches in the western Pacific. But the plates and the direction of the sinking plate are made simple.",
-    "Waves cross the Earth in about 20 minutes. The mantle needs many millions of years for a loop. Here, both look equally fast.",
+    "P waves cross the whole Earth in less than half an hour. The mantle needs many millions of years for a loop. Here, both look equally fast.",
     "The deep trench above the sinking plate, the flow in the outer core and the magnetic field are not shown."
   ],
   "sources": [
@@ -256,7 +258,11 @@
       "url": "https://pubs.usgs.gov/gip/interior/",
       "accessed": "2026-12-29",
       "use": "reference",
-      "quotes": ["S waves do not travel through the core.", "considered to be solid"]
+      "quotes": [
+        "S waves do not travel through the core",
+        "considered to be solid",
+        "a depth of 12 kilometers"
+      ]
     },
     {
       "id": "iris-inside",
@@ -264,7 +270,47 @@
       "publisher": "Incorporated Research Institutions for Seismology",
       "url": "https://www.iris.edu/hq/inclass/fact-sheet/exploring_earth_using_seismology",
       "accessed": "2026-12-29",
-      "use": "reference"
+      "use": "reference",
+      "quotes": [
+        "We do not see shear (S) waves passing through the outer core.",
+        "Because the inner core transmits shear energy, we assume it is solid."
+      ]
+    },
+    {
+      "id": "nps-inner",
+      "title": "Inner Earth Model",
+      "publisher": "National Park Service",
+      "url": "https://www.nps.gov/subjects/geology/plate-tectonics-inner-earth-model.htm",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "becomes a solid inner core because of the pressure",
+        "pressure is so great that the lower mantle is a hard solid"
+      ]
+    },
+    {
+      "id": "nps-sinking",
+      "title": "Convergent Plate Boundaries—Subduction Zones",
+      "publisher": "National Park Service",
+      "url": "https://www.nps.gov/subjects/geology/plate-tectonics-subduction-zones.htm",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "the plates can lock together for centuries, then suddenly let go as a giant earthquake",
+        "The rising water melts rock in its path"
+      ]
+    },
+    {
+      "id": "noaa-waves",
+      "title": "Seismic Waves: Northridge Earthquake, 1994",
+      "publisher": "National Oceanic and Atmospheric Administration, Science On a Sphere",
+      "url": "https://sos.noaa.gov/catalog/datasets/seismic-waves-northridge-earthquake-1994/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The P-waves take 26 minutes to reach the opposite side of Earth",
+        "S-waves can only travel in a solid."
+      ]
     },
     {
       "id": "usgs-forces",
@@ -294,7 +340,7 @@
       "url": "https://vcresearch.berkeley.edu/news/using-neutrinos-probe-earths-hot-core",
       "accessed": "2026-12-29",
       "use": "reference",
-      "quotes": ["radioactive decay supplies only about half the Earth's heat"]
+      "quotes": ["radioactive decay supplies only about half the Earth’s heat"]
     }
   ]
 }

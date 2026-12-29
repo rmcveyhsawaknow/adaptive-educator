@@ -25,7 +25,7 @@ export const spot = (angle: number, radius: number): Spot => [
 ]
 
 /** Where new sea floor forms, where a plate bends down, and where the volcano stands. */
-export const [RIDGE, TRENCH, VOLCANO] = [0, 174, 157]
+export const [RIDGE, TRENCH, VOLCANO] = [0, 174, 165]
 
 /** The middle of the plate that sinks. It comes along the ground from below, and dives into the mantle. */
 export const SLAB: readonly Spot[] = Array.from({ length: 25 }, (_, i) => {
@@ -35,7 +35,7 @@ export const SLAB: readonly Spot[] = Array.from({ length: 25 }, (_, i) => {
 /** Half of the thickness of a plate far from the ridge. */
 export const THICK = 0.0027
 
-export const QUAKE = { at: spot(165, R * 0.905), angle: 165 } as const
+export const QUAKE = { at: spot(TRENCH - 2, R * 0.952), angle: TRENCH - 2 } as const
 
 /** How far away a station is, in degrees around the Earth. Up is one side, down the other one. */
 export const STATIONS = { up: [30, 60, 95, 122, 160, 180], down: [30, 60, 95, 122, 152] } as const
@@ -43,25 +43,26 @@ export const STATIONS = { up: [30, 60, 95, 122, 160, 180], down: [30, 60, 95, 12
 export const SHADOW = [104, 140] as const
 
 const from = QUAKE.angle
+const length = (spots: readonly Spot[]) =>
+  spots.slice(1).reduce((sum, [x, y], i) => sum + Math.hypot(x - spots[i]![0], y - spots[i]![1]), 0)
 /** Cuts off the start of a line, so that the arrows of all waves do not begin in one spot. */
 const cut = (spots: readonly Spot[], heads: number, z: number): Way => {
   const way: Way = { line: spots, closed: false, heads, z }
-  const { x, y } = along(way, 0.007 / length(spots))
-  const rest = spots.filter((spot) => Math.hypot(spot[0] - QUAKE.at[0], spot[1] - QUAKE.at[1]) > 0.0075)
+  const { x, y } = along(way, 0.006 / length(spots))
+  const rest = spots.filter((_, i) => length(spots.slice(0, i + 1)) > 0.0065)
   return { ...way, line: [[x, y], ...rest] }
 }
-const length = (spots: readonly Spot[]) =>
-  spots.slice(1).reduce((sum, [x, y], i) => sum + Math.hypot(x - spots[i]![0], y - spots[i]![1]), 0)
 /** A way that stays in the mantle. It is a part of a circle, and bends back up, because waves are faster deep down. */
 const direct = (far: number, side: 1 | -1, deepest: number, z: number): Way => {
-  const [a, b] = [QUAKE.at, spot(from - side * far, R * 0.995)]
+  const [a, b] = [QUAKE.at, spot(from - side * far, R * 0.997)]
   const [mx, my] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
-  const half = Math.hypot(b[0] - a[0], b[1] - a[1]) / 2
-  // How far the way bends in from the straight line, toward the middle of the Earth
-  const high = Math.hypot(mx, my)
-  const bend = high - R * deepest
-  const radius = (half * half + bend * bend) / (2 * bend)
-  const [ox, oy] = [mx + (mx / high) * (radius - bend), my + (my / high) * (radius - bend)]
+  const wide = Math.hypot(b[0] - a[0], b[1] - a[1])
+  // Square to the straight line, and away from the middle of the Earth
+  const [px, py] = [-(b[1] - a[1]) / wide, (b[0] - a[0]) / wide]
+  const out = px * mx + py * my > 0 ? 1 : -1
+  const bend = Math.hypot(mx, my) - R * deepest
+  const radius = (wide * wide) / 8 / bend + bend / 2
+  const [ox, oy] = [mx + out * px * (radius - bend), my + out * py * (radius - bend)]
   const [start, end] = [a, b].map(([x, y]) => Math.atan2(y - oy, x - ox))
   const turn = ((end! - start! + 3 * PI) % (2 * PI)) - PI
   return cut(
@@ -89,11 +90,11 @@ const line = (spots: readonly Spot[], heads: number, z: number): Way =>
 /** The mantle turns over: down with the plate, along the core, up on the right, and back below the plates. */
 const loop = (side: 1 | -1): Way => {
   const [out, deep] = [R * 0.885, CORE * 1.1]
-  const [a, b] = side > 0 ? [9, 141] : [-9, -189]
+  const [a, b] = side > 0 ? [8, 146] : [-8, -186]
   const turns = Array.from({ length: 97 }, (_, i): Spot => {
     const turn = (i / 96) * 2 * PI
     // A box with round corners
-    const round = (value: number) => Math.sign(value) * abs(value) ** 0.4
+    const round = (value: number) => Math.sign(value) * abs(value) ** 0.55
     const angle = (a + b) / 2 - round(cos(turn)) * ((b - a) / 2)
     return spot(angle, (deep + out) / 2 + round(sin(turn)) * ((out - deep) / 2))
   })
@@ -105,8 +106,8 @@ export const WAYS: Record<string, readonly Way[]> = {
     direct(30, 1, 0.875, 0.003),
     direct(60, 1, 0.74, 0.003),
     direct(95, 1, 0.575, 0.003),
-    line([QUAKE.at, spot(from - 24, CORE), spot(from - 136, CORE), spot(from - 160, R * 0.995)], 7, 0.003),
-    line([QUAKE.at, spot(from - 180, R * 0.995)], 8, 0.003),
+    line([QUAKE.at, spot(from - 24, CORE), spot(from - 136, CORE), spot(from - 160, R * 0.997)], 7, 0.003),
+    line([QUAKE.at, spot(from - 180, R * 0.997)], 8, 0.003),
   ],
   's-waves': [
     direct(30, -1, 0.875, 0.003),

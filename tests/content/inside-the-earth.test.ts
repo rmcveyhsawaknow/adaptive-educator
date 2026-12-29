@@ -46,6 +46,28 @@ describe('the Earth, cut open', () => {
     expect(STATIONS.up.some((far) => far > SHADOW[0] && far < SHADOW[1])).toBe(true)
   })
 
+  it('takes the waves that stay in the mantle from the earthquake to their stations at the ground', () => {
+    for (const [part, side] of [
+      ['p-waves', 1],
+      ['s-waves', -1],
+    ] as const)
+      for (const [i, far] of [30, 60, 95].entries()) {
+        const { line } = WAYS[part]![i]!
+        const [first, second, last] = [line[0]!, line[1]!, line.at(-1)!]
+        expect(Math.hypot(...last)).toBeCloseTo(R * 0.997, 4)
+        expect(((angle(last) - (QUAKE.angle - side * far) + 540) % 360) - 180).toBeCloseTo(0, 1)
+        // The line begins near the earthquake, and goes away from it
+        const away = ([x, y]: readonly [number, number]) => Math.hypot(x - QUAKE.at[0], y - QUAKE.at[1])
+        expect(away(first)).toBeLessThan(0.0065)
+        expect(away(second)).toBeGreaterThan(away(first))
+      }
+  })
+
+  it('puts the earthquake where the two plates touch', () => {
+    const near = Math.min(...SLAB.map(([x, y]) => Math.hypot(x - QUAKE.at[0], y - QUAKE.at[1])))
+    expect(near).toBeLessThan(0.0045)
+  })
+
   it('takes the plate down into the mantle, but not into the core', () => {
     const depths = SLAB.map(([x, y]) => Math.hypot(x, y))
     expect(depths.at(-1)!).toBeLessThan(depths[0]!)

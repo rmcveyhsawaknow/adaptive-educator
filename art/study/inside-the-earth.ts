@@ -49,7 +49,7 @@ const COLORS = {
   station: 0x24303a,
   shadow: 0x7b4fb0,
 }
-const FLOWS = { 'p-waves': 0x14335c, 's-waves': 0xf7f4ea, 'mantle-flow': 0x5c1420 } as const
+const FLOWS = { 'p-waves': 0x14335c, 's-waves': 0xf3e3a0, 'mantle-flow': 0x5c1420 } as const
 const RAD = PI / 180
 
 export function build(tier: Tier): StudySource {
@@ -90,8 +90,8 @@ export function build(tier: Tier): StudySource {
       const far = min(angle, 360 - angle)
       return spot(angle, R - (1 - share) * sea(far) - share * ground)
     })
-  const ring = (inside: readonly (readonly [number, number])[], front: number) => {
-    const shape = new Shape().absarc(0, 0, R - 0.0002, 0, 2 * PI)
+  const ring = (inside: readonly (readonly [number, number])[], front: number, outside: number) => {
+    const shape = new Shape().absarc(0, 0, outside, 0, 2 * PI)
     const hole = new Path()
     ;[...inside].reverse().forEach(([x, y], i) => hole[i ? 'lineTo' : 'moveTo'](x, y))
     hole.closePath()
@@ -103,13 +103,16 @@ export function build(tier: Tier): StudySource {
     }).translate(0, 0, front - 0.004)
   }
   const disk = (radius: number, front: number) =>
-    extruded(new Shape().absarc(0, 0, radius, 0, 2 * PI), 0.004).translate(0, 0, front - 0.002)
+    new CylinderGeometry(radius, radius, 0.004, sides / 2 + 12)
+      .rotateX(PI / 2)
+      .translate(0, 0, front - 0.002)
   body('mantle', 'mantle', true)(disk(R - 0.001, -0.0012), 'ceramic', COLORS.mantle)
   // A plate is thin where it is young, and gets thicker on its way from the ridge
   body('plates', 'plates', true)(
     ring(
       below((far) => 0.0014 + 2 * THICK * min(1, far / 70) ** 0.5, 0.0095),
       -0.0006,
+      R - 0.0007,
     ),
     'paint',
     COLORS.plates,
@@ -118,6 +121,7 @@ export function build(tier: Tier): StudySource {
     ring(
       below(() => 0.0011, 0.0032),
       0,
+      R - 0.0002,
     ),
     'paint',
     COLORS.crust,
@@ -155,9 +159,9 @@ export function build(tier: Tier): StudySource {
     const [x, y] = spot(angle, R + height)
     return { x, y, turn: angle * RAD - PI / 2 }
   }
-  const peak = stand(VOLCANO, 0.0048)
+  const peak = stand(VOLCANO, 0.0042)
   body('volcano', 'volcano', true)(
-    new CylinderGeometry(0.0016, 0.0075, 0.0105, by(8, 20, 32))
+    new CylinderGeometry(0.0014, 0.0062, 0.0092, by(8, 20, 32))
       .rotateZ(peak.turn)
       .translate(peak.x, peak.y, -0.0022),
     'ceramic',
@@ -197,7 +201,13 @@ export function build(tier: Tier): StudySource {
     'paint',
     COLORS.quake,
   )
-  for (const [part, color] of Object.entries(FLOWS)) flow(shop, part, WAYS[part]!, color, 0.0085)
+  // The loops need more corners than `flow` gives a line on the low tier
+  const round = {
+    ...shop,
+    by: (low: number, medium: number, high: number) => by(low === 14 ? 44 : low, medium, high),
+  }
+  for (const [part, color] of Object.entries(FLOWS))
+    flow(part === 'mantle-flow' ? round : shop, part, WAYS[part]!, color, 0.0085)
 
   const pose = (phase: number): Record<string, Pose> =>
     Object.fromEntries(
