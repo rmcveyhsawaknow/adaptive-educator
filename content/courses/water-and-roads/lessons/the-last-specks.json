@@ -1,0 +1,277 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-last-specks",
+  "title": "The last specks",
+  "summary": "Size a filter, and tell when it must be washed.",
+  "skills": ["engineering.civil.water-treatment"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 19,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-basin",
+        "type": "numeric",
+        "skills": ["engineering.civil.water-treatment"],
+        "prompt": "A basin of 250 m² takes 0.1 m³/s. How large is its overflow rate, in *millimeters* a second?",
+        "answer": 0.4,
+        "unit": "mm/s",
+        "hints": [
+          {
+            "text": "Flow divided by area.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.1 \\div 250 = 0.0004$ m/s.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 0.0004,
+            "feedback": "This is in meters a second."
+          },
+          {
+            "answer": 2500,
+            "feedback": "Divide the flow by the area."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Smaller than the gaps",
+      "body": "Water that leaves the settling basin looks clean. Hold it against the light, and you still see a haze. Each speck in it can hide a germ. The next step catches specks that are far smaller than the gaps between grains of sand. How can that work?"
+    },
+    {
+      "id": "filter-scene",
+      "type": "scene",
+      "title": "Catch the rest",
+      "cue": "show",
+      "target": "water-works",
+      "model": "water-works",
+      "view": "cutaway",
+      "step": "catch-the-rest",
+      "body": "The water sinks through coal and sand. The specks do not just get stuck like peas in a net. Thanks to the coagulant, they *stick* to the grains they touch. The coal is coarse, and takes most of the load. The fine sand below it catches what is left.",
+      "sources": ["operators"]
+    },
+    {
+      "id": "bed-pic",
+      "type": "image",
+      "title": "Coarse on top",
+      "image": {
+        "src": "media/filter-bed.svg",
+        "alt": "A filter in section. From the top: water, coarse coal, fine sand, gravel. At work, the water goes down. When the filter is washed, it goes up."
+      },
+      "body": "Why is the coarse layer on top? If the fine sand were there, all dirt would stop in its first centimeters, and the filter would be full in no time. And how do the layers stay in order? Coal is lighter than sand. After each washing, the sand sinks first.",
+      "sources": ["operators"]
+    },
+    {
+      "id": "rate",
+      "type": "text",
+      "title": "How fast?",
+      "body": "A filter of this kind takes about 10 m³ in an hour on each square meter. That is a layer of water 10 m deep in an hour, so we write 10 m/h. A slow sand filter, without a coagulant, takes only some 0.1 to 0.2 m/h. So it needs 50 times the land or more, but it is simple.",
+      "sources": ["intro", "operators"]
+    },
+    {
+      "id": "filter-worked",
+      "type": "example",
+      "problem": "A plant treats 0.2 m³/s and wants 10 m/h. How many square meters of filter does it need?",
+      "work": ["$0.2 \\times 3{,}600 = 720$ m³/h.", "$720 \\div 10 = 72$ m²."],
+      "answer": "72 m², for example three filters of 24 m². In practice, you add one more, because one may be out of work."
+    },
+    {
+      "id": "try-filter",
+      "type": "check",
+      "title": "How large is the filter?",
+      "item": {
+        "id": "filter-area",
+        "type": "numeric",
+        "skills": ["engineering.civil.water-treatment"],
+        "prompt": "A plant treats 0.15 m³/s. Its filters should take 9 m³ in an hour on each square meter. How many square meters does it need?",
+        "answer": 60,
+        "unit": "m²",
+        "hints": [
+          {
+            "text": "First turn the flow into m³ an hour.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.15 \\times 3{,}600 = 540$ m³/h. $540 \\div 9 = 60$ m².",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 4860,
+            "feedback": "Divide by the rate."
+          },
+          {
+            "answer": 0.017,
+            "feedback": "Turn the flow into m³ an hour first."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "filter-rate",
+          "type": "numeric",
+          "skills": ["engineering.civil.water-treatment"],
+          "prompt": "A filter has 50 m², and takes 300 m³ in an hour. How large is its rate, in m/h?",
+          "answer": 6,
+          "unit": "m/h",
+          "hints": [
+            {
+              "text": "Flow divided by area.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$300 \\div 50 = 6$ m/h.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 0.17,
+              "feedback": "Divide the other way around."
+            }
+          ]
+        },
+        {
+          "id": "filter-one-out",
+          "type": "numeric",
+          "skills": ["engineering.civil.water-treatment"],
+          "prompt": "A plant has 5 filters of 20 m² each, and treats 640 m³ in an hour. One is being washed. How fast do the others work now, in m/h?",
+          "answer": 8,
+          "unit": "m/h",
+          "hints": [
+            {
+              "text": "How many filters are at work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$640 \\div 80 = 8$ m/h. With all five, it was 6.4.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 6.4,
+              "feedback": "One of them is being washed."
+            },
+            {
+              "answer": 32,
+              "feedback": "All four share the flow by their *area*."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wash-scene",
+      "type": "scene",
+      "title": "Wash it",
+      "cue": "show",
+      "target": "water-works",
+      "model": "water-works",
+      "view": "cutaway",
+      "step": "wash-the-filter",
+      "body": "The gaps fill up, and it takes more and more pressure to push the water through. After a day or a few, the filter is washed. Clean water goes through it from *below*. The grains lift, rub each other, and let go of the dirt. This is a **backwash**.",
+      "sources": ["intro", "operators"]
+    },
+    {
+      "id": "ntu",
+      "type": "text",
+      "title": "How clear is clear?",
+      "body": "How clear is clear enough? A lamp shines into the water, and a meter reads how much light the specks scatter. The unit is the **NTU**. For filters like this, the rules in the United States ask for two things. At least 95% of the readings in a month must be at or below 0.3 NTU. And no reading may ever be above 1 NTU.",
+      "sources": ["operators"]
+    },
+    {
+      "id": "try-clear",
+      "type": "check",
+      "title": "Does it pass?",
+      "item": {
+        "id": "clear-month",
+        "type": "choice",
+        "skills": ["engineering.civil.water-treatment"],
+        "prompt": "At least 95% of the readings in a month must be at or below 0.3 NTU, and none may be above 1 NTU. A plant takes 180 readings. 172 are at or below 0.3 NTU. Seven are at 0.4, and one is at 1.3. Does it pass?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, because over 95% are at or below 0.3 NTU.",
+            "feedback": "172 of 180 are 95.6%. But there is a second rule."
+          },
+          {
+            "id": "b",
+            "text": "No, because one reading is above 1 NTU."
+          },
+          {
+            "id": "c",
+            "text": "No, because fewer than 95% are at or below 0.3 NTU.",
+            "feedback": "172 of 180 are 95.6%."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "There are two rules. Check both.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The share is fine. But a single reading above 1 NTU breaks the second rule.",
+        "difficulty": 3.2,
+        "sources": ["operators"]
+      },
+      "others": [
+        {
+          "id": "clear-share",
+          "type": "numeric",
+          "skills": ["engineering.civil.water-treatment"],
+          "prompt": "Of 200 readings, 188 are at or below 0.3 NTU. How many percent is that?",
+          "answer": 94,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "The good ones divided by all.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$188 \\div 200 = 94\\%$. This is not enough.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "This is the share *above* 0.3 NTU."
+            }
+          ]
+        },
+        {
+          "id": "clear-most",
+          "type": "numeric",
+          "skills": ["engineering.civil.water-treatment"],
+          "prompt": "At least 95% of the readings in a month must be at or below 0.3 NTU. A plant takes 10 readings a day in a month of 30 days. How many may lie above 0.3 NTU at most, if none is above 1?",
+          "answer": 15,
+          "hints": [
+            {
+              "text": "How many readings are there in the month?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There are 300 readings. 5% of them are 15.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 285,
+              "feedback": "These must be at or below 0.3 NTU."
+            },
+            {
+              "answer": 1,
+              "feedback": "The rule counts the whole month, not one day."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Time for chlorine”. Clear water is not yet safe water."
+    }
+  ]
+}

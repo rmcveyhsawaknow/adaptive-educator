@@ -1,0 +1,359 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-many-cars",
+  "title": "How many cars?",
+  "summary": "Find how many cars a lane and a traffic light can take.",
+  "skills": ["engineering.civil.roads-traffic"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 21,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-stop",
+        "type": "numeric",
+        "skills": ["engineering.civil.roads-traffic"],
+        "prompt": "A street is planned for 14 m/s. With 2.5 s to react, and 3.4 m/s² to brake, how many meters must a driver see? Round to a whole number.",
+        "answer": 64,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "Add both parts of the way.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$35 + 196 \\div 6.8 = 35 + 28.8 = 64$ m.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 29,
+            "feedback": "You left out the time to react."
+          },
+          {
+            "answer": 35,
+            "feedback": "You left out the braking."
+          }
+        ],
+        "tolerance": 0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A jam out of nothing",
+      "body": "The freeway is full, but it moves. Then it stops, for no reason that you can see: no crash, no road work. Half an hour later, you roll out of the jam, and the road is empty. Where did it come from?"
+    },
+    {
+      "id": "traffic-pic",
+      "type": "image",
+      "title": "More cars, fewer cars",
+      "image": {
+        "src": "media/traffic.svg",
+        "alt": "Cars in an hour, by cars on 1 km of a lane. The curve rises to a top of 2,200 at 55 cars, and falls back to 0 at 110 cars, where all stand still."
+      },
+      "body": "More cars on the road mean less room for each, so all drive more slowly. For a while, more cars still pass in an hour. Then comes a top. Beyond it, each new car slows down all others so much that *fewer* get through. The road is full of cars, and carries less.",
+      "sources": ["stream"]
+    },
+    {
+      "id": "greenshields",
+      "type": "math",
+      "title": "A simple model",
+      "tex": "q = k \\cdot v, \\quad v = v_f \\left(1 - \\frac{k}{k_j}\\right)",
+      "spoken": "q equals k times v. v equals v f times 1 minus k over k j.",
+      "body": "$q$ is the flow in cars an hour. $k$ is the density: the cars on 1 km of lane. $v_f$ is the speed on an empty road. At the density $k_j$, all stand still. This is **Greenshields’ model**. Real traffic is messier, but the top is real. It lies at half of $k_j$, where cars drive at half of $v_f$.",
+      "sources": ["stream"]
+    },
+    {
+      "id": "flow-worked",
+      "type": "example",
+      "problem": "A lane has $v_f = 80$ km/h and $k_j = 110$ cars per km. How many cars pass in an hour if there are 22 on each kilometer?",
+      "work": ["$v = 80 \\times (1 - 22 \\div 110) = 64$ km/h.", "$22 \\times 64 = 1{,}408$."],
+      "answer": "1,408 cars an hour."
+    },
+    {
+      "id": "try-lane",
+      "type": "check",
+      "title": "How many pass?",
+      "item": {
+        "id": "lane-flow",
+        "type": "numeric",
+        "skills": ["engineering.civil.roads-traffic"],
+        "prompt": "A lane has $v_f = 80$ km/h and $k_j = 110$ cars per km. Now there are 33 cars on each kilometer. How many cars pass in an hour?",
+        "answer": 1848,
+        "hints": [
+          {
+            "text": "First find the speed.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$v = 80 \\times 0.7 = 56$ km/h. $33 \\times 56 = 1{,}848$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 2640,
+            "feedback": "With so many cars, they no longer drive 80 km/h."
+          },
+          {
+            "answer": 792,
+            "feedback": "The speed is 70% of 80 km/h, not 30%."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "lane-easy",
+          "type": "numeric",
+          "skills": ["engineering.civil.roads-traffic"],
+          "prompt": "There are 20 cars on each kilometer of a lane, and they drive 70 km/h. How many pass in an hour?",
+          "answer": 1400,
+          "hints": [
+            {
+              "text": "Density times speed.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$20 \\times 70 = 1{,}400$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 3.5,
+              "feedback": "Multiply. Do not divide."
+            }
+          ]
+        },
+        {
+          "id": "lane-top",
+          "type": "numeric",
+          "skills": ["engineering.civil.roads-traffic"],
+          "prompt": "A lane has $v_f = 60$ km/h and $k_j = 140$ cars per km. How many cars can it carry in an hour at most?",
+          "answer": 2100,
+          "hints": [
+            {
+              "text": "Where does the top lie?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At the top, there are 70 cars per km at 30 km/h. $70 \\times 30 = 2{,}100$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 8400,
+              "feedback": "At this density, all stand still. The top is at half."
+            },
+            {
+              "answer": 4200,
+              "feedback": "At the top, they drive at half the speed, too."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ramp",
+      "type": "text",
+      "title": "Why ramps have lights",
+      "body": "Near the top, a small push is enough. A row of cars squeezes in from a ramp, someone brakes, and the ones behind brake harder. So the flow breaks down. This is why some ramps have a light that lets in one or two cars at a time. It breaks up the row, and keeps the freeway just below its top.",
+      "sources": ["ramp", "stream"]
+    },
+    {
+      "id": "try-ramp",
+      "type": "check",
+      "title": "Hold them back",
+      "item": {
+        "id": "ramp-why",
+        "type": "choice",
+        "skills": ["engineering.civil.roads-traffic"],
+        "prompt": "A freeway is just below its top density. The light at the ramp holds back some cars for a minute. How can this get *more* cars through in an hour?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The held cars turn around and stay at home.",
+            "feedback": "A few might. But the freeway gains even if none does."
+          },
+          {
+            "id": "b",
+            "text": "The freeway does not tip over the top."
+          },
+          {
+            "id": "c",
+            "text": "The cars on the freeway drive above the speed limit.",
+            "feedback": "They only keep the speed that they had."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens to the flow beyond the top?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Beyond the top, each car more lowers the flow. A short wait on the ramp avoids that.",
+        "difficulty": 3.2,
+        "sources": ["ramp", "stream"]
+      },
+      "others": [
+        {
+          "id": "ramp-side",
+          "type": "choice",
+          "skills": ["engineering.civil.roads-traffic"],
+          "prompt": "On a lane, 100 cars stand on each kilometer, and hardly move. Then 20 of them leave at an exit. What happens to the flow?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It rises."
+            },
+            {
+              "id": "b",
+              "text": "It falls, because fewer cars are there.",
+              "feedback": "They hardly moved. What do the others gain?"
+            },
+            {
+              "id": "c",
+              "text": "It stays the same.",
+              "feedback": "The others now have room to drive."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "On which side of the top is this lane?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The lane is far beyond its top. With fewer cars, the rest move faster, and more get through.",
+          "difficulty": 2.7,
+          "sources": ["stream"]
+        },
+        {
+          "id": "ramp-meter",
+          "type": "numeric",
+          "skills": ["engineering.civil.roads-traffic"],
+          "prompt": "A freeway lane carries 1,950 cars an hour, and its top is 2,200. At the ramp, 7 cars a minute arrive. The light should keep the lane 50 cars an hour below its top. How many of the arriving cars must wait or go another way in each hour?",
+          "answer": 220,
+          "hints": [
+            {
+              "text": "How much room is left in the lane? And how many arrive in an hour?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The lane has room for $2{,}200 - 50 - 1{,}950 = 200$. The ramp brings $7 \\times 60 = 420$. So 220 must wait.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 200,
+              "feedback": "This is how many may enter."
+            },
+            {
+              "answer": 170,
+              "feedback": "Keep 50 cars an hour free."
+            },
+            {
+              "answer": 420,
+              "feedback": "Some of these fit in."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "type": "math",
+      "title": "The share of green",
+      "tex": "c = s \\cdot \\frac{g}{C}",
+      "spoken": "c equals s times g over C.",
+      "body": "At a traffic light, a lane can go only while it is green. If it were always green, about $s = 1{,}900$ cars an hour could pass. $g$ is the green time that really counts, and $C$ is one full round of the light. $c$ is what the lane can carry. If more cars come than 85% of this, some begin to wait for a second green.",
+      "sources": ["signal", "timing"]
+    },
+    {
+      "id": "try-signal",
+      "type": "check",
+      "title": "Enough green?",
+      "item": {
+        "id": "signal-capacity",
+        "type": "numeric",
+        "skills": ["engineering.civil.roads-traffic"],
+        "prompt": "A light has a round of 90 s. A lane has green for 27 s, and $s$ is 1,900 cars an hour. How many cars can the lane carry in an hour?",
+        "answer": 570,
+        "hints": [
+          {
+            "text": "Which share of the time is green?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$1{,}900 \\times 27 \\div 90 = 570$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 6333,
+            "feedback": "Divide the green by the round, not the other way around."
+          },
+          {
+            "answer": 1330,
+            "feedback": "This is the share that is *red*."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "signal-share",
+          "type": "numeric",
+          "skills": ["engineering.civil.roads-traffic"],
+          "prompt": "A lane has green for 20 s of each round of 80 s. If it were always green, 1,800 cars an hour could pass. How many can pass now?",
+          "answer": 450,
+          "hints": [
+            {
+              "text": "Which share of the round is green?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A quarter of the time is green: $1{,}800 \\div 4 = 450$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 1350,
+              "feedback": "This is the share that is red."
+            }
+          ]
+        },
+        {
+          "id": "signal-green",
+          "type": "numeric",
+          "skills": ["engineering.civil.roads-traffic"],
+          "prompt": "In the morning, 595 cars an hour arrive in a lane. They should use only 85% of what it can carry. $s$ is 1,750 cars an hour, and a round takes 100 s. How many seconds of green does the lane need?",
+          "answer": 40,
+          "unit": "s",
+          "hints": [
+            {
+              "text": "How much must the lane be able to carry?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It must carry $595 \\div 0.85 = 700$. $700 \\div 1{,}750 \\times 100 = 40$ s.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 34,
+              "feedback": "Then the lane would be 100% full."
+            },
+            {
+              "answer": 28.9,
+              "feedback": "Divide by 0.85. Do not multiply."
+            },
+            {
+              "answer": 29,
+              "feedback": "Divide by 0.85. Do not multiply."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you size a drain, a curve and a traffic light for one small district. Then “A storm on the lake” brings you to the power station."
+    }
+  ]
+}

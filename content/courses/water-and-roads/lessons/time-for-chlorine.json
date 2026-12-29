@@ -1,0 +1,289 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "time-for-chlorine",
+  "title": "Time for chlorine",
+  "summary": "Work out how long chlorine must act, and find the fault in a plant.",
+  "skills": ["engineering.civil.water-treatment"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-filter",
+        "type": "numeric",
+        "skills": ["engineering.civil.water-treatment"],
+        "prompt": "A plant treats 0.25 m³/s, and its filters work at 9 m/h. How many square meters of filter does it have?",
+        "answer": 100,
+        "unit": "m²",
+        "hints": [
+          {
+            "text": "First find the flow in an hour.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.25 \\times 3{,}600 = 900$ m³/h. $900 \\div 9 = 100$ m².",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 8100,
+            "feedback": "Divide by the rate."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Clear, but safe?",
+      "body": "The water is as clear as glass. You could read a newspaper through it. And yet a few germs per liter may be left, and you cannot see a single one. Would you give this water to a whole town?"
+    },
+    {
+      "id": "germ-scene",
+      "type": "scene",
+      "title": "Kill the germs",
+      "cue": "show",
+      "target": "water-works",
+      "model": "water-works",
+      "view": "cutaway",
+      "step": "kill-the-germs",
+      "body": "So the last step is **disinfection**. Here, chlorine is added in a closed tank. Look at the walls. They send the water up and down, so that no drop can take a short way out. Chlorine kills most germs, but not at once.",
+      "sources": ["cdc", "tracer"]
+    },
+    {
+      "id": "ct",
+      "type": "math",
+      "title": "Strong and long",
+      "tex": "CT = C \\cdot t",
+      "spoken": "C T equals C times t.",
+      "body": "What counts is how strong the chlorine is *and* how long it acts. $C$ is what is left of the chlorine at the end of the tank, in mg/L. $t$ is the time in minutes. Some water is quicker than the rest, so $t$ is the time for which at least 90% of the water stays. It is shorter than the volume divided by the flow. For each kind of germ, tables say which $CT$ is needed. In cold water, it is higher. Half the chlorine needs twice the time.",
+      "sources": ["intro", "tracer"]
+    },
+    {
+      "id": "ct-worked",
+      "type": "example",
+      "problem": "At the end of the tank, there are 1.6 mg/L of chlorine. The time that counts is 30 minutes. The table asks for a $CT$ of 45. Is it enough?",
+      "work": ["$1.6 \\times 30 = 48$ mg·min/L.", "48 is above 45."],
+      "answer": "Yes, but just barely."
+    },
+    {
+      "id": "try-ct",
+      "type": "check",
+      "title": "Long enough?",
+      "item": {
+        "id": "ct-time",
+        "type": "numeric",
+        "skills": ["engineering.civil.water-treatment"],
+        "prompt": "The table asks for a $CT$ of 60 mg·min/L. At the end of the tank, there are 1.5 mg/L of chlorine. How many minutes must the water stay at least?",
+        "answer": 40,
+        "unit": "minutes",
+        "hints": [
+          {
+            "text": "Solve for the time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$60 \\div 1.5 = 40$ minutes.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 90,
+            "feedback": "Divide by the concentration. Do not multiply."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "ct-find",
+          "type": "numeric",
+          "skills": ["engineering.civil.water-treatment"],
+          "prompt": "There are 0.7 mg/L of chlorine at the end of the tank, and the time that counts is 50 minutes. How large is $CT$?",
+          "answer": 35,
+          "hints": [
+            {
+              "text": "Concentration times time.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.7 \\times 50 = 35$ mg·min/L.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 71,
+              "feedback": "Multiply. Do not divide."
+            },
+            {
+              "answer": 71.4,
+              "feedback": "Multiply. Do not divide."
+            }
+          ]
+        },
+        {
+          "id": "ct-tank",
+          "type": "numeric",
+          "skills": ["engineering.civil.water-treatment"],
+          "prompt": "The time that counts must be 50 minutes, at a flow of 0.15 m³/s. But tests show that it is only 60% of the volume divided by the flow, because some water takes shortcuts. How many cubic meters must the tank hold?",
+          "answer": 750,
+          "unit": "m³",
+          "hints": [
+            {
+              "text": "First find the size without shortcuts. Then make up for them.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.15 \\times 3{,}000 = 450$ m³ would do without shortcuts. $450 \\div 0.6 = 750$ m³.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 450,
+              "feedback": "Then the time that counts would be only 30 minutes."
+            },
+            {
+              "answer": 270,
+              "feedback": "The tank must be larger, not smaller."
+            },
+            {
+              "answer": 12.5,
+              "feedback": "Turn the minutes into seconds."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "residual",
+      "type": "text",
+      "title": "A guard on the way",
+      "body": "Some chlorine stays in the water on purpose, all the way to the tap. It guards the water in the pipes of the town. The rules ask for at least 0.2 mg/L where the water leaves the plant. This is also why *each* step matters. Dirt uses up chlorine, and germs hide in clumps. So chlorine comes at the end, when the water is clear. All these numbers are for trained staff with meters, and not for water at home.",
+      "sources": ["intro"]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "One after the other",
+      "item": {
+        "id": "order-steps",
+        "type": "order",
+        "skills": ["engineering.civil.water-treatment"],
+        "prompt": "Put the steps of a plant for river water in order.",
+        "entries": [
+          {
+            "id": "coagulant",
+            "text": "Spread a coagulant with a fast propeller."
+          },
+          {
+            "id": "floc",
+            "text": "Stir gently, so that clumps grow."
+          },
+          {
+            "id": "settle",
+            "text": "Let the clumps sink."
+          },
+          {
+            "id": "filter",
+            "text": "Send the water through coal and sand."
+          },
+          {
+            "id": "chlorine",
+            "text": "Add chlorine, and give it time."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must happen before a clump can sink?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each step makes the next one easier: large clumps sink, the filter gets only the rest, and chlorine meets clear water.",
+        "difficulty": 3.2,
+        "sources": ["cdc", "operators"]
+      },
+      "others": [
+        {
+          "id": "order-match",
+          "type": "match",
+          "skills": ["engineering.civil.water-treatment"],
+          "prompt": "What does each step do?",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "coagulation",
+              "right": "cancels the charge of the specks"
+            },
+            {
+              "id": "p2",
+              "left": "flocculation",
+              "right": "lets specks grow into clumps"
+            },
+            {
+              "id": "p3",
+              "left": "sedimentation",
+              "right": "lets clumps sink"
+            },
+            {
+              "id": "p4",
+              "left": "disinfection",
+              "right": "kills germs"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which one has to do with sinking?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The first two make clumps, the third removes them, and the last one deals with germs.",
+          "difficulty": 2.7,
+          "sources": ["cdc", "operators"]
+        },
+        {
+          "id": "order-fault",
+          "type": "choice",
+          "skills": ["engineering.civil.water-treatment"],
+          "prompt": "In the slow basins, nice large clumps grow. Yet the water leaves the settling basin cloudy, with torn bits of clumps in it. The dose has not changed. Where do you look first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at the chlorine, because it may be too weak",
+              "feedback": "Chlorine comes later. It has nothing to do with clumps."
+            },
+            {
+              "id": "b",
+              "text": "at the filter, because it may be full",
+              "feedback": "The water is cloudy *before* it reaches the filter."
+            },
+            {
+              "id": "c",
+              "text": "between the slow basins and the settling basin"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where were the clumps still whole, and where are they torn?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The clumps were fine, and are torn afterwards. Something there moves the water too fast, such as a gate that is almost shut.",
+          "difficulty": 3.7,
+          "sources": ["operators"]
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "type": "text",
+      "title": "The people behind the tap",
+      "body": "Who looks after all this, day and night? About 131,000 people run water and wastewater plants in the United States. Their number is expected to fall by about 6% in ten years, as plants need fewer hands. Still, some 10,000 jobs a year open up, mostly because people retire or change jobs. A high school diploma is the usual start. The rest you learn at work, for a license.",
+      "sources": ["jobs"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “See far enough”. From the water to the street above it."
+    }
+  ]
+}
