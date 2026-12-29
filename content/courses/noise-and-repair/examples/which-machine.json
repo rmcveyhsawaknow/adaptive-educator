@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "which-machine",
+  "title": "Which machine fits the program?",
+  "industry": "it-software",
+  "skills": ["science.quantum.measure-noise"],
+  "scenario": "A cloud service offers two quantum computers. One makes an error in 1 of 1,000 gates. The other has more qubits, but makes an error in 5 of 1,000 gates. A customer has a program that would fit on both.",
+  "input": {
+    "ask": "How many gates does the program have?",
+    "options": [
+      {
+        "label": "10",
+        "result": 99,
+        "familiar": 95,
+        "says": "For a very short program, both will do."
+      },
+      {
+        "label": "100",
+        "result": 90,
+        "familiar": 61,
+        "says": "Now the errors begin to decide."
+      },
+      {
+        "label": "1,000",
+        "result": 37,
+        "familiar": 0.7,
+        "says": "Only the machine with better gates has a chance."
+      },
+      {
+        "label": "5,000",
+        "result": 0.7,
+        "familiar": 0,
+        "says": "Too long for both. This program needs error correction."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Runs without an error",
+    "unit": "%",
+    "better": "more"
+  },
+  "method": {
+    "name": "Pick the better gates",
+    "about": "The chance of success is multiplied for each gate."
+  },
+  "familiar": {
+    "name": "Pick more qubits",
+    "about": "More qubits look like a better machine."
+  },
+  "leavesOut": [
+    "Gates on two qubits usually make more errors than others.",
+    "A program that needs more qubits has no choice."
+  ],
+  "numbers": "made-up"
+}

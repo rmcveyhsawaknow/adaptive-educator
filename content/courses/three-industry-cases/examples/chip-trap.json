@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "chip-trap",
+  "title": "An electron in a chip",
+  "industry": "semiconductors",
+  "skills": ["science.quantum.model-molecules"],
+  "scenario": "An engineer models an electron between two tiny spots in a chip. The team wants to know where it settles. In this model, the energy falls by 0.5 · z + 0.7 · x.",
+  "input": {
+    "ask": "Which angle has the trial state?",
+    "options": [
+      {
+        "label": "0 degrees",
+        "result": 0.5,
+        "familiar": 0.5,
+        "says": "The electron sits at one spot only."
+      },
+      {
+        "label": "30 degrees",
+        "result": 0.78,
+        "familiar": 0.43,
+        "says": "The energy falls as the electron is shared."
+      },
+      {
+        "label": "55 degrees",
+        "result": 0.86,
+        "familiar": 0.29,
+        "says": "Near the lowest point: a good balance of place and sharing."
+      },
+      {
+        "label": "90 degrees",
+        "result": 0.7,
+        "familiar": 0.0,
+        "says": "Shared evenly, it gains a little less again."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "How far the energy falls, in made-up units"
+  },
+  "method": {
+    "name": "Measure in Z and in X",
+    "about": "Add the part from the place of the electron and the part from sharing it."
+  },
+  "familiar": {
+    "name": "Look at the place only",
+    "about": "Measure only in Z, and leave the sharing out."
+  },
+  "leavesOut": [
+    "This is one electron with two spots, and a pocket calculator finds the lowest point at once. A real case has many electrons that push each other away.",
+    "The spots in a real chip are never exactly alike."
+  ],
+  "numbers": "made-up"
+}

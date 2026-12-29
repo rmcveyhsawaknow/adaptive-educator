@@ -64,7 +64,8 @@ test('a lab runs from its content file with the keyboard, and counts', async ({ 
   // Another time, the room is as it was at first, and the harder level is chosen.
   await page.getByRole('button', { name: 'Try it with less help' }).click()
   await expect(page.getByRole('radio', { name: /On my own/ })).toBeChecked()
-  await expect(page.locator('.env-actions [data-action="pick-up:fourths"]')).toBeVisible()
+  // In the room from before, the whole strip is still in the hand. Until the new one is there, a press is lost.
+  await expect(page.locator('.env-actions [data-action="pick-up:whole"]')).toBeVisible()
   await page.getByRole('button', { name: 'Start', exact: true }).click()
   await expect(title(page)).toHaveText('Your goal')
   await act(page, 'pick-up:fourths')

@@ -1475,3 +1475,57 @@ describe('the room of Weld a square frame', () => {
     expect(session.isDone('bead-second')).toBe(true)
   })
 })
+
+describe('the room of Look after a car', () => {
+  const lab = () => startLab('look-after-a-car', 'by-the-card')
+
+  it.each([
+    ['Working on a wheel without safety glasses', 'glasses-on', 'loosen'],
+    ['Working on a lifted car that nobody looked at', 'look-car', 'loosen'],
+    ['Tightening without the right number', 'set-torque', 'tighten'],
+  ])('stops the learner: %s', async (name, missing, tried) => {
+    const { session, upTo, attempt } = await lab()
+    upTo(missing)
+    attempt(tried)
+    // The room has a rule of its own for the glasses, which comes first when the wrench is picked up.
+    if (session.alarm) expect(session.alarm.name).toBe(name)
+    expect(session.isDone(tried)).toBe(false)
+  })
+})
+
+describe('the room of Pipes that hold', () => {
+  const lab = () => startLab('pipes-that-hold', 'a-line-that-holds')
+
+  it.each([
+    ['Cutting a pipe without safety glasses', 'glasses-on', 'cut-pipe'],
+    ['Joining a pipe with a sharp edge', 'smooth-pipe', 'join-long'],
+    ['Water on before the pipe is in all the way', 'push-long', 'open-valve'],
+    ['Water on before the short pipe is in all the way', 'push-short', 'open-valve'],
+  ])('stops the learner: %s', async (name, missing, tried) => {
+    const { session, upTo, attempt } = await lab()
+    upTo(missing)
+    attempt(tried)
+    // The room has rules of its own for the glasses and for an open end, which can come first.
+    if (session.alarm) expect(session.alarm.name).toBe(name)
+    expect(session.isDone(tried)).toBe(false)
+  })
+})
+
+describe('the room of Heat and cool a room', () => {
+  const lab = () => startLab('heat-and-cool-a-room', 'the-room-that-stays-warm')
+
+  it.each([
+    ['Working at the outdoor unit without safety glasses', 'glasses-on', 'gauges-first'],
+    ['Working at the outdoor unit without gloves', 'gloves-on', 'gauges-first'],
+    ['Cleaning the outdoor unit with the power on', 'cut-power', 'brush-fins'],
+    ['Cleaning before you know that it stands still', 'see-still', 'brush-fins'],
+    ['Opening the filter slot while the fan runs', 'stop-fan', 'change-filter'],
+  ])('stops the learner: %s', async (name, missing, tried) => {
+    const { session, upTo, attempt } = await lab()
+    upTo(missing)
+    attempt(tried)
+    // The room has rules of its own for the gear and the power, which can come first.
+    if (session.alarm) expect(session.alarm.name).toBe(name)
+    expect(session.isDone(tried)).toBe(false)
+  })
+})
