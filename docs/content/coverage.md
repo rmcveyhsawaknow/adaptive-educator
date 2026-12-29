@@ -14,7 +14,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Engineering | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 75 | 0 of 75 |
 | Geography | 4 of 4 | 7 of 7 | 7 of 7 | 4 of 5 | 0 of 0 | 22 of 23 |
 | Health and care | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 21 | 0 of 21 |
-| Math | 21 of 21 | 43 of 43 | 38 of 38 | 31 of 41 | 0 of 3 | 133 of 146 |
+| Math | 21 of 21 | 43 of 43 | 38 of 38 | 35 of 45 | 0 of 3 | 137 of 150 |
 | Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 9 | 0 of 30 | 8 of 70 |
 | Science | 10 of 10 | 37 of 37 | 35 of 38 | 16 of 22 | 0 of 144 | 98 of 251 |
 | Social studies | 8 of 8 | 21 of 21 | 18 of 18 | 10 of 12 | 0 of 18 | 57 of 77 |
@@ -62,7 +62,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Math | place-value | 17 of 17 | 1 to 6 |
 | Math | fractions | 14 of 14 | 2 to 6 |
 | Math | measurement | 13 of 13 | 1 to 5 |
-| Math | geometry | 23 of 23 | K to 10 |
+| Math | geometry | 27 of 27 | K to 10 |
 | Math | ratios | 5 of 5 | 6 to 7 |
 | Math | numbers | 7 of 10 | 6 to 12 |
 | Math | algebra | 16 of 17 | 6 to 11 |

@@ -1,0 +1,182 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "arcs-and-slices",
+  "title": "Arcs and slices",
+  "summary": "Find the length of an arc and the area of a slice.",
+  "skills": ["math.geometry.arcs-sectors"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-quad",
+        "type": "numeric",
+        "skills": ["math.geometry.circle-angles"],
+        "prompt": "Four corners lie on one circle. One angle is 60°. How large is the angle at the opposite corner?",
+        "answer": 120,
+        "unit": "°",
+        "hints": [
+          {
+            "text": "What do opposite angles add up to?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Opposite angles add up to 180°.",
+        "difficulty": 1.5,
+        "mistakes": [
+          {
+            "answer": 60,
+            "feedback": "That holds for a parallelogram, not here."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A sprinkler",
+      "body": "A lawn sprinkler turns by 40° and back. The water reaches 9 meters. How large is the piece of lawn that it waters? And how long is its outer edge?"
+    },
+    {
+      "id": "slice",
+      "type": "image",
+      "title": "A part of the whole",
+      "image": {
+        "src": "media/one-slice.svg",
+        "alt": "A circle with a slice of 40° and the radius 9. The slice is 40 of 360, or one ninth. Its outer edge is marked as the arc."
+      },
+      "body": "The whole circle has 360°. The slice has 40° of them. That is $\\frac{40}{360} = \\frac{1}{9}$ of the circle. So it has one ninth of the area, and one ninth of the way around."
+    },
+    {
+      "id": "names",
+      "type": "text",
+      "title": "Two formulas, one idea",
+      "body": "The slice is called a **sector**. The part of the circle at its edge is the **arc**. For an angle of a degrees:\n\n- Arc length: $\\frac{a}{360} \\cdot  2\\pi r$\n\n- Area of the sector: $\\frac{a}{360} \\cdot  \\pi r^2$",
+      "sources": ["im-g-7"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Work it out",
+      "problem": "What are the arc and the area for the sprinkler?",
+      "work": [
+        "Arc: $\\frac{1}{9} \\cdot  2\\pi  \\cdot  9 = 2\\pi $.",
+        "Area: $\\frac{1}{9} \\cdot  \\pi  \\cdot  81 = 9\\pi $."
+      ],
+      "answer": "The edge is 2π, or about 6.3 meters. The area is 9π, or about 28.3 square meters."
+    },
+    {
+      "id": "exact",
+      "type": "text",
+      "title": "Exact or rounded",
+      "body": "You can leave π in the answer. 2π is exact. 6.28 is rounded. Round only at the end, when you need a number to measure with."
+    },
+    {
+      "id": "try-arc",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "arc-times-pi",
+        "type": "numeric",
+        "skills": ["math.geometry.arcs-sectors"],
+        "prompt": "A sector has the radius 12 cm and an angle of 150°. Its arc is n · π centimeters long. What is n?",
+        "answer": 10,
+        "hints": [
+          {
+            "text": "How long is the whole way around? Take 150 of 360 parts of it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{150}{360} \\cdot  24\\pi  = 10\\pi $.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 60,
+            "feedback": "That is the area: 60π. The arc uses $2\\pi r$."
+          },
+          {
+            "answer": 5,
+            "feedback": "The way around is $2\\pi r$, not $\\pi r$."
+          },
+          {
+            "answer": 24,
+            "feedback": "That is the whole circle."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "arc-easy",
+          "type": "numeric",
+          "skills": ["math.geometry.arcs-sectors"],
+          "prompt": "A sector has the radius 6 and an angle of 60°. Its arc is n · π long. What is n?",
+          "answer": 2,
+          "hints": [
+            {
+              "text": "Which part of the circle is 60°?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60 of 360 is one sixth. The way around is 12π.",
+          "difficulty": 1.5,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "That is the area: 6π."
+            },
+            {
+              "answer": 12,
+              "feedback": "That is the whole circle. Take one sixth."
+            }
+          ]
+        },
+        {
+          "id": "angle-from-area",
+          "type": "numeric",
+          "skills": ["math.geometry.arcs-sectors"],
+          "prompt": "A sector with the radius 10 has the area 30π. How many degrees is its angle?",
+          "answer": 108,
+          "unit": "°",
+          "hints": [
+            {
+              "text": "Which part of the whole area is it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The whole circle has 100π. 30 of 100 is $\\frac{3}{10}$, and $\\frac{3}{10} \\cdot  360 = 108$.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 540,
+              "feedback": "That is 30 of 20 parts. Compare areas: the whole circle has 100π."
+            },
+            {
+              "answer": 30,
+              "feedback": "30 is the area without π. Which part of 100π is it?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Two pizzas: a slice of 60° from a small one, and a slice of 30° from one with twice the radius. Which slice is larger?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Call the small radius r. What is the other one?", "Compare the areas."],
+      "answer": "The small one: one sixth of πr². The large one: one twelfth of $\\pi (2r)^2$, and that is one twelfth of 4πr², or one third of πr². The thin slice from the large pizza is twice as large. The radius counts twice, because it is squared."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Why 360? Next, you measure angles in a way that needs no such number."
+    }
+  ]
+}

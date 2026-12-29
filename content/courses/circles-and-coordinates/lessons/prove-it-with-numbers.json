@@ -1,0 +1,197 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "prove-it-with-numbers",
+  "title": "Prove it with numbers",
+  "summary": "Prove what kind of shape it is from its corners.",
+  "skills": ["math.geometry.coordinate-proof"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-split",
+        "type": "numeric",
+        "skills": ["math.geometry.coordinate-proof"],
+        "prompt": "A point splits the segment from (0, 0) to (15, 10) as 2 to 3. What is its **first** number?",
+        "answer": 6,
+        "hints": [
+          {
+            "text": "How many equal parts are there in all?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two fifths of 15 is 6.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 10,
+            "feedback": "That is two **thirds** of the way. 2 and 3 make 5 parts."
+          },
+          {
+            "answer": 9,
+            "feedback": "That is three fifths. The first part has 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Is it really a rectangle?",
+      "body": "A surveyor measures the corners of a building lot: (1, 1), (5, 3), (4, 5) and (0, 3). On the sketch it looks like a rectangle. The owner wants to be sure. Looking is not enough."
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "What each name needs",
+      "body": "What must you show? Go back to the exact words.\n\n- **Parallelogram:** opposite sides have the same slope.\n\n- **Rectangle:** and neighbor sides have slopes with the product −1.\n\n- **Square:** and neighbor sides are equally long.",
+      "sources": ["im-g-6"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "A full proof",
+      "problem": "Is the lot a rectangle? Is it a square?",
+      "work": [
+        "Slopes in order: (3 − 1) ÷ (5 − 1) = $\\frac{1}{2}$. Then −2, $\\frac{1}{2}$ and −2.",
+        "Opposite ones are equal: a parallelogram. $\\frac{1}{2} \\cdot  (-2) = -1$: right angles.",
+        "Lengths of two neighbors: $\\sqrt{16 + 4} = \\sqrt{20}$ and $\\sqrt{1 + 4} = \\sqrt5$."
+      ],
+      "answer": "It is a rectangle, but no square."
+    },
+    {
+      "id": "circle",
+      "type": "example",
+      "title": "A point on a circle",
+      "problem": "Does (1, $\\sqrt3$) lie on the circle around (0, 0) that goes through (0, 2)?",
+      "work": ["The radius is 2, so $x^2 + y^2 = 4$.", "$1^2 + (\\sqrt3)^2 = 1 + 3 = 4$."],
+      "answer": "Yes, exactly. A drawing could never tell you if it is 2 or 2.001."
+    },
+    {
+      "id": "letters",
+      "type": "text",
+      "title": "Letters for all of them",
+      "body": "With letters, you prove something for **all** shapes at once. A rectangle has the corners (0, 0), (a, 0), (a, b) and (0, b). Both diagonals have the length $\\sqrt{a^2 + b^2}$. So in every rectangle, the diagonals are equally long."
+    },
+    {
+      "id": "try-prove",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-kind-of-shape",
+        "type": "choice",
+        "skills": ["math.geometry.coordinate-proof"],
+        "prompt": "The corners are (0, 0), (6, 2), (5, 5) and (−1, 3). What is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A rectangle, but no square"
+          },
+          {
+            "id": "b",
+            "text": "A parallelogram without right angles",
+            "feedback": "The slopes are $\\frac{1}{3}$ and −3. What is their product?"
+          },
+          {
+            "id": "c",
+            "text": "A square",
+            "feedback": "The sides are $\\sqrt{40}$ and $\\sqrt{10}$."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Find all four slopes first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The slopes are $\\frac{1}{3}$, −3, $\\frac{1}{3}$, −3. The sides have different lengths.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "slopes-only",
+          "type": "choice",
+          "skills": ["math.geometry.coordinate-proof"],
+          "prompt": "The four sides of a shape have the slopes 2, −1, 2 and −1, in order. What do you know?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is a rectangle.",
+              "feedback": "2 × (−1) is −2, not −1."
+            },
+            {
+              "id": "b",
+              "text": "It is a parallelogram."
+            },
+            {
+              "id": "c",
+              "text": "It has no parallel sides.",
+              "feedback": "Opposite sides have the same slope."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compare opposite sides. Then multiply neighbor slopes.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Opposite sides are parallel. The angles are not right.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "right-corner",
+          "type": "choice",
+          "skills": ["math.geometry.coordinate-proof"],
+          "prompt": "A triangle has the corners A(0, 0), B(4, 2) and C(1, 8). Where is its right angle?",
+          "options": [
+            {
+              "id": "a",
+              "text": "At A",
+              "feedback": "The slopes there are $\\frac{1}{2}$ and 8."
+            },
+            {
+              "id": "b",
+              "text": "At C",
+              "feedback": "The slopes there are 8 and −2."
+            },
+            {
+              "id": "c",
+              "text": "At B"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Find the slopes of all three sides.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "AB has the slope $\\frac{1}{2}$. BC has (8 − 2) ÷ (1 − 4) = −2. The product is −1.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Why can you put one corner of a shape at (0, 0) and one side along the x-axis without losing anything?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What do slides and turns keep?", "Does the kind of shape change?"],
+      "answer": "A slide moves the corner to (0, 0), and a turn lays the side on the axis. Both keep all lengths and angles. So the shape is the same kind as before, and what you prove there holds for the first one, too. The numbers just get simpler."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, you put a round plaza on a town map, and prove that it fits."
+    }
+  ]
+}

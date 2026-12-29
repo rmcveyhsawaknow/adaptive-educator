@@ -1,0 +1,187 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "find-the-center",
+  "title": "Find the hidden center",
+  "summary": "Complete the square to find the center and the radius.",
+  "skills": ["math.geometry.circle-equation"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-circle",
+        "type": "choice",
+        "skills": ["math.geometry.circle-equation"],
+        "prompt": "Which circle has the center (0, −3) and the radius 4?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$x^2 + (y - 3)^2 = 16$",
+            "feedback": "Its center is (0, 3)."
+          },
+          {
+            "id": "b",
+            "text": "$x^2 + (y + 3)^2 = 16$"
+          },
+          {
+            "id": "c",
+            "text": "$x^2 + (y + 3)^2 = 4$",
+            "feedback": "The right side is the square of the radius."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is y minus −3?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$y - (-3)$ is $y + 3$, and 4² = 16.",
+        "difficulty": 1.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The center is hidden",
+      "body": "A program gives you $x^2 + y^2 - 6x + 4y - 12 = 0$ and says that this is a circle. Where is its center? You can’t see it. It was there before somebody multiplied everything out."
+    },
+    {
+      "id": "idea",
+      "type": "text",
+      "title": "What is missing?",
+      "body": "Go the way back. You know that $(x - 3)^2 = x^2 - 6x + 9$. So $x^2 - 6x$ is almost a square. Only the 9 is missing. The missing number is always the **square of half** the number before x: half of −6 is −3, and (−3)² = 9. Adding it is called **completing the square**.",
+      "sources": ["im-g-6"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Step by step",
+      "problem": "Find the center and the radius of $x^2 + y^2 - 6x + 4y - 12 = 0$.",
+      "work": [
+        "Sort: $x^2 - 6x + y^2 + 4y = 12$.",
+        "Add 9 for x and 4 for y, on **both** sides: $x^2 - 6x + 9 + y^2 + 4y + 4 = 12 + 9 + 4$.",
+        "Write the squares: $(x - 3)^2 + (y + 2)^2 = 25$."
+      ],
+      "answer": "Center (3, −2), radius 5."
+    },
+    {
+      "id": "not-always",
+      "type": "text",
+      "title": "When there is no circle",
+      "body": "Not each equation of this form is a circle. If the right side comes out as 0, only the center fits. If it is negative, no point fits at all, because squares can’t add up to less than 0."
+    },
+    {
+      "id": "try-complete",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "complete-both",
+        "type": "numeric",
+        "skills": ["math.geometry.circle-equation"],
+        "prompt": "What is the radius of the circle $x^2 + y^2 + 8x - 2y + 8 = 0$?",
+        "answer": 3,
+        "hints": [
+          {
+            "text": "Add 16 and 1 on both sides.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$(x + 4)^2 + (y - 1)^2 = -8 + 16 + 1 = 9$.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "That is the square of the radius."
+          },
+          {
+            "answer": 5,
+            "feedback": "Watch the 8: it goes to the other side as −8."
+          },
+          {
+            "answer": 8,
+            "feedback": "That number is only moved to the other side. Complete the squares first."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "missing-number",
+          "type": "numeric",
+          "skills": ["math.geometry.circle-equation"],
+          "prompt": "Which number makes $x^2 - 14x + ?$ a square?",
+          "answer": 49,
+          "hints": [
+            {
+              "text": "Take half of 14, and square it.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Half of −14 is −7, and (−7)² = 49.",
+          "difficulty": 1.5,
+          "mistakes": [
+            {
+              "answer": 7,
+              "feedback": "That is half of 14. Square it."
+            },
+            {
+              "answer": 196,
+              "feedback": "That is 14². Take half first."
+            }
+          ]
+        },
+        {
+          "id": "no-circle",
+          "type": "choice",
+          "skills": ["math.geometry.circle-equation"],
+          "prompt": "Which equation is **not** a circle?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x^2 + y^2 - 2x = 0$",
+              "feedback": "$(x - 1)^2 + y^2 = 1$ is a circle with the radius 1."
+            },
+            {
+              "id": "b",
+              "text": "$x^2 + y^2 - 4x + 3 = 0$",
+              "feedback": "$(x - 2)^2 + y^2 = 1$ is a circle with the radius 1."
+            },
+            {
+              "id": "c",
+              "text": "$x^2 + y^2 - 2x + 5 = 0$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Complete the square in each one. What is on the right?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$(x - 1)^2 + y^2 = -4$. Two squares can’t add up to −4.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Why must you add 9 and 4 on **both** sides? What would happen to the circle if you added them only on the left?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Compare with a balance.", "What would the radius be?"],
+      "answer": "If you add only on the left, both sides are not equal any more. You would describe another circle: with 12 on the right, the radius would be about 3.5 and not 5. The same step on both sides keeps all solutions, so it keeps all points of the circle."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A circle keeps its distance from one point. What if a point is equally far from a point and a line?"
+    }
+  ]
+}

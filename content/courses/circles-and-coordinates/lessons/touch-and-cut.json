@@ -1,0 +1,189 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "touch-and-cut",
+  "title": "Lines that touch, lines that cut",
+  "summary": "Use right angles at tangents and chords to find lengths.",
+  "skills": ["math.geometry.circle-angles"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-angle",
+        "type": "numeric",
+        "skills": ["math.geometry.circle-angles"],
+        "prompt": "An inscribed angle sees a part of 130° of the circle. How large is it?",
+        "answer": 65,
+        "unit": "°",
+        "hints": [
+          {
+            "text": "An inscribed angle is half as large.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is half of 130°.",
+        "difficulty": 1.5,
+        "mistakes": [
+          {
+            "answer": 130,
+            "feedback": "That would be the central angle."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Where the belt leaves",
+      "body": "A belt runs around a wheel and then straight on to the next one. Where exactly does it leave the wheel? And what angle does it make there with the spoke?"
+    },
+    {
+      "id": "tangent",
+      "type": "text",
+      "title": "The tangent",
+      "body": "A line that meets a circle in exactly one point is a **tangent**. At this point, it makes a **right angle** with the radius. The reason: all other points of the line lie outside, so they are farther from the center. The touching point is the closest one. And the shortest way from a point to a line meets it at a right angle.",
+      "sources": ["im-g-7"]
+    },
+    {
+      "id": "tangents",
+      "type": "image",
+      "title": "Two tangents from one point",
+      "image": {
+        "src": "media/two-tangents.svg",
+        "alt": "From a point P, two lines touch a circle at S and T. The radius is 5, and P is 13 from the center M. The radii to S and T are drawn."
+      },
+      "body": "From P, two tangents touch the circle. With the radius and the dashed line, each makes a right triangle. Both triangles have two equal sides, so they match: PS = PT."
+    },
+    {
+      "id": "length",
+      "type": "example",
+      "title": "Use the right angle",
+      "problem": "How long is PS in the picture?",
+      "work": [
+        "The right angle is at S. So MP is the longest side: 13.",
+        "$5^2 + PS^2 = 13^2$, so $PS^2 = 169 - 25 = 144$."
+      ],
+      "answer": "PS = 12."
+    },
+    {
+      "id": "angles",
+      "type": "text",
+      "title": "The angle at P",
+      "body": "The shape M, S, P, T has four corners, and its angles add up to 360°. Two of them are right angles. So the angle at P and the central angle at M add up to **180°**. The closer P comes, the wider the angle at P gets."
+    },
+    {
+      "id": "chord",
+      "type": "example",
+      "title": "Cut a chord in half",
+      "problem": "A segment between two points of a circle is a **chord**. In a circle with radius 10, a chord is 6 from the center. How long is it?",
+      "work": [
+        "The radius that meets the chord at a right angle cuts it in half, because the triangle with two radii has a mirror line.",
+        "Half of the chord: $10^2 - 6^2 = 64$, so it is 8."
+      ],
+      "answer": "16. In the same way, you can find the radius from a chord."
+    },
+    {
+      "id": "try-tangent",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "tangent-length",
+        "type": "numeric",
+        "skills": ["math.geometry.circle-angles"],
+        "prompt": "A circle has the radius 8. Point P is 17 from the center. How long is the tangent from P to the circle?",
+        "answer": 15,
+        "hints": [
+          {
+            "text": "Where is the right angle?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$17^2 - 8^2 = 289 - 64 = 225$, and the root of 225 is 15.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "That is 17 − 8. Use the theorem of Pythagoras."
+          },
+          {
+            "answer": 225,
+            "feedback": "That is the square of the length. Take the root."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "angle-at-p",
+          "type": "numeric",
+          "skills": ["math.geometry.circle-angles"],
+          "prompt": "Two tangents from P touch a circle. The central angle between the two radii is 130°. How large is the angle at P?",
+          "answer": 50,
+          "unit": "°",
+          "hints": [
+            {
+              "text": "What are the four angles together?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both add up to 180°.",
+          "difficulty": 1.5,
+          "mistakes": [
+            {
+              "answer": 65,
+              "feedback": "P does not lie on the circle, so half is not the rule here."
+            },
+            {
+              "answer": 130,
+              "feedback": "The two angles add up to 180°."
+            }
+          ]
+        },
+        {
+          "id": "chord-distance",
+          "type": "numeric",
+          "skills": ["math.geometry.circle-angles"],
+          "prompt": "A chord is 24 long, in a circle with the radius 13. How far is it from the center?",
+          "answer": 5,
+          "hints": [
+            {
+              "text": "Draw a radius to one end of the chord. What is half of the chord?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Half of the chord is 12. $169 - 144 = 25$.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 11,
+              "feedback": "That is 24 − 13. Use the right triangle."
+            },
+            {
+              "answer": 1,
+              "feedback": "That is 13 − 12. Use the theorem of Pythagoras."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A long train track goes over the round Earth. Why does the horizon at sea lie farther away when you stand on a tower?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["You look along a tangent.", "What happens to the length of the tangent when P moves away?"],
+      "answer": "Your eye is P, and the horizon is where your line of sight touches the Earth. When P is higher, it is farther from the center. The radius stays the same. So the tangent gets longer, and you see farther."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you put a circle around a triangle, and one inside it."
+    }
+  ]
+}

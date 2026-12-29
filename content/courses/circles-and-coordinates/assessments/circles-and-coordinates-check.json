@@ -1,0 +1,667 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "circles-and-coordinates-check",
+  "minutes": 36,
+  "title": "Show what you can do",
+  "summary": "Twenty-two questions about circles, arcs, equations and proofs on a grid.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "angles",
+      "title": "Angles, chords and tangents",
+      "domains": ["math.geometry.circle-angles"],
+      "floor": 0.13
+    },
+    {
+      "id": "arcs",
+      "title": "Arcs, sectors and radians",
+      "domains": ["math.geometry.arcs-sectors"],
+      "floor": 0.13
+    },
+    {
+      "id": "equations",
+      "title": "Circles and parabolas as equations",
+      "domains": ["math.geometry.circle-equation"],
+      "floor": 0.13
+    },
+    {
+      "id": "coordinates",
+      "title": "Proofs on a grid",
+      "domains": ["math.geometry.coordinate-proof"],
+      "floor": 0.13
+    }
+  ],
+  "items": [
+    {
+      "id": "check-half",
+      "type": "numeric",
+      "skills": ["math.geometry.circle-angles"],
+      "prompt": "A central angle is 140°. How large is an inscribed angle over the same part of the circle?",
+      "answer": 70,
+      "unit": "°",
+      "hints": [
+        {
+          "text": "The inscribed angle is half as large.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is half of 140°.",
+      "difficulty": 1.5,
+      "mistakes": [
+        {
+          "answer": 280,
+          "feedback": "The inscribed angle is the smaller one."
+        },
+        {
+          "answer": 40,
+          "feedback": "They do not add up to 180°."
+        }
+      ]
+    },
+    {
+      "id": "check-similar",
+      "type": "choice",
+      "skills": ["math.geometry.circle-angles"],
+      "prompt": "Why are all circles similar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All circles have the same area.",
+          "feedback": "A coin and a wheel do not."
+        },
+        {
+          "id": "b",
+          "text": "A slide and a dilation carry one onto the other."
+        },
+        {
+          "id": "c",
+          "text": "All circles have 360 corners.",
+          "feedback": "A circle has no corners."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does similar mean?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Put the centers on top of each other. Then enlarge one until the radii are equal.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-tangent",
+      "type": "numeric",
+      "skills": ["math.geometry.circle-angles"],
+      "prompt": "A circle has the radius 9. Point P is 15 from the center. How long is the tangent from P to the circle?",
+      "answer": 12,
+      "hints": [
+        {
+          "text": "Where is the right angle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$225 - 81 = 144$, and the root is 12.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "That is 15 − 9. Use the theorem of Pythagoras."
+        },
+        {
+          "answer": 144,
+          "feedback": "Take the root."
+        }
+      ]
+    },
+    {
+      "id": "check-quad",
+      "type": "numeric",
+      "skills": ["math.geometry.circle-angles"],
+      "prompt": "Four corners lie on one circle. The angle at one corner is 72°. How large is the angle at the **opposite** corner?",
+      "answer": 108,
+      "unit": "°",
+      "hints": [
+        {
+          "text": "What do the two parts of the circle add up to?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Opposite angles add up to 180°.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 72,
+          "feedback": "That holds for a parallelogram."
+        },
+        {
+          "answer": 144,
+          "feedback": "That is the part of the circle that the first angle sees."
+        }
+      ]
+    },
+    {
+      "id": "check-chord",
+      "type": "numeric",
+      "skills": ["math.geometry.circle-angles"],
+      "prompt": "A chord is 14 long. It is 24 from the center of the circle. What is the radius?",
+      "answer": 25,
+      "hints": [
+        {
+          "text": "Draw a radius to one end of the chord. What is half of the chord?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Half of the chord is 7. $49 + 576 = 625$.",
+      "difficulty": 2.5,
+      "mistakes": [
+        {
+          "answer": 27.78,
+          "feedback": "Use half of the chord, 7, and not 14."
+        },
+        {
+          "answer": 31,
+          "feedback": "That is 24 + 7. Use the theorem of Pythagoras."
+        }
+      ]
+    },
+    {
+      "id": "check-inside",
+      "type": "choice",
+      "skills": ["math.geometry.circle-angles"],
+      "prompt": "A round sign should be cut from a triangular board, as large as possible. Where is its center?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Where the perpendicular bisectors of the sides cross",
+          "feedback": "That point is equally far from the corners. It may even lie outside."
+        },
+        {
+          "id": "b",
+          "text": "In the middle of the longest side",
+          "feedback": "Then the circle would leave the board."
+        },
+        {
+          "id": "c",
+          "text": "Where the lines that halve the angles cross"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "The circle must be equally far from what?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "These lines hold the points that are equally far from two sides. The circle must touch all three sides.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "check-arc",
+      "type": "numeric",
+      "skills": ["math.geometry.arcs-sectors"],
+      "prompt": "A sector has the radius 10 and an angle of 90°. Its arc is n · π long. What is n?",
+      "answer": 5,
+      "hints": [
+        {
+          "text": "How long is the whole way around?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One fourth of 20π.",
+      "difficulty": 1.5,
+      "mistakes": [
+        {
+          "answer": 25,
+          "feedback": "That is the area: 25π."
+        },
+        {
+          "answer": 20,
+          "feedback": "That is the whole circle."
+        },
+        {
+          "answer": 2.5,
+          "feedback": "The way around is $2\\pi r$, not $\\pi r$."
+        }
+      ]
+    },
+    {
+      "id": "check-sector",
+      "type": "numeric",
+      "skills": ["math.geometry.arcs-sectors"],
+      "prompt": "A sector has the radius 6 and an angle of 120°. Its area is n · π. What is n?",
+      "answer": 12,
+      "hints": [
+        {
+          "text": "Which part of the circle is 120°?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One third of 36π.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 4,
+          "feedback": "That is the arc: 4π."
+        },
+        {
+          "answer": 36,
+          "feedback": "That is the whole circle."
+        }
+      ]
+    },
+    {
+      "id": "check-radian",
+      "type": "choice",
+      "skills": ["math.geometry.arcs-sectors"],
+      "prompt": "How much is 150° in radians?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{5\\pi }{6}$"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{6\\pi }{5}$",
+          "feedback": "You turned the fraction around. 150° is less than a half turn."
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{5\\pi }{12}$",
+          "feedback": "That is 150 of 360. But 180° is π."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "180° is π.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\frac{150}{180} = \\frac{5}{6}$.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-roll",
+      "type": "numeric",
+      "skills": ["math.geometry.arcs-sectors"],
+      "prompt": "A wheel with a radius of 0.4 meters rolls 12 meters. By how many **radians** does it turn?",
+      "answer": 30,
+      "hints": [
+        {
+          "text": "How many radii fit into 12 meters?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 ÷ 0.4 = 30. So the way is 30 radii long.",
+      "difficulty": 2.5,
+      "mistakes": [
+        {
+          "answer": 4.8,
+          "feedback": "Divide the way by the radius. Do not multiply."
+        },
+        {
+          "answer": 4.77,
+          "feedback": "That is about the number of full turns. Count radii, not turns."
+        }
+      ]
+    },
+    {
+      "id": "check-sector-radian",
+      "type": "numeric",
+      "skills": ["math.geometry.arcs-sectors"],
+      "prompt": "A sector has the radius 7 and an angle of 2 radians. What is its area?",
+      "answer": 49,
+      "hints": [
+        {
+          "text": "Which part of a full turn, 2π, is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\frac{1}{2} \\cdot  49 \\cdot  2 = 49$.",
+      "difficulty": 2.5,
+      "mistakes": [
+        {
+          "answer": 14,
+          "feedback": "That is the arc."
+        },
+        {
+          "answer": 98,
+          "feedback": "Do not forget the $\\frac{1}{2}$."
+        }
+      ]
+    },
+    {
+      "id": "check-read-circle",
+      "type": "choice",
+      "skills": ["math.geometry.circle-equation"],
+      "prompt": "What are the center and the radius of $(x - 6)^2 + (y + 2)^2 = 81$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(−6, 2), radius 9",
+          "feedback": "The signs are the opposite of what you see."
+        },
+        {
+          "id": "b",
+          "text": "(6, −2), radius 9"
+        },
+        {
+          "id": "c",
+          "text": "(6, −2), radius 81",
+          "feedback": "The right side is the square of the radius."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "For which x and y is the left side 0?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The left side is 0 for x = 6 and y = −2. The root of 81 is 9.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "check-picture-circle",
+      "type": "choice",
+      "skills": ["math.geometry.circle-equation"],
+      "prompt": "Which equation belongs to the circle in the picture?",
+      "image": {
+        "src": "media/t-circle.svg",
+        "alt": "A grid with a circle. Its center is at (3, 1). It goes through (0, 1), (6, 1), (3, 4) and (3, −2)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "$(x + 3)^2 + (y + 1)^2 = 9$",
+          "feedback": "Its center would be (−3, −1)."
+        },
+        {
+          "id": "b",
+          "text": "$(x - 3)^2 + (y - 1)^2 = 3$",
+          "feedback": "The right side is the square of the radius."
+        },
+        {
+          "id": "c",
+          "text": "$(x - 3)^2 + (y - 1)^2 = 9$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where is the center? How far is it to the edge?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The center is (3, 1), and the radius is 3.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-point-on",
+      "type": "choice",
+      "skills": ["math.geometry.circle-equation"],
+      "prompt": "Which point is on the circle $(x - 1)^2 + (y - 2)^2 = 100$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(7, 10)"
+        },
+        {
+          "id": "b",
+          "text": "(11, 3)",
+          "feedback": "100 + 1 is 101. It is just outside."
+        },
+        {
+          "id": "c",
+          "text": "(10, 8)",
+          "feedback": "81 + 36 is 117."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Put each point into the left side.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6² + 8² = 36 + 64 = 100.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-hidden",
+      "type": "numeric",
+      "skills": ["math.geometry.circle-equation"],
+      "prompt": "What is the radius of the circle $x^2 + y^2 - 2x + 6y - 15 = 0$?",
+      "answer": 5,
+      "hints": [
+        {
+          "text": "Complete both squares, and add the numbers on both sides.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$(x - 1)^2 + (y + 3)^2 = 15 + 1 + 9 = 25$.",
+      "difficulty": 2.5,
+      "mistakes": [
+        {
+          "answer": 25,
+          "feedback": "That is the square of the radius."
+        },
+        {
+          "answer": 15,
+          "feedback": "Complete the squares first."
+        }
+      ]
+    },
+    {
+      "id": "check-parabola-set",
+      "type": "choice",
+      "skills": ["math.geometry.circle-equation"],
+      "prompt": "Which points make a parabola?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All points with one distance from a point",
+          "feedback": "That is a circle."
+        },
+        {
+          "id": "b",
+          "text": "All points equally far from a point and a line"
+        },
+        {
+          "id": "c",
+          "text": "All points equally far from two points",
+          "feedback": "That is a perpendicular bisector."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did the dish have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The point is the focus, and the line is the directrix.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-parabola-height",
+      "type": "numeric",
+      "skills": ["math.geometry.circle-equation"],
+      "prompt": "A parabola has the focus (0, 4) and the line $y = -4$. How high is its point at x = 8?",
+      "answer": 4,
+      "hints": [
+        {
+          "text": "Find 4p first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$y = \\frac{x^2}{16}$, and 64 ÷ 16 = 4.",
+      "difficulty": 2.5,
+      "mistakes": [
+        {
+          "answer": 16,
+          "feedback": "You divided by 4. The bottom is 4p = 16."
+        },
+        {
+          "answer": 8,
+          "feedback": "You divided by 8. The bottom is 4p = 16."
+        }
+      ]
+    },
+    {
+      "id": "check-parallel",
+      "type": "choice",
+      "skills": ["math.geometry.coordinate-proof"],
+      "prompt": "Which line is parallel to $y = \\frac{2}{3}x + 1$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$y = -\\frac{3}{2}x + 1$",
+          "feedback": "This one meets it at a right angle."
+        },
+        {
+          "id": "b",
+          "text": "$y = \\frac{3}{2}x + 4$",
+          "feedback": "The slope must be the same."
+        },
+        {
+          "id": "c",
+          "text": "$y = \\frac{2}{3}x - 6$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Compare the slopes.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has the same slope and another start.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "check-right-angle",
+      "type": "multi",
+      "skills": ["math.geometry.coordinate-proof"],
+      "prompt": "Which lines meet $y = 4x + 1$ at a right angle? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$y = -\\frac{1}{4}x + 3$"
+        },
+        {
+          "id": "b",
+          "text": "$y = -4x + 1$",
+          "feedback": "4 × (−4) is −16, not −1."
+        },
+        {
+          "id": "c",
+          "text": "$x + 4y = 8$"
+        },
+        {
+          "id": "d",
+          "text": "$y = \\frac{1}{4}x$",
+          "feedback": "The product is 1, not −1."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Write each one with y alone.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both have the slope $-\\frac{1}{4}$. The third one is $y = -\\frac{1}{4}x + 2$.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-split",
+      "type": "numeric",
+      "skills": ["math.geometry.coordinate-proof"],
+      "prompt": "A point splits the segment from (0, 3) to (12, 9) as 1 to 2. What is its **second** number?",
+      "answer": 5,
+      "hints": [
+        {
+          "text": "How many equal parts are there in all?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One third of 6 up is 2. 3 + 2 = 5.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "That is the middle. 1 to 2 makes 3 parts."
+        },
+        {
+          "answer": 2,
+          "feedback": "That is how far up it is from the start. Begin at 3."
+        },
+        {
+          "answer": 4,
+          "feedback": "That is its first number."
+        }
+      ]
+    },
+    {
+      "id": "check-area",
+      "type": "numeric",
+      "skills": ["math.geometry.coordinate-proof"],
+      "prompt": "What is the area of the triangle with the corners (1, 0), (5, 2) and (3, 6)?",
+      "answer": 10,
+      "hints": [
+        {
+          "text": "Put a box around it, 4 wide and 6 high.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The box is 4 × 6 = 24. The pieces outside are 4, 4 and 6. 24 − 14 = 10.",
+      "difficulty": 2.5,
+      "mistakes": [
+        {
+          "answer": 24,
+          "feedback": "That is the box. Take the three pieces away."
+        },
+        {
+          "answer": 12,
+          "feedback": "Half of the box is not right here. Take the three pieces away."
+        }
+      ]
+    },
+    {
+      "id": "check-prove-shape",
+      "type": "choice",
+      "skills": ["math.geometry.coordinate-proof"],
+      "prompt": "The corners are (0, 0), (5, 0), (8, 4) and (3, 4). What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has four equal sides, but no right angle."
+        },
+        {
+          "id": "b",
+          "text": "It is a square.",
+          "feedback": "The slopes are 0 and $\\frac{4}{3}$. That is no right angle."
+        },
+        {
+          "id": "c",
+          "text": "It has no parallel sides at all.",
+          "feedback": "The slopes are 0, $\\frac{4}{3}$, 0 and $\\frac{4}{3}$."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Find the lengths and the slopes.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All sides are 5 long: $\\sqrt{3^2 + 4^2} = 5$. The slopes 0 and $\\frac{4}{3}$ make no right angle.",
+      "difficulty": 2.5
+    }
+  ]
+}

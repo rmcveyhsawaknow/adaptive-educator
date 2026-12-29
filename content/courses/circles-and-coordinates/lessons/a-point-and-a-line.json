@@ -1,0 +1,190 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-point-and-a-line",
+  "title": "Equally far from a point and a line",
+  "summary": "See a parabola as a set of points, and find its equation.",
+  "skills": ["math.geometry.circle-equation"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-complete",
+        "type": "numeric",
+        "skills": ["math.geometry.circle-equation"],
+        "prompt": "Which number makes $y^2 + 6y + ?$ a square?",
+        "answer": 9,
+        "hints": [
+          {
+            "text": "Take half of 6, and square it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Half of 6 is 3, and 3² = 9.",
+        "difficulty": 1.5,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "That is half of 6. Square it."
+          },
+          {
+            "answer": 36,
+            "feedback": "That is 6². Take half first."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One point for all signals",
+      "body": "A satellite dish is curved, but it is not a part of a ball. All signals that come straight in from above meet in one point, where the receiver sits. Which curve can do that?"
+    },
+    {
+      "id": "focus",
+      "type": "image",
+      "title": "A new way to see a parabola",
+      "image": {
+        "src": "media/focus-line.svg",
+        "alt": "A parabola that opens up. The focus is at (0, 1), and a level line is at y = −1. The point (4, 4) is 5 away from both."
+      },
+      "body": "Take a point, the **focus**, and a line, the **directrix**. Mark all points that are equally far from both. They make a parabola. For (4, 4), the distance is 5 both ways.",
+      "sources": ["im-g-6"]
+    },
+    {
+      "id": "derive",
+      "type": "example",
+      "title": "From distances to an equation",
+      "problem": "Find the equation for the focus (0, 1) and the line $y = -1$.",
+      "work": [
+        "From (x, y) down to the line: $y + 1$.",
+        "From (x, y) to the focus: $\\sqrt{x^2 + (y - 1)^2}$.",
+        "Set them equal, and square: $x^2 + y^2 - 2y + 1 = y^2 + 2y + 1$.",
+        "Take away what is on both sides: $x^2 = 4y$."
+      ],
+      "answer": "$y = \\frac{1}{4}x^2$. It is the parabola that you know."
+    },
+    {
+      "id": "general",
+      "type": "text",
+      "title": "For each focus",
+      "body": "For the focus (0, p) and the line $y = -p$, the same steps give $y = \\frac{x^2}{4p}$. The turning point is always **halfway** between the focus and the line. A large p makes a wide, flat curve. A small p makes a narrow one."
+    },
+    {
+      "id": "dish",
+      "type": "example",
+      "title": "Back to the dish",
+      "problem": "A dish has the shape $y = \\frac{x^2}{20}$, in inches. Where does the receiver go?",
+      "work": ["4p = 20, so p = 5."],
+      "answer": "5 inches above the lowest point, on the middle line."
+    },
+    {
+      "id": "try-focus",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "focus-three",
+        "type": "choice",
+        "skills": ["math.geometry.circle-equation"],
+        "prompt": "The focus is (0, 3), and the line is $y = -3$. Which parabola is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$y = \\frac{x^2}{12}$"
+          },
+          {
+            "id": "b",
+            "text": "$y = \\frac{x^2}{3}$",
+            "feedback": "The bottom is 4p, not p."
+          },
+          {
+            "id": "c",
+            "text": "$y = 12x^2$",
+            "feedback": "Then the curve would be very narrow. The 4p stands at the bottom."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is p here, and what is 4p?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "p = 3, so 4p = 12.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "halfway",
+          "type": "numeric",
+          "skills": ["math.geometry.circle-equation"],
+          "prompt": "The focus is (0, 5), and the line is $y = 1$. How high is the turning point?",
+          "answer": 3,
+          "hints": [
+            {
+              "text": "It is equally far from both.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It lies halfway between 1 and 5.",
+          "difficulty": 1.5,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "That is how far the focus is from the line."
+            },
+            {
+              "answer": 2,
+              "feedback": "That is how far the turning point is from both. How high is it?"
+            }
+          ]
+        },
+        {
+          "id": "height-on-parabola",
+          "type": "numeric",
+          "skills": ["math.geometry.circle-equation"],
+          "prompt": "A parabola has the focus (0, 2) and the line $y = -2$. How high is its point at x = 12?",
+          "answer": 18,
+          "hints": [
+            {
+              "text": "Find 4p first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$y = \\frac{x^2}{8}$, and 144 ÷ 8 = 18.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 72,
+              "feedback": "You divided by 2. The bottom is 4p = 8."
+            },
+            {
+              "answer": 36,
+              "feedback": "You divided by 4. The bottom is 4p = 8."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "How could you draw a parabola with a sheet of paper, one dot, and nothing but folding?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Fold the bottom edge of the paper onto the dot.", "What does a fold do with distances?"],
+      "answer": "Mark a dot near the bottom edge. Fold a point of the edge onto the dot, again and again from new places. The points on a fold are equally far from both. All the folds together touch a parabola: the dot is its focus, and the edge is its directrix."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you use slopes to find right angles on a grid."
+    }
+  ]
+}
