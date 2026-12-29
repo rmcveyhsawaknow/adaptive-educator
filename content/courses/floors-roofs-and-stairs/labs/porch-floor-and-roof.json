@@ -14,7 +14,7 @@
     "practical.safety.holes-and-edges"
   ],
   "difficulty": 1.7,
-  "goal": "A small house is on paper, and you prepare its frame. The large model on its own stand is there to be looked at. It is another house.\n\n1. *The floor.* Read in the plan how far the joists reach. They are 2 × 8 boards of the wood from the lesson. Set the *widest* spacing that the table allows.\n2. *The hole.* A stair will go through the floor. Close the hole in the right way before you go on.\n3. *The roof.* Read the slope on the sheet of the roof. Set it, and work out the rafter from the ridge to the outside of the wall. For “8 in 12”, a rafter needs 14.42 inches for each foot of run. For “9 in 12” it is 15, and for “10 in 12” it is 15.62. Round to 1/8 inch. The rafters lie on the ground, so nobody climbs.\n4. *The stair.* Read the height. Use as few steps as the rule allows: 7 3/4 inches at most for the rise, and 10 inches for the run.\n\nThe table, for a light floor covering: a 2 × 8 may reach 14 ft 2 in at 12 inches, 12 ft 9 in at 16 inches, 11 ft 8 in at 19.2 inches, and 10 ft 5 in at 24 inches.",
+  "goal": "A small house is on paper, and you prepare its frame. The large model on its own stand is there to be looked at. Begin there: set its view to transparent, look closely at the part that keeps the walls from being pushed apart, and set its roof to 4 inches up for every 12. It is another house.\n\n1. *The floor.* Read in the floor plan how wide the house is. The joists reach across this width. They are 2 × 8 boards of the wood from the lesson. The section still shows the old spacing of 12 inches. Set the *widest* one that the table allows.\n2. *The hole.* A stair will go through the floor. Close the hole in the right way before you go on.\n3. *The roof.* Read the slope on the sheet of the roof. Set it, and work out the rafter from the ridge to the outside of the wall. For “8 in 12”, a rafter needs 14.42 inches for each foot of run. For “9 in 12” it is 15, and for “10 in 12” it is 15.62. Round to 1/8 inch. The rafters lie on the ground, so nobody climbs.\n4. *The stair.* Read the height. Use as few steps as the rule allows: 7 3/4 inches at most for the rise, and 10 inches for the run.\n\nThe table, for a light floor covering: a 2 × 8 may reach 14 ft 2 in at 12 inches, 12 ft 9 in at 16 inches, 11 ft 8 in at 19.2 inches, and 10 ft 5 in at 24 inches.",
   "materials": [
     {
       "id": "model",
@@ -28,9 +28,12 @@
       "equipment": "drawing-set",
       "values": {
         "joist-span": 12,
-        "span": 16,
+        "span": 12,
         "pitch": 8,
-        "total-rise": 52.5
+        "total-rise": 52.5,
+        "length": 20,
+        "width": 12,
+        "spacing": 12
       }
     },
     {
@@ -43,7 +46,7 @@
       "name": "Pair of rafters on the ground",
       "equipment": "roof-frame",
       "values": {
-        "span": 16
+        "span": 12
       }
     },
     {
@@ -110,7 +113,7 @@
       "steps": [
         {
           "id": "open-plan",
-          "instruction": "Open the sheet that shows how far the joists reach.",
+          "instruction": "Open the sheet that shows the length and the width of the house.",
           "action": "set",
           "target": "drawings",
           "check": {
@@ -119,7 +122,7 @@
             "value": "floor-plan"
           },
           "hint": "You look at the house from above.",
-          "feedback": "Which sheet shows how wide the rooms are?"
+          "feedback": "Which sheet shows both, the length and the width?"
         },
         {
           "id": "spacing",
@@ -195,8 +198,8 @@
           "check": {
             "type": "range",
             "property": "rafter",
-            "min": 115.25,
-            "max": 115.5,
+            "min": 86.5,
+            "max": 86.625,
             "unit": "in"
           },
           "hint": "The goal says how much a rafter needs for each foot of run. The run is half of the width.",
@@ -246,8 +249,8 @@
           "check": {
             "type": "range",
             "property": "rise",
-            "min": 7.4375,
-            "max": 7.5625,
+            "min": 7.5,
+            "max": 7.5,
             "unit": "in"
           },
           "hint": "Divide the height by the number of steps.",
@@ -285,11 +288,20 @@
               "check": {
                 "type": "range",
                 "property": "rise",
-                "min": 7.4375,
-                "max": 7.5625,
-                "unit": "in"
+                "min": 7.5,
+                "max": 7.5
               },
               "feedback": "The steps do not share the height equally yet."
+            },
+            {
+              "target": "stair",
+              "check": {
+                "type": "range",
+                "property": "last-step",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "The last step is not the same as the others."
             }
           ]
         }
