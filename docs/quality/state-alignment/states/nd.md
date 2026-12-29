@@ -6,22 +6,22 @@ Department of education: [North Dakota Department of Public Instruction](https:/
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 147 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 143 published courses. "With all courses" counts the 150 evaluated courses, drafts included, as if they were published.
 
 | Subject | Grades | Today          | With all courses |
 | ------- | ------ | -------------- | ---------------- |
-| Math    | K-2    | 6 + 44 of 80   | 8 + 50 of 80     |
-| Math    | 3-5    | 18 + 54 of 91  | 18 + 55 of 91    |
+| Math    | K-2    | 6 + 44 of 80   | 6 + 44 of 80     |
+| Math    | 3-5    | 18 + 54 of 91  | 18 + 54 of 91    |
 | Math    | 6-8    | 22 + 49 of 79  | 22 + 49 of 79    |
 | Math    | 9-12   | 16 + 80 of 197 | 27 + 114 of 197  |
-| English | K-2    | 2 + 28 of 202  | 2 + 50 of 202    |
-| English | 3-5    | 9 + 79 of 211  | 9 + 108 of 211   |
-| English | 6-8    | 14 + 58 of 123 | 14 + 60 of 123   |
-| English | 9-12   | 9 + 51 of 101  | 9 + 51 of 101    |
-| Science | K-2    | 0 + 9 of 33    | 5 + 21 of 33     |
+| English | K-2    | 2 + 28 of 202  | 2 + 28 of 202    |
+| English | 3-5    | 9 + 79 of 211  | 9 + 79 of 211    |
+| English | 6-8    | 14 + 58 of 123 | 14 + 58 of 123   |
+| English | 9-12   | 5 + 43 of 101  | 5 + 43 of 101    |
+| Science | K-2    | 0 + 9 of 33    | 0 + 9 of 33      |
 | Science | 3-5    | 15 + 27 of 42  | 15 + 27 of 42    |
 | Science | 6-8    | 23 + 35 of 58  | 23 + 35 of 58    |
-| Science | 9-12   | 12 + 40 of 69  | 12 + 40 of 69    |
+| Science | 9-12   | 8 + 40 of 69   | 8 + 40 of 69     |
 
 Not compared: Social studies, Arts, Computing and Career and technical education. No course was compared with a test of North Dakota itself.
 
