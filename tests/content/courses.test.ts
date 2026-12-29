@@ -657,6 +657,36 @@ describe('the lab of Work with large numbers', () => {
   })
 })
 
+describe('the lab of Read for meaning', () => {
+  const lab = () => startLab('read-for-meaning', 'evidence-chart')
+
+  it('says nothing untrue about a right sentence on the wrong claim', async () => {
+    const { session, upTo, act } = await lab()
+    upTo('place-hunted')
+    for (const line of ['line-hunted', 'line-few']) {
+      act('claim-two', 'place', line)
+      expect(session.feedback).toMatchObject({
+        kind: 'miss',
+        text: expect.stringMatching(/^Does the sentence on this chart back up its claim/),
+      })
+      act(line, 'pick-up')
+    }
+  })
+
+  it('tells about a sentence too many and does not end while it lies there', async () => {
+    const { session, world, upTo, attempt, act } = await lab()
+    upTo('place-missing')
+    act('claim-one', 'place', 'line-today')
+    expect(session.feedback).toMatchObject({ kind: 'miss' })
+    attempt('place-missing')
+    attempt('place-hidden')
+    expect(session.result).toBeFalsy()
+    act('line-today', 'pick-up')
+    world.perform('put-back:line-today')
+    expect(session.result).toBeTruthy()
+  })
+})
+
 describe('the lab of Multiply and share fractions', () => {
   /** Lays the first strips of one kind on another strip. */
   const lay = (
