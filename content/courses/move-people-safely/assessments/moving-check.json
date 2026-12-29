@@ -1,0 +1,506 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "moving-check",
+  "minutes": 27,
+  "title": "Show what you can do",
+  "summary": "Thirteen questions about your back, aids and falls, and one task with the model of the lower back.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-near",
+      "type": "choice",
+      "skills": ["health.moving.protect-your-back"],
+      "prompt": "Two people carry the same crate. Ann holds it at her belly, and Bo holds it at arm’s length. Whose back muscles must pull harder?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bo’s"
+        },
+        {
+          "id": "b",
+          "text": "Ann’s",
+          "feedback": "Her crate is close to the body."
+        },
+        {
+          "id": "c",
+          "text": "both the same",
+          "feedback": "The weight is the same. But is the distance?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is different, although the weight is the same?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The farther away the load is, the harder the muscles must pull.",
+      "difficulty": 2.4,
+      "sources": ["niosh"]
+    },
+    {
+      "id": "check-pull",
+      "type": "numeric",
+      "skills": ["health.moving.protect-your-back"],
+      "prompt": "A child of 25 pounds sits on your arm, 3 steps in front of the lowest disc. The muscles are 1 step behind it. With how many pounds must they pull for the child?",
+      "answer": 75,
+      "unit": "pounds",
+      "hints": [
+        {
+          "text": "How many times the weight is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 × 25 = 75 pounds.",
+      "difficulty": 2.9,
+      "sources": ["niosh"],
+      "mistakes": [
+        {
+          "answer": 25,
+          "feedback": "This is only the weight of the child."
+        },
+        {
+          "answer": 28,
+          "feedback": "Multiply, and do not add."
+        },
+        {
+          "answer": 100,
+          "feedback": "Only the 3 steps in front of the disc count."
+        }
+      ]
+    },
+    {
+      "id": "check-limit",
+      "type": "numeric",
+      "skills": ["health.moving.protect-your-back"],
+      "prompt": "A leg of 36 pounds is held 5 steps in front of the disc by one helper. Then two helpers share it, each holding half of it 3 steps away. How much less must the muscles of the first helper pull?",
+      "answer": 126,
+      "unit": "pounds",
+      "hints": [
+        {
+          "text": "Work out both pulls first. How much does each of the two hold?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Alone: 5 × 36 = 180 pounds. Shared: 3 × 18 = 54 pounds. The difference is 180 − 54 = 126 pounds. By the way, 36 pounds is also above the limit of 35 pounds for one person. A leg this heavy needs a lift or a second helper.",
+      "difficulty": 3.4,
+      "sources": ["niosh"],
+      "mistakes": [
+        {
+          "answer": 72,
+          "feedback": "Each of the two helpers holds only 18 pounds."
+        },
+        {
+          "answer": 54,
+          "feedback": "This is the pull when two share. How much less is it than before?"
+        },
+        {
+          "answer": 90,
+          "feedback": "They also come closer: 3 steps, and no longer 5."
+        }
+      ]
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["health.moving.protect-your-back"],
+      "prompt": "Show what a load does to the back, with no hints.",
+      "explanation": "The arrow has 8 pieces in step 3. In step 4, the back is bent, and the core of each disc moves back.",
+      "difficulty": 3.4,
+      "points": 3,
+      "goal": "Cut the back open. Set the step in which the muscles pull with 8 times the weight of the box. Then set the step in which the discs are pressed together at the front. Last, look closely at the part of the disc that moves back.",
+      "materials": [
+        {
+          "id": "test-back",
+          "name": "Lower back under a load",
+          "equipment": "study-model",
+          "model": "back-under-load"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-cut",
+              "instruction": "Cut the back open.",
+              "action": "set",
+              "target": "test-back",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-eight",
+              "instruction": "Set the step in which the muscles pull with 8 times the weight of the box.",
+              "action": "set",
+              "target": "test-back",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "Count the pieces of the purple arrow, or of the bar."
+            },
+            {
+              "id": "t-front",
+              "instruction": "Set the step in which the discs are pressed together at the front.",
+              "action": "set",
+              "target": "test-back",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "The back is no longer straight then."
+            },
+            {
+              "id": "t-core",
+              "instruction": "Look closely at the part of the disc that moves back.",
+              "action": "inspect",
+              "target": "test-back-jelly",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is the soft part in the middle."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-belt",
+      "type": "choice",
+      "skills": ["health.moving.choose-the-aid"],
+      "prompt": "What is a gait belt for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to lift a person who can’t stand",
+          "feedback": "It is no lift."
+        },
+        {
+          "id": "b",
+          "text": "to steady a person who can stand"
+        },
+        {
+          "id": "c",
+          "text": "to keep a person in the chair",
+          "feedback": "Nobody may be tied to a chair with it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who carries the weight when the belt is used?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You hold and guide with it. The person carries their own weight.",
+      "difficulty": 2.4,
+      "sources": ["transfer"]
+    },
+    {
+      "id": "check-fit",
+      "type": "choice",
+      "skills": ["health.moving.choose-the-aid"],
+      "prompt": "Mr. Yilmaz can’t get up alone. He can bear some weight, hold on with both hands, and follow what you say. Which aid is made for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a gait belt and one helper",
+          "feedback": "He can’t get up, so the helper would have to lift him."
+        },
+        {
+          "id": "b",
+          "text": "a full-body lift",
+          "feedback": "He can do more than hang in a sling."
+        },
+        {
+          "id": "c",
+          "text": "a sit-to-stand lift"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What can he still do himself?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It pulls him up while he stands on his own feet.",
+      "difficulty": 2.9,
+      "sources": ["transfer"]
+    },
+    {
+      "id": "check-order",
+      "type": "order",
+      "skills": ["health.moving.choose-the-aid"],
+      "prompt": "Move a person with a belt from the bed to the chair. Put the steps into the order of the lesson.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "The chair stands at the stronger side, and is locked."
+        },
+        {
+          "id": "b",
+          "text": "The person sits on the edge, and is not dizzy."
+        },
+        {
+          "id": "c",
+          "text": "The belt goes around the waist."
+        },
+        {
+          "id": "d",
+          "text": "The person pushes up on three."
+        },
+        {
+          "id": "e",
+          "text": "They turn with small steps until they feel the chair."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What has to be ready before the person sits up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Chair, edge of the bed, belt, up, turn.",
+      "difficulty": 2.9,
+      "sources": ["checklist"]
+    },
+    {
+      "id": "check-sling",
+      "type": "choice",
+      "skills": ["health.moving.choose-the-aid"],
+      "prompt": "You and a colleague want to use the full-body lift. The sling has a small tear at one loop. The next sling is one floor down. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take this sling away, tell the nurse, and wait for a good one."
+        },
+        {
+          "id": "b",
+          "text": "Use it once more, because the tear is small and Mr. Boyd is not heavy.",
+          "feedback": "The whole person hangs from the loops."
+        },
+        {
+          "id": "c",
+          "text": "Use the other three loops only.",
+          "feedback": "Then the person can slide out."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What hangs from this loop?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A small tear can rip under a full load. Mark the sling, so that nobody else uses it.",
+      "difficulty": 3.4,
+      "sources": ["fda-lifts"]
+    },
+    {
+      "id": "check-changed",
+      "type": "choice",
+      "skills": ["health.moving.choose-the-aid"],
+      "prompt": "The plan says: belt, one helper. Today the person can’t keep the knees straight on the edge of the bed. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hold the belt with both hands, and try.",
+          "feedback": "If the knees give way, you both fall."
+        },
+        {
+          "id": "b",
+          "text": "Stop the move, and call the nurse."
+        },
+        {
+          "id": "c",
+          "text": "Let two helpers lift the person under the arms.",
+          "feedback": "That is lifting by hand, and it hurts the shoulders."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is the plan still right today?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The person can do less than the plan says. Help them lie down safely, and stay until the nurse is there.",
+      "difficulty": 2.9,
+      "sources": ["transfer"]
+    },
+    {
+      "id": "check-risk",
+      "type": "choice",
+      "skills": ["health.moving.prevent-falls"],
+      "prompt": "Which of these makes a fall at night less likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a bed that is raised high",
+          "feedback": "Then the way down is longer."
+        },
+        {
+          "id": "b",
+          "text": "a dark room",
+          "feedback": "Then nobody sees the way."
+        },
+        {
+          "id": "c",
+          "text": "a call button in reach"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does somebody need who wakes up at night?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The person can call you, and does not have to get up alone.",
+      "difficulty": 2.4,
+      "sources": ["prevent", "leaving"]
+    },
+    {
+      "id": "check-knees",
+      "type": "choice",
+      "skills": ["health.moving.prevent-falls"],
+      "prompt": "You walk with Mrs. Roth and hold her belt. Her knees give way. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hold her up with all your strength.",
+          "feedback": "She is too heavy, and your back would be hurt."
+        },
+        {
+          "id": "b",
+          "text": "Guide her down along your leg, and protect her head."
+        },
+        {
+          "id": "c",
+          "text": "Step aside quickly, so that she does not pull you down, too.",
+          "feedback": "She would fall without any protection."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Can you hold her full weight?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can’t stop the fall, but you can make it a slow one.",
+      "difficulty": 2.9,
+      "sources": ["walking"]
+    },
+    {
+      "id": "check-floor",
+      "type": "choice",
+      "skills": ["health.moving.prevent-falls"],
+      "prompt": "A visitor lies on the floor of the hall and says: “Pull me up, please. It’s embarrassing.” What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stay there, call the nurse, and shield them from people who stare."
+        },
+        {
+          "id": "b",
+          "text": "Pull them up, because they ask for it.",
+          "feedback": "A hidden injury could get worse."
+        },
+        {
+          "id": "c",
+          "text": "Get a chair, and let them climb up on it.",
+          "feedback": "That is moving, too. Who has checked them?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What has to happen before anybody gets up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You take the embarrassment seriously without moving them.",
+      "difficulty": 2.9,
+      "sources": ["walking", "ahrq"]
+    },
+    {
+      "id": "check-report",
+      "type": "choice",
+      "skills": ["health.moving.prevent-falls"],
+      "prompt": "You come into a room and find Mr. Ross on the floor next to his bed. Which sentence belongs in your report?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“He fell out of bed because the rail was down.”",
+          "feedback": "Did you see this?"
+        },
+        {
+          "id": "b",
+          "text": "“He tried to get up without calling, although he knew better.”",
+          "feedback": "This is a guess, and it blames him."
+        },
+        {
+          "id": "c",
+          "text": "“At 0640 I found him on the floor, on his right side, next to his bed.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did you really see?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Write what you saw, with the time, and not what you suppose.",
+      "difficulty": 3.4,
+      "sources": ["ahrq", "walking"]
+    },
+    {
+      "id": "check-day-after",
+      "type": "choice",
+      "skills": ["health.moving.prevent-falls"],
+      "prompt": "Mr. Boyd fell two days ago and seemed fine. Now he vomits and is confused. What do you think of first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He has eaten something bad, so give him water.",
+          "feedback": "That is possible. But what else has happened?"
+        },
+        {
+          "id": "b",
+          "text": "It may come from the fall, so call for help now, and stay."
+        },
+        {
+          "id": "c",
+          "text": "Two days are over, so it can’t have to do with the fall.",
+          "feedback": "Some injuries of the head show only after days."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happened two days ago?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Bleeding in the head can begin slowly. This can’t wait.",
+      "difficulty": 3.4,
+      "sources": ["ahrq", "cdc-head"]
+    }
+  ]
+}

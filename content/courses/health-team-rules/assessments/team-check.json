@@ -1,0 +1,503 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "team-check",
+  "minutes": 28,
+  "title": "Show what you can do",
+  "summary": "Fifteen questions about roles, privacy, consent and speaking up.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-team",
+      "type": "match",
+      "skills": ["health.team.roles-limits"],
+      "prompt": "Who does what? Match them.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Doctor",
+          "right": "finds the illness and orders the treatment"
+        },
+        {
+          "id": "p2",
+          "left": "Nursing assistant",
+          "right": "helps with daily care and reports changes"
+        },
+        {
+          "id": "p3",
+          "left": "Social worker",
+          "right": "helps with money, worries and the way home"
+        },
+        {
+          "id": "p4",
+          "left": "Physical therapist",
+          "right": "trains movement"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Start with the one that you know best.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each one has a trade of their own.",
+      "difficulty": 2.4,
+      "sources": ["na-team"]
+    },
+    {
+      "id": "check-swollen",
+      "type": "choice",
+      "skills": ["health.team.roles-limits"],
+      "prompt": "While washing Mr. Reyes, an assistant sees that one leg is thicker than yesterday. What is the right thing to do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rub the leg to bring the swelling down.",
+          "feedback": "Nobody knows yet why it is swollen, and rubbing could do harm."
+        },
+        {
+          "id": "b",
+          "text": "Tell the nurse now what is different."
+        },
+        {
+          "id": "c",
+          "text": "Tell him that he has a blood clot.",
+          "feedback": "Finding out what it is belongs to the doctor."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What belongs to the job of an assistant, and what does not?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The assistant notices and reports. What it means and what to do is decided by the nurse and the doctor.",
+      "difficulty": 2.9,
+      "sources": ["na-scope", "na-team"]
+    },
+    {
+      "id": "check-five",
+      "type": "multi",
+      "skills": ["health.team.roles-limits"],
+      "prompt": "A nurse says: “Measure Mr. Kim’s temperature at 16:00 and at 20:00. Call me if it is above 38.0 °C.” Mr. Kim is stable, and assistants here learn to measure temperature. Which statements are true? Choose two.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The directions are clear."
+        },
+        {
+          "id": "b",
+          "text": "The task belongs to a nurse alone.",
+          "feedback": "Assistants here learn it, and he is stable."
+        },
+        {
+          "id": "c",
+          "text": "The nurse is no longer responsible.",
+          "feedback": "A task can be handed over. The nurse still has to check."
+        },
+        {
+          "id": "d",
+          "text": "The circumstances fit."
+        }
+      ],
+      "answers": ["a", "d"],
+      "hints": [
+        {
+          "text": "Go through the five things one by one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He is stable, and what, when and the limit for a call are said. The nurse stays responsible.",
+      "difficulty": 3.4,
+      "sources": ["delegation"]
+    },
+    {
+      "id": "check-not-learned",
+      "type": "choice",
+      "skills": ["health.team.roles-limits"],
+      "prompt": "The boss of a care home says: “We are short of people. Just give the injections yourself today.” The assistant has never learned it, and assistants may not do it there. What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do it, because the boss is responsible.",
+          "feedback": "The person who does it is responsible, too. And the patient bears the risk."
+        },
+        {
+          "id": "b",
+          "text": "Do it, but slowly and with great care.",
+          "feedback": "Care does not replace training or permission."
+        },
+        {
+          "id": "c",
+          "text": "Say no, say why, and ask who may do it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would have to be true before you may say yes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A shortage of people does not change what you have learned or what you may do.",
+      "difficulty": 2.9,
+      "sources": ["na-scope", "delegation"]
+    },
+    {
+      "id": "check-cafeteria",
+      "type": "choice",
+      "skills": ["health.team.privacy-consent"],
+      "prompt": "Two nurses who both care for Mrs. Olsen discuss her treatment at the front desk. Visitors wait in line there. What is wrong with that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Others can listen."
+        },
+        {
+          "id": "b",
+          "text": "They must not talk about patients with each other.",
+          "feedback": "Both care for her, so both need to know."
+        },
+        {
+          "id": "c",
+          "text": "Mrs. Olsen has to be there, too.",
+          "feedback": "That is not needed. What about the line of visitors?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who stands in line?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What they say is fine. The place is not.",
+      "difficulty": 2.4,
+      "sources": ["hhs-incidental"]
+    },
+    {
+      "id": "check-insurance",
+      "type": "choice",
+      "skills": ["health.team.privacy-consent"],
+      "prompt": "An insurance company needs proof of one visit on May 3. A clerk wants to send the whole record of ten years, “to be on the safe side.” What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Send it all, because the company has a right to it.",
+          "feedback": "How much is needed for this one question?"
+        },
+        {
+          "id": "b",
+          "text": "Send only what shows the visit on May 3."
+        },
+        {
+          "id": "c",
+          "text": "Send nothing, because health facts never leave the clinic.",
+          "feedback": "They may be used for payment. The question is how much."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which of the three questions is this about?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For payment, only what is needed for the purpose may be sent.",
+      "difficulty": 3.4,
+      "sources": ["hhs-summary", "hhs-needed"]
+    },
+    {
+      "id": "check-abuse",
+      "type": "choice",
+      "skills": ["health.team.privacy-consent"],
+      "prompt": "A patient told you that her caregiver shuts her in. You told the nurse. The nurse says: “She makes things up. Forget it.” What now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Forget it, because the nurse knows her better.",
+          "feedback": "A suspicion has to be looked into, also if a person is often confused."
+        },
+        {
+          "id": "b",
+          "text": "Tell your friends, so that somebody helps.",
+          "feedback": "They can’t help her, and it is private."
+        },
+        {
+          "id": "c",
+          "text": "Tell the nurse in charge or the administrator."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who is above this nurse?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In the US, state laws require nursing assistants to report a suspicion that a child, an older person or an adult who can’t protect themselves is abused or neglected. One person waving it off does not end that duty.",
+      "difficulty": 2.9,
+      "sources": ["na-duties"]
+    },
+    {
+      "id": "check-signed",
+      "type": "choice",
+      "skills": ["health.team.privacy-consent"],
+      "prompt": "What makes a signature on a form real consent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The person understood it and was free to say no."
+        },
+        {
+          "id": "b",
+          "text": "The form was written by a lawyer, and it is complete.",
+          "feedback": "The best form does not help if nobody understands it."
+        },
+        {
+          "id": "c",
+          "text": "A relative was watching.",
+          "feedback": "That does not show what the person understood."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What has to happen before somebody signs?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The talk is what counts. The form only records it.",
+      "difficulty": 2.9,
+      "sources": ["consent", "choice"]
+    },
+    {
+      "id": "check-refuse",
+      "type": "choice",
+      "skills": ["health.team.privacy-consent"],
+      "prompt": "Mr. Weiss, 80, has a clear mind. He refuses an operation that his daughter wants him to have. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The daughter decides, because she is worried about him and means well.",
+          "feedback": "A relative speaks for a person only if the person can’t."
+        },
+        {
+          "id": "b",
+          "text": "His no counts, and the doctor should ask for his reasons."
+        },
+        {
+          "id": "c",
+          "text": "The team can go ahead, because it is good for him.",
+          "feedback": "That would be force."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Can he decide for himself?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He understands his situation, so he decides. Asking for the reasons is not pressure: perhaps he is afraid of something that can be solved.",
+      "difficulty": 3.4,
+      "sources": ["consent", "choice"]
+    },
+    {
+      "id": "check-teach-back",
+      "type": "choice",
+      "skills": ["health.team.privacy-consent"],
+      "prompt": "You explained how to use a walker. How do you check that the person understood?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Is everything clear?”",
+          "feedback": "Many people just say yes."
+        },
+        {
+          "id": "b",
+          "text": "“Here is a sheet. Read it, please.”",
+          "feedback": "You still don’t know what was understood."
+        },
+        {
+          "id": "c",
+          "text": "“Show me how you would get up with it.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How can you see it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With your hands or in your own words: what a person shows, they have understood.",
+      "difficulty": 2.4,
+      "sources": ["choice"]
+    },
+    {
+      "id": "check-sbar",
+      "type": "order",
+      "skills": ["health.team.speak-up"],
+      "prompt": "Put the report into the order of SBAR.",
+      "entries": [
+        {
+          "id": "s",
+          "text": "“Mrs. Yang in room 2 has thrown up three times.”"
+        },
+        {
+          "id": "b",
+          "text": "“She started a new medicine this morning.”"
+        },
+        {
+          "id": "a",
+          "text": "“She seems weak to me, and I am worried.”"
+        },
+        {
+          "id": "r",
+          "text": "“Could you look at her in the next ten minutes?”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Now, before, what I think, what I ask for.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Situation, background, assessment, request.",
+      "difficulty": 2.9,
+      "sources": ["pocket"]
+    },
+    {
+      "id": "check-vague",
+      "type": "choice",
+      "skills": ["health.team.speak-up"],
+      "prompt": "Which request gets help fastest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Could someone maybe have a look at some point?”",
+          "feedback": "Who, and when?"
+        },
+        {
+          "id": "b",
+          "text": "“Come to room 2 now. Mrs. Yang can’t breathe well.”"
+        },
+        {
+          "id": "c",
+          "text": "“I don’t want to disturb you, but it’s a bit odd.”",
+          "feedback": "The nurse can’t tell from this how urgent it is."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the other person have to know to act?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says where, when and why.",
+      "difficulty": 2.9,
+      "sources": ["pocket"]
+    },
+    {
+      "id": "check-number",
+      "type": "choice",
+      "skills": ["health.team.speak-up"],
+      "prompt": "A nurse says: “Walk with her for 10 minutes.” Which reply is a check-back?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Got it!”",
+          "feedback": "Nobody can tell what you got."
+        },
+        {
+          "id": "b",
+          "text": "“How is she today?”",
+          "feedback": "A good question, but it repeats nothing."
+        },
+        {
+          "id": "c",
+          "text": "“Walk with her for 10 minutes.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which reply repeats the message?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The nurse hears what you understood and can correct it.",
+      "difficulty": 2.4,
+      "sources": ["pocket"]
+    },
+    {
+      "id": "check-escalate",
+      "type": "choice",
+      "skills": ["health.team.speak-up"],
+      "prompt": "You told a doctor twice that the name on the bag is not the name on the wristband. The doctor says: “It will be fine,” and hangs up the bag. What now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Say: “Stop, this is a safety issue.” Get the nurse in charge at once."
+        },
+        {
+          "id": "b",
+          "text": "Write it in the chart, so that you are covered if something goes wrong.",
+          "feedback": "The bag is hanging. What does the patient need right now?"
+        },
+        {
+          "id": "c",
+          "text": "Trust the doctor, who has studied much longer.",
+          "feedback": "Studying does not change the name on the bag."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which steps are left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You said it twice. Now you ask clearly to stop, and bring in the next person before the bag runs.",
+      "difficulty": 3.4,
+      "sources": ["cus", "pocket"]
+    },
+    {
+      "id": "check-newest",
+      "type": "choice",
+      "skills": ["health.team.speak-up"],
+      "prompt": "Who in a team should speak up when something looks dangerous?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the person with the most experience",
+          "feedback": "They can overlook something, too."
+        },
+        {
+          "id": "b",
+          "text": "the person who is in charge",
+          "feedback": "They don’t see everything."
+        },
+        {
+          "id": "c",
+          "text": "anybody who notices it"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who might see it first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What counts is what you see, and not how long you have been there.",
+      "difficulty": 2.4,
+      "sources": ["pocket"]
+    }
+  ]
+}
