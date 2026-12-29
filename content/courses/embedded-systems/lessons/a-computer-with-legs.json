@@ -1,0 +1,368 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-computer-with-legs",
+  "title": "A computer with legs",
+  "summary": "See what is on a microcontroller, and switch single pins without touching the others.",
+  "skills": ["engineering.computer.pins-timers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The computer you never see",
+      "body": "A washing machine knows how full it is. A thermostat knows when to stop. A toy knows that you pressed its paw. In each of them sits a small computer that you never see. It has no screen and no keyboard. What it has are **pins**."
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course can do",
+      "body": "This course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs."
+    },
+    {
+      "id": "chip-scene",
+      "type": "scene",
+      "title": "One chip, one computer",
+      "cue": "show",
+      "target": "controller-board",
+      "model": "controller-board",
+      "view": "cutaway",
+      "step": "decide",
+      "body": "This is a **microcontroller** on its board. The processor, the memories, a converter and several timers are all on one piece of silicon. In “From gates to a computer”, each of these was a chip of its own.",
+      "sources": ["uno"]
+    },
+    {
+      "id": "needs",
+      "type": "text",
+      "title": "What it needs",
+      "body": "The chip needs a few helpers. A **voltage regulator** gives it a steady voltage. A **crystal** gives the beat, on a small board often 16 million ticks a second. A **reset button** starts the program again. The program stays in the memory without power, so the chip runs as soon as it is switched on.",
+      "sources": ["uno", "board"]
+    },
+    {
+      "id": "loop-pic",
+      "type": "image",
+      "title": "A program that never ends",
+      "image": {
+        "src": "media/main-loop.svg",
+        "alt": "A program as boxes: set up the pins once. Then read the pins, decide, set the pins. From there, an arrow leads back to “read the pins”, again and again."
+      },
+      "body": "An app ends when you close it. The program of a microcontroller never ends. First it sets up its pins: some are inputs, some are outputs. Then it goes round and round: read, decide, set. This is the **main loop**."
+    },
+    {
+      "id": "try-loop",
+      "type": "check",
+      "title": "In which order?",
+      "item": {
+        "id": "loop-order",
+        "type": "order",
+        "skills": ["engineering.computer.pins-timers"],
+        "prompt": "A chip controls a fan. Put the parts of its program in order.",
+        "entries": [
+          {
+            "id": "setup",
+            "text": "Make one pin an input and one an output."
+          },
+          {
+            "id": "read",
+            "text": "Read the sensor at the input pin."
+          },
+          {
+            "id": "decide",
+            "text": "Compare the reading with the limit."
+          },
+          {
+            "id": "set",
+            "text": "Switch the output pin on or off."
+          },
+          {
+            "id": "again",
+            "text": "Go back to the reading."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What has to happen only once?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The pins are set up once. Then the loop runs: read, decide, set, and again.",
+        "difficulty": 3.2
+      },
+      "others": [
+        {
+          "id": "loop-direction",
+          "type": "choice",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "A chip reads a button and lights a lamp. How must its two pins be set up?",
+          "options": [
+            {
+              "id": "a",
+              "text": "both as outputs",
+              "feedback": "The chip must read the button."
+            },
+            {
+              "id": "b",
+              "text": "button as input, lamp as output"
+            },
+            {
+              "id": "c",
+              "text": "button as output, lamp as input",
+              "feedback": "Look from the side of the chip: what comes in?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What goes into the chip, and what comes out?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The chip reads the button and drives the lamp.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "loop-ticks",
+          "type": "numeric",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "A chip runs at 16 million ticks a second. One round of its loop takes 0.4 ms. How many ticks is that?",
+          "answer": 6400,
+          "unit": "ticks",
+          "hints": [
+            {
+              "text": "How many ticks fit into 1 ms?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "16 million a second are 16,000 in each millisecond. $16{,}000 \\times 0.4 = 6{,}400$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 6400000,
+              "feedback": "A millisecond is a thousandth of a second."
+            },
+            {
+              "answer": 40000,
+              "feedback": "Multiply by 0.4. Do not divide."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "register",
+      "type": "text",
+      "title": "A bit for each pin",
+      "body": "How does a program switch a pin? The pins belong to a **register**, one bit for each pin. Bit 0 stands for pin 0, bit 1 for pin 1, and so on. Write a 1 into a bit, and its pin goes up to 5 V. Write a 0, and it goes down to 0 V. Bit $n$ is worth $2^n$. So bit 3 is worth 8."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The register holds 1001 0010. A motor hangs on pin 7, a valve on pin 4 and a lamp on pin 1. You want to light a second lamp on pin 2. What do you write?",
+      "work": [
+        "Bit 2 is worth $2^2 = 4$, or 0000 0100.",
+        "Join old value and new bit with OR: 1001 0010 OR 0000 0100 = 1001 0110.",
+        "To switch the lamp off again, join with AND: 1001 0110 AND 1111 1011."
+      ],
+      "answer": "1001 0110. If you wrote only 0000 0100, the lamp would light, and the motor and the valve would stop."
+    },
+    {
+      "id": "try-bits",
+      "type": "check",
+      "title": "One pin only",
+      "item": {
+        "id": "bits-on",
+        "type": "numeric",
+        "skills": ["engineering.computer.pins-timers"],
+        "prompt": "A register holds 1010 0001, which is 161. You switch on pin 3, and leave all others as they are. Which value does the register hold now? Write it as a normal number.",
+        "answer": 169,
+        "hints": [
+          {
+            "text": "How much is bit 3 worth?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Bit 3 is worth 8, and it was 0. $161 + 8 = 169$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 8,
+            "feedback": "All the other pins went off now."
+          },
+          {
+            "answer": 164,
+            "feedback": "Bit 3 is worth $2^3$, not 3."
+          },
+          {
+            "answer": 165,
+            "feedback": "Count the bits from 0. Bit 2 is worth 4."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "bits-value",
+          "type": "numeric",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "Only pin 5 of eight is on. Which value does the register hold? Write it as a normal number.",
+          "answer": 32,
+          "hints": [
+            {
+              "text": "Bit 0 is worth 1, bit 1 is worth 2.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2^5 = 32$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 16,
+              "feedback": "Count from 0. This is bit 4."
+            },
+            {
+              "answer": 5,
+              "feedback": "The bit is worth $2^5$."
+            }
+          ]
+        },
+        {
+          "id": "bits-both",
+          "type": "numeric",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "A register holds 1011 0100, which is 180. In one step, you switch pin 4 off and pin 0 on. Which value does it hold now? Write it as a normal number.",
+          "answer": 165,
+          "hints": [
+            {
+              "text": "What are these two bits worth?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Bit 4 is worth 16, and bit 0 is worth 1. $180 - 16 + 1 = 165$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 197,
+              "feedback": "Pin 4 goes *off*."
+            },
+            {
+              "answer": 164,
+              "feedback": "Pin 0 goes on, too."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull",
+      "type": "text",
+      "title": "A pin that hangs in the air",
+      "body": "One trap waits at the inputs. A button that is open joins the pin to nothing. Then the pin **floats**, and reads 0 or 1 by chance. So a resistor leads from the pin to 5 V. Now it reads 1 while nobody presses. The button joins the pin to ground, so it reads 0 when pressed. Many chips have such a **pull-up resistor** inside.",
+      "sources": ["pins"]
+    },
+    {
+      "id": "try-pull",
+      "type": "check",
+      "title": "What does it tell you?",
+      "item": {
+        "id": "pull-read",
+        "type": "choice",
+        "skills": ["engineering.computer.pins-timers"],
+        "prompt": "A pin has a pull-up resistor. A door switch joins the pin to ground while the door is *closed*. The pin reads 1. What do you know?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The door is closed, and the switch works.",
+            "feedback": "Then the switch would pull the pin down to 0."
+          },
+          {
+            "id": "b",
+            "text": "The pin floats, so it says nothing at all.",
+            "feedback": "The resistor holds it at 5 V."
+          },
+          {
+            "id": "c",
+            "text": "The door is open, or the wire is cut."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What pulls the pin down?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Nothing pulls the pin down. An open door does this, and so does a cut wire.",
+        "difficulty": 3.2
+      },
+      "others": [
+        {
+          "id": "pull-why",
+          "type": "choice",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "A button joins a pin to ground. There is no resistor. What does the pin read while nobody presses?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0 or 1, by chance"
+            },
+            {
+              "id": "b",
+              "text": "always 0, because no current flows",
+              "feedback": "Nothing joins it to ground now."
+            },
+            {
+              "id": "c",
+              "text": "always 1, because it is not pressed",
+              "feedback": "Nothing joins it to 5 V."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the pin joined to?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The pin hangs in the air. A resistor to 5 V would hold it.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "pull-safe",
+          "type": "choice",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "A guard door of a saw has a switch. A cut wire must look like an *open* door, so that the saw stops. The pin has a pull-up resistor. When must the switch be closed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "while the door is open",
+              "feedback": "Then a cut wire would look like a closed door."
+            },
+            {
+              "id": "b",
+              "text": "while the door is closed"
+            },
+            {
+              "id": "c",
+              "text": "always, whatever the door does",
+              "feedback": "Then it tells nothing about the door."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the pin read with a cut wire?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Closed door: the pin reads 0. Open door or cut wire: it reads 1, and the saw stops.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Counting ticks”. The chip learns to tell the time."
+    }
+  ]
+}
