@@ -540,6 +540,28 @@ describe('the hand bath of Energy moves', () => {
     expect(session.isDone('read-three')).toBe(false)
     expect(session.feedback?.text).toMatch(/empty the beaker into the sink/i)
   })
+
+  it('does not take the amount of try 1 again for try 3', async () => {
+    const { session, upTo, act, attempt } = await startLab('energy-moves', 'hand-bath')
+    upTo('pour-three')
+    for (let i = 0; i < 2; i++) act('beaker', 'use', 'water')
+    expect(session.isDone('pour-three')).toBe(false)
+    expect(session.feedback).toBeUndefined()
+    attempt('pour-three')
+    expect(session.isDone('pour-three')).toBe(true)
+  })
+
+  it('talks about the time when the amount fits and the time does not', async () => {
+    const { session, upTo, act } = await startLab('energy-moves', 'hand-bath')
+    upTo('read-three')
+    act('beaker', 'use', 'timer')
+    act('beaker', 'measure', 'thermometer')
+    expect(session.isDone('read-three')).toBe(false)
+    expect(session.feedback?.text).toContain('look at the time')
+    act('beaker', 'use', 'timer')
+    act('beaker', 'measure', 'thermometer')
+    expect(session.isDone('read-three')).toBe(true)
+  })
 })
 
 describe('the two cards of Follow and explain', () => {
@@ -654,6 +676,36 @@ describe('the lab of Work with large numbers', () => {
     attempt('row-ones')
     expect(session.isDone('row-tens')).toBe(true)
     expect(session.isDone('row-ones')).toBe(true)
+  })
+})
+
+describe('the lab of Read for meaning', () => {
+  const lab = () => startLab('read-for-meaning', 'evidence-chart')
+
+  it('says nothing untrue about a right sentence on the wrong claim', async () => {
+    const { session, upTo, act } = await lab()
+    upTo('place-hunted')
+    for (const line of ['line-hunted', 'line-few']) {
+      act('claim-two', 'place', line)
+      expect(session.feedback).toMatchObject({
+        kind: 'miss',
+        text: expect.stringMatching(/^Does the sentence on this chart back up its claim/),
+      })
+      act(line, 'pick-up')
+    }
+  })
+
+  it('tells about a sentence too many and does not end while it lies there', async () => {
+    const { session, world, upTo, attempt, act } = await lab()
+    upTo('place-missing')
+    act('claim-one', 'place', 'line-today')
+    expect(session.feedback).toMatchObject({ kind: 'miss' })
+    attempt('place-missing')
+    attempt('place-hidden')
+    expect(session.result).toBeFalsy()
+    act('line-today', 'pick-up')
+    world.perform('put-back:line-today')
+    expect(session.result).toBeTruthy()
   })
 })
 

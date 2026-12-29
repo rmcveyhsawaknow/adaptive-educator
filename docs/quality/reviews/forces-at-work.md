@@ -1,8 +1,8 @@
 # Review of Forces at work
 
 - Verdict: passed
-- Fingerprint: d9427b779d971c4b
-- Reviewed: 2026-12-28
+- Fingerprint: 0409422dda3d377e
+- Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/218#issuecomment-8159861928
 
@@ -28,6 +28,7 @@
 | Same lab, names | "Cart, 0.5 kg" and "Weight, 0.5 kg" read badly and could mislead | Fix first | [#400](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/400) |
 | Same lab, step 'slow-angle' | The result of the lab was hidden in a long instruction | Can wait | [#400](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/400) |
 | Lesson "It pushes back" | The source never named the soft zone of a car | Can wait | [#400](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/400) |
+| Sample answer in "Uneven pressure" | It stated facts without a source | Fix first | [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993) |
 
 ## Not checked
 
@@ -40,3 +41,4 @@
 
 - The study model of a bike helmet came in with [#537](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/537), before the recheck. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/218#issuecomment-8161030811).
 - 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
+- 2026-12-29, [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): floors in the check and a new open question ([#987](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/987), [#988](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/988)). The lessons and the check were played in 3D and flat. No safety text changed, so the sign-off stays. The OpenStax pages were replaced, and each new page was opened. Two right facts go beyond the pages that they name. The new pages do not name iron. A page of the [University of Iowa](https://pressbooks.uiowa.edu/science-methods-iii/chapter/magnetism/) says that iron becomes magnetic near a magnet, which is why it is pulled. What a newton is was checked in [Wikipedia](<https://en.wikipedia.org/wiki/Newton_(unit)>). Naming these pages can wait.
