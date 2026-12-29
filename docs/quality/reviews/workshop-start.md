@@ -1,10 +1,10 @@
 # Review of Welcome to the workshop
 
 - Verdict: passed
-- Fingerprint: 987df258aad25061
+- Fingerprint: 246c6a46d68a954e
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/212#issuecomment-8185783471
+- Owner sign-off: missing for the changes of #1178
 
 ## Points
 
@@ -32,7 +32,6 @@
 - No shop teacher has read the course.
 - A learner can miss four of the seven questions on hazards and signs in the assessment and still pass, if everything else is right. The floors ask for at least one right answer on each of the two.
 - In `cut-in-order`, a line on one board and another board in the vise both count. The room explains what to do next.
-- The lab `walk-the-shop` says that the breaker feeds the shop, and the room says that it feeds the practice board. That needs a change in the room, [#1076](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1076).
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
@@ -43,3 +42,4 @@
 - 2026-12-29: gaps of [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. What is left is named there or under “Not checked”. In `walk-the-shop`, new hazards stop each close look without safety glasses. In `cut-in-order`, the line may be drawn before or after the board goes into the vise, and a board that is cut too short is noticed. The question `saw-job` no longer tells children to sweep up fine dust. The new question `two-hazards` has two right answers, and the check has floors. Both labs were played without the glasses, in both orders, and with boards cut too short and too long. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. Safety sentences and hazards changed. The owner [signed them](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/212#issuecomment-8185783471) on 2026-12-29. The rest of the safety text was [signed before](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/212#issuecomment-8133594330).
 - 2026-12-29: the safety rule `stays` of [#1119](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1119) was added. In `cut-in-order` and `walk-the-shop`, the safety glasses have to be on until the end. In both labs, each worn item was taken off before each later step and put on again, and the labs could always be finished. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. No safety sentence has changed, so the sign-off of the owner still holds.
 - 2026-12-29: points of [#1165](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1165) were fixed. The new question of the check and the example in `first-next-last` were read. The story of `sign-true` is now another one than that of `fix-plan`, so it gives nothing away. The summary of the check gives the right number of questions. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. No safety sentence has changed, so the sign-off of the owner still holds.
+- 2026-12-29: the rooms of the workshop changed for [#1178](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1178). In both labs, the warning at the breaker now says that the switch feeds the practice board, as the room does. The goal and the step `find-power` of `walk-the-shop` say the same. In `cut-in-order`, a board that was cut too short can be changed for a new one, which was played. Switching the breaker is still stopped. Both labs and the task were played in order, and `walk-the-shop` in another order. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. Safety content changed, so the owner has to sign it.
