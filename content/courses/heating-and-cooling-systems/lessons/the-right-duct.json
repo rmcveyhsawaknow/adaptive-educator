@@ -1,0 +1,293 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-right-duct",
+  "title": "The right duct",
+  "summary": "Choose a duct that carries the air without noise, and find what slows it down.",
+  "skills": ["practical.climate-systems.air-flow"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-flow",
+        "type": "numeric",
+        "skills": ["practical.climate-systems.air-flow"],
+        "prompt": "A duct is 12 inches wide and 12 inches high. The air moves 650 feet a minute. How large is the air flow, in cfm?",
+        "answer": 650,
+        "unit": "cfm",
+        "hints": [
+          {
+            "text": "How many square feet are 12 by 12 inches?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 by 12 inches is exactly 1 square foot. 1 × 650 = 650 cfm.",
+        "difficulty": 2.9,
+        "sources": ["achr-air"],
+        "mistakes": [
+          {
+            "answer": 93600,
+            "feedback": "You used square inches. Divide by 144."
+          },
+          {
+            "answer": 7800,
+            "feedback": "Both sides are 1 foot long."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What was left in the truck",
+      "body": "A new bedroom is at the end of a long hall. The builder has some 6-inch pipe left. “Air is air,” he says. “It will get there.” It does, with a whistle, and only half of what the room needs. What did he not work out?"
+    },
+    {
+      "id": "limits-speed",
+      "type": "text",
+      "title": "Turn it around",
+      "body": "To choose a duct, turn the formula around:\n\n*area = air flow ÷ speed*\n\nYou know the flow that a room needs. You choose the speed. If it is too fast, the air is loud, and the fan has to push hard. A common guide for homes sets these *highest* speeds:\n\n- 900 feet a minute in ducts that bring air to the rooms (supply)\n- 700 feet a minute in ducts that bring it back (return)\n\nSlower is quieter, but the duct gets larger.",
+      "sources": ["gba-speed"]
+    },
+    {
+      "id": "round-area",
+      "type": "image",
+      "title": "Round ducts",
+      "image": {
+        "src": "media/rounds.svg",
+        "alt": "Three round ducts from the front. 6 inches wide: 28 square inches. 8 inches: 50. 12 inches: 113."
+      },
+      "body": "For a round duct, the area is π times the radius squared. Look at 6 and 12 inches: twice as wide, but *four times* the area. So a small step in size makes a large difference.\n\nThese areas are in square inches. Divide by 144 for square feet."
+    },
+    {
+      "id": "friction",
+      "type": "text",
+      "title": "What holds the air back",
+      "body": "The formula alone is not enough. Air rubs along the walls. Long ducts, sharp bends and squeezed pipes hold it back. The fan can push only so hard. This push is called **static pressure**, and is measured in inches of water.\n\n- A soft pipe that is squeezed together a little, by 15 percent, can hold the air back four to eight times as much.\n- A filter that takes more than 0.1 inches of water should be changed, unless its maker gives another number.\n- In an average house, about a quarter of the air gets lost through leaks in the ducts.\n\nFor a real house, designers use a full method, such as Manual D. Your number is the first check.",
+      "sources": ["ducts"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A return duct has to carry 1,400 cfm. The space above the ceiling lets you build only 12 inches high. How wide does it have to be?",
+      "work": [
+        "The highest speed for a return is 700 feet a minute.",
+        "Area: 1,400 ÷ 700 = 2 square feet.",
+        "2 × 144 = 288 square inches. 288 ÷ 12 = 24 inches."
+      ],
+      "answer": "At least 24 inches wide. A wider duct would be quieter.",
+      "sources": ["gba-speed"]
+    },
+    {
+      "id": "try-size",
+      "type": "check",
+      "title": "Choose the size",
+      "item": {
+        "id": "supply-width",
+        "type": "numeric",
+        "skills": ["practical.climate-systems.air-flow"],
+        "prompt": "A supply duct has to carry 900 cfm at 900 feet a minute. It is 8 inches high. How wide does it have to be, in inches?",
+        "answer": 18,
+        "unit": "inches",
+        "hints": [
+          {
+            "text": "Find the area in square feet first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "900 ÷ 900 = 1 square foot. This is 144 square inches. 144 ÷ 8 = 18 inches.",
+        "difficulty": 2.9,
+        "sources": ["gba-speed"],
+        "mistakes": [
+          {
+            "answer": 0.125,
+            "feedback": "You divided square feet by inches. Use square inches."
+          },
+          {
+            "answer": 1.5,
+            "feedback": "This is in feet. Give it in inches."
+          },
+          {
+            "answer": 12,
+            "feedback": "This is right for a square duct. This one is 8 inches high."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "area-350",
+          "type": "numeric",
+          "skills": ["practical.climate-systems.air-flow"],
+          "prompt": "A return duct has to carry 350 cfm at 700 feet a minute. How large is its area, in square feet?",
+          "answer": 0.5,
+          "unit": "square feet",
+          "hints": [
+            {
+              "text": "Divide the flow by the speed.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "350 ÷ 700 = 0.5 square feet.",
+          "difficulty": 2.4,
+          "sources": ["gba-speed"],
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "Divide the flow by the speed, not the other way around."
+            },
+            {
+              "answer": 245000,
+              "feedback": "Divide. Don’t multiply."
+            }
+          ]
+        },
+        {
+          "id": "two-eights",
+          "type": "choice",
+          "skills": ["practical.climate-systems.air-flow"],
+          "prompt": "A plan asks for one round duct of 12 inches. The store has only 8 inches. Can two of them replace it, at the same speed?",
+          "image": {
+            "src": "media/rounds.svg",
+            "alt": "Three round ducts from the front. 6 inches wide: 28 square inches. 8 inches: 50. 12 inches: 113."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes. Together they are 16 inches wide.",
+              "feedback": "Compare the areas, not the widths."
+            },
+            {
+              "id": "b",
+              "text": "Yes. Two are always better than one.",
+              "feedback": "Add up their areas."
+            },
+            {
+              "id": "c",
+              "text": "No. Together they have less area."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Add up the areas.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "50 + 50 = 100 square inches, but the large one has 113. And two pipes have more wall for the air to rub on.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "try-slow",
+      "type": "check",
+      "title": "What slows it down?",
+      "item": {
+        "id": "squeezed-flex",
+        "type": "choice",
+        "skills": ["practical.climate-systems.air-flow"],
+        "prompt": "One room gets little air. In the attic, you find that its soft pipe is squeezed where it goes through a narrow gap. What is the best repair?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Give the pipe room, and pull it straight."
+          },
+          {
+            "id": "b",
+            "text": "Put in a stronger fan.",
+            "feedback": "The tight place would still be there."
+          },
+          {
+            "id": "c",
+            "text": "Close the vents in the other rooms.",
+            "feedback": "This makes the fan push harder."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is the reason?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A small squeeze holds the air back a lot. Take away the reason, and then measure the flow again.",
+        "difficulty": 2.9,
+        "sources": ["ducts"]
+      },
+      "others": [
+        {
+          "id": "filter-drop",
+          "type": "choice",
+          "skills": ["practical.climate-systems.air-flow"],
+          "prompt": "A filter takes 0.3 inches of water. Its maker gives no other limit. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing. A third of an inch is little.",
+              "feedback": "For air in a house, it is a lot."
+            },
+            {
+              "id": "b",
+              "text": "Change it, and measure again."
+            },
+            {
+              "id": "c",
+              "text": "Take it out, and leave it out.",
+              "feedback": "Then the dust gets into the coil."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is the limit?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without another number from the maker, more than 0.1 inches is too much. A new filter lets the air through again.",
+          "difficulty": 2.4,
+          "sources": ["ducts"]
+        },
+        {
+          "id": "quarter-lost",
+          "type": "choice",
+          "skills": ["practical.climate-systems.air-flow"],
+          "prompt": "The fan moves 1,200 cfm, but only 900 cfm come out of the vents. The ducts run through a hot attic. Where should the work start?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at the refrigerant",
+              "feedback": "It has nothing to do with this loss."
+            },
+            {
+              "id": "b",
+              "text": "at a larger unit",
+              "feedback": "It would lose air as well."
+            },
+            {
+              "id": "c",
+              "text": "at the joints of the ducts"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where can the air get out?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "300 of 1,200 cfm are a quarter. This much gets lost in an average house. Close the leaks first.",
+          "difficulty": 3.4,
+          "sources": ["ducts"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The air is right now. In “Find the leak”, you hunt for refrigerant that got out."
+    }
+  ]
+}
