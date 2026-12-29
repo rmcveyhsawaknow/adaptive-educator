@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "order-the-plants",
+  "title": "How many young plants must we order?",
+  "industry": "environment-climate",
+  "skills": ["science.ecology.restoration"],
+  "scenario": "A company restores a riverbank. The contract asks for 8,000 living plants after two years.",
+  "input": {
+    "ask": "What part of the young plants is alive after two years?",
+    "options": [
+      {
+        "label": "all",
+        "result": 8000,
+        "familiar": 8000,
+        "says": "Only if not one plant dies is the simple order enough."
+      },
+      {
+        "label": "80%",
+        "result": 10000,
+        "familiar": 8000,
+        "says": "On good soil with a fence, this is a fair guess."
+      },
+      {
+        "label": "50%",
+        "result": 16000,
+        "familiar": 8000,
+        "says": "Twice as many are needed. Perhaps a fence is cheaper."
+      },
+      {
+        "label": "25%",
+        "result": 32000,
+        "familiar": 8000,
+        "says": "Something is wrong with the place. Find the cause before you plant."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Plants to order",
+    "unit": "plants"
+  },
+  "method": {
+    "name": "Count the losses",
+    "about": "8,000 ÷ the part that lives."
+  },
+  "familiar": {
+    "name": "Order what the contract says",
+    "about": "8,000."
+  },
+  "leavesOut": [
+    "A dry summer can kill many more than expected.",
+    "Some plants also come by themselves.",
+    "It may be cheaper to protect plants than to order more."
+  ],
+  "numbers": "made-up"
+}

@@ -1,0 +1,299 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "use-it-and-keep-it",
+  "title": "Use it and keep it",
+  "summary": "Calculate how much wood a forest can give for good, and compare ways to manage land.",
+  "skills": ["science.ecology.land-and-fire"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-repeat",
+        "type": "choice",
+        "skills": ["science.ecology.land-and-fire"],
+        "prompt": "Why must thinning and burning be repeated after some years?",
+        "options": [
+          {
+            "id": "a",
+            "text": "New young trees and needles build up again."
+          },
+          {
+            "id": "b",
+            "text": "The law allows only a small fire each time.",
+            "feedback": "It is about growth, not about law."
+          },
+          {
+            "id": "c",
+            "text": "The first fire never works.",
+            "feedback": "It works, but not for good."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What grows after a fire?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After ten years, less than half of the effect was left.",
+        "difficulty": 2.9,
+        "sources": ["treat"]
+      }
+    },
+    {
+      "id": "k",
+      "type": "text",
+      "title": "Take only the interest",
+      "body": "A forest is like a savings account that pays interest. If you take only what grows in a year, the forest lasts. This is called **sustained yield**. In the simplest case, you cut the trees at a fixed age, the **rotation**:\n\n*area to cut each year = whole area ÷ rotation*\n\nRotations are often between 20 and 100 years. In the United States as a whole, the forests that can be used for wood grow about twice as much each year as is taken out. But this is an average. In parts of the Rocky Mountains, so many trees die that a forest may even lose wood.",
+      "sources": ["wisc-forest", "fs-report"]
+    },
+    {
+      "id": "ages",
+      "type": "image",
+      "title": "The best age, for wood",
+      "image": {
+        "src": "media/ages.svg",
+        "alt": "Table of a forest: age, wood in cords for each acre, and wood for each year. 20: 10, 0.5. 40: 60, 1.5. 60: 120, 2.0. 80: 152, 1.9. 100: 170, 1.7."
+      },
+      "body": "When should you cut? Divide the wood by the age. This gives the wood for each year of waiting. Here it is highest at 60 years. If you cut earlier, you waste the best years of growth. If you wait longer, the forest gives a little less wood each year, but it does more for owls, moss and carbon. (The numbers are made up.)"
+    },
+    {
+      "id": "ways",
+      "type": "text",
+      "title": "Three ways to cut",
+      "body": "There are several ways to cut:\n\n- **Clear-cut**: all trees at once, often on 20 to 100 hectares. It is cheap, and trees that need full sun grow back well. But the soil lies open, and the forest’s animals must go.\n- **Shelterwood**: most trees are cut, and some stay for years to give seeds and shade.\n- **Selection**: only single trees or small groups are cut. The forest stays a forest. This costs more, and it means going in often.\n\nWhichever way is chosen, a strip along streams should stay uncut. And some old and dead trees should stay for birds and beetles.",
+      "sources": ["wisc-forest"]
+    },
+    {
+      "id": "costa",
+      "type": "text",
+      "title": "A country turns around",
+      "body": "Laws and money can turn a country around. In 1950, forests covered more than half of Costa Rica. A few decades later, it was only about a quarter. The estimates differ. In the 1980s, the price of beef fell, and some pastures were left to grow over. In the 1990s, clearing natural forest was forbidden, and since 1997 the country has paid landowners who keep or plant trees. Now about half the country is forest again. How much did the payments do, and how much the law, or the price of beef? When several things change at once, it is hard to tell.",
+      "sources": ["costa-pay", "costa-now", "costa-fao"]
+    },
+    {
+      "id": "sides",
+      "type": "text",
+      "title": "Share or spare?",
+      "body": "Most land has to do many jobs: wood, food, water, homes, jobs, wild animals, quiet. Some people want to *share* land: use all of it gently. Others want to *spare* land: use some of it hard, and leave the rest alone. Both can be right in different places. Ask who gains, who pays, who has old rights to the land, and who was not asked."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A town owns 2,400 acres of forest with a rotation of 80 years. Each acre gives 30 cords of wood when it is cut. How much can it cut each year? (The numbers are made up.)",
+      "work": ["Area: 2,400 ÷ 80 = 30 acres a year.", "Wood: 30 × 30 = 900 cords a year."],
+      "answer": "30 acres and 900 cords, year after year. When the last part is cut, the first one is 80 years old again."
+    },
+    {
+      "id": "try-yield",
+      "type": "check",
+      "title": "For good",
+      "item": {
+        "id": "yield-area",
+        "type": "numeric",
+        "skills": ["science.ecology.land-and-fire"],
+        "prompt": "A company has 9,000 acres and wants to cut each part every 60 years. How many acres can it cut each year for good?",
+        "answer": 150,
+        "unit": "acres",
+        "hints": [
+          {
+            "text": "Every part gets its turn once in 60 years.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9,000 ÷ 60 = 150.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 540000,
+            "feedback": "Divide, and do not multiply."
+          },
+          {
+            "answer": 60,
+            "feedback": "These are the years."
+          },
+          {
+            "answer": 9000,
+            "feedback": "Then all would be gone in one year."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "best-age",
+          "type": "numeric",
+          "skills": ["science.ecology.land-and-fire"],
+          "prompt": "An acre holds 40 cords of wood at 40 years, 75 at 50 years and 84 at 60 years. At which age is the wood for each year highest?",
+          "answer": 50,
+          "unit": "years",
+          "hints": [
+            {
+              "text": "Divide the wood by the age.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "40 ÷ 40 = 1.0, 75 ÷ 50 = 1.5 and 84 ÷ 60 = 1.4.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "There is more wood in all, but not for each year of waiting."
+            },
+            {
+              "answer": 40,
+              "feedback": "Work it out for all three ages."
+            },
+            {
+              "answer": 1.5,
+              "feedback": "This is the wood for each year. At which age?"
+            }
+          ]
+        },
+        {
+          "id": "interest",
+          "type": "choice",
+          "skills": ["science.ecology.land-and-fire"],
+          "prompt": "A forest grows 500 cords a year. The owner takes 700. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The forest grows faster to make up for it.",
+              "feedback": "Fewer trees grow less wood."
+            },
+            {
+              "id": "b",
+              "text": "The forest shrinks, and later it grows less."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, as long as new trees are planted.",
+              "feedback": "They need decades until they give wood."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens to savings if you take more than the interest?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is like taking more than the interest from an account.",
+          "difficulty": 2.4
+        }
+      ]
+    },
+    {
+      "id": "try-way",
+      "type": "check",
+      "title": "Fit the way to the place",
+      "item": {
+        "id": "which-cut",
+        "type": "choice",
+        "skills": ["science.ecology.land-and-fire"],
+        "prompt": "A steep slope lies above a stream with trout. The owner needs some wood. Which way fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a clear-cut of the whole slope in one winter",
+            "feedback": "The bare soil would wash into the stream."
+          },
+          {
+            "id": "b",
+            "text": "a shelterwood cut down to the edge of the stream",
+            "feedback": "Then the shade and the roots along the water are gone."
+          },
+          {
+            "id": "c",
+            "text": "selection cutting, with an uncut strip along the stream"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What holds the soil on a steep slope?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The roots hold the soil, and the shade keeps the water cold.",
+        "difficulty": 2.9,
+        "sources": ["wisc-forest"]
+      },
+      "others": [
+        {
+          "id": "clear-why",
+          "type": "choice",
+          "skills": ["science.ecology.land-and-fire"],
+          "prompt": "What speaks *for* a clear-cut in some forests?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Some trees grow back only in full sun."
+            },
+            {
+              "id": "b",
+              "text": "It leaves the most homes for birds of old forests.",
+              "feedback": "It leaves the fewest."
+            },
+            {
+              "id": "c",
+              "text": "It costs more, so it gives more jobs for good.",
+              "feedback": "It is the cheapest way."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What reaches the ground after a clear-cut?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Aspen and many pines are like this. Its size and place still matter.",
+          "difficulty": 2.4,
+          "sources": ["wisc-forest"]
+        },
+        {
+          "id": "average",
+          "type": "choice",
+          "skills": ["science.ecology.land-and-fire"],
+          "prompt": "“US forests grow twice as much wood as is cut. So more can be cut in our valley.” What is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing. The number is from the government.",
+              "feedback": "The number is right, but does it fit the claim?"
+            },
+            {
+              "id": "b",
+              "text": "The number is wrong, because forests are shrinking everywhere.",
+              "feedback": "It is about right for the whole country."
+            },
+            {
+              "id": "c",
+              "text": "numbers for this valley, where it may be quite different"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where was this number measured?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An average for a country says little about one place.",
+          "difficulty": 3.4,
+          "sources": ["fs-report"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now it is your turn: in the lab “Bring back the river woods”, you plan with a budget and check what it did."
+    }
+  ]
+}
