@@ -72,4 +72,4 @@ Three files are made by the build: `index.json` with all courses, `fields.json` 
 
 `context.content` reads course data (`src/app/content.ts`). `scripts/content-files.ts` puts the files of `content/` into the build and writes an index of the courses. A build has published courses only. `npm run dev` also shows drafts.
 
-A published course brings its source links into the build. Add each new host to `links` in `scripts/outbound-hosts.json`, as [privacy.md](privacy.md) describes.
+A published course brings its source links into the build. Add each new host to `scripts/outbound-hosts/<course-id>.json`, as [privacy.md](privacy.md) describes.

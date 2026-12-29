@@ -1,0 +1,303 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "no-sharp-edges",
+  "title": "No sharp edges",
+  "summary": "Find the burrs, and take them off with a file or a grinder that is set up right.",
+  "skills": ["practical.machining.edges"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-turns",
+        "type": "numeric",
+        "skills": ["practical.machining.drill-tap"],
+        "prompt": "A bit is 1/8 inch wide, and the edge may move 100 feet a minute. How many turns a minute does the rule give?",
+        "answer": 3200,
+        "unit": "turns/min",
+        "hints": [
+          {
+            "text": "Dividing by 1/8 is the same as multiplying by 8.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 × 100 ÷ 0.125 = 3,200.",
+        "difficulty": 1.2,
+        "sources": ["or-speed"],
+        "mistakes": [
+          {
+            "answer": 50,
+            "feedback": "You multiplied by 1/8. Divide by it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A cut from nowhere",
+      "body": "A finished part goes from hand to hand. The third person bleeds. Nobody saw anything on it. There was only a thin, bright line at the rim of a hole."
+    },
+    {
+      "id": "burrs",
+      "type": "image",
+      "title": "What a tool leaves",
+      "image": {
+        "src": "media/burrs.svg",
+        "alt": "A drilled hole in a steel plate, cut open. Small red points stick up at its upper rim, and larger ones stick out below, where the drill came out."
+      },
+      "body": "A tool pushes metal ahead of it. At the last moment, the metal bends away and is not cut. It stays as a thin, sharp **burr**. The longer one mostly stands where the tool came *out*.\n\nA burr can cut your fingers. And it stands up, so two parts do not lie flat on each other. So a drawing often says: *break all sharp edges*.",
+      "sources": ["burr-report", "burr-study", "osha-press"]
+    },
+    {
+      "id": "file",
+      "type": "text",
+      "title": "The file",
+      "body": "For most burrs, a **file** is enough.\n\n- Fix the part in a vise.\n- Use a file with a *handle that sits tight*. Below it is a spike. On a bare file, it can go into your palm.\n- Press on the way *forward* only. Lift the file on the way back.\n- Brush the chips out of its teeth with a stiff wire brush, a *file card*.",
+      "sources": ["files"]
+    },
+    {
+      "id": "gaps",
+      "type": "image",
+      "title": "The grinder has two gaps",
+      "image": {
+        "src": "media/gaps.svg",
+        "alt": "A grinding wheel from the side. A flat rest on the left ends 1/8 inch from it. A tongue on the guard above ends 1/4 inch from it, twice as far."
+      },
+      "body": "A **bench grinder** is quicker. Its wheel is made of hard grains that are baked together. It can crack and fly apart. Two small gaps protect you:\n\n- The **rest**, where the work lies, is no more than *1/8 inch* from the wheel. In a wider gap, the work can jam and break the wheel.\n- The **tongue** at the top is no more than *1/4 inch* from it. It holds back the pieces of a broken wheel.\n\nSome shops ask for smaller gaps. The wheel wears down, so the gaps grow. Check them *before* you switch on, with the wheel standing still.",
+      "sources": ["grinder", "grinder-rules"]
+    },
+    {
+      "id": "grind-safe",
+      "type": "text",
+      "title": "Before the sparks",
+      "body": "- Look the wheel over for cracks. Before a new one goes on, a trained person taps it and listens. This is the **ring test**. A good wheel rings, a cracked one sounds dull.\n- Wear safety glasses and hearing protection, and no gloves. If the grinder has no eye shields, wear a face shield, too.\n- Stand to the *side* when it starts.\n- Grind on the face of the wheel, and not on its flat side.\n- Never hold a piece shorter than *3 inches* by hand at the wheel.\n- *No aluminum, brass or copper* on a common bench grinder.\n- Switch it off, and *wait until it stands still* before you go away.",
+      "sources": ["grinder", "grinder-rules", "shop-rules"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You check a grinder. The gap at the rest is 3/32 inch, and the one at the tongue 5/16 inch. May you switch it on?",
+      "work": [
+        "The rest: 3/32 is less than 4/32, or 1/8. This one is fine.",
+        "The tongue: 5/16 is more than 4/16, or 1/4. This gap is too wide."
+      ],
+      "answer": "No. First set the tongue closer.",
+      "sources": ["grinder"]
+    },
+    {
+      "id": "try-gaps",
+      "type": "check",
+      "title": "Look at the gaps",
+      "item": {
+        "id": "gap-check",
+        "type": "choice",
+        "skills": ["practical.machining.edges"],
+        "prompt": "A grinder stands still. The rest is 3/16 inch from the wheel, the tongue 1/8 inch. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Switch on. Both are fine.",
+            "feedback": "Compare 3/16 with 1/8."
+          },
+          {
+            "id": "b",
+            "text": "Move the rest closer."
+          },
+          {
+            "id": "c",
+            "text": "Move the tongue away.",
+            "feedback": "1/8 inch is fine for the tongue. It may be up to 1/4."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Turn 1/8 into sixteenths.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3/16 is more than 1/8, so the work could be pulled into the gap. The tongue is close enough.",
+        "difficulty": 1.7,
+        "sources": ["grinder"]
+      },
+      "others": [
+        {
+          "id": "which-side",
+          "type": "choice",
+          "skills": ["practical.machining.edges"],
+          "prompt": "You drill right through a plate. Where do you look for the longer burr?",
+          "options": [
+            {
+              "id": "a",
+              "text": "inside, halfway down",
+              "feedback": "There the metal is cut on all sides."
+            },
+            {
+              "id": "b",
+              "text": "where the bit came out"
+            },
+            {
+              "id": "c",
+              "text": "at the edge of the plate",
+              "feedback": "The bit was never there."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where can the metal bend away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The last bit of metal bends away and stands up as a burr. Look at both rims, but at this one first.",
+          "difficulty": 1.2,
+          "sources": ["burr-report"]
+        },
+        {
+          "id": "wheel-new",
+          "type": "choice",
+          "skills": ["practical.machining.edges"],
+          "prompt": "A new wheel sounds dull when it is tapped. The shop needs it today. What is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Do not use it at all."
+            },
+            {
+              "id": "b",
+              "text": "Run it slowly at first.",
+              "feedback": "A cracked wheel can break at any speed."
+            },
+            {
+              "id": "c",
+              "text": "Put it on, and close the tongue a little more.",
+              "feedback": "The tongue helps, but nobody uses a bad wheel because of it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the sound tell you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A dull sound can mean a crack. Such a wheel can fly apart. It is thrown away.",
+          "difficulty": 2.2,
+          "sources": ["grinder", "grinder-rules"]
+        }
+      ]
+    },
+    {
+      "id": "try-file",
+      "type": "check",
+      "title": "File or grinder",
+      "item": {
+        "id": "no-handle",
+        "type": "choice",
+        "skills": ["practical.machining.edges"],
+        "prompt": "The only file left in the drawer has no handle. You need just three strokes. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wrap the end in a cloth.",
+            "feedback": "The spike goes through cloth."
+          },
+          {
+            "id": "b",
+            "text": "Find a handle first."
+          },
+          {
+            "id": "c",
+            "text": "Hold it in the middle.",
+            "feedback": "Then your fingers are at the teeth and at the burr."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is at the end of a bare file?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the file catches, your palm runs onto the spike. A handle takes a minute to put on.",
+        "difficulty": 1.7,
+        "sources": ["files"]
+      },
+      "others": [
+        {
+          "id": "file-way",
+          "type": "choice",
+          "skills": ["practical.machining.edges"],
+          "prompt": "When does a file cut?",
+          "options": [
+            {
+              "id": "a",
+              "text": "when you push it"
+            },
+            {
+              "id": "b",
+              "text": "when you pull it",
+              "feedback": "Its teeth look forward."
+            },
+            {
+              "id": "c",
+              "text": "both ways",
+              "feedback": "On the way back, it only gets dull."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which way do its teeth point?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The teeth point forward. So press when you push, and lift it on the way back.",
+          "difficulty": 1.2,
+          "sources": ["files"]
+        },
+        {
+          "id": "alu-grind",
+          "type": "choice",
+          "skills": ["practical.machining.edges"],
+          "prompt": "You have to round the edges of an aluminum plate. The bench grinder is free. What do you take?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the grinder, but only for a moment",
+              "feedback": "This wheel is not made for soft metals."
+            },
+            {
+              "id": "b",
+              "text": "the grinder, with more pressure",
+              "feedback": "This makes it worse."
+            },
+            {
+              "id": "c",
+              "text": "a file"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is aluminum allowed at this wheel?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Aluminum, brass and copper do not belong on a common grinding wheel. A file does it well.",
+          "difficulty": 2.2,
+          "sources": ["grinder"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Drills make round holes. How do you make a flat face, or a slot? In “The table moves”, the work goes past the tool."
+    }
+  ]
+}
