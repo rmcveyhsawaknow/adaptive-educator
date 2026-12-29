@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "new-rate",
+  "title": "How much is left when the rate rises?",
+  "industry": "government",
+  "skills": ["practical.logistics.duty-and-landed-cost"],
+  "scenario": "A city buys street lamps for 200 dollars each from abroad. Trip and truck cost 40 dollars a lamp. The budget is 27,000 dollars. The first plan was made without any duty. An officer asks what happens if a duty on the 200 dollars is introduced.",
+  "input": {
+    "ask": "What is the rate?",
+    "options": [
+      {
+        "label": "0%",
+        "result": 112,
+        "familiar": 112,
+        "says": "The first plan is right, if nothing changes."
+      },
+      {
+        "label": "10%",
+        "result": 103,
+        "familiar": 112,
+        "says": "Nine lamps fewer. One street stays dark."
+      },
+      {
+        "label": "15%",
+        "result": 100,
+        "familiar": 112,
+        "says": "Twelve lamps less than planned."
+      },
+      {
+        "label": "30%",
+        "result": 90,
+        "familiar": 112,
+        "says": "Now one lamp in five is missing."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Lamps the budget pays for",
+    "unit": "lamps",
+    "better": "more"
+  },
+  "method": {
+    "name": "Work out the landed cost",
+    "about": "27,000 ÷ (240 + rate × 200), whole lamps."
+  },
+  "familiar": {
+    "name": "Leave out the duty",
+    "about": "27,000 ÷ 240."
+  },
+  "leavesOut": [
+    "The seller may lower the price.",
+    "Lamps made in the country may cost less then.",
+    "The city also has to put them up."
+  ],
+  "numbers": "made-up"
+}

@@ -1,0 +1,286 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-good-place",
+  "title": "A good place for each thing",
+  "summary": "Give goods a place, so that people walk less and find things at once.",
+  "skills": ["practical.logistics.store-and-pick"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-reserve",
+        "type": "choice",
+        "skills": ["practical.logistics.when-to-reorder"],
+        "prompt": "What is safety stock for?",
+        "options": [
+          {
+            "id": "a",
+            "text": "for goods that nobody buys any more",
+            "feedback": "These should go."
+          },
+          {
+            "id": "b",
+            "text": "for the largest customer",
+            "feedback": "It is for everyone."
+          },
+          {
+            "id": "c",
+            "text": "for more sales or later goods than usual"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "When do you use it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It covers what is not average.",
+        "difficulty": 2.4,
+        "sources": ["ncsu"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Miles in a shift",
+      "body": "In a large warehouse, a person may walk miles in one shift. They don’t walk because they like it. They walk because someone put the most wanted box at the very back."
+    },
+    {
+      "id": "picker",
+      "type": "image",
+      "title": "Where the time goes",
+      "image": {
+        "src": "media/picker.svg",
+        "alt": "Time of an order picker: walking 55%, searching 15%, picking up 10%, papers and the rest 20%."
+      },
+      "body": "Collecting goods for an order is called **picking**. In a typical warehouse, it makes up about *55%* of the running costs. And of the time of a picker, more than half is walking. So if you want to save time, do not ask people to pick up faster. Make the way shorter.",
+      "sources": ["gatech"]
+    },
+    {
+      "id": "slots",
+      "type": "image",
+      "title": "Often picked, close by",
+      "image": {
+        "src": "media/slots.svg",
+        "alt": "An aisle with shelves on both sides. Next to the door is what is picked often. In the middle is what is picked sometimes. Far away is what is picked seldom."
+      },
+      "body": "The old rule: what is picked most often goes to the most convenient place. That is near the door, and between knee and shoulder, so that nobody has to climb or bend down.\n\nBut count how often you *go* there, not how many you sell. One customer who buys 500 screws means one trip. Fifty customers with one bell each mean fifty.",
+      "sources": ["gatech"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The bells are 60 meters from the door, and are picked 50 times a day. The baskets are 10 meters from the door, and are picked 5 times. How far do people walk, there and back, now and after a swap?",
+      "work": [
+        "Now: 2 × 60 × 50 + 2 × 10 × 5 = 6,000 + 100 = 6,100 meters.",
+        "After: 2 × 10 × 50 + 2 × 60 × 5 = 1,000 + 600 = 1,600 meters."
+      ],
+      "answer": "4,500 meters less each day, for one swap. If one trip collects several things, you save less, because the way is shared."
+    },
+    {
+      "id": "limits",
+      "type": "text",
+      "title": "When the rule gives way",
+      "body": "There are good reasons to break the rule:\n\n- *Heavy* things go low, so that nobody lifts them over their head.\n- Things that are *bought together* lie together: tire and tube.\n- Things that look *alike* do not lie side by side. If you reach for a size 10 screw and a size 12 is next to it, you will make a mistake someday.\n- Some goods *must* be apart, such as food and cleaning products."
+    },
+    {
+      "id": "address",
+      "type": "text",
+      "title": "An address for each place",
+      "body": "And each place has an *address*, such as B-04-2: aisle B, bay 4, level 2. Then a new worker finds things on the first day, and a thing can lie anywhere, as long as the computer knows where. In many warehouses, each box goes to any free place. That saves space, but if someone puts a box down without scanning it, it is as good as gone."
+    },
+    {
+      "id": "try-meters",
+      "type": "check",
+      "title": "How far do they walk?",
+      "item": {
+        "id": "meters-saved",
+        "type": "numeric",
+        "skills": ["practical.logistics.store-and-pick"],
+        "prompt": "Gloves are 45 meters from the door and are picked 30 times a day. They move to a place that is 15 meters away. Each trip is there and back. How many meters less are walked in a day?",
+        "answer": 1800,
+        "unit": "meters",
+        "hints": [
+          {
+            "text": "How much shorter is one trip, there and back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 meters less each way. 2 × 30 × 30 = 1,800.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 900,
+            "feedback": "Each trip is there and back."
+          },
+          {
+            "answer": 2700,
+            "feedback": "This is how much was walked before."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "meters-day",
+          "type": "numeric",
+          "skills": ["practical.logistics.store-and-pick"],
+          "prompt": "A shelf is 20 meters from the door. Someone goes there and back 25 times. How many meters is that?",
+          "answer": 1000,
+          "unit": "meters",
+          "hints": [
+            {
+              "text": "There and back.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 × 20 × 25 = 1,000.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 500,
+              "feedback": "And back again."
+            }
+          ]
+        },
+        {
+          "id": "swap-two",
+          "type": "numeric",
+          "skills": ["practical.logistics.store-and-pick"],
+          "prompt": "Locks: 50 meters away, picked 40 times. Mirrors: 20 meters away, picked 10 times. The two swap places. Each trip is there and back. How many meters less are walked?",
+          "answer": 1800,
+          "unit": "meters",
+          "hints": [
+            {
+              "text": "Work out both, before and after.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Before: 4,000 + 400 = 4,400. After: 1,600 + 1,000 = 2,600.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 2400,
+              "feedback": "The mirrors are further away now."
+            },
+            {
+              "answer": 900,
+              "feedback": "Each trip is there and back."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-place",
+      "type": "check",
+      "title": "Who gets the place?",
+      "item": {
+        "id": "who-gets-front",
+        "type": "choice",
+        "skills": ["practical.logistics.store-and-pick"],
+        "prompt": "One place near the door is free. Who gets it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "nails: 9,000 sold a day, in 6 trips",
+            "feedback": "Only six trips."
+          },
+          {
+            "id": "b",
+            "text": "tape: 80 sold a day, in 70 trips"
+          },
+          {
+            "id": "c",
+            "text": "ladders: 3 sold a day, each for a high price",
+            "feedback": "Three trips."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How often does someone go there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Count the trips. The tape is fetched 70 times.",
+        "difficulty": 2.9,
+        "sources": ["gatech"]
+      },
+      "others": [
+        {
+          "id": "front-why",
+          "type": "choice",
+          "skills": ["practical.logistics.store-and-pick"],
+          "prompt": "Why should things that are picked often lie near the door?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It saves walking."
+            },
+            {
+              "id": "b",
+              "text": "It keeps them fresh.",
+              "feedback": "The place does not matter for this."
+            },
+            {
+              "id": "c",
+              "text": "It makes them cheaper to buy.",
+              "feedback": "The supplier wants the same price."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What takes most of the time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "And walking is more than half of a picker’s time.",
+          "difficulty": 2.4,
+          "sources": ["gatech"]
+        },
+        {
+          "id": "look-alike",
+          "type": "choice",
+          "skills": ["practical.logistics.store-and-pick"],
+          "prompt": "Two medicines have almost the same name and the same box. Both are picked often. Where do they go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "side by side near the door, to save walking",
+              "feedback": "Then someone will take the wrong one."
+            },
+            {
+              "id": "b",
+              "text": "both far from the door, so that people have time",
+              "feedback": "The distance does not prevent a mix-up."
+            },
+            {
+              "id": "c",
+              "text": "both near the door, but in different aisles"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is worse than walking?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A few steps more are cheap against a mix-up.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now someone wants seven things from five aisles. In which order do you go, and which box do you take first? Next is “From the shelf to the box”."
+    }
+  ]
+}

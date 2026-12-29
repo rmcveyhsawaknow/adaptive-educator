@@ -1,0 +1,272 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "whose-risk-is-it",
+  "title": "Whose risk is it?",
+  "summary": "Find the point at which the risk passes, and say what the short rules leave open.",
+  "skills": ["practical.logistics.who-pays-for-what"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-ddp",
+        "type": "choice",
+        "skills": ["practical.logistics.who-pays-for-what"],
+        "prompt": "What does DDP mean for the buyer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The seller pays everything, even the duty."
+          },
+          {
+            "id": "b",
+            "text": "The buyer picks up the goods at the factory gate.",
+            "feedback": "This is EXW."
+          },
+          {
+            "id": "c",
+            "text": "The buyer pays the ship, and the seller pays the rest.",
+            "feedback": "This is no rule from the table."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "The last row of the table.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The price on the offer is the price at the door.",
+        "difficulty": 2.4,
+        "sources": ["dhl-fwd"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The container in the sea",
+      "body": "“CIF: the seller pays the ship and the insurance.” So if the container falls into the sea, it is the seller’s problem. Isn’t it? No. Many buyers have learned this the hard way."
+    },
+    {
+      "id": "risk",
+      "type": "text",
+      "title": "Two questions, not one",
+      "body": "**Paying** and **risk** are two questions. With CIF, the seller pays the ship to the far port. But the risk passes to the buyer as soon as the goods are *on board* at the first port. If something happens at sea, it happens to the buyer’s goods.\n\nThat is why the seller must buy an insurance for the buyer. But it can be a small one, which does not cover everything. Ask what it covers.",
+      "sources": ["dhl", "dhl-fwd"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "500 lamps worth \\$5,000 go by CIF. In a storm, 200 lamps break. The insurance covers 80% of the damage. Who bears what?",
+      "work": [
+        "Damage: 200 × \\$10 = \\$2,000.",
+        "Insurance: 80% of 2,000 = \\$1,600.",
+        "The rest: \\$400."
+      ],
+      "answer": "The goods were on board, so the risk was the buyer’s. The buyer gets \\$1,600 from the insurance, and bears \\$400. The seller keeps the whole price. With DAP, the \\$2,000 would have been the seller’s loss.",
+      "sources": ["dhl"]
+    },
+    {
+      "id": "not",
+      "type": "text",
+      "title": "What three letters don’t say",
+      "body": "What do the short rules *not* say?\n\n- when and how the buyer pays\n- when the goods belong to the buyer\n- what happens if they are late or wrong\n- which court decides\n\nAll this has to be in the contract. A buyer who relies on three letters has settled only the trip.",
+      "sources": ["trade-terms"]
+    },
+    {
+      "id": "pay",
+      "type": "text",
+      "title": "Who goes first?",
+      "body": "The money is a risk as well. Who goes first? If you pay before the goods are sent, you may get nothing. If you pay after they arrive, the seller may get nothing. So there are ways between: pay a part now and the rest later, or let a *bank* pay when the right papers are shown. Then everything depends on the papers. You will read them in the next lesson."
+    },
+    {
+      "id": "try-risk",
+      "type": "check",
+      "title": "Whose loss?",
+      "item": {
+        "id": "truck-fire",
+        "type": "choice",
+        "skills": ["practical.logistics.who-pays-for-what"],
+        "prompt": "FOB, Port of Shanghai. The truck burns on the way to the port. Whose loss is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the buyer’s, because they have paid",
+            "feedback": "Paying is another question."
+          },
+          {
+            "id": "b",
+            "text": "the ship’s, because it was waiting",
+            "feedback": "It never got the goods."
+          },
+          {
+            "id": "c",
+            "text": "the seller’s, because they were not on board"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where were the goods?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With FOB, the risk passes on board the ship. The truck was before that.",
+        "difficulty": 2.9,
+        "sources": ["dhl"]
+      },
+      "others": [
+        {
+          "id": "door-damage",
+          "type": "choice",
+          "skills": ["practical.logistics.who-pays-for-what"],
+          "prompt": "EXW. A truck sent by the buyer has an accident one mile from the factory. Whose risk is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the seller’s",
+              "feedback": "The seller’s part ended at the door."
+            },
+            {
+              "id": "b",
+              "text": "the buyer’s"
+            },
+            {
+              "id": "c",
+              "text": "nobody’s",
+              "feedback": "The damage is there, and someone bears it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does the risk pass?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With EXW, the risk passes at the seller’s door.",
+          "difficulty": 2.4,
+          "sources": ["dhl"]
+        },
+        {
+          "id": "dap-storm",
+          "type": "choice",
+          "skills": ["practical.logistics.who-pays-for-what"],
+          "prompt": "DAP, Chicago. A storm at sea destroys the goods. The buyer has already paid half. What is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The risk was the seller’s, who has to answer for it."
+            },
+            {
+              "id": "b",
+              "text": "The buyer bears half, because half was paid.",
+              "feedback": "The payment does not move the risk."
+            },
+            {
+              "id": "c",
+              "text": "The buyer bears it all, as with CIF.",
+              "feedback": "With DAP, the risk passes only in Chicago."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does the risk pass with DAP?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Payment and risk are two questions. What happens next is in the contract.",
+          "difficulty": 3.4,
+          "sources": ["dhl"]
+        }
+      ]
+    },
+    {
+      "id": "try-cover",
+      "type": "check",
+      "title": "What does it cover?",
+      "item": {
+        "id": "not-covered",
+        "type": "numeric",
+        "skills": ["practical.logistics.who-pays-for-what"],
+        "prompt": "CIF. Goods worth \\$9,000 are on board. A third of them is lost. The insurance covers 90%. How much does the buyer bear, in dollars?",
+        "answer": 300,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "What is the damage, and what does the insurance leave?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9,000 ÷ 3 = 3,000. 10% of it is 300.",
+        "difficulty": 2.9,
+        "sources": ["dhl"],
+        "mistakes": [
+          {
+            "answer": 2700,
+            "feedback": "This is what the insurance pays."
+          },
+          {
+            "answer": 900,
+            "feedback": "10% of the damage, not of all goods."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "insure-price",
+          "type": "numeric",
+          "skills": ["practical.logistics.who-pays-for-what"],
+          "prompt": "An insurance costs 0.5% of the value. The goods are worth \\$24,000. What does it cost, in dollars?",
+          "answer": 120,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "What is 1%?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.005 × 24,000 = 120.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 1200,
+              "feedback": "This would be 5%."
+            }
+          ]
+        },
+        {
+          "id": "insure-worth",
+          "type": "numeric",
+          "skills": ["practical.logistics.who-pays-for-what"],
+          "prompt": "Goods for \\$40,000 are lost completely on 1 of 250 trips. An insurance costs \\$220 a trip. By how many dollars is this more than the average loss?",
+          "answer": 60,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "What is the average loss of a trip?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "40,000 ÷ 250 = 160. 220 − 160 = 60.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 160,
+              "feedback": "This is the average loss."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A bank pays if the papers are right. A customs officer lets the goods in if the papers are right. Which papers? Next is “Three papers for one box”."
+    }
+  ]
+}

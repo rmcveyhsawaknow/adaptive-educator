@@ -1,0 +1,301 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "three-papers-for-one-box",
+  "title": "Three papers for one box",
+  "summary": "Read an invoice, a packing list and a bill of lading, and know what each is for.",
+  "skills": ["practical.logistics.read-the-papers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-risk",
+        "type": "choice",
+        "skills": ["practical.logistics.who-pays-for-what"],
+        "prompt": "CIF. When does the risk pass to the buyer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "when the buyer has paid for it all",
+            "feedback": "Paying is another question."
+          },
+          {
+            "id": "b",
+            "text": "when the goods arrive at the door",
+            "feedback": "This would be DAP or DDP."
+          },
+          {
+            "id": "c",
+            "text": "when the goods are on the ship"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "The same place as with FOB.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Although the seller still pays the ship.",
+        "difficulty": 2.4,
+        "sources": ["dhl"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What the officer sees",
+      "body": "A container is closed. The officer at the border cannot see into it, and neither can the crew of the ship or the bank. All of them look at paper. For them, the paper *is* the container."
+    },
+    {
+      "id": "papers",
+      "type": "image",
+      "title": "What costs, what is where, who carries",
+      "image": {
+        "src": "media/papers.svg",
+        "alt": "Three papers. Invoice: what it costs, 40 lamps, $1,200. Packing list: what is where, 4 boxes, 86 kg. Bill of lading: who carries it, 4 boxes, 86 kg."
+      },
+      "body": "Three papers travel with almost every shipment:\n\n- The **commercial invoice** says who sells what to whom, and for how much. Customs uses it for the duty.\n- The **packing list** says what is in which box, with weight and size. There are no prices on it.\n- The **bill of lading** comes from the carrier. It says what was taken on board, from where to where.",
+      "sources": ["trade-docs"]
+    },
+    {
+      "id": "bl",
+      "type": "text",
+      "title": "The ticket for the coat",
+      "body": "The bill of lading can do three things. It is a *receipt*: the carrier has the goods. It shows the *contract* for the trip. And, if it is made out so that it can be passed on, it is like a *ticket for a coat*: whoever holds the original gets the goods. So goods can be sold while they are still at sea.\n\nA *waybill*, as for a plane, is only the first two. Nobody needs it to pick up the goods.",
+      "sources": ["unctad-docs"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Which paper answers which question? (a) How many kilograms does box 3 weigh? (b) What did one lamp cost? (c) In which port will the goods be unloaded?",
+      "work": [
+        "(a) Boxes and weights: the packing list.",
+        "(b) Prices: the invoice.",
+        "(c) The trip: the bill of lading."
+      ],
+      "answer": "Packing list, invoice, bill of lading. Some things are on all three, such as the names of the seller and the buyer. This is where you can compare them.",
+      "sources": ["trade-docs"]
+    },
+    {
+      "id": "origin",
+      "type": "text",
+      "title": "Where was it made?",
+      "body": "Often there are more: a **certificate of origin** says in which country the goods were made. That is not always the country that they come from. The duty may depend on it. For food, plants, medicine or batteries, there are special papers. Which ones are needed is decided by the country that the goods go *to*. So ask before the ship leaves.",
+      "sources": ["trade-docs"]
+    },
+    {
+      "id": "try-paper",
+      "type": "check",
+      "title": "Which paper?",
+      "item": {
+        "id": "which-paper",
+        "type": "choice",
+        "skills": ["practical.logistics.read-the-papers"],
+        "prompt": "A forklift driver wants to know in which box the ten blue lamps are. Which paper helps?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the invoice",
+            "feedback": "It says what they cost."
+          },
+          {
+            "id": "b",
+            "text": "the packing list"
+          },
+          {
+            "id": "c",
+            "text": "the bill of lading",
+            "feedback": "It says how many boxes there are."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one says what is where?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It lists what is in each box.",
+        "difficulty": 2.9,
+        "sources": ["trade-docs"]
+      },
+      "others": [
+        {
+          "id": "invoice-for",
+          "type": "choice",
+          "skills": ["practical.logistics.read-the-papers"],
+          "prompt": "What does customs use the commercial invoice for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to work out the duty"
+            },
+            {
+              "id": "b",
+              "text": "to find the right box",
+              "feedback": "This is what the packing list is for."
+            },
+            {
+              "id": "c",
+              "text": "to see which ship it is",
+              "feedback": "This is on the bill of lading."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is only on the invoice?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The duty mostly depends on what the goods are and what they cost.",
+          "difficulty": 2.4,
+          "sources": ["trade-docs"]
+        },
+        {
+          "id": "lost-original",
+          "type": "choice",
+          "skills": ["practical.logistics.read-the-papers"],
+          "prompt": "The ship is in port. The buyer has only a photo of the bill of lading, which can be passed on. Why does the carrier not hand over the goods?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A photo is not sharp enough to read.",
+              "feedback": "Even a sharp one would not do."
+            },
+            {
+              "id": "b",
+              "text": "The carrier wants to be paid for one more trip.",
+              "feedback": "This is not the reason."
+            },
+            {
+              "id": "c",
+              "text": "Someone else may come with the original."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Think of the ticket for the coat.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The goods belong to the one who holds the original. The carrier would have to pay for them if they gave them to the wrong person.",
+          "difficulty": 3.4,
+          "sources": ["unctad-docs"]
+        }
+      ]
+    },
+    {
+      "id": "try-made",
+      "type": "check",
+      "title": "Where from?",
+      "item": {
+        "id": "origin-where",
+        "type": "choice",
+        "skills": ["practical.logistics.read-the-papers"],
+        "prompt": "Shoes are made in Vietnam, stored in Rotterdam, and sold by a company in London. What is on the certificate of origin?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the Netherlands",
+            "feedback": "They were only stored there."
+          },
+          {
+            "id": "b",
+            "text": "the United Kingdom",
+            "feedback": "Only the seller is there."
+          },
+          {
+            "id": "c",
+            "text": "Vietnam"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where did they become shoes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What counts is where they were made.",
+        "difficulty": 2.9,
+        "sources": ["trade-docs"]
+      },
+      "others": [
+        {
+          "id": "waybill",
+          "type": "choice",
+          "skills": ["practical.logistics.read-the-papers"],
+          "prompt": "What does an air waybill do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It lets anyone who holds it pick up the goods.",
+              "feedback": "This is a bill of lading that can be passed on."
+            },
+            {
+              "id": "b",
+              "text": "It goes with the goods and lets you track them."
+            },
+            {
+              "id": "c",
+              "text": "It says how much duty has to be paid.",
+              "feedback": "The customs office says so."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of a parcel by plane.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is a receipt and shows the contract, but it cannot be sold.",
+          "difficulty": 2.4,
+          "sources": ["trade-docs"]
+        },
+        {
+          "id": "two-origins",
+          "type": "choice",
+          "skills": ["practical.logistics.read-the-papers"],
+          "prompt": "A bag is sewn in country A from cloth of country B. In which country was it made?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It depends on the rules of the country it goes to."
+            },
+            {
+              "id": "b",
+              "text": "Always in A, because it was sewn there.",
+              "feedback": "Often, but not always."
+            },
+            {
+              "id": "c",
+              "text": "Always in B, because the cloth is the main part.",
+              "feedback": "Rarely, and not by itself."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who decides what counts?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There are rules for each kind of goods. If it matters for the duty, ask the customs office in writing.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Three papers, written by three people. Do they say the same? Next is “Find what does not match”."
+    }
+  ]
+}

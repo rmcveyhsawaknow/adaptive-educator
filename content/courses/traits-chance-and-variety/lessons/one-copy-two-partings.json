@@ -1,0 +1,334 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-copy-two-partings",
+  "title": "One copy, two partings",
+  "summary": "Use a model to show how one cell becomes four sex cells.",
+  "skills": ["science.life.sex-cell-variety"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-half",
+        "type": "choice",
+        "skills": ["science.life.sex-cell-variety"],
+        "prompt": "How many chromosomes of each pair are in a sex cell?",
+        "options": [
+          {
+            "id": "a",
+            "text": "one"
+          },
+          {
+            "id": "b",
+            "text": "two",
+            "feedback": "Then the number would double in each generation."
+          },
+          {
+            "id": "c",
+            "text": "none or two, as it happens",
+            "feedback": "Then genes would be missing."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Egg and sperm together must give a pair.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A sex cell holds one of each pair.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Sharing without counting",
+      "body": "To share a bag of candy fairly, you first count it. A cell can’t count. It has a trick instead: it lets partners find each other first, and only then pulls them apart."
+    },
+    {
+      "id": "start",
+      "type": "scene",
+      "title": "The cell at the start",
+      "cue": "focus",
+      "target": "dividing-cell",
+      "model": "dividing-cell",
+      "view": "cutaway",
+      "step": "start",
+      "body": "This cell is from an animal, and its job is to make sperm. It is cut open. You see two long and two short chromosomes. The orange ones came from the mother of the animal, and the blue ones came from its father. Most living things have more pairs. Most people have 23.",
+      "sources": ["mbc-meiosis"]
+    },
+    {
+      "id": "copy",
+      "type": "scene",
+      "title": "One copy",
+      "cue": "focus",
+      "target": "dividing-cell",
+      "model": "dividing-cell",
+      "view": "cutaway",
+      "step": "copy",
+      "body": "First the cell copies its DNA, just once. Each chromosome now has two **strands** that are the same, held together at the dark waist. It looks like the letter X. It still counts as *one* chromosome.",
+      "sources": ["mbc-meiosis"]
+    },
+    {
+      "id": "trade",
+      "type": "scene",
+      "title": "Partners meet",
+      "cue": "focus",
+      "target": "dividing-cell",
+      "model": "dividing-cell",
+      "view": "cutaway",
+      "step": "trade",
+      "body": "Now the partners find each other and lie side by side. While they touch, strands trade pieces. Look at the lower ends: there is blue on orange and orange on blue. You will find out in the next lesson what this is good for.",
+      "sources": ["mbc-meiosis", "zickler"]
+    },
+    {
+      "id": "part",
+      "type": "scene",
+      "title": "First parting",
+      "cue": "focus",
+      "target": "dividing-cell",
+      "model": "dividing-cell",
+      "view": "cutaway",
+      "step": "part",
+      "body": "Threads pull the *partners* apart, one to each side. This is the first parting. Because each one had found its partner before, each side gets exactly one long and one short chromosome. In books, this is called the first *division*.",
+      "sources": ["mbc-meiosis"]
+    },
+    {
+      "id": "four",
+      "type": "scene",
+      "title": "Second parting",
+      "cue": "focus",
+      "target": "dividing-cell",
+      "model": "dividing-cell",
+      "view": "cutaway",
+      "step": "four",
+      "body": "Then both cells part again. This time the two *strands* of each X are pulled apart. Each strand is now a chromosome of its own. Four sex cells have formed, and each one has one long and one short chromosome. The whole way is called **meiosis**. When an egg forms, only one of the four becomes the egg. The other three do not become eggs.",
+      "sources": ["mbc-meiosis", "mbc-sperm", "egg-meiosis"]
+    },
+    {
+      "id": "compare",
+      "type": "text",
+      "title": "Once or twice",
+      "body": "When your skin grows, a cell copies its DNA once and parts *once*. Two cells with full sets come out, both alike. In meiosis, a cell copies its DNA once and parts *twice*. Four cells with half the number come out, and they are not alike. So the second parting makes the difference."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Follow the strands",
+      "problem": "A cell has 2 pairs, so 4 chromosomes. Follow the number of strands: in the cell after the copy, in each cell after the first parting, and in each cell after the second one.",
+      "work": [
+        "After the copy: 4 chromosomes with 2 strands each, so 8 strands.",
+        "After the first parting: half of the chromosomes, so 2 with 2 strands each, or 4 strands.",
+        "After the second parting: 2 single strands."
+      ],
+      "answer": "8, then 4, then 2. The cell had 4 strands before the copy, so a sex cell has half of that."
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "In which order?",
+      "item": {
+        "id": "meiosis-order",
+        "type": "order",
+        "skills": ["science.life.sex-cell-variety"],
+        "prompt": "Put the steps of meiosis in order.",
+        "entries": [
+          {
+            "id": "copy",
+            "text": "The DNA is copied."
+          },
+          {
+            "id": "meet",
+            "text": "The two of each pair lie side by side."
+          },
+          {
+            "id": "pairs",
+            "text": "The two of each pair are pulled apart."
+          },
+          {
+            "id": "strands",
+            "text": "The two strands of each chromosome are pulled apart."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must be there before it can be pulled apart?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One copy, then two partings: first the pairs, then the strands.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "what-first",
+          "type": "choice",
+          "skills": ["science.life.sex-cell-variety"],
+          "prompt": "What is pulled apart in the *first* parting?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the two strands of each chromosome",
+              "feedback": "This comes in the second one."
+            },
+            {
+              "id": "b",
+              "text": "the two chromosomes of each pair"
+            },
+            {
+              "id": "c",
+              "text": "the DNA and the proteins",
+              "feedback": "They stay together."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "In the model: orange and blue lay side by side. What happened to them?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First the partners part. Their strands still hang together.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "skip-second",
+          "type": "choice",
+          "skills": ["science.life.sex-cell-variety"],
+          "prompt": "In a cell with 2 pairs, the second parting *fails*. What do the cells look like at the end?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Two cells, each with 2 chromosomes of 2 strands."
+            },
+            {
+              "id": "b",
+              "text": "Four cells, each with 2 single strands.",
+              "feedback": "For this, the second parting is needed."
+            },
+            {
+              "id": "c",
+              "text": "One cell with 4 chromosomes of 2 strands.",
+              "feedback": "The first parting did take place."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Stop the model after the first parting.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After the first parting, there are two cells. In each, the strands still hang together.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-twice",
+      "type": "check",
+      "title": "What comes out?",
+      "item": {
+        "id": "compare-ways",
+        "type": "choice",
+        "skills": ["science.life.sex-cell-variety"],
+        "prompt": "A cell with 14 chromosomes goes through meiosis. Another one divides for growth. What comes out?",
+        "options": [
+          {
+            "id": "a",
+            "text": "four cells with 14 each, and two cells with 7 each",
+            "feedback": "It is the other way around."
+          },
+          {
+            "id": "b",
+            "text": "two cells with 7 each, and four cells with 14 each",
+            "feedback": "Which way has two partings?"
+          },
+          {
+            "id": "c",
+            "text": "four cells with 7 each, and two cells with 14 each"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which of the two has to halve the number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two partings after one copy make four cells with half the number. One parting makes two full cells.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "cells-out",
+          "type": "numeric",
+          "skills": ["science.life.sex-cell-variety"],
+          "prompt": "5 cells that make sperm go through meiosis. How many sperm cells come out?",
+          "answer": 20,
+          "unit": "sperm cells",
+          "hints": [
+            {
+              "text": "How many does one cell give?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each cell gives four: 5 × 4 = 20.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "stuck-pair",
+          "type": "choice",
+          "skills": ["science.life.sex-cell-variety"],
+          "prompt": "In a cell with 2 pairs, the two *long* partners stick together and go to the same side in the first parting. The rest goes well. What do the four sex cells have?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Two have two long strands, and two have none."
+            },
+            {
+              "id": "b",
+              "text": "All four have one long and one short strand.",
+              "feedback": "The long pair did not part."
+            },
+            {
+              "id": "c",
+              "text": "All four have one long strand too many.",
+              "feedback": "Where should so many come from?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Follow the side that got no long chromosome.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One of the two cells gets both long chromosomes, and the other one gets none. The second parting passes this on.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Repair the drawing",
+      "problem": "Someone draws meiosis like this: “A cell splits into two. Each half gets half of the chromosomes. Done.” What is missing, and why does it matter? Think first. Then open the answer and compare.",
+      "work": [
+        "What does the cell do before it parts?",
+        "What makes sure that each side gets one of each pair?"
+      ],
+      "answer": "One answer: “The copy is missing, and so is the meeting of the partners. Without the meeting, a side could get two of one pair and none of another. After the copy, each chromosome has two strands, so a second parting is needed. Four cells come out, and not two.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The four cells at the end were all different. How many kinds can there be?"
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-word-from-its-place",
+  "title": "A word from its place",
+  "summary": "Work out a word from the sentence around it, from its parts and its family.",
+  "skills": ["ela.vocabulary.work-out-words"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-parts",
+        "type": "choice",
+        "skills": ["ela.vocabulary.word-parts"],
+        "prompt": "What does “un-” do in “unlock” and “untie”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It makes the word stronger.",
+            "feedback": "Is “untie” a stronger “tie”?"
+          },
+          {
+            "id": "b",
+            "text": "It turns the action around."
+          },
+          {
+            "id": "c",
+            "text": "It shows that it is in the past.",
+            "feedback": "“Unlocked” is in the past. Which part does that?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you do when you untie a shoe?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "To unlock undoes the lock, and to untie undoes the knot.",
+        "difficulty": 1.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Ask the sentence first",
+      "body": "You read an old story and don’t know a word. You could look up each one. But then you lose the thread. Good readers first ask the *sentence*. They look it up when the word matters, or when the guess does not hold."
+    },
+    {
+      "id": "place",
+      "type": "text",
+      "title": "Its place in the sentence",
+      "body": "Look at the word’s **place**. “Two folds of crape, which entirely *concealed* his features, except the mouth and chin.” What is it? A verb: the cloth does it to his features. What is left? Only mouth and chin. So the rest can’t be seen: *concealed* means “hid.”\n\nThree questions: What *kind* of word is it? What would make *sense* here? Which words nearby *help*, with an example, an opposite, or an explanation?",
+      "sources": ["ib-veil"]
+    },
+    {
+      "id": "family",
+      "type": "image",
+      "title": "Its family",
+      "image": {
+        "src": "media/veil-family.svg",
+        "alt": "A word family. Veil, at the top, with arrows to unveil, reveal and revelation."
+      },
+      "body": "Then look at the word’s **family**. To *reveal* comes from a Latin word for “to uncover,” and in it is *velum*, a veil. So to *re-veal* is to take the veil away. A *revelation* is something that has been uncovered. Hawthorne’s town waits for one, and never gets it.",
+      "sources": ["mw-reveal"]
+    },
+    {
+      "id": "patterns",
+      "type": "text",
+      "title": "Endings that change the job",
+      "body": "Endings change the *job* of a word in a regular way:\n\n- verb → noun: conceal → *concealment*, reveal → *revelation*\n- adjective → noun: obscure → *obscurity*, sad → *sadness*\n- noun → adjective: mystery → *mysterious*\n- adjective → adverb: mysterious → *mysteriously*\n\nIf you know *obscure* (hard to see), then “the obscurity of the room” is no riddle: it is dark in there. Choose the form that the sentence needs: “He spoke with *sadness*,” not “with *sad*.”"
+    },
+    {
+      "id": "check",
+      "type": "text",
+      "title": "Check your guess",
+      "body": "A guess is a guess. **Check** it in two ways. First, put your meaning into the sentence. Does it still make sense? Then, if the word matters, look it up. Many words have several meanings. In “his *features*,” a dictionary gives you “parts of the face” and also “main films.” The sentence tells you which one."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "A word in a poem",
+      "problem": "Dunbar writes of the “debt we pay to human *guile*.” Two lines before, the mask “grins and lies.” What is *guile*?",
+      "work": [
+        "Kind of word: a noun, something that humans have.",
+        "Help nearby: “lies,” “hides.”",
+        "A guess: “tricks” or “lying in a clever way.”",
+        "Check: “debt we pay to human *trickery*.” It makes sense."
+      ],
+      "answer": "“Guile” is the clever use of tricks to fool somebody. The family helps, too: *beguile* means to charm or trick somebody, and a *guileless* child has no tricks at all.",
+      "sources": ["poets-mask"]
+    },
+    {
+      "id": "try-place",
+      "type": "check",
+      "title": "What could it mean?",
+      "item": {
+        "id": "place-taciturn",
+        "type": "choice",
+        "skills": ["ela.vocabulary.work-out-words"],
+        "prompt": "“Uncle Ray was *taciturn*. At dinner, my aunts told ten stories, and he said ‘Salt, please.’” What does “taciturn” mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "silent"
+          },
+          {
+            "id": "b",
+            "text": "hungry",
+            "feedback": "What do the aunts do, and what does he do?"
+          },
+          {
+            "id": "c",
+            "text": "impolite",
+            "feedback": "“Please” is not rude. What else do you notice?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many words does he say?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A taciturn person says little. Ten stories stand against two words, and the contrast explains it.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "place-arid",
+          "type": "choice",
+          "skills": ["ela.vocabulary.work-out-words"],
+          "prompt": "“The land was *arid*: no river, no rain, and dust in every room.” What does “arid” mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "full of people",
+              "feedback": "Does the text name any people?"
+            },
+            {
+              "id": "b",
+              "text": "cold",
+              "feedback": "Does it say anything about how warm it is?"
+            },
+            {
+              "id": "c",
+              "text": "very dry"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do the three things after the colon have in common?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What follows the colon explains it.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "place-equivocal",
+          "type": "choice",
+          "skills": ["ela.vocabulary.work-out-words"],
+          "prompt": "“‘Will you come?’ she asked. His answer was *equivocal*: ‘We’ll see how the week goes.’ She did not know if she should buy one ticket or two.” What does “equivocal” mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "friendly, but very short",
+              "feedback": "Would a friendly answer leave her in doubt?"
+            },
+            {
+              "id": "b",
+              "text": "not clear"
+            },
+            {
+              "id": "c",
+              "text": "a clear no",
+              "feedback": "Then how many tickets would she buy?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Why does she not know how many tickets to buy?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One ticket or two? The answer could mean both. That is what the last sentence shows.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-family",
+      "type": "check",
+      "title": "Families and forms",
+      "item": {
+        "id": "family-form",
+        "type": "choice",
+        "skills": ["ela.vocabulary.work-out-words"],
+        "prompt": "“The ___ of the message surprised us: it had only three words.” Which form of *brief* fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "brief",
+            "feedback": "Which kind of word comes after “the”?"
+          },
+          {
+            "id": "b",
+            "text": "briefly",
+            "feedback": "That tells *how* something is done."
+          },
+          {
+            "id": "c",
+            "text": "brevity"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "You need a noun here. Which one names a quality?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After “the” and before “of” stands a noun. *Brevity* is the noun of *brief*, like *clarity* of *clear*.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "family-meaning",
+          "type": "choice",
+          "skills": ["ela.vocabulary.work-out-words"],
+          "prompt": "You know the word “solitude”: being alone. What is a “*solitary*” house?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one that stands alone"
+            },
+            {
+              "id": "b",
+              "text": "one made of solid stone",
+              "feedback": "“Solid” looks alike, but is it the same family?"
+            },
+            {
+              "id": "c",
+              "text": "one that is sold",
+              "feedback": "Does it have to do with being alone?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which part do “solo,” “solitude” and “solitary” share?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The two words share *sol-*, as in “solo.”",
+          "difficulty": 1.55
+        },
+        {
+          "id": "family-trap",
+          "type": "choice",
+          "skills": ["ela.vocabulary.work-out-words"],
+          "prompt": "“The *notoriety* of the thief reached even our village.” You know “noted” and “notable.” Which meaning fits *this* sentence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "good reputation for something useful",
+              "feedback": "What is this person known for?"
+            },
+            {
+              "id": "b",
+              "text": "being known for something bad"
+            },
+            {
+              "id": "c",
+              "text": "a written note on somebody",
+              "feedback": "Would a written note be “the notoriety of” somebody?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the family tell you? And what does “thief” add?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The family says “known.” The sentence adds the rest: a thief is known for something bad. You need both.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your own hunt",
+      "problem": "Find a word that you don’t know in a text of today. Guess it from its place and its parts. Then look it up. How close were you?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which words nearby helped?"],
+      "answer": "One answer: “‘The team’s *resurgence* after a bad year.’ I guessed ‘coming back up,’ because of *re-* and the bad year. The dictionary says: a rise after a time of little activity. Close.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You know what the words mean. But what do they *do*? A poem of fifteen lines has made readers stop for more than a hundred years."
+    }
+  ]
+}

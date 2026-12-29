@@ -1,0 +1,251 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-pays-for-the-ship",
+  "title": "Who pays for the ship?",
+  "summary": "See which parts a trip has, and who can pay for each of them.",
+  "skills": ["practical.logistics.who-pays-for-what"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "$10 or $12?",
+      "body": "Two offers for the same 500 lamps. One says \\$10 a lamp, the other \\$12. You take the first one. Then the bills come: truck, ship, insurance, customs. In the end, each lamp has cost \\$14. The other offer included all of this. What did you forget to ask?"
+    },
+    {
+      "id": "about",
+      "type": "text",
+      "title": "What this course is about",
+      "body": "In this course, you read the papers that travel with goods over a border, and work out what goods cost at your door. The companies, prices and duty rates are made up. Real laws are named with place and date. They *change often*, so look them up on the day you need them. This course is no legal advice."
+    },
+    {
+      "id": "parts",
+      "type": "text",
+      "title": "Ten jobs, two people",
+      "body": "A trip over a border has many parts, and each one needs someone who arranges it and pays: pack, truck to the port, papers for leaving the country, load, ship, insurance, unload, papers for entering the country, duty, truck to the door.\n\nIf nobody says who does what, the boxes stand still. And a container that stands in a port costs money each day."
+    },
+    {
+      "id": "way",
+      "type": "image",
+      "title": "Three letters and a place",
+      "image": {
+        "src": "media/way.svg",
+        "alt": "Seller, port, ship, port, border, buyer. The risk passes for EXW at the seller, for FOB and CIF at the first port, for DAP and DDP at the buyer."
+      },
+      "body": "So that not everyone has to agree on this anew, there are short rules, called **Incoterms**. The International Chamber of Commerce publishes them. There are 11, and the version of 2020 is the current one. Here are five of them. In a contract, the rule stands with a *place* and the *version*, such as “FOB Port of Oakland, Incoterms 2020”.",
+      "sources": ["trade-terms", "dhl"]
+    },
+    {
+      "id": "terms",
+      "type": "image",
+      "title": "More and more for the seller",
+      "image": {
+        "src": "media/terms.svg",
+        "alt": "EXW: buyer pays ship and duty. FOB: the same. CIF: seller pays the ship. DAP: the same. DDP: seller pays both. Risk passes on the ship for FOB and CIF."
+      },
+      "body": "The table shows who pays the ship and the duty. Read it from the top to the bottom. With each line, the seller does more:\n\n- **EXW:** the buyer picks it up at the seller’s door.\n- **FOB:** the seller brings it onto the ship.\n- **CIF:** the seller also pays the ship and an insurance.\n- **DAP:** the seller brings it to the buyer’s place, but doesn’t pay the duty.\n- **DDP:** the seller does everything, also the duty.",
+      "sources": ["dhl", "dhl-fwd"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Offer A: 500 lamps at \\$10, EXW. Truck to the port \\$300, ship \\$700, insurance \\$50, duty \\$400, truck to the door \\$350. Offer B: the same lamps at \\$13, DDP. Which one is cheaper?",
+      "work": [
+        "A: 500 × 10 = 5,000. The rest: 300 + 700 + 50 + 400 + 350 = 1,800.",
+        "A in all: \\$6,800, or 6,800 ÷ 500 = \\$13.60 a lamp.",
+        "B: \\$13 a lamp, or \\$6,500."
+      ],
+      "answer": "B, by \\$300. And with A, you have five companies more to call. Two prices can be compared only if they reach to the same place.",
+      "sources": ["dhl"]
+    },
+    {
+      "id": "try-rule",
+      "type": "check",
+      "title": "Who pays?",
+      "item": {
+        "id": "who-duty",
+        "type": "choice",
+        "skills": ["practical.logistics.who-pays-for-what"],
+        "prompt": "An offer says “DAP, Denver”. The goods come from another country. Who pays the duty?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the seller",
+            "feedback": "With DDP, it would be so."
+          },
+          {
+            "id": "b",
+            "text": "the buyer"
+          },
+          {
+            "id": "c",
+            "text": "the ship",
+            "feedback": "The carrier only carries it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is the difference between DAP and DDP?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The seller brings it to Denver. The papers for entering the country and the duty are for the buyer.",
+        "difficulty": 2.9,
+        "sources": ["dhl-fwd"]
+      },
+      "others": [
+        {
+          "id": "least-seller",
+          "type": "choice",
+          "skills": ["practical.logistics.who-pays-for-what"],
+          "prompt": "With which rule does the seller do the least?",
+          "options": [
+            {
+              "id": "a",
+              "text": "EXW"
+            },
+            {
+              "id": "b",
+              "text": "CIF",
+              "feedback": "The seller also pays the ship."
+            },
+            {
+              "id": "c",
+              "text": "DDP",
+              "feedback": "Here, the seller does everything."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who picks it up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The buyer picks up the goods at the seller’s door.",
+          "difficulty": 2.4,
+          "sources": ["dhl"]
+        },
+        {
+          "id": "no-place",
+          "type": "choice",
+          "skills": ["practical.logistics.who-pays-for-what"],
+          "prompt": "An offer says only “FOB, \\$9”. What is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the name of the ship’s captain",
+              "feedback": "Nobody needs it."
+            },
+            {
+              "id": "b",
+              "text": "the price of the ship for the way",
+              "feedback": "With FOB, the buyer pays it."
+            },
+            {
+              "id": "c",
+              "text": "the port and the version of the rules"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the rule need to be complete?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“FOB” without a port does not say how far the seller brings the goods.",
+          "difficulty": 3.4,
+          "sources": ["trade-terms"]
+        }
+      ]
+    },
+    {
+      "id": "try-offer",
+      "type": "check",
+      "title": "Which offer is cheaper?",
+      "item": {
+        "id": "exw-total",
+        "type": "numeric",
+        "skills": ["practical.logistics.who-pays-for-what"],
+        "prompt": "400 chairs at \\$20 each, EXW. Truck to the port \\$250, ship \\$900, insurance \\$40, duty \\$480, truck to the door \\$330. What does a chair cost at your door, in dollars?",
+        "answer": 25,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "First everything together, and then divide by the chairs.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8,000 + 2,000 = 10,000. ÷ 400 = 25.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "All the rest is missing."
+          },
+          {
+            "answer": 5,
+            "feedback": "This is only the rest."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "fob-buyer",
+          "type": "numeric",
+          "skills": ["practical.logistics.who-pays-for-what"],
+          "prompt": "A buyer agrees on FOB. Truck to the port \\$200, ship \\$800, duty \\$300, truck to the door \\$400. How much does the buyer pay on top of the price?",
+          "answer": 1500,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Which part does the seller pay?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "800 + 300 + 400 = 1,500. The seller brings the goods onto the ship.",
+          "difficulty": 2.4,
+          "sources": ["dhl"],
+          "mistakes": [
+            {
+              "answer": 1700,
+              "feedback": "The first truck is for the seller."
+            }
+          ]
+        },
+        {
+          "id": "cif-fob",
+          "type": "numeric",
+          "skills": ["practical.logistics.who-pays-for-what"],
+          "prompt": "Offer A: \\$30 a piece, FOB. Offer B: \\$33 a piece, CIF. Ship and insurance cost \\$1,000 in all. From how many pieces on is A as cheap as B? Round up to a whole piece.",
+          "answer": 334,
+          "unit": "pieces",
+          "hints": [
+            {
+              "text": "How much more does each piece cost with B?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "B costs \\$3 more a piece. 1,000 ÷ 3 = 333.3.",
+          "difficulty": 3.4,
+          "sources": ["dhl"],
+          "mistakes": [
+            {
+              "answer": 333,
+              "feedback": "With 333, A is still a little dearer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The ship is at sea. In a storm, a container falls into the water. Whose lamps are these now? Next is “Whose risk is it?”"
+    }
+  ]
+}
