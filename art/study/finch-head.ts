@@ -272,7 +272,7 @@ export function build(tier: Tier): StudySource {
     const spot = (x: number, y: number): Point => [x, y, z * (x > 0.03 ? 0.55 : x > 0.02 ? 0.66 : 1)]
     put(
       limb(
-        [spot(0, 0), spot(0.014, 0.002), [...PULLS, z], spot(0.04, 0.002)],
+        [spot(0, 0), spot(0.014, 0.002), [...PULLS, z * 0.72], spot(0.04, 0.002)],
         (t) => 0.0032 + 0.002 * sin(PI * t),
         by(6, 12, 18),
       ),
