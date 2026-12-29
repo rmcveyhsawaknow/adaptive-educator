@@ -1,0 +1,175 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-tightly-packed",
+  "title": "How tightly packed?",
+  "summary": "Use density with volumes to find masses, and to find out what a thing is made of.",
+  "skills": ["math.geometry.density-design"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-spin",
+        "type": "numeric",
+        "skills": ["math.geometry.cuts-and-spins"],
+        "prompt": "A rectangle has the sides 3 and 7. It turns around the side with the length 7. The volume of the solid is n · π. What is n?",
+        "answer": 63,
+        "hints": [
+          {
+            "text": "The side on the line is the height.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The radius is 3, and the height is 7.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 147,
+            "feedback": "Then it turned around the side 3."
+          },
+          {
+            "answer": 21,
+            "feedback": "Square the radius."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Is it really iron?",
+      "body": "A seller offers you a small statue of “solid iron”. It is painted, so you can’t see the metal. You may weigh it and put it in water, but you may not scratch it. How can you check?"
+    },
+    {
+      "id": "density",
+      "type": "text",
+      "title": "Mass for each unit of volume",
+      "body": "**Density** tells you how much mass is in each unit of volume:\n\n**density = mass ÷ volume**\n\nIn grams for each cubic centimeter, water has about 1, aluminum about 2.7, and iron about 7.9. The size does not matter. A nail and a large beam of iron have the same density.",
+      "sources": ["nist-density", "nist-water", "im-g-5-17"]
+    },
+    {
+      "id": "statue",
+      "type": "example",
+      "title": "Test the statue",
+      "problem": "The statue has a mass of 810 grams. In water, it pushes 300 cubic centimeters aside. Is it iron?",
+      "work": ["The volume is 300 cubic centimeters.", "810 ÷ 300 = 2.7."],
+      "answer": "No. 2.7 fits aluminum. If it were iron all the way through, it would have about 2,370 grams."
+    },
+    {
+      "id": "forward",
+      "type": "example",
+      "title": "From volume to mass",
+      "problem": "How heavy is an iron ball with a radius of 5 centimeters?",
+      "work": [
+        "Volume: $\\frac{4}{3} \\cdot  \\pi  \\cdot  125$, or about 523.6 cubic centimeters.",
+        "Mass = density × volume: 7.9 × 523.6."
+      ],
+      "answer": "About 4,140 grams, or 4.1 kilograms."
+    },
+    {
+      "id": "units",
+      "type": "text",
+      "title": "Let the units guide you",
+      "body": "Let the units guide you. Grams **for each** cubic centimeter times cubic centimeters gives grams. One cubic meter of water has a mass of about 1,000 kilograms. So a tank for 5 cubic meters must carry about 5,000 kilograms of water, or 5 metric tons."
+    },
+    {
+      "id": "try-density",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "box-density",
+        "type": "numeric",
+        "skills": ["math.geometry.density-design"],
+        "prompt": "A block is 10 cm long, 5 cm wide and 4 cm high. It has a mass of 540 g. How many grams for each cubic centimeter is its density?",
+        "answer": 2.7,
+        "hints": [
+          {
+            "text": "Find the volume first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The volume is 200. 540 ÷ 200 = 2.7.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 0.37,
+            "feedback": "You divided the volume by the mass. Turn it around."
+          },
+          {
+            "answer": 28.4,
+            "feedback": "You added the edges. The volume is 10 × 5 × 4."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "mass-easy",
+          "type": "numeric",
+          "skills": ["math.geometry.density-design"],
+          "prompt": "A piece of iron has a volume of 20 cubic centimeters. Take 7.9 grams for each cubic centimeter. How many grams does it have?",
+          "answer": 158,
+          "unit": "g",
+          "hints": [
+            {
+              "text": "Each cubic centimeter has 7.9 grams.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "7.9 × 20.",
+          "difficulty": 1.5,
+          "mistakes": [
+            {
+              "answer": 2.53,
+              "feedback": "You divided. Each of the 20 cubic centimeters has 7.9 grams."
+            }
+          ]
+        },
+        {
+          "id": "hollow-ball",
+          "type": "numeric",
+          "skills": ["math.geometry.density-design"],
+          "prompt": "A metal ball has a volume of 100 cubic centimeters and a mass of 474 grams. The metal itself has 7.9 grams for each cubic centimeter. How many cubic centimeters are **hollow**?",
+          "answer": 40,
+          "hints": [
+            {
+              "text": "How much space does the metal itself need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "474 ÷ 7.9 = 60 cubic centimeters of metal. 100 − 60 = 40.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "That is the metal. How much is left?"
+            },
+            {
+              "answer": 4.74,
+              "feedback": "That is the density of the whole ball."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A steel ship floats, but a steel nail sinks. How can that be, when both are made of the same metal?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What is inside a ship besides steel?", "Work out the density of the **whole** ship."],
+      "answer": "A ship is mostly filled with air. Divide its whole mass by its whole volume below the deck, and you get less than the density of water. For the nail, there is only steel, with about 7.9. What counts for floating is the density of the whole thing."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Density is not only for metal. Next, you use it for people and for energy."
+    }
+  ]
+}

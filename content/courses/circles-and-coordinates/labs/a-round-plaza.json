@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-round-plaza",
+  "minutes": 22,
+  "title": "A round plaza on the map",
+  "summary": "Find the center from three shops, write the circle, lay a street, and prove a right angle.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "math.geometry.circle-angles",
+    "math.geometry.arcs-sectors",
+    "math.geometry.circle-equation",
+    "math.geometry.coordinate-proof"
+  ],
+  "difficulty": 2,
+  "goal": "You plan a round plaza on a town map. One step on the map is 10 meters. Do parts 1 to 5 in order. Press Check each time you have set something.\n\n1. **Center.** Three shops stand at (1, 2), (9, 2) and (9, 8). They are dots on the graph “Plaza”. All three should lie on the edge of the plaza. Set the point to the center. Then show the radius on the number line, in steps of the map.\n2. **Equation.** Put the card with the equation of this circle on the chart “Circle”.\n3. **Street.** A straight street should touch the plaza at the shop (9, 8). On the graph “Street”, point A is this shop. The street goes on to point B, which is at 12 across. Set how far up B is.\n4. **Bus stop.** A road runs from (2, 1) to (12, 6). A bus stop splits it as 2 to 3, counted from (2, 1). Set the point on the graph “Road”. Then look at the flower bed: a sector with the radius 5 and an angle of 144°. Its arc is n · π long. Show n on the number line. Its area is m · π. Show m on the number line.\n5. **Garden.** A garden has the corners (1, 10), (5, 12), (4, 14) and (0, 12). Put the card that is true and proves that it is a rectangle on the chart “Proof”.",
+  "materials": [
+    {
+      "id": "plaza",
+      "name": "Graph “Plaza”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 12,
+        "y-from": 0,
+        "y-to": 12,
+        "points": 1,
+        "start-x1": 1,
+        "start-y1": 10,
+        "dot-1-x": 1,
+        "dot-1-y": 2,
+        "dot-2-x": 9,
+        "dot-2-y": 2,
+        "dot-3-x": 9,
+        "dot-3-y": 8
+      }
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 20,
+        "step": 1,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "circle",
+      "name": "Chart “Circle”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "right-circle",
+      "name": "Card: (x − 5)² + (y − 5)² = 25",
+      "equipment": "card"
+    },
+    {
+      "id": "plus-circle",
+      "name": "Card: (x + 5)² + (y + 5)² = 25",
+      "equipment": "card"
+    },
+    {
+      "id": "five-circle",
+      "name": "Card: (x − 5)² + (y − 5)² = 5",
+      "equipment": "card"
+    },
+    {
+      "id": "street",
+      "name": "Graph “Street”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 14,
+        "y-from": 0,
+        "y-to": 14,
+        "points": 2,
+        "join": 1,
+        "start-x1": 9,
+        "start-y1": 8,
+        "start-x2": 12,
+        "start-y2": 8
+      }
+    },
+    {
+      "id": "road",
+      "name": "Graph “Road”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 14,
+        "y-from": 0,
+        "y-to": 8,
+        "points": 1,
+        "start-x1": 2,
+        "start-y1": 1,
+        "dot-1-x": 2,
+        "dot-1-y": 1,
+        "dot-2-x": 12,
+        "dot-2-y": 6
+      }
+    },
+    {
+      "id": "proof",
+      "name": "Chart “Proof”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "slopes-right",
+      "name": "Card: Slopes ½, −2, ½, −2",
+      "equipment": "card"
+    },
+    {
+      "id": "slopes-wrong",
+      "name": "Card: Slopes ½, −1, ½, −1",
+      "equipment": "card"
+    },
+    {
+      "id": "lengths-only",
+      "name": "Card: Opposite sides are equal",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "center",
+      "title": "The center of the plaza",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "center-across",
+          "instruction": "Three shops stand at (1, 2), (9, 2) and (9, 8). The plaza should go through all three. Set how far across its center is.",
+          "action": "set",
+          "target": "plaza",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 5
+          },
+          "hint": "The center is equally far from (1, 2) and (9, 2).",
+          "feedback": "The center lies on the perpendicular bisector of the two lower shops. How far across is that?"
+        },
+        {
+          "id": "center-up",
+          "instruction": "Set how far up the center is.",
+          "action": "set",
+          "target": "plaza",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 5
+          },
+          "hint": "The center is also equally far from (9, 2) and (9, 8).",
+          "feedback": "The center lies on the perpendicular bisector of the two shops on the right. How far up is that?"
+        },
+        {
+          "id": "radius",
+          "instruction": "How long is the radius, in steps of the map? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 5
+          },
+          "hint": "From the center to (9, 8) it is 4 across and 3 up.",
+          "feedback": "Use Pythagoras from the center to one of the shops."
+        }
+      ]
+    },
+    {
+      "id": "write",
+      "title": "Write the circle",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "equation",
+          "instruction": "Put the card with the equation of this circle on the chart “Circle”.",
+          "action": "place",
+          "target": "right-circle",
+          "to": "circle",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Test each card with the shop (9, 8).",
+          "feedback": "Test the card with (9, 8). Watch the signs, and remember what stands on the right.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "touch",
+      "title": "A street that touches",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "street-up",
+          "instruction": "A street should touch the plaza at the shop (9, 8). On the graph “Street”, point A is this shop. Point B is at 12 across. Set how far up B must be.",
+          "action": "set",
+          "target": "street",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 4
+          },
+          "hint": "The radius to (9, 8) has the slope 3 to 4. The street makes a right angle with it.",
+          "feedback": "The street needs the slope −4 to 3. From A to B it is 3 across."
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "title": "Bus stop and flower bed",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "stop-across",
+          "instruction": "A road runs from (2, 1) to (12, 6). A bus stop splits it as 2 to 3, counted from (2, 1). On the graph “Road”, set how far across it is.",
+          "action": "set",
+          "target": "road",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 6
+          },
+          "hint": "2 and 3 make 5 equal parts. The road is 10 across.",
+          "feedback": "The stop is two fifths of the way. Start counting at 2."
+        },
+        {
+          "id": "stop-up",
+          "instruction": "Set how far up the bus stop is.",
+          "action": "set",
+          "target": "road",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 3
+          },
+          "hint": "The road goes 5 up in all.",
+          "feedback": "The stop is two fifths of the way. Start counting at 1."
+        },
+        {
+          "id": "bed-arc",
+          "instruction": "A flower bed is a sector with the radius 5 and an angle of 144°. Its arc is n · π long. Show n on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 4
+          },
+          "hint": "144 of 360 is two fifths. The whole way around is 10π.",
+          "feedback": "Take two fifths of the whole way around, 2 × π × 5."
+        },
+        {
+          "id": "bed-area",
+          "instruction": "The area of the flower bed is m · π. Show m on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 10
+          },
+          "hint": "The whole circle has the area 25π.",
+          "feedback": "Take two fifths of the whole area, π × 5 × 5."
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "title": "Prove it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "prove-garden",
+          "instruction": "A garden has the corners (1, 10), (5, 12), (4, 14) and (0, 12). Which card is true and proves that it is a rectangle? Put it on the chart “Proof”.",
+          "action": "place",
+          "target": "slopes-right",
+          "to": "proof",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Find the slope of each side. What must the product of neighbors be?",
+          "feedback": "A leaning parallelogram has equal opposite sides, too. You need right angles: work out the slopes.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "sources": ["im-g-6-4", "im-g-7-3", "im-g-7-8", "im-g-6-11"]
+}
