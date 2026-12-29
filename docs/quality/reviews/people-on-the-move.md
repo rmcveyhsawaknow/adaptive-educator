@@ -1,6 +1,6 @@
 # Review of People on the move
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: a2a8af3c8abcedc1
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
@@ -9,7 +9,7 @@
 ## Points
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. The other 40 pages were read, among them the United Nations, UNCTAD, UNESCO, the World Bank, IFAD, the Census Bureau, the National Archives, NASA, NOAA, PBS, the Library of Congress and the Encyclopedia of Chicago. The National Geographic page (geography standard 10) was not opened, because its terms do not allow use with AI. Its fact, how ideas and customs spread, was checked with the cultural geography book of Oklahoma State University, which the course already names. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/276#issuecomment-8169440474)
-- [x] Every answer, wrong option, number and lab range was worked out again
+- [ ] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. D2.Geo.1.6-8, D2.Geo.2.6-8, D2.Geo.6.6-8, D2.Geo.7.6-8, D2.Geo.8.6-8 and D2.Geo.11.6-8
 - [x] Reading level, text length and new words fit the age band. Grade 1.4 to 3.0 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together. People who move have many reasons, and the people who stay get a voice, too
@@ -33,4 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#986](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/986). They have to be fixed and checked before the course can pass again.
