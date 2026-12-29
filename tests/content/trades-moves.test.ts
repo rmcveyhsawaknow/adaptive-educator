@@ -1050,4 +1050,20 @@ describe('a loose joint, brake discs and a trouble code', () => {
     attempt(`${p}again`)
     expect(session.isDone(`${p}again`)).toBe(false)
   })
+  it.each([
+    ['a-clunk-a-disc-and-a-code', '', 'left-disc'],
+    ['check-car-task', 't-', 'new-disc'],
+  ])('does not accept a disc below its limit on the hub in %s', async (id, p, thin) => {
+    const { session, task, world, to, attempt } = await start('under-the-car', id)
+    to(`${p}hang`)
+    world.pointAt(thin)
+    world.perform(`pick-up:${thin}`)
+    world.pointAt('axle')
+    world.perform('receive:axle')
+    expect(world.value('axle', 'disc')).toBe('too-thin')
+    attempt(`${p}hub-look`)
+    expect(session.isDone(`${p}hang`)).toBe(false)
+    expect(session.isDone(`${p}hub-look`)).toBe(false)
+    if (task) expect(task.passed).not.toContain(`${p}hub-look`)
+  })
 })

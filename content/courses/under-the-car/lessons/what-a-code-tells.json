@@ -53,8 +53,8 @@
       "id": "codes",
       "type": "text",
       "title": "The car takes notes",
-      "body": "Computers in a car watch many signals. When one looks wrong, the car stores a **trouble code** and can switch on a light. A **code reader** goes into a socket, most often under the dashboard, and shows the code.",
-      "sources": ["codes"]
+      "body": "Computers in a car watch many signals. When one looks wrong, the car stores a **trouble code** and can switch on a light. A **code reader** goes into a socket, most often under the steering wheel, and shows the code.",
+      "sources": ["codes", "port"]
     },
     {
       "id": "parts",
@@ -64,8 +64,8 @@
         "src": "media/code.svg",
         "alt": "The code P0302 in four pieces. P: engine and gears. 0: the same for all makers. 3: misfire. 02: cylinder 2."
       },
-      "body": "Read a code from left to right:\n\n- The letter: *P* is engine and gears, *C* is brakes and steering, *B* is the body, and *U* is the network between the computers.\n- *0* means the same for all makers. *1* means: only this maker knows it.\n- The third sign names the system.\n- The last two name the fault.",
-      "sources": ["codes"]
+      "body": "Read a code from left to right:\n\n- The letter: *P* is engine and gears, *C* is brakes and steering, *B* is the body, and *U* is the network between the computers.\n- *0* means the same for all makers. *1* means: this maker chose the meaning. There are other numbers, too.\n- The third sign names the system.\n- The last two name the fault.",
+      "sources": ["codes", "letters"]
     },
     {
       "id": "not",
@@ -78,8 +78,8 @@
       "id": "test",
       "type": "text",
       "title": "Test before you change",
-      "body": "So work in this order:\n\n1. *Read* the code and write it down.\n2. *Look*: is a plug loose, or a wire broken?\n3. *Test* the part, with the numbers from the car’s book.\n4. *Repair* what the test has shown.\n5. *Clear* the code.\n6. *Read again*, after a drive. Did it stay away?\n\nIf you clear it first, you lose the clue. If you clear it without a repair, it comes back.",
-      "sources": ["p0118"]
+      "body": "So work in this order:\n\n1. *Read* the code and write it down.\n2. *Look*: is a plug loose, or a wire broken?\n3. *Test* the part, with the numbers from the car’s book.\n4. *Repair* what the test has shown.\n5. *Clear* the code.\n6. *Read again*, after a drive. Did it stay away?\n\nBefore your hands go near the engine: switch it off, take the key out, and let it cool. Hot parts can burn you. Keep away from the fan. It can start by itself.\n\nIf you clear it first, you lose the clue. If you clear it without a repair, it comes back.",
+      "sources": ["p0118", "ready", "hot"]
     },
     {
       "id": "light",
@@ -94,7 +94,7 @@
       "problem": "A reader shows U1140. What do you know without a book?",
       "work": [
         "U is the network between the computers.",
-        "1 means that only this maker knows the code.",
+        "1 means that this maker chose the meaning.",
         "So the last digits are not in a common list."
       ],
       "answer": "A fault in the network. Look up the rest in the book of this maker.",
@@ -104,8 +104,8 @@
       "id": "way-in",
       "type": "text",
       "title": "Who does it, and how to start",
-      "body": "Who does this work? Automotive technicians. They use wrenches and computers. Some learn it in a school, and some as an **apprentice**: they earn money while they learn.\n\nDo you need a license? *It depends on the place.* In the US, Michigan has strict rules and tests mechanics. California needs no license for most repairs, but it does for work such as smog checks. In many places, a shop wants proof from a test all the same.\n\nRules differ from place to place, and they change. Look up those of the place where you live. You find the jobs, and how many people they need, on the page “Fields and industries” of this app.",
-      "sources": ["license", "apprentice"]
+      "body": "Who does this work? Automotive technicians. They use wrenches and computers. Some learn it in a school, and some as an **apprentice**: they earn money while they learn.\n\nDo you need a license? *It depends on the place.* In the US, Michigan has strict rules and tests mechanics. California needs no license for most repairs, but it does for work such as smog checks. In Ontario, in Canada, nobody may do this work without being in training or having a certificate. The training there takes about four years.\n\nRules differ from place to place, and they change. Look up those of the place where you live. You find the jobs, and how many people they need, on the page “Fields and industries” of this app.",
+      "sources": ["license", "ontario", "apprentice"]
     },
     {
       "id": "try-read",
@@ -123,7 +123,7 @@
           },
           {
             "id": "b",
-            "text": "engine and gears, and only this one maker uses it",
+            "text": "engine and gears, and this one maker chose it",
             "feedback": "Look at the letter, and at the 0."
           },
           {
@@ -141,7 +141,7 @@
         ],
         "explanation": "C stands for brakes and steering. The 0 means that all makers use it.",
         "difficulty": 1.5,
-        "sources": ["codes"]
+        "sources": ["letters"]
       },
       "others": [
         {
@@ -172,7 +172,7 @@
               "cost": 0.25
             }
           ],
-          "explanation": "The 1 after the letter means that only this maker knows it.",
+          "explanation": "The 1 after the letter means that this maker chose the meaning.",
           "difficulty": 2.0,
           "sources": ["codes"]
         },
@@ -194,7 +194,7 @@
             },
             {
               "id": "c",
-              "text": "Slow down, stop in a safe place, and have the car checked."
+              "text": "Slow down, drive no more than you must, and have it checked."
             }
           ],
           "answer": "c",
@@ -275,7 +275,7 @@
               "cost": 0.25
             }
           ],
-          "explanation": "The sensor is good, and the signal is still wrong. So the fault lies on its way.",
+          "explanation": "The sensor is good, and the signal is still wrong. So the fault lies on its way, or in the computer.",
           "difficulty": 2.5,
           "sources": ["p0118"]
         },
@@ -307,9 +307,9 @@
               "cost": 0.25
             }
           ],
-          "explanation": "The cause is still there. After a drive, the code can come back.",
+          "explanation": "A cause may still be there. After a drive, the code can come back.",
           "difficulty": 1.5,
-          "sources": ["p0118"]
+          "sources": ["ready"]
         }
       ]
     },

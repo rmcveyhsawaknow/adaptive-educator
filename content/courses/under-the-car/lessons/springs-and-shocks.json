@@ -11,7 +11,7 @@
       "id": "hook",
       "type": "text",
       "title": "It does not stop",
-      "body": "A car goes over a bump. For Rosa, that is it. For Tarek, the car goes on bouncing past three more houses. Both cars have good springs. What is missing in the second one?"
+      "body": "A car goes over a bump. Rosa’s car is calm again at once. Tarek’s car goes on bouncing past three more houses. Both cars have good springs. What is missing in the second one?"
     },
     {
       "id": "simulation",
@@ -42,7 +42,7 @@
       "view": "cutaway",
       "step": "carry",
       "body": "Most modern cars stand on steel **coil springs**. The spring is the blue part. The car presses on it, and it presses back. So it is squeezed *all the time*, even when the car is parked.",
-      "sources": ["haynes-suspension"]
+      "sources": ["haynes-suspension", "strut"]
     },
     {
       "id": "bump",
@@ -65,8 +65,8 @@
       "model": "front-wheel",
       "view": "cutaway",
       "step": "calm",
-      "body": "A spring gives back what it takes. Alone, it would push the car up, then sink, then push again. The **shock absorber** stops this. A piston moves in oil. The oil has to squeeze through small holes. This slows the spring down and turns its energy into *heat*.",
-      "sources": ["edmunds", "kyb"]
+      "body": "A spring gives back what it takes. Alone, it would push the car up, then sink, then push again. The **shock absorber** stops this. A piston moves in oil. The oil has to squeeze through small holes. This slows the spring down and turns its energy into *heat*.\n\nHere it sits inside the spring. Mechanics call the two together a **strut**.",
+      "sources": ["edmunds", "kyb", "haynes-suspension", "strut"]
     },
     {
       "id": "bounce",
@@ -76,7 +76,7 @@
         "src": "media/bounce.svg",
         "alt": "Two lines show how a car moves after one push. A swings up and down once and is calm. B is still swinging after five times, and gets only a little smaller."
       },
-      "body": "The picture shows a car after one push on the corner. Which line belongs to a worn shock absorber? *B.* It goes on and on.\n\nYou can try this with a parked car. Push one front corner down, and let go. One repair guide says: if the car stops within two bounces, this shock absorber is fine. It is a quick look, and no full test.",
+      "body": "The picture shows a car after one push on the corner. Which line belongs to a worn shock absorber? *B.* It goes on and on.\n\nA trained person can try this with a parked car, on level ground and with the parking brake on. Push one front corner down, and let go. One repair guide says: if the car stops within two bounces, this shock absorber is fine. It is a quick look, and no full test.",
       "sources": ["front-end"]
     },
     {
@@ -90,8 +90,8 @@
       "id": "danger",
       "type": "text",
       "title": "A spring that waits",
-      "body": "Look at the spring once more. It is squeezed with the weight of a grown horse, or more. If you undo the wrong nut, it can shoot out. People have been badly hurt and killed.\n\nSo a spring is only taken out by a *trained* person, with a tool that holds it. You may look, push and listen. You take nothing apart.",
-      "sources": ["squeeze"]
+      "body": "Look at the spring once more. It is squeezed by the weight of this corner of the car, often hundreds of pounds. If you undo the wrong nut, it can shoot out. It can badly hurt or kill a person.\n\nSo a spring is only taken out by a *trained* person, with a tool that holds it. You may look, push and listen. You take nothing apart.",
+      "sources": ["squeeze", "strut"]
     },
     {
       "id": "under",
@@ -145,15 +145,15 @@
         ],
         "explanation": "The weight is always there, so the spring is always squeezed.",
         "difficulty": 1.7,
-        "sources": ["haynes-suspension"]
+        "sources": ["strut"]
       },
       "others": [
         {
           "id": "load",
           "type": "numeric",
           "skills": ["practical.auto.suspension"],
-          "prompt": "In this example, a spring gets 1 inch shorter for each 250 pounds. With an empty car, it is 3 inches shorter than with no weight. What is the load on it, in pounds, when it gets half an inch shorter still?",
-          "answer": 875,
+          "prompt": "In this example, a spring gets 1 inch shorter for each 250 pounds. With an empty car, it is 2 inches shorter than with no weight. What is the load on it, in pounds, when it gets half an inch shorter still?",
+          "answer": 625,
           "unit": "lb",
           "hints": [
             {
@@ -161,7 +161,7 @@
               "cost": 0.25
             }
           ],
-          "explanation": "3 + 0.5 = 3.5, and 3.5 × 250 = 875.",
+          "explanation": "2 + 0.5 = 2.5, and 2.5 × 250 = 625.",
           "difficulty": 2.2,
           "mistakes": [
             {
@@ -169,7 +169,7 @@
               "feedback": "This is only the added load."
             },
             {
-              "answer": 750,
+              "answer": 500,
               "feedback": "This is the empty car."
             }
           ]
@@ -183,7 +183,7 @@
             {
               "id": "a",
               "text": "The engine heats it.",
-              "feedback": "It is far away from the engine."
+              "feedback": "The ones at the back get warm, too, far from the engine."
             },
             {
               "id": "b",
@@ -286,7 +286,7 @@
             {
               "id": "a",
               "text": "Loosen the nuts slowly. Then nothing can happen.",
-              "feedback": "The spring pushes with its full force, also slowly."
+              "feedback": "The spring pushes just as hard when you go slowly."
             },
             {
               "id": "b",

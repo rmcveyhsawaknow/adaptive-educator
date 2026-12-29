@@ -41,15 +41,15 @@
       "layer": "outside",
       "group": "carries",
       "cut": true,
-      "sources": ["haynes-suspension"]
+      "sources": ["strut"]
     },
     {
       "id": "damper",
       "name": "Shock absorber",
-      "about": "The orange tube inside the spring. It is joined to the wheel and goes up and down with it.",
+      "about": "The orange tube inside the spring. Together they are called a strut. The tube is joined to the wheel, goes up and down with it, and holds its upper end in place.",
       "layer": "shell",
       "group": "carries",
-      "sources": ["haynes-suspension"]
+      "sources": ["strut"]
     },
     {
       "id": "oil",
@@ -57,7 +57,7 @@
       "about": "Yellow oil fills the tube. It can pass the piston only through small holes.",
       "layer": "inside",
       "group": "carries",
-      "sources": ["kyb"]
+      "sources": ["haynes-suspension", "kyb"]
     },
     {
       "id": "piston",
@@ -65,7 +65,7 @@
       "about": "The bright rod hangs on the car. The dark piston at its lower end sits in the oil.",
       "layer": "inside",
       "group": "carries",
-      "sources": ["kyb"]
+      "sources": ["haynes-suspension", "kyb"]
     },
     {
       "id": "arm",
@@ -82,7 +82,7 @@
       "about": "The golden ball at the outer end of the lower arm. It lets the wheel go up and down, and also turn to the side.",
       "layer": "inside",
       "group": "steers",
-      "sources": ["yourmechanic"]
+      "sources": ["ball-turn"]
     },
     {
       "id": "knuckle",
@@ -214,7 +214,7 @@
       "body": "The car presses down on the spring, and the spring presses on the wheel. So the spring is squeezed, although nothing moves.",
       "parts": ["spring", "car", "knuckle", "tire"],
       "at": 0.03,
-      "sources": ["haynes-suspension"]
+      "sources": ["strut"]
     },
     {
       "id": "bump",
@@ -227,10 +227,10 @@
     {
       "id": "calm",
       "name": "Calm down",
-      "body": "The spring pushes the wheel back. Now the oil has to squeeze through the holes in the piston. This slows the spring down, so that it does not go on bouncing.",
+      "body": "The spring pushes the wheel back. The oil has to squeeze through the holes in the piston, on the way up and on the way back. This slows the spring down, and the bouncing stops.",
       "parts": ["damper", "oil", "piston", "spring"],
       "at": 0.21,
-      "sources": ["edmunds", "kyb"]
+      "sources": ["edmunds", "kyb", "haynes-suspension"]
     },
     {
       "id": "steer",
@@ -259,7 +259,7 @@
       "sources": ["edmunds"]
     },
     {
-      "text": "The outer joint wears out sooner than the inner one, because it works at greater angles.",
+      "text": "The outer joint wears out sooner than the inner one, because it works at greater angles and gets more dirt and stones.",
       "sources": ["cv-tech"]
     },
     {
@@ -270,11 +270,11 @@
   "simplifies": [
     "This is one common way to build it. Other cars have two arms, or the spring stands beside the shock absorber.",
     "The shock absorber stands upright here. On a real car, it leans in at the top, and so does the line that the wheel turns around.",
-    "The bearing between knuckle and hub, the nut at the end of the shaft, the brake hose and the bar that joins both front wheels are left out.",
+    "Some parts are left out: the bearing between knuckle and hub, the nut on the shaft, the brake hose, and the bar that joins both front wheels.",
+    "Both joints of the shaft have balls here. On many cars, the inner one has three rollers.",
     "The holes in the piston are drawn much larger. Real ones have small valves.",
     "The tube is full of oil here. Real ones also hold some gas, because the rod needs room.",
     "The rack and its gear lie open here. In a car, they sit in a closed housing, and a rubber boot covers each end.",
-    "The body of the car is only a few pieces here.",
     "The bump lifts a flat plate under the wheel. A real wheel rolls over it.",
     "The wheel turns to the side on the spot, and turns slowly when it is driven. In a car, the wheel turns many times in a second.",
     "The rubber boot at the outer joint stays with the shaft here. A real one bends.",
@@ -309,6 +309,24 @@
       "quotes": [
         "It converts the rotational motion of the steering wheel into the linear motion needed to turn the wheels"
       ]
+    },
+    {
+      "id": "strut",
+      "title": "Strut design",
+      "publisher": "Monroe Australia",
+      "url": "https://monroe.com.au/?p=908",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["The bottom of the strut usually attaches to the steering knuckle"]
+    },
+    {
+      "id": "ball-turn",
+      "title": "Signs of a bad or failing ball joint, front",
+      "publisher": "YourMechanic",
+      "url": "https://www.yourmechanic.com/article/symptoms-of-a-bad-or-failing-ball-joint-front",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["allow the front wheels and suspension to move back and forth as well as up and down"]
     },
     {
       "id": "kyb",

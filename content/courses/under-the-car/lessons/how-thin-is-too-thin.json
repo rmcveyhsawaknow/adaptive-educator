@@ -46,8 +46,8 @@
     {
       "id": "hook",
       "type": "text",
-      "title": "Which one?",
-      "body": "Two brake discs lie on the bench. Both shine. Both look thick. One of them must never go back on a car. The difference is less than half a millimeter. Your eyes can’t find it."
+      "title": "Can you see it?",
+      "body": "Two brake discs lie on the bench. Both shine. Is one of them too thin for a car? A few tenths of a millimeter decide. Your eyes can’t see that."
     },
     {
       "id": "disc",
@@ -81,23 +81,23 @@
       "title": "Where to measure",
       "image": {
         "src": "media/rim.svg",
-        "alt": "The edge of a brake disc, cut through. A: at the rim sits a thicker ring of rust. B: the jaws of a micrometer reach over the rim, to where the pads rub."
+        "alt": "The edge of a brake disc, cut through. A: at the rim, it is thicker and rusty. B: a micrometer reaches over the rim to where the pads rub."
       },
-      "body": "A ruler is too rough for this. Use a **micrometer**. It shows hundredths of a millimeter.\n\n- Do not measure at *A*. The pads never reach this edge, and rust makes it thick.\n- Measure at *B*, where the pads rub.\n- Go around the disc. One guide asks for at least six places, another for at least four.\n- The *lowest* reading counts.",
-      "sources": ["measure-disc", "brembo"]
+      "body": "A ruler is too rough for this. Use a **micrometer**. It shows hundredths of a millimeter.\n\n- Do not measure at *A*. The pads never touch this edge. So it stays thick, and it rusts.\n- Measure at *B*, where the pads rub. One guide says: 10 millimeters in from the edge.\n- Go around the disc. One guide asks for at least six places, another for at least four.\n- The *lowest* reading counts.\n\nClean the micrometer first, and check that it shows zero when it is closed.",
+      "sources": ["measure-disc", "brembo", "edge"]
     },
     {
       "id": "pair",
       "type": "text",
       "title": "Always both sides",
-      "body": "One disc is too thin, and the one on the other side is still good. Do you change only one? *No.* Both sides of the car get new discs. Else, one side could brake harder than the other.",
-      "sources": ["brembo"]
+      "body": "One disc is too thin, and the one on the other side is still good. Do you change only one? *No.* Both sides of the car get new discs. If not, one side can brake harder than the other, and the car can pull to that side.",
+      "sources": ["brembo", "pairs"]
     },
     {
       "id": "dust",
       "type": "text",
       "title": "The dust",
-      "body": "Before you touch a brake, think of the *dust*. Old brake parts can hold asbestos, and asbestos dust can cause cancer. You can’t see if it is in there. So treat all brake dust as dangerous:\n\n- Never blow it off with **compressed air**.\n- Do not sweep it with a dry brush or a dry rag.\n- Shops use a wet method, or a machine that sucks in the dust.",
+      "body": "Before you touch a brake, think of the *dust*. Old brake parts can hold asbestos, and asbestos dust can cause cancer. You can’t see if it is in there. So treat all brake dust as dangerous:\n\n- Never blow it off with **compressed air**.\n- Do not use a brush, a dry rag, a garden hose or a normal shop vacuum.\n- Shops use a gentle wet method that catches the water, or a closed box with a special **HEPA vacuum**.",
       "sources": ["brake-dust"]
     },
     {
@@ -154,7 +154,7 @@
             {
               "id": "a",
               "text": "21.6",
-              "feedback": "Rust makes this edge thick."
+              "feedback": "The pads never wore this edge down."
             },
             {
               "id": "b",
@@ -175,7 +175,7 @@
           ],
           "explanation": "Only the place counts where the pads rub.",
           "difficulty": 1.5,
-          "sources": ["measure-disc"]
+          "sources": ["edge"]
         },
         {
           "id": "left-over",
@@ -213,33 +213,33 @@
         "id": "left-right",
         "type": "choice",
         "skills": ["practical.auto.brake-disc"],
-        "prompt": "The left disc is below its limit. The right one is not. What does the car get?",
+        "prompt": "A shop puts one new disc on the right rear wheel. The old one on the left stays. What can the driver feel?",
         "options": [
           {
             "id": "a",
-            "text": "one new disc, on the left",
-            "feedback": "Then the two sides brake differently."
+            "text": "The car pulls to one side when it brakes."
           },
           {
             "id": "b",
-            "text": "two new discs"
+            "text": "The car bounces for longer after a bump.",
+            "feedback": "This comes from the shock absorber."
           },
           {
             "id": "c",
-            "text": "no new disc, because one is good",
-            "feedback": "One is below the limit."
+            "text": "The steering wheel is harder to turn.",
+            "feedback": "The discs do not steer."
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "hints": [
           {
-            "text": "Think of both front wheels.",
+            "text": "One side brakes harder than the other.",
             "cost": 0.25
           }
         ],
-        "explanation": "Discs are changed on both sides.",
+        "explanation": "The two sides do not brake alike. So discs are changed in pairs.",
         "difficulty": 1.5,
-        "sources": ["brembo"]
+        "sources": ["pairs"]
       },
       "others": [
         {
@@ -270,7 +270,7 @@
               "cost": 0.25
             }
           ],
-          "explanation": "The dust can hold asbestos. The wet method keeps it out of the air.",
+          "explanation": "The dust can hold asbestos. Shops catch it with water, or in a closed box.",
           "difficulty": 1.5,
           "sources": ["brake-dust"]
         },

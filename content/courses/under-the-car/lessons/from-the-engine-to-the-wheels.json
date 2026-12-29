@@ -47,7 +47,7 @@
       "id": "hook",
       "type": "text",
       "title": "Too fast for a wheel",
-      "body": "An engine runs at 2,400 turns a minute. The wheels turn 200 times. And in a curve, one of them turns faster than the other. What sits in between?"
+      "body": "An engine turns thousands of times in a minute. The wheels turn far less often. And in a curve, one of them turns faster than the other. What sits in between?"
     },
     {
       "id": "path",
@@ -57,15 +57,15 @@
         "src": "media/path.svg",
         "alt": "A row of boxes with arrows: engine, clutch, gears, final drive. From the last box, one shaft goes to each of two wheels."
       },
-      "body": "The turning goes through a row of parts. Each one has a job:\n\n1. The **clutch** joins the engine to the gears, or sets it free.\n2. The *gears* trade speed for turning force.\n3. The **final drive** slows it down once more, and shares it between two wheels.\n4. *Shafts* with joints take it to the wheels.\n\nElectric cars and many automatic cars work without a clutch pedal. Many electric cars need only one gear.",
-      "sources": ["manual", "car-works"]
+      "body": "The turning goes through a row of parts. Each one has a job:\n\n1. The **clutch** joins the engine to the gears, or sets it free.\n2. The *gears* trade speed for turning force.\n3. The **final drive** slows it down once more, and shares it between two wheels.\n4. *Shafts* with joints take it to the wheels.\n\nElectric cars and many automatic cars work without a clutch pedal. Most electric cars have only one gear.",
+      "sources": ["manual", "car-works", "one-gear"]
     },
     {
       "id": "clutch",
       "type": "text",
       "title": "The clutch",
-      "body": "In a car with a clutch pedal, a disc sits between the engine and the gears. A strong spring plate presses it against a wheel that turns with the engine. So all turn together.\n\nPush the pedal *down*, and the disc comes free. The engine turns, but the gears do not get its power. Now you can change gear, or stop without stalling.",
-      "sources": ["clutch", "manual"]
+      "body": "In a car with a clutch pedal, a disc sits between the engine and the gears. A plate with a strong spring presses it against a wheel that turns with the engine. So all turn together.\n\nPush the pedal *down*, and the disc comes free. The engine turns, but the gears do not get its power. Now you can change gear, and the engine can run while the car stands.",
+      "sources": ["clutch", "clutch-parts", "manual"]
     },
     {
       "id": "gears",
@@ -85,7 +85,7 @@
       "id": "differential",
       "type": "text",
       "title": "Two wheels in a curve",
-      "body": "In a curve, the outer wheel has a longer way than the inner one. So it has to turn faster. If both sat on one stiff shaft, one tire would have to slip.\n\nThe **differential** solves this. It is a set of gears in the final drive. It turns both wheels, and still lets one go faster than the other.",
+      "body": "In a curve, the outer wheel has farther to go than the inner one. So it has to turn faster. If both sat on one stiff shaft, one tire would have to slip.\n\nThe **differential** solves this. It is a set of gears in the final drive. It turns both wheels, and still lets one go faster than the other.",
       "sources": ["differential"]
     },
     {
@@ -97,7 +97,7 @@
       "model": "front-wheel",
       "view": "cutaway",
       "step": "drive",
-      "body": "In many cars, the front wheels are driven *and* steered. The shaft has to turn while it stands at an angle. At each end sits a **CV joint**: balls that roll in grooves. CV means constant velocity, or steady speed.",
+      "body": "In many cars, the front wheels are driven *and* steered. The shaft has to turn while it stands at an angle. At each end sits a **CV joint**. CV means constant velocity, or steady speed.\n\nThe outer joint has balls that roll in grooves. The inner one has balls, or three rollers. It can also slide in and out a little, when the wheel goes up and down.",
       "sources": ["cv-tech"]
     },
     {
@@ -182,20 +182,20 @@
           "id": "wheel-speed",
           "type": "numeric",
           "skills": ["practical.auto.power-path"],
-          "prompt": "The whole ratio is 12 to 1. The wheels turn 150 times a minute. How often does the engine turn in a minute?",
-          "answer": 1800,
+          "prompt": "The whole ratio is 9 to 1. The wheels turn 250 times a minute. How often does the engine turn in a minute?",
+          "answer": 2250,
           "hints": [
             {
               "text": "Who turns more often, the engine or the wheel?",
               "cost": 0.25
             }
           ],
-          "explanation": "150 × 12 = 1,800.",
+          "explanation": "250 × 9 = 2,250.",
           "difficulty": 2.2,
           "sources": ["overall"],
           "mistakes": [
             {
-              "answer": 12.5,
+              "answer": 27.8,
               "feedback": "The engine turns more often than the wheels."
             }
           ]
@@ -243,7 +243,7 @@
           "id": "grease",
           "type": "choice",
           "skills": ["practical.auto.power-path"],
-          "prompt": "You see fresh, thick grease on the inside of a front wheel. The brakes work well. What do you check first?",
+          "prompt": "You see fresh, thick grease on the inside of a front wheel. What do you check first?",
           "options": [
             {
               "id": "a",
