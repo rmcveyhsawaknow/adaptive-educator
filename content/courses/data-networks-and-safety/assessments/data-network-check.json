@@ -1,0 +1,870 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "data-network-check",
+  "minutes": 24,
+  "title": "Show what you can do",
+  "summary": "Twenty-five questions about data, networks, safety and choosing the right tool.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "collect",
+      "title": "Collect and keep data",
+      "domains": ["computing.data.collect-table"],
+      "floor": 0.15
+    },
+    {
+      "id": "differ",
+      "title": "Why data differ",
+      "domains": ["computing.data.why-data-differ"],
+      "floor": 0.15
+    },
+    {
+      "id": "network",
+      "title": "Cable and Wi-Fi",
+      "domains": ["computing.systems.wired-wireless"],
+      "floor": 0.15
+    },
+    {
+      "id": "safe",
+      "title": "Who may see what",
+      "domains": ["computing.systems.locks-and-permissions"],
+      "floor": 0.15
+    },
+    {
+      "id": "tool",
+      "title": "The right tool",
+      "domains": ["computing.design.right-tool"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "check-grams",
+      "type": "numeric",
+      "skills": ["computing.data.collect-table"],
+      "prompt": "Look at the table. One pet eats *hay*. How many grams does it get?",
+      "image": {
+        "src": "media/pet-table.svg",
+        "alt": "Table of what pets eat in a day. Cat: fish, 60 grams. Dog: meat, 300 grams. Rabbit: hay, 90 grams."
+      },
+      "answer": 90,
+      "unit": "grams",
+      "hints": [
+        {
+          "text": "Find “hay.” Then stay in this row.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rabbit eats hay. In its row, the column “Grams” says 90.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-record",
+      "type": "choice",
+      "skills": ["computing.data.collect-table"],
+      "prompt": "Look at the table. What is one *record* here?",
+      "image": {
+        "src": "media/pet-table.svg",
+        "alt": "Table of what pets eat in a day. Cat: fish, 60 grams. Dog: meat, 300 grams. Rabbit: hay, 90 grams."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "the word “Food”",
+          "feedback": "This is the name of a column."
+        },
+        {
+          "id": "b",
+          "text": "all the grams, from top to bottom",
+          "feedback": "This is a column."
+        },
+        {
+          "id": "c",
+          "text": "all the facts about one pet"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does one row tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One row is one record. Here, it belongs to one pet.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-put-in",
+      "type": "match",
+      "skills": ["computing.data.collect-table"],
+      "prompt": "A class watches birds. Lee says: “At 8:30, I saw 7 robins.” Match each part with its column.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "robin",
+          "right": "Kind of bird"
+        },
+        {
+          "id": "p2",
+          "left": "7",
+          "right": "How many"
+        },
+        {
+          "id": "p3",
+          "left": "8:30",
+          "right": "Time"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one is a number that you count?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lee’s sentence makes one row. The robin is a kind of bird, 7 tells how many, and 8:30 is the time.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-clear-data",
+      "type": "choice",
+      "skills": ["computing.data.collect-table"],
+      "prompt": "A table shows how high six children can jump, in inches. One box says “very high.” What is the best thing to do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "measure this jump in inches"
+        },
+        {
+          "id": "b",
+          "text": "write the largest number in the table",
+          "feedback": "This would be made up."
+        },
+        {
+          "id": "c",
+          "text": "change all the other boxes to words",
+          "feedback": "Then you can’t compare them any more."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do the other boxes hold?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All boxes in a column need the same kind of data.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-not-collect",
+      "type": "choice",
+      "skills": ["computing.data.collect-table"],
+      "prompt": "A club wants to know which day fits best for practice. What should it *not* ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "which days each child is free",
+          "feedback": "It needs this."
+        },
+        {
+          "id": "b",
+          "text": "where each child was born"
+        },
+        {
+          "id": "c",
+          "text": "how many days a week each child can come",
+          "feedback": "This helps to plan."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which answer does not help the club?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The place of birth does not help to find a day. Collect only what you need.",
+      "difficulty": -0.1,
+      "sources": ["ftc-need"]
+    },
+    {
+      "id": "check-odd-group",
+      "type": "choice",
+      "skills": ["computing.data.why-data-differ"],
+      "prompt": "Look at the chart. About which group should the class ask, “What happened here?”",
+      "image": {
+        "src": "media/books.svg",
+        "alt": "Bar chart of the books that four groups read in May. Group 1: 12, group 2: 11, group 3: 4, group 4: 12."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "group 2",
+          "feedback": "It is close to groups 1 and 4."
+        },
+        {
+          "id": "b",
+          "text": "group 3"
+        },
+        {
+          "id": "c",
+          "text": "group 4",
+          "feedback": "It read as many as group 1."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which bar is far from the others?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Three groups read 11 or 12 books. Group 3 read only 4.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-why-vary",
+      "type": "match",
+      "skills": ["computing.data.why-data-differ"],
+      "prompt": "A class times how long children can stand on one leg. Match what happened with the reason.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Some children do gymnastics each day.",
+          "right": "a real difference"
+        },
+        {
+          "id": "p2",
+          "left": "One group stops the clock at the first wobble. Another group waits until the foot comes down.",
+          "right": "another way to measure"
+        },
+        {
+          "id": "p3",
+          "left": "Pat writes 300 but means 30.",
+          "right": "a slip"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one is a mistake in writing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Training is a real difference. The two groups do not stop the clock at the same moment. An extra zero is a slip.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-chart-says",
+      "type": "choice",
+      "skills": ["computing.data.why-data-differ"],
+      "prompt": "A chart shows how many people came to the pool on each day of *last week*. Saturday has the highest bar. What can you say from the chart alone?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Saturday is the busiest day in every week.",
+          "feedback": "The chart shows only one week."
+        },
+        {
+          "id": "b",
+          "text": "It was hot on Saturday.",
+          "feedback": "The chart shows no weather."
+        },
+        {
+          "id": "c",
+          "text": "More people came on Saturday than on Sunday."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the chart count?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The chart counts people on the days of one week.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-build-report",
+      "type": "order",
+      "skills": ["computing.data.why-data-differ"],
+      "prompt": "A class made a chart of how long its pencils last. Put the four parts of the report in a good order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "“We asked: How many days does a pencil last?”"
+        },
+        {
+          "id": "b",
+          "text": "“We wrote down the day when we got a new pencil and the day when it was used up.”"
+        },
+        {
+          "id": "c",
+          "text": "“The chart shows that most pencils last 20 to 25 days.”"
+        },
+        {
+          "id": "d",
+          "text": "“We do not know yet if it is the same in other classes.”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do people need to know first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First comes the question. Then you tell how you collected the data, what the chart shows, and what you still do not know.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-too-few",
+      "type": "choice",
+      "skills": ["computing.data.why-data-differ"],
+      "prompt": "One day, Sam counts 3 red cars and 1 blue car. Sam says: “Three out of four cars in the country are red.” What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Red is not a real color for a car.",
+          "feedback": "It is."
+        },
+        {
+          "id": "b",
+          "text": "Sam looked at too few cars."
+        },
+        {
+          "id": "c",
+          "text": "Sam should have counted only the blue cars.",
+          "feedback": "This would tell even less."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many cars did Sam see?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Four cars in one street can’t stand for a whole country.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-port",
+      "type": "match",
+      "skills": ["computing.systems.wired-wireless"],
+      "prompt": "Match each part of a router with the devices that it is for.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "ports for cables",
+          "right": "wired devices only"
+        },
+        {
+          "id": "p2",
+          "left": "antenna",
+          "right": "wireless devices only"
+        },
+        {
+          "id": "p3",
+          "left": "processor, which reads each address",
+          "right": "both kinds"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which part does every packet need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A cable needs a port. Radio waves need an antenna. Every packet has an address, so the processor works for both.",
+      "difficulty": -0.5,
+      "sources": ["cf-switch", "cf-router"]
+    },
+    {
+      "id": "check-wire-air",
+      "type": "match",
+      "skills": ["computing.systems.wired-wireless"],
+      "prompt": "Match each sentence with what it is about.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "“Thick walls make me weaker.”",
+          "right": "Wi-Fi"
+        },
+        {
+          "id": "p2",
+          "left": "“I am fast, but I tie you to one spot.”",
+          "right": "a cable"
+        },
+        {
+          "id": "p3",
+          "left": "“I pass packets on to the right place.”",
+          "right": "a router"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one travels through the air?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Walls weaken radio waves. A cable is fast but holds you in one place. The router passes packets on.",
+      "difficulty": 0,
+      "sources": ["linksys", "cf-router"]
+    },
+    {
+      "id": "check-delivery",
+      "type": "choice",
+      "skills": ["computing.systems.wired-wireless"],
+      "prompt": "A drone sends live pictures while it flies over a farm. What kind of network does it need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a wired one, because it flies so high",
+          "feedback": "A cable would hold the drone back."
+        },
+        {
+          "id": "b",
+          "text": "none, because pictures are not data",
+          "feedback": "They are data, too."
+        },
+        {
+          "id": "c",
+          "text": "a wireless one, because it moves"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Can a drone fly far with a cable?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The drone moves. So it can’t have a cable.",
+      "difficulty": 0,
+      "sources": ["linksys"]
+    },
+    {
+      "id": "check-lost-packet",
+      "type": "choice",
+      "skills": ["computing.systems.wired-wireless"],
+      "prompt": "A letter travels as 5 packets. Packets 5, 1, 3 and 2 have come in. What can the computer tell?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The letter is complete.",
+          "feedback": "Count the packets."
+        },
+        {
+          "id": "b",
+          "text": "Packet 4 is still missing."
+        },
+        {
+          "id": "c",
+          "text": "The packets are for someone else.",
+          "feedback": "Nothing says so."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Go through the numbers from 1 to 5.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each packet has a number. So the computer sees that number 4 is not there.",
+      "difficulty": 0,
+      "sources": ["cf-packet"]
+    },
+    {
+      "id": "check-router",
+      "type": "task",
+      "skills": ["computing.systems.wired-wireless"],
+      "prompt": "Show how a packet gets to a wired computer, with no hints.",
+      "explanation": "Packets come in through the cable from the internet. The packets for a wired computer leave through a port and a cable.",
+      "difficulty": 0.5,
+      "points": 1,
+      "sources": ["cf-router", "cf-switch"],
+      "goal": "Make the case of the router transparent. Look closely at the *cable that brings packets from the internet*. Then set the step in which packets leave the router by cable, and press Check.",
+      "materials": [
+        {
+          "id": "test-box",
+          "name": "Router",
+          "equipment": "study-model",
+          "model": "wifi-router"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show the way",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the case transparent.",
+              "action": "set",
+              "target": "test-box",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings.",
+              "stays": true
+            },
+            {
+              "id": "t-line",
+              "instruction": "Look closely at the cable that brings packets from the internet.",
+              "action": "inspect",
+              "target": "test-box-internet-cable",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "One cable leads to a laptop. Look for the other one."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which packets leave by cable.",
+              "action": "set",
+              "target": "test-box",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "In which step do packets go to a laptop?",
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-three-jobs",
+      "type": "match",
+      "skills": ["computing.systems.locks-and-permissions"],
+      "prompt": "Match each word with what it means.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "confidentiality",
+          "right": "Only the right people can read it."
+        },
+        {
+          "id": "p2",
+          "left": "integrity",
+          "right": "No one has put in wrong facts."
+        },
+        {
+          "id": "p3",
+          "left": "availability",
+          "right": "People can use it when they need it."
+        }
+      ],
+      "hints": [
+        {
+          "text": "“Available” means that you can get it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Confidentiality is about secrets. Integrity means that it is right. Availability means that it is ready.",
+      "difficulty": 0,
+      "sources": ["cocc-cia"]
+    },
+    {
+      "id": "check-face",
+      "type": "choice",
+      "skills": ["computing.systems.locks-and-permissions"],
+      "prompt": "At the library, you put your card into a machine and type your secret number. Which question does the machine ask with this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Who are you?"
+        },
+        {
+          "id": "b",
+          "text": "What may you do?",
+          "feedback": "This question comes later."
+        },
+        {
+          "id": "c",
+          "text": "Which book is best?",
+          "feedback": "The number does not tell this."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who knows this number?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It checks who you are. This is authentication.",
+      "difficulty": -0.5,
+      "sources": ["ibm-auth"]
+    },
+    {
+      "id": "check-club-list",
+      "type": "choice",
+      "skills": ["computing.systems.locks-and-permissions"],
+      "prompt": "Look at the table. A member logs in with the right password and wants to change a phone number on the list. What happens?",
+      "image": {
+        "src": "media/club-rights.svg",
+        "alt": "Table of who may do what with the club’s list. Members: see yes, change no. Coach: see yes, change yes. Visitors: see no, change no."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It works, because the password was right.",
+          "feedback": "The password only shows who it is."
+        },
+        {
+          "id": "b",
+          "text": "It does not work. Only the coach may."
+        },
+        {
+          "id": "c",
+          "text": "The member can’t even see the list.",
+          "feedback": "Look at the column “See.”"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Find the row “Members.” What does the last column say?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Members may see the list, but they may not change it.",
+      "difficulty": 0,
+      "sources": ["ibm-auth"]
+    },
+    {
+      "id": "check-changed-score",
+      "type": "choice",
+      "skills": ["computing.systems.locks-and-permissions"],
+      "prompt": "Information should be secret, right and ready. A club’s list said that the game starts at 3. Someone who was not allowed to has changed it to 5. Which of the three has failed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "secret",
+          "feedback": "The start of a game is no secret."
+        },
+        {
+          "id": "b",
+          "text": "ready",
+          "feedback": "The list is still there."
+        },
+        {
+          "id": "c",
+          "text": "right"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Can people see the list? Is it true?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The list is there, but it is wrong now. This is integrity.",
+      "difficulty": 0,
+      "sources": ["cocc-cia"]
+    },
+    {
+      "id": "check-get-help",
+      "type": "multi",
+      "skills": ["computing.systems.locks-and-permissions"],
+      "prompt": "When should you stop and get a grown-up you trust? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A player you do not know asks which school you go to."
+        },
+        {
+          "id": "b",
+          "text": "Your own drawing program asks if you want to save.",
+          "feedback": "This is a normal question."
+        },
+        {
+          "id": "c",
+          "text": "A video makes you feel afraid."
+        },
+        {
+          "id": "d",
+          "text": "Your class page shows what is for lunch.",
+          "feedback": "This is fine."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Where does a stranger want something, or where do you feel bad?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A stranger does not need to know your school. And you never have to be alone with something that scares you.",
+      "difficulty": 0.5,
+      "sources": ["ftc-heads"]
+    },
+    {
+      "id": "check-sort-job",
+      "type": "choice",
+      "skills": ["computing.design.right-tool"],
+      "prompt": "A library has 80,000 books. Which job should it give to a computer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "comfort a child who has lost a book",
+          "feedback": "A person can do this better."
+        },
+        {
+          "id": "b",
+          "text": "find where each book stands"
+        },
+        {
+          "id": "c",
+          "text": "read to small children with a warm voice, and see if they smile",
+          "feedback": "A person can see and feel this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which job is a search in a long list?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Computers are good at searching long lists.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-night-job",
+      "type": "choice",
+      "skills": ["computing.design.right-tool"],
+      "prompt": "A town wants to know how high the river is, every minute, day and night. Why is a computer with a sensor a good fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It does not get tired."
+        },
+        {
+          "id": "b",
+          "text": "It can stop the water from rising.",
+          "feedback": "It can only measure."
+        },
+        {
+          "id": "c",
+          "text": "It cares about the people by the river.",
+          "feedback": "A computer does not care."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who could do this all night?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is the same small job again and again. A person would need to sleep.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-paper-too",
+      "type": "choice",
+      "skills": ["computing.design.right-tool"],
+      "prompt": "A school asks families a question only by email. Some families have no computer. What should the school do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "also ask on paper and by phone"
+        },
+        {
+          "id": "b",
+          "text": "ask only the families who answered",
+          "feedback": "Then the others are left out again."
+        },
+        {
+          "id": "c",
+          "text": "guess what the others would say",
+          "feedback": "A guess is not data."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How can the other families be heard?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Then each family can answer.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-two-sides",
+      "type": "choice",
+      "skills": ["computing.design.right-tool"],
+      "prompt": "An app for runners shows on a map where each person runs. What is a *risk*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Runners can see how far they ran.",
+          "feedback": "This is a good side."
+        },
+        {
+          "id": "b",
+          "text": "The town learns where it needs a new path.",
+          "feedback": "This helps people."
+        },
+        {
+          "id": "c",
+          "text": "A stranger can learn where someone lives."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What could a stranger do with the map?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Many runs start at home. So the map can show where a person lives.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-person-decides",
+      "type": "choice",
+      "skills": ["computing.design.right-tool"],
+      "prompt": "A computer reads letters from people who need a place to live. It has said no to someone. What is most important now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The computer should send the answer faster.",
+          "feedback": "Speed does not make it right."
+        },
+        {
+          "id": "b",
+          "text": "A person has to look at the letter, too."
+        },
+        {
+          "id": "c",
+          "text": "No one should ask a computer why.",
+          "feedback": "You should always be able to ask."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens if the computer is wrong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "This is a big thing in someone’s life. The computer may have missed something.",
+      "difficulty": 0.5
+    }
+  ]
+}

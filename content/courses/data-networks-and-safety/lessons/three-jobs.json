@@ -1,0 +1,201 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "three-jobs",
+  "title": "Secret, right and ready",
+  "summary": "Learn the three jobs that keep information safe.",
+  "skills": ["computing.systems.locks-and-permissions"],
+  "modalities": ["read", "interact"],
+  "minutes": 7,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-waves",
+        "type": "choice",
+        "skills": ["computing.systems.wired-wireless"],
+        "prompt": "Why can a neighbor’s phone receive the waves of your Wi-Fi?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The neighbor has the same kind of table.",
+            "feedback": "A table does not receive waves."
+          },
+          {
+            "id": "b",
+            "text": "The waves go in all directions."
+          },
+          {
+            "id": "c",
+            "text": "A cable runs from your home to the phone.",
+            "feedback": "Wi-Fi has no cable."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where does an antenna send its waves?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Radio waves do not stop at your door. So Wi-Fi needs a lock.",
+        "difficulty": -0.5,
+        "sources": ["ftc-wifi"]
+      }
+    },
+    {
+      "id": "jobs",
+      "type": "image",
+      "title": "Three jobs",
+      "image": {
+        "src": "media/three-jobs.svg",
+        "alt": "Three boxes. Secret: only the right people see it. Right: no wrong changes. Ready: there when you need it."
+      },
+      "body": "To keep information safe, you have three jobs. Keep it *secret*: only the right people see it. Keep it *right*: no one changes it who should not. Keep it *ready*: it is there when you need it. If one job fails, the information is not safe.",
+      "sources": ["cocc-cia"]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Three long words",
+      "body": "Grown-ups who do this for a job use long words. Secret is **confidentiality**. Right is **integrity**. Ready is **availability**. You do not have to say them each day. But you may hear them.",
+      "sources": ["cocc-cia"]
+    },
+    {
+      "id": "lock",
+      "type": "text",
+      "title": "What helps",
+      "body": "What helps with each job?\n\n- *Secret:* a computer can lock a message. Then no one can read it on the way.\n- *Right:* only a few people may change it. And someone checks the numbers.\n- *Ready:* you keep a second copy in another place.",
+      "sources": ["ftc-wifi", "cocc-cia"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Room 12 keeps its table on one school computer. One morning, the computer is broken. No one can open the table. Which of the three jobs has failed? What could have helped?",
+      "work": [
+        "Secret? No one else has seen it. This is fine.",
+        "Right? No one has changed a number. This is fine, too.",
+        "Ready? The class needs the table now and can’t open it."
+      ],
+      "answer": "It is not *ready*. This is availability. A second copy on another computer would have helped."
+    },
+    {
+      "id": "try-jobs",
+      "type": "check",
+      "title": "Which job failed?",
+      "item": {
+        "id": "job-match",
+        "type": "match",
+        "skills": ["computing.systems.locks-and-permissions"],
+        "prompt": "Information should be secret, right and ready. Match what went wrong with what failed.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "A stranger read a private letter.",
+            "right": "secret (confidentiality)"
+          },
+          {
+            "id": "p2",
+            "left": "Someone changed 12 to 21 by mistake.",
+            "right": "right (integrity)"
+          },
+          {
+            "id": "p3",
+            "left": "The website of the library is down all day.",
+            "right": "ready (availability)"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Did someone see it, change it, or could no one use it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first was not kept secret. The second is not right any more. The third is not ready when people need it.",
+        "difficulty": 0,
+        "sources": ["cocc-cia"]
+      },
+      "others": [
+        {
+          "id": "job-secret",
+          "type": "choice",
+          "skills": ["computing.systems.locks-and-permissions"],
+          "prompt": "Your class keeps a list of who is allergic to nuts. It should stay *secret*. What does this mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only people who need it may see it."
+            },
+            {
+              "id": "b",
+              "text": "No one may ever read it, not even the nurse.",
+              "feedback": "Then it could not help anyone."
+            },
+            {
+              "id": "c",
+              "text": "It hangs on the door for all to see.",
+              "feedback": "Then it is not secret."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who has to know it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The nurse and the teacher need it. Others do not.",
+          "difficulty": -0.5,
+          "sources": ["cocc-cia"]
+        },
+        {
+          "id": "job-too-safe",
+          "type": "choice",
+          "skills": ["computing.systems.locks-and-permissions"],
+          "prompt": "Information should be secret, right and ready. A doctor locks the only list of medicines in a box and loses the key. Which of the three has failed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "secret, because the list is in a box",
+              "feedback": "No one can see it. So it is very secret."
+            },
+            {
+              "id": "b",
+              "text": "right, because the words have changed",
+              "feedback": "The words are still the same."
+            },
+            {
+              "id": "c",
+              "text": "ready, because no one can use it"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the doctor need now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The list is secret and right. But it is of no use if the doctor can’t get to it.",
+          "difficulty": 0.5,
+          "sources": ["cocc-cia"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "A safe album",
+      "problem": "Your family shares a photo album on a computer. Who may see it? Who may change it? How do you make sure that it does not get lost?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Think of family, friends and strangers.", "Which of the three jobs does a copy help with?"],
+      "answer": "One answer: “My family may see it. Only my parents may delete photos. Strangers may not see it. We keep a second copy, so that it is ready if the computer breaks.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Some people may see a thing, and some may change it. How does a computer know who is who?"
+    }
+  ]
+}
