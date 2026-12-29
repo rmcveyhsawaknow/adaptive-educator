@@ -896,6 +896,19 @@
           "critical": true
         },
         {
+          "id": "t-open-trench-pack",
+          "name": "Working while a dangerous trench is open",
+          "severity": "danger",
+          "teaching": "Anybody could step in, and the walls can fall. Close it off first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-close-off",
+            "before": "t-pack"
+          },
+          "sources": ["trench", "dig-walls"],
+          "critical": true
+        },
+        {
           "id": "t-open-trench-depth",
           "name": "Working while a dangerous trench is open",
           "severity": "danger",
@@ -1023,7 +1036,7 @@
       "difficulty": 1.7,
       "points": 3,
       "sources": ["flash", "window"],
-      "goal": "Set the step in which the window stands on its shims, and only one tape is on. Then set the step in which a drop of rain runs down over the finished layers. Last, look closely at the tape that went on before all the others.",
+      "goal": "Set the step in which the window stands on its shims, and only one tape is on. Then look closely at the tape that went on before all the others. Last, set the step in which a drop of rain runs down over the finished layers.",
       "materials": [
         {
           "id": "show",
@@ -1051,6 +1064,17 @@
               "feedback": "In this step, the sides and the top have no tape yet."
             },
             {
+              "id": "t-sill",
+              "instruction": "Look closely at the tape that went on first.",
+              "action": "inspect",
+              "target": "show-sill-tape",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which tape lies below all the others?",
+              "find": true
+            },
+            {
               "id": "t-step",
               "instruction": "Set the step with the drops of rain.",
               "action": "set",
@@ -1061,17 +1085,6 @@
                 "value": 6
               },
               "feedback": "It is the step in which the last tape is on."
-            },
-            {
-              "id": "t-sill",
-              "instruction": "Look closely at the tape that went on first.",
-              "action": "inspect",
-              "target": "show-sill-tape",
-              "check": {
-                "type": "done"
-              },
-              "feedback": "Which tape lies below all the others?",
-              "find": true
             }
           ]
         }

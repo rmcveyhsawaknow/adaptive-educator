@@ -506,3 +506,52 @@ describe('the metal shop', () => {
     expect(world.value(step === 'clamp' ? 'mill' : 'press', 'on')).not.toBe(true)
   })
 })
+
+describe('an open hole in a floor', () => {
+  it.each([
+    ['porch-floor-and-roof', '', ['slope', 'rafter', 'risers', 'rise', 'run']],
+    ['check-build-task', 't-', ['slope', 'rafter', 'risers', 'rise', 'run']],
+  ])('stops the work beside it in %s', async (id, p, steps) => {
+    for (const step of steps) {
+      const { session, task, to, attempt } = await start('floors-roofs-and-stairs', id)
+      to(`${p}cover`)
+      attempt(p + step)
+      expect((task ?? session).alarm?.name, step).toBe('Working beside an open hole')
+    }
+  })
+  it('does not take a loose board for a cover', async () => {
+    const { session, to, act, attempt } = await start('floors-roofs-and-stairs', 'porch-floor-and-roof')
+    to('cover')
+    act('floor', 'set', 'opening', 'loose-board')
+    attempt('slope')
+    expect(session.alarm?.name).toBe('Working beside an open hole')
+  })
+})
+
+describe('a trench and wet concrete', () => {
+  it.each([
+    ['a-slab-and-a-window', '', ['pack', 'depth', 'amount', 'seal', 'raise', 'tapes']],
+    ['check-build-task', 't-', ['pack', 'depth', 'amount', 'seal', 'raise', 'tapes']],
+  ])('stops the work beside a trench that is not closed off in %s', async (id, p, steps) => {
+    for (const step of steps) {
+      const { session, task, to, attempt } = await start('concrete-windows-and-doors', id)
+      to(`${p}close-off`)
+      attempt(p + step)
+      expect((task ?? session).alarm?.name, step).toBe('Working while a dangerous trench is open')
+    }
+  })
+  it.each([
+    ['a-slab-and-a-window', '', 'gloves'],
+    ['a-slab-and-a-window', '', 'glasses'],
+    ['check-build-task', 't-', 'gloves'],
+    ['check-build-task', 't-', 'glasses'],
+  ])('pours nothing in %s%s without %s', async (id, p, gear) => {
+    const { session, world, to, act, attempt } = await start('concrete-windows-and-doors', id)
+    to(`${p}pour`)
+    act(gear, 'place')
+    attempt(`${p}pour`)
+    expect(world.value('slab', 'pour')).not.toBe('poured')
+    expect(session.isDone(`${p}pour`)).toBe(false)
+    console.log(id, gear, session.alarm?.name)
+  })
+})
