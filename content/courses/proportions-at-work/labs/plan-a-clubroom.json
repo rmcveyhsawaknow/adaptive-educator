@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["math.geometry.scale-drawings", "math.ratios.percent-change", "math.ratios.proportions"],
   "difficulty": 1,
-  "goal": "First look at how a plan is made. The model of a clubhouse is on its own stand.\n\n- Go to the step in which its plan is finished.\n- From left to right, each small room of the real clubhouse is 8 feet wide. The large room is a whole number of times as wide. Use the plan to find out how wide the large room is. Show it on the number line, in feet.\n- Find the lines that tell how long a wall is.\n\nThen comes a new plan. Another club gets a new room. It has four square corners. On the table are two paper strips. They show the long wall and the short wall from an old plan. Its scale is 1 inch to 4 feet.\n\nDo these tasks in order.\n\n1. Measure both strips with the ruler.\n2. Show the real length of the long wall on the number line, in feet. Then show the short wall.\n3. Draw the room on the grid at a new scale: each square is 2 feet wide and 2 feet high. The numbers on the grid count squares, not feet. Points A, B, C and D are the corners, one after the other. The long wall can go across or up.\n4. How many square feet is the real floor? Show it on the number line.\n5. Flooring costs \\$2 for each square foot. Show the full price of the floor on the number line, in dollars. Then the shop takes 15% off. Show the new price.\n6. You can spend \\$300 in all. The price of the floor already includes tax. For paint, 5% tax is added to the price on the card. Put the most expensive paint that still fits on the chart “Buy”.",
+  "goal": "First look at how a plan is made. The model of a clubhouse is on its own stand.\n\n- Go to the step in which its plan is finished.\n- On a paper copy of the plan, each small room is 1.5 inches wide from left to right, and the large room is 3 inches wide. Each small room of the real clubhouse is 8 feet wide. Find out how wide the real large room is. Show it on the number line, in feet.\n- Find the lines that tell how long a wall is.\n\nThen comes a new plan. Another club gets a new room. It has four square corners. On the table are two paper strips. They show the long wall and the short wall from an old plan. Its scale is 1 inch to 4 feet.\n\nDo these tasks in order.\n\n1. Measure both strips with the ruler.\n2. Show the real length of the long wall on the number line, in feet. Then show the short wall.\n3. Draw the room on the grid at a new scale: each square is 2 feet wide and 2 feet high. The numbers on the grid count squares, not feet. Points A, B, C and D are the corners, one after the other. The long wall can go across or up. When the drawing is right, look closely at it.\n4. How many square feet is the real floor? Show it on the number line.\n5. Flooring costs \\$2 for each square foot. Show the full price of the floor on the number line, in dollars. Then the shop takes 15% off. Show the new price.\n6. You can spend \\$300 in all. The price of the floor already includes tax. For paint, 5% tax is added to the price on the card. Put the most expensive paint that still fits on the chart “Buy”.",
   "materials": [
     {
       "id": "house",
@@ -111,7 +111,7 @@
         },
         {
           "id": "large-room",
-          "instruction": "From left to right, each small room of the real clubhouse is 8 feet wide. Compare it with the large room on the sheet. The large room is a whole number of times as wide. How many feet wide is the real large room? Show it on the number line.",
+          "instruction": "On a paper copy of the plan, each small room is 1.5 inches wide from left to right, and the large room is 3 inches wide. The real small room is 8 feet wide. How many feet wide is the real large room? Show it on the number line.",
           "action": "set",
           "target": "line",
           "check": {
@@ -119,8 +119,8 @@
             "property": "at",
             "value": 16
           },
-          "hint": "How many times as wide as a small room is the large one on the sheet? The ratio is the same in the real house.",
-          "feedback": "Compare the two rooms on the sheet from left to right. How many small rooms fit side by side into the large one?"
+          "hint": "How many times as wide as a small room is the large one on the plan? The ratio is the same in the real house.",
+          "feedback": "Compare 3 inches with 1.5 inches. The real rooms have the same ratio."
         },
         {
           "id": "find-sizes",
@@ -238,6 +238,30 @@
           },
           "hint": "Count the squares along each side. Do you get the real walls?",
           "feedback": "The area fits, but the walls do not. How many squares long is each wall? The corners must be square, too."
+        },
+        {
+          "id": "draw-ready",
+          "instruction": "Both numbers must fit at the same time: the area and the distance around. Look closely at your drawing.",
+          "action": "inspect",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "area",
+            "value": 35
+          },
+          "given": [
+            {
+              "target": "graph",
+              "check": {
+                "type": "equals",
+                "property": "perimeter",
+                "value": 24
+              },
+              "feedback": "The walls do not have the right lengths any more. How many squares long is each wall?"
+            }
+          ],
+          "hint": "The room is 7 squares by 5 squares.",
+          "feedback": "The distance around fits, but the walls have the wrong lengths. How many squares long is a wall of 14 feet? And one of 10 feet?"
         }
       ]
     },

@@ -16,7 +16,7 @@
     "science.earth.climate-change"
   ],
   "difficulty": 1.1,
-  "goal": "Do parts 1 to 4 in order. The number line goes from 0 to 100. Set each answer on it, press Check, and then go on.\n\n1. The box holds air that is lifted at a front. As it rises, it cools. Set it to 30 °C, with 21 g of water vapor. Cool it down one degree at a time. Stop at the *first* temperature where a cloud forms. Then cool it down to 10 °C. How many grams of water have come out of each cubic meter? Round to the nearest whole number. Then set the vapor to 5 g, as in desert air. Does anything fall?\n2. A cold front passes a town. Lay the cards on the rack in the order in which the town feels them, from left to right.\n3. People cleared the plants from a steep river bank. Now a storm comes. Look closely at the river bank. Read how many grams of sand are lost, and write the number down. Make a better design. Criterion: at most 100 g are lost in the same storm, so leave the water and the time as they are. Constraint: making the slope flatter costs money, so make it *no flatter than you must*. What percent of the first loss is still lost?\n4. Each card is a piece of evidence. Does it show *that* Earth is getting warmer, or does it help to find the *cause*? Put it on the chart where it belongs.",
+  "goal": "Do parts 1 to 4 in order. The number line goes from 0 to 100. Set each answer on it, press Check, and then go on.\n\n1. The box holds air that is lifted at a front. As it rises, it cools. Set it to 30 °C, with 21 g of water vapor. Cool it down one degree at a time. Stop at the *first* temperature where a cloud forms. Then cool it down to 10 °C. How many grams of water have come out of each cubic meter? Round to the nearest whole number. Then set the vapor to 5 g, as in desert air. Does anything fall?\n2. A cold front passes a town. Lay the cards on the rack in the order in which the town feels them, from left to right.\n3. People cleared the plants from a steep river bank. Now a storm comes. Look closely at the river bank. Read how many grams of sand are lost, and write the number down. Make a better design. Criterion: at most 100 g are lost in the same storm, so leave the water and the time as they are. Constraint: making the slope flatter costs money, so make it *no flatter than you must*. When your design is ready, look closely at the river bank again. What percent of the first loss is still lost?\n4. Each card is a piece of evidence. Does it show *that* Earth is getting warmer, or does it help to find the *cause*? Put it on the chart where it belongs.",
   "materials": [
     {
       "id": "air",
@@ -143,8 +143,8 @@
             "min": 23,
             "max": 23
           },
-          "hint": "Read what the box shows after each degree. The dew point helps you, too.",
-          "feedback": "Is there a cloud now? Was there already one at a degree more?"
+          "hint": "Read what the box shows after each degree. Does it say that a cloud is there?",
+          "feedback": "Stop at the first temperature at which the box shows a cloud. Go one degree warmer: is the cloud still there? Then you have gone too far down."
         },
         {
           "id": "air-cold",
@@ -252,6 +252,49 @@
           "hint": "Go down in small steps. Read the grams after each one.",
           "feedback": "Read the grams that are lost. Is it at most 100? Would a steeper slope do, too?",
           "find": true
+        },
+        {
+          "id": "same-storm",
+          "instruction": "Look closely at your river bank. Is it still the same storm, and is at most 100 g of sand lost?",
+          "action": "inspect",
+          "target": "bank",
+          "check": {
+            "type": "range",
+            "property": "slope",
+            "min": 4,
+            "max": 4
+          },
+          "given": [
+            {
+              "target": "bank",
+              "check": {
+                "type": "equals",
+                "property": "flow",
+                "value": 5
+              },
+              "feedback": "The storm has changed. Set the flow of the water back to 5, so that the test is fair."
+            },
+            {
+              "target": "bank",
+              "check": {
+                "type": "equals",
+                "property": "minutes",
+                "value": 10
+              },
+              "feedback": "The storm has changed. Set the time back to 10 minutes, so that the test is fair."
+            },
+            {
+              "target": "bank",
+              "check": {
+                "type": "equals",
+                "property": "cover",
+                "value": "plants"
+              },
+              "feedback": "The plants should still hold the bank."
+            }
+          ],
+          "hint": "At first, the flow was 5, and the storm lasted 10 minutes.",
+          "feedback": "At most 100 g may be lost, and the bank should be no flatter than you must."
         },
         {
           "id": "percent-left",

@@ -432,21 +432,21 @@
       "id": "check-string",
       "type": "choice",
       "skills": ["science.earth.solar-system"],
-      "prompt": "You swing a ball on a string in a circle. This is a model of a planet and the Sun. What does the string stand for?",
+      "prompt": "You swing a ball on a string in a circle. This is a model of a planet and the Sun. What do the parts stand for? Pick the right pair.",
       "options": [
         {
           "id": "a",
-          "text": "gravity"
+          "text": "the string: the force that bends the path"
         },
         {
           "id": "b",
-          "text": "the planet",
-          "feedback": "The ball stands for the planet."
+          "text": "the string: the light of the Sun",
+          "feedback": "Light does not hold a planet in its orbit."
         },
         {
           "id": "c",
-          "text": "the Sun",
-          "feedback": "Your hand stands for the Sun."
+          "text": "your hand: the planet",
+          "feedback": "The ball stands for the planet. Your hand is in the middle."
         }
       ],
       "answer": "a",
@@ -523,34 +523,38 @@
     },
     {
       "id": "check-galaxy",
-      "type": "choice",
+      "type": "multi",
       "skills": ["science.earth.solar-system"],
-      "prompt": "What do a moon, a planet and a star in a galaxy have in common?",
+      "prompt": "Which of these are held in their orbits by gravity? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "Gravity keeps them in their orbits."
+          "text": "a moon that goes around a planet"
         },
         {
           "id": "b",
-          "text": "They all make their own light.",
-          "feedback": "Only stars do."
+          "text": "a kite that flies on a string",
+          "feedback": "The string holds the kite."
         },
         {
           "id": "c",
-          "text": "They all go around the Sun once a year.",
-          "feedback": "Only things in our solar system do."
+          "text": "a star in a galaxy"
+        },
+        {
+          "id": "d",
+          "text": "a leaf that turns in the wind",
+          "feedback": "Moving air turns it."
         }
       ],
-      "answer": "a",
       "hints": [
         {
-          "text": "What bends the path of each of them?",
+          "text": "What bends the path of each one?",
           "cost": 0.25
         }
       ],
       "explanation": "The same force works on all scales, from a moon to a galaxy.",
-      "difficulty": 0.8
+      "difficulty": 0.8,
+      "answers": ["a", "c"]
     },
     {
       "id": "check-mass",
@@ -838,6 +842,20 @@
       ],
       "explanation": "A weaker pull brings the astronaut down more slowly.",
       "difficulty": 1.25
+    }
+  ],
+  "parts": [
+    {
+      "id": "moon-seasons",
+      "title": "Moon, eclipses and seasons",
+      "domains": ["science.earth.moon-seasons"],
+      "floor": 0.15
+    },
+    {
+      "id": "solar-system",
+      "title": "Gravity and planets",
+      "domains": ["science.earth.solar-system"],
+      "floor": 0.15
     }
   ]
 }

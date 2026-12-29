@@ -590,34 +590,38 @@
     },
     {
       "id": "check-sign-place",
-      "type": "choice",
+      "type": "multi",
       "skills": ["math.numbers.integer-operations"],
-      "prompt": "Which one is **not** equal to −$\\frac{2}{7}$?",
+      "prompt": "Which of these are equal to −$\\frac{2}{7}$? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "$\\frac{−2}{7}$",
-          "feedback": "−2 ÷ 7 is negative, too."
+          "text": "$\\frac{−2}{7}$"
         },
         {
           "id": "b",
-          "text": "$\\frac{−2}{−7}$"
+          "text": "$\\frac{−2}{−7}$",
+          "feedback": "A negative divided by a negative is positive."
         },
         {
           "id": "c",
-          "text": "$\\frac{2}{−7}$",
-          "feedback": "2 ÷ (−7) is negative, too."
+          "text": "$\\frac{2}{−7}$"
+        },
+        {
+          "id": "d",
+          "text": "$\\frac{7}{−2}$",
+          "feedback": "Here, the two numbers have changed places."
         }
       ],
-      "answer": "b",
       "hints": [
         {
-          "text": "Look at each fraction as a division. What sign does it have?",
+          "text": "A fraction is a division. Which sign does each one have?",
           "cost": 0.25
         }
       ],
-      "explanation": "−2 ÷ (−7) has two minus signs, so it is positive: $\\frac{2}{7}$.",
-      "difficulty": 0.95
+      "explanation": "With *one* minus sign, above or below, the fraction is negative. With two, it is positive.",
+      "difficulty": 0.95,
+      "answers": ["a", "c"]
     },
     {
       "id": "check-decimal",
@@ -679,6 +683,26 @@
           "feedback": "You took away one ticket. She buys 3."
         }
       ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "negative-numbers",
+      "title": "Below zero",
+      "domains": ["math.numbers.negative-numbers"],
+      "floor": 0.15
+    },
+    {
+      "id": "divide",
+      "title": "Divide by a fraction",
+      "domains": ["math.fractions.divide"],
+      "floor": 0.15
+    },
+    {
+      "id": "integer-operations",
+      "title": "Calculate with signs",
+      "domains": ["math.numbers.integer-operations"],
+      "floor": 0.15
     }
   ]
 }

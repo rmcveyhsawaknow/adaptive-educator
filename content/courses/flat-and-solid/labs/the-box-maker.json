@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "the-box-maker",
-  "minutes": 18,
+  "minutes": 22,
   "title": "The box maker",
-  "summary": "Unfold boxes, fill a carton with cubes, and pack a ball into a can.",
+  "summary": "Unfold boxes, fill a carton with cubes, pack a ball into a can, and draw a label.",
   "place": {
     "bay": "desk"
   },
@@ -12,10 +12,11 @@
     "math.geometry.nets",
     "math.geometry.solids",
     "math.geometry.round-solids",
-    "math.geometry.circles"
+    "math.geometry.circles",
+    "math.geometry.area-polygons"
   ],
   "difficulty": 1,
-  "goal": "You work for a shop that makes boxes. The solids on the table are small models. The numbers here are for the real boxes. Use 3.14 for π.\n\n1. **The pyramid box.** Unfold the pyramid until it is flat. On the real one, the square has sides of 6 inches, and each triangle is 8 inches high. How many square inches of cardboard does it need? Then close it again.\n2. **The carton.** The grid stands for a carton full of cubes. Make it 4 cubes long, 3 cubes wide, and so high that 60 cubes fit in. Each real cube has edges of half a foot. How many cubic feet does the carton hold?\n3. **The ball.** The paper strip is as long as the *real* ball is wide. Measure it. The ball must fit exactly into a can. How much does the can hold, and how much does the ball take up? Round both to whole cubic inches.\n4. **The slices.** Each solid stands on the table as you see it. Which ones show a circle when you cut them level? Put all of them on the tray.\n\nShow your numbers on the number line. It goes from 0 to 200.",
+  "goal": "You work for a shop that makes boxes. The solids on the table are small models. The numbers here are for the real boxes. Use 3.14 for π.\n\n1. **The pyramid box.** Unfold the pyramid until it is flat. On the real one, the square has sides of 6 inches, and each triangle is 8 inches high. How many square inches of cardboard does it need? Then close it again.\n2. **The carton.** The grid stands for a carton full of cubes. Make it 4 cubes long, 3 cubes wide, and so high that 60 cubes fit in. The length is one row, so each row has 4 cubes, and there are 3 rows. Each real cube has edges of half a foot. How many cubic feet does the carton hold?\n3. **The ball.** The paper strip is as long as the *real* ball is wide. Measure it. The ball must fit exactly into a can. How much does the can hold, and how much does the ball take up? Round both to whole cubic inches.\n4. **The slices.** Each solid stands on the table as you see it. Which ones show a circle when you cut them level? Put all of them on the tray.\n5. **The label.** The box gets a label in the shape of a triangle. On the graph “Label”, draw it: put A on (−3, −2), B on (5, −2) and C on (5, 4). Each step is 1 inch. How many inches long is the side from A to B? How many square inches is the label?\n\nShow your numbers on the number line. It goes from 0 to 200.",
   "materials": [
     {
       "id": "pyramid",
@@ -40,6 +41,19 @@
         "step": 0.5,
         "start": 0,
         "label-every": 50
+      }
+    },
+    {
+      "id": "label",
+      "name": "Label",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": -6,
+        "x-to": 6,
+        "y-from": -6,
+        "y-to": 6,
+        "points": 3,
+        "join": 2
       }
     },
     {
@@ -288,6 +302,124 @@
           "find": true
         }
       ]
+    },
+    {
+      "id": "draw-label",
+      "title": "Draw the label",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "label-a-x",
+          "instruction": "Put point A on (−3, −2). First set how far across.",
+          "action": "set",
+          "target": "label",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": -3
+          },
+          "hint": "The first number tells how far across.",
+          "feedback": "The first number tells how far across. Below zero is to the left."
+        },
+        {
+          "id": "label-a-y",
+          "instruction": "Now set how far up point A is.",
+          "action": "set",
+          "target": "label",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": -2
+          },
+          "hint": "The second number tells how far up or down.",
+          "feedback": "The second number tells how far up. Below zero is under the middle line."
+        },
+        {
+          "id": "label-b-x",
+          "instruction": "Put point B on (5, −2). First set how far across.",
+          "action": "set",
+          "target": "label",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 5
+          },
+          "hint": "The first number tells how far across.",
+          "feedback": "The first number tells how far across. Below zero is to the left."
+        },
+        {
+          "id": "label-b-y",
+          "instruction": "Now set how far up point B is.",
+          "action": "set",
+          "target": "label",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": -2
+          },
+          "hint": "The second number tells how far up or down.",
+          "feedback": "The second number tells how far up. Below zero is under the middle line."
+        },
+        {
+          "id": "label-c-x",
+          "instruction": "Put point C on (5, 4). First set how far across.",
+          "action": "set",
+          "target": "label",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 5
+          },
+          "hint": "The first number tells how far across.",
+          "feedback": "The first number tells how far across. Below zero is to the left."
+        },
+        {
+          "id": "label-c-y",
+          "instruction": "Now set how far up point C is.",
+          "action": "set",
+          "target": "label",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 4
+          },
+          "hint": "The second number tells how far up or down.",
+          "feedback": "The second number tells how far up. Below zero is under the middle line."
+        }
+      ]
+    },
+    {
+      "id": "label-size",
+      "title": "The size of the label",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "label-side",
+          "instruction": "Each step on the graph is 1 inch. How many inches long is the side from A to B? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 8
+          },
+          "hint": "A is left of zero, and B is right of zero. How far is each one from zero?",
+          "feedback": "Go from −3 to 0, and then on to 5. Add both parts."
+        },
+        {
+          "id": "label-area",
+          "instruction": "How many square inches is the label? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 24
+          },
+          "hint": "How long is the side from B to C?",
+          "feedback": "A triangle is half of base times height. The base is AB, and the height is BC."
+        }
+      ]
     }
   ],
   "hazards": [],
@@ -298,7 +430,7 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 18,
+    "targetMinutes": 22,
     "passScore": 0.7
   }
 }

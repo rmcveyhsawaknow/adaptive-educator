@@ -5,7 +5,7 @@
   "summary": "Solve equations that have the variable on both sides.",
   "skills": ["math.algebra.linear-equations"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "hook",
@@ -29,7 +29,7 @@
         "alt": "A level balance. On the left, 3 bags marked x and 2 ones. On the right, 1 bag and 8 ones."
       },
       "body": "Here is an easier one: $3x + 2 = x + 8$. All bags weigh the same. Take one bag from both sides. The balance stays level: $2x + 2 = 8$. Now it is an equation that you know: $2x = 6$, and $x = 3$.",
-      "sources": ["os-solve"]
+      "sources": ["im-systems"]
     },
     {
       "id": "worked",
@@ -170,10 +170,54 @@
       }
     },
     {
+      "id": "worked-parts",
+      "type": "example",
+      "title": "With parts of x",
+      "problem": "Solve $\\frac{4}{5}x + 1 = \\frac{1}{5}x + 10$.",
+      "work": [
+        "Subtract $\\frac{1}{5}x$ from both sides: $\\frac{3}{5}x + 1 = 10$.",
+        "Subtract 1: $\\frac{3}{5}x = 9$.",
+        "3 fifths are 9, so 1 fifth is 3, and x is 5 times 3."
+      ],
+      "answer": "x = 15. Check: 12 + 1 = 13, and 3 + 10 = 13."
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Parts of x",
+      "item": {
+        "id": "both-parts",
+        "type": "numeric",
+        "skills": ["math.algebra.linear-equations"],
+        "prompt": "Solve $\\frac{2}{3}x + 4 = \\frac{1}{3}x + 10$. What is x?",
+        "answer": 18,
+        "hints": [
+          {
+            "text": "How much of x is left when you take away $\\frac{1}{3}x$?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Subtract $\\frac{1}{3}x$ and 4: $\\frac{1}{3}x = 6$. So x = 18.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "That is one third of x."
+          },
+          {
+            "answer": 42,
+            "feedback": "You added 4 to 10. What undoes “plus 4”?"
+          }
+        ]
+      }
+    },
+    {
       "id": "why",
-      "type": "text",
+      "type": "example",
       "title": "Try it",
-      "body": "Try the bag equation $3x + 2 = x + 8$ in another order: take away the ones first. Do you get the same answer? Why?"
+      "problem": "Try the bag equation $3x + 2 = x + 8$ in another order: take away the ones first. Do you get the same answer? Why?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Subtract 2 from both sides: $3x = x + 6$.", "Subtract x from both sides: $2x = 6$."],
+      "answer": "x = 3, the same as before. Each step does the same on both sides, so the balance stays level in any order. The bag weighs what it weighs."
     },
     {
       "id": "next",

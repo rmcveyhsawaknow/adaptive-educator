@@ -350,7 +350,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It shows a kite.",
+          "text": "It shows a kite and not a person.",
           "feedback": "The kite fits the message."
         },
         {
@@ -436,14 +436,14 @@
     },
     {
       "id": "check-fresh",
-      "type": "choice",
+      "type": "multi",
       "skills": ["arts.visual.revise-artwork"],
-      "prompt": "You have worked on a drawing for hours. How can you see it with fresh eyes?",
+      "prompt": "You have worked on a drawing for hours. How can you see it with fresh eyes? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "Draw even longer without a break.",
-          "feedback": "Your eyes are tired already."
+          "text": "Go on drawing even longer without a break.",
+          "feedback": "Then you get used to its mistakes."
         },
         {
           "id": "b",
@@ -451,19 +451,23 @@
         },
         {
           "id": "c",
-          "text": "Show it with a long talk first.",
-          "feedback": "Then people see what you say."
+          "text": "Tell others how good it is before they look.",
+          "feedback": "Then they see what you tell them."
+        },
+        {
+          "id": "d",
+          "text": "Put it away until tomorrow."
         }
       ],
-      "answer": "b",
       "hints": [
         {
-          "text": "How can the same picture look new to you?",
+          "text": "What makes the picture look new to you?",
           "cost": 0.25
         }
       ],
-      "explanation": "In a mirror, your own picture looks new, and mistakes jump out.",
-      "difficulty": 0.9
+      "explanation": "In a mirror or after a night, the picture looks new to you. So you notice what is not right yet.",
+      "difficulty": 0.9,
+      "answers": ["b", "d"]
     },
     {
       "id": "check-plan",
@@ -633,7 +637,7 @@
         },
         {
           "id": "b",
-          "text": "which gods to pray to",
+          "text": "which gods the family prays to there",
           "feedback": "The poles are not prayed to."
         },
         {
@@ -870,6 +874,44 @@
         }
       ],
       "hazards": []
+    }
+  ],
+  "parts": [
+    {
+      "id": "color-composition",
+      "title": "Color and balance",
+      "domains": ["arts.visual.color-composition"],
+      "floor": 0.15
+    },
+    {
+      "id": "perspective",
+      "title": "Near and far",
+      "domains": ["arts.visual.perspective"],
+      "floor": 0.15
+    },
+    {
+      "id": "visual-message",
+      "title": "Messages",
+      "domains": ["arts.visual.visual-message"],
+      "floor": 0.15
+    },
+    {
+      "id": "revise-artwork",
+      "title": "Second tries",
+      "domains": ["arts.visual.revise-artwork"],
+      "floor": 0.15
+    },
+    {
+      "id": "art-culture",
+      "title": "Art and belonging",
+      "domains": ["arts.responding.art-culture"],
+      "floor": 0.15
+    },
+    {
+      "id": "judge-art",
+      "title": "Judging art",
+      "domains": ["arts.responding.judge-art"],
+      "floor": 0.15
     }
   ]
 }
