@@ -1,8 +1,8 @@
 # Review of Measurement and hand tools
 
 - Verdict: passed
-- Fingerprint: d6d1237ff78bf6f9
-- Reviewed: 2026-12-27
+- Fingerprint: 6938155afacfd6a6
+- Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8132781334
 
@@ -41,3 +41,4 @@
 ## Later changes
 
 - 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen. No safety sentence has changed, so the sign-off of the owner still holds.
+- 2026-12-29: two lesson steps, a first lab stage and a test task with the model of a screw joint. Everything that changed was read again, the new sources were opened, and the whole course was played again in 3D and in flat view. No safety sentence, hazard or safe setting has changed, so the sign-off of the owner still holds. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8173173378).
