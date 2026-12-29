@@ -1,0 +1,372 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-storm-on-the-lake",
+  "title": "A storm on the lake",
+  "summary": "Bring the worst storm safely over the spillway of the power station.",
+  "skills": ["engineering.civil.runoff"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 19,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-signal",
+        "type": "numeric",
+        "skills": ["engineering.civil.roads-traffic"],
+        "prompt": "A light has a round of 120 s. A lane has green for 40 s, and $s$ is 1,800 cars an hour. How many cars can it carry in an hour?",
+        "answer": 600,
+        "hints": [
+          {
+            "text": "Which share of the time is green?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$1{,}800 \\times 40 \\div 120 = 600$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 5400,
+            "feedback": "Divide the green by the round, not the other way around."
+          },
+          {
+            "answer": 1200,
+            "feedback": "This is the share that is red."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A full lake, and rain",
+      "body": "Our power station stores energy in a lake on a hill. (The station is made up. Its numbers fit each other.) The lake is full, 27 m deep, behind a dam of earth and clay. No river runs in. Then a storm breaks. Rain falls on the lake and on its banks, and the water has nowhere to go but up. If it ever runs over an earth dam, it can wash the dam away. That must not happen.",
+      "sources": ["dambook", "overtop"]
+    },
+    {
+      "id": "chance",
+      "type": "text",
+      "title": "Once in 100 years?",
+      "body": "How bad a storm do you plan for? Engineers speak of a “100-year flood”. That does *not* mean once in 100 years. It has a chance of 1% in *each* year. The chance that it stays away for 30 years is $0.99^{30} = 0.74$. So the chance that it comes is 26%. For a dam above a town, 1% is far too much. So dams are planned for much rarer storms. For our station, 100 mm an hour was chosen.",
+      "sources": ["chance", "overtop"]
+    },
+    {
+      "id": "try-storm",
+      "type": "check",
+      "title": "How much water comes?",
+      "item": {
+        "id": "storm-flow",
+        "type": "numeric",
+        "skills": ["engineering.civil.runoff"],
+        "prompt": "The storm brings 100 mm an hour on 25 ha of lake and banks. $C$ is 0.9: a third of this is water, and we take the banks as steep and bare. How large is the flow that must leave the lake, in m³/s? Give two decimal places.",
+        "answer": 6.25,
+        "unit": "m³/s",
+        "hints": [
+          {
+            "text": "Use the rational method.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.9 \\times 100 \\times 25 \\div 360 = 6.25$ m³/s.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 6.94,
+            "feedback": "You left out the share that runs off."
+          },
+          {
+            "answer": 2250,
+            "feedback": "Divide by 360."
+          }
+        ],
+        "tolerance": 0.01
+      },
+      "others": [
+        {
+          "id": "storm-rise",
+          "type": "numeric",
+          "skills": ["engineering.civil.runoff"],
+          "prompt": "It rains 100 mm on a lake with straight walls. No water leaves. By how many centimeters does the lake rise from the rain that falls on it?",
+          "answer": 10,
+          "unit": "cm",
+          "hints": [
+            {
+              "text": "Think of a bucket in the rain.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "100 mm of rain make the water 100 mm deeper.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 100,
+              "feedback": "This is in millimeters."
+            },
+            {
+              "answer": 1,
+              "feedback": "100 mm are 10 cm."
+            }
+          ]
+        },
+        {
+          "id": "storm-years",
+          "type": "numeric",
+          "skills": ["engineering.civil.runoff"],
+          "prompt": "A culvert below the road to the station is planned for a 50-year flood. This has a chance of 2% in each year. How large is the chance, in percent, that it comes at least once in 20 years? Round to a whole number.",
+          "answer": 33,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "First find the chance that it does *not* come in any of the 20 years.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The chance that it never comes is $0.98^{20} = 0.67$. So it is 33% that it does.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 40,
+              "feedback": "You cannot just add the chances. In 60 years, this would give 120%."
+            },
+            {
+              "answer": 67,
+              "feedback": "This is the chance that it never comes."
+            }
+          ],
+          "tolerance": 0.6
+        }
+      ]
+    },
+    {
+      "id": "spill-pic",
+      "type": "image",
+      "title": "A way out that never sleeps",
+      "image": {
+        "src": "media/spill.svg",
+        "alt": "A spillway from the side. Lake water runs over a wide, flat edge and down on the right. H is its depth over the edge, and b is the width of the edge."
+      },
+      "body": "The dam has a **spillway**: a low, wide edge of concrete at the height of the full lake. When the lake rises, water runs over it, and down a channel beside the dam. No one has to open a gate, and no pump has to run.",
+      "sources": ["weir", "dambook"]
+    },
+    {
+      "id": "weir-eq",
+      "type": "math",
+      "title": "Over the edge",
+      "tex": "Q = 1.7 \\cdot b \\cdot H^{3/2}",
+      "spoken": "Q equals 1.7 times b times H to the power 3 over 2.",
+      "body": "$b$ is the width of the edge, and $H$ is the depth of the lake over it, both in meters. The number 1.7 comes from $(2/3)^{3/2} \\sqrt{g}$. It holds for a wide, flat edge without losses. Real edges need a test.",
+      "sources": ["weir"]
+    },
+    {
+      "id": "weir-worked",
+      "type": "example",
+      "problem": "Another lake has a spillway 6 m wide. The water stands 0.8 m over its edge. How much runs out?",
+      "work": ["$0.8^{3/2} = 0.716$.", "$1.7 \\times 6 \\times 0.716 = 7.3$."],
+      "answer": "7.3 m³/s."
+    },
+    {
+      "id": "try-depth",
+      "type": "check",
+      "title": "How high does the lake rise?",
+      "item": {
+        "id": "depth-station",
+        "type": "numeric",
+        "skills": ["engineering.civil.runoff"],
+        "prompt": "Our spillway is 10 m wide, and 6.25 m³/s must run over it. How deep does the water stand over the edge, in meters? Give two decimal places.",
+        "answer": 0.51,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "Solve for $H^{3/2}$ first. Then take it to the power 2/3.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$H^{3/2} = 6.25 \\div 17 = 0.368$. $0.368^{2/3} = 0.51$ m.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 0.37,
+            "feedback": "This is $H^{3/2}$. Take it to the power 2/3."
+          },
+          {
+            "answer": 0.22,
+            "feedback": "Take it to the power 2/3, not 3/2."
+          },
+          {
+            "answer": 0.61,
+            "feedback": "Take it to the power 2/3, not 1/2."
+          },
+          {
+            "answer": 0.72,
+            "feedback": "Do not forget the 1.7."
+          },
+          {
+            "answer": 0.73,
+            "feedback": "Do not forget the 1.7."
+          }
+        ],
+        "tolerance": 0.006
+      },
+      "others": [
+        {
+          "id": "depth-one",
+          "type": "numeric",
+          "skills": ["engineering.civil.runoff"],
+          "prompt": "A spillway is 4 m wide, and the water stands 1 m over its edge. How much runs out, in m³/s?",
+          "answer": 6.8,
+          "unit": "m³/s",
+          "hints": [
+            {
+              "text": "1 to any power is 1.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$1.7 \\times 4 \\times 1 = 6.8$ m³/s.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "Do not forget the 1.7."
+            }
+          ]
+        },
+        {
+          "id": "depth-double",
+          "type": "numeric",
+          "skills": ["engineering.civil.runoff"],
+          "prompt": "At a spillway, 0.40 m of water stands over the edge. Then the flow gets three times as large. How deep is the water now, in meters? Give two decimal places.",
+          "answer": 0.83,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "To which power of $Q$ does $H$ belong?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$H$ grows with $Q^{2/3}$. $3^{2/3} = 2.08$, and $0.40 \\times 2.08 = 0.83$ m.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 1.2,
+              "feedback": "The flow grows faster than the depth."
+            },
+            {
+              "answer": 2.08,
+              "feedback": "This is how many times deeper it is."
+            },
+            {
+              "answer": 0.69,
+              "feedback": "Take 3 to the power 2/3, not 1/2."
+            }
+          ],
+          "tolerance": 0.006
+        }
+      ]
+    },
+    {
+      "id": "try-room",
+      "type": "check",
+      "title": "Is there room?",
+      "item": {
+        "id": "room-left",
+        "type": "numeric",
+        "skills": ["engineering.civil.runoff"],
+        "prompt": "The top of our dam lies 3.0 m above the full lake. This is the **freeboard**. In the storm, 0.51 m of water stand over the spillway. How many meters are left for waves? Give two decimal places.",
+        "answer": 2.49,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "What is left between the water and the top?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$3.0 - 0.51 = 2.49$ m.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 3.51,
+            "feedback": "The water rises *toward* the top."
+          }
+        ],
+        "tolerance": 0.006
+      },
+      "others": [
+        {
+          "id": "room-why",
+          "type": "choice",
+          "skills": ["engineering.civil.runoff"],
+          "prompt": "Why is the top of an earth dam higher than the highest lake that was worked out?",
+          "options": [
+            {
+              "id": "a",
+              "text": "So that more water can be stored.",
+              "feedback": "Above the spillway, no water is stored. It runs away."
+            },
+            {
+              "id": "b",
+              "text": "Wind makes waves, and no storm is known exactly."
+            },
+            {
+              "id": "c",
+              "text": "So that the dam is heavier.",
+              "feedback": "A bit. But why is water at the top so dangerous?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What else can reach the top?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Waves run up the slope, and a storm may be worse than planned. Water must never run over the soil.",
+          "difficulty": 2.7,
+          "sources": ["overtop", "dambook"]
+        },
+        {
+          "id": "room-blocked",
+          "type": "numeric",
+          "skills": ["engineering.civil.runoff"],
+          "prompt": "A tree blocks half of a spillway that is 10 m wide. The storm of 6.25 m³/s goes on. How many meters are left below the top now, if the freeboard is 3.0 m? Give one decimal place.",
+          "answer": 2.2,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "Only 5 m of the edge are left. First find the new depth.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$H^{3/2} = 6.25 \\div (1.7 \\times 5) = 0.735$, so $H = 0.81$ m. $3.0 - 0.81 = 2.2$ m.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 2.5,
+              "feedback": "This is for the whole spillway."
+            },
+            {
+              "answer": 2,
+              "feedback": "Half the width does not double the depth."
+            },
+            {
+              "answer": 0.8,
+              "feedback": "This is the depth over the edge."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Meets the other disciplines",
+      "body": "Now see how your work fits in. You hand on *0.51 m of water over the spillway*, inside 3.0 m of freeboard. In “Ground and foundations”, it decides how high the dam must be, and how much water its soil must hold. **Electrical** and **computer** engineers rely on it, too. Even if the power is out and all screens are dark, the extra water still runs off. And the road to the station needs your curves: a rotor of 110 t must get up that hill."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Show what you can do”. Nine questions, and one task at the treatment plant."
+    }
+  ]
+}
