@@ -1,0 +1,308 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "gates-and-pumps",
+  "title": "Gates and pumps",
+  "summary": "Explain how channels, carriers, pumps and vesicles move things.",
+  "skills": ["science.biology.membrane-transport"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-osmosis",
+        "type": "choice",
+        "skills": ["science.biology.membrane-transport"],
+        "prompt": "A nurse finds a bag of *pure water* next to the salt solution. Why must it never go straight into the blood?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It has no taste, and the body needs salt.",
+            "feedback": "The blood cells would not care."
+          },
+          {
+            "id": "b",
+            "text": "Water cannot pass the membrane, so it does nothing.",
+            "feedback": "Water does pass."
+          },
+          {
+            "id": "c",
+            "text": "It would make the blood cells burst."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where are more particles?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Pure water is hypotonic. Water flows to the side with more particles, into the cells.",
+        "difficulty": 1.9,
+        "sources": ["osmosis"]
+      },
+      "others": [
+        {
+          "id": "recall-osmosis-easy",
+          "type": "choice",
+          "skills": ["science.biology.membrane-transport"],
+          "prompt": "Diffusion moves a substance …",
+          "options": [
+            {
+              "id": "a",
+              "text": "from where there is much to where there is little."
+            },
+            {
+              "id": "b",
+              "text": "from where there is little to where there is much.",
+              "feedback": "This would cost energy."
+            },
+            {
+              "id": "c",
+              "text": "only if the cell pays with energy.",
+              "feedback": "Diffusion is free."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of a drop of ink in water.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It runs down the gradient by itself.",
+          "difficulty": 1.4,
+          "sources": ["transport"]
+        },
+        {
+          "id": "recall-osmosis-hard",
+          "type": "numeric",
+          "skills": ["science.biology.membrane-transport"],
+          "prompt": "Calcium chloride splits into *three* ions. How many mmol of it in a liter give 300 mmol of particles?",
+          "answer": 100,
+          "unit": "mmol",
+          "hints": [
+            {
+              "text": "Each unit gives three particles.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "300 ÷ 3 = 100.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 900,
+              "feedback": "Divide by 3."
+            },
+            {
+              "answer": 150,
+              "feedback": "It splits into three, not two."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The hardest-working gate",
+      "body": "While you read this sentence, your nerve cells sort sodium from potassium, ion by ion. The brain spends a large part of its energy on this one job. Why would a cell work so hard to keep two kinds of salt apart?",
+      "sources": ["pump"]
+    },
+    {
+      "id": "ways",
+      "type": "image",
+      "title": "Three ways through",
+      "image": {
+        "src": "media/three-ways.svg",
+        "alt": "Three ways through a membrane. Oxygen goes through the fat, and ions through a channel, both downhill. A pump moves ions uphill and uses ATP."
+      },
+      "body": "The membrane has **proteins** in it that work as gates. A **channel** is a tunnel that lets one kind of ion through. A **carrier** grabs a molecule, changes its shape, and lets go on the other side. Both work *downhill* only, and cost nothing. This is **facilitated diffusion**.",
+      "sources": ["transport", "pump"]
+    },
+    {
+      "id": "full",
+      "type": "text",
+      "title": "Gates can be full",
+      "body": "A carrier differs from plain diffusion in one point: it can be *full*. If all carriers are busy, more sugar outside does not help any more. The rate reaches a ceiling. The cell can raise it by putting more carriers into its membrane. Muscle cells do so when insulin arrives."
+    },
+    {
+      "id": "pump-text",
+      "type": "text",
+      "title": "Uphill costs energy",
+      "body": "To move something *uphill*, the cell has to pay. This is **active transport**. The best-known pump is the **sodium-potassium pump**. For each molecule of **ATP**, the fuel of the cell, it pushes 3 sodium ions out and pulls 2 potassium ions in.",
+      "sources": ["pump", "transport"]
+    },
+    {
+      "id": "battery",
+      "type": "text",
+      "title": "A cell is a battery",
+      "body": "Three plus charges go out, and only two come in. So the inside of the cell becomes a little negative. The cell is a small battery. A nerve opens its channels for a moment, ions rush in, and a signal runs along.",
+      "sources": ["pump"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A pump uses 100 ATP in a second. How many ions does it move, and how many plus charges leave the cell in total?",
+      "work": [
+        "*Sodium out:* 100 × 3 = 300.",
+        "*Potassium in:* 100 × 2 = 200.",
+        "*Charges:* 300 − 200 = 100."
+      ],
+      "answer": "500 ions in a second, and 100 plus charges more outside. The 100 ATP are a made-up, round number.",
+      "sources": ["pump"]
+    },
+    {
+      "id": "pump-check",
+      "type": "check",
+      "item": {
+        "id": "pump-now",
+        "type": "numeric",
+        "skills": ["science.biology.membrane-transport"],
+        "prompt": "A sodium-potassium pump has pulled in 90 potassium ions. How many sodium ions has it pushed out?",
+        "answer": 135,
+        "hints": [
+          {
+            "text": "Find the number of ATP first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "90 ÷ 2 = 45 ATP. 45 × 3 = 135.",
+        "difficulty": 1.9,
+        "sources": ["pump"],
+        "mistakes": [
+          {
+            "answer": 60,
+            "feedback": "More sodium goes out than potassium comes in."
+          },
+          {
+            "answer": 45,
+            "feedback": "This is the ATP."
+          },
+          {
+            "answer": 270,
+            "feedback": "Two potassium ions come in for each ATP."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "pump-easy",
+          "type": "choice",
+          "skills": ["science.biology.membrane-transport"],
+          "prompt": "Which way needs ATP?",
+          "options": [
+            {
+              "id": "a",
+              "text": "oxygen that spreads into a cell",
+              "feedback": "It runs downhill."
+            },
+            {
+              "id": "b",
+              "text": "potassium that leaves through an open channel",
+              "feedback": "It runs downhill, too."
+            },
+            {
+              "id": "c",
+              "text": "sodium that is pushed to the side with more sodium"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one runs uphill?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Moving something uphill costs energy.",
+          "difficulty": 1.4,
+          "sources": ["transport"]
+        },
+        {
+          "id": "pump-hard",
+          "type": "numeric",
+          "skills": ["science.biology.membrane-transport"],
+          "prompt": "The pumps of a cell move 2,000 more plus charges out than in. How many ATP did they use?",
+          "answer": 2000,
+          "hints": [
+            {
+              "text": "How many charges does one ATP move in total?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 out and 2 in make *one* charge for each ATP.",
+          "difficulty": 2.4,
+          "sources": ["pump"],
+          "mistakes": [
+            {
+              "answer": 667,
+              "feedback": "Take off the potassium that comes in."
+            },
+            {
+              "answer": 10000,
+              "feedback": "Ions in both directions do not add up. Find the difference."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bubbles",
+      "type": "text",
+      "title": "Bubbles for large loads",
+      "body": "What about things that are too large for any gate, such as whole proteins? They travel in **vesicles**, small bubbles of membrane. In exocytosis, a vesicle melts into the cell membrane and spills its load outside. In *endocytosis*, the membrane folds in and swallows something. Both go on all the time, and balance each other.",
+      "sources": ["booklet"]
+    },
+    {
+      "id": "broken",
+      "type": "text",
+      "title": "When a gate fails",
+      "body": "One broken gate can make a whole body ill. In *cystic fibrosis*, a channel for chloride ions does not work. Chloride stays inside the cell, and so does the water that should follow it. The mucus in the lungs gets thick and sticky.",
+      "sources": ["cftr"]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-full",
+        "type": "choice",
+        "skills": ["science.biology.membrane-transport"],
+        "prompt": "You keep adding sugar outside a cell. At first, more and more gets in. Then the rate stays the same. *Why*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The sugar is used up.",
+            "feedback": "There is more than enough outside."
+          },
+          {
+            "id": "b",
+            "text": "All carriers are busy."
+          },
+          {
+            "id": "c",
+            "text": "The cell has run out of ATP.",
+            "feedback": "These carriers work downhill, without ATP."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the sugar need to get in?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each carrier takes some time for a molecule. More sugar cannot make it faster.",
+        "difficulty": 1.9
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Channels and carriers work downhill, for free. Carriers can be full.\n- Pumps work uphill, and need ATP.\n- The sodium-potassium pump: 3 sodium out, 2 potassium in, for 1 ATP.\n- Large loads travel in vesicles."
+    }
+  ]
+}

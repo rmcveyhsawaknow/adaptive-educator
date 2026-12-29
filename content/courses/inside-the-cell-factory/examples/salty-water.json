@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "salty-water",
+  "title": "Can the field take this water?",
+  "industry": "agriculture-forestry",
+  "skills": ["science.biology.membrane-transport"],
+  "scenario": "A farm in Egypt has only salty well water in a dry summer. Plants take in water by osmosis, so salt in the soil holds it back. The farm can choose the plants by the salt in the water, or go on with the usual beans.",
+  "input": {
+    "ask": "How salty is the water?",
+    "options": [
+      {
+        "label": "Hardly, like a river",
+        "result": 100,
+        "familiar": 100,
+        "says": "Both do well. Beans bring a good price, so there is no reason to change."
+      },
+      {
+        "label": "A little",
+        "result": 98,
+        "familiar": 72,
+        "says": "The beans begin to suffer. Barley does not notice."
+      },
+      {
+        "label": "Clearly",
+        "result": 94,
+        "familiar": 30,
+        "says": "The roots of the beans can hardly take in water, though the soil is wet."
+      },
+      {
+        "label": "Strongly",
+        "result": 75,
+        "familiar": 3,
+        "says": "Even barley grows less now. The beans die."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Harvest compared with sweet water",
+    "unit": "%",
+    "better": "more"
+  },
+  "method": {
+    "name": "Choose a plant that bears salt",
+    "about": "Barley keeps more dissolved particles in its roots, so water still flows in."
+  },
+  "familiar": {
+    "name": "Keep the usual beans",
+    "about": "They are known, and they sell well. Just water them more."
+  },
+  "leavesOut": [
+    "Salt that builds up in the soil over the years.",
+    "The price of barley and of beans.",
+    "What rain in winter washes out."
+  ],
+  "numbers": "made-up"
+}

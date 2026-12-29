@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "milk-without-lactose",
+  "title": "How much enzyme for the milk?",
+  "industry": "food-beverage",
+  "skills": ["science.biology.enzymes"],
+  "scenario": "A dairy in Poland makes milk without lactose. An enzyme splits this sugar. The milk stays in a cold tank until almost all of it is gone. The dairy can plan with the curve of the enzyme, or simply assume that it always works at its top speed.",
+  "input": {
+    "ask": "How much lactose is still in the milk?",
+    "options": [
+      {
+        "label": "A lot, 140 mmol/L",
+        "result": 2,
+        "familiar": 8,
+        "says": "The enzyme is nearly full. So the simple rule is not far off."
+      },
+      {
+        "label": "Half as much, 70 mmol/L",
+        "result": 3,
+        "familiar": 14,
+        "says": "The enzyme begins to slow down."
+      },
+      {
+        "label": "Little, 14 mmol/L",
+        "result": 4,
+        "familiar": 45,
+        "says": "Most of the active sites are empty. The tank needs far longer than the rule says."
+      },
+      {
+        "label": "A trace, 1 mmol/L",
+        "result": 6,
+        "familiar": 94,
+        "says": "The rule promises that the milk is ready. In truth, the enzyme hardly works any more."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Error in the forecast of the rate",
+    "unit": "%",
+    "better": "less"
+  },
+  "method": {
+    "name": "Use the curve of the enzyme",
+    "about": "Work out the rate from the top speed and the half-speed point."
+  },
+  "familiar": {
+    "name": "Count on the top speed",
+    "about": "Divide the lactose by the top speed on the label. It takes a minute."
+  },
+  "leavesOut": [
+    "How the taste changes, as the two new sugars are sweeter.",
+    "Germs, which also like warm milk.",
+    "The price of the enzyme."
+  ],
+  "numbers": "made-up"
+}

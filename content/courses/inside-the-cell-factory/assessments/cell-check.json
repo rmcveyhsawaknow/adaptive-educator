@@ -1,0 +1,604 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "cell-check",
+  "minutes": 40,
+  "title": "Show what you can do",
+  "summary": "Sixteen questions about membranes, enzymes and proteins, and one task at the model of a cell.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-pass",
+      "type": "choice",
+      "skills": ["science.biology.membrane-transport"],
+      "prompt": "A new drug has to get into cells with no gate to help. Which molecule has the best chance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a large protein",
+          "feedback": "It is far too large."
+        },
+        {
+          "id": "b",
+          "text": "a small ion with two charges",
+          "feedback": "The oily middle keeps charges out."
+        },
+        {
+          "id": "c",
+          "text": "a small molecule that mixes with oil"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is the middle of the membrane made of?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It can pass the double layer by itself.",
+      "difficulty": 1.4,
+      "sources": ["transport"]
+    },
+    {
+      "id": "check-drip",
+      "type": "numeric",
+      "skills": ["science.biology.membrane-transport"],
+      "prompt": "A drip holds 77 mmol of table salt in a liter. How many mmol of particles are this?",
+      "answer": 154,
+      "unit": "mmol",
+      "hints": [
+        {
+          "text": "Into how many ions does the salt split?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each unit splits in two: 2 × 77 = 154. This is only half of what blood has.",
+      "difficulty": 1.9,
+      "sources": ["osmosis"],
+      "mistakes": [
+        {
+          "answer": 77,
+          "feedback": "Each unit splits into two ions."
+        }
+      ]
+    },
+    {
+      "id": "check-plant",
+      "type": "choice",
+      "skills": ["science.biology.membrane-transport"],
+      "prompt": "A farmer waters a field with salty water, and the plants hang limp though the soil is wet. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The salt blocks the light that the leaves need.",
+          "feedback": "It is in the soil."
+        },
+        {
+          "id": "b",
+          "text": "Water stays in the soil, or leaves the roots."
+        },
+        {
+          "id": "c",
+          "text": "The roots pump out all their water with ATP.",
+          "feedback": "Water moves by itself, to the side with more particles."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where are more particles now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With more particles in the soil than in the roots, water flows the wrong way.",
+      "difficulty": 1.9,
+      "sources": ["osmosis"]
+    },
+    {
+      "id": "check-pump",
+      "type": "numeric",
+      "skills": ["science.biology.membrane-transport"],
+      "prompt": "The pumps of a cell push out 4.5 million sodium ions in a second. How many *million* potassium ions do they pull in?",
+      "answer": 3,
+      "hints": [
+        {
+          "text": "Find the ATP first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4.5 ÷ 3 = 1.5 million ATP. 1.5 × 2 = 3.",
+      "difficulty": 2.4,
+      "sources": ["pump"],
+      "mistakes": [
+        {
+          "answer": 6.75,
+          "feedback": "Fewer potassium ions come in than sodium ions go out."
+        },
+        {
+          "answer": 1.5,
+          "feedback": "This is the ATP."
+        }
+      ]
+    },
+    {
+      "id": "check-ceiling",
+      "type": "choice",
+      "skills": ["science.biology.membrane-transport"],
+      "prompt": "You test how a sugar gets into cells. With twice the sugar, twice as much gets in. This goes on, even at very high amounts. What do you conclude?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It passes without a carrier."
+        },
+        {
+          "id": "b",
+          "text": "It uses a carrier.",
+          "feedback": "Then you would see a ceiling."
+        },
+        {
+          "id": "c",
+          "text": "It is pumped in with ATP.",
+          "feedback": "A pump would be full at some point, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Do you see a ceiling?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Every gate that has to grab a molecule can be full. Here, nothing gets full.",
+      "difficulty": 1.9
+    },
+    {
+      "id": "check-fever",
+      "type": "choice",
+      "skills": ["science.biology.enzymes"],
+      "prompt": "Why is a body temperature of 43 °C so dangerous?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enzymes stop because they need cold.",
+          "feedback": "They work better with warmth, up to a point."
+        },
+        {
+          "id": "b",
+          "text": "Enzymes are used up faster.",
+          "feedback": "They are not used up."
+        },
+        {
+          "id": "c",
+          "text": "Enzymes begin to lose their shape."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does heat do to a folded chain?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without the right shape, the active site no longer fits.",
+      "difficulty": 1.9,
+      "sources": ["conditions"]
+    },
+    {
+      "id": "check-rate",
+      "type": "numeric",
+      "skills": ["science.biology.enzymes"],
+      "prompt": "An enzyme has a top speed of 120 µmol a minute and $K_m$ = 6 mmol/L. How fast is it at 2 mmol/L, in µmol a minute?",
+      "answer": 30,
+      "unit": "µmol/min",
+      "hints": [
+        {
+          "text": "Put the numbers into the equation.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "120 × 2 ÷ (6 + 2) = 30.",
+      "difficulty": 2.4,
+      "sources": ["kinetics"],
+      "mistakes": [
+        {
+          "answer": 40,
+          "feedback": "Divide by the *sum* of both."
+        },
+        {
+          "answer": 90,
+          "feedback": "Put the substrate above the line."
+        }
+      ]
+    },
+    {
+      "id": "check-ninety",
+      "type": "numeric",
+      "skills": ["science.biology.enzymes"],
+      "prompt": "An enzyme has $K_m$ = 3 mmol/L. How much substrate does it need for 90 % of its top speed, in mmol/L?",
+      "answer": 27,
+      "unit": "mmol/L",
+      "hints": [
+        {
+          "text": "Set *v* to 0.9 of the top speed, and solve.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.9 × (3 + *S*) = *S*. So 2.7 = 0.1 × *S*, and *S* = 27.",
+      "difficulty": 2.9,
+      "sources": ["kinetics"],
+      "mistakes": [
+        {
+          "answer": 2.7,
+          "feedback": "Solve for *S* on both sides."
+        },
+        {
+          "answer": 5.4,
+          "feedback": "The curve levels off. The last part takes far more."
+        }
+      ]
+    },
+    {
+      "id": "check-inhibitor",
+      "type": "choice",
+      "skills": ["science.biology.enzymes"],
+      "prompt": "A weed killer blocks an enzyme. With 50 times as much substrate, the enzyme still runs at only 30 %. What kind of blocker is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a competitive one",
+          "feedback": "Then so much substrate would push it out."
+        },
+        {
+          "id": "b",
+          "text": "no blocker at all",
+          "feedback": "The enzyme is much slower."
+        },
+        {
+          "id": "c",
+          "text": "a noncompetitive one"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Does more substrate help?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More substrate does not help. So it does not sit in the active site.",
+      "difficulty": 2.4,
+      "sources": ["kinetics"]
+    },
+    {
+      "id": "check-cyanide",
+      "type": "choice",
+      "skills": ["science.biology.enzymes"],
+      "prompt": "A poison stops the last step in the mitochondria. What runs short first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ATP"
+        },
+        {
+          "id": "b",
+          "text": "oxygen",
+          "feedback": "It is not used any more, so it is left over."
+        },
+        {
+          "id": "c",
+          "text": "DNA",
+          "feedback": "It is not used up in minutes."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do mitochondria make?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The mitochondria make most of the ATP, and it lasts only for a minute or two.",
+      "difficulty": 2.4,
+      "sources": ["booklet"]
+    },
+    {
+      "id": "check-switch",
+      "type": "choice",
+      "skills": ["science.biology.gene-expression"],
+      "prompt": "A muscle cell has the gene for insulin, but makes none. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It lost the gene when it became a muscle cell.",
+          "feedback": "Nearly all cells keep all genes."
+        },
+        {
+          "id": "b",
+          "text": "Its ribosomes cannot read this gene.",
+          "feedback": "Ribosomes read any messenger RNA."
+        },
+        {
+          "id": "c",
+          "text": "In this cell, the switch of the gene is off."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What decides which gene is read?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without the right transcription factors, the gene is not copied.",
+      "difficulty": 1.9
+    },
+    {
+      "id": "check-letters",
+      "type": "numeric",
+      "skills": ["science.biology.gene-expression"],
+      "prompt": "The first copy of a gene has 3,300 letters. 2,400 of them are introns. The rest codes for a protein, with the stop signal at the end. How many amino acids does it have?",
+      "answer": 299,
+      "hints": [
+        {
+          "text": "Cut out the introns first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3,300 − 2,400 = 900. 900 ÷ 3 = 300 codons, and one of them is stop.",
+      "difficulty": 2.4,
+      "sources": ["intron", "codon"],
+      "mistakes": [
+        {
+          "answer": 300,
+          "feedback": "One codon is the stop signal."
+        },
+        {
+          "answer": 1099,
+          "feedback": "Cut out the introns first."
+        },
+        {
+          "answer": 900,
+          "feedback": "Read three letters at a time."
+        }
+      ]
+    },
+    {
+      "id": "check-insert",
+      "type": "choice",
+      "skills": ["science.biology.gene-expression"],
+      "prompt": "Which mistake in a coding region does the *least* harm, most likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "one letter too many near the start",
+          "feedback": "It shifts all groups after it."
+        },
+        {
+          "id": "b",
+          "text": "two letters lost in the middle",
+          "feedback": "It shifts all groups after it."
+        },
+        {
+          "id": "c",
+          "text": "three letters lost side by side"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one keeps the groups of three in step?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only one or two amino acids change, and the groups after it stay in step.",
+      "difficulty": 2.9,
+      "sources": ["codon"]
+    },
+    {
+      "id": "check-golgi",
+      "type": "choice",
+      "skills": ["science.biology.gene-expression"],
+      "prompt": "In a sick cell, proteins for export pile up in the ER. The vesicles to the next station are missing. What is that station?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the Golgi"
+        },
+        {
+          "id": "b",
+          "text": "the nucleus",
+          "feedback": "The plan comes from there."
+        },
+        {
+          "id": "c",
+          "text": "the mitochondria",
+          "feedback": "They make ATP."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which station comes after the ER?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From the ER, proteins go to the Golgi in vesicles.",
+      "difficulty": 2.4,
+      "sources": ["booklet", "golgi"]
+    },
+    {
+      "id": "check-host",
+      "type": "choice",
+      "skills": ["science.biology.gene-expression"],
+      "prompt": "A company wants to make a small hormone with *no* sugar chains, as cheaply as possible. What fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hamster cells",
+          "feedback": "They work, but they are slow and costly."
+        },
+        {
+          "id": "b",
+          "text": "human nerve cells",
+          "feedback": "They hardly divide."
+        },
+        {
+          "id": "c",
+          "text": "bacteria"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Does this protein need a Golgi?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Bacteria read the same code, and grow fast. The missing Golgi does no harm here.",
+      "difficulty": 2.4,
+      "sources": ["hamster", "codon"]
+    },
+    {
+      "id": "check-cf",
+      "type": "choice",
+      "skills": ["science.biology.gene-expression"],
+      "prompt": "A protein has a fault that only slows its folding. A drug holds it in shape. What do you expect in the cell?",
+      "options": [
+        {
+          "id": "a",
+          "text": "More messenger RNA for it.",
+          "feedback": "The drug acts on the protein, not on the gene."
+        },
+        {
+          "id": "b",
+          "text": "More of it gets past the ER."
+        },
+        {
+          "id": "c",
+          "text": "Its gene is repaired in the nucleus.",
+          "feedback": "The gene stays as it is."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where are badly folded proteins held back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What is folded well is not held back in the ER.",
+      "difficulty": 2.9,
+      "sources": ["cftr", "rough"]
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["science.biology.gene-expression", "science.biology.membrane-transport"],
+      "prompt": "Show that you know your way around a cell, with no hints.",
+      "explanation": "A vesicle carries the protein from the rough ER to the Golgi. Mitochondria make the ATP. For 14 potassium ions, the pump needs 7 ATP. A protein without the address label stays in the fluid of the cell.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "Make the cell transparent. Set the step in which a vesicle carries the protein to the Golgi. Look closely at a part that turns the energy of food into ATP. Then set the ATP that a pump needs to pull in 14 potassium ions. Last, put the card “Protein without the label” on the chart that tells where it ends up.",
+      "materials": [
+        {
+          "id": "test-model",
+          "name": "Animal cell",
+          "equipment": "study-model",
+          "model": "animal-cell"
+        },
+        {
+          "id": "is-out",
+          "name": "Chart “Outside the cell”",
+          "equipment": "chart"
+        },
+        {
+          "id": "is-in",
+          "name": "Chart “In the fluid of the cell”",
+          "equipment": "chart"
+        },
+        {
+          "id": "is-golgi",
+          "name": "Chart “In the Golgi”",
+          "equipment": "chart"
+        },
+        {
+          "id": "the-card",
+          "name": "Card “Protein without the label”",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the cell transparent.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which a vesicle carries the protein to the Golgi.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "The first vesicle has left the blue sacs, and is not yet at the yellow ones."
+            },
+            {
+              "id": "t-part",
+              "instruction": "Look closely at a part that turns the energy of food into ATP.",
+              "action": "inspect",
+              "target": "test-model-mitochondria",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is a red capsule with folds inside.",
+              "find": true
+            },
+            {
+              "id": "t-atp",
+              "instruction": "Set the ATP that a pump needs to pull in 14 potassium ions.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "atp",
+                "value": 7
+              },
+              "feedback": "Two potassium ions come in for each ATP."
+            },
+            {
+              "id": "t-card",
+              "instruction": "Put the card “Protein without the label” on the right chart.",
+              "action": "place",
+              "target": "the-card",
+              "to": "is-in",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Without the label, the ribosome does not dock on the ER."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
