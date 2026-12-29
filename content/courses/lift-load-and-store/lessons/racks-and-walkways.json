@@ -1,0 +1,295 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "racks-and-walkways",
+  "title": "Racks and walkways",
+  "summary": "Keep people and trucks apart, load a rack well, and know when to empty it.",
+  "skills": ["practical.logistics.racks-and-docks"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-height",
+        "type": "choice",
+        "skills": ["practical.logistics.keep-it-stable"],
+        "prompt": "Why does a forklift drive with its load low?",
+        "options": [
+          {
+            "id": "a",
+            "text": "so that people can read the label",
+            "feedback": "That is not the reason."
+          },
+          {
+            "id": "b",
+            "text": "because the battery lasts longer",
+            "feedback": "That is not the reason."
+          },
+          {
+            "id": "c",
+            "text": "so that its balance point stays low"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What moves far when it is high up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Then a lean or a turn moves the line only a little.",
+        "difficulty": 2.4,
+        "sources": ["app-a"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One in five",
+      "body": "In the same study, one in five of those who were killed by forklifts was not driving at all. They were *walking*, and were hit. A loaded truck can’t stop at once. Its driver sees a wall of boxes. And its rear swings out when it turns.",
+      "sources": ["niosh"]
+    },
+    {
+      "id": "walk",
+      "type": "text",
+      "title": "On foot",
+      "body": "If you are on foot:\n\n- Stay on the marked walkway. Stop at corners, and look.\n- Don’t trust that the driver sees you. Wait until you look each other *in the eye*, and the truck stops.\n- Never stand or walk *under* raised forks, loaded or empty.\n- Never stand between a truck and a wall or rack.\n- Don’t ride along. Not on the forks, not for a second.\n\nDrivers slow down and sound the horn where aisles cross and where they can’t see.",
+      "sources": ["trucks", "walkers"]
+    },
+    {
+      "id": "good-rack",
+      "type": "image",
+      "title": "Heavy at the bottom",
+      "image": {
+        "src": "media/good-rack.svg",
+        "alt": "A rack with three levels. Heavy goods stand on the lowest one, goods for every day in the middle, and light ones at the top."
+      },
+      "body": "A rack is a tall frame of thin steel. How you load it decides if it stands well:\n\n- **Heavy at the bottom.** This keeps the balance point low, as in the truck.\n- What is needed every day goes *between knees and chest*.\n- Light things go to the top.\n- Each level has a limit. It is on the *load sign*. No sign, no loading.",
+      "sources": ["racking", "warehouse", "storage"]
+    },
+    {
+      "id": "damage",
+      "type": "text",
+      "title": "A small dent",
+      "body": "A truck touches a post of the rack, and it now has a dent. Nothing falls. Is that all right? A thin post carries because it is *straight*. With a dent, it can give way much sooner, weeks later, with tons above it. So damage is not a matter of looks:\n\n1. Keep people away from this part, *right away*.\n2. Tell the person in charge.\n3. A *competent person*, someone who knows racks and is in charge of them, decides how it is emptied and repaired.\n\nDon’t bend it back, and don’t unload it on your own.",
+      "sources": ["warehouse", "racking"]
+    },
+    {
+      "id": "tell",
+      "type": "text",
+      "title": "Say it",
+      "body": "Here is what often goes wrong: the driver who bumped into it says nothing, for fear of trouble. So good companies thank people for reporting. A report costs an hour. Silence can cost lives. Guards of steel in front of the posts, wide aisles and clean floors help, so that it doesn’t happen again.",
+      "sources": ["warehouse"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A rack level may carry 4,000 pounds. Two pallets with 1,650 pounds each stand on it. Can a third one with 900 pounds go there?",
+      "work": ["On it now: 2 × 1,650 = 3,300 pounds.", "With the third: 3,300 + 900 = 4,200 pounds."],
+      "answer": "No, 200 pounds are too much, even if there is space. If it is light enough for another level, check the sign there. The limits of the levels can differ."
+    },
+    {
+      "id": "try-rack",
+      "type": "check",
+      "title": "Load the rack",
+      "item": {
+        "id": "where-to-put",
+        "type": "choice",
+        "skills": ["practical.logistics.racks-and-docks"],
+        "prompt": "Three things for a rack: paint, 1,800 pounds a pallet. Gloves, 90 pounds a pallet, needed once a year. Tape, 20-pound boxes, needed ten times a day by hand. Where does the paint go?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the bottom level"
+          },
+          {
+            "id": "b",
+            "text": "the middle level",
+            "feedback": "This is for what people pick by hand."
+          },
+          {
+            "id": "c",
+            "text": "the top level",
+            "feedback": "Then the weight is high up."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does the most weight do to the balance point of the rack?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Paint at the bottom, tape in the middle, gloves at the top.",
+        "difficulty": 3.2,
+        "sources": ["warehouse"]
+      },
+      "others": [
+        {
+          "id": "level-left",
+          "type": "numeric",
+          "skills": ["practical.logistics.racks-and-docks"],
+          "prompt": "A level may carry 3,500 pounds. 2,350 are on it. How many pounds may still go there?",
+          "answer": 1150,
+          "unit": "pounds",
+          "hints": [
+            {
+              "text": "What is left up to the limit?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3,500 − 2,350 = 1,150.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 5850,
+              "feedback": "Subtract."
+            }
+          ]
+        },
+        {
+          "id": "small-dent",
+          "type": "choice",
+          "skills": ["practical.logistics.racks-and-docks"],
+          "prompt": "A post has a dent as large as a thumb. The rack is full, and has stood like this since Monday. A colleague says: “It has held for three days.” What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Go on, but keep the heavy pallets away from it.",
+              "feedback": "The heavy ones are already up there."
+            },
+            {
+              "id": "b",
+              "text": "Close off the area, and report it."
+            },
+            {
+              "id": "c",
+              "text": "Take the pallets down yourself, one by one.",
+              "feedback": "Moving loads can be what makes it fall."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What if it gives way while you are next to it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Three days prove nothing. A competent person decides how it is emptied.",
+          "difficulty": 3.7,
+          "sources": ["warehouse", "racking"]
+        }
+      ]
+    },
+    {
+      "id": "try-walk",
+      "type": "check",
+      "title": "Cross the aisle",
+      "item": {
+        "id": "crossing",
+        "type": "choice",
+        "skills": ["practical.logistics.racks-and-docks"],
+        "prompt": "You want to cross an aisle. A forklift comes, with a high stack in front. The driver turns her head. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Go, because she has turned her head to you.",
+            "feedback": "Perhaps she looked at the shelf."
+          },
+          {
+            "id": "b",
+            "text": "Run, so that you are across before her.",
+            "feedback": "If you slip, she can’t stop."
+          },
+          {
+            "id": "c",
+            "text": "Wait until she stops and signals to you."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How do you know that she saw you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You are only sure when she shows you that she has seen you.",
+        "difficulty": 3.2,
+        "sources": ["walkers"]
+      },
+      "others": [
+        {
+          "id": "under-forks",
+          "type": "choice",
+          "skills": ["practical.logistics.racks-and-docks"],
+          "prompt": "The forks are up, and empty. The driver is getting a coffee. A pen lies under them. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave it there until the forks are down."
+            },
+            {
+              "id": "b",
+              "text": "Get it quickly, as nothing is on them.",
+              "feedback": "The rule is for loaded and empty forks."
+            },
+            {
+              "id": "c",
+              "text": "Get it, if a second person is watching you.",
+              "feedback": "They could not hold the forks."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the rule say about empty forks?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Nobody stands or passes under raised forks. And a driver who goes away has to lower them first.",
+          "difficulty": 2.7,
+          "sources": ["trucks"]
+        },
+        {
+          "id": "best-fix",
+          "type": "choice",
+          "skills": ["practical.logistics.racks-and-docks"],
+          "prompt": "Three times this month, someone was almost hit at the same corner. What helps most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a reminder at the next meeting that all should take care",
+              "feedback": "It is forgotten by next week."
+            },
+            {
+              "id": "b",
+              "text": "a fence, and a walkway that leads elsewhere"
+            },
+            {
+              "id": "c",
+              "text": "a second mirror and new bright vests for all of the drivers",
+              "feedback": "Good, but people and trucks still meet there."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one still works on a day when everyone is tired?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If people and trucks never meet, nobody has to be lucky.",
+          "difficulty": 3.7,
+          "sources": ["walkers"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "At one place, the floor simply ends. Next is “The gap at the dock”."
+    }
+  ]
+}

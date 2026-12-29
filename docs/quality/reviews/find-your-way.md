@@ -1,7 +1,7 @@
 # Review of Maps and biomes
 
 - Verdict: passed
-- Fingerprint: 2111ce6f8c9ddc33
+- Fingerprint: ef565fb07055ecc4
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -42,3 +42,4 @@
 - 2026-12-29, [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1041](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041) and [#1042](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1042). What changed: the check has a floor for each skill. The charts of two labs take no wrong cards any more. In the globe lab, a look at the globe follows each place, and it catches a latitude or longitude that was changed again. D2.Geo.5.6-8 is no longer named. The labs were played in code with wrong cards and undone settings, and all of it was played in 3D and flat.
 - 2026-12-29, [#1161](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1161), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1148](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148). What changed: in two labs, “Show me where” no longer leads to the right quarter or biome, and one explanation now says that latitude tells something about rain but does not settle it. The labs were played in code with wrong cards. The labs and the lesson were played in 3D and flat.
 - 2026-12-29, rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1226](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226). What changed: in the lab "Four quarters", the card of the ship can now be laid in any order with the cities. Before, a right card for the ship was called wrong when it came first. The lab was played in code with the ship first and with every card on every wrong quarter, and then in 3D and flat.
+- 2026-12-29, rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1283](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1283). What changed: the lab "Sort the biomes" has one part now, so each card can be laid at any time. Before, a number card on a wrong biome was sometimes told that something else comes first. In code, every card was laid on every wrong biome, on an empty board, after the number cards and at the end. Each time the learner reads why the card does not fit. The lab was played in 3D and flat.

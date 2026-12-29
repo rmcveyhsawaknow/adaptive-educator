@@ -6,22 +6,22 @@ Department of education: [Nevada Department of Education](https://doe.nv.gov/), 
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 141 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 21 + 43 of 77   | 21 + 43 of 77    |
 | Math           | 3-5    | 61 + 52 of 114  | 61 + 52 of 114   |
 | Math           | 6-8    | 73 + 53 of 126  | 73 + 53 of 126   |
-| Math           | 9-12   | 23 + 74 of 192  | 23 + 75 of 192   |
+| Math           | 9-12   | 23 + 75 of 192  | 23 + 75 of 192   |
 | English        | K-2    | 30 + 62 of 224  | 30 + 62 of 224   |
 | English        | 3-5    | 47 + 114 of 262 | 47 + 114 of 262  |
 | English        | 6-8    | 81 + 87 of 273  | 81 + 87 of 273   |
-| English        | 9-12   | 11 + 44 of 228  | 11 + 44 of 228   |
+| English        | 9-12   | 11 + 44 of 228  | 33 + 54 of 228   |
 | Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
 | Science        | 6-8    | 21 + 34 of 59   | 28 + 31 of 59    |
-| Science        | 9-12   | 10 + 37 of 71   | 10 + 39 of 71    |
+| Science        | 9-12   | 10 + 38 of 71   | 10 + 39 of 71    |
 | Social studies | K-2    | 2 + 9 of 41     | 2 + 9 of 41      |
 | Social studies | 3-5    | 2 + 27 of 100   | 2 + 27 of 100    |
 | Social studies | 6-8    | 1 + 31 of 121   | 1 + 31 of 121    |

@@ -12,12 +12,12 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The name and description of every part match its source. Knuckle, gearbox side, hub, caliper, wheel, tire, pieces of the car and road name no source. Their words say only what can be seen or what the part is for
 - [x] The text of every step matches its source, and the picture shows what the text says. In the step about steering, the rack shows only in the transparent view, so the lesson uses that one
 - [x] Every fact, number, setting and reading was checked. Three facts, against Edmunds, Vehicle Service Pros and Brembo. The model names no settings
-- [ ] Every quote is on its page, word for word. Checked with a reader that gives extracts, not on the raw pages. The quote about 50 mm of plunge was not confirmed word for word
+- [x] Every quote is on its page, word for word. Checked with a reader that gives extracts, not on the raw pages. The quote about 50 mm of plunge was confirmed word for word on 2026-12-29
 - [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. Compared with written descriptions only. Somebody still has to put a drawing or photo of a strut front wheel beside the model
 - [x] Each part moves the right way, and in the right order. Worked out from the script and still pictures, not by watching it run
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
-- [ ] All three views and every step were looked at on the low, medium and high tier. The reviewer saw still pictures of every step complete and cut open, and of three steps in the transparent view. The tiers and the model turned round were looked at by the maker only
+- [x] All three views and every step were looked at on the low, medium and high tier. By a second agent, not the maker, in still pictures. Turned round only at rest, on the low and the high tier
 
 ## Compared with
 
@@ -41,6 +41,11 @@ All were compared as text.
 - The inner joint of the shaft has balls here, and many cars have rollers there. `simplifies` says so now.
 - The spring, the oil and the ball joint got sources that say what the text says. The word strut was added.
 - The oil slows the spring on the way up, too.
+
+## Can wait
+
+- Cut open, the inner boot leaves a white gap at its cup in the step about steering.
+- Cut open, the oil shows a little below its tube.
 
 ## Not checked
 

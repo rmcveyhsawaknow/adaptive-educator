@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { boardText } from '../../src/app/text/board-text'
+import { speakable } from '../../src/app/text/speakable'
 import { parseInline, parseMarkdown } from '../../src/app/text/markdown'
 
 const text = (value: string) => ({ type: 'text', text: value })
@@ -28,6 +30,9 @@ describe('inline text', () => {
     ],
     ['one\ntwo', [text('one two')]],
     ['one  \ntwo', [text('one'), { type: 'break' }, text('two')]],
+    ['one\\\ntwo', [text('one'), { type: 'break' }, text('two')]],
+    ['*one\\\ntwo*', [{ type: 'em', children: [text('one'), { type: 'break' }, text('two')] }]],
+    ['one\\\\\ntwo', [text('one\\ two')]],
     ['<b>x</b>', [text('<b>x</b>')]],
   ])('%s', (source, expected) => {
     expect(parseInline(source)).toEqual(expected)
@@ -68,4 +73,18 @@ describe('lists with empty lines between their items', () => {
   ])('%j', (source, expected) => {
     expect(parseMarkdown(source)).toEqual(expected)
   })
+})
+
+it('gives each line of a poem a line of its own, on the page, on the board and read aloud', () => {
+  for (const end of ['\\', '  ']) {
+    const poem = `We wear the mask that grins and lies,${end}\nIt hides our cheeks and shades our eyes.`
+    const lines = ['We wear the mask that grins and lies,', 'It hides our cheeks and shades our eyes.']
+    const [block] = parseMarkdown(poem)
+    expect(block).toEqual({
+      type: 'paragraph',
+      children: [text(lines[0]!), { type: 'break' }, text(lines[1]!)],
+    })
+    expect(boardText(poem)).toBe(lines.join('\n'))
+    expect(speakable(poem)).toBe(lines.join(' '))
+  }
 })

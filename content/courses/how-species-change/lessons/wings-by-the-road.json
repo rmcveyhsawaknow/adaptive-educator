@@ -1,0 +1,300 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "wings-by-the-road",
+  "title": "Wings by the road",
+  "summary": "Explain with evidence how a group fits its place better over generations.",
+  "skills": ["science.life.four-facts", "science.life.trait-advantage"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-share",
+        "type": "choice",
+        "skills": ["science.life.trait-advantage"],
+        "prompt": "You want to show that a trait helped in a storm. What do you compare?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the number of each kind that is left",
+            "feedback": "Maybe there were more of one kind from the start."
+          },
+          {
+            "id": "b",
+            "text": "the share of each kind that is left"
+          },
+          {
+            "id": "c",
+            "text": "the size of the largest animal of each kind",
+            "feedback": "One animal says little about a group."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What if one kind was far more common before the storm?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The share takes into account how many there were at the start.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Birds under a bridge",
+      "body": "Cliff swallows once nested mostly on cliffs. In Nebraska, many now glue their mud nests under bridges, right beside fast cars. Two scientists drove the same roads from 1983 to 2012 and picked up every dead swallow that could be kept. At first, they found up to 20 in a year. By the end, it was only a few.",
+      "sources": ["road-swallows"]
+    },
+    {
+      "id": "puzzle",
+      "type": "text",
+      "title": "Rule out the dull reasons",
+      "body": "Fewer dead birds could have dull reasons. So the scientists checked them, one by one.\n\n- *Fewer swallows?* No. Their number grew.\n- *Less traffic?* No sign of that.\n- *More animals that carry dead birds away?* No sign of that, either.\n\nSo the birds themselves may have become better at staying alive near cars.",
+      "sources": ["road-swallows"]
+    },
+    {
+      "id": "wings",
+      "type": "text",
+      "title": "The wings tell more",
+      "body": "Then they measured wings. The dead birds had *longer* wings than other swallows of the same place. And over the 30 years, the wings of the living group became *shorter*. A short wing helps a bird to leave the ground steeply and get out of the way. This fits natural selection: if long-winged birds are hit more often, they have fewer young.",
+      "sources": ["road-swallows"]
+    },
+    {
+      "id": "not-all",
+      "type": "text",
+      "title": "Other causes",
+      "body": "Good scientists say what else may play a part. Birds can *learn* to avoid cars, by watching others. Bad weather can kill birds with one wing length more often than others. New kinds of insects may matter, too. The road is a likely cause of the shorter wings, but it need not be the only one.",
+      "sources": ["road-swallows"]
+    },
+    {
+      "id": "adapt",
+      "type": "text",
+      "title": "What adapting takes",
+      "body": "When a trait gets more common because it helps, the group **adapts** to its place. Remember what adaptation needs: differences in the genes, a place that favors some of them, and *generations*. A swallow can have young each year. So 30 years are many generations. For animals that have young only every 20 years, a road comes far too fast."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Claim, evidence, reason",
+      "problem": "Write a claim, evidence and a reason for the swallows.",
+      "work": [
+        "Claim: what changed, and why?",
+        "Evidence: the numbers that support it.",
+        "Reason: which facts connect the two?"
+      ],
+      "answer": "Claim: the swallows probably adapted to life beside roads. Evidence: dead birds had longer wings than the others, wings got shorter over 30 years, and fewer birds were hit although there were more birds. Reason: if wing length is passed on and long-winged birds die more often, short wings become more common. Still open: this study did not test whether wing length is passed on.",
+      "sources": ["road-swallows"]
+    },
+    {
+      "id": "try-rule-out",
+      "type": "check",
+      "title": "Dull reasons first",
+      "item": {
+        "id": "dull-reason",
+        "type": "choice",
+        "skills": ["science.life.four-facts"],
+        "prompt": "Over ten years, fewer and fewer hedgehogs are found dead on a road. Which finding would make adaptation *less* likely as the cause?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Far fewer hedgehogs live there now."
+          },
+          {
+            "id": "b",
+            "text": "The traffic on the road has doubled.",
+            "feedback": "With more cars, fewer dead ones are even harder to explain without a change."
+          },
+          {
+            "id": "c",
+            "text": "Hedgehogs still cross the road each night.",
+            "feedback": "If they cross as before, a change in them stays possible."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one explains fewer dead animals all by itself?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With fewer hedgehogs, fewer get hit, even if nothing about them has changed.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "why-count",
+          "type": "choice",
+          "skills": ["science.life.four-facts"],
+          "prompt": "Why did the scientists count the *living* swallows, too?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only living birds have wings that can be measured with a ruler.",
+              "feedback": "Dead birds were measured as well."
+            },
+            {
+              "id": "b",
+              "text": "They wanted to know how fast swallows fly.",
+              "feedback": "That was not the question."
+            },
+            {
+              "id": "c",
+              "text": "If there were fewer birds, fewer would be hit anyway."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What else could explain fewer dead birds?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A smaller group would explain fewer dead birds without any change in the wings.",
+          "difficulty": 1.55,
+          "sources": ["road-swallows"]
+        },
+        {
+          "id": "learn-or-genes",
+          "type": "choice",
+          "skills": ["science.life.four-facts"],
+          "prompt": "You want to find out whether the swallows *learned* to avoid cars, or whether their genes changed. Which finding speaks for genes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Old birds that have lived near the road for years are hit less often than young ones.",
+              "feedback": "This fits learning."
+            },
+            {
+              "id": "b",
+              "text": "Chicks from eggs of road birds, raised far from any road, have shorter wings than chicks raised in the same way 30 years ago."
+            },
+            {
+              "id": "c",
+              "text": "Birds that saw a crash fly up sooner than others.",
+              "feedback": "This fits learning."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which birds had no chance to learn?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "These chicks never saw a road, and they were raised in the same way. So the difference most likely comes from their genes.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-time",
+      "type": "check",
+      "title": "Time to adapt",
+      "item": {
+        "id": "fast-slow",
+        "type": "choice",
+        "skills": ["science.life.four-facts"],
+        "prompt": "A new disease comes to an island. Which group is most likely to adapt in time?",
+        "options": [
+          {
+            "id": "a",
+            "text": "10,000 mice with many versions of genes, and young after 3 months"
+          },
+          {
+            "id": "b",
+            "text": "10,000 tortoises with many versions of genes, and young after 25 years",
+            "feedback": "Their generations are too long."
+          },
+          {
+            "id": "c",
+            "text": "50 mice that are nearly all alike, and young after 3 months",
+            "feedback": "There are hardly any differences to choose from."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does adapting take? Check all three.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Many animals, many differences and short generations make a fast change more likely.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "generations",
+          "type": "numeric",
+          "skills": ["science.life.four-facts"],
+          "prompt": "A fish has young at the age of 2 years. How many generations pass in 30 years?",
+          "answer": 15,
+          "unit": "generations",
+          "hints": [
+            {
+              "text": "How long is one generation?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "30 ÷ 2 = 15.",
+          "difficulty": 1.55,
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "Divide by 2. Do not multiply."
+            }
+          ]
+        },
+        {
+          "id": "stop-shrinking",
+          "type": "choice",
+          "skills": ["science.life.four-facts"],
+          "prompt": "On an island, short wings help beetles, because wind blows long-winged ones into the sea. Wings get shorter for 200 generations. Then the change stops, although the wind blows as before. What is a good reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The beetles have decided that their wings are short enough.",
+              "feedback": "Beetles decide nothing about their genes."
+            },
+            {
+              "id": "b",
+              "text": "Natural selection always stops after about 200 generations, whatever the place is like.",
+              "feedback": "It has no fixed number of generations."
+            },
+            {
+              "id": "c",
+              "text": "Even shorter wings would do more harm than good, such as falling when it matters."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What could a beetle with almost no wings no longer do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A trait has costs as well. When a further change costs as much as it brings, the middle stays where it is.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Correct the headline",
+      "problem": "A newspaper writes: “Clever swallows trim their wings to dodge cars!” Write two sentences that say it correctly. Think first. Then open the answer and compare.",
+      "work": ["What does a single swallow do?", "What happens to the group?"],
+      "answer": "One answer: “No swallow changes its wings. Birds with longer wings were hit more often, so natural selection has probably made short wings more common over 30 years.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The swallows had luck: the change was slow enough for them. What if it is not?"
+    }
+  ]
+}
