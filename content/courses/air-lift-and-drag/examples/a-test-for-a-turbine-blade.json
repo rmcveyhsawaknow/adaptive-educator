@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "a-test-for-a-turbine-blade",
+  "title": "A test for a new blade",
+  "industry": "energy-utilities",
+  "skills": ["engineering.fluids.model-testing"],
+  "scenario": "The outer part of a new wind turbine blade works at a Reynolds number of 3 million. A firm can test a piece of it in one of three ways, all in normal air. It needs a lift coefficient that it can trust.",
+  "input": {
+    "ask": "Which test do you choose?",
+    "options": [
+      {
+        "label": "Chord 0.2 m, at 75 m/s",
+        "result": 1,
+        "familiar": 3,
+        "says": "It is cheap, but the flow is not that of the real blade."
+      },
+      {
+        "label": "Chord 0.3 m, at 100 m/s",
+        "result": 2,
+        "familiar": 3,
+        "says": "It gets closer, but the flow may still differ."
+      },
+      {
+        "label": "Chord 0.6 m, at 75 m/s",
+        "result": 3,
+        "familiar": 3,
+        "says": "It needs a larger tunnel, and it matches the real blade."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Reynolds number in the test",
+    "unit": "million"
+  },
+  "method": {
+    "name": "Work it out",
+    "about": "Multiply the speed by the chord, and divide by the viscosity of the air."
+  },
+  "familiar": {
+    "name": "Same shape, same flow",
+    "about": "The piece has the right shape, so take it for granted that the flow is that of the real blade."
+  },
+  "leavesOut": [
+    "Dirt and insects make a real blade rougher than a new test piece.",
+    "A large piece in a small tunnel is squeezed by the walls.",
+    "To compare two shapes roughly, the cheap test can be enough."
+  ],
+  "numbers": "made-up"
+}
