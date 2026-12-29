@@ -561,6 +561,42 @@ Object.assign(LABS, {
       ],
     ),
   },
+  'a narrow pipe that costs power, and a lost grid': {
+    environment: { kind: 'science' as const, room: 'hydro-station' as const },
+    lab: lab(
+      [
+        logger,
+        material('board', 'station-board'),
+        material('dam', 'earth-dam'),
+        material('pipe', 'pressure-pipe', { values: { 'pipe-width': 2.2 } }),
+        material('wheel', 'pump-turbine'),
+        material('machine', 'motor-generator'),
+        material('desk', 'station-controller', { values: { 'slow-trip': 1 } }),
+      ],
+      [
+        read('before', 'board', { check: range('grid-power', 45, 49) }),
+        step('wider', 'set', 'pipe', { check: range('pipe-width', 2.9, 3.1) }),
+        read('shaft', 'wheel', { check: range('shaft-power', 52, 52.5) }),
+        read('electric', 'machine', { check: range('power', 51, 51.5) }),
+        read('town', 'board', {
+          check: range('grid-power', 50.8, 51),
+          given: [
+            {
+              target: 'board',
+              check: equals('meets-the-town', true),
+              feedback: 'The town needs more.',
+            },
+          ],
+        }),
+        step('signal', 'set', 'desk', { check: equals('trip', 'grid-or-overspeed') }),
+        step('test', 'set', 'desk', { check: equals('test', 'lost-grid') }),
+        read('held', 'desk', {
+          check: range('overspeed', 1.6, 1.7),
+          given: [{ target: 'desk', check: equals('test-result', 'held'), feedback: 'It did not hold.' }],
+        }),
+      ],
+    ),
+  },
   'finding and correcting a drift': {
     ...research('entrance'),
     lab: lab(

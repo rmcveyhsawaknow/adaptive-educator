@@ -38,12 +38,14 @@
     {
       "id": "first-mat",
       "name": "First mat",
-      "equipment": "mat"
+      "equipment": "mat",
+      "only": true
     },
     {
       "id": "second-mat",
       "name": "Second mat",
-      "equipment": "mat"
+      "equipment": "mat",
+      "only": true
     }
   ],
   "stages": [
@@ -59,10 +61,9 @@
           "target": "hundred-block",
           "to": "first-mat",
           "check": {
-            "type": "range",
-            "property": "total",
-            "min": 200,
-            "max": 200
+            "type": "equals",
+            "property": "placed",
+            "value": 2
           },
           "hint": "Which digit is in the hundreds place?",
           "feedback": "Only the hundreds now. 243 has 2 hundreds."
@@ -74,13 +75,12 @@
           "target": "ten-block",
           "to": "first-mat",
           "check": {
-            "type": "range",
-            "property": "total",
-            "min": 240,
-            "max": 240
+            "type": "equals",
+            "property": "placed",
+            "value": 4
           },
           "hint": "Which digit is in the tens place?",
-          "feedback": "The mat needs 2 hundreds and 4 tens. Take off what is too much."
+          "feedback": "243 has 4 tens. Count the long blocks on the mat."
         },
         {
           "id": "lay-ones",
@@ -89,13 +89,12 @@
           "target": "one-block",
           "to": "first-mat",
           "check": {
-            "type": "range",
-            "property": "total",
-            "min": 243,
-            "max": 243
+            "type": "equals",
+            "property": "placed",
+            "value": 3
           },
           "hint": "Which digit is in the ones place?",
-          "feedback": "The mat needs 2 hundreds, 4 tens and 3 ones. Take off what is too much."
+          "feedback": "243 has 3 ones. Count the small blocks on the mat."
         }
       ]
     },
@@ -111,10 +110,9 @@
           "target": "ten-block",
           "to": "second-mat",
           "check": {
-            "type": "range",
-            "property": "total",
-            "min": 40,
-            "max": 40
+            "type": "equals",
+            "property": "placed",
+            "value": 4
           },
           "hint": "7 and 5 is 12. That gives a new ten.",
           "feedback": "Count the tens: 2 tens, 1 ten and the new ten. Take off what is too much."
@@ -126,13 +124,47 @@
           "target": "one-block",
           "to": "second-mat",
           "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 2
+          },
+          "hint": "12 ones: ten of them are the new ten. How many are left?",
+          "feedback": "Ten of the 12 ones went into the new ten. Take off what is too much."
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "title": "Look again",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-first",
+          "instruction": "Look closely at the first mat. Is it still 243?",
+          "action": "inspect",
+          "target": "first-mat",
+          "check": {
+            "type": "range",
+            "property": "total",
+            "min": 243,
+            "max": 243
+          },
+          "hint": "Count the hundreds, the tens and the ones: 2, 4 and 3.",
+          "feedback": "This is not 243. Count each kind of block. Then put on or take off."
+        },
+        {
+          "id": "look-second",
+          "instruction": "Look closely at the second mat. Does it show the answer?",
+          "action": "inspect",
+          "target": "second-mat",
+          "check": {
             "type": "range",
             "property": "total",
             "min": 42,
             "max": 42
           },
-          "hint": "12 ones: ten of them are the new ten. How many are left?",
-          "feedback": "Ten of the 12 ones went into the new ten. Take off what is too much."
+          "hint": "$27 + 15$ is 4 tens and 2 ones.",
+          "feedback": "This is not the answer. Count the tens and the ones again. Then put on or take off."
         }
       ]
     }

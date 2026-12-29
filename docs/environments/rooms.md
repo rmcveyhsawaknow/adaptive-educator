@@ -21,6 +21,7 @@ A lesson, lab or assessment can go somewhere else than its course, with the same
 | `research-lab`  | Instruments for chemistry, light, motion, DNA and microbes       | [The research lab](research-lab.md)        |
 | `grid-control`  | A power grid to balance, a region to plan, relays and a yard     | [The grid control center](grid-control.md) |
 | `cleanroom`     | Dressing in order, a tablet press and a bench that tests tablets | [The cleanroom](cleanroom.md)              |
+| `hydro-station` | A pumped-storage power station to design, run and test           | [The hydropower station](hydro-station.md) |
 
 Keep the `kind` that fits the work. It still decides which rules and reviews a course needs, such as the safety sign-off of a trade course.
 

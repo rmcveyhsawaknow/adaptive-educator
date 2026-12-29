@@ -1,0 +1,359 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "four-ways-to-change",
+  "title": "Four ways to change",
+  "summary": "Tell what stays the same, and find heat, work and temperature for it.",
+  "skills": ["science.physics.thermodynamics"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-books",
+        "type": "numeric",
+        "skills": ["science.physics.thermodynamics"],
+        "prompt": "A gas gives off 200 J of heat. At the same time, you do 500 J of work on it. By how much does its internal energy change, in J?",
+        "answer": 300,
+        "unit": "J",
+        "hints": [
+          {
+            "text": "Give each number its sign first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Q = −200 and W = −500. −200 − (−500) = 300.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": -700,
+            "feedback": "The work goes *into* the gas."
+          },
+          {
+            "answer": 700,
+            "feedback": "The heat goes *out*."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-books-easy",
+          "type": "choice",
+          "skills": ["science.physics.thermodynamics"],
+          "prompt": "On a graph of pressure over volume, what is the area under the line?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the work that the gas does"
+            },
+            {
+              "id": "b",
+              "text": "the heat that the gas takes in",
+              "feedback": "You need the internal energy for this, too."
+            },
+            {
+              "id": "c",
+              "text": "the temperature of the gas",
+              "feedback": "For this, take p · V."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is pressure times volume?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Pressure × change of volume is work.",
+          "difficulty": 1.9,
+          "sources": ["processes"]
+        },
+        {
+          "id": "recall-books-hard",
+          "type": "numeric",
+          "skills": ["science.physics.thermodynamics"],
+          "prompt": "The pressure of a gas falls evenly from 300 kPa to 100 kPa, while it expands from 2 L to 5 L. It takes in 600 J. By how much does its internal energy change, in J?",
+          "answer": 0,
+          "unit": "J",
+          "hints": [
+            {
+              "text": "Which average pressure does it have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "On average, the pressure is 200 kPa. W = 200 × 3 = 600 J. 600 − 600 = 0.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": -300,
+              "feedback": "The pressure falls. Take the average."
+            },
+            {
+              "answer": 600,
+              "feedback": "This is the work."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Fire without a spark",
+      "body": "A diesel engine has no spark plug. It sucks in cool air, and squeezes it. Then it sprays in fuel, and the fuel burns at once. Where does the heat come from that lights it?",
+      "sources": ["diesel"]
+    },
+    {
+      "id": "four",
+      "type": "image",
+      "title": "Four simple ways",
+      "image": {
+        "src": "media/four-ways.svg",
+        "alt": "A table. Steady volume: no work, a closed can. Steady pressure: W is p times delta V. Steady temperature: Q equals W. No heat flows: delta U is minus W."
+      },
+      "body": "A gas can change in countless ways. Four of them are simple, because something stays the same. Learn to tell them apart, and the first law does the rest.",
+      "sources": ["processes"]
+    },
+    {
+      "id": "slow",
+      "type": "text",
+      "title": "Slow: the temperature stays",
+      "body": "*Steady temperature.* Let a gas push a piston *slowly*, in good contact with a large bath. As much heat flows in as work goes out, and *T* stays the same. This is called **isothermal**. The pressure falls as $\\frac{1}{V}$, and the integral of this is a logarithm:"
+    },
+    {
+      "id": "isothermal",
+      "type": "math",
+      "tex": "W = Q = nRT\\,\\ln\\frac{V_2}{V_1}",
+      "spoken": "W equals Q equals n R T times the natural log of V 2 over V 1.",
+      "body": "The internal energy does not change here. All the heat comes out as work. That is allowed for *one* push. The next lessons show why it cannot go on like this.",
+      "sources": ["processes"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "1.0 mol of gas slowly expands to twice its volume, at a steady 300 K. How much work does it do?",
+      "work": ["*nRT* = 1.0 × 8.314 × 300 = 2,494 J.", "ln 2 = 0.693.", "2,494 × 0.693 = 1,729."],
+      "answer": "About 1.7 kJ. It takes in just as much heat."
+    },
+    {
+      "id": "slow-check",
+      "type": "check",
+      "item": {
+        "id": "slow-now",
+        "type": "numeric",
+        "skills": ["science.physics.thermodynamics"],
+        "prompt": "A gas pushes a piston slowly at a steady temperature, and does 750 J of work. How much heat does it take in, in J?",
+        "answer": 750,
+        "unit": "J",
+        "hints": [
+          {
+            "text": "What does a steady temperature say about the internal energy?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The internal energy stays the same, so Q = W.",
+        "difficulty": 2.4,
+        "sources": ["processes"],
+        "mistakes": [
+          {
+            "answer": 0,
+            "feedback": "Then the gas would cool down."
+          },
+          {
+            "answer": 375,
+            "feedback": "All the work has to be paid with heat."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "slow-easy",
+          "type": "numeric",
+          "skills": ["science.physics.thermodynamics"],
+          "prompt": "A gas has 400 kPa and 1 L. It slowly expands to 4 L, at a steady temperature. How high is its pressure then, in kPa?",
+          "answer": 100,
+          "unit": "kPa",
+          "hints": [
+            {
+              "text": "What does the gas law say when T stays the same?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "p · V stays the same: 400 ÷ 4 = 100.",
+          "difficulty": 1.9,
+          "mistakes": [
+            {
+              "answer": 1600,
+              "feedback": "In more room, the pressure falls."
+            },
+            {
+              "answer": 400,
+              "feedback": "Only the temperature stays."
+            }
+          ]
+        },
+        {
+          "id": "slow-hard",
+          "type": "numeric",
+          "skills": ["science.physics.thermodynamics"],
+          "prompt": "0.20 mol of gas at 400 K slowly expands to 5 times its volume, at a steady temperature. How much work does it do, in J? Round to a whole number.",
+          "answer": 1070,
+          "unit": "J",
+          "hints": [
+            {
+              "text": "Take the natural logarithm of 5.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.20 × 8.314 × 400 = 665. ln 5 = 1.609. 665 × 1.609 = 1,070.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 3326,
+              "feedback": "Use the logarithm of 5, and not 5."
+            },
+            {
+              "answer": 3325.6,
+              "feedback": "Use the logarithm of 5, and not 5."
+            },
+            {
+              "answer": 465,
+              "feedback": "This is the logarithm to the base 10. Take the natural one."
+            }
+          ],
+          "tolerance": 3
+        }
+      ]
+    },
+    {
+      "id": "curves",
+      "type": "image",
+      "title": "Fast: no heat flows",
+      "image": {
+        "src": "media/two-curves.svg",
+        "alt": "Two curves of pressure over volume from the same start at 1 L and 400 kPa. The one with no heat falls faster than the one at a steady temperature."
+      },
+      "body": "*No heat.* Now do it so fast, or so well wrapped, that no heat gets in or out. This is called **adiabatic**. The gas pays for its work out of its own internal energy, and cools down. So its pressure falls faster. The other way around, a gas that is compressed fast gets hot.",
+      "sources": ["processes"]
+    },
+    {
+      "id": "adiabatic",
+      "type": "math",
+      "tex": "T_1 V_1^{\\,\\gamma-1} = T_2 V_2^{\\,\\gamma-1} \\qquad \\gamma = \\frac{C_p}{C_V}",
+      "spoken": "T 1 times V 1 to the power gamma minus 1 equals T 2 times V 2 to the power gamma minus 1. Gamma is C p over C V.",
+      "body": "γ, the Greek letter gamma, is 1.4 for air. So the power is 0.4. Use kelvins. This holds when the gas changes without friction and without swirls.",
+      "sources": ["capacity"]
+    },
+    {
+      "id": "worked-diesel",
+      "type": "example",
+      "problem": "A diesel engine squeezes air of 300 K to a sixteenth of its volume, too fast for heat to get out. How hot does it get?",
+      "work": ["*Ratio of volumes:* 16.", "$16^{0.4} = 3.03$.", "300 × 3.03 = 909."],
+      "answer": "About 910 K, or 640 °C. That is hot enough to light the fuel. The 16 is only an example. In a real engine, it is a bit less hot, because some heat does get out.",
+      "sources": ["diesel"]
+    },
+    {
+      "id": "fast-check",
+      "type": "check",
+      "item": {
+        "id": "fast-now",
+        "type": "numeric",
+        "skills": ["science.physics.thermodynamics"],
+        "prompt": "Air at 300 K is compressed to 1/32 of its volume, with no heat getting out. How hot does it get, in K? Note that $32^{0.4} = 4$.",
+        "answer": 1200,
+        "unit": "K",
+        "hints": [
+          {
+            "text": "Does the air get hotter or cooler?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "300 × 4 = 1,200.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 75,
+            "feedback": "Compressed air gets hotter."
+          },
+          {
+            "answer": 9600,
+            "feedback": "Take 32 to the power 0.4."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "fast-easy",
+          "type": "choice",
+          "skills": ["science.physics.thermodynamics"],
+          "prompt": "You let the air out of a tire quickly. The valve gets cold. *Why*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The air in a tire is always colder.",
+              "feedback": "Before, it was as warm as the garage."
+            },
+            {
+              "id": "b",
+              "text": "The air inside pushes the rest out, and pays with its internal energy."
+            },
+            {
+              "id": "c",
+              "text": "Cold flows in from outside.",
+              "feedback": "There is no flow of cold. Only heat flows."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does the energy for the push come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It happens too fast for heat to flow in. So the air cools down.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "fast-hard",
+          "type": "choice",
+          "skills": ["science.physics.thermodynamics"],
+          "prompt": "The same gas starts twice from the same point, and expands to twice its volume: once at a steady temperature, and once without heat. When does it do *more* work?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at the steady temperature"
+            },
+            {
+              "id": "b",
+              "text": "without heat",
+              "feedback": "Its pressure falls faster. What does this do to the area?"
+            },
+            {
+              "id": "c",
+              "text": "It is the same, because the volume is the same.",
+              "feedback": "The area under the two curves is not the same."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look at the two curves. Which one has more area below it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Heat flows in all the time and keeps the pressure up. So the area under the curve is larger.",
+          "difficulty": 2.9,
+          "sources": ["processes"]
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Steady volume: no work. Steady pressure: $W = p \\cdot \\Delta V$.\n- Steady temperature: all heat turns into work, for one push.\n- No heat: a gas that expands gets cooler, and a gas that is compressed gets hotter.\n- Slow and in contact is close to a steady temperature. Fast or wrapped is close to no heat."
+    }
+  ]
+}
