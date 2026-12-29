@@ -45,22 +45,26 @@
       "id": "check-drip",
       "type": "numeric",
       "skills": ["science.biology.membrane-transport"],
-      "prompt": "A drip holds 77 mmol of table salt in a liter. How many mmol of particles are this?",
-      "answer": 154,
+      "prompt": "A drip should hold 300 mmol of particles in a liter. It already has 60 mmol of glucose, which does not split. How many mmol of table salt must go in?",
+      "answer": 120,
       "unit": "mmol",
       "hints": [
         {
-          "text": "Into how many ions does the salt split?",
+          "text": "What do the particles of glucose leave for the salt?",
           "cost": 0.25
         }
       ],
-      "explanation": "Each unit splits in two: 2 × 77 = 154. This is only half of what blood has.",
+      "explanation": "300 − 60 = 240 mmol of particles are missing. Each unit of salt gives two: 240 ÷ 2 = 120.",
       "difficulty": 1.9,
-      "sources": ["osmosis"],
+      "sources": ["osmosis", "blood"],
       "mistakes": [
         {
-          "answer": 77,
-          "feedback": "Each unit splits into two ions."
+          "answer": 240,
+          "feedback": "Each unit of salt splits into two ions."
+        },
+        {
+          "answer": 150,
+          "feedback": "Take off the glucose first."
         }
       ]
     },
@@ -189,26 +193,30 @@
       "id": "check-rate",
       "type": "numeric",
       "skills": ["science.biology.enzymes"],
-      "prompt": "An enzyme has a top speed of 120 µmol a minute and $K_m$ = 6 mmol/L. How fast is it at 2 mmol/L, in µmol a minute?",
-      "answer": 30,
+      "prompt": "With 4 mmol/L of substrate, an enzyme makes 45 µmol a minute. This is just half of its top speed. How fast is it at 12 mmol/L, in µmol a minute?",
+      "answer": 67.5,
       "unit": "µmol/min",
       "hints": [
         {
-          "text": "Put the numbers into the equation.",
+          "text": "What are the top speed and $K_m$ here?",
           "cost": 0.25
         }
       ],
-      "explanation": "120 × 2 ÷ (6 + 2) = 30.",
+      "explanation": "The top speed is 90, and $K_m$ is 4 mmol/L. So 90 × 12 ÷ (4 + 12) = 67.5.",
       "difficulty": 2.4,
       "sources": ["kinetics"],
       "mistakes": [
         {
-          "answer": 40,
-          "feedback": "Divide by the *sum* of both."
+          "answer": 135,
+          "feedback": "The rate does not grow in step with the substrate."
+        },
+        {
+          "answer": 33.75,
+          "feedback": "45 is only half of the top speed."
         },
         {
           "answer": 90,
-          "feedback": "Put the substrate above the line."
+          "feedback": "It gets close to the top speed, but does not reach it."
         }
       ]
     },
@@ -231,7 +239,7 @@
       "mistakes": [
         {
           "answer": 2.7,
-          "feedback": "Solve for *S* on both sides."
+          "feedback": "This is 0.9 × 3. Now divide it by 0.1."
         },
         {
           "answer": 5.4,
@@ -243,7 +251,7 @@
       "id": "check-inhibitor",
       "type": "choice",
       "skills": ["science.biology.enzymes"],
-      "prompt": "A weed killer blocks an enzyme. With 50 times as much substrate, the enzyme still runs at only 30 %. What kind of blocker is it?",
+      "prompt": "A weed killer blocks an enzyme. With little substrate, 30 % of the rate is left. With 50 times as much substrate, it is still 30 %. What kind of blocker is it?",
       "options": [
         {
           "id": "a",
@@ -267,7 +275,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "More substrate does not help. So it does not sit in the active site.",
+      "explanation": "More substrate does not help. So the blocker does not compete with it.",
       "difficulty": 2.4,
       "sources": ["kinetics"]
     },
@@ -497,10 +505,10 @@
       "type": "task",
       "skills": ["science.biology.gene-expression", "science.biology.membrane-transport"],
       "prompt": "Show that you know your way around a cell, with no hints.",
-      "explanation": "A vesicle carries the protein from the rough ER to the Golgi. Mitochondria make the ATP. For 14 potassium ions, the pump needs 7 ATP. A protein without the address label stays in the fluid of the cell.",
+      "explanation": "The second vesicle carries the finished protein to the cell membrane. Proteins for export fold in the rough ER. For 14 potassium ions, the pump used 7 ATP and moved 7 × 5 = 35 ions. Chloride ions have a charge, so they need a channel.",
       "difficulty": 2.9,
       "points": 3,
-      "goal": "Make the cell transparent. Set the step in which a vesicle carries the protein to the Golgi. Look closely at a part that turns the energy of food into ATP. Then set the ATP that a pump needs to pull in 14 potassium ions. Last, put the card “Protein without the label” on the chart that tells where it ends up.",
+      "goal": "Make the cell transparent. Set the step in which the finished protein rides to the cell membrane. Look closely at the part in which a protein for export is folded. A pump has pulled in 14 potassium ions. Set the line to *all* ions it has moved for this. Last, chloride ions run downhill through a membrane. Put their card on the chart that tells how.",
       "materials": [
         {
           "id": "test-model",
@@ -509,23 +517,33 @@
           "model": "animal-cell"
         },
         {
-          "id": "is-out",
-          "name": "Chart “Outside the cell”",
+          "id": "all-ions",
+          "name": "Line “Ions moved”",
+          "equipment": "number-line",
+          "values": {
+            "to": 60,
+            "step": 1,
+            "label-every": 10
+          }
+        },
+        {
+          "id": "is-fat",
+          "name": "Chart “Through the fat”",
           "equipment": "chart"
         },
         {
-          "id": "is-in",
-          "name": "Chart “In the fluid of the cell”",
+          "id": "is-channel",
+          "name": "Chart “Through a channel”",
           "equipment": "chart"
         },
         {
-          "id": "is-golgi",
-          "name": "Chart “In the Golgi”",
+          "id": "is-pump",
+          "name": "Chart “With a pump”",
           "equipment": "chart"
         },
         {
           "id": "the-card",
-          "name": "Card “Protein without the label”",
+          "name": "Card “Chloride ions”",
           "equipment": "card"
         }
       ],
@@ -549,51 +567,51 @@
             },
             {
               "id": "t-step",
-              "instruction": "Set the step in which a vesicle carries the protein to the Golgi.",
+              "instruction": "Set the step in which the finished protein rides to the cell membrane.",
               "action": "set",
               "target": "test-model",
               "check": {
                 "type": "equals",
                 "property": "step",
-                "value": 3
+                "value": 5
               },
-              "feedback": "The first vesicle has left the blue sacs, and is not yet at the yellow ones."
+              "feedback": "The protein has left the yellow sacs, and is on its way to the edge."
             },
             {
               "id": "t-part",
-              "instruction": "Look closely at a part that turns the energy of food into ATP.",
+              "instruction": "Look closely at the part in which a protein for export is folded.",
               "action": "inspect",
-              "target": "test-model-mitochondria",
+              "target": "test-model-rough-er",
               "check": {
                 "type": "done"
               },
-              "feedback": "It is a red capsule with folds inside.",
+              "feedback": "The ribosomes sit on it.",
               "find": true
             },
             {
-              "id": "t-atp",
-              "instruction": "Set the ATP that a pump needs to pull in 14 potassium ions.",
+              "id": "t-ions",
+              "instruction": "Set the line “Ions moved” to all ions that the pump has moved.",
               "action": "set",
-              "target": "test-model",
+              "target": "all-ions",
               "check": {
                 "type": "equals",
-                "property": "atp",
-                "value": 7
+                "property": "at",
+                "value": 35
               },
-              "feedback": "Two potassium ions come in for each ATP."
+              "feedback": "Two potassium ions come in for each ATP, and three sodium ions go out."
             },
             {
               "id": "t-card",
-              "instruction": "Put the card “Protein without the label” on the right chart.",
+              "instruction": "Put the card “Chloride ions” on the right chart.",
               "action": "place",
               "target": "the-card",
-              "to": "is-in",
+              "to": "is-channel",
               "check": {
                 "type": "equals",
                 "property": "placed",
                 "value": 1
               },
-              "feedback": "Without the label, the ribosome does not dock on the ER."
+              "feedback": "They have a charge, and they run downhill."
             }
           ]
         }

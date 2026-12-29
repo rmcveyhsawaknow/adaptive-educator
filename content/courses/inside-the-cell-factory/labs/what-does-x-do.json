@@ -14,7 +14,7 @@
     "science.biology.membrane-transport"
   ],
   "difficulty": 2.4,
-  "goal": "An enzyme turns a clear substrate into a yellow product. In each tube, it worked for exactly one minute, and was then stopped. “2” and “8” are the mmol/L of substrate. In two tubes, there is also a new substance, X. All numbers are made up. Do the parts in order.\n\n1. *Zero.* Yellow takes in violet light. Set the spectrophotometer to 425 nm. Put the blank in, set the zero, and take it out.\n2. *Four tubes.* Read each tube with the data logger, and take it out again. An absorbance of 1.00 stands for 36.7 µmol/L of product. Work out the rate, in µmol/L a minute. Set the line of the tube to it.\n3. *The verdict.* With a great deal of substrate, this enzyme reaches 60 µmol/L a minute. Set the line “Half-speed point” to the substrate at which it runs at half this rate without X, in mmol/L. Then find which *share* of the rate X leaves, with 2 and with 8 mmol/L. Put the card “X” on “Competitive” or on “Noncompetitive”.\n4. *The cell.* Go to the model, and cut it open. Set the step in which the protein passes through the stack of sacs. Look closely at this stack. A cell has to push out 24 sodium ions. Set the ATP that a pump needs for this.",
+  "goal": "An enzyme turns a clear substrate into a yellow product. In each tube, it worked for exactly one minute, and was then stopped. “2” and “8” are the mmol/L of substrate. In two tubes, there is also a new substance, X. All numbers are made up. Do the parts in order.\n\n1. *Zero.* Yellow takes in violet light. Set the spectrophotometer to 425 nm. Put the blank in, set the zero, and take it out.\n2. *Four tubes.* Read each tube with the data logger, and take it out again. An absorbance of 1.00 stands for 36.7 µmol/L of product. Work out the rate, in µmol/L a minute. Set the line of the tube to it.\n3. *The verdict.* With a great deal of substrate, this enzyme reaches 60 µmol/L a minute. Set the line “Half-speed point” to the substrate at which it runs at half this rate without X, in mmol/L. Then work out which share of the rate X leaves, in %. Set “Share with 2” and “Share with 8” to it. Put the card “X” on “Competitive” or on “Noncompetitive”.\n4. *The cell.* Go to the model, and cut it open. Set the step in which the protein passes through the stack of sacs. Look closely at this stack. Some pumps have worked until 8 more plus charges had gone out than come in. Set the line “Ions moved” to all sodium and potassium ions that they moved for this.",
   "materials": [
     {
       "id": "logger",
@@ -115,6 +115,36 @@
         "to": 10,
         "step": 0.5,
         "label-every": 1
+      }
+    },
+    {
+      "id": "share-two",
+      "name": "Line “Share with 2”",
+      "equipment": "number-line",
+      "values": {
+        "to": 100,
+        "step": 1,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "share-eight",
+      "name": "Line “Share with 8”",
+      "equipment": "number-line",
+      "values": {
+        "to": 100,
+        "step": 1,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "ion-line",
+      "name": "Line “Ions moved”",
+      "equipment": "number-line",
+      "values": {
+        "to": 60,
+        "step": 1,
+        "label-every": 10
       }
     },
     {
@@ -456,6 +486,34 @@
           "feedback": "Look for the tube without X that made 30 µmol/L in a minute."
         },
         {
+          "id": "set-share-two",
+          "instruction": "Set the line “Share with 2” to the share of the rate that X leaves, in %.",
+          "action": "set",
+          "target": "share-two",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 48,
+            "max": 52
+          },
+          "hint": "Divide the rate with X by the rate without X.",
+          "feedback": "Compare the two tubes with 2 mmol/L."
+        },
+        {
+          "id": "set-share-eight",
+          "instruction": "Set the line “Share with 8” to the share of the rate that X leaves, in %.",
+          "action": "set",
+          "target": "share-eight",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 68,
+            "max": 75
+          },
+          "hint": "Divide the rate with X by the rate without X.",
+          "feedback": "Compare the two tubes with 8 mmol/L."
+        },
+        {
           "id": "judge",
           "instruction": "Put the card “X” on the right chart.",
           "action": "place",
@@ -466,7 +524,7 @@
             "property": "placed",
             "value": 1
           },
-          "hint": "With 2 mmol/L, X leaves 15 of 30. How much does it leave with 8 mmol/L?",
+          "hint": "Compare the two shares.",
           "feedback": "Does X lose its grip when there is more substrate?"
         }
       ]
@@ -515,17 +573,17 @@
           "find": true
         },
         {
-          "id": "set-atp",
-          "instruction": "Set the ATP that a pump needs to push out 24 sodium ions.",
+          "id": "set-ions",
+          "instruction": "Set the line “Ions moved” to all ions that the pumps have moved.",
           "action": "set",
-          "target": "model",
+          "target": "ion-line",
           "check": {
             "type": "equals",
-            "property": "atp",
-            "value": 8
+            "property": "at",
+            "value": 40
           },
-          "hint": "How many sodium ions go out for one ATP?",
-          "feedback": "Three sodium ions go out for each ATP."
+          "hint": "How many plus charges more go out than come in, for one ATP? And how many ions does one ATP move?",
+          "feedback": "One ATP leaves one more plus charge outside, and moves 5 ions."
         }
       ]
     }
