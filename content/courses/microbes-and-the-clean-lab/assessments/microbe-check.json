@@ -39,7 +39,7 @@
       ],
       "explanation": "Molds spread by spores and grow as threads.",
       "difficulty": 1.4,
-      "sources": ["fungi"]
+      "sources": ["fungi", "molds"]
     },
     {
       "id": "check-pick",
@@ -71,7 +71,7 @@
       ],
       "explanation": "No nucleus means bacteria. Two membranes mean that one of them is the outer membrane.",
       "difficulty": 1.9,
-      "sources": ["structure"]
+      "sources": ["envelope", "cell-parts"]
     },
     {
       "id": "check-target",
@@ -196,7 +196,7 @@
       "id": "check-crowd",
       "type": "choice",
       "skills": ["science.biology.count-microbes"],
-      "prompt": "The 1/100 plate has 290 colonies. The 1/1,000 plate from the same tube has 90, not about 29. What is the most likely mistake?",
+      "prompt": "The 1/100 plate has 290 colonies. The next plate, 1/1,000, has 50, not about 29. What is the most likely mistake?",
       "options": [
         {
           "id": "a",
@@ -206,7 +206,7 @@
         {
           "id": "b",
           "text": "It is only chance.",
-          "feedback": "29 would vary by about 5, not by 60."
+          "feedback": "29 would vary by about 5, not by 20."
         },
         {
           "id": "c",
@@ -254,31 +254,31 @@
       "id": "check-order",
       "type": "choice",
       "skills": ["science.biology.aseptic-technique"],
-      "prompt": "You are going to streak a plate. What comes right after you take the loop out of the flame?",
+      "prompt": "You lift the lid of a plate to streak it. What do you do with the lid?",
       "options": [
         {
           "id": "a",
-          "text": "Dip it into the culture at once.",
-          "feedback": "It is still hot enough to kill the cells."
+          "text": "Lay it on the bench, with the inside up.",
+          "feedback": "Dust falls right into it."
         },
         {
           "id": "b",
-          "text": "Let it cool for some seconds."
+          "text": "Hold it, and close the plate soon."
         },
         {
           "id": "c",
-          "text": "Lay it on the bench for a while.",
-          "feedback": "There it picks up new germs."
+          "text": "Put it in the drawer until all plates are done.",
+          "feedback": "Then the plate stays open for a long time."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "How hot is it?",
+          "text": "What falls out of the air all the time?",
           "cost": 0.25
         }
       ],
-      "explanation": "Hold it still in the air, or touch clean jelly.",
+      "explanation": "The shorter the plate is open, the less can fall in.",
       "difficulty": 1.9,
       "sources": ["plating"]
     },
@@ -310,15 +310,15 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Spores can live through boiling. An autoclave reaches 121 °C.",
+      "explanation": "Some spores live through boiling. An autoclave reaches 121 °C.",
       "difficulty": 2.4,
-      "sources": ["steam"]
+      "sources": ["canning", "steam"]
     },
     {
       "id": "check-lids",
       "type": "choice",
       "skills": ["science.biology.aseptic-technique"],
-      "prompt": "Two people pour plates. One leaves all the lids off until the last plate is done. What do you expect?",
+      "prompt": "Two people pour plates in the same room. One leaves all the lids off until the last plate is done. What do you expect?",
       "options": [
         {
           "id": "a",
@@ -381,31 +381,31 @@
       "id": "check-vaccine",
       "type": "choice",
       "skills": ["science.biology.aseptic-technique"],
-      "prompt": "A team changes the gloves, the air filter and the person at the line. The next test is clean. The boss says: “So it was the filter.” What do you say?",
+      "prompt": "Strangers on four plates: empty, 3. Fresh broth with a new tip, 3. The bottle with a new tip, 4. The bottle with the loop, 15. What do you conclude?",
       "options": [
         {
           "id": "a",
-          "text": "Right, since filters are the usual cause of such leaks.",
-          "feedback": "The test does not show this."
+          "text": "The bottle is full of strangers.",
+          "feedback": "With a new tip, it shows no more than the empty plate."
         },
         {
           "id": "b",
-          "text": "Wrong, it was the person.",
-          "feedback": "The test does not show this either."
+          "text": "Only the jelly is to blame, for all of them.",
+          "feedback": "It explains 3 or 4, but not 15."
         },
         {
           "id": "c",
-          "text": "We do not know. Three things changed at once."
+          "text": "The plates bring some, and the loop many more."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "How many things did they change?",
+          "text": "What is on every plate? What comes on top, and where?",
           "cost": 0.25
         }
       ],
-      "explanation": "To learn the cause, they would have to change one thing at a time.",
+      "explanation": "About 3 are on every plate, so they come with the plates or the air. The other 12 show up only with the loop.",
       "difficulty": 2.9
     },
     {
