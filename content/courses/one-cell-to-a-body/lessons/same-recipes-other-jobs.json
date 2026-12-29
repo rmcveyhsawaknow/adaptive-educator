@@ -1,0 +1,331 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "same-recipes-other-jobs",
+  "title": "Same recipes, other jobs",
+  "summary": "Explain how cells with the same DNA become different, and why a body needs this.",
+  "skills": ["science.life.cell-differentiation"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-mitosis",
+        "type": "choice",
+        "skills": ["science.life.cell-differentiation"],
+        "prompt": "Two cells came from one cell by mitosis. What is true of their DNA?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each one has half of it.",
+            "feedback": "It was copied first."
+          },
+          {
+            "id": "b",
+            "text": "One has the old text, and the other one a new text.",
+            "feedback": "Both have the same text."
+          },
+          {
+            "id": "c",
+            "text": "It is the same in both."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the cell do before it splits?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The DNA is copied, and each cell gets a full set.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One book, many cooks",
+      "body": "Think of a huge cookbook in the kitchen of a hotel. The baker has a copy, and so does the cook who makes soup. It is the same book. But one of them only ever opens the pages on bread. Your cells do the same.",
+      "sources": ["tech-genes"]
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "About 400 kinds",
+      "body": "A human body has about 400 kinds of cells. Nerve cells have long, thin arms. Muscle cells are packed with fibers that pull. Yet almost all of them have the same DNA. When a cell takes on one special job, we call it **differentiation**.",
+      "sources": ["pnas-count", "tech-genes"]
+    },
+    {
+      "id": "switches",
+      "type": "image",
+      "title": "On and off",
+      "image": {
+        "src": "media/switches.svg",
+        "alt": "Table. Parts of any cell: ON in eye and heart cells. Seeing colors: ON in the eye, off in the heart. The heartbeat: off in the eye, ON in the heart."
+      },
+      "body": "What makes the difference is which genes are *on*. A gene that is on gets used, and its protein is built. The table shows three examples. Both cells have all three genes. Read it line by line: which line is alike, and which ones differ?",
+      "sources": ["tech-genes"]
+    },
+    {
+      "id": "stem",
+      "type": "text",
+      "title": "Cells that can still choose",
+      "body": "Some cells have not chosen a job yet. A **stem cell** can divide and make more stem cells, or cells that become special. In a very young embryo, cells can still become almost anything. Later, most stem cells can form only a few kinds, such as the cells of the blood.",
+      "sources": ["genome-stem"]
+    },
+    {
+      "id": "both",
+      "type": "text",
+      "title": "Many, and different",
+      "body": "So a body needs both steps. *Division* makes enough cells. *Differentiation* makes them different, and they form tissues and organs. With only the first one, you would be a big ball of cells that are all alike. With only the second one, you would be one single cell with a job."
+    },
+    {
+      "id": "price",
+      "type": "text",
+      "title": "What a cell gives up",
+      "body": "A special job has a price. A red blood cell is packed with a protein that carries oxygen. To make room, a grown one has given up its nucleus, with the DNA in it. Its mitochondria are gone, too, the parts that make most ATP in other cells. So it can’t divide, and it is worn out after up to 120 days.",
+      "sources": ["blood-cells", "sp-anaerobic"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Repair the model",
+      "problem": "A student draws this model: “fertilized cell → skin genes are lost → muscle cell.” What is right, and what must be repaired?",
+      "work": [
+        "Right: one cell is the start, and a muscle cell can be the end.",
+        "Missing: division. One cell can’t make a muscle.",
+        "Wrong: “lost.” The skin genes are still there. They are off."
+      ],
+      "answer": "A better model is: “fertilized cell → many divisions → many cells with the same DNA → in some, muscle genes are on and skin genes are off → muscle cells → muscle tissue.”"
+    },
+    {
+      "id": "try-genes",
+      "type": "check",
+      "title": "Which pages are open?",
+      "item": {
+        "id": "why-differ",
+        "type": "choice",
+        "skills": ["science.life.cell-differentiation"],
+        "prompt": "Why does a heart cell not build the protein for seeing red and green?",
+        "image": {
+          "src": "media/switches.svg",
+          "alt": "Table. Parts of any cell: ON in eye and heart cells. Seeing colors: ON in the eye, off in the heart. The heartbeat: off in the eye, ON in the heart."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "The gene for it is there, but it is off."
+          },
+          {
+            "id": "b",
+            "text": "It lost this gene when the heart was formed.",
+            "feedback": "The DNA stays complete."
+          },
+          {
+            "id": "c",
+            "text": "It got its DNA from another cell than the eye did.",
+            "feedback": "All of them come from the same first cell."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is different: the text, or what is read?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both cells have the gene. Only the eye cell uses it.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "gene-on",
+          "type": "choice",
+          "skills": ["science.life.cell-differentiation"],
+          "prompt": "Look at the table. Which gene is ON in *both* cells?",
+          "image": {
+            "src": "media/switches.svg",
+            "alt": "Table. Parts of any cell: ON in eye and heart cells. Seeing colors: ON in the eye, off in the heart. The heartbeat: off in the eye, ON in the heart."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "the one for seeing colors",
+              "feedback": "It is off in the heart cell."
+            },
+            {
+              "id": "b",
+              "text": "the one for parts of any cell"
+            },
+            {
+              "id": "c",
+              "text": "the one for the heartbeat",
+              "feedback": "It is off in the eye cell."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Read each line from left to right.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Every cell needs some basic parts, so these genes are on everywhere.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "test-idea",
+          "type": "choice",
+          "skills": ["science.life.cell-differentiation"],
+          "prompt": "Someone claims: “Muscle cells threw away the genes that they do not use.” Which finding would speak *most strongly* against this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Muscle cells and skin cells look different under a microscope.",
+              "feedback": "They look different either way."
+            },
+            {
+              "id": "b",
+              "text": "Muscle cells can’t see light.",
+              "feedback": "This fits both ideas."
+            },
+            {
+              "id": "c",
+              "text": "The DNA of a muscle cell still holds the gene for seeing red."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What should you *not* find, if the claim were true?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If the gene is still there, it was not thrown away. It must be off.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-model",
+      "type": "check",
+      "title": "From one cell to a muscle",
+      "item": {
+        "id": "path-to-muscle",
+        "type": "order",
+        "skills": ["science.life.cell-differentiation"],
+        "prompt": "Put the steps from one cell to a working muscle in order.",
+        "entries": [
+          {
+            "id": "one",
+            "text": "One fertilized cell copies its DNA."
+          },
+          {
+            "id": "many",
+            "text": "Many divisions make many cells with the same DNA."
+          },
+          {
+            "id": "special",
+            "text": "In some cells, the muscle genes are on."
+          },
+          {
+            "id": "tissue",
+            "text": "These cells lie side by side and form muscle tissue."
+          },
+          {
+            "id": "organ",
+            "text": "Muscle, nerve and other tissues form the muscle."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you need before you can have a tissue?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First enough cells, then special cells, then tissue, then an organ.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "only-divide",
+          "type": "choice",
+          "skills": ["science.life.cell-differentiation"],
+          "prompt": "Imagine that cells divide, but never take on special jobs. What would you get?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a small body with all of its organs",
+              "feedback": "Organs need several kinds of cells."
+            },
+            {
+              "id": "b",
+              "text": "a lump of cells that are all the same"
+            },
+            {
+              "id": "c",
+              "text": "one single, very large cell",
+              "feedback": "They do divide."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does division alone change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Division gives number. Differentiation gives kinds.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "stem-use",
+          "type": "choice",
+          "skills": ["science.life.cell-differentiation"],
+          "prompt": "A strong treatment has killed most of a patient’s blood stem cells. For the first days, the patient still has blood cells. What do you expect *later*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "too few new blood cells, because old ones die and are not replaced"
+            },
+            {
+              "id": "b",
+              "text": "no change, because the blood cells that are left divide by themselves",
+              "feedback": "Grown red blood cells do not divide. New ones come from stem cells."
+            },
+            {
+              "id": "c",
+              "text": "too many blood cells, because no stem cell slows them down",
+              "feedback": "Where would they come from?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who makes new blood cells?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Blood cells wear out. Without stem cells, nobody makes new ones.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Better DNA?",
+      "problem": "A friend says: “My brain cells must have better DNA than my skin cells, because they can think.” What do you answer?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Where do both kinds of cells come from?", "What is different in them?"],
+      "answer": "One answer: “They have the same DNA, because all cells come from one first cell, and the DNA was copied each time. In brain cells, other genes are on. So they have other proteins and another shape, and they can do another job.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Trillions of cells need a lot of building material and a lot of power. Both begin with light on a leaf."
+    }
+  ]
+}

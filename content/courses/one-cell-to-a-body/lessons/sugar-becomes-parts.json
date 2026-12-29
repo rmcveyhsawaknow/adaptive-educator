@@ -1,0 +1,336 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "sugar-becomes-parts",
+  "title": "Sugar becomes parts",
+  "summary": "Explain with evidence how atoms from sugar end up in the large molecules of life.",
+  "skills": ["science.life.sugar-to-parts"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sugar",
+        "type": "choice",
+        "skills": ["science.life.light-to-sugar"],
+        "prompt": "Where do the *carbon atoms* in a plant’s sugar come from?",
+        "options": [
+          {
+            "id": "a",
+            "text": "from carbon dioxide in the air"
+          },
+          {
+            "id": "b",
+            "text": "from light",
+            "feedback": "Light has no atoms."
+          },
+          {
+            "id": "c",
+            "text": "from minerals in the soil",
+            "feedback": "Soil gives other atoms."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which of the two materials holds carbon?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each carbon atom in the sugar came in as carbon dioxide.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "No green cows",
+      "body": "You are what you eat, people say. But you ate a bean, and there is no bean in your arm. A cow eats grass, and nobody has ever seen a green cow. What happens in between?"
+    },
+    {
+      "id": "wall",
+      "type": "scene",
+      "title": "One more link",
+      "cue": "focus",
+      "target": "plant-cell",
+      "model": "plant-cell",
+      "view": "cutaway",
+      "step": "wall",
+      "body": "Go back to the leaf cell. One of the two sugars moves to the edge and joins the end of a chain. The chain is **cellulose**. It holds nothing but glucose, one after the other. Bundles of such chains make the wall strong. Wood is full of them.",
+      "sources": ["mbc-wall"]
+    },
+    {
+      "id": "chains",
+      "type": "text",
+      "title": "Join them",
+      "body": "This is one way to use sugar: join many of them. Starch is a chain of glucose, too. It is a store for later. The links are joined in another way, and this gives another material, although both are pure glucose.",
+      "sources": ["cell-molecules"]
+    },
+    {
+      "id": "elements",
+      "type": "image",
+      "title": "Take it apart, add something new",
+      "image": {
+        "src": "media/elements.svg",
+        "alt": "Table. Sugar and cellulose hold carbon, hydrogen and oxygen. Alanine also holds nitrogen. Cysteine also holds nitrogen and sulfur."
+      },
+      "body": "But a cell needs more than chains of sugar. Proteins are built from **amino acids**. Look at the table. Amino acids hold carbon, hydrogen and oxygen, like sugar. But they also hold *nitrogen*, and a few hold *sulfur*. Alanine and cysteine are two of them. These atoms come up from the soil with the water.",
+      "sources": ["aces-elements"]
+    },
+    {
+      "id": "calvin",
+      "type": "text",
+      "title": "Marked carbon",
+      "body": "How do we know that the carbon really goes this way? Around 1950, Melvin Calvin and his team gave tiny green algae carbon dioxide with a *marked* carbon that can be traced. After a very short time, hardly anything but one small molecule was marked. After ten minutes, the mark was in sugar and also in amino acids. Both had been built from the same small molecules. In another test, cells from an animal got sugar with a mark. Later, some of their amino acids had it, too.",
+      "sources": ["calvin", "cho-label"]
+    },
+    {
+      "id": "animals",
+      "type": "text",
+      "title": "Small pieces, new parts",
+      "body": "Animals can’t build sugar from air. They get large molecules from food, and break them into small ones, such as glucose and amino acids. Then their cells use these pieces in two ways. Some are broken down for energy. Others are building blocks for new molecules: your own proteins, fats and DNA.",
+      "sources": ["mbc-energy"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "A pale plant",
+      "problem": "A bean plant grows in sand. It gets light, air and water, but no nitrogen. It makes sugar, but it stays small and pale. Explain.",
+      "work": [
+        "Sugar needs C, H and O. Air and water have them.",
+        "Proteins need amino acids, and these need N, too.",
+        "Without N: few new proteins, so few new cells."
+      ],
+      "answer": "The plant has fuel and carbon, but it can’t turn sugar into amino acids. Without new proteins, it can’t build new cells. So sugar is not enough. Other elements must be added."
+    },
+    {
+      "id": "try-add",
+      "type": "check",
+      "title": "What is missing?",
+      "item": {
+        "id": "needs-n",
+        "type": "choice",
+        "skills": ["science.life.sugar-to-parts"],
+        "prompt": "A cell has a lot of glucose. It wants to build an *amino acid*. What else does it need?",
+        "image": {
+          "src": "media/elements.svg",
+          "alt": "Table. Sugar and cellulose hold carbon, hydrogen and oxygen. Alanine also holds nitrogen. Cysteine also holds nitrogen and sulfur."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "nothing, because glucose holds all the atoms that life needs",
+            "feedback": "Look at the table: which element is missing?"
+          },
+          {
+            "id": "b",
+            "text": "a source of nitrogen"
+          },
+          {
+            "id": "c",
+            "text": "a source of light, to turn sugar into protein",
+            "feedback": "Light brings energy, and not the missing atom."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare sugar and an amino acid in the table.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Glucose has carbon, hydrogen and oxygen. The nitrogen must come from somewhere else.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "shared-elements",
+          "type": "choice",
+          "skills": ["science.life.sugar-to-parts"],
+          "prompt": "Look at the table. Which three elements are in *all* of these molecules?",
+          "image": {
+            "src": "media/elements.svg",
+            "alt": "Table. Sugar and cellulose hold carbon, hydrogen and oxygen. Alanine also holds nitrogen. Cysteine also holds nitrogen and sulfur."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "nitrogen, sulfur and carbon",
+              "feedback": "Sugar has no nitrogen."
+            },
+            {
+              "id": "b",
+              "text": "hydrogen, oxygen and sulfur",
+              "feedback": "Only one of them has sulfur."
+            },
+            {
+              "id": "c",
+              "text": "carbon, hydrogen and oxygen"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which columns say yes in every line?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Sugar brings these three. So it can be the start of all the others.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "which-stops",
+          "type": "choice",
+          "skills": ["science.life.sugar-to-parts"],
+          "prompt": "Look at the table. A plant gets enough nitrogen, but no *sulfur*. What does the table predict?",
+          "image": {
+            "src": "media/elements.svg",
+            "alt": "Table. Sugar and cellulose hold carbon, hydrogen and oxygen. Alanine also holds nitrogen. Cysteine also holds nitrogen and sulfur."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "It can build alanine, but no cysteine."
+            },
+            {
+              "id": "b",
+              "text": "It can’t build any sugar.",
+              "feedback": "Sugar holds no sulfur."
+            },
+            {
+              "id": "c",
+              "text": "It can’t build cellulose, so it has no walls.",
+              "feedback": "Cellulose holds no sulfur."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "In which line is there a “yes” under S?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only cysteine needs sulfur here. Proteins that contain it can’t be finished.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-evidence",
+      "type": "check",
+      "title": "Read the evidence",
+      "item": {
+        "id": "mark-meaning",
+        "type": "choice",
+        "skills": ["science.life.sugar-to-parts"],
+        "prompt": "Marked carbon dioxide is given to a plant. Later, the mark is found in the *protein* of a seed. What is the best explanation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The protein took the marked gas straight out of the air, without any sugar.",
+            "feedback": "The way leads through small sugars first."
+          },
+          {
+            "id": "b",
+            "text": "The mark jumped from one atom to another.",
+            "feedback": "The mark belongs to the carbon atom."
+          },
+          {
+            "id": "c",
+            "text": "The carbon went into small sugars first, and later into amino acids."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does a plant make first from carbon dioxide?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The plant builds small sugars from the gas. Their carbon goes into amino acids, too, and these form protein.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "why-mark",
+          "type": "choice",
+          "skills": ["science.life.sugar-to-parts"],
+          "prompt": "Why did Calvin’s team use *marked* carbon?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to see where the carbon goes"
+            },
+            {
+              "id": "b",
+              "text": "to feed the plants better",
+              "feedback": "It was not food. It was a way to look."
+            },
+            {
+              "id": "c",
+              "text": "to make the plants grow without light",
+              "feedback": "They needed light as before."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What can you do with something that is marked?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All carbon atoms act alike. With a mark, you can follow some of them.",
+          "difficulty": 1.55,
+          "sources": ["calvin"]
+        },
+        {
+          "id": "cow-carbon",
+          "type": "choice",
+          "skills": ["science.life.sugar-to-parts"],
+          "prompt": "A cow eats grass that holds marked carbon. Weeks later, the mark is in the cow’s muscles *and* in the gas that it breathes out. What does this tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cows build sugar from the carbon dioxide that they breathe, just as grass does.",
+              "feedback": "Animals can’t do this."
+            },
+            {
+              "id": "b",
+              "text": "Some food became body parts, and some was broken down for energy."
+            },
+            {
+              "id": "c",
+              "text": "Muscles are made of grass that has moved there.",
+              "feedback": "The food was taken apart first."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "There are two places with a mark. So how many ways are there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The same food is used in both ways: as building blocks and as fuel. The carbon of the fuel leaves as carbon dioxide.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Sugar for muscles?",
+      "problem": "A friend says: “Sugar has carbon, and muscles have carbon. So sugar is all I need to build muscle.” Explain what is wrong.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What are muscles made of?", "Which atoms are missing?"],
+      "answer": "One answer: “Muscles are mostly protein and water. Proteins need nitrogen, and sugar has none. So a body can’t make muscle from sugar alone. It needs food with protein, too.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The other sugar goes to a red capsule in the cell. There, its carbon goes back into the air."
+    }
+  ]
+}
