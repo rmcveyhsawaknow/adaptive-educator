@@ -15,7 +15,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Geography | 4 of 4 | 7 of 7 | 7 of 7 | 4 of 5 | 0 of 0 | 22 of 23 |
 | Health and care | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 21 | 0 of 21 |
 | Math | 26 of 26 | 43 of 43 | 38 of 38 | 16 of 26 | 0 of 3 | 123 of 136 |
-| Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 13 | 0 of 30 | 8 of 74 |
+| Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 28 | 0 of 30 | 8 of 89 |
 | Science | 10 of 10 | 37 of 37 | 51 of 54 | 16 of 22 | 0 of 144 | 114 of 267 |
 | Social studies | 8 of 8 | 21 of 21 | 30 of 30 | 10 of 12 | 0 of 18 | 69 of 89 |
 
@@ -69,11 +69,14 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Math | functions | 5 of 10 | 8 to 12 |
 | Math | data | 9 of 13 | 2 to 13 |
 | Practical skills | measuring | 3 of 8 | 2 to 8 |
+| Practical skills | machining | 0 of 5 | 9 to 10 |
 | Practical skills | estimating | 3 of 3 | 4 to 7 |
-| Practical skills | drawings | 2 of 7 | 3 to 9 |
-| Practical skills | safety | 0 of 9 | 3 to 9 |
+| Practical skills | drawings | 2 of 8 | 3 to 9 |
+| Practical skills | safety | 0 of 11 | 3 to 9 |
 | Practical skills | tools | 0 of 7 | 4 to 9 |
 | Practical skills | electrical | 0 of 2 | 9 to 10 |
+| Practical skills | framing | 0 of 4 | 9 to 10 |
+| Practical skills | concrete | 0 of 3 | 9 to 9 |
 | Practical skills | welding | 0 of 3 | 9 to 10 |
 | Practical skills | working | 0 of 5 | 4 to 9 |
 | Practical skills | energy-work | 0 of 3 | 13 to 14 |

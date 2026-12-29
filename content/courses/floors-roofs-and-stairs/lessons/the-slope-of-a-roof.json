@@ -1,0 +1,324 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-slope-of-a-roof",
+  "title": "The slope of a roof",
+  "summary": "Read the slope of a roof, and work out how long a rafter has to be.",
+  "skills": ["practical.framing.roofs"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-span",
+        "type": "choice",
+        "skills": ["practical.framing.floors"],
+        "prompt": "In the table, a joist may reach 12 feet 9 inches. Your room is 12 feet 10 inches wide. May you use it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, 1 inch does not matter.",
+            "feedback": "The table is the limit, and not a hint."
+          },
+          {
+            "id": "b",
+            "text": "No."
+          },
+          {
+            "id": "c",
+            "text": "Yes, if you nail it well.",
+            "feedback": "Nails do not make a board stiffer."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is 12 feet 10 shorter or longer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The span has to be the same or shorter. So take a taller board, or a smaller spacing.",
+        "difficulty": 1.7,
+        "sources": ["floor-code"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Too short",
+      "body": "Omid cuts a rafter as long as half of the house. He holds it up. It ends far below the top. Of course: it does not go across, it goes *up and across*. How long should it have been?"
+    },
+    {
+      "id": "look-triangle",
+      "type": "scene",
+      "title": "Run, rise and rafter",
+      "cue": "show",
+      "target": "small-house-frame",
+      "model": "small-house-frame",
+      "view": "cutaway",
+      "step": "triangle",
+      "body": "Look at the two marks. The blue one is the **run**. It goes level, from the middle of the house to the outside of the wall. So it is half of the width. The red one is the **rise**. It goes straight up. The rafter closes the triangle.",
+      "sources": ["roof-guide"]
+    },
+    {
+      "id": "pitch",
+      "type": "image",
+      "title": "“5 in 12”",
+      "image": {
+        "src": "media/rise-run.svg",
+        "alt": "A gable roof from the front. Level from the middle to a wall: run, 12 feet. Straight up in the middle: rise, 5 feet. The slope is the rafter."
+      },
+      "body": "Drawings give the **slope** as two numbers: “5 in 12”. Many people call this the *pitch*. For every 12 inches across, the roof goes 5 inches up.\n\nHere the run is 12 feet. So the rise is 12 times 5 inches. This is 60 inches, or 5 feet.",
+      "sources": ["roof-math"]
+    },
+    {
+      "id": "rule",
+      "type": "math",
+      "title": "The rule of Pythagoras",
+      "tex": "c = \\sqrt{a^2 + b^2}",
+      "spoken": "c equals the square root of a squared plus b squared",
+      "body": "The rafter is the long side of a triangle with a square corner. *a* is the rise, and *b* is the run. Both need the same unit.\n\nIn the picture: 5² + 12² = 25 + 144 = 169, and the square root of 169 is 13. The rafter is 13 feet long.",
+      "sources": ["roof-math"]
+    },
+    {
+      "id": "per-foot",
+      "type": "image",
+      "title": "A shorter way",
+      "image": {
+        "src": "media/lengths.svg",
+        "alt": "Length of rafter for each foot of run. Up 4: 12.65 inches. 5: 13. 6: 13.42. 8: 14.42. 9: 15. 12: 16.97."
+      },
+      "body": "Carpenters often use a shorter way. They ask how long the rafter gets for *one foot* of run. You find it with Pythagoras once, and then use it for each foot.\n\nFor “6 in 12” it is the square root of 6² + 12². This is the square root of 180, about 13.42 inches. Then multiply by the run in feet.",
+      "sources": ["roof-math"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A house is 20 feet wide. The slope is “9 in 12”. How long is the rafter from the ridge to the outside of the wall?",
+      "work": [
+        "The run is half of the width: 20 ÷ 2 = 10 feet.",
+        "For each foot of run, the rafter needs 15 inches.",
+        "10 × 15 = 150 inches."
+      ],
+      "answer": "150 inches, which is 12 feet 6 inches.",
+      "sources": ["roof-math", "roof-guide"]
+    },
+    {
+      "id": "cuts",
+      "type": "text",
+      "title": "Top, notch and tail",
+      "body": "A real rafter is not just a straight board of this length:\n\n- At the top, take off *half of the thickness of the ridge board*, because the ridge fills this space. Measure it level, and not along the slope.\n- Where it lies on the wall, it gets a notch, the **bird’s mouth**. So it sits flat.\n- Past the wall, add the **overhang**.\n\nMany carpenters make a *pattern* of thin plywood first. They mark all rafters from it, so that all of them are the same.",
+      "sources": ["rafters", "roof-guide", "pattern"]
+    },
+    {
+      "id": "tie",
+      "type": "scene",
+      "title": "Who holds the walls together?",
+      "cue": "show",
+      "target": "small-house-frame",
+      "model": "small-house-frame",
+      "view": "complete",
+      "step": "tie",
+      "body": "Rafters lean on each other, and push the walls outward. What stops the walls? The **ceiling joists**. They run from wall to wall, and tie both sides together. Never cut one out to get more room. Ask somebody who can work out what has to replace it.",
+      "sources": ["roof-guide"]
+    },
+    {
+      "id": "try-rafter",
+      "type": "check",
+      "title": "How long is the rafter?",
+      "item": {
+        "id": "raf-6",
+        "type": "numeric",
+        "skills": ["practical.framing.roofs"],
+        "prompt": "A shed is 16 feet wide. Its slope is “5 in 12”. For each foot of run, the rafter needs 13 inches. How many inches long is the rafter from the ridge to the wall?",
+        "answer": 104,
+        "unit": "in",
+        "hints": [
+          {
+            "text": "First find the run.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The run is 16 ÷ 2 = 8 feet. 8 × 13 = 104 inches.",
+        "difficulty": 2.0,
+        "sources": ["roof-math"],
+        "mistakes": [
+          {
+            "answer": 208,
+            "feedback": "You took the whole width. The run is half of it."
+          },
+          {
+            "answer": 96,
+            "feedback": "This is the run in inches. The rafter slopes, so it is longer."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "rise-4",
+          "type": "numeric",
+          "skills": ["practical.framing.roofs"],
+          "prompt": "The slope is “4 in 12”. The run is 9 feet. How many inches does the roof rise?",
+          "answer": 36,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "How much does it rise for one foot?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For each foot of run, it rises 4 inches. 9 × 4 = 36.",
+          "difficulty": 1.5,
+          "sources": ["roof-math"],
+          "mistakes": [
+            {
+              "answer": 27,
+              "feedback": "You divided. Multiply the 4 inches by the run in feet."
+            },
+            {
+              "answer": 48,
+              "feedback": "48 inches would need a run of 12 feet."
+            }
+          ]
+        },
+        {
+          "id": "raf-pyth",
+          "type": "numeric",
+          "skills": ["practical.framing.roofs"],
+          "prompt": "A roof has a run of 8 feet and a rise of 6 feet. How many feet long is the rafter?",
+          "answer": 10,
+          "unit": "ft",
+          "hints": [
+            {
+              "text": "Square both, add them, and take the square root.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8² + 6² = 64 + 36 = 100. The square root of 100 is 10.",
+          "difficulty": 2.5,
+          "sources": ["roof-math"],
+          "mistakes": [
+            {
+              "answer": 14,
+              "feedback": "You added the sides. This would be the way around the corner."
+            },
+            {
+              "answer": 100,
+              "feedback": "Take the square root of 100."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-slope",
+      "type": "check",
+      "title": "Slope and push",
+      "item": {
+        "id": "steeper",
+        "type": "choice",
+        "skills": ["practical.framing.roofs"],
+        "prompt": "Roof A rises 4 feet over a run of 12 feet. Roof B rises 4 feet over a run of 8 feet. Which one is steeper?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A, because it is longer.",
+            "feedback": "It has more room to rise, so it is flatter."
+          },
+          {
+            "id": "b",
+            "text": "B"
+          },
+          {
+            "id": "c",
+            "text": "Both are the same, because both rise 4 feet.",
+            "feedback": "The slope compares the rise with the run."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Turn both into “… in 12”.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A is “4 in 12”. For B, 4 feet over 8 feet is the same as 6 over 12. So B is “6 in 12”.",
+        "difficulty": 2.0,
+        "sources": ["roof-math"]
+      },
+      "others": [
+        {
+          "id": "run-what",
+          "type": "choice",
+          "skills": ["practical.framing.roofs"],
+          "prompt": "A house is 28 feet wide, and its ridge is in the middle. What is the run?",
+          "options": [
+            {
+              "id": "a",
+              "text": "14 feet"
+            },
+            {
+              "id": "b",
+              "text": "28 feet",
+              "feedback": "This is the width of the house."
+            },
+            {
+              "id": "c",
+              "text": "56 feet",
+              "feedback": "You doubled it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "From where to where does one rafter reach?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The run is half of the width.",
+          "difficulty": 1.5,
+          "sources": ["roof-guide"]
+        },
+        {
+          "id": "tie-out",
+          "type": "choice",
+          "skills": ["practical.framing.roofs"],
+          "prompt": "A family wants a higher ceiling in a small house. “We just saw out the ceiling joists.” What may happen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The roof gets lighter, and nothing moves.",
+              "feedback": "The joists do more than carry the ceiling."
+            },
+            {
+              "id": "b",
+              "text": "The ridge board rises.",
+              "feedback": "The top would sink, not rise."
+            },
+            {
+              "id": "c",
+              "text": "The walls are pushed outward."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which way do the rafters push?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The rafters push the tops of the walls outward, and the ceiling joists hold them. Somebody who can work out loads has to plan what replaces them.",
+          "difficulty": 2.5,
+          "sources": ["roof-guide"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "One more slope waits in a house, and you walk on it every day. Go on with “Steps that are all the same”."
+    }
+  ]
+}
