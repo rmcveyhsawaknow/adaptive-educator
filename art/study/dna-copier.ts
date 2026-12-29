@@ -110,7 +110,7 @@ export function build(tier: Tier): StudySource {
   const lid = body('lid')
   lid(box([CX - 0.088, 0.106, CZ - 0.06], [CX + 0.088, 0.128, CZ + 0.06], 0.006), 'paint', COLORS.lid)
   body('lid', 'plate')(
-    box([CX - 0.074, 0.1005, CZ - 0.046], [CX + 0.074, 0.106, CZ + 0.046]),
+    box([CX - 0.074, 0.1005, CZ - 0.046], [CX + 0.074, 0.1055, CZ + 0.046]),
     'machined',
     COLORS.plate,
   )
