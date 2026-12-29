@@ -1,0 +1,291 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "fair-in-which-way",
+  "title": "Fair in which way?",
+  "summary": "See that there are several measures of fairness, that they can clash, and that a wrong goal misleads.",
+  "skills": ["computing.data-ethics.fair-outcomes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-share",
+        "type": "choice",
+        "skills": ["computing.data-ethics.fair-outcomes"],
+        "prompt": "What is a selection rate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the share of a group that gets a yes"
+          },
+          {
+            "id": "b",
+            "text": "the share of a group among all people",
+            "feedback": "This is how large the group is."
+          },
+          {
+            "id": "c",
+            "text": "how quickly a decision is made",
+            "feedback": "It has nothing to do with time."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What did you divide by?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Yes answers of the group, divided by all people of the group who asked.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two people, one program",
+      "body": "Two people look at the same program. One says: “It is fair, because it makes equally few mistakes for both groups.” The other says: “It is unfair, because one group hardly ever gets a yes.” They have both calculated correctly. How can that be?"
+    },
+    {
+      "id": "errors",
+      "type": "image",
+      "title": "Look at the mistakes",
+      "image": {
+        "src": "media/errors.svg",
+        "alt": "Reliable people, who would pay back: under 30, 60 of 100 got a yes, 60%. 30 and over, 228 of 300 got a yes, 76%."
+      },
+      "body": "A second measure looks at the *mistakes*. Lumen gave loans to a few hundred people as a test, without asking the program. So it knows who paid back. Now it compares: **of those who would pay back, how many get a yes from the program?**\n\nAmong the older ones, 76%. Among the young ones, only 60%. So a reliable young person is turned away more often."
+    },
+    {
+      "id": "unseen",
+      "type": "text",
+      "title": "The no that nobody sees",
+      "body": "Without this test, Lumen could never have known. If you turn someone away, you never find out if they would have paid back. The data only show the ones who *got* a loan. So a program that learns from old decisions can’t see its own wrong “no”."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In group A, 80 of 100 people would pay back. In group B, 50 of 100. A perfect program says yes to exactly those who would pay back. What are its selection rates? What is their ratio?",
+      "work": [
+        "Group A: 80%. Group B: 50%.",
+        "Ratio: 50 ÷ 80 = 0.625.",
+        "Mistakes: none, in either group."
+      ],
+      "answer": "It makes no mistake, and the shares are still far apart. If you want equal shares, it has to say yes to some in B who won’t pay back, or no to some in A who would. *Both measures at once are not possible here.*"
+    },
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "Someone has to choose",
+      "body": "So someone has to choose which measure counts, and say why. For a loan, equal errors may matter most. For places in a course that everyone can manage, perhaps equal shares. People argue about this, and they have good reasons on each side. A computer can’t settle it. It can only show what each choice costs.",
+      "sources": ["nist-trust"]
+    },
+    {
+      "id": "proxy",
+      "type": "image",
+      "title": "The wrong goal",
+      "image": {
+        "src": "media/proxy.svg",
+        "alt": "Illness is meant. An arrow to visits and bills: this is measured. An arrow to the model, which learns from it."
+      },
+      "body": "Often the fault lies earlier: in the *goal*. In 2019, researchers looked at a program that chose sick people in the United States for extra help. It predicted *costs*, not illness. But less money was spent on Black patients who were just as sick. So at the same score, they were considerably sicker than White patients. With a better goal, their share among those who got help would have risen from 17.7% to 46.5%.\n\nCosts stood in for illness here. Such a stand-in is called a **proxy**.",
+      "sources": ["health-cost"]
+    },
+    {
+      "id": "dropping",
+      "type": "text",
+      "title": "Leaving it out",
+      "body": "And if you simply leave out the column “age”? That is not enough. Other columns give it away: the year of the driver’s license, the first name, the music. To find out if a group is treated worse, you even *need* the column, for the check."
+    },
+    {
+      "id": "try-errors",
+      "type": "check",
+      "title": "Compare the mistakes",
+      "item": {
+        "id": "found-share",
+        "type": "numeric",
+        "skills": ["computing.data-ethics.fair-outcomes"],
+        "prompt": "A program should find children who need help with reading. In school A, it finds 45 of 60 of them. In school B, it finds 20 of 40. By how many percentage points is it worse in B?",
+        "answer": 25,
+        "unit": "points",
+        "hints": [
+          {
+            "text": "Of those who need help, how many are found?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "75% and 50%.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 50,
+            "feedback": "This is the share in B."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-measure",
+          "type": "choice",
+          "skills": ["computing.data-ethics.fair-outcomes"],
+          "prompt": "“Of the people who are really sick, how many does the test find, in each group?” Which kind of measure is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It compares how large the two groups of people are.",
+              "feedback": "It is about the sick people in each group."
+            },
+            {
+              "id": "b",
+              "text": "It compares the mistakes in each group."
+            },
+            {
+              "id": "c",
+              "text": "It compares how much the test costs.",
+              "feedback": "No money is mentioned."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does it look at the size, or at right and wrong?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It asks how often the test misses someone, for each group.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "perfect-ratio",
+          "type": "numeric",
+          "skills": ["computing.data-ethics.fair-outcomes"],
+          "prompt": "A perfect test says yes to exactly those who have an illness. In group A, 30 of 200 have it. In group B, 18 of 300. What is the ratio of the smaller selection rate to the larger one?",
+          "answer": 0.4,
+          "hints": [
+            {
+              "text": "Work out the share of yes in each group.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "15% and 6%. 6 ÷ 15 = 0.4, although the test makes no mistake.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 0.6,
+              "feedback": "This is 18 ÷ 30. The groups differ in size."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-proxy",
+      "type": "check",
+      "title": "What was measured?",
+      "item": {
+        "id": "find-proxy",
+        "type": "choice",
+        "skills": ["computing.data-ethics.fair-outcomes"],
+        "prompt": "A company wants to find “good workers”. Its program learns from the ratings that bosses gave in the past. What does it really learn?",
+        "options": [
+          {
+            "id": "a",
+            "text": "who works well",
+            "feedback": "It never sees the work itself."
+          },
+          {
+            "id": "b",
+            "text": "who will stay for a long time",
+            "feedback": "This is not in the data."
+          },
+          {
+            "id": "c",
+            "text": "whom the bosses liked"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What was measured?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The rating stands in for good work. If the bosses were unfair, the program learns to be unfair as well.",
+        "difficulty": 2.9,
+        "sources": ["nist-trust"]
+      },
+      "others": [
+        {
+          "id": "drop-column",
+          "type": "choice",
+          "skills": ["computing.data-ethics.fair-outcomes"],
+          "prompt": "A bank deletes the column “sex” from its data. What is true now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Other columns can still give it away."
+            },
+            {
+              "id": "b",
+              "text": "The program is fair now.",
+              "feedback": "It may still treat the groups differently."
+            },
+            {
+              "id": "c",
+              "text": "Nobody can be treated unfairly any more.",
+              "feedback": "A program can do this without the column."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which other columns differ between men and women?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "And without the column, the bank can’t even check it any more.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "arrest-proxy",
+          "type": "choice",
+          "skills": ["computing.data-ethics.fair-outcomes"],
+          "prompt": "A program should predict where crimes will happen. It learns from *arrests*. The police were sent to one part of town far more often. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It finds the places where the most crimes really happen.",
+              "feedback": "It finds the places with the most arrests."
+            },
+            {
+              "id": "b",
+              "text": "It sends the police there again, and so confirms itself."
+            },
+            {
+              "id": "c",
+              "text": "It becomes more exact each year.",
+              "feedback": "It only becomes more certain."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do arrests depend on, apart from crimes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More police make more arrests, and more arrests bring more police. An arrest is a proxy for crime, and a bent one.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Each row in these tables is a person. What may you know about them at all? Next is “Collect less”."
+    }
+  ]
+}
