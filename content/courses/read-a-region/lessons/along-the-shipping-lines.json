@@ -1,0 +1,214 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "along-the-shipping-lines",
+  "title": "Along the shipping lines",
+  "summary": "Follow a disease and a traffic jam of ships along the links between regions.",
+  "skills": ["geography.regions.links-and-shocks"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cascade",
+        "type": "choice",
+        "skills": ["geography.regions.links-and-shocks"],
+        "prompt": "After a hurricane, families leave an island and rent homes in a city far away. Rents in this city go up. What does this show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The city must have been hit by the hurricane, too.",
+            "feedback": "The storm did not reach it. What did?"
+          },
+          {
+            "id": "b",
+            "text": "Rents have nothing to do with a storm.",
+            "feedback": "Why do more people look for homes there now?"
+          },
+          {
+            "id": "c",
+            "text": "A catastrophe reaches places that it never touched."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How did the storm get to the city?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People carry the effect along. The city feels a storm that it never saw.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A disease goes around the world",
+      "body": "1918. The First World War is nearly over. Then people fall ill, first here and there, then everywhere. In two years, a fifth of all people on Earth catch this flu. There are hardly any planes yet. How does a disease get around the world so fast?",
+      "sources": ["flu-1918"]
+    },
+    {
+      "id": "links",
+      "type": "text",
+      "title": "The map of links",
+      "body": "It travels with people. A history of the flu from Stanford says that it spread “along trade routes and shipping lines”. Armies moved in crowded ships because of the war, and this probably made it faster. So the map of the disease looked like the map of the *links*.",
+      "sources": ["flu-1918"]
+    },
+    {
+      "id": "same",
+      "type": "text",
+      "title": "What travels on a link",
+      "body": "The same link can carry very different things:\n\n- **Goods:** wheat, cars, medicine\n- **People:** workers, families, soldiers, tourists\n- **Ideas:** songs, recipes, news\n- **Disease**, and also the *knowledge* of how to stop it\n\nIf you cut a link, you stop all of them. That is why it is such a hard decision."
+    },
+    {
+      "id": "jam",
+      "type": "text",
+      "title": "Sixty ships in a line",
+      "body": "2021. Another disease, COVID-19, has gone around the world. Now look at the port of Los Angeles. On October 10, a satellite counts dozens of ships that wait. 60 container ships can’t unload. Before 2020, ships there hardly ever had to wait.",
+      "sources": ["ports"]
+    },
+    {
+      "id": "why-jam",
+      "type": "text",
+      "title": "From health to trade",
+      "body": "Why the jam? Several things came together. People at home ordered more goods. Many workers were ill or missing. Bad weather closed ports, such as one in China. And each late ship made the next ones late, too. So a crisis of *health* became a crisis of *trade*.",
+      "sources": ["ports"]
+    },
+    {
+      "id": "evaluate",
+      "type": "text",
+      "title": "First, then, later",
+      "body": "When you evaluate such an event, look at more than the first days:\n\n1. **First:** Who is ill, what is closed?\n2. **Then:** What does not arrive? What gets expensive?\n3. **Later:** What do people and governments do in another way?\n\nFor example, a company may look for a second supplier closer to home."
+    },
+    {
+      "id": "chips",
+      "type": "example",
+      "title": "No chips, no cars",
+      "problem": "A factory for computer chips in one country closes for two months, because its workers are ill. A car factory on another continent has to stop. Explain the way.",
+      "work": [
+        "First: ill workers, no chips.",
+        "Then: a new car needs many chips. Without them, it can’t be finished.",
+        "Later: the car company stores more chips, and buys from two countries."
+      ],
+      "answer": "The disease did not travel to the car factory. The *missing goods* did."
+    },
+    {
+      "id": "try-evaluate",
+      "type": "check",
+      "title": "From a sick bed to a shelf",
+      "item": {
+        "id": "order-crisis",
+        "type": "order",
+        "skills": ["geography.regions.links-and-shocks"],
+        "prompt": "Put the effects of a health crisis in order, from the first one to the last one.",
+        "entries": [
+          {
+            "id": "e1",
+            "text": "Many dock workers are ill at home."
+          },
+          {
+            "id": "e2",
+            "text": "Few ships can be unloaded, and a line of ships forms."
+          },
+          {
+            "id": "e3",
+            "text": "Shops far away have empty shelves, and prices rise."
+          },
+          {
+            "id": "e4",
+            "text": "A government pays for a second port, so that it does not happen again."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one can only happen when ships are already waiting?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It goes from people to the port, from the port to the shops, and then to politics.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "why-lines",
+          "type": "choice",
+          "skills": ["geography.regions.links-and-shocks"],
+          "prompt": "In 1918, port cities were often hit before villages in the mountains. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "More people from far away came there."
+            },
+            {
+              "id": "b",
+              "text": "Sea air makes people ill more often.",
+              "feedback": "The disease passed from person to person."
+            },
+            {
+              "id": "c",
+              "text": "Nobody in the mountains was old.",
+              "feedback": "Who brings a disease to a place?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How does the disease travel?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A port is a knot in the net of links.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "cut-link",
+          "type": "choice",
+          "skills": ["geography.regions.links-and-shocks"],
+          "prompt": "An island wants to stop a disease. It closes its port for all ships. What should it plan for at the same time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing, because the island is safe now",
+              "feedback": "What else comes by ship?"
+            },
+            {
+              "id": "b",
+              "text": "How food and medicine will arrive"
+            },
+            {
+              "id": "c",
+              "text": "How to bring more tourists",
+              "feedback": "They could bring the disease along."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What else travels on this link?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The link carries good things, too. Goods can perhaps be unloaded without contact between people.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Choose one link of your region with the world: an airport, a road, a port or the internet. What good does it bring? What harm could it bring? What would you do in a crisis?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Think of goods, people, ideas and disease.", "Would you close it?"],
+      "answer": "For example, our airport. It brings visitors, work and flowers from far away. It could bring a disease in a day. I would not close it for all. I would test travelers, and let planes with medicine land. And I would tell people early, so that they can plan."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now comes the second lab. Look into the soil, follow the arrows, and find a deal for a river. After that, the test waits for you."
+    }
+  ]
+}
