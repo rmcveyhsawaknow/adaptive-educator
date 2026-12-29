@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "complex-vectors-matrices-check",
-  "minutes": 44,
+  "minutes": 47,
   "title": "Show what you can do",
-  "summary": "Twenty-five questions about complex numbers, vectors and matrices.",
+  "summary": "Twenty-seven questions about complex numbers, vectors and matrices.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -177,6 +177,62 @@
       ],
       "explanation": "64 − 164 = −100. So x = (−8 ± 10i) ÷ 2.",
       "difficulty": 2.8
+    },
+    {
+      "id": "check-quotient",
+      "type": "choice",
+      "skills": ["math.numbers.complex-numbers"],
+      "prompt": "What is $\\frac{11 + 2i}{1 + 2i}$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 − 4i"
+        },
+        {
+          "id": "b",
+          "text": "15 − 20i",
+          "feedback": "What do you get at the bottom? Divide by it."
+        },
+        {
+          "id": "c",
+          "text": "11 + i",
+          "feedback": "You can’t divide the parts one by one."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which number makes the bottom real?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Multiply top and bottom by 1 − 2i: $\\frac{15 - 20i}{5}$.",
+      "difficulty": 2.35
+    },
+    {
+      "id": "check-modulus",
+      "type": "numeric",
+      "skills": ["math.numbers.complex-numbers"],
+      "prompt": "What is $|-20 + 21i|$?",
+      "answer": 29,
+      "hints": [
+        {
+          "text": "Use the squares of both parts.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "400 + 441 = 841, and 29² = 841.",
+      "difficulty": 2.3,
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "Square the two parts before you add them."
+        },
+        {
+          "answer": 841,
+          "feedback": "Take the square root."
+        }
+      ]
     },
     {
       "id": "check-minus-nine",

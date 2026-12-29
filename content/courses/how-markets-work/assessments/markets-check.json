@@ -1,13 +1,33 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "markets-check",
-  "minutes": 35,
+  "minutes": 39,
   "title": "Show what you can do",
-  "summary": "Eighteen questions about elasticity, costs, competition and market failure.",
+  "summary": "Twenty-one questions about elasticity, costs, competition and market failure.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "elasticity",
+      "title": "Elasticity",
+      "domains": ["social-studies.economics.elasticity"],
+      "floor": 0.12
+    },
+    {
+      "id": "costs-and-competition",
+      "title": "Costs and competition",
+      "domains": ["social-studies.economics.costs-and-competition"],
+      "floor": 0.12
+    },
+    {
+      "id": "market-failure",
+      "title": "Markets and rules",
+      "domains": ["social-studies.economics.market-failure"],
+      "floor": 0.09
+    }
+  ],
   "items": [
     {
       "id": "check-simple",
@@ -528,6 +548,99 @@
       "explanation": "This is the tragedy of the commons. Limits or clear rights can help.",
       "difficulty": 2.9,
       "sources": ["fed-env"]
+    },
+    {
+      "id": "check-rights",
+      "type": "choice",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "A family wants to borrow money from a bank to build a workshop. How do clear property rights help?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The family can prove that the land is theirs, so the bank can trust the deal."
+        },
+        {
+          "id": "b",
+          "text": "The bank must lend to everyone who owns land.",
+          "feedback": "No rule says that."
+        },
+        {
+          "id": "c",
+          "text": "The family does not have to pay the money back.",
+          "feedback": "A loan has to be paid back, whoever owns the land."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the bank want to be sure of?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Clear rights and working courts make deals between strangers possible.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-incentive",
+      "type": "choice",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "A school pays its bus company for each *trip*, and not for each student who arrives. What will the company most likely do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "fill each bus to the last seat",
+          "feedback": "What does it earn with one full bus, and with two half-empty ones?"
+        },
+        {
+          "id": "b",
+          "text": "stop driving",
+          "feedback": "It earns money with each trip."
+        },
+        {
+          "id": "c",
+          "text": "run more trips with fewer students"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the contract reward?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is paid by the trip. So it has a reason to make many trips.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-cap",
+      "type": "choice",
+      "skills": ["social-studies.economics.market-failure"],
+      "prompt": "After a storm, a region forbids stores to raise the price of water. Which statement judges this most fairly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It helps everyone, because water stays cheap.",
+          "feedback": "Will there be enough? What will the first buyers do, and stores far away?"
+        },
+        {
+          "id": "b",
+          "text": "People with little money can pay, but the first ones may buy it all, and less may be brought in."
+        },
+        {
+          "id": "c",
+          "text": "It harms everyone, because prices must never be set.",
+          "feedback": "Who can still buy water at the old price?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Name one group that gains, and one that loses.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The cap helps those who find water at the old price. But it takes away a reason to buy less and to bring in more. Handing water out by the family is another tool.",
+      "difficulty": 3.4
     },
     {
       "id": "check-remedy-judge",

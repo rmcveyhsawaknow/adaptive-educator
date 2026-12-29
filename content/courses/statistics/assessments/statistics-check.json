@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "statistics-check",
-  "minutes": 38,
+  "minutes": 40,
   "title": "Show what you can do",
-  "summary": "Twenty-two questions about comparing data, causes, studies and conditional probability.",
+  "summary": "Twenty-four questions about comparing data, causes, studies and conditional probability.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -369,6 +369,35 @@
       "difficulty": 2.3
     },
     {
+      "id": "check-estimate",
+      "type": "numeric",
+      "skills": ["math.data.study-design"],
+      "prompt": "A lake is home to about 5,000 fish. A random catch of 80 fish holds 12 trout. Estimate the number of trout in the lake.",
+      "answer": 750,
+      "hints": [
+        {
+          "text": "What part of the catch is trout?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 ÷ 80 = 15%, and 15% of 5,000 is 750.",
+      "difficulty": 2.3,
+      "mistakes": [
+        {
+          "answer": 15,
+          "feedback": "This is the percent. How many fish is it?"
+        },
+        {
+          "answer": 12,
+          "feedback": "This is only the catch."
+        },
+        {
+          "answer": 60000,
+          "feedback": "You multiplied 12 by 5,000. Find the part first."
+        }
+      ]
+    },
+    {
       "id": "check-pick-study",
       "type": "choice",
       "skills": ["math.data.study-design"],
@@ -429,6 +458,37 @@
       ],
       "explanation": "The training may have done it all. A control group would show this.",
       "difficulty": 2.25
+    },
+    {
+      "id": "check-shuffle",
+      "type": "choice",
+      "skills": ["math.data.study-design"],
+      "prompt": "A coin decides which of 40 seeds get music. In the end, the plants with music are 2 cm taller on average. In 1,000 shuffles of the heights, only 4 give a difference of 2 cm or more. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Luck alone would seldom give such a difference."
+        },
+        {
+          "id": "b",
+          "text": "The seeds with music were better from the start.",
+          "feedback": "A coin decided. How often does chance make such uneven groups?"
+        },
+        {
+          "id": "c",
+          "text": "996 of 1,000 plants like music.",
+          "feedback": "The shuffles are not plants. Each one is a new way to deal the same heights."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does one shuffle stand for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A shuffle shows what happens when music does nothing. Then 2 cm comes up in only 4 of 1,000 cases.",
+      "difficulty": 2.35
     },
     {
       "id": "check-report",
