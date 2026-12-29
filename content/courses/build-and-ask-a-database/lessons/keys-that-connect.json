@@ -1,0 +1,297 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "keys-that-connect",
+  "title": "Keys that connect",
+  "summary": "Give each row a key, connect tables with it, and let the database refuse nonsense.",
+  "skills": ["computing.data-work.table-design"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-split",
+        "type": "choice",
+        "skills": ["computing.data-work.table-design"],
+        "prompt": "Why does Ada’s phone number belong in one place only?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Two copies can come to disagree."
+          },
+          {
+            "id": "b",
+            "text": "Two copies need too much room on the disk.",
+            "feedback": "They need a little more. That is not the main problem."
+          },
+          {
+            "id": "c",
+            "text": "The database can’t store a number twice.",
+            "feedback": "It can, and that is the trouble."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What happens if someone changes only one of them?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If a fact has one place, there is nothing to forget when it changes.",
+        "difficulty": 2.4,
+        "sources": ["normal"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two Marias",
+      "body": "Shed 12 has two members called Maria Lopez. One of them has a chainsaw that is a month overdue. You are about to call. Which Maria?"
+    },
+    {
+      "id": "primary",
+      "type": "text",
+      "title": "The primary key",
+      "body": "A name doesn’t tell two people apart, and it can change. So each row gets a value that is unique and never empty: its **primary key**. Mostly it is a plain number, such as member_id. It says nothing about the person, and that is good: it has no reason to change.",
+      "sources": ["pg-constraints"]
+    },
+    {
+      "id": "three",
+      "type": "image",
+      "title": "The foreign key",
+      "image": {
+        "src": "media/three.svg",
+        "alt": "Three tables. Members: member_id, name, phone. Loans: loan_id, member_id, tool_id, day_out, day_back. Tools: tool_id, name, kind. Arrows go from loans to both."
+      },
+      "body": "A loan doesn’t repeat the name. It holds the *key* of the member. Such a column is a **foreign key**: each value in it must exist as a key in the other table.\n\nThe database watches over this. If somebody enters a loan for member 77, and there is no member 77, it refuses the row.",
+      "sources": ["pg-constraints", "pg-fk"]
+    },
+    {
+      "id": "linking",
+      "type": "text",
+      "title": "Many to many",
+      "body": "A member borrows many tools over the years, and a tool goes to many members. This is a **many-to-many** connection. It needs a table of its own in between, with one row for each pair. Here, it is the table *loans*. It also has room for the facts of the pair, such as the day.\n\nIn a *one-to-many* connection, such as one owner with many bikes, the key simply goes to the side of the many: each bike holds the key of its owner.",
+      "sources": ["pg-constraints"]
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "Rules in the table",
+      "body": "You can give a table more rules:\n\n- `NOT NULL`: this cell may not stay empty.\n- `UNIQUE`: no value may come twice.\n- `CHECK`: the value must fit a condition, such as a price above 0.\n\nEach rule is a mistake that can’t get in any more, whoever types it. `NULL` means “no value”. It is neither 0 nor an empty text.",
+      "sources": ["pg-constraints"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A music school has students and courses. A student takes several courses, and a course has several students. Each student also has one home teacher. Where do the keys go?",
+      "work": [
+        "Students and courses are many-to-many. So make a table *enrollments* with student_id and course_id.",
+        "Student and home teacher: one teacher has many students. So each row in *students* holds a teacher_id.",
+        "The primary key of *enrollments* can be both columns together, because each pair comes only once."
+      ],
+      "answer": "One table in between for the many-to-many, and one more column for the one-to-many.",
+      "sources": ["pg-constraints"]
+    },
+    {
+      "id": "try-key",
+      "type": "check",
+      "title": "Choose the key",
+      "item": {
+        "id": "good-key",
+        "type": "choice",
+        "skills": ["computing.data-work.table-design"],
+        "prompt": "Which column is the best primary key for a table of customers?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the email address, because everybody has one",
+            "feedback": "People change it, and couples share one."
+          },
+          {
+            "id": "b",
+            "text": "last name and birthday together",
+            "feedback": "Two people can share both."
+          },
+          {
+            "id": "c",
+            "text": "a number that the shop gives to each customer"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one can never be the same for two people, and never changes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is unique, it is never empty, and it has no reason to change.",
+        "difficulty": 2.4,
+        "sources": ["pg-constraints"]
+      },
+      "others": [
+        {
+          "id": "which-side",
+          "type": "choice",
+          "skills": ["computing.data-work.table-design"],
+          "prompt": "A company has many trucks, and each truck belongs to one garage. Where does the foreign key go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "into the table of trucks, as garage_id"
+            },
+            {
+              "id": "b",
+              "text": "into the table of garages, as truck_id",
+              "feedback": "A garage has many trucks, and a cell holds one value."
+            },
+            {
+              "id": "c",
+              "text": "into a new table between the two",
+              "feedback": "You need this only for many-to-many."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which side needs only one value in the cell?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The key goes to the side of the many. Each truck has one garage, so one cell is enough.",
+          "difficulty": 2.9,
+          "sources": ["pg-constraints"]
+        },
+        {
+          "id": "refused-row",
+          "type": "choice",
+          "skills": ["computing.data-work.table-design"],
+          "prompt": "*loans.tool_id* is a foreign key to *tools*. Someone tries to delete tool 10, which has four loans. By the plain rule, what does the database do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It deletes the tool and leaves the four loans.",
+              "feedback": "Then they would point to nothing."
+            },
+            {
+              "id": "b",
+              "text": "It refuses, because the loans still point to it."
+            },
+            {
+              "id": "c",
+              "text": "It gives the loans the next tool number.",
+              "feedback": "It never makes up a connection."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would the four loans point to?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each value in a foreign key must exist in the other table. So the tool has to stay, or the loans have to be dealt with first. A table can also be told to delete them along with it.",
+          "difficulty": 3.4,
+          "sources": ["pg-constraints"]
+        }
+      ]
+    },
+    {
+      "id": "try-link",
+      "type": "check",
+      "title": "Connect and protect",
+      "item": {
+        "id": "pairs",
+        "type": "numeric",
+        "skills": ["computing.data-work.table-design"],
+        "prompt": "A course system has 40 students and 12 courses. Each student takes 3 courses. How many rows does the table *enrollments* have?",
+        "answer": 120,
+        "unit": "rows",
+        "hints": [
+          {
+            "text": "One row is one student in one course.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One row for each pair: 40 × 3 = 120.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 480,
+            "feedback": "This is each student in each course."
+          },
+          {
+            "answer": 52,
+            "feedback": "This adds up students and courses."
+          },
+          {
+            "answer": 36,
+            "feedback": "This is 12 × 3."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "how-many-tables",
+          "type": "numeric",
+          "skills": ["computing.data-work.table-design"],
+          "prompt": "A library has books and readers. Readers borrow many books, and a book goes to many readers. How many tables do you need at least?",
+          "answer": 3,
+          "unit": "tables",
+          "hints": [
+            {
+              "text": "Many-to-many needs a table in between.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Books, readers, and loans in between.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "Where would you store who has borrowed what?"
+            }
+          ]
+        },
+        {
+          "id": "which-rule",
+          "type": "choice",
+          "skills": ["computing.data-work.table-design"],
+          "prompt": "Twice, someone entered a loan with a day of return *before* the day it went out. Which rule keeps this out?",
+          "options": [
+            {
+              "id": "a",
+              "text": "CHECK (day_back >= day_out)"
+            },
+            {
+              "id": "b",
+              "text": "UNIQUE on day_back",
+              "feedback": "Two tools may come back on one day."
+            },
+            {
+              "id": "c",
+              "text": "NOT NULL on day_back",
+              "feedback": "A tool that is still out has no day of return."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which rule can compare two columns?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A check compares the two values in a row. If the tool is still out, day_back is NULL, and the check lets the row pass.",
+          "difficulty": 3.4,
+          "sources": ["pg-constraints"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The tables are ready. Now ask them something. Next is “Ask one table”."
+    }
+  ]
+}

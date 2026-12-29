@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "hours-without-a-town-hall",
+  "title": "How long is the town hall closed?",
+  "industry": "government",
+  "skills": ["computing.security.respond"],
+  "scenario": "The files of a town hall have been locked. There is a clean backup without a connection to the network. Closing the way in takes 8 hours. Copying takes 1 hour for each 100 gigabytes. The mayor has heard that such a thing is over in a day.",
+  "input": {
+    "ask": "How many gigabytes have to be copied?",
+    "options": [
+      {
+        "label": "200 gigabytes",
+        "result": 10,
+        "familiar": 24,
+        "says": "If only the most important part comes back first, it is fast."
+      },
+      {
+        "label": "1,600 gigabytes",
+        "result": 24,
+        "familiar": 24,
+        "says": "Here, the rule of thumb is right."
+      },
+      {
+        "label": "4,000 gigabytes",
+        "result": 48,
+        "familiar": 24,
+        "says": "Two days. The offices need a plan on paper until then."
+      },
+      {
+        "label": "10,000 gigabytes",
+        "result": 108,
+        "familiar": 24,
+        "says": "More than four days. So the town should decide beforehand what comes first."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Hours until all is back",
+    "unit": "hours",
+    "better": "less"
+  },
+  "method": {
+    "name": "Work it out",
+    "about": "8 hours + gigabytes ÷ 100."
+  },
+  "familiar": {
+    "name": "Rule of thumb",
+    "about": "“That is over in a day.”"
+  },
+  "leavesOut": [
+    "The backup has to be checked before.",
+    "Often it takes days to find the way in.",
+    "People have to be told if their data were taken."
+  ],
+  "numbers": "made-up"
+}

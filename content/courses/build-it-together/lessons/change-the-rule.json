@@ -1,0 +1,319 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "change-the-rule",
+  "title": "Change the rule",
+  "summary": "Look at algorithms in daily life, weigh good and harm, and repair one that is unfair.",
+  "skills": ["computing.algorithms.fair-algorithms"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-groups",
+        "type": "choice",
+        "skills": ["computing.algorithms.fair-algorithms"],
+        "prompt": "Why is one average not enough to judge a program?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Averages are always wrong.",
+            "feedback": "Are they?"
+          },
+          {
+            "id": "b",
+            "text": "It can hide that the program fails for one group."
+          },
+          {
+            "id": "c",
+            "text": "It is too short.",
+            "feedback": "What does it hide?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the bananas.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Look at each group on its own.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Before breakfast",
+      "body": "A program chose which video or song came up first today. Another one decided which ad people saw, and one more which way drivers took around a traffic jam. These are **algorithms**: steps that lead from an input to a decision. How many have you met since breakfast?"
+    },
+    {
+      "id": "weigh",
+      "type": "text",
+      "title": "Good and harm",
+      "body": "Most everyday algorithms do good *and* harm.\n\n- A *map app* saves time. It can also send all cars through a quiet street with a school.\n- A *video app* finds things you like. It can also keep you up until midnight, because it is built to hold you.\n- A *spam filter* keeps out junk. Now and then, it swallows a message that you were waiting for.\n\nAsk: what is it built to *get more of*? Time? Clicks? Health?"
+    },
+    {
+      "id": "health",
+      "type": "text",
+      "title": "Costs are not health",
+      "body": "A true case: In the US, a program helped hospitals choose patients for extra care. It was used for millions of people. It did not ask, “Who is the sickest?” It asked, “Who will *cost* the most?” That was easy to count. But less money was spent on Black patients, because they had a harder time getting care. So the program took them for healthier than they were.\n\nOf the patients whom the program picked for extra help, about 18 in 100 were Black. The researchers worked out that with a fair measure of health, it would be about 47 in 100.",
+      "sources": ["health-bias"]
+    },
+    {
+      "id": "stand-in",
+      "type": "text",
+      "title": "Beware of stand-ins",
+      "body": "Here, the costs were a *stand-in* for health. Programs often use stand-ins, because the real thing is hard to measure. Clicks stand in for “people like it.” Grades stand in for “has learned a lot.” Each time, ask: *whom does the stand-in miss?*",
+      "sources": ["health-bias"]
+    },
+    {
+      "id": "repair",
+      "type": "image",
+      "title": "A repair",
+      "image": {
+        "src": "media/old-new-rule.svg",
+        "alt": "A table. A family of 5: one box by the old rule, two by the new. One person of 70 alone: two boxes, then one. Two people, one ill: one box, then two."
+      },
+      "body": "Back to the food bank. A year ago, the rule said: “Families where someone is over 60 get two boxes.” It was meant well: age stood in for need. But a young family of five got one box. The team changed the rule: number of people first, then “Is anyone ill?” Now it asks about need. But the person of 70 gets one box less. Is that fair? Keep this question in mind."
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "Four steps",
+      "body": "To repair an unfair rule, take four steps.\n\n1. *Name the harm*: who is treated unfairly, and how do you know?\n2. *Find the cause*: the data, a stand-in, or a case that nobody thought of?\n3. *Change* the rule, or the data, or let a person decide.\n4. *Test it for each group*, also for new harm. And tell people how they can object."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "(Made up.) A game matches players by how many hours they have played. New players who are very good win each match, and long-time players who play for fun lose. Repair the rule.",
+      "work": [
+        "Harm: matches are unfair for both.",
+        "Cause: hours are a stand-in for skill.",
+        "Change: use the results of the last ten games.",
+        "Test: look at new and long-time players. Are about half of the matches won in each group?"
+      ],
+      "answer": "Match by recent results in place of hours, then check for new and long-time players separately. If someone loses ten times in a row, let that person ask for easier matches."
+    },
+    {
+      "id": "try-cause",
+      "type": "check",
+      "title": "Find the cause",
+      "item": {
+        "id": "find-stand-in",
+        "type": "choice",
+        "skills": ["computing.algorithms.fair-algorithms"],
+        "prompt": "(Made up.) A school gives free tutoring to those who *miss* the most homework. Quiet students who hand in wrong homework never get help. What is the cause?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The tutors are too slow to help everyone who asks them.",
+            "feedback": "Do they choose the students?"
+          },
+          {
+            "id": "b",
+            "text": "Missing homework is a poor stand-in for needing help."
+          },
+          {
+            "id": "c",
+            "text": "Homework is a bad idea, so no one should have to do it.",
+            "feedback": "Is this about the rule for tutoring?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the rule count? What does it want to know?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The rule measures who hands in work, and not who understands it.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "what-built-for",
+          "type": "choice",
+          "skills": ["computing.algorithms.fair-algorithms"],
+          "prompt": "A video app is paid for each minute that you watch. What will its program most likely try to do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "keep you watching"
+            },
+            {
+              "id": "b",
+              "text": "help you to sleep early",
+              "feedback": "Would this earn money?"
+            },
+            {
+              "id": "c",
+              "text": "teach you to cook",
+              "feedback": "Unless you keep watching for it?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does it get more of?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is built to get more minutes. That may or may not be good for you.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "health-cause",
+          "type": "choice",
+          "skills": ["computing.algorithms.fair-algorithms"],
+          "prompt": "In the hospital case, nobody told the program to look at race. Why did it still treat Black patients unfairly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The people who wrote it had hidden a secret plan in the program.",
+              "feedback": "Can a program want something?"
+            },
+            {
+              "id": "b",
+              "text": "It was too old to read the records of all the patients.",
+              "feedback": "Was age the problem, or what it measured?"
+            },
+            {
+              "id": "c",
+              "text": "It used costs, and the costs already carried an old unfairness."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Why was less money spent on some patients?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If the past was unfair, numbers from the past can carry this on, even if the rule looks neutral.",
+          "difficulty": 1.45,
+          "sources": ["health-bias"]
+        }
+      ]
+    },
+    {
+      "id": "try-repair",
+      "type": "check",
+      "title": "Repair it",
+      "item": {
+        "id": "best-repair",
+        "type": "choice",
+        "skills": ["computing.algorithms.fair-algorithms"],
+        "prompt": "(Made up.) A program picks students for a robot club by the *time* of their sign-up. It opens at noon, and those with a phone in class are first. What is the best repair?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Open the list at midnight.",
+            "feedback": "Who is awake then?"
+          },
+          {
+            "id": "b",
+            "text": "Keep it open for a week, then draw names."
+          },
+          {
+            "id": "c",
+            "text": "Take only those who have been in the club before.",
+            "feedback": "Who would never get in?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How can those without a phone have the same chance?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Nobody has to be fast, and all have the same chance.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "good-and-harm",
+          "type": "choice",
+          "skills": ["computing.algorithms.fair-algorithms"],
+          "prompt": "A map app sends cars through a small street to save time. Who may be *harmed*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the drivers who get home sooner",
+              "feedback": "Do they lose anything?"
+            },
+            {
+              "id": "b",
+              "text": "the makers of the app",
+              "feedback": "Do they live there?"
+            },
+            {
+              "id": "c",
+              "text": "the people who live in that street"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who did not choose the app, but feels its effect?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The drivers gain, and others carry the cost.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "test-new-harm",
+          "type": "choice",
+          "skills": ["computing.algorithms.fair-algorithms"],
+          "prompt": "The food bank’s new rule is “number of people first, then: is anyone ill?” What should the team check next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "whether another group is now worse off, such as older people who live alone"
+            },
+            {
+              "id": "b",
+              "text": "whether the new program is shorter and runs faster than the one before it",
+              "feedback": "Is short the goal?"
+            },
+            {
+              "id": "c",
+              "text": "nothing at all, since the new rule asks about need and is therefore fair",
+              "feedback": "How do you know?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who got two boxes before and gets one now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A repair can bring new harm. So test it for each group, and listen to those who object.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Choose an algorithm that you met today. What is it built to get more of? Whom does it help, whom could it harm, and what would you change?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Think of videos, games, maps, ads or grades.", "How would you test your change?"],
+      "answer": "For example: “My video app wants me to watch longer. It helps me find songs. It harms my sleep. I’d add a rule: after 10 p.m., don’t start the next video by itself. I’d test it by asking 20 people for two weeks how they sleep.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you get a program from another team. Check it, repair it, and make it work for three users."
+    }
+  ]
+}

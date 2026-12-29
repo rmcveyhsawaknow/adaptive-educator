@@ -1,0 +1,308 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "graphs-on-the-table",
+  "minutes": 18,
+  "title": "Graphs on the table",
+  "summary": "Build a bar graph from a count, answer a question with it, and show the lengths of strips that you measure.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.data.scaled-bar-graphs", "math.data.graph-stories", "math.data.quarter-inch-plots"],
+  "difficulty": -1.3,
+  "goal": "Luz and Mateo counted again. We made up the numbers: bikes 45, skates 20, strollers 15, scooters 30.\n\n1. On the chart “Street,” make a bar for each. Bar 1 is bikes, bar 2 is skates, bar 3 is strollers, and bar 4 is scooters.\n2. On the number line “Answer,” show how many more bikes there were than skates and strollers **together**.\n3. Measure the four paper strips with the ruler, to a quarter inch. This ruler has eight small parts in each inch, so two small parts make a quarter.\n4. On the chart “Strips,” show how many strips have each length: bar 1 is for 2 inches, bar 2 for $2\\frac{1}{4}$, bar 3 for $2\\frac{1}{2}$, bar 4 for $2\\frac{3}{4}$. A length that no strip has stays at 0.",
+  "materials": [
+    {
+      "id": "street",
+      "name": "Chart “Street”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 50,
+        "step": 5
+      }
+    },
+    {
+      "id": "answer",
+      "name": "Number line “Answer”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 50,
+        "step": 5,
+        "start": 0
+      }
+    },
+    {
+      "id": "ruler",
+      "name": "Ruler",
+      "equipment": "ruler"
+    },
+    {
+      "id": "strip-a",
+      "name": "Strip A",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 2.25
+      }
+    },
+    {
+      "id": "strip-b",
+      "name": "Strip B",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 2.75
+      }
+    },
+    {
+      "id": "strip-c",
+      "name": "Strip C",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 2.25
+      }
+    },
+    {
+      "id": "strip-d",
+      "name": "Strip D",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 2
+      }
+    },
+    {
+      "id": "strips",
+      "name": "Chart “Strips”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 4,
+        "step": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "bars",
+      "title": "Build the bar graph",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "set-1",
+          "instruction": "On the chart “Street,” set bar 1 to the number of **bikes**. Then check.",
+          "action": "set",
+          "target": "street",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 45
+          },
+          "hint": "45 is halfway between 40 and 50.",
+          "feedback": "Look at the count again. The scale jumps by 5."
+        },
+        {
+          "id": "set-2",
+          "instruction": "On the chart “Street,” set bar 2 to the number of **skates**. Then check.",
+          "action": "set",
+          "target": "street",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 20
+          },
+          "hint": "Skates: 20.",
+          "feedback": "Look at the count again. The scale jumps by 5."
+        },
+        {
+          "id": "set-3",
+          "instruction": "On the chart “Street,” set bar 3 to the number of **strollers**. Then check.",
+          "action": "set",
+          "target": "street",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 15
+          },
+          "hint": "15 is halfway between 10 and 20.",
+          "feedback": "Look at the count again. The scale jumps by 5."
+        },
+        {
+          "id": "set-4",
+          "instruction": "On the chart “Street,” set bar 4 to the number of **scooters**. Then check.",
+          "action": "set",
+          "target": "street",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 30
+          },
+          "hint": "Scooters: 30.",
+          "feedback": "Look at the count again. The scale jumps by 5."
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "title": "Ask the graph",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "set-answer",
+          "instruction": "How many more bikes were there than skates and strollers **together**? Show it on the number line. Then check.",
+          "action": "set",
+          "target": "answer",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 10
+          },
+          "hint": "First add skates and strollers. Then compare with the bikes.",
+          "feedback": "First: 20 + 15. Then take that away from the number of bikes.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "measure",
+      "title": "Measure the strips",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "measure-a",
+          "instruction": "Measure strip A with the ruler. Write its length down.",
+          "action": "measure",
+          "target": "strip-a",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 2.19,
+            "max": 2.31,
+            "unit": "in"
+          },
+          "hint": "Pick up the ruler, and use it on strip A.",
+          "feedback": "Use the ruler on the strip that the step names.",
+          "with": "ruler"
+        },
+        {
+          "id": "measure-b",
+          "instruction": "Measure strip B with the ruler. Write its length down.",
+          "action": "measure",
+          "target": "strip-b",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 2.69,
+            "max": 2.81,
+            "unit": "in"
+          },
+          "hint": "Pick up the ruler, and use it on strip B.",
+          "feedback": "Use the ruler on the strip that the step names.",
+          "with": "ruler"
+        },
+        {
+          "id": "measure-c",
+          "instruction": "Measure strip C with the ruler. Write its length down.",
+          "action": "measure",
+          "target": "strip-c",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 2.19,
+            "max": 2.31,
+            "unit": "in"
+          },
+          "hint": "Pick up the ruler, and use it on strip C.",
+          "feedback": "Use the ruler on the strip that the step names.",
+          "with": "ruler"
+        },
+        {
+          "id": "measure-d",
+          "instruction": "Measure strip D with the ruler. Write its length down.",
+          "action": "measure",
+          "target": "strip-d",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 1.94,
+            "max": 2.06,
+            "unit": "in"
+          },
+          "hint": "Pick up the ruler, and use it on strip D.",
+          "feedback": "Use the ruler on the strip that the step names.",
+          "with": "ruler"
+        }
+      ]
+    },
+    {
+      "id": "plot",
+      "title": "Show the lengths",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "plot-1",
+          "instruction": "Bar 1 is for strips of 2 inches. How many are there? Set it, and check.",
+          "action": "set",
+          "target": "strips",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 1
+          },
+          "hint": "Look at your list. Count the strips of 2 inches.",
+          "feedback": "Count only the strips that are exactly 2 inches long."
+        },
+        {
+          "id": "plot-2",
+          "instruction": "Bar 2 is for strips of $2\\frac{1}{4}$ inches. How many are there? Set it, and check.",
+          "action": "set",
+          "target": "strips",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 2
+          },
+          "hint": "Two small parts on this ruler make a quarter inch.",
+          "feedback": "Two and a quarter is the second small mark after 2 on this ruler. Look at your list."
+        },
+        {
+          "id": "plot-4",
+          "instruction": "Bar 4 is for strips of $2\\frac{3}{4}$ inches. How many are there? Set it, and check.",
+          "action": "set",
+          "target": "strips",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 1
+          },
+          "hint": "Six small parts on this ruler make three quarters of an inch.",
+          "feedback": "Two and three quarters is the sixth small mark after 2 on this ruler. Look at your list."
+        },
+        {
+          "id": "look-plot",
+          "instruction": "How many strips are $2\\frac{1}{2}$ inches long? Look closely at your chart “Strips,” and check that bar 3 shows this number.",
+          "action": "inspect",
+          "target": "strips",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 0
+          },
+          "hint": "Look at the chart.",
+          "feedback": "Set bar 3 back to 0. Then look again."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 18
+  },
+  "sources": ["ccss-3md"]
+}

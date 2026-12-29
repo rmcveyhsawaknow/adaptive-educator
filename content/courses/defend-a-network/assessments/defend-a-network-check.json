@@ -1,0 +1,578 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "defend-a-network-check",
+  "minutes": 38,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about weak points, layers and incidents. Paper and a calculator are welcome.",
+  "passScore": 0.75,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "weak",
+      "title": "Weak points",
+      "domains": ["computing.security.weak-points"],
+      "floor": 0.33
+    },
+    {
+      "id": "layers",
+      "title": "Layers",
+      "domains": ["computing.security.layers"],
+      "floor": 0.33
+    },
+    {
+      "id": "respond",
+      "title": "Incidents",
+      "domains": ["computing.security.respond"],
+      "floor": 0.33
+    }
+  ],
+  "items": [
+    {
+      "id": "check-start",
+      "type": "choice",
+      "skills": ["computing.security.weak-points"],
+      "prompt": "A library asks you to make its network safer. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "buy a stronger firewall",
+          "feedback": "For which devices?"
+        },
+        {
+          "id": "b",
+          "text": "write a list of all devices, data and accounts"
+        },
+        {
+          "id": "c",
+          "text": "change all of the passwords, beginning with the oldest",
+          "feedback": "Do you know which accounts there are?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you have to know before you can protect it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only with the list do you know what has to be protected, and where the doors are.",
+      "difficulty": 2.4,
+      "sources": ["csf-small"]
+    },
+    {
+      "id": "check-risk",
+      "type": "numeric",
+      "skills": ["computing.security.weak-points"],
+      "prompt": "On a scale from 1 to 5, a weak point gets 5 for “likely” and 2 for “harm”. Another one gets 3 and 4. What is the *higher* risk number?",
+      "answer": 12,
+      "hints": [
+        {
+          "text": "Work out both.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 × 2 = 10, and 3 × 4 = 12.",
+      "difficulty": 2.4,
+      "sources": ["nist-risk"],
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "This is the first one."
+        },
+        {
+          "answer": 7,
+          "feedback": "Multiply, don’t add."
+        }
+      ]
+    },
+    {
+      "id": "check-surface",
+      "type": "choice",
+      "skills": ["computing.security.weak-points"],
+      "prompt": "Which step makes the attack surface smaller?",
+      "options": [
+        {
+          "id": "a",
+          "text": "training people twice a year",
+          "feedback": "This is a good layer, but there are as many doors as before."
+        },
+        {
+          "id": "b",
+          "text": "a second backup, stored in another building",
+          "feedback": "It helps afterwards."
+        },
+        {
+          "id": "c",
+          "text": "switching off a service that nobody uses"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "After which step is there one door less?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One door less. What isn’t running can’t be attacked.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-first",
+      "type": "choice",
+      "skills": ["computing.security.weak-points"],
+      "prompt": "Three weak points: a serious hole on a computer without any network, a middling hole on the public web server that is already being used by attackers, and an old mouse driver. Which comes first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the web server"
+        },
+        {
+          "id": "b",
+          "text": "the computer without a network",
+          "feedback": "Hardly anyone can reach it."
+        },
+        {
+          "id": "c",
+          "text": "the mouse driver",
+          "feedback": "It does hardly any harm."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What makes it likely?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It can be reached by all, and it is already in use.",
+      "difficulty": 2.9,
+      "sources": ["nist-risk"]
+    },
+    {
+      "id": "check-order",
+      "type": "numeric",
+      "skills": ["computing.security.weak-points"],
+      "prompt": "Weak points A, B and C have the risk numbers 20, 12 and 9. Zones bring “harm” of A from 5 down to 2. “Likely” stays at 4. By how much is B then larger than A?",
+      "answer": 4,
+      "hints": [
+        {
+          "text": "Work out A again: 4 times the new harm.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A becomes 4 × 2 = 8. 12 − 8 = 4.",
+      "difficulty": 3.4,
+      "sources": ["nist-risk"],
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "This is the new number of A."
+        }
+      ]
+    },
+    {
+      "id": "check-accept",
+      "type": "choice",
+      "skills": ["computing.security.weak-points"],
+      "prompt": "A museum can’t update an old ticket machine before next year. It takes it off the internet, writes this down, and sets a date to look at it again. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "This is careless, because the hole is still there.",
+          "feedback": "The hole is there, but hard to reach, and nobody forgets it."
+        },
+        {
+          "id": "b",
+          "text": "This is sound: less risk now, and the rest is accepted openly."
+        },
+        {
+          "id": "c",
+          "text": "This is perfect, because no risk is left.",
+          "feedback": "Some is left. That is why there is a date."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What has been reduced? What has been accepted?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It lowers what can be lowered today, and doesn’t forget the rest.",
+      "difficulty": 3.4,
+      "sources": ["nist-risk"]
+    },
+    {
+      "id": "check-through",
+      "type": "numeric",
+      "skills": ["computing.security.layers"],
+      "prompt": "A filter stops 90% of 600 bad messages. 5% of those that get through are clicked. How many clicks are there?",
+      "answer": 3,
+      "unit": "clicks",
+      "hints": [
+        {
+          "text": "First the filter, and then the clicks.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60 get through. 5% of 60 = 3.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "Take 5% of the 60, not of the 600."
+        },
+        {
+          "answer": 60,
+          "feedback": "These are the messages that get through."
+        }
+      ]
+    },
+    {
+      "id": "check-password",
+      "type": "choice",
+      "skills": ["computing.security.layers"],
+      "prompt": "Which password policy fits today’s advice from NIST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8 characters with a digit and a sign, new every 90 days",
+          "feedback": "Neither the mix nor the calendar is asked for any more."
+        },
+        {
+          "id": "b",
+          "text": "any password, as long as it is changed each week",
+          "feedback": "People then take simple ones."
+        },
+        {
+          "id": "c",
+          "text": "long ones, checked against lists of stolen passwords"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What makes a password hard to guess?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Length, and no known passwords. A change comes when there is a sign of theft.",
+      "difficulty": 2.4,
+      "sources": ["nist-pass"]
+    },
+    {
+      "id": "check-key",
+      "type": "choice",
+      "skills": ["computing.security.layers"],
+      "prompt": "Why does a passkey protect better from a false page than a code that you type in?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It checks the address of the page itself."
+        },
+        {
+          "id": "b",
+          "text": "It is longer than a code.",
+          "feedback": "The length is not the reason."
+        },
+        {
+          "id": "c",
+          "text": "It changes every 30 seconds.",
+          "feedback": "This is what many codes do."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who checks if the page is the right one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A person can be fooled by a page that looks right. The key can’t.",
+      "difficulty": 2.9,
+      "sources": ["nist-pass"]
+    },
+    {
+      "id": "check-boss",
+      "type": "choice",
+      "skills": ["computing.security.layers"],
+      "prompt": "A supplier writes that its bank account has changed, and asks for the next payment to go to the new one. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reply to the message and ask if the new account is right.",
+          "feedback": "You would be asking the writer of the message."
+        },
+        {
+          "id": "b",
+          "text": "Call the supplier on the number from an old invoice."
+        },
+        {
+          "id": "c",
+          "text": "Pay a small amount first, as a test.",
+          "feedback": "It would be gone, and prove nothing."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which way does the writer of the message not control?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You check in a way that the message doesn’t control.",
+      "difficulty": 2.9,
+      "sources": ["ftc-phish", "nist-phish"]
+    },
+    {
+      "id": "check-zone",
+      "type": "choice",
+      "skills": ["computing.security.layers"],
+      "prompt": "A hotel puts guests, cash registers and door locks into one network. A guest’s laptop has a harmful program. Which single step would have limited this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a longer Wi-Fi password",
+          "feedback": "The guest knows it anyway."
+        },
+        {
+          "id": "b",
+          "text": "a sign that asks guests to be careful",
+          "feedback": "A layer for people, but a weak one."
+        },
+        {
+          "id": "c",
+          "text": "separate zones for the three"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How far does the program get?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Then the program doesn’t get out of the guests’ zone.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-independent",
+      "type": "numeric",
+      "skills": ["computing.security.layers"],
+      "prompt": "Layer 1 lets 10% through, and layer 2 lets 20% through. If they fail independently, how many percent get through both?",
+      "answer": 2,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Multiply the shares.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.1 × 0.2 = 0.02. If both have the same weak spot, it can be as much as 10%.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "Shares that follow each other are multiplied."
+        },
+        {
+          "answer": 10,
+          "feedback": "This is only the first layer."
+        }
+      ]
+    },
+    {
+      "id": "check-log",
+      "type": "choice",
+      "skills": ["computing.security.respond"],
+      "prompt": "What do you need a log for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to see afterwards who did what, and when"
+        },
+        {
+          "id": "b",
+          "text": "to keep strangers out",
+          "feedback": "It stops nobody. It shows what happened."
+        },
+        {
+          "id": "c",
+          "text": "to bring back lost files",
+          "feedback": "For this, you need a backup."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is written in it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With it, you notice what is unusual, and find out how it began.",
+      "difficulty": 2.7,
+      "sources": ["csf-small", "nist-ir"]
+    },
+    {
+      "id": "check-cable",
+      "type": "choice",
+      "skills": ["computing.security.respond"],
+      "prompt": "A computer in a school is locking files on other computers. What is the first step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to call the parents of all children",
+          "feedback": "Later. Now it is spreading."
+        },
+        {
+          "id": "b",
+          "text": "to take it off the network"
+        },
+        {
+          "id": "c",
+          "text": "to restore the files",
+          "feedback": "They would be locked again."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What must not go on?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Stop the spread first.",
+      "difficulty": 2.7,
+      "sources": ["cisa-list"]
+    },
+    {
+      "id": "check-lost-days",
+      "type": "numeric",
+      "skills": ["computing.security.respond"],
+      "prompt": "Backups are made each day at midnight. A stranger got in on day 10, at 6 in the evening. This was noticed on day 14, at 6 in the morning. How many hours lie between the last clean backup and the moment when it was noticed?",
+      "answer": 102,
+      "unit": "hours",
+      "hints": [
+        {
+          "text": "Which was the last midnight before the stranger came?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The last clean one is from the start of day 10. To day 14, 6 a.m., it is 4 × 24 + 6 = 102 hours.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 84,
+          "feedback": "This is counted from the moment when the stranger came."
+        },
+        {
+          "answer": 78,
+          "feedback": "The backup of day 11 was made after the stranger came."
+        }
+      ]
+    },
+    {
+      "id": "check-why-close",
+      "type": "choice",
+      "skills": ["computing.security.respond"],
+      "prompt": "Why do you close the way in *before* you restore the files?",
+      "options": [
+        {
+          "id": "a",
+          "text": "because copying the files would take too long otherwise",
+          "feedback": "The time is not the reason."
+        },
+        {
+          "id": "b",
+          "text": "because the law asks for this order",
+          "feedback": "The reason is a practical one."
+        },
+        {
+          "id": "c",
+          "text": "because the stranger could come back at once"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would happen if you did it the other way round?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A clean system with an open door is soon not clean any more.",
+      "difficulty": 3.2,
+      "sources": ["nist-ir"]
+    },
+    {
+      "id": "check-incident",
+      "type": "order",
+      "skills": ["computing.security.respond"],
+      "prompt": "Put the steps in the order in which they should happen.",
+      "entries": [
+        {
+          "id": "cut",
+          "text": "Isolate the server that is affected."
+        },
+        {
+          "id": "phone",
+          "text": "Call the team by phone."
+        },
+        {
+          "id": "fix",
+          "text": "Close the way in, and change the passwords."
+        },
+        {
+          "id": "test",
+          "text": "Check the backup for traces of the stranger."
+        },
+        {
+          "id": "back",
+          "text": "Restore the files."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What has to be true before the files come back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Isolate first. The backup is checked before it is used, and the door is closed before anything comes back.",
+      "difficulty": 3.7,
+      "sources": ["nist-ir", "cisa-list"]
+    },
+    {
+      "id": "check-review",
+      "type": "choice",
+      "skills": ["computing.security.respond"],
+      "prompt": "After an incident, a hospital makes a list of ten changes. Half a year later, none has been made. What was missing most likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a name and a date for each change"
+        },
+        {
+          "id": "b",
+          "text": "a longer list with more changes",
+          "feedback": "Ten are more than enough."
+        },
+        {
+          "id": "c",
+          "text": "someone to blame for the incident",
+          "feedback": "Blame changes no network."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who should have done it, and by when?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What belongs to all belongs to nobody. Three changes with a name and a date are worth more than ten without.",
+      "difficulty": 3.7,
+      "sources": ["nist-ir"]
+    }
+  ]
+}

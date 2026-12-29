@@ -1,0 +1,543 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "listen-check",
+  "minutes": 20,
+  "title": "Show what you can do",
+  "summary": "Fifteen questions about main ideas, reasons, discussions, and talks that fit.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "main",
+      "title": "Main ideas",
+      "domains": ["ela.speaking.heard-main-ideas"],
+      "floor": 0.15
+    },
+    {
+      "id": "reasons",
+      "title": "Reasons and questions",
+      "domains": ["ela.speaking.heard-reasons"],
+      "floor": 0.15
+    },
+    {
+      "id": "discuss",
+      "title": "Talk together",
+      "domains": ["ela.speaking.build-on-others"],
+      "floor": 0.15
+    },
+    {
+      "id": "fit",
+      "title": "Show it and say it",
+      "domains": ["ela.speaking.speak-to-fit"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-main",
+      "type": "choice",
+      "skills": ["ela.speaking.heard-main-ideas"],
+      "prompt": "Speaker: “In our town, old bikes are not thrown away. Volunteers repair them. Then people who need a bike get one.” What is the talk **mostly** about?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bikes have two wheels.",
+          "feedback": "Did the speaker say that?"
+        },
+        {
+          "id": "b",
+          "text": "Volunteers work hard.",
+          "feedback": "That is about one part only."
+        },
+        {
+          "id": "c",
+          "text": "Old bikes get a second life."
+        },
+        {
+          "id": "d",
+          "text": "Towns throw many things away.",
+          "feedback": "Is that what the speaker says about bikes?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens to the old bikes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bikes are repaired, and then somebody rides them again.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-fact",
+      "type": "choice",
+      "skills": ["ela.speaking.heard-main-ideas"],
+      "prompt": "Main idea: “Our river is cleaner now.” Which fact backs it up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fish have come back to it."
+        },
+        {
+          "id": "b",
+          "text": "It flows past the school and the park.",
+          "feedback": "Does that show that it is clean?"
+        },
+        {
+          "id": "c",
+          "text": "Its name is Blue River.",
+          "feedback": "Does a name show that it is clean?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would be different in a cleaner river?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Fish that come back show that the water is better.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-own-words",
+      "type": "choice",
+      "skills": ["ela.speaking.heard-main-ideas"],
+      "prompt": "Speaker: “The old tower is closed because stones are falling from it.” Which one says this in **new words** and stays true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The old tower is closed because stones are falling from it.",
+          "feedback": "Compare it with what the speaker said."
+        },
+        {
+          "id": "b",
+          "text": "You cannot go into the tower, since pieces of it are coming down."
+        },
+        {
+          "id": "c",
+          "text": "The tower has fallen down.",
+          "feedback": "Did the speaker say that?"
+        },
+        {
+          "id": "d",
+          "text": "The tower is too old for visitors.",
+          "feedback": "Is its age the reason that was given?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "It has to be true, and it has to be new.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The fact is the same, and the words are new.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-true",
+      "type": "choice",
+      "skills": ["ela.speaking.heard-main-ideas"],
+      "prompt": "Speaker: “Most of the seeds came up.” Which student **changed** what the speaker said?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“More than half of the seeds came up.”",
+          "feedback": "That is what “most” means."
+        },
+        {
+          "id": "b",
+          "text": "“All the seeds came up.”"
+        },
+        {
+          "id": "c",
+          "text": "“The larger part of the seeds came up.”",
+          "feedback": "“The larger part” means the same as “most.”"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at the small word at the start.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Most” is not “all.”",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-claim",
+      "type": "choice",
+      "skills": ["ela.speaking.heard-reasons"],
+      "prompt": "“We should get a second bus. The first one is so full that children have to stand.” Which part is the **reason**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "We should get a second bus.",
+          "feedback": "That is what the speaker wants."
+        },
+        {
+          "id": "b",
+          "text": "Children have to stand."
+        },
+        {
+          "id": "c",
+          "text": "There is a school.",
+          "feedback": "Did the speaker say that?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Ask: why?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The full bus is why the speaker wants a second one.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-weak",
+      "type": "choice",
+      "skills": ["ela.speaking.heard-reasons"],
+      "prompt": "A speaker wants the pool to stay open longer. Which reason is the **weakest**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sixty people had to go home last Saturday.",
+          "feedback": "You can check the number."
+        },
+        {
+          "id": "b",
+          "text": "Many people work until six o’clock.",
+          "feedback": "You can ask them."
+        },
+        {
+          "id": "c",
+          "text": "The pool in the next town is open until nine.",
+          "feedback": "You can look that up."
+        },
+        {
+          "id": "d",
+          "text": "It is simply a great idea."
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Which one gives no reason at all?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says that the idea is good, but not why.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-questions",
+      "type": "multi",
+      "skills": ["ela.speaking.heard-reasons"],
+      "prompt": "A speaker says: “Our new playground is much safer.” Which questions help you to **check** this? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "How many children were hurt there before, and how many now?"
+        },
+        {
+          "id": "b",
+          "text": "What color are the new swings?",
+          "feedback": "Does a color make a swing safe?"
+        },
+        {
+          "id": "c",
+          "text": "What is different about the new ground under the swings?"
+        },
+        {
+          "id": "d",
+          "text": "Who likes the playground best?",
+          "feedback": "Does that tell you if it is safe?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which answers would tell you something about safety?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both ask for facts about safety.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-gap",
+      "type": "choice",
+      "skills": ["ela.speaking.heard-reasons"],
+      "prompt": "“Let us sell cakes for the class trip. We need 100 dollars.” What did the speaker **leave out** that matters most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how much money the cakes would bring in"
+        },
+        {
+          "id": "b",
+          "text": "what day of the week it is today",
+          "feedback": "Would that tell you if the plan works?"
+        },
+        {
+          "id": "c",
+          "text": "which cake tastes best to the speaker",
+          "feedback": "Would that tell you if the plan works?"
+        },
+        {
+          "id": "d",
+          "text": "who will sit next to whom on the bus trip",
+          "feedback": "Would that tell you if the plan works?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What must you know to see if the plan works?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If you do not know what the cakes bring in, you cannot tell if you will get 100 dollars.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-prepare",
+      "type": "choice",
+      "skills": ["ela.speaking.build-on-others"],
+      "prompt": "Tomorrow your group will talk about recycling. What is the best way to get ready?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Find out what happens to our trash, and bring notes."
+        },
+        {
+          "id": "b",
+          "text": "Do nothing, so that everything tomorrow is a surprise.",
+          "feedback": "What will you have to say?"
+        },
+        {
+          "id": "c",
+          "text": "Practice how to talk over all the others in the group.",
+          "feedback": "Will the group hear everyone?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What helps the group most?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Then you have something to add.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-build",
+      "type": "choice",
+      "skills": ["ela.speaking.build-on-others"],
+      "prompt": "Tom says: “The hall is cold in winter.” Which answer **builds on** this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“I got new boots.”",
+          "feedback": "Is that about the hall?"
+        },
+        {
+          "id": "b",
+          "text": "“Yes, and the big door never shuts.”"
+        },
+        {
+          "id": "c",
+          "text": "“You said that last week.”",
+          "feedback": "Does that bring the talk any further?"
+        },
+        {
+          "id": "d",
+          "text": "“Winter begins in December, as we all know.”",
+          "feedback": "Is that about the hall?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one is about the cold hall?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It agrees and adds a reason why the hall is cold.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-unclear",
+      "type": "choice",
+      "skills": ["ela.speaking.build-on-others"],
+      "prompt": "Someone in your group says something that you do not understand. What is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nod, so that no one notices.",
+          "feedback": "Will you understand it then?"
+        },
+        {
+          "id": "b",
+          "text": "Say that it makes no sense to you at all.",
+          "feedback": "Would that help the speaker?"
+        },
+        {
+          "id": "c",
+          "text": "Ask: “Can you say more about that?”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How can you find out what was meant?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The speaker can explain, and others may have wondered, too.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-change",
+      "type": "choice",
+      "skills": ["ela.speaking.build-on-others"],
+      "prompt": "At first Sara wanted a cat for the class. Then she heard that Omar cannot breathe well near cats. Which sentence shows that she **listened**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“I still want a cat, so let us vote right now.”",
+          "feedback": "What about Omar?"
+        },
+        {
+          "id": "b",
+          "text": "“Omar should stay home.”",
+          "feedback": "Is that fair to Omar?"
+        },
+        {
+          "id": "c",
+          "text": "“Now I think fish would be better for us all.”"
+        },
+        {
+          "id": "d",
+          "text": "“Cats are the best, and I have three of them.”",
+          "feedback": "What about Omar?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did she learn from the talk?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She took what she heard and changed her mind.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-visual",
+      "type": "choice",
+      "skills": ["ela.speaking.speak-to-fit"],
+      "prompt": "You tell the class how the number of birds on a lake changed in ten years. What should you show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a photo of one bird",
+          "feedback": "Can you see a change in one photo?"
+        },
+        {
+          "id": "b",
+          "text": "a map that shows the way from the school to the lake",
+          "feedback": "Does that show a change?"
+        },
+        {
+          "id": "c",
+          "text": "a drawing of your family",
+          "feedback": "Does that show birds?"
+        },
+        {
+          "id": "d",
+          "text": "a graph with the number for each year"
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "What changes in your talk?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A graph shows how the number goes up or down.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-formal",
+      "type": "choice",
+      "skills": ["ela.speaking.speak-to-fit"],
+      "prompt": "You write a report on otters and read it to the class. Which sentence fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Otters are gonna eat, like, tons of stuff.",
+          "feedback": "You might say that to a friend."
+        },
+        {
+          "id": "b",
+          "text": "Sea otters eat a lot of food each day."
+        },
+        {
+          "id": "c",
+          "text": "Otters. So cool.",
+          "feedback": "Does that tell what they do?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one could stand in a book?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a whole sentence, and it has no words of quick talk in it.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-pause",
+      "type": "choice",
+      "skills": ["ela.speaking.speak-to-fit"],
+      "prompt": "Mia gives a talk. Her main point comes in the middle, and she says it very fast. What should she change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Say that part slowly, and then stop for a moment."
+        },
+        {
+          "id": "b",
+          "text": "Say all the other parts of the talk even faster, too.",
+          "feedback": "Would that help the listeners?"
+        },
+        {
+          "id": "c",
+          "text": "Leave the main point out of the talk.",
+          "feedback": "What would the talk be about then?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do listeners need at the most important place?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You cannot turn back a page when you listen. So listeners need time for the main point.",
+      "difficulty": -0.1
+    }
+  ]
+}

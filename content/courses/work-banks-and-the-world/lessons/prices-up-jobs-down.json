@@ -1,0 +1,213 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "prices-up-jobs-down",
+  "title": "Prices and jobs",
+  "summary": "Explain inflation, deflation and unemployment.",
+  "skills": ["social-studies.economics.prices-and-jobs"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-insurance",
+        "type": "choice",
+        "skills": ["social-studies.economics.money-helpers"],
+        "prompt": "What is a **premium**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "money that a bank lends to you for a new machine",
+            "feedback": "That is a loan."
+          },
+          {
+            "id": "b",
+            "text": "a prize for good work",
+            "feedback": "Think of insurance."
+          },
+          {
+            "id": "c",
+            "text": "what you pay again and again for insurance"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which helper asks for a premium?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You pay it so that the company helps if something goes wrong.",
+        "difficulty": 0,
+        "sources": ["naic"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "The same basket",
+      "image": {
+        "src": "media/same-basket.svg",
+        "alt": "A year ago, a basket cost 10 cedis. Today the same basket costs 11 cedis."
+      },
+      "body": "Esi buys the same basket of food each month. A year ago it cost 10 cedis. Now it costs 11. The basket is the same. We made up the numbers."
+    },
+    {
+      "id": "inflation",
+      "type": "text",
+      "title": "Up and down",
+      "body": "If the prices of *most* things keep rising, we call it **inflation**. Then the same money buys less. If prices keep falling, we call it **deflation**. One thing that gets more expensive is not inflation yet.",
+      "sources": ["stl-inflation"]
+    },
+    {
+      "id": "unemployment",
+      "type": "text",
+      "title": "Who is unemployed?",
+      "body": "A person is **unemployed** if this person has no job, can work, and is looking for a job. A child, or a grandfather who has stopped working, has no job either. But they are not looking for one. So we do not count them.",
+      "sources": ["bls-unemp"]
+    },
+    {
+      "id": "link",
+      "type": "text",
+      "title": "One thing touches another",
+      "body": "Prices and jobs touch each other. If many people lose their jobs, they buy fewer bags. Then Mother sells less. If prices rise and pay stays the same, families can buy less, too.",
+      "sources": ["clev-inflation", "bls-unemp"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Mother earned 100 cedis a week, and food for a week cost 50. Now she earns 105, and the same food costs 60. Is she better off?",
+      "work": ["Before: 100 − 50 = 50 left.", "Now: 105 − 60 = 45 left."],
+      "answer": "No. She earns more, but she has less left, because prices rose faster than her pay."
+    },
+    {
+      "id": "try-inflation",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-inflation",
+        "type": "choice",
+        "skills": ["social-studies.economics.prices-and-jobs"],
+        "prompt": "Which one is **inflation**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A storm ruins the tomatoes, and tomatoes cost more for a week.",
+            "feedback": "Is that most things, or just one?"
+          },
+          {
+            "id": "b",
+            "text": "Food, clothes, bus rides, and most other things cost more each year."
+          },
+          {
+            "id": "c",
+            "text": "A shop has a sale, and shoes cost less.",
+            "feedback": "Do prices go up here?"
+          },
+          {
+            "id": "d",
+            "text": "Kofi buys a more expensive phone.",
+            "feedback": "Did the prices change, or did he choose another phone?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look for **most** prices, over a long time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Prices in general keep rising, not only one price for a short time.",
+        "difficulty": 0,
+        "sources": ["stl-inflation"]
+      },
+      "others": [
+        {
+          "id": "deflation-word",
+          "type": "choice",
+          "skills": ["social-studies.economics.prices-and-jobs"],
+          "prompt": "Over a year, the prices of most things **fall**. What is this called?",
+          "options": [
+            {
+              "id": "a",
+              "text": "deflation"
+            },
+            {
+              "id": "b",
+              "text": "inflation",
+              "feedback": "That is when prices rise."
+            },
+            {
+              "id": "c",
+              "text": "unemployment",
+              "feedback": "That is about jobs."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "It is the opposite of inflation.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Deflation is the opposite of inflation.",
+          "difficulty": -0.5,
+          "sources": ["stl-inflation"]
+        },
+        {
+          "id": "who-counts",
+          "type": "choice",
+          "skills": ["social-studies.economics.prices-and-jobs"],
+          "prompt": "Which person is counted as **unemployed**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mr. Boateng, 75, who stopped working ten years ago to enjoy his garden",
+              "feedback": "Is he looking for a job?"
+            },
+            {
+              "id": "b",
+              "text": "Abena, 9, who goes to school",
+              "feedback": "Is she looking for a job?"
+            },
+            {
+              "id": "c",
+              "text": "Yaw, whose factory closed, and who asks for work each day"
+            },
+            {
+              "id": "d",
+              "text": "Efua, who works two days a week",
+              "feedback": "Does she have a job?"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "No job, able to work, and looking.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "He has no job, he can work, and he is looking.",
+          "difficulty": 0.5,
+          "sources": ["bls-unemp"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Then and now",
+      "problem": "Ask someone older: what did bread or a bus ride cost when you were a child? What has changed, besides the price?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What does it cost now?", "Did people also earn a different amount?"],
+      "answer": "“My aunt paid much less for a bus ride. But she also earned much less in her first job. So I have to look at both.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: costs that no one put on the price tag."
+    }
+  ]
+}

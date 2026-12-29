@@ -1,0 +1,241 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-bus-stop-plan",
+  "minutes": 15,
+  "title": "The bus stop plan",
+  "summary": "Put changes in order, build a plan step by step, and count the votes.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "social-studies.civics.change-society",
+    "social-studies.civics.how-policies-grow",
+    "social-studies.inquiry.plan-action"
+  ],
+  "difficulty": 0,
+  "goal": "Help the class in Fern Hill.\n\n1. *Learn from others.* Lay the four event cards on the timeline, from the earliest to the latest.\n2. *Make a plan.* Lay the five “Step” cards on the rack “Plan,” from the first step to the last.\n3. *Vote.* The class next door has 26 children, and it votes, too. The trees get 5 votes, and the umbrellas get 6. All the others vote for the letter. On the chart “Votes,” set bar 1 for trees, bar 2 for umbrellas, and bar 3 for the letter.\n4. *Who can do it?* Put the one who can allow a roof on the street on the tray “We ask.”",
+  "materials": [
+    {
+      "id": "line",
+      "name": "Timeline",
+      "equipment": "timeline"
+    },
+    {
+      "id": "kenya",
+      "name": "“Women in Kenya begin to plant trees, 1977”",
+      "equipment": "event-card",
+      "values": {
+        "year": 1977
+      }
+    },
+    {
+      "id": "zealand",
+      "name": "“Women win the vote in New Zealand, 1893”",
+      "equipment": "event-card",
+      "values": {
+        "year": 1893
+      }
+    },
+    {
+      "id": "disability",
+      "name": "“A US law protects people with disabilities, 1990”",
+      "equipment": "event-card",
+      "values": {
+        "year": 1990
+      }
+    },
+    {
+      "id": "montgomery",
+      "name": "“The bus boycott in Montgomery begins, 1955”",
+      "equipment": "event-card",
+      "values": {
+        "year": 1955
+      }
+    },
+    {
+      "id": "plan-rack",
+      "name": "Rack “Plan”",
+      "equipment": "row"
+    },
+    {
+      "id": "again",
+      "name": "Step: “Look again: does the roof help?”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "ideas",
+      "name": "Step: “List ideas, and ask the people who wait.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "decide",
+      "name": "Step: “Choose one idea.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "find",
+      "name": "Step: “Count who waits, and when.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "try",
+      "name": "Step: “Try it at one bus stop.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "votes",
+      "name": "Chart “Votes”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 16,
+        "step": 1
+      }
+    },
+    {
+      "id": "we-ask",
+      "name": "Tray “We ask”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "council",
+      "name": "The town council",
+      "equipment": "word-card"
+    },
+    {
+      "id": "lang",
+      "name": "Old Mrs. Lang",
+      "equipment": "word-card"
+    },
+    {
+      "id": "baker",
+      "name": "The baker at the corner",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "learn",
+      "title": "Learn from others",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "lay-line",
+          "instruction": "Lay the four event cards on the timeline, from the earliest to the latest. Then check.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "zealand-montgomery-kenya-disability"
+          },
+          "hint": "The year is on each card.",
+          "feedback": "Read the years. The smallest number comes first, on the left."
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "Make a plan",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "lay-plan",
+          "instruction": "Lay the five “Step” cards on the rack “Plan,” from the first to the last. Then check.",
+          "action": "set",
+          "target": "plan-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "find-ideas-decide-try-again"
+          },
+          "hint": "What do you have to know before you can have good ideas? What can you do only at the very end?",
+          "feedback": "Find out first. Ideas come before you choose. You can only look again at something that you have tried."
+        }
+      ]
+    },
+    {
+      "id": "vote",
+      "title": "Count the votes",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-trees",
+          "instruction": "Set bar 1 to the votes for the trees. Then check.",
+          "action": "set",
+          "target": "votes",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 5
+          },
+          "hint": "Read the goal again.",
+          "feedback": "Bar 1 is for the trees: 5 votes."
+        },
+        {
+          "id": "bar-umbrellas",
+          "instruction": "Set bar 2 to the votes for the umbrellas. Then check.",
+          "action": "set",
+          "target": "votes",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 6
+          },
+          "hint": "Read the goal again.",
+          "feedback": "Bar 2 is for the umbrellas: 6 votes."
+        },
+        {
+          "id": "bar-letter",
+          "instruction": "All the others vote for the letter. Set bar 3. Then check.",
+          "action": "set",
+          "target": "votes",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 15
+          },
+          "hint": "26 children vote. Take away the trees and the umbrellas.",
+          "feedback": "5 and 6 are 11. How many of the 26 are left?"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Who can do it?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-council",
+          "instruction": "Who can allow a roof on the street? Put that card on the tray “We ask.”",
+          "action": "place",
+          "target": "council",
+          "to": "we-ask",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Who makes rules for the town and uses its tax money?",
+          "feedback": "Who makes decisions about the streets of a town?",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 15
+  },
+  "sources": ["nzhistory", "nps-montgomery", "nobel-maathai", "nps-disability"]
+}

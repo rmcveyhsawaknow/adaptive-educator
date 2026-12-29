@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "loans-by-branch",
+  "title": "Does a good average mean a fair bank?",
+  "industry": "banking-finance",
+  "skills": ["computing.data-ethics.fair-outcomes"],
+  "scenario": "A bank gives a yes to 60% of its customers in the city. In the country, the share is another one. The report to the board shows only the average of both, and counts it as the share for everyone. The same number of people ask in both places.",
+  "input": {
+    "ask": "How many percent get a yes in the country?",
+    "options": [
+      {
+        "label": "60%",
+        "result": 1,
+        "familiar": 1,
+        "says": "Both places are alike, so the average hides nothing."
+      },
+      {
+        "label": "48%",
+        "result": 0.8,
+        "familiar": 1,
+        "says": "The ratio is just at four fifths."
+      },
+      {
+        "label": "30%",
+        "result": 0.5,
+        "familiar": 1,
+        "says": "Half as often. In the average, it still looks like 45%."
+      },
+      {
+        "label": "15%",
+        "result": 0.25,
+        "familiar": 1,
+        "says": "A quarter as often. Nobody on the board has noticed."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Yes in the country for each yes in the city"
+  },
+  "method": {
+    "name": "Compare the shares",
+    "about": "Share in the country ÷ share in the city."
+  },
+  "familiar": {
+    "name": "Look at the average",
+    "about": "One number for all, so there is no gap to see."
+  },
+  "leavesOut": [
+    "The gap may have reasons that matter for a loan.",
+    "It may also be chance, if few people ask.",
+    "Those who never ask are not in the table."
+  ],
+  "numbers": "made-up"
+}

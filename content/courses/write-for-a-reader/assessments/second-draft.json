@@ -1,0 +1,920 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "second-draft",
+  "minutes": 40,
+  "title": "Show what you can do",
+  "summary": "Twenty-eight questions about readers, order, links, sentences, usage and revision.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "parts": [
+    {
+      "id": "subject",
+      "title": "Open up a subject",
+      "domains": ["ela.writing.open-up-a-subject"],
+      "floor": 0.12
+    },
+    {
+      "id": "links",
+      "title": "Links and words",
+      "domains": ["ela.writing.link-and-name"],
+      "floor": 0.15
+    },
+    {
+      "id": "sentences",
+      "title": "Sentences",
+      "domains": ["ela.language.shape-sentences"],
+      "floor": 0.09
+    },
+    {
+      "id": "usage",
+      "title": "Rules and choices",
+      "domains": ["ela.language.rules-and-choices"],
+      "floor": 0.15
+    },
+    {
+      "id": "revision",
+      "title": "Reader and revision",
+      "domains": ["ela.writing.revise-for-a-reader"],
+      "floor": 0.18
+    }
+  ],
+  "items": [
+    {
+      "id": "check-ice-first",
+      "type": "choice",
+      "skills": ["ela.writing.open-up-a-subject"],
+      "prompt": "**From a draft for a school website** (made up): “Ice floats. Fish live through the winter because of it. In water, things that are lighter for their size float. When water freezes, it takes up more room. So the lake freezes from the top, and the water below stays liquid.”\n\nWhich idea is the *bottom step*, on which the others stand?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fish live through the winter because of it.",
+          "feedback": "Because of what?"
+        },
+        {
+          "id": "b",
+          "text": "The lake freezes from the top.",
+          "feedback": "Why does it?"
+        },
+        {
+          "id": "c",
+          "text": "When water freezes, it takes up more room."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which idea explains why ice is lighter for its size?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More room for the same water means lighter for its size, so ice floats. All the rest follows.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-ice-heading",
+      "type": "choice",
+      "skills": ["ela.writing.open-up-a-subject"],
+      "prompt": "**From a draft for a school website** (made up): “Ice floats. Fish live through the winter because of it. In water, things that are lighter for their size float. When water freezes, it takes up more room. So the lake freezes from the top, and the water below stays liquid.”\n\nWhich *heading* tells a reader most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Why a lake freezes from the top"
+        },
+        {
+          "id": "b",
+          "text": "All about ice",
+          "feedback": "What about it?"
+        },
+        {
+          "id": "c",
+          "text": "Some facts and other things on fish in winter",
+          "feedback": "Which facts?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one tells you what you will know at the end?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names the exact question that the text answers.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-opening",
+      "type": "choice",
+      "skills": ["ela.writing.open-up-a-subject"],
+      "prompt": "Which *opening* prepares a reader best for a text on how a town finds leaks in its water pipes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pipes are long, round and hollow, and there are many of them.",
+          "feedback": "Does the reader know where the text is going?"
+        },
+        {
+          "id": "b",
+          "text": "Many leaks make no puddle. Follow a crew that finds them by ear, in three steps."
+        },
+        {
+          "id": "c",
+          "text": "This is a text about pipes and leaks. I chose it because we had to choose something for school.",
+          "feedback": "Would you read on?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one makes you ask “How?” and tells you what is coming?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names the problem and shows the path: a crew, by ear, three steps.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-define",
+      "type": "choice",
+      "skills": ["ela.writing.open-up-a-subject"],
+      "prompt": "A text for new gardeners uses the word “annual.” Many think that it means “a plant that comes back each year.” Which *definition* helps best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An annual is a kind of plant that many gardeners like and buy in spring.",
+          "feedback": "How does it differ from other plants?"
+        },
+        {
+          "id": "b",
+          "text": "An annual is the opposite of a perennial.",
+          "feedback": "What if they don’t know this word?"
+        },
+        {
+          "id": "c",
+          "text": "An annual lives for one year only, and does not come back."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one would stop the wrong idea?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says what it is, and stops the likely mistake.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-ending",
+      "type": "choice",
+      "skills": ["ela.writing.open-up-a-subject"],
+      "prompt": "A text explains how a small error in a map led a road crew to dig in the wrong place. Which *ending* follows from it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A line on a map costs nothing to check, and a hole in the wrong street costs a week."
+        },
+        {
+          "id": "b",
+          "text": "Maps can also be hung on a wall, where they look very nice.",
+          "feedback": "Does this come out of the story?"
+        },
+        {
+          "id": "c",
+          "text": "As I have said, the crew dug in the wrong place because of an error.",
+          "feedback": "What is new here?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one could make somebody act differently?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says what the story means for everybody who uses a map.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-graph",
+      "type": "choice",
+      "skills": ["ela.writing.open-up-a-subject"],
+      "prompt": "You want to show how the price of bread has *changed* over 50 years. What works best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a paragraph with all fifty prices",
+          "feedback": "How long would a reader need to see the change?"
+        },
+        {
+          "id": "b",
+          "text": "a line graph with one point for each year"
+        },
+        {
+          "id": "c",
+          "text": "a table that sorts the years by price",
+          "feedback": "What would you have to do to see how it changed over time?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What lets you see fifty numbers at one glance?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The eye follows the line up and down. A sentence next to it says what to look for.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-link-result",
+      "type": "choice",
+      "skills": ["ela.writing.link-and-name"],
+      "prompt": "“The well had run dry. ___, the family moved to town.” Which link fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Therefore"
+        },
+        {
+          "id": "b",
+          "text": "However",
+          "feedback": "Is the move a surprise after a dry well?"
+        },
+        {
+          "id": "c",
+          "text": "For example",
+          "feedback": "Is the move an example of a dry well?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the dry well lead to?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The move is the result.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-link-wrong",
+      "type": "choice",
+      "skills": ["ela.writing.link-and-name"],
+      "prompt": "“Solar panels work best when they are cool. *For example*, a clear, cold day in March can beat a hot one in July.” A reader finds the link odd. Why does “for example” *fit* after all?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because July is hotter than March in most places.",
+          "feedback": "That is true. But what does the link do?"
+        },
+        {
+          "id": "b",
+          "text": "Because the March day is one case of the rule."
+        },
+        {
+          "id": "c",
+          "text": "Because the two sentences say the opposite of each other.",
+          "feedback": "Then you would need “however.”"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is the second sentence a result, a turn, or a case?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First comes the rule, and then a case of it.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-lonely-this",
+      "type": "choice",
+      "skills": ["ela.writing.link-and-name"],
+      "prompt": "“The river changed its bed, and the mill lost its water. This surprised everyone.” What is the best repair for “This”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It surprised everyone.",
+          "feedback": "What is “it”?"
+        },
+        {
+          "id": "b",
+          "text": "This thing surprised everyone.",
+          "feedback": "Which thing?"
+        },
+        {
+          "id": "c",
+          "text": "This loss surprised everyone."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What was the surprise? Name it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Now the reader knows that the lost water was the surprise, and not the river.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-exact",
+      "type": "choice",
+      "skills": ["ela.writing.link-and-name"],
+      "prompt": "Which sentence is the most *exact*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bus is often quite late.",
+          "feedback": "How often, and how late?"
+        },
+        {
+          "id": "b",
+          "text": "The bus was ten minutes late on Monday."
+        },
+        {
+          "id": "c",
+          "text": "The bus kind of has a problem with being on time.",
+          "feedback": "What does “kind of” tell you?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one could you check?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The reader can check it, and can’t take it for something else.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-term",
+      "type": "choice",
+      "skills": ["ela.writing.link-and-name"],
+      "prompt": "A repair guide says: “Loosen the *lock nut*. Turn the nut to the left. Then take off the fastener.” All three mean the same part. What should the writer do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use a fourth word in the title, so that readers learn even more words.",
+          "feedback": "Would a reader find the part faster?"
+        },
+        {
+          "id": "b",
+          "text": "Take out the term “lock nut,” because it is too hard for a beginner.",
+          "feedback": "Which word would tell the reader what to buy or look up?"
+        },
+        {
+          "id": "c",
+          "text": "Say “lock nut” each time, and show it in a picture once."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would you look for on the machine after each sentence?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One thing, one name. The picture explains the term, so it can stay.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-parallel",
+      "type": "choice",
+      "skills": ["ela.language.shape-sentences"],
+      "prompt": "Which sentence has parts that match?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She likes to read, swimming, and chess games.",
+          "feedback": "Say the three parts one after another."
+        },
+        {
+          "id": "b",
+          "text": "She likes reading, swimming, and playing chess."
+        },
+        {
+          "id": "c",
+          "text": "She likes reading, to swim, and that she plays chess.",
+          "feedback": "Say the three parts one after another."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one has a beat?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Three times, the same form with *-ing*.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-pair",
+      "type": "choice",
+      "skills": ["ela.language.shape-sentences"],
+      "prompt": "“You can pay either with cash or a card.” Which repair makes the pair *match*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You can pay with either cash or a card."
+        },
+        {
+          "id": "b",
+          "text": "Either you can pay with cash or a card.",
+          "feedback": "What stands after “either”? And after “or”?"
+        },
+        {
+          "id": "c",
+          "text": "You can either pay with cash or a card.",
+          "feedback": "What stands after “either”? And after “or”?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look at the word right after “either” and right after “or.”",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "After “either” and after “or” now comes a thing: “cash,” “a card.”",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-main-clause",
+      "type": "choice",
+      "skills": ["ela.language.shape-sentences"],
+      "prompt": "You want to stress that the *patient lived*. Which sentence does that best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The patient, who lived, had been under the ice for ten minutes.",
+          "feedback": "Which part is the main clause?"
+        },
+        {
+          "id": "b",
+          "text": "The patient had been under the ice for ten minutes, though alive in the end.",
+          "feedback": "What does the main clause say?"
+        },
+        {
+          "id": "c",
+          "text": "Although the patient had been under the ice for ten minutes, they lived."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which part can stand alone, and what does it say?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "That they lived stands in the main clause, at the end, where it weighs most.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-marks-right",
+      "type": "multi",
+      "skills": ["ela.language.shape-sentences"],
+      "prompt": "Which sentences use the semicolon or the colon *right*? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The tide was low; the boats lay on the sand."
+        },
+        {
+          "id": "b",
+          "text": "We need: rope, tape, and a knife.",
+          "feedback": "Is “We need” a whole sentence?"
+        },
+        {
+          "id": "c",
+          "text": "One thing was clear: nobody had locked the gate."
+        },
+        {
+          "id": "d",
+          "text": "Because the tide was low; we walked.",
+          "feedback": "Can the first part stand alone?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Cover what comes after the mark. Is the first part finished?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "On both sides of a semicolon stands a whole sentence. Before a colon, too, stands a whole sentence.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-therefore",
+      "type": "choice",
+      "skills": ["ela.language.shape-sentences"],
+      "prompt": "Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The last ferry leaves at six, therefore, we can’t stay for dinner.",
+          "feedback": "Is a comma strong enough between two whole sentences?"
+        },
+        {
+          "id": "b",
+          "text": "The last ferry leaves at six; therefore, we can’t stay for dinner."
+        },
+        {
+          "id": "c",
+          "text": "The last ferry leaves at six, therefore we; can’t stay for dinner.",
+          "feedback": "Can “can’t stay for dinner” stand alone?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where does the second sentence begin?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two whole sentences, joined by a semicolon. “Therefore” opens the second one.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-phrase",
+      "type": "choice",
+      "skills": ["ela.language.shape-sentences"],
+      "prompt": "“The runner crossed the line. Her arms were in the air.” Which version turns the second sentence into a *phrase*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The runner crossed the line, her arms in the air."
+        },
+        {
+          "id": "b",
+          "text": "The runner, who had her arms in the air, crossed the line.",
+          "feedback": "“Who had” has a subject and a verb. What is that?"
+        },
+        {
+          "id": "c",
+          "text": "The runner crossed the line; her arms were in the air.",
+          "feedback": "Can the second part still stand alone?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "In which one has the second part lost its verb?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Her arms in the air” has a noun, but no verb of its own. It is an absolute phrase: a second picture next to the first.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-vary",
+      "type": "choice",
+      "skills": ["ela.language.shape-sentences"],
+      "prompt": "“We packed the car. We locked the house. We drove all night. The hotel was closed.” The writer wants the *closed hotel* to hit the reader. Which version does that best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "We packed the car, locked the house, drove all night, and then the hotel was closed when we came to it.",
+          "feedback": "Where does the surprise stand, and how much room does it get?"
+        },
+        {
+          "id": "b",
+          "text": "The hotel was closed. We had packed the car. We had locked the house. We had driven all night.",
+          "feedback": "What do you feel at the end?"
+        },
+        {
+          "id": "c",
+          "text": "We packed the car, locked the house, and drove all night. The hotel was closed."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one ends with a short, hard stop after a long run?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One long sentence carries you along like the drive. Then a short one stops you.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-core",
+      "type": "choice",
+      "skills": ["ela.language.shape-sentences"],
+      "prompt": "“The letter that Ruth had hidden, folded twice, under a loose board in the attic, was, when the house was sold, still there.” What is the *core*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ruth had hidden the letter.",
+          "feedback": "That is in the clause that begins with “that.”"
+        },
+        {
+          "id": "b",
+          "text": "The letter was still there."
+        },
+        {
+          "id": "c",
+          "text": "The house was sold.",
+          "feedback": "That is in the clause that begins with “when.”"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Find the main subject. Which verb belongs to it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rest tells you which letter, how and where it was hidden, and when.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-custom",
+      "type": "choice",
+      "skills": ["ela.language.rules-and-choices"],
+      "prompt": "A guide of 1920 calls a word “bad English.” New guides accept it, and careful writers use it every day. What has changed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nothing, since a word that was once wrong stays wrong",
+          "feedback": "What do guides look at?"
+        },
+        {
+          "id": "b",
+          "text": "the law on how words may be used",
+          "feedback": "Is there such a law?"
+        },
+        {
+          "id": "c",
+          "text": "the custom of the people who use the language"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who decides if a word is right?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Usage is what people agree on. The guides follow it.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-old-rule",
+      "type": "choice",
+      "skills": ["ela.language.rules-and-choices"],
+      "prompt": "“You may never start a sentence with *But*,” says a friend. You find such sentences in good newspapers and in many old books. What do you conclude?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a custom that many good writers do not follow."
+        },
+        {
+          "id": "b",
+          "text": "All these writers have made the same mistake for centuries.",
+          "feedback": "How likely is it that all of them were wrong?"
+        },
+        {
+          "id": "c",
+          "text": "Newspapers can write what they want, but books can’t.",
+          "feedback": "You found it in both."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is the evidence on how people really write?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What careful writers do is the evidence for usage. For a strict reader, you can still choose another word.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-guide",
+      "type": "choice",
+      "skills": ["ela.language.rules-and-choices"],
+      "prompt": "A museum’s guide says: “Use *people*, not *persons*. Spell out numbers below 10. Write *percent*, not *%*.” Which sentence follows it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only 8 people, or 5 percent, came by bus.",
+          "feedback": "Check the first number."
+        },
+        {
+          "id": "b",
+          "text": "Only eight people, or 5 percent, came by bus."
+        },
+        {
+          "id": "c",
+          "text": "Only eight persons, or 5%, came by bus.",
+          "feedback": "Check “persons” and “%.”"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Go through the three rules one by one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Eight* is spelled out, and *people* and *percent* are right. (With percent, this museum keeps the figure.)",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-lookup",
+      "type": "choice",
+      "skills": ["ela.language.rules-and-choices"],
+      "prompt": "You are not sure if it is “a lot” or “alot.” What is the surest way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "asking the person next to you",
+          "feedback": "What if they are not sure, either?"
+        },
+        {
+          "id": "b",
+          "text": "choosing the one that looks shorter",
+          "feedback": "Does length tell you what is right?"
+        },
+        {
+          "id": "c",
+          "text": "looking it up in a dictionary"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who has checked it already?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It takes seconds. (It is “a lot.”)",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-checker",
+      "type": "choice",
+      "skills": ["ela.language.rules-and-choices"],
+      "prompt": "A spelling checker marks nothing in “We will meat at the plaice by the key.” The writer should *also*…",
+      "options": [
+        {
+          "id": "a",
+          "text": "read the text aloud, word by word, for its meaning."
+        },
+        {
+          "id": "b",
+          "text": "run the same checker twice, to be on the safe side.",
+          "feedback": "Would it find something new?"
+        },
+        {
+          "id": "c",
+          "text": "replace every word that has a twin with a longer one.",
+          "feedback": "Would the text get clearer?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can’t a checker see?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Meat*, *plaice* and *key* are all real words. Only the meaning shows that *meet*, *place* and perhaps *quay* were meant.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-reader",
+      "type": "choice",
+      "skills": ["ela.writing.revise-for-a-reader"],
+      "prompt": "You write a card for hotel guests on how to use the shower. Many don’t speak much English. What helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a friendly story about the hotel",
+          "feedback": "Would the water get warm?"
+        },
+        {
+          "id": "b",
+          "text": "a drawing with two arrows, “hot” and “cold”"
+        },
+        {
+          "id": "c",
+          "text": "long sentences, so that nothing is left out",
+          "feedback": "Would they understand them?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the guest want to do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The task is small, and the reader is in a hurry and knows few words.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-outline",
+      "type": "choice",
+      "skills": ["ela.writing.revise-for-a-reader"],
+      "prompt": "A reverse outline of a guide for the town: “1 tells how to plant a street tree. 2 says why the town needs trees. 3 tells how to choose one. 4 tells how to water it.” Which change helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cut 4, because everybody knows how to water a tree.",
+          "feedback": "Does everybody? What happens to the tree if they don’t?"
+        },
+        {
+          "id": "b",
+          "text": "Move 4 to the front, because trees need water most of all.",
+          "feedback": "Which tree? Do they have one yet?"
+        },
+        {
+          "id": "c",
+          "text": "Move 2 to the front, and then 3, so that planting comes after choosing."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you do before you plant a tree?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Why, which one, planting, watering: now the guide follows what a person would do.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-note",
+      "type": "choice",
+      "skills": ["ela.writing.revise-for-a-reader"],
+      "prompt": "A test reader writes: “I stopped at the third step.” What is the best next move?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask what was unclear there, and rewrite this step."
+        },
+        {
+          "id": "b",
+          "text": "Cut the third step, so that nobody can stop there.",
+          "feedback": "What if the step is needed?"
+        },
+        {
+          "id": "c",
+          "text": "Tell the reader to read more carefully next time.",
+          "feedback": "Will you stand next to every reader?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the note tell you, and what does it not tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The reader shows you where it hurts. Find out why, and then cure it.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-big-small",
+      "type": "choice",
+      "skills": ["ela.writing.revise-for-a-reader"],
+      "prompt": "You have one evening for a draft of ten pages. The reader needs a decision: repair the roof, or build a new one. Your answer stands on page 9. What do you do *first*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Read all pages for typing errors, because these look careless.",
+          "feedback": "Would the reader find your answer sooner?"
+        },
+        {
+          "id": "b",
+          "text": "Move the answer and its main reason to page 1."
+        },
+        {
+          "id": "c",
+          "text": "Shorten every sentence a little, from the first page to the last.",
+          "feedback": "What if whole pages have to go?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the reader need, and where is it now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The biggest change comes first. Once the answer stands in front, you see which pages still do some work.",
+      "difficulty": 2.45
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "patients-without-a-visit",
+  "title": "Who is missing from the list?",
+  "industry": "healthcare",
+  "skills": ["computing.data-work.query"],
+  "scenario": "A doctor’s office has 400 patients in its database. It wants to call all of them once this year. A program joins the patients with their visits and prints one line for each patient it finds. Some patients had no visit this year.",
+  "input": {
+    "ask": "How many patients had no visit this year?",
+    "options": [
+      {
+        "label": "None",
+        "result": 400,
+        "familiar": 400,
+        "says": "Each patient finds a visit, so both ways agree."
+      },
+      {
+        "label": "40 patients",
+        "result": 400,
+        "familiar": 360,
+        "says": "Those who are missing are the ones who most need a call."
+      },
+      {
+        "label": "150 patients",
+        "result": 400,
+        "familiar": 250,
+        "says": "More than a third is missing, and no error appears."
+      },
+      {
+        "label": "300 patients",
+        "result": 400,
+        "familiar": 100,
+        "says": "Most of the patients would never be called."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Patients on the list",
+    "unit": "patients"
+  },
+  "method": {
+    "name": "Keep all patients",
+    "about": "Patients LEFT JOIN visits. Without a visit, the cells on the right are NULL."
+  },
+  "familiar": {
+    "name": "Join only what matches",
+    "about": "Patients JOIN visits. Without a visit, there is no row."
+  },
+  "leavesOut": [
+    "Some patients have moved away.",
+    "A phone number can be wrong.",
+    "Some patients do not want to be called."
+  ],
+  "numbers": "made-up"
+}

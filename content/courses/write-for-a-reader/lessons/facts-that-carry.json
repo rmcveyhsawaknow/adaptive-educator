@@ -1,0 +1,310 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "facts-that-carry",
+  "title": "Facts that carry",
+  "summary": "Choose the facts that a reader needs, define hard words, and end with what follows.",
+  "skills": ["ela.writing.open-up-a-subject"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-fact",
+        "type": "choice",
+        "skills": ["ela.writing.explain-with-a-plan"],
+        "prompt": "A text explains why a bridge has gaps between its plates. Which sentence helps?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The bridge is painted green.",
+            "feedback": "Does the color explain the gaps?"
+          },
+          {
+            "id": "b",
+            "text": "The bridge is very beautiful at night.",
+            "feedback": "Is that about the gaps?"
+          },
+          {
+            "id": "c",
+            "text": "Steel gets longer when it is warm."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one answers “why gaps”?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It gives the reason for the gaps.",
+        "difficulty": 1.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Twenty facts, five places",
+      "body": "You have found twenty facts about the leap day. Do not use them all. A fact earns its place if it helps *this* reader with *this* question. The more you know, the harder it is to leave things out."
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Five kinds",
+      "body": "Five kinds of material can carry an idea:\n\n- a **fact**: “In 1582, Catholic countries cut ten days from the calendar.”\n- a **definition**: “A *leap year* is a year with 366 days.”\n- a **concrete detail**: “People went to bed on October 4 and got up on October 15.”\n- a **quotation** from somebody who knows\n- an **example** that the reader can check\n\nThe best detail often makes a number feel real. “An error of ten days” is dry. “You go to bed on the 4th and wake up on the 15th” stays in your mind.",
+      "sources": ["nasa-calendar"]
+    },
+    {
+      "id": "definition",
+      "type": "text",
+      "title": "When a word needs more",
+      "body": "A short definition fits into the sentence: “the *tropical year*, the time from one spring to the next.” Some words need more. An **extended definition** says what kind of thing it is, how it differs from others, and what it is *not*:\n\n“A *leap year* is a calendar year with 366 days. The extra day is February 29. The Earth does not take longer to go around the Sun in that year. Only our counting changes.”\n\nThe last two sentences catch a mistake before the reader can make it.",
+      "sources": ["usno-leap"]
+    },
+    {
+      "id": "washington",
+      "type": "text",
+      "title": "Does it earn its place?",
+      "body": "Now a choice. George Washington was born on February 11, 1731, by the calendar of that time. In 1752, Britain and its colonies changed calendars: September 2 was followed by September 14. Since then, his birthday has been February 22, 1732. The *day* moved by eleven, and the *year* changed because the new year now began on January 1, and no longer on March 25.\n\nIs this fact worth its place? For the neighbor, yes: it shows that the change touched real people. For the programmer, no.",
+      "sources": ["nps-birthday", "rmg-leap"]
+    },
+    {
+      "id": "ending",
+      "type": "text",
+      "title": "What follows from it",
+      "body": "An **ending** does more than repeat. It says what *follows*: “So the calendar is not a fact of nature. It is a tool, and people repair it when it slips. The next repair on the list is the year 2100, which will have no February 29.” The reader leaves with something new to think about, and it comes out of what they have just read. Do not add a new subject here.",
+      "sources": ["usno-leap"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Room for one",
+      "problem": "For the neighbor’s text you have three facts left and room for one. Which one? (1) “A year is 365.2422 days long.” (2) “Without leap days, the calendar would be about 24 days off after 100 years.” (3) “The Navy keeps a web page on leap years.”",
+      "work": [
+        "Question of the text: why do we need a leap day?",
+        "(1) is exact, but the neighbor has already read “almost six hours.”",
+        "(3) is about a web page, not about the calendar.",
+        "(2) shows what happens without it."
+      ],
+      "answer": "I take (2). 100 × 0.2422 is about 24 days, so the reader can check it. It answers the question “So what?”",
+      "sources": ["usno-leap"]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Choose what carries",
+      "item": {
+        "id": "choose-fact",
+        "type": "choice",
+        "skills": ["ela.writing.open-up-a-subject"],
+        "prompt": "A text for hikers explains why they should turn back when thunder is near. Which fact earns its place?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Lightning can strike ten miles away from the storm."
+          },
+          {
+            "id": "b",
+            "text": "Thunder was a sign of the gods for many peoples.",
+            "feedback": "Does a hiker need this to decide?"
+          },
+          {
+            "id": "c",
+            "text": "Lightning has been studied for hundreds of years.",
+            "feedback": "What would a hiker do with this?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one would change what a hiker does?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It tells the hiker that blue sky above is no reason to go on.",
+        "difficulty": 2.0,
+        "sources": ["nws-lightning"]
+      },
+      "others": [
+        {
+          "id": "choose-detail",
+          "type": "choice",
+          "skills": ["ela.writing.open-up-a-subject"],
+          "prompt": "Which sentence has a *concrete detail*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The room was small.",
+              "feedback": "How small? Can you see it?"
+            },
+            {
+              "id": "b",
+              "text": "When you opened the door, it hit the bed."
+            },
+            {
+              "id": "c",
+              "text": "The room was not very comfortable for guests.",
+              "feedback": "What would you see there?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one can you see in your mind?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You see the room and know how small it is, without a number.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "choose-quote",
+          "type": "choice",
+          "skills": ["ela.writing.open-up-a-subject"],
+          "prompt": "You explain how nurses work at night. Which *quotation* carries most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Our hospital was opened in 1962,” says its director.",
+              "feedback": "Is this about the night?"
+            },
+            {
+              "id": "b",
+              "text": "“Nurses do a great job,” says a man at the bus stop.",
+              "feedback": "How does he know?"
+            },
+            {
+              "id": "c",
+              "text": "“At three, I check each door twice,” says a night nurse."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who knows, and who tells you something that you did not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It comes from somebody who knows, and it shows what the night does: one look is no longer enough. You could not say it better.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-define",
+      "type": "check",
+      "title": "Define and end",
+      "item": {
+        "id": "define-extended",
+        "type": "choice",
+        "skills": ["ela.writing.open-up-a-subject"],
+        "prompt": "A reader may think that a “light-year” is a time. Which definition helps best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is a word that people use when they talk about the stars.",
+            "feedback": "What does it measure?"
+          },
+          {
+            "id": "b",
+            "text": "It is a distance, not a time: how far light goes in a year."
+          },
+          {
+            "id": "c",
+            "text": "It is a year that is lighter than the others.",
+            "feedback": "Is it a year at all?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one says what it is *not*?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what kind of thing it is, and stops the likely mistake.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "define-ending",
+          "type": "choice",
+          "skills": ["ela.writing.open-up-a-subject"],
+          "prompt": "What should the last lines of an explanation do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "say what follows from it for the reader"
+            },
+            {
+              "id": "b",
+              "text": "bring in a new subject, so that it does not get boring",
+              "feedback": "Is there room to explain it?"
+            },
+            {
+              "id": "c",
+              "text": "repeat the first lines word for word",
+              "feedback": "What does the reader gain?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What would you like to have at the end of a text?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The reader now knows how it works. The ending tells what that means.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "define-ending-hard",
+          "type": "choice",
+          "skills": ["ela.writing.open-up-a-subject"],
+          "prompt": "A text explains how a town cleans its water in four steps. Which *ending* fits best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "That was my text about water. I hope that you liked it.",
+              "feedback": "Does it say anything about water?"
+            },
+            {
+              "id": "b",
+              "text": "Water is also used for swimming, which is a healthy sport for people of all ages and in all seasons.",
+              "feedback": "Is this where the text was going?"
+            },
+            {
+              "id": "c",
+              "text": "Each step catches what the last one missed, so one broken filter does not make a town sick."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one could you only write after reading the text?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It draws one idea out of all four steps, and says why it matters.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your own word",
+      "problem": "Write an extended definition of a word from your sport, hobby or job. Say what it is, how it differs, and what it is not.\n\nWrite your own version first. Then compare.",
+      "work": ["What would a beginner get wrong?"],
+      "answer": "One answer: “In bread baking, a *starter* is a mix of flour and water in which wild yeast lives. Unlike yeast from a packet, you feed it and keep it for years. It is not old dough: if you stop feeding it, it dies.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The facts are there, and in order. Still, the text feels like a list. What is missing is the glue."
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-guide-that-works",
+  "minutes": 22,
+  "title": "A guide that works",
+  "summary": "A guide to a sundial leaves its reader lost. Use the reader’s notes to repair it. Then test it yourself.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "ela.writing.open-up-a-subject",
+    "ela.writing.link-and-name",
+    "ela.language.shape-sentences",
+    "ela.writing.revise-for-a-reader"
+  ],
+  "difficulty": 2.0,
+  "goal": "A school has a sundial in its yard. A guide next to it should tell visitors how to read the time. (School and dial are made up. The dial is set so that it agrees with a watch in winter. From March to November, clocks in this town are one hour ahead.) A test reader, Remi, tried it on a day in July and got lost. Repair the guide. Everything is on your desk.\n\n**The draft:** “Reading the time. In summer, there is one more thing to do. Read the number. Find the shadow of the metal rod. The dial was paid for by the class of 1998, which also gave a bench. Stand so that your own shadow is not on the dial.”\n\n**Remi’s notes:**\nNote 1: “The shadow is as wide as my hand. Where do I read?”\nNote 2: “One more thing? What thing?”\nNote 3: “Who paid for it does not help me.”\n\n1. *Order.* Lay the four small “Step” cards on the rack “Steps,” so that each step builds on the one before.\n2. *Notes.* Five cards begin with “Fix.” Put the one that answers each note on the charts “Note 1,” “Note 2” and “Note 3.” Two stay on the desk.\n3. *Sentence.* The guide needs a sentence on what a visitor must bring. Three cards begin with “Sentence.” Put the one with the right mark on the chart “Sentence.”\n4. *Headings.* The second part of the guide tells why the dial and a watch do not agree. Three cards begin with “Heading.” Put the one that tells the reader most on the chart “Heading.”\n5. *Test.* Use your own guide. It is July, and the middle of the shadow is halfway between 10 and 11. Set the clock to the time that a watch shows. Then look at the clock.",
+  "materials": [
+    {
+      "id": "steps",
+      "name": "Rack “Steps”",
+      "equipment": "row"
+    },
+    {
+      "id": "read",
+      "name": "Step “Read”: Read the number under the shadow.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "stand",
+      "name": "Step “Stand”: Stand so that your own shadow is not on the dial.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "add",
+      "name": "Step “Add”: From March to November, add one hour to the number.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "find",
+      "name": "Step “Find”: From there, find the shadow of the metal rod.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "note-1",
+      "name": "Chart “Note 1”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "note-2",
+      "name": "Chart “Note 2”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "note-3",
+      "name": "Chart “Note 3”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "sentence",
+      "name": "Chart “Sentence”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "heading",
+      "name": "Chart “Heading”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "fix-hour",
+      "name": "Fix: Write “add one hour, because our clocks are set ahead in summer.”",
+      "equipment": "card"
+    },
+    {
+      "id": "fix-cut",
+      "name": "Fix: Cut the line about the class of 1998.",
+      "equipment": "card"
+    },
+    {
+      "id": "fix-middle",
+      "name": "Fix: Write “the number at the middle of the shadow” instead of “the number.”",
+      "equipment": "card"
+    },
+    {
+      "id": "fix-long",
+      "name": "Fix: Write “illumination boundary” instead of “shadow.”",
+      "equipment": "card"
+    },
+    {
+      "id": "fix-photo",
+      "name": "Fix: Add a photo of the bench.",
+      "equipment": "card"
+    },
+    {
+      "id": "s-are",
+      "name": "Sentence: The things you need are: sun and two minutes.",
+      "equipment": "card"
+    },
+    {
+      "id": "s-two",
+      "name": "Sentence: You need only two things: sun and two minutes.",
+      "equipment": "card"
+    },
+    {
+      "id": "s-semi",
+      "name": "Sentence: You need only two things; sun and two minutes.",
+      "equipment": "card"
+    },
+    {
+      "id": "h-more",
+      "name": "Heading: More about time",
+      "equipment": "card"
+    },
+    {
+      "id": "h-why",
+      "name": "Heading: Why your watch is an hour ahead in summer",
+      "equipment": "card"
+    },
+    {
+      "id": "h-solar",
+      "name": "Heading: Solar and civil time, some remarks",
+      "equipment": "card"
+    },
+    {
+      "id": "clock",
+      "name": "Clock",
+      "equipment": "clock"
+    }
+  ],
+  "stages": [
+    {
+      "id": "order",
+      "title": "The order",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "lay-steps",
+          "instruction": "Lay the four “Step” cards on the rack “Steps,” so that each one builds on the one before. Then check.",
+          "action": "set",
+          "target": "steps",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "stand-find-read-add"
+          },
+          "hint": "Where do I stand? What do I look for? What do I read there? What do I do with the number?",
+          "feedback": "Which step needs another one first? You can’t read the number under a shadow that you have not found, and you can’t add to a number that you have not read."
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "title": "The reader’s notes",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-middle",
+          "instruction": "Note 1: “The shadow is as wide as my hand. Where do I read?” Which “Fix” card answers it? Put it on the chart “Note 1.”",
+          "action": "place",
+          "target": "fix-middle",
+          "to": "note-1",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Remi needs an exact place.",
+          "feedback": "Read the note once more. Does the “Fix” card on this chart answer it? If not, take the card off.",
+          "find": true
+        },
+        {
+          "id": "put-hour",
+          "instruction": "Note 2: “One more thing? What thing?” Which “Fix” card answers it? Put it on the chart “Note 2.”",
+          "action": "place",
+          "target": "fix-hour",
+          "to": "note-2",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which card says what to do, and why?",
+          "feedback": "Read the note once more. Does the “Fix” card on this chart answer it? If not, take the card off.",
+          "find": true
+        },
+        {
+          "id": "put-cut",
+          "instruction": "Note 3: “Who paid for it does not help me.” Which “Fix” card answers it? Put it on the chart “Note 3.”",
+          "action": "place",
+          "target": "fix-cut",
+          "to": "note-3",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Cut, move or add?",
+          "feedback": "Read the note once more. Does the “Fix” card on this chart answer it? If not, take the card off.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "sentence-stage",
+      "title": "The sentence",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-sentence",
+          "instruction": "Which “Sentence” card has the right mark in the right place? Put it on the chart “Sentence.”",
+          "action": "place",
+          "target": "s-two",
+          "to": "sentence",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What must stand before a colon? What must stand on both sides of a semicolon?",
+          "feedback": "Look only at the cards that begin with “Sentence.” Is the part before the mark a whole sentence? Does the mark say “here it is”? If not, take the card off.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "heading-stage",
+      "title": "The heading",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-heading",
+          "instruction": "Which “Heading” card tells the reader most about the part on why the dial and a watch do not agree? Put it on the chart “Heading.”",
+          "action": "place",
+          "target": "h-why",
+          "to": "heading",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which one answers the question that Remi will have in July?",
+          "feedback": "Look only at the cards that begin with “Heading.” Does this one say what the whole part tells? If not, take it off.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "title": "Test your guide",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "set-hour",
+          "instruction": "Use your own guide. It is July, and the middle of the shadow is halfway between 10 and 11. Set the *hour* that a watch shows.",
+          "action": "set",
+          "target": "clock",
+          "check": {
+            "type": "equals",
+            "property": "hour",
+            "value": 11
+          },
+          "hint": "Read your last step. What do you do with the number in July?",
+          "feedback": "The dial says half past 10. Which months does your last step name? Is July one of them?"
+        },
+        {
+          "id": "set-minute",
+          "instruction": "Set the *minutes*. The middle of the shadow is halfway between two numbers.",
+          "action": "set",
+          "target": "clock",
+          "check": {
+            "type": "equals",
+            "property": "minute",
+            "value": 30
+          },
+          "hint": "From one number to the next is an hour. How much is half of it?",
+          "feedback": "Halfway between two numbers is half an hour."
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "title": "Look at the clock",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-clock",
+          "instruction": "Look at the clock. Does it show what a watch shows in July when the dial says half past 10?",
+          "action": "inspect",
+          "target": "clock",
+          "check": {
+            "type": "equals",
+            "property": "hour",
+            "value": 11
+          },
+          "hint": "Dial time, and one hour more.",
+          "feedback": "The dial says half past 10, and in July, clocks are one hour ahead. Set the clock again."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.7
+  }
+}
