@@ -1,0 +1,200 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "class-book",
+  "minutes": 10,
+  "title": "Make a class book",
+  "summary": "Lay cards in order to make three pages.",
+  "skills": ["ela.writing.say-why", "ela.writing.tell-facts", "ela.writing.tell-in-order"],
+  "goal": "Make three pages. On the first rack, tell what you think about dogs: opinion, reason, end. On the tray, put three facts about the Moon. On the second rack, tell the story of the kite in order.",
+  "difficulty": -2.6,
+  "materials": [
+    {
+      "id": "dog-page",
+      "name": "First rack",
+      "equipment": "row"
+    },
+    {
+      "id": "moon-page",
+      "name": "Tray “Facts about the Moon”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "kite-page",
+      "name": "Second rack",
+      "equipment": "row"
+    },
+    {
+      "id": "end",
+      "name": "Card “So let us get a dog!”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "toast",
+      "name": "Card “I had toast.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "why",
+      "name": "Card “They love to play.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "think",
+      "name": "Card “Dogs are the best pets.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "people",
+      "name": "Card “People have walked on it.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "pretty",
+      "name": "Card “It is so pretty.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "wind",
+      "name": "Card “It has no wind.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "cats",
+      "name": "Card “Cats sleep a lot.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "craters",
+      "name": "Card “It has many craters.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "home",
+      "name": "Card “At last, it flew!”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "stuck",
+      "name": "Card “Next, it got stuck.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "made",
+      "name": "Card “First, we made a kite.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "free",
+      "name": "Card “Then Dad got it free.”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "think-page",
+      "title": "What we think",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-dogs",
+          "instruction": "Make the page about dogs. Lay three cards on the first rack: what you think, why, and the end. Then press Check.",
+          "action": "set",
+          "target": "dog-page",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "think-why-end"
+          },
+          "hint": "Which card says “the best”? That is the opinion.",
+          "feedback": "Start on the left. First the opinion. Then a reason that tells why. “So” brings the end."
+        }
+      ]
+    },
+    {
+      "id": "fact-page",
+      "title": "Facts about the Moon",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "fact-wind",
+          "instruction": "Find a fact about the Moon. Put it on the tray.",
+          "action": "place",
+          "target": "wind",
+          "to": "moon-page",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about the Moon? Can you check it?",
+          "feedback": "This page needs facts about the Moon. Is it about the Moon? Can you check it?",
+          "stays": true
+        },
+        {
+          "id": "fact-people",
+          "instruction": "Find one more fact about the Moon. Put it on the tray.",
+          "action": "place",
+          "target": "people",
+          "to": "moon-page",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about the Moon? Can you check it?",
+          "feedback": "This page needs facts about the Moon. Is it about the Moon? Can you check it?",
+          "stays": true
+        },
+        {
+          "id": "fact-craters",
+          "instruction": "What else is a fact about the Moon? Put it on the tray.",
+          "action": "place",
+          "target": "craters",
+          "to": "moon-page",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about the Moon? Can you check it?",
+          "feedback": "This page needs facts about the Moon. Is it about the Moon? Can you check it?",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "story-page",
+      "title": "The kite",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-kite",
+          "instruction": "Tell the story of the kite. Lay four cards in order on the second rack. Then press Check.",
+          "action": "set",
+          "target": "kite-page",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "made-stuck-free-home"
+          },
+          "hint": "Look for First, Next, Then, At last.",
+          "feedback": "Start on the left with “First”. It gets stuck before Dad gets it free. “At last” ends it."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 10,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-w1", "nasa-moon"]
+}
