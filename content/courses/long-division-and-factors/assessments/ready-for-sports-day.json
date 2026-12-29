@@ -1,0 +1,657 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "ready-for-sports-day",
+  "minutes": 25,
+  "title": "Show what you can do",
+  "summary": "Twenty-one questions about long division, decimals, factors and multiples.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "divide",
+      "title": "Divide in columns",
+      "domains": ["math.place-value.divide-in-columns"],
+      "floor": 0.15
+    },
+    {
+      "id": "decimals",
+      "title": "Decimals of any length",
+      "domains": ["math.place-value.decimals-any-length"],
+      "floor": 0.15
+    },
+    {
+      "id": "factors",
+      "title": "Common factors",
+      "domains": ["math.operations.common-factors"],
+      "floor": 0.15
+    },
+    {
+      "id": "multiples",
+      "title": "Common multiples",
+      "domains": ["math.operations.common-multiples"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "check-first-digits",
+      "type": "numeric",
+      "skills": ["math.place-value.divide-in-columns"],
+      "prompt": "What is 5,508 ÷ 17?",
+      "answer": 324,
+      "hints": [
+        {
+          "text": "Start with 55. How many times does 17 fit?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "17 fits into 55 three times, and 4 is left. 17 × 2 = 34, and 6 is left. 17 × 4 = 68.",
+      "difficulty": -0.1,
+      "mistakes": [
+        {
+          "answer": 300,
+          "feedback": "17 × 300 = 5,100. 408 are left."
+        },
+        {
+          "answer": 320,
+          "feedback": "17 × 320 = 5,440. 68 are left."
+        }
+      ]
+    },
+    {
+      "id": "check-containers",
+      "type": "numeric",
+      "skills": ["math.place-value.divide-in-columns"],
+      "prompt": "A ship brings 8,216 boxes in 52 equal containers. How many boxes are in each container?",
+      "answer": 158,
+      "hints": [
+        {
+          "text": "Start with 82. How many times does 52 fit?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "52 fits into 82 once, and 30 is left. 52 × 5 = 260, and 41 is left. 52 × 8 = 416.",
+      "difficulty": 0.3,
+      "mistakes": [
+        {
+          "answer": 100,
+          "feedback": "52 × 100 = 5,200. 3,016 are left."
+        },
+        {
+          "answer": 150,
+          "feedback": "52 × 150 = 7,800. 416 are left."
+        }
+      ]
+    },
+    {
+      "id": "check-inner-zero",
+      "type": "numeric",
+      "skills": ["math.place-value.divide-in-columns"],
+      "prompt": "What is 18,360 ÷ 45?",
+      "answer": 408,
+      "hints": [
+        {
+          "text": "What do you write when 45 does not fit into 36?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "45 fits into 183 four times, and 3 is left. 45 does not fit into 36, so write 0. 45 × 8 = 360.",
+      "difficulty": 0.6,
+      "mistakes": [
+        {
+          "answer": 48,
+          "feedback": "45 does not fit into 36. This needs a 0 in the answer."
+        },
+        {
+          "answer": 480,
+          "feedback": "The 0 belongs in the middle. 45 does not fit into 36, but it fits into 360."
+        }
+      ]
+    },
+    {
+      "id": "check-place",
+      "type": "choice",
+      "skills": ["math.place-value.divide-in-columns"],
+      "prompt": "You divide 3,108 by 37 in columns. In which place is the first digit of the answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the ones place",
+          "feedback": "37 fits into 310. Which place does the 0 of 310 stand in?"
+        },
+        {
+          "id": "b",
+          "text": "In the tens place"
+        },
+        {
+          "id": "c",
+          "text": "In the hundreds place",
+          "feedback": "37 does not fit into 31."
+        },
+        {
+          "id": "d",
+          "text": "In the thousands place",
+          "feedback": "37 does not fit into 3."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is the first part of 3,108 that 37 fits into?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "37 does not fit into 3 or 31. It fits into 310, and that means 310 tens. So the answer starts with tens: 84.",
+      "difficulty": 0.4
+    },
+    {
+      "id": "check-buses",
+      "type": "numeric",
+      "skills": ["math.place-value.divide-in-columns"],
+      "prompt": "2,450 fans travel by bus. Each bus has 48 seats. How many buses are needed, so that all fans get a seat?",
+      "answer": 52,
+      "hints": [
+        {
+          "text": "What happens to the fans who are left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "48 × 51 = 2,448. 2 fans are left, and they need a bus, too.",
+      "difficulty": 0.9,
+      "mistakes": [
+        {
+          "answer": 51,
+          "feedback": "51 buses are full. Where do the last 2 fans sit?"
+        },
+        {
+          "answer": 50,
+          "feedback": "48 × 50 = 2,400. 50 fans are left."
+        }
+      ]
+    },
+    {
+      "id": "check-three-parts",
+      "type": "numeric",
+      "skills": ["math.place-value.decimals-any-length"],
+      "prompt": "What is 6.04 + 0.875 + 12.3?",
+      "answer": 19.215,
+      "hints": [
+        {
+          "text": "Fill up with zeros, so that each number has three digits after the point.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6.040 + 0.875 + 12.300 = 19.215.",
+      "difficulty": 0.1,
+      "mistakes": [
+        {
+          "answer": 1.602,
+          "feedback": "You lined up the last digits. Line up the points."
+        },
+        {
+          "answer": 18.215,
+          "feedback": "Do not forget the 1 from the tenths: 0 + 8 + 3 and 1 more make 12."
+        }
+      ]
+    },
+    {
+      "id": "check-from-ten",
+      "type": "numeric",
+      "skills": ["math.place-value.decimals-any-length"],
+      "prompt": "A board is 10 feet long. Eli cuts off 2.675 feet. How many feet are left?",
+      "answer": 7.325,
+      "unit": "ft",
+      "hints": [
+        {
+          "text": "10 is the same as 10.000.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10.000 − 2.675 = 7.325.",
+      "difficulty": 0.4,
+      "mistakes": [
+        {
+          "answer": 8.675,
+          "feedback": "You took 2 from 10 and then wrote .675 behind it. Take the .675 away, too."
+        },
+        {
+          "answer": 7.435,
+          "feedback": "Only the last place gets 10. The others keep 9, because each one gives 1 away."
+        },
+        {
+          "answer": 12.675,
+          "feedback": "You added. Eli cuts a piece off."
+        }
+      ]
+    },
+    {
+      "id": "check-times-point",
+      "type": "numeric",
+      "skills": ["math.place-value.decimals-any-length"],
+      "prompt": "What is 2.08 × 0.75?",
+      "answer": 1.56,
+      "hints": [
+        {
+          "text": "What is 208 × 75? How many digits come after the point?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "208 × 75 = 15,600. There are four digits after the points, so it is 1.5600 = 1.56.",
+      "difficulty": 0.5,
+      "mistakes": [
+        {
+          "answer": 15.6,
+          "feedback": "Count the digits after both points: two and two make four."
+        },
+        {
+          "answer": 0.0156,
+          "feedback": "208 × 75 ends in two zeros. Count them, too."
+        },
+        {
+          "answer": 156,
+          "feedback": "0.75 is less than 1. So the answer is less than 2.08."
+        }
+      ]
+    },
+    {
+      "id": "check-over-point",
+      "type": "numeric",
+      "skills": ["math.place-value.decimals-any-length"],
+      "prompt": "What is 2.448 ÷ 0.34?",
+      "answer": 7.2,
+      "hints": [
+        {
+          "text": "Move both points two places first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Move both points two places: 244.8 ÷ 34. 34 × 7 = 238, and 6.8 is left. 34 × 0.2 = 6.8.",
+      "difficulty": 0.6,
+      "mistakes": [
+        {
+          "answer": 72,
+          "feedback": "244.8 still has a point. The point in the answer stands above it."
+        },
+        {
+          "answer": 0.72,
+          "feedback": "244.8 ÷ 34 is about 7. Check where the point goes."
+        },
+        {
+          "answer": 0.072,
+          "feedback": "You moved only the point in 0.34. Move both."
+        }
+      ]
+    },
+    {
+      "id": "check-same-answer",
+      "type": "multi",
+      "skills": ["math.place-value.decimals-any-length"],
+      "prompt": "Which of these have the same answer as 4.5 ÷ 0.15? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "450 ÷ 15"
+        },
+        {
+          "id": "b",
+          "text": "4.5 ÷ 1.5",
+          "feedback": "Only the second number was multiplied by 10."
+        },
+        {
+          "id": "c",
+          "text": "45 ÷ 1.5"
+        },
+        {
+          "id": "d",
+          "text": "45 ÷ 15",
+          "feedback": "The first number was multiplied by 10, and the second one by 100."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What was each number multiplied by?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both numbers were multiplied by the same: by 100 in 450 ÷ 15, and by 10 in 45 ÷ 1.5. The answer is 30 each time.",
+      "difficulty": 0.7
+    },
+    {
+      "id": "check-go-on",
+      "type": "numeric",
+      "skills": ["math.place-value.decimals-any-length"],
+      "prompt": "11 liters of paint are shared equally among 16 cans. How many liters go into each can?",
+      "answer": 0.6875,
+      "unit": "L",
+      "hints": [
+        {
+          "text": "Write 0 and a point. Then go on with 110 tenths.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "110 tenths: 6, and 14 left. 140: 8, and 12 left. 120: 7, and 8 left. 80: 5. So it is 0.6875.",
+      "difficulty": 1,
+      "mistakes": [
+        {
+          "answer": 6.875,
+          "feedback": "16 cans share only 11 liters. So each gets less than 1 liter."
+        },
+        {
+          "answer": 0.68,
+          "feedback": "12 hundredths are left. Go on."
+        },
+        {
+          "answer": 0.69,
+          "feedback": "You rounded. Go on until nothing is left."
+        }
+      ]
+    },
+    {
+      "id": "check-gcf",
+      "type": "numeric",
+      "skills": ["math.operations.common-factors"],
+      "prompt": "What is the greatest common factor of 42 and 63?",
+      "answer": 21,
+      "hints": [
+        {
+          "text": "List the factors of 42. Try them on 63, from the largest down.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Factors of 42: 1, 2, 3, 6, 7, 14, 21, 42. 42 does not fit into 63, but 21 does.",
+      "difficulty": 0.3,
+      "mistakes": [
+        {
+          "answer": 7,
+          "feedback": "7 fits both. Is there a larger one?"
+        },
+        {
+          "answer": 3,
+          "feedback": "3 fits both. Is there a larger one?"
+        },
+        {
+          "answer": 126,
+          "feedback": "That is a number that both fit into. Look for a number that fits into both."
+        }
+      ]
+    },
+    {
+      "id": "check-bags",
+      "type": "numeric",
+      "skills": ["math.operations.common-factors"],
+      "prompt": "A teacher has 40 pencils and 56 erasers. All bags should be the same, with nothing left over. What is the largest number of bags?",
+      "answer": 8,
+      "hints": [
+        {
+          "text": "The number of bags must fit into both numbers.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The number of bags must fit into 40 and 56. The greatest one is 8, with 5 pencils and 7 erasers in each.",
+      "difficulty": 0.4,
+      "mistakes": [
+        {
+          "answer": 4,
+          "feedback": "4 bags work. Can there be more?"
+        },
+        {
+          "answer": 2,
+          "feedback": "2 bags work. Can there be more?"
+        },
+        {
+          "answer": 5,
+          "feedback": "That is how many pencils go into each bag. How many bags are there?"
+        },
+        {
+          "answer": 7,
+          "feedback": "That is how many erasers go into each bag. How many bags are there?"
+        },
+        {
+          "answer": 280,
+          "feedback": "You can’t have more bags than pencils."
+        }
+      ]
+    },
+    {
+      "id": "check-pull-out",
+      "type": "choice",
+      "skills": ["math.operations.common-factors"],
+      "prompt": "Which one is 32 + 56 with the greatest common factor in front?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8 × (4 + 7)"
+        },
+        {
+          "id": "b",
+          "text": "4 × (8 + 14)",
+          "feedback": "That is true. But 8 and 14 still share the factor 2."
+        },
+        {
+          "id": "c",
+          "text": "8 × (4 + 56)",
+          "feedback": "8 × 56 is not 56. Divide both numbers by 8."
+        },
+        {
+          "id": "d",
+          "text": "7 × (4 + 8)",
+          "feedback": "7 is not a factor of 32."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Find a number that fits into both 32 and 56.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8 × 4 = 32, and 8 × 7 = 56. 4 and 7 share only the factor 1.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-missing",
+      "type": "numeric",
+      "skills": ["math.operations.common-factors"],
+      "prompt": "75 + 45 = 15 × (5 + ?). Which number is missing?",
+      "answer": 3,
+      "hints": [
+        {
+          "text": "15 times which number is 45?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "15 × 5 = 75, and 15 × 3 = 45.",
+      "difficulty": -0.1,
+      "mistakes": [
+        {
+          "answer": 45,
+          "feedback": "The 15 multiplies the second number, too."
+        },
+        {
+          "answer": 30,
+          "feedback": "That is 45 − 15. You need 15 times which number is 45."
+        }
+      ]
+    },
+    {
+      "id": "check-only-one",
+      "type": "numeric",
+      "skills": ["math.operations.common-factors"],
+      "prompt": "What is the greatest common factor of 8 and 15?",
+      "answer": 1,
+      "hints": [
+        {
+          "text": "List the factors of 8. Which of them fit into 15?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Factors of 8: 1, 2, 4, 8. Only 1 fits into 15.",
+      "difficulty": 0.9,
+      "mistakes": [
+        {
+          "answer": 120,
+          "feedback": "That is a number that both fit into. Look for a number that fits into both."
+        },
+        {
+          "answer": 0,
+          "feedback": "There is one number that fits into every number."
+        },
+        {
+          "answer": 7,
+          "feedback": "That is 15 − 8. Which number fits into both?"
+        }
+      ]
+    },
+    {
+      "id": "check-lcm",
+      "type": "numeric",
+      "skills": ["math.operations.common-multiples"],
+      "prompt": "What is the least common multiple of 6 and 10?",
+      "answer": 30,
+      "hints": [
+        {
+          "text": "Which is the first multiple of 10 that 6 fits into?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Multiples of 10: 10, 20, 30. 6 does not fit into 10 or 20, but it fits into 30.",
+      "difficulty": -0.1,
+      "mistakes": [
+        {
+          "answer": 60,
+          "feedback": "60 is a common multiple. Is there a smaller one?"
+        },
+        {
+          "answer": 2,
+          "feedback": "2 fits into both. You need a number that both fit into."
+        }
+      ]
+    },
+    {
+      "id": "check-drums",
+      "type": "numeric",
+      "skills": ["math.operations.common-multiples"],
+      "prompt": "One drummer hits a bell on every 6th beat. Another one hits a drum on every 9th beat. On which beat do they first play at the same time?",
+      "answer": 18,
+      "hints": [
+        {
+          "text": "Go through the multiples of 9.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Multiples of 9: 9, 18. 6 does not fit into 9, but it fits into 18.",
+      "difficulty": 0.3,
+      "mistakes": [
+        {
+          "answer": 54,
+          "feedback": "They also meet on beat 54. But they meet earlier, too."
+        },
+        {
+          "answer": 3,
+          "feedback": "3 fits into both. You need a number that both fit into."
+        },
+        {
+          "answer": 15,
+          "feedback": "That is 6 + 9. On which beat do both play?"
+        }
+      ]
+    },
+    {
+      "id": "check-packs",
+      "type": "numeric",
+      "skills": ["math.operations.common-multiples"],
+      "prompt": "Burgers come in packs of 4, and buns come in packs of 10. You want the same number of both, and as few as possible. How many packs of **burgers** do you need?",
+      "answer": 5,
+      "hints": [
+        {
+          "text": "How many burgers do you need? Then think of packs.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The LCM of 4 and 10 is 20. 20 ÷ 4 = 5.",
+      "difficulty": 0.6,
+      "mistakes": [
+        {
+          "answer": 20,
+          "feedback": "That is the number of burgers. How many packs is that?"
+        },
+        {
+          "answer": 2,
+          "feedback": "That is how many packs of buns you need."
+        },
+        {
+          "answer": 10,
+          "feedback": "10 packs work, too. Do fewer packs work?"
+        }
+      ]
+    },
+    {
+      "id": "check-which-story",
+      "type": "choice",
+      "skills": ["math.operations.common-multiples"],
+      "prompt": "In which story do you need the least common multiple?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You cut two ropes into equal pieces, as long as possible.",
+          "feedback": "A piece must fit into both ropes. So you need a common factor."
+        },
+        {
+          "id": "b",
+          "text": "You share 96 cards equally among 8 players.",
+          "feedback": "Here you only divide."
+        },
+        {
+          "id": "c",
+          "text": "Two buses leave now, one every 12 minutes and one every 15. When do they leave together again?"
+        },
+        {
+          "id": "d",
+          "text": "You put 30 red and 45 blue beads into equal bags.",
+          "feedback": "The number of bags must fit into both. So you need a common factor."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "In which story does something repeat?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both buses come again and again. You look for the first time that is in both lists.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-lcm-large",
+      "type": "numeric",
+      "skills": ["math.operations.common-multiples"],
+      "prompt": "What is the least common multiple of 11 and 12?",
+      "answer": 132,
+      "hints": [
+        {
+          "text": "Do 11 and 12 share a factor?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "11 and 12 share only the factor 1. So you multiply them: 11 × 12 = 132.",
+      "difficulty": 0.9,
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "That is the greatest common factor. You need a number that both fit into."
+        },
+        {
+          "answer": 23,
+          "feedback": "That is 11 + 12. 11 does not fit into 23."
+        },
+        {
+          "answer": 264,
+          "feedback": "264 is a common multiple. Is there a smaller one?"
+        }
+      ]
+    }
+  ]
+}
