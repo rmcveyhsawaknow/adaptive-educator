@@ -1879,4 +1879,23 @@ describe('labs that look at the result after a setting', () => {
     attempt('t-read')
     expect(session.isDone('t-read')).toBe(true)
   })
+
+  it('sends a learner back who changed the water between the cave and the field', async () => {
+    const lab = await startLab('living-things-work', 'leaf-and-meadow')
+    const { session, world, upTo, attempt } = lab
+    upTo('look-cave')
+    world.set('bean', 'light', 6)
+    attempt('look-cave')
+    expect(session.isDone('look-cave')).toBe(false)
+    world.set('bean', 'light', 0)
+    attempt('look-cave')
+    expect(session.isDone('look-cave')).toBe(true)
+    attempt('sun-light')
+    world.set('bean', 'water', 60)
+    attempt('look-field')
+    expect(session.isDone('look-field')).toBe(false)
+    world.set('bean', 'water', 40)
+    attempt('look-field')
+    expect(session.isDone('look-field')).toBe(true)
+  })
 })

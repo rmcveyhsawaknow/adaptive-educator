@@ -1,13 +1,45 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "earth-check",
-  "minutes": 22,
+  "minutes": 23,
   "title": "Show what you can do",
-  "summary": "Seventeen questions and a task about climate, storms, erosion, the sky and far-away disasters.",
+  "summary": "Eighteen questions and a task about climate, storms, erosion, the sky and far-away disasters.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "climates",
+      "title": "Weather and climate",
+      "domains": ["science.earth.climates"],
+      "floor": 0.15
+    },
+    {
+      "id": "severe-weather",
+      "title": "Storms",
+      "domains": ["science.earth.severe-weather"],
+      "floor": 0.25
+    },
+    {
+      "id": "erosion",
+      "title": "Rock and soil",
+      "domains": ["science.earth.erosion"],
+      "floor": 0.15
+    },
+    {
+      "id": "earth-orbit",
+      "title": "Sun and stars",
+      "domains": ["science.earth.earth-orbit"],
+      "floor": 0.15
+    },
+    {
+      "id": "disasters",
+      "title": "Disasters far away",
+      "domains": ["geography.environment.disasters"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-kind",
@@ -39,6 +71,41 @@
       ],
       "explanation": "One morning is a short time. That is weather.",
       "difficulty": -1.8
+    },
+    {
+      "id": "check-climate-lines",
+      "type": "multi",
+      "skills": ["science.earth.climates"],
+      "prompt": "Which ones tell you about *climate*? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "July is usually the hottest month here."
+        },
+        {
+          "id": "b",
+          "text": "It will rain this afternoon.",
+          "feedback": "That is about one day. So it is weather."
+        },
+        {
+          "id": "c",
+          "text": "Most winters here are dry."
+        },
+        {
+          "id": "d",
+          "text": "Yesterday was colder than today.",
+          "feedback": "That compares two days. So it is weather."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which ones tell about many years?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Usually* and *most winters* tell about many years. That is climate.",
+      "difficulty": -1.1
     },
     {
       "id": "check-hill-town",
