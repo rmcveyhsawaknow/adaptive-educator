@@ -1,0 +1,286 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-one-way-street",
+  "title": "A one-way street",
+  "summary": "Explain why a diode lets current pass in one direction only, and protect an LED.",
+  "skills": ["engineering.electrical.semiconductors"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-donors",
+        "type": "numeric",
+        "skills": ["engineering.electrical.semiconductors"],
+        "prompt": "Silicon has $5 \\times 10^{22}$ atoms in 1 cm³. One in every 2 million is phosphorus. How many times $10^{16}$ free electrons are there in 1 cm³?",
+        "answer": 2.5,
+        "hints": [
+          {
+            "text": "Each guest gives one free electron.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$5 \\times 10^{22} \\div (2 \\times 10^6) = 2.5 \\times 10^{16}$. Each phosphorus atom gives one.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 25,
+            "feedback": "$10^{22} \\div 10^6$ is $10^{16}$, not $10^{17}$."
+          },
+          {
+            "answer": 12.5,
+            "feedback": "Four of the five electrons go into bonds. Only one is free."
+          },
+          {
+            "answer": 10,
+            "feedback": "One in 2 million: divide by the 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The guard at the door",
+      "body": "Someone puts the batteries into a radio the wrong way around. In this radio, nothing breaks, and nothing plays. Inside, a part smaller than a grain of rice stood guard. Do not try this: not every device has such a guard, and batteries can leak or get hot."
+    },
+    {
+      "id": "diode-pic",
+      "type": "image",
+      "title": "n meets p",
+      "image": {
+        "src": "media/one-way.svg",
+        "alt": "A diode, twice. With minus at the n side, the zone in the middle is thin, and current flows. With plus there, it is wide, and none flows."
+      },
+      "body": "A **diode** is a crystal with an n side and a p side. Where they meet, electrons fall into holes. This leaves a thin zone with no free charges. With minus at the n side, the voltage pushes both kinds toward the middle. The zone gets thin, and current flows. The other way around, both are pulled away. The zone gets wide, and almost nothing flows.",
+      "sources": ["diode"]
+    },
+    {
+      "id": "drop",
+      "type": "math",
+      "title": "What a diode takes",
+      "tex": "I = \\frac{V_{\\text{supply}} - V_{\\text{diode}}}{R}",
+      "spoken": "I equals the supply voltage minus the diode voltage, over R.",
+      "body": "A diode that conducts still takes some voltage. One of silicon takes about **0.7 V**, and this changes little with the current. LEDs are diodes as well. They take more: about 2 V for red, and 3 V for blue or white. The resistor $R$ gets what is left, and sets the current. Without it, the current would destroy the LED.",
+      "sources": ["bjt2", "led"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A silicon diode and a resistor of 1 kΩ are connected to 12 V. How much current flows?",
+      "work": [
+        "The diode takes 0.7 V, so $12 - 0.7 = 11.3$ V are left.",
+        "$11.3 \\div 1{,}000 = 0.0113$ A."
+      ],
+      "answer": "11.3 mA. If you turn the diode around, there is almost none."
+    },
+    {
+      "id": "try-led",
+      "type": "check",
+      "title": "Protect an LED",
+      "item": {
+        "id": "led-red",
+        "type": "numeric",
+        "skills": ["engineering.electrical.semiconductors"],
+        "prompt": "A red LED takes 2 V, and should get 15 mA from a supply of 5 V. Which resistor does it need, in Ω?",
+        "answer": 200,
+        "unit": "Ω",
+        "hints": [
+          {
+            "text": "Which voltage does the resistor get?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$5 - 2 = 3$ V are left. $3 \\div 0.015 = 200$ Ω.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 333,
+            "feedback": "You left out the voltage of the LED."
+          },
+          {
+            "answer": 333.3,
+            "feedback": "You left out the voltage of the LED."
+          },
+          {
+            "answer": 133,
+            "feedback": "This is the voltage of the LED. The resistor gets the rest."
+          },
+          {
+            "answer": 133.3,
+            "feedback": "This is the voltage of the LED. The resistor gets the rest."
+          },
+          {
+            "answer": 0.2,
+            "feedback": "This is in kiloohms."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "led-current",
+          "type": "numeric",
+          "skills": ["engineering.electrical.semiconductors"],
+          "prompt": "A silicon diode and a resistor of 100 Ω are connected to 5.7 V. The diode conducts. How much current flows, in mA?",
+          "answer": 50,
+          "unit": "mA",
+          "hints": [
+            {
+              "text": "The diode takes 0.7 V.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$5.7 - 0.7 = 5$ V. $5 \\div 100 = 0.05$ A.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 57,
+              "feedback": "You left out the 0.7 V of the diode."
+            },
+            {
+              "answer": 0.05,
+              "feedback": "This is in amperes."
+            },
+            {
+              "answer": 7,
+              "feedback": "This is the voltage of the diode. The resistor gets the rest."
+            }
+          ]
+        },
+        {
+          "id": "led-three",
+          "type": "numeric",
+          "skills": ["engineering.electrical.semiconductors"],
+          "prompt": "Three white LEDs in a row take 3 V each. They run on 12 V with 25 mA. How many percent of the power become heat in the *resistor*?",
+          "answer": 25,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "The same current flows through all. So compare the voltages.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The LEDs take 9 V, and the resistor gets 3 V. The current is the same everywhere, so $3 \\div 12 = 25\\%$. Its resistance is 120 Ω.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 75,
+              "feedback": "This is the share of the LEDs."
+            },
+            {
+              "answer": 120,
+              "feedback": "This is the resistance in Ω."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rectify",
+      "type": "text",
+      "title": "From back and forth to one way",
+      "body": "Our power lines carry alternating current. It turns around many times each second. But chips need direct current. So each charger has diodes in it. One diode lets half of each wave pass. Four of them, in a **bridge**, turn the other half around as well. In a bridge, the current always passes *two* of the diodes.",
+      "sources": ["diode", "led"]
+    },
+    {
+      "id": "try-bridge",
+      "type": "check",
+      "title": "What is left?",
+      "item": {
+        "id": "bridge-peak",
+        "type": "numeric",
+        "skills": ["engineering.electrical.semiconductors"],
+        "prompt": "A bridge of four silicon diodes gets an alternating voltage with a peak of 9.4 V. How high is the peak that is left for the device, in volts?",
+        "answer": 8,
+        "unit": "V",
+        "hints": [
+          {
+            "text": "How many diodes does the current pass?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The current passes two diodes: $9.4 - 2 \\times 0.7 = 8$ V.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 8.7,
+            "feedback": "The current passes two diodes, not one."
+          },
+          {
+            "answer": 6.6,
+            "feedback": "Of the four diodes, only two are in the way at a time."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "bridge-one",
+          "type": "choice",
+          "skills": ["engineering.electrical.semiconductors"],
+          "prompt": "A lamp and *one* diode are connected to alternating current. What does the lamp get?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing at all",
+              "feedback": "The diode conducts in one direction."
+            },
+            {
+              "id": "b",
+              "text": "every second half of the wave"
+            },
+            {
+              "id": "c",
+              "text": "the whole wave",
+              "feedback": "The diode blocks one direction."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "In which direction does the diode conduct?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The diode lets one direction pass, and blocks the other.",
+          "difficulty": 2.7,
+          "sources": ["diode"]
+        },
+        {
+          "id": "bridge-heat",
+          "type": "numeric",
+          "skills": ["engineering.electrical.semiconductors"],
+          "prompt": "A bridge of silicon diodes feeds a motor with a steady 5 A. Take 0.7 V for each diode. How much power becomes heat in the bridge, in watts?",
+          "answer": 7,
+          "unit": "W",
+          "hints": [
+            {
+              "text": "Power is voltage times current. How much voltage do two diodes take?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two diodes take 1.4 V. $1.4 \\times 5 = 7$ W. So large bridges sit on metal fins.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 3.5,
+              "feedback": "This is one diode. The current passes two."
+            },
+            {
+              "answer": 14,
+              "feedback": "Only two of the four carry the current at a time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A switch with no moving parts”. A third leg turns the one-way street into a gate."
+    }
+  ]
+}
