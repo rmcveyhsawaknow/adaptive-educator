@@ -1,0 +1,191 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-graphs-meet",
+  "title": "Where two graphs meet",
+  "summary": "Solve an equation with two graphs, and close in on the answer with a table.",
+  "skills": ["math.algebra.where-graphs-meet"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-why",
+        "type": "numeric",
+        "skills": ["math.algebra.solve-by-adding"],
+        "prompt": "The point (2, 5) solves $x + y = 7$ and $3x - y = 1$. It solves $4x = c$ as well. What is c?",
+        "answer": 8,
+        "hints": [
+          {
+            "text": "Add both sides.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Add both: $4x = 8$. Test: 4 × 2 = 8.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "That is x. What is 4x?"
+          },
+          {
+            "answer": 6,
+            "feedback": "Add the right sides: 7 + 1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "An equation that will not open",
+      "body": "Solve $2^x = x + 3$. Try it with the steps you know. You can’t get x alone, because it is in the exponent on one side and not on the other. Still, somebody may need the number. What can you do?"
+    },
+    {
+      "id": "graph",
+      "type": "text",
+      "title": "A graph is a set of solutions",
+      "body": "What **is** a graph? The graph of $y = x + 3$ is the set of all pairs (x, y) that make the equation true. (1, 4) is on it, because 4 = 1 + 3. (1, 5) is not. So each point on a graph is a solution, and each solution is a point on it.",
+      "sources": ["im-a1-2"]
+    },
+    {
+      "id": "meet",
+      "type": "image",
+      "title": "Read across, not up",
+      "image": {
+        "src": "media/power-and-line.svg",
+        "alt": "A steep growing curve and a straight line. They meet twice: near x = −2.9 and near x = 2.4."
+      },
+      "body": "Draw $y = 2^x$ and $y = x + 3$. Where they meet, one pair (x, y) solves both. So $2^x$ and $x + 3$ are the same number there. The **x** of each meeting point solves $2^x = x + 3$. There are two."
+    },
+    {
+      "id": "table",
+      "type": "example",
+      "title": "Close in with a table",
+      "problem": "Find the right meeting point more exactly, with a calculator.",
+      "work": [
+        "x = 2: 4 and 5. The curve is lower. x = 3: 8 and 6. The curve is higher. So they meet between 2 and 3.",
+        "x = 2.4: 5.28 and 5.4. Lower. x = 2.5: 5.66 and 5.5. Higher. So it is between 2.4 and 2.5.",
+        "x = 2.44: 5.43 and 5.44. Lower. x = 2.45: 5.46 and 5.45. Higher."
+      ],
+      "answer": "x is between 2.44 and 2.45. You can go on as long as you like."
+    },
+    {
+      "id": "try-close",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "close-in",
+        "type": "choice",
+        "skills": ["math.algebra.where-graphs-meet"],
+        "prompt": "You compare $f(x) = x^3$ and $g(x) = x + 4$. At x = 1, the values are 1 and 5. At x = 2, they are 8 and 6. Where do the graphs meet?",
+        "options": [
+          {
+            "id": "a",
+            "text": "At x = 1",
+            "feedback": "There the values are 1 and 5. They are not equal."
+          },
+          {
+            "id": "b",
+            "text": "Between x = 1 and x = 2"
+          },
+          {
+            "id": "c",
+            "text": "To the right of x = 2",
+            "feedback": "At x = 2, f is already higher than g. When did it pass g?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one is higher at 1? And at 2?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At 1, f is lower. At 2, f is higher. Both graphs have no gaps, so they must meet in between.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "on-the-graph",
+          "type": "choice",
+          "skills": ["math.algebra.where-graphs-meet"],
+          "prompt": "Which point is on the graph of $y = 5x - 2$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(2, 5)",
+              "feedback": "5 × 2 − 2 is 8, not 5."
+            },
+            {
+              "id": "b",
+              "text": "(3, 0)",
+              "feedback": "5 × 3 − 2 is 13, not 0."
+            },
+            {
+              "id": "c",
+              "text": "(1, 3)"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Put the first number in for x.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 × 1 − 2 = 3. The pair makes the equation true.",
+          "difficulty": 1.2
+        },
+        {
+          "id": "next-digit",
+          "type": "numeric",
+          "skills": ["math.algebra.where-graphs-meet"],
+          "prompt": "Where do $y = x^2$ and $y = 7 - x$ meet, for x greater than 0? Use a calculator. Round to one digit after the point.",
+          "answer": 2.2,
+          "hints": [
+            {
+              "text": "Try 2 and 3 first. Then go on in steps of 0.1.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "x = 2.1: 4.41 and 4.9. x = 2.2: 4.84 and 4.8. x = 2.19: 4.80 and 4.81. So they meet between 2.19 and 2.2.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 2.1,
+              "feedback": "At 2.1, the values are 4.41 and 4.9. At 2.2, they are 4.84 and 4.8. Which is closer?"
+            },
+            {
+              "answer": 4.8,
+              "feedback": "That is the y of the point. What is its x?"
+            },
+            {
+              "answer": 3,
+              "feedback": "At 3, the values are 9 and 4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Two graphs meet at (2, 9). Why is 2, and not 9, the solution of $f(x) = g(x)$?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What does the equation ask for?", "What does the 9 tell you?"],
+      "answer": "The equation asks for which x both sides are the same. That is x = 2. The 9 is the value that both sides have there. So $f(2) = 9$ and $g(2) = 9$."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "When one graph is a line and the other a parabola, you can find the points exactly."
+    }
+  ]
+}

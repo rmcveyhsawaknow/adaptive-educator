@@ -1,0 +1,200 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-rule-for-all",
+  "title": "One rule for all of them",
+  "summary": "Solve an equation with letters in place of numbers.",
+  "skills": ["math.algebra.linear-inequalities"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-undo",
+        "type": "choice",
+        "skills": ["math.algebra.justify-steps"],
+        "prompt": "Which step can lose a solution?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take 8 from both sides",
+            "feedback": "You can undo it: add 8 again."
+          },
+          {
+            "id": "b",
+            "text": "Multiply both sides by 4",
+            "feedback": "You can undo it: divide by 4."
+          },
+          {
+            "id": "c",
+            "text": "Divide both sides by x"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which step can’t be undone for every x?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "x may be 0. Then dividing is not possible, and x = 0 drops out without notice.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The same question each month",
+      "body": "A print shop asks for a fee and a price for each shirt. Customers ask: “I have \\$200. How many shirts can I get?” The fee and the price change each month. Solving a new equation each time is slow. Can you solve all of them at once?"
+    },
+    {
+      "id": "letters",
+      "type": "text",
+      "title": "Letters that stand for numbers",
+      "body": "Call the fee b, the price for a shirt a, and the money c. Then x shirts cost $ax + b$, and the equation is $ax + b = c$. The letters a, b and c stand for numbers that somebody will tell you. Only x is unknown. Treat a, b and c like numbers, and use the same steps with the same reasons.",
+      "sources": ["im-a1-2"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Solve it once",
+      "problem": "Solve $ax + b = c$ for x.",
+      "work": [
+        "Take b from both sides: $ax = c - b$.",
+        "Divide both sides by a. This works only if a is **not** 0: $x = \\frac{c - b}{a}$."
+      ],
+      "answer": "$x = \\frac{c - b}{a}$. With \\$200, a fee of \\$20 and \\$12 a shirt: (200 − 20) ÷ 12 = 15 shirts."
+    },
+    {
+      "id": "two-x",
+      "type": "example",
+      "title": "When x is in two places",
+      "problem": "Solve $ax + 3 = bx + 7$ for x.",
+      "work": [
+        "Bring the x terms together: $ax - bx = 4$.",
+        "Pull out x: $x(a - b) = 4$.",
+        "Divide by $a - b$. It must not be 0, so a and b must be different."
+      ],
+      "answer": "$x = \\frac{4}{a - b}$. Test with a = 5 and b = 3: x = 2, and 5 × 2 + 3 = 13 = 3 × 2 + 7."
+    },
+    {
+      "id": "try-letters",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "solve-for-x",
+        "type": "choice",
+        "skills": ["math.algebra.linear-inequalities"],
+        "prompt": "Solve $k(x - n) = p$ for x. Here k is not 0.",
+        "options": [
+          {
+            "id": "a",
+            "text": "$x = \\frac{p - n}{k}$",
+            "feedback": "First divide by k. Then n is added to the whole quotient."
+          },
+          {
+            "id": "b",
+            "text": "$x = \\frac{p}{k} + n$"
+          },
+          {
+            "id": "c",
+            "text": "$x = \\frac{p}{k} - n$",
+            "feedback": "Check the last step: n is taken away on the left. So add it on both sides."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What was done to x last? Undo that first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Divide both sides by k: $x - n = \\frac{p}{k}$. Then add n to both sides.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "solve-simple",
+          "type": "choice",
+          "skills": ["math.algebra.linear-inequalities"],
+          "prompt": "Solve $x - m = 9$ for x.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x = 9 + m$"
+            },
+            {
+              "id": "b",
+              "text": "$x = 9 - m$",
+              "feedback": "m was taken away. Add it on both sides."
+            },
+            {
+              "id": "c",
+              "text": "$x = 9m$",
+              "feedback": "m was taken away, so add it. Do not multiply."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What was done to x? Undo it.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Add m to both sides.",
+          "difficulty": 1.2
+        },
+        {
+          "id": "solve-both-sides",
+          "type": "choice",
+          "skills": ["math.algebra.linear-inequalities"],
+          "prompt": "Solve $rx = 6 - sx$ for x. Here $r + s$ is not 0.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$x = \\frac{6}{r - s}$",
+              "feedback": "Add sx to both sides. Then the left side is $rx + sx$."
+            },
+            {
+              "id": "b",
+              "text": "$x = \\frac{6 - s}{r}$",
+              "feedback": "The x is still in the s term: $6 - sx$. Bring the x terms together first."
+            },
+            {
+              "id": "c",
+              "text": "$x = \\frac{6}{r + s}$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Bring both x terms to one side, and pull out x.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Add sx: $rx + sx = 6$. Pull out x: $x(r + s) = 6$. Divide by $r + s$.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "In $x = \\frac{c - b}{a}$, a must not be 0. What does a = 0 mean for the print shop? How many shirts can you get then?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What does one more shirt cost if a = 0?", "What is left of $ax + b = c$?"],
+      "answer": "Then shirts cost nothing after the fee. The equation says $b = c$, and x is gone. If you have just the fee, any number of shirts fits. If not, no number does. The rule can’t give one answer, because there is not one answer."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "“How many can I get?” often means “at most”. For that you need a sign other than =."
+    }
+  ]
+}
