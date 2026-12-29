@@ -51,27 +51,27 @@
       "id": "check-which-player",
       "type": "choice",
       "skills": ["social-studies.civics.groups-and-press"],
-      "prompt": "“Safe Harbors” is a made-up group with 2,000 members. It wants stricter rules for oil ships, and it writes to lawmakers. It has no one on the ballot. What is it?",
+      "prompt": "Three made-up groups talk about a new airport. Which one acts as an **interest group**?",
       "options": [
         {
           "id": "a",
-          "text": "a political party",
-          "feedback": "Who would be on the ballot?"
+          "text": "“The Valley Times” asks both sides and prints the answers.",
+          "feedback": "It reports. What does it want for itself?"
         },
         {
           "id": "b",
-          "text": "a newspaper",
-          "feedback": "It wants something. Does the press do that?"
+          "text": "“The Forward League” puts up five people for the town council.",
+          "feedback": "It wants to win seats. Who does that?"
         },
         {
           "id": "c",
-          "text": "an interest group"
+          "text": "“Quiet Skies” asks lawmakers to vote against the airport."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "Does it run for office?",
+          "text": "Which group wants just one thing, and does not run for office?",
           "cost": 0.25
         }
       ],
@@ -251,8 +251,8 @@
         },
         {
           "id": "c",
-          "text": "Each country has made up its own rules about ozone.",
-          "feedback": "They all joined the same treaty."
+          "text": "Most countries have left the treaty again.",
+          "feedback": "Every country has joined it."
         }
       ],
       "answer": "a",
@@ -270,7 +270,7 @@
       "id": "check-later-law",
       "type": "choice",
       "skills": ["social-studies.civics.purpose-of-laws"],
-      "prompt": "First one city built ramps. Many years later, a law asked for ramps at new crossings in the whole country. What does this tell you about how laws come about?",
+      "prompt": "Berkeley built many ramps in the 1970s. In 1990, a law was passed that asks for ramps at new crossings in the whole country. What does this tell you about how laws come about?",
       "options": [
         {
           "id": "a",
@@ -458,34 +458,34 @@
       "difficulty": 0.45
     },
     {
-      "id": "check-listen",
+      "id": "check-few-rights",
       "type": "choice",
       "skills": ["social-studies.civics.talk-and-decide"],
-      "prompt": "In a debate, someone says something that you find wrong. Which answer fits the habits of a good talk?",
+      "prompt": "A school council votes 28 to 2: students who came to the school this year may not speak in meetings. Which idea does this break most clearly?",
       "options": [
         {
           "id": "a",
-          "text": "“Nobody with a brain could think that. I can’t believe that I have to listen to such things.”",
-          "feedback": "Is this about the idea, or about the person?"
+          "text": "majority rule, since only 28 of 30 agreed",
+          "feedback": "28 is far more than half. So what is wrong?"
         },
         {
           "id": "b",
-          "text": "“Fine. Whatever you say.”",
-          "feedback": "This ends the talk. Do they know what you think?"
+          "text": "honesty, since somebody must have told a lie",
+          "feedback": "Did anyone lie? Who loses something here?"
         },
         {
           "id": "c",
-          "text": "“You fear that it costs jobs. I see that. Here is why I still think it could work.”"
+          "text": "equality, since each voice should count"
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "Who shows that they have listened, and still says what they think?",
+          "text": "Who can’t speak any more, and why?",
           "cost": 0.25
         }
       ],
-      "explanation": "It shows respect and honesty at once.",
+      "explanation": "Even a large majority may not take the voice of others away.",
       "difficulty": 0.95
     },
     {
@@ -520,20 +520,36 @@
       "difficulty": 0.95
     },
     {
-      "id": "check-votes",
-      "type": "numeric",
+      "id": "check-jury-assembly",
+      "type": "choice",
       "skills": ["social-studies.civics.talk-and-decide"],
-      "prompt": "A town council has 21 members, and all of them vote. To sell a park, two-thirds must agree. Now 12 are for it. How many **more** votes are needed?",
-      "answer": 2,
-      "unit": "votes",
+      "prompt": "How do a jury in the US and a citizens’ assembly in Ireland *differ*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All jurors have to agree on a verdict. The assembly votes and gives advice."
+        },
+        {
+          "id": "b",
+          "text": "Jurors are picked for being experts. The members of the assembly are picked because they are famous.",
+          "feedback": "Both are ordinary people. What must each group get to at the end?"
+        },
+        {
+          "id": "c",
+          "text": "A jury only gives advice. The word of the assembly is law.",
+          "feedback": "It is the other way around. Who has to follow the assembly?"
+        }
+      ],
+      "answer": "a",
       "hints": [
         {
-          "text": "First find out how many votes it takes.",
+          "text": "What happens with the result of each group?",
           "cost": 0.25
         }
       ],
-      "explanation": "One-third of 21 is 7, so two-thirds is 14. 14 − 12 = 2.",
-      "difficulty": 1.45
+      "explanation": "A verdict can take away a person’s freedom, so all jurors must agree. The assembly helps the parliament to think, and the parliament decides.",
+      "difficulty": 1.45,
+      "sources": ["annenberg-jury", "ireland-ca"]
     },
     {
       "id": "check-regional",
@@ -665,33 +681,34 @@
     },
     {
       "id": "check-explain",
-      "type": "choice",
+      "type": "order",
       "skills": ["social-studies.inquiry.speak-to-the-public"],
-      "prompt": "Which one is an **explanation**, and not an argument?",
-      "options": [
+      "prompt": "Put this explanation in order: why does a road get holes in winter?",
+      "entries": [
         {
-          "id": "a",
-          "text": "“The town must plant trees now!”",
-          "feedback": "It asks for something."
+          "id": "crack",
+          "text": "Water runs into a thin crack in the road."
         },
         {
-          "id": "b",
-          "text": "“Trees give shade, so the ground below them stays cooler.”"
+          "id": "freeze",
+          "text": "The water freezes. Ice needs more room than water."
         },
         {
-          "id": "c",
-          "text": "“Trees are much better than benches, and anyone who has eyes can see it.”",
-          "feedback": "That is a judgment."
+          "id": "push",
+          "text": "The ice pushes the crack wider."
+        },
+        {
+          "id": "hole",
+          "text": "Cars break off the loose edges, and there is a hole."
         }
       ],
-      "answer": "b",
       "hints": [
         {
-          "text": "Which one asks for nothing?",
+          "text": "What has to be in the crack before anything can freeze?",
           "cost": 0.25
         }
       ],
-      "explanation": "It says how something works. It does not say what should be done.",
+      "explanation": "Each step leads to the next. If one is missing or out of place, the listener can’t follow.",
       "difficulty": 0.45
     },
     {
@@ -726,34 +743,34 @@
       "difficulty": 0.95
     },
     {
-      "id": "check-who-asked",
+      "id": "check-audience",
       "type": "choice",
       "skills": ["social-studies.inquiry.speak-to-the-public"],
-      "prompt": "“95 percent want a longer summer break,” says a poster. The numbers come from a survey among students in June. Why is this weak evidence for what the *town* wants?",
+      "prompt": "You want a bike rack at the library. The facts stay the same. Which first sentence fits the **director** of the library best?",
       "options": [
         {
           "id": "a",
-          "text": "Only students were asked, and no parents or workers."
+          "text": "“It costs \\$300, and two parents will put it up.”"
         },
         {
           "id": "b",
-          "text": "95 percent is not enough.",
-          "feedback": "95 of 100 is a lot. But 95 of 100 *whom*?"
+          "text": "“Bikes are the best thing in the world, and I love mine very much!”",
+          "feedback": "Is this what a director needs to know?"
         },
         {
           "id": "c",
-          "text": "Surveys are always wrong, no matter who asks or who answers.",
-          "feedback": "A good one can be right. What about this one?"
+          "text": "“Everybody knows that you need one.”",
+          "feedback": "Who is “everybody”? What will the director ask first?"
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "Who would have answered in another way?",
+          "text": "What does the director have to take care of?",
           "cost": 0.25
         }
       ],
-      "explanation": "A number tells you only about the kind of people who were asked.",
+      "explanation": "A director has to think about money and work. This sentence answers both at once.",
       "difficulty": 0.95
     },
     {
