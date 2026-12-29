@@ -1353,6 +1353,36 @@ describe('the lab of My place', () => {
   })
 })
 
+describe('the lab of Tens and ones', () => {
+  it('does not end with a block too many on the first mat', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('tens-and-ones', 'build-numbers')
+    upTo('answer-ones')
+    const spare = world.things.find(
+      ({ id, equipment, values }) =>
+        equipment === 'base-ten' && values?.cubes === 1 && world.placeOf(id).at === 'home',
+    )!.id
+    act(spare, 'pick-up')
+    act('first-mat', 'place', spare)
+    attempt('answer-ones')
+    expect(session.result).toBeFalsy()
+    act(spare, 'pick-up')
+    if (world.held) world.perform(`put-back:${spare}`)
+    expect(session.result).toBeTruthy()
+  })
+})
+
+describe('the lab of Tell me a story', () => {
+  it('takes the animals in any order, and nothing else', async () => {
+    const { session, upTo, act } = await startLab('tell-me-a-story', 'stories-in-order')
+    upTo('fit-pig')
+    act('animal-book', 'place', 'key')
+    expect(session.feedback?.kind).toBe('miss')
+    act('key', 'pick-up')
+    for (const animal of ['snake', 'pig', 'duck']) act('animal-book', 'place', animal)
+    expect(session.result).toBeTruthy()
+  })
+})
+
 describe('the lab of Count with me', () => {
   it('does not end while a counter that was taken away is missing', async () => {
     const { session, world, upTo, attempt, act } = await startLab('count-with-me', 'fill-the-cards')
