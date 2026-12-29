@@ -1,0 +1,222 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-report-about-hail",
+  "minutes": 14,
+  "title": "A report about hail",
+  "summary": "Choose the notes that answer a question, put a report in order, name the source, and mend a sentence.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["ela.writing.notes-and-sources", "ela.writing.report-from-evidence", "ela.language.commas"],
+  "difficulty": -0.6,
+  "goal": "You want to answer this question: How does a piece of hail grow? First choose notes. Four cards begin with “Note”. Put the two that answer the question on the chart “Notes”. The other two stay on the table. Then lay the report on the rack “Report”, from left to right: four cards begin with “Report”. The words at the start of each card show you the order. Then put the best card for your list of sources on the chart “Sources”. Last, warn your friend Omar. On the rack “Sentence”, lay the four small cards: begin with “Come in”, and put the comma and the end mark in the right places.",
+  "materials": [
+    {
+      "id": "notes",
+      "name": "Chart “Notes”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "list",
+      "name": "Chart “Sources”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "report",
+      "name": "Rack “Report”",
+      "equipment": "row"
+    },
+    {
+      "id": "sentence",
+      "name": "Rack “Sentence”",
+      "equipment": "row"
+    },
+    {
+      "id": "note-window",
+      "name": "Note: Hail can break the windows of cars.",
+      "equipment": "card"
+    },
+    {
+      "id": "note-up",
+      "name": "Note: Wind in a storm carries raindrops up. It is so cold there that they freeze.",
+      "equipment": "card"
+    },
+    {
+      "id": "note-largest",
+      "name": "Note: The largest piece found in the US was 8 inches wide.",
+      "equipment": "card"
+    },
+    {
+      "id": "note-drops",
+      "name": "Note: Water drops hit the ice and freeze on it.",
+      "equipment": "card"
+    },
+    {
+      "id": "then",
+      "name": "Report: Then more drops hit the ice and freeze on it, so it gets thicker.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "start",
+      "name": "Report: How does a piece of hail grow in a storm?",
+      "equipment": "word-card"
+    },
+    {
+      "id": "end",
+      "name": "Report: In the end, it is too heavy for the wind, and it falls.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "first",
+      "name": "Report: First, strong wind carries raindrops up, and they freeze.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "source-friend",
+      "name": "Source: My friend Ada told me about hail.",
+      "equipment": "card"
+    },
+    {
+      "id": "source-web",
+      "name": "Source: A page on the internet about weather.",
+      "equipment": "card"
+    },
+    {
+      "id": "source-full",
+      "name": "Source: “Hail Basics”. National Severe Storms Laboratory, nssl.noaa.gov.",
+      "equipment": "card"
+    },
+    {
+      "id": "omar",
+      "name": "Word “Omar”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "bang",
+      "name": "Mark “!”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "come",
+      "name": "Words “Come in”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "comma",
+      "name": "Mark “,”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "choose",
+      "title": "Choose your notes",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-up",
+          "instruction": "Which note tells how a piece of hail begins? Put it on the chart “Notes”.",
+          "action": "place",
+          "target": "note-up",
+          "to": "notes",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What happens to the raindrops high up?",
+          "feedback": "The chart “Notes” needs facts that tell how a piece of hail grows. Does your card tell that? If a wrong card is on the chart, take it off.",
+          "find": true
+        },
+        {
+          "id": "put-drops",
+          "instruction": "Which note tells how it gets thicker? Put it on the chart “Notes”.",
+          "action": "place",
+          "target": "note-drops",
+          "to": "notes",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What hits the ice?",
+          "feedback": "The chart “Notes” needs facts that tell how a piece of hail grows. Does your card tell that? If a wrong card is on the chart, take it off.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Build the report",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-report",
+          "instruction": "Lay the four cards that begin with “Report” on the rack “Report”, from left to right. Then check.",
+          "action": "set",
+          "target": "report",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "start-first-then-end"
+          },
+          "hint": "Which card asks the question? Then look for “First”, “Then” and “In the end”.",
+          "feedback": "Begin with the question. Look at the first words of the other cards: “First”, “Then”, “In the end”. Only the four “Report” cards belong on this rack."
+        },
+        {
+          "id": "put-source",
+          "instruction": "Which card tells a reader exactly where to look? Put it on the chart “Sources”.",
+          "action": "place",
+          "target": "source-full",
+          "to": "list",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "A good entry has a title, a name and a place where you can find it.",
+          "feedback": "Could a reader find the page with this card? A good entry has a title, who made it, and where it is. If a wrong card is on the chart, take it off.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "mend",
+      "title": "One small mark",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-sentence",
+          "instruction": "Call Omar in from the storm. On the rack “Sentence”, lay the four small cards. Begin with “Come in”. Then check.",
+          "action": "set",
+          "target": "sentence",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "come-comma-omar-bang"
+          },
+          "hint": "You speak to Omar. What sets a name off?",
+          "feedback": "Begin with “Come in”. A comma stands between that and the name. The end mark comes last."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.7
+  },
+  "sources": ["nssl-hail"]
+}

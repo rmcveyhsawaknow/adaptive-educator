@@ -1,0 +1,214 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "build-the-report",
+  "title": "Build the report",
+  "summary": "Put facts in order, join them, and show where they come from.",
+  "skills": ["ela.writing.report-from-evidence"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-note",
+        "type": "choice",
+        "skills": ["ela.writing.notes-and-sources"],
+        "prompt": "Text: “A bat finds its way in the dark by listening to echoes.” Which note is in the writer’s own words?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bats use sound to know where they are."
+          },
+          {
+            "id": "b",
+            "text": "A bat finds its way in the dark by echoes.",
+            "feedback": "These are nearly all the words of the text."
+          },
+          {
+            "id": "c",
+            "text": "Bats sleep in the daytime.",
+            "feedback": "Does the text say that?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Same fact, other words.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Same fact, new words.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A bag of notes",
+      "body": "“Rain. Rocks. 35 pounds. Rivers. 40 floors.” These are all good notes. But is this a report?"
+    },
+    {
+      "id": "plan",
+      "type": "image",
+      "title": "A plan",
+      "image": {
+        "src": "media/report-plan.svg",
+        "alt": "A plan with four boxes. Start: what is it about? Part 1: a fact, and what it means. Part 2: a fact, and what it means. End: what should I remember?"
+      },
+      "body": "Sort your notes first. Put notes about the same thing into one part. Then choose the order."
+    },
+    {
+      "id": "join",
+      "type": "text",
+      "title": "Linking words",
+      "body": "Linking words show how facts belong together.\n\n- One more: *also*, *another*.\n\n- Not the same: *but*, *however*, *in contrast*.\n\n- A reason: *because*, *so*.\n\n- An example: *for example*."
+    },
+    {
+      "id": "evidence",
+      "type": "text",
+      "title": "Say what it shows",
+      "body": "A fact from a source is your **evidence**. Do not just drop it in. Say who says it, and what it shows. “The USGS says that the salt would make a layer over 500 feet thick. **That shows** how much salt there is.”",
+      "sources": ["usgs-salt"]
+    },
+    {
+      "id": "report",
+      "type": "text",
+      "title": "A short report",
+      "body": "Why is the sea salty? The salt comes mostly from the land. Rain wears rocks away, and rivers carry tiny bits of them to the sea. NOAA says that there are also openings in the sea floor that let salt in.\n\nThere is a lot of it. The USGS says that all the salt of the sea would cover the land with a layer over 500 feet thick. So the next time you taste seawater, think of rocks far away.",
+      "sources": ["noaa-salt", "usgs-salt"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Which linking word fits? “Rivers bring salt to the sea. ___, rivers do not taste salty.”",
+      "work": [
+        "Does the second sentence give one more reason? No.",
+        "Is it a surprise after the first one? Yes."
+      ],
+      "answer": "“However, rivers do not taste salty.” It shows that something different comes now."
+    },
+    {
+      "id": "try-report",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "order-report",
+        "type": "order",
+        "skills": ["ela.writing.report-from-evidence"],
+        "prompt": "Put the sentences of this report in order.",
+        "entries": [
+          {
+            "id": "start",
+            "text": "Why do bikes have gears?"
+          },
+          {
+            "id": "first",
+            "text": "Gears help you when the road is steep."
+          },
+          {
+            "id": "also",
+            "text": "They also help you to go fast on a flat road."
+          },
+          {
+            "id": "end",
+            "text": "So with gears, one bike fits many roads."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Look at the words “also” and “so”.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The question comes first. “Also” needs something before it. “So” sums it all up.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "which-part",
+          "type": "choice",
+          "skills": ["ela.writing.report-from-evidence"],
+          "prompt": "A report about whales has a part with the heading “What whales eat”. Which fact goes there?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A blue whale is longer than two buses.",
+              "feedback": "Is that about food?"
+            },
+            {
+              "id": "b",
+              "text": "Whales come up to the top of the water to breathe.",
+              "feedback": "Is that about food?"
+            },
+            {
+              "id": "c",
+              "text": "Some whales eat tiny animals called krill."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Read the heading again.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It tells what whales eat, just as the heading says.",
+          "difficulty": -1.1,
+          "sources": ["noaa-whale"]
+        },
+        {
+          "id": "what-it-shows",
+          "type": "choice",
+          "skills": ["ela.writing.report-from-evidence"],
+          "prompt": "Mo writes that most of the salt comes from land. Which evidence fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The USGS says that rain breaks down rocks and rivers carry the salts away."
+            },
+            {
+              "id": "b",
+              "text": "NOAA says that there are about 35 pounds of salt in 1,000 pounds of seawater.",
+              "feedback": "That tells how much. Does it tell where from?"
+            },
+            {
+              "id": "c",
+              "text": "My uncle says that seawater tastes awful, and he has been to the beach many times.",
+              "feedback": "Does that tell where the salt comes from?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one tells **where** the salt comes from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It names a good source, and it tells how salt gets from the land to the sea.",
+          "difficulty": -0.1,
+          "sources": ["noaa-salt", "usgs-salt"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Your own report",
+      "problem": "Write two sentences that answer: “How does salt get from a rock to the sea?” Use one linking word.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["First the rain, then the river.", "Linking words: so, then, because."],
+      "answer": "“Rain falls on rocks and wears tiny bits away. Then rivers carry them to the sea, so the sea gets salt from the land.”",
+      "sources": ["noaa-salt", "usgs-salt"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you say what you think, and use facts to back it up."
+    }
+  ]
+}

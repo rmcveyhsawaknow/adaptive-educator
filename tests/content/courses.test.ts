@@ -800,6 +800,48 @@ describe('the lab of A closer look at facts', () => {
   })
 })
 
+describe('the lab of Find out and write about it', () => {
+  const lab = () => startLab('find-out-and-write', 'a-report-about-hail')
+
+  it('does not take a true note that leaves the question open', async () => {
+    const { session, world, act, attempt } = await lab()
+    act('notes', 'place', 'note-largest')
+    expect(session.feedback).toMatchObject({
+      kind: 'miss',
+      text: expect.stringMatching(/how a piece of hail grows/),
+    })
+    act('note-largest', 'pick-up')
+    world.perform('put-back:note-largest')
+    attempt('put-up')
+    attempt('put-drops')
+    expect(session.isDone('put-drops')).toBe(true)
+  })
+
+  it('sends a report back whose cards do not lie in order', async () => {
+    const { session, upTo, act } = await lab()
+    upTo('lay-report')
+    const lay = (cards: string[]) => {
+      for (const card of cards) act('report', 'place', card)
+      session.check()
+    }
+    lay(['start', 'then', 'first', 'end'])
+    expect(session.isDone('lay-report')).toBe(false)
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/“First”/) })
+    for (const card of ['start', 'then', 'first', 'end']) act(card, 'pick-up')
+    lay(['start', 'first', 'then', 'end'])
+    expect(session.isDone('lay-report')).toBe(true)
+  })
+
+  it('asks for the comma between the call and the name', async () => {
+    const { session, upTo, act } = await lab()
+    upTo('lay-sentence')
+    for (const card of ['come', 'omar', 'comma', 'bang']) act('sentence', 'place', card)
+    session.check()
+    expect(session.isDone('lay-sentence')).toBe(false)
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/comma/) })
+  })
+})
+
 describe('the lab of Read for meaning', () => {
   const lab = () => startLab('read-for-meaning', 'evidence-chart')
 

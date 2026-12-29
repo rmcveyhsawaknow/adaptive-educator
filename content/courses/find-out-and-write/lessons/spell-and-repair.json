@@ -1,0 +1,209 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "spell-and-repair",
+  "title": "Spell it and repair it",
+  "summary": "Use spelling patterns, watch words that sound the same, and mend a text.",
+  "skills": ["ela.language.spell-and-repair"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-title",
+        "type": "choice",
+        "skills": ["ela.language.quotes-and-capitals"],
+        "prompt": "Which one is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "We read the book “the red Kite”.",
+            "feedback": "Look at the first word of the title, and at the marks for a book."
+          },
+          {
+            "id": "b",
+            "text": "We read the book *The Red Kite*."
+          },
+          {
+            "id": "c",
+            "text": "We read the book The red kite.",
+            "feedback": "How do you show the title of a book?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "A book is a long thing. How do you show its title?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The title of a book is in italics or underlined, and its first and important words have a capital letter.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "No mistake?",
+      "body": "A sign says: “Their is no parking hear.” A computer finds no spelling mistake. Do you?"
+    },
+    {
+      "id": "sound",
+      "type": "text",
+      "title": "Words that sound the same",
+      "body": "Some words sound the same, but they mean different things.\n\n- *there* is a place. *Their* shows who owns it. *They’re* is “they are”.\n\n- *its* shows who owns it. *It’s* is “it is”.\n\n- *hear* is what an **ear** does. *Here* is a place."
+    },
+    {
+      "id": "endings",
+      "type": "text",
+      "title": "Endings",
+      "body": "When you add an ending, the word can change.\n\n- *hop*, *hopping*: one short vowel and one consonant at the end. Double it.\n\n- *hope*, *hoping*: the silent *e* drops out before *-ing*.\n\n- *cry*, *cries*: *y* after a consonant turns into *i* before *-es*.",
+      "sources": ["ccss-l3"]
+    },
+    {
+      "id": "look-up",
+      "type": "text",
+      "title": "Not sure?",
+      "body": "Not sure? Look for a small word inside: *sign* is in *signal*. Or look it up in a dictionary. To find *enough*, try other ways to write the sound: *enuf* is not there, so look under *eno-*."
+    },
+    {
+      "id": "repair",
+      "type": "text",
+      "title": "Two rounds",
+      "body": "Repair a text in two rounds.\n\n1. **Revise**: Is something missing? Is it in the right order? Does each sentence help?\n\n2. **Edit**: Look at capitals, marks and spelling.\n\nRead it aloud, slowly. If you still get stuck, try to say it in a whole new way."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Repair this: “the dogs lost there ball. It rolled under the fence. My aunt likes tea.”",
+      "work": [
+        "Revise: the aunt and her tea do not help. Take them out.",
+        "Edit: a capital letter at the start.",
+        "Edit: the ball belongs to the dogs. So it is “their”."
+      ],
+      "answer": "“The dogs lost their ball. It rolled under the fence.”"
+    },
+    {
+      "id": "try-repair",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "sound-same",
+        "type": "choice",
+        "skills": ["ela.language.spell-and-repair"],
+        "prompt": "Which sentence is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Their going to paint there house.",
+            "feedback": "Try “they are” for the first word. Who owns the house?"
+          },
+          {
+            "id": "b",
+            "text": "There going to paint they’re house.",
+            "feedback": "Try “they are” in both places. Does it fit?"
+          },
+          {
+            "id": "c",
+            "text": "They’re going to paint their house."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Say “they are” in place of the word. Does it fit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“They are going” is “they’re”. The house belongs to them, so it is “their”.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "ending-right",
+          "type": "choice",
+          "skills": ["ela.language.spell-and-repair"],
+          "prompt": "Which word is spelled right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "running"
+            },
+            {
+              "id": "b",
+              "text": "hopeing",
+              "feedback": "The silent “e” drops out before “-ing”."
+            },
+            {
+              "id": "c",
+              "text": "babys",
+              "feedback": "“Baby” ends in a consonant and “y”. What happens to the “y”?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of the rules for endings.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Run” has one short vowel and one consonant at the end. So the “n” is doubled.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "what-to-revise",
+          "type": "choice",
+          "skills": ["ela.language.spell-and-repair"],
+          "prompt": "“We baked bread. We put it in the oven. First we mixed flour and water. It smelled great.” What should the writer do **first**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Look up how to spell “flour” and “oven”",
+              "feedback": "It is spelled right. What about the order?"
+            },
+            {
+              "id": "b",
+              "text": "Move the sentence about flour and water up"
+            },
+            {
+              "id": "c",
+              "text": "Make the last sentence longer",
+              "feedback": "Is that the largest trouble for the reader?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "In which order do you bake bread?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Mixing comes before the oven. Order is part of revising, and that comes before spelling.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Your own repair",
+      "problem": "Repair this text: “its raining. we stoped at the store and bought apples pears and bread.”\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "How many whole sentences are there? Where do they begin?",
+        "Look at “its”, at “stoped” and at the list."
+      ],
+      "answer": "“It’s raining. We stopped at the store and bought apples, pears, and bread.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, you turn notes about hail into a report."
+    }
+  ]
+}
