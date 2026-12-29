@@ -22,6 +22,7 @@ import { build } from '../../art/study/petrol-engine'
 import { bump, CRANK, pose, ROD, VALVE_LIFT } from '../../art/study/petrol-engine-motion'
 import { beat } from '../../art/study/human-heart-motion'
 import heart from '../../content/models/human-heart.json'
+import router from '../../content/models/wifi-router.json'
 import petrolEngine from '../../content/models/petrol-engine.json'
 import type { StudyModel } from '../../src/schema/content'
 
@@ -91,8 +92,10 @@ describe('a study model in a room', () => {
       'It is closed. From outside you see the cylinder, cylinder head, valve cover, crankcase, flywheel, timing chain, carburetor and exhaust pipe.',
     )
     expect(said(PETROL_ENGINE, 'cutaway')).toMatch(
-      /^The front half of the cylinder.* is cut away\. 9 parts are inside/,
+      /^Cut away: the front half of the cylinder.*\. 9 parts are inside/,
     )
+    // A model that already says of what is not told twice.
+    expect(said(router as StudyModel, 'cutaway')).toMatch(/^Cut away: the front of the case\. /)
     expect(said(heart as StudyModel, 'complete')).not.toMatch(/septum/)
     expect(said(PETROL_ENGINE, 'transparent')).toMatch(/are clear like glass/)
   })

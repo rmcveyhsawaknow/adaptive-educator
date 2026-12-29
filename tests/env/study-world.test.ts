@@ -176,3 +176,50 @@ describe('what a study model does', () => {
     expect(readFileSync('docs/environments/labs.md', 'utf8')).toContain('`study-model`')
   })
 })
+
+it('does not call a model closed when the learner made it transparent and has to cut it open', async () => {
+  const lab = {
+    goal: 'Find out how an engine works.',
+    materials: [material],
+    hazards: [],
+    stages: [
+      {
+        id: 'look',
+        title: 'Look inside',
+        ordered: true,
+        steps: [
+          {
+            id: 'open',
+            instruction: 'Set the view to cut open.',
+            action: 'set',
+            target: 'engine',
+            check: { type: 'equals', property: 'view', value: 'cutaway' },
+            hints: [],
+            feedback: 'The engine is still closed.',
+          },
+        ],
+      },
+    ],
+  } as unknown as Lab
+  const world = await open('workshop')
+  const session = new ProcedureSession({
+    procedure: lab,
+    place: { course: 'x', type: 'lab', activity: 'x' },
+    skills: [],
+    difficulty: 0,
+    guidance: 'guided',
+    now: () => 0,
+  })
+  session.attach(world)
+  session.begin()
+  session.check()
+  expect(session.feedback!.text).toBe('The engine is still closed.')
+  world.perform('choose.view.transparent:engine')
+  session.check()
+  expect(session.feedback!.text).toBe(
+    'You can see inside, but the old petrol engine is not cut open yet. Set the view to cut open.',
+  )
+  world.perform('choose.view.cutaway:engine')
+  session.check()
+  expect(session.isDone('open')).toBe(true)
+})

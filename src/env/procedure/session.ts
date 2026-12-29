@@ -660,9 +660,18 @@ export class ProcedureSession {
     // It was right once already, so this is another try.
     this.#recordTry(step, 0, misses + (this.#counted.has(step.id) ? 1 : 0))
     this.#onStep = 0
+    const { target, check } = step
+    // A clear shell shows the inside as well, so "It is still closed" would be wrong.
+    const isClear =
+      check.type === 'equals' &&
+      check.property === 'view' &&
+      check.value === 'cutaway' &&
+      this.#checks!.valueFor(step, unit) === 'transparent'
     const text =
-      this.#checks!.missing(step, unit)?.feedback ??
-      step.feedback ??
+      (isClear &&
+        `You can see inside, but the ${this.#nameOf(target)} is not cut open yet. Set the view to cut open.`) ||
+      this.#checks!.missing(step, unit)?.feedback ||
+      step.feedback ||
       (this.#guidance === 'independent'
         ? 'Not yet. Look at the result again.'
         : `Not yet. ${step.instruction}`)
