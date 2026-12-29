@@ -1,11 +1,11 @@
 # Review of the study model Fiber optic cable
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: 62a3118b69e39491
 - Reviewed: 2026-12-29
 - Reviewer: a second agent, not the maker, in three rounds, for issue #275
 
-Only one point is open: nobody has compared the shape with a picture yet.
+The owner made the comparison with a photo on 2026-12-29, because the agents could not open one.
 
 ## Points
 
@@ -15,7 +15,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked. The model has no settings or readings
 - [x] Every quote is on its page, word for word. Through a reader that works from copies of the pages
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. No picture could be opened. The order of the layers was compared with written descriptions
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown a picture of the model, complete and cut open, and the photo named below, and confirmed that the layers match. The agents compared the order of the layers with written descriptions
 - [x] Each part moves the right way, and in the right order. From still pictures, not by watching it run
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -25,6 +25,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 | Picture or drawing                                                                                                                                 | What was compared                                         |
 | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| [FOA: cable with two fibers](https://thefoa.org/tech/ref/basic/Zipcord.jpg), photo, by the owner                                                   | Layers of the cable                                       |
 | [FOA: Optical Fiber](https://www.foa.org/tech/ref/basic/fiber.html), text                                                                          | Width of core and fiber, coating                          |
 | [FOA: Fiber Optic Cable](https://thefoa.org/tech/ref/basic/cable.html), text                                                                       | Order of buffer, yarn and jacket, and what takes the pull |
 | [Fiber Optics, Florida State University](https://osa.magnet.fsu.edu/teachersparents/outreach/pdfs/fiberoptics%20-%20new.pdf), text                 | Core, cladding, trapped light, flashes                    |
@@ -53,7 +54,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Not checked
 
-- To close the open point, someone has to compare the layers with a photo, such as [this one of a cable with two fibers](https://thefoa.org/tech/ref/basic/Zipcord.jpg).
+- No agent has seen the photo. That comparison is the owner's alone.
 - No source was found for the lens or the small gap that `simplifies` names, or for light that people cannot see.
 - The sources were read through a tool that summarizes and works from copies of the pages.
 - The last changes to the shapes were not looked at in the 3D lab, or turned round during the steps.
