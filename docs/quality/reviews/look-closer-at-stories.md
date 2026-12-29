@@ -1,0 +1,35 @@
+# Review of A closer look at stories
+
+- Verdict: passed
+- Fingerprint: 76d5a6de65da2ad8
+- Reviewed: 2026-12-29
+- Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
+- Owner sign-off: not needed. This is not a trades course
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link to a fact opens. Read through a tool that sums up pages. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/943#issuecomment-8178286956)
+- [x] Every answer, wrong option, number and lab range was worked out again
+- [x] Every standard named is taught and tested, and quoted only where its license allows. RL.3.1, RL.5.1, RL.4.3, RL.5.3, RL.3.2, RL.5.2, RL.3.4, RL.4.4, RL.5.4, RL.3.5, RL.4.5, RL.3.6, RL.4.6, RL.3.7, RL.4.7, RL.5.7, RL.3.9, RL.4.9, RL.5.9
+- [x] Reading level, text length and new words fit the age band. Grade -1.5 to 1.8 by Flesch-Kincaid
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. Three or four questions for each skill
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+
+## Found and fixed
+
+The first version let the lab end while a wrong line was still marked. That is fixed. The picture of the boat at night left out the doctor, and a fact had no source. Both are fixed, too. See the [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/943#issuecomment-8177280074).
+
+## Not checked
+
+- Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
+- No teacher has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+None.
