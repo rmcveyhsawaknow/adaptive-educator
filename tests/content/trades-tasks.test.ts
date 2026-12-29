@@ -11,6 +11,7 @@ const COURSES = [
   'concrete-windows-and-doors',
   'shape-metal',
   'cut-and-choose-metals',
+  'under-the-car',
   'measure-to-a-thousandth',
   'find-the-fault',
   'frame-a-wall',

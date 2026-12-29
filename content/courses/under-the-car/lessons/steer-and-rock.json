@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "steer-and-rock",
+  "title": "Steer, and rock the wheel",
+  "summary": "Follow the steering, and find a loose joint by hand.",
+  "skills": ["practical.auto.steering"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-slow",
+        "type": "choice",
+        "skills": ["practical.auto.suspension"],
+        "prompt": "Which part stops a car from bouncing on?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the shock absorber"
+          },
+          {
+            "id": "b",
+            "text": "the coil spring",
+            "feedback": "It carries the car, and would go on bouncing."
+          },
+          {
+            "id": "c",
+            "text": "the tire",
+            "feedback": "It takes up small bumps only."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "One part has oil and small holes.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Its oil slows the spring down.",
+        "difficulty": 1.2,
+        "sources": ["edmunds"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A clunk",
+      "body": "You hear a “clunk” from the front left when you turn into a driveway. Two joints sit in there that look almost the same. One minute with your hands can tell you which of them is loose."
+    },
+    {
+      "id": "steer",
+      "type": "scene",
+      "title": "From the hands to the wheel",
+      "cue": "show",
+      "target": "front-wheel",
+      "model": "front-wheel",
+      "view": "cutaway",
+      "step": "steer",
+      "body": "You turn the steering wheel. Below, a small gear turns: the **pinion**. It pushes a bar with teeth to the side: the **rack**. The rack moves the **tie rod**, and the tie rod turns the wheel to the side.",
+      "sources": ["haynes-steering", "rack-ratio"]
+    },
+    {
+      "id": "ratio",
+      "type": "text",
+      "title": "Far and near",
+      "body": "Your hands turn far, and the wheels turn only a little. In one example, a full turn of the steering wheel, 360 degrees, turns the wheels by 20 degrees. 360 ÷ 20 = 18. The **steering ratio** is *18 to 1*.\n\nA higher ratio makes it easier to turn. But your hands have further to go.",
+      "sources": ["rack-ratio"]
+    },
+    {
+      "id": "ball",
+      "type": "text",
+      "title": "Ball in a socket",
+      "body": "The wheel has to go up and down, and also turn to the side. So it needs joints like your shoulder: a ball in a socket. The **ball joint** sits at the end of the lower arm. The ends of the tie rod have a small ball, too.\n\nWith the years, the socket wears. Then the ball has room to move. Mechanics call this **play**.",
+      "sources": ["ball-fail", "front-end"]
+    },
+    {
+      "id": "fail",
+      "type": "text",
+      "title": "Why it matters",
+      "body": "What happens if nobody looks? The steering gets loose, and the tires wear unevenly. In the end, the ball can come out of its socket. Then the driver can *lose control* of the car. Makers have called cars back into the shop for this.",
+      "sources": ["ball-fail", "recall"]
+    },
+    {
+      "id": "hands",
+      "type": "image",
+      "title": "Two places for your hands",
+      "image": {
+        "src": "media/hands.svg",
+        "alt": "Two wheels seen from the side of the car. A: the hands hold the tire at the top and at the bottom. B: the hands hold it at the left and at the right."
+      },
+      "body": "A trained person lifts the front of the car and sets it on stands. Then you take the wheel with both hands and rock it:\n\n- *A: top and bottom.* Play here points to a *ball joint*.\n- *B: left and right.* Play here points to a *tie rod*.\n\nIn a good joint, you feel no play, or hardly any.",
+      "sources": ["ball-check", "front-end"]
+    },
+    {
+      "id": "look",
+      "type": "text",
+      "title": "Look while you rock",
+      "body": "Your hands only *point* to a joint. The bearing of the wheel can be loose, too. So a second person looks behind the wheel while you rock it. Which part moves, and which one stands still?\n\nWrite down what you find. The book of the car says how much play is allowed."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In a van, the steering wheel turns 1.5 times. The front wheels turn by 30 degrees. What is the steering ratio?",
+      "work": ["1.5 turns are 1.5 × 360 = 540 degrees.", "540 ÷ 30 = 18."],
+      "answer": "18 to 1.",
+      "sources": ["rack-ratio"]
+    },
+    {
+      "id": "try-ratio",
+      "type": "check",
+      "title": "How far?",
+      "item": {
+        "id": "half-turn",
+        "type": "numeric",
+        "skills": ["practical.auto.steering"],
+        "prompt": "A car has a steering ratio of 15 to 1. You turn the steering wheel by half a turn. By how many degrees do the front wheels turn?",
+        "answer": 12,
+        "unit": "°",
+        "hints": [
+          {
+            "text": "How many degrees is half a turn?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Half a turn is 180 degrees. 180 ÷ 15 = 12.",
+        "difficulty": 1.7,
+        "sources": ["rack-ratio"],
+        "mistakes": [
+          {
+            "answer": 24,
+            "feedback": "This is for a full turn."
+          },
+          {
+            "answer": 2700,
+            "feedback": "Divide by the ratio. The wheels turn less than your hands."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "racing",
+          "type": "choice",
+          "skills": ["practical.auto.steering"],
+          "prompt": "A racing car has a ratio of 9 to 1. A truck has 20 to 1. The same turn of the hands: whose wheels turn more?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Those of the racing car."
+            },
+            {
+              "id": "b",
+              "text": "Those of the truck.",
+              "feedback": "A higher ratio gives less turn at the wheels."
+            },
+            {
+              "id": "c",
+              "text": "Both turn by the same angle.",
+              "feedback": "Divide the same angle by 9 and by 20."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Try it with half a turn.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "180 ÷ 9 = 20 degrees, but 180 ÷ 20 = only 9 degrees.",
+          "difficulty": 2.2,
+          "sources": ["rack-ratio"]
+        },
+        {
+          "id": "order",
+          "type": "choice",
+          "skills": ["practical.auto.steering"],
+          "prompt": "In which order does your turn reach the wheel?",
+          "options": [
+            {
+              "id": "a",
+              "text": "pinion, rack, tie rod"
+            },
+            {
+              "id": "b",
+              "text": "rack, tie rod, pinion",
+              "feedback": "The gear comes first."
+            },
+            {
+              "id": "c",
+              "text": "tie rod, pinion, rack",
+              "feedback": "The tie rod is the last one."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which part turns with the steering wheel?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The gear turns, the bar slides, and the rod pushes.",
+          "difficulty": 1.2,
+          "sources": ["haynes-steering"]
+        }
+      ]
+    },
+    {
+      "id": "try-rock",
+      "type": "check",
+      "title": "Which joint?",
+      "item": {
+        "id": "two-tests",
+        "type": "choice",
+        "skills": ["practical.auto.steering"],
+        "prompt": "You rock a wheel at the left and the right. It clicks and moves. At the top and the bottom, it stands still. Where do you look first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "at the ball joint of the arm",
+            "feedback": "It would show at the top and the bottom."
+          },
+          {
+            "id": "b",
+            "text": "at the ends of the tie rod"
+          },
+          {
+            "id": "c",
+            "text": "at the spring",
+            "feedback": "You do not test a spring by rocking."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which rod turns the wheel to the side?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The tie rod holds the wheel against turning to the side.",
+        "difficulty": 1.7,
+        "sources": ["front-end"]
+      },
+      "others": [
+        {
+          "id": "stands",
+          "type": "choice",
+          "skills": ["practical.auto.steering"],
+          "prompt": "The front wheel is up in the air, on a jack only. You want to rock the wheel hard. What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Rock it gently.",
+              "feedback": "Even a gentle push can tip the jack."
+            },
+            {
+              "id": "b",
+              "text": "Ask somebody to hold the car.",
+              "feedback": "Nobody can hold a car that falls."
+            },
+            {
+              "id": "c",
+              "text": "Have the car set on stands."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is a jack made for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A jack can slip when you rock the car. Stands are made to hold.",
+          "difficulty": 1.2,
+          "sources": ["hse-under"]
+        },
+        {
+          "id": "both-play",
+          "type": "choice",
+          "skills": ["practical.auto.steering"],
+          "prompt": "A wheel has play in all directions. Your helper sees both joints stand still. What is most likely?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both joints are worn.",
+              "feedback": "They stand still."
+            },
+            {
+              "id": "b",
+              "text": "Something else is loose, such as the bearing of the wheel."
+            },
+            {
+              "id": "c",
+              "text": "Nothing. All wheels do this.",
+              "feedback": "A good wheel has no play, or hardly any."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What sits between the joints and the wheel?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The joints hold. So the play is between them and the wheel.",
+          "difficulty": 2.2,
+          "sources": ["ball-check"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The wheel is carried and steered. Who turns it? In “From the engine to the wheels”, you follow the power."
+    }
+  ]
+}

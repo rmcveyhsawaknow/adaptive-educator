@@ -1,0 +1,315 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-the-engine-to-the-wheels",
+  "title": "From the engine to the wheels",
+  "summary": "Follow the turning from the engine through clutch, gears and joints.",
+  "skills": ["practical.auto.power-path"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-sides",
+        "type": "choice",
+        "skills": ["practical.auto.steering"],
+        "prompt": "Where do you rock a wheel to find a worn ball joint?",
+        "options": [
+          {
+            "id": "a",
+            "text": "at the left and the right",
+            "feedback": "This shows the tie rod."
+          },
+          {
+            "id": "b",
+            "text": "at the top and the bottom"
+          },
+          {
+            "id": "c",
+            "text": "at the spokes",
+            "feedback": "Hold the tire, far from the middle."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "The ball joint sits below.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Then the lower end of the wheel moves in and out.",
+        "difficulty": 1.7,
+        "sources": ["ball-check"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Too fast for a wheel",
+      "body": "An engine runs at 2,400 turns a minute. The wheels turn 200 times. And in a curve, one of them turns faster than the other. What sits in between?"
+    },
+    {
+      "id": "path",
+      "type": "image",
+      "title": "The way of the power",
+      "image": {
+        "src": "media/path.svg",
+        "alt": "A row of boxes with arrows: engine, clutch, gears, final drive. From the last box, one shaft goes to each of two wheels."
+      },
+      "body": "The turning goes through a row of parts. Each one has a job:\n\n1. The **clutch** joins the engine to the gears, or sets it free.\n2. The *gears* trade speed for turning force.\n3. The **final drive** slows it down once more, and shares it between two wheels.\n4. *Shafts* with joints take it to the wheels.\n\nElectric cars and many automatic cars work without a clutch pedal. Many electric cars need only one gear.",
+      "sources": ["manual", "car-works"]
+    },
+    {
+      "id": "clutch",
+      "type": "text",
+      "title": "The clutch",
+      "body": "In a car with a clutch pedal, a disc sits between the engine and the gears. A strong spring plate presses it against a wheel that turns with the engine. So all turn together.\n\nPush the pedal *down*, and the disc comes free. The engine turns, but the gears do not get its power. Now you can change gear, or stop without stalling.",
+      "sources": ["clutch", "manual"]
+    },
+    {
+      "id": "gears",
+      "type": "text",
+      "title": "What gears do",
+      "body": "A small gear drives a large one. The large one turns *slower*, but with *more force*. In first gear, one car has a ratio of about 3.2 to 1. The engine turns 3.2 times while the shaft turns once.\n\nYou need this force to start, or for a steep hill. At high speed, you need less of it, and take a higher gear.",
+      "sources": ["gears"]
+    },
+    {
+      "id": "final",
+      "type": "text",
+      "title": "Once more slower",
+      "body": "After the gears comes the final drive. Here a small gear turns a large one with about four times as many teeth.\n\nTo get the whole ratio, *multiply*: 3.2 × 4 = 12.8. The engine turns 12.8 times for one turn of the wheels.",
+      "sources": ["car-works", "overall"]
+    },
+    {
+      "id": "differential",
+      "type": "text",
+      "title": "Two wheels in a curve",
+      "body": "In a curve, the outer wheel has a longer way than the inner one. So it has to turn faster. If both sat on one stiff shaft, one tire would have to slip.\n\nThe **differential** solves this. It is a set of gears in the final drive. It turns both wheels, and still lets one go faster than the other.",
+      "sources": ["differential"]
+    },
+    {
+      "id": "joints",
+      "type": "scene",
+      "title": "A shaft with two joints",
+      "cue": "show",
+      "target": "front-wheel",
+      "model": "front-wheel",
+      "view": "cutaway",
+      "step": "drive",
+      "body": "In many cars, the front wheels are driven *and* steered. The shaft has to turn while it stands at an angle. At each end sits a **CV joint**: balls that roll in grooves. CV means constant velocity, or steady speed.",
+      "sources": ["cv-tech"]
+    },
+    {
+      "id": "boot",
+      "type": "text",
+      "title": "Look at the boot",
+      "body": "A rubber boot keeps grease in, and dirt out. If it cracks, the grease flies out and dirt gets in. This is the most common reason why such a joint fails.\n\nYou can see it: *look for grease* around the inside of the wheel. And you can hear it: *clicking in a tight curve* points to the outer joint.",
+      "sources": ["napa", "cv-tech"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A car is in second gear, with a ratio of 2 to 1. Its final drive has 3.9 to 1. The engine turns 3,120 times a minute. How often do the wheels turn in a minute?",
+      "work": ["The whole ratio: 2 × 3.9 = 7.8.", "3,120 ÷ 7.8 = 400."],
+      "answer": "400 times a minute.",
+      "sources": ["overall"]
+    },
+    {
+      "id": "try-gears",
+      "type": "check",
+      "title": "Ratios",
+      "item": {
+        "id": "whole-ratio",
+        "type": "numeric",
+        "skills": ["practical.auto.power-path"],
+        "prompt": "A van is in third gear, with 1.5 to 1. The final drive has 4.2 to 1. How often does the engine turn for one turn of the wheels?",
+        "answer": 6.3,
+        "hints": [
+          {
+            "text": "One ratio works on top of the other.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1.5 × 4.2 = 6.3.",
+        "difficulty": 1.7,
+        "sources": ["overall"],
+        "mistakes": [
+          {
+            "answer": 5.7,
+            "feedback": "You added them. Multiply."
+          },
+          {
+            "answer": 2.8,
+            "feedback": "You divided them. Multiply."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "hill",
+          "type": "choice",
+          "skills": ["practical.auto.power-path"],
+          "prompt": "A full car has to climb a steep hill. Which gear does the driver need?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a low gear"
+            },
+            {
+              "id": "b",
+              "text": "the highest gear of all",
+              "feedback": "It gives speed, but little turning force."
+            },
+            {
+              "id": "c",
+              "text": "no gear at all",
+              "feedback": "Then the wheels get no power."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "More speed or more force?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A low gear gives the most turning force.",
+          "difficulty": 1.2,
+          "sources": ["gears"]
+        },
+        {
+          "id": "wheel-speed",
+          "type": "numeric",
+          "skills": ["practical.auto.power-path"],
+          "prompt": "The whole ratio is 12 to 1. The wheels turn 150 times a minute. How often does the engine turn in a minute?",
+          "answer": 1800,
+          "hints": [
+            {
+              "text": "Who turns more often, the engine or the wheel?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "150 × 12 = 1,800.",
+          "difficulty": 2.2,
+          "sources": ["overall"],
+          "mistakes": [
+            {
+              "answer": 12.5,
+              "feedback": "The engine turns more often than the wheels."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-path",
+      "type": "check",
+      "title": "Follow the power",
+      "item": {
+        "id": "pedal-down",
+        "type": "choice",
+        "skills": ["practical.auto.power-path"],
+        "prompt": "The clutch pedal is all the way down, and the engine runs. What happens at the gears?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They get no power from the engine."
+          },
+          {
+            "id": "b",
+            "text": "They turn twice as fast as before.",
+            "feedback": "They are cut off from the engine."
+          },
+          {
+            "id": "c",
+            "text": "The brakes come on.",
+            "feedback": "The clutch does not brake."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What comes free when you push the pedal?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The disc is free, so the turning stops there.",
+        "difficulty": 1.2,
+        "sources": ["clutch"]
+      },
+      "others": [
+        {
+          "id": "grease",
+          "type": "choice",
+          "skills": ["practical.auto.power-path"],
+          "prompt": "You see fresh, thick grease on the inside of a front wheel. The brakes work well. What do you check first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the pressure in the front tires",
+              "feedback": "A tire holds air, and no grease."
+            },
+            {
+              "id": "b",
+              "text": "the boot of the drive shaft"
+            },
+            {
+              "id": "c",
+              "text": "the steering ratio",
+              "feedback": "A ratio does not leak."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What holds grease near the wheel?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A cracked boot lets the grease out.",
+          "difficulty": 1.7,
+          "sources": ["napa"]
+        },
+        {
+          "id": "same-speed",
+          "type": "choice",
+          "skills": ["practical.auto.power-path"],
+          "prompt": "Somebody locks the differential, so that both front wheels must turn at the same speed. The car drives a tight circle on dry road. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing. Both wheels go the same way in a circle.",
+              "feedback": "The outer one has a longer way."
+            },
+            {
+              "id": "b",
+              "text": "One of the tires has to slip on the road."
+            },
+            {
+              "id": "c",
+              "text": "The car goes straight and does not slip.",
+              "feedback": "It is still steered."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compare the two circles on the ground.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The two ways are not the same, but the turns are. So one tire has to slip.",
+          "difficulty": 2.2,
+          "sources": ["differential"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A car that drives has to stop, too. In “How thin is too thin?”, you measure a brake disc."
+    }
+  ]
+}

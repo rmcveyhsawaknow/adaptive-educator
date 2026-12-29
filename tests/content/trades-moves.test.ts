@@ -1025,3 +1025,29 @@ describe('gas bottles and a torch', () => {
     expect(world.value('plasma', 'on')).not.toBe(true)
   })
 })
+
+describe('a loose joint, brake discs and a trouble code', () => {
+  const PLACES = [
+    ['a-clunk-a-disc-and-a-code', ''],
+    ['check-car-task', 't-'],
+  ] as const
+  it.each(PLACES)('sees each move that comes too early in %s', async (id, p) => {
+    for (const [at, move, name] of [
+      ['top', 'joint', /before both tests/],
+      ['left-size', 'hang', /nobody has measured/],
+      ['read', 'clear', /before anybody has read/],
+    ] as const) {
+      const { session, task, to, attempt } = await start('under-the-car', id)
+      to(p + at)
+      attempt(p + move)
+      expect((task ?? session).alarm?.name, move).toMatch(name)
+    }
+  })
+  it.each(PLACES)('does not accept a code that was cleared without a repair in %s', async (id, p) => {
+    const { session, to, attempt } = await start('under-the-car', id)
+    to(`${p}cause`)
+    attempt(`${p}clear`)
+    attempt(`${p}again`)
+    expect(session.isDone(`${p}again`)).toBe(false)
+  })
+})

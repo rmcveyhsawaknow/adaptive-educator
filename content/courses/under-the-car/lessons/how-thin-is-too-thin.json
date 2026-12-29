@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-thin-is-too-thin",
+  "title": "How thin is too thin?",
+  "summary": "Measure a brake disc, compare it with its limit, and decide.",
+  "skills": ["practical.auto.brake-disc"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-boot",
+        "type": "choice",
+        "skills": ["practical.auto.power-path"],
+        "prompt": "What is the job of the rubber boot on a drive shaft?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It keeps grease in and dirt out."
+          },
+          {
+            "id": "b",
+            "text": "It takes up the bumps of the road.",
+            "feedback": "The spring does this."
+          },
+          {
+            "id": "c",
+            "text": "It turns the wheel.",
+            "feedback": "The shaft does this."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What comes out when it cracks?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without grease, the joint wears out.",
+        "difficulty": 1.7,
+        "sources": ["napa"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Which one?",
+      "body": "Two brake discs lie on the bench. Both shine. Both look thick. One of them must never go back on a car. The difference is less than half a millimeter. Your eyes can’t find it."
+    },
+    {
+      "id": "disc",
+      "type": "scene",
+      "title": "The disc in the wheel",
+      "cue": "show",
+      "target": "front-wheel",
+      "model": "front-wheel",
+      "view": "cutaway",
+      "step": "drive",
+      "body": "The gray disc turns with the wheel. The red clamp is the **caliper**. It presses two pads against the disc. Each time, a tiny bit of the disc rubs away. So it gets *thinner* with the years.",
+      "sources": ["brembo"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Thin is hot and weak",
+      "body": "Why does a thin disc matter?\n\n- It takes up less *heat*. So it gets hotter, and the brakes can get weaker on a long hill.\n- It is less *strong*, and can crack.\n- The pedal has a longer way to go.",
+      "sources": ["brembo"]
+    },
+    {
+      "id": "min",
+      "type": "text",
+      "title": "The number on the disc",
+      "body": "The maker stamps the limit on the disc. Look for *MIN TH*: least thickness. If it says MIN TH 22.0, a disc below 22.0 millimeters has to go.\n\nIf you can’t read the mark, look in the book of the car. *Do not guess*, and do not take the number of another car.",
+      "sources": ["brembo", "measure-disc"]
+    },
+    {
+      "id": "rim",
+      "type": "image",
+      "title": "Where to measure",
+      "image": {
+        "src": "media/rim.svg",
+        "alt": "The edge of a brake disc, seen from the side. A: at the rim stands a thicker ring of rust. B: lower down, where the pads rub, the disc is thinner."
+      },
+      "body": "A ruler is too rough for this. Use a **micrometer**. It shows hundredths of a millimeter.\n\n- Do not measure at *A*. The pads never reach this edge, and rust makes it thick.\n- Measure at *B*, where the pads rub.\n- Go around the disc. One guide asks for at least six places, another for at least four.\n- The *lowest* reading counts.",
+      "sources": ["measure-disc", "brembo"]
+    },
+    {
+      "id": "pair",
+      "type": "text",
+      "title": "Always both sides",
+      "body": "One disc is too thin, and the one on the other side is still good. Do you change only one? *No.* Both sides of the car get new discs. Else, one side could brake harder than the other.",
+      "sources": ["brembo"]
+    },
+    {
+      "id": "dust",
+      "type": "text",
+      "title": "The dust",
+      "body": "Before you touch a brake, think of the *dust*. Old brake parts can hold asbestos, and asbestos dust can cause cancer. You can’t see if it is in there. So treat all brake dust as dangerous:\n\n- Never blow it off with **compressed air**.\n- Do not sweep it with a dry brush or a dry rag.\n- Shops use a wet method, or a machine that sucks in the dust.",
+      "sources": ["brake-dust"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A disc says MIN TH 24.0. You measure at six places: 24.31, 24.28, 24.35, 24.30, 24.26 and 24.33 millimeters. How much is left before the limit?",
+      "work": ["The lowest reading counts: 24.26.", "24.26 − 24.0 = 0.26."],
+      "answer": "0.26 millimeters. It may still be used, but it is close.",
+      "sources": ["brembo", "measure-disc"]
+    },
+    {
+      "id": "try-measure",
+      "type": "check",
+      "title": "Which number counts?",
+      "item": {
+        "id": "average",
+        "type": "choice",
+        "skills": ["practical.auto.brake-disc"],
+        "prompt": "A disc says MIN TH 18.0. The readings are 18.2, 18.1, 17.9, 18.2, 18.1 and 18.3. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep it. The mean of the six is above 18.0.",
+            "feedback": "The mean hides the thin place."
+          },
+          {
+            "id": "b",
+            "text": "Change it. One place is below 18.0."
+          },
+          {
+            "id": "c",
+            "text": "Measure at the rusty edge as well.",
+            "feedback": "The edge says nothing about the place where the pads rub."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which of the six numbers counts?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The lowest reading counts, and it is 17.9.",
+        "difficulty": 2.0,
+        "sources": ["brembo"]
+      },
+      "others": [
+        {
+          "id": "edge",
+          "type": "choice",
+          "skills": ["practical.auto.brake-disc"],
+          "prompt": "Aiko measures 21.6 at the outer rim, and 20.4 where the pads rub. Which number does she use?",
+          "options": [
+            {
+              "id": "a",
+              "text": "21.6",
+              "feedback": "Rust makes this edge thick."
+            },
+            {
+              "id": "b",
+              "text": "21.0, the middle",
+              "feedback": "Two different places have no useful middle."
+            },
+            {
+              "id": "c",
+              "text": "20.4"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where does the disc wear?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the place counts where the pads rub.",
+          "difficulty": 1.5,
+          "sources": ["measure-disc"]
+        },
+        {
+          "id": "left-over",
+          "type": "numeric",
+          "skills": ["practical.auto.brake-disc"],
+          "prompt": "A disc is 25.4 millimeters thick, and its limit is 25.0. In this example, it loses 0.1 millimeters in 6,000 kilometers. After how many kilometers does it reach the limit?",
+          "answer": 24000,
+          "unit": "km",
+          "hints": [
+            {
+              "text": "How many tenths are left?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "25.4 − 25.0 = 0.4. This is 4 times 0.1, and 4 × 6,000 = 24,000.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 2400,
+              "feedback": "Count the zeros again."
+            },
+            {
+              "answer": 6000,
+              "feedback": "This is for one tenth only."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-decide",
+      "type": "check",
+      "title": "Decide",
+      "item": {
+        "id": "left-right",
+        "type": "choice",
+        "skills": ["practical.auto.brake-disc"],
+        "prompt": "The left disc is below its limit. The right one is not. What does the car get?",
+        "options": [
+          {
+            "id": "a",
+            "text": "one new disc, on the left",
+            "feedback": "Then the two sides brake differently."
+          },
+          {
+            "id": "b",
+            "text": "two new discs"
+          },
+          {
+            "id": "c",
+            "text": "no new disc, because one is good",
+            "feedback": "One is below the limit."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of both front wheels.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Discs are changed on both sides.",
+        "difficulty": 1.5,
+        "sources": ["brembo"]
+      },
+      "others": [
+        {
+          "id": "air-gun",
+          "type": "choice",
+          "skills": ["practical.auto.brake-disc"],
+          "prompt": "A coworker takes the air gun to clean a brake. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stop. Nobody blows brake dust into the air."
+            },
+            {
+              "id": "b",
+              "text": "Go ahead, but only outside.",
+              "feedback": "You still breathe it in."
+            },
+            {
+              "id": "c",
+              "text": "Go ahead. New cars have no such dust in them.",
+              "feedback": "You can’t tell by looking."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does the dust go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The dust can hold asbestos. The wet method keeps it out of the air.",
+          "difficulty": 1.5,
+          "sources": ["brake-dust"]
+        },
+        {
+          "id": "no-mark",
+          "type": "choice",
+          "skills": ["practical.auto.brake-disc"],
+          "prompt": "Rust has eaten the number on a disc. Your other car has a limit of 20.0. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use 20.0. Discs are all alike.",
+              "feedback": "Each disc has its own limit."
+            },
+            {
+              "id": "b",
+              "text": "Keep the disc if it still looks thick to you.",
+              "feedback": "You can’t see half a millimeter."
+            },
+            {
+              "id": "c",
+              "text": "Look it up in the book of the car."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who knows the right number?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The limit belongs to this disc on this car.",
+          "difficulty": 2.5,
+          "sources": ["measure-disc"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Hands and a micrometer find much. But a car can also tell you something by itself. In “What a code tells”, you learn to read it."
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-a-code-tells",
+  "title": "What a code tells, and what it does not",
+  "summary": "Take a trouble code apart, test before you change a part, and see how people start in this trade.",
+  "skills": ["practical.auto.trouble-codes"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-lowest",
+        "type": "choice",
+        "skills": ["practical.auto.brake-disc"],
+        "prompt": "You measured a disc at six places. Which reading do you compare with the limit?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the highest one",
+            "feedback": "It hides the thin places."
+          },
+          {
+            "id": "b",
+            "text": "the first one",
+            "feedback": "It is no better than the others."
+          },
+          {
+            "id": "c",
+            "text": "the lowest one"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where would it crack first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The disc is as good as its thinnest place.",
+        "difficulty": 1.5,
+        "sources": ["brembo"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "40 dollars",
+      "body": "The engine light comes on. The code reader says: “coolant sensor, signal too high”. Ben buys a new sensor for 40 dollars and puts it in. The next day, the light is on again. What did Ben not do?"
+    },
+    {
+      "id": "codes",
+      "type": "text",
+      "title": "The car takes notes",
+      "body": "Computers in a car watch many signals. When one looks wrong, the car stores a **trouble code** and can switch on a light. A **code reader** goes into a socket, most often under the dashboard, and shows the code.",
+      "sources": ["codes"]
+    },
+    {
+      "id": "parts",
+      "type": "image",
+      "title": "Four pieces",
+      "image": {
+        "src": "media/code.svg",
+        "alt": "The code P0302 in four pieces. P: engine and gears. 0: the same for all makers. 3: misfire. 02: cylinder 2."
+      },
+      "body": "Read a code from left to right:\n\n- The letter: *P* is engine and gears, *C* is brakes and steering, *B* is the body, and *U* is the network between the computers.\n- *0* means the same for all makers. *1* means: only this maker knows it.\n- The third sign names the system.\n- The last two name the fault.",
+      "sources": ["codes"]
+    },
+    {
+      "id": "not",
+      "type": "text",
+      "title": "What it does not tell",
+      "body": "Now the most important line of this lesson: *a code does not tell you which part to change.* It tells what the computer has noticed.\n\n“Signal of the coolant sensor too high” can be a bad sensor. It can also be a broken wire, or a plug that shook loose. The computer sees the same in each case.",
+      "sources": ["not-part", "common", "p0118"]
+    },
+    {
+      "id": "test",
+      "type": "text",
+      "title": "Test before you change",
+      "body": "So work in this order:\n\n1. *Read* the code and write it down.\n2. *Look*: is a plug loose, or a wire broken?\n3. *Test* the part, with the numbers from the car’s book.\n4. *Repair* what the test has shown.\n5. *Clear* the code.\n6. *Read again*, after a drive. Did it stay away?\n\nIf you clear it first, you lose the clue. If you clear it without a repair, it comes back.",
+      "sources": ["p0118"]
+    },
+    {
+      "id": "light",
+      "type": "text",
+      "title": "Steady or blinking",
+      "body": "What if the light comes on while you drive?\n\n- *It stays on:* no panic, but have the car checked soon.\n- *It blinks:* the engine misfires badly. This can damage the **catalytic converter**, which cleans the exhaust. Slow down, pull no trailer, and drive only a short way, to have it checked.\n\nThis is for the engine light. For other lights, such as brakes or oil, read the book of the car at once.",
+      "sources": ["light"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A reader shows U1140. What do you know without a book?",
+      "work": [
+        "U is the network between the computers.",
+        "1 means that only this maker knows the code.",
+        "So the last digits are not in a common list."
+      ],
+      "answer": "A fault in the network. Look up the rest in the book of this maker.",
+      "sources": ["codes"]
+    },
+    {
+      "id": "way-in",
+      "type": "text",
+      "title": "Who does it, and how to start",
+      "body": "Who does this work? Automotive technicians. They use wrenches and computers. Some learn it in a school, and some as an **apprentice**: they earn money while they learn.\n\nDo you need a license? *It depends on the place.* In the US, Michigan has strict rules and tests mechanics. California needs no license for most repairs, but it does for work such as smog checks. In many places, a shop wants proof from a test all the same.\n\nRules differ from place to place, and they change. Look up those of the place where you live. You find the jobs, and how many people they need, on the page “Fields and industries” of this app.",
+      "sources": ["license", "apprentice"]
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Read it",
+      "item": {
+        "id": "read-c0",
+        "type": "choice",
+        "skills": ["practical.auto.trouble-codes"],
+        "prompt": "A reader shows C0035. What kind of fault is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "brakes or steering, and all makers use this code"
+          },
+          {
+            "id": "b",
+            "text": "engine and gears, and only this one maker uses it",
+            "feedback": "Look at the letter, and at the 0."
+          },
+          {
+            "id": "c",
+            "text": "body, and all makers use it",
+            "feedback": "The body has the letter B."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Take the first two signs apart.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "C stands for brakes and steering. The 0 means that all makers use it.",
+        "difficulty": 1.5,
+        "sources": ["codes"]
+      },
+      "others": [
+        {
+          "id": "read-maker",
+          "type": "choice",
+          "skills": ["practical.auto.trouble-codes"],
+          "prompt": "Which of these codes do you have to look up in the book of the maker?",
+          "options": [
+            {
+              "id": "a",
+              "text": "P0420",
+              "feedback": "The 0 means: the same for all."
+            },
+            {
+              "id": "b",
+              "text": "P1684"
+            },
+            {
+              "id": "c",
+              "text": "U0100",
+              "feedback": "The 0 means: the same for all."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look at the sign after the letter.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The 1 after the letter means that only this maker knows it.",
+          "difficulty": 2.0,
+          "sources": ["codes"]
+        },
+        {
+          "id": "blink",
+          "type": "choice",
+          "skills": ["practical.auto.trouble-codes"],
+          "prompt": "You tow a trailer up a hill, and the engine light starts to blink. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Drive on fast, to get home sooner.",
+              "feedback": "High speed makes the damage worse."
+            },
+            {
+              "id": "b",
+              "text": "Nothing. Only a steady light counts.",
+              "feedback": "Blinking is the more urgent one."
+            },
+            {
+              "id": "c",
+              "text": "Slow down, stop in a safe place, and have the car checked."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which of the two is more urgent?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A blinking light means a bad misfire. It can damage the part that cleans the exhaust.",
+          "difficulty": 1.5,
+          "sources": ["light"]
+        }
+      ]
+    },
+    {
+      "id": "try-think",
+      "type": "check",
+      "title": "Think first",
+      "item": {
+        "id": "oxygen-code",
+        "type": "choice",
+        "skills": ["practical.auto.trouble-codes"],
+        "prompt": "The code says: “oxygen sensor, no signal”. What do you do first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Buy a new sensor and put it in.",
+            "feedback": "The code does not say that the sensor is bad."
+          },
+          {
+            "id": "b",
+            "text": "Look at its plug and its wires."
+          },
+          {
+            "id": "c",
+            "text": "Clear the code, and hope.",
+            "feedback": "If the cause stays, the code comes back."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What costs nothing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Looking costs nothing. A loose plug gives no signal, just like a bad sensor.",
+        "difficulty": 2.0,
+        "sources": ["not-part", "p0118"]
+      },
+      "others": [
+        {
+          "id": "ben",
+          "type": "choice",
+          "skills": ["practical.auto.trouble-codes"],
+          "prompt": "Kim changes a sensor, and the same code comes back. A test shows that the new sensor is good. What is most likely?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The new sensor needs a few days to work well.",
+              "feedback": "A good sensor works at once."
+            },
+            {
+              "id": "b",
+              "text": "The code reader is broken.",
+              "feedback": "It shows what the car has stored."
+            },
+            {
+              "id": "c",
+              "text": "The fault is in the plug, the wire or the computer."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What lies between the sensor and the computer?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The sensor is good, and the signal is still wrong. So the fault lies on its way.",
+          "difficulty": 2.5,
+          "sources": ["p0118"]
+        },
+        {
+          "id": "cleared",
+          "type": "choice",
+          "skills": ["practical.auto.trouble-codes"],
+          "prompt": "A seller clears all codes just before you look at a used car. Why does “no code” tell you little now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Clearing repairs the car.",
+              "feedback": "It only empties the memory."
+            },
+            {
+              "id": "b",
+              "text": "The car needs time to notice a fault."
+            },
+            {
+              "id": "c",
+              "text": "A code reader works only once on each car.",
+              "feedback": "It works as often as you like."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does clearing change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The cause is still there. After a drive, the code can come back.",
+          "difficulty": 1.5,
+          "sources": ["p0118"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now do it. In the lab “A clunk, a disc and a code”, a car waits with three faults."
+    }
+  ]
+}
