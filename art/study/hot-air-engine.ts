@@ -23,7 +23,7 @@ import {
 const { cos, PI, sin, sqrt } = Math
 const COLORS = {
   mug: 0xf1ede4,
-  water: 0x7fb7d6,
+  water: 0xa3cdb8,
   hot: 0xb5613a,
   can: 0x8f9aa1,
   cool: 0xc5ccd1,
@@ -209,7 +209,11 @@ export function build(tier: Tier): StudySource {
     const r = 0.0425 * sqrt((i + 0.5) / many)
     const a = i * 2.39996
     if (i > many * 3) break
-    if (r < 0.0425 && r > 0.0045) places.push([r * cos(a), (i * 0.7549) % 1, r * sin(a)])
+    if (r < 0.0425 && r > 0.0045) {
+      // The cut goes through z = 0, so no ball lies there.
+      const z = r * sin(a)
+      places.push([r * cos(a), (i * 0.7549) % 1, Math.abs(z) < 0.0026 ? 0.0026 * (z < 0 ? -1 : 1) : z])
+    }
   }
   const R = 0.0019
   const air = (part: string, color: number) => {
@@ -238,15 +242,20 @@ export function build(tier: Tier): StudySource {
   // Air on its way around the edge of the displacer
   const way = body('air-between', 'air-between', true)
   const ring = by(14, 22, 32)
+  const edge: Vector3[] = []
   for (let i = 0; i < ring; i++) {
     const a = ((i + 0.5) / ring) * 2 * PI
-    way(
-      sphere(0.0015).translate(0.0483 * cos(a), ((i % 3) - 1) * 0.003, 0.0483 * sin(a)),
-      'spark',
-      COLORS.way,
-      { smooth: true },
-    )
+    const at = new Vector3(0.0483 * cos(a), ((i % 3) - 1) * 0.003, 0.0483 * sin(a))
+    edge.push(at)
+    way(sphere(0.0015).translate(...at.toArray()), 'spark', COLORS.way, { smooth: true })
   }
+  // The balls shrink to nothing while no air streams past.
+  bodies.at(-1)!.morphs = [
+    (p) => {
+      const at = edge.reduce((a, b) => (p.distanceToSquared(b) < p.distanceToSquared(a) ? b : a))
+      return at.clone().add(p.clone().sub(at).multiplyScalar(0.02))
+    },
+  ]
 
   const X = new Vector3(1, 0, 0)
   const pose = (phase: number) => {
@@ -272,7 +281,7 @@ export function build(tier: Tier): StudySource {
         position: new Vector3(0, displacerAt(phase) + DISPLACER.half + 0.002, 0),
         morphs: [cool, 1 - cool],
       },
-      'air-between': { position: new Vector3(0, (floor + ceiling) / 2 - 0.019 * cos(turn), 0) },
+      'air-between': { position: new Vector3(0, displacerAt(phase), 0), morphs: [1 - Math.abs(sin(turn))] },
     }
     return poses
   }

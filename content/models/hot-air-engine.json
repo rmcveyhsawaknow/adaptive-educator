@@ -36,7 +36,7 @@
     {
       "id": "hot-water",
       "name": "Hot water",
-      "about": "Blue water in the mug. Its heat goes up into the hot plate.",
+      "about": "Pale green water in the mug. Its heat goes up into the hot plate.",
       "layer": "inside",
       "group": "heat",
       "sources": ["gamma"],
@@ -73,7 +73,8 @@
       "about": "Red balls below the displacer, next to the hot plate.",
       "layer": "inside",
       "group": "air",
-      "sources": ["nasa"]
+      "sources": ["nasa"],
+      "cut": true
     },
     {
       "id": "cool-air",
@@ -81,15 +82,17 @@
       "about": "Blue balls above the displacer, next to the cool plate.",
       "layer": "inside",
       "group": "air",
-      "sources": ["nasa"]
+      "sources": ["nasa"],
+      "cut": true
     },
     {
       "id": "air-between",
       "name": "Air on its way",
-      "about": "Purple balls that pass around the edge of the displacer.",
+      "about": "Purple balls around the edge of the displacer, while air streams past it.",
       "layer": "inside",
       "group": "air",
-      "sources": ["book"]
+      "sources": ["fit"],
+      "cut": true
     },
     {
       "id": "displacer",
@@ -97,7 +100,7 @@
       "about": "A light, pale block with a thin stem. It does not touch the wall. It only moves the air to the other side.",
       "layer": "inside",
       "group": "motion",
-      "sources": ["nasa", "book"]
+      "sources": ["nasa", "students"]
     },
     {
       "id": "cylinder",
@@ -114,7 +117,7 @@
       "about": "A dark plug that fits closely into the small cylinder. The air pushes it up and down.",
       "layer": "inside",
       "group": "motion",
-      "sources": ["gamma", "book"]
+      "sources": ["gamma", "students"]
     },
     {
       "id": "connecting-rods",
@@ -128,7 +131,8 @@
       "name": "Crankshaft",
       "about": "A shaft with two bends. The two bends stand a quarter of a turn apart.",
       "layer": "outside",
-      "group": "motion"
+      "group": "motion",
+      "sources": ["fit", "students"]
     },
     {
       "id": "flywheel",
@@ -153,12 +157,12 @@
       "body": "The displacer is at the top. So most of the air lies on the hot plate and takes in heat. Its pressure rises above that of the room.",
       "parts": ["displacer", "hot-air", "hot-plate", "hot-water", "mug", "wall"],
       "at": 0,
-      "sources": ["book"]
+      "sources": ["nasa", "fit"]
     },
     {
       "id": "push",
       "name": "The piston goes up",
-      "body": "The hot air pushes the piston up. This turns the crankshaft. Here the engine does its work.",
+      "body": "The hot air pushes the piston up. This turns the crankshaft. The engine does work on the shaft.",
       "parts": [
         "hot-air",
         "displacer",
@@ -172,7 +176,7 @@
         "frame"
       ],
       "at": 0.125,
-      "sources": ["book"]
+      "sources": ["nasa", "book"]
     },
     {
       "id": "over",
@@ -180,7 +184,7 @@
       "body": "The piston is at the top. The displacer is halfway down, and the air streams around its edge to the cool side.",
       "parts": ["displacer", "air-between", "hot-air", "cool-air", "piston", "wall"],
       "at": 0.25,
-      "sources": ["book"]
+      "sources": ["fit", "students"]
     },
     {
       "id": "cool",
@@ -188,12 +192,12 @@
       "body": "The displacer is at the bottom. Most of the air lies under the cool plate and gives off heat. Its pressure falls below that of the room.",
       "parts": ["displacer", "cool-air", "cool-plate", "wall"],
       "at": 0.5,
-      "sources": ["book"]
+      "sources": ["nasa", "fit"]
     },
     {
       "id": "back-in",
       "name": "The piston goes down",
-      "body": "Now the air of the room is stronger, and pushes the piston down. The flywheel helps.",
+      "body": "The air of the room now presses harder than the air inside. It pushes the piston down, and this drives the shaft as well.",
       "parts": [
         "cool-air",
         "displacer",
@@ -207,7 +211,7 @@
         "frame"
       ],
       "at": 0.625,
-      "sources": ["book"]
+      "sources": ["fit", "book"]
     },
     {
       "id": "return",
@@ -215,7 +219,7 @@
       "body": "The piston is at the bottom. The displacer is halfway up, and the air streams back to the hot side. Then it starts again.",
       "parts": ["displacer", "air-between", "hot-air", "cool-air", "piston", "wall"],
       "at": 0.75,
-      "sources": ["book"]
+      "sources": ["fit", "students"]
     }
   ],
   "settings": [
@@ -244,11 +248,11 @@
   ],
   "facts": [
     {
-      "text": "The air stays in the engine all the time. Only heat goes in and out.",
-      "sources": ["nasa"]
+      "text": "A regular Stirling engine uses the same gas again and again. Heat goes in and out, and work comes out.",
+      "sources": ["fit", "nasa"]
     },
     {
-      "text": "An engine always needs two places: a hot one to take heat from, and a cooler one to give heat to.",
+      "text": "A heat engine that runs in turns always needs two places: a hot one to take heat from, and a cooler one to give heat to.",
       "sources": ["book"]
     }
   ],
@@ -257,10 +261,12 @@
     "The colors change at once here, on the edge of the displacer. Real air warms and cools little by little.",
     "Some air is always in the small cylinder, under the piston. No balls are drawn there.",
     "In this model, each turn gives 15 mJ of work, a made-up number. So 120 turns a minute, or 2 a second, give 30 mW. In truth, a faster engine gets less work from each turn, because the air has less time to warm and cool.",
-    "The picture always runs at the same speed. It does not change with the setting.",
+    "The picture always runs at about 7 turns a minute, so that you can follow it. The setting changes only the power.",
     "The mug never cools here. In real life, the engine stops when the water gets too cool.",
     "Many engines have a regenerator, which stores heat while the air changes sides. It is left out.",
     "Screws, seals and the hole from the can into the small cylinder are left out.",
+    "There are always as many red balls as blue ones. They lie closer together when most of the air is on the other side. So do not count them.",
+    "The can is taller here than in most engines that run on a mug, so that you can see the air.",
     "You have to start a real engine by giving the wheel a push."
   ],
   "sources": [
@@ -299,6 +305,28 @@
       "quotes": [
         "Gamma type engines have a displacer and power piston, similar to Beta machines, however in different cylinders."
       ]
+    },
+    {
+      "id": "fit",
+      "title": "Stirling Engine Operating at Low Temperature Difference",
+      "publisher": "Alejandro Romanelli, arXiv",
+      "url": "https://arxiv.org/pdf/2003.07157",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "the loose fit of the displacer with its cylinder",
+        "The piston is also subjected to the atmospheric pressure",
+        "operates in a closed regenerative thermodynamic cycle"
+      ]
+    },
+    {
+      "id": "students",
+      "title": "How a Stirling Engine Works",
+      "publisher": "University of British Columbia, Physics 420",
+      "url": "https://phys420.phas.ubc.ca/p420_08/Hiroko%20Nakahara/how.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["larger loose fitting displacer piston", "small sealed piston"]
     }
   ]
 }

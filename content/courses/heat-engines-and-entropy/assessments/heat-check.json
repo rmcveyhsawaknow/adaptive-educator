@@ -1,0 +1,477 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "heat-check",
+  "minutes": 40,
+  "title": "Show what you can do",
+  "summary": "Fourteen questions about gases, heat, entropy and engines, and one task at the model of a Stirling engine.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-kelvin",
+      "type": "numeric",
+      "skills": ["science.physics.gas-laws"],
+      "prompt": "A gas in a closed can has 100 kPa at 250 K. How high is its pressure at 500 K, in kPa?",
+      "answer": 200,
+      "unit": "kPa",
+      "hints": [
+        {
+          "text": "Which ratio stays the same?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Twice the kelvins give twice the pressure.",
+      "difficulty": 1.4,
+      "mistakes": [
+        {
+          "answer": 50,
+          "feedback": "A hotter gas pushes harder."
+        },
+        {
+          "answer": 350,
+          "feedback": "Do not add. The pressure goes with the temperature."
+        }
+      ]
+    },
+    {
+      "id": "check-balloon",
+      "type": "numeric",
+      "skills": ["science.physics.gas-laws"],
+      "prompt": "A weather balloon starts with 4 m³ at 100 kPa and 300 K. High up, there are 10 kPa and 225 K. How large is it there, in m³?",
+      "answer": 30,
+      "unit": "m³",
+      "hints": [
+        {
+          "text": "What does the pressure do to the volume, and what does the temperature do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 × 10 × 225 ÷ 300 = 30.",
+      "difficulty": 1.9,
+      "mistakes": [
+        {
+          "answer": 40,
+          "feedback": "It is colder up there."
+        },
+        {
+          "answer": 53,
+          "feedback": "A colder gas needs *less* room."
+        }
+      ]
+    },
+    {
+      "id": "check-scale",
+      "type": "choice",
+      "skills": ["science.physics.gas-laws"],
+      "prompt": "The air in a closed bottle is warmed from 10 °C to 20 °C. Someone says: “Now the pressure is twice as high.” What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are right, because 20 is twice 10.",
+          "feedback": "Use kelvins."
+        },
+        {
+          "id": "b",
+          "text": "The pressure grows by only about 4%."
+        },
+        {
+          "id": "c",
+          "text": "The pressure stays the same, because the bottle is closed.",
+          "feedback": "The molecules are faster now."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Turn both into kelvins.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In kelvins, it goes from 283 to 293. 293 ÷ 283 = 1.035.",
+      "difficulty": 2.4,
+      "sources": ["state"]
+    },
+    {
+      "id": "check-books",
+      "type": "numeric",
+      "skills": ["science.physics.thermodynamics"],
+      "prompt": "A gas takes in 1,200 J of heat and does 450 J of work. By how much does its internal energy change, in J?",
+      "answer": 750,
+      "unit": "J",
+      "hints": [
+        {
+          "text": "What comes in, and what goes out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,200 − 450 = 750.",
+      "difficulty": 1.9,
+      "mistakes": [
+        {
+          "answer": 1650,
+          "feedback": "The work goes *out*."
+        }
+      ]
+    },
+    {
+      "id": "check-area",
+      "type": "numeric",
+      "skills": ["science.physics.thermodynamics"],
+      "prompt": "A gas grows at a steady 200 kPa from 3 L to 8 L, and cools down on the way back. How much work does it do while it grows, in J?",
+      "answer": 1000,
+      "unit": "J",
+      "hints": [
+        {
+          "text": "By how many liters does it grow?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "200 × 5 = 1,000. 1 kPa × 1 L is 1 J.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 1600,
+          "feedback": "Take the change: 8 − 3 = 5 L."
+        },
+        {
+          "answer": 1,
+          "feedback": "1 kPa × 1 L is 1 J, and not 1 kJ."
+        }
+      ]
+    },
+    {
+      "id": "check-pump",
+      "type": "choice",
+      "skills": ["science.physics.thermodynamics"],
+      "prompt": "You press the handle of a bicycle pump down *fast*, with your thumb on the hole. What happens to the air inside?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It gets cooler, because it has less room.",
+          "feedback": "Cooling comes when a gas gets *more* room."
+        },
+        {
+          "id": "b",
+          "text": "It stays as warm as it was, because no heat flows.",
+          "feedback": "Look at the work."
+        },
+        {
+          "id": "c",
+          "text": "It gets hotter, because your work goes into its internal energy."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where does your work go?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "No heat has time to leave. So ΔU is the work that you put in.",
+      "difficulty": 2.4,
+      "sources": ["processes"]
+    },
+    {
+      "id": "check-spread",
+      "type": "numeric",
+      "skills": ["science.physics.thermodynamics"],
+      "prompt": "A warm wall at 320 K gives 960 J to the cold air at 240 K. By how much does the entropy grow in all, in J/K?",
+      "answer": 1,
+      "unit": "J/K",
+      "hints": [
+        {
+          "text": "Which side loses, and which gains?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "−960 ÷ 320 + 960 ÷ 240 = −3 + 4 = 1.",
+      "difficulty": 2.4,
+      "sources": ["entropy"],
+      "mistakes": [
+        {
+          "answer": 7,
+          "feedback": "The wall loses entropy."
+        },
+        {
+          "answer": 12,
+          "feedback": "Do not divide by the difference."
+        }
+      ]
+    },
+    {
+      "id": "check-seed",
+      "type": "choice",
+      "skills": ["science.physics.thermodynamics"],
+      "prompt": "A seed grows into a tree, which is far more orderly than air, water and soil were. Does this break the second law?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, because the Sun and the surroundings gain more entropy than the tree loses."
+        },
+        {
+          "id": "b",
+          "text": "Yes, because entropy can never fall anywhere.",
+          "feedback": "It can fall in one place."
+        },
+        {
+          "id": "c",
+          "text": "No, because the law does not hold for living things.",
+          "feedback": "It holds for all things."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the law count?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The law counts everything that takes part. The tree lives on sunlight, and gives heat off at a low temperature.",
+      "difficulty": 2.9,
+      "sources": ["second-law"]
+    },
+    {
+      "id": "check-mix",
+      "type": "numeric",
+      "skills": ["science.physics.thermodynamics"],
+      "prompt": "A block takes 200 J for each kelvin. It cools from 400 K to 300 K in a lake that stays at 300 K. By how much does the entropy grow in all, in J/K? Round to one decimal.",
+      "answer": 9.1,
+      "unit": "J/K",
+      "hints": [
+        {
+          "text": "The lake stays at 300 K. Which formula fits it, and which fits the block?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Block: 200 × ln(300 ÷ 400) = −57.5. Lake: 200 × 100 ÷ 300 = +66.7. In all, 9.1.",
+      "difficulty": 2.9,
+      "sources": ["entropy"],
+      "mistakes": [
+        {
+          "answer": 66.7,
+          "feedback": "This is only the lake."
+        },
+        {
+          "answer": 124.2,
+          "feedback": "The block loses entropy."
+        }
+      ],
+      "tolerance": 0.15
+    },
+    {
+      "id": "check-turns",
+      "type": "numeric",
+      "skills": ["science.physics.heat-engines"],
+      "prompt": "An engine takes in 250 J of heat in each turn, and gives off 200 J. How large is its efficiency, in percent?",
+      "answer": 20,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "How much of the heat turns into work?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "50 ÷ 250 = 0.20.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 80,
+          "feedback": "This part goes out."
+        },
+        {
+          "answer": 25,
+          "feedback": "Divide by the heat that goes *in*."
+        }
+      ]
+    },
+    {
+      "id": "check-limit",
+      "type": "numeric",
+      "skills": ["science.physics.heat-engines"],
+      "prompt": "Steam at 527 °C drives an engine, and a river at 7 °C cools it. How high is its limit, in percent? Take 273 for the kelvins.",
+      "answer": 65,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Turn both into kelvins first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "800 K and 280 K. 1 − 280 ÷ 800 = 0.65.",
+      "difficulty": 2.9,
+      "sources": ["entropy"],
+      "mistakes": [
+        {
+          "answer": 99,
+          "feedback": "Use kelvins, not degrees Celsius."
+        },
+        {
+          "answer": 35,
+          "feedback": "This is the part that must go out."
+        }
+      ]
+    },
+    {
+      "id": "check-claim",
+      "type": "choice",
+      "skills": ["science.physics.heat-engines"],
+      "prompt": "Three makers offer engines between 600 K and 300 K. Which claim can be true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "55% efficiency, with a new gas",
+          "feedback": "The limit holds for every gas."
+        },
+        {
+          "id": "b",
+          "text": "45% efficiency, with little friction"
+        },
+        {
+          "id": "c",
+          "text": "100% efficiency, with no friction at all",
+          "feedback": "Even without friction, there is a limit."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How high is the limit?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The limit is 1 − 300 ÷ 600 = 50%. Only 45% is below it.",
+      "difficulty": 2.9,
+      "sources": ["entropy"]
+    },
+    {
+      "id": "check-pump-heat",
+      "type": "numeric",
+      "skills": ["science.physics.heat-engines"],
+      "prompt": "A heat pump takes 5 kW from the ground, and needs 2 kW from the plug. How large is its COP for heating?",
+      "answer": 3.5,
+      "hints": [
+        {
+          "text": "How much heat reaches the house?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It gives 5 + 2 = 7 kW. 7 ÷ 2 = 3.5.",
+      "difficulty": 2.9,
+      "sources": ["ground"],
+      "mistakes": [
+        {
+          "answer": 2.5,
+          "feedback": "The 2 kW reach the house as well."
+        },
+        {
+          "answer": 0.4,
+          "feedback": "Divide what you get by what you pay."
+        }
+      ]
+    },
+    {
+      "id": "check-reverse",
+      "type": "numeric",
+      "skills": ["science.physics.heat-engines"],
+      "prompt": "Between 400 K and 300 K, an engine that runs at its limit drives a heat pump that also runs at its limit, between the same temperatures. The engine takes in 1,000 J at 400 K. How much heat does the pump bring back up to 400 K, in J?",
+      "answer": 1000,
+      "unit": "J",
+      "hints": [
+        {
+          "text": "Find the work of the engine. Then find the COP of the pump.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The engine does 25% of 1,000 = 250 J of work. The pump has a COP of 400 ÷ 100 = 4, and 4 × 250 = 1,000.",
+      "difficulty": 3.4,
+      "sources": ["engines"],
+      "mistakes": [
+        {
+          "answer": 250,
+          "feedback": "This is the work between the two."
+        },
+        {
+          "answer": 750,
+          "feedback": "The work goes up as heat, too."
+        }
+      ]
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["science.physics.heat-engines"],
+      "prompt": "Show what you know about an engine at the model, with no hints.",
+      "explanation": "The hot air pushes the piston up while the displacer is still near the top. 2.5% of 1.6 W is 40 mW. That is 2.67 turns of 15 mJ in a second, or 160 a minute.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "Make the engine transparent. Set the step in which the hot air pushes the piston up and does its work. Look closely at the part that keeps everything turning between two pushes. Then work this out: the engine takes in 1.6 W of heat, and turns 2.5% of it into work. Each turn gives 15 mJ. Set its speed, in turns a minute.",
+      "materials": [
+        {
+          "id": "test-model",
+          "name": "Stirling engine",
+          "equipment": "study-model",
+          "model": "hot-air-engine"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the engine transparent.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which the hot air pushes the piston up.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "It comes right after the air got hot."
+            },
+            {
+              "id": "t-part",
+              "instruction": "Look closely at the part that keeps everything turning.",
+              "action": "inspect",
+              "target": "test-model-flywheel",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which part stores energy by spinning?",
+              "find": true
+            },
+            {
+              "id": "t-speed",
+              "instruction": "Set the speed of the engine.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "turning-speed",
+                "value": 160
+              },
+              "feedback": "Power ÷ work of a turn gives the turns in a second."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

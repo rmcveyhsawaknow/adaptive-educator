@@ -1,0 +1,396 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "where-the-heat-goes",
+  "minutes": 40,
+  "title": "Where the heat goes",
+  "summary": "Predict and measure how a hot block warms water, show that entropy grows, and judge engines by their limit.",
+  "place": {
+    "bay": "chemistry"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.physics.thermodynamics", "science.physics.heat-engines"],
+  "difficulty": 2.4,
+  "goal": "Do parts 1 to 5 in order. The charts, the cards and the number lines are on the work table. All numbers are made up, but for the heat capacities.\n\n1. *Predict.* A copper block of 200 g has 100 °C. It falls into 150 g of water at 21 °C, in a wrapped cup. Copper takes 0.385 J for each gram and kelvin, and water 4.18 J. The cup takes 40 J for each kelvin. What the block gives off, water and cup take in. Set the line “Prediction” to the end temperature, in °C.\n2. *Measure.* The block is as hot as boiling water. So put on the goggles, and let the block go straight into the cup. Take 150 mL of water. The block falls in after half a minute. Try the minutes one by one, and find the time at which the water is hottest. Read it with the data logger.\n3. *Count the entropy.* Use the end temperature that you predicted, and kelvins. The block takes 77 J for each kelvin, and water and cup together 667 J. Set the line “Water and cup” to the entropy that they gain, in J/K. Then set the line “In all” to the change of water, cup and block together.\n4. *Allowed or not?* Put each card on “Allowed” or on “Forbidden by the second law”.\n5. *Judge the engine.* Go to the model of the Stirling engine, and cut it open. Set the step in which most of the air lies under the cool plate and gives off heat. Look closely at the part that sends the air from side to side. The hot plate has 80 °C, and the cool one 20 °C. Set the line “Limit” to the highest efficiency, in percent. In truth, the engine takes in 1.5 W of heat, and turns only 4% of it into work. Each turn gives 15 mJ. Set its speed at the model.",
+  "materials": [
+    {
+      "id": "prediction-line",
+      "name": "Line “Prediction”",
+      "equipment": "number-line",
+      "values": {
+        "to": 60,
+        "step": 0.1,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "goggles",
+      "name": "Safety goggles",
+      "equipment": "safety-goggles"
+    },
+    {
+      "id": "logger",
+      "name": "Data logger",
+      "equipment": "data-logger"
+    },
+    {
+      "id": "block",
+      "name": "Copper block",
+      "equipment": "metal-block",
+      "values": {
+        "metal": 2,
+        "mass": 200
+      }
+    },
+    {
+      "id": "cup",
+      "name": "Calorimeter",
+      "equipment": "calorimeter",
+      "values": {
+        "cup-heat": 40
+      }
+    },
+    {
+      "id": "water-line",
+      "name": "Line “Water and cup”",
+      "equipment": "number-line",
+      "values": {
+        "to": 30,
+        "step": 0.1,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "all-line",
+      "name": "Line “In all”",
+      "equipment": "number-line",
+      "values": {
+        "to": 10,
+        "step": 0.1,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "allowed",
+      "name": "Chart “Allowed”",
+      "equipment": "chart"
+    },
+    {
+      "id": "forbidden",
+      "name": "Chart “Forbidden by the second law”",
+      "equipment": "chart"
+    },
+    {
+      "id": "card-ice",
+      "name": "Card “An ice cube melts in warm tea”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-split",
+      "name": "Card “Lukewarm water splits into hot and ice-cold water by itself”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-fridge",
+      "name": "Card “A motor drives a machine that takes heat out of a cold box”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-sea",
+      "name": "Card “A ship takes heat from the sea, turns all of it into work, and needs no cooler place”",
+      "equipment": "card"
+    },
+    {
+      "id": "limit-line",
+      "name": "Line “Limit”",
+      "equipment": "number-line",
+      "values": {
+        "to": 50,
+        "step": 0.5,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "model",
+      "name": "Stirling engine",
+      "equipment": "study-model",
+      "model": "hot-air-engine"
+    }
+  ],
+  "stages": [
+    {
+      "id": "predict-stage",
+      "title": "Predict",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-prediction",
+          "instruction": "Set the line “Prediction” to the end temperature, in °C.",
+          "action": "set",
+          "target": "prediction-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 28.9,
+            "max": 29.4
+          },
+          "hint": "Heat out of the block = heat into water and cup. Call the end temperature T, and solve for it.",
+          "feedback": "77 × (100 − T) = 667 × (T − 21)."
+        }
+      ]
+    },
+    {
+      "id": "measure-stage",
+      "title": "Measure",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "goggles-on",
+          "instruction": "Put on the safety goggles.",
+          "action": "wear",
+          "target": "goggles",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The goggles are at the entrance."
+        },
+        {
+          "id": "set-water",
+          "instruction": "Take 150 mL of water.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "equals",
+            "property": "water",
+            "value": 150
+          },
+          "feedback": "The water is a setting of the calorimeter."
+        },
+        {
+          "id": "drop-block",
+          "instruction": "Put the copper block into the calorimeter.",
+          "action": "place",
+          "target": "block",
+          "to": "cup",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It goes straight from its stand into the cup.",
+          "feedback": "The block has to be in the calorimeter."
+        },
+        {
+          "id": "find-peak",
+          "instruction": "Find the time at which the water is hottest.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "range",
+            "property": "minutes",
+            "min": 2,
+            "max": 2.5
+          },
+          "hint": "Go up in steps of half a minute, and read the temperature each time. If two times show the same highest number, take either.",
+          "feedback": "Compare the readings before and after this time. Is one of them higher?"
+        },
+        {
+          "id": "read-peak",
+          "instruction": "Read this temperature with the data logger.",
+          "action": "measure",
+          "target": "cup",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "temperature",
+            "min": 28.9,
+            "max": 29.1
+          },
+          "hint": "The time must be the one at which the water is hottest.",
+          "feedback": "Set the time with the highest temperature again. Then read it."
+        }
+      ]
+    },
+    {
+      "id": "entropy-stage",
+      "title": "Count the entropy",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-water-gain",
+          "instruction": "Set the line “Water and cup” to the entropy that they gain, in J/K.",
+          "action": "set",
+          "target": "water-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 17.5,
+            "max": 19
+          },
+          "hint": "Use C · ln(T₂ ÷ T₁), with C = 667 J/K. The water starts at 294 K.",
+          "feedback": "667 × ln(302.3 ÷ 294.2)."
+        },
+        {
+          "id": "set-all",
+          "instruction": "Set the line “In all” to the change of water, cup and block together, in J/K.",
+          "action": "set",
+          "target": "all-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 1.8,
+            "max": 2.5
+          },
+          "hint": "The block cools down from 373 K. So its logarithm is negative.",
+          "feedback": "The block loses 77 × ln(373.2 ÷ 302.3). Subtract this."
+        }
+      ]
+    },
+    {
+      "id": "law-stage",
+      "title": "Allowed or not?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-ice",
+          "instruction": "Put the card “An ice cube melts in warm tea” on “Allowed” or on “Forbidden by the second law”.",
+          "action": "place",
+          "target": "card-ice",
+          "to": "allowed",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Would the entropy of all things together fall?",
+          "feedback": "Heat flows from warm to cold here."
+        },
+        {
+          "id": "put-split",
+          "instruction": "Put the card “Lukewarm water splits into hot and ice-cold water by itself” on “Allowed” or on “Forbidden by the second law”.",
+          "action": "place",
+          "target": "card-split",
+          "to": "forbidden",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Would the entropy of all things together fall?",
+          "feedback": "Which way would the heat have to flow?"
+        },
+        {
+          "id": "put-fridge",
+          "instruction": "Put the card “A motor drives a machine that takes heat out of a cold box” on “Allowed” or on “Forbidden by the second law”.",
+          "action": "place",
+          "target": "card-fridge",
+          "to": "allowed",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Would the entropy of all things together fall?",
+          "feedback": "Work comes in from outside. The kitchen gets warmer."
+        },
+        {
+          "id": "put-sea",
+          "instruction": "Put the card “A ship takes heat from the sea, turns all of it into work, and needs no cooler place” on “Allowed” or on “Forbidden by the second law”.",
+          "action": "place",
+          "target": "card-sea",
+          "to": "forbidden",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Would the entropy of all things together fall?",
+          "feedback": "This engine has no cool side."
+        }
+      ]
+    },
+    {
+      "id": "model-stage",
+      "title": "Judge the engine",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-model",
+          "instruction": "Go to the model, and cut it open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cutaway."
+        },
+        {
+          "id": "cool-step",
+          "instruction": "Set the step in which most of the air lies under the cool plate.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "Where must the displacer be for this?",
+          "feedback": "The displacer has to be at the bottom."
+        },
+        {
+          "id": "find-displacer",
+          "instruction": "Look closely at the part that sends the air from side to side.",
+          "action": "inspect",
+          "target": "model-displacer",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is the large, pale block in the can.",
+          "feedback": "It does not touch the wall.",
+          "find": true
+        },
+        {
+          "id": "set-limit",
+          "instruction": "Set the line “Limit” to the highest efficiency, in percent.",
+          "action": "set",
+          "target": "limit-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 16.5,
+            "max": 17.5
+          },
+          "hint": "Turn both temperatures into kelvins first.",
+          "feedback": "1 − 293 ÷ 353."
+        },
+        {
+          "id": "set-speed",
+          "instruction": "Set the speed of the engine, in turns a minute.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "turning-speed",
+            "value": 240
+          },
+          "hint": "4% of 1.5 W is its power. How many turns of 15 mJ make this in a second?",
+          "feedback": "0.060 W ÷ 0.015 J gives the turns in a *second*."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 40,
+    "passScore": 0.7
+  },
+  "sources": ["entropy", "stirling", "engines", "processes"]
+}
