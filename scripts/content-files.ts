@@ -296,19 +296,40 @@ export function contentFiles(root = 'content', drafts = !!process.env.DRAFTS): P
     },
     // The development server already serves the folder itself, so only the files made here are missing.
     configureServer(server) {
+      // Reading all courses takes a second and holds up every other request, so it is done once for each change.
+      let kept: ReturnType<typeof load> | undefined
+      const made = new Map<string, string>()
+      const answer = (file: string) => {
+        const { files, library } = (kept ??= load())
+        const text = made.get(file) ?? JSON.stringify(MADE[file]!(library, files))
+        // Without a watcher, nobody would tell of a change.
+        if (server.config.server.watch === null) kept = undefined
+        else made.set(file, text)
+        return text
+      }
       // Saved content shows up in the open page at once, which keeps its place in the address.
       const reload = (file: string) => {
-        if (!relative(resolve(root), file).startsWith('..')) server.ws.send({ type: 'full-reload' })
+        if (relative(resolve(root), file).startsWith('..')) return
+        kept = undefined
+        made.clear()
+        server.ws.send({ type: 'full-reload' })
       }
+      // The first page does not have to wait for it either. A fault in the content is told when a page asks.
+      server.httpServer?.once('listening', () => {
+        try {
+          for (const file of Object.keys(MADE)) answer(file)
+        } catch {
+          kept = undefined
+        }
+      })
       server.watcher.on('change', reload).on('add', reload).on('unlink', reload)
       server.middlewares.use((request, response, next) => {
-        const file = request.url?.split('?')[0]
-        const make = MADE[file ?? '']
-        if (!make) return next()
+        const file = request.url?.split('?')[0] ?? ''
+        if (!Object.hasOwn(MADE, file)) return next()
         try {
-          const { files, library } = load()
+          const text = answer(file)
           response.setHeader('content-type', 'application/json')
-          response.end(JSON.stringify(make(library, files)))
+          response.end(text)
         } catch (error) {
           next(error)
         }
