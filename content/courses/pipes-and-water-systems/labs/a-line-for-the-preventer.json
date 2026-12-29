@@ -1,0 +1,527 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-line-for-the-preventer",
+  "minutes": 25,
+  "title": "A line for the preventer",
+  "summary": "Look at how a preventer guards the street. Then fit two pipes for it, test them, and set the drain that takes its drip away.",
+  "sources": ["epa", "usc", "copper", "cfr-133", "jlc-drains"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["practical.pipe-systems.backflow", "practical.pipe-systems.supply-drain-vent"],
+  "difficulty": 2.9,
+  "goal": "A new backflow preventer goes into the basement. Rosa makes the piece of pipe in front of it on the bench first.\n\n*The job card:* Between the fittings, you see 13 5/8 inches of the pipe on the street side, and 9 3/8 inches of the pipe on the pump side. Each one goes 1 inch into a fitting at *each* end. Test: 60 psi, and still 60 psi after ten minutes. The drain is 2 inches wide.\n\n1. *Look.* Cut the large model open. Find the valve that opens to the floor. Then set the step in which grit holds a valve open.\n2. *Cut.* Glasses on. Measure one pipe. Then work out, cut and smooth both.\n3. *Join and test.* For the ten minutes of the test, the main is shut off for you.\n4. *The drain.* Measure its fall as you find it. Then set it so that it falls 1/4 inch on each foot, and measure again.\n\nThe large model on its own stand is only there to be looked at. On a real job, a licensed plumber connects drinking water, and a licensed tester tests the preventer.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Large model",
+      "equipment": "study-model",
+      "model": "backflow-pump"
+    },
+    {
+      "id": "street-piece",
+      "name": "Pipe on the street side",
+      "equipment": "water-pipe",
+      "values": {
+        "length": 24
+      }
+    },
+    {
+      "id": "pump-piece",
+      "name": "Pipe on the pump side",
+      "equipment": "water-pipe",
+      "values": {
+        "length": 24
+      }
+    },
+    {
+      "id": "coupling",
+      "name": "Coupling",
+      "equipment": "pipe-fitting"
+    },
+    {
+      "id": "glasses",
+      "name": "Safety glasses",
+      "equipment": "safety-glasses"
+    },
+    {
+      "id": "tape",
+      "name": "Tape measure",
+      "equipment": "tape-measure"
+    },
+    {
+      "id": "cutter",
+      "name": "Pipe cutter",
+      "equipment": "pipe-cutter"
+    },
+    {
+      "id": "cone",
+      "name": "Reamer",
+      "equipment": "reamer"
+    },
+    {
+      "id": "dial",
+      "name": "Pressure gauge",
+      "equipment": "pressure-gauge"
+    },
+    {
+      "id": "bubble",
+      "name": "Level",
+      "equipment": "spirit-level"
+    },
+    {
+      "id": "wall-board",
+      "name": "Test wall",
+      "equipment": "test-rig"
+    },
+    {
+      "id": "red-valve",
+      "name": "Water valve",
+      "equipment": "water-valve"
+    },
+    {
+      "id": "waste-pipe",
+      "name": "Drain pipe",
+      "equipment": "drain-pipe"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look-inside",
+      "title": "The large model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-model",
+          "instruction": "Set the view of the large model to cut open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Choose the view that takes the front half away."
+        },
+        {
+          "id": "find-relief",
+          "instruction": "Look closely at the valve that opens to the floor.",
+          "action": "inspect",
+          "target": "model-relief",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It hangs under the room between the two check valves.",
+          "feedback": "Where would the water drip out?",
+          "find": true
+        },
+        {
+          "id": "leak-step",
+          "instruction": "Set the step in which grit holds a valve open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "Green water drips to the floor in this step.",
+          "feedback": "In which step does the building press back?"
+        }
+      ]
+    },
+    {
+      "id": "cut-both",
+      "title": "Cut both pipes",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "glasses-on",
+          "instruction": "Put on the safety glasses.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They hang at the gear wall."
+        },
+        {
+          "id": "measure-stock",
+          "instruction": "Measure the pipe on the street side with the tape measure.",
+          "action": "measure",
+          "target": "street-piece",
+          "with": "tape",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 24,
+            "max": 24,
+            "unit": "in"
+          },
+          "hint": "It has not been cut yet.",
+          "feedback": "It is still 24 inches long."
+        },
+        {
+          "id": "street-set",
+          "instruction": "Set where the pipe on the street side is cut. Add what is hidden at both ends.",
+          "action": "set",
+          "target": "street-piece",
+          "check": {
+            "type": "range",
+            "property": "cut-at",
+            "min": 15.625,
+            "max": 15.625,
+            "unit": "in"
+          },
+          "hint": "What you see, and 1 inch at each end.",
+          "feedback": "You see 13 5/8 inches. How much is hidden at both ends together?"
+        },
+        {
+          "id": "street-cut",
+          "instruction": "Cut the pipe on the street side.",
+          "action": "use",
+          "target": "street-piece",
+          "with": "cutter",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 15.625,
+            "max": 15.625,
+            "unit": "in"
+          },
+          "hint": "Use the pipe cutter.",
+          "feedback": "It has another length than planned. Look where the cutter was set."
+        },
+        {
+          "id": "street-smooth",
+          "instruction": "Take the sharp edge off the pipe on the street side.",
+          "action": "use",
+          "target": "street-piece",
+          "with": "cone",
+          "check": {
+            "type": "equals",
+            "property": "sharp",
+            "value": false
+          },
+          "hint": "The reamer has blades in a cone.",
+          "feedback": "The edge is still sharp."
+        },
+        {
+          "id": "pump-set",
+          "instruction": "Set where the pipe on the pump side is cut. Add what is hidden at both ends.",
+          "action": "set",
+          "target": "pump-piece",
+          "check": {
+            "type": "range",
+            "property": "cut-at",
+            "min": 11.375,
+            "max": 11.375,
+            "unit": "in"
+          },
+          "hint": "What you see, and 1 inch at each end.",
+          "feedback": "You see 9 3/8 inches. How much is hidden at both ends together?"
+        },
+        {
+          "id": "pump-cut",
+          "instruction": "Cut the pipe on the pump side.",
+          "action": "use",
+          "target": "pump-piece",
+          "with": "cutter",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 11.375,
+            "max": 11.375,
+            "unit": "in"
+          },
+          "hint": "Use the pipe cutter.",
+          "feedback": "It has another length than planned. Look where the cutter was set."
+        },
+        {
+          "id": "pump-smooth",
+          "instruction": "Take the sharp edge off the pipe on the pump side.",
+          "action": "use",
+          "target": "pump-piece",
+          "with": "cone",
+          "check": {
+            "type": "equals",
+            "property": "sharp",
+            "value": false
+          },
+          "hint": "The reamer has blades in a cone.",
+          "feedback": "The edge is still sharp."
+        }
+      ]
+    },
+    {
+      "id": "join-test",
+      "title": "Join and test",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "push-street",
+          "instruction": "Set the pipe on the street side to go in all the way.",
+          "action": "set",
+          "target": "street-piece",
+          "check": {
+            "type": "range",
+            "property": "push-in",
+            "min": 1,
+            "max": 1,
+            "unit": "in"
+          },
+          "hint": "The coupling takes 1 inch of pipe.",
+          "feedback": "It has to go in 1 inch."
+        },
+        {
+          "id": "push-pump",
+          "instruction": "Set the pipe on the pump side to go in all the way.",
+          "action": "set",
+          "target": "pump-piece",
+          "check": {
+            "type": "range",
+            "property": "push-in",
+            "min": 1,
+            "max": 1,
+            "unit": "in"
+          },
+          "hint": "The same depth as the other one.",
+          "feedback": "It has to go in 1 inch."
+        },
+        {
+          "id": "join-street",
+          "instruction": "Put the pipe on the street side on the test wall.",
+          "action": "connect",
+          "target": "street-piece",
+          "to": "wall-board",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Pick it up, and bring it to the wall."
+        },
+        {
+          "id": "join-pump",
+          "instruction": "Put the pipe on the pump side on the test wall.",
+          "action": "connect",
+          "target": "pump-piece",
+          "to": "wall-board",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It goes beside the first one."
+        },
+        {
+          "id": "join-coupling",
+          "instruction": "Join both with the coupling.",
+          "action": "connect",
+          "target": "coupling",
+          "to": "wall-board",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It goes on the test wall, too."
+        },
+        {
+          "id": "open-valve",
+          "instruction": "Open the water valve, and look at the joint.",
+          "action": "switch-on",
+          "target": "red-valve",
+          "check": {
+            "type": "equals",
+            "property": "leak",
+            "value": "none"
+          },
+          "hint": "It has a red handle.",
+          "feedback": "Water comes out. Close the valve, and look at both pipes."
+        },
+        {
+          "id": "read-gauge",
+          "instruction": "Measure the pressure, now and after ten minutes.",
+          "action": "measure",
+          "target": "wall-board",
+          "with": "dial",
+          "check": {
+            "type": "range",
+            "property": "pressure-after",
+            "min": 60,
+            "max": 60,
+            "unit": "psi"
+          },
+          "hint": "Use the pressure gauge. Both numbers have to be the same.",
+          "feedback": "The pressure has dropped. Something leaks."
+        },
+        {
+          "id": "close-valve",
+          "instruction": "Close the water valve.",
+          "action": "switch-off",
+          "target": "red-valve",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Then the test wall runs empty."
+        }
+      ]
+    },
+    {
+      "id": "the-drain",
+      "title": "The drain for the drip",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "found-fall",
+          "instruction": "Measure the fall of the drain as you find it.",
+          "action": "measure",
+          "target": "waste-pipe",
+          "with": "bubble",
+          "check": {
+            "type": "range",
+            "property": "fall",
+            "min": 0,
+            "max": 0.125,
+            "unit": "in"
+          },
+          "hint": "Use the level.",
+          "feedback": "Measure it before you change it."
+        },
+        {
+          "id": "set-fall",
+          "instruction": "Set the right fall.",
+          "action": "set",
+          "target": "waste-pipe",
+          "check": {
+            "type": "range",
+            "property": "fall",
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "in"
+          },
+          "hint": "The drain is narrower than 3 inches.",
+          "feedback": "The job card says how much it falls on each foot."
+        },
+        {
+          "id": "check-fall",
+          "instruction": "Measure the fall again.",
+          "action": "measure",
+          "target": "waste-pipe",
+          "with": "bubble",
+          "check": {
+            "type": "range",
+            "property": "fall",
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "in"
+          },
+          "hint": "Use the level once more.",
+          "feedback": "It should show 1/4 inch on each foot."
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "no-glasses-1",
+      "name": "Cutting a pipe without safety glasses",
+      "severity": "danger",
+      "teaching": "Bits of metal can fly off when you cut and smooth a pipe. Put on your safety glasses first, and keep them on.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "street-cut"
+      },
+      "sources": ["cfr-133"]
+    },
+    {
+      "id": "no-glasses-2",
+      "name": "Cutting a pipe without safety glasses",
+      "severity": "danger",
+      "teaching": "Bits of metal can fly off when you cut and smooth a pipe. Put on your safety glasses first, and keep them on.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "street-smooth"
+      },
+      "sources": ["cfr-133"]
+    },
+    {
+      "id": "no-glasses-3",
+      "name": "Cutting a pipe without safety glasses",
+      "severity": "danger",
+      "teaching": "Bits of metal can fly off when you cut and smooth a pipe. Put on your safety glasses first, and keep them on.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "pump-cut"
+      },
+      "sources": ["cfr-133"]
+    },
+    {
+      "id": "no-glasses-4",
+      "name": "Cutting a pipe without safety glasses",
+      "severity": "danger",
+      "teaching": "Bits of metal can fly off when you cut and smooth a pipe. Put on your safety glasses first, and keep them on.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "pump-smooth"
+      },
+      "sources": ["cfr-133"]
+    },
+    {
+      "id": "sharp-edge-1",
+      "name": "Joining a pipe with a sharp edge",
+      "severity": "caution",
+      "teaching": "A fresh cut is sharp. It can cut your hand, and the rubber ring in the coupling. Smooth it first.",
+      "rule": {
+        "type": "require-before",
+        "step": "street-smooth",
+        "before": "join-street"
+      },
+      "sources": ["copper"]
+    },
+    {
+      "id": "sharp-edge-2",
+      "name": "Joining a pipe with a sharp edge",
+      "severity": "caution",
+      "teaching": "A fresh cut is sharp. It can cut your hand, and the rubber ring in the coupling. Smooth it first.",
+      "rule": {
+        "type": "require-before",
+        "step": "pump-smooth",
+        "before": "join-pump"
+      },
+      "sources": ["copper"]
+    },
+    {
+      "id": "not-in-1",
+      "name": "Water on before a pipe is in all the way",
+      "severity": "danger",
+      "teaching": "A pipe that is not at the stop can slip out under pressure. Set both pipes to go in all the way first.",
+      "rule": {
+        "type": "require-before",
+        "step": "push-street",
+        "before": "open-valve"
+      },
+      "sources": ["copper"]
+    },
+    {
+      "id": "not-in-2",
+      "name": "Water on before a pipe is in all the way",
+      "severity": "danger",
+      "teaching": "A pipe that is not at the stop can slip out under pressure. Set both pipes to go in all the way first.",
+      "rule": {
+        "type": "require-before",
+        "step": "push-pump",
+        "before": "open-valve"
+      },
+      "sources": ["copper"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.4,
+      "order": 0.3,
+      "safety": 0.3,
+      "time": 0
+    },
+    "targetMinutes": 25,
+    "passScore": 0.75
+  }
+}
