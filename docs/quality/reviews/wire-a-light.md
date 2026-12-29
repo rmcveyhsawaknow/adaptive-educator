@@ -41,4 +41,4 @@ The owner signed in three parts: the [first list](https://github.com/rmcveyhsawa
 
 ## Later changes
 
-- 2026-12-28: an industry example and the study model `light-switch` were added. The whole course was played again, and the numbers of the example worked out. The four new safety sentences are signed off. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/55#issuecomment-8166683777).
+- 2026-12-28: an industry example and the study model `light-switch` (now `wall-switch`) were added. The whole course was played again, and the numbers of the example worked out. The four new safety sentences are signed off. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/55#issuecomment-8166683777).
