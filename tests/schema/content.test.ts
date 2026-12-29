@@ -455,6 +455,30 @@ describe('rules across files', () => {
       'There is no step "gloves"',
     ],
     [
+      'an exact hazard that an earlier step sets off',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const set = (id: string, check: object) => ({ ...step, id, action: 'set', to: undefined, check })
+          l.stages[0].steps = [
+            set('first-round', { type: 'equals', property: 'turns', value: 6 }),
+            { ...step, id: 'look', action: 'inspect', to: undefined, check: { type: 'done' } },
+            set('next-round', { type: 'range', property: 'turns', min: 5, max: 7 }),
+          ]
+          l.hazards = [
+            {
+              id: 'unseen',
+              name: 'Unseen',
+              severity: 'danger',
+              teaching: 'Look first.',
+              rule: { type: 'require-before', step: 'look', before: 'next-round', exact: true },
+            },
+          ]
+        },
+      },
+      'The step "first-round" sets the same as "next-round"',
+    ],
+    [
       'an exact hazard before a step that sets nothing',
       {
         [labFile]: (l) =>
