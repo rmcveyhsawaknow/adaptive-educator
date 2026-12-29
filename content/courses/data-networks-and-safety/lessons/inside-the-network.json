@@ -1,0 +1,456 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "inside-the-network",
+  "title": "Inside the network",
+  "summary": "Follow a message through a router, and compare a cable with Wi-Fi.",
+  "skills": ["computing.systems.wired-wireless"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-parts",
+        "type": "choice",
+        "skills": ["computing.systems.parts"],
+        "prompt": "Which part of a computer follows the steps of a program?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the processor"
+          },
+          {
+            "id": "b",
+            "text": "the big screen",
+            "feedback": "It shows you pictures and text."
+          },
+          {
+            "id": "c",
+            "text": "the battery",
+            "feedback": "It gives the computer power."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which part does the work?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The processor works through the steps, one by one.",
+        "difficulty": -1
+      }
+    },
+    {
+      "id": "net",
+      "type": "text",
+      "title": "Joined together",
+      "body": "A **network** is made of devices that can send data to each other. Your home may have a small one. The internet joins many, many networks around the world. So a table can go from Room 12 to a far town.",
+      "sources": ["cf-router"]
+    },
+    {
+      "id": "packets",
+      "type": "image",
+      "title": "Small pieces",
+      "image": {
+        "src": "media/packets.svg",
+        "alt": "The message “Hello, class!” cut into four packets. Each one shows its number, 1 of 4 to 4 of 4."
+      },
+      "body": "A computer cuts a long message into small pieces. Each piece is a **packet**. It carries a part of the message. It also says where it must go. The packets may take different ways. At the end, the other computer puts them in order again.",
+      "sources": ["cf-packet"]
+    },
+    {
+      "id": "open",
+      "type": "scene",
+      "title": "Look inside a router",
+      "cue": "focus",
+      "target": "wifi-router",
+      "model": "wifi-router",
+      "view": "cutaway",
+      "body": "Many homes have a box like this one. It is a **router**. It passes packets on from one network to another. Here it is cut open. Look for the chips on the green board.",
+      "sources": ["cf-router"]
+    },
+    {
+      "id": "look",
+      "type": "scene",
+      "title": "Which way?",
+      "cue": "focus",
+      "target": "wifi-router",
+      "model": "wifi-router",
+      "view": "cutaway",
+      "step": "look",
+      "body": "Each packet comes with an address. The *processor* reads it. Then it looks up which way is the right one. All this takes far less than a second.",
+      "sources": ["cf-router"]
+    },
+    {
+      "id": "cable",
+      "type": "scene",
+      "title": "Out by cable",
+      "cue": "focus",
+      "target": "wifi-router",
+      "model": "wifi-router",
+      "view": "cutaway",
+      "step": "wired",
+      "body": "These packets go to a laptop. The laptop is *wired*: a cable runs from it to a socket in the router. This socket is called a *port*. The packets travel through the cable, and only to this laptop.",
+      "sources": ["cf-switch"]
+    },
+    {
+      "id": "air",
+      "type": "scene",
+      "title": "Out through the air",
+      "cue": "focus",
+      "target": "wifi-router",
+      "model": "wifi-router",
+      "view": "cutaway",
+      "step": "wireless",
+      "body": "These packets go to a phone. It has no cable. It is **wireless**. A *radio chip* and an *antenna* send the packets out as radio waves. You can’t see them. They go in all directions, also through walls.",
+      "sources": ["ftc-wifi"]
+    },
+    {
+      "id": "compare",
+      "type": "image",
+      "title": "Cable or Wi-Fi?",
+      "image": {
+        "src": "media/compare.svg",
+        "alt": "Table. Speed: cable is faster, Wi-Fi slower. Walls: no problem for a cable, make Wi-Fi weaker. Cable stays in one spot, with Wi-Fi you walk around."
+      },
+      "body": "Which one is better? It depends! A cable is faster, and walls do not matter. But you are tied to one spot. With Wi-Fi, you can walk around. But walls and many other devices can slow it down. Many homes use both.",
+      "sources": ["linksys"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Grandpa has a big computer that never moves. He makes video calls, and the picture often stops. It is two walls away from the router. What could help?",
+      "work": [
+        "Does the computer have to move? No.",
+        "What could make the Wi-Fi weak? The two walls.",
+        "What do walls do to a cable? Nothing."
+      ],
+      "answer": "A cable from the router to the computer. It is faster, and the walls do not matter."
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Parts and jobs",
+      "item": {
+        "id": "part-match",
+        "type": "match",
+        "skills": ["computing.systems.wired-wireless"],
+        "prompt": "Match each part with what it does in a network.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "port",
+            "right": "a cable plugs in here"
+          },
+          {
+            "id": "p2",
+            "left": "antenna",
+            "right": "sends radio waves out"
+          },
+          {
+            "id": "p3",
+            "left": "router",
+            "right": "passes packets on to the right place"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which part do you need for a wire?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A cable needs a port. Wi-Fi needs an antenna. The router serves both.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "needs-what",
+          "type": "choice",
+          "skills": ["computing.systems.wired-wireless"],
+          "prompt": "What does a *wired* laptop need that a wireless one does not?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a screen",
+              "feedback": "Both have a screen."
+            },
+            {
+              "id": "b",
+              "text": "a cable to the router"
+            },
+            {
+              "id": "c",
+              "text": "a battery",
+              "feedback": "Both can have one."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of the word “wire.”",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Wired” means that a cable joins it to the network.",
+          "difficulty": -0.5,
+          "sources": ["cf-switch"]
+        },
+        {
+          "id": "who-receives",
+          "type": "choice",
+          "skills": ["computing.systems.wired-wireless"],
+          "prompt": "Packets for a phone leave the router as radio waves. Packets for a laptop leave through its cable. What is different?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The waves can reach only this one phone and no other.",
+              "feedback": "They go out in all directions."
+            },
+            {
+              "id": "b",
+              "text": "The cable reaches each device in the home.",
+              "feedback": "It leads to one laptop."
+            },
+            {
+              "id": "c",
+              "text": "Other devices nearby can receive the waves, too."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where do the waves go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A cable leads to one device. Radio waves go in all directions. So Wi-Fi needs a good lock.",
+          "difficulty": 0.5,
+          "sources": ["ftc-wifi"]
+        }
+      ]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Cable or air?",
+      "item": {
+        "id": "cable-or-air",
+        "type": "match",
+        "skills": ["computing.systems.wired-wireless"],
+        "prompt": "Match each device with what fits best.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "a school computer that never moves and gets huge videos",
+            "right": "a cable"
+          },
+          {
+            "id": "p2",
+            "left": "a tablet that children carry from room to room",
+            "right": "Wi-Fi"
+          },
+          {
+            "id": "p3",
+            "left": "a paper map on the wall",
+            "right": "no network"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one moves around?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The computer stays in one spot and needs speed. The tablet has to move. The map does not send any data.",
+        "difficulty": 0,
+        "sources": ["linksys"]
+      },
+      "others": [
+        {
+          "id": "why-wifi",
+          "type": "choice",
+          "skills": ["computing.systems.wired-wireless"],
+          "prompt": "Why do most phones use Wi-Fi at home and not a cable?",
+          "options": [
+            {
+              "id": "a",
+              "text": "People carry them around."
+            },
+            {
+              "id": "b",
+              "text": "A cable is always slower than Wi-Fi.",
+              "feedback": "A cable is faster."
+            },
+            {
+              "id": "c",
+              "text": "Phones do not send any data.",
+              "feedback": "They send a lot."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you do with a phone all day?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A cable would tie the phone to one spot.",
+          "difficulty": -0.5,
+          "sources": ["linksys"]
+        },
+        {
+          "id": "weak-wifi",
+          "type": "choice",
+          "skills": ["computing.systems.wired-wireless"],
+          "prompt": "In the kitchen, next to the router, a tablet works well. In the attic, videos stop again and again. What is the most likely reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The attic is too high for any kind of packet.",
+              "feedback": "How high it is does not matter."
+            },
+            {
+              "id": "b",
+              "text": "Walls and floors make the waves weaker."
+            },
+            {
+              "id": "c",
+              "text": "A tablet works only in a kitchen.",
+              "feedback": "It works where the signal is good."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is between the router and the attic?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "On the way to the attic, the waves have to pass floors and walls.",
+          "difficulty": 0.5,
+          "sources": ["linksys"]
+        }
+      ]
+    },
+    {
+      "id": "try-packets",
+      "type": "check",
+      "title": "In small pieces",
+      "item": {
+        "id": "packet-order",
+        "type": "choice",
+        "skills": ["computing.systems.wired-wireless"],
+        "prompt": "The packets of a photo arrive in this order: 1, 3, 2, 4. What happens now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The photo is sent to someone else.",
+            "feedback": "The address on the packets is still right."
+          },
+          {
+            "id": "b",
+            "text": "The photo has two parts that are mixed up forever.",
+            "feedback": "Each packet has a number."
+          },
+          {
+            "id": "c",
+            "text": "The computer puts them in order."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does each packet carry?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The packets may take different ways. The numbers help to put them together again.",
+        "difficulty": 0,
+        "sources": ["cf-packet"]
+      },
+      "others": [
+        {
+          "id": "packet-is",
+          "type": "choice",
+          "skills": ["computing.systems.wired-wireless"],
+          "prompt": "What is a *packet*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a small piece of a longer message"
+            },
+            {
+              "id": "b",
+              "text": "a box that holds a new router",
+              "feedback": "In a network, the word means something else."
+            },
+            {
+              "id": "c",
+              "text": "a secret word that opens the network",
+              "feedback": "This is a password."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does a computer do with a long message?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A long message is cut into many packets.",
+          "difficulty": -0.5,
+          "sources": ["cf-packet"]
+        },
+        {
+          "id": "packet-why",
+          "type": "choice",
+          "skills": ["computing.systems.wired-wireless"],
+          "prompt": "Why does a computer cut a long video into packets and not send it as one long piece?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Packets make the video more fun to watch.",
+              "feedback": "You do not see the packets at all."
+            },
+            {
+              "id": "b",
+              "text": "So others can use the same line in between."
+            },
+            {
+              "id": "c",
+              "text": "A video has no beginning or end.",
+              "feedback": "It has both."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would the others have to do if one long piece took up the line?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One long piece would block the line for all others. Small packets can take turns.",
+          "difficulty": 0.5,
+          "sources": ["cf-packet"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Plan a network",
+      "problem": "You are in charge of the network in a small library. One computer stays on a desk. Visitors bring phones. What will you use for each, and why?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which device moves? Which one stays?", "Which parts does each way need?"],
+      "answer": "One answer: “The desk computer gets a cable, because it stays there and a cable is faster. The phones use Wi-Fi, because people walk around. So the router needs a free port and an antenna.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now the table is on its way. But who may see it, and who may change it?"
+    }
+  ]
+}

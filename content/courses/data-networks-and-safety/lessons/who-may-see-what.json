@@ -1,0 +1,436 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-may-see-what",
+  "title": "Who may see what?",
+  "summary": "Keep information safe, and know when to ask a grown-up.",
+  "skills": ["computing.systems.locks-and-permissions"],
+  "modalities": ["read", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-waves",
+        "type": "choice",
+        "skills": ["computing.systems.wired-wireless"],
+        "prompt": "Why can a neighbor’s phone receive the waves of your Wi-Fi?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The neighbor has the same kind of table.",
+            "feedback": "A table does not receive waves."
+          },
+          {
+            "id": "b",
+            "text": "The waves go in all directions."
+          },
+          {
+            "id": "c",
+            "text": "A cable runs from your home to the phone.",
+            "feedback": "Wi-Fi has no cable."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where does an antenna send its waves?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Radio waves do not stop at your door. So Wi-Fi needs a lock.",
+        "difficulty": -0.5,
+        "sources": ["ftc-wifi"]
+      }
+    },
+    {
+      "id": "jobs",
+      "type": "image",
+      "title": "Three jobs",
+      "image": {
+        "src": "media/three-jobs.svg",
+        "alt": "Three boxes. Secret: only the right people see it. Right: no wrong changes. Ready: there when you need it."
+      },
+      "body": "To keep information safe, you have three jobs. Keep it *secret*: only the right people see it. Keep it *right*: no one changes it who should not. Keep it *ready*: it is there when you need it. If one job fails, the information is not safe.",
+      "sources": ["cocc-cia"]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Three long words",
+      "body": "Grown-ups who do this for a job use long words. Secret is **confidentiality**. Right is **integrity**. Ready is **availability**. The three first letters make “CIA.” So they call it the *CIA triad*. A triad is a group of three.",
+      "sources": ["cocc-cia"]
+    },
+    {
+      "id": "who",
+      "type": "text",
+      "title": "Who are you?",
+      "body": "How does a computer know that it is *you*? It checks. It may ask for a password or scan your finger. This is called **authentication**. It answers one question: “Who are you?”",
+      "sources": ["ibm-auth"]
+    },
+    {
+      "id": "may",
+      "type": "image",
+      "title": "What may you do?",
+      "image": {
+        "src": "media/who-may.svg",
+        "alt": "Table of who may do what. Class: see yes, change no. Teacher: see yes, change yes. Others: see no, change no."
+      },
+      "body": "Then comes a second question: “What may you do?” This is called *authorization*. Look at the table of Room 12. The children may see it, but only the teacher may change it. All have shown who they are. But they may not all do the same.",
+      "sources": ["ibm-auth"]
+    },
+    {
+      "id": "password",
+      "type": "text",
+      "title": "Your key",
+      "body": "Your password is like a key. Make it long, and use another one for each account. Do not tell it to anyone who asks, not even to your best friend. Set it up with a grown-up who takes care of you.",
+      "sources": ["ftc-heads"]
+    },
+    {
+      "id": "grown-up",
+      "type": "text",
+      "title": "When to ask a grown-up",
+      "body": "Stop and get a grown-up you trust when\n\n- someone you do not know writes to you,\n- a message asks for your name, address, password or a photo,\n- something online makes you feel bad or afraid.\n\nYou are not in trouble. Asking for help is the smart thing to do.",
+      "sources": ["ftc-heads"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Room 12 puts its table on a school computer. One morning, all the numbers are gone! No stranger has seen them. Which of the three jobs has failed? What could have helped?",
+      "work": [
+        "Secret? No stranger saw it. This is fine.",
+        "Ready? The class needs the numbers, and they are not there.",
+        "What helps if something gets lost? A second copy in another place."
+      ],
+      "answer": "It is not *ready*. This is availability. A copy, called a *backup*, would have helped."
+    },
+    {
+      "id": "try-jobs",
+      "type": "check",
+      "title": "Which job failed?",
+      "item": {
+        "id": "job-match",
+        "type": "match",
+        "skills": ["computing.systems.locks-and-permissions"],
+        "prompt": "Match what went wrong with the job that failed.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "A stranger read a private letter.",
+            "right": "secret"
+          },
+          {
+            "id": "p2",
+            "left": "Someone changed 12 to 21 by mistake.",
+            "right": "right"
+          },
+          {
+            "id": "p3",
+            "left": "The website of the library is down all day.",
+            "right": "ready"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Did someone see it, change it, or could no one use it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first was not kept secret. The second is not right any more. The third is not ready when people need it.",
+        "difficulty": 0,
+        "sources": ["cocc-cia"]
+      },
+      "others": [
+        {
+          "id": "job-secret",
+          "type": "choice",
+          "skills": ["computing.systems.locks-and-permissions"],
+          "prompt": "Your class keeps a list of who is allergic to nuts. It should stay *secret*. What does this mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only people who need it may see it."
+            },
+            {
+              "id": "b",
+              "text": "No one may ever read it, not even the nurse.",
+              "feedback": "Then it could not help anyone."
+            },
+            {
+              "id": "c",
+              "text": "It hangs on the door for all to see.",
+              "feedback": "Then it is not secret."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who has to know it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The nurse and the teacher need it. Others do not.",
+          "difficulty": -0.5,
+          "sources": ["cocc-cia"]
+        },
+        {
+          "id": "job-too-safe",
+          "type": "choice",
+          "skills": ["computing.systems.locks-and-permissions"],
+          "prompt": "A doctor locks the only list of medicines in a box and loses the key. No one can read it now. Which job has failed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "secret, because the list is in a box",
+              "feedback": "No one can see it. So it is very secret."
+            },
+            {
+              "id": "b",
+              "text": "right, because the words have changed",
+              "feedback": "The words are still the same."
+            },
+            {
+              "id": "c",
+              "text": "ready, because no one can use it"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the doctor need now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The list is secret and right. But it is of no use if the doctor can’t get to it.",
+          "difficulty": 0.5,
+          "sources": ["cocc-cia"]
+        }
+      ]
+    },
+    {
+      "id": "try-who",
+      "type": "check",
+      "title": "Two questions",
+      "item": {
+        "id": "who-or-may",
+        "type": "match",
+        "skills": ["computing.systems.locks-and-permissions"],
+        "prompt": "Match each question with what the computer checks.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "“Is this really Lin?”",
+            "right": "who you are"
+          },
+          {
+            "id": "p2",
+            "left": "“May Lin delete this file?”",
+            "right": "what you may do"
+          },
+          {
+            "id": "p3",
+            "left": "“Is it raining?”",
+            "right": "neither of them"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which question is about the person? Which is about an action?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first is authentication. The second is authorization. The weather has nothing to do with it.",
+        "difficulty": 0,
+        "sources": ["ibm-auth"]
+      },
+      "others": [
+        {
+          "id": "finger-scan",
+          "type": "choice",
+          "skills": ["computing.systems.locks-and-permissions"],
+          "prompt": "A tablet scans a child’s finger to open. What does it want to find out?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how warm it is outside",
+              "feedback": "A finger does not tell this."
+            },
+            {
+              "id": "b",
+              "text": "who is using it"
+            },
+            {
+              "id": "c",
+              "text": "which games are the best",
+              "feedback": "The scan does not ask this."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Whose finger is it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It checks who you are. This is authentication.",
+          "difficulty": -0.5,
+          "sources": ["ibm-auth"]
+        },
+        {
+          "id": "logged-in-no",
+          "type": "choice",
+          "skills": ["computing.systems.locks-and-permissions"],
+          "prompt": "Lin types the right password. Then Lin tries to open the grades of another child. The computer says no. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The computer does not know that it is Lin.",
+              "feedback": "The password was right."
+            },
+            {
+              "id": "b",
+              "text": "The password of Lin is too short.",
+              "feedback": "It has worked."
+            },
+            {
+              "id": "c",
+              "text": "Lin is not allowed to see them."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Did the password work? What came after it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The computer knows who Lin is. But Lin has no right to open these grades. This is authorization.",
+          "difficulty": 0.5,
+          "sources": ["ibm-auth"]
+        }
+      ]
+    },
+    {
+      "id": "try-ask",
+      "type": "check",
+      "title": "Stop and think",
+      "item": {
+        "id": "friend-asks",
+        "type": "choice",
+        "skills": ["computing.systems.locks-and-permissions"],
+        "prompt": "Your best friend writes: “Tell me your password! I want to play in your account.” What is the best thing to do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Say no, and play together."
+          },
+          {
+            "id": "b",
+            "text": "Send it, because it is your best friend.",
+            "feedback": "The message could even come from someone else."
+          },
+          {
+            "id": "c",
+            "text": "Send only the first half of it.",
+            "feedback": "Then it is much easier to guess."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who should know your password?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A password is only for you. A good friend will understand.",
+        "difficulty": 0,
+        "sources": ["ftc-heads"]
+      },
+      "others": [
+        {
+          "id": "stranger-photo",
+          "type": "choice",
+          "skills": ["computing.systems.locks-and-permissions"],
+          "prompt": "Someone you do not know writes in a game: “Send me a photo of you.” What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "send one that is not very clear",
+              "feedback": "Do not send any photo."
+            },
+            {
+              "id": "b",
+              "text": "tell a grown-up and do not answer"
+            },
+            {
+              "id": "c",
+              "text": "ask for a photo first",
+              "feedback": "Do not write back at all."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Do you know who this is?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You do not know who it is. A grown-up you trust can help you.",
+          "difficulty": -0.5,
+          "sources": ["ftc-heads"]
+        },
+        {
+          "id": "safe-steps",
+          "type": "multi",
+          "skills": ["computing.systems.locks-and-permissions"],
+          "prompt": "A message says: “Your account will close today! Click here and type your password.” What should you do? Pick every right answer.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Do not click on the link."
+            },
+            {
+              "id": "b",
+              "text": "Type the password fast, before it is too late.",
+              "feedback": "The hurry is part of the trick."
+            },
+            {
+              "id": "c",
+              "text": "Show it to a grown-up you trust."
+            },
+            {
+              "id": "d",
+              "text": "Send it on to all your friends as a warning.",
+              "feedback": "They could click on it."
+            }
+          ],
+          "answers": ["a", "c"],
+          "hints": [
+            {
+              "text": "Who may want your password?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Such messages want to scare you, so that you do not think. Stop, do not click, and ask.",
+          "difficulty": 0.5,
+          "sources": ["ftc-heads"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "A safe album",
+      "problem": "Your family shares a photo album on a computer. Who may see it? Who may change it? How do you make sure that it does not get lost?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Think of family, friends and strangers.", "Which of the three jobs does a copy help with?"],
+      "answer": "One answer: “My family may see it. Only my parents may delete photos. Strangers may not see it. We keep a second copy, so that it is ready if the computer breaks.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now it is your turn. In the lab, you fill in the table, send it through a network and set who may do what."
+    }
+  ]
+}

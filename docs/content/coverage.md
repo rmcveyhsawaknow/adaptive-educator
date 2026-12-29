@@ -9,7 +9,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Subject | K-2 | 3-5 | 6-8 | 9-12 | College and career | All |
 | --- | --- | --- | --- | --- | --- | --- |
 | Arts | 0 of 2 | 0 of 6 | 0 of 8 | 0 of 2 | 0 of 0 | 0 of 18 |
-| Computing | 0 of 0 | 0 of 3 | 0 of 15 | 0 of 6 | 0 of 0 | 0 of 24 |
+| Computing | 0 of 0 | 0 of 8 | 0 of 15 | 0 of 6 | 0 of 0 | 0 of 29 |
 | English | 15 of 15 | 42 of 42 | 39 of 39 | 12 of 14 | 0 of 0 | 108 of 110 |
 | Engineering | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 75 | 0 of 75 |
 | Geography | 4 of 4 | 7 of 7 | 7 of 7 | 4 of 5 | 0 of 0 | 22 of 23 |
@@ -28,9 +28,9 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Arts | responding | 0 of 5 | 4 to 8 |
 | Computing | algorithms | 0 of 5 | 4 to 10 |
 | Computing | programming | 0 of 6 | 6 to 10 |
-| Computing | data | 0 of 5 | 6 to 9 |
-| Computing | systems | 0 of 4 | 4 to 9 |
-| Computing | design | 0 of 4 | 7 to 9 |
+| Computing | data | 0 of 7 | 4 to 9 |
+| Computing | systems | 0 of 6 | 4 to 9 |
+| Computing | design | 0 of 5 | 5 to 9 |
 | English | foundations | 9 of 9 | K to 5 |
 | English | vocabulary | 7 of 7 | K to 9 |
 | English | literature | 25 of 26 | K to 11 |
