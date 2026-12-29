@@ -1,6 +1,6 @@
 # Review of the study model Cutting torch
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: d2a82e9116e7c653
 - Reviewed: 2026-12-29
 - Reviewer: a separate agent, #1257. Not the maker
@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says. The cones are darker than real ones, and `simplifies` says so
 - [x] Every fact, number, setting and reading was checked. 700 to 900 °C is on the page of TWI. The order of closing is fuel first in two sources and oxygen first in the one from Harris. A tip has 2 to 6 holes for the flame in the text of CED Engineering
 - [x] Every quote is on its page, word for word, as far as a reader that gives extracts can show. The raw pages were not seen. The one from TWI and the one from Miller are parts of a longer sentence or heading
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. Compared with written descriptions only. The network of the session refused the two hosts that were tried for drawings, so somebody still has to put a drawing or photo beside the model
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown pictures of the model, whole and cut open, with links to the pictures named below, and answered on 2026-12-29 that they match. The agents compared written descriptions only.
 - [x] Each part moves the right way, and in the right order. Worked out from the script and still pictures, not by watching it run
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -21,10 +21,12 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Compared with
 
-All were compared as text.
+The agents compared the other sources as text.
 
 | Picture or drawing                                                                                                                                                                                            | What was compared                                             |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| [Introduction to Welding: Figure 12.9, a cutting torch with labels](https://oer.pressbooks.pub/welding1/?p=438), by the owner                                                                                 | Shape and place of the parts                                  |
+| [ESAB: photos of tips and of torches](https://esab.com/esab-university/blogs/oxy-fuel-torch-tipnozzle-preheat-design/), by the owner                                                                          | Shape and place of the parts                                  |
 | [TWI, Oxyfuel cutting](https://twi-global.com/technical-knowledge/job-knowledge/oxyfuel-cutting-process-and-fuel-gases-049)                                                                                   | Heating, burning, the jet and the slag                        |
 | [Introduction to Welding, 12.3](https://openwa.pressbooks.pub/welding1/chapter/wa12-3/)                                                                                                                       | Lever, valves, colors of the hoses, lighting and shutting off |
 | [Fundamentals of Gas Cutting and Welding](https://www.cedengineering.com/userfiles/D06-002%20-%20Fundamentals%20of%20Gas%20Cutting%20and%20Welding%20-%20US.pdf)                                              | Holes of the tip, flames, shutting off                        |
@@ -49,8 +51,10 @@ All were compared as text.
 ## Not checked
 
 - No welder, and nobody else who works with a torch, has looked at the model.
-- No picture or drawing of a torch was put beside it. The shape of the pin is not backed by any source that was read, and `simplifies` says so.
+- No agent has seen the pictures. That comparison is the owner's alone. The shape of the pin is not backed by any source that was read, and `simplifies` says so.
 - The model was not watched while it moves.
 - The model shows safety steps, such as the order of closing. That needs the sign-off of the owner on the course that uses it.
 
 ## Later changes
+
+- 2026-12-29: the owner answered "Matches" in the photo check of this fingerprint. The model did not change.

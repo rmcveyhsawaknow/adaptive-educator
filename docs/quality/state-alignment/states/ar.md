@@ -6,7 +6,7 @@ Department of education: [Arkansas Department of Education, Division of Elementa
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 141 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
@@ -17,11 +17,11 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 4 + 31 of 221  | 4 + 31 of 221    |
 | English        | 3-5    | 17 + 73 of 206 | 17 + 73 of 206   |
 | English        | 6-8    | 49 + 93 of 279 | 49 + 93 of 279   |
-| English        | 9-12   | 8 + 57 of 331  | 8 + 57 of 331    |
+| English        | 9-12   | 10 + 61 of 331 | 26 + 72 of 331   |
 | Science        | K-2    | 0 + 9 of 36    | 0 + 9 of 36      |
 | Science        | 3-5    | 23 + 22 of 45  | 23 + 22 of 45    |
 | Science        | 6-8    | 23 + 40 of 67  | 32 + 35 of 67    |
-| Science        | 9-12   | 37 + 95 of 258 | 37 + 100 of 258  |
+| Science        | 9-12   | 37 + 96 of 258 | 37 + 100 of 258  |
 | Social studies | K-2    | 12 + 20 of 109 | 12 + 20 of 109   |
 | Social studies | 3-5    | 6 + 29 of 104  | 6 + 29 of 104    |
 | Social studies | 6-8    | 0 + 32 of 144  | 0 + 32 of 144    |

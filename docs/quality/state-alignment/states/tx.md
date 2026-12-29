@@ -6,7 +6,7 @@ Department of education: [Texas Education Agency](https://tea.texas.gov/), check
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 141 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -17,7 +17,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | K-2    | 3 + 23 of 274   | 3 + 23 of 274    |
 | English        | 3-5    | 6 + 69 of 279   | 6 + 69 of 279    |
 | English        | 6-8    | 12 + 81 of 325  | 12 + 81 of 325   |
-| English        | 9-12   | 2 + 50 of 811   | 2 + 50 of 811    |
+| English        | 9-12   | 2 + 55 of 811   | 12 + 73 of 811   |
 | Science        | K-2    | 0 + 11 of 166   | 0 + 11 of 166    |
 | Science        | 3-5    | 2 + 35 of 169   | 2 + 35 of 169    |
 | Science        | 6-8    | 3 + 45 of 193   | 3 + 45 of 193    |
@@ -27,7 +27,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8    | 8 + 34 of 240   | 8 + 34 of 240    |
 | Social studies | 9-12   | 2 + 29 of 808   | 2 + 29 of 808    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 83 of our courses with tests or program standards of Texas. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 85 of our courses with tests or program standards of Texas. What they found stands in the result of each course.
 
 ## Standards
 

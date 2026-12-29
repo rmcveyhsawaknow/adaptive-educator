@@ -1,0 +1,210 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "energy-in-the-field",
+  "title": "Energy in the field",
+  "summary": "Explain where the energy is when things push or pull without touching.",
+  "skills": ["science.energy.field-energy"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-half",
+        "type": "numeric",
+        "skills": ["science.forces.far-forces"],
+        "prompt": "In a balance like Coulomb’s, the balls are 40 degrees apart, and the whole twist is 50 degrees. How large is the twist when the balls are 20 degrees apart?",
+        "answer": 200,
+        "unit": "degrees",
+        "hints": [
+          {
+            "text": "Half the distance means four times the push.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "50 × 4.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 100,
+            "feedback": "The distance is squared."
+          },
+          {
+            "answer": 25,
+            "feedback": "Closer means stronger."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A spring that you can’t see",
+      "body": "Push the north ends of two magnets together. You have to work for it. Let go, and they jump apart. So your work was stored. But where? Neither magnet is bent or stretched."
+    },
+    {
+      "id": "field",
+      "type": "text",
+      "title": "A field",
+      "body": "Around each magnet, each charge and each mass, there is a **field**. It is in the empty space, too. It pushes or pulls on whatever comes into it. A field also holds **energy**. When you push the magnets together, you change the field between them. Your work is now in the field.",
+      "sources": ["field-energy"]
+    },
+    {
+      "id": "arrows",
+      "type": "scene",
+      "title": "What the field tells you",
+      "cue": "focus",
+      "target": "coulomb-balance",
+      "model": "coulomb-balance",
+      "view": "cutaway",
+      "step": "back",
+      "body": "The yellow arrows around the red ball are drawn for you. Nobody can see them. They show which way it would push a charge of its own kind: straight away from it. The blue arrow is the push on the other ball. Watch that ball when the knob is turned back: the field pushes it away.",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "title": "Who does the work?",
+      "body": "To find out how the stored energy changes, ask **who does the work**.\n\n- If you move things **against** the force, you put energy into the field.\n- If the force moves them itself, energy comes **out** of the field and turns into motion.",
+      "sources": ["mit-fields"]
+    },
+    {
+      "id": "four-cases",
+      "type": "example",
+      "title": "Three cases",
+      "problem": "When does the energy in the field grow?",
+      "work": [
+        "Like charges repel. Push them **together**, and it grows.",
+        "Unlike charges attract. Pull them **apart**, and it grows.",
+        "Gravity attracts. Lift a book away from Earth, and it grows."
+      ],
+      "answer": "It grows each time you work against the force. It does not depend on whether things get closer or farther apart.",
+      "sources": ["electric-energy", "lifted"]
+    },
+    {
+      "id": "let-go",
+      "type": "image",
+      "title": "Let go",
+      "image": {
+        "src": "media/let-go.svg",
+        "alt": "Four bars. At the start: field 24, motion 0. At twice the distance: field 12, motion 12."
+      },
+      "body": "Two balls with like charges are held close together. The field holds 24 units of energy. One ball is held, and you let go of the other. At **twice** the distance, the field holds half as much: 12. The other 12 are now energy of motion. In all, it is still 24.",
+      "sources": ["electric-energy"]
+    },
+    {
+      "id": "try-field",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "unlike-apart",
+        "type": "choice",
+        "skills": ["science.energy.field-energy"],
+        "prompt": "A plus and a minus charge attract each other. You pull them farther apart. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The energy in the field grows."
+          },
+          {
+            "id": "b",
+            "text": "The energy in the field shrinks, because the force gets weaker.",
+            "feedback": "The force gets weaker. But you still work against it."
+          },
+          {
+            "id": "c",
+            "text": "Nothing, because they don’t touch.",
+            "feedback": "You do work. It has to go somewhere."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who does the work: you, or the force?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You work against the pull. That puts energy into the field.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "magnets-jump",
+          "type": "choice",
+          "skills": ["science.energy.field-energy"],
+          "prompt": "A paper clip jumps up to a magnet. Where does its energy of motion come from?",
+          "options": [
+            {
+              "id": "a",
+              "text": "From inside the paper clip",
+              "feedback": "It lay still and had nothing to give."
+            },
+            {
+              "id": "b",
+              "text": "From nowhere",
+              "feedback": "Energy is never made from nothing."
+            },
+            {
+              "id": "c",
+              "text": "From the magnetic field"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who does the work here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The magnetic force moves the clip itself. So energy comes out of the field.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "field-bars",
+          "type": "numeric",
+          "skills": ["science.energy.field-energy"],
+          "prompt": "Two like charges are held in place. The field holds 60 units of energy. You let one go. When it has reached 5 times the distance, the field still holds 12 units. How much energy of motion does the ball have there?",
+          "answer": 48,
+          "hints": [
+            {
+              "text": "In all, there must still be 60.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60 − 12.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "That is what is left in the field."
+            },
+            {
+              "answer": 72,
+              "feedback": "The energy in all stays at 60."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A rocket climbs away from Earth and switches off its engine. It slows down, although nothing touches it. Explain this with the energy in the field.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which way does gravity pull?", "What grows, and what must shrink?"],
+      "answer": "Gravity pulls the rocket back, and the rocket moves against this pull. So energy goes into the gravitational field. It comes from the motion of the rocket. The energy of motion shrinks, and the rocket gets slower.",
+      "sources": ["lifted", "mit-fields"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you use bars and curves to say how fast something will be."
+    }
+  ]
+}

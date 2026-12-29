@@ -6,18 +6,18 @@ Department of education: [Massachusetts Department of Elementary and Secondary E
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 141 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 21 + 43 of 79   | 21 + 43 of 79    |
 | Math           | 3-5    | 61 + 52 of 115  | 61 + 52 of 115   |
 | Math           | 6-8    | 71 + 58 of 135  | 71 + 58 of 135   |
-| Math           | 9-12   | 76 + 244 of 672 | 76 + 247 of 672  |
+| Math           | 9-12   | 76 + 247 of 672 | 76 + 247 of 672  |
 | English        | K-2    | 26 + 57 of 235  | 26 + 57 of 235   |
 | English        | 3-5    | 41 + 116 of 275 | 41 + 116 of 275  |
 | English        | 6-8    | 51 + 110 of 282 | 51 + 110 of 282  |
-| English        | 9-12   | 8 + 55 of 252   | 8 + 55 of 252    |
+| English        | 9-12   | 8 + 55 of 252   | 27 + 66 of 252   |
 | Science        | K-2    | 0 + 7 of 32     | 0 + 7 of 32      |
 | Science        | 3-5    | 13 + 28 of 49   | 13 + 28 of 49    |
 | Science        | 6-8    | 12 + 35 of 73   | 17 + 34 of 73    |
@@ -27,7 +27,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | Social studies | 6-8    | 0 + 33 of 176   | 0 + 33 of 176    |
 | Social studies | 9-12   | 1 + 18 of 398   | 1 + 18 of 398    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 86 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 88 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.
 
 ## Standards
 

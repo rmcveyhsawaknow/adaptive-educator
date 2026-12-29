@@ -6,22 +6,22 @@ Department of education: [New Jersey Department of Education](https://www.nj.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 141 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 21 + 43 of 82   | 21 + 43 of 82    |
 | Math           | 3-5    | 58 + 55 of 124  | 58 + 55 of 124   |
 | Math           | 6-8    | 73 + 53 of 129  | 73 + 53 of 129   |
-| Math           | 9-12   | 23 + 74 of 193  | 23 + 75 of 193   |
+| Math           | 9-12   | 23 + 75 of 193  | 23 + 75 of 193   |
 | English        | K-2    | 13 + 58 of 287  | 13 + 58 of 287   |
 | English        | 3-5    | 20 + 117 of 253 | 20 + 117 of 253  |
 | English        | 6-8    | 33 + 113 of 211 | 33 + 113 of 211  |
-| English        | 9-12   | 6 + 38 of 135   | 6 + 38 of 135    |
+| English        | 9-12   | 7 + 41 of 135   | 10 + 53 of 135   |
 | Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
 | Science        | 6-8    | 21 + 34 of 59   | 28 + 31 of 59    |
-| Science        | 9-12   | 10 + 37 of 71   | 10 + 39 of 71    |
+| Science        | 9-12   | 10 + 38 of 71   | 10 + 39 of 71    |
 | Social studies | K-2    | 4 + 18 of 54    | 4 + 18 of 54     |
 | Social studies | 3-5    | 4 + 29 of 100   | 4 + 29 of 100    |
 | Social studies | 6-8    | 0 + 33 of 109   | 0 + 33 of 109    |

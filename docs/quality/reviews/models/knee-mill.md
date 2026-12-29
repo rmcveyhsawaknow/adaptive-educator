@@ -1,6 +1,6 @@
 # Review of the study model Milling machine
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: 60f8f1a9cdbf2b5a
 - Reviewed: 2026-12-29
 - Reviewer: a separate agent, #1224. Not the maker
@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says. Chapter 9.3 names a screw for the knee, and only "a screw mechanism" for the table and the saddle. It does not say where the nuts of those two sit
 - [x] Every fact, number, setting and reading was checked. 600 and 900 turns with 4 edges and 0.002 inch give 4.8 and 7.2 inches a minute
 - [x] Every quote is on its page, word for word. Through a tool that answers from the pages, so the raw pages were not seen. The one from Toronto is broken by a line end there
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. Opened again on 2026-12-29: a written description is not a picture, so the owner still has to compare it with one. Until now: With a written description of the parts, not with a picture side by side. The direction of the threads is under the next point
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown pictures of the model, whole and cut open, with links to the pictures named below, and answered on 2026-12-29 that they match. The agents compared written descriptions only.
 - [x] Each part moves the right way, and in the right order. From still pictures, the code and its test, not by watching it run. The threads are right-handed now and follow their nuts
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see. The ring with fine lines is named as something that real wheels have, and `simplifies` says that it is left out
@@ -23,6 +23,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 | Picture or drawing                                                                                                                                | What was compared                                                                                                                                       |
 | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Introduction to Machining: Figure 9.11, a machine with labels](https://openwa.pressbooks.pub/intromachining1/chapter/wa9-3/), by the owner       | Shape and place of the parts                                                                                                                            |
 | [Introduction to Machining, 9.3 Machine Components](https://openwa.pressbooks.pub/intromachining1/chapter/wa9-3/), the text around figure 9.11    | Order of base, column, knee, saddle, table, ram and head. What each one rides on, which way it moves, and the screw of the knee that stands on the base |
 | [Module 2: The Mill](https://www.mie.utoronto.ca/wp-content/uploads/2016/10/MODULE-2-The-Mill.pdf), the list of parts for figures 1.2.1 and 1.2.2 | Column and knee, table, spindle and quill, motor                                                                                                        |
 
@@ -44,7 +45,7 @@ Both were compared as text. The figures themselves were not seen.
 ## Not checked
 
 - No machinist has looked at it, and no other person who knows the subject.
-- It was not compared with a photo, a drawing or a maker's manual of a milling machine.
+- No agent has seen the picture, and nobody compared a maker's manual. The comparison with the picture is the owner's alone.
 - The pages of the sources were read through a tool that answers from them. The raw pages were not seen.
 - The reviewer saw still pictures and worked out the motion from the code. The running model, the labels and a screen reader were not tried.
 - Known and left: no source backs the place of the nuts of the table and the saddle, or the way the edges of the cutter wind.
@@ -53,3 +54,4 @@ Both were compared as text. The figures themselves were not seen.
 ## Later changes
 
 - 2026-12-29: the point about a named picture was opened again on the word of the quality team. The model did not change.
+- 2026-12-29: the owner answered "Matches" in the photo check of this fingerprint. The model did not change.

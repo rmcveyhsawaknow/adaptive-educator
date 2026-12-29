@@ -1,0 +1,234 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-did-it-go",
+  "title": "Where did it go?",
+  "summary": "Track energy when a large motion turns into a small one.",
+  "skills": ["science.energy.two-scales"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-average",
+        "type": "choice",
+        "skills": ["science.energy.two-scales"],
+        "prompt": "Two pots hold water at 60 °C, one with 1 liter and one with 5 liters. What is the same in both?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The internal energy in all",
+            "feedback": "Five liters have five times as many molecules."
+          },
+          {
+            "id": "b",
+            "text": "The average energy of motion of a molecule"
+          },
+          {
+            "id": "c",
+            "text": "The time it takes to cool down",
+            "feedback": "More water holds more energy to give away."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does a thermometer measure?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The temperature is the same, and it stands for this average.",
+        "difficulty": 1.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The clay on the floor",
+      "body": "A lump of clay falls to the floor and just lies there. It had energy when it was up high. It had energy while it was falling. Now it seems to have none. Has it vanished?"
+    },
+    {
+      "id": "answer",
+      "type": "text",
+      "title": "From order to bustle",
+      "body": "No. Energy is never lost. While the clay falls, all its particles move down **together**. When it lands, this order breaks up. The particles bump into each other and wobble in all directions. The clay and the floor get a tiny bit warmer.",
+      "sources": ["internal"]
+    },
+    {
+      "id": "waterfall",
+      "type": "example",
+      "title": "A warmer waterfall?",
+      "problem": "Water falls 100 meters. How much warmer can it get at the bottom?",
+      "work": [
+        "1 kilogram gives up mass × 9.8 × height = 1 × 9.8 × 100 = 980 joules.",
+        "To warm 1 kilogram of water by 1 °C takes about 4,190 joules.",
+        "980 ÷ 4,190 = 0.23."
+      ],
+      "answer": "By about 0.23 °C, if all the energy stays in the water. That is why nobody notices.",
+      "sources": ["lifted", "mit-water"]
+    },
+    {
+      "id": "joule",
+      "type": "text",
+      "title": "Joule’s paddles",
+      "body": "In 1843, James Joule did it the other way round. He let weights sink, and they turned paddles in a well wrapped barrel of water. The water got warmer. Twice the energy from the weights gave twice the rise in temperature. So motion you can see and warmth are the **same kind of thing**: energy.",
+      "sources": ["heat"]
+    },
+    {
+      "id": "model",
+      "type": "text",
+      "title": "Bars that always add up",
+      "body": "Use a **bar model** to track energy. Draw one bar for each store: height, motion of the whole thing, and internal energy. At each moment, all the bars together must be equally tall. If they are not, you have missed a store."
+    },
+    {
+      "id": "try-track",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "clay-warm",
+        "type": "numeric",
+        "skills": ["science.energy.two-scales"],
+        "prompt": "A lump of clay has 30 joules of energy because of its height. It falls. Halfway, it has 15 joules left from height. How many joules of **motion** does it have there? Leave out the air.",
+        "answer": 15,
+        "unit": "J",
+        "hints": [
+          {
+            "text": "All the bars together must stay at 30.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 − 15.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "It has not come all the way down yet."
+          },
+          {
+            "answer": 45,
+            "feedback": "The bars must add up to 30."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "clay-lands",
+          "type": "choice",
+          "skills": ["science.energy.two-scales"],
+          "prompt": "The clay has landed and lies still. Where are its 30 joules now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They are used up.",
+              "feedback": "Energy is never used up. It changes its form."
+            },
+            {
+              "id": "b",
+              "text": "They are still in its motion.",
+              "feedback": "It lies still."
+            },
+            {
+              "id": "c",
+              "text": "In the bustle of the particles in clay and floor"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happened to the particles when it landed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The large motion turned into many small ones.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "two-stores",
+          "type": "numeric",
+          "skills": ["science.energy.two-scales"],
+          "prompt": "A sled slides down a hill. At the top it has 2,000 joules because of its height. At the bottom, it has 1,700 joules of motion. By how many joules did the **internal** energy of sled, snow and air grow?",
+          "answer": 300,
+          "unit": "J",
+          "hints": [
+            {
+              "text": "The bars must add up at the bottom, too.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2,000 − 1,700.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 1700,
+              "feedback": "That is the motion of the whole sled."
+            },
+            {
+              "answer": 3700,
+              "feedback": "The bars must add up to 2,000."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "several",
+      "type": "check",
+      "title": "Motion or place?",
+      "item": {
+        "id": "which-place",
+        "type": "multi",
+        "skills": ["science.energy.two-scales"],
+        "prompt": "In which cases does energy go mostly into the **place** of particles, and not into their motion? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wax melts at a steady temperature."
+          },
+          {
+            "id": "b",
+            "text": "Air in a sealed can gets hotter.",
+            "feedback": "Its particles get faster."
+          },
+          {
+            "id": "c",
+            "text": "Water boils away at 100 °C."
+          },
+          {
+            "id": "d",
+            "text": "A frying pan heats up from 20 to 150 °C.",
+            "feedback": "A rising temperature means more motion."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Look for a temperature that does not change.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "When something melts or boils, the temperature stays the same.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You rub your hands, and they get warm. Explain this on both scales.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What do you see your hands do?", "What happens where the skin rubs?"],
+      "answer": "On the large scale, your hands move back and forth, and your muscles keep giving them energy. Where they rub, the particles of the skin bump into each other. The ordered motion turns into bustle. The internal energy grows, and your skin feels warm.",
+      "sources": ["internal"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Warmth can also move from one thing to another. Next, you find out which way."
+    }
+  ]
+}
