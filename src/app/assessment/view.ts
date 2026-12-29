@@ -2,7 +2,7 @@
 import type { Item } from '../../schema/content.ts'
 import { button, el, loading, progress, type Child } from '../../ui'
 import type { Narrator } from '../narrator.ts'
-import { aloudOf, itemWords, type Aloud } from '../text/item-words.ts'
+import { aloudOf, givesPrompt, itemWords, type Aloud } from '../text/item-words.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
 import { speakable } from '../text/speakable.ts'
 import { createItemView, type ItemView, type ItemViewOptions } from './item-view.ts'
@@ -68,6 +68,7 @@ function defaultResult(result: AssessmentResult): ResultScreen {
   return {
     title: passed ? 'You can do this' : 'Not there yet',
     body: [el('p', {}, `${points(earned)} of ${points(possible)} points`)],
+    words: `${passed ? 'You can do this.' : 'Not there yet.'} ${points(earned)} of ${points(possible)} points.`,
   }
 }
 
@@ -165,6 +166,7 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
     if (total === undefined)
       view.element.addEventListener('error', () => view === drawn[0] && !session.result && broken(), true)
 
+    const level = aloud(item)
     const opened = () =>
       (item.hints ?? [])
         .slice(0, session.answer.hints)
@@ -178,29 +180,33 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
         // The focus goes to the new hint, which also reads it out.
         ;(hints.lastElementChild as HTMLElement).focus()
         hintButton.hidden = session.answer.hints >= item.hints!.length
+        const hint = item.hints![session.answer.hints - 1]!
+        if (narrate() && level !== 'none')
+          narrator?.play({ words: `Here is a hint: ${speakable(hint.text)}` })
         onProgress?.()
       },
     })
     allowNext()
     const sound = item.narration && media(item.narration.src)
     const heard = () => {
+      if (!givesPrompt(level)) return
       session.markReadAloud()
       onProgress?.()
     }
-    if (narrator?.can({ sound }) && aloud(item) !== 'none') {
+    if (narrator?.can({ sound }) && level !== 'none') {
       const narration = () => {
         // A recording has only the prompt, so it is used where there are no hints to add.
         const hints = (item.hints ?? []).slice(0, session.answer.hints).map(({ text }) => speakable(text))
         return {
           words: [itemWords(item, session.seed), ...hints].join(' '),
-          sound: hints.length ? undefined : sound,
+          sound: hints.length || level === 'direction' ? undefined : sound,
           recorded: speakable(item.prompt),
         }
       }
       listen = narrator.button(narration, heard)
       if (narrate()) narrator.playByItself(narration(), heard)
     }
-    if (hasReader() && aloud(item) !== 'none') session.markReadAloud()
+    if (hasReader() && givesPrompt(level)) session.markReadAloud()
     const { delivery } = assessment
     const title = `Question ${position + 1}${total === undefined ? '' : ` of ${total}`}`
     onQuestion?.({ item, title })
@@ -210,7 +216,7 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
         progress('How far you are', position / delivery.maxItems, {
           text: `${delivery.maxItems} questions at most`,
         }),
-      narrate() && !listen && narrator?.can() && el('p', {}, 'Read this one by yourself.'),
+      narrate() && !givesPrompt(level) && narrator?.can() && el('p', {}, 'Read this one by yourself.'),
       listen?.element,
       view.element,
       hints,
