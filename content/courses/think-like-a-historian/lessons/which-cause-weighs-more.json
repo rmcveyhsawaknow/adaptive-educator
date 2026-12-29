@@ -1,0 +1,321 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "which-cause-weighs-more",
+  "title": "Which cause weighs more?",
+  "summary": "Sort causes into long ones and triggers, and test how much each one mattered.",
+  "skills": ["social-studies.history.weigh-causes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "variant": "dust-bowl",
+    "bay": "dust"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-useful",
+        "type": "choice",
+        "skills": ["social-studies.history.use-a-source"],
+        "prompt": "When is a source *useful*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "when it can help to answer your question"
+          },
+          {
+            "id": "b",
+            "text": "when it is old and only one copy of it is left",
+            "feedback": "Is every old paper about your question?"
+          },
+          {
+            "id": "c",
+            "text": "when it is beautiful",
+            "feedback": "Can an ugly list help you?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Useful for what?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The same letter can be useful for one question and useless for another.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The glass and the cat",
+      "body": "A glass stands at the edge of a table for hours. A cat walks by. Crash! Whose fault is it: the cat’s, or the person’s who put it there? Most big events in history have a table edge *and* a cat."
+    },
+    {
+      "id": "causes",
+      "type": "image",
+      "title": "Long causes and a trigger",
+      "image": {
+        "src": "media/causes.svg",
+        "alt": "Long causes: dry land with strong wind, grass turned to fields, powdery soil. Trigger: no rain for years, from 1930 on. Both lead to the Dust Bowl."
+      },
+      "body": "A **long cause** builds up over many years. A **trigger**, or spark, sets the event off. For the Dust Bowl, many sources name the drought as the trigger. It began in 1930 and came in waves until about 1940. NASA scientists found a reason for it: the oceans were a little warmer or cooler than usual, and this changed the winds that bring rain.",
+      "sources": ["drought-center", "nasa-dust"]
+    },
+    {
+      "id": "people",
+      "type": "text",
+      "title": "What people did",
+      "body": "People had also done their part.\n\n- *War*: In the First World War, the world needed wheat, and farmers were promised a good price.\n- *Machines*: Tractors and one-way plows made it easy to break a lot of land.\n- *Laws*: The state gave out farms that were too small for dry land.\n\nIn 1936, the president’s committee wrote: “The problem of the Great Plains is not the product of a single act of Nature.”",
+      "sources": ["ks-plow", "committee-1936"]
+    },
+    {
+      "id": "tests",
+      "type": "text",
+      "title": "Three tests",
+      "body": "Not all causes weigh the same. Test each one.\n\n1. **Take it away.** Would it still have happened without this cause?\n2. **Look elsewhere.** Is there a place with the cause but without the effect? Or with the effect, but without the cause?\n3. **Look at the reach.** Does it explain all of the event, or a part?\n\nThen say “more,” “less” or “only together.” You don’t need a number."
+    },
+    {
+      "id": "apply",
+      "type": "text",
+      "title": "Two tests on two causes",
+      "body": "Test plowing. In *Harding County*, New Mexico, only 9 percent of the land was plowed. Still, it had bad dust storms. So plowing can’t be the only cause. And old newspapers tell of dust storms in Kansas as early as the 1850s, before most fields were made.\n\nNow test drought. It had come before, too, in the 1890s. In the 1950s, it came again and covered more land. The harm was smaller, partly because farmers had learned to protect the soil. So drought alone can’t explain it all.",
+      "sources": ["cunfer", "malin", "drought-center"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "(Made up.) A school play is a mess: the lights go out in the first scene. Causes: a storm that night, wires that nobody had checked for ten years, and a nervous actor. Weigh them.",
+      "work": [
+        "Trigger: the storm.",
+        "Long cause: the old wires.",
+        "Look elsewhere: the school next door had the same storm, and its lights stayed on.",
+        "Reach: the nervous actor explains some forgotten lines, not the dark."
+      ],
+      "answer": "“The old wires weigh most, because the school next door had the same storm and no trouble. The storm was the trigger. The actor hardly mattered.”"
+    },
+    {
+      "id": "try-trigger",
+      "type": "check",
+      "title": "Which kind of cause?",
+      "item": {
+        "id": "match-causes",
+        "type": "match",
+        "skills": ["social-studies.history.weigh-causes"],
+        "prompt": "Match each cause of the Dust Bowl with its kind.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "From 1930 on, the rain stayed away.",
+            "right": "trigger"
+          },
+          {
+            "id": "p2",
+            "left": "For 20 years, farmers turned grass into fields.",
+            "right": "long cause that people made"
+          },
+          {
+            "id": "p3",
+            "left": "The Plains are dry and windy.",
+            "right": "long cause from nature"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one started shortly before the storms?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The land and the fields were ready for a disaster. The drought set it off.",
+        "difficulty": 0.95,
+        "sources": ["drought-center", "ks-plow"]
+      },
+      "others": [
+        {
+          "id": "what-is-trigger",
+          "type": "choice",
+          "skills": ["social-studies.history.weigh-causes"],
+          "prompt": "What is a *trigger*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a cause that builds up over many years",
+              "feedback": "That is the edge of the table."
+            },
+            {
+              "id": "b",
+              "text": "the last push that sets an event off"
+            },
+            {
+              "id": "c",
+              "text": "an effect that lasts for a long time",
+              "feedback": "Does it come before or after?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who made the glass fall?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In the story of the glass, it is the cat.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "no-trigger",
+          "type": "choice",
+          "skills": ["social-studies.history.weigh-causes"],
+          "prompt": "What does the drought of the 1950s show about the 1930s?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The drought mattered, but how people treat the soil mattered, too."
+            },
+            {
+              "id": "b",
+              "text": "Drought has nothing to do with dust.",
+              "feedback": "Was there no dust in dry years?"
+            },
+            {
+              "id": "c",
+              "text": "The Dust Bowl never really ended, since the storms just went on into the 1950s.",
+              "feedback": "Were the 1950s as bad?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What had farmers learned by then?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The later drought covered more land, but it did less harm. Something other than rain had changed.",
+          "difficulty": 1.45,
+          "sources": ["drought-center"]
+        }
+      ]
+    },
+    {
+      "id": "try-test",
+      "type": "check",
+      "title": "Test a cause",
+      "item": {
+        "id": "harding-county",
+        "type": "choice",
+        "skills": ["social-studies.history.weigh-causes"],
+        "prompt": "Harding County had bad dust storms, but only 9 percent of its land was plowed. What does this tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Plowing never harms the soil.",
+            "feedback": "Can one county show that for all others?"
+          },
+          {
+            "id": "b",
+            "text": "Plowing was not the only cause of dust storms."
+          },
+          {
+            "id": "c",
+            "text": "The storms there were not real, or the numbers are wrong.",
+            "feedback": "What do the sources say?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "The effect is there. Is the cause?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There, you find the effect almost without the cause. So something else must have been at work, too.",
+        "difficulty": 0.95,
+        "sources": ["cunfer"]
+      },
+      "others": [
+        {
+          "id": "which-test",
+          "type": "choice",
+          "skills": ["social-studies.history.weigh-causes"],
+          "prompt": "“Would the glass have fallen without the cat?” Which test is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "look elsewhere",
+              "feedback": "That is about another place."
+            },
+            {
+              "id": "b",
+              "text": "look at the reach",
+              "feedback": "That asks how much a cause explains."
+            },
+            {
+              "id": "c",
+              "text": "take it away"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is taken out of the story?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You think the cause away and ask whether the event still happens.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "strongest-weigh",
+          "type": "choice",
+          "skills": ["social-studies.history.weigh-causes"],
+          "prompt": "Which sentence weighs the causes best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "There were many causes, and since all of them are true, they all mattered in the same way.",
+              "feedback": "Did you test them?"
+            },
+            {
+              "id": "b",
+              "text": "Farmers were to blame, since they owned the plows.",
+              "feedback": "What about Harding County and the rain?"
+            },
+            {
+              "id": "c",
+              "text": "Drought set the storms off, and bare fields made them worse in many places."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which sentence tells the part of each cause?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It says what each cause did, and how they worked together.",
+          "difficulty": 1.45,
+          "sources": ["drought-center", "cunfer", "committee-1936"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Think of something that went wrong or right for you lately. What was the trigger? What was a long cause? Which weighed more?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Use the test “take it away.”",
+        "Would another person in the same place have had the same result?"
+      ],
+      "answer": "For example: “I passed my swimming test. The trigger was that my friend asked me to come along. The long cause was a year of practice. Without the practice, I would have failed even with my friend there. So practice weighed more.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You have weighed the causes. Two historians did that, too, and they don’t agree."
+    }
+  ]
+}

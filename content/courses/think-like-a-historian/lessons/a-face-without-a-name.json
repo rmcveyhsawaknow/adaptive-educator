@@ -1,0 +1,317 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-face-without-a-name",
+  "title": "A face without a name",
+  "summary": "Ask why some people and events are remembered, and others are not.",
+  "skills": ["social-studies.history.who-is-remembered"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "variant": "dust-bowl",
+    "bay": "faces"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-view",
+        "type": "choice",
+        "skills": ["social-studies.history.change-over-time"],
+        "prompt": "What can change the way people see a thing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "only a new law",
+            "feedback": "Look at the three reasons again."
+          },
+          {
+            "id": "b",
+            "text": "new experience, evidence or interests"
+          },
+          {
+            "id": "c",
+            "text": "nothing, once they have made up their minds",
+            "feedback": "What happened to “Rain follows the plow”?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "There were three reasons.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After drought and dust, many saw the land in another way.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "camera",
+      "type": "scene",
+      "cue": "focus",
+      "target": "field-camera",
+      "title": "The camera",
+      "body": "In March 1936, a photographer called **Dorothea Lange** stopped at a camp of farm workers in Nipomo, California. She took a few pictures of a mother with her children. In the best-known one, the woman looks into the distance, with a hand at her chin. Two children hide their faces. It became one of the most famous photos of the time. People call it *Migrant Mother*.",
+      "sources": ["loc-mother"]
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "title": "The woman in the picture",
+      "body": "Lange did not write down the woman’s name. For over 40 years, almost nobody knew it. In 1978, a newspaper found her. She was **Florence Owens Thompson**, a Cherokee woman, born in 1903 in what is now Oklahoma. She was not happy about the photo. She said: “I can’t get a penny out of it.”\n\nHer face stood for all who fled the dust. But she first came to California in the 1920s, *before* the Dust Bowl.",
+      "sources": ["pbs-mother", "capitol-museum"]
+    },
+    {
+      "id": "significant",
+      "type": "text",
+      "title": "Five questions",
+      "body": "Historians call a person, group or event **significant** when it matters for the past *and* for us. That is not the same as “famous.” Ask four questions.\n\n1. **How many?** Did it touch many lives?\n2. **How deep?** Did it change them a lot?\n3. **How long?** Did its effects last?\n4. **What does it show?** Does it help us understand the time?\n\nThen ask a fifth one: *Who chose this story, and who is left out?*"
+    },
+    {
+      "id": "left-out",
+      "type": "text",
+      "title": "Those who stayed",
+      "body": "The picture is about leaving. In fact, about three out of four farmers *stayed*. One was **Caroline Henderson** near Eva, Oklahoma. She wrote long letters about her days in the dust. A magazine printed some of them, so we can still hear her voice. Her neighbors’ voices are mostly lost.\n\nWhy? They had less time to write, nobody asked them, or their papers were thrown away. Silence in the sources doesn’t mean that nothing happened.",
+      "sources": ["pbs-mass", "ok-henderson", "henderson-letter"]
+    },
+    {
+      "id": "groups",
+      "type": "text",
+      "title": "Bennett and the farmers",
+      "body": "Now use the questions on Hugh Hammond Bennett. How many? His work reached farmers in the whole country. How deep? They changed how they plowed. How long? The office he led still exists, under another name. What does it show? That people can learn from a disaster. But farmers did the work on the fields. A story about Bennett alone leaves *them* out.",
+      "sources": ["nrcs-bennett"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "(Made up.) In 1910, 200 women in a laundry stopped work for a month. They won a shorter day. Ten years later, all laundries of the state had it. No history book names them. Were they significant?",
+      "work": [
+        "How many? 200 at first, later thousands.",
+        "How deep and how long? Shorter days, for good.",
+        "What does it show? How workers without power could win something.",
+        "Why forgotten? No one took a photo or asked their names."
+      ],
+      "answer": "“Yes. Their action changed the working day of thousands and lasted. They were forgotten because nobody wrote down who they were, not because they did not matter.”"
+    },
+    {
+      "id": "try-significant",
+      "type": "check",
+      "title": "Why this picture?",
+      "item": {
+        "id": "why-remembered",
+        "type": "choice",
+        "skills": ["social-studies.history.who-is-remembered"],
+        "prompt": "Why is the photo *Migrant Mother* seen as significant today?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The woman in it was a famous leader who spoke for all of the farm workers in the state.",
+            "feedback": "Did people know her name?"
+          },
+          {
+            "id": "b",
+            "text": "It showed millions of people how hard life was for many families."
+          },
+          {
+            "id": "c",
+            "text": "It is the only photo from the 1930s.",
+            "feedback": "One project alone took more than 100,000."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did it do to those who saw it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It touched many people and still shapes how we picture this time.",
+        "difficulty": 0.95,
+        "sources": ["loc-mother", "loc-dust", "pbs-mother"]
+      },
+      "others": [
+        {
+          "id": "famous-or-significant",
+          "type": "choice",
+          "skills": ["social-studies.history.who-is-remembered"],
+          "prompt": "What is the difference between *famous* and *significant*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Famous means well known. Significant means that it mattered."
+            },
+            {
+              "id": "b",
+              "text": "There is none.",
+              "feedback": "Do all well-known people change something?"
+            },
+            {
+              "id": "c",
+              "text": "Famous means that someone lived long ago. Significant people live today.",
+              "feedback": "Are there none today?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Can something matter if few people know it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Many who mattered are hardly known, such as the farmers who changed their fields.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "photo-misleads",
+          "type": "choice",
+          "skills": ["social-studies.history.who-is-remembered"],
+          "prompt": "The photo is often used to show “a family that fled the Dust Bowl.” Why is this a problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A photo can never be used in history, because nobody knows what happened before and after.",
+              "feedback": "What did you learn from this one?"
+            },
+            {
+              "id": "b",
+              "text": "The photo was taken in color.",
+              "feedback": "Would that matter?"
+            },
+            {
+              "id": "c",
+              "text": "She came to California before the Dust Bowl, so the picture tells another story."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "When did she come to California?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The hardship was real. The label is wrong. So check who, when and where.",
+          "difficulty": 1.45,
+          "sources": ["pbs-mother", "capitol-museum"]
+        }
+      ]
+    },
+    {
+      "id": "try-left-out",
+      "type": "check",
+      "title": "Who is missing?",
+      "item": {
+        "id": "who-is-missing",
+        "type": "choice",
+        "skills": ["social-studies.history.who-is-remembered"],
+        "prompt": "A film about the Dust Bowl shows only families who drive to California. Which question helps you to see what is missing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "What kind of car did they drive, and how fast was it?",
+            "feedback": "Would it add other people?"
+          },
+          {
+            "id": "b",
+            "text": "How long is the film?",
+            "feedback": "Does it tell you who is left out?"
+          },
+          {
+            "id": "c",
+            "text": "What happened to those who did not leave?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which group was larger?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Three out of four farmers stayed. A film that shows only one group makes it look like the whole.",
+        "difficulty": 0.95,
+        "sources": ["pbs-mass"]
+      },
+      "others": [
+        {
+          "id": "why-silent",
+          "type": "choice",
+          "skills": ["social-studies.history.who-is-remembered"],
+          "prompt": "Why do we know so little about most of Caroline Henderson’s neighbors?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing happened on their farms that was worth a letter.",
+              "feedback": "Does a lack of papers show that?"
+            },
+            {
+              "id": "b",
+              "text": "Few of them left letters, and few people asked."
+            },
+            {
+              "id": "c",
+              "text": "They lived in another century.",
+              "feedback": "They lived next door to her."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What did Henderson do that they did not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "We know what someone wrote down *and* someone else kept.",
+          "difficulty": 0.45,
+          "sources": ["ok-henderson"]
+        },
+        {
+          "id": "which-significant",
+          "type": "choice",
+          "skills": ["social-studies.history.who-is-remembered"],
+          "prompt": "(Made up.) Which one has the strongest claim to be *significant* in the history of a town?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a nurse who got the town to clean its water, so that far fewer children died"
+            },
+            {
+              "id": "b",
+              "text": "a singer from the town who had one hit song, which was on the radio for a whole summer",
+              "feedback": "How many lives did it change, and for how long?"
+            },
+            {
+              "id": "c",
+              "text": "the tallest man who ever lived there",
+              "feedback": "What did he change?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Go through the questions: how many, how deep, how long?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It touched many, changed lives deeply and lasted.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Name someone who mattered in your family, school or town, but who is not famous. Use at least two of the questions.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["How many people? How deep? How long?", "Why do few people know about it?"],
+      "answer": "For example: “Our crossing guard helped children over the street for 30 years. She reached hundreds of families, and it lasted long. Few know her name, because nothing bad ever happened there. That was her success.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A photo with a wrong label can fool you. So how far can you trust a photo, a letter or a report?"
+    }
+  ]
+}
