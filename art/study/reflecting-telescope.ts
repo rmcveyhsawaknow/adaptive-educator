@@ -52,7 +52,7 @@ const LIGHT: Record<string, number> = {
   starlight: 0xf5b81f,
   'gathered-light': 0xf0803c,
   'turned-light': 0xd9362b,
-  'light-to-the-eye': 0x8e2a5b,
+  'light-to-the-eye': 0x7a3fc0,
 }
 
 export function build(tier: Tier): StudySource {
@@ -135,8 +135,8 @@ export function build(tier: Tier): StudySource {
       lathe(
         [
           [0, -0.012],
-          [TUBE - 0.0045, -0.012],
-          [TUBE - 0.0045, -0.006],
+          [TUBE - 0.002, -0.012],
+          [TUBE - 0.002, -0.006],
           [0, -0.006],
         ],
         around,
@@ -165,15 +165,16 @@ export function build(tier: Tier): StudySource {
   small(up(slice(0.0035, -0.00215)), 'ceramic', COLORS.glass)
   small(up(slice(0.0004, -0.0002)), 'machined', COLORS.silver)
   const vanes = body('vanes')
-  vanes(
-    up(bar([-0.0045, SMALL + 0.0085, 0], [-0.0045, SMALL + 0.036, 0], 0.0062)),
-    'dark-steel',
-    COLORS.vane,
-  )
+  // The stem runs along the middle of the tube. Its lower end is cut at 45 degrees, and sits in the glass.
+  const stem = new CylinderGeometry(0.0062, 0.0062, 0.036, by(10, 24, 40)).translate(0, SMALL + 0.018, 0)
+  const points = stem.getAttribute('position')
+  for (let i = 0; i < points.count; i++)
+    if (points.getY(i) < SMALL + 0.01) points.setY(i, SMALL + 0.0045 + points.getX(i))
+  stem.computeVertexNormals()
+  vanes(up(stem), 'dark-steel', COLORS.vane)
   for (let i = 0; i < 4; i++) {
     const turn = PI / 4 + (i / 4) * 2 * PI
-
-    const long = TUBE - 0.0032
+    const long = TUBE - 0.002
     vanes(
       up(
         block(long - 0.004, 0.011, 0.0008, 0.0002)
@@ -203,12 +204,16 @@ export function build(tier: Tier): StudySource {
     'dark-steel',
     COLORS.dark,
   )
+  // The knobs sit on one shaft, in a block below the pipe
+  const [shaftX, shaftY] = [TUBE + 0.0145, SMALL - 0.0185]
+  focuser(up(block(0.01, 0.008, 0.026, 0.001).translate(shaftX, shaftY, 0)), 'dark-steel', COLORS.dark)
+  focuser(up(bar([shaftX, shaftY, -0.0235], [shaftX, shaftY, 0.0235], 0.0017)), 'machined', COLORS.steel)
   for (const side of [1, -1])
     focuser(
       up(
         new CylinderGeometry(0.0055, 0.0055, 0.006, by(10, 24, 40))
           .rotateX(PI / 2)
-          .translate(TUBE + 0.013, SMALL - 0.012, side * 0.0235),
+          .translate(shaftX, shaftY, side * 0.0235),
       ),
       'rubber',
       COLORS.rim,
@@ -297,7 +302,7 @@ export function build(tier: Tier): StudySource {
 
   // --- Mount: two side boards with a round notch, a front board, and two round boards that turn on each other ---
   const mount = body('mount')
-  const [wide, top, foot] = [0.082, HIGH - 0.006, 0.028]
+  const [wide, top, foot] = [0.086, HIGH - 0.006, 0.028]
   const notch = 0.0375
   for (const side of [1, -1]) {
     const board = new Shape()
@@ -311,12 +316,13 @@ export function build(tier: Tier): StudySource {
     board.closePath()
     mount(extruded(board, 0.011, 0.0012).translate(0, 0, side * 0.0745), 'wood', COLORS.wood)
   }
+  mount(block(0.01, 0.092, 0.142, 0.0008).translate(-0.0735, foot + 0.0455, 0), 'wood', COLORS.wood)
   mount(
     lathe(
       [
         [0, 0.0145],
-        [0.105, 0.0145],
-        [0.105, foot - 0.0003],
+        [0.118, 0.0145],
+        [0.118, foot - 0.0003],
         [0, foot - 0.0003],
       ],
       around,
@@ -328,8 +334,8 @@ export function build(tier: Tier): StudySource {
     lathe(
       [
         [0, 0],
-        [0.112, 0],
-        [0.112, 0.0115],
+        [0.124, 0],
+        [0.124, 0.0115],
         [0, 0.0115],
       ],
       around,
@@ -341,9 +347,9 @@ export function build(tier: Tier): StudySource {
   const pivots = body('pivots')
   for (const side of [1, -1])
     pivots(
-      new CylinderGeometry(0.0372, 0.0372, 0.0205, by(20, 44, 72))
+      new CylinderGeometry(0.0372, 0.0372, 0.0226, by(20, 44, 72))
         .rotateX(PI / 2)
-        .translate(0, HIGH, side * 0.0712),
+        .translate(0, HIGH, side * 0.0702),
       'plastic',
       COLORS.bearing,
     )

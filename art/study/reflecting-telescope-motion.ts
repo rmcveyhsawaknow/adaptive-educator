@@ -3,7 +3,7 @@
 // main mirror to the open end, and x points to the eyepiece. Then all of it is tilted and set on its mount.
 import { straight, type Spot, type Way } from './flow.ts'
 
-const { PI, cos, sin, tan } = Math
+const { PI, cos, sin } = Math
 
 /** The middle of the main mirror's face, and how far from it light from a star comes together. */
 export const FACE = 0.02
@@ -21,7 +21,7 @@ export const LENS = IMAGE + EYE
 
 /** The telescope turns around this place on its tube. It stands this high above the ground, and looks up this much. */
 export const PIVOT = 0.17
-export const HIGH = 0.225
+export const HIGH = 0.24
 export const TILT = (50 * PI) / 180
 /** The turn that takes the upright tube to its place. */
 export const TURN = PI / 2 - TILT
@@ -63,5 +63,3 @@ export const WAYS: Record<string, readonly Way[]> = {
 
 /** How many times larger things look, for two focal lengths in millimeters. */
 export const larger = (main: number, eyepiece: number) => main / eyepiece
-/** The angle of the light cone at the image. */
-export const cone = 2 * Math.atan(tan(MIRROR / FOCAL))

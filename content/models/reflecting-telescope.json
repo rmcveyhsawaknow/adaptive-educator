@@ -38,7 +38,7 @@
       "about": "The large, hollow mirror at the lower end. It gathers the light. The larger it is, the more light it collects.",
       "layer": "inside",
       "group": "optics",
-      "sources": ["nasa", "newton"]
+      "sources": ["nasa", "wiki"]
     },
     {
       "id": "mirror-cell",
@@ -53,14 +53,15 @@
       "about": "A flat mirror in the middle of the tube. It leans by 45 degrees, and turns the light to the side.",
       "layer": "inside",
       "group": "optics",
-      "sources": ["newton"]
+      "sources": ["newton", "wiki"]
     },
     {
       "id": "vanes",
       "name": "Vanes",
       "about": "Four thin blades. They hold the small mirror, and block hardly any light.",
       "layer": "inside",
-      "group": "body"
+      "group": "body",
+      "sources": ["wiki"]
     },
     {
       "id": "focuser",
@@ -80,10 +81,10 @@
     {
       "id": "lenses",
       "name": "Lenses",
-      "about": "Two clear lenses in the eyepiece. They work like a magnifying glass for the image.",
+      "about": "Two clear lenses in the eyepiece. They make the image look larger.",
       "layer": "inside",
       "group": "optics",
-      "sources": ["msu"]
+      "sources": ["wpi"]
     },
     {
       "id": "finder",
@@ -96,7 +97,7 @@
     {
       "id": "mount",
       "name": "Mount",
-      "about": "A wooden box on two round boards. The upper board turns, so the telescope looks north, east, south or west.",
+      "about": "A wooden box on two round boards. The upper round board turns, so the telescope looks north, east, south or west.",
       "layer": "shell",
       "group": "body",
       "sources": ["msu"]
@@ -114,7 +115,7 @@
       "about": "Yellow arrows. A star is so far away that its light comes in as parallel rays.",
       "layer": "outside",
       "group": "light",
-      "sources": ["newton"]
+      "sources": ["wpi"]
     },
     {
       "id": "gathered-light",
@@ -122,7 +123,7 @@
       "about": "Orange arrows from the main mirror to the small one. They come closer and closer together.",
       "layer": "inside",
       "group": "light",
-      "sources": ["newton"]
+      "sources": ["wpi"]
     },
     {
       "id": "image",
@@ -130,7 +131,7 @@
       "about": "A bright, yellow point in the pipe of the focuser. Here, all light of the star meets.",
       "layer": "inside",
       "group": "light",
-      "sources": ["newton"]
+      "sources": ["wpi"]
     },
     {
       "id": "turned-light",
@@ -155,7 +156,7 @@
       "body": "Light from a star comes in at the open end, in parallel rays. It runs down the whole tube. Only the small mirror and its vanes block a little of it.",
       "parts": ["starlight", "vanes", "small-mirror"],
       "at": 0.10208333333333335,
-      "sources": ["newton"]
+      "sources": ["wpi", "wiki"]
     },
     {
       "id": "gather",
@@ -163,7 +164,7 @@
       "body": "The hollow mirror sends every ray back up, toward one point. A hollow face like this one makes them all meet.",
       "parts": ["starlight", "main-mirror", "gathered-light"],
       "at": 0.26875,
-      "sources": ["newton", "nasa"]
+      "sources": ["wpi", "nasa"]
     },
     {
       "id": "turn",
@@ -179,7 +180,7 @@
       "body": "Now all rays of the star meet in one point: its image. A camera would have its chip here.",
       "parts": ["turned-light", "image", "focuser"],
       "at": 0.6020833333333333,
-      "sources": ["newton"],
+      "sources": ["wpi"],
       "closeUp": "image"
     },
     {
@@ -188,13 +189,13 @@
       "body": "Behind the image, the rays spread again. The lenses make them parallel, and you see the image large, but upside down.",
       "parts": ["image", "lenses", "eyepiece", "light-to-the-eye"],
       "at": 0.7687499999999999,
-      "sources": ["msu", "newton"],
+      "sources": ["wpi", "newton"],
       "closeUp": "lenses"
     },
     {
       "id": "aim",
       "name": "Aim it",
-      "body": "First find your star in the finder. Turn the box to the side, and tilt the tube on its pivots.",
+      "body": "First find your star in the finder. Turn the mount to the side, and tilt the tube on its pivots.",
       "parts": ["finder", "mount", "pivots", "tube"],
       "at": 0.9354166666666667,
       "sources": ["msu"]
@@ -266,6 +267,31 @@
       "quotes": [
         "The larger a mirror or lens, the more light it collects",
         "Large mirrors can be made thinner and lighter than lenses of the same size"
+      ]
+    },
+    {
+      "id": "wpi",
+      "title": "How Does a Telescope Work?",
+      "publisher": "Worcester Polytechnic Institute, Glacier’s Night Skies",
+      "url": "https://wp.wpi.edu/darksky2020/?p=82",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "When light waves come from far away sources such as stars and galaxies",
+        "Curved mirrors or lenses within telescopes can focus light into one point, called the focal point",
+        "This concentrated image appears magnified when seen through a telescope camera or eyepiece"
+      ]
+    },
+    {
+      "id": "wiki",
+      "title": "Newtonian telescope",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Newtonian_Telescope",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "usually parabolic in shape",
+        "the secondary mirror redirects the light out of the optical axis at a right angle"
       ]
     },
     {
