@@ -93,6 +93,9 @@ describe('the models of nature', () => {
     const dark = grow(0, 40, 14)
     expect(dark).toMatchObject({ color: 'yellow', leaves: 2 })
     expect(dark.height).toBeGreaterThan(grow(0, 0, 14).height)
+    // On food from its seed it is taller than one in the light, until that food runs out.
+    for (const days of [7, 14]) expect(grow(0, 60, days).height).toBeGreaterThan(grow(12, 60, days).height)
+    expect(grow(0, 60, 21).height).toBeLessThan(grow(12, 60, 21).height)
     expect(grow(14, 0, 14).color).toBe('brown')
     expect(grow(8, 100, 28).height).toBeLessThan(grow(8, 60, 28).height)
   })

@@ -330,15 +330,17 @@ export class ProcedureSession {
     // In a stage without an order, another setting can be right first.
     const open = this.#openSteps().filter(isSetting)
     const right = open.find((one) => this.#checks!.passes(one))
-    if (right) this.#complete(right)
-    else {
+    if (right) {
+      this.#complete(right)
+      // What comes next can be so already, such as a switch that is on.
+      this.#settle()
+    } else {
       const { target, property } = this.#changedLast ?? {}
       const about = open.filter((one) => one.target === target && !this.#checks!.passes(one))
       this.#miss(
         about.find(({ check }) => 'property' in check && check.property === property) ?? about[0] ?? step,
       )
     }
-    if (!this.#openSteps().length) this.#finishWhenTidy()
     this.#changed()
   }
 
@@ -391,6 +393,8 @@ export class ProcedureSession {
     const free =
       FREE.has(deed.action) ||
       (deed.action === 'place' && !deed.to) ||
+      // Watching a study model move is a way of looking at it.
+      deed.property === 'running' ||
       matching.some(({ id }) => this.#done.has(id))
     // Going on to the next thing says that the settings before it are right.
     const goesOn = this.#comesNext(later)
@@ -660,9 +664,19 @@ export class ProcedureSession {
     // It was right once already, so this is another try.
     this.#recordTry(step, 0, misses + (this.#counted.has(step.id) ? 1 : 0))
     this.#onStep = 0
+    const { target, check } = step
+    // A clear shell shows the inside as well, so "It is still closed" would be wrong.
+    const isClear =
+      check.type === 'equals' &&
+      check.property === 'view' &&
+      check.value === 'cutaway' &&
+      this.#checks!.valueFor(step, unit) === 'transparent'
+    const name = this.#nameOf(target)
     const text =
-      this.#checks!.missing(step, unit)?.feedback ??
-      step.feedback ??
+      (isClear &&
+        `You can see inside, but the ${name} ${isOrAre(name)} not cut open yet. Set the view to cut open.`) ||
+      this.#checks!.missing(step, unit)?.feedback ||
+      step.feedback ||
       (this.#guidance === 'independent'
         ? 'Not yet. Look at the result again.'
         : `Not yet. ${step.instruction}`)
