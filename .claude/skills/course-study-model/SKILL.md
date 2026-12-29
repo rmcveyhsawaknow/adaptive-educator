@@ -54,7 +54,7 @@ When a model says how to stay safe, such as when to replace a helmet, a course t
    - Shell parts are closed solids with thin walls. Solids that touch need a gap of about 0.3 mm.
    - A part that is too thin to see may be made thicker. Say so in `simplifies`.
    - Limits for each tier are in `scripts/asset-budgets.json`.
-5. Add `study/<id>` to `art/manifest.json`. Run `npm run assets <id>`, and edit no file while it runs.
+5. Add `art/manifest/study/<id>.json`, and copy the fields from the entry of another model. Do not add to `art/manifest.json`. Run `npm run assets <id>`, and edit no file while it runs.
 6. **Look.** Run `node .claude/skills/course-study-model/look.ts <id>` and open the four sheets that it writes in `test-results/look/`: every view and step on each tier, and the model turned round. Check each step against its text, and ask of every part: is it in its place, does it touch what it should, does anything pass through anything else, does it end in the air? Follow the path that the steps talk about from end to end. Fix and repeat. Expect a few rounds.
 7. **Test the motion** in `tests/content/<id>.test.ts`: at the moment of each step, the numbers do what its text says, and the cycle closes.
 8. `npm run check:assets`.

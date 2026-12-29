@@ -1,0 +1,288 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-pattern-on-the-map",
+  "title": "A pattern on the map",
+  "summary": "Describe a pattern on a map, look for its cause, and find the places that do not fit.",
+  "skills": ["geography.maps.find-patterns"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A flower of light",
+      "body": "At night, an astronaut looks down on Egypt. Most of the land is dark. But there is one long, bright line with a glowing fan at its upper end. It looks like a flower with a stem. What could make lights stand in a line?",
+      "sources": ["nasa-nile"]
+    },
+    {
+      "id": "three",
+      "type": "image",
+      "title": "Three patterns",
+      "image": {
+        "src": "media/three-patterns.svg",
+        "alt": "Three maps with dots. Grouped: most dots close together. In a line: dots one after the other. Spread out: about the same space between dots."
+      },
+      "body": "Dots on a map can stand for homes, cities or anything else. Look at how they are arranged. Are they **grouped**, **in a line** or **spread out**? Such an arrangement is a **spatial pattern**: a pattern in space. Look at the empty parts, too."
+    },
+    {
+      "id": "nile",
+      "type": "image",
+      "title": "Along the river",
+      "image": {
+        "src": "media/egypt.svg",
+        "alt": "A map of Egypt. The Nile runs from south to north and opens into a delta. Nearly all city dots stand along it. The land on both sides is almost empty."
+      },
+      "body": "Here is the reason for the bright line. Nearly all of Egypt’s people live along the river **Nile**, on a small part of the land. The fan is the *delta*, where the river splits before it reaches the sea.",
+      "sources": ["nasa-nile"]
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "Four steps",
+      "body": "To read a pattern, take four steps.\n\n1. *Describe* it: “The cities stand in a line.”\n2. *Lay a second map over it*: rivers, climates or roads.\n3. *Explain* it: “In a dry country, people need the river for water and fields.”\n4. *Look for the odd ones out.* A few small towns are far from the Nile. They have water from springs or wells. Such a place in a desert is called an *oasis*.\n\nTwo maps that look alike don’t prove a cause. They give you a good question."
+    },
+    {
+      "id": "world",
+      "type": "image",
+      "title": "The world in five colors",
+      "image": {
+        "src": "media/climates.svg",
+        "alt": "A world map in five colors for tropical, dry, mild, cold winters and polar. 1: Norway’s coast, mild. 2: Iran, dry. 3: Bangladesh, tropical."
+      },
+      "body": "This map shows five main **climates**. A climate is the usual weather of a place over many years. The tropical color forms a belt around the equator. Dry lands lie mostly north and south of it, and also in the middle of large continents. The three numbers are places that you will meet in this course.",
+      "sources": ["climate-map"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "(Made up.) A map shows the 20 towns of an island. 15 stand along the coast, and 5 are in the hills. A second map shows harbors on the coast and tin mines in the hills. Read the pattern.",
+      "work": [
+        "Describe: most towns form a ring along the coast. A small group is in the hills.",
+        "Second map: harbors on the coast, mines in the hills.",
+        "Explain: people may live by the coast for fish and trade.",
+        "Odd ones out: the five hill towns are close to the mines."
+      ],
+      "answer": "“Most towns lie on the coast, perhaps because of the harbors. Five hill towns do not fit. They may be there because of the mines.” To be sure, you would read about the history of the towns."
+    },
+    {
+      "id": "try-describe",
+      "type": "check",
+      "title": "Describe first",
+      "item": {
+        "id": "describe-pattern",
+        "type": "choice",
+        "skills": ["geography.maps.find-patterns"],
+        "prompt": "Which sentence *describes* the pattern on the map of Egypt, without explaining it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "People need water, so they moved to the river long ago.",
+            "feedback": "This tells *why*. What do you see?"
+          },
+          {
+            "id": "b",
+            "text": "Most cities stand in a line along the river, and the land beside it is almost empty."
+          },
+          {
+            "id": "c",
+            "text": "The cities are spread out over the whole country, with the same space between them.",
+            "feedback": "Look at the left side of the map."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What would someone see who knows nothing about Egypt?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First say what you see. The reason comes after that.",
+        "difficulty": 0.95,
+        "sources": ["nasa-nile"]
+      },
+      "others": [
+        {
+          "id": "which-pattern",
+          "type": "choice",
+          "skills": ["geography.maps.find-patterns"],
+          "prompt": "(Made up.) On a map, 30 gas stations stand one after the other along a highway. Which pattern is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in a line"
+            },
+            {
+              "id": "b",
+              "text": "spread out",
+              "feedback": "Are there gas stations everywhere?"
+            },
+            {
+              "id": "c",
+              "text": "no pattern at all",
+              "feedback": "What do they follow?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Draw them in your mind.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They follow the road.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "odd-one",
+          "type": "choice",
+          "skills": ["geography.maps.find-patterns"],
+          "prompt": "(Made up.) Most large farms of a state lie in the wet east. One large farm is in the dry west. What is the best next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave it out, so that the map is easier to explain.",
+              "feedback": "An odd one out can teach you something."
+            },
+            {
+              "id": "b",
+              "text": "Say that rain does not matter for farms.",
+              "feedback": "What do most of the farms show?"
+            },
+            {
+              "id": "c",
+              "text": "Find out where this farm gets its water."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does a farm need that the west lacks?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The pattern still holds for most farms. The odd one may have a river or a deep well.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-overlay",
+      "type": "check",
+      "title": "Lay a map over it",
+      "item": {
+        "id": "which-second-map",
+        "type": "choice",
+        "skills": ["geography.maps.find-patterns"],
+        "prompt": "(Made up.) The schools of a valley stand in a line. You want to know why. Which second map helps most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a map of the same schools in other colors",
+            "feedback": "Would it show anything new?"
+          },
+          {
+            "id": "b",
+            "text": "a map of roads and rivers"
+          },
+          {
+            "id": "c",
+            "text": "a map of the climates of the world",
+            "feedback": "Is it detailed enough for one valley?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What runs in a line?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Lines on a map often follow a road, a river or a coast.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "world-dry",
+          "type": "choice",
+          "skills": ["geography.maps.find-patterns"],
+          "prompt": "Look at the climate map. What is true of the dry climates?",
+          "image": {
+            "src": "media/climates.svg",
+            "alt": "A world map in five colors for the climates tropical, dry, mild, cold winters and polar."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "They lie only on the equator.",
+              "feedback": "What color is the belt on the equator?"
+            },
+            {
+              "id": "b",
+              "text": "They are found only in Africa, and nowhere else in the world.",
+              "feedback": "Look for the same color in Australia and Asia."
+            },
+            {
+              "id": "c",
+              "text": "They are found on several continents, mostly not on the equator."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Find the yellow parts.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Africa, Asia, Australia and the Americas all have dry lands.",
+          "difficulty": 0.45,
+          "sources": ["climate-map"]
+        },
+        {
+          "id": "cause-or-not",
+          "type": "choice",
+          "skills": ["geography.maps.find-patterns"],
+          "prompt": "(Made up.) Two maps of a city look alike. One shows streets with many ice cream shops, the other streets with many bicycles. What can you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The two go together, but the maps do not show why."
+            },
+            {
+              "id": "b",
+              "text": "Eating ice cream makes people buy bicycles soon after.",
+              "feedback": "Could something else bring both?"
+            },
+            {
+              "id": "c",
+              "text": "The maps must be wrong.",
+              "feedback": "Can two things be in the same streets?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What could bring both to the same street?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Perhaps both are close to a park. A map shows where things are. The reason needs more evidence.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Think of the shops in your town or neighborhood. What pattern do they form, and what could be the reason?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Are they grouped, in a line or spread out?", "Which second map would you want?"],
+      "answer": "For example: “The shops stand in a line along Main Street. I think it’s because buses and cars pass there. I would lay a map of bus stops over it. One small store is far from there, next to the school.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A map shows where. The next lesson zooms in on two of the numbered places and shows a whole year in each."
+    }
+  ]
+}

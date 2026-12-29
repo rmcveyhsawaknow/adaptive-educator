@@ -1,7 +1,6 @@
-// How each tool in the workshop looks. The words and rules for it are in workshop.world.ts.
+// How each tool in the workshop looks. The words and rules for it are in workshop-room.ts.
 import { gloves, ModelSet, type Model } from '../equipment/models'
 import { COLOR, SAFETY } from '../look'
-import { BUILDING_MODELS } from './workshop-building'
 import { SERVICE_MODELS } from './workshop-service'
 import { TRADE_MODELS } from './workshop-trades'
 import type { WORKSHOP_EQUIPMENT } from './workshop.world'
@@ -307,5 +306,4 @@ export const WORKSHOP_MODELS = new ModelSet({
   ...MODELS,
   ...TRADE_MODELS,
   ...SERVICE_MODELS,
-  ...BUILDING_MODELS,
 })

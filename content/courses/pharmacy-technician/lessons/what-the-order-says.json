@@ -1,0 +1,270 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-the-order-says",
+  "title": "What the order says",
+  "summary": "Find the parts of a prescription, and notice what is missing.",
+  "skills": ["practical.pharma-work.read-prescriptions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One slip of paper",
+      "body": "Amara hands you a slip of paper at the counter of a busy pharmacy. In a few minutes, a bottle with the right medicine, the right number of capsules and a clear label should stand in its place. Everything you do rests on reading this slip correctly.\n\nThis course teaches how to read an order, how to count, and how to catch mistakes. **It teaches ideas and checks. It does not replace training in a pharmacy, and nothing in it is advice on taking a medicine.** All orders and people are made up, and so are the medicines on the orders."
+    },
+    {
+      "id": "parts",
+      "type": "image",
+      "title": "The parts of an order",
+      "image": {
+        "src": "media/order.svg",
+        "alt": "Order for Amara Diaz, born 3 May 1988. 6 October. Medicine R 250 mg, capsule. Disp 30. Sig: 1 cap p.o. t.i.d. Refills 1. Signed: Dr. Lee, clinic, phone."
+      },
+      "body": "A **prescription** is an order from someone who may prescribe, such as a doctor. It tells the pharmacy what to prepare. Many reach the pharmacy by computer today, but the parts are the same:\n\n- *who* it is for, and the date\n- the *medicine*, its **strength** (how much is in one piece) and its form\n- *Disp*: how many to hand out, from “dispense”\n- *Sig*: the directions, from a Latin word for “write”\n- *Refills*: how many times it may be filled again\n- *who wrote it*",
+      "sources": ["read-rx"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The order says “Medicine T 20 mg, tablet. Disp 60. Sig: 2 tablets each morning. Refills 2.” How many tablets may the person get in all, and how many milligrams is one dose?",
+      "work": [
+        "Disp is for one filling: 60 tablets.",
+        "Refills come on top of the first filling. That makes 1 + 2 = 3 fillings.",
+        "3 × 60 = 180 tablets in all.",
+        "One dose is 2 tablets, so 2 × 20 mg = 40 mg."
+      ],
+      "answer": "180 tablets in all. One dose is 40 mg.",
+      "sources": ["read-rx"]
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Which number is the dose?",
+      "item": {
+        "id": "dose-from-sig",
+        "type": "choice",
+        "skills": ["practical.pharma-work.read-prescriptions"],
+        "prompt": "“Medicine V 50 mg, tablet. Disp 90. Sig: 3 tablets once a day.” How much medicine is one dose?",
+        "options": [
+          {
+            "id": "a",
+            "text": "50 mg, as on the box",
+            "feedback": "This is the strength of a single tablet. How many are taken at once?"
+          },
+          {
+            "id": "b",
+            "text": "150 mg"
+          },
+          {
+            "id": "c",
+            "text": "90 mg",
+            "feedback": "90 is the number of tablets to hand out."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does each of the three numbers count?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 tablets of 50 mg each are 150 mg. The strength describes one piece, and the Sig says how many pieces make a dose.",
+        "difficulty": 2.9,
+        "sources": ["read-rx"]
+      },
+      "others": [
+        {
+          "id": "fills",
+          "type": "numeric",
+          "skills": ["practical.pharma-work.read-prescriptions"],
+          "prompt": "“Disp 28. Refills 3.” How many tablets can the person get in all?",
+          "answer": 112,
+          "unit": "tablets",
+          "hints": [
+            {
+              "text": "Do the refills include the first filling?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The first filling and 3 refills are 4 fillings. 4 × 28 = 112.",
+          "difficulty": 2.4,
+          "sources": ["read-rx"],
+          "mistakes": [
+            {
+              "answer": 84,
+              "feedback": "You left out the first filling. Refills come on top of it."
+            },
+            {
+              "answer": 28,
+              "feedback": "This is one filling only."
+            },
+            {
+              "answer": 31,
+              "feedback": "Multiply the fillings, and do not add."
+            }
+          ]
+        },
+        {
+          "id": "strength-pieces",
+          "type": "numeric",
+          "skills": ["practical.pharma-work.read-prescriptions"],
+          "prompt": "The order asks for 60 mg in one dose, with tablets of 20 mg, once a day. “Disp 90, refills 1.” For how many days do both fillings last together?",
+          "answer": 60,
+          "unit": "days",
+          "hints": [
+            {
+              "text": "First find how many tablets make one dose.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One dose is 3 tablets. Two fillings are 180 tablets, and 180 ÷ 3 = 60 days.",
+          "difficulty": 3.4,
+          "sources": ["read-rx"],
+          "mistakes": [
+            {
+              "answer": 30,
+              "feedback": "This is for one filling only."
+            },
+            {
+              "answer": 180,
+              "feedback": "This is the number of tablets, not of days."
+            },
+            {
+              "answer": 90,
+              "feedback": "You counted one filling, and one tablet a day."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controlled",
+      "type": "text",
+      "title": "When the law lists the parts",
+      "body": "Some medicines can lead to misuse. US law calls them **controlled substances** and sorts them into lists called *schedules*. For these, federal law names what the order must hold:\n\n- the date it was issued, and a signature\n- the patient’s full name and address\n- the name, strength, form and quantity of the medicine\n- the directions for use\n- the prescriber’s name, address and registration number\n\nStates add rules for these and for all other medicines. In another country, look up the law that holds there.",
+      "sources": ["cfr-1306-05"]
+    },
+    {
+      "id": "try-missing",
+      "type": "check",
+      "title": "Something is missing",
+      "item": {
+        "id": "what-missing",
+        "type": "choice",
+        "skills": ["practical.pharma-work.read-prescriptions"],
+        "prompt": "An order for a controlled medicine shows: date, signature, patient’s name and address, medicine, strength, tablet, directions, and all details of the prescriber. What is missing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the price that the patient has to pay",
+            "feedback": "The price is not part of an order."
+          },
+          {
+            "id": "b",
+            "text": "the name of the pharmacy",
+            "feedback": "The law does not ask for this on the order."
+          },
+          {
+            "id": "c",
+            "text": "the quantity to hand out"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Go through the list. What says how many?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Name, strength, form *and quantity* of the medicine have to be there. Without the quantity, nobody knows how much was meant.",
+        "difficulty": 2.9,
+        "sources": ["cfr-1306-05"]
+      },
+      "others": [
+        {
+          "id": "strength-missing",
+          "type": "choice",
+          "skills": ["practical.pharma-work.read-prescriptions"],
+          "prompt": "An order says “Medicine W, tablet, one each morning”. The shelf holds tablets of 5 mg and of 10 mg. What is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the strength"
+            },
+            {
+              "id": "b",
+              "text": "the form",
+              "feedback": "It says “tablet”."
+            },
+            {
+              "id": "c",
+              "text": "the directions",
+              "feedback": "“One each morning” tells how to take it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What tells the two tablets apart?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without the strength, both tablets would fit the words, but one holds twice as much.",
+          "difficulty": 2.4,
+          "sources": ["read-rx"]
+        },
+        {
+          "id": "fill-gap",
+          "type": "choice",
+          "skills": ["practical.pharma-work.read-prescriptions"],
+          "prompt": "The strength is missing on an order. Last month, the same patient got 5 mg. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Write 5 mg on the order, because the patient had it before.",
+              "feedback": "The dose may have been changed on purpose."
+            },
+            {
+              "id": "b",
+              "text": "Ask the patient which color the tablets had, and choose by that.",
+              "feedback": "A color is no order, and it can differ from maker to maker."
+            },
+            {
+              "id": "c",
+              "text": "Tell the pharmacist what is missing on the order."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who may say what was meant?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You never complete an order yourself. The pharmacist finds out what was meant, for example with a call to the prescriber.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "hand-over",
+      "type": "text",
+      "title": "Notice it, and pass it on",
+      "body": "The pharmacist answers for what leaves the pharmacy, and has to review each prescription before the patient gets it. A **pharmacy technician** gathers the information, measures, packs and labels. So whenever an order leaves a question open, the technician’s job is to *notice* it and *pass it on*. It is not to guess.",
+      "sources": ["bls-tech"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why do you think the date is part of every order? Think of a slip that someone finds in a drawer after two years. Would the person still need the same medicine, at the same dose?"
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "You know the parts now. But the line after “Sig” looked like a secret code. That comes next."
+    }
+  ]
+}

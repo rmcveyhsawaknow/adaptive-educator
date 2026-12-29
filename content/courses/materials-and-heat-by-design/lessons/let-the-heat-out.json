@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "let-the-heat-out",
+  "title": "Let the heat out, keep the heat out",
+  "summary": "Design for the goal: speed heat up, or slow it down, with the right shape and material.",
+  "skills": ["science.energy.thermal-design"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-gap",
+        "type": "choice",
+        "skills": ["science.energy.thermal-design"],
+        "prompt": "What does insulation do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It slows down heat."
+          },
+          {
+            "id": "b",
+            "text": "It makes heat for the room.",
+            "feedback": "A blanket on a table does not get warm by itself."
+          },
+          {
+            "id": "c",
+            "text": "It makes cold.",
+            "feedback": "There is no cold that flows. There is only heat."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of a blanket. What does it do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It slows heat, whether it wants to go in or out.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Those ears!",
+      "body": "A jackrabbit lives in a hot desert. Its ears are huge. They help it to hear. What else are they good for?"
+    },
+    {
+      "id": "ears",
+      "type": "text",
+      "title": "Ears that cool",
+      "body": "The ears are full of blood vessels. When the air is cooler than the rabbit, these vessels get wider, and more warm blood flows through them. Heat gets from the blood into the air. The ears help because they have a lot of **surface**, and heat leaves through the surface.",
+      "sources": ["nature-hare"]
+    },
+    {
+      "id": "fins",
+      "type": "image",
+      "title": "Fins",
+      "image": {
+        "src": "media/fins.svg",
+        "alt": "Drawing. On the left, a plain metal block. On the right, a block with six thin, upright sheets of metal on top."
+      },
+      "body": "Engineers use the same trick. A computer chip makes heat and must not get too hot. So a metal block sits on it, with many thin sheets. They are called **fins**. The metal passes heat on fast. The fins give it a lot of surface. And a fan blows the warm air away."
+    },
+    {
+      "id": "two-goals",
+      "type": "text",
+      "title": "Two plans",
+      "body": "So here is the plan for *heat out*: metal, a lot of surface, moving air. And here is the plan for *heat slowed*: still air or a vacuum, little surface, a closed lid, a shiny wall. First ask what the goal is. Then choose.",
+      "sources": ["doe-insulation"]
+    },
+    {
+      "id": "vaccine",
+      "type": "text",
+      "title": "Cold for a village",
+      "body": "Some goals are strict. Many vaccines must stay between 2 and 8 °C. A nurse may have to walk to a far village. The vaccines travel in a *vaccine carrier*. This is a small box with thick walls and cold packs. It is tested with packs of ice in a room at 43 °C (109 °F). For at least 15 hours, it must stay below 10 °C inside.",
+      "sources": ["unicef-carrier"]
+    },
+    {
+      "id": "too-cold",
+      "type": "text",
+      "title": "Not too cold",
+      "body": "You could think: the more ice, the better. But some vaccines are ruined when they freeze. So the ice must first melt a little, or a layer in the box keeps it away from the vaccines. A design has to stop *both*: too warm and too cold.",
+      "sources": ["unicef-carrier"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The hot phone",
+      "problem": "A phone gets hot when you play. A designer has two ideas for the back: thick foam, or a thin metal plate. The goal is that the phone stays cool inside. Which one is right?",
+      "work": [
+        "The heat is made inside. It should get out.",
+        "Foam slows heat, so it would stay in.",
+        "Metal passes heat on and spreads it over the whole back."
+      ],
+      "answer": "The metal plate. Foam would be right if the heat came from outside. The best material depends on where the heat should go."
+    },
+    {
+      "id": "try-shape",
+      "type": "check",
+      "title": "Get rid of heat",
+      "item": {
+        "id": "best-shape",
+        "type": "choice",
+        "skills": ["science.energy.thermal-design"],
+        "prompt": "You have 1 kg of copper to cool a hot machine. Which shape gets rid of heat the fastest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "one solid, round ball",
+            "feedback": "A ball has the smallest surface of all shapes."
+          },
+          {
+            "id": "b",
+            "text": "many thin sheets"
+          },
+          {
+            "id": "c",
+            "text": "one solid cube",
+            "feedback": "It has more surface than a ball, but not much."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which shape touches the most air?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Thin sheets have the most surface for the same copper.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "surface-word",
+          "type": "choice",
+          "skills": ["science.energy.thermal-design"],
+          "prompt": "Why does soup cool faster on a flat *plate* than in a cup?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The plate makes the soup thinner, and thin soup has less taste.",
+              "feedback": "Taste does not cool it."
+            },
+            {
+              "id": "b",
+              "text": "The plate is always colder than the cup.",
+              "feedback": "Both can have the same temperature."
+            },
+            {
+              "id": "c",
+              "text": "More of it touches the air."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where does the heat leave?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A flat layer has a large surface, and heat leaves through it.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "fan-off",
+          "type": "choice",
+          "skills": ["science.energy.thermal-design"],
+          "prompt": "A block with fins cools a chip. Now dust fills all the space between the fins. The chip gets too hot. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The dust holds still air, so it works like insulation."
+            },
+            {
+              "id": "b",
+              "text": "Dust is always hotter than metal, so it warms the fins.",
+              "feedback": "It has the temperature of what is around it."
+            },
+            {
+              "id": "c",
+              "text": "The fins have become heavier.",
+              "feedback": "Weight does not matter here."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What was the job of the air?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Moving air took the heat away. Now the air between the fins stands still.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-goal",
+      "type": "check",
+      "title": "In or out?",
+      "item": {
+        "id": "which-plan",
+        "type": "choice",
+        "skills": ["science.energy.thermal-design"],
+        "prompt": "A box must keep fish at 3 °C on a hot truck. Which design fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "thin metal walls with fins, and a fan",
+            "feedback": "This helps heat to move. Then it gets in fast."
+          },
+          {
+            "id": "b",
+            "text": "thin metal walls, painted black on the outside",
+            "feedback": "Black walls take in rays of the sun."
+          },
+          {
+            "id": "c",
+            "text": "thick foam walls, a tight lid, and a shiny outside"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where does the heat want to go?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Heat wants to get in. All three parts slow it down.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "metal-or-foam",
+          "type": "choice",
+          "skills": ["science.energy.thermal-design"],
+          "prompt": "A pan should pass the heat of the stove to the food. What should its *bottom* be made of?",
+          "options": [
+            {
+              "id": "a",
+              "text": "foam",
+              "feedback": "It would slow the heat, and it would melt."
+            },
+            {
+              "id": "b",
+              "text": "metal"
+            },
+            {
+              "id": "c",
+              "text": "wood",
+              "feedback": "It would slow the heat, and it could burn."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which material lets heat through fast?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Metal passes heat on well.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "carrier-hours",
+          "type": "numeric",
+          "skills": ["science.energy.thermal-design"],
+          "prompt": "A carrier starts at 3 °C. On a hot day, it gets warmer by 0.25 degrees each hour. After how many hours does it reach 8 °C? (The numbers are made up.)",
+          "answer": 20,
+          "unit": "hours",
+          "hints": [
+            {
+              "text": "How many degrees are left? How many hours does one degree take?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8 − 3 = 5 degrees. 5 ÷ 0.25 = 20 hours.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "The dog house",
+      "problem": "A dog house is too hot in summer and too cold in winter. Can one change help with both? Explain with heat.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which way does heat flow in summer? In winter?", "What slows it both times?"],
+      "answer": "One answer: “Yes, insulation. In summer, heat wants to get in, and in winter, it wants to get out. Foam in the walls and the roof slows it both times. But the dog also makes heat, so in summer I would open a hole to let warm air out.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You know many tricks now. But which one is best? You can’t tell before you know exactly what “best” means."
+    }
+  ]
+}

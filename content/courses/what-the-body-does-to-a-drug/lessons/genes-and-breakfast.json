@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "genes-and-breakfast",
+  "title": "Genes, other drugs and breakfast",
+  "summary": "See how enzymes make the same drug weak in one person and dangerous in another.",
+  "skills": ["science.pharma.patient-differences"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One tablet, two outcomes",
+      "body": "Two healthy people get the same codeine tablet for the same pain. One feels almost nothing of it. The other one gets so sleepy that breathing slows down, and this is an emergency. They have the same size, the same age and healthy kidneys.",
+      "sources": ["cyp2d6"]
+    },
+    {
+      "id": "codeine",
+      "type": "image",
+      "title": "An enzyme with many versions",
+      "image": {
+        "src": "media/codeine.svg",
+        "alt": "Three bars for morphine made from the same dose of codeine. Slow enzyme: a very low bar. Usual: a middle bar. Very fast: a high bar."
+      },
+      "body": "Codeine works mostly through the morphine that an enzyme makes out of it. The enzyme is called **CYP2D6**. Its gene comes in many versions:\n\n- *slow*: hardly any morphine, so hardly any relief\n- *usual*: 5 to 10 percent of the codeine becomes morphine\n- *very fast*: more morphine than expected, and sooner\n\nThe bars show the idea, not measured amounts.\n\n**When codeine does not help, more of it is not the answer. Doctors choose another drug.** In the US, codeine must not be given to children under 12. Some children with a very fast enzyme have died.",
+      "sources": ["cyp2d6"]
+    },
+    {
+      "id": "share",
+      "type": "text",
+      "title": "How common is it?",
+      "body": "How common is this? In one US summary, about 1 to 2 in 100 people are very fast. But in some groups, such as people from North Africa and Ethiopia, it is up to 28 in 100. So a rule made from one group of people can fail in another.\n\nA gene test can show which version someone has. Using such tests to choose drugs and doses is called **pharmacogenomics**.\n\nLook at the person’s own test, not at their looks. The share of a group does not tell you which version one person has.",
+      "sources": ["cyp2d6"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "An enzyme breaks down drug G, which works as it is. The same enzyme switches on drug H, which only works once it is changed. A person has a very slow version of it. What do you expect from each drug?",
+      "work": [
+        "Drug G: the way out is slow. The level gets too high.",
+        "Drug H: little of it is switched on. The effect is too weak.",
+        "So “slow” is not simply good or bad. Ask what the enzyme does to *this* drug."
+      ],
+      "answer": "Too much effect from G, and too little from H.",
+      "sources": ["cyp2d6"]
+    },
+    {
+      "id": "try-genes",
+      "type": "check",
+      "title": "What does the enzyme do?",
+      "item": {
+        "id": "fast-g",
+        "type": "choice",
+        "skills": ["science.pharma.patient-differences"],
+        "prompt": "An enzyme breaks drug G down. Without the enzyme’s work, G would stay active. A person has a very *fast* version. What do you expect from a usual dose?",
+        "options": [
+          {
+            "id": "a",
+            "text": "too strong an effect, because more of the drug is made active",
+            "feedback": "G is active before the enzyme gets to it."
+          },
+          {
+            "id": "b",
+            "text": "too weak an effect, because the drug is gone too soon"
+          },
+          {
+            "id": "c",
+            "text": "the usual effect, because the dose is the usual one",
+            "feedback": "The dose is the same, but the level is not."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Does the enzyme switch G on or off?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Here, the enzyme is the way out. The faster it works, the shorter the half-life is.",
+        "difficulty": 3.2,
+        "sources": ["cyp2d6"]
+      },
+      "others": [
+        {
+          "id": "slow-codeine",
+          "type": "choice",
+          "skills": ["science.pharma.patient-differences"],
+          "prompt": "Someone has a very slow CYP2D6. What do you expect from codeine?",
+          "options": [
+            {
+              "id": "a",
+              "text": "little pain relief"
+            },
+            {
+              "id": "b",
+              "text": "a dangerous amount of morphine",
+              "feedback": "This is the risk with a very fast one."
+            },
+            {
+              "id": "c",
+              "text": "a longer night’s sleep",
+              "feedback": "Little morphine is made."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the enzyme do to codeine?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Codeine needs the enzyme to become morphine.",
+          "difficulty": 2.7,
+          "sources": ["cyp2d6"]
+        },
+        {
+          "id": "expected-fast",
+          "type": "numeric",
+          "skills": ["science.pharma.patient-differences"],
+          "prompt": "In a town, 28 of 100 people are very fast. In another, 2 of 100 are. A clinic in each town sees 350 patients. How many more very fast patients does the first clinic expect?",
+          "answer": 91,
+          "unit": "patients",
+          "hints": [
+            {
+              "text": "Work out both clinics first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "28% of 350 is 98, and 2% is 7. 98 − 7 = 91.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 98,
+              "feedback": "This is the first clinic alone."
+            },
+            {
+              "answer": 26,
+              "feedback": "This is the difference in percentage points."
+            },
+            {
+              "answer": 105,
+              "feedback": "This is both together."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interact",
+      "type": "text",
+      "title": "Blocked by breakfast",
+      "body": "Enzymes can also be slowed down or sped up from outside:\n\n- **Another drug** can block an enzyme or keep it busy. This is a *drug interaction*.\n- **Food** can do it, too. Grapefruit juice blocks an enzyme in the gut, CYP3A4. For some drugs, more then gets into the blood. For a few others, less does, because the juice blocks a carrier in the gut wall.\n\nHow strong this is depends on the drug, the person and the amount of juice. **So tell your doctor and your pharmacist about everything you take, and ask them if grapefruit is a problem.**",
+      "sources": ["fda-grape", "fda-age"]
+    },
+    {
+      "id": "try-interact",
+      "type": "check",
+      "title": "Two at once",
+      "item": {
+        "id": "blocked",
+        "type": "choice",
+        "skills": ["science.pharma.patient-differences"],
+        "prompt": "A patient has taken drug K for months, and its level was always in the range. Now a second drug is added, and it blocks the enzyme that breaks K down. The dose of K stays the same. What do you expect?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The level of K falls, because two drugs now share the enzyme.",
+            "feedback": "With less enzyme at work, less of K is broken down."
+          },
+          {
+            "id": "b",
+            "text": "The level of K stays where it was, because its dose did not change.",
+            "feedback": "The way out has changed."
+          },
+          {
+            "id": "c",
+            "text": "The level of K climbs over some days until it settles higher."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What happens to the half-life of K?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The way out gets slower, so more is left over each time. It takes about 5 of the new half-lives to settle.",
+        "difficulty": 3.2,
+        "sources": ["steady", "fda-grape"]
+      },
+      "others": [
+        {
+          "id": "juice",
+          "type": "choice",
+          "skills": ["science.pharma.patient-differences"],
+          "prompt": "Grapefruit juice blocks an enzyme in the gut that would break down a part of drug S. What does this do to the level of S?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It gets lower.",
+              "feedback": "Less of S is broken down."
+            },
+            {
+              "id": "b",
+              "text": "It gets higher."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because juice is not a drug.",
+              "feedback": "Food can block enzymes, too."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would the enzyme have done?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More of S gets past the gut wall and into the blood.",
+          "difficulty": 2.7,
+          "sources": ["fda-grape"]
+        },
+        {
+          "id": "codeine-block",
+          "type": "choice",
+          "skills": ["science.pharma.patient-differences"],
+          "prompt": "A person with a usual CYP2D6 gets codeine. Another drug that they take blocks this enzyme. What do you expect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "weaker pain relief, as in a person with a slow enzyme"
+            },
+            {
+              "id": "b",
+              "text": "stronger relief, because the codeine can’t be broken down",
+              "feedback": "Codeine itself does little. It is the morphine that works."
+            },
+            {
+              "id": "c",
+              "text": "no change, because the genes of the person are normal",
+              "feedback": "The enzyme is there, but it is blocked."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the enzyme make out of codeine?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A blocked enzyme acts like a slow one. Less morphine is made.",
+          "difficulty": 3.7,
+          "sources": ["cyp2d6"]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "type": "check",
+      "item": {
+        "id": "back-knob",
+        "type": "choice",
+        "skills": ["science.pharma.patient-differences"],
+        "prompt": "From the last lesson: a patient has a longer half-life than usual. The dose and the time between doses stay the same. What happens to the settled level?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It falls.",
+            "feedback": "More is left over each time, not less."
+          },
+          {
+            "id": "b",
+            "text": "It stays the same.",
+            "feedback": "More is left over each time."
+          },
+          {
+            "id": "c",
+            "text": "It rises."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is left when the next dose comes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each dose finds more left over from the one before.",
+        "difficulty": 2.7,
+        "sources": ["steady"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A gene test for a drug costs money. For which drugs would you pay for it first? Think of the gap between help and harm, and of how common the unusual versions are."
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "Now it is your turn. In the lab, you open a tablet and a capsule, build up a level dose by dose, and find a plan for six patients."
+    }
+  ]
+}

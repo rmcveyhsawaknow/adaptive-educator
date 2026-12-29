@@ -1,15 +1,20 @@
 // Shows how much of the skill graph has a course: npm run content:coverage -- [--subject math] [--band 3-5] [--pathway welding]
-// With an option, it lists the skills that still need one.
+// With an option, it lists the skills that still need one. With --table, it prints all skills by subject and domain as Markdown.
 import { parseArgs } from 'node:util'
 import type { GradeBandId } from '../src/engine/skill-graph.ts'
 import { validateContent } from '../src/schema/validate.ts'
 import { readContentFolder } from './content-files.ts'
-import { coverageOf, standardsCited, type CoveredSkill } from './coverage.ts'
+import { coverageOf, skillTable, standardsCited, type CoveredSkill } from './coverage.ts'
 
 const BANDS: readonly GradeBandId[] = ['k-2', '3-5', '6-8', '9-12', 'college-career']
 
 const { values } = parseArgs({
-  options: { subject: { type: 'string' }, band: { type: 'string' }, pathway: { type: 'string' } },
+  options: {
+    subject: { type: 'string' },
+    band: { type: 'string' },
+    pathway: { type: 'string' },
+    table: { type: 'boolean' },
+  },
 })
 const content = readContentFolder('content')
 const { library, problems } = validateContent(content)
@@ -29,7 +34,10 @@ for (const [name, known] of [
 }
 
 const all = coverageOf(library)
-if (Object.keys(values).length === 0) {
+if (values.table && Object.keys(values).length > 1)
+  fail('--table prints everything. Leave out the other options.')
+if (values.table) console.log(skillTable(library))
+else if (Object.keys(values).length === 0) {
   // "taught" counts published courses only, because learners see nothing else.
   const cell = (list: CoveredSkill[]) => {
     const drafted = list.filter(({ published, drafts }) => !published.length && drafts.length).length

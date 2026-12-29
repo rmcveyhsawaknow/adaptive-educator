@@ -1,0 +1,245 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-is-the-water",
+  "title": "Where is the water?",
+  "summary": "Find water on Earth. Is it liquid or ice?",
+  "skills": ["science.earth.water-on-earth"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-roots",
+        "type": "choice",
+        "skills": ["science.earth.land-changes"],
+        "prompt": "Rain falls on two hills. Hill 1 has grass. Hill 2 is bare. Which one loses more soil?",
+        "options": [
+          {
+            "id": "a",
+            "text": "hill 1",
+            "feedback": "The roots of the grass hold the soil."
+          },
+          {
+            "id": "b",
+            "text": "hill 2"
+          },
+          {
+            "id": "c",
+            "text": "Both lose the same.",
+            "feedback": "What do roots do?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which hill has roots in it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Nothing holds the soil on the bare hill.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "The blue Earth",
+      "transcript": "From far away, the Earth looks blue. Why is it blue?"
+    },
+    {
+      "id": "globe",
+      "type": "image",
+      "title": "Look from far away",
+      "image": {
+        "src": "media/globe-water.svg",
+        "alt": "The Earth as a ball. Most of it is blue for water. Some is green for land. The top is white for ice."
+      },
+      "body": "The blue is water. Most of the Earth has water on it. Nearly all of it is in the **ocean**. That water is salty.",
+      "sources": ["usgs-water"]
+    },
+    {
+      "id": "kinds",
+      "type": "image",
+      "title": "Three places",
+      "image": {
+        "src": "media/waters.svg",
+        "alt": "An ocean with a boat, a river and a lake, and ice on high mountains."
+      },
+      "body": "Rivers and most lakes have water that is not salty. It is very cold near the poles and high up on mountains. There the water is **ice**.",
+      "sources": ["ngss-k2", "usgs-water"]
+    },
+    {
+      "id": "solid",
+      "type": "text",
+      "title": "Solid and liquid",
+      "body": "Ice is water, too. It is solid: you can hold it. The water in a river is liquid: it flows.",
+      "sources": ["ngss-k2"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You see a white part on a map, on top of a very high mountain. What is it?",
+      "work": ["It is very cold up there.", "Water gets solid when it is that cold."],
+      "answer": "It is ice and snow. That is water, too."
+    },
+    {
+      "id": "try-water",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "most-water",
+        "type": "choice",
+        "skills": ["science.earth.water-on-earth"],
+        "prompt": "Where is most of the water on Earth?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in the ocean"
+          },
+          {
+            "id": "b",
+            "text": "in lakes",
+            "feedback": "Lakes are small next to the ocean."
+          },
+          {
+            "id": "c",
+            "text": "in rivers",
+            "feedback": "Rivers are small next to the ocean."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is the big blue part on a globe?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Nearly all the water on Earth is in the ocean.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "solid-one",
+          "type": "choice",
+          "skills": ["science.earth.water-on-earth"],
+          "prompt": "Which one is solid water?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a river",
+              "feedback": "It flows. So it is liquid."
+            },
+            {
+              "id": "b",
+              "text": "rain",
+              "feedback": "It falls in drops. It is liquid."
+            },
+            {
+              "id": "c",
+              "text": "ice"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one can you hold in your hand?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Ice is water that is so cold that it is solid.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "thirsty-ship",
+          "type": "choice",
+          "skills": ["science.earth.water-on-earth"],
+          "prompt": "A ship is on the ocean. There is water all around. Why does it still have to take water to drink?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The ocean is too cold.",
+              "feedback": "The cold is not the problem. What is in this water?"
+            },
+            {
+              "id": "b",
+              "text": "The ocean is salty."
+            },
+            {
+              "id": "c",
+              "text": "The ocean is blue.",
+              "feedback": "The color is not the problem. What does it taste like?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the ocean taste like?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "People cannot live on salty water. They need fresh water.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-pairs",
+      "type": "check",
+      "title": "What is it like?",
+      "item": {
+        "id": "water-pairs",
+        "type": "match",
+        "skills": ["science.earth.water-on-earth"],
+        "prompt": "Find the pairs.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "ocean",
+            "right": "salty and liquid"
+          },
+          {
+            "id": "p2",
+            "left": "lake in the woods",
+            "right": "not salty, and liquid"
+          },
+          {
+            "id": "p3",
+            "left": "top of a very high mountain",
+            "right": "solid"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Where is it very cold? Where is it salty?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Water is in all three places. But it is not the same.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "In fall there is a puddle. In winter it is hard, and a leaf is stuck in it. What did the water do? Say your own answer first. Then read on.",
+      "work": ["A leaf can float in liquid water.", "It is very cold in winter."],
+      "answer": "It got so cold that the puddle is ice now."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look at a map with your family. Where is there water near you? Is it a river, a lake or the ocean?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you meet a beaver."
+    }
+  ]
+}

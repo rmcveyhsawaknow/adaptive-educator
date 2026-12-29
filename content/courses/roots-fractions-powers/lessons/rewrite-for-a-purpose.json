@@ -1,0 +1,187 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "rewrite-for-a-purpose",
+  "title": "Rewrite it for a purpose",
+  "summary": "Use the form of an expression to rewrite it.",
+  "skills": ["math.algebra.expression-structure"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-percent",
+        "type": "numeric",
+        "skills": ["math.algebra.expression-structure"],
+        "prompt": "An amount is $80 \\cdot  1.07^t$ after t years. By how many percent does it grow each year?",
+        "answer": 7,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Write 1.07 as 1 plus something.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1.07 = 1 + 0.07.",
+        "difficulty": 1.8,
+        "mistakes": [
+          {
+            "answer": 107,
+            "feedback": "107% is the whole new amount. How much is added?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A quick answer",
+      "body": "What is 103 × 97? Some people answer in two seconds, without a calculator. They do not multiply. They see something else."
+    },
+    {
+      "id": "squares",
+      "type": "example",
+      "title": "See the form",
+      "problem": "How do they do it?",
+      "work": ["103 × 97 = (100 + 3)(100 − 3).", "$(a + b)(a - b) = a^2 - b^2$, so this is 10,000 − 9."],
+      "answer": "9,991. The trick is to **see** the form."
+    },
+    {
+      "id": "see",
+      "type": "text",
+      "title": "The same form with larger blocks",
+      "body": "Look for a known form with larger blocks in it:\n\n- $x^4 - 16$ is $(x^2)^2 - 4^2$, so it is $(x^2 - 4)(x^2 + 4)$.\n\n- $x^2 - 4$ is a difference of squares again: $(x - 2)(x + 2)$.\n\nThe other factor, $x^2 + 4$, has no real zeros."
+    },
+    {
+      "id": "hidden",
+      "type": "example",
+      "title": "A hidden quadratic",
+      "problem": "Solve $x^4 - 10x^2 + 9 = 0$.",
+      "work": [
+        "Read x² as one block, u: $u^2 - 10u + 9 = 0$.",
+        "$(u - 1)(u - 9) = 0$, so u is 1 or 9.",
+        "Go back: x² = 1 or x² = 9."
+      ],
+      "answer": "x = 1, −1, 3 or −3."
+    },
+    {
+      "id": "month",
+      "type": "example",
+      "title": "From year to month",
+      "problem": "A loan grows by the factor 1.15 each year. What is the factor for each **month**?",
+      "work": [
+        "12 months make a year, so the month factor m has $m^{12} = 1.15$.",
+        "$1.15^t = (1.15^{1/12})^{12t}$, and $1.15^{1/12}$ is about 1.0117."
+      ],
+      "answer": "About 1.2% each month. That is less than 15 ÷ 12 = 1.25, because growth adds up on growth.",
+      "sources": ["im-a2-4"]
+    },
+    {
+      "id": "try-rewrite",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "half-year-factor",
+        "type": "numeric",
+        "skills": ["math.algebra.expression-structure"],
+        "prompt": "An amount is multiplied by 1.21 each year. By which factor is it multiplied each **half** year, if this factor is always the same?",
+        "answer": 1.1,
+        "hints": [
+          {
+            "text": "Which number, times itself, gives 1.21?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two half years: 1.1 × 1.1 = 1.21.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 1.105,
+            "feedback": "You halved the 21%. But the second half year grows on the first."
+          },
+          {
+            "answer": 0.605,
+            "feedback": "Do not halve the factor. Multiplied twice, it must give 1.21."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "nine-x-squared",
+          "type": "choice",
+          "skills": ["math.algebra.expression-structure"],
+          "prompt": "Which one is equal to $9x^2 - 25$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$(9x - 5)(9x + 5)$",
+              "feedback": "9x · 9x is $81x^2$."
+            },
+            {
+              "id": "b",
+              "text": "$(3x - 5)^2$",
+              "feedback": "This has a middle term, −30x."
+            },
+            {
+              "id": "c",
+              "text": "$(3x - 5)(3x + 5)$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Write both terms as squares.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$9x^2 = (3x)^2$, and 25 = 5².",
+          "difficulty": 1.8
+        },
+        {
+          "id": "largest-hidden",
+          "type": "numeric",
+          "skills": ["math.algebra.expression-structure"],
+          "prompt": "What is the **largest** solution of $x^4 - 29x^2 + 100 = 0$?",
+          "answer": 5,
+          "hints": [
+            {
+              "text": "Read x² as one block.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With u = x²: $(u - 4)(u - 25) = 0$. So x is 2, −2, 5 or −5.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 25,
+              "feedback": "That is x². Take the root."
+            },
+            {
+              "answer": 2,
+              "feedback": "That is a solution, but not the largest one."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A card company says: “Only 2% each month. That is 24% in a year.” Is that right?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What happens to the 2% of the first month?", "Work out $1.02^{12}$."],
+      "answer": "No. In the second month, you pay 2% on the first 2% as well. $1.02^{12}$ is about 1.268, so it is almost 27% in a year. The form $1.02^{12t}$ = $(1.02^{12})^t$ shows the yearly factor."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you use factors to find the zeros of longer expressions."
+    }
+  ]
+}
