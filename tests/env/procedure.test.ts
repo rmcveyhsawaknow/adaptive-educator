@@ -550,7 +550,7 @@ describe('steps', () => {
     expect(session.feedback).toEqual({ kind: 'miss', text: 'That is what someone thinks.' })
     expect(world.value('opinion', 'marked')).toBe(true)
     const off = world.perform('mark:opinion')
-    expect(off.message).toContain('You took the mark off the opinion.')
+    expect(off.message).toContain('You took the mark off the card “Opinion”.')
     expect(world.value('opinion', 'marked')).toBe(false)
     expect(session.feedback).toBeUndefined()
     world.perform('mark:fact')
@@ -810,6 +810,100 @@ describe('steps', () => {
       put('dog', 'plants')
       expect(session.result?.accuracy).toBe(1)
     })
+  })
+
+  describe('asked where something goes, in a stage without an order', () => {
+    const sorting = (
+      find: boolean,
+      ordered = false,
+      says = (target: string, _: string) => `Where does the ${target} go?`,
+    ) => {
+      const materials = [
+        ...['trick', 'dentist', 'spare'].map((id) => ({ id, name: id, equipment: 'card' })),
+        ...['tricks', 'fine'].map((id) => ({ id, name: `Chart ${id}`, equipment: 'chart' })),
+      ]
+      const steps = [
+        ['trick', 'tricks'],
+        ['dentist', 'fine'],
+      ].map(([target, to]) => ({
+        id: target!,
+        instruction: says(target!, to!),
+        action: 'place' as const,
+        target: target!,
+        to: to!,
+        check: { type: 'done' as const },
+        find,
+      }))
+      const world = nook({ materials })
+      const stages = [{ id: 'a', title: 'A', ordered, steps }]
+      return { world, ...start({ ...WELD, materials, hazards: [], stages }, world) }
+    }
+
+    it('points for the card in the hand, and not for the first one that is left', () => {
+      const { world, session } = sorting(false)
+      world.perform('pick-up:dentist')
+      session.showMe()
+      expect(world.focus).toBe('fine')
+    })
+
+    it('does not give the place away when that is what has to be found', () => {
+      const { world, session } = sorting(true)
+      world.perform('pick-up:dentist')
+      session.showMe()
+      expect(['fine', 'tricks']).not.toContain(world.focus)
+      expect(session.feedback).toEqual({
+        kind: 'find',
+        text: 'It is your task to find out what goes where.',
+      })
+      world.perform('receive:fine')
+      expect(session.isDone('dentist')).toBe(true)
+    })
+
+    it('says the same for a card that belongs nowhere', () => {
+      const { world, session } = sorting(true)
+      world.perform('pick-up:spare')
+      session.showMe()
+      expect(session.feedback?.text).toBe('It is your task to find out what goes where.')
+    })
+
+    it('points at the place when the step names it, or when the stage has an order', () => {
+      const named = sorting(true, false, (_, to) => `Find the one for the chart ${to}.`)
+      named.world.perform('pick-up:dentist')
+      named.session.showMe()
+      expect(named.world.focus).toBe('fine')
+      const inOrder = sorting(true, true)
+      inOrder.world.perform('pick-up:trick')
+      inOrder.session.showMe()
+      expect(inOrder.world.focus).toBe('tricks')
+    })
+  })
+
+  it('does not count an early look at what a later step wants found, unless the learner works alone', () => {
+    const materials = [
+      { id: 'a', name: 'Card A', equipment: 'card' },
+      { id: 'b', name: 'Card B', equipment: 'card' },
+    ]
+    const look = (target: string, find: boolean): Step => ({
+      id: target,
+      instruction: 'Look.',
+      action: 'inspect',
+      target,
+      check: { type: 'done' },
+      find,
+    })
+    const stages = [{ id: 's', title: 'S', ordered: true, steps: [look('a', false), look('b', true)] }]
+    const play = (guidance: 'guided' | 'independent') => {
+      const world = nook({ materials })
+      const { session } = start({ ...WELD, materials, hazards: [], stages }, world, { guidance })
+      world.perform('inspect:b')
+      world.perform('inspect:a')
+      return { world, session }
+    }
+    expect(play('independent').session.result).toBeDefined()
+    const { world, session } = play('guided')
+    expect(session.step?.id).toBe('b')
+    world.perform('inspect:b')
+    expect(session.result).toBeDefined()
   })
 
   it('points at the tool and the place of a step, but not at what has to be found', () => {

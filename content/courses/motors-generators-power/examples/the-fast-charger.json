@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-fast-charger",
+  "title": "How thick must the cable be?",
+  "industry": "automotive",
+  "skills": ["engineering.electrical.three-phase"],
+  "scenario": "A company builds a charging station for electric trucks. A three-phase cable with 480 V feeds it, and the power factor is close to 1. The thicker the cable, the more it costs.",
+  "input": {
+    "ask": "How much power should the charger give?",
+    "options": [
+      {
+        "label": "50 kW",
+        "result": 60,
+        "familiar": 104,
+        "says": "A truck charges overnight."
+      },
+      {
+        "label": "150 kW",
+        "result": 180,
+        "familiar": 313,
+        "says": "A truck is ready in a few hours."
+      },
+      {
+        "label": "350 kW",
+        "result": 421,
+        "familiar": 729,
+        "says": "A truck is ready after a long break, and the cable is as thick as an arm."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Current in each wire",
+    "unit": "A"
+  },
+  "method": {
+    "name": "Three wires share the work",
+    "about": "Divide by the voltage and by the square root of three."
+  },
+  "familiar": {
+    "name": "Just power over voltage",
+    "about": "Divide the power by the voltage, as for a lamp at home."
+  },
+  "leavesOut": [
+    "Rules ask for extra room, because the cable carries its current for hours.",
+    "The charger itself turns some of the power into heat.",
+    "The battery takes less power when it is almost full."
+  ],
+  "numbers": "made-up"
+}

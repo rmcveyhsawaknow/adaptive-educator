@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-hot-tank",
+  "title": "Will the pump take hot water?",
+  "industry": "chemicals-materials",
+  "skills": ["engineering.fluids.turbines-cavitation"],
+  "scenario": "In a plant that makes soap, a pump draws hot water out of an open tank. It stands 3 m above the water, and the inlet pipe loses 1 m. The pump needs 3 m of suction head.",
+  "input": {
+    "ask": "How warm is the water?",
+    "options": [
+      {
+        "label": "20 °C",
+        "result": 6.1,
+        "familiar": 6.1,
+        "says": "The pump runs quietly."
+      },
+      {
+        "label": "60 °C",
+        "result": 4.3,
+        "familiar": 6.1,
+        "says": "It still works, with less to spare."
+      },
+      {
+        "label": "80 °C",
+        "result": 1.5,
+        "familiar": 6.1,
+        "says": "It rattles, and hardly any water comes."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Suction head that is left",
+    "unit": "m",
+    "better": "more"
+  },
+  "method": {
+    "name": "Take off the vapor pressure",
+    "about": "Hot water boils at a higher pressure, so less of the push of the air is left."
+  },
+  "familiar": {
+    "name": "Only the height counts",
+    "about": "The pump stands where it always stood, so nothing changes."
+  },
+  "leavesOut": [
+    "Setting the pump beside the bottom of the tank would solve it.",
+    "Real soap makers pump other liquids, too, with other vapor pressures.",
+    "On a mountain, the air pushes less.",
+    "Hot water is a bit lighter, which helps a little."
+  ],
+  "numbers": "made-up"
+}

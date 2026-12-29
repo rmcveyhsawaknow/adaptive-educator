@@ -127,8 +127,8 @@ export interface Crosswalk {
         documents: string[]
         same: Record<string, string[]>
         part: Record<string, string[]>
-        /** What the state asks for, by grade. The total can be higher than the codes, because some states repeat codes. */
-        standards: Record<string, { total: number; codes: string[] }>
+        /** What the state asks for, by grade. `repeated` lists codes that stand for several standards. */
+        standards: Record<string, { total: number; codes: string[]; repeated?: string[] }>
       }
     >
   >
@@ -303,13 +303,17 @@ async function build(folder: string) {
           same.delete(code)
         }
       }
-      const grades = new Map<string, { texts: Set<string>; codes: Set<string> }>()
+      const grades = new Map<string, { texts: Set<string>; codes: Set<string>; repeated: Set<string> }>()
       for (const { code, grades: list, standard, whole, text } of own) {
         if (list.length === 0 || (marked ? !standard : !whole)) continue
         const grade = list.length > 1 && list.every((one) => one >= 9) ? '9-12' : list.join(',')
-        if (!grades.has(grade)) grades.set(grade, { texts: new Set(), codes: new Set() })
-        grades.get(grade)!.texts.add(`${code} ${text}`)
-        grades.get(grade)!.codes.add(code)
+        if (!grades.has(grade))
+          grades.set(grade, { texts: new Set(), codes: new Set(), repeated: new Set() })
+        const { texts, codes, repeated } = grades.get(grade)!
+        const full = `${code} ${text}`
+        if (codes.has(code) && !texts.has(full)) repeated.add(code)
+        texts.add(full)
+        codes.add(code)
       }
       subjects[subject] = {
         shared,
@@ -318,9 +322,13 @@ async function build(folder: string) {
         part: sorted(part),
         standards: sorted(
           new Map(
-            [...grades].map(([grade, { texts, codes }]) => [
+            [...grades].map(([grade, { texts, codes, repeated }]) => [
               grade,
-              { total: texts.size, codes: [...codes].sort(byCode) },
+              {
+                total: texts.size,
+                codes: [...codes].sort(byCode),
+                ...(repeated.size > 0 && { repeated: [...repeated].sort(byCode) }),
+              },
             ]),
           ),
         ),
