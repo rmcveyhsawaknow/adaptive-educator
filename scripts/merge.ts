@@ -1,10 +1,11 @@
 // Merges a pull request into develop: npm run merge -- <number>. Two pull requests can each be green and still break
 // develop together, so this tries the branch with the newest develop first. Add --try to do everything but the merge.
 // It needs git and a signed-in gh. CONTRIBUTING.md says when to use it.
-import { execFileSync } from 'node:child_process'
+import { execFile, execFileSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { promisify } from 'node:util'
 import { REPOSITORY } from './wiki-status.ts'
 
 /** Both must have passed. "Browser tests" stands for all its parts. */
@@ -22,7 +23,7 @@ const QUICK = [
     'tests/lists.test.ts',
   ],
 ]
-const TRIES = 10
+const TRIES = 20
 
 export interface Pull {
   state: string
@@ -62,20 +63,20 @@ export interface Steps {
   /** The newest commit of develop. */
   develop(): string
   /** Merges the branch with that commit in a folder of its own and checks the result. Throws what is wrong. */
-  attempt(base: string): void
+  attempt(base: string): Promise<void>
   /** Merges on GitHub. Gives the commit that develop had before, if known, or nothing when GitHub says to try again. */
   merge(): { commit: string; base?: string } | undefined
   /** Checks a commit of develop as it is. Throws what is wrong. */
-  recheck(commit: string): void
+  recheck(commit: string): Promise<void>
   say(text: string): void
 }
 
 /** Merges only what was checked with the newest develop, and starts again when develop moves meanwhile. */
-export function mergeSafely(steps: Steps): void {
+export async function mergeSafely(steps: Steps): Promise<void> {
   for (let round = 0; round < TRIES; round++) {
     const base = steps.develop()
     steps.say(`Trying the branch with develop at ${base.slice(0, 8)}.`)
-    steps.attempt(base)
+    await steps.attempt(base)
     if (steps.develop() !== base) {
       steps.say('Another pull request merged in the meantime. Starting again.')
       continue
@@ -85,7 +86,7 @@ export function mergeSafely(steps: Steps): void {
     steps.say(`Merged as ${merged.commit.slice(0, 8)}.`)
     if (merged.base !== base) {
       steps.say('Another pull request may have merged in the last second. Checking develop again.')
-      steps.recheck(merged.commit)
+      await steps.recheck(merged.commit)
     }
     return
   }
@@ -103,12 +104,12 @@ const output = (error: unknown) => {
 }
 
 /** Checks a commit, or a commit with a branch merged into it, in a folder of its own. */
-export function checkMerged(
+export async function checkMerged(
   root: string,
   base: string,
   head?: string,
   checks: readonly (readonly string[])[] = QUICK,
-): void {
+): Promise<void> {
   const modules = join(root, 'node_modules')
   if (checks === QUICK && !existsSync(modules))
     throw new SetupError('The packages are not installed here. Run npm ci.')
@@ -137,12 +138,20 @@ export function checkMerged(
         'The merged branch needs other packages than those installed here. Check out the branch, merge develop, run npm ci and start this command there.',
       )
     if (existsSync(modules)) symlinkSync(realpathSync(modules), join(folder, 'node_modules'))
-    for (const [command, ...args] of checks)
-      try {
-        run(command, args, folder)
-      } catch (error) {
-        throw new Error(`${[command, ...args].join(' ')} fails.\n${output(error)}`)
-      }
+    // Side by side, because a short round is less often overtaken by another merge.
+    const results = await Promise.allSettled(
+      checks.map(async ([command, ...args]) => {
+        try {
+          await promisify(execFile)(command!, args, { cwd: folder, maxBuffer: 1 << 28 })
+        } catch (error) {
+          throw new Error(`${[command, ...args].join(' ')} fails.\n${output(error)}`)
+        }
+      }),
+    )
+    const wrong = results.flatMap((result) =>
+      result.status === 'rejected' ? [(result.reason as Error).message] : [],
+    )
+    if (wrong.length) throw new Error(wrong.join('\n\n'))
   } finally {
     if (existsSync(folder)) run('git', ['worktree', 'remove', '--force', folder], root)
     rmSync(parent, { recursive: true, force: true })
@@ -160,7 +169,7 @@ export function readArguments(
   return { number, only: args.includes('--try') || env['npm_config_try'] !== undefined }
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const { number, only } = readArguments(process.argv.slice(2), process.env)
   const root = run('git', ['rev-parse', '--show-toplevel'])
   const api = (...rest: string[]) => JSON.parse(run('gh', ['api', ...rest]))
@@ -178,12 +187,12 @@ function main(): void {
   }
   if (fetch(`refs/pull/${number}/head`) !== head)
     throw new Error('Someone pushed to the branch just now. Wait for its checks.')
-  mergeSafely({
+  await mergeSafely({
     say: (text) => console.log(text),
     develop: () => fetch('refs/heads/develop'),
-    attempt: (base) => {
+    attempt: async (base) => {
       try {
-        checkMerged(root, base, head)
+        await checkMerged(root, base, head)
       } catch (error) {
         if (error instanceof SetupError) throw error
         const { message } = error as Error
@@ -207,7 +216,7 @@ function main(): void {
         // GitHub answers 405 while another merge is under way.
         if (!output(error).includes('HTTP 405')) throw error
         console.log(`GitHub did not merge: ${output(error)}\nTrying again.`)
-        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000)
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1000)
         return
       }
       try {
@@ -217,7 +226,7 @@ function main(): void {
         return { commit }
       }
     },
-    recheck: (commit) => {
+    recheck: async (commit) => {
       const unknown = `Pull request ${number} is merged, but develop could not be checked. Look at its checks on GitHub.`
       try {
         fetch('refs/heads/develop')
@@ -225,7 +234,7 @@ function main(): void {
         throw new Error(`${unknown}\n\n${output(error)}`)
       }
       try {
-        checkMerged(root, commit)
+        await checkMerged(root, commit)
       } catch (error) {
         if (error instanceof SetupError) throw new Error(`${unknown}\n\n${error.message}`)
         throw new Error(
@@ -238,7 +247,7 @@ function main(): void {
 
 if (import.meta.main)
   try {
-    main()
+    await main()
   } catch (error) {
     console.error((error as { stderr?: string }).stderr || (error as Error).message)
     process.exitCode = 1

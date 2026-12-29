@@ -15,7 +15,7 @@ To see it, run `npm run dev` and open `/docs/environments/reference/study-model/
 | 1   | [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/) 4.0, Database Center for Life Science, Japan | [CC BY 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) since 27 February 2025 | One man: bones, most muscles, skin, organs, vessels and nerves, one file for each        | **Use it.** The sample is made of it                                                       |
 | 2   | Shapes of our own, made with `art/study/solid.ts`                                                              | Ours                                                                                           | Whatever we make. The heart and the eye were made this way                               | Use it for what option 1 lacks. Too much work for about 200 bones and 150 pairs of muscles |
 | 3   | [MHR](https://github.com/facebookresearch/MHR), the body in Human Lab                                          | Apache 2.0                                                                                     | A skin that can take many shapes and poses, with 127 joints. No bones, muscles or organs | Keep it for later, if a body has to walk. Our muscles would not fit its skin without work  |
-| 4   | [Human Reference Atlas](https://humanatlas.io/), organs of a woman and a man                                   | CC BY 4.0, read [file by file](#licenses-read-at-the-source) for 38 of them                    | Good organs. Bones and muscles only in part                                              | The start for [a woman's body](#a-second-body-of-a-woman)                                  |
+| 4   | [Human Reference Atlas](https://humanatlas.io/), organs of a woman and a man                                   | CC BY 4.0, read [file by file](#licenses-read-at-the-source) for 38 of them                    | Good organs. Bones and muscles only in part                                              | Not needed for [the woman's bones](#a-second-body-of-a-woman). A source for her organs                                  |
 | 5   | [NIH 3D](https://3d.nih.gov/), "Human Skeleton" 3DPX-016838                                                    | CC BY by its page                                                                              | Bones only                                                                               | Not used. The page does not say what the shapes were made from                             |
 | 6   | [Open Anatomy](https://www.openanatomy.org/)                                                                   | No clear license found on its pages                                                            | Atlases of single regions                                                                | Not used                                                                                   |
 | 7   | [Z-Anatomy](https://www.z-anatomy.com/) and [Open3DModel](https://anatomytool.org/open3dmodel)                 | CC BY-SA 4.0. Z-Anatomy also has parts that may not be sold                                    | The most complete of all, built on BodyParts3D                                           | **Not allowed.** Share-alike does not go with our [license rules](../licensing.md)         |
@@ -96,11 +96,12 @@ This follows [the art direction](../design/art-direction.md#bodies-and-people).
 | -------------------- | ----------------- | --------------------------------------------------------------------------------- |
 | K to 2               | None yet          | See below                                                                         |
 | 3 to 5               | `body-and-bones`  | The dressed body and its bones, in shorter and plainer words. No muscles anywhere |
+| 3 and up             | `woman-body-and-bones` | A woman, dressed, and her bones. No muscles and no organs |
 | 6 and up, and adults | `human-body`      | All five views                                                                    |
 | 6 and up, and adults | `body-and-organs` | The dressed body, its bones and its organs. No muscles but the diaphragm          |
 | 6 and up, and adults | `bending-arm`     | One arm, with its skin, muscles and bones                                         |
 
-A model has one set of views and texts for everyone, so a course for grades 3 to 5 must use `body-and-bones`. None of the four models has had its review ([#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141)), so a course that uses one cannot be published yet.
+A model has one set of views and texts for everyone, so a course for grades 3 to 5 must use `body-and-bones` or `woman-body-and-bones`. None of the five models has had its review ([#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141)), so a course that uses one cannot be published yet.
 
 **`body-and-bones`** ([#1137](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1137)) is made by `art/study/body-and-bones.ts` from the same `human-body.bin.gz`. Without the muscles there is room for finer bones on slow devices, and three more parts can be told apart: the breastbone with its cartilage, the collarbones and the shoulder blades. It has 19 parts and draw calls.
 
@@ -160,7 +161,41 @@ No nurse, doctor or anatomy teacher has looked at it.
 
 ## A second body, of a woman
 
-Report for issue [#1140](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1140), 29 December 2026. All bodies so far are one man, because BodyParts3D has nobody else.
+Report for issue [#1140](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1140), 29 December 2026. All other bodies are one man, because BodyParts3D has nobody else.
+
+The owner chose the first way, and she is built: the study model `woman-body-and-bones` ([#1259](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1259)).
+
+![The woman from the front: complete, transparent, cut open and bones](reference/study-model/images/woman-body-and-bones.jpg)
+
+To see her, run `npm run dev` and open `/docs/environments/reference/study-model/?model=woman-body-and-bones&detail=high`. No course uses her yet.
+
+| Tier   | Download | Triangles | Draw calls |
+| ------ | -------- | --------- | ---------- |
+| Low | 102 KB | 9,916 | 19 |
+| Medium | 603 KB | 59,929 | 19 |
+| High | 1,828 KB | 181,582 | 19 |
+
+### How she was made
+
+The scan alone was enough. It shows more than the report below expected: her whole arms and hands, except for the outer side of both elbows. The files of the University of Denver and the Human Reference Atlas were not needed. The scripts and how to run them are in [`art/study/woman/`](../../art/study/woman/README.md).
+
+| Part | Where it comes from |
+| --- | --- |
+| Bones, rib cartilage | Her scan, 1 millimeter fine. 16 gaps between a rib and its cartilage are bridged by us, because the scan is too pale there |
+| Elbows | The outer side lies outside the scan. The left one is completed with the bones of the man's model, stretched to fit hers |
+| Right arm | Her left one mirrored, down to the wrist. The hand is her own right hand |
+| Teeth | The lower ones are hers. She had no upper teeth left, so they are the man's, a little smaller |
+| Pose | She lay on her back, with her hands on her belly and her mouth a little open. Arms, feet and jaw are turned in their joints, and the thighs spread by 2 degrees. Her hips lay a little askew, so the lower legs are moved by up to 2.5 millimeters to bring both feet to the floor |
+| Outline of trunk, legs and feet | Her scan, made smoother, up to 13% narrower at the waist, and rounder at the back, which was flat from lying. She was heavy for her height, and the [art direction](../design/art-direction.md) wants an invented adult |
+| Outside of arms and hands | Ours, laid around her bones |
+| Face | Invented. It starts from the invented face of the man, changed and fitted to her skull. It is not what she looked like |
+| Hair, sportswear, colors | Ours. The skin below the clothes is not stored anywhere in this repository, except for a strip of up to 4 centimeters along the edges |
+
+**What to check with someone who knows anatomy** ([#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141)): the joined ribs and cartilage, the elbows, the stance of the feet, and the way the jaw closes.
+
+**Left out:** muscles, because no source has all of hers. Organs, because this scan does not tell them apart well enough. They would have to come from the Human Reference Atlas, whose files are free to use and belong to the same woman. Reproductive organs stay out of every body model until the owner decides otherwise.
+
+The rest of this section is the report from before she was built.
 
 **Recommendation: build her from the Visible Human Female**, the scans of one woman that the US National Library of Medicine gives to everyone. Three sources with licenses that we allow describe this same woman, so their pieces should fit each other. Two organs of the atlas are not hers: the brain comes from the Allen brain atlas, resized to fit, and the large bowel was shaped by hand along the way that hers takes.
 
@@ -168,7 +203,7 @@ Report for issue [#1140](https://github.com/rmcveyhsawaknow/adaptive-educator/is
 
 |     | Way | What it gives | What speaks against it |
 | --- | --- | --- | --- |
-| 1 | **The Visible Human Female, put together.** Organs, skin, knees and breastbone from the Human Reference Atlas. Pelvis, tailbone, legs and feet from the University of Denver. Skull, ribs, spine and arms made by us from the CT scan of the library | Real shapes of a real woman, and our own script for what is missing | About as much work as the first body. The shapes from the scan need cleaning. **There are muscles for the hips and legs only**, so she could match `body-and-bones` and `body-and-organs`, but not `human-body`. Whether the scan has the whole arms and hands is not known. She was 59 years old and heavy for her height, so the outside should come out plainer than the scan, and the face has to be invented, as on the man, because the [art direction](../design/art-direction.md) wants an invented adult and never a real person |
+| 1 | **The Visible Human Female, put together.** Organs, skin, knees and breastbone from the Human Reference Atlas. Pelvis, tailbone, legs and feet from the University of Denver. Skull, ribs, spine and arms made by us from the CT scan of the library | Real shapes of a real woman, and our own script for what is missing | About as much work as the first body. The shapes from the scan need cleaning. **There are muscles for the hips and legs only**, so she could match `body-and-bones` and `body-and-organs`, but not `human-body`. It was not known then whether the scan has the whole arms and hands. She was 59 years old and heavy for her height, so the outside should come out plainer than the scan, and the face has to be invented, as on the man, because the [art direction](../design/art-direction.md) wants an invented adult and never a real person |
 | 2 | **Change the shapes that we have.** Narrower shoulders, a wider pelvis with a wider angle in front, less height | Everything fits at once, with all muscles. No new license | A man's bones, bent. The pelvis, which differs most, would be our invention. It must not be shown as a woman's skeleton before someone who teaches anatomy has agreed |
 | 3 | **MHR for the outside**, with bones of way 1 or 2 inside | A smooth body in many shapes, under Apache 2.0 | It has no bones, so they would have to be fitted to its joints by hand. Its page does not say in so many words that the license also covers the shape files |
 
@@ -192,7 +227,7 @@ The pages on NIH 3D that were read:
 
 **Not read:** the pages of the woman's heart, liver, spleen, bladder and pelvis. They were not found, or did not open. For them only the sentence in the library's list is known, and its newer pages, on `purl.humanatlas.io`, did not open either. Old pages of version 1.2 say "All Rights Reserved" at the bottom, against the list. So take the files from NIH 3D, where each page names its license, and read the page of every file before it is used.
 
-No file was downloaded, so nothing is known yet about how good the shapes are.
+None of these atlas or Denver files was downloaded, so nothing is known about how good their shapes are.
 
 ### Skin color
 
@@ -205,7 +240,6 @@ A model of a person, or of an arm, has `"person": true` in its file. In 3D, a bu
 
 ## Next steps
 
-1. [#1259](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1259): build the second body, of a woman
-2. [#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141): review the models, with someone who teaches or works with anatomy
+1. [#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141): review the models, with someone who teaches or works with anatomy
 
 The choice of one fixed person, dressed, without camera or editor, was made in the plan. A body that shows reproductive organs still needs the owner's decision.
