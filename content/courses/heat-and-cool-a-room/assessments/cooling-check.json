@@ -695,7 +695,7 @@
       "difficulty": 1.7,
       "points": 10,
       "sources": ["lowes", "epa-cert", "achr-coil", "achr-charge", "hphvac-pressure"],
-      "goal": "The room is at 80 °F, and it stays warm. The air filter is new. The numbers for this bench are:\n\n- *No fault:* 120 and 340 psi, air out at 60 °F.\n- *Dirty outdoor coil:* 135 and 460 psi, 66 °F.\n- *Full filter:* 95 and 300 psi, 52 °F.\n- *Low refrigerant:* 85 and 260 psi, 70 °F.\n\nOn this bench, you may use the gauges. On a real unit, only a certified technician may. There, you would also shut it down at the thermostat, lock the cut-off, and try to start it before you touch it.\n\nProtect yourself, and ask for 70 °F. Measure the air first, and then both pressures. Fix what a helper may fix, and stay safe. Look closely at the unit before you touch it. Then measure the pressures again. If the numbers now fit a fault that is not yours to fix, leave the outdoor unit without power for the technician. Look closely at it once more, to be sure that it stands still.",
+      "goal": "The room is at 80 °F, and it stays warm. The air filter is new. The numbers for this bench are:\n\n- *No fault:* 120 and 340 psi, air out at 60 °F.\n- *Dirty outdoor coil:* 135 and 460 psi, 66 °F.\n- *Full filter:* 95 and 300 psi, 52 °F.\n- *Low refrigerant:* 85 and 260 psi, 70 °F.\n\nOn this bench, you may use the gauges. On a real unit, only a certified technician may. There, you would also shut it down at the thermostat, lock the cut-off, and try to start it before you touch it.\n\nProtect yourself, and ask for 70 °F. Measure the air first, and then both pressures. Fix what a helper may fix, and stay safe. Look closely at the unit before you touch it. Then measure the pressures again. If the numbers now fit a fault that is not yours to fix, leave the outdoor unit without power for the technician. Look closely at it once more, to be sure that it stands still. Without glasses and gloves, or if the unit has power when you clean it or leave it, the test is not passed.",
       "materials": [
         {
           "id": "outdoor-unit",
@@ -765,7 +765,8 @@
               "target": "glasses",
               "check": {
                 "type": "done"
-              }
+              },
+              "critical": true
             },
             {
               "id": "t-gloves",
@@ -774,7 +775,8 @@
               "target": "gloves",
               "check": {
                 "type": "done"
-              }
+              },
+              "critical": true
             },
             {
               "id": "t-cool",
@@ -829,16 +831,17 @@
           "steps": [
             {
               "id": "t-off",
-              "instruction": "Make the unit safe.",
+              "instruction": "Make the outdoor unit safe.",
               "action": "switch-off",
               "target": "power-box",
               "check": {
                 "type": "done"
-              }
+              },
+              "critical": true
             },
             {
               "id": "t-still",
-              "instruction": "Check that it is safe.",
+              "instruction": "Check that the outdoor unit is safe before you clean it.",
               "action": "inspect",
               "target": "outdoor-unit",
               "check": {
@@ -855,7 +858,9 @@
                   "feedback": "The cut-off is on, and the fan of the outdoor unit can turn. Switch the cut-off off, and look again."
                 }
               ],
-              "feedback": "First the cut-off, then a close look: does the fan stand still?"
+              "feedback": "First the cut-off, then a close look: does the fan stand still?",
+              "until": ["power-box"],
+              "critical": true
             },
             {
               "id": "t-brush",
@@ -903,12 +908,14 @@
           "steps": [
             {
               "id": "t-leave-off",
-              "instruction": "Leave the outdoor unit as the numbers ask for.",
+              "instruction": "Leave the outdoor unit without power for the technician.",
               "action": "switch-off",
               "target": "power-box",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true,
+              "critical": true
             },
             {
               "id": "t-see-still",

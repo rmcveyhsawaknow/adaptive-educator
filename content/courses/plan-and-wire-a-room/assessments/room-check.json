@@ -628,7 +628,7 @@
       "difficulty": 2.5,
       "points": 10,
       "sources": ["cfr-333", "fluke-isolation", "fluke-outlets"],
-      "goal": "Two outlets for a workbench, a left one and a right one. Both always have power, and both have a ground. Work as safely as on a real circuit. Use the meter twice at each outlet: first read hot to neutral, then hot to ground. Leave the board dead, and prove it.",
+      "goal": "Two outlets for a workbench, a left one and a right one. Both always have power, and both have a ground. Work as safely as on a real circuit. Use the meter twice at each outlet: first read hot to neutral, then hot to ground. Leave the board dead, and prove it. Without safety glasses, your own lock, a board that you proved dead before the work, and a dead board at the end, the test is not passed.",
       "materials": [
         {
           "id": "board",
@@ -692,7 +692,8 @@
               "target": "glasses",
               "check": {
                 "type": "done"
-              }
+              },
+              "critical": true
             },
             {
               "id": "lock-on",
@@ -702,7 +703,8 @@
               "to": "panel",
               "check": {
                 "type": "done"
-              }
+              },
+              "critical": true
             },
             {
               "id": "check-meter",
@@ -721,7 +723,7 @@
             },
             {
               "id": "prove-dead",
-              "instruction": "Show that the board is dead.",
+              "instruction": "Show that the board is dead before you work on it.",
               "action": "measure",
               "target": "board",
               "with": "meter",
@@ -732,7 +734,9 @@
                 "max": 1,
                 "unit": "V"
               },
-              "feedback": "There is still voltage on the board. Check the breaker."
+              "feedback": "There is still voltage on the board. Check the breaker.",
+              "until": ["panel"],
+              "critical": true
             },
             {
               "id": "meter-again",
@@ -957,7 +961,7 @@
             },
             {
               "id": "kill",
-              "instruction": "Cut the power.",
+              "instruction": "Cut the power at the end.",
               "action": "switch-off",
               "target": "panel",
               "check": {
@@ -965,11 +969,13 @@
                 "property": "on",
                 "value": false
               },
-              "feedback": "The breaker is still on."
+              "feedback": "The breaker is still on.",
+              "stays": true,
+              "critical": true
             },
             {
               "id": "dead-again",
-              "instruction": "Show that the board is dead.",
+              "instruction": "Show that the board is dead when you leave it.",
               "action": "measure",
               "target": "board",
               "with": "meter",
@@ -980,7 +986,10 @@
                 "max": 1,
                 "unit": "V"
               },
-              "feedback": "There is still voltage on the board."
+              "feedback": "There is still voltage on the board.",
+              "until": ["panel"],
+              "stays": true,
+              "critical": true
             },
             {
               "id": "meter-last",

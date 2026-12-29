@@ -610,7 +610,7 @@
       "difficulty": 3.2,
       "points": 10,
       "sources": ["achr-pillars", "lowes", "osha-3120", "epa-cert", "cfr-tech", "esco-safety"],
-      "goal": "The room is at 80 °F, and it stays warm. The numbers for this bench are:\n\n- *No fault:* 120 and 340 psi, air out at 60 °F.\n- *Dirty outdoor coil:* 135 and 460 psi, 66 °F.\n- *Full filter:* 95 and 300 psi, 52 °F.\n- *Low refrigerant:* 85 and 260 psi, 70 °F.\n\nMore than one thing is wrong. On a real unit, only a certified technician connects gauges, or a registered apprentice with one close by. There, you also cut the power of the indoor unit before you open it, lock the cut-off, and try to start the unit. Even without power, parts inside can hold a dangerous charge. Clean the fins from outside, and leave the electrical cover closed.\n\nProtect yourself, and ask for 70 °F. Measure the air, and then both pressures. Then do the outdoor unit: cut it off, look closely at it, clean the fins, and switch it on again. Measure both pressures. Next, set the thermostat to 85 °F, change the filter, and ask for 70 °F again. Measure both pressures a last time. If the numbers now fit work for a certified technician, leave the outdoor unit without power. Look closely at it once more, to be sure that it stands still.",
+      "goal": "The room is at 80 °F, and it stays warm. The numbers for this bench are:\n\n- *No fault:* 120 and 340 psi, air out at 60 °F.\n- *Dirty outdoor coil:* 135 and 460 psi, 66 °F.\n- *Full filter:* 95 and 300 psi, 52 °F.\n- *Low refrigerant:* 85 and 260 psi, 70 °F.\n\nMore than one thing is wrong. On a real unit, only a certified technician connects gauges, or a registered apprentice with one close by. There, you also cut the power of the indoor unit before you open it, lock the cut-off, and try to start the unit. Even without power, parts inside can hold a dangerous charge. Clean the fins from outside, and leave the electrical cover closed.\n\nProtect yourself, and ask for 70 °F. Measure the air, and then both pressures. Then do the outdoor unit: cut it off, look closely at it, clean the fins, and switch it on again. Measure both pressures. Next, set the thermostat to 85 °F, change the filter, and ask for 70 °F again. Measure both pressures a last time. If the numbers now fit work for a certified technician, leave the outdoor unit without power. Look closely at it once more, to be sure that it stands still. Without glasses and gloves, or if the outdoor unit has power when you clean it or leave it, the test is not passed.",
       "materials": [
         {
           "id": "outdoor-unit",
@@ -683,7 +683,8 @@
               "target": "glasses",
               "check": {
                 "type": "done"
-              }
+              },
+              "critical": true
             },
             {
               "id": "t-gloves",
@@ -692,7 +693,8 @@
               "target": "gloves",
               "check": {
                 "type": "done"
-              }
+              },
+              "critical": true
             },
             {
               "id": "t-cool",
@@ -752,11 +754,12 @@
               "target": "power-box",
               "check": {
                 "type": "done"
-              }
+              },
+              "critical": true
             },
             {
               "id": "t-still",
-              "instruction": "Check that it is safe.",
+              "instruction": "Check that the outdoor unit is safe before you clean it.",
               "action": "inspect",
               "target": "outdoor-unit",
               "check": {
@@ -773,7 +776,9 @@
                   "feedback": "The cut-off is on, and the fan of the outdoor unit can turn. Switch the cut-off off, and look again."
                 }
               ],
-              "feedback": "First the cut-off, then a close look: does the fan stand still?"
+              "feedback": "First the cut-off, then a close look: does the fan stand still?",
+              "until": ["power-box"],
+              "critical": true
             },
             {
               "id": "t-brush",
@@ -881,12 +886,14 @@
           "steps": [
             {
               "id": "t-leave-off",
-              "instruction": "Leave the outdoor unit as the numbers ask for.",
+              "instruction": "Leave the outdoor unit without power for the technician.",
               "action": "switch-off",
               "target": "power-box",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true,
+              "critical": true
             },
             {
               "id": "t-see-still",

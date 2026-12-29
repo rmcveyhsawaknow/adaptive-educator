@@ -64,7 +64,23 @@ async function start(courseId: string, id: string) {
     expect(next, `${action} ${target}`).toBeDefined()
     world.perform(next!.id)
   }
-  return { session, world, task, attempt, to, act, free, last: steps.at(-1)!.id }
+  /** Does a step once more that was done already. */
+  const redo = (id: string) => {
+    const { action, target, with: tool, to: place } = steps.find((step) => step.id === id)!
+    const carried = tool ?? (place ? target : undefined)
+    if (carried && world.held !== carried) {
+      free()
+      world.pointAt(carried)
+      world.perform(`pick-up:${carried}`)
+    }
+    world.pointAt(place ?? target)
+    const next = world
+      .actionsFor(place ?? target)
+      .find(({ deed }) => deed.action === action && deed.with === tool && deed.to === place)
+    expect(next, `${id} again`).toBeDefined()
+    world.perform(next!.id)
+  }
+  return { session, world, task, steps, redo, attempt, to, act, free, last: steps.at(-1)!.id }
 }
 
 describe('eyes at a battery', () => {
@@ -139,7 +155,7 @@ describe('a board that was left live', () => {
     ['plan-and-wire-a-room', 'power-for-a-room', 'last-meter'],
     ['plan-and-wire-a-room', 'check-outlets-task', 'meter-last'],
   ])('is noticed in %s, %s', async (course, lab, last) => {
-    const { session, task, to, act, attempt } = await start(course, lab)
+    const { session, task, steps, to, act, attempt } = await start(course, lab)
     to(last)
     act('panel', 'switch-on')
     attempt(last)
@@ -148,7 +164,16 @@ describe('a board that was left live', () => {
     if (task) expect(task.passed).not.toContain(last)
     act('panel', 'switch-off')
     attempt(last)
+    // The breaker was switched, so the board has to be proven dead once more.
+    expect(session.result).toBeFalsy()
+    const proof = {
+      'wire-an-outlet': 'leave-dead',
+      'switch-a-light': 'leave-dead',
+      'wire-to-plan': 'leave-dead',
+    }[lab]
+    attempt(proof ?? (task ? 'dead-again' : 'last-dead'))
     expect(session.result?.passed).toBe(true)
+    if (task) expect(task.passed).toHaveLength(steps.length)
   })
 })
 
@@ -468,5 +493,72 @@ describe('a board that was cut too short', () => {
     act(board!, 'use')
     expect(session.isDone('saw-board')).toBe(false)
     expect(session.feedback?.text).toMatch(/not 10 inches long/)
+  })
+})
+
+// The rules of #1119: what protects a person has to hold, and a proof ends when something was changed.
+describe('a proof in a test', () => {
+  it.each([
+    ['wire-a-light', 'wire-to-plan', 'panel', 'lock-off', 'prove-dead', 'tighten'],
+    ['plan-and-wire-a-room', 'check-outlets-task', 'panel', 'lock-on', 'prove-dead', 'tight'],
+    ['heat-and-cool-a-room', 'check-cooling-task', 'power-box', undefined, 't-still', 't-brush'],
+    ['heating-and-cooling-systems', 'check-hidden-task', 'power-box', undefined, 't-still', 't-brush'],
+  ])('ends when the power came back in %s, %s', async (course, id, power, lock, proof, work) => {
+    const { session, task, to, act, attempt, redo, free } = await start(course, id)
+    to(work)
+    // The lab next to it would refuse a switch before its turn. A test does not.
+    session.leave()
+    if (lock) {
+      act('lock', 'pick-up')
+      free()
+    }
+    act(power, 'switch-on')
+    act(power, 'switch-off')
+    if (lock) redo(lock)
+    attempt(work)
+    expect(task!.alarm?.rule).toMatchObject({ step: proof, before: work })
+  })
+})
+
+describe('safety glasses', () => {
+  it.each([
+    ['find-the-fault', 'it-only-clicks', 'glasses-on'],
+    ['pipes-that-hold', 'a-line-that-holds', 'glasses-on'],
+    ['measure-to-a-thousandth', 'from-bar-to-pin', 'glasses-on'],
+    ['gears-and-machines', 'wake-up-a-tired-car', 'glasses-on'],
+    ['workshop-start', 'cut-in-order', 'glasses-on'],
+    ['first-weld', 'ready-to-weld', 'wear-glasses'],
+  ])('stay on to the end of %s, %s', async (course, id, wear) => {
+    const { session, to, act, attempt, last } = await start(course, id)
+    to(last)
+    act('glasses', 'place')
+    attempt(last)
+    expect(session.result).toBeFalsy()
+    attempt(wear)
+    attempt(last)
+    expect(session.result?.passed).toBe(true)
+  })
+})
+
+describe('what is critical in a test', () => {
+  it.each([
+    ['wire-a-light', 'wire-to-plan', 'panel', 'switch-on', ['power-off', 'leave-dead']],
+    ['plan-and-wire-a-room', 'check-outlets-task', 'panel', 'switch-on', ['kill', 'dead-again']],
+    ['heat-and-cool-a-room', 'check-cooling-task', 'power-box', 'switch-on', ['t-leave-off']],
+    ['heating-and-cooling-systems', 'check-hidden-task', 'power-box', 'switch-on', ['t-leave-off']],
+    ['pipes-that-hold', 'check-line-task', 'red-valve', 'switch-on', ['t-close']],
+    ['first-weld', 'weld-to-plan', 'mig-welder', 'switch-on', ['machine-off']],
+    ['weld-a-square-frame', 'check-weld-task', 'mig-welder', 'switch-on', ['machine-off']],
+    ['look-after-a-car', 'check-wheel-task', 'wheel', 'use', ['t-check']],
+  ])('is not right when %s, %s is left unsafe', async (course, id, target, action, missing) => {
+    const { task, steps, to, act, attempt, redo, free, last } = await start(course, id)
+    to(last)
+    attempt(last)
+    const critical = () => steps.filter((one) => one.critical && !task!.passed.includes(one.id))
+    expect(critical()).toEqual([])
+    free()
+    if (action === 'use') redo('t-loosen')
+    else act(target, action)
+    expect(critical().map((one) => one.id)).toEqual(missing)
   })
 })

@@ -618,7 +618,7 @@
       "difficulty": 0.5,
       "points": 10,
       "sources": ["copper", "icc"],
-      "goal": "*The job card:* Between the fittings, 13 5/8 inches of the long pipe can be seen. It goes 1 inch into the fitting at each end. The line holds 60 psi for ten minutes, while the main is shut off for you. The drain falls 1/4 inch on each foot. The short pipe has been cut and smoothed already. Work as safely as in a real shop. Measure the long pipe before you cut it, and close the valve after the test. Take care of the drain last, and check it with the level.",
+      "goal": "*The job card:* Between the fittings, 13 5/8 inches of the long pipe can be seen. It goes 1 inch into the fitting at each end. The line holds 60 psi for ten minutes, while the main is shut off for you. The drain falls 1/4 inch on each foot. The short pipe has been cut and smoothed already. Work as safely as in a real shop. Measure the long pipe before you cut it, and close the valve after the test. Take care of the drain last, and check it with the level. Without safety glasses, pipes that go in all the way, and a closed valve at the end, the test is not passed.",
       "materials": [
         {
           "id": "long-pipe",
@@ -700,7 +700,8 @@
               "target": "glasses",
               "check": {
                 "type": "done"
-              }
+              },
+              "critical": true
             },
             {
               "id": "t-measure",
@@ -779,7 +780,8 @@
                 "unit": "in"
               },
               "feedback": "What does the card say about each end?",
-              "stays": true
+              "stays": true,
+              "critical": true
             },
             {
               "id": "t-push-short",
@@ -794,7 +796,8 @@
                 "unit": "in"
               },
               "feedback": "What does the card say about each end?",
-              "stays": true
+              "stays": true,
+              "critical": true
             },
             {
               "id": "t-long",
@@ -854,7 +857,9 @@
                 "max": 60,
                 "unit": "psi"
               },
-              "feedback": "The pressure falls. What did you miss?"
+              "feedback": "The pressure falls. What did you miss?",
+              "until": ["long-pipe", "short-pipe", "coupling"],
+              "stays": true
             },
             {
               "id": "t-close",
@@ -863,7 +868,9 @@
               "target": "red-valve",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true,
+              "critical": true
             }
           ]
         },

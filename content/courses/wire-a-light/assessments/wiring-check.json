@@ -440,7 +440,7 @@
       "explanation": "The breaker is locked. The meter is checked on a live outlet before and after the board is proved dead. Only then do wires go in. The switch cuts the hot wire. Before the power comes on, all screws are tight, the tools are away, and everyone knows. The lock comes off last. With the light off and the breaker on, the lamp holder shows 0 volts to ground. At the end the board is dead again, and the meter shows it.",
       "difficulty": 2.4,
       "points": 6,
-      "goal": "A tested light circuit with the switch in the right wire. The lamp holder is dead when the light is off, and the board is dead when you leave it.",
+      "goal": "A tested light circuit with the switch in the right wire. The lamp holder is dead when the light is off, and the board is dead when you leave it. Without safety glasses, your own lock, a board that you proved dead before the work, and a dead board at the end, the test is not passed.",
       "materials": [
         {
           "id": "board",
@@ -509,7 +509,8 @@
               "target": "glasses",
               "check": {
                 "type": "done"
-              }
+              },
+              "critical": true
             },
             {
               "id": "lock-off",
@@ -519,7 +520,8 @@
               "to": "panel",
               "check": {
                 "type": "done"
-              }
+              },
+              "critical": true
             },
             {
               "id": "check-meter",
@@ -538,7 +540,7 @@
             },
             {
               "id": "prove-dead",
-              "instruction": "Show that the board is dead.",
+              "instruction": "Show that the board is dead before you work on it.",
               "action": "measure",
               "target": "board",
               "with": "meter",
@@ -550,7 +552,9 @@
                 "unit": "V"
               },
               "feedback": "There is still voltage on the board. Check the breaker.",
-              "hint": "Hot to neutral, and hot to ground."
+              "hint": "Hot to neutral, and hot to ground.",
+              "until": ["panel"],
+              "critical": true
             },
             {
               "id": "meter-again",
@@ -731,11 +735,13 @@
                 "type": "equals",
                 "property": "on",
                 "value": false
-              }
+              },
+              "stays": true,
+              "critical": true
             },
             {
               "id": "leave-dead",
-              "instruction": "Show that it is dead.",
+              "instruction": "Show that the board is dead when you leave it.",
               "action": "measure",
               "target": "board",
               "with": "meter",
@@ -747,7 +753,10 @@
                 "unit": "V"
               },
               "feedback": "There is still voltage. Is the breaker off?",
-              "hint": "Use the meter."
+              "hint": "Use the meter.",
+              "until": ["panel"],
+              "stays": true,
+              "critical": true
             },
             {
               "id": "meter-last",

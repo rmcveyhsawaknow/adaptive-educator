@@ -420,7 +420,7 @@
       "explanation": "At 1 amp for each thousandth of an inch, 0.100 inch steel starts at 100 amps. The gear and the extractor come before the arc. A steady 15 inches a minute gives an even bead.",
       "difficulty": 2.4,
       "points": 6,
-      "goal": "One even bead on 0.100 inch steel, made at the right current and with no unsafe step.",
+      "goal": "One even bead on 0.100 inch steel, made at the right current and with no unsafe step. Without a fire check, glasses, jacket, helmet, gloves, the fume extractor, and a welder that is off at the end, the test is not passed.",
       "materials": [
         {
           "id": "mig-welder",
@@ -489,7 +489,8 @@
               "target": "extinguisher",
               "check": {
                 "type": "done"
-              }
+              },
+              "critical": true
             },
             {
               "id": "check-machine",
@@ -508,7 +509,8 @@
               "check": {
                 "type": "done"
               },
-              "hint": "Look at the gear wall."
+              "hint": "Look at the gear wall.",
+              "critical": true
             }
           ]
         },
@@ -541,7 +543,8 @@
               "target": "jacket",
               "check": {
                 "type": "done"
-              }
+              },
+              "critical": true
             },
             {
               "id": "wear-helmet",
@@ -550,7 +553,8 @@
               "target": "helmet",
               "check": {
                 "type": "done"
-              }
+              },
+              "critical": true
             },
             {
               "id": "wear-gloves",
@@ -559,7 +563,8 @@
               "target": "gloves",
               "check": {
                 "type": "done"
-              }
+              },
+              "critical": true
             }
           ]
         },
@@ -589,7 +594,8 @@
                 "type": "equals",
                 "property": "on",
                 "value": true
-              }
+              },
+              "critical": true
             },
             {
               "id": "machine-on",
@@ -666,7 +672,9 @@
                 "type": "equals",
                 "property": "on",
                 "value": false
-              }
+              },
+              "stays": true,
+              "critical": true
             },
             {
               "id": "last-look",
