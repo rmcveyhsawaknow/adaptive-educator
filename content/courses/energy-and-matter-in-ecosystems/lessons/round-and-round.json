@@ -1,0 +1,306 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "round-and-round",
+  "title": "Round and round",
+  "summary": "Balance the nitrogen and the water of a forest, and see what happens when trees are cut.",
+  "skills": ["science.ecology.nutrient-cycles"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-nep",
+        "type": "numeric",
+        "skills": ["science.ecology.nutrient-cycles"],
+        "prompt": "On a hectare, plants catch 11 tons of carbon a year. They breathe out 6, and rot sets 3.5 free. How many tons does the plot gain in a year?",
+        "answer": 1.5,
+        "unit": "tons",
+        "hints": [
+          {
+            "text": "One line in, and two lines out.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "11 − 6 − 3.5 = 1.5.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "You left out the rot."
+          },
+          {
+            "answer": 7.5,
+            "feedback": "You left out what the plants breathe out."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hungry",
+      "type": "text",
+      "title": "Hungry in a sea of nitrogen",
+      "body": "Air is 78% nitrogen, and still plants go hungry for it. The two atoms in nitrogen gas hold on to each other so tightly that plants can’t part them. Only some bacteria can. This is **fixation**. Some of them live in the roots of beans, clover or alder. A little more useful nitrogen falls with rain and dust, much of it from engines and farms.",
+      "sources": ["sdsu-n", "osu-alder", "nadp"]
+    },
+    {
+      "id": "uptake",
+      "type": "scene",
+      "title": "Used again and again",
+      "cue": "play",
+      "target": "nitrogen",
+      "model": "forest-plot",
+      "view": "cutaway",
+      "step": "nitrogen-up",
+      "body": "Where does a forest get its nitrogen, then? Mostly from itself. When fungi and bacteria rot dead leaves, they set nitrogen free in a form that roots can take in. This is **mineralization**. Many roots get help: fine threads of fungi are joined to them, and bring in water and nutrients from farther away. Follow the orange balls from the dark soil into the roots, and up to new leaves.",
+      "sources": ["hb-nitrogen", "hb-soil-life"]
+    },
+    {
+      "id": "nitrogen",
+      "type": "image",
+      "title": "A tight circle",
+      "image": {
+        "src": "media/nitrogen.svg",
+        "alt": "Table of nitrogen on a hectare in a year: 6 kilograms fall from the air, plants take up 75, and less than 1.5 leave with the stream."
+      },
+      "body": "Look at the numbers of Hubbard Brook. In a year, plants take up about 75 kilograms on each hectare, but only about 6 come from the air. In recent years, less than 1.5 kilograms left with the stream. So nearly all that the plants use goes round inside the forest. Trees even save it: before a leaf falls, they pull much of its nitrogen back. (6 kilograms come in, and less than 1.5 leave. Where the rest stays is still being studied.)",
+      "sources": ["hb-nitrogen"]
+    },
+    {
+      "id": "loss",
+      "type": "text",
+      "title": "Two leaks",
+      "body": "Two leaks stay open. Bacteria turn ammonium into nitrate. Nitrate does not stick to clay, so water carries it down and away. This is **leaching**. And in wet soil without air, other bacteria turn nitrate back into nitrogen gas. This is **denitrification**. Farmers know both leaks: they lose fertilizer through them.",
+      "sources": ["sdsu-n"]
+    },
+    {
+      "id": "cut",
+      "type": "text",
+      "title": "A valley without trees",
+      "body": "What do trees do for this circle? In the 1960s, scientists tried it out at Hubbard Brook. They cut all the trees in one small valley, left them lying, and kept new plants away with weed killer. The stream carried 39% more water in the first year. Its nitrate was 41 times as high as before, and 56 times in the second year. Rot went on, but no roots were there to take the nitrogen in.",
+      "sources": ["hb-cut", "hb-valley"]
+    },
+    {
+      "id": "water",
+      "type": "scene",
+      "title": "Up through the wood",
+      "cue": "play",
+      "target": "water",
+      "model": "forest-plot",
+      "view": "cutaway",
+      "step": "water-up",
+      "body": "Water has its own books. Of the rain and snow that fall on Hubbard Brook, about 60% runs off in the stream. The other 40% goes back into the air, much of it through the trees: up through the pale sapwood, and out of the leaves. A single large oak can give off 151,000 liters in a year. So it makes sense that the stream swelled when the trees were gone.",
+      "sources": ["hb-water", "usgs-et"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "1,300 millimeters of rain and snow fall on a valley in a year. 60% leaves with the stream. The trees are cut, and the stream carries 25% more. How much water goes back into the air now, if the rain stays the same? (The numbers are made up.)",
+      "work": [
+        "Stream before: 0.6 × 1,300 = 780 millimeters.",
+        "Stream after: 780 × 1.25 = 975 millimeters.",
+        "Back into the air: 1,300 − 975 = 325 millimeters."
+      ],
+      "answer": "325 millimeters, compared with 520 before. What does not go up must run down."
+    },
+    {
+      "id": "try-water",
+      "type": "check",
+      "title": "Keep two books",
+      "item": {
+        "id": "water-one",
+        "type": "numeric",
+        "skills": ["science.ecology.nutrient-cycles"],
+        "prompt": "900 millimeters of rain fall on a forest in a year. 35% goes back into the air. The rest leaves with the stream. How many millimeters leave with the stream?",
+        "answer": 585,
+        "unit": "millimeters",
+        "hints": [
+          {
+            "text": "Which share is left for the stream?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "100% − 35% = 65%, and 0.65 × 900 = 585.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 315,
+            "feedback": "This goes back into the air."
+          },
+          {
+            "answer": 865,
+            "feedback": "Take 35 *percent* off, and not 35 millimeters."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "n-easy",
+          "type": "numeric",
+          "skills": ["science.ecology.nutrient-cycles"],
+          "prompt": "8 kilograms of nitrogen fall on a hectare in a year. 3 leave with the stream, and nothing else moves. How many kilograms does the forest gain?",
+          "answer": 5,
+          "unit": "kilograms",
+          "hints": [
+            {
+              "text": "What comes in, and what goes out?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8 − 3 = 5.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 11,
+              "feedback": "The stream takes nitrogen away."
+            }
+          ]
+        },
+        {
+          "id": "n-share",
+          "type": "numeric",
+          "skills": ["science.ecology.nutrient-cycles"],
+          "prompt": "The plants on a hectare take up 80 kilograms of nitrogen a year. 6 kilograms come from the air, and all of that is taken up. The rest comes from rot. What percentage comes from rot?",
+          "answer": 92.5,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How many kilograms come from rot?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "80 − 6 = 74, and 74 ÷ 80 = 92.5%.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 74,
+              "feedback": "This is in kilograms. What part of 80 is it?"
+            },
+            {
+              "answer": 7.5,
+              "feedback": "This part comes from the air."
+            },
+            {
+              "answer": 0.925,
+              "feedback": "Write it in percent."
+            },
+            {
+              "answer": 93,
+              "feedback": "Give it exactly: 74 ÷ 80."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-cut",
+      "type": "check",
+      "title": "The open circle",
+      "item": {
+        "id": "why-nitrate",
+        "type": "choice",
+        "skills": ["science.ecology.nutrient-cycles"],
+        "prompt": "Why did so much nitrate leave the valley after the trees were cut?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rot went on, but no roots took the nitrogen in."
+          },
+          {
+            "id": "b",
+            "text": "Rain brought far more nitrogen in those years than ever before.",
+            "feedback": "The rain fell on the other valleys, too."
+          },
+          {
+            "id": "c",
+            "text": "The trees had made the nitrate and let go of it.",
+            "feedback": "Bacteria make nitrate from ammonium."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which part of the circle was missing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The circle was cut open at the roots.",
+        "difficulty": 2.9,
+        "sources": ["hb-cut"]
+      },
+      "others": [
+        {
+          "id": "fix-word",
+          "type": "choice",
+          "skills": ["science.ecology.nutrient-cycles"],
+          "prompt": "What do bacteria in the roots of beans do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They turn nitrate into gas.",
+              "feedback": "These are others, in wet soil."
+            },
+            {
+              "id": "b",
+              "text": "They make nitrogen gas useful for plants."
+            },
+            {
+              "id": "c",
+              "text": "They rot dead leaves and roots in the soil around the beans.",
+              "feedback": "This is the work of others."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does the nitrogen in a bean field come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This is fixation. It opens the store in the air.",
+          "difficulty": 2.4,
+          "sources": ["sdsu-n"]
+        },
+        {
+          "id": "control-valley",
+          "type": "choice",
+          "skills": ["science.ecology.nutrient-cycles"],
+          "prompt": "Next to the valley without trees was one that nobody touched. What was it good for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It gave the wood that was needed for the instruments of the study.",
+              "feedback": "No tree was cut there."
+            },
+            {
+              "id": "b",
+              "text": "It made up for the lost trees.",
+              "feedback": "This was not the reason."
+            },
+            {
+              "id": "c",
+              "text": "It showed what the weather alone would have done."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What if the next year had been very wet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Rain changes from year to year. Only the difference between the two valleys comes from the cutting.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What sets a biome”. Why is there a forest in one place and a desert in another?"
+    }
+  ]
+}

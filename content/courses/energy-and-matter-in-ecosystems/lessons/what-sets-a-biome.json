@@ -1,0 +1,309 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-sets-a-biome",
+  "title": "What sets a biome",
+  "summary": "Use temperature and rain to tell which biome a place has, on a map and up a mountain.",
+  "skills": ["science.ecology.biomes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-water",
+        "type": "numeric",
+        "skills": ["science.ecology.nutrient-cycles"],
+        "prompt": "1,200 millimeters of rain fall on a forest in a year. 45% goes back into the air. The rest leaves with the stream. How many millimeters leave with the stream?",
+        "answer": 660,
+        "unit": "millimeters",
+        "hints": [
+          {
+            "text": "Which share is left for the stream?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "100% − 45% = 55%, and 0.55 × 1,200 = 660.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 540,
+            "feedback": "This goes back into the air."
+          },
+          {
+            "answer": 1155,
+            "feedback": "Take 45 *percent* off, and not 45 millimeters."
+          }
+        ]
+      }
+    },
+    {
+      "id": "biome",
+      "type": "text",
+      "title": "The same picture twice",
+      "body": "Fly over the globe, and you see the same kinds of land again and again. Deserts in Africa and in Arizona look alike, though other species live there. A large region whose plants and animals fit its climate and its soil is a **biome**. Where a plant can live depends mostly on two things: warmth and water.",
+      "sources": ["radford", "nps-mountains"]
+    },
+    {
+      "id": "forests",
+      "type": "image",
+      "title": "Three kinds of forest",
+      "image": {
+        "src": "media/forests.svg",
+        "alt": "Rainforest: 20 to 25 °C, 2,000 to 10,000 mm of rain a year. Broadleaf forest: −30 to 30 °C, 750 to 1,500 mm. Conifers: −40 to 20 °C, 300 to 900 mm."
+      },
+      "body": "Start with the forests. Rainforests are warm all year and very wet. Broadleaf forests, like the one at Hubbard Brook, have hot summers, cold winters and rain all year, and they lose their leaves in fall. Conifers can stand longer cold and less rain. The temperatures go from the coldest days to the warmest ones. (Rain is in millimeters.)",
+      "sources": ["nasa-rain", "nasa-broadleaf", "nasa-conifer"]
+    },
+    {
+      "id": "open-land",
+      "type": "image",
+      "title": "Warmth and water",
+      "image": {
+        "src": "media/open-land.svg",
+        "alt": "Grassland: −20 to 30 °C, 500 to 900 mm of rain. Desert: 38 °C by day, −4 °C by night, about 250 mm. Tundra: −40 to 18 °C, 150 to 250 mm."
+      },
+      "body": "Now the land with few trees. Read the table by columns. For the desert, it gives a usual day and a usual night. Tundra gets no more rain than a desert, but it is cold, and below the surface the ground stays frozen all year. So the water can’t sink away, and little of it evaporates. The same 250 millimeters go with cactus in one place and with moss in the other. Rain alone tells you little.",
+      "sources": ["nasa-grass", "nasa-desert", "nasa-tundra"]
+    },
+    {
+      "id": "water-balance",
+      "type": "text",
+      "title": "Rain that is left",
+      "body": "What counts for a plant is not the rain, but the rain that is *left*. Warm air can take up much more water than cold air. So ask: how much falls, and how much could evaporate in a year? If more could evaporate than falls, the land is short of water. Trees need a surplus. Grass gets by with less. Scientists call this the **water balance**. In North America, it tells more about what grows in a place than temperature and rain do by themselves.",
+      "sources": ["usgs-balance"]
+    },
+    {
+      "id": "mountain",
+      "type": "image",
+      "title": "Up is like north",
+      "image": {
+        "src": "media/mountain.svg",
+        "alt": "A mountain in Colorado. From 5,600 feet: meadows and pines. From about 9,000 feet: conifers. Above 11,000 feet: tundra."
+      },
+      "body": "You don’t have to go to the Arctic to see tundra. In Rocky Mountain National Park, meadows and pines give way to a belt of conifers, and above about 11,000 feet to tundra. Temperature and moisture change with height, just as they change with distance from the equator. So a mountain shows in a few miles what takes a long journey north.",
+      "sources": ["nps-rocky", "nps-mountains"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Two weather stations each get 400 millimeters of rain a year. At station A, 1,500 millimeters could evaporate in a year. At station B, it is 300. Which one is short of water, and what grows there? (The numbers are made up.)",
+      "work": [
+        "A: 400 fall, and 1,500 could evaporate. The land dries out.",
+        "B: 400 fall, and 300 could evaporate. 100 are left over."
+      ],
+      "answer": "A is short of water, with dry grass and thorny shrubs. B is cool and has water left over, so conifers can grow. The rain is the same."
+    },
+    {
+      "id": "try-place",
+      "type": "check",
+      "title": "Which biome?",
+      "item": {
+        "id": "place-one",
+        "type": "choice",
+        "skills": ["science.ecology.biomes"],
+        "prompt": "A place has a mean of 24 °C in every month and 2,600 millimeters of rain, spread over the year. Which biome do you expect?",
+        "options": [
+          {
+            "id": "a",
+            "text": "desert",
+            "feedback": "There is far too much rain."
+          },
+          {
+            "id": "b",
+            "text": "rainforest"
+          },
+          {
+            "id": "c",
+            "text": "tundra",
+            "feedback": "It is far too warm."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare both numbers with the table.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is warm and wet all year.",
+        "difficulty": 2.9,
+        "sources": ["nasa-rain"]
+      },
+      "others": [
+        {
+          "id": "place-easy",
+          "type": "choice",
+          "skills": ["science.ecology.biomes"],
+          "prompt": "It is below 0 °C for eight months of the year, and 200 millimeters of rain and snow fall. Even in the warmest month, the mean stays below 10 °C. Which biome do you expect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "desert",
+              "feedback": "Little rain fits, but what about the cold?"
+            },
+            {
+              "id": "b",
+              "text": "rainforest",
+              "feedback": "It is neither warm nor wet."
+            },
+            {
+              "id": "c",
+              "text": "tundra"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look at the temperature first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is cold and gets little rain or snow.",
+          "difficulty": 2.4,
+          "sources": ["nasa-tundra"]
+        },
+        {
+          "id": "place-balance",
+          "type": "choice",
+          "skills": ["science.ecology.biomes"],
+          "prompt": "Place A gets 600 millimeters of rain a year, and 1,400 could evaporate. Place B gets 500, and 350 could evaporate. Where is a closed forest more likely?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in B"
+            },
+            {
+              "id": "b",
+              "text": "in A",
+              "feedback": "More rain falls there, but the air takes it all back."
+            },
+            {
+              "id": "c",
+              "text": "in both alike",
+              "feedback": "Look at what is left."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How much rain is left over?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In B, 150 millimeters are left over. In A, water is short.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "try-mountain",
+      "type": "check",
+      "title": "On the mountain",
+      "item": {
+        "id": "mountain-top",
+        "type": "choice",
+        "skills": ["science.ecology.biomes"],
+        "prompt": "A mountain stands near the equator, in the rainforest. Its top is 5,000 meters high. What do you expect up there?",
+        "options": [
+          {
+            "id": "a",
+            "text": "rainforest up to the top, because the equator is near",
+            "feedback": "It gets cold up there."
+          },
+          {
+            "id": "b",
+            "text": "low plants, as in the tundra"
+          },
+          {
+            "id": "c",
+            "text": "desert, because it is nearer to the sun",
+            "feedback": "A few kilometers do not matter to the sun."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens to the temperature on the way up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It gets colder with height, near the equator as well.",
+        "difficulty": 2.9,
+        "sources": ["nps-mountains"]
+      },
+      "others": [
+        {
+          "id": "mountain-easy",
+          "type": "choice",
+          "skills": ["science.ecology.biomes"],
+          "prompt": "You climb from a meadow through conifers to low, creeping plants. Which change explains this best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It gets colder."
+            },
+            {
+              "id": "b",
+              "text": "The soil turns to salt.",
+              "feedback": "Nothing speaks for this."
+            },
+            {
+              "id": "c",
+              "text": "The days get shorter.",
+              "feedback": "They are as long as in the valley."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you put on when you climb?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Temperature falls with height.",
+          "difficulty": 2.4,
+          "sources": ["nps-rocky"]
+        },
+        {
+          "id": "mountain-warming",
+          "type": "choice",
+          "skills": ["science.ecology.biomes"],
+          "prompt": "The climate of a mountain gets warmer. The conifers can now grow higher up. What happens to the tundra at the top?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It moves down into the valley.",
+              "feedback": "It is even warmer there."
+            },
+            {
+              "id": "b",
+              "text": "It grows, because all plants do better when it gets warmer.",
+              "feedback": "Trees will shade the low plants."
+            },
+            {
+              "id": "c",
+              "text": "It has less and less room, because the mountain ends."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where can the highest belt go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each belt moves up, and above the top there is nothing.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Fire, soil and people”. Two places with the same climate can still look very different."
+    }
+  ]
+}
