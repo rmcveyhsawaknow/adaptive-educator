@@ -302,6 +302,37 @@ describe('the Fractions course', () => {
     expect(lengths['strip-c']).toBeCloseTo(rest)
     expect(Math.abs(lengths['strip-d'] - rest)).toBeGreaterThan(0.1)
   })
+
+  it('asks how far two strips reach before they lie on the card', async () => {
+    const { session, world, upTo, attempt } = await startLab('fractions', 'make-a-border')
+    upTo('where-b-ends')
+    world.set('line', 'at', 3.375)
+    session.check()
+    expect(session.isDone('where-b-ends')).toBe(false)
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/eighths/) })
+    attempt('where-b-ends')
+    expect(session.isDone('where-b-ends')).toBe(true)
+    upTo('measure-border')
+    attempt('measure-border')
+    expect(session.result).toBeTruthy()
+  })
+
+  it('cannot be passed without any question on parts of different sizes', () => {
+    const { items, passScore } = content.assessments.get('show-what-you-know')!
+    const points = (some: typeof items) => some.reduce((sum, item) => sum + (item.points ?? 1), 0)
+    const others = items.filter(({ skills }) => !skills.includes('math.fractions.add-unlike'))
+    expect(points(others) / points(items)).toBeLessThan(passScore)
+  })
+
+  it('tells apart the two ways to stop too early with the roll of tape', () => {
+    const item = itemsOf(content).find(({ id }) => id === 'try-mixed-subtract-twice')!
+    const [roll, first, second] = [6, 1.7, 2.4]
+    expect(scoreItem(item, { type: 'numeric', text: `${roll - first - second}` })).toBe(1)
+    const wrong =
+      item.type === 'numeric' ? item.mistakes!.map(({ answer }) => parseNumber(`${answer}`)!) : []
+    expect(wrong[0]).toBeCloseTo(roll - first)
+    expect(wrong[1]).toBeCloseTo(first + second)
+  })
 })
 
 /** A lab of a course, ready to start, with a way to do its steps and to do anything else that is on offer. */
