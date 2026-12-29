@@ -1,0 +1,269 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "sewing-machine",
+  "name": "Factory sewing machine",
+  "kind": "machine",
+  "summary": "A sewing machine that locks two threads together. Cut it open to see the hook that turns below the cloth.",
+  "cut": {
+    "axis": "x",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the right half of the iron body"
+  },
+  "groups": [
+    {
+      "id": "drive",
+      "name": "What turns"
+    },
+    {
+      "id": "sew",
+      "name": "What makes the stitch"
+    },
+    {
+      "id": "thread",
+      "name": "Two threads"
+    },
+    {
+      "id": "body",
+      "name": "Cloth and body"
+    }
+  ],
+  "parts": [
+    {
+      "id": "wheel",
+      "name": "Wheel",
+      "about": "A heavy black wheel at the back end of the arm. A belt or a hand turns it, and everything else turns with it.",
+      "layer": "outside",
+      "group": "drive"
+    },
+    {
+      "id": "shaft",
+      "name": "Shafts and belt",
+      "about": "A long steel shaft lies in the arm. At the back, a belt turns a second shaft below the plate, twice as fast.",
+      "layer": "inside",
+      "group": "drive"
+    },
+    {
+      "id": "needle",
+      "name": "Needle and needle bar",
+      "about": "A steel bar with a needle at its end. The needle has its eye near the point. It goes up and down once for each stitch.",
+      "layer": "outside",
+      "group": "sew",
+      "sources": ["explain"]
+    },
+    {
+      "id": "hook",
+      "name": "Hook",
+      "about": "A shiny ring with a point, below the plate. It turns around the bobbin, twice for each stitch, and catches the loop of the upper thread.",
+      "layer": "inside",
+      "group": "sew",
+      "sources": ["explain", "singer"]
+    },
+    {
+      "id": "lever",
+      "name": "Take-up lever",
+      "about": "A small steel arm at the front. It gives thread to the hook on its way down, and pulls the stitch tight on its way up.",
+      "layer": "outside",
+      "group": "sew",
+      "sources": ["cooper"]
+    },
+    {
+      "id": "dog",
+      "name": "Feed dog",
+      "about": "Two rows of small steel teeth. They come up through the plate, push the cloth on by one stitch, and sink again.",
+      "layer": "inside",
+      "group": "sew",
+      "sources": ["explain"]
+    },
+    {
+      "id": "foot",
+      "name": "Presser foot",
+      "about": "A steel foot with two toes. It holds the cloth down on the plate.",
+      "layer": "outside",
+      "group": "sew"
+    },
+    {
+      "id": "upper",
+      "name": "Upper thread",
+      "about": "Yellow thread. It runs from the spool on top over the take-up lever down to the needle.",
+      "layer": "outside",
+      "group": "thread",
+      "sources": ["explain"]
+    },
+    {
+      "id": "bobbin",
+      "name": "Bobbin with lower thread",
+      "about": "A small spool with red thread. It sits still inside the hook, and its thread comes up to the cloth.",
+      "layer": "inside",
+      "group": "thread",
+      "sources": ["explain"]
+    },
+    {
+      "id": "stitch",
+      "name": "Stitches",
+      "about": "Yellow thread on top of the cloth, red thread below it. The two lock into each other in every hole.",
+      "layer": "outside",
+      "group": "thread",
+      "sources": ["explain"]
+    },
+    {
+      "id": "cloth",
+      "name": "Two layers of cloth",
+      "about": "Two pieces of blue cloth that are sewn together. They move to the left, one stitch at a time.",
+      "layer": "shell",
+      "group": "body",
+      "sources": ["explain"]
+    },
+    {
+      "id": "plate",
+      "name": "Plate",
+      "about": "A smooth steel plate below the cloth. It has a hole for the needle and slots for the feed dog.",
+      "layer": "shell",
+      "group": "body"
+    },
+    {
+      "id": "arm",
+      "name": "Arm",
+      "about": "The black iron body that holds the upper shaft, the wheel and the needle bar.",
+      "layer": "shell",
+      "group": "body"
+    },
+    {
+      "id": "bed",
+      "name": "Bed",
+      "about": "The flat, hollow iron box below. The hook and the lower shaft work inside it.",
+      "layer": "shell",
+      "group": "body"
+    },
+    {
+      "id": "board",
+      "name": "Board",
+      "about": "The wooden board that carries the model.",
+      "layer": "outside",
+      "group": "body"
+    }
+  ],
+  "steps": [
+    {
+      "id": "down",
+      "name": "The needle goes down",
+      "body": "The needle takes the yellow thread down through both layers of cloth.",
+      "parts": ["needle", "upper", "cloth"],
+      "at": 0.3,
+      "sources": ["explain"]
+    },
+    {
+      "id": "catch",
+      "name": "The hook catches the loop",
+      "body": "The needle starts to rise again. The thread behind it bends into a small loop. The point of the hook goes right through this loop.",
+      "parts": ["hook", "needle", "upper", "bobbin"],
+      "at": 0.455,
+      "sources": ["explain"],
+      "closeUp": "hook"
+    },
+    {
+      "id": "around",
+      "name": "Once around the bobbin",
+      "body": "The hook turns on and pulls the yellow loop around the bobbin with the red thread.",
+      "parts": ["hook", "bobbin", "upper"],
+      "at": 0.62,
+      "sources": ["explain"],
+      "closeUp": "hook"
+    },
+    {
+      "id": "tight",
+      "name": "The stitch gets tight",
+      "body": "The loop slips off the hook. The take-up lever goes up and pulls the yellow thread back. Now both threads are locked in the cloth.",
+      "parts": ["lever", "stitch", "upper"],
+      "at": 0.77,
+      "sources": ["explain", "cooper"]
+    },
+    {
+      "id": "feed",
+      "name": "The cloth moves on",
+      "body": "The needle is out of the cloth. The teeth of the feed dog come up and push the cloth on by one stitch.",
+      "parts": ["dog", "cloth", "stitch"],
+      "at": 0.9,
+      "sources": ["explain"]
+    }
+  ],
+  "speed": {
+    "from": 0.12,
+    "to": 0.12
+  },
+  "facts": [
+    {
+      "text": "In March 1911, a fire killed 146 of the 500 workers of the Triangle Waist Company in New York. They sewed blouses, called shirtwaists. Many of the workers were women, some only 14 years old.",
+      "sources": ["triangle", "shepherd"]
+    }
+  ],
+  "simplifies": [
+    "It moves very slowly here, so that you can follow it. A real machine sews many stitches each second.",
+    "This is a simple model, not a copy of one real make. Factories used machines of several kinds.",
+    "The threads are drawn too thick, and in two colors, so that you can tell them apart. The stitches are a little too long.",
+    "The loop is drawn as a line around the bobbin. In a real machine, it bends and slides.",
+    "After each stitch, the cloth jumps back to its place, so that the motion can begin again.",
+    "The case that holds the bobbin still, the springs, the thread tension and the way to lift the foot are left out.",
+    "In a factory, many machines stood on long tables, and one long shaft drove all of them. Here the wheel turns alone.",
+    "The parts that move the take-up lever and the feed dog are left out. The length of the thread is not exact.",
+    "Many machines had a shuttle in place of this hook, or gears in place of the belt.",
+    "Nobody is shown at the machine."
+  ],
+  "sources": [
+    {
+      "id": "explain",
+      "title": "Sewing machines",
+      "publisher": "Explain that Stuff",
+      "url": "https://explainthatstuff.com/sewingmachines.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The needle pushes the thread down through the material, forming a loop that catches on a hook on the shuttle.",
+        "the shuttle hook drags the red loop right around so that it locks around the bobbin thread",
+        "This kind of automatic stitching with two threads instead of one is called lock stitch.",
+        "The feed-dog moves the fabric through the machine at a steady speed"
+      ]
+    },
+    {
+      "id": "shepherd",
+      "title": "Eyewitness at the Triangle, by William Shepherd, 1911",
+      "publisher": "Kheel Center, Cornell University",
+      "url": "https://trianglefire.ilr.cornell.edu/primary/testimonials/ootss_WilliamShepherd.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["I remembered these girls were the shirtwaist makers."]
+    },
+    {
+      "id": "singer",
+      "title": "US 785,168, Revolving-hook sewing-machine, 1905",
+      "publisher": "US Patent Office, on Google Patents",
+      "url": "https://patents.google.com/patent/US785168",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "two rotations will be imparted to the hooks or loop-takers to each reciprocation of the needlebar"
+      ]
+    },
+    {
+      "id": "cooper",
+      "title": "The Invention of the Sewing Machine, by Grace Rogers Cooper, 1968",
+      "publisher": "Smithsonian Institution, on Project Gutenberg",
+      "url": "https://gutenberg.org/files/32677/32677-h/32677-h.htm",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["served to tighten the thread after each stitch"]
+    },
+    {
+      "id": "triangle",
+      "title": "Remembering the Triangle Factory Fire: The Story of the Fire",
+      "publisher": "Kheel Center, Cornell University",
+      "url": "https://trianglefire.ilr.cornell.edu/story/fire.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "By the time the fire was over, 146 of the 500 employees had died.",
+        "Many of the Triangle factory workers were women, some as young as 14 years old."
+      ]
+    }
+  ]
+}

@@ -323,8 +323,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "Look for a row of sockets at the back.",
-          "feedback": "The cable from the internet has a port of its own. Look for the row of sockets beside it.",
+          "hint": "Look for a row of sockets on the right side.",
+          "feedback": "The cable from the internet has a port of its own. Look for the row of sockets on the other side of the box.",
           "find": true
         },
         {
@@ -466,7 +466,12 @@
                 "property": "path",
                 "value": "laptop-home-north-east-library"
               },
-              "feedback": "The message should come from the laptop and go by the north router. Only the cable to the south router stays cut."
+              "feedback": "The message should come from the laptop and go by the north router."
+            },
+            {
+              "target": "net",
+              "check": { "type": "equals", "property": "home-south", "value": "cut" },
+              "feedback": "Repair only the cable to the north router. Cut the cable to the south router again, and look again."
             }
           ]
         }

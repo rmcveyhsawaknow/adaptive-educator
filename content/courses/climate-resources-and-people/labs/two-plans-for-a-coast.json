@@ -1,0 +1,452 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "two-plans-for-a-coast",
+  "minutes": 30,
+  "title": "Two plans for a coast",
+  "summary": "Look at a marsh that grows, forecast the sea for three stories, and test two plans for a town.",
+  "sources": ["marsh-limit", "marsh-survival", "marsh-wall", "sea-rate"],
+  "guidance": ["guided", "hinted", "independent"],
+  "place": {
+    "bay": "discovery-table"
+  },
+  "skills": ["science.earth.climate-forecast", "science.earth.model-plans"],
+  "difficulty": 2.0,
+  "goal": "The model of the coast stands on its own stand. Everything else is on the work table. (The town, the bays and all costs are made up.)\n\n1. *How does a marsh keep up?* Cut the model open, set the step “The sea rises slowly,” and press Check. Then look closely at the *layer* that has been added.\n2. *How high will the sea stand?* At the town, the land *sinks by 1 mm a year*. Work out how many *centimeters* the water climbs in *50 years*, and set it on the first bar chart. Press Check for each bar.\n - Bar 1: the sea rises by *3 mm* a year. Bar 2: *5 mm*. Bar 3: *9 mm*.\n3. *Who wins the race?* Put each card on “The marsh keeps up” or “The marsh drowns.”\n4. *What is the task?* Put each card on “Criterion” or “Constraint.”\n5. *What does each plan cost in 50 years?* Add up building, *50 years* of care, and the damage in the simulation. Set the sums on the second bar chart, in *million dollars*. Press Check for each bar.\n - Bar 1, no plan: nothing to build, no care, damage 120.\n - Bar 2, high wall: build 45, care 0.4 a year, damage 10.\n - Bar 3, marsh and low wall: build 25, care 0.2 a year, damage 15.\n6. *Decide.* The forecast for this town is bar 1. (Bars 2 and 3 show why the town also needs a sign to change the plan.) The town may spend at most *60 million dollars* in all, damage included. The marsh here can grow by 5 mm a year. Put the plan that fits on “Choose now.” Put the sign that tells the town to act on “Change the plan when.”",
+  "materials": [
+    {
+      "id": "coast",
+      "name": "Coast, cut open",
+      "equipment": "study-model",
+      "model": "marsh-and-wall"
+    },
+    {
+      "id": "rise",
+      "name": "Bar chart of the sea",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 60,
+        "step": 5
+      }
+    },
+    {
+      "id": "costs",
+      "name": "Bar chart of the costs",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 150,
+        "step": 5
+      }
+    },
+    {
+      "id": "keeps",
+      "name": "Chart “The marsh keeps up”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "drowns",
+      "name": "Chart “The marsh drowns”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "r-sink",
+      "name": "Card “Bay C: the sea rises 4 mm and the land sinks 3 mm a year, the marsh can grow 5 mm”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-slow",
+      "name": "Card “Bay A: the water climbs 4 mm a year, the marsh can grow 5 mm”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-dam",
+      "name": "Card “Bay D: the water climbs 4 mm a year, a dam holds the mud back, the marsh grows 2 mm”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-river",
+      "name": "Card “Bay B: the water climbs 8 mm a year, a muddy river lets the marsh grow 12 mm”",
+      "equipment": "card"
+    },
+    {
+      "id": "goal",
+      "name": "Chart “Criterion”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "limit",
+      "name": "Chart “Constraint”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-school",
+      "name": "Card “Nothing is built on the land of the school”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-birds",
+      "name": "Card “Many birds can nest there”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-money",
+      "name": "Card “At most 60 million dollars in 50 years”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-days",
+      "name": "Card “Water in the streets on as few days as possible”",
+      "equipment": "card"
+    },
+    {
+      "id": "now",
+      "name": "Chart “Choose now”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "later",
+      "name": "Chart “Change the plan when”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p-none",
+      "name": "Card “No plan”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-wall",
+      "name": "Card “High wall”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-marsh",
+      "name": "Card “Marsh and low wall”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-year",
+      "name": "Card “The year 2070 is over”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-fast",
+      "name": "Card “The water climbs faster than the marsh grows”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-calm",
+      "name": "Card “There has been no storm for ten years”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "How does a marsh keep up?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-coast",
+          "instruction": "Cut the model open.",
+          "action": "set",
+          "target": "coast",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open. Leave it so.",
+          "stays": true
+        },
+        {
+          "id": "slow-step",
+          "instruction": "Set the step “The sea rises slowly,” and press Check.",
+          "action": "set",
+          "target": "coast",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "Read the names of the steps.",
+          "feedback": "In which step can the marsh still keep up?",
+          "stays": true
+        },
+        {
+          "id": "see-layer",
+          "instruction": "Look closely at the layer that has been added.",
+          "action": "inspect",
+          "target": "coast-new-layer",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lies on top of the dark, old ground.",
+          "feedback": "This is another part. What was not there before the sea rose?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "forecast",
+      "title": "How high will the sea stand?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "rise-low",
+          "instruction": "The sea rises by 3 mm a year, and the land sinks by 1 mm. Set bar 1 to the centimeters in 50 years.",
+          "action": "set",
+          "target": "rise",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 20
+          },
+          "hint": "Add both, and multiply by 50. Then turn mm into cm.",
+          "feedback": "Do not forget that the land sinks. 10 mm are 1 cm."
+        },
+        {
+          "id": "rise-middle",
+          "instruction": "The sea rises by 5 mm a year. Set bar 2.",
+          "action": "set",
+          "target": "rise",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 30
+          },
+          "hint": "Add what the land does, and multiply by 50.",
+          "feedback": "Do not forget that the land sinks. 10 mm are 1 cm."
+        },
+        {
+          "id": "rise-high",
+          "instruction": "The sea rises by 9 mm a year. Set bar 3.",
+          "action": "set",
+          "target": "rise",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 50
+          },
+          "hint": "Add what the land does, and multiply by 50.",
+          "feedback": "Do not forget that the land sinks. 10 mm are 1 cm."
+        }
+      ]
+    },
+    {
+      "id": "race",
+      "title": "Who wins the race?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-r-slow",
+          "instruction": "Can the marsh grow as fast as the water climbs? Put the card on the right chart: “Bay A: the water climbs 4 mm a year, the marsh can grow 5 mm.”",
+          "action": "place",
+          "target": "r-slow",
+          "to": "keeps",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Compare two numbers: how fast the water climbs at this bay, and how fast the marsh grows.",
+          "feedback": "Work out how fast the water climbs. Then compare it with the marsh.",
+          "find": true
+        },
+        {
+          "id": "put-r-river",
+          "instruction": "Can the marsh grow as fast as the water climbs? Put the card on the right chart: “Bay B: the water climbs 8 mm a year, a muddy river lets the marsh grow 12 mm.”",
+          "action": "place",
+          "target": "r-river",
+          "to": "keeps",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Compare two numbers: how fast the water climbs at this bay, and how fast the marsh grows.",
+          "feedback": "Work out how fast the water climbs. Then compare it with the marsh.",
+          "find": true
+        },
+        {
+          "id": "put-r-sink",
+          "instruction": "Can the marsh grow as fast as the water climbs? Put the card on the right chart: “Bay C: the sea rises 4 mm and the land sinks 3 mm a year, the marsh can grow 5 mm.”",
+          "action": "place",
+          "target": "r-sink",
+          "to": "drowns",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Compare two numbers: how fast the water climbs at this bay, and how fast the marsh grows.",
+          "feedback": "Work out how fast the water climbs. Then compare it with the marsh.",
+          "find": true
+        },
+        {
+          "id": "put-r-dam",
+          "instruction": "Can the marsh grow as fast as the water climbs? Put the card on the right chart: “Bay D: the water climbs 4 mm a year, a dam holds the mud back, the marsh grows 2 mm.”",
+          "action": "place",
+          "target": "r-dam",
+          "to": "drowns",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Compare two numbers: how fast the water climbs at this bay, and how fast the marsh grows.",
+          "feedback": "Work out how fast the water climbs. Then compare it with the marsh.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "task",
+      "title": "What is the task?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-c-days",
+          "instruction": "Is this something to reach, or a limit? Put the card on the right chart: “Water in the streets on as few days as possible.”",
+          "action": "place",
+          "target": "c-days",
+          "to": "goal",
+          "check": {
+            "type": "done"
+          },
+          "hint": "A limit must not be broken. A criterion can be reached more or less well.",
+          "feedback": "Ask: does it forbid something, or does it say what is better?",
+          "find": true
+        },
+        {
+          "id": "put-c-birds",
+          "instruction": "Is this something to reach, or a limit? Put the card on the right chart: “Many birds can nest there.”",
+          "action": "place",
+          "target": "c-birds",
+          "to": "goal",
+          "check": {
+            "type": "done"
+          },
+          "hint": "A limit must not be broken. A criterion can be reached more or less well.",
+          "feedback": "Ask: does it forbid something, or does it say what is better?",
+          "find": true
+        },
+        {
+          "id": "put-c-money",
+          "instruction": "Is this something to reach, or a limit? Put the card on the right chart: “At most 60 million dollars in 50 years.”",
+          "action": "place",
+          "target": "c-money",
+          "to": "limit",
+          "check": {
+            "type": "done"
+          },
+          "hint": "A limit must not be broken. A criterion can be reached more or less well.",
+          "feedback": "Ask: does it forbid something, or does it say what is better?",
+          "find": true
+        },
+        {
+          "id": "put-c-school",
+          "instruction": "Is this something to reach, or a limit? Put the card on the right chart: “Nothing is built on the land of the school.”",
+          "action": "place",
+          "target": "c-school",
+          "to": "limit",
+          "check": {
+            "type": "done"
+          },
+          "hint": "A limit must not be broken. A criterion can be reached more or less well.",
+          "feedback": "Ask: does it forbid something, or does it say what is better?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "costs-stage",
+      "title": "What does each plan cost?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "cost-none",
+          "instruction": "No plan: damage 120. Set bar 1 to the sum for 50 years.",
+          "action": "set",
+          "target": "costs",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 120
+          },
+          "hint": "There is only the damage.",
+          "feedback": "Nothing is built, and nothing needs care."
+        },
+        {
+          "id": "cost-wall",
+          "instruction": "High wall: build 45, care 0.4 a year, damage 10. Set bar 2.",
+          "action": "set",
+          "target": "costs",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 75
+          },
+          "hint": "Work out the care for 50 years first.",
+          "feedback": "Building + 50 × care + damage."
+        },
+        {
+          "id": "cost-marsh",
+          "instruction": "Marsh and low wall: build 25, care 0.2 a year, damage 15. Set bar 3.",
+          "action": "set",
+          "target": "costs",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 50
+          },
+          "hint": "Work out the care for 50 years first.",
+          "feedback": "Building + 50 × care + damage."
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "title": "Decide",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "choose",
+          "instruction": "Put the plan that fits the limit on “Choose now.”",
+          "action": "place",
+          "target": "p-marsh",
+          "to": "now",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Compare the second bar chart with the 60 million dollars.",
+          "feedback": "Look at the sums again. Which one stays below the limit?",
+          "find": true
+        },
+        {
+          "id": "trigger",
+          "instruction": "Put the sign that tells the town to act on “Change the plan when.”",
+          "action": "place",
+          "target": "w-fast",
+          "to": "later",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What would make this plan fail?",
+          "feedback": "Think of the race. When does the marsh stop helping?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 30,
+    "passScore": 0.7
+  }
+}
