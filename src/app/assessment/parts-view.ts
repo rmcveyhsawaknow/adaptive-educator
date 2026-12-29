@@ -9,14 +9,14 @@ const LITTLE_MORE = 'All parts together need a few more points.'
 
 /** @param nameOf The name of a skill, or undefined when it could not be read. */
 export function partsResult(
-  { passed, critical }: AssessmentResult,
+  { passed, critical, dangers }: AssessmentResult,
   parts: readonly PartResult[],
   nameOf: (skill: string) => string | undefined,
 ): ResultScreen {
   const summary = partsSummary(parts)
   const weak = toStrengthen(parts)
   // Every part can be reached with the whole still short of its goal.
-  const short = !passed && !critical && parts.every(({ reached }) => reached)
+  const short = !passed && !critical && !dangers && parts.every(({ reached }) => reached)
   const rows = [...weak, ...parts.filter((part) => !weak.includes(part))]
   return {
     title: passed ? 'You can do this' : 'Not there yet',

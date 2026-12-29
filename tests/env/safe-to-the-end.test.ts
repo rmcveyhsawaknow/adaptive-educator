@@ -59,9 +59,9 @@ const lab = (steps: Step[], hazards?: Procedure['hazards']) => {
   session.begin()
   return { world, session }
 }
-const task = (steps: Step[], hazards?: Procedure['hazards']) => {
+const task = (steps: Step[], hazards?: Procedure['hazards'], dangers?: string[]) => {
   const world = bench()
-  return { world, session: new TaskSession(world, { procedure: procedure(steps, hazards) }) }
+  return { world, session: new TaskSession(world, { procedure: procedure(steps, hazards), dangers }) }
 }
 
 const flip = (world: World, to: 'on' | 'off') => world.perform(`switch.on:breaker`).done && to
@@ -277,4 +277,49 @@ it('a danger that belongs to no step does not cost a critical one', () => {
   connect(world)
   expect(session.unsafe).toEqual(['look'])
   expect(session.passed).toEqual(['feed'])
+})
+
+describe('a critical danger in a task', () => {
+  const steps = [
+    dead('dead'),
+    step('locked', 'place', 'lock', { to: 'breaker' }),
+    step('feed', 'connect', 'cable', { to: 'board' }),
+  ]
+  const unlocked: Procedure['hazards'][number] = {
+    ...hazard,
+    id: 'unlocked',
+    critical: true,
+    rule: { type: 'require-before', step: 'locked', before: 'feed' },
+  }
+
+  it('is kept beside the step it costs, also when another danger comes first', () => {
+    const { world, session } = task(steps, [hazard, unlocked])
+    connect(world)
+    expect(session.alarm?.id).toBe('unlocked')
+    expect(session.dangers).toEqual(['unlocked'])
+    expect(session.unsafe).toEqual(['feed'])
+    session.goOn()
+    expect(session.alarm).toBeUndefined()
+  })
+
+  it('can be a deed that no step asks for', () => {
+    const { world, session } = task(steps, [
+      {
+        ...hazard,
+        id: 'on',
+        critical: true,
+        rule: { type: 'forbid', action: 'switch-on', target: 'breaker' },
+      },
+    ])
+    flip(world, 'on')
+    expect(world.value('breaker', 'on')).toBe(false)
+    expect(session.dangers).toEqual(['on'])
+  })
+
+  it('is not kept when the hazard is not critical, and stays when the task is done again', () => {
+    const { world, session } = task(steps, [hazard], ['unlocked'])
+    connect(world)
+    expect(session.alarm?.id).toBe('untested')
+    expect(session.dangers).toEqual(['unlocked'])
+  })
 })

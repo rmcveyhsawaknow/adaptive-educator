@@ -269,6 +269,12 @@ const hazardSchema = z.strictObject({
   name: label,
   severity: z.enum(['caution', 'danger']),
   teaching: markdown.describe('Why it is dangerous and what to do instead'),
+  critical: z
+    .boolean()
+    .optional()
+    .describe(
+      'Only in a practical task of an assessment. Whom this danger stops does not pass the assessment, whatever the points',
+    ),
   sources: cites,
   rule: z.discriminatedUnion('type', [
     z
