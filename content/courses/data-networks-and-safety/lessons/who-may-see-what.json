@@ -2,65 +2,47 @@
   "$schema": "../../../../src/schema/json/lesson.schema.json",
   "id": "who-may-see-what",
   "title": "Who may see what?",
-  "summary": "Keep information safe, and know when to ask a grown-up.",
+  "summary": "Find out how a computer knows you, and when to ask a grown-up.",
   "skills": ["computing.systems.locks-and-permissions"],
   "modalities": ["read", "interact"],
-  "minutes": 9,
+  "minutes": 8,
   "steps": [
     {
       "id": "recall",
       "type": "check",
       "title": "Before you start",
       "item": {
-        "id": "recall-waves",
+        "id": "recall-ready",
         "type": "choice",
-        "skills": ["computing.systems.wired-wireless"],
-        "prompt": "Why can a neighbor’s phone receive the waves of your Wi-Fi?",
+        "skills": ["computing.systems.locks-and-permissions"],
+        "prompt": "You keep a second copy of your photos in another place. What does this help with?",
         "options": [
           {
             "id": "a",
-            "text": "The neighbor has the same kind of table.",
-            "feedback": "A table does not receive waves."
+            "text": "The photos stay secret.",
+            "feedback": "One more copy does not make them more secret."
           },
           {
             "id": "b",
-            "text": "The waves go in all directions."
+            "text": "The photos are there if the first ones get lost."
           },
           {
             "id": "c",
-            "text": "A cable runs from your home to the phone.",
-            "feedback": "Wi-Fi has no cable."
+            "text": "No one can change the first photos.",
+            "feedback": "They can still be changed."
           }
         ],
         "answer": "b",
         "hints": [
           {
-            "text": "Where does an antenna send its waves?",
+            "text": "What happens if the first computer breaks?",
             "cost": 0.25
           }
         ],
-        "explanation": "Radio waves do not stop at your door. So Wi-Fi needs a lock.",
+        "explanation": "A second copy keeps information ready.",
         "difficulty": -0.5,
-        "sources": ["ftc-wifi"]
+        "sources": ["cocc-cia"]
       }
-    },
-    {
-      "id": "jobs",
-      "type": "image",
-      "title": "Three jobs",
-      "image": {
-        "src": "media/three-jobs.svg",
-        "alt": "Three boxes. Secret: only the right people see it. Right: no wrong changes. Ready: there when you need it."
-      },
-      "body": "To keep information safe, you have three jobs. Keep it *secret*: only the right people see it. Keep it *right*: no one changes it who should not. Keep it *ready*: it is there when you need it. If one job fails, the information is not safe.",
-      "sources": ["cocc-cia"]
-    },
-    {
-      "id": "words",
-      "type": "text",
-      "title": "Three long words",
-      "body": "Grown-ups who do this for a job use long words. Secret is **confidentiality**. Right is **integrity**. Ready is **availability**. The three first letters make “CIA.” So they call it the *CIA triad*. A triad is a group of three.",
-      "sources": ["cocc-cia"]
     },
     {
       "id": "who",
@@ -77,136 +59,33 @@
         "src": "media/who-may.svg",
         "alt": "Table of who may do what. Class: see yes, change no. Teacher: see yes, change yes. Others: see no, change no."
       },
-      "body": "Then comes a second question: “What may you do?” This is called *authorization*. Look at the table of Room 12. The children may see it, but only the teacher may change it. All have shown who they are. But they may not all do the same.",
+      "body": "Then comes a second question: “What may you do?” This is called **authorization**. Look at the table of Room 12. The children may see it, but only the teacher may change it. All of them have shown who they are. But they are not all allowed to do the same things.",
       "sources": ["ibm-auth"]
     },
     {
       "id": "password",
       "type": "text",
       "title": "Your key",
-      "body": "Your password is like a key. Make it long, and use another one for each account. Do not tell it to anyone who asks, not even to your best friend. Set it up with a grown-up who takes care of you.",
+      "body": "Your password is like a key. Make it long: at least 12 letters, numbers and signs. Use another one for each account. Set it up with a grown-up who takes care of you. Only the two of you should know it. Do not tell it to anyone else, not even to your best friend.",
       "sources": ["ftc-heads"]
     },
     {
       "id": "grown-up",
       "type": "text",
       "title": "When to ask a grown-up",
-      "body": "Stop and get a grown-up you trust when\n\n- someone you do not know writes to you,\n- a message asks for your name, address, password or a photo,\n- something online makes you feel bad or afraid.\n\nYou are not in trouble. Asking for help is the smart thing to do.",
+      "body": "Stop and get a grown-up you trust when\n\n- someone you do not know writes to you,\n- a message asks for your name, address, password or a photo,\n- someone wants to meet you or asks you to keep a secret,\n- something online makes you feel bad or afraid.\n\nDo not answer, and do not delete it. Show it to the grown-up. Do this even if you have already answered or clicked. You are not in trouble.",
       "sources": ["ftc-heads"]
     },
     {
       "id": "worked",
       "type": "example",
-      "problem": "Room 12 puts its table on a school computer. One morning, all the numbers are gone! No stranger has seen them. Which of the three jobs has failed? What could have helped?",
+      "problem": "Kim is in the reading club. Kim logs in with the right password and opens the list of books. Then Kim tries to delete a book from the list. It does not work. Is something broken?",
       "work": [
-        "Secret? No stranger saw it. This is fine.",
-        "Ready? The class needs the numbers, and they are not there.",
-        "What helps if something gets lost? A second copy in another place."
+        "Does the computer know who it is? Yes. The password was right.",
+        "May members see the list? Yes. Kim can open it.",
+        "May members delete a book? No. Only the club’s leader may."
       ],
-      "answer": "It is not *ready*. This is availability. A copy, called a *backup*, would have helped."
-    },
-    {
-      "id": "try-jobs",
-      "type": "check",
-      "title": "Which job failed?",
-      "item": {
-        "id": "job-match",
-        "type": "match",
-        "skills": ["computing.systems.locks-and-permissions"],
-        "prompt": "Match what went wrong with the job that failed.",
-        "pairs": [
-          {
-            "id": "p1",
-            "left": "A stranger read a private letter.",
-            "right": "secret"
-          },
-          {
-            "id": "p2",
-            "left": "Someone changed 12 to 21 by mistake.",
-            "right": "right"
-          },
-          {
-            "id": "p3",
-            "left": "The website of the library is down all day.",
-            "right": "ready"
-          }
-        ],
-        "hints": [
-          {
-            "text": "Did someone see it, change it, or could no one use it?",
-            "cost": 0.25
-          }
-        ],
-        "explanation": "The first was not kept secret. The second is not right any more. The third is not ready when people need it.",
-        "difficulty": 0,
-        "sources": ["cocc-cia"]
-      },
-      "others": [
-        {
-          "id": "job-secret",
-          "type": "choice",
-          "skills": ["computing.systems.locks-and-permissions"],
-          "prompt": "Your class keeps a list of who is allergic to nuts. It should stay *secret*. What does this mean?",
-          "options": [
-            {
-              "id": "a",
-              "text": "Only people who need it may see it."
-            },
-            {
-              "id": "b",
-              "text": "No one may ever read it, not even the nurse.",
-              "feedback": "Then it could not help anyone."
-            },
-            {
-              "id": "c",
-              "text": "It hangs on the door for all to see.",
-              "feedback": "Then it is not secret."
-            }
-          ],
-          "answer": "a",
-          "hints": [
-            {
-              "text": "Who has to know it?",
-              "cost": 0.25
-            }
-          ],
-          "explanation": "The nurse and the teacher need it. Others do not.",
-          "difficulty": -0.5,
-          "sources": ["cocc-cia"]
-        },
-        {
-          "id": "job-too-safe",
-          "type": "choice",
-          "skills": ["computing.systems.locks-and-permissions"],
-          "prompt": "A doctor locks the only list of medicines in a box and loses the key. No one can read it now. Which job has failed?",
-          "options": [
-            {
-              "id": "a",
-              "text": "secret, because the list is in a box",
-              "feedback": "No one can see it. So it is very secret."
-            },
-            {
-              "id": "b",
-              "text": "right, because the words have changed",
-              "feedback": "The words are still the same."
-            },
-            {
-              "id": "c",
-              "text": "ready, because no one can use it"
-            }
-          ],
-          "answer": "c",
-          "hints": [
-            {
-              "text": "What does the doctor need now?",
-              "cost": 0.25
-            }
-          ],
-          "explanation": "The list is secret and right. But it is of no use if the doctor can’t get to it.",
-          "difficulty": 0.5,
-          "sources": ["cocc-cia"]
-        }
-      ]
+      "answer": "Nothing is broken. The computer knows that it is Kim. But Kim is not allowed to delete books."
     },
     {
       "id": "try-who",
@@ -290,7 +169,7 @@
             },
             {
               "id": "b",
-              "text": "The password of Lin is too short.",
+              "text": "Lin’s password is too short.",
               "feedback": "It has worked."
             },
             {
@@ -343,7 +222,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "A password is only for you. A good friend will understand.",
+        "explanation": "Only you and the grown-up who takes care of you should know it. A good friend will understand.",
         "difficulty": 0,
         "sources": ["ftc-heads"]
       },
@@ -421,10 +300,13 @@
     {
       "id": "own-words",
       "type": "example",
-      "title": "A safe album",
-      "problem": "Your family shares a photo album on a computer. Who may see it? Who may change it? How do you make sure that it does not get lost?\n\nWrite or say your own answer first. Then compare.",
-      "work": ["Think of family, friends and strangers.", "Which of the three jobs does a copy help with?"],
-      "answer": "One answer: “My family may see it. Only my parents may delete photos. Strangers may not see it. We keep a second copy, so that it is ready if the computer breaks.”"
+      "title": "Who may do what?",
+      "problem": "Think of a list that your class could keep on a computer. Who may only see it? Who may change it? Why?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Think of children, teachers, parents and strangers.",
+        "What could go wrong if everyone could change it?"
+      ],
+      "answer": "One answer: “We keep a list of lost things. All children may see it, so that they can find their things. Only the teacher may change it, because someone could delete things by mistake.”"
     },
     {
       "id": "next",

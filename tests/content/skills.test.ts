@@ -38,6 +38,8 @@ function gradesOf(code: string, framework: string): [number, number] {
   if (AFTER_GRADE_12.test(framework)) return [13, 16]
   if (code.startsWith('HS')) return [9, 12]
   if (code.startsWith('MS')) return [6, 8]
+  const computing = /^E(\d)-/.exec(code)?.[1]
+  if (computing) return [Number(computing), Number(computing)]
   const arts = /^[A-Z]{2}:[A-Z][a-z]\d+\.\d\.(\d|I)/.exec(code)?.[1]
   if (arts) return arts === 'I' ? [9, 12] : [Number(arts), Number(arts)]
   const match = /(?:^|\.)(K|\d+)(?:-(\d+))?(?=[.-]|$)/.exec(

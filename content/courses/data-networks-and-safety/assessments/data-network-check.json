@@ -45,7 +45,7 @@
       "id": "check-grams",
       "type": "numeric",
       "skills": ["computing.data.collect-table"],
-      "prompt": "Look at the table. How many grams does the pet get that eats *hay*?",
+      "prompt": "Look at the table. One pet eats *hay*. How many grams does it get?",
       "image": {
         "src": "media/pet-table.svg",
         "alt": "Table of what pets eat in a day. Cat: fish, 60 grams. Dog: meat, 300 grams. Rabbit: hay, 90 grams."
@@ -100,7 +100,7 @@
       "id": "check-put-in",
       "type": "match",
       "skills": ["computing.data.collect-table"],
-      "prompt": "A class writes down birds at a feeder. Match each fact with its column.",
+      "prompt": "A class watches birds. Lee says: “At 8:30, I saw 7 robins.” Match each part with its column.",
       "pairs": [
         {
           "id": "p1",
@@ -114,17 +114,17 @@
         },
         {
           "id": "p3",
-          "left": "8:30 a.m.",
+          "left": "8:30",
           "right": "Time"
         }
       ],
       "hints": [
         {
-          "text": "Which fact is a number that you count?",
+          "text": "Which one is a number that you count?",
           "cost": 0.25
         }
       ],
-      "explanation": "The robin is a kind of bird. Seven tells how many. The last one is a time.",
+      "explanation": "Lee’s sentence makes one row. The robin is a kind of bird, 7 tells how many, and 8:30 is the time.",
       "difficulty": -0.6
     },
     {
@@ -188,31 +188,31 @@
       ],
       "explanation": "The place of birth does not help to find a day. Collect only what you need.",
       "difficulty": -0.1,
-      "sources": ["ftc-coppa"]
+      "sources": ["ftc-need"]
     },
     {
-      "id": "check-odd-pot",
+      "id": "check-odd-group",
       "type": "choice",
       "skills": ["computing.data.why-data-differ"],
-      "prompt": "Look at the chart. Which plant should the class look at more closely?",
+      "prompt": "Look at the chart. About which group should the class ask, “What happened here?”",
       "image": {
-        "src": "media/plants.svg",
-        "alt": "Bar chart of how much four bean plants grew in a week, in centimeters. Pot 1: 8, pot 2: 9, pot 3: 3, pot 4: 8."
+        "src": "media/books.svg",
+        "alt": "Bar chart of the books that four groups read in May. Group 1: 12, group 2: 11, group 3: 4, group 4: 12."
       },
       "options": [
         {
           "id": "a",
-          "text": "the one in pot 2",
-          "feedback": "It is close to pots 1 and 4."
+          "text": "group 2",
+          "feedback": "It is close to groups 1 and 4."
         },
         {
           "id": "b",
-          "text": "the one in pot 3"
+          "text": "group 3"
         },
         {
           "id": "c",
-          "text": "the one in pot 4",
-          "feedback": "It grew as much as pot 1."
+          "text": "group 4",
+          "feedback": "It read as many as group 1."
         }
       ],
       "answer": "b",
@@ -222,7 +222,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Three plants grew 8 or 9 centimeters. Pot 3 grew only 3.",
+      "explanation": "Three groups read 11 or 12 books. Group 3 read only 4.",
       "difficulty": -0.5
     },
     {
@@ -238,7 +238,7 @@
         },
         {
           "id": "p2",
-          "left": "One group starts the clock too late each time.",
+          "left": "One group stops the clock at the first wobble. Another group waits until the foot comes down.",
           "right": "another way to measure"
         },
         {
@@ -253,28 +253,28 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Training is a real difference. A late clock is another way to measure. An extra zero is a slip.",
+      "explanation": "Training is a real difference. The two groups do not stop the clock at the same moment. An extra zero is a slip.",
       "difficulty": 0
     },
     {
       "id": "check-chart-says",
       "type": "choice",
       "skills": ["computing.data.why-data-differ"],
-      "prompt": "A chart shows how many people came to the pool last week: most came on Saturday. What can you say from the chart alone?",
+      "prompt": "A chart shows how many people came to the pool on each day of *last week*. Saturday has the highest bar. What can you say from the chart alone?",
       "options": [
         {
           "id": "a",
-          "text": "People like the pool more than the beach.",
-          "feedback": "The chart shows nothing about a beach."
+          "text": "Saturday is the busiest day in every week.",
+          "feedback": "The chart shows only one week."
         },
         {
           "id": "b",
-          "text": "Next Saturday it will rain.",
+          "text": "It was hot on Saturday.",
           "feedback": "The chart shows no weather."
         },
         {
           "id": "c",
-          "text": "Last week, Saturday had the most visitors."
+          "text": "More people came on Saturday than on Sunday."
         }
       ],
       "answer": "c",
@@ -284,38 +284,39 @@
           "cost": 0.25
         }
       ],
-      "explanation": "The chart shows how many people came in one week.",
+      "explanation": "The chart counts people on the days of one week.",
       "difficulty": 0
     },
     {
-      "id": "check-best-report",
-      "type": "choice",
+      "id": "check-build-report",
+      "type": "order",
       "skills": ["computing.data.why-data-differ"],
-      "prompt": "Which report explains a result best?",
-      "options": [
+      "prompt": "A class made a chart of how long its pencils last. Put the four parts of the report in a good order.",
+      "entries": [
         {
           "id": "a",
-          "text": "“We asked 40 children. The chart shows that 25 walk. We did not ask grade 1.”"
+          "text": "“We asked: How many days does a pencil last?”"
         },
         {
           "id": "b",
-          "text": "“Walking is great! Everyone should walk to school each day. It is fun, and it makes you strong.”",
-          "feedback": "This tells what someone thinks. Where are the data?"
+          "text": "“We wrote down the day when we got a new pencil and the day when it was used up.”"
         },
         {
           "id": "c",
-          "text": "“Here is our chart. It has blue bars, and we worked on it for a long time.”",
-          "feedback": "It does not say what they asked or found."
+          "text": "“The chart shows that most pencils last 20 to 25 days.”"
+        },
+        {
+          "id": "d",
+          "text": "“We do not know yet if it is the same in other classes.”"
         }
       ],
-      "answer": "a",
       "hints": [
         {
-          "text": "Which one tells you what they found *and* what is missing?",
+          "text": "What do people need to know first?",
           "cost": 0.25
         }
       ],
-      "explanation": "It says how many they asked, what the chart shows, and what they do not know.",
+      "explanation": "First comes the question. Then you tell how you collected the data, what the chart shows, and what you still do not know.",
       "difficulty": 0
     },
     {
@@ -351,35 +352,35 @@
     },
     {
       "id": "check-port",
-      "type": "choice",
+      "type": "match",
       "skills": ["computing.systems.wired-wireless"],
-      "prompt": "A new computer should get a *cable* to the router. What do you look for on the router?",
-      "options": [
+      "prompt": "Match each part of a router with the devices that it is for.",
+      "pairs": [
         {
-          "id": "a",
-          "text": "a free port"
+          "id": "p1",
+          "left": "ports for cables",
+          "right": "wired devices only"
         },
         {
-          "id": "b",
-          "text": "a free antenna",
-          "feedback": "This is for wireless devices."
+          "id": "p2",
+          "left": "antenna",
+          "right": "wireless devices only"
         },
         {
-          "id": "c",
-          "text": "a free screen",
-          "feedback": "A router needs no screen."
+          "id": "p3",
+          "left": "processor, which reads each address",
+          "right": "both kinds"
         }
       ],
-      "answer": "a",
       "hints": [
         {
-          "text": "Where does a cable plug in?",
+          "text": "Which part does every packet need?",
           "cost": 0.25
         }
       ],
-      "explanation": "A port is the socket for a cable.",
+      "explanation": "A cable needs a port. Radio waves need an antenna. Every packet has an address, so the processor works for both.",
       "difficulty": -0.5,
-      "sources": ["cf-switch"]
+      "sources": ["cf-switch", "cf-router"]
     },
     {
       "id": "check-wire-air",
@@ -421,7 +422,7 @@
       "options": [
         {
           "id": "a",
-          "text": "a wired one, because cables are faster",
+          "text": "a wired one, because it flies so high",
           "feedback": "A cable would hold the drone back."
         },
         {
@@ -449,31 +450,31 @@
       "id": "check-lost-packet",
       "type": "choice",
       "skills": ["computing.systems.wired-wireless"],
-      "prompt": "A letter travels as 6 packets. They take different ways, and packet 5 comes in first. What happens?",
+      "prompt": "A letter travels as 5 packets. Packets 5, 1, 3 and 2 have come in. What can the computer tell?",
       "options": [
         {
           "id": "a",
-          "text": "The letter starts with the words from packet 5.",
-          "feedback": "The computer looks at the numbers."
+          "text": "The letter is complete.",
+          "feedback": "Count the packets."
         },
         {
           "id": "b",
-          "text": "The computer waits and then sorts all six."
+          "text": "Packet 4 is still missing."
         },
         {
           "id": "c",
-          "text": "The other five go back home.",
-          "feedback": "They still have to arrive."
+          "text": "The packets are for someone else.",
+          "feedback": "Nothing says so."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "How does the computer know the right order?",
+          "text": "Go through the numbers from 1 to 5.",
           "cost": 0.25
         }
       ],
-      "explanation": "The numbers on the packets show how they fit together.",
+      "explanation": "Each packet has a number. So the computer sees that number 4 is not there.",
       "difficulty": 0,
       "sources": ["cf-packet"]
     },
@@ -481,12 +482,12 @@
       "id": "check-router",
       "type": "task",
       "skills": ["computing.systems.wired-wireless"],
-      "prompt": "Show the way of a packet to a phone, with no hints.",
-      "explanation": "The processor reads the address of each packet. A phone has no cable. So its packets go to the radio chip first, and then out as waves.",
+      "prompt": "Show how a packet gets to a wired computer, with no hints.",
+      "explanation": "Packets come in through the cable from the internet. The packets for a wired computer leave through a port and a cable.",
       "difficulty": 0.5,
       "points": 1,
-      "sources": ["cf-router", "ftc-wifi"],
-      "goal": "Make the case of the router transparent. Look closely at the *processor*. This chip reads the address of each packet. Then set the step in which the packets for a phone leave the router as radio waves.",
+      "sources": ["cf-router", "cf-switch"],
+      "goal": "Make the case of the router transparent. Look closely at the *cable that brings packets from the internet*. Then set the step in which packets leave the router by cable, and press Check.",
       "materials": [
         {
           "id": "test-box",
@@ -514,26 +515,26 @@
               "feedback": "The view is one of the settings."
             },
             {
-              "id": "t-chip",
-              "instruction": "Look closely at the chip that reads the address of each packet.",
+              "id": "t-line",
+              "instruction": "Look closely at the cable that brings packets from the internet.",
               "action": "inspect",
-              "target": "test-box-processor",
+              "target": "test-box-internet-cable",
               "check": {
                 "type": "done"
               },
-              "feedback": "Look for the chip that all packets have to pass."
+              "feedback": "One cable leads to a laptop. Look for the other one."
             },
             {
               "id": "t-step",
-              "instruction": "Set the step in which packets leave as radio waves.",
+              "instruction": "Set the step in which packets leave by cable.",
               "action": "set",
               "target": "test-box",
               "check": {
                 "type": "equals",
                 "property": "step",
-                "value": 5
+                "value": 3
               },
-              "feedback": "In which step do the packets leave without a cable?"
+              "feedback": "In which step do packets go to a laptop?"
             }
           ]
         }
@@ -544,31 +545,31 @@
       "id": "check-three-jobs",
       "type": "match",
       "skills": ["computing.systems.locks-and-permissions"],
-      "prompt": "Match each act with the job that it helps with.",
+      "prompt": "Match each word with what it means.",
       "pairs": [
         {
           "id": "p1",
-          "left": "keep a second copy at home",
-          "right": "keep it ready"
+          "left": "confidentiality",
+          "right": "Only the right people can read it."
         },
         {
           "id": "p2",
-          "left": "check that no number was changed",
-          "right": "keep it right"
+          "left": "integrity",
+          "right": "No one has put in wrong facts."
         },
         {
           "id": "p3",
-          "left": "lock a diary",
-          "right": "keep it secret"
+          "left": "availability",
+          "right": "People can use it when they need it."
         }
       ],
       "hints": [
         {
-          "text": "Which act helps if the first one gets lost?",
+          "text": "“Available” means that you can get it.",
           "cost": 0.25
         }
       ],
-      "explanation": "A copy is there if the first one gets lost. A check finds wrong numbers. A lock keeps others from reading.",
+      "explanation": "Confidentiality is about secrets. Integrity means that it is right. Availability means that it is ready.",
       "difficulty": 0,
       "sources": ["cocc-cia"]
     },
@@ -576,7 +577,7 @@
       "id": "check-face",
       "type": "choice",
       "skills": ["computing.systems.locks-and-permissions"],
-      "prompt": "A phone looks at a face and opens. Which question does it answer?",
+      "prompt": "At the library, you put your card into a machine and type your secret number. Which question does the machine ask with this?",
       "options": [
         {
           "id": "a",
@@ -589,14 +590,14 @@
         },
         {
           "id": "c",
-          "text": "Where is the router?",
-          "feedback": "A face does not tell this."
+          "text": "Which book is best?",
+          "feedback": "The number does not tell this."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "What does the phone compare?",
+          "text": "Who knows this number?",
           "cost": 0.25
         }
       ],
@@ -644,7 +645,7 @@
       "id": "check-changed-score",
       "type": "choice",
       "skills": ["computing.systems.locks-and-permissions"],
-      "prompt": "The club’s list says that the game starts at 3. Someone who may not do this has changed it to 5. Which job has failed?",
+      "prompt": "Information should be secret, right and ready. A club’s list said that the game starts at 3. Someone who was not allowed to has changed it to 5. Which of the three has failed?",
       "options": [
         {
           "id": "a",
@@ -736,38 +737,38 @@
           "cost": 0.25
         }
       ],
-      "explanation": "To search in a long list is what computers do well.",
+      "explanation": "Computers are good at searching long lists.",
       "difficulty": -0.5
     },
     {
-      "id": "check-helpers",
-      "type": "match",
+      "id": "check-night-job",
+      "type": "choice",
       "skills": ["computing.design.right-tool"],
-      "prompt": "Match each job with the best helper.",
-      "pairs": [
+      "prompt": "A town wants to know how high the river is, every minute, day and night. Why is a computer with a sensor a good fit?",
+      "options": [
         {
-          "id": "p1",
-          "left": "say which of two sad friends needs a hug",
-          "right": "a person"
+          "id": "a",
+          "text": "It does not get tired."
         },
         {
-          "id": "p2",
-          "left": "measure the wind each second, day and night",
-          "right": "a computer"
+          "id": "b",
+          "text": "It can stop the water from rising.",
+          "feedback": "It can only measure."
         },
         {
-          "id": "p3",
-          "left": "look for spots in 600 X-rays, and then talk with the patients",
-          "right": "both together"
+          "id": "c",
+          "text": "It cares about the people by the river.",
+          "feedback": "A computer does not care."
         }
       ],
+      "answer": "a",
       "hints": [
         {
-          "text": "Which job never stops, not even at night?",
+          "text": "Who could do this all night?",
           "cost": 0.25
         }
       ],
-      "explanation": "People understand feelings. Computers do not get tired. Some jobs need both.",
+      "explanation": "It is the same small job again and again. A person would need to sleep.",
       "difficulty": 0
     },
     {
