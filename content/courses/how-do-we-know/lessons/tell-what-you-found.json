@@ -1,0 +1,210 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "tell-what-you-found",
+  "title": "Tell what you found",
+  "summary": "Give your answer, with reasons and in order.",
+  "skills": ["social-studies.inquiry.show-answer"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "place": {
+    "variant": "long-ago-and-now",
+    "bay": "day-room"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-reason",
+        "type": "choice",
+        "skills": ["social-studies.history.why-it-happened"],
+        "prompt": "Why did people stop using oil lamps? Which reason fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They did not like light.",
+            "feedback": "People still want light at night."
+          },
+          {
+            "id": "b",
+            "text": "A light bulb is easy to use."
+          },
+          {
+            "id": "c",
+            "text": "Oil lamps are all way too small.",
+            "feedback": "A bulb is small, too."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you use now? Why?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You push a switch, and there is light. No oil, no flame.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Tell it",
+      "transcript": "You asked. You looked. You found out. Now tell a friend! How do you do that?"
+    },
+    {
+      "id": "strong",
+      "type": "image",
+      "title": "How do you know?",
+      "image": {
+        "src": "media/strong-weak.svg",
+        "alt": "Number 1: “I just know it.” Number 2: a letter, and “This letter tells it.”"
+      },
+      "body": "Say your answer. Then say **because**. Then tell how you know. Number 2 does that. Number 1 does not.",
+      "sources": ["c3"]
+    },
+    {
+      "id": "order",
+      "type": "text",
+      "title": "In order",
+      "body": "Tell it in order: first, then, last. First Grace wrote a letter. Then Lincoln grew a beard. Last, they met.",
+      "sources": ["npm-grace"]
+    },
+    {
+      "id": "ways",
+      "type": "text",
+      "title": "Many ways",
+      "body": "You can tell it, write it or draw it. You can make a sign or a small book. Pick what fits.",
+      "sources": ["c3"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Big question: “Can a child change something?” Give an answer with a reason.",
+      "work": [
+        "My answer: Yes.",
+        "Because: Grace wrote a letter, and Lincoln grew a beard.",
+        "How I know: I read about her letter."
+      ],
+      "answer": "Yes, because a girl wrote to Lincoln, and he did what she said."
+    },
+    {
+      "id": "try-strong",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "best-answer",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.show-answer"],
+        "prompt": "“Was our school small long ago?” Which answer is best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. An old photo shows just one room."
+          },
+          {
+            "id": "b",
+            "text": "Yes. It was small. I just think so.",
+            "feedback": "This does not tell how you know."
+          },
+          {
+            "id": "c",
+            "text": "I like our school. It has a lot of nice kids.",
+            "feedback": "That does not answer the question."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one tells how you know?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It gives an answer and tells how you know it.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "add-because",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.show-answer"],
+          "prompt": "“The old lamp is not a toy, because ...” What fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "... I like toys.",
+              "feedback": "That does not tell about the lamp."
+            },
+            {
+              "id": "b",
+              "text": "... it is Monday today.",
+              "feedback": "That does not tell about the lamp."
+            },
+            {
+              "id": "c",
+              "text": "... it had oil in it."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is the lamp for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You put oil in it to make light. That tells what it is for.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "story-in-order",
+          "type": "order",
+          "skills": ["social-studies.inquiry.show-answer"],
+          "prompt": "Put the story of Grace in order.",
+          "entries": [
+            {
+              "id": "letter",
+              "text": "Grace writes a letter."
+            },
+            {
+              "id": "beard",
+              "text": "Lincoln grows a beard."
+            },
+            {
+              "id": "meet",
+              "text": "Lincoln meets Grace."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Why did he grow a beard?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The letter came first. Then he grew a beard. At the end, they met.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A friend says: “I do not think so.” What do you do? Say your own answer first. Then read on.",
+      "work": ["Listen. Ask why.", "Show how you know."],
+      "answer": "Your friend may know something new. Then your answer can get better."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Tell your family one thing you found out here. Say how you know it."
+    },
+    {
+      "id": "lab",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you ask an old lamp, sort facts and put a story in order."
+    }
+  ]
+}

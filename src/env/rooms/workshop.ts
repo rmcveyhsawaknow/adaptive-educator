@@ -284,32 +284,53 @@ function automotiveBay(): Bay {
 }
 
 /** From left to right. The gear wall is in the middle, so no bay is far from it. */
-const baysWith = (left: Record<string, () => Bay>, right: Record<string, () => Bay>) => ({
+const baysWith = (
+  left: Record<string, () => Bay>,
+  right: Record<string, () => Bay>,
+  repair: Record<string, () => Bay>,
+) => ({
   ...left,
   'welding-booth': weldingBooth,
   'electrical-bench': electricalBench,
+  'conduit-bench': repair['conduit-bench']!,
+  'utility-room': repair['utility-room']!,
   'climate-bench': TRADE_BAYS['climate-bench']!,
+  'bath-corner': repair['bath-corner']!,
   'plumbing-bench': TRADE_BAYS['plumbing-bench']!,
   'gear-wall': gearWall,
   'woodworking-bench': woodworkingBench,
   'machining-bench': TRADE_BAYS['machining-bench']!,
   ...right,
   'automotive-bay': automotiveBay,
+  'axle-bay': repair['axle-bay']!,
   ...SERVICE_BAYS,
 })
 
 // Downloads of their own, because one part of the app may not be larger than 60 KB. They are asked for at once,
 // so that they come together.
-const more = Promise.all([import('./workshop-sites'), import('./workshop-metal')])
+const more = Promise.all([
+  import('./workshop-sites'),
+  import('./workshop-metal'),
+  import('./workshop-repair'),
+  import('./workshop-fixtures'),
+])
 
 export const create: SceneModule['create'] = async (_context, { bay = '' }, world) => {
-  const [{ SITE_BAYS, SITE_MODELS, SITE_VIEWS }, metal] = await more
+  const [{ SITE_BAYS, SITE_MODELS, SITE_VIEWS }, metal, repair, fixtures] = await more
   const { 'cutting-bay': cuttingBay, ...metalBays } = metal.METAL_BAYS
-  const bays = baysWith({ ...SITE_BAYS, 'cutting-bay': cuttingBay! }, metalBays)
+  const bays = baysWith({ ...SITE_BAYS, 'cutting-bay': cuttingBay! }, metalBays, {
+    ...repair.REPAIR_BAYS,
+    ...fixtures.FIXTURE_BAYS,
+  })
   const work = viewWork(world)
   const shop = buildShop(world, {
     bays,
-    models: WORKSHOP_MODELS.with({ ...SITE_MODELS, ...metal.METAL_MODELS }),
+    models: WORKSHOP_MODELS.with({
+      ...SITE_MODELS,
+      ...metal.METAL_MODELS,
+      ...repair.REPAIR_MODELS,
+      ...fixtures.FIXTURE_MODELS,
+    }),
     shape: work.shape,
     indicators: { ...INDICATORS, ...metal.METAL_INDICATORS },
     ends: COLOR.slate,
@@ -323,6 +344,8 @@ export const create: SceneModule['create'] = async (_context, { bay = '' }, worl
     ...SERVICE_VIEWS,
     ...SITE_VIEWS,
     ...metal.METAL_VIEWS,
+    ...repair.REPAIR_VIEWS,
+    ...fixtures.FIXTURE_VIEWS,
   })
 
   const particles = new Particles()
