@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "the-soup-warmer",
-  "minutes": 34,
+  "minutes": 30,
   "title": "The soup warmer",
-  "summary": "Look into a bottle, build a soup warmer from a lid and wraps, test it, make it better, and plan a cold pack.",
+  "summary": "Look into a bottle, build a soup warmer from a lid and wraps, test it, and make it better.",
   "sources": ["usyd-flask", "doe-insulation", "acs-device", "eia-plastic"],
   "guidance": ["guided", "hinted", "independent"],
   "place": {
@@ -12,11 +12,10 @@
   "skills": [
     "science.energy.thermal-design",
     "science.practices.define-and-compare",
-    "science.matter.heat-from-reactions",
     "science.matter.new-materials"
   ],
   "difficulty": 0.95,
-  "goal": "A hiker wants to keep soup warm. Here, 100 mL of hot water stands for the soup. *Criterion:* after 5 minutes, it is still at 68 °C or more. *Constraint:* the lid and the wraps weigh 20 g or less.\n\nThe bottle is on its own stand. The cards, charts and the number line are on the work table. Everything else is at the bench and the safety station.\n\n1. *Learn from a bottle.* Cut the insulated bottle open. Set the step in which heat is stopped at the gap, and press Check. Then find the only place where its two walls touch.\n2. *Test 1.* Put on the goggles. Pour 100 mL of water into the beaker, put it on the hot plate, and switch the plate on. Heat it for 5 minutes. Switch the plate off, and put on the heat gloves. Take the beaker off the plate, and put only the lid on it. Let 5 minutes pass, and measure.\n3. *Test 2.* The lid alone is not enough! Take the lid off, and put the beaker back on the plate. Switch it on for 1 minute, and switch it off. Take the beaker off, and put the lid on again. Add *one* wrap. The lid weighs 15 g, the foam wrap 4 g, the wool wrap 12 g. Choose one that keeps you within 20 g. Let 5 minutes pass, and measure.\n4. *Plan a cold pack.* In made-up tests, water starts at 22 °C. With 10 g of salt it goes down to 18 °C, with 20 g to 14 °C, and with 30 g to 10 °C. The pack should get to 8 °C. Set the number line to the grams that you would test next.\n5. *Found or made?* Put each of the four cards on the chart “Found in nature” or “Made by a reaction”.",
+  "goal": "A hiker wants to keep soup warm. Here, 100 mL of hot water stands for the soup. *Criterion:* the water is heated to about 80 °C. After 5 minutes off the plate, it is still at 68 °C or more. *Constraint:* the lid and the wraps weigh 20 g or less.\n\nThe bottle is on its own stand. The cards and the charts are on the work table. Everything else is at the bench and the safety station.\n\n1. *Learn from a bottle.* Cut the insulated bottle open. Set the step in which heat is stopped at the gap, and press Check. Then find the only place where its two walls touch.\n2. *Test 1.* Put on the goggles. Pour 100 mL of water into the beaker, put it on the hot plate, and switch the plate on. Heat it for 5 minutes. Switch the plate off, and put on the heat gloves. Take the beaker off the plate, and put only the lid on it. Let 5 minutes pass, and measure.\n3. *Test 2.* The lid alone is not enough! Take the lid off, and put the beaker back on the plate. Switch it on for 1 minute, and switch it off. Take the beaker off, and put the lid on again. Add *one* wrap. The lid weighs 15 g, the foam wrap 4 g, the wool wrap 12 g. Choose one that keeps you within 20 g. Let 5 minutes pass, and measure.\n4. *Found or made?* Put each of the four cards on the chart “Found in nature” or “Made by a reaction”.",
   "materials": [
     {
       "id": "bottle",
@@ -73,18 +72,6 @@
       "id": "wool-wrap",
       "name": "Wool wrap",
       "equipment": "wool-wrap"
-    },
-    {
-      "id": "salt-line",
-      "name": "Number line",
-      "equipment": "number-line",
-      "values": {
-        "from": 0,
-        "to": 50,
-        "step": 5,
-        "start": 0,
-        "label-every": 10
-      }
     },
     {
       "id": "nature",
@@ -280,12 +267,12 @@
           "check": {
             "type": "range",
             "property": "temperature",
-            "min": 67,
-            "max": 68,
+            "min": 65.5,
+            "max": 67.9,
             "unit": "°C"
           },
           "hint": "Use the timer on the beaker 5 times.",
-          "feedback": "Test 1 has only the lid, off the plate, for 5 minutes."
+          "feedback": "Test 1 has only the lid, off the plate. Is the water too cold already? Take the lid off, heat the beaker on the plate for 1 minute, switch the plate off, and take the beaker off. Put the lid on, and wait again."
         },
         {
           "id": "measure-one",
@@ -296,12 +283,12 @@
           "check": {
             "type": "range",
             "property": "temperature",
-            "min": 67,
-            "max": 68,
+            "min": 60,
+            "max": 67.9,
             "unit": "°C"
           },
           "hint": "Use the thermometer on the beaker.",
-          "feedback": "Test 1 has only the lid, off the plate, for 5 minutes."
+          "feedback": "Test 1 has only the lid, off the plate. Is the water too cold already? Take the lid off, heat the beaker on the plate for 1 minute, switch the plate off, and take the beaker off. Put the lid on, and wait again."
         }
       ]
     },
@@ -337,15 +324,15 @@
         },
         {
           "id": "heat-one",
-          "instruction": "Heat the water for 1 minute. It gets to about 78 °C, a bit less than before.",
+          "instruction": "Heat the water for 1 minute. It gets to about 78 °C, a bit less than before. So if it ends warmer than in test 1, the design is really better.",
           "action": "use",
           "target": "pot",
           "with": "timer",
           "check": {
             "type": "range",
             "property": "temperature",
-            "min": 77,
-            "max": 80,
+            "min": 71,
+            "max": 81,
             "unit": "°C"
           },
           "hint": "Use the timer on the beaker once.",
@@ -359,7 +346,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "Use the switch of the hot plate."
+          "hint": "Use the switch of the hot plate.",
+          "stays": true
         },
         {
           "id": "lid-two",
@@ -395,11 +383,11 @@
             "type": "range",
             "property": "temperature",
             "min": 70,
-            "max": 71,
+            "max": 71.5,
             "unit": "°C"
           },
           "hint": "Use the timer on the beaker 5 times.",
-          "feedback": "Test 2 has the lid and the wrap that you chose, off the plate, for 5 minutes."
+          "feedback": "Test 2 has the lid and the foam wrap, off the plate. Is the water too cold already? Take the lid and the wrap off, heat the beaker on the plate for 1 minute, switch the plate off, and take the beaker off. Put the lid and the foam wrap on, and wait again."
         },
         {
           "id": "measure-two",
@@ -410,12 +398,12 @@
           "check": {
             "type": "range",
             "property": "temperature",
-            "min": 70,
-            "max": 71,
+            "min": 68,
+            "max": 71.5,
             "unit": "°C"
           },
           "hint": "Use the thermometer on the beaker.",
-          "feedback": "Test 2 has the lid and one wrap, off the plate, for 5 minutes.",
+          "feedback": "Test 2 has the lid and one wrap, off the plate. Is the water too cold already? Take the lid and the wrap off, heat the beaker on the plate for 1 minute, switch the plate off, and take the beaker off. Put the lid and the foam wrap on, and wait again.",
           "given": [
             {
               "target": "pot",
@@ -429,27 +417,6 @@
               "feedback": "The lid and one wrap should be on the beaker, and together they may weigh 20 g at most."
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "cold-pack",
-      "title": "Plan a cold pack",
-      "ordered": true,
-      "steps": [
-        {
-          "id": "next-grams",
-          "instruction": "Which amount of salt would you test next, to get to 8 °C? Set the number line.",
-          "action": "set",
-          "target": "salt-line",
-          "check": {
-            "type": "equals",
-            "property": "at",
-            "value": 35
-          },
-          "hint": "By how many degrees does each 10 g cool the water?",
-          "feedback": "From 22 to 8 °C are 14 degrees. Each 10 g give 4 degrees.",
-          "stays": true
         }
       ]
     },
@@ -521,7 +488,7 @@
       "safety": 0.15,
       "time": 0
     },
-    "targetMinutes": 34,
+    "targetMinutes": 30,
     "passScore": 0.7
   }
 }

@@ -15,7 +15,7 @@ const COLORS = {
   seal: 0xe2812f,
   tea: 0xa9632a,
   air: 0x9fd3ea,
-  steam: 0xf4f6f8,
+  steam: 0xb4c0cb,
   touch: 0xf08a24,
   rays: 0xf5cf2e,
   out: 0xd2382c,
@@ -32,7 +32,8 @@ export function build(tier: Tier): StudySource {
     lathe([...outline, outline[0]!], around)
 
   // --- The two walls. They are closed solids that touch only at the neck ---
-  body('outer-wall')(
+  const outer = body('outer-wall')
+  outer(
     solid([
       [0, 0.003],
       [0.037, 0.003],
@@ -49,6 +50,25 @@ export function build(tier: Tier): StudySource {
     ]),
     'paint',
     COLORS.outer,
+  )
+  // Its side at the gap is bare, shiny metal
+  outer(
+    solid([
+      [0, 0.0046],
+      [0.0364, 0.0046],
+      [0.0384, 0.0068],
+      [0.0384, 0.1656],
+      [0.0251, 0.1952],
+      [0.0251, 0.2118],
+      [0.0247, 0.2118],
+      [0.0247, 0.195],
+      [0.038, 0.1654],
+      [0.038, 0.007],
+      [0.0362, 0.005],
+      [0, 0.005],
+    ]),
+    'machined',
+    COLORS.steel,
   )
   body('inner-wall')(
     solid([

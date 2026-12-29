@@ -73,12 +73,11 @@
       "id": "check-resource",
       "type": "choice",
       "skills": ["science.matter.new-materials"],
-      "prompt": "What is the *natural resource* for most plastic?",
+      "prompt": "Glass is a *synthetic* material. Which *natural resource* is most of it made from?",
       "options": [
         {
           "id": "a",
-          "text": "sand",
-          "feedback": "Glass is made from sand."
+          "text": "sand"
         },
         {
           "id": "b",
@@ -87,19 +86,20 @@
         },
         {
           "id": "c",
-          "text": "oil and natural gas"
+          "text": "oil",
+          "feedback": "Most plastic is made from oil or natural gas."
         }
       ],
-      "answer": "c",
+      "answer": "a",
       "hints": [
         {
-          "text": "It is taken from deep below the ground.",
+          "text": "It is loose, and you find it on many beaches.",
           "cost": 0.25
         }
       ],
-      "explanation": "Their molecules are broken into small ones, and these are joined into long chains.",
+      "explanation": "Sand is melted with soda and limestone. They react, and glass forms.",
       "difficulty": 0.45,
-      "sources": ["eia-plastic"]
+      "sources": ["corning-glass"]
     },
     {
       "id": "check-impacts",
@@ -129,7 +129,7 @@
       "answers": ["b", "d"],
       "hints": [
         {
-          "text": "Which ones would you tell to someone who likes the bottle too much?",
+          "text": "Which ones are bad for nature or for people?",
           "cost": 0.25
         }
       ],
@@ -231,7 +231,7 @@
         },
         {
           "id": "c",
-          "text": "none, because the powder is only gone",
+          "text": "none, because the powder has only disappeared",
           "feedback": "It has dissolved, and the temperature has changed."
         }
       ],
@@ -280,20 +280,20 @@
       "id": "check-salt-grams",
       "type": "numeric",
       "skills": ["science.matter.heat-from-reactions"],
-      "prompt": "Look at the table. (The tests are made up.) The pack should get to 8.5 °C. The pattern goes on in a straight line. How many grams should you test?",
+      "prompt": "Look at the table. (The tests are made up.) The pack should get to 7 °C. The pattern goes on in a straight line. How many grams should you test?",
       "image": {
         "src": "media/pack-tests.svg",
         "alt": "Table with made-up tests of a cold pack. 10 g of salt: coldest 16 °C. 20 g: 11 °C. 30 g: 6 °C."
       },
-      "answer": 25,
+      "answer": 28,
       "unit": "g",
       "hints": [
         {
-          "text": "Between which two rows does 8.5 lie?",
+          "text": "How many degrees does each 10 g bring? How far is 7 °C from the last row?",
           "cost": 0.25
         }
       ],
-      "explanation": "Each 10 g more make it 5 degrees colder. 8.5 lies halfway between 11 and 6, so the amount lies halfway between 20 and 30 g.",
+      "explanation": "Each 10 g more make it 5 degrees colder, so 2 g make 1 degree. 7 °C is 1 degree warmer than with 30 g, so take 2 g less: 28 g.",
       "difficulty": 0.95
     },
     {
@@ -349,7 +349,7 @@
         },
         {
           "id": "c",
-          "text": "More iron, but not more air for each minute."
+          "text": "More iron, in a bag that lets in a bit less air."
         }
       ],
       "answer": "c",
@@ -359,7 +359,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "More iron has more heat to give. If the air that gets in stays the same, it comes out just as fast, but for longer.",
+      "explanation": "More iron has more heat to give. With a bit less air, the heat comes out more slowly. So the bag does not get hotter, and it lasts longer.",
       "difficulty": 1.45,
       "sources": ["cen-warmer"]
     },
@@ -674,9 +674,9 @@
       "prompt": "Look at the table. (The points are made up.) What is the *sum* for cooler S?",
       "image": {
         "src": "media/cooler-score.svg",
-        "alt": "Decision matrix with made-up points. Cold counts 3 times, light 2 times, price once. R: 3, 1, 2. S: 2, 3, 1. T: 1, 2, 3."
+        "alt": "Decision matrix with made-up points. Cold counts 3 times, light 2 times, price once. R: 3, 1, 2. S: 2, 3, 2. T: 1, 2, 3."
       },
-      "answer": 13,
+      "answer": 14,
       "unit": "points",
       "hints": [
         {
@@ -684,7 +684,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "2 × 3 + 3 × 2 + 1 × 1 = 6 + 6 + 1 = 13.",
+      "explanation": "2 × 3 + 3 × 2 + 2 × 1 = 6 + 6 + 2 = 14.",
       "difficulty": 0.95
     },
     {
@@ -694,7 +694,7 @@
       "prompt": "Look at the table. (The points are made up.) Now you learn that cooler S contains a poison that is not allowed. Which cooler do you choose?",
       "image": {
         "src": "media/cooler-score.svg",
-        "alt": "Decision matrix with made-up points. Cold counts 3 times, light 2 times, price once. R: 3, 1, 2. S: 2, 3, 1. T: 1, 2, 3."
+        "alt": "Decision matrix with made-up points. Cold counts 3 times, light 2 times, price once. R: 3, 1, 2. S: 2, 3, 2. T: 1, 2, 3."
       },
       "options": [
         {
@@ -719,7 +719,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "S is out, although it has the highest sum. R: 9 + 2 + 2 = 13. T: 3 + 4 + 3 = 10. So R is next.",
+      "explanation": "S is out, although it has the highest sum, 14. R: 9 + 2 + 2 = 13. T: 3 + 4 + 3 = 10. So R is next.",
       "difficulty": 0.95
     },
     {
