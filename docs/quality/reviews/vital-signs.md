@@ -26,7 +26,7 @@ Nothing had to be fixed before release.
 
 ## Not checked
 
-- No nurse or doctor has read the course. Do not call it clinically checked. That is [#729](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/729).
+- No nurse or doctor has read the course. Do not call it clinically checked. That is [#729](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/729). On 2026-12-29 the owner wrote that a US Navy Hospital Corpsman has reviewed the health courses and asked for no changes, and that this review counts. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/729#issuecomment-8184257631).
 - The study model `arm-under-cuff` has its own review, which is still open. Until it has passed, this course cannot be published.
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No teacher has read the course, and no learner has tried it yet.
