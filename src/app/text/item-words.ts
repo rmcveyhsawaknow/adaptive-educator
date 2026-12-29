@@ -57,11 +57,14 @@ const wordsIn = (text: string) => text.toLowerCase().match(/[\p{L}’']+/gu) ?? 
  * question that holds a word of the text or of an option is left for the learner to read.
  */
 function directionOf(item: Pick<Item, 'prompt'>): string | undefined {
-  const parts = /^(Read (?:this|these|the)(?: words?)?)[:.]\s(.*?)([^.!?:]+\?)$/s.exec(
-    speakable(item.prompt),
-  )
+  const prompt = speakable(item.prompt)
+  // In 'Read “basket”. Clap it. How many claps?' all that follows the word is the question.
+  const quoted = /^Read [“"]([^”"]+)[”"]\.\s(.*\?)$/s.exec(prompt)
+  const parts =
+    quoted ?? /^(Read (?:this|these|the)(?: words?)?)[:.]\s(.*?)([^.!?:]+\?)$/s.exec(prompt)?.slice(1)
   if (!parts) return undefined
-  const [, start, text, asked] = parts
+  const [, text, asked] = parts
+  const start = quoted ? (/\s/.test(text!) ? 'Read the words' : 'Read the word') : parts[0]
   const question = asked!.trim().replace(/[“"][^”"\s]+[”"]/g, 'the word in the question')
   const options = 'options' in item ? (item as Extract<Item, { type: 'choice' }>).options : []
   const toRead = new Set([text!, ...options.map((option) => option.text)].flatMap(wordsIn))

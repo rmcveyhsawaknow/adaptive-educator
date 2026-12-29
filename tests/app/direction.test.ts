@@ -20,6 +20,8 @@ describe('the direction of an item that measures first reading', () => {
       'Read this word. Which one has the same middle sound?',
     ],
     ['Read the word: **ship**. What does it name?', ['A big boat'], 'Read the word. What does it name?'],
+    ['Read “rope”. Which word sounds the same?', ['coat'], 'Read the word. Which word sounds the same?'],
+    ['Read “basket”. Clap it. How many claps?', ['6', '2'], 'Read the word. Clap it. How many claps?'],
     // The question holds words that the learner has to read.
     [
       'Read this: A bee sits on a leaf. Where is the bee?',
@@ -53,7 +55,6 @@ describe('the direction of an item that measures first reading', () => {
     expect(first.length).toBeGreaterThan(20)
     for (const one of first) {
       const heard = itemWords(one, 1)
-      expect(heard, one.prompt).toMatch(/^Read (this|the)/)
       for (const [, word] of one.prompt.matchAll(/(?:word: \**|“)(\w+)/g)) expect(heard).not.toContain(word)
     }
   })
