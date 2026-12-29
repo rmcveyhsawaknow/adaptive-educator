@@ -16,6 +16,7 @@ import {
   LANES,
   PIECES,
   piecesAt,
+  pipetteAt,
   ranAt,
   RUNS,
   TUBE,
@@ -27,9 +28,9 @@ const COLORS = {
   lid: 0x3f6f8f,
   plate: 0x8c949a,
   foot: 0x33383c,
-  block: 0xa9b1b6,
+  block: 0xbcc4c9,
   pump: 0xf0ece0,
-  fin: 0x737c83,
+  fin: 0x9aa4ab,
   fan: 0x2b3136,
   tube: 0xdcebf2,
   liquid: 0x9fd3e6,
@@ -97,6 +98,15 @@ export function build(tier: Tier): StudySource {
     for (const z of [CZ - 0.05, CZ + 0.05])
       shell(bar([x, 0, z], [x, 0.0082, z], 0.006), 'paint', COLORS.foot)
 
+  // Slits for the air on both sides
+  for (const side of [-1, 1])
+    for (let i = 0; i < 6; i++)
+      shell(
+        new BoxGeometry(0.0004, 0.014, 0.004).translate(CX + side * 0.0901, 0.032, CZ - 0.04 + i * 0.016),
+        'paint',
+        COLORS.foot,
+      )
+
   const lid = body('lid')
   lid(box([CX - 0.088, 0.106, CZ - 0.06], [CX + 0.088, 0.128, CZ + 0.06], 0.006), 'paint', COLORS.lid)
   body('lid', 'plate')(
@@ -113,24 +123,31 @@ export function build(tier: Tier): StudySource {
 
   const [LOW, TOP] = [0.05, 0.095]
   const metal = body('block')
-  const plan = rect(new Shape(), 0, 0, 0.15, DEEP - 0.029) as Shape
   const wells = [CX - 0.049, CX, CX + 0.049]
-  for (const x of wells) {
-    const hole = new Path()
-    hole.absarc(x - CX, -(0 - CZ), TUBE.inner + TUBE.wall + 0.0004, 0, 2 * PI, true)
-    plan.holes.push(hole)
-  }
-  const upper = (from: number, to: number) =>
+  // Below, the wells get narrow like the tubes. They are drawn in thin layers, each with a smaller hole.
+  const layer = (radius: number, from: number, to: number) => {
+    const plan = rect(new Shape(), 0, 0, 0.15, DEEP - 0.029) as Shape
+    for (const x of wells) {
+      const hole = new Path()
+      hole.absarc(x - CX, CZ, radius, 0, 2 * PI, true)
+      plan.holes.push(hole)
+    }
     metal(
-      extruded(plan, to - from, 0, by(8, 20, 30))
+      extruded(plan, to - from, 0, by(6, 14, 24))
         .rotateX(-PI / 2)
         .translate(CX, (from + to) / 2, CZ),
-      'machined',
+      'plastic',
       COLORS.block,
     )
-  upper(0.07, TOP - 0.0005)
-  metal(box([CX - 0.075, LOW, CZ - 0.0475], [CX + 0.075, 0.0535, CZ + 0.0475]), 'machined', COLORS.block)
-  metal(walls(CX, CZ, 0.15, DEEP - 0.029, 0.0535, 0.07, 0.006), 'machined', COLORS.block)
+  }
+  const widest = TUBE.inner + TUBE.wall + 0.0004
+  layer(widest, 0.07, TOP - 0.0005)
+  const layers = by(3, 6, 10)
+  for (let i = 0; i < layers; i++) {
+    const high = (i + 1) / layers
+    layer(0.0064 + (widest - 0.0064) * high, 0.0538 + (i / layers) * 0.0162, 0.0538 + high * 0.0162)
+  }
+  metal(box([CX - 0.075, LOW, CZ - 0.0475], [CX + 0.075, 0.0538, CZ + 0.0475]), 'plastic', COLORS.block)
 
   const pumps = body('heat-pumps')
   for (const x of [CX - 0.037, CX + 0.037]) {
@@ -149,19 +166,19 @@ export function build(tier: Tier): StudySource {
       )
   }
   const cooling = body('cooling')
-  cooling(box([CX - 0.076, 0.0395, CZ - 0.046], [CX + 0.076, 0.0434, CZ + 0.046]), 'machined', COLORS.fin)
+  cooling(box([CX - 0.0872, 0.0395, CZ - 0.046], [CX + 0.0872, 0.0434, CZ + 0.046]), 'plastic', COLORS.fin)
   const fins = by(10, 16, 22)
   for (let i = 0; i < fins; i++)
     cooling(
       new BoxGeometry(0.0016, 0.0145, 0.09).translate(CX + ((i + 0.5) / fins - 0.5) * 0.15, 0.0326, CZ),
-      'machined',
+      'plastic',
       COLORS.fin,
     )
-  cooling(walls(CX, CZ, 0.084, 0.084, 0.0112, 0.0235, 0.0035), 'machined', COLORS.fan)
+  cooling(walls(CX, CZ, 0.084, 0.084, 0.0112, 0.0254, 0.0035), 'plastic', COLORS.fan)
   for (const turn of [0, PI / 2])
     cooling(
       new BoxGeometry(0.078, 0.0014, 0.004).rotateY(turn).translate(CX, 0.0122, CZ),
-      'machined',
+      'plastic',
       COLORS.fan,
     )
   const fan = body('cooling', 'fan', true)
@@ -405,7 +422,7 @@ export function build(tier: Tier): StudySource {
       fan: { position: new Vector3(CX, 0.0175, CZ), rotation: turned('y', 2 * PI * 6 * phase) },
       dot: {
         position: new Vector3(...spot(acrossAt(phase), heatAt(phase))),
-        scale: phase < 0.5 ? one : HIDDEN.scale!,
+        scale: phase < 0.95 ? one : HIDDEN.scale!,
       },
     }
     const there = phase < 0.965 ? piecesAt(phase) : 0
@@ -419,10 +436,10 @@ export function build(tier: Tier): StudySource {
         ? { position: new Vector3(ranAt(phase) * far, 0, 0), scale: one }
         : HIDDEN
     })
-    const down = between(phase, 0.52, 0.56) * (1 - between(phase, 0.59, 0.62))
+    const { lane, down } = pipetteAt(phase)
     poses.pipette = {
-      position: new Vector3(GEL.well, TIP - 0.0125 + 0.05 * (1 - down), LANES[1]),
-      scale: phase > 0.5 && phase < 0.63 ? one : HIDDEN.scale!,
+      position: new Vector3(GEL.well, TIP - 0.0125 + 0.03 * (1 - down), lane),
+      scale: phase > 0.505 && phase < 0.635 ? one : HIDDEN.scale!,
     }
     return poses
   }

@@ -50,10 +50,22 @@ export const RUNS = [
 /** The first lane has the ladder, and the last one a tube without DNA to copy. */
 export const LANES = [-0.059, -0.045, -0.031, -0.017]
 export const IN_LANE: readonly (readonly number[])[] = [[0, 1, 2, 3], [2], [1], []]
+/** The pipette goes from slot to slot, down and up again. `down` is 1 when its tip is in the slot. */
+const [FILL, SLOT] = [0.51, 0.03]
+export const pipetteAt = (phase: number) => {
+  const turn = Math.min(Math.max((phase - FILL) / SLOT, 0), LANES.length - 1e-6)
+  const i = Math.floor(turn)
+  const t = turn - i
+  const next = LANES[Math.min(i + 1, LANES.length - 1)]!
+  return {
+    lane: LANES[i]! + (next - LANES[i]!) * between(t, 0.82, 1),
+    down: between(t, 0, 0.35) * (1 - between(t, 0.55, 0.8)),
+  }
+}
 export const ranAt = (phase: number) => Math.min(1, Math.max(0, (phase - 0.64) / 0.26))
-export const isRunning = (phase: number) => phase > 0.6 && phase < 0.96
+export const isRunning = (phase: number) => phase > 0.635 && phase < 0.96
 
-/** Between the two wires of the gel box, in cm */
+/** Between the two wires of the gel box that the reading is for, in cm. The one in the picture is smaller. */
 export const GAP = 20
 /** In volts for each centimeter */
 export const fieldOf = (volts: number) => volts / GAP

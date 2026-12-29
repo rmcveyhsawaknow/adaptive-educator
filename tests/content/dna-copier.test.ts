@@ -10,8 +10,10 @@ import {
   innerAt,
   isCopying,
   isRunning,
+  LANES,
   PIECES,
   piecesAt,
+  pipetteAt,
   ranAt,
   RUNS,
   WARM,
@@ -54,6 +56,17 @@ describe('the DNA copier and the gel box', () => {
     }
     expect(isRunning(at('sort'))).toBe(true)
     expect(ranAt(at('sort'))).toBeGreaterThan(0.95)
+  })
+
+  it('fills one slot after another before the run starts', () => {
+    expect(pipetteAt(at('load')).down).toBeGreaterThan(0.99)
+    expect(isRunning(at('load'))).toBe(false)
+    LANES.forEach((z, i) => {
+      const filled = pipetteAt(0.51 + 0.03 * i + 0.0135)
+      expect(filled.lane).toBeCloseTo(z)
+      expect(filled.down).toBeCloseTo(1)
+      expect(pipetteAt(0.51 + 0.03 * i + 0.0245).down).toBeCloseTo(0)
+    })
   })
 
   it('reads the voltage for each centimeter between the wires', () => {
