@@ -20,6 +20,7 @@ const COURSES = [
   'electrical-work-after-the-first-circuit',
   'line-work-and-substations',
   'maintenance-step-by-step',
+  'motors-and-controls',
 ]
 const tests = COURSES.flatMap((id) => {
   const content = library.courses.get(id)!

@@ -1,0 +1,267 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "tube-cooler",
+  "name": "Shell and tube cooler",
+  "kind": "machine",
+  "summary": "Hot water runs through 20 tubes, and cold water zigzags around them. The two never mix. Only heat goes through the walls of the tubes.",
+  "cut": {
+    "axis": "z",
+    "at": 0.0004,
+    "keeps": -1,
+    "removes": "the front half of the shell, the heads and the cold pipes"
+  },
+  "groups": [
+    {
+      "id": "walls",
+      "name": "The case"
+    },
+    {
+      "id": "bundle",
+      "name": "The bundle inside"
+    },
+    {
+      "id": "water",
+      "name": "Water"
+    },
+    {
+      "id": "holding",
+      "name": "What holds it"
+    }
+  ],
+  "parts": [
+    {
+      "id": "shell",
+      "name": "Shell",
+      "about": "The large blue-gray pipe. The cold water is in it, around the tubes.",
+      "layer": "shell",
+      "group": "walls",
+      "sources": ["doe"]
+    },
+    {
+      "id": "heads",
+      "name": "Heads",
+      "about": "The brown ends. The left one spreads the hot water over all the tubes. The right one collects it again.",
+      "layer": "shell",
+      "group": "walls",
+      "sources": ["holtec"]
+    },
+    {
+      "id": "cold-pipes",
+      "name": "Cold pipes",
+      "about": "Two short pipes on the shell. Cold water comes in below on the right, and leaves above on the left.",
+      "layer": "shell",
+      "group": "walls",
+      "sources": ["holtec"]
+    },
+    {
+      "id": "bolts",
+      "name": "Bolts",
+      "about": "They press the heads and the shell together.",
+      "layer": "outside",
+      "group": "holding",
+      "cut": true
+    },
+    {
+      "id": "tubes",
+      "name": "Tubes",
+      "about": "20 thin tubes, and hot water runs through them. The color shows how hot they are: red on the left, orange on the right. One at the front is drawn open.",
+      "layer": "inside",
+      "group": "bundle",
+      "sources": ["doe", "holtec"]
+    },
+    {
+      "id": "tube-sheets",
+      "name": "Tube sheets",
+      "about": "A thick steel plate at each end. The tubes sit tightly in its holes. It keeps the hot water apart from the cold.",
+      "layer": "inside",
+      "group": "bundle",
+      "sources": ["doe", "holtec"]
+    },
+    {
+      "id": "plates",
+      "name": "Plates",
+      "about": "Four yellow plates across the shell, also called baffles. Each leaves a gap above or below. So the cold water must zigzag across the tubes. They also hold the tubes.",
+      "layer": "inside",
+      "group": "bundle",
+      "sources": ["clark", "holtec"]
+    },
+    {
+      "id": "dirt",
+      "name": "Dirt",
+      "about": "A brown layer in the open tube. You see it at the last step only.",
+      "layer": "inside",
+      "group": "bundle",
+      "sources": ["clark"]
+    },
+    {
+      "id": "hot-drops",
+      "name": "Hot water",
+      "about": "Drops that run through the open tube. They start red, and get orange and yellow as they cool.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["doe"]
+    },
+    {
+      "id": "cold-drops",
+      "name": "Cold water",
+      "about": "Drops that go around the plates. They start blue, and turn turquoise as they warm up.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["clark"]
+    },
+    {
+      "id": "hot-arrows",
+      "name": "Hot arrows",
+      "about": "They show where the hot water comes in, on the left, and where it leaves, cooler, on the right.",
+      "layer": "outside",
+      "group": "water",
+      "sources": ["doe"]
+    },
+    {
+      "id": "cold-arrows",
+      "name": "Cold arrows",
+      "about": "They show where the cold water comes in, below, and where it leaves, warmer, above.",
+      "layer": "outside",
+      "group": "water",
+      "sources": ["doe"]
+    },
+    {
+      "id": "feet",
+      "name": "Feet",
+      "about": "They hold the shell from below.",
+      "layer": "outside",
+      "group": "holding"
+    }
+  ],
+  "steps": [
+    {
+      "id": "hot-side",
+      "name": "Hot inside the tubes",
+      "body": "Hot water comes in on the left. The head spreads it over 20 tubes. Watch the drops in the open tube: they run straight to the right.",
+      "parts": ["hot-arrows", "heads", "tubes", "hot-drops"],
+      "at": 0.1,
+      "sources": ["doe", "holtec"]
+    },
+    {
+      "id": "cold-side",
+      "name": "Cold around the tubes",
+      "body": "Cold water comes in below on the right. The plates leave a gap only above or below. So the water zigzags across the tubes, up and down, to the left.",
+      "parts": ["cold-arrows", "plates", "cold-drops", "cold-pipes"],
+      "at": 0.3,
+      "sources": ["clark"]
+    },
+    {
+      "id": "through-the-wall",
+      "name": "Heat through the wall",
+      "body": "The two waters never touch. Heat goes from the hot water into the wall of the tube, through it, and into the cold water. Many thin tubes give it a large area.",
+      "parts": ["tubes", "tube-sheets", "hot-drops", "cold-drops"],
+      "at": 0.5,
+      "sources": ["doe"]
+    },
+    {
+      "id": "against-each-other",
+      "name": "One against the other",
+      "body": "Hot goes to the right, and cold goes to the left. On the left, the warmed water meets the hottest tubes. On the right, the coldest water meets the cooled ones. So there is a difference all along the way.",
+      "parts": ["hot-arrows", "cold-arrows", "hot-drops", "cold-drops"],
+      "at": 0.68,
+      "sources": ["doe"]
+    },
+    {
+      "id": "gets-dirty",
+      "name": "A layer of dirt",
+      "body": "After months, a brown layer covers the inside of the open tube. Heat goes through it slowly. So the cooler passes on less, although here all the water still runs.",
+      "parts": ["dirt", "hot-drops"],
+      "at": 0.87,
+      "sources": ["clark", "scale"]
+    }
+  ],
+  "speed": {
+    "from": 0.08,
+    "to": 0.08
+  },
+  "facts": [
+    {
+      "text": "The water that leaves more dirt often goes through the tubes, because they are easier to clean inside than outside.",
+      "sources": ["clark"]
+    },
+    {
+      "text": "With flows against each other, the cold water can leave warmer than the hot water leaves. With both the same way, it never can.",
+      "sources": ["doe"]
+    },
+    {
+      "text": "Large ones can have hundreds of tubes.",
+      "sources": ["clark"]
+    },
+    {
+      "text": "In some dams on the Colorado River, small mussels grow in the cooling systems of the generators. The generators can then get too hot and have to stop.",
+      "sources": ["mussel"]
+    }
+  ],
+  "simplifies": [
+    "There are 20 tubes. Large coolers have hundreds, and they are thinner compared with the shell.",
+    "One tube at the front is always drawn open. In a real cooler, all tubes are closed. The tube sheets and plates stay whole in the cut view.",
+    "The drops of cold water run in front of the tubes, so that you can see them. Real water also flows between the tubes.",
+    "Only some drops are drawn. Real water fills the shell, the heads and the tubes.",
+    "The arrows show the two waters against each other. Between the plates, the cold water really runs across the tubes, so it is not a perfect counterflow.",
+    "Many coolers send the hot water back and forth through the tubes. Here it goes through once.",
+    "The colors of tubes and water show warm and cold. Real tubes and real water do not change their color.",
+    "The dirt is an even layer in the open tube only, on the hot side. In many coolers, it is the cold river water that leaves dirt. Real dirt also narrows the tubes, so less water runs.",
+    "Rods that hold the plates apart, seals, drains, vents and the parts that let the metal grow when it is warm are left out.",
+    "The sizes, the bolts and the feet are our choice."
+  ],
+  "sources": [
+    {
+      "id": "doe",
+      "title": "Heat Exchangers, from the DOE Fundamentals Handbook DOE-HDBK-1012/2-92",
+      "publisher": "US Department of Energy, on EngineeringLibrary.org",
+      "url": "https://engineeringlibrary.org/reference/heat-exchangers-heat-transfer-doe-handbook",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "the exchanger consists of a set of tubes in a container called a shell",
+        "the tube-side fluid is separated from the shell-side fluid by a tube sheet"
+      ]
+    },
+    {
+      "id": "clark",
+      "title": "Shell and Tube Heat Exchangers",
+      "publisher": "Clarkson University, R. Shankar Subramanian",
+      "url": "https://lin-web.clarkson.edu/projects/subramanian/ch330/notes/Shell%20and%20Tube%20Heat%20Exchangers.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "there are baffles on the shell side to assure that the fluid does not bypass the tube bank"
+      ]
+    },
+    {
+      "id": "holtec",
+      "title": "Patent US 11,512,902 B2: Flow baffles for shell and tube heat exchangers",
+      "publisher": "United States Patent and Trademark Office",
+      "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11512902",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The baffles 170 force the shell-side fluid to change direction and flow transversely across the tubes.",
+        "support the terminal end portions of the tubes in a rigid manner"
+      ]
+    },
+    {
+      "id": "scale",
+      "title": "Check Heat Transfer Surfaces, Process Heating Tip Sheet #4",
+      "publisher": "US Department of Energy",
+      "url": "https://www.energy.gov/sites/prod/files/2014/05/f16/check_heat_transfer_process_htgts4.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["surfaces with scale deposits have much lower thermal conductivity than bare metal"]
+    },
+    {
+      "id": "mussel",
+      "title": "Research bulletin 1712",
+      "publisher": "US Bureau of Reclamation",
+      "url": "https://www.usbr.gov/research/st/bulletins/1712-Bulletin.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Biofouling in generator cooling systems can lead to overheating and unplanned outages."]
+    }
+  ]
+}

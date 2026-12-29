@@ -1,0 +1,402 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "doubts-that-add",
+  "title": "Doubts that add up",
+  "summary": "Work out the uncertainty of a result from the uncertainties of its parts.",
+  "skills": ["science.physics.error-budget"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-mean",
+        "type": "numeric",
+        "skills": ["science.physics.error-budget"],
+        "prompt": "25 readings have a standard deviation of 2.0 mV. What is the standard uncertainty of their mean, in mV?",
+        "answer": 0.4,
+        "unit": "mV",
+        "hints": [
+          {
+            "text": "Divide by the root of the number.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2.0 ÷ √25 = 2.0 ÷ 5 = 0.4.",
+        "difficulty": 2.4,
+        "sources": ["guide"],
+        "mistakes": [
+          {
+            "answer": 0.08,
+            "feedback": "Divide by the *root* of 25."
+          },
+          {
+            "answer": 10,
+            "feedback": "Divide, do not multiply."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-mean-easy",
+          "type": "choice",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "All tape measures of a shop were stretched by the heat. Which kind of error is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "random",
+              "feedback": "It goes the same way each time."
+            },
+            {
+              "id": "b",
+              "text": "systematic"
+            },
+            {
+              "id": "c",
+              "text": "none, because all of them agree",
+              "feedback": "They agree on a wrong value."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does it go both ways?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each reading is off in the same direction.",
+          "difficulty": 1.9,
+          "sources": ["guide"]
+        },
+        {
+          "id": "recall-mean-hard",
+          "type": "numeric",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "Three readings: 4.0, 4.4 and 4.8 V. What is the standard uncertainty of the mean, in V? Round to two decimals.",
+          "answer": 0.23,
+          "unit": "V",
+          "hints": [
+            {
+              "text": "Find *s* first. Divide by 2, not by 3, under the root.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The mean is 4.4. The squares add up to 0.32. *s* = √(0.32 ÷ 2) = 0.4. 0.4 ÷ √3 = 0.23.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 0.4,
+              "feedback": "This is the doubt of one reading."
+            },
+            {
+              "answer": 0.19,
+              "feedback": "Divide by the number of readings minus 1."
+            }
+          ],
+          "tolerance": 0.01
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two weighings",
+      "body": "You need the mass of the water in a cup. So you weigh the full cup, and then the empty one. The first reading is good to 0.4 g, and the second to 0.3 g. How good is the difference? It is not 0.1 g, and it is not 0.7 g either. In this course, “good to 0.4 g” means a standard uncertainty of 0.4 g."
+    },
+    {
+      "id": "triangle",
+      "type": "image",
+      "title": "Like a right triangle",
+      "image": {
+        "src": "media/right-angle.svg",
+        "alt": "A triangle with a right angle. Its short sides are 0.4 g and 0.3 g, and the long side is 0.5 g. A note says: not 0.7 g in all."
+      },
+      "body": "For an error of 0.7 g, one reading must be too high by its full doubt, and the other too low by its full doubt. This can happen, but it is not likely. Often, the errors cancel in part. So independent doubts add up like the sides of a triangle with a right angle.",
+      "sources": ["combine"]
+    },
+    {
+      "id": "sum",
+      "type": "math",
+      "title": "For sums and differences",
+      "tex": "u = \\sqrt{u_1^2 + u_2^2 + \\ldots}",
+      "spoken": "u equals the square root of u one squared plus u two squared, and so on.",
+      "body": "This is for sums *and* for differences. It is called the **root-sum-of-squares**. Doubts never subtract. NIST calls the result the **combined standard uncertainty**.",
+      "sources": ["combine"]
+    },
+    {
+      "id": "sum-check",
+      "type": "check",
+      "item": {
+        "id": "sum-now",
+        "type": "numeric",
+        "skills": ["science.physics.error-budget"],
+        "prompt": "A gap is the difference of two lengths. One is good to 0.06 mm, and the other to 0.08 mm. What is the standard uncertainty of the gap, in mm?",
+        "answer": 0.1,
+        "unit": "mm",
+        "hints": [
+          {
+            "text": "Square, add, take the root.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "√(0.0036 + 0.0064) = √0.01 = 0.1.",
+        "difficulty": 2.4,
+        "sources": ["combine"],
+        "mistakes": [
+          {
+            "answer": 0.14,
+            "feedback": "Add the *squares*."
+          },
+          {
+            "answer": 0.02,
+            "feedback": "Doubts never subtract."
+          },
+          {
+            "answer": 0.01,
+            "feedback": "Take the root at the end."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "sum-easy",
+          "type": "choice",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "You subtract one reading from another. What happens to their doubts?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They subtract, too.",
+              "feedback": "Each reading brings in its own error, whatever you do with it."
+            },
+            {
+              "id": "b",
+              "text": "They combine to a larger one."
+            },
+            {
+              "id": "c",
+              "text": "Only the larger of the two counts.",
+              "feedback": "It counts most, but the other one adds a little."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Can a second doubt make you more sure?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The squares of the doubts add up, for differences as well.",
+          "difficulty": 1.9,
+          "sources": ["combine"]
+        },
+        {
+          "id": "sum-hard",
+          "type": "numeric",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "You lay 16 tiles in a row. Each is good to 0.5 mm, and the errors are independent. What is the standard uncertainty of the whole length, in mm?",
+          "answer": 2,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "Add 16 equal squares.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "√(16 × 0.25) = √4 = 2.",
+          "difficulty": 2.9,
+          "sources": ["combine"],
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "This would mean that all tiles are off in the same way."
+            },
+            {
+              "answer": 4,
+              "feedback": "Take the root of the sum: 16 × 0.25 is 4."
+            },
+            {
+              "answer": 0.125,
+              "feedback": "This is for a mean, not for a sum."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relative",
+      "type": "text",
+      "title": "For products, use percent",
+      "body": "In a product, volts are multiplied by amperes, so you cannot add their doubts. Use **relative uncertainties** in percent: 0.1 V of 10 V is 1 %. For products *and* quotients, the relative doubts add up as squares.",
+      "sources": ["guide"]
+    },
+    {
+      "id": "power",
+      "type": "math",
+      "title": "For powers",
+      "tex": "\\text{for } y = a\\,x^n: \\quad \\frac{u_y}{y} = n\\,\\frac{u_x}{x}",
+      "spoken": "For y equals a times x to the n, the relative uncertainty of y is n times the relative uncertainty of x.",
+      "body": "A power counts several times. If a diameter is 1 % too large, the area is about 2 % too large, because the diameter goes in twice. For a square root, *n* is ½, and the doubt is only half as large.",
+      "sources": ["guide"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A heater runs at 12.0 V, good to 0.12 V, and at 2.00 A, good to 0.04 A. How much power is it?",
+      "work": [
+        "*Power:* 12.0 × 2.00 = 24.0 W.",
+        "*In percent:* 0.12 ÷ 12.0 = 1 %, and 0.04 ÷ 2.00 = 2 %.",
+        "√(1² + 2²) = 2.24 %.",
+        "2.24 % of 24.0 W = 0.54 W."
+      ],
+      "answer": "24.0 W with a standard uncertainty of 0.5 W."
+    },
+    {
+      "id": "product-check",
+      "type": "check",
+      "item": {
+        "id": "product-now",
+        "type": "numeric",
+        "skills": ["science.physics.error-budget"],
+        "prompt": "You find a resistance from *R* = *U* ÷ *I*. The voltage is good to 1.5 %, and the current to 2.0 %. How good is the resistance, in %?",
+        "answer": 2.5,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "A quotient works like a product.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "√(1.5² + 2.0²) = √6.25 = 2.5.",
+        "difficulty": 2.4,
+        "sources": ["guide"],
+        "mistakes": [
+          {
+            "answer": 3.5,
+            "feedback": "Add the *squares*."
+          },
+          {
+            "answer": 0.5,
+            "feedback": "Doubts never subtract."
+          },
+          {
+            "answer": 0.75,
+            "feedback": "Do not divide the doubts."
+          },
+          {
+            "answer": 6.25,
+            "feedback": "Take the root at the end."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "product-easy",
+          "type": "numeric",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "The diameter of a pipe is good to 1.5 %. How good is the area of its opening, in %?",
+          "answer": 3,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "A = π *d*² ÷ 4.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The diameter goes in twice: 2 × 1.5 = 3.",
+          "difficulty": 1.9,
+          "sources": ["guide"],
+          "mistakes": [
+            {
+              "answer": 1.5,
+              "feedback": "The diameter is squared."
+            },
+            {
+              "answer": 2.25,
+              "feedback": "Multiply by the power. Do not square the percent."
+            }
+          ]
+        },
+        {
+          "id": "product-hard",
+          "type": "numeric",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "For the density of a ball you need its mass, good to 0.9 %, and its volume from the diameter, good to 0.4 %. How good is the density, in %?",
+          "answer": 1.5,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "The volume goes with the *third* power of the diameter.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The volume has 3 × 0.4 = 1.2 %. √(0.9² + 1.2²) = √2.25 = 1.5.",
+          "difficulty": 2.9,
+          "sources": ["guide"],
+          "mistakes": [
+            {
+              "answer": 0.98,
+              "feedback": "The diameter counts three times."
+            },
+            {
+              "answer": 2.1,
+              "feedback": "Add the *squares*."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-squares",
+        "type": "choice",
+        "skills": ["science.physics.error-budget"],
+        "prompt": "*Why* do you not simply add up 0.4 g and 0.3 g?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The scale would then show a smaller number for the cup.",
+            "feedback": "This is about the doubt, and not about the reading."
+          },
+          {
+            "id": "b",
+            "text": "The smaller doubt does not count.",
+            "feedback": "It counts, but less."
+          },
+          {
+            "id": "c",
+            "text": "It is not likely that both errors go fully the same way."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How likely is the worst case?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Independent errors often cancel in part. The root-sum-of-squares takes this into account.",
+        "difficulty": 2.4,
+        "sources": ["combine"]
+      }
+    },
+    {
+      "id": "same-way",
+      "type": "text",
+      "title": "When the rule fails",
+      "body": "One warning: the rule holds for *independent* errors. If you measure four boards with the same stretched tape, all four are off in the same way. Then the doubts *do* add up in full."
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Sums and differences: add the squares of the doubts, and take the root.\n- Products and quotients: do the same with percent.\n- Powers: multiply the percent by the power.\n- Errors with one common cause add up in full."
+    }
+  ]
+}

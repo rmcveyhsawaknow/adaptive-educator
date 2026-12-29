@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-the-ladder",
+  "title": "Read the ladder",
+  "summary": "Read a start and stop circuit, and explain why the motor keeps running.",
+  "skills": ["practical.motor-control.control-diagram"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who holds it?",
+      "body": "You press start, and let go. The button jumps back. Its contact is open again, but the motor runs on. Who holds the current now?"
+    },
+    {
+      "id": "ladder",
+      "type": "image",
+      "title": "Rails and rungs",
+      "image": {
+        "src": "media/start-stop.svg",
+        "alt": "Control diagram. One rung: point 1, Stop drawn closed, point 2, Start drawn open with contact M beside it, point 3, coil M, point 4, OL drawn closed."
+      },
+      "body": "This is a **ladder diagram**. The two long lines are the **rails**, here with 120 volts between them. Each line across is a **rung**.\n\n- Two bars: a contact that is open at rest.\n- Two bars with a red line: a contact that is closed at rest.\n- A circle: a coil. M is the coil of the contactor.\n- OL is the small contact in the overload relay.\n\nMany drawings show push buttons with their own symbols. The way of reading is the same.",
+      "sources": ["relays", "ladder"]
+    },
+    {
+      "id": "read",
+      "type": "text",
+      "title": "And, or",
+      "body": "Read it from left to right: *if* Stop is not pressed, *and* Start is pressed, *and* the relay has not tripped, *then* the coil gets current.\n\nContacts in a row mean **and**: all must be closed. Contacts side by side mean **or**: one is enough. The numbers are wire numbers. The same number is on the real wire.",
+      "sources": ["relays", "ladder"]
+    },
+    {
+      "id": "holding",
+      "type": "scene",
+      "title": "The holding contact",
+      "cue": "show",
+      "target": "motor-starter",
+      "model": "motor-starter",
+      "view": "cutaway",
+      "step": "holds-itself",
+      "body": "Look for M again. It is there twice: the coil, and a contact beside Start. When the coil pulls, this small **holding contact** closes. Now the current has a second way around the button. Let go, and the motor runs on.",
+      "sources": ["digikey", "three-wire"]
+    },
+    {
+      "id": "stop",
+      "type": "text",
+      "title": "Stop wins",
+      "body": "Press Stop, and the rung is open. The coil lets go, and with it the holding contact. Now release Stop: nothing starts, because both ways are open. If somebody presses both buttons, stop wins.\n\nThis circuit is called **three-wire control**.",
+      "sources": ["digikey", "three-wire"]
+    },
+    {
+      "id": "float",
+      "type": "image",
+      "title": "When the power comes back",
+      "image": {
+        "src": "media/two-wire.svg",
+        "alt": "Control diagram with one rung: a float switch drawn open, coil M, and OL drawn closed."
+      },
+      "body": "Here a float switch replaces both buttons. The pump runs while the switch is closed. This is **two-wire control**: simple, and nobody has to be there.\n\nBut think of a power failure. When the power comes back, this pump **starts by itself**. With three-wire control, the holding contact has opened, so somebody has to press Start. For a machine where people reach in, this matters.",
+      "sources": ["wiki-controller"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Look at the first diagram. The motor runs. The overload relay trips, and after two minutes it has cooled down and closes again. Does the motor start by itself?",
+      "work": [
+        "OL opens: the rung is broken, and the coil lets go.",
+        "The holding contact opens with it.",
+        "OL closes again. But Start is open, and the holding contact is open, too."
+      ],
+      "answer": "No. Somebody has to press Start. With a float switch instead, it would start by itself.",
+      "sources": ["digikey"]
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Read it",
+      "item": {
+        "id": "let-go",
+        "type": "choice",
+        "skills": ["practical.motor-control.control-diagram"],
+        "prompt": "Look at the diagram. Somebody has pressed Start and let go. Which way does the current take to coil M?",
+        "image": {
+          "src": "media/start-stop.svg",
+          "alt": "Control diagram. One rung: point 1, Stop drawn closed, point 2, Start drawn open with contact M beside it, point 3, coil M, point 4, OL drawn closed."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "through Stop and the contact M"
+          },
+          {
+            "id": "b",
+            "text": "through Stop and Start",
+            "feedback": "Start is open again."
+          },
+          {
+            "id": "c",
+            "text": "through Start and the contact M",
+            "feedback": "Both are side by side. And what about Stop?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which contact beside Start is closed now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Start is open again. The current goes around it, through the holding contact.",
+        "difficulty": 3.2,
+        "sources": ["digikey"]
+      },
+      "others": [
+        {
+          "id": "and-row",
+          "type": "choice",
+          "skills": ["practical.motor-control.control-diagram"],
+          "prompt": "Two contacts, A and B, are in a row before a lamp. When is the lamp on?",
+          "options": [
+            {
+              "id": "a",
+              "text": "when A or B is closed",
+              "feedback": "This is so when they are side by side."
+            },
+            {
+              "id": "b",
+              "text": "when A and B are both closed"
+            },
+            {
+              "id": "c",
+              "text": "when both are open",
+              "feedback": "Then there is no way at all."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Can the current get past an open contact?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In a row, the current has to pass both.",
+          "difficulty": 2.7,
+          "sources": ["ladder"]
+        },
+        {
+          "id": "green-lamp",
+          "type": "choice",
+          "skills": ["practical.motor-control.control-diagram"],
+          "prompt": "Look at the lower rung. The lamp G should tell: “The motor runs.” But what does it really tell?",
+          "image": {
+            "src": "media/two-rungs.svg",
+            "alt": "Two rungs. Upper: Stop, then Start with contact M beside it, coil M, OL. Lower: contact M, then green lamp G."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "that the motor turns, and that all is well",
+              "feedback": "A fuse could be blown, and the lamp would still be on."
+            },
+            {
+              "id": "b",
+              "text": "that somebody holds Start",
+              "feedback": "It stays on after that."
+            },
+            {
+              "id": "c",
+              "text": "only that the contactor has pulled in"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the contact in front of G belong to?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The lamp follows the contact M. If a fuse in the motor’s own lines is blown, the lamp is on, and the motor stands.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "try-what-if",
+      "type": "check",
+      "title": "What if?",
+      "item": {
+        "id": "second-stop",
+        "type": "choice",
+        "skills": ["practical.motor-control.control-diagram"],
+        "prompt": "The machine gets a second stop button. Each of the two must stop it alone. How is the new one put in?",
+        "image": {
+          "src": "media/start-stop.svg",
+          "alt": "Control diagram. One rung: point 1, Stop drawn closed, point 2, Start drawn open with contact M beside it, point 3, coil M, point 4, OL drawn closed."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "open at rest, side by side with Stop",
+            "feedback": "Then it could not stop anything."
+          },
+          {
+            "id": "b",
+            "text": "closed at rest, in a row with Stop"
+          },
+          {
+            "id": "c",
+            "text": "closed at rest, side by side with Stop",
+            "feedback": "Then the current goes through the other one."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "And, or or?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In a row, each one can break the rung alone.",
+        "difficulty": 3.2,
+        "sources": ["ladder"]
+      },
+      "others": [
+        {
+          "id": "second-start",
+          "type": "choice",
+          "skills": ["practical.motor-control.control-diagram"],
+          "prompt": "A second start button should start the same motor from the other end of the belt. Where does it go?",
+          "image": {
+            "src": "media/start-stop.svg",
+            "alt": "Control diagram. One rung: point 1, Stop drawn closed, point 2, Start drawn open with contact M beside it, point 3, coil M, point 4, OL drawn closed."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "side by side with Start"
+            },
+            {
+              "id": "b",
+              "text": "in a row with Start, before it",
+              "feedback": "Then you would have to press both at once."
+            },
+            {
+              "id": "c",
+              "text": "in a row with OL",
+              "feedback": "Then the motor would run only while you hold it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "One of the two should be enough.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Side by side means: one of them is enough.",
+          "difficulty": 2.7,
+          "sources": ["ladder"]
+        },
+        {
+          "id": "power-back",
+          "type": "choice",
+          "skills": ["practical.motor-control.control-diagram"],
+          "prompt": "Two machines lose their power for a minute. P has a start and a stop button with a holding contact. Q has a simple switch that stays on. The power comes back. What do they do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "P starts by itself, and Q stands still.",
+              "feedback": "What did the holding contact of P do?"
+            },
+            {
+              "id": "b",
+              "text": "Both of them start again by themselves.",
+              "feedback": "Q’s switch is still on."
+            },
+            {
+              "id": "c",
+              "text": "P stands still, and Q starts by itself."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which contacts are still closed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The holding contact of P opened. The switch of Q never changed.",
+          "difficulty": 3.7,
+          "sources": ["wiki-controller"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you can tell what should happen. Next, in “Where does it stop?”, one contact in the ladder does not do it."
+    }
+  ]
+}

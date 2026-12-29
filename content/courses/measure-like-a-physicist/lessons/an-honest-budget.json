@@ -1,0 +1,384 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "an-honest-budget",
+  "title": "An honest error budget",
+  "summary": "List all doubts of a result, find the largest, and report what you know.",
+  "skills": ["science.physics.error-budget"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-rss",
+        "type": "numeric",
+        "skills": ["science.physics.error-budget"],
+        "prompt": "Two parts are glued together. Their thicknesses are good to 0.05 mm and 0.12 mm. How good is the total, in mm?",
+        "answer": 0.13,
+        "unit": "mm",
+        "hints": [
+          {
+            "text": "Square, add, take the root.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "√(0.0025 + 0.0144) = √0.0169 = 0.13.",
+        "difficulty": 2.4,
+        "sources": ["combine"],
+        "mistakes": [
+          {
+            "answer": 0.17,
+            "feedback": "Add the *squares*."
+          },
+          {
+            "answer": 0.07,
+            "feedback": "Doubts never subtract."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-rss-easy",
+          "type": "numeric",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "A cube has an edge that is good to 0.5 %. How good is its volume, in %?",
+          "answer": 1.5,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "V = *a*³.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The edge goes in three times: 3 × 0.5 = 1.5.",
+          "difficulty": 1.9,
+          "sources": ["guide"],
+          "mistakes": [
+            {
+              "answer": 0.5,
+              "feedback": "The edge counts three times."
+            },
+            {
+              "answer": 0.125,
+              "feedback": "Multiply by the power."
+            }
+          ]
+        },
+        {
+          "id": "recall-rss-hard",
+          "type": "numeric",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "The energy of a cart is ½*mv*². The mass is good to 0.6 %, and the speed to 0.4 %. How good is the energy, in %?",
+          "answer": 1,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Which one is squared?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The speed counts twice: 0.8 %. √(0.6² + 0.8²) = 1.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 0.72,
+              "feedback": "The speed counts twice."
+            },
+            {
+              "answer": 1.4,
+              "feedback": "Add the *squares*."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Where should the money go?",
+      "body": "Your boss gives you 500 dollars to make a measurement better. You could buy a better ruler or a better clock. Which one? You can work it out *before* you spend a cent."
+    },
+    {
+      "id": "budget",
+      "type": "text",
+      "title": "A list of doubts",
+      "body": "An **error budget** is a list. Each line names one source of doubt, its size, and how much it moves the result. With a pendulum, for example, you can find the strength of gravity *g*. Measure its length *L* and the time *T* of one swing there and back.",
+      "sources": ["pendulum"]
+    },
+    {
+      "id": "g",
+      "type": "math",
+      "title": "The budget as a formula",
+      "tex": "g = \\frac{4\\pi^2 L}{T^2} \\qquad \\frac{u_g}{g} = \\sqrt{\\left(\\frac{u_L}{L}\\right)^2 + \\left(2\\,\\frac{u_T}{T}\\right)^2}",
+      "spoken": "g equals 4 pi squared L over T squared. Its relative uncertainty is the root of the squares of that of L and twice that of T.",
+      "body": "The time is squared in the first formula. So its doubt counts twice in the second one.",
+      "sources": ["pendulum", "guide"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A pendulum is 100.0 cm long, good to 0.2 cm. Ten swings take 20.07 s, good to 0.1 s. Find *g* and its doubt.",
+      "work": [
+        "*One swing:* 2.007 s. So *g* = 39.48 × 1.000 ÷ 4.028 = 9.80 m/s².",
+        "*Length:* 0.2 ÷ 100 = 0.2 %.",
+        "*Time:* 0.1 ÷ 20.07 = 0.5 %. It counts twice: 1.0 %.",
+        "√(0.2² + 1.0²) = 1.02 %, and this is 0.10 m/s²."
+      ],
+      "answer": "9.80 m/s², with a standard uncertainty of 0.10 m/s². The numbers are made up."
+    },
+    {
+      "id": "bars",
+      "type": "image",
+      "title": "The largest one rules",
+      "image": {
+        "src": "media/budget-bars.svg",
+        "alt": "Three bars. The ruler gives 0.2 %, the stopwatch 1.0 %, and both together 1.02 %."
+      },
+      "body": "Look at the bars. The stopwatch makes nearly all of the doubt. Even a perfect ruler would only bring 1.02 % down to 1.0 %. So leave the ruler, and work on the time. There is even a free way: the hand is off by 0.1 s whether you time one swing or ten. So time *more* swings."
+    },
+    {
+      "id": "budget-check",
+      "type": "check",
+      "item": {
+        "id": "budget-now",
+        "type": "numeric",
+        "skills": ["science.physics.error-budget"],
+        "prompt": "A budget has three lines: 0.3 %, 0.4 % and 1.2 %. How large is the total, in %?",
+        "answer": 1.3,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Square, add, take the root.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "√(0.09 + 0.16 + 1.44) = √1.69 = 1.3.",
+        "difficulty": 2.4,
+        "sources": ["combine"],
+        "mistakes": [
+          {
+            "answer": 1.9,
+            "feedback": "Add the *squares*."
+          },
+          {
+            "answer": 1.2,
+            "feedback": "The other two add a little."
+          },
+          {
+            "answer": 1.69,
+            "feedback": "Take the root at the end."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "budget-easy",
+          "type": "choice",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "A budget has three lines: 0.3 %, 0.4 % and 1.2 %. You can cut one of them to half. Which one?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0.3 %",
+              "feedback": "It hardly shows in the total."
+            },
+            {
+              "id": "b",
+              "text": "0.4 %",
+              "feedback": "There is a line that matters more."
+            },
+            {
+              "id": "c",
+              "text": "1.2 %"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which square is the largest?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The largest line makes most of the total, as the squares are added.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "budget-hard",
+          "type": "numeric",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "A budget has three lines: 0.3 %, 0.4 % and 1.2 %. You cut the largest one to 0.5 %. How large is the total now, in %? Round to two decimals.",
+          "answer": 0.71,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Replace one line, and add the squares again.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "√(0.09 + 0.16 + 0.25) = √0.50 = 0.71.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 0.6,
+              "feedback": "You cannot subtract 0.7 from 1.3."
+            },
+            {
+              "answer": 1.2,
+              "feedback": "Add the *squares*."
+            }
+          ],
+          "tolerance": 0.01
+        }
+      ]
+    },
+    {
+      "id": "coverage",
+      "type": "text",
+      "title": "What the number promises",
+      "body": "What does a doubt of 0.10 m/s² promise? For errors that follow the bell curve, the true value lies within *one* standard uncertainty in about 68 of 100 cases. Within *two*, it is about 95 of 100. Many reports give the doubled value and say so: “*g* = 9.80 ± 0.20 m/s², with *k* = 2”. This is the **expanded uncertainty**.",
+      "sources": ["combine", "expand"]
+    },
+    {
+      "id": "report",
+      "type": "text",
+      "title": "How to write it down",
+      "body": "Write the doubt with one or two digits, and cut the result at the same place: 9.80 ± 0.20, and not 9.7985 ± 0.2. And if you compare with a known value, look at the difference in units of your doubt. Less than one: the two agree. More than two: they very likely differ. Between: you cannot tell yet.",
+      "sources": ["guide", "expand"]
+    },
+    {
+      "id": "agree-check",
+      "type": "check",
+      "item": {
+        "id": "agree-now",
+        "type": "choice",
+        "skills": ["science.physics.error-budget"],
+        "prompt": "A team finds *g* = 9.77 m/s² with a standard uncertainty of 0.05 m/s². The known value at this place is 9.81 m/s². What should they report?",
+        "options": [
+          {
+            "id": "a",
+            "text": "that the known value of *g* must be wrong",
+            "feedback": "A difference of less than one uncertainty is no proof."
+          },
+          {
+            "id": "b",
+            "text": "9.81 m/s², because this is right",
+            "feedback": "Report what you measured."
+          },
+          {
+            "id": "c",
+            "text": "that their result agrees with the known value"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many uncertainties lie between the two?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The difference is 0.04, or 0.8 uncertainties. Chance alone often gives this much.",
+        "difficulty": 2.4,
+        "sources": ["expand", "guide"]
+      },
+      "others": [
+        {
+          "id": "agree-easy",
+          "type": "numeric",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "A length has a standard uncertainty of 0.15 mm. What is the expanded uncertainty with *k* = 2, in mm?",
+          "answer": 0.3,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "Multiply by *k*.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 × 0.15 = 0.30.",
+          "difficulty": 1.9,
+          "sources": ["expand"],
+          "mistakes": [
+            {
+              "answer": 0.075,
+              "feedback": "Multiply by *k*."
+            },
+            {
+              "answer": 0.0225,
+              "feedback": "*k* = 2 means twice, not squared."
+            }
+          ]
+        },
+        {
+          "id": "agree-hard",
+          "type": "numeric",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "Two labs measure the same part: 50.12 mm and 50.02 mm. Each has a standard uncertainty of 0.03 mm. How large is the standard uncertainty of the *difference*, in thousandths of a mm? Round to a whole number.",
+          "answer": 42,
+          "hints": [
+            {
+              "text": "The difference has two doubts.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "√(0.03² + 0.03²) = 0.042 mm. The difference of 0.10 mm is more than two of these. So the two do not agree. Probably one lab has an error that is not in its budget.",
+          "difficulty": 2.9,
+          "sources": ["combine"],
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "Add the *squares*."
+            },
+            {
+              "answer": 30,
+              "feedback": "Both labs bring in a doubt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-swings",
+        "type": "choice",
+        "skills": ["science.physics.error-budget"],
+        "prompt": "*Why* is it better to time 20 swings than one?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The pendulum gets faster and more even.",
+            "feedback": "Each swing takes as long as the first."
+          },
+          {
+            "id": "b",
+            "text": "Your hand gets quicker and better with each swing.",
+            "feedback": "It is still off by about 0.1 s."
+          },
+          {
+            "id": "c",
+            "text": "The error of the hand is shared by 20 swings."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Compare the error with the whole time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.1 s in 40 s is a small part. In 2 s, it is a large one.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- An error budget lists each doubt, and how much it moves the result.\n- The largest line rules. Improve this one first.\n- One standard uncertainty covers about 68 %, and two about 95 %.\n- Report the result, its doubt, and *k*."
+    }
+  ]
+}

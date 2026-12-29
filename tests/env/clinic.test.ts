@@ -148,6 +148,15 @@ describe('gloves', () => {
     expect(world.perform(`wear:${pairs[1]!.id}`).done).toBe(false)
   })
 
+  it('are gone when a lesson hides them, and the hands need a wash', () => {
+    const world = used()
+    choose(world, 'waste-bin', 'first-glove', 'outside-at-wrist')
+    world.setHidden('exam-gloves', true)
+    expect(world.value('hand-sink', 'hands-clean')).toBe(false)
+    expect(world.value('waste-bin', 'removed')).toBe('none')
+    expect(world.noteOf('waste-bin')).toBe('it is closed')
+  })
+
   it('stay off the chart, and nobody works with one glove', () => {
     const world = used()
     at(world, 'chart-desk')
