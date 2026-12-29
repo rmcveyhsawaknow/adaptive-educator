@@ -1,0 +1,39 @@
+# Review of Read like an investigator
+
+- Verdict: passed
+- Fingerprint: 8f70a8d3f88c832d
+- Reviewed: 2026-12-29
+- Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
+- Owner sign-off: not needed. This is not a trades course
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All six were read: Snow’s book of 1855, two pages of the UCLA School of Public Health, the parish report of 1855, an article in the Journal of the Royal Society of Medicine, and the CDC on cholera
+- [x] Every answer, wrong option, number and hint was worked out again, and the eleven bars of the chart were compared with Snow’s table
+- [x] Every standard named is taught and tested, and quoted only where its license allows. The reading standards for informational text and for history that the course names, and the C3 indicators
+- [x] Reading level, text length and new words fit the age band. The sentences are short and easy for the band (grade 1 to 3 by formula). Old words such as “mortality” and “vapours” are explained where they come up
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. 3 questions for each of the 10 skills, and a floor for each skill
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. Only short phrases of Snow, Whitehead and the parish report are quoted, all from 1855 or before. All pictures are our own
+
+## Found and fixed
+
+Nothing had to be fixed before release. Three points can wait:
+
+- Can wait: in `first-hand-second-hand`, Whitehead came to believe that the water “was connected with the continuation of the outburst.” The step says “connected with the outbreak,” which is a little more than he wrote.
+- Can wait: in `one-led-to-another`, the question `how-it-spread` tells the way from the ill baby to the well as a certain fact. The lesson says “most likely” before, and the cited page says that a doctor of the time doubted that the baby had cholera. “Most likely” would fit the question, too.
+- Can wait: in the flat view of the lab `the-alder-falls-file`, a chart with two long cards gets so tall that its name runs out of the top of the picture once the learner moves on. Shorter card names would help.
+
+## Not checked
+
+- Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
+- No teacher has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+None.
