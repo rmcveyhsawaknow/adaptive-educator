@@ -14,6 +14,7 @@ import {
   screwAt,
   stripAt,
   tableAt,
+  threadAt,
   WORK,
 } from './knee-mill-motion.ts'
 import type { Pose, StudySource, Tier } from './kit.ts'
@@ -78,8 +79,8 @@ export function build(tier: Tier): StudySource {
     const each = by(7, 10, 16)
     const count = Math.round(((y[1] - y[0] - 1) / PITCH) * each)
     const ridge = Array.from({ length: count + 1 }, (_, i): Point => {
-      const turn = (i / each) * 2 * PI
-      return [r * cos(turn), y[0] + 0.5 + (i / each) * PITCH, r * sin(turn)]
+      const [x, up, z] = threadAt(r, i / each)
+      return [x, y[0] + 0.5 + up, z]
     })
     return [
       new CylinderGeometry(r, r, y[1] - y[0], round).translate(0, (y[0] + y[1]) / 2, 0),
@@ -117,7 +118,7 @@ export function build(tier: Tier): StudySource {
     const count = by(10, 18, 30)
     const edge = Array.from({ length: count + 1 }, (_, k): Point => {
       const turn = (i / 4 + (k / count) * 0.6) * 2 * PI
-      return [0.62 * cos(turn), TIP + 0.18 + (k / count) * 2.4, 0.62 * sin(turn)]
+      return [0.62 * cos(turn), TIP + 0.18 + (k / count) * 2.4, -0.62 * sin(turn)]
     })
     cutter(tube(smoothPath(edge), 0.18, count, by(4, 6, 8)), COLORS.tool, 'machined')
   }

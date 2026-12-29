@@ -73,7 +73,7 @@
     {
       "id": "spindle",
       "name": "Spindle",
-      "about": "The bright shaft in the middle. It turns the tool, and does nothing else.",
+      "about": "The bright shaft in the middle. It turns the tool.",
       "layer": "inside",
       "group": "turns",
       "sources": ["tor"]
@@ -168,10 +168,10 @@
     {
       "id": "wheels",
       "name": "Hand wheels",
-      "about": "Wheels with a black grip. Each wheel turns one screw. A ring with fine lines on it shows how far.",
+      "about": "Wheels with a black grip. Each wheel turns one screw. Real wheels also have a ring with fine lines that shows how far.",
       "layer": "outside",
       "group": "carries",
-      "sources": ["tor"]
+      "sources": ["build"]
     }
   ],
   "steps": [
@@ -189,7 +189,7 @@
       "body": "A hand wheel turns the table screw. Its nut sits in the saddle and can’t move. So the screw moves, and takes the table with it.",
       "parts": ["table", "table-screw", "nuts", "wheels", "saddle"],
       "at": 0.14,
-      "sources": ["tor"]
+      "sources": ["build"]
     },
     {
       "id": "front-back",
@@ -197,15 +197,15 @@
       "body": "Another wheel turns the saddle screw. The saddle comes toward you, with the table, the vise and the work on it.",
       "parts": ["saddle", "saddle-screw", "nuts", "wheels", "table"],
       "at": 0.285,
-      "sources": ["tor"]
+      "sources": ["build"]
     },
     {
       "id": "up",
       "name": "Up",
       "body": "The third wheel turns the thick screw. The knee rises with everything on it. Now the work stands beside the cutter, and high enough for a cut.",
-      "parts": ["knee", "knee-screw", "nuts", "wheels", "work"],
+      "parts": ["knee", "knee-screw", "nuts", "wheels", "work", "vise", "table", "saddle"],
       "at": 0.6,
-      "sources": ["tor"]
+      "sources": ["build"]
     },
     {
       "id": "cut-slot",
@@ -257,16 +257,27 @@
   ],
   "simplifies": [
     "The motor sits right on the spindle here. Real machines have belts or gears between them, to change the speed.",
-    "The cutter is drawn three times as wide as the one in the shop of this course, and the slot is much deeper than one cut in steel.",
+    "The cutter is drawn three times as wide as the one in the shop of this course. The slot is much deeper than one cut in steel.",
+    "The quill and the head stay still here. On a real machine, a handle moves the quill down, and the head can tilt.",
+    "The rings with fine lines on the wheels are left out.",
     "All guards are left out so that you can see the cutter. A real machine has one, and it stays closed while it runs.",
     "There are no chips and no oil in the picture. Real chips are hot and sharp.",
-    "The cutter turns slowly here. A real one turns more than ten times in a second.",
+    "The cutter turns slowly here. A real one turns ten times or more in a second.",
     "The wheels turn by themselves. The gears between the wheel of the knee and its screw are left out.",
     "The threads are drawn much coarser. On a real machine, one turn moves the table less.",
     "At the end of a round the slot fills up again. In a shop, somebody puts in a new piece.",
     "The colors only tell the parts apart."
   ],
   "sources": [
+    {
+      "id": "build",
+      "title": "Introduction to Machining, 9.3 Machine Components",
+      "publisher": "Washington State Board for Community and Technical Colleges",
+      "url": "https://openwa.pressbooks.pub/intromachining1/chapter/wa9-3/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["The knee of the milling machine rests on a screw that is attached to the base"]
+    },
     {
       "id": "tor",
       "title": "Module 2: The Mill",

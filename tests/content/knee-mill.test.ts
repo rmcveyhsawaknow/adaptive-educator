@@ -1,6 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import model from '../../content/models/knee-mill.json'
-import { CUTTER, kneeAt, RISE, saddleAt, stripAt, tableAt, WORK } from '../../art/study/knee-mill-motion'
+import {
+  CUTTER,
+  kneeAt,
+  PITCH,
+  RISE,
+  saddleAt,
+  screwAt,
+  stripAt,
+  tableAt,
+  threadAt,
+  WORK,
+} from '../../art/study/knee-mill-motion'
 
 const at = (id: string) => model.steps.find((step) => step.id === id)!.at
 
@@ -29,6 +40,19 @@ describe('the milling machine', () => {
       // The left end of the strip, seen from the cutter, which stands at 0
       const end = tableAt(phase) + WORK - 2 * WORK * stripAt(phase)
       if (stripAt(phase) > 0) expect(end, `${phase}`).toBeGreaterThanOrEqual(CUTTER - 1e-6)
+    }
+  })
+
+  it('turns each screw the way its thread winds, so that the nut can hold it', () => {
+    for (const moved of [0.1, 0.3, 0.7, -0.4]) {
+      // A point of the thread, turned with its screw around y, and moved along
+      const [x, y, z] = threadAt(1, 2)
+      const a = screwAt(moved)
+      const [px, pz] = [x * Math.cos(a) + z * Math.sin(a), z * Math.cos(a) - x * Math.sin(a)]
+      // Where the thread passed the same height before
+      const [bx, , bz] = threadAt(1, (y + moved) / PITCH)
+      expect(px).toBeCloseTo(bx)
+      expect(pz).toBeCloseTo(bz)
     }
   })
 

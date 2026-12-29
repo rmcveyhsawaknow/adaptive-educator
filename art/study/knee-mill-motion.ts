@@ -27,6 +27,12 @@ export const saddleAt = (phase: number) => 3 * (ease(0.24, 0.32, phase) - ease(0
 export const kneeAt = (phase: number) => RISE * (ease(0.47, 0.58, phase) - ease(0.88, 0.92, phase))
 /** The angle of a screw, after its part has moved so far. */
 export const screwAt = (moved: number) => (moved / PITCH) * 2 * PI
+/** A point on the thread of a screw along y, after so many turns. Right-handed, like nearly all screws. */
+export const threadAt = (r: number, turns: number): [number, number, number] => [
+  r * Math.cos(turns * 2 * PI),
+  turns * PITCH,
+  -r * Math.sin(turns * 2 * PI),
+]
 /** The cutter turns all the time. */
 export const cutterAt = (phase: number) => phase * 24 * 2 * PI
 /** What is still there of the strip that becomes the slot, from 1 to 0. */
