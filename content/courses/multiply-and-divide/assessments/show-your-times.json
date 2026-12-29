@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-your-times",
-  "minutes": 16,
+  "minutes": 17,
   "title": "Show what you can do",
-  "summary": "Sixteen questions on equal groups, times tables, stories and “times as many”.",
+  "summary": "Seventeen questions on equal groups, times tables, stories and “times as many”.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -250,7 +250,7 @@
       "id": "check-split",
       "type": "numeric",
       "skills": ["math.operations.times-tables"],
-      "prompt": "What number goes in the box? 9 × 7 = 9 × 5 + 9 × □",
+      "prompt": "What number goes in the box? 8 × 7 = 8 × 5 + 8 × □",
       "answer": 2,
       "hints": [
         {
@@ -258,18 +258,49 @@
           "cost": 0.25
         }
       ],
-      "explanation": "7 = 5 + 2. So 9 × 7 is 9 × 5 and 9 × 2 together.",
+      "explanation": "7 = 5 + 2. So 8 × 7 is 8 × 5 and 8 × 2 together.",
       "difficulty": -0.8,
       "mistakes": [
         {
           "answer": 7,
-          "feedback": "Then you would have 9 × 5 too many. Split the 7 into 5 and the rest."
+          "feedback": "Then you would have 8 × 5 too many. Split the 7 into 5 and the rest."
         },
         {
-          "answer": 4,
-          "feedback": "5 and 4 make 9. But here the 7 is split."
+          "answer": 3,
+          "feedback": "5 and 3 make 8. But here the 7 is split."
         }
       ]
+    },
+    {
+      "id": "check-order",
+      "type": "choice",
+      "skills": ["math.operations.times-tables"],
+      "prompt": "Which one is the same as 5 × 2 × 9?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10 × 9"
+        },
+        {
+          "id": "b",
+          "text": "7 × 9",
+          "feedback": "That adds the 5 and the 2. Multiply them."
+        },
+        {
+          "id": "c",
+          "text": "5 × 11",
+          "feedback": "That adds the 2 and the 9. Multiply them."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which two numbers are easy to multiply first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 × 2 = 10. So you can work out 10 × 9 = 90.",
+      "difficulty": -0.8
     },
     {
       "id": "missing-factor",
