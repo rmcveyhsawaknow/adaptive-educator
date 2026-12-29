@@ -85,7 +85,7 @@
       "difficulty": 0,
       "points": 1,
       "sources": ["rumble-lamp"],
-      "goal": "A visitor asks: “How do you know that this was a lamp, and not a cup?” Show it. See through the lamp. Set the step in which it gives light. Then look closely at the flame.",
+      "goal": "A visitor asks: “How do you know that this was a lamp, and not a cup?” Show it. See through it. Set the step that shows it best. Then look closely at the part that a cup never has: the part that gives light.",
       "materials": [
         {
           "id": "test-lamp",
@@ -114,7 +114,7 @@
             },
             {
               "id": "t-light",
-              "instruction": "Set the step in which it gives light.",
+              "instruction": "Set the step that shows it best.",
               "action": "set",
               "target": "test-lamp",
               "check": {
@@ -126,13 +126,13 @@
             },
             {
               "id": "t-flame",
-              "instruction": "Look closely at the flame.",
+              "instruction": "Look closely at the part that gives light.",
               "action": "inspect",
               "target": "test-lamp-flame",
               "check": {
                 "type": "done"
               },
-              "feedback": "That is another part. If you see no flame, choose another step."
+              "feedback": "That is another part. If nothing gives light yet, choose another step."
             }
           ]
         }
@@ -253,7 +253,7 @@
         },
         {
           "id": "c",
-          "text": "to keep it for himself",
+          "text": "to keep it a secret from others",
           "feedback": "It was made for other people."
         }
       ],
@@ -337,16 +337,16 @@
       "id": "check-reader",
       "type": "choice",
       "skills": ["social-studies.history.maker-and-purpose"],
-      "prompt": "An old note says: “Mama, I am well. Do not worry. I have enough to eat.” A soldier wrote it. Why might he *not* tell everything?",
+      "prompt": "An old note says: “Mama, I am well. Do not worry. I have enough to eat.” A soldier wrote it. Why might the note *not* tell everything?",
       "options": [
         {
           "id": "a",
-          "text": "He did not know how to write.",
-          "feedback": "He wrote this note."
+          "text": "The soldier did not know how to write.",
+          "feedback": "The soldier wrote this note."
         },
         {
           "id": "b",
-          "text": "He did not want his mother to worry."
+          "text": "The soldier did not want Mama to worry."
         },
         {
           "id": "c",
@@ -361,7 +361,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "It is for his mother. That changes what he says and what he leaves out.",
+      "explanation": "It is for a mother. That changes what the soldier says and leaves out.",
       "difficulty": 0
     },
     {
@@ -412,7 +412,7 @@
         },
         {
           "id": "b",
-          "text": "how it is to work there"
+          "text": "what it is like to work there"
         },
         {
           "id": "c",
@@ -434,7 +434,7 @@
       "id": "check-mill-why",
       "type": "choice",
       "skills": ["social-studies.history.compare-accounts"],
-      "prompt": "What is the most likely reason for this?",
+      "prompt": "Both sources are about the same mill. Why do they most likely tell different things?",
       "image": {
         "src": "media/mill-sources.svg",
         "alt": "Table. Worker’s diary, 1905, for the worker: “Loud, hot!” Mill owner’s ad, 1905, for job seekers (people who look for work): “A nice place!”"
@@ -462,14 +462,14 @@
           "cost": 0.25
         }
       ],
-      "explanation": "The worker wrote for herself. The owner wanted people to come.",
+      "explanation": "The worker wrote a private diary. The owner wanted people to come.",
       "difficulty": 0
     },
     {
       "id": "check-both-agree",
       "type": "choice",
       "skills": ["social-studies.history.compare-accounts"],
-      "prompt": "Nia’s letter says: “The storm took the roof, and we were all safe.” The town’s list says: “Roof lost. No one hurt.” In what do they agree?",
+      "prompt": "Nia’s letter says: “The storm took the roof, and we were all safe.” The town’s list says: “Roof lost. No one hurt.” What do they agree on?",
       "options": [
         {
           "id": "a",
@@ -592,38 +592,38 @@
       "sources": ["tna-fire"]
     },
     {
-      "id": "check-time-line",
+      "id": "check-two-towns",
       "type": "choice",
       "skills": ["social-studies.history.order-and-causes"],
-      "prompt": "Look at the timeline. What happened between the book and the wave?",
+      "prompt": "A river runs from Hilltown down to Lowtown. (We made them up.) What was it like in Lowtown *while* it rained in Hilltown?",
       "image": {
-        "src": "media/time-line.svg",
-        "alt": "Timeline. 1331: visit. 1355: book. 1666: fire. 1700: wave."
+        "src": "media/two-towns.svg",
+        "alt": "Table. Hilltown: Monday rain, Tuesday rain, Wednesday sun. Lowtown: Monday sun, Tuesday sun, Wednesday flood."
       },
       "options": [
         {
           "id": "a",
-          "text": "the visit",
-          "feedback": "It came before the book."
+          "text": "There was a flood.",
+          "feedback": "The flood came on Wednesday."
         },
         {
           "id": "b",
-          "text": "the fire"
+          "text": "The sun was out."
         },
         {
           "id": "c",
-          "text": "nothing at all",
-          "feedback": "Look between 1355 and 1700."
+          "text": "It rained there, too.",
+          "feedback": "Look at the line of Lowtown."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "Find the book and the wave first.",
+          "text": "Find the days with rain first. Then go down to Lowtown.",
           "cost": 0.25
         }
       ],
-      "explanation": "The fire was in 1666. This is after 1355 and before 1700.",
+      "explanation": "It rained in Hilltown on Monday and Tuesday. On these days, Lowtown had sun. The water came later.",
       "difficulty": -0.5
     },
     {
@@ -740,7 +740,7 @@
         },
         {
           "id": "d",
-          "text": "A bakery is there across the street today.",
+          "text": "There is a bakery across the street today.",
           "feedback": "This is another house, and another time."
         }
       ],
