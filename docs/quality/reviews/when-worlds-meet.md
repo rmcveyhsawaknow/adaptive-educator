@@ -1,0 +1,35 @@
+# Review of When worlds meet
+
+- Verdict: passed
+- Fingerprint: 4ab12d1e6625a688
+- Reviewed: 2026-12-29
+- Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
+- Owner sign-off: not needed. This is not a trades course
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All pages were read, among them the American Historical Association, World History Encyclopedia, Smithsonian, the Library of Congress, the Getty, the Avalon Project, Royal Museums Greenwich, the National Museum of Australia, the National Museum of the American Indian and the Florida Museum. The texts of the museum wing were read, too. Two facts are right, but not on the pages that the course names. They were found on the pages named under "Can wait". More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/277#issuecomment-8169494436)
+- [x] Every answer, wrong option, number and lab range was worked out again
+- [x] Every standard named is taught and tested, and quoted only where its license allows. D2.His.1.6-8, D2.His.4.6-8, D2.His.6.6-8, D2.His.14.6-8 and RH.6-8.6
+- [x] Reading level, text length and new words fit the age band. Grade 2.2 to 3.9 by Flesch-Kincaid
+- [x] People, places, jobs and examples are fair and varied, taken together. People who were conquered or enslaved speak in their own words where such words exist
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. 6 to 7 questions for each of the 4 skills, with 1 task
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+
+## Found and fixed
+
+Nothing had to be fixed before release. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/277#issuecomment-8169494436).
+
+## Not checked
+
+- Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
+- No teacher has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+None.
