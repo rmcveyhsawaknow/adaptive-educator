@@ -1,0 +1,315 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-year-in-two-places",
+  "title": "A year in two places",
+  "summary": "Read climate graphs and find out what they say about life in a place.",
+  "skills": ["geography.maps.find-patterns", "geography.regions.place-character"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-pattern",
+        "type": "choice",
+        "skills": ["geography.maps.find-patterns"],
+        "prompt": "You see a pattern on a map. What should you do *before* you explain it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "describe it"
+          },
+          {
+            "id": "b",
+            "text": "delete the dots that do not fit",
+            "feedback": "They are part of what you see."
+          },
+          {
+            "id": "c",
+            "text": "draw a new map with fewer dots",
+            "feedback": "You would lose information."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Remember the four steps.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Say what you see first. Then look for a cause.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Umbrella or sun hat?",
+      "body": "Two cities, about the same time of the year. In one, a girl runs through the third rainy day of the week. In the other, it has not rained since spring. Which clothes hang by the door? What does each family talk about at breakfast?",
+      "sources": ["wiki-yazd", "wiki-bergen"]
+    },
+    {
+      "id": "bergen",
+      "type": "image",
+      "title": "Bergen, number 1 on the map",
+      "image": {
+        "src": "media/graph-bergen.svg",
+        "alt": "Bergen. Rain bars are high all year: about 290 mm in December and 110 mm in May. The temperature line goes from about 2 °C in winter to 16 °C in July."
+      },
+      "body": "A **climate graph** shows a usual year. Each *bar* is the rain and snow of one month, in millimeters. The *line* is the average temperature. Bergen is a harbor city in Norway. Each month is wet, and the summer is cool.",
+      "sources": ["wiki-bergen"]
+    },
+    {
+      "id": "yazd",
+      "type": "image",
+      "title": "Yazd, number 2 on the map",
+      "image": {
+        "src": "media/graph-yazd.svg",
+        "alt": "Yazd. There are only tiny rain bars, up to 11 mm, and none from July to September. The temperature line goes from about 7 °C in January to 34 °C in July."
+      },
+      "body": "Both graphs have the same scales, so you can compare them. Yazd is a desert city in Iran. The bars are so small that you hardly see them. In summer, the average day *and* night together are above 30 °C, and there is no rain at all.",
+      "sources": ["wiki-yazd"]
+    },
+    {
+      "id": "tell",
+      "type": "text",
+      "title": "What the numbers say",
+      "body": "A year in Bergen brings about 2,500 millimeters of rain and snow. In Yazd, it is about 52. That is almost 50 times as much in Bergen.\n\nBoth cities have hundreds of thousands of people. So you can live with both climates, but not in the same way. A climate asks questions, such as: how do we stay dry, or cool? *People* find the answers. The next lesson shows one.",
+      "sources": ["wiki-yazd", "wiki-bergen"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Read the graph of Bergen. Which month is the wettest, which is the driest, and is there a dry season?",
+      "work": [
+        "Look for the highest bar: December, about 290 mm.",
+        "Look for the lowest bar: May, about 110 mm.",
+        "Compare the lowest bar with Yazd: its wettest month has only 11 mm."
+      ],
+      "answer": "December is the wettest month, and May is the driest. But even May gets a lot of rain, so there is no dry season."
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Read a graph",
+      "item": {
+        "id": "read-yazd",
+        "type": "choice",
+        "skills": ["geography.maps.find-patterns"],
+        "prompt": "Look at the graph of Yazd. When is the little rain that falls there?",
+        "image": {
+          "src": "media/graph-yazd.svg",
+          "alt": "A climate graph of Yazd. Tiny rain bars, up to 11 mm, from October to June. No bars from July to September. The line rises to 34 °C in July."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "mostly in summer",
+            "feedback": "Are there any bars above J, A and S?"
+          },
+          {
+            "id": "b",
+            "text": "mostly from December to April"
+          },
+          {
+            "id": "c",
+            "text": "about the same amount in every month",
+            "feedback": "Compare January with July."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which letters have bars above them?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bars are highest in winter and spring. From July to September, there is none.",
+        "difficulty": 0.95,
+        "sources": ["wiki-yazd"]
+      },
+      "others": [
+        {
+          "id": "what-is-line",
+          "type": "choice",
+          "skills": ["geography.maps.find-patterns"],
+          "prompt": "What does the *line* in a climate graph show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how much rain falls",
+              "feedback": "That is what the bars show."
+            },
+            {
+              "id": "b",
+              "text": "how many people live in the place each month",
+              "feedback": "A climate graph is about weather."
+            },
+            {
+              "id": "c",
+              "text": "the average temperature of each month"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look at the note at the bottom of the graph.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Bars for rain, a line for temperature.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "same-scale",
+          "type": "choice",
+          "skills": ["geography.maps.find-patterns"],
+          "prompt": "Someone draws the rain of Yazd with a scale from 0 to 12 mm, and that of Bergen from 0 to 300. The bars look equally high. What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yazd now looks as wet as Bergen, because the scales differ."
+            },
+            {
+              "id": "b",
+              "text": "Nothing. Each number is correct, so the picture is fair, too.",
+              "feedback": "What would a quick reader think?"
+            },
+            {
+              "id": "c",
+              "text": "A graph may not show two cities.",
+              "feedback": "It can. What must be the same?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Compare what a high bar means in each graph.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All numbers may be right, and the picture still misleads.",
+          "difficulty": 1.45,
+          "sources": ["wiki-yazd", "wiki-bergen"]
+        }
+      ]
+    },
+    {
+      "id": "try-think",
+      "type": "check",
+      "title": "From graph to life",
+      "item": {
+        "id": "graph-to-life",
+        "type": "choice",
+        "skills": ["geography.regions.place-character"],
+        "prompt": "Which question does the climate ask people in *Yazd* more than people in Bergen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "How do we keep all the rain off the wood of our houses?",
+            "feedback": "How much rain falls in Yazd?"
+          },
+          {
+            "id": "b",
+            "text": "How do we get through a long, hot summer with no rain?"
+          },
+          {
+            "id": "c",
+            "text": "How do we dry our boots each day?",
+            "feedback": "In which city is every month wet?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look at June, July and August.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People can answer it in many ways: with thick walls, shade, water from far away or machines.",
+        "difficulty": 0.95,
+        "sources": ["wiki-yazd"]
+      },
+      "others": [
+        {
+          "id": "climate-or-weather",
+          "type": "choice",
+          "skills": ["geography.regions.place-character"],
+          "prompt": "“Yesterday it rained in Yazd.” What does this tell you about the *climate* there?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It must be wet there in most months of a year.",
+              "feedback": "One day is not a usual year."
+            },
+            {
+              "id": "b",
+              "text": "Very little, since climate means many years."
+            },
+            {
+              "id": "c",
+              "text": "The climate graph is wrong.",
+              "feedback": "The graph shows some rain, too."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How long do you have to watch to know a climate?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Weather is one day. Climate is what is usual over many years.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "same-climate-same-life",
+          "type": "choice",
+          "skills": ["geography.regions.place-character"],
+          "prompt": "Two towns have the same climate graph. What do you know about the lives of their people?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They must wear the same clothes and eat the same food.",
+              "feedback": "Think of two families in your own town."
+            },
+            {
+              "id": "b",
+              "text": "Nothing, because climate does not touch daily life.",
+              "feedback": "Think of a hot July day."
+            },
+            {
+              "id": "c",
+              "text": "They face some of the same questions, but may answer them in different ways."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who decides what a house looks like?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Nature sets some questions. History, beliefs and money shape the answers.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "What does the climate where you live “ask” people? Name two answers that you can see in homes, clothes or food.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What is the hardest month?", "What do people do about it?"],
+      "answer": "For example: “Our winters are very cold. Houses have thick insulation and a small room for boots at the door. People eat hot soup and go ice skating.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "How do you keep cool in Yazd without a machine? Next, you cut a house open to see."
+    }
+  ]
+}

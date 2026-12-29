@@ -1,0 +1,322 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-shirt-and-a-sea",
+  "title": "A shirt and a sea",
+  "summary": "Follow one plan from cotton fields to a lost sea, and to people who never saw it.",
+  "skills": ["geography.environment.far-reaching-choices"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-region",
+        "type": "choice",
+        "skills": ["geography.regions.place-character"],
+        "prompt": "What shapes a place?",
+        "options": [
+          {
+            "id": "a",
+            "text": "only its climate, since weather decides on everything",
+            "feedback": "Then Yazd would look like every desert town."
+          },
+          {
+            "id": "b",
+            "text": "only its people",
+            "feedback": "Could you grow yams in the snow?"
+          },
+          {
+            "id": "c",
+            "text": "its environment and its culture together"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of the house in Yazd.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Nature sets some limits, and people answer in their own way.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Ships in the sand",
+      "body": "Rusty ships stand in the sand. Camels rest in their shade. The nearest water is far away. This was the bottom of the Aral Sea, once the fourth largest lake in the world. What happened to the water?",
+      "sources": ["nasa-aral"]
+    },
+    {
+      "id": "map",
+      "type": "image",
+      "title": "Two rivers, one lake",
+      "image": {
+        "src": "media/two-rivers.svg",
+        "alt": "A sketch map. Two rivers, the Syr Darya and the Amu Darya, run from mountains past cotton fields to the Aral Sea. Only small parts of the sea are still blue."
+      },
+      "body": "The lake lies in a dry part of Central Asia. It lived from two rivers that bring water from high mountains. In the 1960s, the government of the Soviet Union made a plan. It led water from both rivers to the desert, to grow cotton and other crops. The fields bloomed. The lake shrank. (This is a sketch, not an exact map.)",
+      "sources": ["nasa-aral"]
+    },
+    {
+      "id": "near",
+      "type": "text",
+      "title": "Close by",
+      "body": "In the towns by the lake, daily life changed.\n\n- *Work*: The fishing industry collapsed.\n- *Air*: Wind blew salty dust from the dry bottom. It carried chemicals from the fields, and it became a danger to health.\n- *Fields*: Salt settled on the soil.\n- *Weather*: Without the large lake, winters got colder, and summers got hotter and drier.",
+      "sources": ["nasa-aral"]
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "Far away",
+      "image": {
+        "src": "media/cotton-chain.svg",
+        "alt": "A chain. Shoppers far away buy cheap shirts. Planners want more cotton. Two rivers go to the fields. The lake dries out. No fish, salty dust, colder winters."
+      },
+      "body": "And far away? Cotton is sold all over the world. To grow one kilogram of it can take 10,000 to 20,000 liters of water. That is about enough for one T-shirt and a pair of jeans. A buyer sees a price tag, but not the lake.",
+      "sources": ["nasa-aral", "unccd-cotton"]
+    },
+    {
+      "id": "culture",
+      "type": "text",
+      "title": "Habits travel, too",
+      "body": "Not only plans and prices count. Habits do, too. If it is normal to buy a new outfit for every party, more cotton is grown. If it is normal to swap, repair and wear clothes for years, less is needed. So a **culture** in one place can change the **environment** in another, and with it the daily life of people there.",
+      "sources": ["unccd-cotton"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Many families in rich countries want roses in February. Follow this habit to a warm country that grows them. (The story is typical, but made up.)",
+      "work": [
+        "Habit: give roses on February 14.",
+        "Decision: farms by a lake plant roses for export.",
+        "Environment: the farms take water from the lake.",
+        "Daily life there: new jobs and wages. But the fishers catch less."
+      ],
+      "answer": "A custom in one country brings jobs *and* a lower lake in another. To judge it, you need both sides."
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "Link by link",
+      "item": {
+        "id": "order-aral",
+        "type": "order",
+        "skills": ["geography.environment.far-reaching-choices"],
+        "prompt": "Put the story of the Aral Sea in order, from cause to effect.",
+        "entries": [
+          {
+            "id": "plan",
+            "text": "The government plans more cotton."
+          },
+          {
+            "id": "canals",
+            "text": "Water from two rivers is led to the fields."
+          },
+          {
+            "id": "shrink",
+            "text": "The lake gets smaller and saltier."
+          },
+          {
+            "id": "leave",
+            "text": "Fishers lose their work."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What had to happen before the lake could shrink?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each link pulls the next one.",
+        "difficulty": 0.95,
+        "sources": ["nasa-aral"]
+      },
+      "others": [
+        {
+          "id": "who-decided",
+          "type": "choice",
+          "skills": ["geography.environment.far-reaching-choices"],
+          "prompt": "What kind of decision began the change of the Aral Sea?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a decision by fishers to sell their boats",
+              "feedback": "That came later. Why did they?"
+            },
+            {
+              "id": "b",
+              "text": "a plan to grow more cotton in the desert"
+            },
+            {
+              "id": "c",
+              "text": "no decision, because the weather simply changed",
+              "feedback": "Who led the rivers away?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who wanted what?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It was an economic decision by a government.",
+          "difficulty": 0.45,
+          "sources": ["nasa-aral"]
+        },
+        {
+          "id": "why-weather",
+          "type": "choice",
+          "skills": ["geography.environment.far-reaching-choices"],
+          "prompt": "Why did the *weather* near the lake change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A large lake cools the summers and warms the winters nearby, and it was gone."
+            },
+            {
+              "id": "b",
+              "text": "Cotton plants make winters cold.",
+              "feedback": "What does a lot of water do to the air?"
+            },
+            {
+              "id": "c",
+              "text": "The Soviet Union moved all of the towns to a much colder place in the mountains.",
+              "feedback": "The towns stayed. What went away?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of a day by a large lake or the sea.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Water warms up and cools down slowly. It evens out the weather around it.",
+          "difficulty": 1.45,
+          "sources": ["nasa-aral"]
+        }
+      ]
+    },
+    {
+      "id": "try-far",
+      "type": "check",
+      "title": "Near and far",
+      "item": {
+        "id": "habit-to-land",
+        "type": "choice",
+        "skills": ["geography.environment.far-reaching-choices"],
+        "prompt": "Which one is an example of a *cultural* habit that can change the environment far away?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A storm in the desert carries sand from Africa all the way to America.",
+            "feedback": "Is this a habit of people?"
+          },
+          {
+            "id": "b",
+            "text": "A town fixes the pipe in its own park.",
+            "feedback": "Is it far away?"
+          },
+          {
+            "id": "c",
+            "text": "It becomes normal to eat avocados, which are grown in a dry valley abroad."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look for a habit of people *and* a place far away.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "More buyers here can mean more fields and less water there.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "both-sides",
+          "type": "choice",
+          "skills": ["geography.environment.far-reaching-choices"],
+          "prompt": "What did the plan bring that many people *wanted*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "cotton from land that had been desert"
+            },
+            {
+              "id": "b",
+              "text": "more fish, and larger ones, in the lake",
+              "feedback": "What happened to the fishers?"
+            },
+            {
+              "id": "c",
+              "text": "cleaner air by the lake",
+              "feedback": "What did the wind carry?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What bloomed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The plan had a goal and reached it. The costs fell on others.",
+          "difficulty": 0.45,
+          "sources": ["nasa-aral"]
+        },
+        {
+          "id": "what-can-buyer",
+          "type": "choice",
+          "skills": ["geography.environment.far-reaching-choices"],
+          "prompt": "A class wants to use less water for clothes. Which step most likely saves the most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "washing a shirt in a darker room",
+              "feedback": "Does light use water?"
+            },
+            {
+              "id": "b",
+              "text": "wearing the clothes they have for twice as long"
+            },
+            {
+              "id": "c",
+              "text": "buying only shirts in light colors, such as white",
+              "feedback": "Does the color change the cotton?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "When is most of the water used: when the plant grows, or later?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If you need half as many new clothes, much less cotton has to be grown.",
+          "difficulty": 1.45,
+          "sources": ["unccd-cotton"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Pick one thing that you eat or wear. Where does it come from? What could it change for people and land there, for better and for worse?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Look at the label.", "Think of work, water, soil and air."],
+      "answer": "For example: “My chocolate has cocoa from Ghana. Farmers there earn money with it. But new cocoa fields can mean fewer trees in the forest.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The two rivers flow through several countries. When each one wants the water, things can get tense."
+    }
+  ]
+}

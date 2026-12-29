@@ -1,0 +1,386 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "two-homes-one-question",
+  "minutes": 20,
+  "title": "Two homes, one question",
+  "summary": "A tower for the wind and a house on stilts. Use a map, a graph and a model to explain why homes in two regions differ.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["geography.maps.find-patterns", "geography.regions.place-character"],
+  "difficulty": 1,
+  "sources": ["climate-map", "wiki-yazd", "wiki-barisal", "prothomalo-homes", "unesco-yazd", "field-tower"],
+  "goal": "In Yazd, Iran, old houses have thick walls and a tower that catches the wind. On river islands in Bangladesh, new small houses stand on bamboo stilts. Why are they so different? Do parts 1 to 5 in order. The globe and the house stand away from the work table.\n\n1. *Map.* Set the globe to show climates, and press Check. Look closely at the pins Yazd and Barisal. (Barisal is a city in Bangladesh.) Put the card with the climate of each place on its chart.\n2. *Graph.* Rain in Barisal in a usual year: January 12 mm, April 101 mm, July 423 mm, October 190 mm. Show it with the four bars, in *centimeters*, rounded to whole ones. 10 mm are 1 cm. Bar 1 is January, bar 2 April, bar 3 July, bar 4 October. Yazd gets about 5 cm in the whole *year*, so it needs no graph.\n3. *Model.* Cut the house from Yazd open. Hardly any rain falls there. Look closely at the part that brings water to the house from far away.\n4. *Sort.* Four cards tell why the homes look as they do. Put each on the chart “From nature” or “From people.”\n5. *Explain.* Three cards begin with “Answer.” Put the one that explains the difference best on the chart “Our answer.” It should name nature *and* people, and it should be true for both places.",
+  "materials": [
+    {
+      "id": "globe",
+      "name": "Globe",
+      "equipment": "globe",
+      "values": {
+        "layers": 1
+      }
+    },
+    {
+      "id": "p-yazd",
+      "name": "Yazd",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 31.9,
+        "longitude": 54.4
+      }
+    },
+    {
+      "id": "p-barisal",
+      "name": "Barisal",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 22.7,
+        "longitude": 90.4
+      }
+    },
+    {
+      "id": "bars",
+      "name": "Bars, rain in centimeters",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 50,
+        "step": 1
+      }
+    },
+    {
+      "id": "house",
+      "name": "House from Yazd",
+      "equipment": "study-model",
+      "model": "wind-tower-house"
+    },
+    {
+      "id": "ch-yazd",
+      "name": "Chart “Yazd”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "ch-barisal",
+      "name": "Chart “Barisal”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "nature",
+      "name": "Chart “From nature”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "people",
+      "name": "Chart “From people”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "answer",
+      "name": "Chart “Our answer”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-dry",
+      "name": "Climate: dry",
+      "equipment": "card"
+    },
+    {
+      "id": "c-tropical",
+      "name": "Climate: tropical",
+      "equipment": "card"
+    },
+    {
+      "id": "c-mild",
+      "name": "Climate: mild",
+      "equipment": "card"
+    },
+    {
+      "id": "r-flood",
+      "name": "Bangladesh: Rivers flood the land in the rainy season.",
+      "equipment": "card"
+    },
+    {
+      "id": "r-wind",
+      "name": "Yazd: Above the roofs, there is often wind.",
+      "equipment": "card"
+    },
+    {
+      "id": "r-teach",
+      "name": "Yazd: Builders passed on how to make towers.",
+      "equipment": "card"
+    },
+    {
+      "id": "r-old",
+      "name": "Bangladesh: An architect learned from old homes on stilts.",
+      "equipment": "card"
+    },
+    {
+      "id": "a-nature",
+      "name": "Answer: The climate forces people to build in just one way.",
+      "equipment": "card"
+    },
+    {
+      "id": "a-both",
+      "name": "Answer: One place is hot and dry, the other is flooded. People in each used what they knew to live with it.",
+      "equipment": "card"
+    },
+    {
+      "id": "a-people",
+      "name": "Answer: People in both places build what looks nice. The land does not matter.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "map-stage",
+      "title": "Part 1: the map",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "climate-layer",
+          "instruction": "Set the globe to show climates. Then look closely at the pins Yazd and Barisal.",
+          "action": "set",
+          "target": "globe",
+          "check": {
+            "type": "equals",
+            "property": "layer",
+            "value": "climate"
+          },
+          "hint": "The globe has a setting for what it shows.",
+          "feedback": "The globe should show climates."
+        },
+        {
+          "id": "put-dry",
+          "instruction": "Put the card with the climate of Yazd on the chart “Yazd.”",
+          "action": "place",
+          "target": "c-dry",
+          "to": "ch-yazd",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What does the globe say about the pin Yazd?",
+          "feedback": "Set the globe to show climates, and look closely at the two pins.",
+          "find": true
+        },
+        {
+          "id": "put-tropical",
+          "instruction": "Put the card with the climate of Barisal on the chart “Barisal.”",
+          "action": "place",
+          "target": "c-tropical",
+          "to": "ch-barisal",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What does the globe say about the pin Barisal?",
+          "feedback": "Set the globe to show climates, and look closely at the two pins.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "graph-stage",
+      "title": "Part 2: the graph",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-january",
+          "instruction": "Set bar 1 to the rain of January in centimeters, rounded: 12 mm.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 1
+          },
+          "hint": "10 mm are 1 cm.",
+          "feedback": "12 mm are 1.2 cm. Round to a whole number."
+        },
+        {
+          "id": "bar-april",
+          "instruction": "Set bar 2 to the rain of April: 101 mm.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 10
+          },
+          "hint": "10 mm are 1 cm.",
+          "feedback": "Divide the millimeters by 10. Then round."
+        },
+        {
+          "id": "bar-july",
+          "instruction": "Set bar 3 to the rain of July: 423 mm.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 42
+          },
+          "hint": "10 mm are 1 cm.",
+          "feedback": "Divide the millimeters by 10. Then round."
+        },
+        {
+          "id": "bar-october",
+          "instruction": "Set bar 4 to the rain of October: 190 mm.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 19
+          },
+          "hint": "10 mm are 1 cm.",
+          "feedback": "Divide the millimeters by 10."
+        }
+      ]
+    },
+    {
+      "id": "house-stage",
+      "title": "Part 3: the house",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-house",
+          "instruction": "Cut the house from Yazd open.",
+          "action": "set",
+          "target": "house",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "find-water",
+          "instruction": "Look closely at the part that brings water to the house from far away.",
+          "action": "inspect",
+          "target": "house-canal",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is deep in the ground.",
+          "feedback": "Rain hardly helps in Yazd. Look below the cellar.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "sort-stage",
+      "title": "Part 4: nature or people?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-flood",
+          "instruction": "Put the card “Rivers flood the land in the rainy season” on the chart that fits: “From nature” or “From people.”",
+          "action": "place",
+          "target": "r-flood",
+          "to": "nature",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Would it be there without people?",
+          "feedback": "Ask: would it be there without any people? Then it comes from nature.",
+          "find": true
+        },
+        {
+          "id": "put-wind",
+          "instruction": "Put the card “Above the roofs, there is often wind” on the chart that fits: “From nature” or “From people.”",
+          "action": "place",
+          "target": "r-wind",
+          "to": "nature",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Would it be there without people?",
+          "feedback": "Ask: would it be there without any people? Then it comes from nature.",
+          "find": true
+        },
+        {
+          "id": "put-teach",
+          "instruction": "Put the card “Builders passed on how to make towers” on the chart that fits: “From nature” or “From people.”",
+          "action": "place",
+          "target": "r-teach",
+          "to": "people",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Would it be there without people?",
+          "feedback": "Ask: would it be there without any people? Then it comes from nature.",
+          "find": true
+        },
+        {
+          "id": "put-old",
+          "instruction": "Put the card “An architect learned from old homes on stilts” on the chart that fits: “From nature” or “From people.”",
+          "action": "place",
+          "target": "r-old",
+          "to": "people",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Would it be there without people?",
+          "feedback": "Ask: would it be there without any people? Then it comes from nature.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "answer-stage",
+      "title": "Part 5: our answer",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-answer",
+          "instruction": "Put the card that explains the difference best on the chart “Our answer.”",
+          "action": "place",
+          "target": "a-both",
+          "to": "answer",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which answer names both nature and people?",
+          "feedback": "Does this answer name nature *and* people? Is it true for both places?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  }
+}
