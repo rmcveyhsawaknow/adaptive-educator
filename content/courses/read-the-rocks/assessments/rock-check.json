@@ -122,8 +122,7 @@
         }
       ],
       "explanation": "It takes faster and faster water to bring larger grains.",
-      "difficulty": 2.4,
-      "sources": ["sediment"]
+      "difficulty": 2.4
     },
     {
       "id": "check-slab",
@@ -134,7 +133,7 @@
         {
           "id": "a",
           "text": "It is marble of the best kind.",
-          "feedback": "All marble is calcite."
+          "feedback": "Marble is too soft to scratch glass."
         },
         {
           "id": "b",
@@ -153,7 +152,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Marble has a hardness of 3, and fizzes.",
+      "explanation": "Marble does not scratch glass, and most marble fizzes. Quartzite scratches glass easily.",
       "difficulty": 1.9,
       "sources": ["key", "hardness"]
     },
@@ -220,7 +219,7 @@
       "id": "check-road",
       "type": "choice",
       "skills": ["science.geology.layers-maps"],
-      "prompt": "A fault leans to the east. Its *east* side was pushed up. Which fault is it, and what did the crust do?",
+      "prompt": "A fault slopes down to the east. Its *east* side was pushed up. Which fault is it, and what did the crust do?",
       "options": [
         {
           "id": "a",
@@ -252,7 +251,7 @@
       "id": "check-coal",
       "type": "numeric",
       "skills": ["science.geology.layers-maps"],
-      "prompt": "A coal layer dips by 15° on flat ground. A shaft stands 400 m from where its top comes up. How deep must it go, in m? Round to a whole number.",
+      "prompt": "A coal layer dips by 15° on flat ground. A shaft stands 400 m from where its top comes up, in the direction of the dip. How deep must it go, in m? Round to a whole number.",
       "answer": 107,
       "unit": "m",
       "hints": [
@@ -308,7 +307,7 @@
       "sources": ["map"]
     },
     {
-      "id": "check-gold",
+      "id": "check-zinc",
       "type": "numeric",
       "skills": ["science.geology.resources-hazards"],
       "prompt": "An ore has 1.2 % zinc. The mill gets 75 % of it. How many tons of zinc come out of 10,000 tons of ore?",
@@ -420,7 +419,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Both are signs that the ground is moving. If they hear it rumble, they must leave at once.",
+      "explanation": "Both are signs that the ground is moving. If they hear it rumble, they must leave at once, if it is safe.",
       "difficulty": 2.4,
       "sources": ["signs"]
     },
@@ -429,10 +428,10 @@
       "type": "task",
       "skills": ["science.geology.layers-maps", "science.geology.resources-hazards"],
       "prompt": "Show that you can read a block of ground, with no hints.",
-      "explanation": "The dike cuts the fault, so it came after it. The young layers run over both without a break. So neither has moved since. At 25°, a depth of 70 m is reached at 70 ÷ 0.466 = 150 m.",
+      "explanation": "The heat of the dike changed the rock beside it into a pink rim. At 35°, a depth of 70 m is reached at 70 ÷ 0.700 = 100 m. A dike of 30 million years cuts the young sandstone. So the sandstone was there before, and is older.",
       "difficulty": 2.4,
       "points": 3,
-      "goal": "Cut the model open. Set the step in which melted rock pushes up. Then look closely at the youngest of all the things that you see cutting through the layers. The layers dip by 25°, and the ground is flat. Set the line “Distance” to the place where the top of the sandstone lies 70 m deep, in steps of 10 m. Last, put the card “This fault” on the chart that fits what the young layers on top tell about it.",
+      "goal": "Cut the model open. Set the step in which melted rock pushes up. Then look closely at the rock that its heat has changed. In another valley, the sandstone dips by 35°, and the ground is flat. Set the line “Distance” to the place where its top lies 70 m deep, in the direction of the dip, in steps of 10 m. Last, a second dike is found there. It cuts even the young sandstone on top, and is 30 million years old. Put the card “Young sandstone” on the chart that tells its age.",
       "materials": [
         {
           "id": "test-model",
@@ -451,13 +450,13 @@
           }
         },
         {
-          "id": "is-active",
-          "name": "Chart “Moved after the young layers came”",
+          "id": "is-older",
+          "name": "Chart “Older than 30 million years”",
           "equipment": "chart"
         },
         {
-          "id": "is-still",
-          "name": "Chart “Still since the young layers came”",
+          "id": "is-younger",
+          "name": "Chart “Younger than 30 million years”",
           "equipment": "chart"
         },
         {
@@ -466,8 +465,8 @@
           "equipment": "chart"
         },
         {
-          "id": "fault-card",
-          "name": "Card “This fault”",
+          "id": "young-stone",
+          "name": "Card “Young sandstone”",
           "equipment": "card"
         }
       ],
@@ -499,17 +498,17 @@
                 "property": "step",
                 "value": 4
               },
-              "feedback": "In this step, the black band is there, but the young layers are not."
+              "feedback": "In this step, the black band comes up."
             },
             {
               "id": "t-part",
-              "instruction": "Look closely at the youngest thing that cuts the layers.",
+              "instruction": "Look closely at the rock that its heat has changed.",
               "action": "inspect",
-              "target": "test-model-dike",
+              "target": "test-model-baked-rock",
               "check": {
                 "type": "done"
               },
-              "feedback": "Which of the two runs on without a break?",
+              "feedback": "It lies right beside the melted rock.",
               "find": true
             },
             {
@@ -520,22 +519,22 @@
               "check": {
                 "type": "equals",
                 "property": "at",
-                "value": 150
+                "value": 100
               },
               "feedback": "Distance = depth ÷ tangent of the dip."
             },
             {
               "id": "t-card",
-              "instruction": "Put the card “This fault” on the right chart.",
+              "instruction": "Put the card “Young sandstone” on the right chart.",
               "action": "place",
-              "target": "fault-card",
-              "to": "is-still",
+              "target": "young-stone",
+              "to": "is-older",
               "check": {
                 "type": "equals",
                 "property": "placed",
                 "value": 1
               },
-              "feedback": "Does the fault cut the young layers?"
+              "feedback": "What cuts is younger than what it cuts."
             }
           ]
         }
