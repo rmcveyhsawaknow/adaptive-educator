@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "compare-and-sort",
+  "title": "Compare and sort",
+  "summary": "Find out which is heavier, and put things in groups.",
+  "skills": ["math.measurement.compare-and-sort"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-hexagon",
+        "type": "choice",
+        "skills": ["math.geometry.make-shapes"],
+        "prompt": "What do we call a shape with six sides?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a pentagon",
+            "feedback": "That one has five sides."
+          },
+          {
+            "id": "b",
+            "text": "a triangle",
+            "feedback": "That one has three sides."
+          },
+          {
+            "id": "c",
+            "text": "a hexagon"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "You learned two new names.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A shape with six sides is a hexagon.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "More what?",
+      "transcript": "Which is more, a rock or a leaf? More what? Longer? Heavier? You have to say it!"
+    },
+    {
+      "id": "heavy",
+      "type": "image",
+      "title": "Heavier or lighter",
+      "image": {
+        "src": "media/heavy.svg",
+        "alt": "A scale. The side with the rock is down. The side with the leaf is up."
+      },
+      "body": "The rock is **heavier**. Its side goes down. The leaf is lighter. Its side goes up.",
+      "sources": ["ccss-kmd"]
+    },
+    {
+      "id": "two",
+      "type": "text",
+      "title": "One thing, many questions",
+      "body": "You can ask many things about one cup. How tall is it? How heavy? How much water fits in it?",
+      "sources": ["ccss-kmd"]
+    },
+    {
+      "id": "sort",
+      "type": "image",
+      "title": "Sort, then count",
+      "image": {
+        "src": "media/sorted.svg",
+        "alt": "Two groups. A bird, a bee and a kite can fly. A cup, a key, a hat and a sock do not fly."
+      },
+      "body": "You can put things in groups. Then count each group. Three can fly. Four do not.",
+      "sources": ["ccss-kmd"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Which group is bigger: the things that fly, or the things that do not?",
+      "work": ["Count the ones that fly: 3.", "Count the ones that do not: 4.", "4 is more than 3."],
+      "answer": "More things do not fly."
+    },
+    {
+      "id": "try-heavy",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "scale-goes-down",
+        "type": "choice",
+        "skills": ["math.measurement.compare-and-sort"],
+        "prompt": "You put a shoe and a feather on a scale. The side with the shoe goes down. What do you know now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The shoe is heavier."
+          },
+          {
+            "id": "b",
+            "text": "The feather is heavier.",
+            "feedback": "The heavy side goes down."
+          },
+          {
+            "id": "c",
+            "text": "Both are the same.",
+            "feedback": "Then no side would go down."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which side goes down: the heavy one or the light one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The side with the heavier thing goes down.",
+        "difficulty": -4.3
+      },
+      "others": [
+        {
+          "id": "tall-tree-flower",
+          "type": "choice",
+          "skills": ["math.measurement.compare-and-sort"],
+          "prompt": "Which one is taller?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a flower",
+              "feedback": "Stand next to a flower. Now stand next to a tree."
+            },
+            {
+              "id": "b",
+              "text": "a tree"
+            },
+            {
+              "id": "c",
+              "text": "a cup",
+              "feedback": "You can hold a cup in your hand."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "For which one do you have to look up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A tree is much taller than a flower or a cup.",
+          "difficulty": -4.8
+        },
+        {
+          "id": "big-not-heavy",
+          "type": "choice",
+          "skills": ["math.measurement.compare-and-sort"],
+          "prompt": "You have a big balloon full of air and a small stone. Which one is heavier?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the balloon, because it is big",
+              "feedback": "Big does not have to be heavy. Try to lift both!"
+            },
+            {
+              "id": "b",
+              "text": "the same",
+              "feedback": "Try to lift both. Which one can you feel more?"
+            },
+            {
+              "id": "c",
+              "text": "the stone"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Think of both in your hands.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A big thing can be light. The balloon has just air in it.",
+          "difficulty": -3.8
+        }
+      ]
+    },
+    {
+      "id": "try-sort",
+      "type": "check",
+      "title": "Sort and count",
+      "item": {
+        "id": "count-the-group",
+        "type": "choice",
+        "skills": ["math.measurement.compare-and-sort"],
+        "prompt": "Look at the picture. Sort the things. How many can you eat?",
+        "image": {
+          "src": "media/things-mix.svg",
+          "alt": "In a row: an apple, a ball, a banana, a carrot, a ball, an apple, an apple."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "two",
+            "feedback": "Those are the balls."
+          },
+          {
+            "id": "b",
+            "text": "five"
+          },
+          {
+            "id": "c",
+            "text": "seven",
+            "feedback": "That is all of them. You cannot eat a ball."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Leave out what you cannot eat.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Three apples, one banana and one carrot: that is five.",
+        "difficulty": -4.3
+      },
+      "others": [
+        {
+          "id": "odd-in-group",
+          "type": "choice",
+          "skills": ["math.measurement.compare-and-sort"],
+          "prompt": "In one group there are a dog, a cat, a pig and a spoon. Which one does **not** fit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the spoon"
+            },
+            {
+              "id": "b",
+              "text": "the pig",
+              "feedback": "A pig is an animal. Are there more animals?"
+            },
+            {
+              "id": "c",
+              "text": "the cat",
+              "feedback": "A cat is an animal. Are there more animals?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do most of them have in common?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The others are animals. A spoon is not.",
+          "difficulty": -4.8
+        },
+        {
+          "id": "order-groups",
+          "type": "choice",
+          "skills": ["math.measurement.compare-and-sort"],
+          "prompt": "You sort your buttons. 5 are red, 2 are blue and 7 are green. Which group has the most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "red",
+              "feedback": "5 is more than 2. Is there a group with more than 5?"
+            },
+            {
+              "id": "b",
+              "text": "blue",
+              "feedback": "2 is the smallest group."
+            },
+            {
+              "id": "c",
+              "text": "green"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which number do you say last when you count?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "7 is more than 5 and more than 2.",
+          "difficulty": -3.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A pencil is longer than a stone. Is it heavier, too? Say your own answer first. Then read on.",
+      "work": ["Long tells how far it goes from end to end.", "Heavy tells how hard it is to lift."],
+      "answer": "You do not know yet. Long and heavy are not the same."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Sort your socks! How many groups do you get? Which group is the biggest?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you solve stories about length."
+    }
+  ]
+}
