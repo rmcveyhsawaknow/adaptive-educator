@@ -1,0 +1,321 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "not-part-of-the-deal",
+  "title": "Not part of the deal",
+  "summary": "Find costs and benefits that land on people who neither bought nor sold.",
+  "skills": ["social-studies.economics.spillovers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-entrepreneur",
+        "type": "choice",
+        "skills": ["social-studies.economics.competition-and-ideas"],
+        "prompt": "What makes someone an entrepreneur?",
+        "options": [
+          {
+            "id": "a",
+            "text": "having the best grades in school",
+            "feedback": "McLean never went to college."
+          },
+          {
+            "id": "b",
+            "text": "starting a business and taking the risk"
+          },
+          {
+            "id": "c",
+            "text": "working for the largest firm in the country for many years",
+            "feedback": "Who carries the risk there?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What could McLean have lost?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An entrepreneur tries an idea and can win or lose money with it.",
+        "difficulty": 0.45,
+        "sources": ["smithsonian-box"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "Who pays for the smoke?",
+      "image": {
+        "src": "media/outside-the-deal.svg",
+        "alt": "A port and a store trade service for money. An arrow leads from the port to neighbors, who breathe the smoke."
+      },
+      "body": "A store pays a port to unload its boxes. Both are happy with the deal. But trucks and ships run on diesel, and the smoke drifts over to the houses nearby. Around 39 million people in the US live close to a port. Did anyone ask *them*?",
+      "sources": ["epa-ports"]
+    },
+    {
+      "id": "cost",
+      "type": "text",
+      "title": "External costs",
+      "body": "A cost that lands on people outside a deal is called an **external cost**. The smoke can make people sick, above all children, older people and people with asthma. Neither the port nor the store has to pay for that. So it does not show up in the price.",
+      "sources": ["epa-ports", "imf-external"]
+    },
+    {
+      "id": "toomuch",
+      "type": "text",
+      "title": "Too cheap, too much",
+      "body": "This changes what the market does. The price is too low, because it leaves out a part of the real cost. When a price is too low, people buy more. So the market makes *too much* of a thing with external costs. No one in the deal is mean. They just can’t see the whole bill.",
+      "sources": ["imf-external"]
+    },
+    {
+      "id": "benefit",
+      "type": "text",
+      "title": "External benefits",
+      "body": "It can also go the other way. A beekeeper sells honey. Her bees fly to the apple trees next door, and the farmer gets more apples. She earns nothing for this. That is an **external benefit**. Education is another one: it helps the student, and it also helps everyone who later lives and works with that person. The market makes *too little* of such things, because the seller is not paid for all the good that they do.",
+      "sources": ["fed-external", "imf-external"]
+    },
+    {
+      "id": "fix",
+      "type": "text",
+      "title": "Ways to set it right",
+      "body": "What can be done? A government can put a *tax* on things with external costs. Then the price shows more of the real cost. It can *pay* for a part of things with external benefits, such as schools. It can make rules, for example for cleaner engines. And neighbors can talk and make a deal of their own.",
+      "sources": ["imf-external", "fed-external"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A T-shirt costs \\$8 to make. The factory’s dirty water does \\$2 of damage per shirt to people down the river. The shirt sells for \\$8.50. What is wrong with this price?",
+      "work": [
+        "Cost to the factory: \\$8. External cost: \\$2.",
+        "Real cost: 8 + 2 = \\$10.",
+        "The buyer pays \\$8.50, less than the real cost."
+      ],
+      "answer": "People buy too many of these shirts, because the price hides \\$2 of damage. A tax of \\$2 per shirt, or a rule to clean the water, would bring the damage into the price."
+    },
+    {
+      "id": "try-spot",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "spot-external",
+        "type": "choice",
+        "skills": ["social-studies.economics.spillovers"],
+        "prompt": "Sam buys gas for his motorcycle. Which one is an *external* cost?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the \\$12 that Sam pays at the pump",
+            "feedback": "Sam is part of the deal."
+          },
+          {
+            "id": "b",
+            "text": "the wages of the people at the gas station",
+            "feedback": "The station pays them out of the price."
+          },
+          {
+            "id": "c",
+            "text": "the noise that wakes up his street"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who has a cost and is not part of the deal?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "His neighbors neither bought nor sold the gas. But they lie awake.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "who-is-outside",
+          "type": "choice",
+          "skills": ["social-studies.economics.spillovers"],
+          "prompt": "A café plays loud music at night. Guests like it. Who is *outside* the deal and pays for it with lost sleep?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the people who live upstairs"
+            },
+            {
+              "id": "b",
+              "text": "the guests",
+              "feedback": "They came for the music."
+            },
+            {
+              "id": "c",
+              "text": "the owner of the café, who paid for the speakers",
+              "feedback": "The owner is part of the deal."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who did not choose to be there for the music?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They get a cost and had no say.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "price-effect",
+          "type": "choice",
+          "skills": ["social-studies.economics.spillovers"],
+          "prompt": "A chemical plant has to pay for the damage that its smoke does. What will most likely happen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The price falls, and the plant sells more than ever before.",
+              "feedback": "The plant now has a higher cost. What does that do to its price?"
+            },
+            {
+              "id": "b",
+              "text": "The price rises, people buy less, and there is less smoke."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because buyers do not look at the price.",
+              "feedback": "Most do. What if it goes up?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Follow the cost: plant, price, buyer.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The price now shows more of the real cost, so people buy less of it. The plant also has a reason to clean its smoke.",
+          "difficulty": 1.45,
+          "sources": ["imf-external"]
+        }
+      ]
+    },
+    {
+      "id": "try-benefit",
+      "type": "check",
+      "title": "Good for others",
+      "item": {
+        "id": "garden-street",
+        "type": "choice",
+        "skills": ["social-studies.economics.spillovers"],
+        "prompt": "Rosa plants flowers in front of her house. Everyone on the street enjoys them. Why are there fewer such gardens than the street would like?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rosa has to ask the street for permission for each single flower.",
+            "feedback": "May she not plant in front of her own house?"
+          },
+          {
+            "id": "b",
+            "text": "Rosa pays for all of it, though many people enjoy it."
+          },
+          {
+            "id": "c",
+            "text": "Flowers have an external cost for everybody.",
+            "feedback": "Do people enjoy them or suffer from them?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who pays, and who enjoys?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each person weighs only his or her own benefit. The benefit for the others is left out.",
+        "difficulty": 0.95,
+        "sources": ["imf-external"]
+      },
+      "others": [
+        {
+          "id": "vaccine",
+          "type": "choice",
+          "skills": ["social-studies.economics.spillovers"],
+          "prompt": "You get a vaccine, and so a baby next door is less likely to get sick. What is this for the baby?",
+          "options": [
+            {
+              "id": "a",
+              "text": "an external cost",
+              "feedback": "Is it good or bad for the baby?"
+            },
+            {
+              "id": "b",
+              "text": "a price",
+              "feedback": "The baby pays nothing."
+            },
+            {
+              "id": "c",
+              "text": "an external benefit"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is it good or bad? Is the baby part of the deal?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The baby gains, though it was not part of the deal.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "too-little",
+          "type": "choice",
+          "skills": ["social-studies.economics.spillovers"],
+          "prompt": "Why do most countries pay for a part of school, and do not leave it all to the market?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Others gain, too, and a market alone would offer too little."
+            },
+            {
+              "id": "b",
+              "text": "Because school has no benefit for the student.",
+              "feedback": "It has. But is that all?"
+            },
+            {
+              "id": "c",
+              "text": "Because a market always makes too much of a good thing.",
+              "feedback": "Too much comes from external costs. What do we have here?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who gains when many people can read?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Families would look only at what their own child gets out of it.",
+          "difficulty": 1.45,
+          "sources": ["fed-external"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Find one external cost or benefit in your own neighborhood. Who is part of the deal, and who is not? What could be done?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Listen, smell, look: what reaches you from other people’s deals?",
+        "Would a rule, a price or a talk help?"
+      ],
+      "answer": "For example: “Delivery trucks stop on our sidewalk. The store and the driver gain. People with strollers have to walk on the road. The city could mark a place for the trucks.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "So far, you have looked at single deals. Next, you look at all the deals of a country at once."
+    }
+  ]
+}

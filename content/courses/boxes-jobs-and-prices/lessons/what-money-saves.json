@@ -1,0 +1,314 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-money-saves",
+  "title": "What money saves you",
+  "summary": "Find out why swapping takes so long, and what money does about it.",
+  "skills": ["social-studies.economics.markets-and-money"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-labor",
+        "type": "choice",
+        "skills": ["social-studies.economics.markets-and-money"],
+        "prompt": "In a labor market, who is the buyer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the worker, who buys things with the pay",
+            "feedback": "That is the product market. Who pays for the work?"
+          },
+          {
+            "id": "b",
+            "text": "the customer, who pays in the end",
+            "feedback": "The customer buys goods. Who hires?"
+          },
+          {
+            "id": "c",
+            "text": "the firm that hires"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who pays the wage?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A firm buys work and pays a wage for it.",
+        "difficulty": 0.45,
+        "sources": ["fed-flow"]
+      }
+    },
+    {
+      "id": "ring",
+      "type": "image",
+      "title": "Three people, no deal",
+      "image": {
+        "src": "media/swap-ring.svg",
+        "alt": "Ada has eggs and wants a haircut. Bo cuts hair and wants bread. Cy has bread and wants eggs. Arrows: eggs to Cy, bread to Bo, haircut to Ada."
+      },
+      "body": "Ada wants a haircut. Bo cuts hair, but he does not want eggs. He wants bread. Cy has bread and wants eggs. No two of them can swap. Only all three together can, and first they have to find that out. (All three are made up.)"
+    },
+    {
+      "id": "barter",
+      "type": "text",
+      "title": "Barter",
+      "body": "To trade things without money is called **barter**. It works only if each has just what the other wants, at the same time. That is rare. So people spend hours looking for someone to trade with. When students try it in a classroom game, many do not find the right partner.",
+      "sources": ["philly-money"]
+    },
+    {
+      "id": "costs",
+      "type": "text",
+      "title": "The cost of making a deal",
+      "body": "All the trouble that comes with a trade, on top of the price, is called **transaction cost**. It can be time, miles or worry. With barter, it is high. You have to\n\n- find someone who fits,\n- agree on how many eggs a haircut is worth, and do so again for each new thing,\n- carry the eggs, and trade them before they go bad.",
+      "sources": ["philly-money"]
+    },
+    {
+      "id": "money",
+      "type": "text",
+      "title": "What money does",
+      "body": "Money cuts these costs. *Everyone* takes it, so Ada sells her eggs to anyone and pays Bo. *Prices* are all in one unit, so she can compare at once. And money *keeps*: she can sell today and buy next month. Good money is easy to carry, can be divided, and does not rot.",
+      "sources": ["philly-money", "fed-money"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Ten things are traded in a village: eggs, bread, shoes and so on. How many “prices” do you need with barter, and how many with money?",
+      "work": [
+        "With barter, each thing needs a price in each other thing: eggs in bread, eggs in shoes …",
+        "That is one for each pair. Ten things make 10 × 9 ÷ 2 = 45 pairs.",
+        "With money, each thing has one price."
+      ],
+      "answer": "45 prices with barter, and 10 with money. That is a lot less to learn and to argue about."
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-money",
+        "type": "choice",
+        "skills": ["social-studies.economics.markets-and-money"],
+        "prompt": "Why does money make it *cheaper* to trade, even if the price of eggs stays the same?",
+        "options": [
+          {
+            "id": "a",
+            "text": "People spend less time and trouble on each deal."
+          },
+          {
+            "id": "b",
+            "text": "Money makes hens lay more eggs.",
+            "feedback": "Does it change the hens?"
+          },
+          {
+            "id": "c",
+            "text": "With money, everyone gets things for less than they are worth.",
+            "feedback": "The price stays the same. What else does a deal cost you?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does Ada no longer have to do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The price is only one part of what a deal costs you. The search and the risk are the other part.",
+        "difficulty": 0.95,
+        "sources": ["philly-money"]
+      },
+      "others": [
+        {
+          "id": "barter-problem",
+          "type": "choice",
+          "skills": ["social-studies.economics.markets-and-money"],
+          "prompt": "Leo has a skateboard and wants a guitar. Why is it hard to swap?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Skateboards are worth nothing.",
+              "feedback": "Someone may well want one."
+            },
+            {
+              "id": "b",
+              "text": "He needs someone who has a guitar *and* wants a skateboard."
+            },
+            {
+              "id": "c",
+              "text": "Swapping is against the law.",
+              "feedback": "People may swap. What must fit?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the other person have to have, and to want?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both wishes have to fit at the same time.",
+          "difficulty": 0.45,
+          "sources": ["philly-money"]
+        },
+        {
+          "id": "card-cost",
+          "type": "choice",
+          "skills": ["social-studies.economics.markets-and-money"],
+          "prompt": "A market stand takes only cash. The next bank is two miles away. Then the stand begins to take cards. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Its transaction costs go up for all customers, since a card is made of plastic.",
+              "feedback": "What do customers no longer have to do?"
+            },
+            {
+              "id": "b",
+              "text": "Nothing, since cash and cards are the same thing to everyone.",
+              "feedback": "What about people who came without cash?"
+            },
+            {
+              "id": "c",
+              "text": "It gets easier to buy there, so more deals are made."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Think of a person who came without cash.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each new way to pay that saves time makes some deals possible that would not have been made.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-spot",
+      "type": "check",
+      "title": "Find the hidden costs",
+      "item": {
+        "id": "spot-costs",
+        "type": "multi",
+        "skills": ["social-studies.economics.markets-and-money"],
+        "prompt": "You buy a used bike for \\$60. Which of these are **transaction costs**? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "the two hours you spend looking for a good one"
+          },
+          {
+            "id": "b",
+            "text": "the \\$60 for the seller",
+            "feedback": "That is the price of the bike itself."
+          },
+          {
+            "id": "c",
+            "text": "the bus ride to look at the bike"
+          },
+          {
+            "id": "d",
+            "text": "the lock that you bought last year",
+            "feedback": "Did you need it to make this deal?"
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "What did it take to make the deal, apart from the price?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The search and the trip come on top of the price.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "good-money",
+          "type": "choice",
+          "skills": ["social-studies.economics.markets-and-money"],
+          "prompt": "Why would ice cubes be bad money in summer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They do not keep. They melt."
+            },
+            {
+              "id": "b",
+              "text": "Nobody has ever seen one.",
+              "feedback": "People know them well. What happens to them?"
+            },
+            {
+              "id": "c",
+              "text": "They are too expensive to make.",
+              "feedback": "What happens to them in your pocket?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Put one in your pocket and wait.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You could not sell today and buy next week.",
+          "difficulty": 0.45,
+          "sources": ["philly-money"]
+        },
+        {
+          "id": "fast-prices",
+          "type": "choice",
+          "skills": ["social-studies.economics.markets-and-money"],
+          "prompt": "In a country, prices double every week. People begin to swap things again. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They have forgotten how to count.",
+              "feedback": "They can count well. What do they see?"
+            },
+            {
+              "id": "b",
+              "text": "Money no longer keeps its worth."
+            },
+            {
+              "id": "c",
+              "text": "There are no more bills in the banks.",
+              "feedback": "There may be plenty. What can you buy with one next week?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is a bill worth a week later?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Money cuts the cost of trade only as long as people trust it to keep its worth.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You want to trade a game with a friend. What would make this swap cost a lot of time? How would money change that?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Does your friend have what you want?", "How do you agree on the worth?"],
+      "answer": "For example: “My friend has nothing that I want. So I would have to ask around for days. With money, I could sell my game to anyone and buy the one I want from someone else.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you know who trades, and with what. But who sets the price? Next, you see what a rival can do."
+    }
+  ]
+}

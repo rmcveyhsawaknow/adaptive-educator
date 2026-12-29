@@ -1,0 +1,322 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "walls-at-the-border",
+  "title": "Walls at the border",
+  "summary": "Meet the barriers to trade, and find out what each one changes.",
+  "skills": ["social-studies.economics.trade-barriers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-productivity",
+        "type": "choice",
+        "skills": ["social-studies.economics.read-the-economy"],
+        "prompt": "What is productivity?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how many hours people work in a week",
+            "feedback": "That is time, and not output."
+          },
+          {
+            "id": "b",
+            "text": "how much gets made in an hour of work"
+          },
+          {
+            "id": "c",
+            "text": "how many people have a job",
+            "feedback": "That is employment."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the bike shop.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Better tools, skills and order raise it.",
+        "difficulty": 0.45,
+        "sources": ["bls-change"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "7,000 miles and one gate",
+      "body": "A box of shoes travels 7,000 miles across the sea. That costs about 50 cents a pair. (This number is made up.) Then it comes to the border, and it costs \\$9 more to get in. The sea is not the wall here. What is?"
+    },
+    {
+      "id": "walls",
+      "type": "image",
+      "title": "Three kinds of walls",
+      "image": {
+        "src": "media/three-walls.svg",
+        "alt": "Three boxes. Tariff: a tax on imports. Quota: only so many. Rules: tests and labels."
+      },
+      "body": "An **import** is a product that comes in from another country. An **export** goes out. Whatever makes trade between countries harder is called a **trade barrier**. Governments mostly use three kinds.",
+      "sources": ["fed-barriers", "fed-winners"]
+    },
+    {
+      "id": "tariff",
+      "type": "text",
+      "title": "Tariffs and quotas",
+      "body": "A **tariff** is a tax on an import. It makes the foreign product cost more, so people buy less of it, and local firms sell more. A **quota** is a limit: only so many may come in. When there are fewer, the price goes up as well.",
+      "sources": ["fed-winners", "fed-barriers"]
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "Rules",
+      "body": "Then there are **rules**: tests, labels, licenses. Many have a good reason, such as safe toys or healthy food. But a rule can also be a wall. A country may ask for a test that only its own firms can pass easily. In a study of US imports, such rules covered more than three-quarters of their worth.",
+      "sources": ["fed-barriers"]
+    },
+    {
+      "id": "natural",
+      "type": "text",
+      "title": "Walls of nature",
+      "body": "Not every barrier is made by a government. Mountains, long distances, different languages and bad roads slow down trade, too. The steel box tore down one of these walls. Barriers shape *who* trades with whom: goods go where the walls are low.",
+      "sources": ["smithsonian-box"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Country A puts a tariff on tomatoes from country B, but not on those from C. What happens to trade?",
+      "work": [
+        "Tomatoes from B now cost more in A.",
+        "Stores in A buy more tomatoes from C, and more from farms at home.",
+        "B sells less to A. It looks for other customers, or it answers with a tariff of its own."
+      ],
+      "answer": "The trade does not simply stop. It takes another way: from B to C and to local farms. And A may now lose exports, too, if B hits back."
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "match-walls",
+        "type": "match",
+        "skills": ["social-studies.economics.trade-barriers"],
+        "prompt": "Match each barrier with its kind.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "“Each foreign car costs \\$2,000 more at the border.”",
+            "right": "tariff"
+          },
+          {
+            "id": "p2",
+            "left": "“Only 50,000 tons of foreign sugar a year.”",
+            "right": "quota"
+          },
+          {
+            "id": "p3",
+            "left": "“Every toy needs a test in our own lab.”",
+            "right": "rule"
+          },
+          {
+            "id": "p4",
+            "left": "“The pass is closed by snow until May.”",
+            "right": "nature"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it a tax, a limit, a test, or just a mountain?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Three are made by governments, and one is not.",
+        "difficulty": 0.95,
+        "sources": ["fed-barriers", "fed-winners"]
+      },
+      "others": [
+        {
+          "id": "tariff-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.trade-barriers"],
+          "prompt": "What does a tariff do to the price of a foreign product?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes it lower.",
+              "feedback": "It is a tax. What does a tax add?"
+            },
+            {
+              "id": "b",
+              "text": "It has no effect on it, because only the foreign country pays attention.",
+              "feedback": "Who pays the tax at the border?"
+            },
+            {
+              "id": "c",
+              "text": "It makes it higher."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does a tax do to a cost?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The tax comes on top, and most of it often ends up in the price.",
+          "difficulty": 0.45,
+          "sources": ["fed-winners"]
+        },
+        {
+          "id": "good-rule",
+          "type": "choice",
+          "skills": ["social-studies.economics.trade-barriers"],
+          "prompt": "A country stops foreign milk that has not been tested for germs. Its own milk must pass the same test. Is this a hidden wall?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No, since the rule is the same for all and has a clear reason."
+            },
+            {
+              "id": "b",
+              "text": "Yes, since every rule at a border is only there to stop trade.",
+              "feedback": "What is this rule for?"
+            },
+            {
+              "id": "c",
+              "text": "Yes, because foreign milk is always clean.",
+              "feedback": "How could you know without a test?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who has to pass the test?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Ask two things: what is the rule for, and does it treat all in the same way?",
+          "difficulty": 1.45,
+          "sources": ["fed-barriers"]
+        }
+      ]
+    },
+    {
+      "id": "try-flow",
+      "type": "check",
+      "title": "What does it change?",
+      "item": {
+        "id": "where-goes",
+        "type": "choice",
+        "skills": ["social-studies.economics.trade-barriers"],
+        "prompt": "Norda buys most of its rice from Suda. Then it puts a quota on rice from Suda: only half as much as before. What will most likely happen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "People in Norda get more rice at a lower price.",
+            "feedback": "There is less from Suda. What does that do to the price?"
+          },
+          {
+            "id": "b",
+            "text": "Norda buys rice elsewhere, and rice there may cost more."
+          },
+          {
+            "id": "c",
+            "text": "Suda grows twice as much rice and sends it all to Norda.",
+            "feedback": "How much does the quota let in?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where can the other half come from?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The trade moves to other countries, and the new rice may be more expensive.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "neighbors",
+          "type": "choice",
+          "skills": ["social-studies.economics.trade-barriers"],
+          "prompt": "Two countries take away all tariffs between them. What will most likely happen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They trade more with each other."
+            },
+            {
+              "id": "b",
+              "text": "They stop trading.",
+              "feedback": "What gets easier now?"
+            },
+            {
+              "id": "c",
+              "text": "Nothing at all, since people don’t care about prices when they buy.",
+              "feedback": "What happens to the prices of imports?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Do imports get cheaper or more expensive?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With lower walls, imports get cheaper on both sides.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "hit-back",
+          "type": "choice",
+          "skills": ["social-studies.economics.trade-barriers"],
+          "prompt": "A country puts a tariff on foreign steel. Then other countries put a tariff on its *corn*. Why should a corn farmer care about steel?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Corn is made of steel.",
+              "feedback": "What do the other countries do in return?"
+            },
+            {
+              "id": "b",
+              "text": "He should not, since the two things have nothing in common.",
+              "feedback": "What will happen to his exports?"
+            },
+            {
+              "id": "c",
+              "text": "He now sells less corn abroad, though he had no part in it."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who buys the corn?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When countries hit back, the bill can go to a group that never asked for the first wall.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A country wants to protect its people from toys with sharp parts. How could it do so without building a hidden wall?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Does the rule count for its own firms, too?", "Can everyone find out what is asked for?"],
+      "answer": "For example: “The rule says what a toy must be able to stand. It is the same for toys from here and from abroad. Any good lab in the world may do the test.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Who pays for a wall, and who gains from it? There is a real case that you can work out: washing machines."
+    }
+  ]
+}

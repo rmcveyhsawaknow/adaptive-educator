@@ -1,0 +1,301 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-is-the-country-doing",
+  "title": "How is the country doing?",
+  "summary": "Read the numbers for output, jobs and prices, and judge a year with them.",
+  "skills": ["social-studies.economics.read-the-economy"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-external",
+        "type": "choice",
+        "skills": ["social-studies.economics.spillovers"],
+        "prompt": "A market makes too much of something. What may be the reason?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It has an external benefit.",
+            "feedback": "Then it would be too little."
+          },
+          {
+            "id": "b",
+            "text": "Its price is much too high for almost everyone.",
+            "feedback": "Then people would buy less."
+          },
+          {
+            "id": "c",
+            "text": "It has a cost that is not in the price."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of the smoke at the port.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A price that hides a cost is too low, so people buy too much.",
+        "difficulty": 0.45,
+        "sources": ["imf-external"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The checkup",
+      "body": "You go to a doctor and say: “I feel odd.” The doctor takes your pulse, your temperature and your blood pressure. One number alone does not say much. Together, they do. For a country, there are such numbers, too."
+    },
+    {
+      "id": "gdp",
+      "type": "text",
+      "title": "Output and income",
+      "body": "The first one is **output**. *GDP* is the worth of all final goods and services that a country makes in a year. If more is made than the year before, the economy **grows**. *Real* GDP leaves out the rise in prices, so that it shows more *things* and not just higher price tags. What a country makes also becomes someone’s **income**: wages, rents, profits. GDP leaves out some things that matter. It does not count unpaid work at home, for example.",
+      "sources": ["fed-gdp"]
+    },
+    {
+      "id": "jobs",
+      "type": "text",
+      "title": "Jobs and prices",
+      "body": "The second one is the **unemployment rate**. It counts people who have no job, want one, and are looking for one. It is a part of all people who work or look for work. Children and retired people do not count. If 5 of 100 such people have no job, the rate is 5%. The third number is **inflation**: how much the prices of all the things that people usually buy have gone up in a year.",
+      "sources": ["bls-table", "cleveland-inflation"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Four years in the US",
+      "image": {
+        "src": "media/four-years.svg",
+        "alt": "A table of US years. 2019: output +2.6%, no job 3.7%, prices +1.8%. 2020: −2.1%, 8.1%, +1.2%. 2021: +6.3%, 5.3%, +4.7%. 2022: +2.4%, 3.6%, +8.0%."
+      },
+      "body": "Here are four real years in the US. In 2020, a new disease spread around the world, and many stores had to close. Can you see it in the numbers?",
+      "sources": ["bea-growth", "bls-table", "wb-inflation"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Judge the year 2020 with the table.",
+      "work": [
+        "Output: −2.1%. The country made *less* than the year before.",
+        "Jobs: 8.1% had no job, more than twice as many as in 2019.",
+        "Prices: +1.2%. They hardly moved."
+      ],
+      "answer": "2020 was a bad year for output and jobs. Prices were calm. When output falls for many months, people speak of a **recession**.",
+      "sources": ["bea-growth", "bls-table", "wb-inflation"]
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "read-2022",
+        "type": "choice",
+        "skills": ["social-studies.economics.read-the-economy"],
+        "prompt": "Look at the table. What is the best judgment of the year 2022?",
+        "image": {
+          "src": "media/four-years.svg",
+          "alt": "A table of US years. 2019: output +2.6%, no job 3.7%, prices +1.8%. 2020: −2.1%, 8.1%, +1.2%. 2021: +6.3%, 5.3%, +4.7%. 2022: +2.4%, 3.6%, +8.0%."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Jobs were good, but prices rose fast."
+          },
+          {
+            "id": "b",
+            "text": "It was a good year in every way.",
+            "feedback": "Look at the last column."
+          },
+          {
+            "id": "c",
+            "text": "It was the worst year of the four, because almost no one had a job.",
+            "feedback": "Look at the column “No job.”"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Go through the three columns one by one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Unemployment was the lowest of the four years, at 3.6%. But inflation was the highest, at 8.0%.",
+        "difficulty": 0.95,
+        "sources": ["bea-growth", "bls-table", "wb-inflation"]
+      },
+      "others": [
+        {
+          "id": "which-number",
+          "type": "choice",
+          "skills": ["social-studies.economics.read-the-economy"],
+          "prompt": "You want to know if it was hard to find work in a year. Which number helps most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "inflation",
+              "feedback": "This is about prices."
+            },
+            {
+              "id": "b",
+              "text": "the unemployment rate"
+            },
+            {
+              "id": "c",
+              "text": "the number of people in the country",
+              "feedback": "It does not say who has work."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which number is about jobs?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It shows how many people look for a job and have none.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "not-real",
+          "type": "choice",
+          "skills": ["social-studies.economics.read-the-economy"],
+          "prompt": "(Made up.) A country’s income goes up by 5% in a year. Its prices go up by 5%, too. What can people buy?",
+          "options": [
+            {
+              "id": "a",
+              "text": "5% more than before, since they have 5% more money",
+              "feedback": "What do things cost now?"
+            },
+            {
+              "id": "b",
+              "text": "10% more than before",
+              "feedback": "Do higher prices help you to buy more?"
+            },
+            {
+              "id": "c",
+              "text": "about as much as before"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does a \\$100 basket cost now? How much money is there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More money for the same things: nothing has really grown. That is why people look at *real* output.",
+          "difficulty": 1.45,
+          "sources": ["fed-gdp"]
+        }
+      ]
+    },
+    {
+      "id": "try-rate",
+      "type": "check",
+      "title": "Work it out",
+      "item": {
+        "id": "rate-count",
+        "type": "numeric",
+        "skills": ["social-studies.economics.read-the-economy"],
+        "prompt": "In a made-up town, 460 people have a job, and 40 are looking for one. 300 are children or retired. What is the unemployment rate, in percent?",
+        "answer": 8,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Leave out the children and the retired. How many are left?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "460 + 40 = 500 people work or look for work. 40 of 500 is 8 of 100, so 8%. The 300 others do not count.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "who-counts",
+          "type": "choice",
+          "skills": ["social-studies.economics.read-the-economy"],
+          "prompt": "Who counts as unemployed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a student of twelve who has no job",
+              "feedback": "Is this student looking for one?"
+            },
+            {
+              "id": "b",
+              "text": "a retired teacher who likes to sleep late",
+              "feedback": "Does this person want a job?"
+            },
+            {
+              "id": "c",
+              "text": "a cook without a job who is looking for one"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who is looking for work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You have to be without a job *and* be looking for one.",
+          "difficulty": 0.45,
+          "sources": ["bls-table"]
+        },
+        {
+          "id": "hidden",
+          "type": "choice",
+          "skills": ["social-studies.economics.read-the-economy"],
+          "prompt": "Many people give up looking for a job. What happens to the unemployment rate?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It can fall, though no one has found a job."
+            },
+            {
+              "id": "b",
+              "text": "It always rises, because more people sit at home.",
+              "feedback": "Who counts as unemployed?"
+            },
+            {
+              "id": "c",
+              "text": "It shows all of them, since it counts everyone without work.",
+              "feedback": "Does it count people who are not looking?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who is counted? Who is not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "People who no longer look are no longer counted. That is why one number is never enough.",
+          "difficulty": 1.45,
+          "sources": ["bls-table"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A leader says: “GDP is up by 3%. So everyone is doing better.” What would you ask?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Who got the new income?", "What about prices and jobs?", "What does GDP leave out?"],
+      "answer": "For example: “I would ask how much prices rose and how many people are out of work. I would also ask who got the extra income. If it all went to a few people, most of us are not doing better.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Prices up, prices down, no job: next, you find out who feels each of these most."
+    }
+  ]
+}
