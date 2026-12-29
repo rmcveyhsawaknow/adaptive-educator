@@ -319,7 +319,9 @@ export function createLabView(options: LabViewOptions): LabView {
     lastHelp = { feedback, hint }
     if (narrate && session && !document.hidden && (changed || help.length > 0)) {
       const heard = () => session!.markReadAloud(level === 'independent' ? undefined : step)
-      const words = [...help, changed && aloud(state)].filter(Boolean).join(' ')
+      // "That comes later. First: …" already has the step in it.
+      const now = changed && !help.join(' ').endsWith(aloud(state)) && aloud(state)
+      const words = [...help, now].filter(Boolean).join(' ')
       narrator.play({ words }, changed && !alarm && !result ? heard : undefined)
     }
   }

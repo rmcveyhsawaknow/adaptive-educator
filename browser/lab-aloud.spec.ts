@@ -62,3 +62,18 @@ test('a lesson says a hint when it opens', async ({ page }) => {
   await hint.click()
   await last(page).toMatch(/^Here is a hint: How many equal/)
 })
+
+test('a check reads its questions by itself, but not the words that the child has to read', async ({
+  page,
+}) => {
+  await open(page, 'assessment=unit-check')
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await expect.poll(async () => (await said(page)).length).toBeGreaterThan(0)
+
+  await page.goto(`${DEV_URL}/#course=read-short-words&assessment=short-words-check`)
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await last(page).toBe('Read the words. Which one fits the picture?')
+  await expect(page.getByText('Read this one by yourself.')).toBeVisible()
+  await page.getByRole('button', { name: 'Hint' }).click()
+  await last(page).toBe('Here is a hint: It starts with fr.')
+})

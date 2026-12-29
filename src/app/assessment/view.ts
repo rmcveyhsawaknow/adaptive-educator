@@ -68,6 +68,7 @@ function defaultResult(result: AssessmentResult): ResultScreen {
   return {
     title: passed ? 'You can do this' : 'Not there yet',
     body: [el('p', {}, `${points(earned)} of ${points(possible)} points`)],
+    words: `${passed ? 'You can do this.' : 'Not there yet.'} ${points(earned)} of ${points(possible)} points.`,
   }
 }
 
@@ -180,7 +181,7 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
         ;(hints.lastElementChild as HTMLElement).focus()
         hintButton.hidden = session.answer.hints >= item.hints!.length
         const hint = item.hints![session.answer.hints - 1]!
-        if (narrate() && givesPrompt(level))
+        if (narrate() && level !== 'none')
           narrator?.play({ words: `Here is a hint: ${speakable(hint.text)}` })
         onProgress?.()
       },
@@ -194,12 +195,11 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
     }
     if (narrator?.can({ sound }) && level !== 'none') {
       const narration = () => {
-        if (level === 'direction') return { words: itemWords(item, session.seed) }
         // A recording has only the prompt, so it is used where there are no hints to add.
         const hints = (item.hints ?? []).slice(0, session.answer.hints).map(({ text }) => speakable(text))
         return {
           words: [itemWords(item, session.seed), ...hints].join(' '),
-          sound: hints.length ? undefined : sound,
+          sound: hints.length || level === 'direction' ? undefined : sound,
           recorded: speakable(item.prompt),
         }
       }

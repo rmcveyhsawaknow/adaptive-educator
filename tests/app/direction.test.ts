@@ -29,7 +29,7 @@ describe('the direction of an item that measures first reading', () => {
     [
       'Read the words. Which one rhymes with “bed”?',
       ['said', 'paid'],
-      'Read the words. Which one rhymes with this word?',
+      'Read the words. Which one rhymes with the word in the question?',
     ],
   ])('%s', (prompt, options, heard) => {
     expect(aloudOf(item(prompt, options))).toBe('direction')

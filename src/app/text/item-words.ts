@@ -62,7 +62,7 @@ function directionOf(item: Pick<Item, 'prompt'>): string | undefined {
   )
   if (!parts) return undefined
   const [, start, text, asked] = parts
-  const question = asked!.trim().replace(/[“"][^”"\s]+[”"]/g, 'this word')
+  const question = asked!.trim().replace(/[“"][^”"\s]+[”"]/g, 'the word in the question')
   const options = 'options' in item ? (item as Extract<Item, { type: 'choice' }>).options : []
   const toRead = new Set([text!, ...options.map((option) => option.text)].flatMap(wordsIn))
   const tells = wordsIn(question).some((word) => toRead.has(word) && !PLAIN.has(word))
