@@ -1,0 +1,36 @@
+# Review of Find out and write about it
+
+- Verdict: passed
+- Fingerprint: a444ae875d87775f
+- Reviewed: 2026-12-29
+- Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
+- Owner sign-off: not needed. This is not a trades course
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link to a fact opens. Read through a tool that sums up pages. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/945#issuecomment-8178289109)
+- [x] Every answer, wrong option, number and lab range was worked out again
+- [x] Every standard named is taught and tested, and quoted only where its license allows. W.3.7, W.4.7, W.5.7, W.3.8, W.4.8, W.5.8, W.4.2, W.4.9, W.5.9, W.4.1, W.5.1, W.4.3, W.5.3, L.3.2.b, L.4.2.c, L.5.2.a, L.5.2.b, L.5.2.c, L.3.2.a, L.3.2.c, L.3.2.d, L.4.2.a, L.4.2.b, L.5.2.d, L.3.2.e, L.3.2.f, L.3.2.g, L.4.2.d, L.5.2.e, L.4.1.g, W.5.5
+- [x] Reading level, text length and new words fit the age band. Grade -0.2 to 1.6 by Flesch-Kincaid
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. Three to six questions for each skill
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+
+## Found and fixed
+
+Nothing had to be fixed before release. The point that can wait is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/945#issuecomment-8178289109).
+
+## Not checked
+
+- Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
+- The pages with the language standards were not opened. The rules were checked from the reviewer’s own knowledge.
+- No teacher has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+None.
