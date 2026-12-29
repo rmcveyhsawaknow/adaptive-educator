@@ -1,7 +1,7 @@
 # Review of Tell me a story
 
 - Verdict: passed
-- Fingerprint: c123052bf0375044
+- Fingerprint: 9bf7e6798b807f00
 - Reviewed: 2026-12-29
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#884](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/884)): a new step and check on telling a text again, and two new questions in the test. The changed lesson and the test were played again, by keyboard in flat view and in 3D. Facts, answers and pictures of the changed parts were checked again.
 - 2026-12-29: changed in [#934](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/934). The test now has a floor for each skill, so nobody passes with every question on one skill wrong. Every question counts for exactly one skill, and one right answer reaches each floor. The test was played with none, one and all questions of one skill right, in flat view on a phone screen. The result and the titles fit each time.
+- 2026-12-29: changed in [#1157](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1157) for [#1148](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148). In the lab `stories-in-order`, the learner now finds the animals alone, and a sock and a cup lie there too. A sock on the tray gets fitting feedback, and the lab ends only when it is taken off. In the lessons, the example on the tadpole now asks for what the text says, and "Some bees make honey" is true. The two changed lessons and the lab were played again. The wrong moves were tried in flat view, the lessons in flat view and in 3D.
