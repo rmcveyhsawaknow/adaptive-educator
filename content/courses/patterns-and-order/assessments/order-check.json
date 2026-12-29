@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "order-check",
-  "minutes": 16,
+  "minutes": 17,
   "title": "Show what you can do",
-  "summary": "Fourteen questions about factors, prime numbers, patterns and brackets.",
+  "summary": "Fifteen questions about factors, prime numbers, patterns and brackets.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -19,7 +19,7 @@
       "id": "patterns",
       "title": "Patterns",
       "domains": ["math.operations.patterns"],
-      "floor": 0.25
+      "floor": 0.15
     },
     {
       "id": "order-of-operations",
@@ -275,6 +275,37 @@
         }
       ],
       "explanation": "6 is even. Add 6 to an even number, and the result is even again.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-table-row",
+      "type": "choice",
+      "skills": ["math.operations.patterns"],
+      "prompt": "10 times a whole number is always even. Which reason shows that it has to be so?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10 × 1, 10 × 2 and 10 × 3 are even.",
+          "feedback": "Those are only three examples. What about all the others?"
+        },
+        {
+          "id": "b",
+          "text": "10 is a large number.",
+          "feedback": "11 is larger, and 11 × 1 is odd."
+        },
+        {
+          "id": "c",
+          "text": "10 is 5 + 5, so there are always two equal groups."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which reason works for *every* number?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 times the number and 5 times the number again are two equal groups. So the total is even.",
       "difficulty": -0.1
     },
     {

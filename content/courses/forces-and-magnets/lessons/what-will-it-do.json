@@ -1,0 +1,274 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-will-it-do",
+  "title": "What will it do next?",
+  "summary": "Find a pattern in the way things move, and use it to predict.",
+  "skills": ["science.forces.balanced-forces"],
+  "modalities": ["read", "interact"],
+  "minutes": 7,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From a lesson before",
+      "item": {
+        "id": "recall-stops",
+        "type": "choice",
+        "skills": ["science.forces.balanced-forces"],
+        "prompt": "A sled slides over snow and gets slower. What does that tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The forces on it are balanced.",
+            "feedback": "Then its speed would stay the same."
+          },
+          {
+            "id": "b",
+            "text": "A force holds it back."
+          },
+          {
+            "id": "c",
+            "text": "It has no more force inside.",
+            "feedback": "A thing does not carry a force inside it. Look for what rubs on the sled."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What must happen so that the speed changes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only a force that is not balanced can make it slower. Here it is friction.",
+        "difficulty": -0.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "When to push",
+      "body": "You push a friend on a swing. After a while, you know just when to push again, even if you look away for a moment. How can you know?"
+    },
+    {
+      "id": "again-and-again",
+      "type": "text",
+      "title": "Motion that repeats",
+      "body": "Some things move in the same way again and again. Watch a swing: there and back, there and back. Someone counts and uses a stopwatch. 2 swings take 6 seconds, 4 swings take 12 seconds, and 6 swings take 18 seconds. (These numbers are made up.)\n\nThat is a **pattern**: each swing takes 3 seconds. A pattern helps you to *predict*, which means to say what will happen next. So 10 swings should take about 30 seconds. Then measure it, and see if you were right."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A marble rolls back and forth in a bowl. Omar counts. After 5 seconds it has gone back and forth 4 times, and after 10 seconds 8 times. How many times after 20 seconds?",
+      "work": [
+        "Look for the pattern. In each 5 seconds, it goes back and forth 4 times.",
+        "20 seconds are 4 times 5 seconds.",
+        "4 × 4 = 16."
+      ],
+      "answer": "It should be about 16 times. Omar can count again to find out."
+    },
+    {
+      "id": "try-predict",
+      "type": "check",
+      "item": {
+        "id": "swinging-tire",
+        "type": "numeric",
+        "skills": ["science.forces.balanced-forces"],
+        "prompt": "A tire hangs from a tree and swings. 3 swings take 12 seconds. 6 swings take 24 seconds. How many seconds will 10 swings take, more or less?",
+        "answer": 40,
+        "hints": [
+          {
+            "text": "How long does one swing take?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each swing takes 4 seconds. 10 × 4 = 40.",
+        "difficulty": -0.8,
+        "mistakes": [
+          {
+            "answer": 28,
+            "feedback": "That is one swing more than 6. How long does *one* swing take?"
+          },
+          {
+            "answer": 48,
+            "feedback": "That is 2 times 6 swings, so 12 swings."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "next-turn",
+          "type": "choice",
+          "skills": ["science.forces.balanced-forces"],
+          "prompt": "A toy train goes around a track. It passes the bridge after 10, 20, 30 and 40 seconds. When will it most likely pass the bridge next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "after 45 seconds",
+              "feedback": "Look at the time between two passes."
+            },
+            {
+              "id": "b",
+              "text": "after 50 seconds"
+            },
+            {
+              "id": "c",
+              "text": "Nobody can say.",
+              "feedback": "The train did the same thing four times. That is a pattern."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many seconds are between two passes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It passes the bridge every 10 seconds. So the next time is after 50 seconds.",
+          "difficulty": -1.3
+        },
+        {
+          "id": "lower-each-time",
+          "type": "choice",
+          "skills": ["science.forces.balanced-forces"],
+          "prompt": "You drop a ball. It bounces up to 80 cm, then to 40 cm, then to 20 cm. How high will the next bounce be, more or less?",
+          "options": [
+            {
+              "id": "a",
+              "text": "10 cm"
+            },
+            {
+              "id": "b",
+              "text": "0 cm",
+              "feedback": "It has lost half of its height each time, not 20 cm."
+            },
+            {
+              "id": "c",
+              "text": "20 cm",
+              "feedback": "Each bounce was lower than the one before."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happens to the height each time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each bounce is half as high as the one before. Half of 20 is 10.",
+          "difficulty": -0.3
+        }
+      ]
+    },
+    {
+      "id": "try-evidence",
+      "type": "check",
+      "item": {
+        "id": "surprise",
+        "type": "choice",
+        "skills": ["science.forces.balanced-forces"],
+        "prompt": "A toy car goes around a track in 8 seconds, again and again. Then one round takes 11 seconds. What should you do first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Say that there was never a pattern",
+            "feedback": "Many rounds took 8 seconds. That is a pattern. Something may have changed."
+          },
+          {
+            "id": "b",
+            "text": "Look for what has changed, and time it again"
+          },
+          {
+            "id": "c",
+            "text": "Write 8 seconds, as before",
+            "feedback": "Write down what you measure, even if it is a surprise."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What could make a car slower?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Something may rub on the car, or its battery may be low. Look, and measure again.",
+        "difficulty": -0.5
+      },
+      "others": [
+        {
+          "id": "how-many-tries",
+          "type": "choice",
+          "skills": ["science.forces.balanced-forces"],
+          "prompt": "You want to find out how a paper boat moves in a bowl when you blow on it. What helps you most to find a pattern?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Blow once and watch",
+              "feedback": "With one try, you cannot see what repeats."
+            },
+            {
+              "id": "b",
+              "text": "Ask a friend to guess",
+              "feedback": "A guess is not something you measured."
+            },
+            {
+              "id": "c",
+              "text": "Blow in the same way many times, and write down what happens"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do you need to see if something repeats?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You see a pattern only when you try more than once and write it down.",
+          "difficulty": -1
+        },
+        {
+          "id": "will-it-go-on",
+          "type": "choice",
+          "skills": ["science.forces.balanced-forces"],
+          "prompt": "A swing moves back and forth, and nobody pushes it. Each swing takes the same time, but it goes a little less far each time. What do you predict?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It will go farther again later.",
+              "feedback": "Without a push, it has gone less far each time."
+            },
+            {
+              "id": "b",
+              "text": "In the end it will stop."
+            },
+            {
+              "id": "c",
+              "text": "It will go on like this for all time.",
+              "feedback": "It goes less far each time. Where does that lead?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How far does it go each time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It goes a little less far each time. So in the end it stops.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Watch a clock hand, a dripping tap or a bouncing ball. What repeats? What would you predict, and how could you check it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you meet a force that works without touching."
+    }
+  ]
+}

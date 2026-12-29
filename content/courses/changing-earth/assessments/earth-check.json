@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "earth-check",
-  "minutes": 23,
+  "minutes": 24,
   "title": "Show what you can do",
-  "summary": "Eighteen questions and a task about climate, storms, erosion, the sky and far-away disasters.",
+  "summary": "Nineteen questions and a task about climate, storms, erosion, the sky and far-away disasters.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -141,6 +141,41 @@
       ],
       "explanation": "It is mild in both months. But rain falls in July, and not in January.",
       "difficulty": -1.3
+    },
+    {
+      "id": "check-season-graph",
+      "type": "choice",
+      "skills": ["science.earth.climates"],
+      "prompt": "Usual temperatures in Pine Falls, a made-up town: winter −5 °C, spring 8 °C, summer 22 °C, fall 9 °C. Someone made this graph. What is wrong with it?",
+      "image": {
+        "src": "media/pine-falls.svg",
+        "alt": "A bar graph of temperature. Winter: a bar up to 5. Spring: up to 8. Summer: up to 22. Fall: up to 9."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The bar for summer is too tall.",
+          "feedback": "The bar goes up to 22. That fits."
+        },
+        {
+          "id": "b",
+          "text": "The bars for spring and fall should be the same.",
+          "feedback": "8 and 9 are close, but they are not the same."
+        },
+        {
+          "id": "c",
+          "text": "The bar for winter goes up, but it should go down."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Compare each bar with its number.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "−5 is below zero. So the bar for winter must go down from the 0 line.",
+      "difficulty": -0.3
     },
     {
       "id": "check-which-place",

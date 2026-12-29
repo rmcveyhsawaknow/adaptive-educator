@@ -5,7 +5,7 @@
   "summary": "Look at sides and angles, and give a shape its names.",
   "skills": ["math.geometry.classify-shapes"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "steps": [
     {
       "id": "recall",
@@ -75,6 +75,16 @@
       "type": "text",
       "title": "More than one name",
       "body": "A shape can have more than one name. A square has four right angles, so it is a rectangle. It has four equal sides, so it is a rhombus, too."
+    },
+    {
+      "id": "family",
+      "type": "image",
+      "title": "A family of shapes",
+      "image": {
+        "src": "media/shape-family.svg",
+        "alt": "A tree. On top: four sides. Below it: parallelogram. Below that, side by side: rectangle and rhombus. Lines from both lead down to square."
+      },
+      "body": "A flat shape with four straight sides is a **quadrilateral**. Read the tree from the bottom up. Every square is a rectangle and a rhombus. Every rectangle and every rhombus is a parallelogram.\n\nSo what is true for *all* parallelograms is true for the shapes below them, too. It does not work the other way. Not every parallelogram is a square."
     },
     {
       "id": "triangles",
@@ -198,6 +208,105 @@
       ]
     },
     {
+      "id": "try-family",
+      "type": "check",
+      "item": {
+        "id": "opposite-sides",
+        "type": "choice",
+        "skills": ["math.geometry.classify-shapes"],
+        "prompt": "In every parallelogram, the sides across from each other have the same length. For which shapes can you be sure of that, too?",
+        "options": [
+          {
+            "id": "a",
+            "text": "For all shapes with four sides",
+            "feedback": "Think of the trapezoid. It is not a parallelogram."
+          },
+          {
+            "id": "b",
+            "text": "For squares, but not for rectangles",
+            "feedback": "A rectangle is a parallelogram, too."
+          },
+          {
+            "id": "c",
+            "text": "For rectangles, rhombuses and squares"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which shapes are below the parallelogram in the tree?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Rectangles, rhombuses and squares are all parallelograms. So it is true for each of them.",
+        "difficulty": -0.1
+      },
+      "others": [
+        {
+          "id": "family-true",
+          "type": "choice",
+          "skills": ["math.geometry.classify-shapes"],
+          "prompt": "Which sentence is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Every rectangle is a square.",
+              "feedback": "A long, thin rectangle is not a square."
+            },
+            {
+              "id": "b",
+              "text": "Every square is a rectangle."
+            },
+            {
+              "id": "c",
+              "text": "No square is a rhombus.",
+              "feedback": "A square has four equal sides. So it is a rhombus."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does a shape need to be a rectangle?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A rectangle needs four right angles. Every square has them.",
+          "difficulty": -0.6
+        },
+        {
+          "id": "both-at-once",
+          "type": "choice",
+          "skills": ["math.geometry.classify-shapes"],
+          "prompt": "A shape is a rectangle and a rhombus at the same time. What is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a square"
+            },
+            {
+              "id": "b",
+              "text": "a trapezoid",
+              "feedback": "A trapezoid is not a rectangle. It has only one pair of parallel sides here."
+            },
+            {
+              "id": "c",
+              "text": "No shape can be both.",
+              "feedback": "Look at the bottom of the tree. Two lines lead to one shape."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "It has four right angles and four equal sides.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Four right angles and four equal sides make a square.",
+          "difficulty": 0.4
+        }
+      ]
+    },
+    {
       "id": "try-right",
       "type": "check",
       "title": "Find the square corner",
@@ -247,7 +356,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, you give each point on a grid its own two numbers."
+      "body": "Next, you fold shapes in half and see what matches."
     }
   ]
 }
