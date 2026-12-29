@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "when-to-come-down",
+  "title": "When does the crew have to leave the tower?",
+  "industry": "energy-utilities",
+  "skills": ["practical.energy-work.height-and-weather"],
+  "scenario": "A crew works at the top of a wind turbine. A storm comes closer at 30 miles an hour. They need 25 minutes to pack up and climb down. The site wants everyone inside when the storm is still 10 miles away. The habit of the crew is to leave when they hear thunder, at about 10 miles.",
+  "input": {
+    "ask": "How far away is the storm when the warning comes?",
+    "options": [
+      {
+        "label": "30 miles",
+        "result": 15,
+        "familiar": -25,
+        "says": "There is time to finish one small thing, and then they go."
+      },
+      {
+        "label": "25 miles",
+        "result": 5,
+        "familiar": -25,
+        "says": "Just enough. They start to pack at once."
+      },
+      {
+        "label": "20 miles",
+        "result": -5,
+        "familiar": -25,
+        "says": "Even the warning is too late now. They tie down the tools, leave them and climb. The site needs a service that sees farther."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Time to spare when they are inside",
+    "unit": "minutes",
+    "better": "more"
+  },
+  "method": {
+    "name": "Count back from the storm",
+    "about": "(distance − 10) ÷ 30 × 60 − 25 minutes."
+  },
+  "familiar": {
+    "name": "Leave at the first thunder",
+    "about": "The storm is at the 10 miles already, and the 25 minutes are still to come."
+  },
+  "leavesOut": [
+    "Storms change their speed and direction.",
+    "A new storm can form right above the site.",
+    "A tired crew needs longer to climb down."
+  ],
+  "numbers": "made-up"
+}
