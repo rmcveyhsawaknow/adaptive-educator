@@ -826,7 +826,7 @@ describe('the lab of Find out and write about it', () => {
     }
     lay(['start', 'then', 'first', 'end'])
     expect(session.isDone('lay-report')).toBe(false)
-    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/“First”/) })
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/“First,”/) })
     for (const card of ['start', 'then', 'first', 'end']) act(card, 'pick-up')
     lay(['start', 'first', 'then', 'end'])
     expect(session.isDone('lay-report')).toBe(true)

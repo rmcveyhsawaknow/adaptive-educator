@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "find-out-check",
-  "minutes": 28,
+  "minutes": 35,
   "title": "Show what you can do",
-  "summary": "Twenty-four questions about research, reports, opinions, stories and repairs.",
+  "summary": "Thirty-three questions about research, reports, opinions, stories, and repairs.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -123,54 +123,54 @@
       "difficulty": -0.6
     },
     {
-      "id": "check-small",
+      "id": "check-second-source",
       "type": "choice",
       "skills": ["ela.writing.small-research"],
-      "prompt": "Question: “Why do birds fly south in the fall?” Which smaller question helps **most**?",
+      "prompt": "One web page answers your question. What do you do next?",
       "options": [
         {
           "id": "a",
-          "text": "What do these birds eat in winter?"
+          "text": "Copy the page into your report",
+          "feedback": "Whose words would those be?"
         },
         {
           "id": "b",
-          "text": "Which bird has the most colors?",
-          "feedback": "Does color tell why they leave?"
+          "text": "Look for a second good source"
         },
         {
           "id": "c",
-          "text": "Who drew the first picture of a bird?",
-          "feedback": "Does that tell why they leave?"
+          "text": "Choose a new question",
+          "feedback": "Is anything wrong with this one?"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "hints": [
         {
-          "text": "Which one could be a reason for the trip?",
+          "text": "How can you be more sure?",
           "cost": 0.25
         }
       ],
-      "explanation": "If their food is gone in winter, that can be a reason to leave.",
+      "explanation": "If two good sources say the same, you can be more sure. The second one may also know more.",
       "difficulty": -0.1
     },
     {
       "id": "check-group",
       "type": "choice",
       "skills": ["ela.writing.notes-and-sources"],
-      "prompt": "You sort notes under “Why we have leap days” and “What would happen without them”. Where does this note go? “Summer would start in July.”",
+      "prompt": "You sort notes under “How long a year is” and “What would happen without leap days.” Where does this note go? “After 100 years, summer would start in July.”",
       "options": [
         {
           "id": "a",
-          "text": "Why we have a leap day in some years",
-          "feedback": "Does the note tell of the 6 hours?"
+          "text": "How long a year is",
+          "feedback": "Does the note tell the length of a year?"
         },
         {
           "id": "b",
-          "text": "What would happen without them"
+          "text": "What would happen without leap days"
         },
         {
           "id": "c",
-          "text": "It fits neither of the two",
+          "text": "It fits neither of the two headings",
           "feedback": "What does “would” tell you?"
         }
       ],
@@ -181,7 +181,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "It tells what would go wrong after 100 years without leap days.",
+      "explanation": "It tells what would go wrong if we had no leap days.",
       "difficulty": -1.1,
       "sources": ["nasa-leap", "jpl-leap"]
     },
@@ -253,7 +253,7 @@
       "id": "check-heading",
       "type": "choice",
       "skills": ["ela.writing.report-from-evidence"],
-      "prompt": "A report about leap years has a part with the heading “Hours left over”. Which fact goes there?",
+      "prompt": "A report about leap years has a part with the heading “Hours left over.” Which fact goes there?",
       "options": [
         {
           "id": "a",
@@ -316,7 +316,7 @@
       "id": "check-evidence",
       "type": "choice",
       "skills": ["ela.writing.report-from-evidence"],
-      "prompt": "Text 1, NASA: “The Earth needs about 365 days and 6 hours to go around the sun once. Most calendar years have 365 days. So about 6 hours are left over each year. In four years, that makes one day. We add it in February.”\n\nText 2, JPL: “Without leap days, the seasons would slowly move through the calendar. After 100 years, summer would not start until the middle of July.”\n\nEli writes: “Leap days keep summer in its place.” Which evidence fits **best**?",
+      "prompt": "Text 1, retold from NASA: The Earth needs about 365 days and 6 hours to go around the sun once. Most calendar years have 365 days. So about 6 hours are left over each year. In four years, that makes one day. We add it in February.\n\nText 2, retold from JPL: Without leap days, the seasons would slowly move through the calendar. After 100 years, summer in the US would not start until the middle of July.\n\nEli writes: “Leap days keep summer in its place.” Which evidence fits **best**?",
       "options": [
         {
           "id": "a",
@@ -342,6 +342,38 @@
       ],
       "explanation": "It shows what would happen to summer. And it names the source.",
       "difficulty": -0.1,
+      "sources": ["nasa-leap", "jpl-leap"]
+    },
+    {
+      "id": "check-report-end",
+      "type": "choice",
+      "skills": ["ela.writing.report-from-evidence"],
+      "prompt": "A report tells why we have leap days. Which **last** sentence fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Another fact is that February is a short month.",
+          "feedback": "Does that sum it up?"
+        },
+        {
+          "id": "b",
+          "text": "Why do we have leap days in some years?",
+          "feedback": "Where does a question like this belong?"
+        },
+        {
+          "id": "c",
+          "text": "So one more day keeps the calendar in step with the sun."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What should the reader remember?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“So” leads to the end. The sentence says what the reader should remember.",
+      "difficulty": -0.6,
       "sources": ["nasa-leap", "jpl-leap"]
     },
     {
@@ -387,7 +419,7 @@
         },
         {
           "id": "b",
-          "text": "Water is made of two gases",
+          "text": "Water turns to ice when it gets very cold",
           "feedback": "Does that show that one fountain is not enough?"
         },
         {
@@ -535,6 +567,37 @@
       "difficulty": -0.1
     },
     {
+      "id": "check-speech-shows",
+      "type": "choice",
+      "skills": ["ela.writing.story-with-pace"],
+      "prompt": "Which line of speech shows best that Ana is **afraid**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“I had rice and beans for lunch.”",
+          "feedback": "What does this tell about how she feels?"
+        },
+        {
+          "id": "b",
+          "text": "“Stay close. Did you hear that?”"
+        },
+        {
+          "id": "c",
+          "text": "“My new coat is green.”",
+          "feedback": "What does this tell about how she feels?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would you say if you were afraid?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She wants someone near her, and she listens to each sound.",
+      "difficulty": -0.6
+    },
+    {
       "id": "check-list",
       "type": "choice",
       "skills": ["ela.language.commas"],
@@ -579,7 +642,7 @@
         {
           "id": "b",
           "text": "When, the bus came Lea we got on.",
-          "feedback": "The beginning is longer than “When”."
+          "feedback": "The beginning is longer than “When.”"
         },
         {
           "id": "c",
@@ -620,11 +683,73 @@
       "answer": "b",
       "hints": [
         {
-          "text": "Look at both sides of “but”.",
+          "text": "Look at both sides of “but.”",
           "cost": 0.25
         }
       ],
       "explanation": "“The bell rang” and “nobody came” are both whole sentences. So it is: “The bell rang, but nobody came.”",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-address",
+      "type": "choice",
+      "skills": ["ela.language.commas"],
+      "prompt": "Which address is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Send it to 5 Oak Road, Dayton, Ohio."
+        },
+        {
+          "id": "b",
+          "text": "Send it to 5, Oak Road Dayton Ohio.",
+          "feedback": "The number and the street belong together."
+        },
+        {
+          "id": "c",
+          "text": "Send it to 5 Oak Road Dayton, Ohio.",
+          "feedback": "What stands between the street and the city?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Find the street, the city, and the state.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The commas keep the street, the city, and the state apart.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-yes-tag",
+      "type": "choice",
+      "skills": ["ela.language.commas"],
+      "prompt": "Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes it is late, isn’t it?",
+          "feedback": "What comes after “Yes”?"
+        },
+        {
+          "id": "b",
+          "text": "Yes, it is late isn’t it?",
+          "feedback": "Where does the short question begin?"
+        },
+        {
+          "id": "c",
+          "text": "Yes, it is late, isn’t it?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look at the start and at the end.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A comma comes after “Yes,” and one comes before the short question at the end.",
       "difficulty": -0.1
     },
     {
@@ -721,6 +846,68 @@
       "difficulty": -0.1
     },
     {
+      "id": "check-title",
+      "type": "choice",
+      "skills": ["ela.language.quotes-and-capitals"],
+      "prompt": "Which sentence shows the book title right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I like the book *the long way home*.",
+          "feedback": "Look at the capital letters."
+        },
+        {
+          "id": "b",
+          "text": "I like the book The Long way Home.",
+          "feedback": "Look at “way.” And how do you mark a book title?"
+        },
+        {
+          "id": "c",
+          "text": "I like the book *The Long Way Home*."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look at the capitals and at the slanted letters.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The title is in italics, and its first, last, and important words have a capital letter.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-quote",
+      "type": "choice",
+      "skills": ["ela.language.quotes-and-capitals"],
+      "prompt": "Which one copies the exact words of a report right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The report says, “The bridge is safe.”"
+        },
+        {
+          "id": "b",
+          "text": "The report says “, The bridge is safe.”",
+          "feedback": "Is the comma part of the report’s words?"
+        },
+        {
+          "id": "c",
+          "text": "The report “says, The bridge is safe.”",
+          "feedback": "Which words are from the report?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which words are from the report?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The marks go around the words of the report. The comma comes before them.",
+      "difficulty": -0.1
+    },
+    {
       "id": "check-ending-spell",
       "type": "choice",
       "skills": ["ela.language.spell-and-repair"],
@@ -729,7 +916,7 @@
         {
           "id": "a",
           "text": "storys",
-          "feedback": "“Story” ends in a consonant and “y”. What happens to the “y”?"
+          "feedback": "“Story” ends in a consonant and “y.” What happens to the “y”?"
         },
         {
           "id": "b",
@@ -779,7 +966,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "“It is cold” fits, so it is “it’s”. The bed belongs to the cat, so it is “its”.",
+      "explanation": "“It is cold” fits, so it is “it’s.” The bed belongs to the cat, so it is “its.”",
       "difficulty": -0.6
     },
     {
@@ -800,7 +987,7 @@
         {
           "id": "c",
           "text": "Leave all as it is, but add a title",
-          "feedback": "Does each sentence help? Look at the last one."
+          "feedback": "Is each sentence about bananas? Is each word spelled right?"
         }
       ],
       "answer": "a",
@@ -810,7 +997,100 @@
           "cost": 0.25
         }
       ],
-      "explanation": "The shoes do not help the reader. And in “don’t”, the apostrophe stands for the missing “o”.",
+      "explanation": "The shoes do not help the reader. And in “don’t,” the apostrophe stands for the missing “o.”",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-two-too",
+      "type": "choice",
+      "skills": ["ela.language.spell-and-repair"],
+      "prompt": "Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Too dogs ran to the gate, and the cat came two.",
+          "feedback": "Where is the number?"
+        },
+        {
+          "id": "b",
+          "text": "Two dogs ran to the gate, and the cat came too."
+        },
+        {
+          "id": "c",
+          "text": "Two dogs ran too the gate, and the cat came to.",
+          "feedback": "Which word means “also”?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Find the number, the place, and the word for “also.”",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are two dogs. They ran to a place. The cat came, too: it also came.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-dictionary",
+      "type": "choice",
+      "skills": ["ela.language.spell-and-repair"],
+      "prompt": "You look for “fotograf” in a dictionary. It is not there. What do you try next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Look under “ph,” which can make the same sound"
+        },
+        {
+          "id": "b",
+          "text": "Look under “g,” because there is a “g” in the word",
+          "feedback": "A dictionary goes by the first letters."
+        },
+        {
+          "id": "c",
+          "text": "Keep “fotograf,” since it sounds just right to you",
+          "feedback": "Does sounding right mean that it is spelled right?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which other letters sound like “f”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Ph” can sound like “f.” The word is “photograph.”",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-new-way",
+      "type": "choice",
+      "skills": ["ela.language.spell-and-repair"],
+      "prompt": "You have changed the start of your story three times. It is still dull. What can you try?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Check all the commas one more time",
+          "feedback": "Will commas make it less dull?"
+        },
+        {
+          "id": "b",
+          "text": "Begin in a new place, such as with a line of speech"
+        },
+        {
+          "id": "c",
+          "text": "Write the same words again, but more neatly",
+          "feedback": "What would be new for the reader?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Small changes did not help. What is a large one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Small changes did not help. So try to tell it in a whole new way.",
       "difficulty": -0.1
     }
   ]
