@@ -60,7 +60,7 @@
       "about": "Red is the north end, and blue is the south end. It turns close to the iron, but it does not touch it.",
       "layer": "inside",
       "group": "drive",
-      "sources": ["eia-generators", "os-induction"]
+      "sources": ["eia-generators", "utk-generator"]
     },
     {
       "id": "core",
@@ -75,7 +75,7 @@
       "about": "Many turns of copper wire with a thin coat. When the field in them changes, a voltage appears.",
       "layer": "inside",
       "group": "electric",
-      "sources": ["os-induction", "eia-generators"]
+      "sources": ["utk-generator", "eia-generators"]
     },
     {
       "id": "wire",
@@ -83,7 +83,7 @@
       "about": "They join the coils to the lamp and back again. So the circuit is closed.",
       "layer": "inside",
       "group": "electric",
-      "sources": ["os-induction"]
+      "sources": ["utk-generator"]
     },
     {
       "id": "electrons",
@@ -91,7 +91,7 @@
       "about": "Yellow. They are far too large here, and far too few. They only move back and forth.",
       "layer": "inside",
       "group": "electric",
-      "sources": ["os-generators"]
+      "sources": ["maglab-ac"]
     },
     {
       "id": "lamp",
@@ -99,7 +99,7 @@
       "about": "It turns electrical energy into light and heat.",
       "layer": "outside",
       "group": "electric",
-      "sources": ["os-generators"]
+      "sources": ["maglab-ac"]
     },
     {
       "id": "light",
@@ -107,7 +107,7 @@
       "about": "It shows how bright the lamp is at each moment.",
       "layer": "outside",
       "group": "electric",
-      "sources": ["os-generators"]
+      "sources": ["maglab-ac"]
     },
     {
       "id": "case",
@@ -129,7 +129,7 @@
       "about": "Green. It shows which way the field runs through the iron, and how strong it is there.",
       "layer": "inside",
       "group": "rest",
-      "sources": ["os-induction"]
+      "sources": ["utk-generator"]
     }
   ],
   "steps": [
@@ -139,7 +139,7 @@
       "body": "The large gear drives the small one. So the magnet turns three times as fast as your hand.",
       "parts": ["crank", "large-gear", "small-gear", "shaft", "magnet"],
       "at": 0.02,
-      "sources": ["os-generators"]
+      "sources": ["utk-generator"]
     },
     {
       "id": "across",
@@ -147,7 +147,7 @@
       "body": "The magnet points straight at the coils. The most field runs through them. But for a moment it does not change, so there is no voltage. The lamp is dark.",
       "parts": ["magnet", "core", "coil", "field-arrow", "lamp"],
       "at": 0.0556,
-      "sources": ["os-induction"]
+      "sources": ["utk-generator"]
     },
     {
       "id": "upright",
@@ -155,7 +155,7 @@
       "body": "Now no field runs through the coils. But it is changing the fastest. So the voltage is highest, and the lamp is brightest.",
       "parts": ["magnet", "coil", "electrons", "light", "lamp"],
       "at": 0.1389,
-      "sources": ["os-induction"]
+      "sources": ["utk-generator"]
     },
     {
       "id": "turned",
@@ -163,7 +163,7 @@
       "body": "The field is strongest again, but it runs the other way. For a moment, it does not change, and the lamp is dark.",
       "parts": ["magnet", "core", "coil", "field-arrow", "lamp"],
       "at": 0.2222,
-      "sources": ["os-induction"]
+      "sources": ["utk-generator"]
     },
     {
       "id": "back",
@@ -171,7 +171,7 @@
       "body": "The voltage is highest again, but it pushes the other way. So the electrons move back. This is called alternating current.",
       "parts": ["magnet", "coil", "electrons", "light", "lamp"],
       "at": 0.3056,
-      "sources": ["os-induction", "os-generators"]
+      "sources": ["utk-generator", "maglab-ac"]
     }
   ],
   "settings": [
@@ -215,7 +215,7 @@
     },
     {
       "text": "In homes in the United States, the current goes back and forth 60 times each second.",
-      "sources": ["os-generators"]
+      "sources": ["maglab-ac"]
     },
     {
       "text": "In a power plant, a turbine takes the place of your hand. Steam, water, hot gases or wind push it.",
@@ -234,27 +234,6 @@
   ],
   "sources": [
     {
-      "id": "os-induction",
-      "title": "Physics, section 20.3: Electromagnetic Induction",
-      "publisher": "OpenStax, Rice University",
-      "url": "https://openstax.org/books/physics/pages/20-3-electromagnetic-induction",
-      "accessed": "2026-12-28",
-      "use": "reference",
-      "quotes": [
-        "current is induced only when the magnet moves with respect to the coil",
-        "the current is zero when there is no motion"
-      ]
-    },
-    {
-      "id": "os-generators",
-      "title": "Physics, section 20.2: Motors, Generators, and Transformers",
-      "publisher": "OpenStax, Rice University",
-      "url": "https://openstax.org/books/physics/pages/20-2-motors-generators-and-transformers",
-      "accessed": "2026-12-28",
-      "use": "reference",
-      "quotes": ["converts mechanical energy into electrical energy is called a generator"]
-    },
-    {
       "id": "eia-generators",
       "title": "Electricity explained: How electricity is generated",
       "publisher": "United States Energy Information Administration",
@@ -263,6 +242,32 @@
       "use": "reference",
       "quotes": [
         "moving a magnet inside a coil of wire makes (induces) an electric current flow through the wire"
+      ]
+    },
+    {
+      "id": "utk-generator",
+      "title": "Devices: generators",
+      "publisher": "University of Tennessee, Department of Physics and Astronomy",
+      "url": "https://labman.phys.utk.edu/phys136core/modules/m8/devices.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The basic function of a generator is to convert mechanical energy into electrical energy.",
+        "its maximum values occurs when the flux curve has its greatest slope.",
+        "The induced emf goes through zero when the flux curve has zero slope.",
+        "The emf produced by a generator is an alternating emf."
+      ]
+    },
+    {
+      "id": "maglab-ac",
+      "title": "Alternating Current",
+      "publisher": "National High Magnetic Field Laboratory",
+      "url": "https://nationalmaglab.org/magnet-academy/watch-play/interactive-tutorials/alternating-current/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "When AC is applied to a wire, electrons move forward and backward.",
+        "The alternating currents that run through our homes go through 60 cycles per second"
       ]
     }
   ]
