@@ -1,6 +1,6 @@
 # Review of Flat and solid
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: efe14868531f7ac0
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
@@ -9,7 +9,7 @@
 ## Points
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All ten pages were read: five of Illustrative Mathematics, four of Wikipedia (cone, conic section, On the Sphere and Cylinder, displacement), and New York University on the tomb of Archimedes. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/264#issuecomment-8170436579)
-- [x] Every answer, wrong option, number and lab range was worked out again
+- [ ] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. 6.G.A.1 to 6.G.A.4, 7.G.A.3, 7.G.B.4, 7.G.B.6 and 8.G.C.9
 - [x] Reading level, text length and new words fit the age band. Grade 0.9 to 2.3 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#983](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/983). They have to be fixed and checked before the course can pass again.

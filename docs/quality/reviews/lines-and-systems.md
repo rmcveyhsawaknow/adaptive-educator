@@ -1,6 +1,6 @@
 # Review of Lines and systems
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: 8281e0b6ff12eefc
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
@@ -9,7 +9,7 @@
 ## Points
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. The MacTutor page on the Nine Chapters and the Access Board page on ramps were read. The four OpenStax links were not opened, because OpenStax does not allow use with AI. Their facts were checked with Illustrative Mathematics Grade 8 Units 3, 4 and 5, and Math is Fun (systems of linear equations) instead. Please change the links to those pages when the course is next edited. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/263#issuecomment-8168950370)
-- [x] Every answer, wrong option, number and lab range was worked out again
+- [ ] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. 8.EE.B.5, 8.EE.B.6, 8.EE.C.7, 8.EE.C.8 and 8.F.A.1 to 8.F.B.5
 - [x] Reading level, text length and new words fit the age band. Grade 0 to 1.9 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
@@ -34,4 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#983](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/983). They have to be fixed and checked before the course can pass again.

@@ -1,6 +1,6 @@
 # Review of What data can tell
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: 5ff7a6bf037d786e
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
@@ -9,7 +9,7 @@
 ## Points
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All twelve pages were read, among them five of Google, two on the Palmer penguins (344 penguins, 19 of 2,752 cells empty), Statistics Canada, the UK Office for National Statistics, Pfungst's book on Clever Hans, and MIT. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/282#issuecomment-8170634464)
-- [x] Every answer, wrong option, number and lab range was worked out again
+- [ ] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. MS-DAT-DC-23, MS-DAT-DC-24, MS-DAT-DI-26, MS-ALG-ML-06 and MS-ALG-ML-07
 - [x] Reading level, text length and new words fit the age band. Grade 1.0 to 3.2 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#986](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/986). They have to be fixed and checked before the course can pass again.

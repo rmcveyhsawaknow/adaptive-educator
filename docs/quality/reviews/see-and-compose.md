@@ -1,6 +1,6 @@
 # Review of See and compose
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: 4c26ef16f426ad43
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
@@ -9,7 +9,7 @@
 ## Points
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All 22 pages were read, among them the Met, the National Gallery in London, the National Gallery of Art in Washington, the Getty, the Smithsonian, the Minneapolis Institute of Art, the University of British Columbia, NPR and PBS. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/284#issuecomment-8171440051)
-- [x] Every answer, wrong option, number and lab range was worked out again
+- [ ] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. VA:Cr2.3.8a, VA:Cr3.1.8a, VA:Cn11.1.8a and VA:Re9.1.8a
 - [x] Reading level, text length and new words fit the age band. Grade 1.1 to 2.5 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
@@ -32,4 +32,4 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
+- 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#986](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/986). They have to be fixed and checked before the course can pass again.
