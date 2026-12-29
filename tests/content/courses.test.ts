@@ -203,6 +203,13 @@ describe.each(courses)('course %s', (id, content) => {
       for (const each of [...labs.values(), ...tasks]) {
         const played = await play(course, each, each.place, space)
         expect(played.problems, each.id).toEqual([])
+        // Whoever does every step of a task right gets every point.
+        const asked = each.stages.flatMap(({ steps }) => steps.map((step) => step.id))
+        if ('prompt' in each)
+          expect(
+            asked.filter((step) => !played.passed.includes(step)),
+            each.id,
+          ).toEqual([])
         for (const property of played.missing) missing.add(property)
       }
       expect([...missing].sort()).toEqual(NOT_SIMULATED[id] ?? [])
@@ -1324,6 +1331,34 @@ describe('the lab of Big numbers', () => {
     expect(session.feedback?.text).toMatch(/8 × 4/)
     attempt('fill-slip')
     expect(session.isDone('fill-slip')).toBe(true)
+  })
+})
+
+describe('labs whose right answer or limit was not kept (#1283)', () => {
+  it('tells what is wrong with a biome that already has its number card', async () => {
+    const { session, attempt, act } = await startLab('find-your-way', 'sort-the-biomes')
+    attempt('place-place-one')
+    act('tundra', 'place', 'place-two')
+    expect(session.feedback).toMatchObject({
+      kind: 'miss',
+      text: expect.stringMatching(/rain and the temp/),
+    })
+  })
+
+  it('notices a soup warmer that got too heavy after the last measurement', async () => {
+    const { session, world, upTo, attempt, act } = await startLab(
+      'materials-and-heat-by-design',
+      'the-soup-warmer',
+    )
+    upTo('check-design')
+    act('pot', 'place', 'wool-wrap')
+    attempt('check-design')
+    expect(session.isDone('check-design')).toBe(false)
+    expect(session.feedback?.text).toMatch(/19 g together/)
+    act('wool-wrap', 'pick-up')
+    world.perform('put-back:wool-wrap')
+    attempt('check-design')
+    expect(session.result?.passed).toBe(true)
   })
 })
 
