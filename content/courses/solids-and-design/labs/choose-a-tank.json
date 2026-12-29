@@ -1,0 +1,239 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "choose-a-tank",
+  "minutes": 22,
+  "title": "Open a tank, then choose one",
+  "summary": "Cut a tank open, find what each part holds, and choose a tank for a farm.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.geometry.why-volumes", "math.geometry.cross-sections", "math.geometry.density-design"],
+  "difficulty": 2,
+  "goal": "On its own stand, there is a model of a steel tank for water. The cone at the bottom is 2 meters wide and 1.5 meters high. The straight wall is 2 meters high, and the round top is half of a ball. On the table are a number line, two charts and cards. Use 3.14 for π, and do the parts in order.\n\n1. **Cuts.** Set the view of the tank to cut open. Put the card with the shape that the **cone** shows in this cut on the chart “Cut”. Then find the part that shows a **level** cut through the tank, and look closely at it.\n2. **Volume.** Set the step in which the surface of the water has just reached the full width of the tank. How many cubic meters of water are in it? Show it on the number line, to one decimal place. Then set the step in which no more water runs in. How many cubic meters are in the tank now? Show it, to one decimal place.\n3. **Load.** A tank with straight walls is 4 meters high and full of water. How many tons of water stand on each square meter of its floor? Show it on the number line.\n4. **Choice.** A farm needs a tank for at least 12 cubic meters of water. The floor carries at most 2.5 tons on each square meter. Put the card of the tank that fits on the chart “Choice”.",
+  "materials": [
+    {
+      "id": "water-tank",
+      "name": "Water tank with a cone",
+      "equipment": "study-model",
+      "model": "hopper-tank"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 0.1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "cut",
+      "name": "Chart “Cut”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "triangle",
+      "name": "Card: Triangle",
+      "equipment": "card"
+    },
+    {
+      "id": "circle",
+      "name": "Card: Circle",
+      "equipment": "card"
+    },
+    {
+      "id": "rectangle",
+      "name": "Card: Rectangle",
+      "equipment": "card"
+    },
+    {
+      "id": "choice",
+      "name": "Chart “Choice”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "tall",
+      "name": "Card: Cylinder: 2 m wide, 4 m high",
+      "equipment": "card"
+    },
+    {
+      "id": "wide",
+      "name": "Card: Cylinder: 3 m wide, 2 m high",
+      "equipment": "card"
+    },
+    {
+      "id": "pointed",
+      "name": "Card: Cone: 3 m wide, 2.4 m high",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "cuts",
+      "title": "Two kinds of cuts",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open",
+          "instruction": "Set the view of the tank to cut open.",
+          "action": "set",
+          "target": "water-tank",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the model.",
+          "feedback": "This is not the cut view yet."
+        },
+        {
+          "id": "cone-cut",
+          "instruction": "Which shape does the cone at the bottom show in this cut? Put its card on the chart “Cut”.",
+          "action": "place",
+          "target": "triangle",
+          "to": "cut",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Follow the red edge from the point up to the wall. Then go straight across.",
+          "feedback": "This cut goes from top to bottom, not level. Follow its edge.",
+          "find": true
+        },
+        {
+          "id": "find-water-line",
+          "instruction": "Which part shows a level cut through the tank? Look closely at it.",
+          "action": "inspect",
+          "target": "water-tank-surface",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What is always level by itself?",
+          "feedback": "Look for something inside the tank that lies level.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "volume",
+      "title": "How much is in it?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "go-cone",
+          "instruction": "Set the step in which the surface of the water has just reached the full width of the tank.",
+          "action": "set",
+          "target": "water-tank",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "Where does the tank stop getting wider?",
+          "feedback": "Not this step. The water must stand exactly where the cone ends."
+        },
+        {
+          "id": "cone-holds",
+          "instruction": "How many cubic meters of water are in the tank now? Show it on the number line, to one decimal place. The cone is 2 meters wide and 1.5 meters high.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 1.6
+          },
+          "hint": "A cone has one third of base times height. What is the radius?",
+          "feedback": "The radius is 1 meter. Take one third of 3.14 × 1 × 1 × 1.5, and round."
+        },
+        {
+          "id": "go-full",
+          "instruction": "Set the step in which no more water runs in.",
+          "action": "set",
+          "target": "water-tank",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "Up to which pipe can the water rise?",
+          "feedback": "Not this step. The water must stand at the overflow pipe."
+        },
+        {
+          "id": "full-holds",
+          "instruction": "How many cubic meters are in the tank now? Show it on the number line, to one decimal place. The straight wall is 2 meters high.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 7.8,
+            "max": 7.9
+          },
+          "hint": "Add the cone and a cylinder that is 2 meters high. Round only at the end.",
+          "feedback": "The cylinder has 3.14 × 1 × 1 × 2. Add the cone to it. The round top holds only air."
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "title": "What the floor carries",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "load-four",
+          "instruction": "Another tank with straight walls is 4 meters high and full of water. How many tons of water stand on each square meter of its floor? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 4
+          },
+          "hint": "How many cubic meters stand on one square meter? Each has about one ton.",
+          "feedback": "The width does not matter. Think of a column with a base of one square meter."
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "title": "A tank for the farm",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-choice",
+          "instruction": "The farm needs at least 12 cubic meters. The floor carries at most 2.5 tons on each square meter. Put the card of the tank that fits on the chart “Choice”.",
+          "action": "place",
+          "target": "wide",
+          "to": "choice",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Work out the volume of each tank, and the load on the floor.",
+          "feedback": "Test both needs. One tank is too small, and one is too heavy for the floor.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.7
+  },
+  "sources": ["im-g-5", "wiki-cone"],
+  "place": {
+    "bay": "desk"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "same-slices",
+  "title": "Same slices, same volume",
+  "summary": "Compare solids by their cuts at each height.",
+  "skills": ["math.geometry.why-volumes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-row",
+        "type": "numeric",
+        "skills": ["math.geometry.why-volumes"],
+        "prompt": "A circle with the radius 4 is cut into very many slices, laid up and down in a row. The row is n · π long. What is n?",
+        "answer": 4,
+        "hints": [
+          {
+            "text": "How long is half of the way around?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Half of $2\\pi  \\cdot  4$ is $4\\pi $.",
+        "difficulty": 1.5,
+        "mistakes": [
+          {
+            "answer": 8,
+            "feedback": "That is the whole way around."
+          },
+          {
+            "answer": 16,
+            "feedback": "That is the area."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A pile that leans",
+      "body": "You put 50 sheets of cardboard on a pile. Then you push the pile, so that it leans. It looks quite different. Did its volume change?"
+    },
+    {
+      "id": "stacks",
+      "type": "image",
+      "title": "Two piles",
+      "image": {
+        "src": "media/two-stacks.svg",
+        "alt": "Two piles with the same eight layers. The left one is straight. In the right one, the layers are pushed aside. One layer at the same height is marked in both."
+      },
+      "body": "No cardboard was added, and none was taken away. At each height, both piles have a layer with the same area."
+    },
+    {
+      "id": "principle",
+      "type": "text",
+      "title": "Cavalieri’s principle",
+      "body": "This idea works for all solids. Two solids are equally high. At **each** height, a level cut through both gives the same area. Then both have the same volume. The idea is known as **Cavalieri’s principle**. The shapes of the cuts may differ. Only their areas count.",
+      "sources": ["im-g-5"]
+    },
+    {
+      "id": "cylinder",
+      "type": "example",
+      "title": "From a box to a cylinder",
+      "problem": "Why is the volume of a cylinder $\\pi r^2h$?",
+      "work": [
+        "Take a box with the base area $\\pi r^2$ and the height h. Its volume is base times height.",
+        "Each level cut through the box has the area $\\pi r^2$. Each level cut through the cylinder has it, too."
+      ],
+      "answer": "So both have the same volume: $\\pi r^2 \\cdot  h$. The same holds for a prism, and also when it leans."
+    },
+    {
+      "id": "height",
+      "type": "text",
+      "title": "Which height?",
+      "body": "For a solid that leans, the height is measured straight up. The length of the leaning edge does not count."
+    },
+    {
+      "id": "try-lean",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "leaning-cylinder",
+        "type": "numeric",
+        "skills": ["math.geometry.why-volumes"],
+        "prompt": "A cylinder leans to one side. Its base has the area 20, its leaning edge is 13 long, and it is 12 high. What is its volume?",
+        "answer": 240,
+        "hints": [
+          {
+            "text": "Which length goes straight up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Base times height: 20 × 12.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 260,
+            "feedback": "You took the leaning edge. The height goes straight up."
+          },
+          {
+            "answer": 80,
+            "feedback": "A cylinder does not get narrower. There is no one third here."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "same-volume",
+          "type": "choice",
+          "skills": ["math.geometry.why-volumes"],
+          "prompt": "Two piles of the same 20 coins stand side by side. One is straight, and one leans. What is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The leaning pile has more volume.",
+              "feedback": "No coin was added."
+            },
+            {
+              "id": "b",
+              "text": "The straight pile has more volume.",
+              "feedback": "No coin was taken away."
+            },
+            {
+              "id": "c",
+              "text": "Both have the same volume."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many coins are in each pile?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At each height, both have a coin of the same area.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "square-to-round",
+          "type": "numeric",
+          "skills": ["math.geometry.why-volumes"],
+          "prompt": "A prism and a cylinder are both 9 high. Both have the same volume at each height. The prism has a square base with the edge 6. What is the volume of the **cylinder**?",
+          "answer": 324,
+          "hints": [
+            {
+              "text": "You do not need the radius.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The base area is 36 in both. 36 × 9 = 324.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 1017.4,
+              "feedback": "You took 6 as the radius. The base **areas** are equal: 36."
+            },
+            {
+              "answer": 54,
+              "feedback": "The base area is 6 × 6, not 6."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Two solids have the same height and the same base area. Must they have the same volume?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Think of a cylinder and a cone.", "At how many heights must the cuts match?"],
+      "answer": "No. A cylinder and a cone can have the same base and height, but the cone gets narrower. The cuts must have the same area at **every** height, not just at the bottom."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find out where the “one third” of a pyramid comes from."
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "why-pi",
+  "title": "Why the circle formulas work",
+  "summary": "Find the area of a circle by cutting it into slices.",
+  "skills": ["math.geometry.why-volumes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two old formulas",
+      "body": "You have used $2\\pi r$ and $\\pi r^2$ for years. Somebody asks: “Why is it r times r, and why is the same π in both?” Can you answer without saying “because it is the formula”?"
+    },
+    {
+      "id": "around",
+      "type": "text",
+      "title": "The way around",
+      "body": "Start with the way around. All circles are similar. So the way around, divided by the width, is the same number for each circle. This number has the name π. So the way around is π times the width, or $2\\pi r$. That is no discovery. It is what π **means**.",
+      "sources": ["im-g-5"]
+    },
+    {
+      "id": "slices",
+      "type": "image",
+      "title": "Cut it and lay it out",
+      "image": {
+        "src": "media/slices-of-a-circle.svg",
+        "alt": "A circle cut into 12 slices. Beside it, the slices lie side by side, point up and point down. The row is as high as r and as long as half of the way around."
+      },
+      "body": "Now the area. Cut the circle into slices, and lay them side by side, up and down. The row is almost a rectangle. It is as high as the radius. It is as long as **half** of the way around.",
+      "sources": ["im-g-5"]
+    },
+    {
+      "id": "area",
+      "type": "example",
+      "title": "Put it together",
+      "problem": "What is the area of this row?",
+      "work": ["Half of the way around is $\\pi r$.", "The height is r."],
+      "answer": "$\\pi r \\cdot  r = \\pi r^2$. That is where the second r comes from."
+    },
+    {
+      "id": "limit",
+      "type": "text",
+      "title": "What about the bumps?",
+      "body": "But the row has bumps. It is not a real rectangle. Take 100 slices, or 10,000. The bumps get smaller, and there is no end to it. The area comes as close to $\\pi r^2$ as you like. It can’t be any other number. This way of thinking is called a **limit**."
+    },
+    {
+      "id": "try-row",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "row-length",
+        "type": "numeric",
+        "skills": ["math.geometry.why-volumes"],
+        "prompt": "A circle has the radius 10. It is cut into 1,000 slices, and they are laid in a row, up and down. About how long is the row? Use 3.14 for π.",
+        "answer": 31.4,
+        "hints": [
+          {
+            "text": "Half of the slices point up, and half point down.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Half of the way around is π × 10.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 62.8,
+            "feedback": "Only half of the edge lies at the top. The other half lies at the bottom."
+          },
+          {
+            "answer": 314,
+            "feedback": "That is the area."
+          },
+          {
+            "answer": 20,
+            "feedback": "That is the width of the circle."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "what-pi-is",
+          "type": "choice",
+          "skills": ["math.geometry.why-volumes"],
+          "prompt": "What does π tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How many times the radius fits around the circle",
+              "feedback": "That is about 6.28, or 2π."
+            },
+            {
+              "id": "b",
+              "text": "How many times the width fits around the circle"
+            },
+            {
+              "id": "c",
+              "text": "How many square units the circle has",
+              "feedback": "That depends on its size."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of the way around, and of the width.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "π is the way around, divided by the width.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "ring-area",
+          "type": "numeric",
+          "skills": ["math.geometry.why-volumes"],
+          "prompt": "A ring lies between two circles with the radii 5 and 3. Its area is n · π. What is n?",
+          "answer": 16,
+          "hints": [
+            {
+              "text": "Take the small circle away from the large one.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "25π − 9π = 16π.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "That is π × (5 − 3)². Square first, then take away."
+            },
+            {
+              "answer": 34,
+              "feedback": "Take the small area away. Do not add it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A friend cuts a circle into 6 slices and says: “The row is not a rectangle, so your proof is wrong.” What do you say?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What happens with 60 slices? With 600?", "Does any number of slices make it perfect?"],
+      "answer": "With 6 slices, the row really is no rectangle. With more slices, the edges get straighter, and the difference gets as small as you want. No number of slices is perfect, but only one area fits all of them: $\\pi r^2$."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you do the same with solids: you cut them into thin slices."
+    }
+  ]
+}
