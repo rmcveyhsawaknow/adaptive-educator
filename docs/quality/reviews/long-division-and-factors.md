@@ -1,7 +1,7 @@
 # Review of Long division, decimals and shared factors
 
 - Verdict: passed
-- Fingerprint: 9712de8cfa6df9a1
+- Fingerprint: cc9d6e5dfcea260c
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,3 +33,5 @@ Nothing had to be fixed before release.
 ## Later changes
 
 None.
+
+- 2026-12-29, [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1041](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041) and [#1042](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1042). What changed: in the lab, both pack lines now have to stay at the same number, and the last look asks for 12 rows on both sheets. With 7 rows of bars and 10 rows of apples it now says what is wrong. The lab was played in code with undone settings and in 3D and flat.
