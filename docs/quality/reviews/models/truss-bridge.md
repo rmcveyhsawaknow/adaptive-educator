@@ -12,7 +12,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The name and description of every part match their source. The shapes are our own design, and `simplifies` says so
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked. One sentence of a fact was changed after the last look, to the wording the reviewer asked for
-- [ ] Every quote is on its page, word for word. The glossary of Texas gave the reviewer only paraphrases that agree. The author read its quotes through a reader that gives extracts
+- [x] Every quote is on its page, word for word. Read through a reader that gives extracts, so punctuation is not certain
 - [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. No drawing could be opened, only written definitions
 - [x] Each part moves the right way, and in the right order. From the script, its tests and still pictures
 - [x] Every difference that could mislead is listed in `simplifies`
@@ -41,3 +41,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 - Any photo or drawing of a real truss bridge. A person who can open one should compare it.
 - A look by a structural engineer.
+
+## Later changes
+
+- 2026-12-29: a new reviewer, who did not make the model, read every quote on its page again and found each word for word, also the four from the glossary of Texas. The model did not change. Only the comparison with a photo or drawing is open.

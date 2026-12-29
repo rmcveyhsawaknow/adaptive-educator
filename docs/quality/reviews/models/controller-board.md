@@ -1,7 +1,7 @@
 # Review of the study model Microcontroller board
 
 - Verdict: changes needed
-- Fingerprint: 2963ec0bb8cd18e5
+- Fingerprint: 4304c6f504a0655d
 - Reviewed: 2026-12-29
 - Reviewer: a second agent that did not make the model, for the course of #666
 
@@ -12,7 +12,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The name and description of every part match their source. The sensor, the motor, the wires and the stand are our own design and name none
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked
-- [ ] Every quote is on its page, word for word. Two quotes were changed after the last look, to the wording the reviewer gave. All pages were read through a reader that gives extracts, so punctuation is not certain
+- [x] Every quote is on its page, word for word. All pages were read through a reader that gives extracts, so punctuation is not certain
 - [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. No photo or drawing could be opened, only text
 - [x] Each part moves the right way, and in the right order. From the script, its tests and still pictures
 - [x] Every difference that could mislead is listed in `simplifies`
@@ -40,3 +40,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 - Any photo or drawing of a real board or chip. A person who can open one should compare it.
 - A look by an electronics engineer.
+
+## Later changes
+
+- 2026-12-29: a new reviewer, who did not make the model, read every quote on its page again. One joined the title of a slide with a line under it. It was replaced by a full sentence of the same lecture, and the reviewer confirmed it. The shapes did not change. Only the comparison with a photo or drawing is open.
