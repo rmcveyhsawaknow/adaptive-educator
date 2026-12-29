@@ -1,0 +1,227 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "hold-the-land",
+  "title": "Hold the land",
+  "summary": "Find out how to keep wind and water from taking the soil.",
+  "skills": ["science.earth.land-changes"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-fast",
+        "type": "choice",
+        "skills": ["science.earth.land-changes"],
+        "prompt": "Which one changes the land fast?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a volcano that erupts"
+          },
+          {
+            "id": "b",
+            "text": "wind that blows on a rock",
+            "feedback": "That takes a very long time."
+          },
+          {
+            "id": "c",
+            "text": "a river that cuts a deep valley",
+            "feedback": "That takes a very long time."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one can you see happen?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A volcano can change the land in a day.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Brown water",
+      "transcript": "It rains hard on a hill. The water at the foot of it is brown. What is in it?"
+    },
+    {
+      "id": "whole",
+      "type": "scene",
+      "title": "One hill, two sides",
+      "cue": "show",
+      "target": "hillside",
+      "model": "hillside",
+      "view": "complete",
+      "step": "rain",
+      "body": "Here is a hill. One side has grass. One side has none. The same rain falls on both.",
+      "sources": ["nps-roots"]
+    },
+    {
+      "id": "bare",
+      "type": "scene",
+      "title": "No grass",
+      "cue": "show",
+      "target": "hillside",
+      "model": "hillside",
+      "view": "cutaway",
+      "step": "bare",
+      "body": "Look at the side with no grass. The water takes the soil with it.",
+      "sources": ["ont-soil"]
+    },
+    {
+      "id": "green",
+      "type": "scene",
+      "title": "Grass",
+      "cue": "show",
+      "target": "hillside",
+      "model": "hillside",
+      "view": "cutaway",
+      "step": "green",
+      "body": "Now look at the side with grass. The roots hold the soil. The water is slow. So the soil stays.",
+      "sources": ["nps-roots"]
+    },
+    {
+      "id": "ways",
+      "type": "image",
+      "title": "Three ways",
+      "image": {
+        "src": "media/hold-land.svg",
+        "alt": "Three ways: a row of trees in the wind, a wall of earth next to water, and grass with roots in soil."
+      },
+      "body": "People can help, too. A row of trees makes the wind slow. A wall of earth, called a **dike**, keeps the water in the river. Grass holds the soil.",
+      "sources": ["ngss-k2", "fs-wind", "fema-dike"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The wind blows the soil off a field. What helps more: a dike or a row of trees?",
+      "work": ["What takes the soil? The wind.", "What makes the wind slow? Trees do."],
+      "answer": "A row of trees. A dike is good for water."
+    },
+    {
+      "id": "try-hold",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "bare-hill-help",
+        "type": "choice",
+        "skills": ["science.earth.land-changes"],
+        "prompt": "Each rain takes soil from a bare hill. What can people do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take off the grass.",
+            "feedback": "Then even more soil goes away."
+          },
+          {
+            "id": "b",
+            "text": "Plant grass and trees."
+          },
+          {
+            "id": "c",
+            "text": "Put more water on it.",
+            "feedback": "Water takes the soil with it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What holds soil?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The roots hold the soil. So the rain takes less of it.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "what-holds",
+          "type": "choice",
+          "skills": ["science.earth.land-changes"],
+          "prompt": "Which part of the grass holds the soil?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the tips",
+              "feedback": "They are up in the air."
+            },
+            {
+              "id": "b",
+              "text": "the seeds",
+              "feedback": "They are up in the air."
+            },
+            {
+              "id": "c",
+              "text": "the roots"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which part is in the soil?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The roots go down in the soil and hold it.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "pick-for-river",
+          "type": "choice",
+          "skills": ["science.earth.land-changes"],
+          "prompt": "A river comes over its bank and into a town. People try two ways. A thin row of trees lets the water in. A dike keeps it out. Which one works best here?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the dike"
+            },
+            {
+              "id": "b",
+              "text": "the trees",
+              "feedback": "Look at what the water does there."
+            },
+            {
+              "id": "c",
+              "text": "They are the same.",
+              "feedback": "One lets the water in."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do the people want? Which one does it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The dike keeps the water out. Trees are good for wind.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "People test two ways on small hills of sand first. Why? Say your own answer first. Then read on.",
+      "work": ["A test on a small hill is fast.", "If it does not work, no one is harmed."],
+      "answer": "Then they can pick the way that works best."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look out of a window when it rains. Where does the water go? Do plants hold the soil there?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you look for water."
+    }
+  ]
+}

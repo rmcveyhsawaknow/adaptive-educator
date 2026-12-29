@@ -1,0 +1,322 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "hill-light-water",
+  "minutes": 11,
+  "title": "Hill, light and water",
+  "summary": "Look into a hill, show the hours of daylight, and sort water.",
+  "skills": [
+    "science.earth.land-changes",
+    "science.earth.daylight-year",
+    "science.earth.water-on-earth",
+    "science.earth.living-things-and-place"
+  ],
+  "goal": "The hill is cut open. You see what the rain does on the side with grass. The bars show the daylight of three seasons. Each card lies on the right tray.",
+  "difficulty": -2.1,
+  "materials": [
+    {
+      "id": "hill",
+      "name": "Hill",
+      "equipment": "study-model",
+      "model": "hillside"
+    },
+    {
+      "id": "light-bars",
+      "name": "Bars for daylight",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 16,
+        "step": 1
+      }
+    },
+    {
+      "id": "liquid-tray",
+      "name": "Tray “Liquid water”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "ice-tray",
+      "name": "Tray “Solid water”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "ocean",
+      "name": "Ocean",
+      "equipment": "word-card"
+    },
+    {
+      "id": "icy-top",
+      "name": "Top of a very high mountain",
+      "equipment": "word-card"
+    },
+    {
+      "id": "river",
+      "name": "River",
+      "equipment": "word-card"
+    },
+    {
+      "id": "forest-tray",
+      "name": "Tray “Lives in the forest”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "lake-tray",
+      "name": "Tray “Lives in the lake”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "deer",
+      "name": "Deer that eats leaves",
+      "equipment": "word-card"
+    },
+    {
+      "id": "a-fish",
+      "name": "Fish",
+      "equipment": "picture-fish"
+    },
+    {
+      "id": "squirrel",
+      "name": "Squirrel that eats nuts",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "hill-stage",
+      "title": "Look into the hill",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "What is under the grass? Set the view of the hill to cut open.",
+          "action": "set",
+          "target": "hill",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the hill.",
+          "feedback": "It is still whole. Set the view to cut open."
+        },
+        {
+          "id": "to-bare",
+          "instruction": "Go through the steps. Stop when the water takes soil from the side with no grass.",
+          "action": "set",
+          "target": "hill",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 2
+          },
+          "hint": "It comes right after the rain starts.",
+          "feedback": "Look at the side with no grass. Does the water take soil there? Try another step."
+        },
+        {
+          "id": "find-grains",
+          "instruction": "The rain knocks small bits loose. The water takes them along. Look closely at them.",
+          "action": "inspect",
+          "target": "hill-grains",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are small and light brown, on the side with no grass.",
+          "feedback": "That is another part. Look for small bits on the side with no grass.",
+          "find": true
+        },
+        {
+          "id": "to-green",
+          "instruction": "Go on. Stop when you see what the rain does on the side with grass.",
+          "action": "set",
+          "target": "hill",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "It is the next step.",
+          "feedback": "Look at the side with grass. Try the next step."
+        },
+        {
+          "id": "find-roots",
+          "instruction": "What holds the soil there? Look closely at it.",
+          "action": "inspect",
+          "target": "hill-roots",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is below the grass.",
+          "feedback": "That is another part. Look below the grass.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "daylight-stage",
+      "title": "Hours of daylight",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-winter",
+          "instruction": "In this town, a day in winter has 9 hours of daylight. Set bar 1 to 9. Then press Check.",
+          "action": "set",
+          "target": "light-bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 9
+          },
+          "hint": "Bar 1 is for winter.",
+          "feedback": "Set bar 1 to 9."
+        },
+        {
+          "id": "bar-spring",
+          "instruction": "In this town, a day in spring has 12 hours of daylight. Set bar 2 to 12. Then press Check.",
+          "action": "set",
+          "target": "light-bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 12
+          },
+          "hint": "Bar 2 is for spring.",
+          "feedback": "Set bar 2 to 12."
+        },
+        {
+          "id": "bar-summer",
+          "instruction": "In this town, a day in summer has 15 hours of daylight. Set bar 3 to 15. Then press Check.",
+          "action": "set",
+          "target": "light-bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 15
+          },
+          "hint": "Bar 3 is for summer.",
+          "feedback": "Set bar 3 to 15."
+        }
+      ]
+    },
+    {
+      "id": "water-stage",
+      "title": "Liquid or solid?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-ocean",
+          "instruction": "Put the ocean on the right tray.",
+          "action": "place",
+          "target": "ocean",
+          "to": "liquid-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the water flow there?",
+          "feedback": "A ship can go on the ocean. The water flows.",
+          "stays": true
+        },
+        {
+          "id": "put-icy-top",
+          "instruction": "Put the top of a very high mountain on the right tray.",
+          "action": "place",
+          "target": "icy-top",
+          "to": "ice-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it cold or warm up there?",
+          "feedback": "It is very cold up there all year.",
+          "stays": true
+        },
+        {
+          "id": "put-river",
+          "instruction": "Put the river on the right tray.",
+          "action": "place",
+          "target": "river",
+          "to": "liquid-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the water flow there?",
+          "feedback": "A river flows.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "home-stage",
+      "title": "Who lives where?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-deer",
+          "instruction": "Put the deer on the right tray.",
+          "action": "place",
+          "target": "deer",
+          "to": "forest-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does it eat?",
+          "feedback": "Where are there a lot of leaves?",
+          "stays": true
+        },
+        {
+          "id": "put-a-fish",
+          "instruction": "Put the fish on the right tray.",
+          "action": "place",
+          "target": "a-fish",
+          "to": "lake-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does it need?",
+          "feedback": "A fish needs water.",
+          "stays": true
+        },
+        {
+          "id": "put-squirrel",
+          "instruction": "Put the squirrel on the right tray.",
+          "action": "place",
+          "target": "squirrel",
+          "to": "forest-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does it eat?",
+          "feedback": "Where are there a lot of nuts?",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 11,
+    "passScore": 0.6
+  },
+  "sources": ["ngss-k2", "nps-roots", "ont-soil", "noaa-solstice"]
+}
