@@ -1,7 +1,7 @@
 # Review of How we govern ourselves
 
 - Verdict: passed
-- Fingerprint: 1574c3dcebf6e6b6
+- Fingerprint: a0cb1badd3e28dcd
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,3 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-29: The test now needs at least one right answer in each skill. New: two questions with two right answers, one on what to pay for together, and why there was a new constitution. “Think about it” now shows a model answer in several lessons. OpenStax and National Geographic are no longer sources. The two new pages on Glarus were opened, and they say what the course says. In the lab, wrong letters now get an answer that fits the letter. That was tried with the doctor and the swing. Every lesson, the labs and the test were played to the end in 3D, and in flat view with the keyboard. Every new number and answer was worked out again. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/255#issuecomment-8174181651).
+- 2026-12-29: New feedback for the six letters in the lab. It now fits every card on a wrong chart. The lab was finished in 3D and in flat view with the keyboard, and four wrong cards were tried. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/255#issuecomment-8183537303).

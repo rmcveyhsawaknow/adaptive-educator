@@ -1,13 +1,33 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "chemistry-check",
-  "minutes": 44,
+  "minutes": 46,
   "title": "Show what you can do",
-  "summary": "Twenty-two questions about the elements, bonds and reaction rates, and one task at the converter.",
+  "summary": "Twenty-three questions about the elements, bonds and reaction rates, and one task at the converter.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "periodic-table",
+      "title": "The elements",
+      "domains": ["science.matter.periodic-table"],
+      "floor": 0.12
+    },
+    {
+      "id": "bonding",
+      "title": "Bonds",
+      "domains": ["science.matter.bonding"],
+      "floor": 0.12
+    },
+    {
+      "id": "reaction-rates",
+      "title": "Reaction rates",
+      "domains": ["science.matter.reaction-rates"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-valence",
@@ -72,7 +92,7 @@
       ],
       "explanation": "They are in the same group, so they have the same number of valence electrons.",
       "difficulty": 1.55,
-      "sources": ["os-table"]
+      "sources": ["doe-chem"]
     },
     {
       "id": "check-size",
@@ -108,7 +128,7 @@
       ],
       "explanation": "F and Li are in the same row, and F is farther right. Na has one more shell.",
       "difficulty": 2.0,
-      "sources": ["os-trends"]
+      "sources": ["acs-trends"]
     },
     {
       "id": "check-formula",
@@ -171,7 +191,7 @@
       ],
       "explanation": "More shells lie between the nucleus and the outer electron.",
       "difficulty": 2.45,
-      "sources": ["os-periodicity"]
+      "sources": ["rsc-groups", "rsc-alkali"]
     },
     {
       "id": "check-oxygen",
@@ -238,7 +258,7 @@
       ],
       "explanation": "A metal gives an electron to a nonmetal.",
       "difficulty": 1.55,
-      "sources": ["os-ionic"]
+      "sources": ["doe-chem"]
     },
     {
       "id": "check-evaporate",
@@ -270,7 +290,7 @@
       ],
       "explanation": "They leave the liquid more easily.",
       "difficulty": 2.0,
-      "sources": ["os-forces"]
+      "sources": ["acs-water"]
     },
     {
       "id": "check-unknown",
@@ -302,7 +322,7 @@
       ],
       "explanation": "Free electrons carry the current, and the atoms can slide.",
       "difficulty": 2.0,
-      "sources": ["os-solids"]
+      "sources": ["purdue-solids", "rsc-bonding"]
     },
     {
       "id": "check-plan",
@@ -365,7 +385,7 @@
       ],
       "explanation": "Strong attraction means a high boiling point *and* slow drying.",
       "difficulty": 2.45,
-      "sources": ["os-forces"]
+      "sources": ["acs-water", "purdue-forces"]
     },
     {
       "id": "check-polymer",
@@ -461,7 +481,7 @@
       ],
       "explanation": "They carry the current safely into the ground.",
       "difficulty": 1.55,
-      "sources": ["os-solids"]
+      "sources": ["purdue-solids", "rsc-bonding"]
     },
     {
       "id": "check-hits",
@@ -493,7 +513,7 @@
       ],
       "explanation": "It was below the activation energy, or in the wrong position.",
       "difficulty": 1.55,
-      "sources": ["os-collision"]
+      "sources": ["rsc-rates", "purdue-activation"]
     },
     {
       "id": "check-warm-glow",
@@ -525,7 +545,7 @@
       ],
       "explanation": "The same amount of stuff reacts in less time.",
       "difficulty": 2.0,
-      "sources": ["os-collision"]
+      "sources": ["rsc-rates", "purdue-activation"]
     },
     {
       "id": "check-doubling",
@@ -613,7 +633,7 @@
       ],
       "explanation": "Each time the acid is twice as concentrated, the time is about cut in half.",
       "difficulty": 2.45,
-      "sources": ["os-collision"]
+      "sources": ["rsc-rates", "purdue-activation"]
     },
     {
       "id": "check-surface",
@@ -645,7 +665,7 @@
       ],
       "explanation": "The powder has the most surface, so there are the most hits.",
       "difficulty": 1.55,
-      "sources": ["os-factors"]
+      "sources": ["rsc-rates"]
     },
     {
       "id": "check-platinum",
@@ -677,7 +697,7 @@
       ],
       "explanation": "It speeds up the reaction and is not used up.",
       "difficulty": 2.0,
-      "sources": ["os-catalysis"]
+      "sources": ["purdue-activation"]
     },
     {
       "id": "check-evidence",
@@ -711,13 +731,48 @@
       "difficulty": 2.45
     },
     {
+      "id": "check-faster-two",
+      "type": "multi",
+      "skills": ["science.matter.reaction-rates"],
+      "prompt": "A powder fizzes in an acid. Which changes make this reaction *faster*? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use warmer acid."
+        },
+        {
+          "id": "b",
+          "text": "Use a more concentrated acid."
+        },
+        {
+          "id": "c",
+          "text": "Press the powder into one hard lump first.",
+          "feedback": "Then fewer particles are at the surface."
+        },
+        {
+          "id": "d",
+          "text": "Add water to the acid.",
+          "feedback": "Then the acid is less concentrated. Are there more hits, or fewer?"
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "What makes particles hit each other more often, or harder?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In warmer acid, the hits are harder and more frequent. In a more concentrated acid, there are more particles that can hit the powder.",
+      "difficulty": 2.0
+    },
+    {
       "id": "check-converter",
       "type": "task",
       "skills": ["science.matter.reaction-rates"],
       "prompt": "Show what you know about the converter, with no hints.",
       "explanation": "In the cut-open view, you can reach the rear honeycomb. In this model, fuel and oxygen react there, in step 4, “Add oxygen”. At 325 °C, the model changes 80% of the gas.",
       "difficulty": 2.0,
-      "points": 3,
+      "points": 1,
       "goal": "Cut the converter open. Look closely at the block in which fuel and oxygen react. Set the temperature at which the model changes 80% of the gas. Last, set the step in which unburnt fuel reacts with oxygen.",
       "materials": [
         {

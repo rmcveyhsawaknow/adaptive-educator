@@ -122,7 +122,7 @@ if (viewControl?.type === 'choice')
     )
 
 const steps = group('How it works, step by step')
-MODEL.steps!.forEach((step, index) =>
+MODEL.steps?.forEach((step, index) =>
   toggle(
     steps,
     `${index + 1} ${step.name}`,

@@ -1,7 +1,7 @@
 # Review of Research and present
 
 - Verdict: passed
-- Fingerprint: 89cebd7ecbdbc338
+- Fingerprint: 83ca58d51ec07631
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -14,7 +14,7 @@
 - [x] Reading level, text length and new words fit the age band. Grade 0.5 to 2.7, and 7.6 in one industry example by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
-- [x] Assessment items cover every skill at three difficulties, and none gives away another. Sixteen and ten questions for the two skills
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. Ten to 17 questions for each skill
 - [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
 - [x] The whole course was finished in 3D
 - [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: corrections after the state evaluation. Every change was read again and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/297#issuecomment-8183680804).

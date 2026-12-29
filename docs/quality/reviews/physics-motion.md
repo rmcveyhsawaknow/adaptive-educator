@@ -1,8 +1,8 @@
 # Review of Physics: motion and momentum
 
 - Verdict: passed
-- Fingerprint: 67140706468aeeed
-- Reviewed: 2026-12-28
+- Fingerprint: 67969b803c03ae36
+- Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed for this course. The owner signed off the helmet sentences in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/218#issuecomment-8159861928)
 
@@ -11,10 +11,10 @@
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/302#issuecomment-8162322532)
 - [x] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. HS-PS2-1, HS-PS2-2, HS-PS2-3 and HS-PS4-1
-- [x] Reading level, text length and new words fit the age band. Grade 1.1 to 2.6 by Flesch-Kincaid
+- [x] Reading level, text length and new words fit the age band. Grade 0.8 to 3.7 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. Nothing in the lab can hurt. The advice on helmets, seat belts and the egg capsule matches its sources
-- [x] Assessment items cover every skill at three difficulties, and none gives away another. Five to eleven questions for each skill, and one task with the helmet
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. Five to eleven questions for each skill, the task included
 - [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
 - [x] The whole course was finished in 3D
 - [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
@@ -35,3 +35,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - The study model of a bike helmet has its own review.
 - 2026-12-28: three industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
+- 2026-12-29: corrections after the state evaluation (#1064, #1065). Every change was read again, every new source was opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/302#issuecomment-8183026640).

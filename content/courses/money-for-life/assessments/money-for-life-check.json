@@ -1,13 +1,39 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "money-for-life-check",
-  "minutes": 46,
+  "minutes": 48,
   "title": "Show what you can do",
-  "summary": "Twenty questions about budgets, choices at the margin, indicators and trade, and one task at the ship.",
+  "summary": "Twenty-one questions about budgets, choices at the margin, indicators and trade, and one task at the ship.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "personal-budget",
+      "title": "Budgets",
+      "domains": ["social-studies.economics.personal-budget"],
+      "floor": 0.25
+    },
+    {
+      "id": "marginal-choices",
+      "title": "Choices about one more",
+      "domains": ["social-studies.economics.marginal-choices"],
+      "floor": 0.15
+    },
+    {
+      "id": "economic-indicators",
+      "title": "Indicators",
+      "domains": ["social-studies.economics.economic-indicators"],
+      "floor": 0.15
+    },
+    {
+      "id": "global-trade",
+      "title": "Trade",
+      "domains": ["social-studies.economics.global-trade"],
+      "floor": 0.12
+    }
+  ],
   "items": [
     {
       "id": "check-aside",
@@ -251,7 +277,7 @@
       ],
       "explanation": "If prices rose by 9%, too, nothing more was made.",
       "difficulty": 1.85,
-      "sources": ["os-gdp"]
+      "sources": ["imf-gdp"]
     },
     {
       "id": "check-basket",
@@ -371,7 +397,7 @@
       ],
       "explanation": "GDP counts what is made and sold, and not what is used up.",
       "difficulty": 2.3,
-      "sources": ["os-gdp"]
+      "sources": ["imf-gdp"]
     },
     {
       "id": "check-give-up",
@@ -403,7 +429,7 @@
       ],
       "explanation": "Trade helps when the two give up different amounts. If they give up the same, nobody can offer a better price.",
       "difficulty": 1.85,
-      "sources": ["os-trade"]
+      "sources": ["imf-trade"]
     },
     {
       "id": "check-comparative",
@@ -563,7 +589,7 @@
       "id": "check-resources",
       "type": "choice",
       "skills": ["social-studies.economics.global-trade"],
-      "prompt": "A country lets foreign companies cut wood in its forests. The government earns money. The villages lose the wood that they cook and build with. (The numbers are made up.) What does this show?",
+      "prompt": "A country lets foreign companies cut wood in its forests. The government earns money. The villages lose the wood that they cook and build with. (This example is made up.) What does this show?",
       "options": [
         {
           "id": "a",
@@ -622,13 +648,48 @@
       "difficulty": 1.85
     },
     {
+      "id": "check-tariff-two",
+      "type": "multi",
+      "skills": ["social-studies.economics.global-trade"],
+      "prompt": "A country puts a new tax on bicycles from abroad. Which groups *lose* money because of this? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "families who buy bicycles"
+        },
+        {
+          "id": "b",
+          "text": "stores that sell bicycles from abroad"
+        },
+        {
+          "id": "c",
+          "text": "bicycle factories in the country",
+          "feedback": "They can sell more, or at a higher price."
+        },
+        {
+          "id": "d",
+          "text": "the government of the country",
+          "feedback": "It gets the money from the tax."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Who pays the higher price? Who gets money?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Bicycles from abroad cost more, so families pay more and these stores sell less. The factories at home and the government gain.",
+      "difficulty": 2.3
+    },
+    {
       "id": "check-the-ship",
       "type": "task",
       "skills": ["social-studies.economics.marginal-choices"],
       "prompt": "Use the ship to decide, with no hints.",
       "explanation": "With 8,000 containers, the trip costs \\$4,400,000 and brings \\$5,600,000. This is a gain of \\$1,200,000. Each further thousand adds \\$300,000 in cost and \\$700,000 in income, so the gain grows by \\$400,000.",
       "difficulty": 2.3,
-      "points": 3,
+      "points": 1,
       "goal": "Make the outer parts of the ship transparent. Look closely at the part that turns fuel into motion. Then set the number of containers so that the income is \\$1,200,000 larger than the cost.",
       "materials": [
         {

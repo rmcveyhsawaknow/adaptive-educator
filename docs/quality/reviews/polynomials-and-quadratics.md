@@ -1,7 +1,7 @@
 # Review of Polynomials and quadratics
 
 - Verdict: passed
-- Fingerprint: be11833b10a5f52b
+- Fingerprint: b41c3355091bf7d2
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -10,11 +10,11 @@
 
 - [x] Every fact was found in its cited source, and every link opens. The OpenStax links are the exception. They were not opened (#701), and what they stand for was worked out by hand or found elsewhere. Read through a tool that sums up pages. A few right facts go beyond their source. They are named in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/287#issuecomment-8171708835)
 - [x] Every answer, wrong option, number and lab range was worked out again
-- [x] Every standard named is taught and tested, and quoted only where its license allows. HSA.APR.A.1, HSA.REI.B.4, HSA.SSE.B.3.a, HSA.SSE.B.3.b, HSF.IF.C.7 and HSF.IF.C.8.a
+- [x] Every standard named is taught and tested, and quoted only where its license allows. HSA.APR.A.1, HSA.REI.B.4, HSA.SSE.B.3.a, HSA.SSE.B.3.b, HSF.IF.C.7.a and HSF.IF.C.8.a
 - [x] Reading level, text length and new words fit the age band. Grade 0.6 to 3.3 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
-- [x] Assessment items cover every skill at three difficulties, and none gives away another. Five, eight and seven questions for the three skills
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. Five to eight questions for each skill
 - [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
 - [x] The whole course was finished in 3D
 - [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: corrections after the state evaluation. Every change was read again, every new source was opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/287#issuecomment-8183677880).
