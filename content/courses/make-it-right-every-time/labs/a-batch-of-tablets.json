@@ -1,0 +1,459 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-batch-of-tablets",
+  "minutes": 36,
+  "title": "A batch of tablets",
+  "summary": "Gown for the cleanroom, open the press, run a batch of 500 mg tablets, test the sample and decide what the batch is worth.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "practical.pharma-work.good-practice",
+    "practical.pharma-work.powder-to-tablet",
+    "practical.pharma-work.batch-release"
+  ],
+  "difficulty": 3.2,
+  "sources": ["cfr-211-28", "cfr-211-110", "cfr-211-192", "fda-dissolution"],
+  "place": {
+    "room": "cleanroom",
+    "bay": "gowning-room"
+  },
+  "goal": "All numbers are made up, and the room is not a real plant. Do parts 1 to 5 in order.\n\n1. *Dress.* Put the seven garments on in the order the room asks for, and wash your hands for at least 20 seconds where that belongs.\n2. *Look inside.* A model of the press stands on its own stand beside the press. Cut it open. Look closely at the part that takes off the powder standing above the bore. Then set the step whose text tells how the tablet is lifted to the top of the table.\n3. *Set the press.* The powder holds 50 mg for each millimeter of depth, and the batch asks for 500 mg. Set the fill depth for that weight, a force between 7 and 12 kilonewtons, and a speed of 50 turns a minute or less. Switch the press on and take a sample of 20 tablets with the tray.\n4. *Test them.* Carry the tray to the quality bench. Weigh the sample, break a tablet, set the dissolution tester to 30 minutes and read it.\n5. *Decide and finish.* Set the decision in the batch record, switch the press off, put the tray down and take your gloves off.",
+  "materials": [
+    {
+      "id": "press",
+      "name": "Tablet press",
+      "equipment": "tablet-press",
+      "values": {
+        "seed": 7
+      }
+    },
+    {
+      "id": "model",
+      "name": "Tablet press cut open",
+      "equipment": "study-model",
+      "model": "rotary-press"
+    },
+    {
+      "id": "tray",
+      "name": "Sample tray",
+      "equipment": "sample-tray"
+    },
+    {
+      "id": "scale",
+      "name": "Tablet scale",
+      "equipment": "tablet-scale"
+    },
+    {
+      "id": "breaker",
+      "name": "Hardness tester",
+      "equipment": "hardness-tester"
+    },
+    {
+      "id": "bath",
+      "name": "Dissolution tester",
+      "equipment": "dissolution-tester"
+    },
+    {
+      "id": "record",
+      "name": "Batch record",
+      "equipment": "batch-record"
+    },
+    {
+      "id": "shoe-covers",
+      "name": "Shoe covers",
+      "equipment": "shoe-covers"
+    },
+    {
+      "id": "hair-net",
+      "name": "Hair net",
+      "equipment": "hair-net"
+    },
+    {
+      "id": "hand-sink",
+      "name": "Hand sink",
+      "equipment": "hand-sink"
+    },
+    {
+      "id": "face-mask",
+      "name": "Face mask",
+      "equipment": "face-mask"
+    },
+    {
+      "id": "coverall",
+      "name": "Coverall",
+      "equipment": "coverall"
+    },
+    {
+      "id": "clean-boots",
+      "name": "Clean boots",
+      "equipment": "clean-boots"
+    },
+    {
+      "id": "goggles",
+      "name": "Goggles",
+      "equipment": "goggles"
+    },
+    {
+      "id": "clean-gloves",
+      "name": "Clean gloves",
+      "equipment": "clean-gloves"
+    }
+  ],
+  "stages": [
+    {
+      "id": "gown-stage",
+      "title": "Dress for the room",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "shoes",
+          "instruction": "Put the shoe covers on.",
+          "action": "wear",
+          "target": "shoe-covers",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are the first thing in the room.",
+          "feedback": "Nothing clean goes on over outdoor shoes."
+        },
+        {
+          "id": "hair",
+          "instruction": "Put the hair net on.",
+          "action": "wear",
+          "target": "hair-net",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It goes on while your hands are still dirty.",
+          "feedback": "Hair comes off a person all day, so it is covered early."
+        },
+        {
+          "id": "wash",
+          "instruction": "Wash your hands for at least 20 seconds.",
+          "action": "set",
+          "target": "hand-sink",
+          "check": {
+            "type": "range",
+            "property": "seconds",
+            "min": 20,
+            "max": 120,
+            "unit": "s"
+          },
+          "hint": "The sink has a setting for how long you wash.",
+          "feedback": "Touching shoes and hair leaves your hands dirty.",
+          "stays": true
+        },
+        {
+          "id": "mask",
+          "instruction": "Put the face mask on.",
+          "action": "wear",
+          "target": "face-mask",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is the first clean thing.",
+          "feedback": "Clean things go on only after the hands are washed."
+        },
+        {
+          "id": "suit",
+          "instruction": "Put the coverall on.",
+          "action": "wear",
+          "target": "coverall",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It covers the clothes you came in.",
+          "feedback": "The coverall goes over everything you wore in."
+        },
+        {
+          "id": "boots",
+          "instruction": "Put the clean boots on.",
+          "action": "wear",
+          "target": "clean-boots",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They go on over the shoe covers.",
+          "feedback": "The boots come after the coverall, not before it."
+        },
+        {
+          "id": "eyes",
+          "instruction": "Put the goggles on.",
+          "action": "wear",
+          "target": "goggles",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are the last thing before the gloves.",
+          "feedback": "Goggles go on before the gloves, while your fingers are free."
+        },
+        {
+          "id": "hands",
+          "instruction": "Put the gloves on.",
+          "action": "wear",
+          "target": "clean-gloves",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are the last of the seven.",
+          "feedback": "The gloves go on last, over the sleeves of the coverall."
+        }
+      ]
+    },
+    {
+      "id": "model-stage",
+      "title": "Look inside the press",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Go to the model stand, and cut the model of the press open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "find-scraper",
+          "instruction": "Look closely at the part that takes off the powder standing above the bore.",
+          "action": "inspect",
+          "target": "model-scraper",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Follow the table round from the hopper, to where the bed of powder ends.",
+          "feedback": "It is a blade, not a wheel and not a box.",
+          "find": true
+        },
+        {
+          "id": "eject-step",
+          "instruction": "Set the step whose text tells how the tablet is lifted to the top of the table.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "The six steps follow one die through a turn.",
+          "feedback": "A cam pushes the lower punch up until its face is level with the table."
+        }
+      ]
+    },
+    {
+      "id": "run-stage",
+      "title": "Run a batch",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-fill",
+          "instruction": "Set the fill depth for a tablet of 500 mg, with a powder that holds 50 mg for each millimeter.",
+          "action": "set",
+          "target": "press",
+          "check": {
+            "type": "range",
+            "property": "fill",
+            "min": 9.6,
+            "max": 10.4,
+            "unit": "mm"
+          },
+          "hint": "Divide the weight you want by what one millimeter holds.",
+          "feedback": "500 ÷ 50 = 10 millimeters.",
+          "stays": true
+        },
+        {
+          "id": "set-force",
+          "instruction": "Set the force between 7 and 12 kilonewtons.",
+          "action": "set",
+          "target": "press",
+          "check": {
+            "type": "range",
+            "property": "force",
+            "min": 7,
+            "max": 12,
+            "unit": "kN"
+          },
+          "hint": "The force is the second setting of the press.",
+          "feedback": "It starts at 20 kilonewtons, which presses these tablets too hard.",
+          "stays": true
+        },
+        {
+          "id": "set-speed",
+          "instruction": "Set the speed to 50 turns a minute or less.",
+          "action": "set",
+          "target": "press",
+          "check": {
+            "type": "range",
+            "property": "speed",
+            "min": 20,
+            "max": 50,
+            "unit": "turns/min"
+          },
+          "hint": "The speed is the last setting of the press.",
+          "feedback": "At 80 turns a minute too many tablets fall outside the weight band.",
+          "stays": true
+        },
+        {
+          "id": "switch-on",
+          "instruction": "Switch the press on.",
+          "action": "switch-on",
+          "target": "press",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The press has a switch of its own.",
+          "feedback": "The press stays off until you are dressed for the room."
+        },
+        {
+          "id": "sample",
+          "instruction": "Take a sample of 20 tablets with the tray.",
+          "action": "use",
+          "target": "press",
+          "with": "tray",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Pick the tray up first, then hold it to the press.",
+          "feedback": "The tray takes the tablets as the press is making them now."
+        }
+      ]
+    },
+    {
+      "id": "bench-stage",
+      "title": "Test the sample",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "weigh",
+          "instruction": "Carry the tray to the quality bench and weigh the sample.",
+          "action": "measure",
+          "target": "scale",
+          "with": "tray",
+          "check": {
+            "type": "range",
+            "property": "outside",
+            "min": 0,
+            "max": 2
+          },
+          "hint": "Hold the tray to the scale.",
+          "feedback": "At most 2 of the 20 may be more than 5% from the average."
+        },
+        {
+          "id": "break",
+          "instruction": "Break a tablet in the hardness tester.",
+          "action": "measure",
+          "target": "breaker",
+          "with": "tray",
+          "check": {
+            "type": "range",
+            "property": "hardness",
+            "min": 70,
+            "max": 120,
+            "unit": "N"
+          },
+          "hint": "Hold the tray to the hardness tester.",
+          "feedback": "This batch asks for a breaking force between 70 and 120 newtons."
+        },
+        {
+          "id": "set-time",
+          "instruction": "Set the dissolution tester to 30 minutes.",
+          "action": "set",
+          "target": "bath",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 30
+          },
+          "hint": "The tester has a setting for the time.",
+          "feedback": "The limit of this batch is written for 30 minutes.",
+          "stays": true
+        },
+        {
+          "id": "dissolve",
+          "instruction": "Read the dissolution tester with the tray.",
+          "action": "measure",
+          "target": "bath",
+          "with": "tray",
+          "check": {
+            "type": "range",
+            "property": "dissolved",
+            "min": 80,
+            "max": 100,
+            "unit": "%"
+          },
+          "hint": "Hold the tray to the tester, as you did at the scale.",
+          "feedback": "At least 80% of the slowest tablet has to be dissolved by then."
+        }
+      ]
+    },
+    {
+      "id": "decide-stage",
+      "title": "Decide and finish",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "decide",
+          "instruction": "Set the decision in the batch record.",
+          "action": "set",
+          "target": "record",
+          "check": {
+            "type": "equals",
+            "property": "decision",
+            "value": "release"
+          },
+          "hint": "The record shows the limits and the results side by side.",
+          "feedback": "Every result is inside its limit and the run is complete, so this batch is released.",
+          "stays": true
+        },
+        {
+          "id": "switch-off",
+          "instruction": "Switch the press off.",
+          "action": "switch-off",
+          "target": "press",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The press has a switch of its own.",
+          "feedback": "Nothing is left running when you leave the room."
+        },
+        {
+          "id": "tray-down",
+          "instruction": "Put the tray down.",
+          "action": "place",
+          "target": "tray",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It belongs in the room, not in your hand.",
+          "feedback": "The tray stays in the room with its sample."
+        },
+        {
+          "id": "gloves-off",
+          "instruction": "Take your gloves off.",
+          "action": "place",
+          "target": "clean-gloves",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The garments come off the other way round.",
+          "feedback": "The gloves come off first, and only after the press is off."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 36,
+    "passScore": 0.7
+  }
+}

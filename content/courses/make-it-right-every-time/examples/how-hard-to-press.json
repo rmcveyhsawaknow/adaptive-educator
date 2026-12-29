@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "how-hard-to-press",
+  "title": "How hard should we press our catalyst pellets?",
+  "industry": "chemicals-materials",
+  "skills": ["practical.pharma-work.powder-to-tablet"],
+  "scenario": "A chemicals plant in Belgium presses catalyst pellets on the same kind of machine, for customers across Europe. Soft pellets break in the drum on the way. Pellets pressed very hard are too dense, and the customer rejects them for reacting too slowly.",
+  "input": {
+    "ask": "At what force do we press?",
+    "options": [
+      {
+        "label": "6 kN",
+        "result": 78000,
+        "familiar": 78000,
+        "says": "Many pellets break on the way. Nothing is too dense, so both ways agree."
+      },
+      {
+        "label": "10 kN",
+        "result": 94000,
+        "familiar": 94000,
+        "says": "Few break and none is too dense. This is the best the plant can do."
+      },
+      {
+        "label": "16 kN",
+        "result": 88000,
+        "familiar": 96000,
+        "says": "Hardly any break now, but some are rejected for being too dense."
+      },
+      {
+        "label": "24 kN",
+        "result": 70000,
+        "familiar": 98000,
+        "says": "Almost nothing breaks, and the two ways are now far apart."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Pellets accepted from a batch of 100,000",
+    "unit": "pellets",
+    "better": "more"
+  },
+  "method": {
+    "name": "Count both ways a pellet is lost",
+    "about": "Take off the broken ones and the ones rejected as too dense."
+  },
+  "familiar": {
+    "name": "Count only the broken ones",
+    "about": "Take off the pellets that break on the way and keep the rest."
+  },
+  "leavesOut": [
+    "The drum and the journey are rougher for some customers than for others.",
+    "A different binder would change both effects.",
+    "The plant is paid for pellets, not for the force it used."
+  ],
+  "numbers": "made-up"
+}
