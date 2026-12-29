@@ -4,6 +4,7 @@ import {
   CELL,
   cargoAt,
   copyAt,
+  copyScale,
   ER,
   erAt,
   finishedAt,
@@ -13,8 +14,11 @@ import {
   grownAt,
   NUCLEUS,
   POTASSIUM,
+  secondAt,
   secondVesicle,
   SODIUM,
+  staysAt,
+  VESICLE,
 } from '../../art/study/animal-cell-motion'
 import model from '../../content/models/animal-cell.json'
 
@@ -52,6 +56,18 @@ describe('the animal cell', () => {
     expect(finishedAt(at('finish'))).toBeGreaterThan(0.8)
     expect(cargoAt(at('release'))[0]).toBeGreaterThan(CELL.x)
     expect(erAt(0)[1]).toBeCloseTo(NUCLEUS.y, 9)
+  })
+
+  it('ends as it starts', () => {
+    expect(copyScale(0)).toBe(0)
+    expect(copyScale(1)).toBe(0)
+    expect(grownAt(0)).toBe(0)
+    expect(staysAt(1)).toBe(0)
+  })
+
+  it('keeps the second vesicle at the membrane as it melts in', () => {
+    for (const phase of [0.88, 0.9, 0.93])
+      expect(secondAt(phase)[0] + VESICLE * secondVesicle(phase)).toBeCloseTo(CELL.x - 0.0018, 6)
   })
 
   it('moves three sodium ions out and two potassium ions in for each ATP', () => {

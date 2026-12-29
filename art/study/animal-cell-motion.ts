@@ -58,6 +58,11 @@ export const COPY_WAY: readonly Spot[] = [
 ]
 export const copyAt = (phase: number) => onWay(COPY_WAY, ramp(phase, 0.02, 0.17))
 
+/** It goes lengthwise through the pore, and then lies along the sac. In degrees */
+export const copyTurn = (phase: number) => -90 + 124 * ramp(phase, 0.095, 0.16)
+/** The copy is worn out after some time. */
+export const copyScale = (phase: number) => ramp(phase, 0, 0.02) * (1 - ramp(phase, 0.45, 0.5))
+
 // --- The protein grows inside the sac, slides to its end, and goes on in a vesicle.
 export const BUD = erAt(ER.from - 8)
 export const GATE: Spot = [GOLGI.x - GOLGI.radii[0]! - 0.004, GOLGI.y + 0.002, 0]
@@ -75,6 +80,11 @@ export function cargoAt(phase: number): Spot {
 /** How large each of the two vesicles is, as a share */
 export const firstVesicle = (phase: number) => ramp(phase, 0.42, 0.46) * (1 - ramp(phase, 0.575, 0.595))
 export const secondVesicle = (phase: number) => ramp(phase, 0.7, 0.74) * (1 - ramp(phase, 0.88, 0.95))
+/** It lies against the cell membrane as it gets smaller and melts in. */
+export const secondAt = (phase: number): Spot =>
+  phase < 0.86 ? cargoAt(phase) : [CELL.x - 0.0018 - VESICLE * secondVesicle(phase), GOLGI.y, 0]
+/** At the end the protein is gone, so that the story can start again. */
+export const staysAt = (phase: number) => 1 - ramp(phase, 0.97, 1)
 /** The Golgi puts the last touch on the protein. */
 export const finishedAt = (phase: number) => ramp(phase, 0.61, 0.69)
 

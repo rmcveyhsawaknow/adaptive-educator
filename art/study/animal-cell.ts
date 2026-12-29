@@ -3,6 +3,7 @@
 import {
   ExtrudeGeometry,
   Path,
+  Quaternion,
   Shape,
   SphereGeometry,
   TorusGeometry,
@@ -13,6 +14,8 @@ import {
   CELL,
   cargoAt,
   copyAt,
+  copyScale,
+  copyTurn,
   ER,
   erAt,
   finishedAt,
@@ -24,7 +27,9 @@ import {
   NUCLEUS,
   RIBOSOME_OUT,
   SEAT,
+  secondAt,
   secondVesicle,
+  staysAt,
   VESICLE,
   type Spot,
 } from './animal-cell-motion.ts'
@@ -100,8 +105,8 @@ export function build(tier: Tier): StudySource {
   const thread: Point[] = Array.from({ length: by(24, 40, 60) }, (_, i, all = by(24, 40, 60)) => {
     const t = i / (all - 1)
     return [
-      NUCLEUS.x + 0.026 * sin(2 * PI * 2.3 * t + 0.4) * (0.55 + 0.45 * cos(2 * PI * 1.1 * t)),
-      NUCLEUS.y + 0.026 * cos(2 * PI * 3.1 * t),
+      NUCLEUS.x + 0.023 * sin(2 * PI * 2.3 * t + 0.4) * (0.55 + 0.45 * cos(2 * PI * 1.1 * t)),
+      NUCLEUS.y + 0.023 * cos(2 * PI * 3.1 * t),
       -0.008 - 0.012 * (0.5 + 0.5 * sin(2 * PI * 1.7 * t)),
     ]
   })
@@ -191,7 +196,7 @@ export function build(tier: Tier): StudySource {
     [-0.082, 0.047, -0.012],
   )
   pipe([-0.066, 0.043, -0.01], [-0.058, 0.034, -0.014], [-0.043, 0.031, -0.018], [-0.03, 0.036, -0.02])
-  pipe([-0.052, 0.049, -0.008], [-0.042, 0.043, -0.016], [-0.036, 0.036, -0.02], [-0.03, 0.036, -0.02])
+  pipe([-0.052, 0.049, -0.008], [-0.045, 0.04, -0.016], [-0.036, 0.036, -0.02], [-0.03, 0.036, -0.02])
   pipe([-0.082, 0.047, -0.012], [-0.08, 0.037, -0.018], [-0.069, 0.032, -0.02], [-0.058, 0.034, -0.014])
 
   const stack = body('golgi')
@@ -238,8 +243,8 @@ export function build(tier: Tier): StudySource {
   cristae.push([WIDE - 0.0022, LONG - 0.0062], [0, LONG - 0.0024])
   const places: [Point, number][] = [
     [[0.032, 0.047, 0], 0.25],
-    [[-0.003, 0.176, -0.012], -0.35],
-    [[0.072, 0.158, -0.016], -0.75],
+    [[0.012, 0.176, -0.012], -0.7],
+    [[0.074, 0.161, -0.016], -0.65],
   ]
   for (const [at, turn] of places) {
     mito(put(lathe(skin(LONG, WIDE), by(8, 24, 40)).rotateZ(PI / 2), at, turn), 'membrane', COLORS.mito, {
@@ -327,21 +332,27 @@ export function build(tier: Tier): StudySource {
       body('vesicles', name, true)(wall, 'membrane', COLORS.vesicle, { smooth: true })
 
   const at = ([x, y, z]: Spot) => new Vector3(x, y, z)
+  const turned = (degrees: number) => new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), degrees * RAD)
   const size = (s: number) => new Vector3(s, s, s)
   const pose = (phase: number) => {
     const where = at(cargoAt(phase))
     const grown = grownAt(phase)
     const done = finishedAt(phase)
+    const stays = staysAt(phase)
     const [one, two] = [firstVesicle(phase), secondVesicle(phase)]
     // Inside a flat sac, the protein lies close together. In a vesicle, it has room.
-    const room = 0.62 + 0.38 * Math.max(one, two, phase > 0.88 ? 1 : 0)
+    const room = 0.55 + 0.45 * Math.max(one, two, phase > 0.88 ? 1 : 0)
     const poses: Record<string, Pose> = {
-      copy: { position: at(copyAt(phase)), scale: size(1) },
-      protein: grown > 0.02 ? { position: where, scale: size(grown * room) } : HIDDEN,
-      tags: done > 0.02 ? { position: where, scale: size(room * (0.7 + 0.3 * done)) } : HIDDEN,
+      copy: {
+        position: at(copyAt(phase)),
+        rotation: turned(copyTurn(phase)),
+        scale: size(copyScale(phase)),
+      },
+      protein: grown * stays > 0.02 ? { position: where, scale: size(grown * room * stays) } : HIDDEN,
+      tags:
+        done * stays > 0.02 ? { position: where, scale: size(room * (0.7 + 0.3 * done) * stays) } : HIDDEN,
       first: one > 0.02 ? { position: where, scale: size(one) } : HIDDEN,
-      second:
-        two > 0.02 ? { position: phase > 0.86 ? at(cargoAt(0.86)) : where, scale: size(two) } : HIDDEN,
+      second: two > 0.02 ? { position: at(secondAt(phase)), scale: size(two) } : HIDDEN,
     }
     return poses
   }

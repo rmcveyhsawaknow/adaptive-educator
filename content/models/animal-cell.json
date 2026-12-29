@@ -147,7 +147,7 @@
       "about": "Pink balls. Each one is a finished chain that has folded up. The green dots are what the Golgi adds.",
       "layer": "inside",
       "group": "cargo",
-      "sources": ["rough", "golgi"]
+      "sources": ["insulin", "golgi"]
     },
     {
       "id": "vesicles",
@@ -174,7 +174,7 @@
       "body": "A ribosome on the rough ER reads the copy. The new protein grows into the hollow space of the sac, and folds there.",
       "parts": ["ribosomes", "copy", "rough-er", "protein"],
       "at": 0.3,
-      "sources": ["rough", "nigms"]
+      "sources": ["rough", "nigms", "insulin"]
     },
     {
       "id": "to-golgi",
@@ -189,7 +189,7 @@
       "name": "The Golgi finishes and sorts",
       "body": "The protein passes through the stack. The Golgi changes it, for example by adding sugar, and sorts it by where it has to go.",
       "parts": ["golgi", "protein"],
-      "at": 0.68,
+      "at": 0.671,
       "sources": ["golgi", "nigms"]
     },
     {
@@ -205,7 +205,7 @@
       "name": "Out of the cell",
       "body": "The vesicle melts into the cell membrane, and the protein is outside. The skin of the vesicle becomes a part of the cell membrane.",
       "parts": ["vesicles", "protein", "cell-membrane"],
-      "at": 0.915,
+      "at": 0.93,
       "sources": ["nigms"]
     }
   ],
@@ -249,15 +249,17 @@
   ],
   "simplifies": [
     "The parts do not have their true sizes. Ribosomes, the copy, the protein and the pumps are far too large here.",
-    "A real cell is packed full, with billions of proteins and often hundreds of mitochondria. Only a few are drawn, so that you can see through.",
+    "A real cell is packed full, with billions of proteins and often hundreds of mitochondria. Some parts are left out, such as the centrosome.",
     "Colors are chosen to tell the parts apart. Most parts of a cell have no color.",
-    "Only one copy, one ribosome and three proteins move. In truth, many are on their way at the same time.",
+    "One copy and three proteins move. A real ribosome builds one chain at a time, and many are at work at once. Many also float free.",
     "The rough ER is one connected space, and it is joined to the wall of the nucleus. Here it is drawn as six separate sacs.",
-    "The nucleus has a double wall. Here it is drawn as one.",
+    "The nucleus has a double wall. Here it is one, and it is closed inside the rings of the pores. The DNA is one thread here, and 46 in a human cell.",
     "How a protein gets through the stack of the Golgi is still being studied. Here it simply moves straight through the sacs.",
-    "The cell membrane does not open in the picture when the vesicle melts into it.",
+    "No sac and no membrane opens in the picture when a vesicle leaves or arrives. The last vesicle shrinks. In truth, its skin opens and spreads into the cell membrane.",
+    "The first sugars are added in the ER. Here only the Golgi adds any.",
     "The story takes some seconds here. In a cell, it takes much longer.",
-    "The setting is not shown in the picture. The ions of the pump are too small to see."
+    "The setting is not shown in the picture. The ions of the pump are too small to see.",
+    "Simpler devices show fewer ribosomes, pores and folds."
   ],
   "sources": [
     {
@@ -305,6 +307,15 @@
       ]
     },
     {
+      "id": "insulin",
+      "title": "Biosynthesis, structure, and folding of the insulin precursor protein",
+      "publisher": "National Library of Medicine, PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7476993",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Proinsulin folding in the ER involves the establishment of three disulfide bonds"]
+    },
+    {
       "id": "nucleolus",
       "title": "Nucleolus",
       "publisher": "National Human Genome Research Institute",
@@ -316,13 +327,11 @@
     {
       "id": "membrane",
       "title": "Physiology, Membrane",
-      "publisher": "StatPearls, National Library of Medicine",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK538211/",
+      "publisher": "StatPearls",
+      "url": "https://www.statpearls.com/point-of-care/24946",
       "accessed": "2026-12-29",
       "use": "reference",
-      "quotes": [
-        "using one ATP to pump three sodium (Na) ions extracellularly and two potassium (K) ions intracellularly"
-      ]
+      "quotes": ["pump 3 sodium (Na) ions extracellularly and 2 potassium (K) ions intracellularly"]
     }
   ]
 }
