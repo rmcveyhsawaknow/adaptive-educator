@@ -139,14 +139,14 @@ export function build(tier: Tier): StudySource {
   const loop = body('pipes', 'pipes', true)
   const feed = body('feed', 'feed', true)
   const lay = (put: typeof loop, line: readonly (readonly [number, number])[], color = COLORS.pipe) =>
-    put(pipe(line, BORE, PIPE, by(10, 20, 32)), 'machined', color)
+    put(pipe(line, BORE, PIPE, by(9, 20, 32)), 'machined', color)
   const fine = (from: number, to: number, y: number, count: number) =>
     Array.from({ length: count + 1 }, (_, i) => [from + ((to - from) * i) / count, y] as const)
   // From the pump to the reactor. The hole below lets the gas down into the neck.
   const many = by(11, 44, 90)
   loop(
     open(
-      pipe(fine(PUMP.x - 0.0155, FEED + 0.03, TOP, many), BORE, PIPE, by(10, 24, 36)),
+      pipe(fine(PUMP.x - 0.0155, FEED + 0.03, TOP, many), BORE, PIPE, by(9, 24, 36)),
       (x, y, z) => y < TOP - 0.003 && hypot(x - REACTOR.x, z) < BORE,
     ),
     'machined',
@@ -172,7 +172,7 @@ export function build(tier: Tier): StudySource {
       ],
       BORE,
       0.0125,
-      by(12, 28, 48),
+      by(11, 28, 48),
     ),
     'machined',
     0xc79a3a,
@@ -223,9 +223,9 @@ export function build(tier: Tier): StudySource {
     const grain = (radius: number) =>
       by(0, 1, 1) ? new IcosahedronGeometry(radius, 0) : new OctahedronGeometry(radius, 0)
     const size = by(0.0034, 0.0025, 0.002)
-    for (let layer = 0; layer < by(2, 3, 4); layer++)
+    for (let layer = 0; layer < by(1, 3, 4); layer++)
       for (let ring = 0; ring * size * 2 < REACTOR.inner - size * 1.4; ring++) {
-        const count = Math.max(1, Math.floor(ring * PI))
+        const count = Math.max(1, Math.floor(ring * PI * by(1.8, 1, 1)))
         for (let i = 0; i < count; i++) {
           const a = ((i + 0.5 * (layer % 2) + 0.3 * next()) / count) * 2 * PI
           const [x, z] = [cos(a) * ring * size * 2, sin(a) * ring * size * 2]
@@ -264,7 +264,7 @@ export function build(tier: Tier): StudySource {
         [last[0], COOLER.y - 0.004, -0.04],
       ]),
       0.0021,
-      by(52, 160, 320),
+      by(46, 160, 320),
       by(5, 9, 14),
     ),
     'paint',
