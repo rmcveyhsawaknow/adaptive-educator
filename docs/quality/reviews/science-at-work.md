@@ -1,7 +1,7 @@
 # Review of Science at work
 
 - Verdict: passed
-- Fingerprint: 504c22d1c0d61b81
+- Fingerprint: 9626d351e377dd23
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/609#issuecomment-8166459988
@@ -32,4 +32,4 @@ The test question `check-word` said that a product which burns skin can carry th
 
 ## Later changes
 
-None.
+- 2026-12-29: the final test now asks for at least one right answer about each skill ([#1175](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1175)). Only the `parts` block was added. Each part names one skill of the course, and one right question reaches its floor. No question, answer or safety text changed. The test was played again in 3D and in the flat view, and it ends with a result for each part.
