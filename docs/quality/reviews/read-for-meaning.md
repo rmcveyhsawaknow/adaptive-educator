@@ -1,8 +1,8 @@
 # Review of Reading for meaning
 
 - Verdict: passed
-- Fingerprint: 4f93b6f1adf11923
-- Reviewed: 2026-12-27
+- Fingerprint: 8c5fbb5056cfeb54
+- Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -24,6 +24,10 @@
 
 | Place | What was wrong | Level | Fixed in |
 | --- | --- | --- | --- |
+| Lab "Evidence chart" | A wrong card on a claim was accepted | Stops release | [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993) |
+| Lesson "Point to the words" | While the options were rewritten, one said that bees live in hives, and called it true. Most kinds of bees live alone | Stops release | [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993) |
+| Lesson "Find the main idea" | In the same way, one option said that a seed bank got its samples back. The passage says that it asked for them | Stops release | [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993) |
+| Check | The length of an option gave the right answer away | Fix first | [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993) |
 
 ## Not checked
 
@@ -34,3 +38,4 @@
 ## Later changes
 
 - 2026-12-28: two industry examples, and the reason why the course has no study model. Every number was worked out again, and both were tried with the keyboard on a phone screen.
+- 2026-12-29, [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): the lab reports every wrong card ([#984](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/984)), and options were rewritten so that their length gives nothing away. The lab was played with wrong cards at all three levels of help, and the lab, the lessons and the check in 3D and flat.

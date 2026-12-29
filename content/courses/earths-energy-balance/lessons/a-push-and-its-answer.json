@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-push-and-its-answer",
+  "title": "A push, and its answer",
+  "summary": "Work out how the balance shifts when one thing changes.",
+  "skills": ["science.climate.energy-balance"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-layers",
+        "type": "choice",
+        "skills": ["science.climate.energy-balance"],
+        "prompt": "More CO₂ gets into the air. What happens to the infrared from the ground at first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "More of it gets out to space.",
+            "feedback": "More gas holds back more."
+          },
+          {
+            "id": "b",
+            "text": "Nothing, because CO₂ is so rare.",
+            "feedback": "The other gases let it pass, so the rare ones count."
+          },
+          {
+            "id": "c",
+            "text": "Less of it gets out to space."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does CO₂ do with infrared?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "So for a while, more comes in than goes out.",
+        "difficulty": 2.4,
+        "sources": ["greenhouse"]
+      },
+      "others": [
+        {
+          "id": "recall-layers-easy",
+          "type": "choice",
+          "skills": ["science.climate.energy-balance"],
+          "prompt": "In which layer does most weather happen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in the lowest one"
+            },
+            {
+              "id": "b",
+              "text": "in the ozone layer",
+              "feedback": "It is nearly free of clouds."
+            },
+            {
+              "id": "c",
+              "text": "in the outermost one",
+              "feedback": "There is hardly any air."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where is the water vapor?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Nearly all water vapor is in the troposphere.",
+          "difficulty": 1.9,
+          "sources": ["layers"]
+        },
+        {
+          "id": "recall-layers-hard",
+          "type": "choice",
+          "skills": ["science.climate.energy-balance"],
+          "prompt": "Seen from space, the Earth sends out 241 watts, but its ground sends out 390. What explains the gap?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The ground is measured only by day.",
+              "feedback": "It is a mean of day and night."
+            },
+            {
+              "id": "b",
+              "text": "Most heat to space comes from high, cold air."
+            },
+            {
+              "id": "c",
+              "text": "The rest is stored in the ground each day.",
+              "feedback": "Then the ground would get hot very fast."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which part of the Earth does a satellite see in infrared?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Cold air sends out less than the warm ground does.",
+          "difficulty": 2.9,
+          "sources": ["greenhouse"]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A turn of the tap",
+      "body": "You are in a warm bath. Someone turns the tap a little. Nothing happens at once, but the water climbs and climbs, until the drain takes as much as the tap gives. This is how a planet answers a push."
+    },
+    {
+      "id": "forcing",
+      "type": "text",
+      "title": "The push",
+      "body": "A change that upsets the energy balance is a **climate forcing**. We measure it in watts per square meter. A stronger Sun or more greenhouse gas is a push toward warm. Bright haze from a volcano or from chimneys is a push toward cold.",
+      "sources": ["energy-all", "push"]
+    },
+    {
+      "id": "doubling",
+      "type": "text",
+      "title": "Count the doublings",
+      "body": "CO₂ gives about 3.9 watts per square meter for each *doubling*. From 280 to 560 parts per million is one doubling, and from 560 to 1,120 one more. For the numbers between, count doublings with a logarithm to base 2: $F=3.9\\cdot\\log_2\\frac{C}{C_0}$. *C₀* is the old share, and *C* the new one.",
+      "sources": ["push"]
+    },
+    {
+      "id": "sensitivity",
+      "type": "text",
+      "title": "The answer",
+      "body": "How warm does it get in the end? For one doubling, the best estimate is **3 °C**, and it is likely between 2.5 and 4. This number is the **climate sensitivity**. So each watt of push gives about 3 ÷ 3.9 = 0.77 °C, once the balance is back.",
+      "sources": ["push"]
+    },
+    {
+      "id": "doubling-pic",
+      "type": "image",
+      "title": "Same step, each time",
+      "image": {
+        "src": "media/each-doubling.svg",
+        "alt": "A curve that gets flatter. CO₂ of 280 gives no warming, 560 gives 3 degrees, and 1,120 gives 6 degrees."
+      },
+      "body": "Each doubling gives the same step. So the first 100 parts per million count more than the last 100. But look at it the other way round as well: steps of 3 degrees are large. At the coldest time of the last ice age, the Earth was only about 6 degrees colder.",
+      "sources": ["push", "ice-age"]
+    },
+    {
+      "id": "feedback",
+      "type": "text",
+      "title": "An answer that feeds itself",
+      "body": "Why so much? The push alone would give only about 1 °C. But warm air holds about 7 % more water vapor for each degree, and water vapor is a greenhouse gas. And where ice melts, dark sea takes up more light. A change that feeds itself is a **feedback**. Water vapor alone more than doubles the warming.",
+      "sources": ["vapor", "albedo", "alone"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Before industry, there were about 280 parts per million of CO₂. In 2025, there were 426. How strong is the push?",
+      "work": [
+        "*How many times?* 426 ÷ 280 = 1.52.",
+        "*Doublings:* log₂ 1.52 = log 1.52 ÷ log 2 = 0.182 ÷ 0.301 = 0.605.",
+        "*Push:* 3.9 × 0.605 = 2.4 watts per square meter."
+      ],
+      "answer": "2.4 watts per square meter. NOAA, which uses a finer formula, also gets 2.4.",
+      "sources": ["push", "gases", "co2"]
+    },
+    {
+      "id": "push-check",
+      "type": "check",
+      "item": {
+        "id": "push-now",
+        "type": "numeric",
+        "skills": ["science.climate.energy-balance"],
+        "prompt": "CO₂ rises from 300 to 450 parts per million. How strong is the push, in watts per square meter? Round to one decimal place.",
+        "answer": 2.3,
+        "unit": "watts per m²",
+        "hints": [
+          {
+            "text": "First divide, then count doublings with the logarithm.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "450 ÷ 300 = 1.5. log₂ 1.5 = 0.585. 3.9 × 0.585 = 2.28.",
+        "difficulty": 2.4,
+        "sources": ["push"],
+        "mistakes": [
+          {
+            "answer": 1.95,
+            "feedback": "Half more is not half a doubling. Use the logarithm."
+          },
+          {
+            "answer": 5.9,
+            "feedback": "Use the logarithm of 1.5, not 1.5 itself."
+          },
+          {
+            "answer": 0.7,
+            "feedback": "This is with the logarithm to base 10. Divide by log 2."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "push-easy",
+          "type": "numeric",
+          "skills": ["science.climate.energy-balance"],
+          "prompt": "CO₂ doubles twice, from 200 to 800 parts per million. How strong is the push, in watts per square meter?",
+          "answer": 7.8,
+          "unit": "watts per m²",
+          "hints": [
+            {
+              "text": "Each doubling gives 3.9.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two doublings: 2 × 3.9 = 7.8.",
+          "difficulty": 1.9,
+          "sources": ["push"],
+          "mistakes": [
+            {
+              "answer": 15.6,
+              "feedback": "200 to 400, then 400 to 800. These are two doublings."
+            },
+            {
+              "answer": 3.9,
+              "feedback": "This is one doubling."
+            }
+          ]
+        },
+        {
+          "id": "push-hard",
+          "type": "numeric",
+          "skills": ["science.climate.energy-balance"],
+          "prompt": "Haze from chimneys gives a push of −1.1 watts per square meter, and greenhouse gases one of +3.7. How much warmer is it once the balance is back, at 0.77 °C for each watt? Round to one decimal place.",
+          "answer": 2.0,
+          "unit": "°C",
+          "hints": [
+            {
+              "text": "Add up the pushes first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3.7 − 1.1 = 2.6. 2.6 × 0.77 = 2.0.",
+          "difficulty": 2.9,
+          "sources": ["push"],
+          "mistakes": [
+            {
+              "answer": 2.8,
+              "feedback": "The haze cools. Take it off."
+            },
+            {
+              "answer": 3.7,
+              "feedback": "Take the haze off, and do not add it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-feedback",
+        "type": "choice",
+        "skills": ["science.climate.energy-balance"],
+        "prompt": "*Why* does melting sea ice make the warming stronger?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Dark water takes up more sunlight."
+          },
+          {
+            "id": "b",
+            "text": "Ice makes heat when it melts.",
+            "feedback": "It takes up heat to melt."
+          },
+          {
+            "id": "c",
+            "text": "Melted ice is a greenhouse gas.",
+            "feedback": "Only water *vapor* is."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Compare the color of ice and of open sea.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The albedo falls, more energy stays, and more ice melts.",
+        "difficulty": 2.4,
+        "sources": ["albedo"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Forcing: a push on the balance, in watts per square meter.\n- CO₂: 3.9 for each doubling.\n- Sensitivity: about 3 °C for each doubling, likely 2.5 to 4.\n- Feedbacks, such as water vapor, make the answer larger."
+    }
+  ]
+}

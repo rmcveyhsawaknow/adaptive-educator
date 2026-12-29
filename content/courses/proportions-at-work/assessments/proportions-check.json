@@ -37,9 +37,9 @@
     },
     {
       "id": "check-table",
-      "type": "choice",
+      "type": "multi",
       "skills": ["math.ratios.proportions"],
-      "prompt": "Which table shows a proportional relationship?",
+      "prompt": "Which tables show a proportional relationship? Pick every right answer.",
       "options": [
         {
           "id": "a",
@@ -54,17 +54,21 @@
           "id": "c",
           "text": "hours 2, 4, 6 and pages 8, 10, 12",
           "feedback": "8 ÷ 2 = 4, but 10 ÷ 4 = 2.5."
+        },
+        {
+          "id": "d",
+          "text": "hours 2, 4, 8 and pages 5, 10, 20"
         }
       ],
-      "answer": "b",
       "hints": [
         {
-          "text": "Divide the pages by the hours in each column.",
+          "text": "Divide the pages by the hours in each pair.",
           "cost": 0.25
         }
       ],
-      "explanation": "9 ÷ 2 = 18 ÷ 4 = 27 ÷ 6 = 4.5. The ratio stays the same.",
-      "difficulty": 0.9
+      "explanation": "9 ÷ 2, 18 ÷ 4 and 27 ÷ 6 are all 4.5. And 5 ÷ 2, 10 ÷ 4 and 20 ÷ 8 are all 2.5. In the two others, the pages for each hour change.",
+      "difficulty": 0.9,
+      "answers": ["b", "d"]
     },
     {
       "id": "check-graph-words",
@@ -563,6 +567,26 @@
           "feedback": "That is the real wall."
         }
       ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "proportions",
+      "title": "Proportional relationships",
+      "domains": ["math.ratios.proportions"],
+      "floor": 0.15
+    },
+    {
+      "id": "percent-change",
+      "title": "Percent change",
+      "domains": ["math.ratios.percent-change"],
+      "floor": 0.15
+    },
+    {
+      "id": "scale-drawings",
+      "title": "Scale drawings",
+      "domains": ["math.geometry.scale-drawings"],
+      "floor": 0.15
     }
   ]
 }

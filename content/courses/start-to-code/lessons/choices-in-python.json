@@ -134,34 +134,34 @@
       },
       "others": [
         {
-          "id": "for-count",
+          "id": "if-else",
           "type": "choice",
           "skills": ["computing.programming.control-flow"],
-          "prompt": "How many times does the loop `for i in range(6):` run?",
+          "prompt": "A program says: `if height >= 120:` show “You can ride”, `else:` show “Too small”. What does it show for a height of 120?",
           "options": [
             {
               "id": "a",
-              "text": "6 times"
+              "text": "Too small",
+              "feedback": "`>=` means “at least”. Is 120 at least 120?"
             },
             {
               "id": "b",
-              "text": "5 times",
-              "feedback": "It starts at 0, not at 1. Count the 0, too."
+              "text": "You can ride"
             },
             {
               "id": "c",
-              "text": "7 times",
-              "feedback": "It starts at 0 and stops before 6."
+              "text": "nothing at all",
+              "feedback": "With `else`, one of the two ways is always taken."
             }
           ],
-          "answer": "a",
+          "answer": "b",
           "hints": [
             {
-              "text": "How many numbers are 0, 1, 2, 3, 4, 5?",
+              "text": "What does `>=` mean?",
               "cost": 0.25
             }
           ],
-          "explanation": "It counts from 0 to 5. These are 6 rounds.",
+          "explanation": "120 is at least 120. So the condition is true, and the first way is taken.",
           "difficulty": 0.45,
           "sources": ["py-flow"]
         },

@@ -71,34 +71,38 @@
     },
     {
       "id": "check-connected",
-      "type": "choice",
+      "type": "multi",
       "skills": ["social-studies.history.connect-events"],
-      "prompt": "Which pair of events is *connected*?",
+      "prompt": "Which pairs of events are *connected*? Pick every right answer.",
       "options": [
         {
           "id": "a",
           "text": "A temple is built in India, and a king is born in Norway.",
-          "feedback": "What traveled between them?"
+          "feedback": "Nothing went from one place to the other."
         },
         {
           "id": "b",
-          "text": "It snows in China, and a ship is built in Peru.",
-          "feedback": "What traveled between them?"
+          "text": "Coffee comes to Europe, and coffee houses open there."
         },
         {
           "id": "c",
-          "text": "Coffee comes to Europe, and coffee houses open there."
+          "text": "It snows in China, and in the same week a ship is built in Peru.",
+          "feedback": "What went from China to Peru, or back?"
+        },
+        {
+          "id": "d",
+          "text": "A war stops the cotton ships, and a cloth mill closes."
         }
       ],
-      "answer": "c",
       "hints": [
         {
-          "text": "In which pair could the second event not happen without the first?",
+          "text": "Did one event lead to the other?",
           "cost": 0.25
         }
       ],
-      "explanation": "Coffee traveled, and the houses opened because of it.",
-      "difficulty": 0.6
+      "explanation": "In both pairs, one event led to the other. Coffee came to Europe, and cotton did not come any more.",
+      "difficulty": 0.6,
+      "answers": ["b", "d"]
     },
     {
       "id": "check-wider",
@@ -398,7 +402,7 @@
         },
         {
           "id": "c",
-          "text": "an effect of the break",
+          "text": "an effect",
           "feedback": "It came before the break."
         }
       ],
@@ -557,7 +561,7 @@
         },
         {
           "id": "b",
-          "text": "It was a bad law, because people lost work.",
+          "text": "It was a bad law for all.",
           "feedback": "What about the miners who live longer?"
         },
         {
@@ -592,7 +596,7 @@
         },
         {
           "id": "c",
-          "text": "A family moves to another city to find work.",
+          "text": "A family moves to another city.",
           "feedback": "That is migration."
         }
       ],
@@ -618,7 +622,7 @@
         },
         {
           "id": "b",
-          "text": "Tea was grown by enslaved people in Europe.",
+          "text": "Tea was grown in Europe.",
           "feedback": "Tea came from Asia. What about the sugar?"
         },
         {
@@ -717,7 +721,7 @@
         },
         {
           "id": "c",
-          "text": "The ships came without a letter.",
+          "text": "No letter came first.",
           "feedback": "What did the “lost property” mean?"
         }
       ],
@@ -780,7 +784,7 @@
         },
         {
           "id": "c",
-          "text": "Sugar was more expensive in 1526 than it is today.",
+          "text": "Sugar was expensive in 1526.",
           "feedback": "That does not show what people thought."
         }
       ],
@@ -814,7 +818,8 @@
         {
           "id": "t-chart",
           "name": "Chart “Why Spain and the island are now connected”",
-          "equipment": "chart"
+          "equipment": "chart",
+          "only": true
         },
         {
           "id": "t-goods",
@@ -863,14 +868,43 @@
               "target": "t-goods",
               "to": "t-chart",
               "check": {
-                "type": "done"
+                "type": "equals",
+                "property": "placed",
+                "value": 1
               },
-              "feedback": "This only shows that people lived at the same time. What traveled?"
+              "feedback": "Only the card that shows a link should lie here. People lived in both places before, too. What traveled?",
+              "find": true
             }
           ]
         }
       ],
       "hazards": []
+    }
+  ],
+  "parts": [
+    {
+      "id": "connect-events",
+      "title": "Connected events",
+      "domains": ["social-studies.history.connect-events"],
+      "floor": 0.15
+    },
+    {
+      "id": "perspectives",
+      "title": "Points of view",
+      "domains": ["social-studies.history.perspectives"],
+      "floor": 0.15
+    },
+    {
+      "id": "causes-effects",
+      "title": "Causes and effects",
+      "domains": ["social-studies.history.causes-effects"],
+      "floor": 0.15
+    },
+    {
+      "id": "conquest-slavery",
+      "title": "Conquest and slavery",
+      "domains": ["social-studies.history.conquest-slavery"],
+      "floor": 0.15
     }
   ]
 }

@@ -1,0 +1,353 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "one-small-district",
+  "minutes": 35,
+  "title": "One small district",
+  "summary": "Look into a treatment plant. Then plan the drain, a curve and a traffic light for a new district.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "engineering.civil.runoff",
+    "engineering.civil.water-treatment",
+    "engineering.civil.roads-traffic"
+  ],
+  "difficulty": 3.4,
+  "sources": ["rational", "pipe", "sight", "signal"],
+  "goal": "A town builds a new district. The model of its water treatment plant is on its own stand. All else is on the table. Do parts 1 to 4 in order.\n\n1. *The plant.* Cut it open. Stop at the step where clumps grow. Look closely at the part that stirs the water gently.\n2. *Who takes what?* Place each card on the step that deals with it: the settling basin, the filter, or the chlorine.\n3. *The drain.* The district has 5 ha of shops with a $C$ of 0.9. Plan for 72 mm of rain an hour, with $Q = C \\cdot i \\cdot A / 360$. Set the flow. Then set the smallest pipe that is large enough: at this slope, 0.45, 0.60, 0.75, 0.90 and 1.05 m carry 0.29, 0.61, 1.11, 1.81 and 2.73 m³/s.\n4. *The street.* It is planned for 20 m/s. Set how far a driver must see, with 2.5 s to react and 3.4 m/s² to brake. Set the smallest radius of its curve, with $e + f = 0.20$ and $g = 9.8$ m/s². Set the distance to the nearest 10 m, and the radius to the next 10 m up. At its light, a lane must carry 720 cars an hour. $s$ is 1,800, and a round takes 90 s. Set the green time.",
+  "materials": [
+    {
+      "id": "works-model",
+      "name": "Water treatment plant",
+      "equipment": "study-model",
+      "model": "water-works"
+    },
+    {
+      "id": "basin",
+      "name": "Chart “Settling basin”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "bed",
+      "name": "Chart “Filter”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "tank",
+      "name": "Chart “Chlorine”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "card-clump",
+      "name": "Card “clumps as large as a grain of rice”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-river-sand",
+      "name": "Card “grains of river sand”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-drifter",
+      "name": "Card “small clumps that drift over the edge”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-haze",
+      "name": "Card “the haze that you see only against the light”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-germ",
+      "name": "Card “a germ that gets through the filter”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-later",
+      "name": "Card “a germ that gets into a pipe of the town”",
+      "equipment": "card"
+    },
+    {
+      "id": "flow-line",
+      "name": "Line for the flow, in m³/s",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 2,
+        "step": 0.1,
+        "start": 0,
+        "label-every": 0.5
+      }
+    },
+    {
+      "id": "pipe-line",
+      "name": "Line for the pipe, in meters",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 1.2,
+        "step": 0.15,
+        "start": 0,
+        "label-every": 0.3
+      }
+    },
+    {
+      "id": "see-line",
+      "name": "Line for the distance to see, in meters",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 200,
+        "step": 10,
+        "start": 0,
+        "label-every": 50
+      }
+    },
+    {
+      "id": "radius-line",
+      "name": "Line for the radius, in meters",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 400,
+        "step": 10,
+        "start": 0,
+        "label-every": 100
+      }
+    },
+    {
+      "id": "green-line",
+      "name": "Line for the green time, in seconds",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 90,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "plant-stage",
+      "title": "The plant",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Go to the stand, and cut the plant open.",
+          "action": "set",
+          "target": "works-model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of the settings of the model.",
+          "feedback": "Choose the view “cutaway”."
+        },
+        {
+          "id": "stop-grow",
+          "instruction": "Stop at the step where clumps grow.",
+          "action": "set",
+          "target": "works-model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 2
+          },
+          "hint": "It comes right after the fast propeller.",
+          "feedback": "Look for three basins with pale brown water."
+        },
+        {
+          "id": "find-paddles",
+          "instruction": "Look closely at the part that stirs the water gently.",
+          "action": "inspect",
+          "target": "works-model-paddles",
+          "check": {
+            "type": "done"
+          },
+          "hint": "There are three of them, one behind the other.",
+          "feedback": "They are wheels with blue boards.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "sort-stage",
+      "title": "Who takes what?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "sort-clump",
+          "instruction": "Place the card “clumps as large as a grain of rice” on the step that deals with it.",
+          "action": "place",
+          "target": "card-clump",
+          "to": "basin",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it heavy, light, or alive?",
+          "feedback": "It is heavy enough to reach the floor in time."
+        },
+        {
+          "id": "sort-river-sand",
+          "instruction": "Place the card “grains of river sand” on the step that deals with it.",
+          "action": "place",
+          "target": "card-river-sand",
+          "to": "basin",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it heavy, light, or alive?",
+          "feedback": "Sand sinks without any help."
+        },
+        {
+          "id": "sort-drifter",
+          "instruction": "Place the card “small clumps that drift over the edge” on the step that deals with it.",
+          "action": "place",
+          "target": "card-drifter",
+          "to": "bed",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it heavy, light, or alive?",
+          "feedback": "They were too light for the basin. Coal and sand catch them."
+        },
+        {
+          "id": "sort-haze",
+          "instruction": "Place the card “the haze that you see only against the light” on the step that deals with it.",
+          "action": "place",
+          "target": "card-haze",
+          "to": "bed",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it heavy, light, or alive?",
+          "feedback": "It is far too fine to sink."
+        },
+        {
+          "id": "sort-germ",
+          "instruction": "Place the card “a germ that gets through the filter” on the step that deals with it.",
+          "action": "place",
+          "target": "card-germ",
+          "to": "tank",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it heavy, light, or alive?",
+          "feedback": "Clear water can still hold germs."
+        },
+        {
+          "id": "sort-later",
+          "instruction": "Place the card “a germ that gets into a pipe of the town” on the step that deals with it.",
+          "action": "place",
+          "target": "card-later",
+          "to": "tank",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it heavy, light, or alive?",
+          "feedback": "A bit of chlorine stays in the water, all the way to the tap."
+        }
+      ]
+    },
+    {
+      "id": "drain-stage",
+      "title": "The drain",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "say-flow",
+          "instruction": "The district has 5 ha of shops with a runoff coefficient of 0.9. Plan for 72 mm of rain an hour. Set the flow, in m³/s, with $Q = C \\cdot i \\cdot A / 360$.",
+          "action": "set",
+          "target": "flow-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 0.9,
+            "max": 0.9
+          },
+          "hint": "Multiply the three numbers, and divide by 360.",
+          "feedback": "0.9 × 72 × 5 is 324."
+        },
+        {
+          "id": "say-pipe",
+          "instruction": "Pipes of 0.45, 0.60, 0.75, 0.90 and 1.05 m carry 0.29, 0.61, 1.11, 1.81 and 2.73 m³/s at this slope. Set the smallest one that carries your flow.",
+          "action": "set",
+          "target": "pipe-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 0.75,
+            "max": 0.75
+          },
+          "hint": "Go up the list until one carries enough.",
+          "feedback": "Compare each pipe with your flow. The first one that carries more is right."
+        }
+      ]
+    },
+    {
+      "id": "street-stage",
+      "title": "The street",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "say-see",
+          "instruction": "The street is planned for 20 m/s. A driver takes 2.5 s to react, and brakes with 3.4 m/s². Set how far a driver must see, to the nearest 10 m.",
+          "action": "set",
+          "target": "see-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 110,
+            "max": 110
+          },
+          "hint": "Add the way to react and the way to brake.",
+          "feedback": "50 m to react, and 400 divided by 6.8 to brake."
+        },
+        {
+          "id": "say-radius",
+          "instruction": "Now its curve. The speed is 20 m/s, tilt and grip together are 0.20, and g is 9.8 m/s². Set the smallest radius that is large enough, in steps of 10 m.",
+          "action": "set",
+          "target": "radius-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 210,
+            "max": 210
+          },
+          "hint": "Divide the speed squared by 9.8 and by 0.20. Then go up to the next 10.",
+          "feedback": "The formula gives 204 m, so 200 m is too tight."
+        },
+        {
+          "id": "say-green",
+          "instruction": "At the light, a lane must carry 720 cars an hour. With green all the time, it would be 1,800. A round takes 90 s. Set the green time.",
+          "action": "set",
+          "target": "green-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 36,
+            "max": 36
+          },
+          "hint": "Which share of the time must be green?",
+          "feedback": "720 is 40% of 1,800."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 35,
+    "passScore": 0.7
+  }
+}

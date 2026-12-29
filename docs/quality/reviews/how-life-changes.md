@@ -1,6 +1,6 @@
 # Review of How life changes
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: 9f321917acbd80c0
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
@@ -9,7 +9,7 @@
 ## Points
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All other pages were read, among them the National Park Service, USGS, CDC, MedlinePlus, MIT, the John Innes Centre, PBS and the paper on pocket mice. The National Geographic page on wolves was not opened, because its terms do not allow use with AI. Its facts were found on the National Park Service page about wolf restoration, which can take its place. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/271#issuecomment-8169155042)
-- [x] Every answer, wrong option, number and lab range was worked out again
+- [ ] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. MS-LS2-1, MS-LS2-4, MS-LS3-2, MS-LS4-4 and MS-LS4-6
 - [x] Reading level, text length and new words fit the age band. Grade 0.5 to 2.6 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
@@ -33,4 +33,4 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
+- 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#985](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/985). They have to be fixed and checked before the course can pass again.

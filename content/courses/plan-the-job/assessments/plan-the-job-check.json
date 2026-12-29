@@ -120,7 +120,7 @@
         },
         {
           "id": "b",
-          "text": "a person who leads the work",
+          "text": "a person who leads the work on a house",
           "feedback": "Would this person be above a door?"
         },
         {
@@ -324,7 +324,7 @@
         },
         {
           "id": "c",
-          "text": "The door is really 180 cm wide.",
+          "text": "The door is really 180 cm wide, and not 90 cm.",
           "feedback": "A written number beats the ruler."
         }
       ],
@@ -454,13 +454,13 @@
     },
     {
       "id": "check-list-line",
-      "type": "choice",
+      "type": "multi",
       "skills": ["practical.estimating.materials-list"],
-      "prompt": "A list says: “tiles, 3 boxes”. What is the most important thing that is missing?",
+      "prompt": "A list says: “tiles, 3 boxes”. What must be added so that a stranger can buy the right thing? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "which tiles, and in which size"
+          "text": "which kind of tiles"
         },
         {
           "id": "b",
@@ -469,19 +469,23 @@
         },
         {
           "id": "c",
-          "text": "the name of the store",
-          "feedback": "You can buy them in many stores."
+          "text": "the size of the tiles"
+        },
+        {
+          "id": "d",
+          "text": "what the room is used for today",
+          "feedback": "The store does not need this."
         }
       ],
-      "answer": "a",
       "hints": [
         {
-          "text": "Could a stranger buy the right thing with this line?",
+          "text": "What would the person in the store ask?",
           "cost": 0.25
         }
       ],
-      "explanation": "Three boxes of the wrong tiles do not help anyone.",
-      "difficulty": 0.45
+      "explanation": "Three boxes of the wrong tiles, or of the wrong size, do not help anyone.",
+      "difficulty": 0.45,
+      "answers": ["a", "c"]
     },
     {
       "id": "check-subtotal",
@@ -653,6 +657,32 @@
       "explanation": "Bid B could end up higher than \\$700. Ask first, and then compare the full prices.",
       "difficulty": 1.4,
       "sources": ["cr-renovation"]
+    }
+  ],
+  "parts": [
+    {
+      "id": "read-plan",
+      "title": "Read a plan",
+      "domains": ["practical.drawings.read-plan"],
+      "floor": 0.15
+    },
+    {
+      "id": "read-scale",
+      "title": "Use the scale",
+      "domains": ["practical.drawings.read-scale"],
+      "floor": 0.15
+    },
+    {
+      "id": "materials-list",
+      "title": "Materials",
+      "domains": ["practical.estimating.materials-list"],
+      "floor": 0.15
+    },
+    {
+      "id": "cost-estimate",
+      "title": "Costs",
+      "domains": ["practical.estimating.cost-estimate"],
+      "floor": 0.15
     }
   ]
 }

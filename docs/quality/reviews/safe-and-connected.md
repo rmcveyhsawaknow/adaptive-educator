@@ -1,6 +1,6 @@
 # Review of Safe and connected
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: 7c1e4c508f68f5d9
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
@@ -9,7 +9,7 @@
 ## Points
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All 26 pages were read, among them the Federal Trade Commission, CISA, Cloudflare, the Internet Society, the Electronic Frontier Foundation, MIT, Carnegie Mellon, the University of California, the European Union and PLOS. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/281#issuecomment-8172706794)
-- [x] Every answer, wrong option, number and lab range was worked out again
+- [ ] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. MS-SYS-NT-34, MS-SYS-NT-35, MS-SYS-SE-33 and MS-DAT-IM-28
 - [x] Reading level, text length and new words fit the age band. Grade 1.5 to 3.5 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#986](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/986). They have to be fixed and checked before the course can pass again.

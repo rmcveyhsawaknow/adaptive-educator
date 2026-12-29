@@ -269,14 +269,14 @@
     },
     {
       "id": "check-mfa",
-      "type": "choice",
+      "type": "multi",
       "skills": ["computing.systems.stay-secure"],
-      "prompt": "Which one is *real* multi-factor authentication?",
+      "prompt": "Which ones are *real* multi-factor authentication? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "two different passwords",
-          "feedback": "Both are something you know."
+          "text": "two different passwords, one after the other",
+          "feedback": "Both are something that you know."
         },
         {
           "id": "b",
@@ -284,20 +284,24 @@
         },
         {
           "id": "c",
-          "text": "a fingerprint and a face scan",
-          "feedback": "Both are something you are."
+          "text": "a fingerprint and then a face scan",
+          "feedback": "Both are something that you are."
+        },
+        {
+          "id": "d",
+          "text": "a key card and a fingerprint"
         }
       ],
-      "answer": "b",
       "hints": [
         {
-          "text": "Are the two proofs of different kinds?",
+          "text": "Are the two proofs of the same kind?",
           "cost": 0.25
         }
       ],
-      "explanation": "It needs two different kinds: something you know, have or are.",
+      "explanation": "The two proofs have to be of different kinds: something you know, something you have, or something you are.",
       "difficulty": 0.95,
-      "sources": ["ftc-phishing"]
+      "sources": ["ftc-phishing"],
+      "answers": ["b", "d"]
     },
     {
       "id": "check-phish",
@@ -676,6 +680,26 @@
         }
       ],
       "hazards": []
+    }
+  ],
+  "parts": [
+    {
+      "id": "networks",
+      "title": "Networks",
+      "domains": ["computing.systems.networks"],
+      "floor": 0.15
+    },
+    {
+      "id": "stay-secure",
+      "title": "Staying secure",
+      "domains": ["computing.systems.stay-secure"],
+      "floor": 0.15
+    },
+    {
+      "id": "personal-data",
+      "title": "Personal data",
+      "domains": ["computing.data.personal-data"],
+      "floor": 0.15
     }
   ]
 }

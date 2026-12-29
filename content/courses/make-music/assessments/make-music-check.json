@@ -85,7 +85,7 @@
         },
         {
           "id": "b",
-          "text": "The music gets softer and slower.",
+          "text": "It gets soft and slow.",
           "feedback": "This is release."
         },
         {
@@ -144,7 +144,7 @@
       "options": [
         {
           "id": "a",
-          "text": "She is right, a good piece has none.",
+          "text": "She is right.",
           "feedback": "What makes a scary piece scary?"
         },
         {
@@ -371,34 +371,38 @@
     },
     {
       "id": "check-player",
-      "type": "choice",
+      "type": "multi",
       "skills": ["arts.music.arrange"],
-      "prompt": "You write for a beginner on the trumpet. Which part is best?",
+      "prompt": "You write a part for a beginner on the trumpet. What suits this player? Pick every right answer.",
       "options": [
         {
           "id": "a",
           "text": "long, high notes without a rest",
-          "feedback": "This is hard, and there is no time to breathe."
+          "feedback": "This is hard on the lips."
         },
         {
           "id": "b",
-          "text": "the fastest notes in the piece",
-          "feedback": "A beginner would stumble."
+          "text": "notes that are easy to reach"
         },
         {
           "id": "c",
-          "text": "easy notes, with rests"
+          "text": "the fastest notes in the whole piece",
+          "feedback": "A beginner needs time for each note."
+        },
+        {
+          "id": "d",
+          "text": "rests to take a breath"
         }
       ],
-      "answer": "c",
       "hints": [
         {
-          "text": "What can a beginner do? What does each trumpet player need?",
+          "text": "What is hard for someone who has just started to play?",
           "cost": 0.25
         }
       ],
-      "explanation": "A simple part that is played well sounds better than a hard one that breaks.",
-      "difficulty": 1.4
+      "explanation": "Easy notes and time to breathe help a beginner to sound good.",
+      "difficulty": 1.4,
+      "answers": ["b", "d"]
     },
     {
       "id": "check-spot",
@@ -630,7 +634,7 @@
         },
         {
           "id": "b",
-          "text": "Yes, because she did not stop.",
+          "text": "Yes, without a stop.",
           "feedback": "That is one part. Check the others."
         },
         {
@@ -647,6 +651,20 @@
       ],
       "explanation": "Two parts are met, and one is not. So she knows what to work on: from 80 up to 96.",
       "difficulty": 1.85
+    }
+  ],
+  "parts": [
+    {
+      "id": "arrange",
+      "title": "Arranging",
+      "domains": ["arts.music.arrange"],
+      "floor": 0.15
+    },
+    {
+      "id": "rehearse",
+      "title": "Rehearsing",
+      "domains": ["arts.music.rehearse"],
+      "floor": 0.15
     }
   ]
 }

@@ -28,10 +28,41 @@ const tried = (page: Page) =>
     return (events as { verb: string }[]).filter(({ verb }) => verb === 'tried')
   })
 
+// The list of courses may still be on its way when a test ends that does not need it.
+test.afterEach(({ page }) => page.unrouteAll({ behavior: 'ignoreErrors' }))
+
 test('the sample follows the format', () => {
   const file = `courses/sample/examples/${EXAMPLE.id}.json`
   const { problems } = validateContent(new Map([[file, JSON.stringify(EXAMPLE)]]))
   expect(problems.filter((problem) => problem.file === file && problem.path)).toEqual([])
+})
+
+test('an amount below 0 has its sign, and its bar ends at the line for 0', async ({ page }) => {
+  const [first, second, third] = EXAMPLE.input.options
+  await createLearner(page)
+  await serveExample(page, {
+    ...EXAMPLE,
+    outcome: { name: 'Boards to spare' },
+    input: { ...EXAMPLE.input, options: [first!, { ...second!, result: -3, familiar: 6 }, third!] },
+  })
+  await page.goto(ADDRESS)
+  await page.getByRole('radio', { name: '3 shelves' }).check()
+  await expect(page.getByRole('status').filter({ hasText: 'Boards to spare' })).toContainText(
+    'Fractions: −3',
+  )
+  const edges = (selector: string) =>
+    page.locator(selector).evaluate((element) => {
+      const { left, right } = element.getBoundingClientRect()
+      return { left, right }
+    })
+  const zero = page.locator('.example-zero')
+  await expect(zero).toHaveCount(2)
+  const line = await zero.first().evaluate((element) => {
+    const { left, right } = element.getBoundingClientRect()
+    return (left + right) / 2
+  })
+  await expect.poll(async () => Math.abs((await edges('.taught')).right - line)).toBeLessThan(1)
+  await expect.poll(async () => Math.abs((await edges('.known')).left - line)).toBeLessThan(1)
 })
 
 test('a learner plays an industry example from the course and back, with the keyboard', async ({

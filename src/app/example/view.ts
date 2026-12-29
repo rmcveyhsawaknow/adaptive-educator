@@ -6,7 +6,7 @@ import { choices, el, icon, note, type Child } from '../../ui'
 import type { Narrator } from '../narrator.ts'
 import { markdown } from '../text/markdown.ts'
 import { speakable } from '../text/speakable.ts'
-import { amount, resultWords, winner } from './words.ts'
+import { amount, barOf, resultWords, winner } from './words.ts'
 import './example.css'
 
 export interface ExampleViewOptions {
@@ -36,24 +36,29 @@ export function createExampleView({
 }: ExampleViewOptions): ExampleView {
   const { title, scenario, input, outcome, method, familiar, leavesOut, numbers } = example
   // The same scale for every setting, so that a longer bar always means more.
-  const longest = Math.max(...input.options.flatMap((option) => [option.result, option.familiar]))
+  const all = input.options.flatMap((option) => [option.result, option.familiar])
+  const hasLess = all.some((number) => number < 0)
   let chosen = 0
   let tried = false
 
   const bar = (name: string, className: string) => {
     const value = el('b')
     const fill = el('span', { class: className })
+    const zero = el('span', { class: 'example-zero' })
+    zero.style.insetInlineStart = `${barOf(0, all).zero}%`
     const better = el('span', { class: 'example-better', hidden: true }, icon('check'), 'Better here')
     return {
       element: el(
         'div',
         { class: 'example-way' },
         el('p', {}, `${name}: `, value, ' ', better),
-        el('div', { class: 'example-bar', 'aria-hidden': 'true' }, fill),
+        el('div', { class: 'example-bar', 'aria-hidden': 'true' }, fill, hasLess && zero),
       ),
       set(number: number, wins: boolean) {
         value.textContent = amount(number, outcome.unit)
-        fill.style.inlineSize = `${longest > 0 ? (number / longest) * 100 : 0}%`
+        const { start, length } = barOf(number, all)
+        fill.style.marginInlineStart = `${start}%`
+        fill.style.inlineSize = `${length}%`
         better.hidden = !wins
       },
     }

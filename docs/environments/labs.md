@@ -10,7 +10,7 @@ A lab runs from its content file in the room of its course. The [content schema]
 | [Science lab](science-lab.md)                                               | The equipment of the lab as in the workshop. Everything under [Things for the work table](#things-for-the-work-table) is on a work table in the same bay, one step away. The learner starts at the bench |
 | Study nook, classroom, [museum](museum.md) and [historic places](places.md) | On a work table that only a lab has. The learner starts there and can still walk around. A lab can also use the [globe](#turning-the-globe)                                                              |
 
-With a `quantity`, each piece is a thing of its own, called for example "one-fourth strips 2", or "rod of 10, piece 2" when the name has a number in it. What stands on a `card` or a `word-card` is read in quotation marks, as in: The card “Monday: rain” is on the tray. Names that say what the thing is, such as "Picture of a barn", stay as they are. Steps name the material and accept any piece. `values` say how large each piece is, and the check compares with them.
+With a `quantity`, each piece is a thing of its own, called for example "one-fourth strips 2", or "rod of 10, piece 2" when the name has a number in it. What stands on a `card` or a `word-card` is read in quotation marks, as in: The card “Monday: rain” is on the tray. Names that say what the thing is, such as "Picture of a barn", stay as they are. Steps name the material and accept any piece. `values` say how large each piece is, and the check compares with them. A value with the name of a setting that is a number is where that setting starts, such as `"slope": 8` for a stream table. It must be a number that the learner can set, too.
 
 An `equipment` id that a room does not know appears as a small box with the name of the material. A test of the courses fails then, and names the lab and the id. A material must not have the id of something that belongs to the room, such as `lamp`, `book` or `board`, or `globe` unless it is one, or of a station such as `desk`. A test sets out every lab to catch that.
 
@@ -407,6 +407,29 @@ A `place` step looks at its own card, so a wrong card on the same chart does not
 - In a practical task, each thing that does not belong there costs one of the steps of that chart.
 - One piece of each material is enough. When the number matters, check `placed` in the step. It is looked at again at the end, and other checks are not. The learner is told whether something is gone or there is too much.
 - Leave it out where things may stay, such as spare parts on a bench.
+
+## What has to stay as it is
+
+Counters come from one pile, so a learner can take one from a box that was right already. Say `"stays": true` on a `place`, `connect` or `set` step when its result must be so at the end, too:
+
+```json
+{
+  "id": "pack-two",
+  "instruction": "Put 4 buttons into box 2.",
+  "action": "place",
+  "target": "button",
+  "to": "box-2",
+  "check": { "type": "equals", "property": "placed", "value": 4 },
+  "stays": true
+}
+```
+
+- Use it when the same pieces go to several places, when more pieces could be added after the step was done, or when a card says that its number is right (`matches`).
+- When something is put on a thing that was right and is not any more, the learner reads it at once. This is no wrong try. What was taken away is told at the end, because the learner may be on the way with it.
+- The lab ends only when all these steps are right at the same time. A step that is not opens again, and a setting then waits for Check.
+- A look at the end with `given` for the same boxes is not needed then. It would count a wrong try for each look.
+- Leave it out when a later step changes the same thing, such as one more counter on the same card. Say it on the later step.
+- Test it: follow the lab, then undo an early step before the last one.
 
 ## What must be true first
 

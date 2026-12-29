@@ -100,7 +100,8 @@
             "value": 3
           },
           "hint": "One strip for each person.",
-          "feedback": "Lay the one-fourth strips on the cup strip, one for each of the 3 people. Take the wrong strips off first."
+          "feedback": "Lay the one-fourth strips on the cup strip, one for each of the 3 people. Take the wrong strips off first.",
+          "stays": true
         },
         {
           "id": "milk-half",
@@ -115,7 +116,8 @@
           },
           "hint": "Lay one strip at an end of the milk strip. Is the part that is left just as long as your strip?",
           "feedback": "This is not the right strip yet. 2 strips of one size must fill the milk strip, with no gap and nothing past its end. Take the wrong strips off first.",
-          "find": true
+          "find": true,
+          "stays": true
         },
         {
           "id": "honey-share",
@@ -130,7 +132,8 @@
           },
           "hint": "3 thirds make a cup. With 4 parts in each third, how many parts make a cup?",
           "feedback": "Lay the strips on the honey strip. You need 4 strips of one size that fill it from end to end. Take the wrong strips off first.",
-          "find": true
+          "find": true,
+          "stays": true
         }
       ]
     },
@@ -141,7 +144,7 @@
       "steps": [
         {
           "id": "look-at-cup",
-          "instruction": "Are all three jobs still right, with no strip too many? Check them. Then look closely at the cup strip.",
+          "instruction": "Look closely at the cup strip. Is there no strip too many?",
           "action": "inspect",
           "target": "cup",
           "check": {
@@ -151,29 +154,7 @@
             "max": 0.76
           },
           "hint": "3 people need 3 fourths of a cup. One fourth of the cup strip stays bare.",
-          "feedback": "The cup strip should show 3 × $\\frac{1}{4}$, and nothing else. Take off what is too much. Then look again.",
-          "given": [
-            {
-              "target": "milk",
-              "check": {
-                "type": "range",
-                "property": "covered",
-                "min": 0.99,
-                "max": 1.01
-              },
-              "feedback": "The milk strip is not filled now. Put that right. Then look closely at the cup strip again."
-            },
-            {
-              "target": "honey",
-              "check": {
-                "type": "range",
-                "property": "covered",
-                "min": 0.99,
-                "max": 1.01
-              },
-              "feedback": "The honey strip is not filled now. Put that right. Then look closely at the cup strip again."
-            }
-          ]
+          "feedback": "The cup strip should show 3 × $\\frac{1}{4}$, and nothing else. Take off what is too much. Then look again."
         }
       ]
     }

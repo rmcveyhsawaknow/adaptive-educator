@@ -207,7 +207,15 @@ const ROOM_7_BY_5: [number, number][] = [
 export const CORNERS: Record<string, [number, number][]> = {
   'draw-area': ROOM_7_BY_5,
   'draw-walls': ROOM_7_BY_5,
+  'frame-draw': [
+    [0, 0],
+    [6, 0],
+    [3, 4],
+  ],
 }
+
+/** The setting that brings a reading of a graph to its value, by step. */
+const SETTINGS: Record<string, Record<string, number>> = { 'trend-start': { start: 3 } }
 
 /** Moves the points of a graph board, one after the other. */
 export function drawCorners(world: World, board: string, corners: [number, number][]) {
@@ -243,9 +251,33 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
     if (session.step?.id === step.id) session.check()
     return
   }
+  // Where a message is, or which way it takes, follows from the cables and from how far it is.
+  if (
+    action === 'set' &&
+    world.thing(target).equipment === 'network-board' &&
+    check.type === 'equals' &&
+    ['path', 'at'].includes(check.property)
+  ) {
+    const fits = () => world.value(target, check.property) === check.value
+    const cut = (cable: string) =>
+      world
+        .actionsFor(target)
+        .find(({ deed }) => deed.action === 'set' && deed.property === cable && deed.value === 'cut')
+    // The message takes the quickest way, so the way before the right one is closed first.
+    if (check.property === 'path')
+      for (const cable of ['home-north', 'south-east']) {
+        const next = fits() ? undefined : cut(cable)
+        if (next) world.perform(next.id)
+      }
+    if (check.property === 'at') for (let hop = 0; hop <= 5 && !fits(); hop++) world.set(target, 'hop', hop)
+    if (session.step?.id === step.id) session.check()
+    return
+  }
   if (action === 'set') {
     const value = check.type === 'range' ? (check.min + check.max) / 2 : 'value' in check ? check.value : ''
     if (CORNERS[step.id]) drawCorners(world, target, CORNERS[step.id]!)
+    else if (SETTINGS[step.id])
+      for (const [property, at] of Object.entries(SETTINGS[step.id]!)) world.set(target, property, at)
     else if (typeof value === 'number' && 'property' in check) {
       const { controls = [] } = world.thing(target)
       if (controls.some(({ property }) => property === check.property))

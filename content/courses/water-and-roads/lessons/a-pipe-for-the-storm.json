@@ -1,0 +1,273 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-pipe-for-the-storm",
+  "title": "A pipe for the storm",
+  "summary": "Choose a storm drain and a pond that can take the flow.",
+  "skills": ["engineering.civil.runoff"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 21,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-flow",
+        "type": "numeric",
+        "skills": ["engineering.civil.runoff"],
+        "prompt": "A bus station has 2 ha of pavement with a $C$ of 0.9. It rains 80 mm an hour. How large is the flow, in m³/s?",
+        "answer": 0.4,
+        "unit": "m³/s",
+        "hints": [
+          {
+            "text": "Use the rational method.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.9 \\times 80 \\times 2 \\div 360 = 0.4$ m³/s.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 0.44,
+            "feedback": "You left out the share that runs off."
+          },
+          {
+            "answer": 144,
+            "feedback": "Divide by 360."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Under the grate",
+      "body": "The water runs into the grates at the curb, and is gone. Below the street, pipes carry it away. No pump helps. If the pipe is too small, water comes *out* of the grates. If it is too large, it wastes a lot of money. How do you find the right one?"
+    },
+    {
+      "id": "manning",
+      "type": "math",
+      "title": "How much fits through?",
+      "tex": "Q = \\frac{0.3116}{n} \\cdot D^{8/3} \\cdot \\sqrt{S}",
+      "spoken": "Q equals 0.3116 over n, times D to the power 8 over 3, times the square root of S.",
+      "body": "Storm drains are usually planned as pipes that are just full, and driven by their slope alone. This is **Manning’s formula** for a full, round pipe. $D$ is the inside diameter in meters. $S$ is the slope: 1% is 0.01. $n$ stands for how rough the wall is. For concrete, many offices take 0.013.",
+      "sources": ["pipe", "sewer"]
+    },
+    {
+      "id": "table-pic",
+      "type": "image",
+      "title": "Take the next size up",
+      "image": {
+        "src": "media/pipe-table.svg",
+        "alt": "Concrete pipes at a slope of 1%. 0.30 m: 0.10, 0.45 m: 0.29, 0.60 m: 0.61, 0.75 m: 1.11, 0.90 m: 1.81 m³/s."
+      },
+      "body": "Pipes come in fixed sizes. This table is worked out with the formula. Look at how fast the flow grows. Twice the diameter carries more than *six* times as much. You need the next size that is large enough.",
+      "sources": ["pipe"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A drain must carry 0.25 m³/s at a slope of 1%. Which pipe do you take? How fast does the water run in it when it is full?",
+      "work": [
+        "0.30 m carries only 0.10 m³/s. 0.45 m carries 0.29 m³/s, which is enough.",
+        "A pipe of 0.45 m has an area of $\\pi \\times 0.225^2 = 0.159$ m².",
+        "$0.29 \\div 0.159 = 1.8$ m/s."
+      ],
+      "answer": "Take 0.45 m. Water runs in it at 1.8 m/s when it is full."
+    },
+    {
+      "id": "try-pipe",
+      "type": "check",
+      "title": "Which pipe do you take?",
+      "item": {
+        "id": "pipe-choose",
+        "type": "numeric",
+        "skills": ["engineering.civil.runoff"],
+        "prompt": "A drain of concrete must carry 0.8 m³/s at a slope of 1%. The sizes are 0.30, 0.45, 0.60, 0.75 and 0.90 m. They carry 0.10, 0.29, 0.61, 1.11 and 1.81 m³/s. Which one is the smallest that will do, in meters?",
+        "answer": 0.75,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "Take the first one that carries enough.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.60 m carries only 0.61 m³/s. 0.75 m carries 1.11 m³/s.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 0.6,
+            "feedback": "This one is too small by a quarter."
+          },
+          {
+            "answer": 0.9,
+            "feedback": "This works, but a smaller one does as well."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "pipe-speed",
+          "type": "numeric",
+          "skills": ["engineering.civil.runoff"],
+          "prompt": "A pipe has an area of 0.2 m². It is full, and carries 0.3 m³/s. How fast is the water, in m/s?",
+          "answer": 1.5,
+          "unit": "m/s",
+          "hints": [
+            {
+              "text": "Flow divided by area.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.3 \\div 0.2 = 1.5$ m/s.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 0.06,
+              "feedback": "Divide. Do not multiply."
+            },
+            {
+              "answer": 0.67,
+              "feedback": "Divide the other way around."
+            }
+          ]
+        },
+        {
+          "id": "pipe-steep",
+          "type": "numeric",
+          "skills": ["engineering.civil.runoff"],
+          "prompt": "At a slope of 1%, pipes of 0.45, 0.60 and 0.75 m carry 0.29, 0.61 and 1.11 m³/s. Now the slope is 4%, and the drain must carry 1.1 m³/s. Which is the smallest that will do, in meters?",
+          "answer": 0.6,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "The slope is below a square root. What does 4 times the slope do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\sqrt{4} = 2$, so each one carries twice as much. 0.60 m carries 1.22 m³/s.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 0.75,
+              "feedback": "On a steeper slope, a smaller pipe can carry this much."
+            },
+            {
+              "answer": 0.45,
+              "feedback": "Four times the slope gives only *twice* the flow."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clean",
+      "type": "text",
+      "title": "Fast enough to stay clean",
+      "body": "A pipe can be too large as well. If water is slow, sand and leaves settle in it. So many offices want at least 0.9 m/s in a normal heavy rain. That keeps the pipe clean. For the same reason, storm drains should not be flat.",
+      "sources": ["sewer"]
+    },
+    {
+      "id": "pond-pic",
+      "type": "image",
+      "title": "Hold it back",
+      "image": {
+        "src": "media/pond.svg",
+        "alt": "A pond beside a street. A thick arrow shows 0.8 m³/s of rain water that runs in. A thin pipe at the bottom lets only 0.5 m³/s out, so the pond fills up."
+      },
+      "body": "Sometimes the river below cannot take more water, even if your pipe can. Then you build a **detention pond**. It fills during the storm, and empties slowly through a small outlet. The same water arrives, but the peak is lower.",
+      "sources": ["town"]
+    },
+    {
+      "id": "try-pond",
+      "type": "check",
+      "title": "How large must the pond be?",
+      "item": {
+        "id": "pond-size",
+        "type": "numeric",
+        "skills": ["engineering.civil.runoff"],
+        "prompt": "In a storm, 0.8 m³/s run into a pond for 40 minutes. The outlet lets 0.5 m³/s out. How many cubic meters must the pond hold?",
+        "answer": 720,
+        "unit": "m³",
+        "hints": [
+          {
+            "text": "How much stays behind each second?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.3 m³/s stay behind. $0.3 \\times 2{,}400$ s $= 720$ m³.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 1920,
+            "feedback": "Water also runs *out* during this time."
+          },
+          {
+            "answer": 12,
+            "feedback": "Turn the minutes into seconds."
+          },
+          {
+            "answer": 3120,
+            "feedback": "Take the outlet away. Do not add it."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "pond-easy",
+          "type": "numeric",
+          "skills": ["engineering.civil.runoff"],
+          "prompt": "A pond takes in 0.2 m³/s for 10 minutes. The outlet is still shut. How many cubic meters are in it?",
+          "answer": 120,
+          "unit": "m³",
+          "hints": [
+            {
+              "text": "How many seconds are 10 minutes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.2 \\times 600 = 120$ m³.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "Turn the minutes into seconds."
+            }
+          ]
+        },
+        {
+          "id": "pond-depth",
+          "type": "numeric",
+          "skills": ["engineering.civil.runoff"],
+          "prompt": "A pond with steep walls has an area of 800 m². For 50 minutes, 0.7 m³/s run in and 0.3 m³/s run out. How many meters does the water rise? Give one decimal place.",
+          "answer": 1.5,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "First find how much water stays.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.4 \\times 3{,}000 = 1{,}200$ m³, and $1{,}200 \\div 800 = 1.5$ m.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 1200,
+              "feedback": "This is the volume. Divide it by the area."
+            },
+            {
+              "answer": 2.6,
+              "feedback": "Water also runs out during this time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Make the dirt sink”. The river carries this water to the next town, which wants to drink it."
+    }
+  ]
+}

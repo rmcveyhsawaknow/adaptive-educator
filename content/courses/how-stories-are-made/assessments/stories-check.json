@@ -17,7 +17,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It explains to the reader how a well is dug",
+          "text": "It explains how a well is dug",
           "feedback": "Is there anything about digging in the scene?"
         },
         {
@@ -145,34 +145,38 @@
     },
     {
       "id": "check-subject-form",
-      "type": "choice",
+      "type": "multi",
       "skills": ["ela.language.pronouns"],
-      "prompt": "“___ and her brother run the bakery.” Which word fits?",
+      "prompt": "Which sentences are right in standard English? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "Her",
-          "feedback": "Take the brother out: “Her runs the bakery.”"
+          "text": "She and her brother run the bakery."
         },
         {
           "id": "b",
-          "text": "She"
+          "text": "Her and her brother run the bakery.",
+          "feedback": "Take the brother out: “Her runs the bakery.”"
         },
         {
           "id": "c",
-          "text": "Herself",
-          "feedback": "To whom would *herself* go back?"
+          "text": "The baker gave him and me some bread."
+        },
+        {
+          "id": "d",
+          "text": "The baker gave he and I some bread.",
+          "feedback": "Take one out: “The baker gave I some bread.”"
         }
       ],
-      "answer": "b",
       "hints": [
         {
-          "text": "Take the brother out, and say it again with *runs*.",
+          "text": "Take one person out, and say the sentence again.",
           "cost": 0.25
         }
       ],
-      "explanation": "She is one of the two who run the bakery. So it is the subject form.",
-      "difficulty": 0
+      "explanation": "*She* is one of the two who run the bakery, so it is the subject. *Him* and *me* get something, so they are objects.",
+      "difficulty": 0,
+      "answers": ["a", "c"]
     },
     {
       "id": "check-intensive",
@@ -416,6 +420,26 @@
       "explanation": "Midas got his wish, and it took his food from him. The singer has her hits, and she has no time left for her friends. One name tells the whole thing.",
       "difficulty": 1.85,
       "sources": ["whe-midas"]
+    }
+  ],
+  "parts": [
+    {
+      "id": "plot-structure",
+      "title": "Scenes",
+      "domains": ["ela.literature.plot-structure"],
+      "floor": 0.15
+    },
+    {
+      "id": "pronouns",
+      "title": "Pronouns",
+      "domains": ["ela.language.pronouns"],
+      "floor": 0.15
+    },
+    {
+      "id": "author-craft",
+      "title": "Tone",
+      "domains": ["ela.literature.author-craft"],
+      "floor": 0.15
     }
   ]
 }

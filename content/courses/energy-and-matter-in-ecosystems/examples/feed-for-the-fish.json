@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "feed-for-the-fish",
+  "title": "How much feed does the fish farm need?",
+  "industry": "food-beverage",
+  "skills": ["science.ecology.food-webs-productivity"],
+  "scenario": "A fish farm wants to raise 50 tons of fish a year. The old rule of thumb says that only 10% of the food becomes fish. The farm measures how well its own fish use the feed. Feed and fish are both counted as dry weight here.",
+  "input": {
+    "ask": "What share of the feed becomes fish?",
+    "options": [
+      {
+        "label": "10%",
+        "result": 500,
+        "familiar": 500,
+        "says": "Fish that swim far and hunt are close to the rule of thumb."
+      },
+      {
+        "label": "20%",
+        "result": 250,
+        "familiar": 500,
+        "says": "Fish that hardly have to swim burn less."
+      },
+      {
+        "label": "25%",
+        "result": 200,
+        "familiar": 500,
+        "says": "This is a very good value for a farm."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Feed for 50 tons of fish",
+    "unit": "tons"
+  },
+  "method": {
+    "name": "Use the measured share",
+    "about": "50 ÷ the share that becomes fish."
+  },
+  "familiar": {
+    "name": "Use the rule of thumb",
+    "about": "50 ÷ 10%."
+  },
+  "leavesOut": [
+    "Feed that nobody eats sinks and makes the water dirty.",
+    "The feed itself may come from wild fish.",
+    "Sick fish grow more slowly."
+  ],
+  "numbers": "made-up"
+}

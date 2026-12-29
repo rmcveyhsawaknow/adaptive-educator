@@ -159,7 +159,8 @@
     {
       "id": "link-chart",
       "name": "Chart “Why the two events are connected”",
-      "equipment": "chart"
+      "equipment": "chart",
+      "only": true
     },
     {
       "id": "k-news",
@@ -195,7 +196,7 @@
             "value": "fleet-bible-meeting-manila-pueblo-haiti"
           },
           "hint": "Which card belongs to the time before the Bibles from Mainz? Which cards come after the fall of Tenochtitlan?",
-          "feedback": "Look again. Which came first: the fleet or the printed Bibles? Did Manila come before or after Cortés? Which one is close to the year 1800?"
+          "feedback": "Not yet. Go from left to right, and compare each card with the next one. Which of the two came first?"
         }
       ]
     },
@@ -384,10 +385,13 @@
           "target": "k-news",
           "to": "link-chart",
           "check": {
-            "type": "done"
+            "type": "equals",
+            "property": "placed",
+            "value": 1
           },
           "hint": "What traveled from the first event to the second one?",
-          "feedback": "This is true, but it only shows that the events are contemporary. What traveled?"
+          "feedback": "Only the card that shows a link should lie here. That both took place in 1493 is true, but it only shows that the events are contemporary. What traveled?",
+          "find": true
         }
       ]
     }

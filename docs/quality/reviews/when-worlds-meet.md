@@ -1,6 +1,6 @@
 # Review of When worlds meet
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: 4ab12d1e6625a688
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
@@ -9,7 +9,7 @@
 ## Points
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All pages were read, among them the American Historical Association, World History Encyclopedia, Smithsonian, the Library of Congress, the Getty, the Avalon Project, Royal Museums Greenwich, the National Museum of Australia, the National Museum of the American Indian and the Florida Museum. The texts of the museum wing were read, too. Two facts are right, but not on the pages that the course names. They were found on the pages named under "Can wait". More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/277#issuecomment-8169494436)
-- [x] Every answer, wrong option, number and lab range was worked out again
+- [ ] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. D2.His.1.6-8, D2.His.4.6-8, D2.His.6.6-8, D2.His.14.6-8 and RH.6-8.6
 - [x] Reading level, text length and new words fit the age band. Grade 2.2 to 3.9 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together. People who were conquered or enslaved speak in their own words where such words exist
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#986](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/986). They have to be fixed and checked before the course can pass again.

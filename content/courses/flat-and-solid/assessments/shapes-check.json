@@ -131,6 +131,31 @@
       ]
     },
     {
+      "id": "check-draw-corners",
+      "type": "numeric",
+      "skills": ["math.geometry.area-polygons"],
+      "prompt": "Draw a triangle with the corners (−4, −1), (2, −1) and (2, 4) on grid paper. What is its area, in square units?",
+      "answer": 15,
+      "hints": [
+        {
+          "text": "How long are the two sides that meet at the right angle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From −4 to 2, it is 6. From −1 to 4, it is 5. $\\frac{1}{2}$ × 6 × 5 = 15.",
+      "difficulty": 0.8,
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "That is the rectangle. The triangle is half of it."
+        },
+        {
+          "answer": 3,
+          "feedback": "You took 4 − 2 and 4 − 1. The points are on different sides of zero, so add."
+        }
+      ]
+    },
+    {
       "id": "check-wall",
       "type": "numeric",
       "skills": ["math.geometry.area-polygons"],
@@ -425,34 +450,38 @@
     },
     {
       "id": "check-slice",
-      "type": "choice",
+      "type": "multi",
       "skills": ["math.geometry.solids"],
-      "prompt": "You cut one corner off a box with a single slanted cut. What shape is the cut?",
+      "prompt": "Which of these cuts show a triangle? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "a triangle"
+          "text": "a box, with one corner cut off"
         },
         {
           "id": "b",
-          "text": "a rectangle",
-          "feedback": "You get that when you cut level, or parallel to a side."
+          "text": "a box, cut level",
+          "feedback": "A level cut shows a rectangle as large as the base."
         },
         {
           "id": "c",
-          "text": "a square",
-          "feedback": "The cut goes through three faces, so it has three sides."
+          "text": "a pyramid with a square base, cut straight down through the top"
+        },
+        {
+          "id": "d",
+          "text": "the same pyramid, cut level",
+          "feedback": "A level cut shows a small square."
         }
       ],
-      "answer": "a",
       "hints": [
         {
-          "text": "How many faces does the cut go through?",
+          "text": "How many faces does each cut go through?",
           "cost": 0.25
         }
       ],
-      "explanation": "The cut crosses the three faces that meet at the corner. Each face gives one side.",
-      "difficulty": 1
+      "explanation": "The cut across a corner goes through three faces. The cut down through the top of a pyramid has two slanted sides and the base.",
+      "difficulty": 1,
+      "answers": ["a", "c"]
     },
     {
       "id": "check-around",
@@ -747,12 +776,12 @@
       "id": "check-vessels",
       "type": "task",
       "skills": ["math.geometry.round-solids"],
-      "prompt": "Compare two vessels that are equally wide and equally high, with no hints.",
-      "explanation": "A cone that is as wide and as high as a can holds one third of it. The ball takes up two thirds of the can, so one third of the water is left. That is just enough to fill the cone.",
+      "prompt": "Find a thing by its volume, with no hints.",
+      "explanation": "The can holds 3.14 × 4 × 4 × 8, about 402 cubic centimeters. The cone holds one third of that, about 134. The ball takes up two thirds, about 268.",
       "difficulty": 1.4,
       "points": 2,
       "sources": ["wiki-cone", "wiki-sphere"],
-      "goal": "The model shows several vessels. Find the one that holds exactly one third as much as the can, and look closely at it. Then set the step in which it is full.",
+      "goal": "The model shows a can, a cone and a ball. Inside, the can is 8 centimeters wide and 8 centimeters high, and the cone is, too. The ball is just as wide. One of the three takes up or holds about 134 cubic centimeters. Work out which one, with 3.14 for π. Set the view to cut open, and look closely at that thing. Then set the step in which it is filled with the water that was left in the can.",
       "materials": [
         {
           "id": "vessels",
@@ -765,21 +794,33 @@
         {
           "id": "show-stage",
           "title": "Show it",
-          "ordered": false,
+          "ordered": true,
           "steps": [
             {
+              "id": "t-open",
+              "instruction": "Set the view to cut open.",
+              "action": "set",
+              "target": "vessels",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "This is not the cut view yet."
+            },
+            {
               "id": "t-third",
-              "instruction": "Which vessel holds exactly one third as much as the can? Look closely at it.",
+              "instruction": "Which one takes up or holds about 134 cubic centimeters: the can, the cone or the ball? Look closely at it.",
               "action": "inspect",
               "target": "vessels-cone",
               "check": {
                 "type": "done"
               },
-              "feedback": "Compare the width and the height of each vessel with the can. Then think of its shape."
+              "feedback": "Work out all three volumes. The radius is 4 centimeters, and the height is 8 centimeters."
             },
             {
               "id": "t-full",
-              "instruction": "Set the step in which this vessel is full.",
+              "instruction": "Set the step in which it is filled with the water that was left in the can.",
               "action": "set",
               "target": "vessels",
               "check": {
@@ -787,7 +828,7 @@
                 "property": "step",
                 "value": 5
               },
-              "feedback": "Look for water in this vessel."
+              "feedback": "First the ball pushes water out. What happens to the water that is left?"
             }
           ]
         }
@@ -819,6 +860,38 @@
           "feedback": "The can is 30 centimeters high, not 15."
         }
       ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "area-polygons",
+      "title": "Flat shapes",
+      "domains": ["math.geometry.area-polygons"],
+      "floor": 0.15
+    },
+    {
+      "id": "nets",
+      "title": "Nets",
+      "domains": ["math.geometry.nets"],
+      "floor": 0.25
+    },
+    {
+      "id": "solids",
+      "title": "Boxes, prisms and cuts",
+      "domains": ["math.geometry.solids"],
+      "floor": 0.15
+    },
+    {
+      "id": "circles",
+      "title": "Circles",
+      "domains": ["math.geometry.circles"],
+      "floor": 0.15
+    },
+    {
+      "id": "round-solids",
+      "title": "Round solids",
+      "domains": ["math.geometry.round-solids"],
+      "floor": 0.15
     }
   ]
 }

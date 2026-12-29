@@ -5,7 +5,7 @@
   "summary": "Tell rational from irrational numbers, and find where roots lie.",
   "skills": ["math.numbers.square-roots"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -77,6 +77,42 @@
       "type": "text",
       "title": "Catch the repeating part",
       "body": "Every decimal that repeats is a fraction. Here is a trick to find it. Let x = 0.272727… Two digits repeat, so take 100 times as much: $100x$ = 27.272727… Now subtract x. All the endless digits are gone: $99x = 27$. So x = $\\frac{27}{99}$ = $\\frac{3}{11}$."
+    },
+    {
+      "id": "try-repeat",
+      "type": "check",
+      "title": "Your turn: a fraction",
+      "item": {
+        "id": "repeat-to-fraction",
+        "type": "choice",
+        "skills": ["math.numbers.square-roots"],
+        "prompt": "Let x = 0.454545… Which fraction is that?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{45}{100}$",
+            "feedback": "That is 0.45. It ends."
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{5}{11}$"
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{4}{9}$",
+            "feedback": "That is 0.444…"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Two digits repeat. What is $100x - x$?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$100x$ = 45.4545…, so $99x = 45$. And $\\frac{45}{99}$ = $\\frac{5}{11}$.",
+        "difficulty": 1.6
+      }
     },
     {
       "id": "try-estimate",

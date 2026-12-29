@@ -11,34 +11,37 @@
   "items": [
     {
       "id": "check-stay",
-      "type": "choice",
+      "type": "multi",
       "skills": ["math.geometry.transformations"],
-      "prompt": "A figure makes a half turn. Two of its sides were parallel. What is true now?",
+      "prompt": "A figure makes a half turn. What stays the same? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "They cross.",
-          "feedback": "A turn does not bend the figure."
+          "text": "the length of each side"
         },
         {
           "id": "b",
-          "text": "They are longer.",
-          "feedback": "A turn does not stretch the figure."
+          "text": "the place of each corner",
+          "feedback": "Turn a book around one corner. Only that corner stays."
         },
         {
           "id": "c",
-          "text": "They are still parallel."
+          "text": "the size of each angle"
+        },
+        {
+          "id": "d",
+          "text": "that two sides are parallel"
         }
       ],
-      "answer": "c",
       "hints": [
         {
-          "text": "Turn a sheet of paper. Do its edges change?",
+          "text": "Turn a sheet of paper on your table. What is different?",
           "cost": 0.25
         }
       ],
-      "explanation": "Slides, flips and turns keep lengths, angles and parallel sides.",
-      "difficulty": 0.88
+      "explanation": "A turn moves the figure as it is. Lengths, angles and parallel sides stay. Only the place and the direction are new.",
+      "difficulty": 0.88,
+      "answers": ["a", "c", "d"]
     },
     {
       "id": "check-slide-flip",
@@ -120,7 +123,7 @@
         {
           "id": "c",
           "text": "a slide 5 to the left and 3 down",
-          "feedback": "That fits only for one corner. B points the other way."
+          "feedback": "(1, 3) would land on (−4, 0), and B has no corner there. B points the other way, so a slide alone cannot work."
         }
       ],
       "answer": "a",
@@ -425,6 +428,33 @@
       ],
       "explanation": "Two sides and the angle between them fix the triangle. Three angles fix only the shape. And 3 + 4 is less than 8.",
       "difficulty": 1.7
+    },
+    {
+      "id": "check-draw",
+      "type": "numeric",
+      "skills": ["math.geometry.angle-relationships"],
+      "prompt": "Draw a side of 7 centimeters. At one end, draw an angle of 90°, and at the other end an angle of 45°. Make both arms longer until they meet. How many centimeters long is the arm at the right angle?",
+      "answer": 7,
+      "hints": [
+        {
+          "text": "How large is the third angle? Measure your drawing, too.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The third angle is 45° as well. So the arm is as long as the side: 7 centimeters.",
+      "difficulty": 1.6,
+      "mistakes": [
+        {
+          "answer": 9.9,
+          "feedback": "That is the slanted arm, across from the right angle."
+        },
+        {
+          "answer": 14,
+          "feedback": "You added two sides. Measure only the arm at the right angle."
+        }
+      ],
+      "unit": "centimeters",
+      "tolerance": 0.3
     },
     {
       "id": "check-solve",
@@ -1018,6 +1048,38 @@
       ],
       "explanation": "$3 \\times  10^4 \\times  2 \\times  10^{-3} = 6 \\times  10^1$, and that is 60.",
       "difficulty": 1.65
+    }
+  ],
+  "parts": [
+    {
+      "id": "transformations",
+      "title": "Moves",
+      "domains": ["math.geometry.transformations"],
+      "floor": 0.15
+    },
+    {
+      "id": "angle-relationships",
+      "title": "Angles and triangles",
+      "domains": ["math.geometry.angle-relationships"],
+      "floor": 0.15
+    },
+    {
+      "id": "square-roots",
+      "title": "Roots",
+      "domains": ["math.numbers.square-roots"],
+      "floor": 0.15
+    },
+    {
+      "id": "pythagoras",
+      "title": "Right triangles",
+      "domains": ["math.geometry.pythagoras"],
+      "floor": 0.15
+    },
+    {
+      "id": "scientific-notation",
+      "title": "Powers of ten",
+      "domains": ["math.numbers.scientific-notation"],
+      "floor": 0.15
     }
   ]
 }
