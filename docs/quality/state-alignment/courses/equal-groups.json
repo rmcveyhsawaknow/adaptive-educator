@@ -1,6 +1,6 @@
 {
   "course": "equal-groups",
-  "fingerprint": "e96bd1024a564125",
+  "fingerprint": "e44df9c8764b1151",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -30,8 +30,16 @@
       "rating": 1,
       "evidence": [
         {
-          "place": "labs/pack-the-boxes#pack-one",
-          "note": "The lab is still wrong, not the text. Played in the code: 5, 4 and 3 buttons, then the learner fills box 3 with one from box 2. The boxes hold 5, 3 and 4, and the lab ends with the full score."
+          "place": "labs/pack-the-boxes#five-in-each",
+          "note": "The lab is wrong, not the text. Played in the code: a child who sets the rows to 5 instead of the tiles in a row, and then sets 5 in each row, is told Done with 5 rows of 5."
+        },
+        {
+          "place": "labs/pack-the-boxes#jump-fives",
+          "note": "With these 5 rows, five jumps to 25 are refused, and the feedback says to jump one time for each row, which the child did. Only 15 passes."
+        },
+        {
+          "place": "labs/pack-the-boxes#pack-three",
+          "note": "The boxes are repaired. Played in the code: 5, 3 and 4 buttons no longer pass, and the reply names the box with too many."
         },
         {
           "place": "assessments/groups-check",
@@ -40,17 +48,9 @@
         {
           "place": "lessons/the-same-in-each#why",
           "note": "That 7 cards make equal groups in just two ways is right, and so is the answer in the next step."
-        },
-        {
-          "place": "media/pairs-16.svg",
-          "note": "Shows 8 pairs and no dot alone. The other pictures of pairs, plates and rows have the numbers that the questions use."
-        },
-        {
-          "place": "labs/pack-the-boxes#jump-fives",
-          "note": "3 rows of 5 tiles and three jumps to 15 fit together."
         }
       ],
-      "improve": "Add a last look at each box that asks for 4, as the lab of Tens and ones does. \"only\" does not count the first two boxes again, because the same buttons also go into the third."
+      "improve": "Let the step for 5 in each row, and the one for the jumps, count only while the tiles still have 3 rows."
     },
     {
       "question": "S2",
@@ -191,23 +191,23 @@
       "rating": 1,
       "evidence": [
         {
+          "place": "labs/pack-the-boxes#five-in-each",
+          "note": "The lab accepts wrong tiles. When it asks for 5 in each row, a child who first sets the rows to 5 and then the tiles in a row to 5 has 5 rows of 5. The lab says Done, and then takes 15 as the number of tiles."
+        },
+        {
           "place": "labs/pack-the-boxes#pack-three",
-          "note": "The lab still accepts unequal boxes. With 5, 4 and 3 buttons it waits, but one button from box 2 to box 3 leaves 5, 3 and 4 and passes with the full score. Finished boxes are not looked at again."
+          "note": "The boxes are right now. With 5, 4 and 3 buttons, or with one moved later, the lab says which box to look at and waits for 4 in each."
         },
         {
           "place": "labs/pack-the-boxes#pack-two",
           "note": "Each step says how many buttons go in. The child follows and never makes groups equal by themselves."
         },
         {
-          "place": "labs/pack-the-boxes#three-rows",
-          "note": "Setting rows and then tiles in each row shows how a rectangle grows. This part works."
-        },
-        {
           "place": "labs/pack-the-boxes#jump-fives",
           "note": "One jump for each row joins both halves of the course."
         }
       ],
-      "improve": "Look at all three boxes at the end of the stage. Better, give 12 buttons and 3 boxes, do not say the number, and ask for the same in each."
+      "improve": "Say \"stays\": true on the step for the 3 rows. Better boxes: give 12 buttons and 3 boxes, do not say the number, and ask for the same in each."
     },
     {
       "question": "T5",
@@ -488,16 +488,16 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "labs/pack-the-boxes#pack-three",
-      "what": "The lab still passes with groups that are not equal.",
-      "evidence": "Played in code with the 12 buttons: 5 in box 1, 4 in box 2, 3 in box 3. No button is left, so the learner takes one from box 2. The step is done, and the lab ends with a score of 1 while the boxes hold 5, 3 and 4. Moving a button from box 1 to box 2 after all three steps also passes. In src/env/procedure/checks.ts, undone() skips a step when a later step puts the same material somewhere else.",
+      "place": "labs/pack-the-boxes#five-in-each",
+      "what": "The lab accepts 5 rows of tiles instead of 3, and then refuses the number that fits the tiles.",
+      "evidence": "Played in code: rows set to 3 and checked, then rows set to 5 by mistake, a natural slip when the step asks for 5 tiles in each row. The check says no. The child sets the tiles in a row to 5, and the check says Done, with 25 tiles on the table. Then 25 on the line is refused with “Jump one time for each row”, and 15 passes. The lab ends as passed. The steps three-rows and five-in-each have no “stays” and no “given”.",
       "serious": "fix first"
     },
     {
       "role": "teacher",
-      "place": "labs/pack-the-boxes#pack-three",
-      "what": "The lab can still pass with groups that are not equal.",
-      "evidence": "Played in code: 5, 4 and 3 buttons, then one from box 2 to box 3. The boxes hold 5, 3 and 4, no feedback comes, and the result is passed with a score of 1. The goal says that each box has 4.",
+      "place": "labs/pack-the-boxes#five-in-each",
+      "what": "The lab passes with 5 rows of 5 tiles, although it asks for 3 rows of 5.",
+      "evidence": "Played in code: 3 rows were right. For “5 tiles in each row” the rows were set to 5, which got feedback about one row. Then 5 in each row was set and accepted, with 25 tiles on the grid. The marker on 15 passed too, though the step asks how many tiles there are. The step three-rows has no \"stays\". Mixing up rows and tiles in a row is what children do here.",
       "serious": "fix first"
     },
     {
@@ -534,6 +534,8 @@
     "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/883",
     "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/889",
     "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/971",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/972"
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/972",
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1040",
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041"
   ]
 }
