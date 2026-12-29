@@ -5,6 +5,26 @@
   "title": "Show what you can do",
   "summary": "Eighteen questions about counting, permits, schedules and bills, and two tasks.",
   "passScore": 0.7,
+  "parts": [
+    {
+      "id": "count",
+      "title": "Counting and pricing",
+      "domains": ["practical.running-jobs.take-off"],
+      "floor": 0.3
+    },
+    {
+      "id": "permits",
+      "title": "Permits and inspections",
+      "domains": ["practical.running-jobs.permits-and-inspection"],
+      "floor": 0.3
+    },
+    {
+      "id": "schedule",
+      "title": "Days, changes and bills",
+      "domains": ["practical.running-jobs.schedule-change-bill"],
+      "floor": 0.3
+    }
+  ],
   "delivery": {
     "mode": "fixed"
   },
@@ -736,7 +756,8 @@
                 "property": "at",
                 "value": 10
               },
-              "feedback": "Openings, waste, round up."
+              "feedback": "Openings, waste, round up.",
+              "stays": true
             },
             {
               "id": "t-cost",
@@ -748,7 +769,8 @@
                 "property": "at",
                 "value": 4500
               },
-              "feedback": "Four things belong to it."
+              "feedback": "Four things belong to it.",
+              "stays": true
             },
             {
               "id": "t-price",
@@ -760,7 +782,8 @@
                 "property": "at",
                 "value": 6000
               },
-              "feedback": "Think of the margin."
+              "feedback": "Think of the margin.",
+              "stays": true
             }
           ]
         },
@@ -830,7 +853,8 @@
                 "property": "at",
                 "value": 14
               },
-              "feedback": "Two chains lead to the last part."
+              "feedback": "Two chains lead to the last part.",
+              "stays": true
             },
             {
               "id": "t-extra",
@@ -842,7 +866,8 @@
                 "property": "at",
                 "value": 400
               },
-              "feedback": "Use the same margin."
+              "feedback": "Use the same margin.",
+              "stays": true
             },
             {
               "id": "t-sign",
@@ -865,7 +890,8 @@
                 "property": "at",
                 "value": 2880
               },
-              "feedback": "Think of the change, and of what is held back."
+              "feedback": "Think of the change, and of what is held back.",
+              "stays": true
             }
           ]
         }
@@ -877,54 +903,20 @@
       "type": "task",
       "skills": ["practical.running-jobs.permits-and-inspection"],
       "prompt": "Sort six jobs: which ones need a permit?",
-      "explanation": "Walls, wires and heating can hurt people when something is wrong. Paint, carpet and cabinets are only the surface.",
+      "explanation": "Walls, wires and pipes can hurt people when something is wrong. Wallpaper, a new floor on top and a shelf change only the surface or the furniture.",
       "difficulty": 2.9,
       "points": 3,
       "sources": ["stpaul"],
-      "goal": "The city says: Work on walls, wires, pipes and heating needs a permit. Paint, carpet and cabinets need none. Put all six cards on their charts.",
+      "goal": "The city says: Work on walls, wires, pipes and heating needs a permit. Work that only changes the surface needs none, and neither does furniture. Put all six cards on their charts.",
       "materials": [
-        {
-          "id": "need",
-          "name": "Chart “Needs a permit”",
-          "equipment": "chart",
-          "only": true
-        },
-        {
-          "id": "free",
-          "name": "Chart “No permit”",
-          "equipment": "chart",
-          "only": true
-        },
-        {
-          "id": "k-wall",
-          "name": "Card “Build a new wall”",
-          "equipment": "card"
-        },
-        {
-          "id": "k-oven",
-          "name": "Card “Pull a wire for an outlet”",
-          "equipment": "card"
-        },
-        {
-          "id": "k-heat",
-          "name": "Card “Put in a heating pipe”",
-          "equipment": "card"
-        },
-        {
-          "id": "k-paint",
-          "name": "Card “Paint the walls”",
-          "equipment": "card"
-        },
-        {
-          "id": "k-carpet",
-          "name": "Card “Lay carpet”",
-          "equipment": "card"
-        },
-        {
-          "id": "k-cabinet",
-          "name": "Card “Hang cabinets”",
-          "equipment": "card"
-        }
+        { "id": "need", "name": "Chart “Needs a permit”", "equipment": "chart", "only": true },
+        { "id": "free", "name": "Chart “No permit”", "equipment": "chart", "only": true },
+        { "id": "k-wall", "name": "Card “Take out a wall”", "equipment": "card" },
+        { "id": "k-oven", "name": "Card “Pull a wire for a ceiling lamp”", "equipment": "card" },
+        { "id": "k-heat", "name": "Card “Move the pipes of a sink”", "equipment": "card" },
+        { "id": "k-paint", "name": "Card “Put up wallpaper”", "equipment": "card" },
+        { "id": "k-carpet", "name": "Card “Lay a wood floor over the old one”", "equipment": "card" },
+        { "id": "k-cabinet", "name": "Card “Put up a shelf”", "equipment": "card" }
       ],
       "stages": [
         {
@@ -934,68 +926,56 @@
           "steps": [
             {
               "id": "p-wall",
-              "instruction": "Sort the card “Build a new wall”.",
+              "instruction": "Sort the card “Take out a wall”.",
               "action": "place",
               "target": "k-wall",
               "to": "need",
-              "check": {
-                "type": "done"
-              },
+              "check": { "type": "done" },
               "feedback": "Read the card again, and compare it with the job card."
             },
             {
               "id": "p-oven",
-              "instruction": "Sort the card “Pull a wire for an outlet”.",
+              "instruction": "Sort the card “Pull a wire for a ceiling lamp”.",
               "action": "place",
               "target": "k-oven",
               "to": "need",
-              "check": {
-                "type": "done"
-              },
+              "check": { "type": "done" },
               "feedback": "Read the card again, and compare it with the job card."
             },
             {
               "id": "p-heat",
-              "instruction": "Sort the card “Put in a heating pipe”.",
+              "instruction": "Sort the card “Move the pipes of a sink”.",
               "action": "place",
               "target": "k-heat",
               "to": "need",
-              "check": {
-                "type": "done"
-              },
+              "check": { "type": "done" },
               "feedback": "Read the card again, and compare it with the job card."
             },
             {
               "id": "p-paint",
-              "instruction": "Sort the card “Paint the walls”.",
+              "instruction": "Sort the card “Put up wallpaper”.",
               "action": "place",
               "target": "k-paint",
               "to": "free",
-              "check": {
-                "type": "done"
-              },
+              "check": { "type": "done" },
               "feedback": "Read the card again, and compare it with the job card."
             },
             {
               "id": "p-carpet",
-              "instruction": "Sort the card “Lay carpet”.",
+              "instruction": "Sort the card “Lay a wood floor over the old one”.",
               "action": "place",
               "target": "k-carpet",
               "to": "free",
-              "check": {
-                "type": "done"
-              },
+              "check": { "type": "done" },
               "feedback": "Read the card again, and compare it with the job card."
             },
             {
               "id": "p-cabinet",
-              "instruction": "Sort the card “Hang cabinets”.",
+              "instruction": "Sort the card “Put up a shelf”.",
               "action": "place",
               "target": "k-cabinet",
               "to": "free",
-              "check": {
-                "type": "done"
-              },
+              "check": { "type": "done" },
               "feedback": "Read the card again, and compare it with the job card."
             }
           ]

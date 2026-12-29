@@ -119,7 +119,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "They hang at the gear wall."
+          "hint": "They hang at the gear wall.",
+          "stays": true
         },
         {
           "id": "lock-on",
@@ -162,7 +163,8 @@
             "unit": "V"
           },
           "hint": "Hot to neutral, hot to ground, neutral to ground.",
-          "feedback": "There is still voltage on the board. Check the breaker."
+          "feedback": "There is still voltage on the board. Check the breaker.",
+          "until": ["panel"]
         },
         {
           "id": "first-again",
@@ -196,7 +198,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "Pick it up, and bring it to the practice board."
+          "hint": "Pick it up, and bring it to the practice board.",
+          "stays": true
         },
         {
           "id": "copy-hot",
@@ -209,7 +212,8 @@
             "value": "brass"
           },
           "hint": "Look at his note in the goal.",
-          "feedback": "Leo put black on brass."
+          "feedback": "Leo put black on brass.",
+          "stays": true
         },
         {
           "id": "copy-neutral",
@@ -345,7 +349,8 @@
             "value": "silver"
           },
           "hint": "Two settings of the outlet say the same.",
-          "feedback": "White is neutral, and belongs on silver."
+          "feedback": "White is neutral, and belongs on silver.",
+          "stays": true
         },
         {
           "id": "tight-two",
@@ -405,7 +410,7 @@
             "unit": "V"
           },
           "hint": "Hot to neutral and hot to ground should both show 120 volts.",
-          "feedback": "Measure the outlet with only the white wire corrected."
+          "feedback": "You have moved the bare wire already, so no reading is wrong. To see what a missing ground does, make the board safe, let the bare wire hang free again, and measure."
         }
       ]
     },
@@ -496,7 +501,8 @@
             "value": "green"
           },
           "hint": "Hot to ground showed 0 volts.",
-          "feedback": "The bare wire is the ground, and belongs on green."
+          "feedback": "The bare wire is the ground, and belongs on green.",
+          "stays": true
         },
         {
           "id": "tight-three",
@@ -549,7 +555,29 @@
             "unit": "V"
           },
           "hint": "Now hot to ground has to show 120 volts as well.",
-          "feedback": "Hot to ground should show about 120 volts. Is the bare wire on green, and are the screws tight?"
+          "feedback": "Hot to ground should show about 120 volts. Is the bare wire on green, and are the screws tight?",
+          "given": [
+            {
+              "target": "kitchen",
+              "check": { "type": "equals", "property": "hot-to", "value": "brass" },
+              "feedback": "The black wire is not on brass any more. Make the board safe, and put it back."
+            },
+            {
+              "target": "kitchen",
+              "check": { "type": "equals", "property": "neutral-to", "value": "silver" },
+              "feedback": "The white wire is not on silver. Make the board safe, and put it there. On the green screw, it would make bare metal live."
+            },
+            {
+              "target": "kitchen",
+              "check": { "type": "equals", "property": "ground-to", "value": "green" },
+              "feedback": "The bare wire is not on green. Make the board safe, and put it there."
+            },
+            {
+              "target": "board",
+              "check": { "type": "equals", "property": "tight", "value": true },
+              "feedback": "A screw on the board is loose. Make the board safe, and tighten every screw."
+            }
+          ]
         }
       ]
     }
@@ -724,15 +752,27 @@
       "sources": ["cfr-333", "osha-group"]
     },
     {
-      "id": "not-dead-third-1",
+      "id": "not-dead-copy-neutral",
       "name": "Working on a board that nobody tested",
       "severity": "danger",
       "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
-      "rule": {
-        "type": "require-before",
-        "step": "third-dead",
-        "before": "fix-ground"
-      },
+      "rule": { "type": "require-before", "step": "first-dead", "before": "copy-neutral" },
+      "sources": ["cfr-333"]
+    },
+    {
+      "id": "not-dead-fix-ground",
+      "name": "Working on a board that nobody tested",
+      "severity": "danger",
+      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+      "rule": { "type": "require-before", "step": "first-dead", "before": "fix-ground" },
+      "sources": ["cfr-333"]
+    },
+    {
+      "id": "not-dead-tight-one",
+      "name": "Working on a board that nobody tested",
+      "severity": "danger",
+      "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+      "rule": { "type": "require-before", "step": "first-dead", "before": "tight-one" },
       "sources": ["cfr-333"]
     }
   ],

@@ -5,6 +5,26 @@
   "title": "Show what you can do",
   "summary": "Eighteen questions about drains, pressure and backflow, and two tasks with your hands.",
   "passScore": 0.7,
+  "parts": [
+    {
+      "id": "drains",
+      "title": "Supply, drains and vents",
+      "domains": ["practical.pipe-systems.supply-drain-vent"],
+      "floor": 0.3
+    },
+    {
+      "id": "pressure",
+      "title": "Pressure in a building",
+      "domains": ["practical.pipe-systems.building-pressure"],
+      "floor": 0.3
+    },
+    {
+      "id": "backflow",
+      "title": "Keeping water clean",
+      "domains": ["practical.pipe-systems.backflow"],
+      "floor": 0.3
+    }
+  ],
   "delivery": {
     "mode": "fixed"
   },
@@ -151,29 +171,15 @@
       "prompt": "A drain is 1 7/8 inches wide outside and runs 18 feet. It falls 1/4 inch on each foot. How much room does it need under the floor, in inches? You may write a decimal.",
       "answer": 6.375,
       "unit": "in",
-      "hints": [
-        {
-          "text": "Work out the fall, and add the pipe.",
-          "cost": 0.25
-        }
-      ],
+      "hints": [{ "text": "Work out the fall, and add the pipe.", "cost": 0.25 }],
       "explanation": "18 × 1/4 = 4 1/2 inches. 4 1/2 + 1 7/8 = 6 3/8 inches.",
       "difficulty": 2.9,
       "sources": ["jlc-drains"],
       "mistakes": [
-        {
-          "answer": 4.5,
-          "feedback": "The pipe itself needs room, too."
-        },
-        {
-          "answer": 6.38,
-          "feedback": "Almost. Write all decimals: 6.375."
-        },
-        {
-          "answer": 1.875,
-          "feedback": "This is only the pipe."
-        }
-      ]
+        { "answer": 4.5, "feedback": "The pipe itself needs room, too." },
+        { "answer": 1.875, "feedback": "This is only the pipe." }
+      ],
+      "tolerance": 0.005
     },
     {
       "id": "check-clean",
@@ -596,7 +602,7 @@
       "difficulty": 2.9,
       "points": 10,
       "sources": ["copper", "cfr-133", "jlc-drains"],
-      "goal": "*The job card:* Between the fittings, you see 16 7/8 inches of the pipe on the street side, and 8 1/4 inches of the pipe on the pump side. Each one goes 1 inch into a fitting at each end. The line has to hold 60 psi for ten minutes. The drain is 2 inches wide, and has to fall 1/4 inch on each foot.\n\nProtect yourself. Cut and smooth the pipe on the street side first, then the other one. Set both to go in all the way, and join them with the coupling. Open the valve, measure, and close it again. Then set the drain, and prove its fall.",
+      "goal": "*The job card:* Between the fittings, you see 16 7/8 inches of the pipe on the street side, and 8 1/4 inches of the pipe on the pump side. Each one goes 1 inch into a fitting at each end. The line has to hold 60 psi for ten minutes. The drain is 2 inches wide, and has to fall 1/4 inch on each foot.\n\nProtect yourself. Cut and smooth the pipe on the street side first, then the other one. Set both to go in all the way, and join them with the coupling. Open the valve, measure, and close it again. Then set the drain, and prove its fall.\n\nTo pass, wear safety glasses, and smooth both cut edges. Set both pipes to go in all the way before the water comes on, and leave the valve closed.",
       "materials": [
         {
           "id": "street-piece",
@@ -720,7 +726,8 @@
                 "property": "sharp",
                 "value": false
               },
-              "feedback": "The edge is still sharp."
+              "feedback": "The edge is still sharp.",
+              "critical": true
             },
             {
               "id": "t-pump-set",
@@ -762,7 +769,8 @@
                 "property": "sharp",
                 "value": false
               },
-              "feedback": "The edge is still sharp."
+              "feedback": "The edge is still sharp.",
+              "critical": true
             }
           ]
         },
@@ -783,7 +791,8 @@
                 "max": 1,
                 "unit": "in"
               },
-              "feedback": "It has to go in 1 inch."
+              "feedback": "It has to go in 1 inch.",
+              "stays": true
             },
             {
               "id": "t-push-pump",
@@ -797,7 +806,8 @@
                 "max": 1,
                 "unit": "in"
               },
-              "feedback": "It has to go in 1 inch."
+              "feedback": "It has to go in 1 inch.",
+              "stays": true
             },
             {
               "id": "t-join-street",
@@ -807,7 +817,8 @@
               "to": "wall-board",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true
             },
             {
               "id": "t-join-pump",
@@ -817,7 +828,8 @@
               "to": "wall-board",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true
             },
             {
               "id": "t-join-coupling",
@@ -827,7 +839,8 @@
               "to": "wall-board",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true
             },
             {
               "id": "t-open-valve",
@@ -854,7 +867,31 @@
                 "max": 60,
                 "unit": "psi"
               },
-              "feedback": "The pressure has dropped. Something leaks."
+              "feedback": "The pressure has dropped. Something leaks.",
+              "given": [
+                {
+                  "target": "street-piece",
+                  "check": {
+                    "type": "range",
+                    "property": "length",
+                    "min": 18.875,
+                    "max": 18.875,
+                    "unit": "in"
+                  },
+                  "feedback": "The pipe on the street side does not have the length of the job card any more. Start again with new pipes."
+                },
+                {
+                  "target": "pump-piece",
+                  "check": {
+                    "type": "range",
+                    "property": "length",
+                    "min": 10.25,
+                    "max": 10.25,
+                    "unit": "in"
+                  },
+                  "feedback": "The pipe on the pump side does not have the length of the job card any more. Start again with new pipes."
+                }
+              ]
             },
             {
               "id": "t-close-valve",
@@ -863,7 +900,9 @@
               "target": "red-valve",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true,
+              "critical": true
             }
           ]
         },
@@ -919,8 +958,9 @@
         },
         {
           "id": "no-glasses-2",
-          "name": "Cutting a pipe without safety glasses",
+          "name": "Smoothing a pipe without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "Bits of metal can fly off when you cut and smooth a pipe. Put on your safety glasses first, and keep them on.",
           "rule": {
             "type": "require-before",
@@ -943,8 +983,9 @@
         },
         {
           "id": "no-glasses-4",
-          "name": "Cutting a pipe without safety glasses",
+          "name": "Smoothing a pipe without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "Bits of metal can fly off when you cut and smooth a pipe. Put on your safety glasses first, and keep them on.",
           "rule": {
             "type": "require-before",
@@ -981,6 +1022,7 @@
           "id": "not-in-1",
           "name": "Water on before a pipe is in all the way",
           "severity": "danger",
+          "critical": true,
           "teaching": "A pipe that is not at the stop can slip out under pressure. Set both pipes to go in all the way first.",
           "rule": {
             "type": "require-before",
@@ -993,6 +1035,7 @@
           "id": "not-in-2",
           "name": "Water on before a pipe is in all the way",
           "severity": "danger",
+          "critical": true,
           "teaching": "A pipe that is not at the stop can slip out under pressure. Set both pipes to go in all the way first.",
           "rule": {
             "type": "require-before",

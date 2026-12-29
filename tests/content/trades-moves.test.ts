@@ -824,3 +824,162 @@ describe('what the second look at the courses found (#1165)', () => {
     expect(task!.passed).not.toContain('leave-dead')
   })
 })
+
+const BREAKER = ['electrical-work-after-the-first-circuit', 'the-breaker-that-will-not-stay-on'] as const
+const PANEL = ['electrical-work-after-the-first-circuit', 'check-fault-task'] as const
+
+describe('the trades courses after high school (#1221)', () => {
+  it.each([
+    [...BREAKER, 'second-meter', 'fix-neutral', 'first-dead'],
+    [...BREAKER, 'second-meter', 'tight-two', 'first-dead'],
+    [...BREAKER, 'third-meter', 'fix-ground', 'first-dead'],
+    [...PANEL, 't-meter-two', 't-correct', 't-dead'],
+    [...PANEL, 't-meter-two', 't-tight-two', 't-dead'],
+  ])('asks for a new dead test in %s, %s after %s before %s', async (course, id, from, work, proof) => {
+    const { session, task, to, redo } = await start(course, id)
+    to(from)
+    if (task) session.leave()
+    redo(work)
+    expect((task ?? session).alarm?.rule).toMatchObject({ step: proof })
+  })
+
+  it('does not trust a dead test from before the breaker went on and off', async () => {
+    const { session, to, act, attempt, redo, free } = await start(...BREAKER)
+    to('fix-ground')
+    act('lock', 'pick-up')
+    free()
+    act('panel', 'switch-on')
+    act('panel', 'switch-off')
+    redo('lock-three')
+    attempt('fix-ground')
+    expect(session.alarm?.name).toBe('Working on a board that nobody tested')
+  })
+
+  it('does not call it a danger to put the ground right already in the second round', async () => {
+    const { session, to, act } = await start(...BREAKER)
+    to('fix-neutral')
+    act('kitchen', 'set', 'ground-to', 'green')
+    expect(session.alarm).toBeFalsy()
+  })
+
+  it('notices a white wire on the ground screw', async () => {
+    const lab = await start(...BREAKER)
+    lab.to('fix-ground')
+    lab.act('kitchen', 'set', 'neutral-to', 'green')
+    const left = lab.steps.findIndex(({ id }) => id === 'fix-ground')
+    for (const { id } of lab.steps.slice(left)) lab.attempt(id)
+    expect(lab.world.value('kitchen', 'neutral-to')).toBe('green')
+    expect(lab.session.result).toBeFalsy()
+    const test = await start(...PANEL)
+    test.to('t-correct')
+    test.session.leave()
+    test.act('garage', 'set', 'neutral-to', 'green')
+    for (const { id } of test.steps.slice(test.steps.findIndex(({ id }) => id === 't-correct')))
+      test.attempt(id)
+    expect(test.task!.passed).not.toContain('t-live')
+    expect(test.task!.passed).not.toContain('t-neutral')
+    expect(test.steps.find(({ id }) => id === 't-live')!.critical).toBe(true)
+  })
+
+  it('notices an overload dial that is far too high at the end', async () => {
+    const { session, world, steps, to, attempt, last } = await start(
+      'motors-and-controls',
+      'it-does-not-hold',
+    )
+    to('close')
+    world.set('conveyor', 'overload', 12)
+    expect(world.value('conveyor', 'overload')).toBe(12)
+    for (const { id } of steps.slice(steps.findIndex(({ id }) => id === 'close'))) attempt(id)
+    expect(session.isDone(last)).toBe(true)
+    expect(session.result).toBeFalsy()
+  })
+
+  it.each([
+    ['motors-and-controls', 'check-contact-task', 't-change', ['t-lock', 't-try', 't-dead']],
+    ['maintenance-step-by-step', 'check-bearing-task', 't-change', ['t-lock', 't-try', 't-dead']],
+    ['pipes-and-water-systems', 'check-line-task', 't-street-smooth', ['t-glasses']],
+    ['line-work-and-substations', 'check-line-task', 't-earth', ['t-lock', 't-test', 't-hat']],
+  ])('is no pass in %s, %s without what comes before %s', async (course, id, work, needed) => {
+    for (const left of needed) {
+      const { session, task, steps, attempt } = await start(course, id)
+      session.leave()
+      expect(steps.find((one) => one.id === work)!.critical).toBe(true)
+      for (const one of steps) {
+        if (one.id === left) continue
+        task!.goOn?.()
+        try {
+          attempt(one.id)
+        } catch {
+          // The room does not let it happen.
+        }
+      }
+      const critical = steps.filter((one) => one.critical && !task!.passed.includes(one.id))
+      expect([...critical, ...task!.dangers].length, left).toBeGreaterThan(0)
+    }
+  })
+
+  it.each([
+    [...PANEL],
+    ['motors-and-controls', 'check-contact-task'],
+    ['maintenance-step-by-step', 'check-bearing-task'],
+    ['pipes-and-water-systems', 'check-line-task'],
+    ['line-work-and-substations', 'check-line-task'],
+    ['run-a-job', 'check-job-task'],
+  ])('is no danger in %s, %s when all is done in order', async (course, id) => {
+    const { task, steps, to, attempt, last } = await start(course, id)
+    to(last)
+    attempt(last)
+    expect(task!.dangers).toEqual([])
+    expect(task!.passed).toHaveLength(steps.length)
+  })
+
+  it('notices a pipe that was cut again, a line that was taken apart and an open valve', async () => {
+    const cut = await start('pipes-and-water-systems', 'a-line-for-the-preventer')
+    cut.to('read-gauge')
+    cut.world.setValue('street-piece', 'length', 10)
+    cut.attempt('read-gauge')
+    expect(cut.session.isDone('read-gauge')).toBe(false)
+
+    const apart = await start('pipes-and-water-systems', 'a-line-for-the-preventer')
+    apart.to(apart.last)
+    apart.act('coupling', 'disconnect')
+    apart.attempt(apart.last)
+    expect(apart.session.result).toBeFalsy()
+
+    const test = await start('pipes-and-water-systems', 'check-line-task')
+    test.to(test.last)
+    test.attempt(test.last)
+    test.act('red-valve', 'switch-on')
+    expect(test.task!.passed).not.toContain('t-close-valve')
+  })
+
+  it('has to give the line back', async () => {
+    const lab = await start('line-work-and-substations', 'a-line-to-make-safe')
+    lab.to(lab.last)
+    lab.act('line', 'set', 'breaker', 'open')
+    lab.attempt(lab.last)
+    expect(lab.session.result).toBeFalsy()
+  })
+
+  it.each([
+    ['sheets', 3],
+    ['cost', 0],
+    ['price', 1000],
+    ['extra', 100],
+    ['days', 5],
+    ['bill', 0],
+  ])('has to end with the right number of %s', async (line, wrong) => {
+    const { session, world, to, attempt, last } = await start('run-a-job', 'an-office-in-the-garage')
+    to(last)
+    attempt(last)
+    if (line !== 'bill') {
+      const again = await start('run-a-job', 'an-office-in-the-garage')
+      again.to(again.last)
+      again.world.set(line, 'at', wrong)
+      again.attempt(again.last)
+      expect(again.session.result).toBeFalsy()
+    }
+    expect(session.result?.passed).toBe(true)
+    expect(world.value('bill', 'at')).toBe(3960)
+  })
+})

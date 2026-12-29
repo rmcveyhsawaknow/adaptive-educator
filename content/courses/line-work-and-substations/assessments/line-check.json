@@ -5,6 +5,26 @@
   "title": "Show what you can do",
   "summary": "Eighteen questions about lines, switching and storms, and two tasks with your hands.",
   "passScore": 0.7,
+  "parts": [
+    {
+      "id": "poles",
+      "title": "Poles, cables and transformers",
+      "domains": ["practical.line-work.poles-and-cables"],
+      "floor": 0.3
+    },
+    {
+      "id": "switching",
+      "title": "Switching and grounding",
+      "domains": ["practical.line-work.switching-and-grounding"],
+      "floor": 0.3
+    },
+    {
+      "id": "storm",
+      "title": "Repair after a storm",
+      "domains": ["practical.line-work.storm-repair"],
+      "floor": 0.3
+    }
+  ],
   "delivery": {
     "mode": "fixed"
   },
@@ -482,35 +502,23 @@
       "id": "check-better",
       "type": "choice",
       "skills": ["practical.line-work.storm-repair"],
-      "prompt": "One crew has three jobs that do not depend on each other. P: 600 homes, 3 hours. Q: 40 homes, 1 hour. R: 200 homes, 2 hours. Which order has the fewest home-hours?",
+      "prompt": "One crew has three jobs that do not depend on each other. P: 300 homes, 3 hours. Q: 160 homes, 1 hour. R: 240 homes, 2 hours. Which order has the fewest home-hours?",
       "image": {
-        "src": "media/jobs.svg",
-        "alt": "Repair jobs. P: 600 homes, 3 hours. Q: 40 homes, 1 hour. R: 200 homes, 2 hours."
+        "src": "media/three-jobs.svg",
+        "alt": "Repair jobs. P: 300 homes, 3 hours. Q: 160 homes, 1 hour. R: 240 homes, 2 hours."
       },
       "options": [
         {
           "id": "a",
-          "text": "Q, R, P",
-          "feedback": "Then 600 homes wait for 6 hours."
+          "text": "P, R, Q",
+          "feedback": "P has the most homes, but it also takes the longest."
         },
-        {
-          "id": "b",
-          "text": "P, R, Q"
-        },
-        {
-          "id": "c",
-          "text": "R, P, Q",
-          "feedback": "P brings back more homes in each hour."
-        }
+        { "id": "b", "text": "Q, R, P" },
+        { "id": "c", "text": "R, Q, P", "feedback": "Q brings back more homes in each hour than R." }
       ],
       "answer": "b",
-      "hints": [
-        {
-          "text": "How many homes does each job bring back in an hour?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "Homes for each hour of work: P 200, R 100, Q 40. The job that brings back the most in an hour comes first.",
+      "hints": [{ "text": "How many homes does each job bring back in an hour?", "cost": 0.25 }],
+      "explanation": "Homes for each hour of work: Q 160, R 120, P 100. The job that brings back the most in an hour comes first.",
       "difficulty": 3.7
     },
     {
@@ -580,11 +588,11 @@
       "type": "task",
       "skills": ["practical.line-work.switching-and-grounding", "practical.line-work.storm-repair"],
       "prompt": "Make a line safe, give it back, and plan the repairs. There are no hints.",
-      "explanation": "Gear first. Test the detector, open the breaker and then the isolators, lock and tag, test, ground. On the way back: people, ground, tags, isolators, breaker. After a storm, the substation comes first, then the hospital, the branch, and the single home.",
+      "explanation": "Gear first. Test the detector, open the breaker and then the isolators, lock and tag, test, ground. On a real job, the detector is tried again right after the test. On the way back: people, ground, tags, isolators, breaker. After a storm, the substation comes first, then the hospital, the branch, and the single home.",
       "difficulty": 3.2,
       "points": 10,
       "sources": ["bpa", "cfr-960", "cfr-961", "cfr-962", "osha-dead", "doe-storm"],
-      "goal": "*The job card:* A crew has to change an insulator on line 7. Protect yourself. Show that your detector works, and make the line safe. When all is done, put the right card on the chart “Before the ground comes off”, and bring the line back into service.\n\nAfter that, sort the four repairs from first to last.",
+      "goal": "*The job card:* A crew has to change an insulator on line 7. Protect yourself. Show that your detector works, and make the line safe. When all is done, put the right card on the chart “Before the ground comes off”, and bring the line back into service.\n\nTo pass, wear all three things. Ground the line before the crew starts, and take the ground off only when all are clear.\n\nHere, nothing live is left to try the detector on after the test. On a real job, you try it right before *and* right after.\n\nAfter that, sort the four repairs from first to last.",
       "materials": [
         {
           "id": "hat",
@@ -789,7 +797,8 @@
                 "property": "ground",
                 "value": "closed"
               },
-              "feedback": "The line has no ground yet."
+              "feedback": "The line has no ground yet.",
+              "critical": true
             },
             {
               "id": "t-look",
@@ -819,7 +828,8 @@
               "check": {
                 "type": "done"
               },
-              "feedback": "Would you put your hands on the line now?"
+              "feedback": "Would you put your hands on the line now?",
+              "critical": true
             },
             {
               "id": "t-unground",
@@ -831,7 +841,8 @@
                 "property": "ground",
                 "value": "open"
               },
-              "feedback": "The line is still joined to the ground."
+              "feedback": "The line is still joined to the ground.",
+              "stays": true
             },
             {
               "id": "t-unlock",
@@ -843,7 +854,8 @@
                 "property": "tags",
                 "value": "off"
               },
-              "feedback": "The tags are still on."
+              "feedback": "The tags are still on.",
+              "stays": true
             },
             {
               "id": "t-close-isolators",
@@ -855,7 +867,8 @@
                 "property": "isolators",
                 "value": "closed"
               },
-              "feedback": "The gap is still there."
+              "feedback": "The gap is still there.",
+              "stays": true
             },
             {
               "id": "t-close-breaker",
@@ -867,7 +880,8 @@
                 "property": "breaker",
                 "value": "closed"
               },
-              "feedback": "The breaker is still open."
+              "feedback": "The breaker is still open.",
+              "stays": true
             },
             {
               "id": "t-again",
@@ -941,6 +955,7 @@
           "id": "no-gear-1",
           "name": "No protection in the yard",
           "severity": "danger",
+          "critical": true,
           "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
           "rule": {
             "type": "require-before",
@@ -953,6 +968,7 @@
           "id": "no-gear-2",
           "name": "No protection in the yard",
           "severity": "danger",
+          "critical": true,
           "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
           "rule": {
             "type": "require-before",
@@ -965,6 +981,7 @@
           "id": "no-gear-3",
           "name": "No protection in the yard",
           "severity": "danger",
+          "critical": true,
           "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
           "rule": {
             "type": "require-before",
@@ -977,6 +994,7 @@
           "id": "no-gear-4",
           "name": "No protection in the yard",
           "severity": "danger",
+          "critical": true,
           "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
           "rule": {
             "type": "require-before",
@@ -989,6 +1007,7 @@
           "id": "no-gear-5",
           "name": "No protection in the yard",
           "severity": "danger",
+          "critical": true,
           "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
           "rule": {
             "type": "require-before",
@@ -1001,6 +1020,7 @@
           "id": "no-gear-6",
           "name": "No protection in the yard",
           "severity": "danger",
+          "critical": true,
           "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
           "rule": {
             "type": "require-before",
