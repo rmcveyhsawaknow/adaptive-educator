@@ -1,0 +1,514 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "restore-and-protect-check",
+  "minutes": 36,
+  "title": "Show what you can do",
+  "summary": "Sixteen questions about lost species, damaged places, fire and forests.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-million",
+      "type": "choice",
+      "skills": ["science.ecology.species-loss"],
+      "prompt": "What does “one million threatened species” in the report of 2019 mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One million species have died out already.",
+          "feedback": "They are threatened. They are still here."
+        },
+        {
+          "id": "b",
+          "text": "About one million species may die out."
+        },
+        {
+          "id": "c",
+          "text": "One million animals are left in the wild.",
+          "feedback": "It counts kinds, not animals."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Does it count what is gone, or what is in danger?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Whether they do depends on what people do now.",
+      "difficulty": 2.4,
+      "sources": ["ipbes"]
+    },
+    {
+      "id": "check-area",
+      "type": "numeric",
+      "skills": ["science.ecology.species-loss"],
+      "prompt": "One eighty-first of a rainforest is left. It once had 810 kinds of trees. How many may remain in the long run, with z = 0.25?",
+      "answer": 270,
+      "unit": "kinds",
+      "hints": [
+        {
+          "text": "Take the square root twice.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The square root of 1/81 is 1/9, and of this 1/3. 810 ÷ 3 = 270.",
+      "difficulty": 2.9,
+      "sources": ["msu-area"],
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "Species do not fall as fast as the land."
+        },
+        {
+          "answer": 90,
+          "feedback": "Take the square root once more."
+        },
+        {
+          "answer": 800,
+          "feedback": "One eighty-first is *left*."
+        }
+      ]
+    },
+    {
+      "id": "check-core",
+      "type": "numeric",
+      "skills": ["science.ecology.species-loss"],
+      "prompt": "A square forest has sides of 500 meters. The edge effect reaches 50 meters inside. How many hectares is the core? A hectare is 10,000 square meters.",
+      "answer": 16,
+      "unit": "hectares",
+      "hints": [
+        {
+          "text": "The edge is on both sides.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "500 − 100 = 400, and 400 × 400 = 160,000 square meters.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 20.25,
+          "feedback": "Take away 50 meters on *both* sides."
+        },
+        {
+          "answer": 25,
+          "feedback": "This is the whole forest."
+        },
+        {
+          "answer": 160000,
+          "feedback": "These are square meters."
+        },
+        {
+          "answer": 9,
+          "feedback": "This is the edge, and not the core."
+        }
+      ]
+    },
+    {
+      "id": "check-road",
+      "type": "choice",
+      "skills": ["science.ecology.species-loss"],
+      "prompt": "A new road cuts a forest in two. Hardly any trees are felled. Why can this still harm the animals?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cars use up the air in the forest.",
+          "feedback": "This is not the main harm."
+        },
+        {
+          "id": "b",
+          "text": "Roads make the forest around them colder.",
+          "feedback": "Edges are mostly warmer and drier."
+        },
+        {
+          "id": "c",
+          "text": "There is more edge, and two smaller groups."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens to edge and core?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Many animals do not cross roads, or they are killed on them.",
+      "difficulty": 2.4,
+      "sources": ["laurance"]
+    },
+    {
+      "id": "check-gene",
+      "type": "choice",
+      "skills": ["science.ecology.species-loss"],
+      "prompt": "20 toads live in one pond, 20 in another. They never meet. A biologist moves two toads each way every few years. What is the aim?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to keep the variety of genes high in both ponds"
+        },
+        {
+          "id": "b",
+          "text": "to make both ponds the same size",
+          "feedback": "The ponds do not change."
+        },
+        {
+          "id": "c",
+          "text": "to train the toads to cross the road safely by night",
+          "feedback": "They are carried."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is the danger for a group of 20?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A few new animals in each generation are enough to fight inbreeding.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-restore",
+      "type": "choice",
+      "skills": ["science.ecology.restoration"],
+      "prompt": "Which of these is restoration?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A park gets a new fountain and rose beds.",
+          "feedback": "This is a garden."
+        },
+        {
+          "id": "b",
+          "text": "A straightened stream gets its bends and plants back."
+        },
+        {
+          "id": "c",
+          "text": "A dry field gets water from a river to grow more corn.",
+          "feedback": "This is farming."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one brings back an ecosystem?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An ecosystem that was damaged is helped to recover.",
+      "difficulty": 2.4,
+      "sources": ["ser"]
+    },
+    {
+      "id": "check-goal",
+      "type": "numeric",
+      "skills": ["science.ecology.restoration"],
+      "prompt": "Healthy dunes have 25 kinds of plants, and damaged ones have 6. The goal is 80% of the healthy ones in 7 years. How many kinds must come back each year on average?",
+      "answer": 2,
+      "unit": "kinds",
+      "hints": [
+        {
+          "text": "How many are missing to reach the goal?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "25 × 0.8 = 20, and 20 − 6 = 14. 14 ÷ 7 = 2.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 14,
+          "feedback": "This is for all 7 years."
+        },
+        {
+          "answer": 2.7,
+          "feedback": "The goal is 80%, and not all 25."
+        },
+        {
+          "answer": 2.9,
+          "feedback": "Subtract the 6 that are there."
+        }
+      ]
+    },
+    {
+      "id": "check-first",
+      "type": "choice",
+      "skills": ["science.ecology.restoration"],
+      "prompt": "Salt from a factory has killed the plants along a creek. What comes first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "stopping the salt"
+        },
+        {
+          "id": "b",
+          "text": "planting new trees",
+          "feedback": "The salt would kill them, too."
+        },
+        {
+          "id": "c",
+          "text": "counting birds each spring",
+          "feedback": "This helps to measure, but the damage goes on."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would happen to new plants?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Stop the cause. Then help.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-value",
+      "type": "numeric",
+      "skills": ["science.ecology.restoration"],
+      "prompt": "Plan A costs \\$50,000 for 25 acres, with a 40% chance of success. Plan B costs \\$60,000 for 20 acres, with a 75% chance. How many dollars does each acre cost that you can expect from the *better* plan?",
+      "answer": 4000,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "Find the acres you can expect from each plan.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A: 25 × 0.4 = 10 acres, \\$5,000 each. B: 20 × 0.75 = 15 acres, \\$4,000 each.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 5000,
+          "feedback": "This is plan A."
+        },
+        {
+          "answer": 2000,
+          "feedback": "Count the chance of success."
+        },
+        {
+          "answer": 3000,
+          "feedback": "Count the chance of success."
+        }
+      ]
+    },
+    {
+      "id": "check-effect",
+      "type": "numeric",
+      "skills": ["science.ecology.restoration"],
+      "prompt": "After new nest boxes, owls rise from 10 pairs to 22. In a valley without boxes, they rise from 10 to 17. How many new pairs do the boxes explain?",
+      "answer": 5,
+      "unit": "pairs",
+      "hints": [
+        {
+          "text": "How many would have come anyway?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 − 7 = 5.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 12,
+          "feedback": "Some would have come without the boxes."
+        },
+        {
+          "answer": 7,
+          "feedback": "These would have come anyway."
+        },
+        {
+          "answer": 19,
+          "feedback": "Subtract, and do not add."
+        }
+      ]
+    },
+    {
+      "id": "check-adapt",
+      "type": "choice",
+      "skills": ["science.ecology.restoration"],
+      "prompt": "A project measures every year, but the plan is never changed, whatever the numbers say. Why is this not adaptive management?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It should measure every month.",
+          "feedback": "How often is not the point."
+        },
+        {
+          "id": "b",
+          "text": "It should have started without any plan at all, step by step.",
+          "feedback": "A plan is needed."
+        },
+        {
+          "id": "c",
+          "text": "The numbers must be used to change what is done."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is measuring good for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Measuring is only half of the loop.",
+      "difficulty": 3.4,
+      "sources": ["elwha-adapt"]
+    },
+    {
+      "id": "check-bark",
+      "type": "choice",
+      "skills": ["science.ecology.land-and-fire"],
+      "prompt": "Why did small fires hardly hurt old ponderosa pines?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They grow only in wet places.",
+          "feedback": "They grow in dry ones."
+        },
+        {
+          "id": "b",
+          "text": "They have thick bark and high crowns."
+        },
+        {
+          "id": "c",
+          "text": "They burn and grow back from the root.",
+          "feedback": "They mostly survive."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do these trees look like?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The flames stay low, and the bark protects the living part.",
+      "difficulty": 2.4,
+      "sources": ["pine-fire"]
+    },
+    {
+      "id": "check-fire",
+      "type": "numeric",
+      "skills": ["science.ecology.land-and-fire"],
+      "prompt": "A forest of 20,000 acres must be treated every 8 years, at \\$600 an acre. How many dollars does this cost each year?",
+      "answer": 1500000,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "How many acres are due each year?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20,000 ÷ 8 = 2,500 acres, and 2,500 × 600 = 1,500,000.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 2500,
+          "feedback": "These are the acres."
+        },
+        {
+          "answer": 12000000,
+          "feedback": "This is for the whole forest at once."
+        },
+        {
+          "answer": 1.5,
+          "feedback": "Give the number of dollars."
+        }
+      ]
+    },
+    {
+      "id": "check-thin",
+      "type": "choice",
+      "skills": ["science.ecology.land-and-fire"],
+      "prompt": "A company thins a dry forest and leaves all branches on the ground. A fire comes a year later. What do you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It may still be severe, because the fuel on the ground is left."
+        },
+        {
+          "id": "b",
+          "text": "It stops at the edge, because fewer trees stand there.",
+          "feedback": "The branches carry it on."
+        },
+        {
+          "id": "c",
+          "text": "It burns only the crowns, because the ground is shaded by the branches.",
+          "feedback": "The ground is full of dry fuel."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What lies on the ground now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "This is why thinning works best together with burning.",
+      "difficulty": 3.4,
+      "sources": ["treat"]
+    },
+    {
+      "id": "check-yield",
+      "type": "numeric",
+      "skills": ["science.ecology.land-and-fire"],
+      "prompt": "A forest of 3,500 acres has a rotation of 70 years. How many acres can be cut each year for good?",
+      "answer": 50,
+      "unit": "acres",
+      "hints": [
+        {
+          "text": "Every part gets its turn once in 70 years.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3,500 ÷ 70 = 50.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 70,
+          "feedback": "These are the years."
+        },
+        {
+          "answer": 245000,
+          "feedback": "Divide, and do not multiply."
+        },
+        {
+          "answer": 500,
+          "feedback": "Check the zeros."
+        }
+      ]
+    },
+    {
+      "id": "check-why-grow",
+      "type": "choice",
+      "skills": ["science.ecology.land-and-fire"],
+      "prompt": "A country forbids clearing, starts to pay forest owners, and the price of beef falls. Then its forest grows. What can you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The payments caused all of it.",
+          "feedback": "Two other things changed, too."
+        },
+        {
+          "id": "b",
+          "text": "None of the three did anything, because forests grow by themselves.",
+          "feedback": "The forest did grow."
+        },
+        {
+          "id": "c",
+          "text": "All three may have helped, and it takes more data to tell."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many things changed at once?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Compare places that got payments with similar ones that did not.",
+      "difficulty": 2.9,
+      "sources": ["costa-fao"]
+    }
+  ]
+}

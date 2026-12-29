@@ -1,13 +1,39 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "forces-check",
-  "minutes": 22,
+  "minutes": 23,
   "title": "Show what you can do",
-  "summary": "Sixteen questions and a task about pushes, magnets, gravity and energy.",
+  "summary": "Seventeen questions and a task about pushes, magnets, gravity and energy.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "balanced-forces",
+      "title": "Pushes and pulls",
+      "domains": ["science.forces.balanced-forces"],
+      "floor": 0.15
+    },
+    {
+      "id": "magnets",
+      "title": "Magnets and charge",
+      "domains": ["science.forces.magnets"],
+      "floor": 0.15
+    },
+    {
+      "id": "gravity-down",
+      "title": "Which way is down",
+      "domains": ["science.forces.gravity-down"],
+      "floor": 0.25
+    },
+    {
+      "id": "moving-energy",
+      "title": "Energy of motion",
+      "domains": ["science.energy.moving-energy"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-pull",
@@ -132,6 +158,41 @@
       ],
       "explanation": "The speed does not change. So the forces are balanced.",
       "difficulty": -0.8
+    },
+    {
+      "id": "check-where-balanced",
+      "type": "multi",
+      "skills": ["science.forces.balanced-forces"],
+      "prompt": "On which of these are the forces *balanced*? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a book that lies on a table"
+        },
+        {
+          "id": "b",
+          "text": "a sled that gets faster on a hill",
+          "feedback": "Its speed changes. So one force is stronger."
+        },
+        {
+          "id": "c",
+          "text": "a train that goes straight on at a steady speed"
+        },
+        {
+          "id": "d",
+          "text": "a ball that rolls slower and slower on grass",
+          "feedback": "Its speed changes. The grass slows it down."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Does the speed or the direction change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The book stays still. The train keeps its speed and its direction. Nothing changes, so the forces cancel out.",
+      "difficulty": -0.4
     },
     {
       "id": "check-metals",

@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "small-and-cut-off",
+  "title": "Small and cut off",
+  "summary": "Calculate what cutting a forest into pieces does, and see why small groups are in danger.",
+  "skills": ["science.ecology.species-loss"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-causes",
+        "type": "choice",
+        "skills": ["science.ecology.species-loss"],
+        "prompt": "What is the first thing to do for a species that declines?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Find out what causes the decline."
+          },
+          {
+            "id": "b",
+            "text": "Breed it in a zoo.",
+            "feedback": "This may help later. Without the cause, new animals die, too."
+          },
+          {
+            "id": "c",
+            "text": "Move it to another place far away.",
+            "feedback": "The same cause may act there."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What did people do for the eagle?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Stop the cause, or nothing else will last.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "edges",
+      "type": "image",
+      "title": "The same area, half the core",
+      "image": {
+        "src": "media/edges.svg",
+        "alt": "Left: one square forest with a light edge and a dark core of 64 hectares. Right: the same forest cut into four squares, each with a core of only 9 hectares."
+      },
+      "body": "Both forests cover 100 hectares. But near the edge, it is lighter, drier and windier, and animals from outside come in. Say that this **edge effect** reaches 100 meters into the forest. Then one large forest has a quiet **core** of 64 hectares. The four pieces together have only 36. Nothing was cut but a few thin lines!"
+    },
+    {
+      "id": "matter",
+      "type": "text",
+      "title": "What lies between",
+      "body": "In real forests, some edge effects reach only a few meters and others hundreds of meters. What lies *between* the pieces matters, too. Young trees between the pieces are easier to cross for many animals than bare pasture. So the land in between can be made friendlier, even when it is used.",
+      "sources": ["laurance"]
+    },
+    {
+      "id": "corridor",
+      "type": "text",
+      "title": "A bridge for plants",
+      "body": "Can you join the pieces again? In South Carolina, scientists tested this in a real forest. They made patches of open land, some joined by a strip and some not. After 18 years, joined patches had 24 more kinds of plants on average. Each year, a few more new species arrived in them and a few less died out. Such strips are called **corridors**. They can also be overpasses for animals above a road.",
+      "sources": ["corridor"]
+    },
+    {
+      "id": "small",
+      "type": "text",
+      "title": "Why small is dangerous",
+      "body": "A small group of animals has three extra problems:\n\n- *Chance.* One bad winter or one disease can end it.\n- *Meeting.* Mates may not find each other.\n- *Relatives.* If all animals are related, more young are weak or sick. This is called **inbreeding**.\n\nEach problem makes the group smaller still, and this makes the problems worse. As a rough guide, a group of N breeding animals loses 1 ÷ (2 × N) of its genetic variety in each generation."
+    },
+    {
+      "id": "panther",
+      "type": "text",
+      "title": "Eight cats from Texas",
+      "body": "In the 1990s, fewer than 30 Florida panthers were left. Some had heart defects and kinked tails, which are signs of inbreeding. In 1995, eight panthers were brought from Texas, and five of them had kittens. Now there are about 200. But the cause has not gone away: they still have little land, and cars are the main known cause of death.",
+      "sources": ["panther", "panther-facts"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A square forest has sides of 600 meters. The edge effect reaches 100 meters inside. How large is the core, and what part of the forest is it? A hectare is 10,000 square meters.",
+      "work": [
+        "Sides of the core: 600 − 2 × 100 = 400 meters.",
+        "Core: 400 × 400 = 160,000 square meters, or 16 hectares.",
+        "Forest: 600 × 600 = 36 hectares. 16 ÷ 36 = 0.44."
+      ],
+      "answer": "16 hectares, or 44% of the forest."
+    },
+    {
+      "id": "try-core",
+      "type": "check",
+      "title": "Edge and core",
+      "item": {
+        "id": "core-area",
+        "type": "numeric",
+        "skills": ["science.ecology.species-loss"],
+        "prompt": "A square nature reserve has sides of 1,200 meters. The edge effect reaches 100 meters inside. How many hectares is the core? A hectare is 10,000 square meters.",
+        "answer": 100,
+        "unit": "hectares",
+        "hints": [
+          {
+            "text": "The edge takes something away on *both* sides.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,200 − 200 = 1,000 meters, and 1,000 × 1,000 = 100 hectares.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 121,
+            "feedback": "The edge is on both sides: take away 200 meters."
+          },
+          {
+            "answer": 144,
+            "feedback": "This is the whole reserve."
+          },
+          {
+            "answer": 1000000,
+            "feedback": "These are square meters. Divide by 10,000."
+          },
+          {
+            "answer": 44,
+            "feedback": "This is the edge, and not the core."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "best-shape",
+          "type": "choice",
+          "skills": ["science.ecology.species-loss"],
+          "prompt": "Three reserves have the same area. Which one has the largest core?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a long, thin strip along a river",
+              "feedback": "Nearly all of it is edge."
+            },
+            {
+              "id": "b",
+              "text": "one round piece"
+            },
+            {
+              "id": "c",
+              "text": "ten small squares",
+              "feedback": "Each square has its own edge."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which shape has the least edge?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A round shape has the shortest edge for its area.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "variety",
+          "type": "numeric",
+          "skills": ["science.ecology.species-loss"],
+          "prompt": "A group of 25 breeding wolves lives alone on an island. How many percent of its genetic variety does it lose in one generation, by the rule 1 ÷ (2 × N)?",
+          "answer": 2,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "What is 2 × 25?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 ÷ 50 = 0.02.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "Do not forget the 2."
+            },
+            {
+              "answer": 50,
+              "feedback": "Take 1 ÷ 50, and then write it in percent."
+            },
+            {
+              "answer": 0.02,
+              "feedback": "Write it in percent."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-help",
+      "type": "check",
+      "title": "Join or feed?",
+      "item": {
+        "id": "join-or-buy",
+        "type": "choice",
+        "skills": ["science.ecology.species-loss"],
+        "prompt": "Two forests with rare squirrels lie one mile apart, with bare fields between them. Each has only 20 squirrels. There is money for one thing. What helps most in the long run?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a feeding place in each of the forests",
+            "feedback": "The two groups stay small and apart."
+          },
+          {
+            "id": "b",
+            "text": "a fence around each forest to keep the squirrels in",
+            "feedback": "This cuts them off for good."
+          },
+          {
+            "id": "c",
+            "text": "a strip of trees that joins the two forests"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is the danger for a group of 20?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Then 40 squirrels can breed as one group, and an empty forest can be settled again.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "corridor-risk",
+          "type": "choice",
+          "skills": ["science.ecology.species-loss"],
+          "prompt": "What could speak *against* a corridor in a certain place?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A disease or an invasive species could spread along it."
+            },
+            {
+              "id": "b",
+              "text": "Plants and slow animals never make any use of corridors.",
+              "feedback": "In the experiment, they did."
+            },
+            {
+              "id": "c",
+              "text": "Corridors make large forests smaller.",
+              "feedback": "They add land."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What else can walk along a strip of trees?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What joins friends also joins enemies. So look at each case.",
+          "difficulty": 3.4
+        },
+        {
+          "id": "panther-next",
+          "type": "choice",
+          "skills": ["science.ecology.species-loss"],
+          "prompt": "New panthers from Texas ended the worst inbreeding. What do the panthers need most now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "new cats from Texas every single month",
+              "feedback": "The variety is much better now."
+            },
+            {
+              "id": "b",
+              "text": "more land that is joined, and safe ways across roads"
+            },
+            {
+              "id": "c",
+              "text": "less variety, so that they stay pure Florida panthers for good",
+              "feedback": "Low variety was the problem."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which causes have not gone away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The old causes, little land and roads, are still there.",
+          "difficulty": 2.4,
+          "sources": ["panther-facts"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What was here?” To repair a place, you must know what it should be like."
+    }
+  ]
+}
