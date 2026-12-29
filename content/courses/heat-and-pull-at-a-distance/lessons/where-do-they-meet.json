@@ -1,0 +1,243 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-do-they-meet",
+  "title": "Where do they meet?",
+  "summary": "Calculate the end temperature, and plan a test that can be trusted.",
+  "skills": ["science.energy.warm-and-cold"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-way",
+        "type": "choice",
+        "skills": ["science.energy.warm-and-cold"],
+        "prompt": "Hot tea stands in a cold kitchen. What happens to the energy?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It spreads from the tea into the kitchen."
+          },
+          {
+            "id": "b",
+            "text": "It gathers in the tea.",
+            "feedback": "That never happens by itself."
+          },
+          {
+            "id": "c",
+            "text": "It stays where it is.",
+            "feedback": "There is a difference in temperature."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one is warmer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It goes from hot to cold and spreads out.",
+        "difficulty": 1.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "No more guessing",
+      "body": "A baby’s bath should be lukewarm. The hot tap gives 60 °C, and the cold one 15 °C. How do you mix it on purpose, and not by luck?"
+    },
+    {
+      "id": "formula",
+      "type": "text",
+      "title": "How much energy?",
+      "body": "To warm something by 1 °C takes more energy when there is more of it. It also depends on the material: that is its **specific heat**, c. Water needs a lot: 4.19 joules for 1 gram and 1 °C. Iron needs only 0.45.\n\nenergy = mass × specific heat × change in temperature\n\n$Q = m \\cdot c \\cdot ΔT$",
+      "sources": ["specific", "mit-water"]
+    },
+    {
+      "id": "mix",
+      "type": "example",
+      "title": "Water into water",
+      "problem": "You mix 100 g of water at 60 °C with 300 g at 20 °C. Where do they meet?",
+      "work": [
+        "What the warm water loses, the cold water gains. It is the same material, so c cancels out.",
+        "Think of 400 g in all. Average the temperatures, and count each one by its grams.",
+        "(100 × 60 + 300 × 20) ÷ 400 = 12,000 ÷ 400 = 30."
+      ],
+      "answer": "At 30 °C. Check it: the warm water fell by 30 degrees, and three times as much cold water rose by 10. The products are equal.",
+      "sources": ["specific"]
+    },
+    {
+      "id": "metal",
+      "type": "example",
+      "title": "Metal into water",
+      "problem": "You drop 200 g of iron at 100 °C into 200 g of water at 20 °C. Will they meet at 60 °C?",
+      "work": [
+        "Iron takes only 0.45 ÷ 4.19, about a ninth as much energy as water.",
+        "So 200 g of iron count like about 21 g of water.",
+        "(21 × 100 + 200 × 20) ÷ 221 = 6,100 ÷ 221 = 27.6."
+      ],
+      "answer": "No. They meet at about 28 °C. The iron gets a lot colder, and the water only a little warmer.",
+      "sources": ["specific"]
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Plan it",
+      "body": "Now **plan a test** of this. Which numbers do you need? The mass and the temperature of each part **before**, and the highest temperature **after**. Stir, so that the thermometer does not sit in a warm spot. Use a wrapped cup with a lid, so that your system is almost closed. Do it more than once. Then see whether the energy lost and the energy gained agree.",
+      "sources": ["mit-water"]
+    },
+    {
+      "id": "gap",
+      "type": "text",
+      "title": "The gap tells you something",
+      "body": "In a real test, the water ends up a bit colder than you worked out. The cup itself takes some energy, and some leaks into the air. This is no failure. The size of the gap tells you how good your cup is.",
+      "sources": ["calorimetry"]
+    },
+    {
+      "id": "try-mix",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "mix-equal",
+        "type": "numeric",
+        "skills": ["science.energy.warm-and-cold"],
+        "prompt": "You mix 200 g of water at 50 °C with 300 g at 10 °C. At what temperature do they meet? Leave out the cup.",
+        "answer": 26,
+        "unit": "°C",
+        "hints": [
+          {
+            "text": "Count each temperature by its grams.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "(200 × 50 + 300 × 10) ÷ 500 = 13,000 ÷ 500.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "That is the plain average. There is more cold water than warm."
+          },
+          {
+            "answer": 34,
+            "feedback": "Look again at which water there is more of."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "mix-half",
+          "type": "numeric",
+          "skills": ["science.energy.warm-and-cold"],
+          "prompt": "You mix 150 g of water at 70 °C with 150 g at 20 °C. At what temperature do they meet? Leave out the cup.",
+          "answer": 45,
+          "unit": "°C",
+          "hints": [
+            {
+              "text": "Both are equally much.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Equal amounts meet in the middle.",
+          "difficulty": 1.5,
+          "mistakes": [
+            {
+              "answer": 50,
+              "feedback": "That is the difference between them."
+            },
+            {
+              "answer": 90,
+              "feedback": "That is the sum. They meet in between."
+            }
+          ]
+        },
+        {
+          "id": "mix-find",
+          "type": "numeric",
+          "skills": ["science.energy.warm-and-cold"],
+          "prompt": "You have 100 g of water at 80 °C. How many grams of water at 20 °C do you add to get 35 °C? Leave out the cup.",
+          "answer": 300,
+          "unit": "g",
+          "hints": [
+            {
+              "text": "By how much does each part change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The warm water falls by 45 degrees, and the cold rises by 15. So you need three times as much cold water.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 100,
+              "feedback": "Then they would meet at 50 °C."
+            },
+            {
+              "answer": 33,
+              "feedback": "You have it the other way round: more cold water, not less."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "several",
+      "type": "check",
+      "title": "Judge the plan",
+      "item": {
+        "id": "good-plan",
+        "type": "multi",
+        "skills": ["science.energy.warm-and-cold"],
+        "prompt": "You want to test whether energy lost and energy gained agree when you mix warm and cold water. What makes the test **better**? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Weigh both amounts of water before you mix them."
+          },
+          {
+            "id": "b",
+            "text": "Read the thermometer only once, at the end.",
+            "feedback": "You need both temperatures from the start, too."
+          },
+          {
+            "id": "c",
+            "text": "Wrap the cup and put a lid on it."
+          },
+          {
+            "id": "d",
+            "text": "Use a wide open bowl, so that it goes fast.",
+            "feedback": "Then a lot of energy leaks out."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "What do you need for the formula? What spoils it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You need the amounts, and an almost closed system.",
+        "difficulty": 2.5
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Two students mix the same amounts of water. By the formula, they should get 40 °C. Alma reads 38 °C, and Ben reads 43 °C. Whose reading needs a closer look?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which way does a leak push the reading?", "What else could have gone wrong?"],
+      "answer": "A reading below 40 °C is normal: the cup and the air take some energy. A reading **above** it can’t come from a leak to a cool room. So look at Ben’s test first. Perhaps he did not stir, and the thermometer sat in a warm spot, or he read the warm water wrongly at the start.",
+      "sources": ["calorimetry", "mit-water"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "So far, things had to touch. Next come pulls and pushes that reach through empty space."
+    }
+  ]
+}

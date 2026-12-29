@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-way-street",
+  "title": "A one-way street",
+  "summary": "Explain which way energy goes when warm and cold things meet.",
+  "skills": ["science.energy.warm-and-cold"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-motion",
+        "type": "choice",
+        "skills": ["science.energy.two-scales"],
+        "prompt": "A drill has made a hole in a steel plate. The plate is hot. Where did the energy come from?",
+        "options": [
+          {
+            "id": "a",
+            "text": "From the motion of the drill"
+          },
+          {
+            "id": "b",
+            "text": "From cold air around the plate",
+            "feedback": "Then the air would have to give energy to something hotter."
+          },
+          {
+            "id": "c",
+            "text": "From nowhere: rubbing makes new energy",
+            "feedback": "Energy is never made from nothing."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What moved, and what rubbed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Ordered motion turned into the bustle of particles.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What never happens",
+      "body": "Put a cold can on a table in a warm room. An hour later, it is warm. Has anybody ever seen the opposite: a can that gets colder by itself, while the room gets warmer? Energy would not be lost. So why does it never happen?"
+    },
+    {
+      "id": "bump",
+      "type": "text",
+      "title": "Billions of bumps",
+      "body": "Where warm and cold things touch, fast particles bump into slow ones. A fast one mostly loses some energy, and a slow one mostly gains some. After billions of bumps, both sides have the **same average**. Then as much energy goes one way as the other, and nothing changes any more. This is **thermal equilibrium**.",
+      "sources": ["temperature", "balance"]
+    },
+    {
+      "id": "meet",
+      "type": "image",
+      "title": "They meet",
+      "image": {
+        "src": "media/meet.svg",
+        "alt": "A graph over 8 minutes. The warm water falls from 60 °C, and the cold water rises from 20 °C. Both lines come together at 40 °C."
+      },
+      "body": "Equal amounts of warm and cold water stand side by side, with thin metal in between. The warm water cools down **fast at first**, and then more slowly. The larger the difference, the more energy goes over each minute."
+    },
+    {
+      "id": "law",
+      "type": "text",
+      "title": "The second law",
+      "body": "This is the **second law of thermodynamics**. On its own, energy goes from hot to cold and spreads out more evenly. It never gathers again by itself. There are simply far more ways to share energy among all particles than to have it all in a few.",
+      "sources": ["second-law", "temperature"]
+    },
+    {
+      "id": "fridge",
+      "type": "example",
+      "title": "What about the refrigerator?",
+      "problem": "But a refrigerator makes things colder than the room. Does it break the law?",
+      "work": [
+        "It does not happen by itself. A motor has to run, and it needs electric energy.",
+        "The back of the refrigerator gives off all the energy that came out of the food, and that of the motor as well."
+      ],
+      "answer": "No. Together, the kitchen and the refrigerator end up warmer. The law is about things that are left alone.",
+      "sources": ["second-law"]
+    },
+    {
+      "id": "system",
+      "type": "text",
+      "title": "Draw a line around it",
+      "body": "So always say what you are looking at. This is your **system**. A **closed system** lets no energy in or out. Water in an open cup is not closed. Water in a wrapped cup with a lid comes close."
+    },
+    {
+      "id": "try-way",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "spoon-soup",
+        "type": "choice",
+        "skills": ["science.energy.warm-and-cold"],
+        "prompt": "A spoon at 20 °C lies in soup at 70 °C. When does energy stop going from the soup to the spoon, on balance?",
+        "options": [
+          {
+            "id": "a",
+            "text": "When the spoon has as much energy as the soup",
+            "feedback": "The soup is much more. Equal energy is not the point."
+          },
+          {
+            "id": "b",
+            "text": "When both have the same temperature"
+          },
+          {
+            "id": "c",
+            "text": "When the soup has given away all its energy",
+            "feedback": "Then the soup would be colder than the spoon."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is equal in thermal equilibrium?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At the same temperature, as much goes one way as the other.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "ice-hand",
+          "type": "choice",
+          "skills": ["science.energy.warm-and-cold"],
+          "prompt": "You hold a snowball. Your hand gets cold. Which way does energy go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cold goes from the snow into your hand.",
+              "feedback": "Cold is not a thing that moves. Energy does."
+            },
+            {
+              "id": "b",
+              "text": "Nothing goes over, because the snow is cold.",
+              "feedback": "Your hand gets colder, so it loses energy."
+            },
+            {
+              "id": "c",
+              "text": "Energy goes from your hand into the snow."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which of the two is warmer?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It goes from the warmer thing to the colder one.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "three-blocks",
+          "type": "choice",
+          "skills": ["science.energy.warm-and-cold"],
+          "prompt": "Three blocks touch in a row in a closed box: 10 °C, 50 °C and 30 °C. You wait very long. What do you find?",
+          "options": [
+            {
+              "id": "a",
+              "text": "All three have the same temperature."
+            },
+            {
+              "id": "b",
+              "text": "They are as warm as before.",
+              "feedback": "Energy goes over wherever there is a difference."
+            },
+            {
+              "id": "c",
+              "text": "The middle one is still the warmest.",
+              "feedback": "Then energy would still be going out of it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When does the change stop?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Energy goes over until no differences are left.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A friend says: “My coat gives me warmth.” What is right about this, and what is wrong?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Is the coat warmer than you?",
+        "What does the coat do to the energy that leaves your body?"
+      ],
+      "answer": "The coat hangs in the hall and is no warmer than the air. So it can’t give you energy. But you are warmer than the air, so you lose energy all the time. The coat lets it out more slowly. Your own body warms you."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Which temperature do they meet at? You can work it out."
+    }
+  ]
+}

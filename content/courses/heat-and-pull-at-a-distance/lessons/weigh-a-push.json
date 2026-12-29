@@ -1,0 +1,217 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "weigh-a-push",
+  "title": "Weigh a push",
+  "summary": "Find the law of electric force in Coulomb’s own numbers.",
+  "skills": ["science.forces.far-forces"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-square",
+        "type": "choice",
+        "skills": ["science.forces.far-forces"],
+        "prompt": "Two stars move apart to twice their distance. What happens to their pull on each other?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It gets half as strong.",
+            "feedback": "The distance is squared."
+          },
+          {
+            "id": "b",
+            "text": "It gets twice as strong.",
+            "feedback": "Farther apart means weaker."
+          },
+          {
+            "id": "c",
+            "text": "It gets a quarter as strong."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What happens to the distance in the rule?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 × 2 = 4, and it stands below the line.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Hair on end",
+      "body": "You take off a wool sweater, and your hair stands up. Each hair has the same kind of charge, so the hairs push each other away. How strong is such a tiny push? In 1785, Charles Coulomb found a way to **weigh** it."
+    },
+    {
+      "id": "touch",
+      "type": "scene",
+      "title": "A wire that weighs",
+      "cue": "focus",
+      "target": "coulomb-balance",
+      "model": "coulomb-balance",
+      "view": "cutaway",
+      "step": "touch",
+      "body": "This is his balance, cut open. A light needle hangs on a silver wire, as thin as a hair. At its back end sits a small pale ball. It touches a red ball that stays where it is. To twist the wire, you need a force. Twice the twist needs twice the force. So the **twist** tells you how strong the push is.",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "one",
+      "type": "scene",
+      "title": "First test",
+      "cue": "focus",
+      "target": "coulomb-balance",
+      "model": "coulomb-balance",
+      "view": "cutaway",
+      "step": "first",
+      "body": "Now both balls have the same kind of charge. The needle swings away and stops at 36 degrees. The wire is twisted by 36 degrees, too.",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "two",
+      "type": "scene",
+      "title": "Second test",
+      "cue": "focus",
+      "target": "coulomb-balance",
+      "model": "coulomb-balance",
+      "view": "cutaway",
+      "step": "second",
+      "body": "Coulomb turned the knob against the push, until the balls were only 18 degrees apart. That is **half** the distance. Now add up the twist: 126 degrees from the knob and 18 from the needle are 144 degrees. That is 4 × 36. Half the distance, four times the push!",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "graph",
+      "type": "image",
+      "title": "Three points and a law",
+      "image": {
+        "src": "media/coulomb-graph.svg",
+        "alt": "A graph. The whole twist falls steeply as the balls get farther apart. Three points: 575.5 at 8.5 degrees, 144 at 18 degrees, 36 at 36 degrees."
+      },
+      "body": "In the third test, the balls were 8.5 degrees apart, a bit less than half of 18. The twist was 575.5 degrees, almost exactly 4 × 144. The line is the inverse-square law. His points lie almost on it.",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "law",
+      "type": "text",
+      "title": "Coulomb’s law",
+      "body": "So the electric force follows a rule with the same shape as gravity:\n\n$F = k \\cdot \\frac{q_1 \\cdot q_2}{r^2}$\n\nq₁ and q₂ are the two charges. There are three differences. First, charge comes in two kinds: **like charges repel**, and unlike charges attract. Gravity only attracts. Second, k is huge, and G is tiny. Third, most things have as many plus as minus charges, so their pushes and pulls cancel out.",
+      "sources": ["electric"]
+    },
+    {
+      "id": "try-coulomb",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "push-third",
+        "type": "numeric",
+        "skills": ["science.forces.far-forces"],
+        "prompt": "Two charged balls push each other apart with 5 units of force. Then you bring them to **one third** of the distance. How large is the force now?",
+        "answer": 45,
+        "hints": [
+          {
+            "text": "3 × 3 = 9. Does the force get larger or smaller?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 × 9.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 15,
+            "feedback": "The distance is squared."
+          },
+          {
+            "answer": 0.56,
+            "feedback": "Closer means stronger."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "like-unlike",
+          "type": "choice",
+          "skills": ["science.forces.far-forces"],
+          "prompt": "Ball A has a plus charge. It **attracts** ball B, which is charged, too. What do you know about B?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It has a plus charge.",
+              "feedback": "Like charges repel."
+            },
+            {
+              "id": "b",
+              "text": "It has a minus charge."
+            },
+            {
+              "id": "c",
+              "text": "It has more mass than A.",
+              "feedback": "Gravity between two small balls is far too weak to notice."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which charges attract each other?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Unlike charges attract.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "charge-and-distance",
+          "type": "numeric",
+          "skills": ["science.forces.far-forces"],
+          "prompt": "Two charged balls push each other with 12 units of force. You **double both** charges and also double the distance. How large is the force now?",
+          "answer": 12,
+          "hints": [
+            {
+              "text": "Do the charges first, and then the distance.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 × 4 ÷ 4.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 24,
+              "feedback": "Both charges double. That makes 4 times."
+            },
+            {
+              "answer": 48,
+              "feedback": "You left out the distance."
+            },
+            {
+              "answer": 3,
+              "feedback": "You left out the charges."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Gravity between two electrons is unbelievably weak next to their electric push. Then why does gravity, and not electric force, hold you on the ground and planets in their paths?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["How many plus and minus charges does Earth have?", "Can masses cancel out?"],
+      "answer": "Earth and your body have practically as many plus charges as minus charges. So their electric pushes and pulls cancel out. Mass comes in one kind only, and it always attracts. So the tiny pulls of all particles in Earth add up to a large force.",
+      "sources": ["electric", "gravity"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "How does one ball know that the other is there? Next, you look at the space between them."
+    }
+  ]
+}

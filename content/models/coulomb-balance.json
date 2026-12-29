@@ -1,0 +1,243 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "coulomb-balance",
+  "name": "Coulomb's balance",
+  "kind": "machine",
+  "summary": "The balance with which Charles Coulomb measured the push between two charged balls in 1785. A wire as thin as a hair weighs the push by its twist. The real one was about a meter tall.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the glass"
+  },
+  "groups": [
+    {
+      "id": "push",
+      "name": "The two balls and their push"
+    },
+    {
+      "id": "twist",
+      "name": "What weighs the push"
+    },
+    {
+      "id": "read",
+      "name": "Where you read the angles"
+    },
+    {
+      "id": "house",
+      "name": "Case and base"
+    }
+  ],
+  "parts": [
+    {
+      "id": "case",
+      "name": "Glass case",
+      "about": "A round glass wall. It keeps moving air away from the light needle.",
+      "layer": "shell",
+      "group": "house",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "lid",
+      "name": "Glass lid",
+      "about": "A flat round cover with a brass ring in the middle. The rod with the ball that stays comes in through it.",
+      "layer": "shell",
+      "group": "house",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "tube",
+      "name": "Glass tube",
+      "about": "A tall thin tube on the lid. The wire hangs inside it.",
+      "layer": "shell",
+      "group": "house",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "base",
+      "name": "Base",
+      "about": "A square wooden board that carries the case.",
+      "layer": "outside",
+      "group": "house"
+    },
+    {
+      "id": "still-ball",
+      "name": "Ball that stays",
+      "about": "A small red ball at the end of a rod. It sits at 0 on the floor scale.",
+      "layer": "inside",
+      "group": "push",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "moving-ball",
+      "name": "Ball that moves",
+      "about": "A small pale ball at the end of the needle. It can swing round in a circle.",
+      "layer": "inside",
+      "group": "push",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "field",
+      "name": "Field lines",
+      "about": "Ten yellow arrows that point away from the ball that stays. They show which way it would push a charge like its own. They cannot be seen in real life.",
+      "layer": "inside",
+      "group": "push"
+    },
+    {
+      "id": "push",
+      "name": "Push",
+      "about": "A blue arrow at the ball that moves. It is longer when the push is stronger.",
+      "layer": "inside",
+      "group": "push"
+    },
+    {
+      "id": "needle",
+      "name": "Needle",
+      "about": "A thin brown bar that hangs level on the wire. It carries the ball that moves.",
+      "layer": "inside",
+      "group": "twist",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "disk",
+      "name": "Paper disk",
+      "about": "A small round paper at the back end of the needle. It balances the ball and calms the swinging.",
+      "layer": "inside",
+      "group": "twist",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "wire",
+      "name": "Silver wire",
+      "about": "A very thin wire from the knob down to the needle. The more it is twisted, the harder it turns back.",
+      "layer": "inside",
+      "group": "twist",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "flags",
+      "name": "Three flags",
+      "about": "Green flags on the wire. They stand in one line when the wire is not twisted.",
+      "layer": "inside",
+      "group": "twist"
+    },
+    {
+      "id": "rod",
+      "name": "Rod",
+      "about": "A thin brown bar of a hard resin called shellac. It holds the ball that stays, and the charge does not leak away through it.",
+      "layer": "inside",
+      "group": "house",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "knob",
+      "name": "Knob",
+      "about": "A dark knob with a red pointer at the very top. It twists the upper end of the wire.",
+      "layer": "outside",
+      "group": "read",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "dial",
+      "name": "Dial",
+      "about": "A brass ring with marks under the knob. It shows how far the knob has been turned.",
+      "layer": "outside",
+      "group": "read",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "scale",
+      "name": "Floor scale",
+      "about": "A white disk under the needle, marked in degrees. It shows how far the needle has swung from 0.",
+      "layer": "inside",
+      "group": "read",
+      "sources": ["coulomb"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "touch",
+      "name": "The balls touch",
+      "body": "There is no charge yet. The two balls touch, and the wire is not twisted. The three flags stand in one line.",
+      "parts": ["still-ball", "moving-ball", "wire", "flags"],
+      "at": 0.04,
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "first",
+      "name": "First test",
+      "body": "Both balls now carry the same kind of charge. They push each other apart, and the needle swings away. It stops where the twisted wire turns back just as hard. That is at 36 degrees.",
+      "parts": ["push", "field", "moving-ball", "scale"],
+      "at": 0.22,
+      "closeUp": "moving-ball",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "second",
+      "name": "Second test",
+      "body": "The knob has been turned by 126 degrees, against the push. The balls are now 18 degrees apart, half as far as before. The whole twist is 126 + 18 = 144 degrees.",
+      "parts": ["knob", "push", "moving-ball", "scale"],
+      "at": 0.45,
+      "closeUp": "moving-ball",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "third",
+      "name": "Third test",
+      "body": "The knob has been turned by 567 degrees, more than one and a half times round. The balls are now 8.5 degrees apart. The whole twist is 567 + 8.5 = 575.5 degrees.",
+      "parts": ["knob", "push", "moving-ball", "scale"],
+      "at": 0.72,
+      "closeUp": "moving-ball",
+      "sources": ["coulomb"]
+    },
+    {
+      "id": "back",
+      "name": "The knob is turned back",
+      "body": "The knob is on its way back to 0. The wire presses less, so the push moves the ball away again.",
+      "parts": ["knob", "wire", "flags", "moving-ball"],
+      "at": 0.83,
+      "sources": ["coulomb"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "facts": [
+    {
+      "text": "The silver wire was so thin that a piece one meter long would weigh about 0.01 gram.",
+      "sources": ["coulomb"]
+    },
+    {
+      "text": "Coulomb wrote that even in calm air he could not be sure of the zero point to within 2 or 3 degrees.",
+      "sources": ["coulomb"]
+    }
+  ],
+  "simplifies": [
+    "The real balance was about a meter tall. This one is about 24 centimeters.",
+    "The balls and the wire are drawn too thick, so that you can see them. The real needle was longer next to the balls.",
+    "The flags, the field lines and the arrow for the push are our own additions. Nobody sees them on a real balance.",
+    "The arrow shows the twist of the wire, which is what Coulomb compared. He took the angle as the distance between the balls. The straight distance is a little shorter.",
+    "The field is drawn for the ball that stays, and only a short piece of each line. The lines toward the other ball are left out. The other ball has a field too.",
+    "Coulomb charged the balls with a small pin through the lid. That is left out. Here the charge goes away at the end, and nothing leaks away during the tests.",
+    "The floor scale stands for a paper strip that Coulomb glued around the glass.",
+    "The colors are our own choice."
+  ],
+  "sources": [
+    {
+      "id": "coulomb",
+      "title": "Coulomb's Memoirs on Torsion, Electricity, and Magnetism Translated into English, chapter 11",
+      "publisher": "Apeiron (Assis and Bucciarelli)",
+      "url": "https://www.ifi.unicamp.br/~assis/Coulomb-in-English.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "ball a of the needle is displaced from the ball t by 36 degrees",
+        "the two balls approach each other and stop at 18 degrees distance",
+        "thus at half of the first distance, the repulsion of the balls is quadrupled",
+        "The total torsion, is consequently, 576 degrees, quadruple the one of the second test",
+        "we could not answer for the natural position of the needle when the torsion is zero, to within 2 or 3 degrees"
+      ]
+    }
+  ]
+}
