@@ -1,7 +1,7 @@
 # Review of American voices
 
 - Verdict: passed
-- Fingerprint: 826f9da05d77d49c
+- Fingerprint: 66811b6a221430ff
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -23,6 +23,8 @@
 ## Found and fixed
 
 The poems showed a backslash at the end of each line, and their lines ran together. The fault was in the app ([#1284](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1284)), and pull request 1290 repaired it. The lessons and the test were [played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1090#issuecomment-8197169346) after that, and each line now stands on its own. The points that can wait are in the [first comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1090#issuecomment-8193681660).
+
+The lab goal gave away the order of a story, a step pointed to lines of a poem that it did not show, and a question did not name the added words ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)). The author corrected all three, and the changed lesson, the lab and the test [were played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1090#issuecomment-8200963174).
 
 ## Not checked
 
