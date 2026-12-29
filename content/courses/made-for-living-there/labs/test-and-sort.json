@@ -1,0 +1,387 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "test-and-sort",
+  "minutes": 12,
+  "title": "Test and sort",
+  "summary": "Run a fair test with a plant. Then sort parts, seeds and animals.",
+  "skills": [
+    "science.life.parts-at-work",
+    "science.life.test-a-plant",
+    "science.life.pollen-and-seeds",
+    "science.life.compare-places"
+  ],
+  "goal": "The bean plant is cut open. The test plant got light but no water for 14 days. Each part, seed and animal lies on the right tray.",
+  "difficulty": -2.1,
+  "materials": [
+    {
+      "id": "bean",
+      "name": "Bean plant",
+      "equipment": "study-model",
+      "model": "bean-plant"
+    },
+    {
+      "id": "test-plant",
+      "name": "Test plant",
+      "equipment": "plant"
+    },
+    {
+      "id": "swim-tray",
+      "name": "Tray “Good to swim”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "dig-tray",
+      "name": "Tray “Good to dig”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "duck-foot",
+      "name": "Wide foot of a duck",
+      "equipment": "word-card"
+    },
+    {
+      "id": "mole-foot",
+      "name": "Big claws of a mole",
+      "equipment": "word-card"
+    },
+    {
+      "id": "fish-fin",
+      "name": "Fin of a fish",
+      "equipment": "word-card"
+    },
+    {
+      "id": "fur-tray",
+      "name": "Tray “Goes on fur”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "wind-tray",
+      "name": "Tray “Goes in the wind”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "hook-seed",
+      "name": "Seed with hooks",
+      "equipment": "word-card"
+    },
+    {
+      "id": "umbrella-seed",
+      "name": "Seed with a tiny umbrella",
+      "equipment": "word-card"
+    },
+    {
+      "id": "wing-seed",
+      "name": "Seed with a thin wing",
+      "equipment": "word-card"
+    },
+    {
+      "id": "pond-tray",
+      "name": "Tray “Lives in a pond”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "desert-tray",
+      "name": "Tray “Lives in a desert”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "the-frog",
+      "name": "Frog",
+      "equipment": "picture-frog"
+    },
+    {
+      "id": "the-fish",
+      "name": "Fish",
+      "equipment": "picture-fish"
+    },
+    {
+      "id": "the-cactus",
+      "name": "Cactus",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "Look at the parts",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "What is in the soil? Set the view of the bean plant to cut open.",
+          "action": "set",
+          "target": "bean",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the plant.",
+          "feedback": "It is still whole. Set the view to cut open."
+        },
+        {
+          "id": "find-roots",
+          "instruction": "Which part goes deep down and takes in water? Look closely at it.",
+          "action": "inspect",
+          "target": "bean-roots",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is down in the soil.",
+          "feedback": "That is another part. Look for the thick root that goes down, with thin ones at its sides.",
+          "find": true
+        },
+        {
+          "id": "find-leaves",
+          "instruction": "Which part catches the light? Look closely at it.",
+          "action": "inspect",
+          "target": "bean-leaves",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are green and flat.",
+          "feedback": "That is another part. Look for something green and flat.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "title": "A fair test",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "light",
+          "instruction": "Does a plant need water? Test it! Set the light to 12 hours a day.",
+          "action": "set",
+          "target": "test-plant",
+          "check": {
+            "type": "range",
+            "property": "light",
+            "min": 12,
+            "max": 12
+          },
+          "hint": "The light is a setting of the plant.",
+          "feedback": "Set the light to 12 hours a day."
+        },
+        {
+          "id": "water",
+          "instruction": "Plant 1 gets water. Set the water to 60 milliliters a day.",
+          "action": "set",
+          "target": "test-plant",
+          "check": {
+            "type": "range",
+            "property": "water",
+            "min": 60,
+            "max": 60
+          },
+          "hint": "The water is a setting of the plant.",
+          "feedback": "Set the water to 60 milliliters a day."
+        },
+        {
+          "id": "days",
+          "instruction": "Let 14 days go by. Look at the leaves. How does plant 1 look?",
+          "action": "set",
+          "target": "test-plant",
+          "check": {
+            "type": "range",
+            "property": "days",
+            "min": 14,
+            "max": 14
+          },
+          "hint": "14 days are two weeks.",
+          "feedback": "Set the days to 14."
+        },
+        {
+          "id": "no-water",
+          "instruction": "Now see plant 2. Change just one thing: set the water to 0 milliliters. What is different?",
+          "action": "set",
+          "target": "test-plant",
+          "check": {
+            "type": "range",
+            "property": "water",
+            "min": 0,
+            "max": 0
+          },
+          "hint": "Leave the light and the days as they are.",
+          "feedback": "Set the water to 0 milliliters. Leave all the others the same."
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "title": "What is it good for?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-duck-foot",
+          "instruction": "Put the wide foot of a duck on the right tray.",
+          "action": "place",
+          "target": "duck-foot",
+          "to": "swim-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Where does a duck live?",
+          "feedback": "A wide foot pushes water.",
+          "stays": true
+        },
+        {
+          "id": "put-mole-foot",
+          "instruction": "Put the big claws of a mole on the right tray.",
+          "action": "place",
+          "target": "mole-foot",
+          "to": "dig-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Where does a mole live?",
+          "feedback": "A mole lives in the ground.",
+          "stays": true
+        },
+        {
+          "id": "put-fish-fin",
+          "instruction": "Put the fin of a fish on the right tray.",
+          "action": "place",
+          "target": "fish-fin",
+          "to": "swim-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Where does a fish live?",
+          "feedback": "A fish lives in water.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "seeds",
+      "title": "Seeds on a trip",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-hook-seed",
+          "instruction": "Put the seed with hooks on the right tray.",
+          "action": "place",
+          "target": "hook-seed",
+          "to": "fur-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What part does the seed have? What is it good for?",
+          "feedback": "Hooks hold on to things.",
+          "stays": true
+        },
+        {
+          "id": "put-umbrella-seed",
+          "instruction": "Put the seed with a tiny umbrella on the right tray.",
+          "action": "place",
+          "target": "umbrella-seed",
+          "to": "wind-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What part does the seed have? What is it good for?",
+          "feedback": "Think of an umbrella on a day with wind.",
+          "stays": true
+        },
+        {
+          "id": "put-wing-seed",
+          "instruction": "Put the seed with a thin wing on the right tray.",
+          "action": "place",
+          "target": "wing-seed",
+          "to": "wind-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What part does the seed have? What is it good for?",
+          "feedback": "Think of what a wing does.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "title": "Two places",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-the-frog",
+          "instruction": "Put the frog on the right tray.",
+          "action": "place",
+          "target": "the-frog",
+          "to": "pond-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which one needs water all the time?",
+          "feedback": "A frog has wet skin.",
+          "stays": true
+        },
+        {
+          "id": "put-the-cactus",
+          "instruction": "Put the cactus on the right tray.",
+          "action": "place",
+          "target": "the-cactus",
+          "to": "desert-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which one can live where it is dry?",
+          "feedback": "A cactus keeps water in its stem.",
+          "stays": true
+        },
+        {
+          "id": "put-the-fish",
+          "instruction": "Put the fish on the right tray.",
+          "action": "place",
+          "target": "the-fish",
+          "to": "pond-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which one needs water all the time?",
+          "feedback": "A fish lives in water.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 12,
+    "passScore": 0.6
+  },
+  "sources": ["ngss-k2", "mn-seeds", "mn-feet"]
+}

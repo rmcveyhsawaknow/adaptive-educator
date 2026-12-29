@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "how-much-comes-back",
+  "title": "How much do we send back to households?",
+  "industry": "government",
+  "skills": ["social-studies.economics.climate-policy-tools"],
+  "scenario": "A government puts a charge on carbon, and it raises enough to send every household up to \\$450 a year. A charge of this size adds about \\$200 to the yearly bills of a household in the poorest fifth. An adviser has to say what that fifth would gain or lose.",
+  "input": {
+    "ask": "How large is the cheque?",
+    "options": [
+      {
+        "label": "$0",
+        "result": -200,
+        "familiar": -200,
+        "says": "Nothing comes back, so the charge simply lands on the bills. Both ways agree."
+      },
+      {
+        "label": "$150",
+        "result": -50,
+        "familiar": -200,
+        "says": "Most of the charge comes back, but these households are still a little down."
+      },
+      {
+        "label": "$300",
+        "result": 100,
+        "familiar": -200,
+        "says": "They now get back more than the charge took from them."
+      },
+      {
+        "label": "$450",
+        "result": 250,
+        "familiar": -200,
+        "says": "The whole of the money goes out again, and these households are clearly ahead."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "What the poorest fifth gains or loses in a year",
+    "unit": "$",
+    "better": "more"
+  },
+  "method": {
+    "name": "Count the cheque as well",
+    "about": "Gain = the cheque minus what the charge adds to the bills."
+  },
+  "familiar": {
+    "name": "Count the charge only",
+    "about": "Take what the charge adds to the bills."
+  },
+  "leavesOut": [
+    "A cheque sent once a year arrives long after the bills do.",
+    "Money paid out cannot also pay for efficiency programs.",
+    "Households within the same fifth use very different amounts of power."
+  ],
+  "numbers": "made-up"
+}

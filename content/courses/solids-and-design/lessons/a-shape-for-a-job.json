@@ -1,0 +1,188 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-shape-for-a-job",
+  "title": "A shape for a job",
+  "summary": "Compare shapes by volume, material and load.",
+  "skills": ["math.geometry.density-design", "math.geometry.why-volumes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-people",
+        "type": "numeric",
+        "skills": ["math.geometry.density-design"],
+        "prompt": "A round field has a radius of 10 meters. There are 3 plants on each square meter. About how many plants are there? Use 3.14 for π.",
+        "answer": 942,
+        "hints": [
+          {
+            "text": "Find the area first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3.14 × 100 = 314, and 314 × 3 = 942.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 314,
+            "feedback": "That is the area."
+          },
+          {
+            "answer": 188.4,
+            "feedback": "You used the way around, not the area."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Why this shape?",
+      "body": "Soup comes in cylinders. Milk often comes in boxes. Grain stands in tall, round towers with a cone below. Nobody chose these shapes by chance. What do you look at when you choose?"
+    },
+    {
+      "id": "list",
+      "type": "text",
+      "title": "First the job, then the shape",
+      "body": "Write down what the job needs. Then test each shape with numbers:\n\n- Does it hold **enough**?\n\n- Does it **fit** into the space?\n\n- Can the floor **carry** it when it is full?\n\n- How much **material** does it need?\n\n- Can you fill it, empty it and clean it?"
+    },
+    {
+      "id": "load",
+      "type": "example",
+      "title": "Can the floor carry it?",
+      "problem": "A tank with straight walls is 3 meters high and full of water. How heavy is the water on each square meter of its floor?",
+      "work": [
+        "Over each square meter stands a column of 3 cubic meters.",
+        "Each cubic meter has about 1,000 kilograms."
+      ],
+      "answer": "About 3,000 kilograms, however wide the tank is. So a low, wide tank is easier on the floor than a tall one."
+    },
+    {
+      "id": "material",
+      "type": "example",
+      "title": "How much metal?",
+      "problem": "Two closed tanks both hold about 6.28 cubic meters. Tank A has the radius 1 and the height 2. Tank B has the radius 0.5 and the height 8. Which one needs less metal?",
+      "work": [
+        "Area of a closed cylinder: $2\\pi r^2 + 2\\pi rh$.",
+        "A: 2π + 4π = 6π, or about 18.8. B: 0.5π + 8π = 8.5π, or about 26.7."
+      ],
+      "answer": "Tank A. For the same volume, a shape that is about as wide as high needs less metal than a thin, tall one."
+    },
+    {
+      "id": "grow",
+      "type": "example",
+      "title": "Twice as large",
+      "problem": "A tank is copied **twice** as large in each direction. What happens to the metal and to the volume?",
+      "work": ["Areas grow with the square: 2² = 4.", "Volumes grow with the cube: 2³ = 8."],
+      "answer": "It holds 8 times as much with only 4 times the metal, if the wall is equally thick. That is one reason to build one large tank and not eight small ones."
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "choose-box",
+        "type": "choice",
+        "skills": ["math.geometry.density-design"],
+        "prompt": "A tank for water must hold at least 10 cubic meters. The floor carries at most 2,000 kilograms on each square meter. Which tank fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A cylinder with the radius 1.2 m and the height 2.5 m",
+            "feedback": "It holds 11.3 cubic meters, but 2.5 meters of water are too heavy for the floor."
+          },
+          {
+            "id": "b",
+            "text": "A cylinder with the radius 1.5 m and the height 1.5 m"
+          },
+          {
+            "id": "c",
+            "text": "A cylinder with the radius 1 m and the height 2 m",
+            "feedback": "It holds only 6.3 cubic meters."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Test both needs for each tank.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It holds $\\pi  \\cdot  2.25 \\cdot  1.5$, or about 10.6 cubic meters. It has 1,500 kilograms on each square meter.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "floor-load",
+          "type": "numeric",
+          "skills": ["math.geometry.density-design"],
+          "prompt": "A pool with straight walls is 1.8 meters deep. How many **kilograms** of water stand on each square meter of its floor? A cubic meter has 1,000 kilograms.",
+          "answer": 1800,
+          "unit": "kg",
+          "hints": [
+            {
+              "text": "How many cubic meters stand on one square meter?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1.8 cubic meters stand on each square meter.",
+          "difficulty": 1.5,
+          "mistakes": [
+            {
+              "answer": 1.8,
+              "feedback": "Those are cubic meters, or metric tons. The question is about kilograms."
+            }
+          ]
+        },
+        {
+          "id": "three-times",
+          "type": "numeric",
+          "skills": ["math.geometry.density-design"],
+          "prompt": "A tank is built **three** times as large in each direction, with an equally thick wall. How many times as much **metal** does it need?",
+          "answer": 9,
+          "hints": [
+            {
+              "text": "The metal belongs to the area of the wall.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Areas grow with the square: 3² = 9.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 27,
+              "feedback": "That is the volume."
+            },
+            {
+              "answer": 3,
+              "feedback": "Metal covers an area, and that grows in two directions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Grain often stands in a round tower with a cone at the bottom. Give one reason for the cone and one thing that it costs.\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "What happens to grain on a flat floor when a door opens?",
+        "Compare the volume of a cone and a cylinder."
+      ],
+      "answer": "Through the cone, all the grain slides to one hole, so the tower gets empty by itself. On a flat floor, some would stay around the edge. The price: a cone holds only one third of a cylinder with the same width and height. It also needs legs."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, you cut a tank open, work out what it holds, and choose one for a farm."
+    }
+  ]
+}

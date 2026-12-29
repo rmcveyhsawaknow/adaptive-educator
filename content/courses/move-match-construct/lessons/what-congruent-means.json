@@ -1,0 +1,194 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-congruent-means",
+  "title": "What “the same shape and size” means",
+  "summary": "Show that two figures match by naming the moves.",
+  "skills": ["math.geometry.congruence"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sym",
+        "type": "numeric",
+        "skills": ["math.geometry.rigid-motions"],
+        "prompt": "What is the smallest turn, in degrees, that puts a regular shape with 9 corners on itself?",
+        "answer": 40,
+        "unit": "°",
+        "hints": [
+          {
+            "text": "A full turn is shared by 9 corners.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "360° ÷ 9 = 40°.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 140,
+            "feedback": "That is the angle in each corner."
+          },
+          {
+            "answer": 9,
+            "feedback": "That is the number of corners."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two brackets",
+      "body": "Two metal brackets lie on the bench. One is turned around. Are they the same? You can lay one on top of the other. But what if they are bolted to a wall, or exist only as a drawing?"
+    },
+    {
+      "id": "define",
+      "type": "text",
+      "title": "Carry one onto the other",
+      "body": "Two figures are **congruent** when some slides, turns and flips carry one exactly onto the other. That is what “same shape and same size” means. The moves keep all lengths and angles. So matching sides are equal, and so are matching angles.",
+      "sources": ["im-g-2"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Name the move",
+      "problem": "Triangle A has the corners (1, 1), (4, 1), (1, 3). Triangle B has (−1, −1), (−4, −1), (−1, −3). Are they congruent?",
+      "work": [
+        "Compare the corners: each number has changed its sign.",
+        "That is a half turn around (0, 0): $(x, y) → (-x, -y)$."
+      ],
+      "answer": "Yes. The half turn carries A exactly onto B."
+    },
+    {
+      "id": "half",
+      "type": "image",
+      "title": "Seen on the grid",
+      "image": {
+        "src": "media/half-turn.svg",
+        "alt": "Triangle A above on the right and triangle B below on the left. A half turn around (0, 0) carries one onto the other."
+      },
+      "body": "You could also flip A across both axes, one after the other. There is often more than one way. One is enough."
+    },
+    {
+      "id": "names",
+      "type": "text",
+      "title": "The order of the letters",
+      "body": "We write $\\triangle ABC \\cong  \\triangle DEF$. The **order** of the letters matters. A goes to D, B to E, and C to F. So AB = DE, BC = EF and AC = DF, and the angles at A and D are equal.\n\nIt works the other way, too. If all three pairs of sides and all three pairs of angles are equal, then moves can carry one triangle onto the other.",
+      "sources": ["im-g-2-2", "im-g-2-3"]
+    },
+    {
+      "id": "try-same",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "match-side",
+        "type": "numeric",
+        "skills": ["math.geometry.congruence"],
+        "prompt": "$\\triangle KLM \\cong  \\triangle PQR$. KL = 8, LM = 11 and KM = 14. How long is QR?",
+        "answer": 11,
+        "hints": [
+          {
+            "text": "Which letters stand in the places of Q and R?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "L goes to Q, and M goes to R. So QR matches LM.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 8,
+            "feedback": "KL matches PQ."
+          },
+          {
+            "answer": 14,
+            "feedback": "KM matches PR."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "same-area",
+          "type": "choice",
+          "skills": ["math.geometry.congruence"],
+          "prompt": "Two rectangles both have an area of 24. Must they be congruent?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, the same area means the same shape",
+              "feedback": "4 by 6 and 3 by 8 both have the area 24."
+            },
+            {
+              "id": "b",
+              "text": "No, their sides can differ"
+            },
+            {
+              "id": "c",
+              "text": "Yes, all rectangles are congruent",
+              "feedback": "A door and a stamp are both rectangles."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Find two different rectangles with the area 24.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 by 6 and 3 by 8 have the same area. But no move carries one onto the other, because their lengths differ.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "which-moves",
+          "type": "choice",
+          "skills": ["math.geometry.congruence"],
+          "prompt": "Triangle S has the corners (0, 0), (3, 0), (0, 1). Triangle T has (5, 0), (5, 3), (4, 0), in the same order. Which moves carry S onto T?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A quarter turn against the clock around (0, 0), then 5 to the right"
+            },
+            {
+              "id": "b",
+              "text": "Only a slide 5 to the right",
+              "feedback": "Then (3, 0) would land on (8, 0)."
+            },
+            {
+              "id": "c",
+              "text": "A flip across $y = x$, then 5 to the right",
+              "feedback": "Then (0, 1) would land on (6, 0)."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Follow all three corners.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The turn gives (0, 0), (0, 3), (−1, 0). Then 5 to the right gives (5, 0), (5, 3), (4, 0).",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A left glove and a right glove: are they congruent? Which move do you need?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Think of a mirror.", "Can you turn a flat drawing of one into the other without a flip?"],
+      "answer": "Seen as flat outlines, they are congruent: a flip carries one onto the other. Slides and turns alone are not enough. In real life, you can’t flip a stiff left-hand bracket into a right-hand one. So makers of parts order them separately."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "To compare two triangles, do you really have to check three sides and three angles? Next, you see that three facts are enough."
+    }
+  ]
+}

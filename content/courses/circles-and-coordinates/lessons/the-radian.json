@@ -1,0 +1,189 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-radian",
+  "title": "An angle as a number of radii",
+  "summary": "Say what a radian is, and use it for arcs and slices.",
+  "skills": ["math.geometry.arcs-sectors"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-arc",
+        "type": "numeric",
+        "skills": ["math.geometry.arcs-sectors"],
+        "prompt": "A sector has the radius 8 and an angle of 90°. Its arc is n · π long. What is n?",
+        "answer": 4,
+        "hints": [
+          {
+            "text": "Which part of the circle is 90°?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One fourth of 16π.",
+        "difficulty": 1.5,
+        "mistakes": [
+          {
+            "answer": 16,
+            "feedback": "That is the whole circle."
+          },
+          {
+            "answer": 2,
+            "feedback": "The way around is $2\\pi r$, not $\\pi r$."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Why 360?",
+      "body": "360 is a choice that people made long ago. They could have taken 100 or 400. Is there a way to measure an angle that does not depend on anybody’s choice?"
+    },
+    {
+      "id": "radian",
+      "type": "image",
+      "title": "As long as the radius",
+      "image": {
+        "src": "media/one-radian.svg",
+        "alt": "A circle with a sector. Both straight sides are r, and the arc is also as long as r. The angle is 1 radian, about 57 degrees."
+      },
+      "body": "Take a string as long as the radius. Lay it along the edge. The angle that belongs to it is **1 radian**. It is about 57°.",
+      "sources": ["im-g-7-11"]
+    },
+    {
+      "id": "ratio",
+      "type": "text",
+      "title": "The arc, measured in radii",
+      "body": "All circles are similar. So for one angle, the arc and the radius grow by the same factor. Their quotient stays the same:\n\n**θ = arc ÷ radius**\n\nThis number **is** the angle in radians. The whole way around is $2\\pi r$. So a full turn is 2π radians, and half a turn is π."
+    },
+    {
+      "id": "convert",
+      "type": "example",
+      "title": "From one to the other",
+      "problem": "Write 60° in radians, and $\\frac{3\\pi }{4}$ in degrees.",
+      "work": [
+        "180° is π. 60° is one third of it: $\\frac{\\pi }{3}$.",
+        "$\\frac{3\\pi }{4}$ is 3 times one fourth of 180°."
+      ],
+      "answer": "60° is $\\frac{\\pi }{3}$, and $\\frac{3\\pi }{4}$ is 135°."
+    },
+    {
+      "id": "short",
+      "type": "example",
+      "title": "Short formulas",
+      "problem": "A wheel has a radius of 0.35 meters. It turns by 4 radians. How far does it roll?",
+      "work": ["The arc is 4 radii long: $4 \\times  0.35$."],
+      "answer": "1.4 meters. In radians, the formulas are short: arc = $r\\theta $, and the area of a sector is $\\frac{1}{2}r^2\\theta $."
+    },
+    {
+      "id": "try-radian",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "one-thirty-five",
+        "type": "choice",
+        "skills": ["math.geometry.arcs-sectors"],
+        "prompt": "How much is 210° in radians?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{6\\pi }{7}$",
+            "feedback": "You turned the fraction around: it is 210 of 180 parts of π."
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{7\\pi }{6}$"
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{7\\pi }{12}$",
+            "feedback": "That is 210 of 360. But 360° is 2π."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "180° is π. What part of 180° is 210°?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{210}{180} = \\frac{7}{6}$.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "full-turn",
+          "type": "numeric",
+          "skills": ["math.geometry.arcs-sectors"],
+          "prompt": "How many degrees are $\\frac{\\pi }{2}$ radians?",
+          "answer": 90,
+          "unit": "°",
+          "hints": [
+            {
+              "text": "How many degrees is π?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "π is 180°, and half of it is 90°.",
+          "difficulty": 1.5,
+          "mistakes": [
+            {
+              "answer": 180,
+              "feedback": "That is π. Take half of it."
+            },
+            {
+              "answer": 45,
+              "feedback": "That is one fourth of π."
+            }
+          ]
+        },
+        {
+          "id": "sector-radian",
+          "type": "numeric",
+          "skills": ["math.geometry.arcs-sectors"],
+          "prompt": "A sector has the radius 6 and an angle of 1.5 radians. What is its area?",
+          "answer": 27,
+          "hints": [
+            {
+              "text": "Which formula has θ in it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\frac{1}{2} \\cdot  36 \\cdot  1.5 = 27$.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "That is the arc: 6 × 1.5."
+            },
+            {
+              "answer": 54,
+              "feedback": "Do not forget the $\\frac{1}{2}$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Why does the formula for the area of a sector turn into $\\frac{1}{2}r^2\\theta $ when the angle is in radians?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which part of the circle is θ?", "Multiply that part by πr²."],
+      "answer": "A full turn is 2π. So the sector is $\\frac{\\theta }{2\\pi }$ of the circle. Times $\\pi r^2$, the π drops out: $\\frac{\\theta }{2\\pi } \\cdot  \\pi r^2 = \\frac{1}{2}r^2\\theta $. The numbers 360 and π are gone, because the angle is already measured in radii."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you put a circle on a grid and write it as an equation."
+    }
+  ]
+}

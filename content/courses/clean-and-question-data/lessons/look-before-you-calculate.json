@@ -1,0 +1,264 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "look-before-you-calculate",
+  "title": "Look before you calculate",
+  "summary": "Profile a table, column by column, before you trust any number that comes out of it.",
+  "skills": ["computing.data-work.profile-table"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "35 minutes late?",
+      "body": "“Our buses are 35 minutes late on average!” The new manager of the bus company Linden Lines is shocked. The drivers laugh. Nobody waits 35 minutes here. The spreadsheet did the sum correctly. So what went wrong?"
+    },
+    {
+      "id": "about",
+      "type": "text",
+      "title": "What this course is about",
+      "body": "In this course, you find out what is wrong with a table, repair it so that others can follow, and ask what it leaves out. Linden Lines and its data are made up. The other numbers have a source."
+    },
+    {
+      "id": "row",
+      "type": "text",
+      "title": "One row, one thing",
+      "body": "First ask: **what is one row?** In this table, one row is one trip of one bus. In another table, it could be a day, a ticket or a person. If you get this wrong, every count after it is wrong, too.\n\nEach column holds one kind of fact about that trip: its number, the line, the delay, the riders.",
+      "sources": ["sheets"]
+    },
+    {
+      "id": "profile",
+      "type": "image",
+      "title": "Five lines in place of 1,000",
+      "image": {
+        "src": "media/profile.svg",
+        "alt": "Profile of 1,000 rows. Trip: 985 different. Line: 14 different. Delay: 940 filled, from −3 to 999. Riders: from 0 to 412."
+      },
+      "body": "Then make a **profile**: a few numbers for each column. You do not read 1,000 rows. You read five lines.\n\n- *Filled:* how many cells hold something?\n- *Different:* how many different values are there?\n- *Lowest and highest:* can that be?",
+      "sources": ["ies"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Look at the profile. The company has 12 lines, and its largest bus holds 80 people. What looks wrong?",
+      "work": [
+        "Trip: 1,000 rows, but 985 different numbers. 15 rows are there twice or more.",
+        "Line: 14 different names for 12 lines. Perhaps “4A” and “4a”.",
+        "Delay: 60 cells are empty, and 999 minutes would be over 16 hours.",
+        "Riders: 412 people do not fit in a bus for 80."
+      ],
+      "answer": "All four columns have a problem. Now you know where to look, and you have not repaired anything yet."
+    },
+    {
+      "id": "six",
+      "type": "text",
+      "title": "Six ways to be bad",
+      "body": "Data can be bad in different ways. A framework of the UK government names six:\n\n- **Complete:** nothing that belongs there is missing.\n- **Unique:** nothing is there twice.\n- **Consistent:** two places do not say different things.\n- **Timely:** it is from the time that you need.\n- **Valid:** it has the right form and range.\n- **Accurate:** it is what really happened.\n\nA profile shows a lot about the first few. It can’t show the last one. A delay of 7 minutes is valid, even if it was really 17.",
+      "sources": ["dqf"]
+    },
+    {
+      "id": "try-filled",
+      "type": "check",
+      "title": "Read a profile",
+      "item": {
+        "id": "filled-share",
+        "type": "numeric",
+        "skills": ["computing.data-work.profile-table"],
+        "prompt": "A column has 1,250 rows, and 1,175 of them are filled. How many percent of the column are complete?",
+        "answer": 94,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Divide the filled cells by all rows.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,175 ÷ 1,250 = 0.94.",
+        "difficulty": 2.9,
+        "sources": ["dqf"],
+        "mistakes": [
+          {
+            "answer": 75,
+            "feedback": "This is how many cells are empty."
+          },
+          {
+            "answer": 6,
+            "feedback": "This is the share that is empty."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "what-is-row",
+          "type": "choice",
+          "skills": ["computing.data-work.profile-table"],
+          "prompt": "A shop has a table in which one row is one *item* that was sold. Someone counts the rows and reports “4,000 customers today”. What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A customer can buy several items."
+            },
+            {
+              "id": "b",
+              "text": "The rows of the day before are missing.",
+              "feedback": "Nothing tells you that."
+            },
+            {
+              "id": "c",
+              "text": "Customers can’t be counted with a table.",
+              "feedback": "They can, if one row is one customer."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is one row here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One row is one item. A person who buys five things fills five rows.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "double-rows",
+          "type": "numeric",
+          "skills": ["computing.data-work.profile-table"],
+          "prompt": "A table has 2,400 rows and 2,310 different trip numbers. Each doubled trip is there exactly twice. How many trips are there only once?",
+          "answer": 2220,
+          "unit": "trips",
+          "hints": [
+            {
+              "text": "First find how many rows are too many.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2,400 − 2,310 = 90 trips are doubled. 2,310 − 90 = 2,220 are there once.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 2310,
+              "feedback": "This counts the doubled trips, too."
+            },
+            {
+              "answer": 90,
+              "feedback": "This is how many trips are doubled."
+            },
+            {
+              "answer": 2355,
+              "feedback": "Each doubled trip has one row too many, not half of one."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "Name the problem",
+      "item": {
+        "id": "which-way-bad",
+        "type": "choice",
+        "skills": ["computing.data-work.profile-table"],
+        "prompt": "In the table of the garage, bus 17 was built in 2019. In the table of the office, it was built in 2016. Both years are possible. Which word fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "not valid",
+            "feedback": "Both years have the right form and range."
+          },
+          {
+            "id": "b",
+            "text": "not unique",
+            "feedback": "That would be about a double row."
+          },
+          {
+            "id": "c",
+            "text": "not consistent"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What happens when you compare the two tables?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two places contradict each other. At least one of them is not accurate, but you can’t tell which.",
+        "difficulty": 2.9,
+        "sources": ["dqf"]
+      },
+      "others": [
+        {
+          "id": "valid-only",
+          "type": "choice",
+          "skills": ["computing.data-work.profile-table"],
+          "prompt": "A delay is written as “−400” minutes. Which word fits first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "not valid"
+            },
+            {
+              "id": "b",
+              "text": "not timely",
+              "feedback": "That is about the time it stands for."
+            },
+            {
+              "id": "c",
+              "text": "not unique",
+              "feedback": "That is about double rows."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Can this number be?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "No bus is more than six hours early. The value is outside the range that can be.",
+          "difficulty": 2.4,
+          "sources": ["dqf"]
+        },
+        {
+          "id": "profile-limit",
+          "type": "choice",
+          "skills": ["computing.data-work.profile-table"],
+          "prompt": "A profile shows nothing strange: all cells filled, all values in range, no doubles. What do you know now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The data are accurate.",
+              "feedback": "A wrong value can look quite normal."
+            },
+            {
+              "id": "b",
+              "text": "The data may still be wrong in ways that a profile can’t show."
+            },
+            {
+              "id": "c",
+              "text": "The data are timely.",
+              "feedback": "The profile doesn’t say from when they are."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which of the six words can’t be seen in the table itself?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "To see if values are accurate, you have to compare some of them with what really happened.",
+          "difficulty": 3.4,
+          "sources": ["dqf", "ies"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "And the 35 minutes? You have seen the culprit already. In “Numbers that look fine”, you find out how it got there."
+    }
+  ]
+}

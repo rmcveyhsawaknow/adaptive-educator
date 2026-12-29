@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "five-stops-before-noon",
+  "minutes": 35,
+  "title": "Five stops before noon",
+  "summary": "Find a short order for five stops, check the times and the law, load the van, and choose between two plans.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "practical.logistics.order-stops",
+    "practical.logistics.times-and-limits",
+    "practical.logistics.compare-plans"
+  ],
+  "difficulty": 3.2,
+  "sources": ["mit-tsp", "fmcsa"],
+  "goal": "The van is made up, as all places and prices are. Do parts 1 to 4 in order.\n\n1. *The order.* The stops lie on a street grid. The first number is blocks east of the garage, the second blocks north: library (1, 5), clinic (4, 6), gym (6, 4), school (5, 2), bakery (2, 1). The library has to be the *first* stop. Lay the five stop cards on the rack, so that the round trip from the garage and back is as short as possible. Set “Blocks in all”.\n2. *The clock.* The van leaves at 8:00. A block takes 3 minutes, and each stop 10 minutes. Set the line to how many minutes after 8:00 the van reaches the school. Then put the card with the goods that go into the van first on “Load this first”.\n3. *The law.* A driver of a large truck with goods in the United States came to work at 6:00. It is 14:00, and he has driven 6.5 hours. Set the line to how many hours he may still drive today.\n4. *Two plans.* A mile costs \\$0.50, and an hour \\$30. The short plan has 60 miles and takes 5 hours. The fast plan has 80 miles and takes 4 hours. The fast plan is late on 1 day in 10, and that costs \\$300. Set the lines to what each one costs on average with this, and put the cheaper one on “Take this plan”.",
+  "materials": [
+    {
+      "id": "rack",
+      "name": "Rack for the route",
+      "equipment": "row"
+    },
+    {
+      "id": "school",
+      "name": "Stop “School”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "books",
+      "name": "Stop “Library”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "bakery",
+      "name": "Stop “Bakery”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "gym",
+      "name": "Stop “Gym”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "clinic",
+      "name": "Stop “Clinic”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "blocks",
+      "name": "Line “Blocks in all”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 40,
+        "step": 1,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "at-school",
+      "name": "Line “Minutes after 8:00 at the school”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 120,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "drive-left",
+      "name": "Line “Hours he may still drive”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 14,
+        "step": 0.5,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "cost-short",
+      "name": "Line “Short plan, dollars a day”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 250,
+        "step": 5,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "cost-fast",
+      "name": "Line “Fast plan, dollars a day”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 250,
+        "step": 5,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "load",
+      "name": "Chart “Load this first”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "take",
+      "name": "Chart “Take this plan”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "v-library",
+      "name": "Card “Goods for the library”",
+      "equipment": "card"
+    },
+    {
+      "id": "v-gym",
+      "name": "Card “Goods for the gym”",
+      "equipment": "card"
+    },
+    {
+      "id": "v-bakery",
+      "name": "Card “Goods for the bakery”",
+      "equipment": "card"
+    },
+    {
+      "id": "t-short",
+      "name": "Card “Short plan”",
+      "equipment": "card"
+    },
+    {
+      "id": "t-fast",
+      "name": "Card “Fast plan”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "order-it",
+      "title": "The order",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "o-lay",
+          "instruction": "Library (1, 5), clinic (4, 6), gym (6, 4), school (5, 2), bakery (2, 1): blocks east and north of the garage. The library is first. Lay the five cards on the rack, so that the round trip is as short as possible. Then check.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "books-clinic-gym-school-bakery"
+          },
+          "hint": "Draw the points on paper. Out on one side, home on the other.",
+          "feedback": "Look for ways that you drive twice. The last stop should be near the garage.",
+          "stays": true
+        },
+        {
+          "id": "o-blocks",
+          "instruction": "How many blocks is the round trip in all, with the way home? Set the line.",
+          "action": "set",
+          "target": "blocks",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 24
+          },
+          "hint": "Add up six pieces.",
+          "feedback": "6 + 4 + 4 + 3 + 4 + 3.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "clock-it",
+      "title": "The clock",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "c-school",
+          "instruction": "The van leaves at 8:00. A block takes 3 minutes, and each stop 10. How many minutes after 8:00 does it reach the school? Set the line.",
+          "action": "set",
+          "target": "at-school",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 81
+          },
+          "hint": "How many blocks and how many stops come before the school?",
+          "feedback": "17 blocks and 3 stops: 51 + 30.",
+          "stays": true
+        },
+        {
+          "id": "c-load",
+          "instruction": "Which goods go into the van first? Put their card on “Load this first”.",
+          "action": "place",
+          "target": "v-bakery",
+          "to": "load",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What comes out last?",
+          "feedback": "The goods of the last stop go to the very back."
+        }
+      ]
+    },
+    {
+      "id": "law-it",
+      "title": "The law",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "l-left",
+          "instruction": "A driver of a large truck with goods in the United States came to work at 6:00. It is 14:00, and he has driven 6.5 hours. How many hours may he still drive today? Set the line.",
+          "action": "set",
+          "target": "drive-left",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 4.5
+          },
+          "hint": "Two clocks: 11 hours at the wheel, and 14 hours since the start.",
+          "feedback": "11 − 6.5 = 4.5, and until 20:00 there are 6. The smaller one counts.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "choose-it",
+      "title": "Two plans",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "p-short",
+          "instruction": "A mile costs \\$0.50, and an hour \\$30. The short plan has 60 miles and takes 5 hours. Set the line to its cost for a day, in dollars.",
+          "action": "set",
+          "target": "cost-short",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 180
+          },
+          "hint": "Miles times 0.50, plus hours times 30.",
+          "feedback": "30 + 150.",
+          "stays": true
+        },
+        {
+          "id": "p-fast",
+          "instruction": "The fast plan has 80 miles and takes 4 hours. On 1 day in 10 it is late, and that costs \\$300. Set the line to its cost for a day on average, in dollars.",
+          "action": "set",
+          "target": "cost-fast",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 190
+          },
+          "hint": "The day itself, plus chance times damage.",
+          "feedback": "40 + 120 = 160, plus 0.1 × 300.",
+          "stays": true
+        },
+        {
+          "id": "p-take",
+          "instruction": "Which plan is cheaper on average? Put its card on “Take this plan”.",
+          "action": "place",
+          "target": "t-short",
+          "to": "take",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the two lines.",
+          "feedback": "180 is less than 190. Without the late days, it would be the other one."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 35,
+    "passScore": 0.8
+  }
+}

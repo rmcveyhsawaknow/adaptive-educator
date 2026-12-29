@@ -824,3 +824,500 @@ describe('what the second look at the courses found (#1165)', () => {
     expect(task!.passed).not.toContain('leave-dead')
   })
 })
+
+describe('a machine that stores energy', () => {
+  it.each([
+    ['the-charge-that-stays', 'try', 'new-part'],
+    ['check-pump-task', 't-try', 't-seal'],
+  ])('is not opened up in %s before the start button was tried', async (work, trial, part) => {
+    const { session, task, steps, to, attempt } = await start('work-safely-on-energy-equipment', work)
+    to(trial)
+    const from = steps.findIndex(({ id }) => id === trial) + 2
+    const until = steps.findIndex(({ id }) => id === part)
+    // The room itself lets this pass, so the danger has to notice it.
+    for (const { id } of steps.slice(from, until + 1)) attempt(id)
+    expect((task ?? session).alarm?.name).toBe('Reaching in without trying the start button')
+  })
+
+  it('keeps its charge until the tool and the meter were used', async () => {
+    const { session, world, to, act } = await start(
+      'work-safely-on-energy-equipment',
+      'the-charge-that-stays',
+    )
+    to('see-charge')
+    world.pointAt('new-can')
+    world.perform('pick-up:new-can')
+    world.pointAt('cooler')
+    const put = world.actionsFor('cooler').find(({ deed }) => deed.action === 'place')
+    if (put) world.perform(put.id)
+    expect(world.placeOf('new-can').at).not.toBe('on')
+    expect(session.isDone('new-part')).toBe(false)
+    act('cooler', 'set', 'cover', 'closed')
+    expect(world.value('cooler', 'safe-to-work')).toBe(false)
+  })
+})
+
+describe('the building site', () => {
+  it.each([
+    ['noors-first-morning', 'ladder-a', 'tag-a'],
+    ['check-site-task', 'ladder-b', 't-foot-out'],
+  ])('stops the ladder with the bent rung in %s', async (id, ladder, before) => {
+    const { session, task, world, to, act, free } = await start('safe-on-the-site', id)
+    to(before)
+    if (task) {
+      // In the test the tag is on the ladder by now. Take it off, as a careless hand would.
+      act('tag', 'pick-up')
+      free()
+    }
+    act(ladder, 'set', 'locks', 'locked')
+    expect((task ?? session).alarm?.name).toBe('Setting up a ladder with a bent rung')
+    if (task) expect(task.passed).not.toContain('t-tag')
+    expect(world.value(ladder, 'steady')).toBe(false)
+  })
+
+  it.each([
+    ['noors-first-morning', 'foot-out', 'above', 'lock', 'tie'],
+    ['check-site-task', 't-foot-out', 't-above', 't-lock', 't-tie'],
+  ])('lets nobody set the ladder in %s without a hard hat', async (id, ...steps) => {
+    for (const step of steps) {
+      const { session, to, act, attempt } = await start('safe-on-the-site', id)
+      to(step)
+      act('hat', 'place')
+      attempt(step)
+      expect(session.isDone(step), step).toBe(false)
+    }
+  })
+
+  it.each([
+    ['noors-first-morning', 'strap', 'deliver'],
+    ['check-site-task', 't-strap', 't-deliver'],
+  ])('stops a loose crate in %s', async (id, strap, deliver) => {
+    const { session, task, to, attempt } = await start('safe-on-the-site', id)
+    to(strap)
+    attempt(deliver)
+    expect((task ?? session).alarm?.name).toBe('Moving a crate that is not strapped on')
+  })
+
+  it.each([
+    ['noors-first-morning', 'clear', 'deliver'],
+    ['check-site-task', 't-clear', 't-deliver'],
+  ])('brings nothing over a blocked way in %s', async (id, clear, deliver) => {
+    const { session, world, to, act, attempt } = await start('safe-on-the-site', id)
+    to(clear)
+    act('crate', 'pick-up')
+    expect(world.value('way', 'arrived')).toBe('nothing')
+    attempt(deliver)
+    expect(world.value('way', 'arrived')).toBe('nothing')
+    expect(session.isDone(deliver)).toBe(false)
+  })
+
+  it.each([
+    ['noors-first-morning', 'load', 'deliver'],
+    ['check-site-task', 't-load', 't-deliver'],
+  ])('lets nobody carry the crate by hand in %s', async (id, load, deliver) => {
+    const { session, world, to, act } = await start('safe-on-the-site', id)
+    to(load)
+    act('crate', 'pick-up')
+    world.pointAt('way')
+    const next = world.actionsFor('way').find(({ deed }) => deed.action === 'place')
+    if (next) world.perform(next.id)
+    expect(world.value('way', 'arrived')).toBe('nothing')
+    expect(session.isDone(deliver)).toBe(false)
+  })
+
+  it('notices a ladder that was moved again at the end', async () => {
+    const { session, to, act, attempt } = await start('safe-on-the-site', 'noors-first-morning')
+    to('deliver')
+    act('ladder-b', 'set', 'locks', 'open')
+    attempt('deliver')
+    expect(session.isDone('lock')).toBe(false)
+    expect(session.result).toBeFalsy()
+  })
+})
+
+describe('the metal shop', () => {
+  it.each([
+    ['a-plate-with-two-threads', ''],
+    ['check-plate-task', 't-'],
+  ])('sees a grinder that runs on in %s', async (id, p) => {
+    const { session, to, attempt } = await start('shape-metal', id)
+    to(`${p}grinder-off`)
+    attempt(`${p}smooth`)
+    expect(session.isDone(`${p}grinder-off`)).toBe(false)
+    if (!p) expect(session.alarm?.name).toMatch(/grinder still runs/)
+  })
+
+  it.each(['mill-on', 'press-on', 'grinder-on'])('does not let %s begin without glasses', async (step) => {
+    const { world, to, attempt, act } = await start('shape-metal', 'a-plate-with-two-threads')
+    to(step)
+    act('glasses', 'place')
+    attempt(step)
+    const machine = { 'mill-on': 'mill', 'press-on': 'press', 'grinder-on': 'grinder' }[step]!
+    expect(world.value(machine, 'on')).not.toBe(true)
+  })
+
+  it('warns when the tap only goes forward', async () => {
+    const { session, to, attempt } = await start('shape-metal', 'a-plate-with-two-threads')
+    to('turn-back')
+    attempt('thread-one')
+    expect(session.alarm?.name).toMatch(/without turning back/)
+  })
+
+  it.each(['clamp', 'hold'])('does not start a machine over a loose plate: %s', async (step) => {
+    const { world, to, attempt } = await start('shape-metal', 'a-plate-with-two-threads')
+    to(step)
+    attempt(step === 'clamp' ? 'mill-on' : 'press-on')
+    expect(world.value(step === 'clamp' ? 'mill' : 'press', 'on')).not.toBe(true)
+  })
+})
+
+describe('an open hole in a floor', () => {
+  it.each([
+    ['porch-floor-and-roof', '', ['slope', 'rafter', 'risers', 'rise', 'run']],
+    ['check-build-task', 't-', ['slope', 'rafter', 'risers', 'rise', 'run']],
+  ])('stops the work beside it in %s', async (id, p, steps) => {
+    for (const step of steps) {
+      const { session, task, to, attempt } = await start('floors-roofs-and-stairs', id)
+      to(`${p}cover`)
+      attempt(p + step)
+      expect((task ?? session).alarm?.name, step).toBe('Working beside an open hole')
+    }
+  })
+  it('does not take a loose board for a cover', async () => {
+    const { session, to, act, attempt } = await start('floors-roofs-and-stairs', 'porch-floor-and-roof')
+    to('cover')
+    act('floor', 'set', 'opening', 'loose-board')
+    attempt('slope')
+    expect(session.alarm?.name).toBe('Working beside an open hole')
+  })
+})
+
+describe('a trench and wet concrete', () => {
+  it.each([
+    ['a-slab-and-a-window', '', ['pack', 'depth', 'amount', 'seal', 'raise', 'tapes']],
+    ['check-build-task', 't-', ['pack', 'depth', 'amount', 'seal', 'raise', 'tapes']],
+  ])('stops the work beside a trench that is not closed off in %s', async (id, p, steps) => {
+    for (const step of steps) {
+      const { session, task, to, attempt } = await start('concrete-windows-and-doors', id)
+      to(`${p}close-off`)
+      attempt(p + step)
+      expect((task ?? session).alarm?.name, step).toBe('Working while a dangerous trench is open')
+    }
+  })
+  it.each([
+    ['a-slab-and-a-window', '', 'gloves'],
+    ['a-slab-and-a-window', '', 'glasses'],
+    ['check-build-task', 't-', 'gloves'],
+    ['check-build-task', 't-', 'glasses'],
+  ])('pours nothing in %s%s without %s', async (id, p, gear) => {
+    const { session, task, world, to, act, attempt } = await start('concrete-windows-and-doors', id)
+    to(`${p}pour`)
+    act(gear, 'place')
+    attempt(`${p}pour`)
+    expect(world.value('slab', 'pour')).not.toBe('poured')
+    expect(session.isDone(`${p}pour`)).toBe(false)
+    expect((task ?? session).alarm?.name).toMatch(/Pouring concrete without/)
+  })
+})
+
+describe('gas bottles and a torch', () => {
+  const PLACES = [
+    ['one-cut-with-gas-one-with-air', ''],
+    ['check-cut-task', 't-'],
+  ] as const
+  it.each(PLACES)('sees a bottle that is opened without a chain in %s', async (id, p) => {
+    const { session, task, to, attempt } = await start('cut-and-choose-metals', id)
+    to(`${p}chain`)
+    attempt(`${p}oxygen`)
+    expect((task ?? session).alarm?.name).toBe('Opening a bottle that is not chained')
+  })
+  it.each(PLACES)('sees gas that stays open before the plasma cutter in %s', async (id, p) => {
+    for (const [left, name] of [
+      ['close-fuel', /acetylene is still open/],
+      ['close-oxygen', /oxygen is still open/],
+    ] as const) {
+      const { session, task, to, attempt } = await start('cut-and-choose-metals', id)
+      to(p + left)
+      for (const step of ['face', 'plasma-on']) attempt(p + step)
+      expect((task ?? session).alarm?.name, left).toMatch(name)
+    }
+  })
+  it('does not light a torch that leaks, or that nobody has tested', async () => {
+    for (const step of ['bubbles', 'fuel-off', 'no-bubbles']) {
+      const { world, to, attempt } = await start('cut-and-choose-metals', 'one-cut-with-gas-one-with-air')
+      to(step)
+      for (const gear of ['hands', 'arms', 'eyes', 'light']) attempt(gear)
+      expect(world.value('torch', 'flame'), step).toBe('off')
+    }
+  })
+  it('does not start an arc in goggles for a gas flame', async () => {
+    const { world, to, attempt } = await start('cut-and-choose-metals', 'one-cut-with-gas-one-with-air')
+    to('face')
+    attempt('plasma-on')
+    expect(world.value('plasma', 'on')).not.toBe(true)
+  })
+})
+
+describe('a loose joint, brake discs and a trouble code', () => {
+  const PLACES = [
+    ['a-clunk-a-disc-and-a-code', ''],
+    ['check-car-task', 't-'],
+  ] as const
+  it.each(PLACES)('sees each move that comes too early in %s', async (id, p) => {
+    for (const [at, move, name] of [
+      ['top', 'joint', /before both tests/],
+      ['left-size', 'hang', /nobody has measured/],
+      ['read', 'clear', /before anybody has read/],
+    ] as const) {
+      const { session, task, to, attempt } = await start('under-the-car', id)
+      to(p + at)
+      attempt(p + move)
+      expect((task ?? session).alarm?.name, move).toMatch(name)
+    }
+  })
+  it.each(PLACES)('does not accept a code that was cleared without a repair in %s', async (id, p) => {
+    const { session, to, attempt } = await start('under-the-car', id)
+    to(`${p}cause`)
+    attempt(`${p}clear`)
+    attempt(`${p}again`)
+    expect(session.isDone(`${p}again`)).toBe(false)
+  })
+  it.each([
+    ['a-clunk-a-disc-and-a-code', '', 'left-disc'],
+    ['check-car-task', 't-', 'new-disc'],
+  ])('does not accept a disc below its limit on the hub in %s', async (id, p, thin) => {
+    const { session, task, world, to, attempt } = await start('under-the-car', id)
+    to(`${p}hang`)
+    world.pointAt(thin)
+    world.perform(`pick-up:${thin}`)
+    world.pointAt('axle')
+    world.perform('receive:axle')
+    expect(world.value('axle', 'disc')).toBe('too-thin')
+    attempt(`${p}hub-look`)
+    expect(session.isDone(`${p}hang`)).toBe(false)
+    expect(session.isDone(`${p}hub-look`)).toBe(false)
+    if (task) expect(task.passed).not.toContain(`${p}hub-look`)
+  })
+})
+
+describe('a conduit, and a box that has to be dead', () => {
+  const PLACES = [
+    ['bend-prove-and-pull', ''],
+    ['check-conduit-task', 't-'],
+  ] as const
+  it.each(PLACES)('sees each move that comes too early in %s', async (id, p) => {
+    for (const [at, move, name] of [
+      ['page', 'size', /before looking up/],
+      ['glasses-on', 'meter-first', /without safety glasses/],
+      ['lock-on', 'dead', /no lock/],
+      ['lock-on', 'wires', /nobody has proved dead/],
+      ['meter-again', 'wires', /nobody has proved dead/],
+    ] as const) {
+      const { session, task, to, attempt } = await start('conduit-and-the-code', id)
+      to(p + at)
+      attempt(p + move)
+      expect((task ?? session).alarm?.name, move).toMatch(name)
+    }
+  })
+  it.each(PLACES)('does not accept a wrong turn or a wrong mark in %s', async (id, p) => {
+    for (const late of ['second', 'roll']) {
+      const { session, world, to, act, attempt } = await start('conduit-and-the-code', id)
+      to(p + late)
+      world.pointAt('conduit')
+      if (late === 'second') world.set('conduit', 'mark-2', 60)
+      else act('conduit', 'set', 'roll', 'nearly-half')
+      for (const step of ['angle', 'bend-one', 'roll', 'bend-two'])
+        if (step !== late && !session.isDone(p + step)) attempt(p + step)
+      if (late === 'second') attempt(`${p}check`)
+      expect(world.value('conduit', 'matches'), late).toBe(false)
+      expect(session.isDone(`${p}check`), late).toBe(false)
+    }
+  })
+  it.each(PLACES)('does not accept a tube that is not the smallest that fits in %s', async (id, p) => {
+    for (const size of ['half-inch', 'three-quarter-inch', 'one-inch']) {
+      if (size === (p ? 'three-quarter-inch' : 'one-inch')) continue
+      const { session, world, to, act } = await start('conduit-and-the-code', id)
+      to(`${p}size`)
+      if (world.value('conduit', 'size') !== size) act('conduit', 'set', 'size', size)
+      session.check()
+      expect(session.isDone(`${p}size`), size).toBe(false)
+    }
+  })
+  it.each(['t-size', 't-second'])(
+    'fails the last look in the test when only %s is wrong',
+    async (wrong) => {
+      // The task alone. A lab would not let anybody go on.
+      const { course, assessments } = library.courses.get('conduit-and-the-code')!
+      const test = assessments.get('conduit-and-code-check')!
+      const item = test.items.find(({ id }) => id === 'check-conduit-task')!
+      if (item.type !== 'task') throw new Error('no task')
+      const { environment, ...request } = placeFor(
+        { course, place: test.place, materials: item.materials, study: studyIn(item.materials) },
+        { space: 'private' },
+      )
+      const world = await openWorld(roomFor(environment).room, request)
+      const task = new TaskSession(world, { procedure: item })
+      const nobody = {
+        step: undefined,
+        check: () => {},
+        isDone: () => false,
+      } as unknown as ProcedureSession
+      for (const step of item.stages.flatMap(({ steps }) => steps)) {
+        if (step.id !== wrong) doStep(world, nobody, step, piecesOf(item.materials, step.target))
+        else if (wrong === 't-second') {
+          world.pointAt('conduit')
+          world.set('conduit', 'mark-2', 60)
+        }
+      }
+      expect(task.alarm).toBeFalsy()
+      expect(world.value('conduit', 'wires')).toBe(10)
+      expect(world.value('conduit', 'wires-fit')).toBe(wrong !== 't-size')
+      expect(task.passed).toContain('t-meter-again')
+      expect(task.passed).not.toContain('t-final')
+    },
+  )
+  it.each(PLACES)('wants the glasses on until the box is dead in %s', async (id, p) => {
+    const { session, task, to, act, attempt } = await start('conduit-and-the-code', id)
+    to(`${p}dead`)
+    act('glasses', 'place')
+    attempt(`${p}dead`)
+    expect((task ?? session).alarm?.name).toMatch(/without safety glasses/)
+  })
+})
+
+// #1115: a bathroom, and the heater in the next room.
+describe('a bathroom and its water heater', () => {
+  const PLACES = [
+    ['drawing-to-dry-floor', ''],
+    ['check-bath-task', 't-'],
+  ] as const
+  const COURSE = 'sinks-toilets-water-heaters'
+  it('notices cement on a pipe without primer', async () => {
+    const { session, to, attempt } = await start(COURSE, 'drawing-to-dry-floor')
+    to('prime')
+    attempt('glue')
+    expect(session.alarm?.name).toMatch(/without primer/)
+  })
+  it.each(PLACES)('stops each unsafe move in %s', async (id, p) => {
+    for (const [at, move, name] of [
+      ['nuts', 'fill', /before the trap is tight/],
+      ['open', 'on', /with a cap on its relief pipe/],
+    ] as const) {
+      const { session, task, to, attempt } = await start(COURSE, id)
+      to(p + at)
+      attempt(p + move)
+      expect((task ?? session).alarm?.name, move).toMatch(name)
+    }
+  })
+  it.each(PLACES)('does not accept a heater that was made too hot again in %s', async (id, p) => {
+    const { session, task, world, to, act, attempt } = await start(COURSE, id)
+    to(`${p}safe`)
+    act('heater', 'set', 'power', 'off')
+    world.pointAt('heater')
+    world.set('heater', 'temperature', 140)
+    act('heater', 'set', 'power', 'on')
+    expect(world.value('heater', 'safe')).toBe(false)
+    attempt(`${p}safe`)
+    expect(session.isDone(`${p}safe`)).toBe(false)
+    if (task) expect(task.passed).not.toContain('t-safe')
+  })
+  it('opens the last look of the test again when the heater is changed after it', async () => {
+    for (const change of ['too-hot', 'capped']) {
+      const { task, world, to, act, attempt } = await start(COURSE, 'check-bath-task')
+      to('t-safe')
+      attempt('t-safe')
+      expect(task!.passed).toContain('t-safe')
+      act('heater', 'set', 'power', 'off')
+      world.pointAt('heater')
+      if (change === 'too-hot') world.set('heater', 'temperature', 140)
+      else act('heater', 'set', 'relief-pipe', 'capped')
+      expect(task!.passed, change).not.toContain('t-safe')
+    }
+  })
+  it.each(PLACES)('does not accept lukewarm water in %s', async (id, p) => {
+    const { session, task, world, to } = await start(COURSE, id)
+    to(`${p}cooler`)
+    world.pointAt('heater')
+    world.set('heater', 'temperature', 100)
+    session.check()
+    expect(session.isDone(`${p}cooler`)).toBe(false)
+    if (task) expect(task.passed).not.toContain('t-cooler')
+  })
+  it.each(PLACES)('does not accept a sink without water in its trap in %s', async (id, p) => {
+    const { session, world, to, act, attempt } = await start(COURSE, id)
+    to(`${p}trap`)
+    act('sink', 'set', 'trap', 'flat')
+    for (const step of ['nuts', 'close', 'fill', 'let-out', 'dry']) attempt(p + step)
+    expect(world.value('sink', 'drains')).not.toBe('well')
+    expect(session.isDone(`${p}dry`)).toBe(false)
+  })
+  it.each(PLACES)('stops a learner who closes the relief pipe again in %s', async (id, p) => {
+    const { session, task, to, act, attempt } = await start(COURSE, id)
+    to(`${p}on`)
+    act('heater', 'set', 'relief-pipe', 'capped')
+    attempt(`${p}on`)
+    expect((task ?? session).alarm?.name).toMatch(/with a cap on its relief pipe/)
+  })
+})
+
+// #1116: an alarm, a furnace and a duct.
+describe('a house with an alarm, a furnace and a duct', () => {
+  const PLACES = [
+    ['alarm-furnace-duct', ''],
+    ['check-house-task', 't-'],
+  ] as const
+  const COURSE = 'heat-the-house'
+  it.each(PLACES)('lets nobody work while the alarm sounds in %s', async (id, p) => {
+    const { session, world, to, act } = await start(COURSE, id)
+    to(`${p}out`)
+    for (const [target, property, value] of [
+      ['card', 'who', 'licensed-person'],
+      ['duct', 'hangers', 'spaced'],
+      ['alarm', 'test', 'pressed'],
+    ] as const) {
+      const before = world.value(p + target, property)
+      act(p + target, 'set', property, value)
+      expect(world.value(p + target, property), target).toBe(before)
+    }
+    expect(session.isDone(`${p}out`)).toBe(false)
+  })
+  it('fails the test for any setting of the furnace that let fumes in', async () => {
+    for (const [property, value] of [
+      ['power', 'on'],
+      ['call-for-heat', 'on'],
+      ['door', 'open'],
+    ] as const) {
+      const { task, to, act } = await start(COURSE, 'check-house-task')
+      to('t-see-off')
+      act('t-furnace', 'set', property, value)
+      expect(task!.alarm?.name, property).toMatch(/furnace that let fumes/)
+      expect(task!.dangers).toContain('t-touch')
+    }
+  })
+  it('stops a learner who calls before the furnace was watched', async () => {
+    const { session, to, attempt } = await start(COURSE, 'alarm-furnace-duct')
+    to('watch')
+    attempt('who')
+    expect(session.alarm?.name).toMatch(/before you know/)
+  })
+  it.each(PLACES)('accepts only a licensed person in %s', async (id, p) => {
+    const { session, task, to, act } = await start(COURSE, id)
+    to(`${p}who`)
+    act(`${p}card`, 'set', 'who', 'myself')
+    session.check()
+    expect(session.isDone(`${p}who`)).toBe(false)
+    if (task) expect(task.passed).not.toContain('t-who')
+  })
+  it.each(PLACES)('does not accept cloth tape or a duct that sags in %s', async (id, p) => {
+    for (const wrong of ['seal', 'hang']) {
+      const { session, act, to, attempt } = await start(COURSE, id)
+      to(`${p}hang`)
+      if (wrong === 'seal') {
+        attempt(`${p}hang`)
+        act(`${p}duct`, 'set', 'seam', 'cloth-tape')
+      } else act(`${p}duct`, 'set', 'seam', p ? 'sealant' : 'foil-tape')
+      attempt(`${p}air`)
+      expect(session.isDone(`${p}air`), wrong).toBe(false)
+    }
+  })
+})

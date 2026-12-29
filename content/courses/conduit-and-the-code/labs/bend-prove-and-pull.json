@@ -1,0 +1,484 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "bend-prove-and-pull",
+  "minutes": 28,
+  "title": "Bend it, prove it, pull it",
+  "summary": "Choose a conduit from a code page, bend an offset that fits, and prove a box dead before the wires go in.",
+  "sources": [
+    "bender",
+    "hand-bending",
+    "fill-table",
+    "pull",
+    "live-dead",
+    "cfr-333",
+    "cfr-335",
+    "raceways"
+  ],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "practical.electrical.bend-conduit",
+    "practical.electrical.fill-conduit",
+    "practical.electrical.code-rule"
+  ],
+  "difficulty": 1.7,
+  "goal": "A new line runs along the wall to an old box. The large model on its own stand is there to be looked at.\n\n1. *Look.* Cut the large model open. Look closely at the part that joins neutral and ground. Then set the step in which it is missing.\n2. *Choose.* Five circuits go through one conduit. Each has its own black and its own white wire. All share one green wire. The way is long, so the wires have *gauge 10*. Open the right code page, and choose the smallest conduit that fits.\n3. *Bend.* The box is *5 inches* off the wall. Bend at *30 degrees*. The first mark is at *30 inches* from the left end. The second one lies farther along, toward the box. Work out where. Measure at the end.\n4. *Make it dead.* The breaker of the old box is off, but nobody has locked it. Lock it, and prove that the box is dead.\n5. *Fill.* Leave the number of wires at 0 until now. Then put them in, and look closely.\n\nThis workshop leaves some things out. In a real one:\n\n- A tube that is cut has its sharp ends made smooth. You wear glasses and gloves for this.\n- The tube is fastened near each box, and then at least every 10 feet.\n- Two people pull the wires, with a fish tape and the right paste. Here you only set how many go in.\n- You test the boxes at both ends, not only one. Until then, a worker treats them as live, and wears the protection for it, such as insulated gloves.\n- A tag hangs beside the lock. It says that nobody may switch the breaker on.\n- An offset makes the tube a little shorter, and a worker allows for this.\n- With more than three wires that carry current, each may carry less. Somebody has to check this.\n- The code pages here are short pages of our own. The real rules are in the code that your state uses.\n- A licensed electrician does this work, or watches it. In many places, an inspector looks at it, too.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Large model",
+      "equipment": "study-model",
+      "model": "service-ground"
+    },
+    {
+      "id": "pages",
+      "name": "Code pages",
+      "equipment": "code-pages"
+    },
+    {
+      "id": "conduit",
+      "name": "Conduit",
+      "equipment": "conduit",
+      "values": {
+        "needed-offset": 5,
+        "gauge": 10
+      }
+    },
+    {
+      "id": "bender",
+      "name": "Conduit bender",
+      "equipment": "conduit-bender"
+    },
+    {
+      "id": "tape",
+      "name": "Tape measure",
+      "equipment": "tape-measure"
+    },
+    {
+      "id": "glasses",
+      "name": "Safety glasses",
+      "equipment": "safety-glasses"
+    },
+    {
+      "id": "panel",
+      "name": "Breaker",
+      "equipment": "breaker"
+    },
+    {
+      "id": "lock",
+      "name": "Safety lock",
+      "equipment": "breaker-lock"
+    },
+    {
+      "id": "meter",
+      "name": "Multimeter",
+      "equipment": "multimeter"
+    },
+    {
+      "id": "test-outlet",
+      "name": "Test outlet",
+      "equipment": "test-point"
+    },
+    {
+      "id": "box",
+      "name": "Old box on the wall",
+      "equipment": "practice-board",
+      "values": {
+        "wired": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "The large model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "see-inside",
+          "instruction": "Set the view of the large model to cutaway.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Choose the view in which the front is gone."
+        },
+        {
+          "id": "find-strap",
+          "instruction": "Look closely at the part that joins neutral and ground.",
+          "action": "inspect",
+          "target": "model-strap",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look in the panel, where the white wires and the green wire end.",
+          "feedback": "Look in the gray panel, between the silver bar and the golden bar.",
+          "find": true
+        },
+        {
+          "id": "see-missing",
+          "instruction": "Set the step in which this part is missing.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "The case stays live in this step.",
+          "feedback": "It is the step with the red marks and only a few dots."
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "Choose the tube",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "page",
+          "instruction": "Open the page that says how many wires may go in a tube.",
+          "action": "set",
+          "target": "pages",
+          "check": {
+            "type": "equals",
+            "property": "page",
+            "value": 3
+          },
+          "hint": "The first page lists what is where.",
+          "feedback": "It is the page about wires in a conduit."
+        },
+        {
+          "id": "size",
+          "instruction": "Choose the smallest tube that takes all wires.",
+          "action": "set",
+          "target": "conduit",
+          "check": {
+            "type": "equals",
+            "property": "size",
+            "value": "one-inch"
+          },
+          "hint": "Count all wires, the green one too. Then find the gauge on the page.",
+          "feedback": "Count all wires, and compare them with the numbers for this gauge. Take the smallest tube that fits.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "bend",
+      "title": "Bend it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "first",
+          "instruction": "Set the first mark.",
+          "action": "set",
+          "target": "conduit",
+          "check": {
+            "type": "equals",
+            "property": "mark-1",
+            "value": 30
+          },
+          "hint": "The goal says where it belongs.",
+          "feedback": "The first mark is not where the job asks for it.",
+          "stays": true
+        },
+        {
+          "id": "second",
+          "instruction": "Set the second mark.",
+          "action": "set",
+          "target": "conduit",
+          "check": {
+            "type": "range",
+            "property": "mark-2",
+            "min": 39.75,
+            "max": 40.25,
+            "unit": "in"
+          },
+          "hint": "Multiply the offset by the number for the angle. Then add the first mark.",
+          "feedback": "Multiply the offset by the number for this angle. Then add the first mark.",
+          "stays": true
+        },
+        {
+          "id": "angle",
+          "instruction": "Choose the angle on the bender.",
+          "action": "set",
+          "target": "bender",
+          "check": {
+            "type": "equals",
+            "property": "angle",
+            "value": "thirty"
+          },
+          "hint": "The goal names the angle.",
+          "feedback": "This is not the angle that the job asks for."
+        },
+        {
+          "id": "bend-one",
+          "instruction": "Make the first bend.",
+          "action": "use",
+          "target": "conduit",
+          "with": "bender",
+          "check": {
+            "type": "equals",
+            "property": "bends",
+            "value": 1
+          },
+          "hint": "Use the bender on the conduit.",
+          "feedback": "The first bend was not made."
+        },
+        {
+          "id": "roll",
+          "instruction": "Turn the conduit for the second bend.",
+          "action": "set",
+          "target": "conduit",
+          "check": {
+            "type": "equals",
+            "property": "roll",
+            "value": "half"
+          },
+          "hint": "How far do you have to turn it, so that the second bend goes back?",
+          "feedback": "The conduit has to be turned exactly half way round.",
+          "stays": true
+        },
+        {
+          "id": "bend-two",
+          "instruction": "Make the second bend.",
+          "action": "use",
+          "target": "conduit",
+          "with": "bender",
+          "check": {
+            "type": "equals",
+            "property": "bends",
+            "value": 2
+          },
+          "hint": "Use the bender once more.",
+          "feedback": "The second bend was not made."
+        },
+        {
+          "id": "check",
+          "instruction": "Measure the offset.",
+          "action": "measure",
+          "target": "conduit",
+          "with": "tape",
+          "check": {
+            "type": "range",
+            "property": "offset",
+            "min": 4.75,
+            "max": 5.25,
+            "unit": "in"
+          },
+          "hint": "Use the tape on the conduit. If it does not fit, take a new conduit and start again.",
+          "feedback": "The offset does not fit the box, or nobody measured it."
+        }
+      ]
+    },
+    {
+      "id": "safe",
+      "title": "Make the box dead",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "glasses-on",
+          "instruction": "Put on what protects your eyes.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They lie with the tools.",
+          "feedback": "No safety glasses were worn."
+        },
+        {
+          "id": "lock-on",
+          "instruction": "Make sure that nobody can switch the breaker on.",
+          "action": "place",
+          "target": "lock",
+          "to": "panel",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Put the lock on the breaker. The breaker has to be off.",
+          "feedback": "The breaker has no lock.",
+          "stays": true
+        },
+        {
+          "id": "meter-first",
+          "instruction": "Make sure that your meter works.",
+          "action": "measure",
+          "target": "test-outlet",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "voltage",
+            "min": 110,
+            "max": 130,
+            "unit": "V"
+          },
+          "hint": "One outlet in the shop always has power.",
+          "feedback": "The meter was not tried on something that has power."
+        },
+        {
+          "id": "dead",
+          "instruction": "Prove that the old box is dead.",
+          "action": "measure",
+          "target": "box",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "voltage-at-feed",
+            "min": 0,
+            "max": 1,
+            "unit": "V"
+          },
+          "hint": "Measure the old box with the meter.",
+          "feedback": "The box was not tested, or it is live."
+        },
+        {
+          "id": "meter-again",
+          "instruction": "Now show that you can trust this result.",
+          "action": "measure",
+          "target": "test-outlet",
+          "with": "meter",
+          "check": {
+            "type": "range",
+            "property": "voltage",
+            "min": 110,
+            "max": 130,
+            "unit": "V"
+          },
+          "hint": "A broken meter shows zero, too.",
+          "feedback": "After the test, the meter was not tried again."
+        }
+      ]
+    },
+    {
+      "id": "fill",
+      "title": "Put the wires in",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "wires",
+          "instruction": "Put all wires in the conduit.",
+          "action": "set",
+          "target": "conduit",
+          "check": {
+            "type": "equals",
+            "property": "wires",
+            "value": 11
+          },
+          "hint": "Count each circuit, and the green wire that they share.",
+          "feedback": "The number of wires is not right. Count again, one by one.",
+          "stays": true
+        },
+        {
+          "id": "final",
+          "instruction": "Look closely at the finished conduit.",
+          "action": "inspect",
+          "target": "conduit",
+          "check": {
+            "type": "equals",
+            "property": "wires-fit",
+            "value": true
+          },
+          "hint": "Look closely at the conduit.",
+          "feedback": "Nobody has looked at the finished conduit, it does not fit the box, or it holds more wires than allowed.",
+          "given": [
+            {
+              "target": "conduit",
+              "check": {
+                "type": "equals",
+                "property": "matches",
+                "value": true
+              },
+              "feedback": "The offset does not fit the box."
+            },
+            {
+              "target": "conduit",
+              "check": {
+                "type": "equals",
+                "property": "flat",
+                "value": true
+              },
+              "feedback": "The conduit does not lie flat."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "no-page",
+      "name": "Choosing a tube before looking up the rule",
+      "severity": "caution",
+      "teaching": "A guess can be too small. Open the page with the number of wires first.",
+      "rule": {
+        "type": "require-before",
+        "step": "page",
+        "before": "size"
+      },
+      "sources": ["fill-table"]
+    },
+    {
+      "id": "bare-eyes",
+      "name": "Testing without safety glasses",
+      "severity": "danger",
+      "teaching": "A fault can make a flash and throw hot metal. Put your safety glasses on before you test.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "meter-first"
+      },
+      "sources": ["cfr-335"]
+    },
+    {
+      "id": "bare-eyes-dead",
+      "name": "Testing the box without safety glasses",
+      "severity": "danger",
+      "teaching": "The box counts as live until the test is done. Keep your safety glasses on.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "dead"
+      },
+      "sources": ["cfr-335", "live-dead"]
+    },
+    {
+      "id": "no-lock",
+      "name": "Testing a box whose breaker has no lock",
+      "severity": "danger",
+      "teaching": "Somebody could switch the breaker on while your hands are in the box. Put the lock on first.",
+      "rule": {
+        "type": "require-before",
+        "step": "lock-on",
+        "before": "dead"
+      },
+      "sources": ["cfr-333"]
+    },
+    {
+      "id": "live-pull",
+      "name": "Putting wires into a box that nobody has proved dead",
+      "severity": "danger",
+      "teaching": "The old wires in the box could be live. Lock the breaker, and prove the box dead first.",
+      "rule": {
+        "type": "require-before",
+        "step": "meter-again",
+        "before": "wires"
+      },
+      "sources": ["cfr-333", "pull"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.5,
+      "order": 0.15,
+      "safety": 0.35,
+      "time": 0
+    },
+    "targetMinutes": 26,
+    "passScore": 0.75
+  }
+}

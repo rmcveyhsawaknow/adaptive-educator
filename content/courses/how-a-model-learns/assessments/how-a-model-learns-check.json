@@ -1,0 +1,567 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "how-a-model-learns-check",
+  "minutes": 38,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about training, errors and models that write. Paper and a calculator are welcome.",
+  "passScore": 0.75,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "train",
+      "title": "Train and test",
+      "domains": ["computing.models.train-test"],
+      "floor": 0.33
+    },
+    {
+      "id": "errors",
+      "title": "Weigh the errors",
+      "domains": ["computing.models.judge-errors"],
+      "floor": 0.33
+    },
+    {
+      "id": "language",
+      "title": "Models that write",
+      "domains": ["computing.models.language-models"],
+      "floor": 0.33
+    }
+  ],
+  "items": [
+    {
+      "id": "check-error",
+      "type": "numeric",
+      "skills": ["computing.models.train-test"],
+      "prompt": "A model says: liters = w × kilometers, with w = 0.08. A car drives 100 km and uses 7 liters. By how many liters is the prediction off?",
+      "answer": 1,
+      "unit": "liter",
+      "hints": [
+        {
+          "text": "What does the model predict?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.08 × 100 = 8. The truth is 7.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "This is the prediction."
+        },
+        {
+          "answer": 0.01,
+          "feedback": "This is how much w is off."
+        }
+      ]
+    },
+    {
+      "id": "check-sets",
+      "type": "choice",
+      "skills": ["computing.models.train-test"],
+      "prompt": "What is the test set for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to choose the best of several versions",
+          "feedback": "For this, there is the validation set."
+        },
+        {
+          "id": "b",
+          "text": "to judge the finished model once"
+        },
+        {
+          "id": "c",
+          "text": "to give the model more examples to learn from",
+          "feedback": "What it learns from is no fair test."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "When is it used, and how often?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Its result is the honest number for new cases.",
+      "difficulty": 2.4,
+      "sources": ["g-divide"]
+    },
+    {
+      "id": "check-overfit",
+      "type": "choice",
+      "skills": ["computing.models.train-test"],
+      "prompt": "From round 30 on, the error on the training set falls from 5% to 1%. On the validation set, it rises from 8% to 12%. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "train on, because the error still falls",
+          "feedback": "Only on what it already knows."
+        },
+        {
+          "id": "b",
+          "text": "leave out the validation set",
+          "feedback": "Then you would no longer notice."
+        },
+        {
+          "id": "c",
+          "text": "take the model from round 30"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which curve tells you about new cases?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From there on, it only learns the training set by heart.",
+      "difficulty": 2.9,
+      "sources": ["g-over"]
+    },
+    {
+      "id": "check-gap",
+      "type": "numeric",
+      "skills": ["computing.models.train-test"],
+      "prompt": "A model is right for 570 of 600 training examples, and for 246 of 300 new ones. How many percentage points lie between the two?",
+      "answer": 13,
+      "unit": "points",
+      "hints": [
+        {
+          "text": "Work out both shares.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "95% and 82%.",
+      "difficulty": 2.9,
+      "sources": ["g-over"],
+      "mistakes": [
+        {
+          "answer": 324,
+          "feedback": "Compare shares, not counts."
+        }
+      ]
+    },
+    {
+      "id": "check-patient",
+      "type": "choice",
+      "skills": ["computing.models.train-test"],
+      "prompt": "A clinic has 3 X-rays from each of 1,000 patients. How should it divide them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "by patient, so that all three stay together"
+        },
+        {
+          "id": "b",
+          "text": "by X-ray, so that each set gets as many as possible",
+          "feedback": "Then the model meets the same person again in the test."
+        },
+        {
+          "id": "c",
+          "text": "by day, so that one patient can be in all sets",
+          "feedback": "This is just what should not happen."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What must not be in two sets?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Otherwise, the test asks about people whom the model already knows.",
+      "difficulty": 3.4,
+      "sources": ["g-divide", "xray"]
+    },
+    {
+      "id": "check-elsewhere",
+      "type": "choice",
+      "skills": ["computing.models.train-test"],
+      "prompt": "A model finds sick plants on photos from one farm, and is right in 96% of the cases. On another farm, it is 71%. The test on the first farm was fair. What is the best explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The test set was too small.",
+          "feedback": "A fair test can still speak only for this farm."
+        },
+        {
+          "id": "b",
+          "text": "It relies on something that is special to the first farm."
+        },
+        {
+          "id": "c",
+          "text": "The model has forgotten what it learned.",
+          "feedback": "Its numbers don’t change when it is used."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What differs between the two farms, other than the disease?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Soil, light and camera are other ones there. Test where the model will really be used.",
+      "difficulty": 3.4,
+      "sources": ["xray", "g-over"]
+    },
+    {
+      "id": "check-recall",
+      "type": "numeric",
+      "skills": ["computing.models.judge-errors"],
+      "prompt": "40 of 900 apples are rotten. A machine throws out 50 apples, and 32 of these are rotten. What is its recall, in percent?",
+      "answer": 80,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Of all rotten apples, how many are caught?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "32 ÷ 40 = 0.8.",
+      "difficulty": 2.4,
+      "sources": ["g-metrics"],
+      "mistakes": [
+        {
+          "answer": 64,
+          "feedback": "This is the precision: 32 of 50."
+        },
+        {
+          "answer": 32,
+          "feedback": "This is the count."
+        }
+      ]
+    },
+    {
+      "id": "check-name",
+      "type": "choice",
+      "skills": ["computing.models.judge-errors"],
+      "prompt": "A model for fraud blocks the card of an honest customer. Which error is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a false alarm"
+        },
+        {
+          "id": "b",
+          "text": "a miss",
+          "feedback": "A miss would be fraud that goes through."
+        },
+        {
+          "id": "c",
+          "text": "overfitting",
+          "feedback": "This is a trouble of training, not a kind of error."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Was there an alarm? Was there fraud?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There is an alarm, but no fraud.",
+      "difficulty": 2.4,
+      "sources": ["g-threshold"]
+    },
+    {
+      "id": "check-precision",
+      "type": "numeric",
+      "skills": ["computing.models.judge-errors"],
+      "prompt": "A model gives 250 alarms. 200 of them are false. It misses 10 true cases. What is its precision, in percent?",
+      "answer": 20,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "How many alarms are right?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "50 ÷ 250 = 0.2.",
+      "difficulty": 2.9,
+      "sources": ["g-metrics"],
+      "mistakes": [
+        {
+          "answer": 80,
+          "feedback": "This is the share of false alarms."
+        },
+        {
+          "answer": 83.3,
+          "feedback": "This is the recall: 50 of 60."
+        }
+      ]
+    },
+    {
+      "id": "check-cost",
+      "type": "numeric",
+      "skills": ["computing.models.judge-errors"],
+      "prompt": "Threshold A: 3 misses and 90 false alarms. Threshold B: 9 misses and 20 false alarms. A miss costs 10 dollars, and a false alarm 1 dollar. What does the *cheaper* one cost, in dollars?",
+      "answer": 110,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "Work out both sums.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A: 30 + 90 = 120. B: 90 + 20 = 110.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 120,
+          "feedback": "This is A."
+        },
+        {
+          "answer": 29,
+          "feedback": "This is the number of errors of B."
+        }
+      ]
+    },
+    {
+      "id": "check-rare",
+      "type": "numeric",
+      "skills": ["computing.models.judge-errors"],
+      "prompt": "A test catches all sick people, and gives a false alarm for 2% of the healthy. 1 in 1,000 people is sick. 100,000 people take it. About how many percent of the alarms are right? Round to a whole number.",
+      "answer": 5,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Work out the right alarms and the false ones first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "100 sick people are caught. 2% of 99,900 is 1,998 false alarms. 100 ÷ 2,098 ≈ 4.8%.",
+      "difficulty": 3.4,
+      "sources": ["g-metrics"],
+      "mistakes": [
+        {
+          "answer": 98,
+          "feedback": "This is the share of healthy people without an alarm."
+        },
+        {
+          "answer": 100,
+          "feedback": "This is the recall."
+        }
+      ]
+    },
+    {
+      "id": "check-lazy",
+      "type": "choice",
+      "skills": ["computing.models.judge-errors"],
+      "prompt": "Of 10,000 bolts, 20 are faulty. A supplier praises a model: “99.8% accuracy!” What do you ask first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how fast it is",
+          "feedback": "It could be fast and useless."
+        },
+        {
+          "id": "b",
+          "text": "how many bolts it was trained with",
+          "feedback": "This matters, but one number says more."
+        },
+        {
+          "id": "c",
+          "text": "how many of the 20 it finds"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What accuracy does a model have that finds nothing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A model that always says “good” also has 99.8%. Only the recall shows if it finds anything.",
+      "difficulty": 3.4,
+      "sources": ["g-metrics"]
+    },
+    {
+      "id": "check-step",
+      "type": "choice",
+      "skills": ["computing.models.language-models"],
+      "prompt": "How does a language model write an answer of 100 words?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It finds a finished answer and copies it.",
+          "feedback": "There is no store of finished answers."
+        },
+        {
+          "id": "b",
+          "text": "It adds one piece after the other."
+        },
+        {
+          "id": "c",
+          "text": "It plans the facts and then looks them up.",
+          "feedback": "The model itself looks nothing up."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens in each step?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each new piece depends on the text so far.",
+      "difficulty": 2.7,
+      "sources": ["g-llm", "g-trans"]
+    },
+    {
+      "id": "check-draw",
+      "type": "numeric",
+      "skills": ["computing.models.language-models"],
+      "prompt": "A model gives “blue” 55%, “gray” 40% and “loud” 5%. It draws 300 times. About how often does “gray” come up?",
+      "answer": 120,
+      "unit": "times",
+      "hints": [
+        {
+          "text": "Multiply.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40% of 300.",
+      "difficulty": 2.7,
+      "sources": ["g-gloss"],
+      "mistakes": [
+        {
+          "answer": 165,
+          "feedback": "This is “blue”."
+        },
+        {
+          "answer": 0,
+          "feedback": "It draws. It doesn’t always take the likeliest."
+        }
+      ]
+    },
+    {
+      "id": "check-twice",
+      "type": "choice",
+      "skills": ["computing.models.language-models"],
+      "prompt": "You ask a chatbot the same question twice, and get two different answers. What is the usual reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The next piece is drawn by chance."
+        },
+        {
+          "id": "b",
+          "text": "The model has learned something new in between.",
+          "feedback": "Its numbers stay as they are while it answers."
+        },
+        {
+          "id": "c",
+          "text": "One of the answers comes from a person.",
+          "feedback": "Both come from the program."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Does it always take the likeliest piece?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With another draw, the text takes another way.",
+      "difficulty": 3.2,
+      "sources": ["g-gloss"]
+    },
+    {
+      "id": "check-fact",
+      "type": "choice",
+      "skills": ["computing.models.language-models"],
+      "prompt": "For which task is a language model without sources the riskiest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to make a text of yours shorter",
+          "feedback": "You know the text and see mistakes."
+        },
+        {
+          "id": "b",
+          "text": "to find ten titles for a talk",
+          "feedback": "There is no wrong answer."
+        },
+        {
+          "id": "c",
+          "text": "to name the court cases on a rare question"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where can you not see a mistake yourself?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rare facts have few traces in the training data, and an invented case looks like a true one.",
+      "difficulty": 3.2,
+      "sources": ["why-hall", "nist-genai"]
+    },
+    {
+      "id": "check-honest",
+      "type": "numeric",
+      "skills": ["computing.models.language-models"],
+      "prompt": "A test has 40 questions. A right answer gives 1 point, and a wrong one costs 2. “I don’t know” gives 0. Model A: 20 right, 0 wrong. Model B: 28 right, 12 wrong. By how many points is A ahead?",
+      "answer": 16,
+      "unit": "points",
+      "hints": [
+        {
+          "text": "Work out the points of B first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A: 20. B: 28 − 24 = 4. The difference is 16.",
+      "difficulty": 3.7,
+      "sources": ["why-hall"],
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "By right answers alone, B is 8 ahead."
+        },
+        {
+          "answer": 4,
+          "feedback": "These are the points of B."
+        }
+      ]
+    },
+    {
+      "id": "check-help",
+      "type": "multi",
+      "skills": ["computing.models.language-models"],
+      "prompt": "An office wants to use a chatbot for questions about its own rules. Which two steps make wrong answers rarer or easier to find? Choose both.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give it the text of the rules with each question."
+        },
+        {
+          "id": "b",
+          "text": "Ask it to name the section, and let people look there."
+        },
+        {
+          "id": "c",
+          "text": "Ask it after each answer if it is sure.",
+          "feedback": "The reply is again only a text that fits."
+        },
+        {
+          "id": "d",
+          "text": "Ask it to sound more certain.",
+          "feedback": "The tone says nothing about the truth."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "What brings the truth into play, and what only changes the tone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With the text in the context, it has to guess less. With the section, a person can check it.",
+      "difficulty": 3.7,
+      "sources": ["nist-genai"]
+    }
+  ]
+}

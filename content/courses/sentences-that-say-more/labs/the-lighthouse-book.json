@@ -1,0 +1,227 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-lighthouse-book",
+  "minutes": 12,
+  "title": "The lighthouse book",
+  "summary": "Find words for what goes on for a while, and build three parts of a page for Isla’s book.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "ela.language.tell-more",
+    "ela.language.verb-helpers",
+    "ela.language.order-and-place",
+    "ela.language.pairs-that-link"
+  ],
+  "difficulty": -0.6,
+  "goal": "Isla makes a book about the lighthouse. First, put the two cards that show something **going on for a while** on the tray “Going on.” Then build three parts on the racks, from left to right. On the rack “Boat,” put the words for the boat in the usual order. On the rack “Man,” tell which man waved. On the rack “Weather,” say that wind and rain did not stop him. Cards that do not fit stay on the table.",
+  "materials": [
+    {
+      "id": "going",
+      "name": "Tray “Going on”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "was-raining",
+      "name": "Words “was raining”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "had-packed",
+      "name": "Words “had packed”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "is-singing",
+      "name": "Words “is singing”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "can-swim",
+      "name": "Words “can swim”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "boat-rack",
+      "name": "Rack “Boat”",
+      "equipment": "row"
+    },
+    {
+      "id": "man-rack",
+      "name": "Rack “Man”",
+      "equipment": "row"
+    },
+    {
+      "id": "weather-rack",
+      "name": "Rack “Weather”",
+      "equipment": "row"
+    },
+    {
+      "id": "wooden",
+      "name": "Word “wooden”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "boat",
+      "name": "Word “boat”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "small",
+      "name": "Word “small”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "old",
+      "name": "Word “old”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "kept",
+      "name": "Words “kept the lamp”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "who",
+      "name": "Word “who”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "waved",
+      "name": "Word “waved.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "man",
+      "name": "Words “The man”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "which",
+      "name": "Word “which”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "stopped",
+      "name": "Words “stopped him.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "or",
+      "name": "Words “or the rain”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "neither",
+      "name": "Words “Neither the wind”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "nor",
+      "name": "Words “nor the rain”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "sort",
+      "title": "What is going on?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-was-raining",
+          "instruction": "Look at the card “was raining.” Does it show something that goes on for a while? If so, put it on the tray.",
+          "action": "place",
+          "target": "was-raining",
+          "to": "going",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "“Was” is a form of “be.”",
+          "feedback": "Is this going on for a while? Look for a form of “be” and “-ing.”",
+          "stays": true
+        },
+        {
+          "id": "put-is-singing",
+          "instruction": "One more card shows something that goes on for a while. Find it, and put it on the tray.",
+          "action": "place",
+          "target": "is-singing",
+          "to": "going",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Look for “-ing.”",
+          "feedback": "Is this going on for a while? Look for a form of “be” and “-ing.”",
+          "stays": true,
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Build the page",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "lay-boat",
+          "instruction": "On the rack “Boat,” lay the words for the boat in the usual order. Use four cards, with “boat” at the end. Then check.",
+          "action": "set",
+          "target": "boat-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "small-old-wooden-boat"
+          },
+          "hint": "Size, age, and then what it is made of.",
+          "feedback": "Which word tells the size? It comes first. What the boat is made of stands right before “boat.”"
+        },
+        {
+          "id": "lay-man",
+          "instruction": "On the rack “Man,” tell **which** man waved. Use four cards. Then check.",
+          "action": "set",
+          "target": "man-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "man-who-kept-waved"
+          },
+          "hint": "A man is a person. Which word goes with people?",
+          "feedback": "Begin with “The man.” Tell which man right after that. “Waved.” comes last. And look at the word for people."
+        },
+        {
+          "id": "lay-weather",
+          "instruction": "On the rack “Weather,” build a sentence with a pair. Use three cards. Then check.",
+          "action": "set",
+          "target": "weather-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "neither-nor-stopped"
+          },
+          "hint": "What goes with “neither”?",
+          "feedback": "“Neither” goes with one other word. Look at the first word on each card."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 12
+  },
+  "sources": ["ccss-l4", "ccss-l5"]
+}

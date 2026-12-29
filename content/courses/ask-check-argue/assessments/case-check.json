@@ -1,0 +1,668 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "case-check",
+  "minutes": 25,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about asking, checking, and arguing with evidence.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "variant": "the-flag-case",
+    "bay": "flag-room"
+  },
+  "parts": [
+    {
+      "id": "questions",
+      "title": "Big and small questions",
+      "domains": ["social-studies.inquiry.big-and-small"],
+      "floor": 0.25
+    },
+    {
+      "id": "sources",
+      "title": "Choose sources",
+      "domains": ["social-studies.inquiry.choose-sources"],
+      "floor": 0.25
+    },
+    {
+      "id": "views",
+      "title": "The view behind a source",
+      "domains": ["social-studies.history.view-behind-source"],
+      "floor": 0.25
+    },
+    {
+      "id": "claims",
+      "title": "The main claim",
+      "domains": ["social-studies.history.main-claim"],
+      "floor": 0.25
+    },
+    {
+      "id": "build",
+      "title": "Build an argument",
+      "domains": ["social-studies.inquiry.build-argument"],
+      "floor": 0.25
+    },
+    {
+      "id": "test",
+      "title": "Test an argument",
+      "domains": ["social-studies.inquiry.test-argument"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-help-question",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.big-and-small"],
+      "prompt": "Big question: “Why did sailors get sick on long trips in 1700?” Which **small question** helps the most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Which of the ships was the prettiest one?",
+          "feedback": "Does that tell why they got sick?"
+        },
+        {
+          "id": "b",
+          "text": "What did they eat for all those weeks?"
+        },
+        {
+          "id": "c",
+          "text": "How many ships are there today?",
+          "feedback": "Is that about 1700?"
+        },
+        {
+          "id": "d",
+          "text": "Do I like to travel by ship?",
+          "feedback": "Is that about the sailors?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What could make people sick?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Food can make people sick or keep them healthy, and lists of ship’s food can tell.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-people-question",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.big-and-small"],
+      "prompt": "You study a school that opened its doors to **all** children in 1955. Which question is about the **people** who made this change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Who spoke up for it, and what did they risk?"
+        },
+        {
+          "id": "b",
+          "text": "What color were the doors of the school then?",
+          "feedback": "Is that about people?"
+        },
+        {
+          "id": "c",
+          "text": "How tall is the school?",
+          "feedback": "Is that about people?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which question asks “who”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People made this change. The question looks for them.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-open-word",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.big-and-small"],
+      "prompt": "A class asks: “Was the new road in 1920 **good** for the town?” Shop owners say yes. Farmers who lost land say no. What should the class do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take the answer that comes first.",
+          "feedback": "Would that be fair to both?"
+        },
+        {
+          "id": "b",
+          "text": "Say that the farmers are wrong.",
+          "feedback": "Did they lose nothing?"
+        },
+        {
+          "id": "c",
+          "text": "Drop the question, since no one can answer it at all.",
+          "feedback": "Could small questions help?"
+        },
+        {
+          "id": "d",
+          "text": "Ask, “Good for whom, and in what way?”"
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Why do the two groups not agree?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Good” can mean different things to different people. So say which one you mean.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-pick-source",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.choose-sources"],
+      "prompt": "You want to know how children traveled to school in 1930. Which source helps the most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a new car ad",
+          "feedback": "From which time is it?"
+        },
+        {
+          "id": "b",
+          "text": "a map of the ocean",
+          "feedback": "Does it show the way to school?"
+        },
+        {
+          "id": "c",
+          "text": "a teacher’s diary from 1930"
+        },
+        {
+          "id": "d",
+          "text": "a film from 2020 about 1930",
+          "feedback": "Were its makers there?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look for the right time, and for someone who was there.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The teacher was there and saw the children come.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-facts",
+      "type": "multi",
+      "skills": ["social-studies.inquiry.choose-sources"],
+      "prompt": "An old letter tells about a fire. Which sentences are **facts** that you could check? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The fire began on May 3.”"
+        },
+        {
+          "id": "b",
+          "text": "“It was the worst day of all time.”",
+          "feedback": "Would everyone agree?"
+        },
+        {
+          "id": "c",
+          "text": "“Twelve houses burned.”"
+        },
+        {
+          "id": "d",
+          "text": "“The new houses are ugly.”",
+          "feedback": "Would everyone agree?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What could you look up in a newspaper?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A date and a number of houses can be checked in other sources.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-ask-source",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.choose-sources"],
+      "prompt": "You find two photos of a parade in your town. In one, the street is full. In the other, it is almost empty. What should you ask **first**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Can I make the photos larger?",
+          "feedback": "Would that tell you why they are different?"
+        },
+        {
+          "id": "b",
+          "text": "When and where was each one taken?"
+        },
+        {
+          "id": "c",
+          "text": "Do I like to watch parades in my town?",
+          "feedback": "Does that help with the photos?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Why could two true photos look so different?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They may show different times or streets. Then both can be right.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-newspaper-view",
+      "type": "choice",
+      "skills": ["social-studies.history.view-behind-source"],
+      "prompt": "In 1910, a newspaper that belongs to a mine writes: “Our mine is safe.” In the same week, miners write: “We are afraid each day.” Why are they so **different**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The owner and the miners have different things to lose."
+        },
+        {
+          "id": "b",
+          "text": "They lived 100 years apart.",
+          "feedback": "When were they written?"
+        },
+        {
+          "id": "c",
+          "text": "Newspapers never write about mines.",
+          "feedback": "What is this one about?"
+        },
+        {
+          "id": "d",
+          "text": "The miners did not know the name of the mine where they worked.",
+          "feedback": "Is that likely?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does each side want?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The owner wants workers and buyers. The miners fear for their lives.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-old-map",
+      "type": "choice",
+      "skills": ["social-studies.history.view-behind-source"],
+      "prompt": "A map from 1500 has the land of its maker in the middle, very large. Far lands are small, with monsters on them. What does it tell us **best**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There were monsters in 1500.",
+          "feedback": "Do we have other evidence for them?"
+        },
+        {
+          "id": "b",
+          "text": "Far lands were smaller at that time.",
+          "feedback": "Do lands grow?"
+        },
+        {
+          "id": "c",
+          "text": "how its maker and his time saw the world"
+        },
+        {
+          "id": "d",
+          "text": "how large each of the lands really is",
+          "feedback": "Compare it with a map of today."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is it a source about lands, or about the people who made it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a poor source about far lands, but a good one about its time.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-time-shapes",
+      "type": "choice",
+      "skills": ["social-studies.history.view-behind-source"],
+      "prompt": "In 1890, a visitor writes, “The people of this island are too simple to have built these fine boats.” The visitor asked no one. What stands **behind** this sentence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "evidence",
+          "feedback": "Did the visitor have any?"
+        },
+        {
+          "id": "b",
+          "text": "prejudice"
+        },
+        {
+          "id": "c",
+          "text": "a timeline",
+          "feedback": "What does a timeline show?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "The visitor’s mind was made up before asking anyone.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A prejudice is a bad opinion without a good reason.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-sum-up",
+      "type": "choice",
+      "skills": ["social-studies.history.main-claim"],
+      "prompt": "“Before 1950, the lake was full of fish. Then a factory opened. In 1960, there were almost none. The waste of the factory killed the fish.” What is the **main claim**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The lake was full of fish.",
+          "feedback": "Is that where the text leads?"
+        },
+        {
+          "id": "b",
+          "text": "A factory opened by the lake in the 1950s.",
+          "feedback": "Is that where the text leads?"
+        },
+        {
+          "id": "c",
+          "text": "Lakes are nice.",
+          "feedback": "Does the text say so?"
+        },
+        {
+          "id": "d",
+          "text": "The factory’s waste killed the fish."
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "What should you believe at the end?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The other sentences are there to back it up.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-claim-first",
+      "type": "choice",
+      "skills": ["social-studies.history.main-claim"],
+      "prompt": "“Bikes gave women more freedom. They could go out alone. They could reach work in the next town.” Which sentence is the **claim**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bikes gave women more freedom."
+        },
+        {
+          "id": "b",
+          "text": "They could go out alone.",
+          "feedback": "Does this show something, or is it what is shown?"
+        },
+        {
+          "id": "c",
+          "text": "They could reach work in the next town.",
+          "feedback": "Does this show something, or is it what is shown?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which sentence do the others explain?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The other two show how.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-fair-sum",
+      "type": "choice",
+      "skills": ["social-studies.history.main-claim"],
+      "prompt": "A writer says: “The cave paintings are **probably** older than 20,000 years, but one test is still missing.” Which summary is fair?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The paintings are older than 20,000 years, and that is certain.",
+          "feedback": "Is the writer certain?"
+        },
+        {
+          "id": "b",
+          "text": "The paintings are likely very old, but it is not certain yet."
+        },
+        {
+          "id": "c",
+          "text": "The paintings are new.",
+          "feedback": "Does the writer say so?"
+        },
+        {
+          "id": "d",
+          "text": "No one has ever tested the paintings.",
+          "feedback": "What does “one test is still missing” mean?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How sure is the writer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It keeps the word “probably” and the open test.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-back-up",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.build-argument"],
+      "prompt": "Claim: “Our street once had a train.” Which evidence backs it up **best**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "My brother likes trains.",
+          "feedback": "Does that show what was in the street?"
+        },
+        {
+          "id": "b",
+          "text": "The street is long.",
+          "feedback": "Do only streets with trains have to be long?"
+        },
+        {
+          "id": "c",
+          "text": "Old rails lie under the road, and a map from 1925 shows them."
+        },
+        {
+          "id": "d",
+          "text": "The street is wide, so a train could fit into it with room on both sides.",
+          "feedback": "Does “could” show that it was so?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look for things from that time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two sources of different kinds agree.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-argument-order",
+      "type": "order",
+      "skills": ["social-studies.inquiry.build-argument"],
+      "prompt": "Put this short talk in order. Start with the **claim**, and end with what is still open.",
+      "entries": [
+        {
+          "id": "claim",
+          "text": "“The flood of 1913 made our town move up the hill.”"
+        },
+        {
+          "id": "evidence",
+          "text": "“Two maps show it: in 1912 the shops are by the river, and in 1920 they are on the hill.”"
+        },
+        {
+          "id": "reason",
+          "text": "“So the move came in the years right after the flood.”"
+        },
+        {
+          "id": "other",
+          "text": "“But I do not know yet if the new railroad played a part, too.”"
+        }
+      ],
+      "hints": [
+        {
+          "text": "“So” needs something before it, and “But” needs something to speak against.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First what you claim, then what shows it, then what it means, and last what is still open.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-audience",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.build-argument"],
+      "prompt": "You tell a group of visitors what you found out about an old well. What should you always **add**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "where you know it from"
+        },
+        {
+          "id": "b",
+          "text": "how long you slept last night",
+          "feedback": "Does that help the visitors?"
+        },
+        {
+          "id": "c",
+          "text": "that no one may ask",
+          "feedback": "Is that fair?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would you want to know as a visitor?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Then they can check it and trust it.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-weak-one",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.test-argument"],
+      "prompt": "“I read in one letter that the winter of 1888 was mild. So it was mild in the whole country.” What is the weak spot?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Letters are never about the weather in winter.",
+          "feedback": "This one is."
+        },
+        {
+          "id": "b",
+          "text": "One letter tells about one place only."
+        },
+        {
+          "id": "c",
+          "text": "There was no winter in 1888.",
+          "feedback": "Is there a winter each year?"
+        },
+        {
+          "id": "d",
+          "text": "The claim is too short.",
+          "feedback": "Does the length matter?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How much of the country could the writer see?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It could have been cold in other places. More sources are needed.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-weak-later",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.test-argument"],
+      "prompt": "“The town got rich **after** the statue was built. So the statue made it rich.” What is wrong with this explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Statues are never built in towns.",
+          "feedback": "Is that so?"
+        },
+        {
+          "id": "b",
+          "text": "The town was poor both before and after the statue was built.",
+          "feedback": "What does the text say?"
+        },
+        {
+          "id": "c",
+          "text": "Something else may have made it rich at the same time."
+        },
+        {
+          "id": "d",
+          "text": "A town cannot get rich.",
+          "feedback": "Is that so?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Does each thing that comes later come *because* of the first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“After” does not mean “because.” Maybe a railroad came in the same year.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-kind-test",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.test-argument"],
+      "prompt": "Lea’s argument has only one source. Which is a **fair** thing to say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“You are bad at history.”",
+          "feedback": "Is that about the argument?"
+        },
+        {
+          "id": "b",
+          "text": "“I do not listen to you, Lea.”",
+          "feedback": "Does that help Lea?"
+        },
+        {
+          "id": "c",
+          "text": "“Can you find a second source?”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one is about the argument, and not about Lea?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is about the argument, and it helps Lea to make it stronger.",
+      "difficulty": -0.5
+    }
+  ]
+}

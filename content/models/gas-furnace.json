@@ -1,0 +1,317 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "gas-furnace",
+  "name": "Gas furnace",
+  "kind": "machine",
+  "summary": "A gas furnace, cut through from the side. See how the flame warms the air of a house, and why the two never touch.",
+  "tilt": 0.12,
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the near side of the cabinet, the ducts and the vent"
+  },
+  "groups": [
+    {
+      "id": "body",
+      "name": "Cabinet and ducts"
+    },
+    {
+      "id": "fire",
+      "name": "Gas and fire"
+    },
+    {
+      "id": "fumes",
+      "name": "The way of the fumes"
+    },
+    {
+      "id": "air",
+      "name": "The air of the house"
+    },
+    {
+      "id": "brain",
+      "name": "Switches and control"
+    },
+    {
+      "id": "rest",
+      "name": "Marks"
+    }
+  ],
+  "parts": [
+    {
+      "id": "cabinet",
+      "name": "Cabinet",
+      "about": "A tall box of light sheet metal.",
+      "layer": "shell",
+      "group": "body"
+    },
+    {
+      "id": "return-duct",
+      "name": "Return duct",
+      "about": "The wide duct at the right. Cool air comes back from the rooms here.",
+      "layer": "shell",
+      "group": "body"
+    },
+    {
+      "id": "warm-duct",
+      "name": "Warm duct",
+      "about": "The wide duct at the top. Warm air goes to the rooms here.",
+      "layer": "shell",
+      "group": "body"
+    },
+    {
+      "id": "divider",
+      "name": "Inner walls",
+      "about": "Gray walls inside. They keep the burner side apart from the air of the house.",
+      "layer": "inside",
+      "group": "body",
+      "sources": ["acdirect"]
+    },
+    {
+      "id": "gas-pipe",
+      "name": "Gas pipe",
+      "about": "A yellow pipe at the left. Gas comes in here.",
+      "layer": "outside",
+      "group": "fire"
+    },
+    {
+      "id": "gas-valve",
+      "name": "Gas valve",
+      "about": "A dark box on the gas pipe. It opens only when all is ready.",
+      "layer": "inside",
+      "group": "fire",
+      "sources": ["pickhvac"]
+    },
+    {
+      "id": "burner",
+      "name": "Burner",
+      "about": "A short metal tube. It mixes gas with air and holds the flame.",
+      "layer": "inside",
+      "group": "fire"
+    },
+    {
+      "id": "igniter",
+      "name": "Igniter",
+      "about": "A small rod below the flame. It glows orange and lights the gas.",
+      "layer": "inside",
+      "group": "fire",
+      "sources": ["thcp"]
+    },
+    {
+      "id": "flame",
+      "name": "Flame",
+      "about": "A blue flame. It reaches into the bent tube.",
+      "layer": "inside",
+      "group": "fire"
+    },
+    {
+      "id": "flame-sensor",
+      "name": "Flame sensor",
+      "about": "A thin metal rod with a white foot, at the flame. Its tip stands in the flame.",
+      "layer": "inside",
+      "group": "fire",
+      "sources": ["thcp"]
+    },
+    {
+      "id": "heat-tube",
+      "name": "Heat exchanger",
+      "about": "A bent steel tube with four rows. The flame heats it from inside, and air blows around it.",
+      "layer": "inside",
+      "group": "fumes",
+      "sources": ["acdirect"]
+    },
+    {
+      "id": "small-fan",
+      "name": "Small fan",
+      "about": "The small fan at the top left. It draws the fumes through the tube.",
+      "layer": "inside",
+      "group": "fumes",
+      "sources": ["thcp"]
+    },
+    {
+      "id": "vent",
+      "name": "Vent",
+      "about": "A round pipe that leads out of the house. It carries the fumes away.",
+      "layer": "shell",
+      "group": "fumes",
+      "sources": ["acdirect"]
+    },
+    {
+      "id": "nest",
+      "name": "Bird’s nest",
+      "about": "Brown sticks in the end of the vent. Nothing can get out past them.",
+      "layer": "inside",
+      "group": "fumes"
+    },
+    {
+      "id": "filter",
+      "name": "Filter",
+      "about": "A frame with folded paper, in front of the big fan. It gets gray when it is full of dust.",
+      "layer": "inside",
+      "group": "air"
+    },
+    {
+      "id": "big-fan",
+      "name": "Big fan",
+      "about": "A blue wheel in a round house, at the bottom. It moves the air of the rooms.",
+      "layer": "inside",
+      "group": "air"
+    },
+    {
+      "id": "draft-switch",
+      "name": "Draft switch",
+      "about": "A dark, round switch with a red hose. It closes when the small fan draws well.",
+      "layer": "inside",
+      "group": "brain",
+      "sources": ["thcp"]
+    },
+    {
+      "id": "heat-switch",
+      "name": "Heat switch",
+      "about": "A small, dark switch at the top of the gray wall. It opens when it gets too hot inside.",
+      "layer": "inside",
+      "group": "brain",
+      "sources": ["pickhvac"]
+    },
+    {
+      "id": "board",
+      "name": "Control board",
+      "about": "A green board. It lets each step follow the one before.",
+      "layer": "inside",
+      "group": "brain",
+      "sources": ["pickhvac"]
+    },
+    {
+      "id": "flow",
+      "name": "Moving dots",
+      "about": "Gray is fresh air for the flame, red is fumes, and yellow is gas. Blue is cool air, and orange is warm air.",
+      "layer": "outside",
+      "group": "rest"
+    }
+  ],
+  "steps": [
+    {
+      "id": "draft",
+      "name": "First the draft",
+      "body": "The room is cold, and the thermostat calls. The small fan starts first. It pulls air through the bent tube and out of the vent. Only then does the draft switch close.",
+      "parts": ["small-fan", "draft-switch", "flow", "heat-tube", "vent"],
+      "at": 0.11,
+      "sources": ["thcp", "pickhvac"]
+    },
+    {
+      "id": "flame",
+      "name": "Then the flame",
+      "body": "The igniter has glowed, and the gas valve has opened. The flame burns into the tube. The flame sensor tells the board that it is there. The fumes go out through the vent.",
+      "parts": [
+        "flame",
+        "burner",
+        "flame-sensor",
+        "gas-valve",
+        "gas-pipe",
+        "small-fan",
+        "heat-tube",
+        "vent",
+        "flow"
+      ],
+      "at": 0.35,
+      "sources": ["thcp", "pickhvac"]
+    },
+    {
+      "id": "air",
+      "name": "Last the big fan",
+      "body": "The tube is hot. The big fan blows the air of the house around it. The air gets warm outside of the tube. The fumes stay inside.",
+      "parts": ["big-fan", "heat-tube", "flame", "small-fan", "vent", "flow", "filter", "warm-duct"],
+      "at": 0.55,
+      "sources": ["acdirect", "pickhvac"]
+    },
+    {
+      "id": "blocked",
+      "name": "A blocked vent",
+      "body": "A nest closes the end of the vent. The small fan turns, but nothing moves in the tube. The draft switch stays open, so the board lets no gas in.",
+      "parts": ["nest", "vent", "small-fan", "draft-switch", "heat-tube", "board", "gas-valve"],
+      "at": 0.72,
+      "sources": ["thcp"]
+    },
+    {
+      "id": "filter",
+      "name": "A full filter",
+      "body": "Little air gets through the gray filter, so the tube gets too hot. The heat switch has opened, and the flame has gone out. The big fan goes on.",
+      "parts": ["filter", "big-fan", "heat-switch", "heat-tube", "flow"],
+      "at": 0.92,
+      "sources": ["pickhvac"]
+    }
+  ],
+  "speed": {
+    "from": 0.1,
+    "to": 0.1
+  },
+  "facts": [
+    {
+      "text": "The wall of the heat exchanger keeps the fumes apart from the air of the house. A crack in it is a danger, not only a loss of heat.",
+      "sources": ["acdirect"]
+    },
+    {
+      "text": "The flame sensor must feel the flame within a few seconds. If not, the board closes the gas valve.",
+      "sources": ["thcp", "pickhvac"]
+    },
+    {
+      "text": "In a typical US home, 20 to 30 percent of the air in the ducts gets lost on the way.",
+      "sources": ["energystar"]
+    }
+  ],
+  "simplifies": [
+    "Only the back half of the tube and of most other parts inside is drawn, so that you can see into them.",
+    "A real furnace has several tubes or plates side by side, each with its own burner. Here there is one.",
+    "Furnaces differ. In many new ones, the fumes go through a second heat exchanger, water runs out, and the vent is a plastic pipe.",
+    "The cables are left out, and so is the thermostat on the wall.",
+    "A real furnace has more safety switches, such as one on the door and one that feels flames in the wrong place.",
+    "After a failed start, many furnaces try again a few times before they lock. This one stops at once.",
+    "The house of the big fan is round here. A real one gets wider toward its outlet.",
+    "The dots of the cool air run past the front of the fan. In a real fan, air goes in at the two open sides of the wheel.",
+    "The vent ends just above the furnace here. In a house it goes on to the outside.",
+    "A real nest can also close the vent only in part. The furnace may then run, and fumes can come into the house.",
+    "The start is much faster here. A real one takes about a minute, or more.",
+    "The openings that let air in for the flame are left out, and so is the shutoff valve in the gas pipe."
+  ],
+  "sources": [
+    {
+      "id": "pickhvac",
+      "title": "Gas furnace sequence of operations",
+      "publisher": "PICKHVAC",
+      "url": "https://www.pickhvac.com/gas-furnace-sequence-operations-step-step-safety-timing/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Negative pressure closes the switch."]
+    },
+    {
+      "id": "thcp",
+      "title": "Sequence of operation on a gas furnace",
+      "publisher": "Technical Hot & Cold",
+      "url": "https://www.technicalhotandcoldparts.com/content/Sequence-of-Operation-on-a-Gas-Furnace.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["should glow bright orange for a set number of seconds"]
+    },
+    {
+      "id": "acdirect",
+      "title": "How does a gas furnace work?",
+      "publisher": "AC Direct",
+      "url": "https://acdirect.com/blogs/learn/how-does-a-gas-furnace-work",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The heat exchanger is a wall between combustion gases and house air.",
+        "The two air streams never mix."
+      ]
+    },
+    {
+      "id": "energystar",
+      "title": "Duct sealing",
+      "publisher": "ENERGY STAR",
+      "url": "https://www.energystar.gov/saveathome/heating-cooling/duct-sealing",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["about 20 to 30 percent of the air that moves through the duct system is lost"]
+    }
+  ]
+}

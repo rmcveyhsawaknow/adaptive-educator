@@ -1,0 +1,196 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "split-and-measure",
+  "title": "Split a segment, measure a shape",
+  "summary": "Find a point that splits a segment, and find lengths and areas on a grid.",
+  "skills": ["math.geometry.coordinate-proof"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-slope",
+        "type": "choice",
+        "skills": ["math.geometry.coordinate-proof"],
+        "prompt": "A line has the slope $\\frac{2}{7}$. Which slope makes a right angle with it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{7}{2}$",
+            "feedback": "The sign must change, too."
+          },
+          {
+            "id": "b",
+            "text": "$-\\frac{7}{2}$"
+          },
+          {
+            "id": "c",
+            "text": "$-\\frac{2}{7}$",
+            "feedback": "Top and bottom must change places, too."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "The product must be −1.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{2}{7} \\cdot  (-\\frac{7}{2}) = -1$.",
+        "difficulty": 1.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Not in the middle",
+      "body": "A road runs straight from (1, 2) to (11, 7) on the map. A bus stop should split it so that the first part and the second part are as **2 to 3**. Where does it go?"
+    },
+    {
+      "id": "split",
+      "type": "example",
+      "title": "Two of five parts",
+      "problem": "Find the place of the bus stop.",
+      "work": [
+        "2 to 3 makes 5 equal parts. The stop is after 2 of them: $\\frac{2}{5}$ of the way.",
+        "The whole way is 10 across and 5 up.",
+        "$\\frac{2}{5}$ of it is 4 across and 2 up. Start at (1, 2)."
+      ],
+      "answer": "(5, 4). Think of the **whole** way first: 2 to 3 is not $\\frac{2}{3}$ of the way."
+    },
+    {
+      "id": "lengths",
+      "type": "text",
+      "title": "Lengths from numbers",
+      "body": "For lengths, use Pythagoras. From (x₁, y₁) to (x₂, y₂) the distance is $\\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$. Add the sides, and you have the way around a shape.",
+      "sources": ["im-g-6-14"]
+    },
+    {
+      "id": "box",
+      "type": "image",
+      "title": "A box around it",
+      "image": {
+        "src": "media/box-area.svg",
+        "alt": "A tilted triangle with corners (1, 1), (5, 2), (2, 6) in a dashed box, 4 wide and 5 high. The three pieces outside the triangle have the areas 2, 6 and 2.5."
+      },
+      "body": "For the area of a tilted triangle, put a box around it: 4 × 5 = 20. Take away the three right triangles outside: 2, 6 and 2.5. What is left is **9.5**."
+    },
+    {
+      "id": "rectangle",
+      "type": "example",
+      "title": "A tilted rectangle",
+      "problem": "The corners of a rectangle are (0, 0), (3, 4), (−5, 10) and (−8, 6). Find its area.",
+      "work": [
+        "From (0, 0) to (3, 4): $\\sqrt{9 + 16} = 5$.",
+        "From (3, 4) to (−5, 10): $\\sqrt{64 + 36} = 10$."
+      ],
+      "answer": "5 × 10 = 50. The way around is 30."
+    },
+    {
+      "id": "try-split",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "one-to-three",
+        "type": "numeric",
+        "skills": ["math.geometry.coordinate-proof"],
+        "prompt": "A point splits the segment from (2, 1) to (10, 13) as 1 to 3. What is its **second** number?",
+        "answer": 4,
+        "hints": [
+          {
+            "text": "How many equal parts are there in all?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 to 3 makes 4 parts. One fourth of 12 up is 3. 1 + 3 = 4.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "1 to 3 is one **fourth** of the way, not one third."
+          },
+          {
+            "answer": 3,
+            "feedback": "That is how far up it is from the start. Begin at 1."
+          },
+          {
+            "answer": 7,
+            "feedback": "That is the middle."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "distance-ten",
+          "type": "numeric",
+          "skills": ["math.geometry.coordinate-proof"],
+          "prompt": "How far is it from (1, 2) to (7, 10)?",
+          "answer": 10,
+          "hints": [
+            {
+              "text": "How far across, and how far up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 across and 8 up: $\\sqrt{36 + 64} = 10$.",
+          "difficulty": 1.5,
+          "mistakes": [
+            {
+              "answer": 14,
+              "feedback": "That is 6 + 8. Use Pythagoras."
+            },
+            {
+              "answer": 100,
+              "feedback": "Take the root."
+            }
+          ]
+        },
+        {
+          "id": "tilted-area",
+          "type": "numeric",
+          "skills": ["math.geometry.coordinate-proof"],
+          "prompt": "What is the area of the triangle with the corners (0, 0), (4, 3) and (1, 7)?",
+          "answer": 12.5,
+          "hints": [
+            {
+              "text": "Put a box around it, 4 wide and 7 high.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The box is 4 × 7 = 28. The pieces outside are 6, 6 and 3.5. 28 − 15.5 = 12.5.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 28,
+              "feedback": "That is the box. Take the three pieces away."
+            },
+            {
+              "answer": 14,
+              "feedback": "Half of the box is not right here. Take the three pieces away."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Somebody splits the way from A to B as 1 to 2 and marks **half** of the way. Why is that wrong, and where does the point belong?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["How many equal parts are 1 and 2 together?", "How many of them come first?"],
+      "answer": "1 to 2 compares the two parts with each other. Together they make 3 equal parts, and one of them comes first. So the point is one third of the way from A. In the middle, the parts would be as 1 to 1."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you have all you need to prove facts about shapes with nothing but numbers."
+    }
+  ]
+}

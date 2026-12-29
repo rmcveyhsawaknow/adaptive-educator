@@ -1,0 +1,194 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-floor-in-the-air",
+  "title": "A floor in the air",
+  "summary": "Check a scaffold before you step on it, and know when to stay off.",
+  "skills": ["practical.safety.work-at-height"],
+  "modalities": ["read", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-out",
+        "type": "numeric",
+        "skills": ["practical.safety.work-at-height"],
+        "prompt": "The feet of a ladder stand 2 feet from the wall. How long should the ladder be, from its feet to the place where it leans?",
+        "answer": 8,
+        "unit": "ft",
+        "hints": [
+          {
+            "text": "The feet are at one quarter of the length.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The feet stand at a quarter of the length. 2 × 4 = 8 feet.",
+        "difficulty": 1.2,
+        "sources": ["ladders"],
+        "mistakes": [
+          {
+            "answer": 0.5,
+            "feedback": "You divided. The ladder is longer than the distance on the ground."
+          },
+          {
+            "answer": 6,
+            "feedback": "You added 4. Multiply by 4."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The same as yesterday?",
+      "body": "Yesterday, Rosa worked on a scaffold all day. This morning she wants to go up again. The foreman stops her: “Not before I have looked at it.” But it is the same scaffold. What could have changed in one night?"
+    },
+    {
+      "id": "who",
+      "type": "text",
+      "title": "Who says that it is safe?",
+      "body": "A **scaffold** is a floor for work, up in the air, that you can take apart. Before *each shift*, a **competent person** looks at it. This is somebody who can see the dangers, and who may have them fixed at once. Wind, a truck or a thief may have changed something in the night.\n\nOnly trained people put a scaffold up or change it. If something is wrong, you do not fix it. You stay off, and you say so.",
+      "sources": ["scaffolds", "scaffold-training", "competent"]
+    },
+    {
+      "id": "four-looks",
+      "type": "image",
+      "title": "Four looks",
+      "image": {
+        "src": "media/scaf.svg",
+        "alt": "A scaffold with wheels and a ladder of its own. The planks fill the whole platform. The top rail is 42 inches above it. Text: wheels locked."
+      },
+      "body": "You can look, too. Check four things from the ground:\n\n1. **The floor.** Planks fill the whole platform. A gap may be 1 inch wide at most.\n2. **The rail.** Above 10 feet, something has to keep you from falling. On most new scaffolds, the top rail is 38 to 45 inches above the floor.\n3. **The wheels.** If it has wheels, they are locked while someone works on it.\n4. **The way up.** Use its ladder or stairs. Never climb the crossed bars.",
+      "sources": ["scaffolds", "rolling"]
+    },
+    {
+      "id": "below",
+      "type": "text",
+      "title": "And below?",
+      "body": "People below are in danger as well. A tool or a bolt can fall on them. So people who could be hit wear a hard hat, and boards along the edge keep tools from being kicked off.",
+      "sources": ["hard-hats", "scaffolds"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A new scaffold is 12 feet high. Its top rail is 36 inches above the floor. The planks lie close together, and the wheels are locked. May Rosa go up?",
+      "work": [
+        "Floor: no gap. Wheels: locked. Both are fine.",
+        "It is higher than 10 feet, so she needs protection from falling.",
+        "For a new scaffold, the top rail has to be at 38 inches or more. 36 is less."
+      ],
+      "answer": "Not yet. She stays off and tells the foreman that the rail is too low.",
+      "sources": ["scaffolds"]
+    },
+    {
+      "id": "try-rail",
+      "type": "check",
+      "title": "Up, or not?",
+      "item": {
+        "id": "scaf-gap",
+        "type": "choice",
+        "skills": ["practical.safety.work-at-height"],
+        "prompt": "The top rail of a scaffold is at 40 inches, and the wheels are locked. Between two planks is a gap as wide as your hand. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Go up, and step over the gap.",
+            "feedback": "You look at your work up there, and not at your feet."
+          },
+          {
+            "id": "b",
+            "text": "Put a loose board over it.",
+            "feedback": "A loose board can tip. Only trained people change a scaffold."
+          },
+          {
+            "id": "c",
+            "text": "Stay off, and report it."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How wide may a gap be?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A gap may be 1 inch at most. Someone trained has to close it before anybody goes up.",
+        "difficulty": 1.7,
+        "sources": ["scaffolds", "scaffold-training"]
+      },
+      "others": [
+        {
+          "id": "scaf-up",
+          "type": "choice",
+          "skills": ["practical.safety.work-at-height"],
+          "prompt": "How do you get onto a scaffold?",
+          "options": [
+            {
+              "id": "a",
+              "text": "by its ladder or stairs"
+            },
+            {
+              "id": "b",
+              "text": "on the crossed bars at its side",
+              "feedback": "They are not made for climbing."
+            },
+            {
+              "id": "c",
+              "text": "from the back of a truck",
+              "feedback": "It can roll away under you."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is made for climbing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Climbing the crossed bars is forbidden. A scaffold has a ladder or stairs of its own.",
+          "difficulty": 1.2,
+          "sources": ["scaffolds"]
+        },
+        {
+          "id": "scaf-wheel",
+          "type": "choice",
+          "skills": ["practical.safety.work-at-height"],
+          "prompt": "A scaffold on wheels stands 2 feet too far to the left. A worker on it says: “Push me over, it’s only 2 feet.” What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Hold on tight, then.”",
+              "feedback": "A small stone can stop a wheel and tip the scaffold."
+            },
+            {
+              "id": "b",
+              "text": "“Come down first.”"
+            },
+            {
+              "id": "c",
+              "text": "“Pull yourself along the wall.”",
+              "feedback": "Then the wheels are open while you work on it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What has to happen before the wheels are opened?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The wheels stay locked while someone works up there. Coming down takes a minute. This is the safe answer, even where a rule allows more.",
+          "difficulty": 2.2,
+          "sources": ["rolling"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Remember the can without a label? In “Ask the sheet”, you find out what could be in it."
+    }
+  ]
+}

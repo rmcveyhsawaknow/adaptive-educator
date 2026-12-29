@@ -6,6 +6,15 @@ import { library, play } from './play'
 // An assessment gives no hints, and a setting counts only once the learner goes on to something else. So the right
 // work has to give full points here, and nobody should pass a trades test without the work of their hands.
 const COURSES = [
+  'safe-on-the-site',
+  'floors-roofs-and-stairs',
+  'concrete-windows-and-doors',
+  'shape-metal',
+  'cut-and-choose-metals',
+  'under-the-car',
+  'conduit-and-the-code',
+  'sinks-toilets-water-heaters',
+  'heat-the-house',
   'measure-to-a-thousandth',
   'find-the-fault',
   'frame-a-wall',
@@ -21,6 +30,7 @@ const COURSES = [
   'line-work-and-substations',
   'maintenance-step-by-step',
   'motors-and-controls',
+  'work-safely-on-energy-equipment',
 ]
 const tests = COURSES.flatMap((id) => {
   const content = library.courses.get(id)!

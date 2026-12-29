@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "table-for-the-public",
+  "title": "How many people can be found?",
+  "industry": "government",
+  "skills": ["computing.data-ethics.protect-people"],
+  "scenario": "A town wants to publish a table about 10,000 people who get aid. The names are taken out. How many people can still be found depends on what else is in the row. Someone says: “Without names, it is nobody.”",
+  "input": {
+    "ask": "Which facts stay in the table?",
+    "options": [
+      {
+        "label": "only the part of town",
+        "result": 0,
+        "familiar": 0,
+        "says": "Each part of town has hundreds of people."
+      },
+      {
+        "label": "year of birth and part of town",
+        "result": 150,
+        "familiar": 0,
+        "says": "In small parts of town, a few very old people stand out."
+      },
+      {
+        "label": "date of birth and part of town",
+        "result": 4200,
+        "familiar": 0,
+        "says": "Now nearly half can be found by someone who knows their birthday."
+      },
+      {
+        "label": "date of birth, sex and full ZIP code",
+        "result": 5600,
+        "familiar": 0,
+        "says": "More than half are the only ones with this combination."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "People who can be found",
+    "unit": "people",
+    "better": "less"
+  },
+  "method": {
+    "name": "Count who stands alone",
+    "about": "How many rows have no lookalike?"
+  },
+  "familiar": {
+    "name": "Take out the names",
+    "about": "“Without names, it is nobody.”"
+  },
+  "leavesOut": [
+    "The numbers are made up, but the last one fits what the US health department writes.",
+    "Someone who knows a person well needs even fewer facts.",
+    "New lists on the internet make it easier each year."
+  ],
+  "numbers": "made-up"
+}

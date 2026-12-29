@@ -43,6 +43,8 @@ The **first public release, v0.1**, publishes the app to GitHub Pages ([#72](htt
 | M13 Quantum computing | From the qubit to hardware, industry and work | [#566](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/566) |
 | M14 Skilled trades after grade 12 | Trades for the grid, buildings and machines | [#707](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/707) |
 | M15 Health and care | First courses for work in care, nursing support and the lab | [#718](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/718) |
+| M16 Data, AI and security | First courses in data work, models, fairness and defending a network | [#1189](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1189) |
+| M17 Logistics | First courses in supply chains, stock, routes, safe handling and trade papers | [#1281](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1281) |
 
 ## Not planned
 

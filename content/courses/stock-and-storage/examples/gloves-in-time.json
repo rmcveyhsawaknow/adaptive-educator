@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "gloves-in-time",
+  "title": "How many days without gloves?",
+  "industry": "healthcare",
+  "skills": ["practical.logistics.when-to-reorder"],
+  "scenario": "A clinic uses 200 pairs of gloves a day. From the order to the shelf, it takes 6 days. The rule on the wall says: “Order when the last box of 400 is opened.” Nobody remembers who wrote it.",
+  "input": {
+    "ask": "At which stock does the clinic order?",
+    "options": [
+      {
+        "label": "400",
+        "result": 4,
+        "familiar": 0,
+        "says": "The rule on the wall. For most of a week, there are none."
+      },
+      {
+        "label": "800",
+        "result": 2,
+        "familiar": 0,
+        "says": "Better, but still too late."
+      },
+      {
+        "label": "1,000",
+        "result": 1,
+        "familiar": 0,
+        "says": "One day short."
+      },
+      {
+        "label": "1,200",
+        "result": 0,
+        "familiar": 0,
+        "says": "Now the new gloves come just in time. For a busy week, it needs a reserve on top."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Days without gloves",
+    "unit": "days",
+    "better": "less"
+  },
+  "method": {
+    "name": "Use times lead time",
+    "about": "6 days − stock ÷ 200."
+  },
+  "familiar": {
+    "name": "Trust the wall",
+    "about": "“It has always been enough.”"
+  },
+  "leavesOut": [
+    "The use changes from day to day.",
+    "The delivery can be late.",
+    "Other clinics may lend some."
+  ],
+  "numbers": "made-up"
+}

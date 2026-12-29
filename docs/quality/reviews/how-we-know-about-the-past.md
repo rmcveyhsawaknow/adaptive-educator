@@ -1,7 +1,7 @@
 # Review of How we know about the past
 
 - Verdict: passed
-- Fingerprint: 3d2ad9d2673bd425
+- Fingerprint: 654a3d819c86ff23
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -36,4 +36,4 @@ The changed places were checked again. See the [comment](https://github.com/rmcv
 
 ## Later changes
 
-None.
+- 2026-12-29: Rechecked after the fixes for [#1226](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226) by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not a person and not the author: the example in the lesson “Make a claim that holds” no longer speaks of a group from Parliament. It now says what the National Archives says, and the cited page supports it. The lamp task in the test now asks for the step in which the lamp starts to give light, so only step 4 fits. All lessons, the test and the task were finished in 3D, and in flat view with the keyboard. In flat view, step 5 was tried in the task. It did not count, and the feedback fits. The lab did not change, so it was not played again. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226#issuecomment-8190080565).

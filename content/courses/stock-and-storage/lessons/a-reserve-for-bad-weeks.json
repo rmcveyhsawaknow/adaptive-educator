@@ -1,0 +1,277 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-reserve-for-bad-weeks",
+  "title": "A reserve for bad weeks",
+  "summary": "Work out how much reserve you need when sales go up and down.",
+  "skills": ["practical.logistics.when-to-reorder"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-point",
+        "type": "numeric",
+        "skills": ["practical.logistics.when-to-reorder"],
+        "prompt": "A shop sells 7 lamps a day, and the lead time is 6 days. What is its reorder point?",
+        "answer": 42,
+        "unit": "lamps",
+        "hints": [
+          {
+            "text": "Use in a day times days of the lead time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 × 7 = 42.",
+        "difficulty": 2.4,
+        "sources": ["ncsu"],
+        "mistakes": [
+          {
+            "answer": 13,
+            "feedback": "Multiply."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Right on average",
+      "body": "You order exactly at the reorder point. On average, the goods come just when the shelf is empty. On average! That means that in about half of the cases they come too late. Would you buy again in a shop that sends you away every second time?"
+    },
+    {
+      "id": "reserve",
+      "type": "image",
+      "title": "The green band",
+      "image": {
+        "src": "media/reserve.svg",
+        "alt": "The stock falls and jumps back. A green band at the bottom is the reserve. In a busy week, the line falls into the green band, but not to zero."
+      },
+      "body": "So you keep a reserve for the time until the goods come. It is called **safety stock**. The reorder point is now: use in the lead time *plus* reserve.\n\nThe reserve is not there to be saved for ever. If you never touch it, it is too large.",
+      "sources": ["ncsu"]
+    },
+    {
+      "id": "simple",
+      "type": "text",
+      "title": "The simple way: the worst week",
+      "body": "How large should it be? The simple way is to look at the worst that you have seen. Say, on average 6 a day are sold, and the lead time is 4 days. The worst 4 days of last year were 37. Then keep 37 − 24 = 13 in reserve.\n\nThis is easy to explain. But one strange week, such as a visit by a cycling club, sets your stock for the whole year."
+    },
+    {
+      "id": "spread",
+      "type": "text",
+      "title": "The other way: the spread",
+      "body": "The other way uses the *spread*. If you know how far the sales usually are from their average (the standard deviation, from statistics), you can choose how safe you want to be:\n\n$$\\text{reserve} = z \\times s \\times \\sqrt{\\text{lead time}}$$\n\nHere, $s$ is the standard deviation of a day, and $z$ is a number for how safe. With $z = 1.65$, the stock lasts until the goods come in about 95 of 100 orders, if the sales follow a bell curve.",
+      "sources": ["ncsu"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A shop sells 20 pumps a day on average, with a standard deviation of 5. The lead time is 9 days. It wants to have enough in 95 of 100 cases. Work out the reserve and the reorder point.",
+      "work": [
+        "Spread over the lead time: 5 × √9 = 15.",
+        "Reserve: 1.65 × 15 = 24.75, so 25 pumps.",
+        "Reorder point: 9 × 20 + 25 = 205 pumps."
+      ],
+      "answer": "205 pumps. Why √9, and not 9? Because good and bad days partly cancel out. It would be very unlucky to have nine bad days in a row.",
+      "sources": ["ncsu"]
+    },
+    {
+      "id": "safe",
+      "type": "text",
+      "title": "How safe is safe enough?",
+      "body": "Why not be 100% safe? Because each step toward it costs more than the last. From 50% to 95%, the pumps need 25 in reserve. For 99.9%, $z$ is about 3.1, and they need 47. So ask what happens if something is missing. If a shop has no blue bell, it is a pity. If a hospital has no blood, someone may die. Not all things need the same $z$."
+    },
+    {
+      "id": "try-reserve",
+      "type": "check",
+      "title": "How large is the reserve?",
+      "item": {
+        "id": "simple-reserve",
+        "type": "numeric",
+        "skills": ["practical.logistics.when-to-reorder"],
+        "prompt": "On average, 15 bulbs are sold a day. The lead time is 6 days. In the worst 6 days of last year, 118 were sold. How large is the reserve by the simple way?",
+        "answer": 28,
+        "unit": "bulbs",
+        "hints": [
+          {
+            "text": "What does the shop sell on average in this time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 × 15 = 90. 118 − 90 = 28.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 118,
+            "feedback": "Take away what is sold on average."
+          },
+          {
+            "answer": 103,
+            "feedback": "Take away 6 days, not one."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "add-reserve",
+          "type": "numeric",
+          "skills": ["practical.logistics.when-to-reorder"],
+          "prompt": "In the lead time, 80 bells are sold on average. The reserve is 22. What is the reorder point?",
+          "answer": 102,
+          "unit": "bells",
+          "hints": [
+            {
+              "text": "The reserve is added.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "80 + 22 = 102.",
+          "difficulty": 2.4,
+          "sources": ["ncsu"],
+          "mistakes": [
+            {
+              "answer": 58,
+              "feedback": "Add it."
+            }
+          ]
+        },
+        {
+          "id": "spread-reserve",
+          "type": "numeric",
+          "skills": ["practical.logistics.when-to-reorder"],
+          "prompt": "The standard deviation of a day is 10 locks. The lead time is 4 days, and z is 1.65. How large is the reserve?",
+          "answer": 33,
+          "unit": "locks",
+          "hints": [
+            {
+              "text": "First the spread over the lead time.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10 × √4 = 20. 1.65 × 20 = 33.",
+          "difficulty": 3.4,
+          "sources": ["ncsu"],
+          "mistakes": [
+            {
+              "answer": 66,
+              "feedback": "Take the root of 4, not 4."
+            },
+            {
+              "answer": 16.5,
+              "feedback": "Also count the lead time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-safe",
+      "type": "check",
+      "title": "How safe?",
+      "item": {
+        "id": "which-safe",
+        "type": "choice",
+        "skills": ["practical.logistics.when-to-reorder"],
+        "prompt": "A hospital has one medicine that saves lives and has no substitute, and one kind of pen. How should it choose the reserve?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the same for both, to be fair",
+            "feedback": "The harm is not the same."
+          },
+          {
+            "id": "b",
+            "text": "large for the medicine, small for the pen"
+          },
+          {
+            "id": "c",
+            "text": "large for the pen, as it is used more often",
+            "feedback": "Without a pen, nobody is in danger."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens if it is missing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The reserve follows the harm if something is missing, and not only the use.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "why-reserve",
+          "type": "choice",
+          "skills": ["practical.logistics.when-to-reorder"],
+          "prompt": "Why isn’t it enough to order at “use × lead time”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sales go up and down."
+            },
+            {
+              "id": "b",
+              "text": "Goods get cheaper with a reserve.",
+              "feedback": "A reserve costs money."
+            },
+            {
+              "id": "c",
+              "text": "Suppliers want large orders.",
+              "feedback": "This is another question."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does “on average” mean?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If just a few more are sold than on average, the shelf is empty.",
+          "difficulty": 2.4,
+          "sources": ["ncsu"]
+        },
+        {
+          "id": "lead-varies",
+          "type": "choice",
+          "skills": ["practical.logistics.when-to-reorder"],
+          "prompt": "The sales are the same each day. But the delivery takes 5 days at one time, and 12 the next. Is a reserve needed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "no, because the sales are the same",
+              "feedback": "The time until the goods come is not."
+            },
+            {
+              "id": "b",
+              "text": "no, the average delivery is enough",
+              "feedback": "If it takes 12 days, it isn’t."
+            },
+            {
+              "id": "c",
+              "text": "yes, for the days that come on top"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What if it takes 12 days?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both can vary: how much is used, and how long it takes. The reserve has to cover both.",
+          "difficulty": 3.4,
+          "sources": ["ncsu"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The goods are here. Where do you put them? Next is “A good place for each thing”."
+    }
+  ]
+}

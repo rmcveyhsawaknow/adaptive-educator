@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-the-sky",
+  "title": "Read the sky",
+  "summary": "Decide from the wind, thunder, heat and ice if people may go up, and when they come down.",
+  "skills": ["practical.energy-work.height-and-weather"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-clear",
+        "type": "numeric",
+        "skills": ["practical.energy-work.height-and-weather"],
+        "prompt": "The free fall is 3 feet. How many feet of clearance are needed? The lanyard stretches 3.5 feet, the harness shifts 1, the ring is 5 above the soles, and 2 are to be safe.",
+        "answer": 14.5,
+        "unit": "ft",
+        "hints": [
+          {
+            "text": "Add up all five.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 + 3.5 + 1 + 5 + 2 = 14.5 feet.",
+        "difficulty": 2.4,
+        "sources": ["otm"],
+        "mistakes": [
+          {
+            "answer": 12.5,
+            "feedback": "Add the 2 feet to be safe."
+          },
+          {
+            "answer": 15.5,
+            "feedback": "This is with 4 feet of free fall."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A rumble far away",
+      "body": "Kofi and Ana sit 260 feet above the ground in the top of a wind turbine. It takes them 15 minutes to climb down. Far away, there is a low rumble. The sky above them is still blue. Do they finish the last bolt?"
+    },
+    {
+      "id": "thunder",
+      "type": "text",
+      "title": "Thunder",
+      "body": "**If you can hear thunder, lightning can reach you.** Go to a safe place at once: a closed building with wires and pipes in its walls, or a car with a metal roof and its windows up. Roofs, ladders and towers are among the worst places. Wait until **30 minutes** after the *last* thunder. Each new rumble starts the time again.",
+      "sources": ["lightning"]
+    },
+    {
+      "id": "early",
+      "type": "text",
+      "title": "Leave early enough",
+      "body": "For Kofi and Ana, thunder is too late, because they need 15 minutes to get down. So a crew on a tower goes by the forecast, and by a warning that comes while the storm is still far away. They add the time to come down to their plan. No device can foresee the *first* bolt, so they do not wait for it.",
+      "sources": ["lightning"]
+    },
+    {
+      "id": "limits",
+      "type": "image",
+      "title": "Wind",
+      "image": {
+        "src": "media/limits.svg",
+        "alt": "Limits in meters a second. Climb or work in the nacelle: 25. Go into the hub of one type: 15. Go out on the nacelle roof: 15."
+      },
+      "body": "Wind pushes people, swings loads and makes ladders slip. Each turbine has limits in its manual. These are from one wind farm in Tasmania, for the turbines it has. Yours can be different.\n\nThe wind is given in meters a second. **1 m/s is about 2.2 miles an hour.** On roofs, there is often no fixed number. A panel catches the wind like a sail, so the person in charge sets a limit before the day starts.",
+      "sources": ["woolnorth", "osha-roof"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The limit for the roof of the nacelle is 15 m/s. The app shows wind in miles an hour: 31 now, with gusts of 38. May they go out?",
+      "work": [
+        "15 × 2.2 = 33 miles an hour.",
+        "31 is below 33. But the gusts of 38 are above it.",
+        "This wind farm’s limit is for the *average* wind. The person in charge can be stricter, and never less strict."
+      ],
+      "answer": "By the average, it is just allowed. With gusts above the limit, a careful crew stays inside.",
+      "sources": ["woolnorth"]
+    },
+    {
+      "id": "heat",
+      "type": "text",
+      "title": "Heat",
+      "body": "A dark roof in July is hotter than the air. The body needs days to get used to work in the heat. Almost half of the people in the US who die from heat at work die on their **first day**, or on the first day back. OSHA’s rule for new workers: 20 percent of the usual time on day one, and 20 percent more each day. And for everyone: water, rest, shade.",
+      "sources": ["heat", "osha-roof"]
+    },
+    {
+      "id": "ice",
+      "type": "text",
+      "title": "Water and ice",
+      "body": "Rain, frost and dew make a roof and the glass of a panel slippery. At a turbine, ice builds up on the blades and can fall or fly off. So nobody walks below iced blades.",
+      "sources": ["osha-roof", "ttu"]
+    },
+    {
+      "id": "try-day",
+      "type": "check",
+      "title": "When can they work?",
+      "item": {
+        "id": "best-start",
+        "type": "choice",
+        "skills": ["practical.energy-work.height-and-weather"],
+        "prompt": "This is the day at a wind farm. A crew has to work on the *roof* of the nacelle for one hour. The limit is 15 m/s. When can they work there?",
+        "image": {
+          "src": "media/forecast.svg",
+          "alt": "A table of the day. 8 o’clock: wind 9 meters a second. 9: 12. 10: 14, thunder heard at 10:20. 11: 16, last thunder at 11:05. 12: 17. 1 o’clock: 13."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "at 1 o’clock"
+          },
+          {
+            "id": "b",
+            "text": "at 10 o’clock",
+            "feedback": "There is thunder at 10:20."
+          },
+          {
+            "id": "c",
+            "text": "at 11:20, because the last thunder is over",
+            "feedback": "30 minutes have not passed, and the wind is 16 m/s."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Check two things for each hour: the wind and the thunder.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At 1 o’clock the wind is 13 m/s, and the last thunder is almost two hours ago. If thunder is forecast again, they stay down.",
+        "difficulty": 2.9,
+        "sources": ["woolnorth", "lightning"]
+      },
+      "others": [
+        {
+          "id": "wait-thunder",
+          "type": "numeric",
+          "skills": ["practical.energy-work.height-and-weather"],
+          "prompt": "A crew hears the last thunder at 2:10. After how many minutes may they go back on the roof, at the earliest?",
+          "answer": 30,
+          "unit": "min",
+          "hints": [
+            {
+              "text": "There is one number for this.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "30 minutes after the last thunder, so at 2:40.",
+          "difficulty": 2.4,
+          "sources": ["lightning"],
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "This is not long enough."
+            },
+            {
+              "answer": 15,
+              "feedback": "This is not long enough."
+            }
+          ]
+        },
+        {
+          "id": "new-clock",
+          "type": "numeric",
+          "skills": ["practical.energy-work.height-and-weather"],
+          "prompt": "Thunder is heard at 1:05, 1:20 and 1:42. A crew went into the building at 1:08. How many minutes do they spend inside at least?",
+          "answer": 64,
+          "unit": "min",
+          "hints": [
+            {
+              "text": "Which thunder starts the last wait?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "30 minutes after 1:42 is 2:12. From 1:08 to 2:12 it is 64 minutes.",
+          "difficulty": 3.4,
+          "sources": ["lightning"],
+          "mistakes": [
+            {
+              "answer": 30,
+              "feedback": "The wait starts again with each thunder."
+            },
+            {
+              "answer": 27,
+              "feedback": "This is from the first thunder: 1:35. It thundered again after that."
+            },
+            {
+              "answer": 67,
+              "feedback": "They went in at 1:08, not at 1:05."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-wind",
+      "type": "check",
+      "title": "Numbers for the plan",
+      "item": {
+        "id": "mph-limit",
+        "type": "numeric",
+        "skills": ["practical.energy-work.height-and-weather"],
+        "prompt": "The limit for going into the hub is 12 m/s in one manual. How many miles an hour is this? Use 1 m/s = 2.2 miles an hour, and round to a whole number.",
+        "answer": 26,
+        "unit": "mph",
+        "hints": [
+          {
+            "text": "Multiply.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 × 2.2 = 26.4, so about 26.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "You divided. A mile an hour is less than a meter a second."
+          },
+          {
+            "answer": 14,
+            "feedback": "Multiply, do not add."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "heat-day",
+          "type": "numeric",
+          "skills": ["practical.energy-work.height-and-weather"],
+          "prompt": "A new worker starts on a hot roof. The usual time is 8 hours. How many minutes may they work in the heat on day 1? Use 20 percent.",
+          "answer": 96,
+          "unit": "min",
+          "hints": [
+            {
+              "text": "First turn 8 hours into minutes.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8 hours are 480 minutes. 20 percent of it is 96.",
+          "difficulty": 2.4,
+          "sources": ["heat"],
+          "mistakes": [
+            {
+              "answer": 1.6,
+              "feedback": "This is in hours."
+            },
+            {
+              "answer": 160,
+              "feedback": "This is a third of the day."
+            }
+          ]
+        },
+        {
+          "id": "descent",
+          "type": "choice",
+          "skills": ["practical.energy-work.height-and-weather"],
+          "prompt": "A storm moves at 30 miles an hour. It is 20 miles away. The crew needs 15 minutes to come down, and 10 minutes to put away the tools. The leader wants them inside when the storm is still 10 miles away. How long can they go on working?",
+          "options": [
+            {
+              "id": "a",
+              "text": "40 minutes",
+              "feedback": "Then the storm is above them."
+            },
+            {
+              "id": "b",
+              "text": "20 minutes",
+              "feedback": "They still have to pack up and come down."
+            },
+            {
+              "id": "c",
+              "text": "not at all"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How long until the storm is 10 miles away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The storm needs 20 minutes for the 10 miles until the mark. Packing and climbing take 25, so even now they are late. They tie the tools down, leave them, and climb.",
+          "difficulty": 3.4,
+          "sources": ["lightning"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Kofi and Ana left the bolt and climbed down. The bolt can wait. They are safe. Next, in “Put up a string, swap an inverter”, the steps for the roof and the wall come together."
+    }
+  ]
+}

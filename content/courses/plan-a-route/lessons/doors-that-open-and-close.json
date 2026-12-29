@@ -1,0 +1,273 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "doors-that-open-and-close",
+  "title": "Doors that open and close",
+  "summary": "Write a time sheet for a route, and fit it to the hours in which each customer is there.",
+  "skills": ["practical.logistics.times-and-limits"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-turn",
+        "type": "choice",
+        "skills": ["practical.logistics.order-stops"],
+        "prompt": "How does a 2-opt move improve a route?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It leaves out the two farthest stops.",
+            "feedback": "All stops are still served."
+          },
+          {
+            "id": "b",
+            "text": "It turns a piece of the route around."
+          },
+          {
+            "id": "c",
+            "text": "It lets two vans drive the same route.",
+            "feedback": "It is about one route."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens to the piece between two parts?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the route gets shorter, the change stays.",
+        "difficulty": 2.4,
+        "sources": ["mit-tsp"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Between 8 and 9",
+      "body": "“We are here between 8 and 9. After that, nobody can take your delivery.” The school has a window. The clinic has one, too. Your shortest route goes to the school last. What now?"
+    },
+    {
+      "id": "sheet",
+      "type": "image",
+      "title": "The time sheet",
+      "image": {
+        "src": "media/sheet.svg",
+        "alt": "School: arrive 8:20, leave 8:30. Bakery: arrive 8:55, start at 9:00, leave 9:15. Clinic: arrive 9:45, leave 10:05. All are in their windows."
+      },
+      "body": "A **time window** says from when until when you can deliver. Whether a route fits is shown by a *time sheet*. Go from stop to stop:\n\n1. Leave + drive = *arrive*.\n2. Too early? Then wait until the window opens.\n3. Start + work = *leave*.\n\nThe work at the stop is often longer than the drive: park, find the door, unload, sign."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The van leaves at 7:40. To the hotel: 25 minutes’ drive, 15 minutes’ work, open until 8:30. Then to the shop: 20 minutes’ drive, 10 minutes’ work, opens at 9:00. When does it leave the shop, and how long does it wait?",
+      "work": [
+        "Hotel: 7:40 + 0:25 = 8:05. In time. Leaves at 8:20.",
+        "Shop: 8:20 + 0:20 = 8:40. It opens at 9:00: 20 minutes’ wait.",
+        "9:00 + 0:10 = 9:10."
+      ],
+      "answer": "At 9:10, after 20 minutes of waiting. Perhaps a third stop fits in between, or the van can leave 20 minutes later: hotel at 8:25, still in time."
+    },
+    {
+      "id": "order",
+      "type": "text",
+      "title": "Tight windows first",
+      "body": "How do you build such a route? Put the *tight* windows in first, such as “8 to 9”. They are the frame. Then fill in the ones that can come at any time. Often the route gets longer. This is the price of the window. You can work it out, and ask: “It would save us 20 miles if we could come at 10. Would that be all right?” Asking costs nothing."
+    },
+    {
+      "id": "buffer",
+      "type": "text",
+      "title": "A little air",
+      "body": "And plan *air*. If you need each green light to be in time, you are late. Look at how long the drive took on other days, not at how long it could take. A plan with 15 minutes of air before a tight window is not a lazy plan. It is one that works on Tuesday, too, when it rains."
+    },
+    {
+      "id": "try-sheet",
+      "type": "check",
+      "title": "Read the clock",
+      "item": {
+        "id": "arrive-minutes",
+        "type": "numeric",
+        "skills": ["practical.logistics.times-and-limits"],
+        "prompt": "A van leaves at 8:00. Drive 15 minutes, work 20, drive 25, work 10, drive 18. How many minutes after 8:00 does it arrive at the third stop?",
+        "answer": 88,
+        "unit": "minutes",
+        "hints": [
+          {
+            "text": "Add up driving and working.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "15 + 20 + 25 + 10 + 18 = 88, so at 9:28.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 58,
+            "feedback": "You forgot the work at the stops."
+          },
+          {
+            "answer": 70,
+            "feedback": "You forgot the last drive."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "wait-minutes",
+          "type": "numeric",
+          "skills": ["practical.logistics.times-and-limits"],
+          "prompt": "A van arrives at 9:42. The shop opens at 10:00. How many minutes does it wait?",
+          "answer": 18,
+          "unit": "minutes",
+          "hints": [
+            {
+              "text": "How many minutes are missing to the full hour?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From 9:42 to 10:00.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 58,
+              "feedback": "60 − 42."
+            }
+          ]
+        },
+        {
+          "id": "latest-leave",
+          "type": "numeric",
+          "skills": ["practical.logistics.times-and-limits"],
+          "prompt": "A clinic takes deliveries until 11:00. Before it, there are two stops with 12 minutes of work each. The drives take 20, 15 and 25 minutes. How many minutes before 11:00 must the van leave at the latest, if it wants 10 minutes of air?",
+          "answer": 94,
+          "unit": "minutes",
+          "hints": [
+            {
+              "text": "Add up all that comes before the clinic, and the air.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "20 + 12 + 15 + 12 + 25 = 84. Plus 10.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 84,
+              "feedback": "The air is missing."
+            },
+            {
+              "answer": 70,
+              "feedback": "The work at the stops is missing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-window",
+      "type": "check",
+      "title": "Which window?",
+      "item": {
+        "id": "first-window",
+        "type": "choice",
+        "skills": ["practical.logistics.times-and-limits"],
+        "prompt": "Four stops. Which one do you put into the plan first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the shop: open all day, very near",
+            "feedback": "It fits anywhere."
+          },
+          {
+            "id": "b",
+            "text": "the office: open from 8 to 17, far away",
+            "feedback": "A wide window."
+          },
+          {
+            "id": "c",
+            "text": "the school: only from 9:00 to 9:20"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one leaves you the least choice?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The tightest window leaves the fewest choices. The others go around it.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "too-early",
+          "type": "choice",
+          "skills": ["practical.logistics.times-and-limits"],
+          "prompt": "The van arrives at 8:50, but the window opens at 9:00. What does the time sheet say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "wait until 9:00, and then start"
+            },
+            {
+              "id": "b",
+              "text": "start at 8:50, and leave early",
+              "feedback": "Nobody is there."
+            },
+            {
+              "id": "c",
+              "text": "the stop is left out for today",
+              "feedback": "Ten minutes are no reason for this."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Can someone take the delivery at 8:50?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Waiting is part of the plan. If it is long, change the order.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "price-window",
+          "type": "choice",
+          "skills": ["practical.logistics.times-and-limits"],
+          "prompt": "A window from 8 to 9 costs you 25 miles more each day. At \\$2 a mile, what is a good step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave the customer without a word.",
+              "feedback": "Perhaps an answer is all that you need."
+            },
+            {
+              "id": "b",
+              "text": "Offer \\$20 off a day for a time after 10."
+            },
+            {
+              "id": "c",
+              "text": "Drive faster between the other stops.",
+              "feedback": "This is dangerous, and saves no miles."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the window cost you a day?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The window costs \\$50 a day. If the customer agrees, you still save \\$30.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Time is one limit. The van has walls, and the driver has a law. Next is “What fits, and who may drive”."
+    }
+  ]
+}
