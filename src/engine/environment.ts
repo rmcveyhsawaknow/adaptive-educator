@@ -10,6 +10,7 @@ export const NAMED_ROOMS = [
   'research-lab',
   'grid-control',
   'cleanroom',
+  'hydro-station',
 ] as const
 
 export type EnvironmentId =

@@ -28,6 +28,14 @@ const ROOMS = {
   ],
   'research-lab': ['entrance', 'chemistry', 'light', 'photons', 'motion', 'fields', 'dna', 'microbes'],
   cleanroom: ['gowning-room', 'production-room', 'quality-bench'],
+  'hydro-station': [
+    'design-office',
+    'dam-crest',
+    'pipe-tunnel',
+    'turbine-floor',
+    'generator-hall',
+    'control-room',
+  ],
   'grid-control': ['planning-desk', 'control-room', 'relay-room', 'yard-door', 'substation-yard'],
 }
 

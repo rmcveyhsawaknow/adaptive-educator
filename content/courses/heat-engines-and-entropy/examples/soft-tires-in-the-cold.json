@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "soft-tires-in-the-cold",
+  "title": "Why are the tires soft this morning?",
+  "industry": "automotive",
+  "skills": ["science.physics.gas-laws"],
+  "scenario": "A delivery company in Kazakhstan fills the tires of its vans in a garage at 20 °C. The gauge shows the right pressure, 240 kPa above the air outside. Then the vans stand in the cold all night.",
+  "input": {
+    "ask": "How cold is the morning?",
+    "options": [
+      {
+        "label": "20 °C",
+        "result": 1,
+        "familiar": 0,
+        "says": "It is as warm as in the garage. The extra check is not needed, and its gauge is off by a little."
+      },
+      {
+        "label": "5 °C",
+        "result": 1,
+        "familiar": 7,
+        "says": "A small loss that nobody sees."
+      },
+      {
+        "label": "–10 °C",
+        "result": 1,
+        "familiar": 15,
+        "says": "Now the tires wear faster, and the van burns more fuel."
+      },
+      {
+        "label": "–25 °C",
+        "result": 2,
+        "familiar": 22,
+        "says": "The tires are clearly too soft. No air has leaked out."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Pressure that is missing in the morning",
+    "unit": "%",
+    "better": "less"
+  },
+  "method": {
+    "name": "Check in the cold",
+    "about": "Pressure falls with the temperature. So measure and fill up in the morning, before the vans start."
+  },
+  "familiar": {
+    "name": "Fill up in the garage",
+    "about": "The gauge showed the right number indoors. So everything should be fine outdoors."
+  },
+  "leavesOut": ["Slow leaks.", "Tires that warm up again on the road.", "The load of the van."],
+  "numbers": "made-up"
+}

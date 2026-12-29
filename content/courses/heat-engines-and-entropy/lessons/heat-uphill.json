@@ -1,0 +1,365 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "heat-uphill",
+  "title": "Heat uphill",
+  "summary": "Turn an engine around, and see why a heat pump gives more heat than it takes from the plug.",
+  "skills": ["science.physics.heat-engines"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-limit",
+        "type": "numeric",
+        "skills": ["science.physics.heat-engines"],
+        "prompt": "An engine runs between 750 K and 300 K. How high is its limit, in percent?",
+        "answer": 60,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Which temperature goes on top?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 − 300 ÷ 750 = 0.60.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 40,
+            "feedback": "This is the part that must go out."
+          },
+          {
+            "answer": 150,
+            "feedback": "Divide by the *hot* temperature."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-limit-easy",
+          "type": "choice",
+          "skills": ["science.physics.heat-engines"],
+          "prompt": "What does the Carnot limit depend on?",
+          "options": [
+            {
+              "id": "a",
+              "text": "on the gas in the engine",
+              "feedback": "It holds for any gas."
+            },
+            {
+              "id": "b",
+              "text": "on the size of the engine",
+              "feedback": "It holds for any size."
+            },
+            {
+              "id": "c",
+              "text": "on two temperatures"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What stands in the formula?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is 1 − T(cool) ÷ T(hot), and nothing else.",
+          "difficulty": 2.4,
+          "sources": ["engines"]
+        },
+        {
+          "id": "recall-limit-hard",
+          "type": "numeric",
+          "skills": ["science.physics.heat-engines"],
+          "prompt": "An engine reaches half of its limit. It runs between 500 K and 300 K, and takes in 2,000 J in each turn. How much work does it do in a turn, in J?",
+          "answer": 400,
+          "unit": "J",
+          "hints": [
+            {
+              "text": "Find the limit, then half of it.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The limit is 40%, and half of it is 20%. 0.20 × 2,000 = 400.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 800,
+              "feedback": "It reaches only half of the limit."
+            },
+            {
+              "answer": 1000,
+              "feedback": "Half of the *limit*, and not half of the heat."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three for one",
+      "body": "A plain electric heater turns 1 kWh from the plug into 1 kWh of heat. It cannot do better, can it? In many homes, another machine gives 3 kWh of heat for each kWh from the plug. It makes no energy. So where does the rest come from?"
+    },
+    {
+      "id": "turn-around",
+      "type": "image",
+      "title": "An engine that runs backward",
+      "image": {
+        "src": "media/both-ways.svg",
+        "alt": "Two diagrams. Engine: heat flows from hot to cool, and work comes out. Heat pump: work goes in, and heat is carried from cool to hot."
+      },
+      "body": "Run an engine backward. Now you put work *in*, and the machine carries heat from the cool side to the hot side. A **refrigerator** uses the cool side, and lets the heat out into the kitchen. A **heat pump** uses the hot side, and takes heat from the air or the ground outside. It is the same machine with another purpose.",
+      "sources": ["ground", "engines"]
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "What goes around inside",
+      "body": "Most of these machines use a liquid that boils easily. On the cool side, it boils, and takes in heat from outside. A pump squeezes the vapor, so it gets hot. On the hot side, it turns liquid again and gives off its heat. Then a narrow valve lets the pressure fall, and it is cold once more. You have met most of these steps: work in, heat out, and back to the start.",
+      "sources": ["steam-pump"]
+    },
+    {
+      "id": "cop",
+      "type": "math",
+      "title": "How much for how much?",
+      "tex": "\\text{COP} = \\frac{Q}{W} \\qquad \\text{COP}_{\\text{heat}} \\le \\frac{T_{\\text{hot}}}{T_{\\text{hot}} - T_{\\text{cool}}}",
+      "spoken": "C O P equals Q over W. For heating, it is at most T hot over T hot minus T cool.",
+      "body": "For such a machine, we do not say efficiency. We say **coefficient of performance** (COP): the heat that you want, divided by the work that you pay. It can be larger than 1. The second law sets a limit here, too. Real machines reach about two thirds of it.",
+      "sources": ["ground", "steam-pump"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A house should be at 20 °C, and it is 0 °C outside. What is the highest COP for heating? A real pump has a COP of 3.5. How much heat does it give for 2 kWh from the plug, and where does it come from?",
+      "work": [
+        "*Kelvins:* 293 K and 273 K. The difference is 20 K.",
+        "*Limit:* 293 ÷ 20 = 14.7.",
+        "*Real pump:* 3.5 × 2 = 7 kWh of heat.",
+        "*From outside:* 7 − 2 = 5 kWh."
+      ],
+      "answer": "At most 14.7. The real pump gives 7 kWh, and 5 of them come from the cold air outside."
+    },
+    {
+      "id": "cop-check",
+      "type": "check",
+      "item": {
+        "id": "cop-now",
+        "type": "numeric",
+        "skills": ["science.physics.heat-engines"],
+        "prompt": "A heat pump has a COP of 4. The house needs 12 kW of heat. How much heat does the pump take from the ground, in kW?",
+        "answer": 9,
+        "unit": "kW",
+        "hints": [
+          {
+            "text": "How much work does it need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It needs 12 ÷ 4 = 3 kW from the plug. The other 9 kW come from the ground.",
+        "difficulty": 2.9,
+        "sources": ["ground"],
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "This comes from the plug. What is left?"
+          },
+          {
+            "answer": 48,
+            "feedback": "The 12 kW are the heat that comes *out*."
+          },
+          {
+            "answer": 12,
+            "feedback": "A part of it comes from the plug."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "cop-easy",
+          "type": "choice",
+          "skills": ["science.physics.heat-engines"],
+          "prompt": "On a hot day, you leave the refrigerator open to cool the closed kitchen. What happens in the end?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The kitchen gets cooler.",
+              "feedback": "Where does the heat go that the refrigerator takes in?"
+            },
+            {
+              "id": "b",
+              "text": "The kitchen gets warmer."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because heat in and heat out cancel.",
+              "feedback": "The work from the plug comes on top."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What leaves on its back side?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It gives all the heat back into the same room, and the work from the plug as well.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "cop-hard",
+          "type": "numeric",
+          "skills": ["science.physics.heat-engines"],
+          "prompt": "A freezer keeps 270 K in a room at 300 K. How much work does it need *at least* to take out 900 J, in J?",
+          "answer": 100,
+          "unit": "J",
+          "hints": [
+            {
+              "text": "Which temperature stands on top for a refrigerator?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The highest COP is 270 ÷ 30 = 9. 900 ÷ 9 = 100.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 90,
+              "feedback": "This would be for the hot side: 300 ÷ 30."
+            },
+            {
+              "answer": 8100,
+              "feedback": "Divide by the COP. Do not multiply."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "worked-fridge",
+      "type": "example",
+      "problem": "A refrigerator wants the heat that it takes *out*. So the cool side stands on top: $\\text{COP}_{\\text{cool}} \\le \\frac{T_{\\text{cool}}}{T_{\\text{hot}} - T_{\\text{cool}}}$. It keeps 5 °C in a kitchen of 25 °C. How much work does it need at least to take out 1,000 J?",
+      "work": [
+        "*Kelvins:* 278 K and 298 K. The difference is 20 K.",
+        "*Limit:* 278 ÷ 20 = 13.9.",
+        "1,000 ÷ 13.9 = 72."
+      ],
+      "answer": "At least 72 J. A real one needs more."
+    },
+    {
+      "id": "weather",
+      "type": "text",
+      "title": "When it is hard",
+      "body": "The formula shows what makes life hard for a heat pump: a *large* difference. On a very cold day, the COP falls, just when the house needs the most heat. A pump that uses the air typically has a COP above 3. That is what a guide on a website of the U.S. Department of Energy says. At −15 °C, it can still be above 1.75. Deep in the ground, it is milder in winter. So a pump that uses the ground has it easier. Warm floors help as well. Their water does not have to be as hot as in small radiators.",
+      "sources": ["air-pump", "ground"]
+    },
+    {
+      "id": "weather-check",
+      "type": "check",
+      "item": {
+        "id": "weather-now",
+        "type": "choice",
+        "skills": ["science.physics.heat-engines"],
+        "prompt": "A house has a heat pump. What makes its COP better?",
+        "options": [
+          {
+            "id": "a",
+            "text": "water of 35 °C for the floor, in place of 60 °C for radiators"
+          },
+          {
+            "id": "b",
+            "text": "a larger tank for the same hot water",
+            "feedback": "The temperatures stay the same."
+          },
+          {
+            "id": "c",
+            "text": "a colder place for the part outside",
+            "feedback": "Then the difference gets larger."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one makes the difference smaller?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The smaller the difference between both sides, the less work is needed for the same heat.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "weather-easy",
+          "type": "choice",
+          "skills": ["science.physics.heat-engines"],
+          "prompt": "A plain electric heater has a COP of 1. A heat pump has one of 3. What does this mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The pump makes three times as much energy.",
+              "feedback": "No machine makes energy."
+            },
+            {
+              "id": "b",
+              "text": "The pump is three times as hot.",
+              "feedback": "COP says nothing about how hot it is."
+            },
+            {
+              "id": "c",
+              "text": "For the same heat, the pump needs a third of the electricity."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do you get, and what do you pay?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It carries the rest in from outside.",
+          "difficulty": 2.4,
+          "sources": ["air-pump"]
+        },
+        {
+          "id": "weather-hard",
+          "type": "choice",
+          "skills": ["science.physics.heat-engines"],
+          "prompt": "One heater burns gas right in the house, and uses 95% of its heat. Another way: a power station makes electricity from the gas with 45%, and a heat pump has a COP of 3. Which way gives more heat from the same gas?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the heater, because 95% is more than 45%",
+              "feedback": "Go on: what does the pump do with the 45%?"
+            },
+            {
+              "id": "b",
+              "text": "the heat pump"
+            },
+            {
+              "id": "c",
+              "text": "Both give the same.",
+              "feedback": "Multiply 0.45 by 3."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How much heat do you get for 100 kWh of gas each way?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.45 × 3 = 1.35, and this is more than 0.95. The pump brings in heat from outside.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- A refrigerator and a heat pump are engines that run backward.\n- The COP is the heat that you want, divided by the work.\n- For heating, its limit is $\\frac{T_{\\text{hot}}}{T_{\\text{hot}} - T_{\\text{cool}}}$.\n- The smaller the difference in temperature, the better."
+    }
+  ]
+}

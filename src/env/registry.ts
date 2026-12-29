@@ -151,6 +151,10 @@ export const ROOMS: Rooms = {
     () => import('./rooms/cleanroom.world'),
     () => import('./rooms/cleanroom'),
   ),
+  'hydro-station': rigs(
+    () => import('./rooms/hydro-station.world'),
+    () => import('./rooms/hydro-station'),
+  ),
   museum: {
     world: () => import('./rooms/museum.world'),
     scene: () => import('./rooms/museum'),

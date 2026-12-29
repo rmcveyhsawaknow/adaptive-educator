@@ -13,7 +13,7 @@
       "id": "a-table-c",
       "type": "choice",
       "skills": ["science.matter.describe-materials"],
-      "prompt": "Look at the table. Which one can be glass?",
+      "prompt": "Look at the table. A is hard, and you can see through it. B is hard, but you can not see through it. C is not hard, and you can not see through it. Which one can be glass?",
       "image": {
         "src": "media/a-table.svg",
         "alt": "A table. A: hard yes, see through yes. B: hard yes, see through no. C: hard no, see through no."
@@ -26,7 +26,7 @@
         {
           "id": "b",
           "text": "B",
-          "feedback": "You can not see through B."
+          "feedback": "Can you see through a glass window?"
         },
         {
           "id": "c",
@@ -37,7 +37,7 @@
       "answer": "a",
       "hints": [
         {
-          "text": "Glass is hard and clear. Find yes and yes.",
+          "text": "Think of a window. What is the glass like?",
           "cost": 0.25
         }
       ],
@@ -83,7 +83,7 @@
       "explanation": "The wood goes around the core. The eraser is the soft part at the end.",
       "difficulty": -1.6,
       "points": 2,
-      "goal": "Cut the pencil open. Stop when the core lies in the wood. Then look closely at the soft part that rubs out marks.",
+      "goal": "Cut the pencil open. Stop when the gray core lies in the lower wood, and the other wood is not on top yet. Then look closely at the soft part that rubs out marks.",
       "materials": [
         {
           "id": "test-pencil",
@@ -112,7 +112,7 @@
             },
             {
               "id": "t-core",
-              "instruction": "Go through the steps. Stop when the core goes into the wood.",
+              "instruction": "Go through the steps. Stop when the core lies in the lower wood, and the other wood is not on top yet.",
               "action": "set",
               "target": "test-pencil",
               "check": {
@@ -120,7 +120,7 @@
                 "property": "step",
                 "value": 2
               },
-              "feedback": "Look at the gray core. Does it lie in the lower wood?"
+              "feedback": "Look at the gray core. Does it lie in the lower wood? Can you still see it from above?"
             },
             {
               "id": "t-eraser",
@@ -239,31 +239,31 @@
       "id": "a-question-bird",
       "type": "choice",
       "skills": ["science.practices.ask-questions"],
-      "prompt": "A bird can not get to the water. The bowl is too deep. What is the problem?",
+      "prompt": "A small bird sits on the edge of a deep bowl. The water is down at the bottom. The bird wants to drink, but it can not. What is the problem?",
       "options": [
         {
           "id": "a",
           "text": "The water is blue.",
-          "feedback": "Can a bird drink blue water?"
+          "feedback": "A bird can drink blue water. Where is the water?"
         },
         {
           "id": "b",
-          "text": "The bird is not thirsty.",
-          "feedback": "It wants to get to the water."
+          "text": "The bowl is made of clay.",
+          "feedback": "A bird can drink from a clay bowl. Where is the water?"
         },
         {
           "id": "c",
-          "text": "The bowl is too deep."
+          "text": "The water is too far down."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "What stops the bird?",
+          "text": "Where is the bird? Where is the water?",
           "cost": 0.25
         }
       ],
-      "explanation": "Now you know what to fix.",
+      "explanation": "The bird can not reach the water. Now you know what to fix.",
       "difficulty": -2.6
     },
     {
