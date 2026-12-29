@@ -6,7 +6,7 @@ Department of education: [Montana Office of Public Instruction](https://opi.mt.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 141 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -20,8 +20,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 9-12   | 8 + 47 of 228   | 8 + 47 of 228    |
 | Science        | K-2    | 0 + 8 of 30     | 0 + 8 of 30      |
 | Science        | 3-5    | 11 + 31 of 42   | 11 + 31 of 42    |
-| Science        | 6-8    | 15 + 34 of 52   | 17 + 32 of 52    |
-| Science        | 9-12   | 7 + 32 of 61    | 7 + 33 of 61     |
+| Science        | 6-8    | 15 + 34 of 52   | 21 + 31 of 52    |
+| Science        | 9-12   | 7 + 32 of 61    | 7 + 34 of 61     |
 | Social studies | K-2    | 1 + 10 of 35    | 1 + 10 of 35     |
 | Social studies | 3-5    | 4 + 22 of 59    | 4 + 22 of 59     |
 | Social studies | 6-8    | 2 + 18 of 33    | 2 + 18 of 33     |

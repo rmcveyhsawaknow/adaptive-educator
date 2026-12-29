@@ -1,6 +1,6 @@
 {
   "course": "physics-energy",
-  "fingerprint": "072676bc49b8f661",
+  "fingerprint": "9ca67b50f5ddce05",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,15 +27,19 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 3,
       "evidence": [
+        {
+          "place": "labs/from-volts-to-light#put-in",
+          "note": "Fixed. Played: with the 200-ohm resistor back in place of the 100-ohm one, the lab does not end and says that something is gone from the board."
+        },
+        {
+          "place": "labs/from-volts-to-light#second-test",
+          "note": "Fixed. A changed part or a parallel wiring ends the test. The bulb must be measured again at 7.2 V, and the supply switched off again."
+        },
         {
           "place": "labs/from-volts-to-light#second-test-off",
           "note": "Fixed. Played at both levels: with the supply switched on again, the lab does not end. It says that the supply is on, and it passes after switching off."
-        },
-        {
-          "place": "labs/from-volts-to-light#put-in",
-          "note": "The lab is wrong. After the last test, the 200-ohm resistor can go back in place of the 100-ohm one, and the lab passes with a circuit that misses the criterion."
         },
         {
           "place": "labs/from-volts-to-light#six-clips",
@@ -54,7 +58,7 @@
           "note": "Losses, currents and costs in lessons and examples were recalculated without an error. The cited pages could not be opened from here (the network refuses the hosts), so facts were judged from general knowledge."
         }
       ],
-      "improve": "Add `stays` to the step put-in, as the coil and the switch have it."
+      "improve": "None needed."
     },
     {
       "question": "S2",
@@ -197,14 +201,14 @@
         },
         {
           "place": "labs/from-volts-to-light#measure-current",
-          "note": "A gap: the voltmeter in place of the ammeter is answered with a question about the supply, which is fine."
+          "note": "The voltmeter on the resistor is now answered with “Use the ammeter on the resistor”. This names the real mistake."
         }
       ],
-      "improve": "In the lab, name the wrong meter, and say at once that the bulb must stay when it is taken out."
+      "improve": "In the lab, say at once that the bulb must stay when it is taken out."
     },
     {
       "question": "T4",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/from-volts-to-light#second-test-off",
@@ -228,10 +232,10 @@
         },
         {
           "place": "labs/from-volts-to-light#put-in",
-          "note": "Played at guided and independent: after the second test the 200-ohm resistor went back in for the 100-ohm one, and the lab still passed. The finished circuit then misses the criterion of the goal."
+          "note": "Played at guided and independent: with the 200-ohm resistor back in after the second test, the lab stays open. It passes only with the right part, a new measurement and the supply off."
         }
       ],
-      "improve": "Keep the 100-ohm resistor and the bulb checked until the end. Let the learner choose the part to change, and answer the bulb that was taken out and the wrong meter."
+      "improve": "Let the learner choose the part to change, and answer the bulb that was taken out."
     },
     {
       "question": "T5",
@@ -271,6 +275,10 @@
         {
           "place": "assessments/energy-check#check-improve",
           "note": "Building and refining is tested only as a choice between finished versions with given test results."
+        },
+        {
+          "place": "labs/from-volts-to-light#take-out",
+          "note": "HS-PS3-3: test, change one part and test again are really done under a criterion and a limit. The learner now has to find the part to remove. The new part leaves no choice."
         }
       ],
       "improve": "Add a lab part in which the learner tests a magnet at rest, slow and fast in a coil, and records the voltage. Let the learner choose the parts of a device within limits, test it and change it, also in the check."
@@ -423,6 +431,7 @@
         "lessons/from-wind-to-light#try-chain",
         "lessons/build-a-better-turbine#try-blades",
         "lessons/build-a-better-turbine#try-refine",
+        "labs/from-volts-to-light#take-out",
         "labs/from-volts-to-light#put-in",
         "labs/from-volts-to-light#second-test"
       ],
@@ -432,7 +441,7 @@
         "assessments/energy-check#check-efficiency",
         "assessments/energy-check#check-steps"
       ],
-      "missing": "Designing and building are not tested, only judging finished devices and picking the next version. In the lab, the steps name the part to change in the lamp circuit, so the learner makes hardly any design choice. The turbine model is an open task."
+      "missing": "Designing and building are not tested, only judging finished devices and picking the next version. In the lab the learner now finds the part to take out, but only one other resistor is there to put in, so the design is hardly their own. The turbine model is an open task."
     }
   ],
   "alsoTeaches": [
@@ -511,38 +520,17 @@
   ],
   "mistakes": [
     {
-      "role": "subject",
-      "place": "labs/from-volts-to-light#take-out",
-      "what": "Show me where gives away which part to take out.",
-      "evidence": "After the first test, Show me where goes to the 200-ohm resistor, although the step asks the learner to decide which part holds back too much. The step has no `find`.",
-      "serious": "can wait"
-    },
-    {
-      "role": "subject",
-      "place": "labs/from-volts-to-light#put-in",
-      "what": "The lab passes with a lamp circuit that does not meet the criterion.",
-      "evidence": "Played in code at guided and independent: after second-test-off, the 100-ohm resistor was taken out and the 200-ohm one connected again. The other parts were done right, and the lab ends as passed with accuracy 1. This is the circuit of the first test, with about 5.1 V across the bulb, and the goal asks for at least 6 V. The step has no `stays`.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/from-volts-to-light#put-in",
-      "what": "The lab passes with a lamp circuit that does not meet the criterion, when the right resistor is changed back after the second test.",
-      "evidence": "Played in code at guided and independent: after second-test-off, the 100-ohm resistor taken off and the 200-ohm one connected, then the remaining right moves. Result: passed, 100%, no word. Done before the power is worked out, with a new measurement, the bulb reads 5.14 V, and the lab passes as well. The goal asks for at least 6 V.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/from-volts-to-light#measure-current",
-      "what": "The feedback for the wrong meter points to the wrong cause.",
-      "evidence": "Played: supply on at 10 V, voltmeter used on the resistor, which shows 10.00 V. The feedback asks whether the supply is on and set to the right voltage. It is, and the meter is the mistake.",
-      "serious": "can wait"
-    },
-    {
       "role": "teacher",
       "place": "labs/from-volts-to-light#take-out",
       "what": "Taking out the bulb in place of the resistor gets no word at all.",
       "evidence": "Played: the bulb can be disconnected in this step, no feedback appears, and the step stays open. Only the second test says that the bulb has to be connected first, and by then the supply is on.",
+      "serious": "can wait"
+    },
+    {
+      "role": "standards",
+      "place": "labs/from-volts-to-light#five-volts",
+      "what": "The lab still ends as passed when the crank speed is changed again after its step, so the highest voltage is no longer the 5 V that the goal asks for.",
+      "evidence": "The step has no \"stays\", unlike put-in and six-clips. The sweep that changed the setting after its step and then finished the lab lists five-volts as passed.",
       "serious": "can wait"
     },
     {
@@ -560,5 +548,5 @@
       "ended": "The teacher played it, saw the same, and changed T4 from 2 to 1."
     }
   ],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1283"]
 }

@@ -6,7 +6,7 @@ Department of education: [North Carolina Department of Public Instruction](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 141 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -20,14 +20,14 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 9-12   | 3 + 41 of 131   | 3 + 41 of 131    |
 | Science        | K-2    | 0 + 13 of 33    | 0 + 13 of 33     |
 | Science        | 3-5    | 1 + 22 of 77    | 1 + 22 of 77     |
-| Science        | 6-8    | 11 + 28 of 94   | 11 + 28 of 94    |
-| Science        | 9-12   | 1 + 33 of 166   | 1 + 33 of 166    |
+| Science        | 6-8    | 11 + 33 of 94   | 12 + 32 of 94    |
+| Science        | 9-12   | 1 + 36 of 166   | 1 + 38 of 166    |
 | Social studies | K-2    | 5 + 18 of 75    | 5 + 18 of 75     |
 | Social studies | 3-5    | 0 + 20 of 76    | 0 + 20 of 76     |
 | Social studies | 6-8    | 0 + 24 of 80    | 0 + 24 of 80     |
 | Social studies | 9-12   | 0 + 18 of 170   | 0 + 18 of 170    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 44 of our courses with tests or program standards of North Carolina. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 45 of our courses with tests or program standards of North Carolina. What they found stands in the result of each course.
 
 ## Standards
 

@@ -6,7 +6,7 @@ Department of education: [West Virginia Department of Education](https://wvde.us
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 141 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -20,7 +20,7 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 9-12   | 15 + 121 of 537 | 15 + 121 of 537  |
 | Science        | K-2    | 0 + 7 of 37     | 0 + 7 of 37      |
 | Science        | 3-5    | 15 + 21 of 38   | 15 + 21 of 38    |
-| Science        | 6-8    | 14 + 40 of 59   | 17 + 37 of 59    |
+| Science        | 6-8    | 14 + 40 of 59   | 18 + 39 of 59    |
 | Science        | 9-12   | 13 + 51 of 231  | 13 + 52 of 231   |
 | Social studies | K-2    | 4 + 14 of 66    | 4 + 14 of 66     |
 | Social studies | 3-5    | 1 + 28 of 71    | 1 + 28 of 71     |

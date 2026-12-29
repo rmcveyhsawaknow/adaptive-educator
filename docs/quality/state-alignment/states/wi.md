@@ -6,7 +6,7 @@ Department of education: [Wisconsin Department of Public Instruction](https://dp
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 141 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
@@ -18,8 +18,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 3-5    | 15 + 81 of 196 | 15 + 81 of 196   |
 | English        | 6-8    | 19 + 67 of 154 | 19 + 67 of 154   |
 | English        | 9-12   | 3 + 25 of 110  | 3 + 25 of 110    |
-| Science        | 3-5    | 0 + 24 of 184  | 0 + 24 of 184    |
-| Science        | 6-8    | 0 + 31 of 62   | 0 + 31 of 62     |
+| Science        | 3-5    | 0 + 26 of 184  | 0 + 26 of 184    |
+| Science        | 6-8    | 0 + 31 of 62   | 0 + 32 of 62     |
 | Science        | 9-12   | 0 + 21 of 62   | 0 + 21 of 62     |
 | Social studies | K-2    | 0 + 17 of 63   | 0 + 17 of 63     |
 | Social studies | 3-5    | 4 + 23 of 63   | 4 + 23 of 63     |
