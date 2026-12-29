@@ -1,0 +1,208 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-bell-curve",
+  "title": "The bell curve",
+  "summary": "Use a normal curve to find shares, and say when it does not fit.",
+  "skills": ["math.data.bell-curve"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-box",
+        "type": "choice",
+        "skills": ["math.data.bell-curve"],
+        "prompt": "Which part of the data lies inside the **box** of a box plot?",
+        "options": [
+          {
+            "id": "a",
+            "text": "One fourth",
+            "feedback": "The box has two parts, and each holds one fourth."
+          },
+          {
+            "id": "b",
+            "text": "One half"
+          },
+          {
+            "id": "c",
+            "text": "All of it",
+            "feedback": "The lines on both sides hold the rest."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many fourths are in the box?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From one quartile to the other lies the middle half.",
+        "difficulty": 1.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "10,000 bottles",
+      "body": "A machine fills bottles with 1.3 liters of juice. No two bottles are exactly equal. If you measure 10,000 of them, what will the histogram look like?"
+    },
+    {
+      "id": "bell",
+      "type": "image",
+      "title": "A hill with two equal sides",
+      "image": {
+        "src": "media/three-bands.svg",
+        "alt": "A bell curve over 1.0 to 1.6 liters, highest at 1.3. The band from 1.2 to 1.4 is marked 68%. The bands from 1.1 to 1.2 and from 1.4 to 1.5 have 13.5% each."
+      },
+      "body": "Many things that are the sum of many small chances have this shape. It is called the **normal curve**. It is highest at the mean and equal on both sides."
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "title": "Three shares to know",
+      "body": "The **standard deviation** tells how wide the hill is. For a normal curve:\n\n- About 68% lie within 1 standard deviation of the mean.\n\n- About 95% lie within 2.\n\n- About 99.7% lie within 3.",
+      "sources": ["im-a2-7"]
+    },
+    {
+      "id": "bottles",
+      "type": "example",
+      "title": "One tail only",
+      "problem": "The mean is 1.3 liters, and the standard deviation is 0.1. Which part of the bottles holds more than 1.5 liters?",
+      "work": [
+        "1.5 is 2 standard deviations above the mean.",
+        "95% lie within 2. So 5% lie outside, on both sides together.",
+        "Half of them lie above."
+      ],
+      "answer": "About 2.5%."
+    },
+    {
+      "id": "table",
+      "type": "text",
+      "title": "For all other values",
+      "body": "What about 1.35 liters? That is half a standard deviation above the mean. The three shares do not help here. A calculator, a spreadsheet or a table gives the area: about 69% of all bottles hold less than 1.35 liters."
+    },
+    {
+      "id": "fit",
+      "type": "text",
+      "title": "When it does not fit",
+      "body": "Not everything is normal. Waiting times have a long tail. Incomes do, too. A group of adults and small children has two hills for height. If you use 68%, 95% and 99.7% there, your answer is wrong. So look at the histogram **first**.",
+      "sources": ["im-a2-7"]
+    },
+    {
+      "id": "try-bell",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "screws",
+        "type": "numeric",
+        "skills": ["math.data.bell-curve"],
+        "prompt": "The length of screws is normal, with the mean 50 mm and the standard deviation 0.5 mm. What percent of them are between **49 and 51** mm long?",
+        "answer": 95,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "How many standard deviations is 1 mm?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "49 and 51 are 2 standard deviations from the mean.",
+        "difficulty": 1.8,
+        "mistakes": [
+          {
+            "answer": 68,
+            "feedback": "That is within 1 standard deviation: 49.5 to 50.5."
+          },
+          {
+            "answer": 99.7,
+            "feedback": "That is within 3: 48.5 to 51.5."
+          },
+          {
+            "answer": 47.5,
+            "feedback": "That is only one side."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "half-above",
+          "type": "numeric",
+          "skills": ["math.data.bell-curve"],
+          "prompt": "A normal curve has the mean 70. What percent of the values are **above 70**?",
+          "answer": 50,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "The curve is the same on both sides.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both sides are equal.",
+          "difficulty": 1.3,
+          "mistakes": [
+            {
+              "answer": 68,
+              "feedback": "That is within 1 standard deviation, on both sides."
+            },
+            {
+              "answer": 34,
+              "feedback": "That is from the mean to 1 standard deviation above."
+            }
+          ]
+        },
+        {
+          "id": "one-tail",
+          "type": "numeric",
+          "skills": ["math.data.bell-curve"],
+          "prompt": "Test scores are normal, with the mean 500 and the standard deviation 100. What percent of the scores are **above 600**?",
+          "answer": 16,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How many lie outside 400 to 600? How many of those are at the top?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "68% are within 1. 32% are outside, and half of them are above.",
+          "difficulty": 2.3,
+          "mistakes": [
+            {
+              "answer": 32,
+              "feedback": "That is both sides together."
+            },
+            {
+              "answer": 34,
+              "feedback": "That is from 500 to 600."
+            },
+            {
+              "answer": 84,
+              "feedback": "Those are the scores below 600."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "The waiting times at a clinic have the mean 9 and the standard deviation 7 minutes. Why can they not be normal?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Where would 2 standard deviations below the mean be?",
+        "What does the histogram look like?"
+      ],
+      "answer": "9 − 14 is −5. In a normal curve, about 16% of the values would be below 2 minutes, and some even below 0. Nobody waits less than 0 minutes. The real data have a high start and a long tail to the right."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you count things that fall into two groups at once."
+    }
+  ]
+}

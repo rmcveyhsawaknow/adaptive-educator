@@ -1,0 +1,199 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "does-it-matter",
+  "title": "Does it matter?",
+  "summary": "Decide if two events are independent.",
+  "skills": ["math.data.events"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-given",
+        "type": "numeric",
+        "skills": ["math.data.events"],
+        "prompt": "50 people bought tea, and 10 of them took sugar. What is the chance of sugar, given tea, in percent?",
+        "answer": 20,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Only the people with tea count.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10 of 50.",
+        "difficulty": 1.3,
+        "mistakes": [
+          {
+            "answer": 10,
+            "feedback": "10 is the count, not the percent."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Does the coin remember?",
+      "body": "You flip a coin five times: heads, heads, heads, heads, heads. “Tails must come now!” says your friend. Does the coin know what it did before?"
+    },
+    {
+      "id": "idea",
+      "type": "text",
+      "title": "When it does not matter",
+      "body": "Two events are **independent** if knowing one does not change the chance of the other: P(A | B) = P(A). The coin has no memory. After five heads, tails still has the chance $\\frac{1}{2}$.",
+      "sources": ["im-g-8"]
+    },
+    {
+      "id": "product",
+      "type": "text",
+      "title": "The test with a product",
+      "body": "For independent events, you may multiply:\n\n**P(A and B) = P(A) × P(B)**\n\nIt works the other way, too. If the product is **not** the chance of “A and B”, the events are not independent.",
+      "sources": ["im-g-8"]
+    },
+    {
+      "id": "test",
+      "type": "example",
+      "title": "Test with numbers",
+      "problem": "60% of the visitors of a museum are adults. 30% of all visitors buy a drink. 18% are adults **and** buy a drink. Is it independent?",
+      "work": ["Product: 0.60 × 0.30 = 0.18.", "The table says 18%, too."],
+      "answer": "Yes. Adults buy drinks as often as children do: 18 of 60 is 30%, the same as for all visitors."
+    },
+    {
+      "id": "depends",
+      "type": "example",
+      "title": "One that matters",
+      "problem": "A bus is late on 15% of all days, but on 30% of the days with rain. Independent?",
+      "work": ["Compare P(late | rain) with P(late)."],
+      "answer": "No. 30% is not 15%. Rain and being late are linked. This does not prove yet **why**."
+    },
+    {
+      "id": "real",
+      "type": "text",
+      "title": "Almost equal",
+      "body": "In real data, the numbers are almost never exactly equal. 29% and 31% in a small group can be chance. So ask how large the group is, and how large the difference is."
+    },
+    {
+      "id": "try-indep",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "product-both",
+        "type": "numeric",
+        "skills": ["math.data.events"],
+        "prompt": "Two machines work independently. One stops on 10% of the days, and the other one on 20%. On what percent of the days do **both** stop?",
+        "answer": 2,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "They are independent. So you may multiply.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.10 × 0.20 = 0.02.",
+        "difficulty": 1.8,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "Do not add. Both on the same day is rarer than one alone."
+          },
+          {
+            "answer": 200,
+            "feedback": "10% is 0.10, and 20% is 0.20."
+          },
+          {
+            "answer": 0.02,
+            "feedback": "That is a decimal. How much is it in percent?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "coin-memory",
+          "type": "choice",
+          "skills": ["math.data.events"],
+          "prompt": "A fair coin showed heads four times in a row. What is the chance of heads now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{1}{2}$"
+            },
+            {
+              "id": "b",
+              "text": "Less than $\\frac{1}{2}$",
+              "feedback": "The coin has no memory."
+            },
+            {
+              "id": "c",
+              "text": "More than $\\frac{1}{2}$",
+              "feedback": "The coin has no memory."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Does the coin change after a flip?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The flips are independent.",
+          "difficulty": 1.3
+        },
+        {
+          "id": "indep-table",
+          "type": "choice",
+          "skills": ["math.data.events"],
+          "prompt": "Of 60 students with glasses, 24 play an instrument. Of 90 without glasses, 36 do. Are glasses and playing independent in this group?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No, because 36 is more than 24",
+              "feedback": "The groups are not equally large. Compare the shares."
+            },
+            {
+              "id": "b",
+              "text": "Yes, because both shares are 40%"
+            },
+            {
+              "id": "c",
+              "text": "No, because 60 and 90 are different",
+              "feedback": "The size of the groups does not matter. Compare the shares."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which share of each group plays an instrument?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "24 of 60 is 40%, and 36 of 90 is 40%.",
+          "difficulty": 2.3
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You draw two cards one after the other, **without** putting the first one back. Are “first card is an ace” and “second card is an ace” independent?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "How many cards and aces are left after the first ace?",
+        "How many if the first card was not an ace?"
+      ],
+      "answer": "No. After an ace, 3 aces are left among 51 cards. After another card, 4 aces are left among 51. So the first card changes the chance for the second. If you put the card back and mix, they are independent."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, you measure a candle, fit a line, and test two kinds of wicks."
+    }
+  ]
+}

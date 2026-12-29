@@ -1,0 +1,180 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-way-tables",
+  "title": "Two questions, one table",
+  "summary": "Read shares from a two-way table.",
+  "skills": ["math.data.two-way-tables"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-bell",
+        "type": "numeric",
+        "skills": ["math.data.bell-curve"],
+        "prompt": "A normal curve has the mean 20 and the standard deviation 3. What percent of the values are between 17 and 23?",
+        "answer": 68,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "How far are 17 and 23 from the mean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both are 1 standard deviation from the mean.",
+        "difficulty": 1.8,
+        "mistakes": [
+          {
+            "answer": 95,
+            "feedback": "That is within 2: 14 to 26."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who is right?",
+      "body": "“Most students who walk to school are in grade 9.” “No, students in grade 12 are more likely to walk!” Both used the same table. Can both be right?"
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "The table",
+      "image": {
+        "src": "media/walk-or-ride.svg",
+        "alt": "A table with walks, rides and all. Grade 9: 30, 70, 100. Grade 12: 20, 30, 50. All: 50, 100, 150."
+      },
+      "body": "150 students were asked. The numbers are made up. This is a **two-way table**. It sorts each person by two questions at once.",
+      "sources": ["im-a1-3"]
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Three kinds of shares",
+      "body": "You can compare a count with three different totals:\n\n- **Joint:** with all people. 30 of 150, or 20%, are in grade 9 and walk.\n\n- **Marginal:** a total at the edge. 50 of 150, or about 33%, walk.\n\n- **Conditional:** with one row or one column only. Of the 100 in grade 9, 30 walk: 30%."
+    },
+    {
+      "id": "both",
+      "type": "example",
+      "title": "Two questions that sound alike",
+      "problem": "Who is right in the quarrel?",
+      "work": [
+        "Of all who walk, 30 of 50 are in grade 9: 60%. The first one is right.",
+        "Of grade 9, 30 of 100 walk: 30%. Of grade 12, 20 of 50 walk: 40%. The second one is right, too."
+      ],
+      "answer": "Both. They took different totals. Grade 9 has more walkers because it has more students."
+    },
+    {
+      "id": "link",
+      "type": "text",
+      "title": "Is there a link?",
+      "body": "Is there a link between grade and walking? Compare the rows with each other: 30% and 40%. They differ, so in this group there is a link. If all rows had the same percent, there would be none.",
+      "sources": ["im-a1-3"]
+    },
+    {
+      "id": "try-table",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "grade-12-rides",
+        "type": "numeric",
+        "skills": ["math.data.two-way-tables"],
+        "prompt": "Look at the table again: 30 of 50 students in grade 12 ride. What percent of **grade 12** ride?",
+        "answer": 60,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Which total belongs to grade 12?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 of 50.",
+        "difficulty": 1.8,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "You took all 150. Take only grade 12."
+          },
+          {
+            "answer": 30,
+            "feedback": "30 is the count, not the percent. That is also the share of all who ride."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "joint-easy",
+          "type": "numeric",
+          "skills": ["math.data.two-way-tables"],
+          "prompt": "200 people were asked. 50 of them have a car **and** a bike. What percent of all people is that?",
+          "answer": 25,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Compare with all people.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "50 of 200.",
+          "difficulty": 1.3,
+          "mistakes": [
+            {
+              "answer": 50,
+              "feedback": "50 is the count, not the percent."
+            }
+          ]
+        },
+        {
+          "id": "missing-cell",
+          "type": "numeric",
+          "skills": ["math.data.two-way-tables"],
+          "prompt": "80 cooks were asked: 48 like rice best, and the rest like noodles best. 30 of the 80 are women. 18 of the women like rice best. How many men like noodles best?",
+          "answer": 20,
+          "hints": [
+            {
+              "text": "Draw the table, and fill in the totals first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Men: 50. Men who like rice best: 48 − 18 = 30. 50 − 30 = 20.",
+          "difficulty": 2.3,
+          "mistakes": [
+            {
+              "answer": 30,
+              "feedback": "Those are the men who like rice best."
+            },
+            {
+              "answer": 32,
+              "feedback": "Those are all who like noodles best."
+            },
+            {
+              "answer": 12,
+              "feedback": "Those are the women who like noodles best."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A paper writes: “60% of all accidents happen within 10 miles of home. So long trips are safer.” What is wrong?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Of what total are the 60%?", "Where do people drive most?"],
+      "answer": "The 60% are a share of the accidents, not of the trips. Most driving happens near home, so most accidents do, too. To compare, you need the accidents **for each** mile driven, near home and far away."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you use “and”, “or” and “not” for chances."
+    }
+  ]
+}
