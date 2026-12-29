@@ -1,10 +1,10 @@
 # Review of Welcome to the workshop
 
 - Verdict: passed
-- Fingerprint: 9064e1b66280540f
+- Fingerprint: 32ad2d198e9d7b50
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/212#issuecomment-8133594330
+- Owner sign-off: missing for the safety changes of 2026-12-29. For the text before them: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/212#issuecomment-8133594330
 
 ## Points
 
@@ -22,16 +22,17 @@
 
 ## Found and fixed
 
-| Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
-| Both labs | The breaker and the welder could be switched on, and nothing stopped the learner | Fix first | [#341](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/341) |
-| The questions with the picture of the shop | They could be taken to mean the room | Can wait | [#341](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/341) |
+| Place                                      | What was wrong                                                                   | Level     | Fixed in                                                              |
+| ------------------------------------------ | -------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------- |
+| Both labs                                  | The breaker and the welder could be switched on, and nothing stopped the learner | Fix first | [#341](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/341) |
+| The questions with the picture of the shop | They could be taken to mean the room                                             | Can wait  | [#341](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/341) |
 
 ## Not checked
 
 - No shop teacher has read the course.
-- A learner can miss three of the six safety questions in the assessment and still pass, if everything else is right.
-- In `cut-in-order`, a line on the loose board counts too. The room explains what to do next.
+- A learner can miss four of the seven questions on hazards and signs in the assessment and still pass, if everything else is right. The floors ask for at least one right answer on each of the two.
+- In `cut-in-order`, a line on one board and another board in the vise both count. The room explains what to do next.
+- The lab `walk-the-shop` says that the breaker feeds the shop, and the room says that it feeds the practice board. That needs a change in the room, [#1076](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1076).
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
@@ -39,3 +40,4 @@
 
 - 2026-12-28: `course.json` now names two people who use what the course teaches. Both fit the course, and nothing else has changed. No safety sentence has changed, so the sign-off of the owner still holds.
 - 2026-12-29: two lesson steps, a first lab stage and a test task with the model of a vise. Everything that changed was read again, the new sources were opened, and the whole course was played again in 3D and in flat view. No safety sentence, hazard or safe setting has changed, so the sign-off of the owner still holds. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/212#issuecomment-8173173170).
+- 2026-12-29: gaps of [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. What is left is named there or under “Not checked”. In `walk-the-shop`, new hazards stop each close look without safety glasses. In `cut-in-order`, the line may be drawn before or after the board goes into the vise, and a board that is cut too short is noticed. The question `saw-job` no longer tells children to sweep up fine dust. The new question `two-hazards` has two right answers, and the check has floors. Both labs were played without the glasses, in both orders, and with boards cut too short and too long. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. **Safety sentences and hazards changed, and the owner’s sign-off for them is still missing.** It belongs on [#212](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/212). The sign-off linked above covers only the text before this change.

@@ -1,16 +1,16 @@
 # Review of Frame a wall
 
 - Verdict: passed
-- Fingerprint: 169176ab131f3b13
+- Fingerprint: e0db8baf3fc86f0f
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/317#issuecomment-8166438704
+- Owner sign-off: missing for the safety changes of 2026-12-29. For the text before them: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/317#issuecomment-8166438704
 
 ## Points
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. A few right facts go beyond their source. They are named in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/317#issuecomment-8166683525)
 - [x] Every answer, wrong option, number and lab range was worked out again
-- [x] Every standard named is taught and tested, and quoted only where its license allows. RST.6-8.4, RST.9-10.3, 5.NF.A.2 and 6.RP.A.3
+- [x] Every standard named is taught and tested, and quoted only where its license allows. RST.6-8.4, RST.9-10.3, 5.NF.A.2, 6.RP.A.3.c and 6.RP.A.3.d
 - [x] Reading level, text length and new words fit the age band. Grade 0.8 to 1.5 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. Picking up the drill without glasses and using it before looking at the bit were tried, and are stopped
@@ -22,8 +22,8 @@
 
 ## Found and fixed
 
-| Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
+| Place                                                         | What was wrong                                                                              | Level     | Fixed in                                                              |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------- |
 | `lessons/what-the-wood-can-take`, `recall-hole`, `check-hole` | The page cited for the edge of a hole and for a hole beside a notch says nothing about them | Fix first | [#797](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/797) |
 
 The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/317#issuecomment-8166683525).
@@ -32,8 +32,9 @@ The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No carpenter or building inspector has read the course.
+- The room says that the marks of the small frame are at 0, 24, 48 and 72 inches, and that a panel reaches from 0 to 48. But 0 is the middle of the first stud, not its edge. That needs a change in the room, [#1076](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1076).
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
 ## Later changes
 
-None.
+- 2026-12-29: gaps of [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. What is left is named there or under “Not checked”. In `a-wall-for-the-shed` and the task `check-frame-task`, a frame that leans or has the wrong spacing no longer counts when the screws go in. The feedback says how to take them out again, which was played. The goal of the lab speaks of nails, screws and the building code, and the step `edge` says what keeps nails away from a cable. Both were compared with their new sources. The course now names parts c and d of 6.RP.A.3, not all of it. The new question `check-which-pass` has several right answers, and the check has floors. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. **Safety sentences and hazards changed, and the owner’s sign-off for them is still missing.** It belongs on [#317](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/317). The sign-off linked above covers only the text before this change.

@@ -1,10 +1,10 @@
 # Review of Welding
 
 - Verdict: passed
-- Fingerprint: d51b789344acef30
+- Fingerprint: b46837e91a9ce904
 - Reviewed: 2026-12-27
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/54#issuecomment-8132781607
+- Owner sign-off: missing for the safety changes of 2026-12-29. For the text before them: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/54#issuecomment-8132781607
 
 ## Points
 
@@ -22,13 +22,13 @@
 
 ## Found and fixed
 
-| Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
-| `labs/three-beads` and the task | Welding with the extractor off was accepted | Fix first | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/54#issuecomment-8130916028) |
-| `labs/three-beads` and the task | The learner could pick up hot plates | Fix first | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/54#issuecomment-8130916028) |
-| `lessons/read-the-puddle`, `watch` | No source said where to look. Now a Lincoln manual | Fix first | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/54#issuecomment-8130916028) |
-| `lessons/set-the-machine`, `clamp` | The sentence on a loose clamp was not in its source | Fix first | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/54#issuecomment-8130916028) |
-| The weld score | The room marked down the speed that the course asks for | Fix first | [#187](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/187) |
+| Place                              | What was wrong                                          | Level     | Fixed in                                                                                          |
+| ---------------------------------- | ------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------- |
+| `labs/three-beads` and the task    | Welding with the extractor off was accepted             | Fix first | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/54#issuecomment-8130916028) |
+| `labs/three-beads` and the task    | The learner could pick up hot plates                    | Fix first | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/54#issuecomment-8130916028) |
+| `lessons/read-the-puddle`, `watch` | No source said where to look. Now a Lincoln manual      | Fix first | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/54#issuecomment-8130916028) |
+| `lessons/set-the-machine`, `clamp` | The sentence on a loose clamp was not in its source     | Fix first | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/54#issuecomment-8130916028) |
+| The weld score                     | The room marked down the speed that the course asks for | Fix first | [#187](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/187)                             |
 
 ## Not checked
 
@@ -39,3 +39,4 @@
 ## Later changes
 
 - 2026-12-28: a study model of a MIG gun in two lessons, in the lab “Three beads” and in the test, and one industry example. The model has [its own review](models/mig-gun.md). The lessons, labs and tasks were played again in 3D and in the flat view, the new sources were opened, and the numbers of the example were worked out again. No safety sentence has changed, so the sign-off of the owner still holds.
+- 2026-12-29: gaps of [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. What is left is named there or under “Not checked”. New text says how to treat the gas bottle and what makes small holes in a bead. Both were compared with their new sources, OSHA 1926.350, Miami University and Miller. The lab `three-beads` and the task `weld-to-plan` now end with a look that counts only when the welder is off and the last bead is good. In both, and in `ready-to-weld`, the current has to stay right. The question `check-bead-wide` has a new picture, `check-before-arc` is new, and the check has floors. The lab `three-beads` and the task were played with a spoiled last bead and with the welder on at the end, and both are noticed. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. **Safety sentences and hazards changed, and the owner’s sign-off for them is still missing.** It belongs on [#54](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/54). The sign-off linked above covers only the text before this change.

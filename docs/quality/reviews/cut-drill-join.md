@@ -1,10 +1,10 @@
 # Review of Cut, drill and join
 
 - Verdict: passed
-- Fingerprint: 210f93504b8f2b67
+- Fingerprint: 7fdddb6330f0a85a
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/313#issuecomment-8168809756
+- Owner sign-off: missing for the safety changes of 2026-12-29. For the text before them: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/313#issuecomment-8168809756
 
 ## Points
 
@@ -14,7 +14,7 @@
 - [x] Reading level, text length and new words fit the age band. Grade 0.1 to 1.2 by Flesch-Kincaid. See the [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/313#issuecomment-8164379577)
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. Band saw, breaker and welder were tried, and each is stopped
-- [x] Assessment items cover every skill at three difficulties, and none gives away another. Four to seven questions for each of the four skills, with two tasks
+- [x] Assessment items cover every skill at three difficulties, and none gives away another, apart from one pair named under “Not checked”. Four to seven questions for each of the four skills, with two tasks
 - [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
 - [x] The whole course was finished in 3D
 - [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
@@ -22,18 +22,20 @@
 
 ## Found and fixed
 
-| Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
-| Both labs | the band saw, the breaker and the welder could be switched on | Fix first | [#821](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/821) |
-| Lab `frame-for-a-playhouse` | a leaning frame could be finished | Fix first | [#821](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/821) |
+| Place                       | What was wrong                                                | Level     | Fixed in                                                              |
+| --------------------------- | ------------------------------------------------------------- | --------- | --------------------------------------------------------------------- |
+| Both labs                   | the band saw, the breaker and the welder could be switched on | Fix first | [#821](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/821) |
+| Lab `frame-for-a-playhouse` | a leaning frame could be finished                             | Fix first | [#821](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/821) |
 
 ## Not checked
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No one from the trade has read the course.
 - The page behind the source `inspect` came up empty in the reading tool, so it was not compared. What the lesson says is common practice.
+- The question `check-drill-why` says that a bit can catch gloves, which helps with one option of `check-ready-drill`. It can wait.
+- `build-a-planter-box` has no spare boards. After a cut that is too short, the learner has to start again, and the lab says so.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
 ## Later changes
 
-None.
+- 2026-12-29: gaps of [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. What is left is named there or under “Not checked”. In `build-a-planter-box`, new hazards stop the use of a hammer that nobody checked. The boards go on the base in any order, and the feedback on a board that is too short says to start again. In `frame-for-a-playhouse`, safety glasses come first, a new hazard stops carrying studs without them, and the goal speaks of clamps and pilot holes. The task `check-a-cut` has a hazard for a saw that nobody checked. The new question `check-ready-drill` has several right answers, and the check has floors. Both labs were played in other orders, with the screws in a frame that leans, and with a board cut too short. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. **Safety sentences and hazards changed, and the owner’s sign-off for them is still missing.** It belongs on [#313](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/313). The sign-off linked above covers only the text before this change.
