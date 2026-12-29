@@ -1,0 +1,338 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "porch-floor-and-roof",
+  "minutes": 26,
+  "title": "A porch, a floor and a roof",
+  "summary": "Read four sheets, choose the spacing of the joists, cover a hole, cut one pair of rafters on the ground, and divide a stair.",
+  "sources": ["prints", "floor-code", "fall-gear", "fall-duty", "roof-math", "stringers", "stair-code"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "practical.drawings.drawing-set",
+    "practical.framing.floors",
+    "practical.framing.roofs",
+    "practical.framing.stairs",
+    "practical.safety.holes-and-edges"
+  ],
+  "difficulty": 1.7,
+  "goal": "A small house is on paper, and you prepare its frame. The large model on its own stand is there to be looked at.\n\n1. *The floor.* Read in the plan how far the joists reach. They are 2 × 8 boards of the wood from the lesson. Set the *widest* spacing that the table allows.\n2. *The hole.* A stair will go through the floor. Close the hole in the right way before you go on.\n3. *The roof.* Read the section. Set the slope, and work out the rafter from the ridge to the outside of the wall. The rafters lie on the ground, so nobody climbs.\n4. *The stair.* Read the height. Use as few steps as the rule allows: 7 3/4 inches at most for the rise, and 10 inches for the run.\n\nThe table: a 2 × 8 may reach 14 ft 2 in at 12 inches, 12 ft 9 in at 16 inches, 11 ft 8 in at 19.2 inches, and 10 ft 5 in at 24 inches.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Frame of a small house",
+      "equipment": "study-model",
+      "model": "house-frame"
+    },
+    {
+      "id": "drawings",
+      "name": "Set of drawings",
+      "equipment": "drawing-set",
+      "values": {
+        "joist-span": 12,
+        "span": 16,
+        "pitch": 9,
+        "total-rise": 52.5
+      }
+    },
+    {
+      "id": "floor",
+      "name": "Floor frame",
+      "equipment": "floor-frame",
+      "values": {
+        "joist-span": 12
+      }
+    },
+    {
+      "id": "roof",
+      "name": "Pair of rafters on the ground",
+      "equipment": "roof-frame",
+      "values": {
+        "span": 16
+      }
+    },
+    {
+      "id": "stair",
+      "name": "Stair to the porch",
+      "equipment": "stair-frame",
+      "values": {
+        "total-rise": 52.5
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "The large model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "see-through",
+          "instruction": "Set the view of the large model to transparent.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "transparent"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Choose the view in which the skin fades."
+        },
+        {
+          "id": "find-tie",
+          "instruction": "Look closely at the part that keeps the walls from being pushed apart.",
+          "action": "inspect",
+          "target": "model-ceiling-joists",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lies flat, high up between the walls.",
+          "feedback": "What reaches from one wall to the other, and is nailed to the rafters?",
+          "find": true
+        },
+        {
+          "id": "model-pitch",
+          "instruction": "The roof of your house is steeper. Set the model to 9 inches up for every 12 across.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "range",
+            "property": "pitch",
+            "min": 9,
+            "max": 9,
+            "unit": "in"
+          },
+          "hint": "The model works out how high the ridge gets.",
+          "feedback": "Set it to 9 inches."
+        }
+      ]
+    },
+    {
+      "id": "floor-job",
+      "title": "The floor",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-plan",
+          "instruction": "Open the sheet that shows how far the joists reach.",
+          "action": "set",
+          "target": "drawings",
+          "check": {
+            "type": "equals",
+            "property": "sheet",
+            "value": "floor-plan"
+          },
+          "hint": "You look at the house from above.",
+          "feedback": "Which sheet shows how wide the rooms are?"
+        },
+        {
+          "id": "spacing",
+          "instruction": "Set the widest spacing that the table allows.",
+          "action": "set",
+          "target": "floor",
+          "check": {
+            "type": "range",
+            "property": "spacing",
+            "min": 16,
+            "max": 16,
+            "unit": "in"
+          },
+          "hint": "Compare the span in the plan with each number for the 2 × 8.",
+          "feedback": "The joists reach 12 feet. Which is the widest spacing that allows this?",
+          "stays": true
+        },
+        {
+          "id": "cover",
+          "instruction": "Close the hole in the floor so that nobody can fall in.",
+          "action": "set",
+          "target": "floor",
+          "check": {
+            "type": "equals",
+            "property": "opening",
+            "value": "marked-cover"
+          },
+          "hint": "It has to be strong, fastened, and easy to see.",
+          "feedback": "Can somebody push it away, or take it for a part of the floor?",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "roof-job",
+      "title": "The roof",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-section",
+          "instruction": "Open the sheet that shows the slope of the roof.",
+          "action": "set",
+          "target": "drawings",
+          "check": {
+            "type": "equals",
+            "property": "sheet",
+            "value": "roof-detail"
+          },
+          "hint": "You can’t see a slope from above.",
+          "feedback": "Which sheet shows the roof from the side?"
+        },
+        {
+          "id": "slope",
+          "instruction": "Set the slope from the drawing.",
+          "action": "set",
+          "target": "roof",
+          "check": {
+            "type": "range",
+            "property": "pitch",
+            "min": 9,
+            "max": 9,
+            "unit": "in"
+          },
+          "hint": "The drawing says how many inches up for every 12 across.",
+          "feedback": "Read the slope on the sheet again.",
+          "stays": true
+        },
+        {
+          "id": "rafter",
+          "instruction": "Set the length of the rafter.",
+          "action": "set",
+          "target": "roof",
+          "check": {
+            "type": "range",
+            "property": "rafter",
+            "min": 119.875,
+            "max": 120.125,
+            "unit": "in"
+          },
+          "hint": "For “9 in 12”, a rafter needs 15 inches for each foot of run. The run is half of the width.",
+          "feedback": "Take half of the width in feet, and multiply it by 15 inches.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "stair-job",
+      "title": "The stair",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-stair",
+          "instruction": "Open the sheet that shows the height of the stair.",
+          "action": "set",
+          "target": "drawings",
+          "check": {
+            "type": "equals",
+            "property": "sheet",
+            "value": "stair-detail"
+          },
+          "hint": "The stair has a sheet of its own.",
+          "feedback": "Look for the sheet of the stair."
+        },
+        {
+          "id": "risers",
+          "instruction": "Set the number of steps.",
+          "action": "set",
+          "target": "stair",
+          "check": {
+            "type": "range",
+            "property": "risers",
+            "min": 7,
+            "max": 7
+          },
+          "hint": "Divide the height by 7.75, and round up.",
+          "feedback": "Divide 52.5 by 7.75. You can’t build a part of a step.",
+          "stays": true
+        },
+        {
+          "id": "rise",
+          "instruction": "Set the height of each step.",
+          "action": "set",
+          "target": "stair",
+          "check": {
+            "type": "range",
+            "property": "rise",
+            "min": 7.4375,
+            "max": 7.5625,
+            "unit": "in"
+          },
+          "hint": "Divide the height by the number of steps.",
+          "feedback": "All steps share the whole height equally.",
+          "stays": true
+        },
+        {
+          "id": "run",
+          "instruction": "Set the depth of each step.",
+          "action": "set",
+          "target": "stair",
+          "check": {
+            "type": "range",
+            "property": "run",
+            "min": 10,
+            "max": 10,
+            "unit": "in"
+          },
+          "hint": "The rule asks for 10 inches.",
+          "feedback": "The depth has to be 10 inches.",
+          "stays": true
+        },
+        {
+          "id": "check-last",
+          "instruction": "Look over the stair. Is the last step the same as the others?",
+          "action": "inspect",
+          "target": "stair",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the top step.",
+          "given": [
+            {
+              "target": "stair",
+              "check": {
+                "type": "range",
+                "property": "rise",
+                "min": 7.4375,
+                "max": 7.5625,
+                "unit": "in"
+              },
+              "feedback": "The steps do not share the height equally yet."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "open-slope",
+      "name": "Working beside an open hole",
+      "severity": "danger",
+      "teaching": "Somebody can step into the hole. Fasten a marked cover over it first.",
+      "rule": {
+        "type": "require-before",
+        "step": "cover",
+        "before": "slope"
+      },
+      "sources": ["fall-gear", "fall-duty"]
+    },
+    {
+      "id": "open-rafter",
+      "name": "Working beside an open hole",
+      "severity": "danger",
+      "teaching": "Somebody can step into the hole. Fasten a marked cover over it first.",
+      "rule": {
+        "type": "require-before",
+        "step": "cover",
+        "before": "rafter"
+      },
+      "sources": ["fall-gear", "fall-duty"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.5,
+      "order": 0.2,
+      "safety": 0.3,
+      "time": 0
+    },
+    "targetMinutes": 24,
+    "passScore": 0.75
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "steps-that-are-all-the-same",
+  "title": "Steps that are all the same",
+  "summary": "Divide a height into equal steps that a foot can trust.",
+  "skills": ["practical.framing.stairs"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-raf",
+        "type": "numeric",
+        "skills": ["practical.framing.roofs"],
+        "prompt": "The slope is “6 in 12”. The run is 10 feet. How many inches does the roof rise?",
+        "answer": 60,
+        "unit": "in",
+        "hints": [
+          {
+            "text": "How much for one foot?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It rises 6 inches for each foot of run. 10 × 6 = 60.",
+        "difficulty": 1.2,
+        "sources": ["roof-math"],
+        "mistakes": [
+          {
+            "answer": 120,
+            "feedback": "This is the run in inches."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Your foot counts along",
+      "body": "Go down a stair in the dark. Your foot knows where the next step is, although you can’t see it. Now make a single step half an inch higher than the others. Most people trip on it. Why?"
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Rise and run of a step",
+      "body": "After two steps, your body expects that the third one is the same. So the rule is: **all steps of a stair are the same.**\n\n- The **rise** is the height of one step.\n- The **run** is the depth of one step, from front to front.\n\nMany US towns allow a rise of 7 3/4 inches at most, and a run of 10 inches or more. The highest step of a stair may differ from the lowest one by 3/8 inch at most. Other towns and countries have other numbers. Ask for the ones that count where you build.",
+      "sources": ["stair-code"]
+    },
+    {
+      "id": "divide",
+      "type": "image",
+      "title": "Divide the height",
+      "image": {
+        "src": "media/steps.svg",
+        "alt": "Side view of a stair with 5 steps. Each is 7 inches high. Together they climb 35 inches. The fifth step ends on the floor."
+      },
+      "body": "You can’t choose the rise freely. The steps have to share the *whole* height, from floor to floor:\n\n1. Divide the height by 7 3/4 inches, the highest step allowed.\n2. Round *up* to a whole number. This is the number of steps.\n3. Divide the height by this number. This is the rise of each step.",
+      "sources": ["stringers"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "From the ground to the floor it is 35 inches. How many steps, and how high is each one?",
+      "work": ["35 ÷ 7.75 is about 4.5.", "Half a step does not exist. Round up: 5 steps.", "35 ÷ 5 = 7."],
+      "answer": "5 steps, each 7 inches high.",
+      "sources": ["stringers", "stair-code"]
+    },
+    {
+      "id": "look-steps",
+      "type": "scene",
+      "title": "One tread fewer",
+      "cue": "show",
+      "target": "house-frame",
+      "model": "house-frame",
+      "view": "complete",
+      "step": "steps",
+      "body": "Count the treads, the boards that you step on. There are only four, although the stair has five rises. The *floor* is the last step. So a stair always has one tread fewer than rises. Then four runs of 10 inches make the stair 40 inches long.",
+      "sources": ["stringers"]
+    },
+    {
+      "id": "drop",
+      "type": "text",
+      "title": "The thickness of a tread",
+      "body": "The boards on the sides, cut like the teeth of a saw, are the **stringers**. Here comes the mistake that many people make once: they cut all teeth the same, and then put the treads on top.\n\nEach tread lifts its step by its own thickness. In the middle, this does no harm. But the *first* step gets too high, and the last one too low. So cut the bottom of the stringer off by the thickness of one tread. Think of the floor covering, too, at the bottom and at the top.",
+      "sources": ["stringers"]
+    },
+    {
+      "id": "try-divide",
+      "type": "check",
+      "title": "Divide it",
+      "item": {
+        "id": "stair-60",
+        "type": "numeric",
+        "skills": ["practical.framing.stairs"],
+        "prompt": "From the ground to a porch it is 45 inches. A step may be 7.75 inches high at most, and you want as few steps as you can. How high is each step, in inches?",
+        "answer": 7.5,
+        "unit": "in",
+        "hints": [
+          {
+            "text": "First find how many steps you need, and round up.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "45 ÷ 7.75 is about 5.8, so you need 6 steps. 45 ÷ 6 = 7.5.",
+        "difficulty": 1.7,
+        "sources": ["stringers", "stair-code"],
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "With 5 steps, each one is 9 inches high. This is more than 7.75."
+          },
+          {
+            "answer": 7.75,
+            "feedback": "Then 6 steps would climb 46.5 inches. The last one would not fit."
+          },
+          {
+            "answer": 5.8,
+            "feedback": "This is the number of steps before you round up."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "stair-count",
+          "type": "numeric",
+          "skills": ["practical.framing.stairs"],
+          "prompt": "A stair has 9 rises, and each is 7 inches high. How many inches does it climb?",
+          "answer": 63,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "All rises together make the height.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "9 × 7 = 63.",
+          "difficulty": 1.2,
+          "sources": ["stringers"],
+          "mistakes": [
+            {
+              "answer": 56,
+              "feedback": "You counted the treads. All 9 rises count."
+            }
+          ]
+        },
+        {
+          "id": "stair-long",
+          "type": "numeric",
+          "skills": ["practical.framing.stairs"],
+          "prompt": "A stair has 14 rises. Each tread has a run of 10 inches. How many inches long is the stair on the floor below?",
+          "answer": 130,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "How many treads does it have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There is one tread fewer than rises: 13. 13 × 10 = 130.",
+          "difficulty": 2.2,
+          "sources": ["stringers"],
+          "mistakes": [
+            {
+              "answer": 140,
+              "feedback": "The upper floor is the last step. So there are 13 treads."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-even",
+      "type": "check",
+      "title": "Even or not?",
+      "item": {
+        "id": "last-step",
+        "type": "choice",
+        "skills": ["practical.framing.stairs"],
+        "prompt": "Look at the stair. It climbs 36 1/2 inches. What is the best way to put it right?",
+        "image": {
+          "src": "media/t-steps.svg",
+          "alt": "Side view of a stair with 5 steps. Four are 7 inches high. The last one is 8 1/2 inches high. Together they climb 36 1/2 inches."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Put a mat on the last step.",
+            "feedback": "The steps stay uneven, and the mat can slip."
+          },
+          {
+            "id": "b",
+            "text": "Make all five steps 7.3 inches high."
+          },
+          {
+            "id": "c",
+            "text": "Make the first step 8 1/2 inches high, too.",
+            "feedback": "Then two steps are wrong, and the stair is too high."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What has to be true for all the steps?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "36.5 ÷ 5 = 7.3. All steps share the height equally.",
+        "difficulty": 1.7,
+        "sources": ["stair-code", "stringers"]
+      },
+      "others": [
+        {
+          "id": "three-eighths",
+          "type": "choice",
+          "skills": ["practical.framing.stairs"],
+          "prompt": "The steps of a stair are 7, 7, 7 and 7 3/4 inches high. The largest difference that the rule allows is 3/8 inch. Is this stair all right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No."
+            },
+            {
+              "id": "b",
+              "text": "Yes, because no step is higher than 7 3/4 inches.",
+              "feedback": "Each one alone is fine, but they differ too much."
+            },
+            {
+              "id": "c",
+              "text": "Yes, because three of them are the same.",
+              "feedback": "All of them have to fit."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Compare the highest step with the lowest one.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "7 3/4 − 7 = 3/4, and this is more than 3/8.",
+          "difficulty": 1.2,
+          "sources": ["stair-code"]
+        },
+        {
+          "id": "drop-first",
+          "type": "choice",
+          "skills": ["practical.framing.stairs"],
+          "prompt": "All teeth of the stringers are 7 inches high. The treads are 1 inch thick, and nothing was cut off at the bottom. How high are the steps after the treads are on?",
+          "options": [
+            {
+              "id": "a",
+              "text": "All of them are 7 inches high.",
+              "feedback": "Only those between two treads stay the same."
+            },
+            {
+              "id": "b",
+              "text": "All of them are 8 inches high.",
+              "feedback": "Between two treads, both are 1 inch higher. So nothing changes there."
+            },
+            {
+              "id": "c",
+              "text": "The first is 8 inches, and the last is 6."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is below the first step? What is on top of the last one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The first tread lifts the first step to 8 inches. The upper floor gets no tread, so the last step is only 6 inches. Between them it stays 7.",
+          "difficulty": 2.2,
+          "sources": ["stringers"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A stair needs a hole in the floor. And a hole in a floor is one of the great dangers on a site. Go on with “Holes and edges”."
+    }
+  ]
+}

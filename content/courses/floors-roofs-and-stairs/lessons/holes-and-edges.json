@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "holes-and-edges",
+  "title": "Holes and edges",
+  "summary": "Spot a place where someone could fall, and know what has to be there before the work goes on.",
+  "skills": ["practical.safety.holes-and-edges"],
+  "modalities": ["read", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-steps",
+        "type": "choice",
+        "skills": ["practical.framing.stairs"],
+        "prompt": "From floor to floor it is 100 inches. A step may be 7.75 inches high at most. How many steps do you need at least?",
+        "options": [
+          {
+            "id": "a",
+            "text": "12",
+            "feedback": "100 ÷ 12 is about 8.3. This is too high."
+          },
+          {
+            "id": "b",
+            "text": "13"
+          },
+          {
+            "id": "c",
+            "text": "14",
+            "feedback": "It would work, but 13 are enough."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Divide, and round up.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "100 ÷ 7.75 is about 12.9. Round up to 13.",
+        "difficulty": 1.7,
+        "sources": ["stringers", "stair-code"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Just a sheet of plywood",
+      "body": "The floor is done, and the hole for the stair is open. To keep the wind out, someone lays a sheet of plywood over it. An hour later, Jonas walks by, sees a loose sheet, and lifts it to carry it away. He walks forward with the sheet in front of him. What happens next?"
+    },
+    {
+      "id": "cover",
+      "type": "text",
+      "title": "Three marks of a cover",
+      "body": "A hole in a floor or a roof needs a **cover** or a **rail** around it. A good cover has three marks:\n\n- It is *strong*. It can hold twice the weight of the people and things that may be on it at one time.\n- It is *fastened*, so that nobody can push it away by mistake, and no wind can lift it.\n- It is *marked*, in a bright color or with the word HOLE or COVER.\n\nA loose sheet is worse than an open hole, because it looks like a floor.",
+      "sources": ["fall-gear", "fall-duty"]
+    },
+    {
+      "id": "edges",
+      "type": "text",
+      "title": "Six feet",
+      "body": "A floor without walls has open **edges**. In the US, builders need protection when they could fall **6 feet** or more. There are three common ways:\n\n1. a *guardrail*, about 42 inches high, with a second rail halfway up\n2. a *net* below\n3. a *harness* with a line to an anchor that is strong enough\n\nIt is the employer’s job to provide this. Before you go up, somebody trained shows you how it works.",
+      "sources": ["fall-duty", "fall-gear", "roofers"]
+    },
+    {
+      "id": "stair-site",
+      "type": "text",
+      "title": "Stairs and weather",
+      "body": "A new stair is a danger, too, as long as it is not finished. A stair with four steps or more, or one that rises more than 30 inches, needs a handrail, and a rail along each open side.\n\nAnd weather counts: wind, rain and ice make a roof much more dangerous.",
+      "sources": ["site-stairs", "roofers"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The floor of a house is 9 feet above the ground. The walls are not up yet. In the middle is a stair hole, covered with plywood that is nailed down and says HOLE. May the crew work here?",
+      "work": [
+        "The hole: strong, fastened and marked. This is fine.",
+        "The edges: 9 feet is more than 6 feet. There is no rail, no net and no harness."
+      ],
+      "answer": "Not yet. The edges need protection first.",
+      "sources": ["fall-duty", "fall-gear"]
+    },
+    {
+      "id": "try-cover",
+      "type": "check",
+      "title": "The sheet on the floor",
+      "item": {
+        "id": "loose-sheet",
+        "type": "choice",
+        "skills": ["practical.safety.holes-and-edges"],
+        "prompt": "You see a sheet of plywood that lies loose on a new floor. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Lift it, to see what is below.",
+            "feedback": "If it covers a hole, you walk right into it."
+          },
+          {
+            "id": "b",
+            "text": "Walk across it. It holds a person.",
+            "feedback": "It can slide away under you."
+          },
+          {
+            "id": "c",
+            "text": "Stay off it, and ask what it covers."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What could be below it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A loose sheet may hide a hole. If it does, it has to be fastened and marked before anybody goes on.",
+        "difficulty": 1.7,
+        "sources": ["fall-gear"]
+      },
+      "others": [
+        {
+          "id": "mark-word",
+          "type": "choice",
+          "skills": ["practical.safety.holes-and-edges"],
+          "prompt": "A cover over a hole is strong and screwed down. What is still missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a bright color, or the word HOLE"
+            },
+            {
+              "id": "b",
+              "text": "a carpet",
+              "feedback": "Then nobody sees that there is a hole."
+            },
+            {
+              "id": "c",
+              "text": "a second cover",
+              "feedback": "It is strong enough already."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How does the next crew know?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The next crew has to know that this is not just a part of the floor.",
+          "difficulty": 1.2,
+          "sources": ["fall-gear"]
+        },
+        {
+          "id": "twice",
+          "type": "numeric",
+          "skills": ["practical.safety.holes-and-edges"],
+          "prompt": "Two people of 180 pounds each may stand on a cover together, with 40 pounds of tools. How many pounds does the cover have to hold at least?",
+          "answer": 800,
+          "unit": "lb",
+          "hints": [
+            {
+              "text": "Add everything up first. What does the rule say then?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "180 + 180 + 40 = 400 pounds. Twice this is 800.",
+          "difficulty": 2.2,
+          "sources": ["fall-gear"],
+          "mistakes": [
+            {
+              "answer": 400,
+              "feedback": "This is the weight itself. The cover has to hold twice as much."
+            },
+            {
+              "answer": 440,
+              "feedback": "You took the tools twice, but the people only once."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-edge",
+      "type": "check",
+      "title": "Up on the floor",
+      "item": {
+        "id": "which-first",
+        "type": "choice",
+        "skills": ["practical.safety.holes-and-edges"],
+        "prompt": "A floor is 11 feet above the ground and has no walls yet. The boss says: “You only have to sweep it. Stay away from the edge.” What is missing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "protection at the edges"
+          },
+          {
+            "id": "b",
+            "text": "a better broom",
+            "feedback": "You could fall with any broom."
+          },
+          {
+            "id": "c",
+            "text": "nothing, because it takes only ten minutes",
+            "feedback": "It takes one second to fall."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Compare 11 feet with the rule.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From 6 feet on, builders need a rail, a net or a harness, also for a short job.",
+        "difficulty": 1.7,
+        "sources": ["fall-duty"]
+      },
+      "others": [
+        {
+          "id": "mid-rail",
+          "type": "choice",
+          "skills": ["practical.safety.holes-and-edges"],
+          "prompt": "Where does the second rail of a guardrail go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "right below the top rail",
+              "feedback": "Then someone can slip through further down."
+            },
+            {
+              "id": "b",
+              "text": "halfway up"
+            },
+            {
+              "id": "c",
+              "text": "on the floor",
+              "feedback": "There it does not stop a person."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where could a person slip through?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It closes the gap between the floor and the top rail.",
+          "difficulty": 1.2,
+          "sources": ["fall-gear"]
+        },
+        {
+          "id": "windy",
+          "type": "choice",
+          "skills": ["practical.safety.holes-and-edges"],
+          "prompt": "The crew has harnesses and good anchors. In the morning, there is ice on the roof. What is the best plan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Go up. The harness catches you.",
+              "feedback": "A harness stops a fall. It does not stop you from slipping, and even a short fall can hurt you."
+            },
+            {
+              "id": "b",
+              "text": "Send up only the most careful person.",
+              "feedback": "Ice does not know who is careful."
+            },
+            {
+              "id": "c",
+              "text": "Do work on the ground until the ice is gone."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is there other work to do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "High wind, wet and ice are especially dangerous on a roof. There is always something to cut on the ground.",
+          "difficulty": 2.2,
+          "sources": ["roofers"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now it is your turn. In the lab “A porch, a floor and a roof”, you find the sizes, cover the hole, cut a rafter and divide a stair."
+    }
+  ]
+}

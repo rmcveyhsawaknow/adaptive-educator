@@ -7,6 +7,7 @@ import { library, play } from './play'
 // work has to give full points here, and nobody should pass a trades test without the work of their hands.
 const COURSES = [
   'safe-on-the-site',
+  'floors-roofs-and-stairs',
   'measure-to-a-thousandth',
   'find-the-fault',
   'frame-a-wall',

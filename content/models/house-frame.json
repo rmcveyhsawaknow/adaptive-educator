@@ -1,0 +1,361 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "house-frame",
+  "name": "Frame of a small house",
+  "kind": "other",
+  "summary": "A small house, 16 feet wide, before anything covers its wood. Open it from the roof down, and see what holds up what.",
+  "tilt": 0.35,
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the house"
+  },
+  "groups": [
+    {
+      "id": "roof",
+      "name": "The roof"
+    },
+    {
+      "id": "wall",
+      "name": "The walls"
+    },
+    {
+      "id": "floor",
+      "name": "The floor"
+    },
+    {
+      "id": "steps",
+      "name": "The steps"
+    },
+    {
+      "id": "rest",
+      "name": "The rest"
+    }
+  ],
+  "parts": [
+    {
+      "id": "roof-panels",
+      "name": "Roof panels",
+      "about": "Two large gray slopes. They close the roof, tie the rafters together, and carry the shingles.",
+      "layer": "shell",
+      "group": "roof",
+      "sources": ["fhb-frame"]
+    },
+    {
+      "id": "rafters",
+      "name": "Rafters",
+      "about": "Sloped boards in pairs. Each one runs from the ridge down to a side wall and a foot past it. A notch lets it sit flat on the wall.",
+      "layer": "inside",
+      "group": "roof",
+      "cut": true,
+      "sources": ["fhb-frame", "hd-roof"]
+    },
+    {
+      "id": "ridge",
+      "name": "Ridge board",
+      "about": "The long board at the very top. The upper ends of the rafters meet there, one from each side.",
+      "layer": "inside",
+      "group": "roof",
+      "cut": true,
+      "sources": ["fhb-frame"]
+    },
+    {
+      "id": "ceiling-joists",
+      "name": "Ceiling joists",
+      "about": "Green boards that lie flat across the house, from wall to wall. Each is nailed to a pair of rafters and keeps the walls from being pushed apart.",
+      "layer": "inside",
+      "group": "roof",
+      "cut": true,
+      "sources": ["hd-roof"]
+    },
+    {
+      "id": "walls",
+      "name": "Side walls",
+      "about": "Two walls of upright studs with boards along the top and the bottom. They carry the roof down to the floor frame.",
+      "layer": "inside",
+      "group": "wall",
+      "cut": true,
+      "sources": ["fhb-frame"]
+    },
+    {
+      "id": "door-header",
+      "name": "Header over the door",
+      "about": "A strong board on edge above the doorway in the right wall, with a short stud under each end. It carries what is above the door.",
+      "layer": "inside",
+      "group": "wall",
+      "sources": ["fhb-frame"]
+    },
+    {
+      "id": "floor-panels",
+      "name": "Floor panels",
+      "about": "Wide sheets of plywood on top of the joists. You walk on them, and they keep the joists from tipping over.",
+      "layer": "shell",
+      "group": "floor",
+      "sources": ["fhb-frame"]
+    },
+    {
+      "id": "joists",
+      "name": "Floor joists",
+      "about": "Boards on edge, side by side, 16 inches from middle to middle. Each one reaches from a side wall to the beam in the middle.",
+      "layer": "inside",
+      "group": "floor",
+      "cut": true,
+      "sources": ["fhb-frame", "seattle"]
+    },
+    {
+      "id": "opening-frame",
+      "name": "Header joists",
+      "about": "Two short boards at the ends of the floor opening. They hold the ends of the joist that was cut short, and lead its load to the joists at both sides.",
+      "layer": "inside",
+      "group": "floor",
+      "cut": true,
+      "sources": ["fhb-frame", "seattle"]
+    },
+    {
+      "id": "beam",
+      "name": "Beam and posts",
+      "about": "A thick beam under the middle of the floor, on two posts. The inner ends of all floor joists rest on it.",
+      "layer": "inside",
+      "group": "floor",
+      "cut": true,
+      "sources": ["fhb-frame"]
+    },
+    {
+      "id": "sill",
+      "name": "Sill",
+      "about": "A flat board on top of the foundation, treated so that it does not rot. The wooden frame starts here.",
+      "layer": "inside",
+      "group": "floor",
+      "cut": true,
+      "sources": ["fhb-frame"]
+    },
+    {
+      "id": "hole-cover",
+      "name": "Cover of the opening",
+      "about": "An orange board that is larger than the opening below it. It says HOLE in large white letters.",
+      "layer": "outside",
+      "group": "rest",
+      "sources": ["cfr-fall"]
+    },
+    {
+      "id": "stringers",
+      "name": "Stringers",
+      "about": "Three boards cut like the teeth of a saw. They run up to the doorway and carry the treads.",
+      "layer": "inside",
+      "group": "steps",
+      "sources": ["fhb-stair"]
+    },
+    {
+      "id": "treads",
+      "name": "Treads",
+      "about": "Four flat boards that you step on. The floor of the house is the fifth step.",
+      "layer": "outside",
+      "group": "steps",
+      "sources": ["fhb-stair", "knox"]
+    },
+    {
+      "id": "handrail",
+      "name": "Handrails",
+      "about": "A blue rail on each side of the steps, at the height of your hand.",
+      "layer": "outside",
+      "group": "steps",
+      "sources": ["knox"]
+    },
+    {
+      "id": "foundation",
+      "name": "Foundation",
+      "about": "Two low concrete walls, and two pads under the posts. They bring the weight of the house into the ground.",
+      "layer": "outside",
+      "group": "rest",
+      "cut": true,
+      "sources": ["fhb-frame"]
+    },
+    {
+      "id": "ground",
+      "name": "Ground",
+      "about": "Flat ground around the house.",
+      "layer": "outside",
+      "group": "rest",
+      "cut": true
+    },
+    {
+      "id": "rise-mark",
+      "name": "Mark for the rise",
+      "about": "A red line, straight up from the top of the walls to the ridge. It is 48 inches long.",
+      "layer": "outside",
+      "group": "rest"
+    },
+    {
+      "id": "run-mark",
+      "name": "Mark for the run",
+      "about": "A blue line, level from the middle of the house to the outside of a wall. It is 96 inches long.",
+      "layer": "outside",
+      "group": "rest"
+    }
+  ],
+  "steps": [
+    {
+      "id": "open",
+      "name": "Take off the roof panels",
+      "body": "The panels are off. Now you see six pairs of rafters. They lean against the ridge board, and their lower ends sit on the side walls.",
+      "parts": ["rafters", "ridge", "walls"],
+      "at": 0.125,
+      "sources": ["fhb-frame", "hd-roof"]
+    },
+    {
+      "id": "triangle",
+      "name": "Rise and run",
+      "body": "The run goes level, from the middle of the house to the outside of the wall. The rise goes straight up. For every 12 inches of run, this roof rises 6 inches.",
+      "parts": ["rise-mark", "run-mark", "rafters"],
+      "at": 0.24,
+      "sources": ["hd-roof"]
+    },
+    {
+      "id": "tie",
+      "name": "What ties the walls",
+      "body": "The rafters push the tops of the walls outward. The ceiling joists hold both walls together, so that they stay upright.",
+      "parts": ["ceiling-joists", "rafters", "walls"],
+      "at": 0.38,
+      "sources": ["hd-roof"]
+    },
+    {
+      "id": "floor",
+      "name": "Down to the floor joists",
+      "body": "Roof, walls and floor panels are gone. Each joist rests on the sill at one end, and on the beam at the other end.",
+      "parts": ["joists", "beam", "sill", "foundation"],
+      "at": 0.64,
+      "sources": ["fhb-frame"]
+    },
+    {
+      "id": "opening",
+      "name": "A hole in the floor",
+      "body": "One joist is cut short to leave an opening. Two header joists carry its ends to the joists beside it. The cover is lifted here only to show the frame.",
+      "parts": ["opening-frame", "joists", "hole-cover"],
+      "at": 0.735,
+      "sources": ["seattle", "cfr-fall"]
+    },
+    {
+      "id": "steps",
+      "name": "Five equal steps",
+      "body": "The floor is 35 inches above the ground. Five steps climb it, so each one is 7 inches high. There are only four treads, because the floor is the last step.",
+      "parts": ["stringers", "treads", "handrail"],
+      "at": 0.86,
+      "sources": ["fhb-stair", "knox"]
+    }
+  ],
+  "speed": {
+    "from": 0.035,
+    "to": 0.035
+  },
+  "settings": [
+    {
+      "property": "pitch",
+      "name": "inches up for every 12 inches across",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "value": 6,
+      "unit": "in"
+    }
+  ],
+  "readings": [
+    {
+      "property": "rise",
+      "name": "height of the ridge above the walls",
+      "setting": "pitch",
+      "from": 24,
+      "to": 96,
+      "unit": "in"
+    }
+  ],
+  "facts": [
+    {
+      "text": "The run is half the width of the house. A roof with the same slope gets higher when the house is wider.",
+      "sources": ["hd-roof"]
+    },
+    {
+      "text": "In a floor like this, the end of a joist has to rest on at least 1 1/2 inches of wood or metal.",
+      "sources": ["seattle"]
+    },
+    {
+      "text": "In many US towns, a step may be 7 3/4 inches high at most, and a tread has to be at least 10 inches deep.",
+      "sources": ["knox"]
+    }
+  ],
+  "simplifies": [
+    "The walls at the front and at the back are left out, so that you can look in. A real house has them, and they brace it.",
+    "Nails, metal connectors, and the braces that hold the frame while it is built are left out.",
+    "A real frame is built from the ground up. Here it opens from the roof down.",
+    "The slider changes only the numbers. The roof in the picture always rises 6 inches for every 12.",
+    "The sizes and distances of the boards are one example. A real house follows its drawings and the code of its town.",
+    "The marks for rise and run are drawn at the top of the wall. The rafters lie a little above this line.",
+    "The deep part of the foundation, the insulation, the covering of the walls and the shingles are missing.",
+    "The colors only tell the parts apart."
+  ],
+  "sources": [
+    {
+      "id": "fhb-frame",
+      "title": "Components of a House Frame",
+      "publisher": "Fine Homebuilding",
+      "url": "https://www.finehomebuilding.com/project-guides/framing/components-of-a-house-frame",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Angled framing members that create the shape of the roof are called rafters.",
+        "The board that joins the ends of the rafters at the peak is called the ridge.",
+        "horizontal lengths of lumber placed on edge to span the area between the mudsills and the support beam"
+      ]
+    },
+    {
+      "id": "hd-roof",
+      "title": "Pro Guide to Roof Framing",
+      "publisher": "The Home Depot",
+      "url": "https://www.homedepot.com/c/ah/pro-guide-to-roof-framing/9ba683603be9fa5395fab90188285eb8",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "This prevents the walls from spreading apart.",
+        "The rafter run measures the horizontal distance a single rafter must travel and is the roof span divided by two."
+      ]
+    },
+    {
+      "id": "seattle",
+      "title": "Seattle Residential Code 2021, chapter 5: Floors",
+      "publisher": "Seattle Department of Construction and Inspections",
+      "url": "https://www.seattle.gov/documents/Departments/SDCI/Codes/SeattleResidentialCode/2021SRCChapter5.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Openings in floor framing shall be framed with header and trimmer joists."]
+    },
+    {
+      "id": "knox",
+      "title": "Stairs, handrails and guardrails",
+      "publisher": "Knox County, Tennessee",
+      "url": "https://www.KnoxCounty.org/codes/pdfs/construction_info/Stairs.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["The minimum tread depth shall be 10"]
+    },
+    {
+      "id": "fhb-stair",
+      "title": "Laying Out Basic Stair Stringers",
+      "publisher": "Fine Homebuilding",
+      "url": "https://www.finehomebuilding.com/project-guides/stairs/laying-out-basic-stair-stringers",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["There is always one less tread than there are risers."]
+    },
+    {
+      "id": "cfr-fall",
+      "title": "29 CFR 1926.502, Fall protection systems criteria and practices",
+      "publisher": "Legal Information Institute, Cornell Law School",
+      "url": "https://www.law.cornell.edu/cfr/text/29/1926.502",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "All covers shall be secured when installed so as to prevent accidental displacement by the wind, equipment, or employees."
+      ]
+    }
+  ]
+}

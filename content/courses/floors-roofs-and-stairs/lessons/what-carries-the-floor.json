@@ -1,0 +1,333 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-carries-the-floor",
+  "title": "What carries the floor",
+  "summary": "Follow the load of a floor down to the ground, and choose joists from a table.",
+  "skills": ["practical.framing.floors"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-sheet",
+        "type": "choice",
+        "skills": ["practical.drawings.drawing-set"],
+        "prompt": "A line crosses the floor plan. At its end is a circle with D and A4. What do you find on sheet A4?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the floor plan of the fourth floor",
+            "feedback": "The A and the number only name the sheet."
+          },
+          {
+            "id": "b",
+            "text": "section D"
+          },
+          {
+            "id": "c",
+            "text": "a wall that is 4 feet long",
+            "feedback": "The number is not a size."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do the two halves of the circle mean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The upper half names the section, and the lower half the sheet.",
+        "difficulty": 1.2,
+        "sources": ["prints"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A floor that bounces",
+      "body": "Jump in the middle of a small wooden bridge, and it bounces. Jump right above its end, and it does not. A floor is a row of such bridges, side by side. How long may each one be before the plates rattle in the cupboard?"
+    },
+    {
+      "id": "look-floor",
+      "type": "scene",
+      "title": "From the chair to the ground",
+      "cue": "show",
+      "target": "house-frame",
+      "model": "house-frame",
+      "view": "complete",
+      "step": "floor",
+      "body": "Roof, walls and panels are gone. The boards on edge are the **joists**. Follow the load: a chair stands on the panels, the panels lie on the joists, and each joist rests on the sill at one end and on the beam at the other end. The beam stands on posts, and all of this stands on the foundation.",
+      "sources": ["frame"]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Span and spacing",
+      "body": "You need two words from the drawings:\n\n- **Span:** the free length of a joist, from one support to the next.\n- **Spacing:** the distance from the middle of one joist to the middle of the next. 16 inches is common.\n\nA longer span bends more. A wider spacing gives each joist more to carry. A taller board bends less.",
+      "sources": ["floor-code", "frame"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "The table decides",
+      "image": {
+        "src": "media/spans.svg",
+        "alt": "Longest span at 12, 16 and 24 inches. 2 × 6: 10′9″, 9′9″, 8′3″. 2 × 8: 14′2″, 12′9″, 10′5″. 2 × 10: 18′0″, 15′7″, 12′9″."
+      },
+      "body": "Builders do not guess. The code has tables. This one is for the floor of a living room, and for one common kind of wood, Douglas fir-larch of grade 2. It says how far a joist may reach.\n\nFind the row of your board. Go across to your spacing. Is your span *the same or shorter*? Then it is allowed. Your town may use another table, so always ask for the one that counts there.",
+      "sources": ["floor-code"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A living room is 13 feet 6 inches wide. The joists are 16 inches apart, and of the wood in the table. Which is the smallest board that you may use?",
+      "work": [
+        "Go down the column for 16 inches.",
+        "A 2 × 8 may reach 12 feet 9 inches. This is too short.",
+        "A 2 × 10 may reach 15 feet 7 inches. This is enough."
+      ],
+      "answer": "A 2 × 10.",
+      "sources": ["floor-code"]
+    },
+    {
+      "id": "opening",
+      "type": "scene",
+      "title": "A hole in a row of joists",
+      "cue": "show",
+      "target": "house-frame",
+      "model": "house-frame",
+      "view": "complete",
+      "step": "opening",
+      "body": "What if a stair has to go through the floor? Then a joist is cut short. Its load must not hang in the air. A **header joist** on each side of the hole takes its ends, and carries them to the joists beside the hole. For a larger hole, the boards around it are doubled.",
+      "sources": ["floor-code", "frame"]
+    },
+    {
+      "id": "panels",
+      "type": "text",
+      "title": "Why 16 inches?",
+      "body": "The panels are 4 feet wide and 8 feet long, which is 96 inches. Their ends have to meet on a joist, or the edge would sag. So the spacing has to fit into 96 inches a whole number of times: 96 ÷ 16 = 6. It fits.",
+      "sources": ["frame"]
+    },
+    {
+      "id": "try-table",
+      "type": "check",
+      "title": "Use the table",
+      "item": {
+        "id": "span-13",
+        "type": "choice",
+        "skills": ["practical.framing.floors"],
+        "prompt": "Look at the table. The span is 12 feet, and you have 2 × 8 boards. What is the widest spacing that you may use?",
+        "image": {
+          "src": "media/spans.svg",
+          "alt": "Longest span at 12, 16 and 24 inches. 2 × 6: 10′9″, 9′9″, 8′3″. 2 × 8: 14′2″, 12′9″, 10′5″. 2 × 10: 18′0″, 15′7″, 12′9″."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "12 inches",
+            "feedback": "It is allowed, but it takes more boards than you need."
+          },
+          {
+            "id": "b",
+            "text": "16 inches"
+          },
+          {
+            "id": "c",
+            "text": "24 inches",
+            "feedback": "There, a 2 × 8 may only reach 10 feet 5 inches."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Go across the row of the 2 × 8.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At 16 inches, a 2 × 8 may reach 12 feet 9 inches, and 12 feet is shorter. At 24 inches, it may not.",
+        "difficulty": 1.7,
+        "sources": ["floor-code"]
+      },
+      "others": [
+        {
+          "id": "span-9",
+          "type": "choice",
+          "skills": ["practical.framing.floors"],
+          "prompt": "Look at the table. The joists are 24 inches apart, and the span is 8 feet. Which is the smallest board that you may use?",
+          "image": {
+            "src": "media/spans.svg",
+            "alt": "Longest span at 12, 16 and 24 inches. 2 × 6: 10′9″, 9′9″, 8′3″. 2 × 8: 14′2″, 12′9″, 10′5″. 2 × 10: 18′0″, 15′7″, 12′9″."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "a 2 × 6"
+            },
+            {
+              "id": "b",
+              "text": "a 2 × 8",
+              "feedback": "It is strong enough, but there is a smaller one."
+            },
+            {
+              "id": "c",
+              "text": "a 2 × 10",
+              "feedback": "It is far stronger than you need."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Go down the last column.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At 24 inches, a 2 × 6 may reach 8 feet 3 inches. 8 feet is shorter.",
+          "difficulty": 1.2,
+          "sources": ["floor-code"]
+        },
+        {
+          "id": "fit-19",
+          "type": "numeric",
+          "skills": ["practical.framing.floors"],
+          "prompt": "Some floors have joists 19.2 inches apart. How many of these spaces fit along a panel that is 96 inches long?",
+          "answer": 5,
+          "hints": [
+            {
+              "text": "Divide 96 by the spacing.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "96 ÷ 19.2 = 5. So the ends of the panel meet on a joist.",
+          "difficulty": 2.2,
+          "sources": ["floor-code"],
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "4 spaces are 76.8 inches. The panel is longer."
+            },
+            {
+              "answer": 6,
+              "feedback": "6 spaces are 115.2 inches. This is longer than the panel."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-load",
+      "type": "check",
+      "title": "Follow the load",
+      "item": {
+        "id": "path",
+        "type": "order",
+        "skills": ["practical.framing.floors"],
+        "prompt": "A piano stands in the middle of a room. Follow its load down to the ground.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "floor panel"
+          },
+          {
+            "id": "b",
+            "text": "floor joist"
+          },
+          {
+            "id": "c",
+            "text": "beam"
+          },
+          {
+            "id": "d",
+            "text": "post"
+          },
+          {
+            "id": "e",
+            "text": "foundation"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does each part lie on?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each part hands the load to the part below it. The panel lies on the joist, the joist on the beam, the beam on the post, and the post on the foundation.",
+        "difficulty": 1.7,
+        "sources": ["frame"]
+      },
+      "others": [
+        {
+          "id": "cut-joist",
+          "type": "choice",
+          "skills": ["practical.framing.floors"],
+          "prompt": "A joist was cut short for a stair. What holds its end now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a header joist"
+            },
+            {
+              "id": "b",
+              "text": "the floor panel above it",
+              "feedback": "A panel lies on the joists. It does not hold them up."
+            },
+            {
+              "id": "c",
+              "text": "the nails in the wall",
+              "feedback": "The end is in the middle of the floor."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which board runs along the end of the hole?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The header joist takes the end, and leads the load to the joists beside the hole.",
+          "difficulty": 1.2,
+          "sources": ["floor-code"]
+        },
+        {
+          "id": "hole-where",
+          "type": "choice",
+          "skills": ["practical.framing.floors"],
+          "prompt": "Two joists in the middle of a room bounce too much. The boards can’t be made taller. What helps most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "thicker panels on top",
+              "feedback": "They spread the load a little, but the joists still span as far."
+            },
+            {
+              "id": "b",
+              "text": "a beam under the middle of the joists"
+            },
+            {
+              "id": "c",
+              "text": "fewer joists",
+              "feedback": "Then each one has to carry more."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What makes a joist bend less, except for a taller board?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A beam in the middle cuts the span in half. A short span bends far less.",
+          "difficulty": 2.2,
+          "sources": ["floor-code", "frame"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A floor is level. A roof is not, and so its boards are longer than the room is wide. In “The slope of a roof”, you find out how much longer."
+    }
+  ]
+}
