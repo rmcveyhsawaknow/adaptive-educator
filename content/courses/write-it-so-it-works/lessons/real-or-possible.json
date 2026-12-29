@@ -1,0 +1,310 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "real-or-possible",
+  "title": "Real, or only possible?",
+  "summary": "Choose the mood of a verb: state, order, ask, imagine.",
+  "skills": ["ela.language.verbs-at-work"],
+  "modalities": ["read", "interact"],
+  "minutes": 8,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-passive",
+        "type": "choice",
+        "skills": ["ela.language.verbs-at-work"],
+        "prompt": "“The cake was eaten.” What does the sentence leave out?",
+        "options": [
+          {
+            "id": "a",
+            "text": "what was eaten",
+            "feedback": "It was the cake."
+          },
+          {
+            "id": "b",
+            "text": "who ate it"
+          },
+          {
+            "id": "c",
+            "text": "that it is over",
+            "feedback": "“Was” tells you."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Ask: who, what, when? Which answer is missing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In the passive, the one who did it can be missing.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A dream in one word",
+      "body": "“If I *was* rich …” or “If I *were* rich …”? You hear both. One of them tells the reader: This is only a dream."
+    },
+    {
+      "id": "moods",
+      "type": "text",
+      "title": "Five moods",
+      "body": "The **mood** of a verb shows how the writer means it:\n\n- *Indicative*: it is so. *The oven is hot.*\n\n- *Imperative*: do it! *Close the door.*\n\n- *Interrogative*: a question. *Is the door closed?*\n\n- **Conditional**: it depends. *We would bake if we had wood.*\n\n- **Subjunctive**: a wish, or something that is not so. *I wish it were spring.*",
+      "sources": ["ccss-l8"]
+    },
+    {
+      "id": "were",
+      "type": "text",
+      "title": "“Were” for what is not so",
+      "body": "For something that is not so, formal English uses “were” with every person: *If I were you*, *if she were here*. For something that may well be true, use the normal form: *If she was there, she saw it.* The first is a dream. The second is a real question.",
+      "sources": ["ccss-l8"]
+    },
+    {
+      "id": "effect",
+      "type": "text",
+      "title": "What it does",
+      "body": "You can use this. “We will fix the oven” sounds sure. “We could fix the oven” leaves a door open. “If the oven were fixed, we would bake each Friday” lets the reader dream with you. And: do not jump. “*Wash* your hands, and then you *should* dry them” starts as an order and ends as advice. Say: “Wash your hands, and dry them.”",
+      "sources": ["ccss-l8"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Repair the jump: “Mix the flour with water. Then you would add the yeast.”",
+      "work": [
+        "The first sentence is an order: imperative.",
+        "The second one is conditional. It would need an “if.”",
+        "Stay with the order."
+      ],
+      "answer": "“Mix the flour with water. Then add the yeast.”"
+    },
+    {
+      "id": "try-mood",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "not-so",
+        "type": "choice",
+        "skills": ["ela.language.verbs-at-work"],
+        "prompt": "Omar is **not** in the kitchen. Which sentence fits, in formal English?",
+        "options": [
+          {
+            "id": "a",
+            "text": "If Omar were in the kitchen, the light would be on."
+          },
+          {
+            "id": "b",
+            "text": "If Omar is in the kitchen, the light is on.",
+            "feedback": "That leaves open whether he is there."
+          },
+          {
+            "id": "c",
+            "text": "Omar is in the kitchen, and the light would be on.",
+            "feedback": "The first half says that he *is* there."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one says that he is not there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Were” and “would” show that you only imagine it.",
+        "difficulty": 0.95,
+        "sources": ["ccss-l8"]
+      },
+      "others": [
+        {
+          "id": "which-mood",
+          "type": "choice",
+          "skills": ["ela.language.verbs-at-work"],
+          "prompt": "“Bring your own cup.” Which mood is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a question (interrogative)",
+              "feedback": "Is there a question mark?"
+            },
+            {
+              "id": "b",
+              "text": "a statement of a fact (indicative)",
+              "feedback": "Does it tell what is so, or what you should do?"
+            },
+            {
+              "id": "c",
+              "text": "an order or a request (imperative)"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the writer want from you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It tells you to do something, and “you” is not even there.",
+          "difficulty": 0.45,
+          "sources": ["ccss-l8"]
+        },
+        {
+          "id": "effect-mood",
+          "type": "choice",
+          "skills": ["ela.language.verbs-at-work"],
+          "prompt": "You write to the council. Which sentence sounds **sure and friendly** at the same time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You must give us the money, or the oven will fall down.",
+              "feedback": "It is sure. Is it friendly?"
+            },
+            {
+              "id": "b",
+              "text": "With your help, we can bake again in May."
+            },
+            {
+              "id": "c",
+              "text": "Maybe we might perhaps bake again at some time if you would possibly help us a little.",
+              "feedback": "It is friendly. Is it sure?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one neither pushes nor begs?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Can” shows that you believe in it, and “with your help” invites the reader.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-shift",
+      "type": "check",
+      "title": "No jumps",
+      "item": {
+        "id": "jump-mood",
+        "type": "choice",
+        "skills": ["ela.language.verbs-at-work"],
+        "prompt": "Which set of steps stays in **one mood**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Heat the oven. You should put in the bread. Wait an hour.",
+            "feedback": "The step in the middle is advice, not an order."
+          },
+          {
+            "id": "b",
+            "text": "Heat the oven. Put in the bread. Wait an hour."
+          },
+          {
+            "id": "c",
+            "text": "Heat the oven. Then the bread would go in. Would you wait an hour?",
+            "feedback": "How many moods can you find?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which verbs give an order?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All three are orders. The reader can follow without a bump.",
+        "difficulty": 0.95,
+        "sources": ["ccss-l8"]
+      },
+      "others": [
+        {
+          "id": "wish-form",
+          "type": "choice",
+          "skills": ["ela.language.verbs-at-work"],
+          "prompt": "“I wish I ___ taller.” Which form fits in formal English?",
+          "options": [
+            {
+              "id": "a",
+              "text": "am",
+              "feedback": "A wish is not so yet. Which form shows that?"
+            },
+            {
+              "id": "b",
+              "text": "will be",
+              "feedback": "That tells of the future."
+            },
+            {
+              "id": "c",
+              "text": "were"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is it so, or is it only a wish?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A wish is about something that is not so. So use “were.”",
+          "difficulty": 0.45,
+          "sources": ["ccss-l8"]
+        },
+        {
+          "id": "door-open",
+          "type": "choice",
+          "skills": ["ela.language.verbs-at-work"],
+          "prompt": "“We will paint the wall” turns into “We could paint the wall.” What changes for the reader?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is no longer a plan, but only an idea."
+            },
+            {
+              "id": "b",
+              "text": "It is now about the past.",
+              "feedback": "“Could” can be about the past, but does the writer look back here?"
+            },
+            {
+              "id": "c",
+              "text": "It is now an order to paint the wall as soon as possible.",
+              "feedback": "Whom would the order be for?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Would you buy the paint today in both cases?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Will” promises. “Could” makes a suggestion. A careful reader hears the difference.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Write two sentences about the same plan: one that sounds sure, and one that only dreams. When would you use each of them?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Sure: “will” or “can.”",
+        "Dream: “If … were …, … would …”",
+        "Who is the reader, and how far is the plan?"
+      ],
+      "answer": "“We will plant ten trees in April.” “If the lot were ours, we would plant a forest.” Use the first when all is ready. Use the second when you want people to imagine it with you."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next come the small marks that can turn a meaning around."
+    }
+  ]
+}

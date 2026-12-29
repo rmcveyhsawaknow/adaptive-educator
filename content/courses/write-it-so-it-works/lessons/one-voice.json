@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-voice",
+  "title": "One voice, no slips",
+  "summary": "Keep your style and tone even, and catch the spelling mistakes that a computer misses.",
+  "skills": ["ela.language.one-voice"],
+  "modalities": ["read", "interact"],
+  "minutes": 8,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-commas",
+        "type": "choice",
+        "skills": ["ela.language.marks-that-matter"],
+        "prompt": "What do two commas around some words tell the reader?",
+        "options": [
+          {
+            "id": "a",
+            "text": "These words are the most important ones.",
+            "feedback": "You could take them out. So how important are they?"
+          },
+          {
+            "id": "b",
+            "text": "These words are extra."
+          },
+          {
+            "id": "c",
+            "text": "These words are a quote.",
+            "feedback": "For that, there are quotation marks."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Take them out. Does the sentence still stand?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You can take them out, and the sentence still works.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Something has slipped",
+      "body": "“Dear members of the council, we respectfully ask for your support, ’cause the oven is, like, totally broken.” At which word do you stop and look up?"
+    },
+    {
+      "id": "voice",
+      "type": "text",
+      "title": "Stay in one voice",
+      "body": "**Style** is how you choose words and build sentences. **Tone** is how you seem to feel about your reader. Neither is right or wrong. But they should stay the same. If you start formal and end as you talk with friends, the reader wonders who is speaking.",
+      "sources": ["ccss-l6"]
+    },
+    {
+      "id": "on-purpose",
+      "type": "text",
+      "title": "A slip, or on purpose?",
+      "body": "A writer can break the tone *on purpose*. After three serious paragraphs, one short, plain sentence can wake the reader up: “It was a mess.” The test is simple: Did you *want* the reader to stop here?"
+    },
+    {
+      "id": "spell",
+      "type": "text",
+      "title": "What the computer misses",
+      "body": "A computer finds “brekfast.” It may not find “We ate *are* bread” or “The *desert* was cake,” because these words exist. So look for pairs that sound alike or look alike: *our/are, its/it’s, their/there/they’re, desert/dessert, loose/lose, affect/effect, principal/principle*.",
+      "sources": ["ccss-l6"]
+    },
+    {
+      "id": "trick",
+      "type": "text",
+      "title": "Tricks that help",
+      "body": "Small tricks help. The school princi**pal** is your **pal**. “It’s” is short for “it is.” Say it, and hear if it fits. For a word that you always get wrong, keep a list. And read your text backward, word by word. Then you see the letters, and not what you *meant*."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Find three slips: “The principle has excepted our plan. Its going to be great!”",
+      "work": [
+        "“Principle” is a rule. The head of a school is the *principal*.",
+        "“Except” means “leave out.” To say yes to something is to *accept* it.",
+        "“Its” shows who owns something. “It is” needs *it’s*."
+      ],
+      "answer": "“The principal has accepted our plan. It’s going to be great!”"
+    },
+    {
+      "id": "try-tone",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "tone-slip",
+        "type": "choice",
+        "skills": ["ela.language.one-voice"],
+        "prompt": "“The oven was built by hand more than a hundred years ago. Its roof has no cracks. Dude, that thing is wild. Its walls keep the heat for hours.” Which sentence breaks the tone?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The oven was built by hand more than a hundred years ago.",
+            "feedback": "It is calm and has facts, just like the end."
+          },
+          {
+            "id": "b",
+            "text": "Its walls keep the heat for hours.",
+            "feedback": "It sounds like the first two."
+          },
+          {
+            "id": "c",
+            "text": "Dude, that thing is wild."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one would you not find in the same book as the others?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The rest is calm and full of facts. Better: “It is remarkable.”",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "its-or",
+          "type": "choice",
+          "skills": ["ela.language.one-voice"],
+          "prompt": "“The dog wagged ___ tail.” Which one fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "its"
+            },
+            {
+              "id": "b",
+              "text": "it’s",
+              "feedback": "Say “it is tail.” Does it fit?"
+            },
+            {
+              "id": "c",
+              "text": "its’",
+              "feedback": "This form does not exist."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Try “it is.” Does it work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It shows whose tail it is. No apostrophe, just as in “his.”",
+          "difficulty": 0.45
+        },
+        {
+          "id": "on-purpose-or-not",
+          "type": "choice",
+          "skills": ["ela.language.one-voice"],
+          "prompt": "A report on a storm has ten calm sentences. The last one is: “Then the lights went out.” It is much shorter than the rest. Is that a slip?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes. All sentences in a report must be of the same length.",
+              "feedback": "Then every report would sound like a drum. Does the *tone* change?"
+            },
+            {
+              "id": "b",
+              "text": "No. It is still calm, and it makes the reader stop."
+            },
+            {
+              "id": "c",
+              "text": "Yes. A report must not say anything that is sad or that could frighten people.",
+              "feedback": "It says what happened. Is that not allowed?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does the *tone* change, or only the length?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The length changes, but the tone does not. And the stop comes just where it should.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-spelling",
+      "type": "check",
+      "title": "What the computer misses",
+      "item": {
+        "id": "which-correct",
+        "type": "choice",
+        "skills": ["ela.language.one-voice"],
+        "prompt": "Which sentence has **no** mistake?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Their going to loose the game.",
+            "feedback": "“They are” going. And what is the opposite of “win”?"
+          },
+          {
+            "id": "b",
+            "text": "They’re going to lose the game."
+          },
+          {
+            "id": "c",
+            "text": "There going to lose the game, and it will have an affect on them.",
+            "feedback": "“There” is a place. And what is the noun?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Say “they are.” Which spelling is short for that?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“They’re” is short for “they are,” and “lose” is the opposite of “win.”",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "missed-by-computer",
+          "type": "choice",
+          "skills": ["ela.language.one-voice"],
+          "prompt": "Which mistake might a computer **miss**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "We bakd bread.",
+              "feedback": "“Bakd” is no word, so the computer marks it."
+            },
+            {
+              "id": "b",
+              "text": "We bake bred with flowr.",
+              "feedback": "“Flowr” is no word, so the computer marks it."
+            },
+            {
+              "id": "c",
+              "text": "We bake with flower."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "In which one is every word a real word?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Flower” is a word, but not the right one. You need “flour.”",
+          "difficulty": 0.45
+        },
+        {
+          "id": "effect-affect",
+          "type": "choice",
+          "skills": ["ela.language.one-voice"],
+          "prompt": "“The rain had a strong ___ on the crowd, but it did not ___ the bakers.” Which pair fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "effect … affect"
+            },
+            {
+              "id": "b",
+              "text": "affect … effect",
+              "feedback": "After “a strong,” you need the noun."
+            },
+            {
+              "id": "c",
+              "text": "effect … effect",
+              "feedback": "The second one has to be a verb."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which gap needs a noun, and which one needs a verb?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Effect” is mostly the noun: a result. “Affect” is mostly the verb: to change something.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Read this aloud, and give it one voice: “Ladies and gentlemen, welcome to our bread day. Grab some grub. We hope that you will enjoy the afternoon.”\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Two sentences are polite and calm.",
+        "“Grab some grub” is how you talk with friends.",
+        "You can go either way, but do it for all three."
+      ],
+      "answer": "Formal: “Please help yourselves to bread and soup.” Or friendly from start to end: “Hi, everybody! Welcome to bread day. Grab some food, and have fun!”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next comes the lab. You are the last person to see the page before it is printed."
+    }
+  ]
+}
