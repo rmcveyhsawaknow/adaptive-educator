@@ -32,11 +32,19 @@ describe('the hosts that a page may link to', () => {
   it.each([
     ['an address', { 'https://b.org/x': 'B.' }],
     ['no reason', { 'b.org': ' ' }],
+    ['a list', ['b.org']],
     ['the form of the old list', { links: { 'b.org': 'B.' } }],
   ])('refuse %s', (_, value) => {
     write('outbound-hosts/one.json', value)
-    expect(() => readHosts(folder)).toThrow('scripts/outbound-hosts/one.json')
+    expect(() => readHosts(folder)).toThrow('outbound-hosts/one.json')
   })
+})
+
+it('names a file that does not parse', () => {
+  write('outbound-hosts.json', { links: {}, identifiers: {} })
+  write('outbound-hosts/one.json', {})
+  writeFileSync(join(folder, 'outbound-hosts/one.json'), '{"b.org": "B.",}')
+  expect(() => readHosts(folder)).toThrow('one.json')
 })
 
 describe('the licenses of models', () => {

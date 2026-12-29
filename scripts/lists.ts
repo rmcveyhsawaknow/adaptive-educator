@@ -5,7 +5,16 @@ import { join } from 'node:path'
 import type { ManifestEntry } from './check-assets.ts'
 
 const root = join(import.meta.dirname, '..')
-const readJson = (file: string): unknown => JSON.parse(readFileSync(file, 'utf8'))
+/** The entries of a file. The error names the file, because there are many. */
+function readJson(file: string): object {
+  try {
+    const value: unknown = JSON.parse(readFileSync(file, 'utf8'))
+    if (value && typeof value === 'object' && !Array.isArray(value)) return value
+  } catch (error) {
+    throw new Error(`${file}: ${(error as Error).message}`, { cause: error })
+  }
+  throw new Error(`${file}: it has to hold { … }`)
+}
 const filesIn = (folder: string): string[] =>
   existsSync(folder)
     ? readdirSync(folder, { recursive: true, encoding: 'utf8' })
@@ -25,7 +34,7 @@ export function readHosts(scripts = join(root, 'scripts')): Hosts {
   const folder = join(scripts, 'outbound-hosts')
   const all = { ...links }
   for (const name of filesIn(folder))
-    for (const [host, reason] of Object.entries(readJson(join(folder, name)) as object)) {
+    for (const [host, reason] of Object.entries(readJson(join(folder, name)))) {
       if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host) || typeof reason !== 'string' || !reason.trim())
         throw new Error(`scripts/outbound-hosts/${name}: "${host}" needs to be a host name with a reason`)
       all[host] ??= reason

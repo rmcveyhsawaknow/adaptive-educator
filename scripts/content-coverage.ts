@@ -34,6 +34,8 @@ for (const [name, known] of [
 }
 
 const all = coverageOf(library)
+if (values.table && Object.keys(values).length > 1)
+  fail('--table prints everything. Leave out the other options.')
 if (values.table) console.log(skillTable(library))
 else if (Object.keys(values).length === 0) {
   // "taught" counts published courses only, because learners see nothing else.
