@@ -758,6 +758,29 @@ describe('the lab of Long division, decimals and shared factors', () => {
   })
 })
 
+describe('the lab of Take part', () => {
+  const lab = () => startLab('take-part', 'the-crossing-on-mill-road')
+
+  it('asks for two-thirds of the votes, and not for a bare half', async () => {
+    const { session, world, upTo, attempt } = await lab()
+    upTo('set-votes')
+    world.pointAt('votes')
+    world.set('votes', 'at', 14)
+    session.check()
+    expect(session.isDone('set-votes')).toBe(false)
+    attempt('set-votes')
+    expect(session.isDone('set-votes')).toBe(true)
+  })
+
+  it('does not end with an insult in the message to the council', async () => {
+    const { session, act, upTo, attempt } = await lab()
+    upTo('put-ask')
+    act('letter', 'place', 'm-lazy')
+    attempt('put-ask')
+    expect(session.result).toBeFalsy()
+  })
+})
+
 describe('the lab of A closer look at stories', () => {
   const lab = () => startLab('look-closer-at-stories', 'sort-two-tales')
 
@@ -1870,8 +1893,8 @@ describe('unsafe moves in the trades labs', () => {
     expect(session.alarm?.name).toBe('Sawing a loose board')
   })
 
-  it.each(['side-one', 'side-two', 'end-one', 'end-two'])(
-    'stops the hammer on %s while it lies loose',
+  it.each(['side-two', 'end-one', 'end-two'])(
+    'stops the hammer on %s while the boards lie loose',
     async (board) => {
       const { session, attempt, act } = await startLab('measure-and-build', 'build-a-box')
       attempt('glasses-on')

@@ -3,7 +3,7 @@
   "id": "pipe-check",
   "minutes": 40,
   "title": "Show what you can do",
-  "summary": "Eighteen questions about lengths, falls, round openings, pressure, faults and checking, and two tasks with your hands.",
+  "summary": "Nineteen questions about lengths, falls, round openings, pressure, faults and checking, and two tasks with your hands.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -579,6 +579,27 @@
       "sources": ["icc"]
     },
     {
+      "id": "check-leak-signs",
+      "type": "multi",
+      "skills": ["practical.working.quality-check"],
+      "prompt": "A new line is under pressure, and its valve is closed. You wait ten minutes. Which signs say that it leaks? Pick every right answer.",
+      "options": [
+        { "id": "a", "text": "The gauge fell from 60 to 52 psi." },
+        { "id": "b", "text": "The gauge still shows 60 psi.", "feedback": "Then no water got out." },
+        { "id": "c", "text": "The dry paper below a joint is wet now." },
+        {
+          "id": "d",
+          "text": "One joint is older than the others.",
+          "feedback": "An old joint can be tight. What shows that water gets out?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [{ "text": "What changes when water gets out?", "cost": 0.25 }],
+      "explanation": "Water that gets out takes the pressure with it, and it wets the paper.",
+      "difficulty": 0.9,
+      "sources": ["ncosfm"]
+    },
+    {
       "id": "check-proof",
       "type": "choice",
       "skills": ["practical.working.quality-check"],
@@ -618,7 +639,7 @@
       "difficulty": 0.5,
       "points": 10,
       "sources": ["copper", "icc"],
-      "goal": "*The job card:* Between the fittings, 13 5/8 inches of the long pipe can be seen. It goes 1 inch into the fitting at each end. The line holds 60 psi for ten minutes, while the main is shut off for you. The drain falls 1/4 inch on each foot. The short pipe has been cut and smoothed already. Work as safely as in a real shop. Measure the long pipe before you cut it, and close the valve after the test. Take care of the drain last, and check it with the level.",
+      "goal": "*The job card:* Between the fittings, 13 5/8 inches of the long pipe can be seen. It goes 1 inch into the fitting at each end. The line holds 60 psi for ten minutes, while the main is shut off for you. The drain falls 1/4 inch on each foot. The short pipe has been cut and smoothed already. Work as safely as in a real shop. Measure the long pipe before you cut it, and close the valve after the test. Take care of the drain last, and check it with the level. To pass, wear safety glasses. Smooth the edge that you cut. Push both pipes in all the way before you open the valve, and close it at the end.",
       "materials": [
         {
           "id": "long-pipe",
@@ -748,7 +769,7 @@
             },
             {
               "id": "t-smooth",
-              "instruction": "Make its edge safe for the ring.",
+              "instruction": "Make the cut edge of the long pipe safe for the ring.",
               "action": "use",
               "target": "long-pipe",
               "with": "cone",
@@ -757,7 +778,8 @@
                 "property": "sharp",
                 "value": false
               },
-              "feedback": "The edge is still sharp."
+              "feedback": "The edge is still sharp.",
+              "critical": true
             }
           ]
         },
@@ -854,16 +876,20 @@
                 "max": 60,
                 "unit": "psi"
               },
-              "feedback": "The pressure falls. What did you miss?"
+              "feedback": "The pressure falls. What did you miss?",
+              "until": ["long-pipe", "short-pipe", "coupling"],
+              "stays": true
             },
             {
               "id": "t-close",
-              "instruction": "Make the line safe again.",
+              "instruction": "Close the valve at the end.",
               "action": "switch-off",
               "target": "red-valve",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true,
+              "critical": true
             }
           ]
         },
@@ -921,6 +947,7 @@
           "id": "no-glasses",
           "name": "Cutting a pipe without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "Bits of metal can fly off when you cut and smooth a pipe. Put on your safety glasses first.",
           "rule": {
             "type": "require-before",
@@ -933,6 +960,7 @@
           "id": "no-glasses-smooth",
           "name": "Smoothing a pipe without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "Bits of metal can fly off when you cut and smooth a pipe. Put on your safety glasses first.",
           "rule": {
             "type": "require-before",
@@ -957,6 +985,7 @@
           "id": "not-in",
           "name": "Water on before the pipe is in all the way",
           "severity": "danger",
+          "critical": true,
           "teaching": "A pipe that is not at the stop can slip out under pressure. Push it in all the way first.",
           "rule": {
             "type": "require-before",
@@ -969,6 +998,7 @@
           "id": "short-not-in",
           "name": "Water on before the short pipe is in all the way",
           "severity": "danger",
+          "critical": true,
           "teaching": "Both pipes have to be at the stop. One that is not can slip out under pressure. Push the short pipe in all the way first.",
           "rule": {
             "type": "require-before",

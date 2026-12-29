@@ -151,7 +151,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "They hang at the gear wall."
+          "hint": "They hang at the gear wall.",
+          "stays": true
         },
         {
           "id": "lock-off",
@@ -194,7 +195,8 @@
             "unit": "V"
           },
           "hint": "Off, locked, and then?",
-          "feedback": "There is still voltage on the board. Check the breaker."
+          "feedback": "There is still voltage on the board. Check the breaker.",
+          "until": ["panel"]
         },
         {
           "id": "meter-again",
@@ -238,7 +240,8 @@
           "to": "board",
           "check": {
             "type": "done"
-          }
+          },
+          "stays": true
         },
         {
           "id": "connect-switch",
@@ -248,7 +251,8 @@
           "to": "board",
           "check": {
             "type": "done"
-          }
+          },
+          "stays": true
         },
         {
           "id": "choose-wire",
@@ -275,7 +279,9 @@
             "property": "tight",
             "value": true
           },
-          "hint": "You need the screwdriver. A loose joint gets hot, and a loose wire can slip off its screw and make a short circuit."
+          "hint": "You need the screwdriver. A loose joint gets hot, and a loose wire can slip off its screw and make a short circuit.",
+          "until": ["lamp-cable"],
+          "stays": true
         }
       ]
     },
@@ -380,7 +386,8 @@
             "type": "equals",
             "property": "on",
             "value": false
-          }
+          },
+          "stays": true
         },
         {
           "id": "leave-dead",
@@ -396,7 +403,9 @@
             "unit": "V"
           },
           "hint": "The same test as at the start.",
-          "feedback": "There is still voltage. Is the breaker off?"
+          "feedback": "There is still voltage. Is the breaker off?",
+          "until": ["panel"],
+          "stays": true
         },
         {
           "id": "meter-last",
@@ -414,6 +423,11 @@
           "hint": "The test outlet has a yellow frame.",
           "feedback": "The meter should show about 120 volts here.",
           "given": [
+            {
+              "target": "board",
+              "check": { "type": "equals", "property": "tight", "value": true },
+              "feedback": "Something on the board is loose. With the breaker off, your lock on it and the board proved dead, put every part back and tighten every screw. Then test again."
+            },
             {
               "target": "panel",
               "check": {
