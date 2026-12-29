@@ -12,16 +12,24 @@ import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { MeshoptSimplifier } from 'meshoptimizer'
 import { Box3, Vector3, type BufferGeometry } from 'three'
+import {
+  broadBack,
+  beltAt,
+  cheek,
+  eased,
+  isInBelt,
+  mirrored,
+  straightBelly,
+  temple,
+  type Mesh,
+} from './human-body-muscles.ts'
+import { pieces } from './human-body.ts'
 import { partOf, PARTS, UNNAMED } from './human-body-parts.ts'
 import { surfaceOf, type Solid } from './solid.ts'
 
 await MeshoptSimplifier.ready
 const { abs, hypot, max, min } = Math
 
-interface Mesh {
-  places: Float32Array
-  index: Uint32Array
-}
 /** How many triangles each part may have. Those not named share what is left by the size of their surface. */
 const TOTAL = { bones: 86_000, muscles: 91_000 }
 const FIXED: Record<string, number> = { skin: 21_000, hair: 5_600, eyes: 1_600, irises: 600 }
@@ -455,6 +463,69 @@ for (const file of readdirSync(folder)
 }
 for (const [file, part] of UNNAMED) found.get(part)!.push(read(join(folder, `${file}.obj`)))
 
+// The muscles that the archive lacks, and room for the one at the front of the belly.
+const all = (part: string) => joined(found.get(part)!)
+const frontOf = crossings(all('skin'))
+const skull = all('skull')
+const sideOf = crossings({
+  places: skull.places.map((_, i) => skull.places[i - (i % 3) + (((i % 3) + 1) % 3)]),
+  index: skull.index,
+})
+const ribsAt = crossings(all('ribs'))
+const musclesAt = crossings(all('back-muscles'))
+/** The lower tips of the shoulder blades. The broad back muscle runs over them. */
+const tips = {
+  ...all('shoulder-bones'),
+  places: all('shoulder-bones').places.filter((_, i, places) => places[i - (i % 3) + 1] < 1.285),
+}
+/** The rear of the spine at a height, evened out from one vertebra to the next. */
+function rearOf(y: number) {
+  const { places } = all('spine')
+  let [sum, count] = [0, 0]
+  for (let row = -2; row <= 2; row++) {
+    let rear = Infinity
+    for (let i = 0; i < places.length; i += 3)
+      if (Math.abs(places[i]) < 0.008 && Math.abs(places[i + 1] - y - row * 0.012) < 0.012)
+        rear = Math.min(rear, places[i + 2])
+    if (rear < Infinity) [sum, count] = [sum + rear, count + 1]
+  }
+  return sum / count
+}
+/** Lets the side belly muscle go down to the straight one, instead of ending in a step. */
+const sunk = ({ places, index }: Mesh) => ({
+  places: places.map((place, i) => {
+    if (i % 3 !== 2 || place < 0.12) return place
+    const [x, y] = [Math.abs(places[i - 2]), places[i - 1]]
+    return place - 0.008 * (1 - eased((x - beltAt(y)) / 0.03)) * eased((y - 0.95) / 0.1)
+  }),
+  index,
+})
+const both = (mesh: Mesh) => [mesh, mirrored(mesh)]
+found.set(
+  'broad-back-muscles',
+  both(
+    broadBack(
+      [...['ribs', 'back-muscles', 'belly-muscles', 'rib-muscles'].map(all), tips],
+      rearOf,
+      (x, y) => musclesAt(x, y)[0],
+    ),
+  ),
+)
+found.set('chewing-muscles', [...both(cheek()), ...both(temple((y, z) => sideOf(y, z).at(-1)))])
+found.set('belly-muscles', [
+  ...found
+    .get('belly-muscles')!
+    .map((mesh) => clipped(mesh, (x, y, z) => (isInBelt(x, y, z) ? 1 : -1)))
+    // Without the scraps that the cut leaves.
+    .map((mesh) => pieces(mesh).reduce((a, b) => (b.index.length > a.index.length ? b : a)))
+    .map(sunk),
+  ...both(
+    straightBelly(
+      (x, y) => frontOf(x, y).at(-1),
+      (x, y) => ribsAt(x, y).at(-1),
+    ),
+  ),
+])
 const result: [string, Mesh][] = []
 const share = (meshes: readonly Mesh[]) => meshes.map((mesh) => areaOf(mesh) ** 0.62)
 for (const [from, to, total] of [
