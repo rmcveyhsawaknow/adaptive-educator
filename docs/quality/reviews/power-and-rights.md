@@ -1,7 +1,7 @@
 # Review of Power and rights
 
-- Verdict: changes needed
-- Fingerprint: 1dc3fa6ec745d1bd
+- Verdict: passed
+- Fingerprint: 1b798acd57a38cdd
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -9,7 +9,7 @@
 ## Points
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All pages but one were read, among them the Constitution on the Senate's site, the National Archives, the Library of Congress, the U.S. Courts, the National Park Service, Monticello, the King Institute and the Institute for Government. The Pew Research page on activism could not be opened (the site gave an error). Its two numbers were found on the page of the Social Science Research Council about the same survey (MediaWell): 36 and 32 percent of the people who use social media. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/278#issuecomment-8172344737)
-- [ ] Every answer, wrong option, number and lab range was worked out again
+- [x] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. D2.Civ.2.6-8, D2.Civ.4.6-8, D2.Civ.5.6-8, D2.Civ.8.6-8 and D2.Civ.14.6-8
 - [x] Reading level, text length and new words fit the age band. Grade 1.8 to 4.8 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
@@ -26,6 +26,13 @@
 - `media/jury-road.svg`: the word "evidence" touched the edge of its box. It has room now.
 - Two OpenStax sources were replaced.
 
+The state evaluation found these after the first review.
+
+| Place                                                 | What was wrong                                                        | Level     | Fixed in                                                                |
+| ----------------------------------------------------- | --------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------- |
+| Question `check-jury-role`                            | It did not say that there is a jury, so a second answer was right too | Fix first | [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005) |
+| Lab "Find the branch that can act", step `send-judge` | The feedback led away from the right chart                            | Fix first | [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005) |
+
 ## Not checked
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
@@ -35,3 +42,4 @@
 ## Later changes
 
 - 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#986](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/986). They have to be fixed and checked before the course can pass again.
+- 2026-12-29, [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). The change was read in full, with the points from [#986](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/986). The check has a floor for each skill, and there are new open questions with a sample answer. Every lab was played in code at all levels of help, with the steps in another order, with wrong cards and with earlier settings undone. The labs that changed, the lessons and the check were played in 3D and flat.
