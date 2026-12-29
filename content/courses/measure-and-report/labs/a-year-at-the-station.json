@@ -1,0 +1,306 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-year-at-the-station",
+  "minutes": 30,
+  "title": "A year at the station",
+  "summary": "Open the station, correct a cheap sensor, correct the area that a map claims, and sort findings from forecasts.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.ecology.monitoring",
+    "science.ecology.remote-sensing",
+    "science.ecology.impact-report"
+  ],
+  "difficulty": 2.9,
+  "sources": ["ncdeq-bam", "barkjohn", "olofsson"],
+  "place": {
+    "room": "field-station",
+    "bay": "shelter"
+  },
+  "goal": "All numbers here are made up. Do parts 1 to 4 in order. The model of the station stands on its own stand, and the charts and cards lie on the bench.\n\n1. *Look inside.* Cut the station open. Look closely at the part in which the air spins, so that particles above 2.5 micrometers are thrown out. Then set the step whose text tells how the instrument works out the mass in the air.\n2. *The sensor.* For two weeks beside the station, a cheap sensor read 40% too high. Today it reads 28 micrograms a cubic meter. Set bar 1 to the corrected value. Then: of 720 hours in the month, 612 passed every check. Set the line “Valid hours” to that share in percent.\n3. *The map.* A map claims 120 hectares of new clearing. Check points show that 15% of what the map calls clearing is something else, and nothing was missed. Set the line “Hectares” to the area after the correction.\n4. *Findings or forecasts.* A card is *measured* when it says what was found in the field or on a map. It is *predicted* when it says what may happen later. Put each of the six cards on the chart it belongs to.",
+  "materials": [
+    {
+      "id": "station",
+      "name": "Air quality station",
+      "equipment": "study-model",
+      "model": "air-monitor"
+    },
+    {
+      "id": "bars",
+      "name": "Micrograms a cubic meter",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 40,
+        "step": 1
+      }
+    },
+    {
+      "id": "valid",
+      "name": "Line “Valid hours”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "hectares",
+      "name": "Line “Hectares”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 200,
+        "step": 1,
+        "start": 0,
+        "label-every": 20
+      }
+    },
+    {
+      "id": "measured",
+      "name": "Chart “Measured”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "predicted",
+      "name": "Chart “Predicted”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-days",
+      "name": "Card “Dust was above the daily limit on 9 days last year”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-nitrate",
+      "name": "Card “The stream carried 2.4 milligrams of nitrate a liter in May”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-map",
+      "name": "Card “The map shows 120 hectares of clearing since 2019”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-road",
+      "name": "Card “After the road opens, dust at the school rises by about 3 micrograms”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-traffic",
+      "name": "Card “Traffic through the village doubles by 2032”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-pond",
+      "name": "Card “The pond fills with mud within ten years”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "open-stage",
+      "title": "Look inside",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Go to the stand, and cut the station open.",
+          "action": "set",
+          "target": "station",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "find-cyclone",
+          "instruction": "Look closely at the part in which the air spins, so that particles above 2.5 micrometers are thrown out of it.",
+          "action": "inspect",
+          "target": "station-cyclone",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It sits below the roof, in the way of the air.",
+          "feedback": "The cap on the roof keeps the largest particles out. This part takes the next ones.",
+          "find": true
+        },
+        {
+          "id": "mass-step",
+          "instruction": "Set the step whose text tells how the instrument works out the mass in the air.",
+          "action": "set",
+          "target": "station",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "The six steps follow one hour.",
+          "feedback": "The mass comes from a difference between two counts."
+        }
+      ]
+    },
+    {
+      "id": "sensor-stage",
+      "title": "The sensor",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "b-correct",
+          "instruction": "For two weeks beside the station, the sensor read 40% too high. Today it reads 28 micrograms a cubic meter. Set bar 1 to the corrected value.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 20
+          },
+          "hint": "The sensor reads 1.4 times as much as the truth.",
+          "feedback": "Divide 28 by 1.4."
+        },
+        {
+          "id": "s-valid",
+          "instruction": "Of 720 hours in the month, 612 passed every check. Set the line “Valid hours” to that share in percent.",
+          "action": "set",
+          "target": "valid",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 85
+          },
+          "hint": "What part of 720 is 612?",
+          "feedback": "612 ÷ 720 = 0.85."
+        }
+      ]
+    },
+    {
+      "id": "map-stage",
+      "title": "The map",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "s-area",
+          "instruction": "A map claims 120 hectares of new clearing. Check points show that 15% of what it calls clearing is something else, and nothing was missed. Set the line “Hectares” to the area after the correction.",
+          "action": "set",
+          "target": "hectares",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 102
+          },
+          "hint": "What share of the 120 hectares is really clearing?",
+          "feedback": "85% of 120 hectares."
+        }
+      ]
+    },
+    {
+      "id": "sort-stage",
+      "title": "Findings or forecasts",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-c-days",
+          "instruction": "A card is *measured* when it says what was found in the field or on a map. It is *predicted* when it says what may happen later. Put the card “Dust was above the daily limit on 9 days last year” on its chart.",
+          "action": "place",
+          "target": "c-days",
+          "to": "measured",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it say what was found, or what is to come?",
+          "feedback": "Read the rule again, and look for a year or a date in the card."
+        },
+        {
+          "id": "put-c-nitrate",
+          "instruction": "A card is *measured* when it says what was found in the field or on a map. It is *predicted* when it says what may happen later. Put the card “The stream carried 2.4 milligrams of nitrate a liter in May” on its chart.",
+          "action": "place",
+          "target": "c-nitrate",
+          "to": "measured",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it say what was found, or what is to come?",
+          "feedback": "Read the rule again, and look for a year or a date in the card."
+        },
+        {
+          "id": "put-c-map",
+          "instruction": "A card is *measured* when it says what was found in the field or on a map. It is *predicted* when it says what may happen later. Put the card “The map shows 120 hectares of clearing since 2019” on its chart.",
+          "action": "place",
+          "target": "c-map",
+          "to": "measured",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it say what was found, or what is to come?",
+          "feedback": "Read the rule again, and look for a year or a date in the card."
+        },
+        {
+          "id": "put-c-road",
+          "instruction": "A card is *measured* when it says what was found in the field or on a map. It is *predicted* when it says what may happen later. Put the card “After the road opens, dust at the school rises by about 3 micrograms” on its chart.",
+          "action": "place",
+          "target": "c-road",
+          "to": "predicted",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it say what was found, or what is to come?",
+          "feedback": "Read the rule again, and look for a year or a date in the card."
+        },
+        {
+          "id": "put-c-traffic",
+          "instruction": "A card is *measured* when it says what was found in the field or on a map. It is *predicted* when it says what may happen later. Put the card “Traffic through the village doubles by 2032” on its chart.",
+          "action": "place",
+          "target": "c-traffic",
+          "to": "predicted",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it say what was found, or what is to come?",
+          "feedback": "Read the rule again, and look for a year or a date in the card."
+        },
+        {
+          "id": "put-c-pond",
+          "instruction": "A card is *measured* when it says what was found in the field or on a map. It is *predicted* when it says what may happen later. Put the card “The pond fills with mud within ten years” on its chart.",
+          "action": "place",
+          "target": "c-pond",
+          "to": "predicted",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it say what was found, or what is to come?",
+          "feedback": "Read the rule again, and look for a year or a date in the card."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 30,
+    "passScore": 0.7
+  }
+}
