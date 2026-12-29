@@ -105,6 +105,6 @@ One file for each state in `content/standards/coverage/`, such as `tx.json`. A s
 | `courses` | Ids of the published courses behind `covered` and `part`. A draft does not count, because learners cannot open it |
 | `note` | Optional, in plain words for parents. For example that one code stands for several standards |
 
-`missing` holds only codes that were compared and that no published course teaches. What is in no list is shown as not checked yet. A code that stands for several standards is `covered` only when all of them are.
+`missing` holds only codes that were compared and that no published course teaches. What is in no list is shown as not checked yet. An entry with three empty lists holds more standards for a grade that another entry compares, so that the count of that grade is complete. A code that stands for several standards is `covered` only when all of them are.
 
 The page uses one word: Covered when every code is covered, Not covered yet when every code is missing, Partly when any code is covered or partly covered, and otherwise Not checked. When the state has standards for grades that no entry names, the page says so, and the word is never Covered or Not covered yet. An entry may span several grade groups. It then counts in each of them, and the page says that too. A subject can only be here when the state file has standards for it.

@@ -72,6 +72,10 @@ const facts = (id: string, name: string, over: object = {}) => ({
 const LIST = {
   tx: facts('tx', 'Texas'),
   ut: facts('ut', 'Utah', {
+    standards: {
+      ...facts('ut', 'Utah').standards,
+      science: { status: 'not-found', looked: [read.source], checked: '2026-12-27' },
+    },
     coverage: {
       compared: '2026-12-28',
       subjects: {
@@ -267,9 +271,13 @@ test('a compared state shows what is covered, what is missing and by which cours
       'Not covered yet',
       'No state standards',
     ])
+    const science = table
+      .getByRole('row')
+      .filter({ has: page.getByRole('rowheader', { name: 'Science', exact: true }) })
+    await expect(science.getByRole('cell')).toHaveText(Array(4).fill('Not found'))
   }
 
-  // The WCAG checks of every screen open this page before a state is chosen.
+  // The WCAG checks of every screen use the real facts, where nothing may be missing.
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 
   await page.getByLabel('Grades', { exact: true }).selectOption('6-8')

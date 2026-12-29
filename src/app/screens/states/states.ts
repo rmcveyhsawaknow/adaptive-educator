@@ -11,6 +11,7 @@ import {
   amountInWords,
   AREA_NAMES,
   capital,
+  comparedOnly,
   COVERAGE_WORDS,
   coverageInWords,
   coverageWord,
@@ -116,11 +117,11 @@ function tableWord(
   band: GradeChoice,
 ): Child {
   const counts = fitting(entries, band)
-  if (entry.status === 'not-found') return wordOf([])
+  if (entry.status === 'not-found') return 'Not found'
   const documents =
     entry.status === 'found' ? entry.documents.filter(({ grades }) => fitsGrades(grades, band)) : []
   if (documents.length + counts.length === 0) return 'No state standards'
-  return wordOf(counts, gradesNotCompared(documents, counts, band).length === 0)
+  return wordOf(counts, gradesNotCompared(documents, comparedOnly(counts), band).length === 0)
 }
 
 /** Something in the state's standards was not compared with our courses yet. */
@@ -131,7 +132,10 @@ const isUnfinished = ({ subjects }: StateCoverage, facts: StateFacts, grades: Gr
     const counts = fitting(subjects[subject], grades)
     const { total, covered, part, missing } = sumCoverage(counts)
     const documents = entry.documents.filter((document) => fitsGrades(document.grades, grades))
-    return total > covered + part + missing || gradesNotCompared(documents, counts, grades).length > 0
+    return (
+      total > covered + part + missing ||
+      gradesNotCompared(documents, comparedOnly(counts), grades).length > 0
+    )
   })
 
 /** All subjects by grade band, for wide screens. The cards below it say the same, with more. */
@@ -238,7 +242,7 @@ function subjectCard(
   const documents = entry.documents.filter((document) => fitsGrades(document.grades, grades))
   if (documents.length + counts.length === 0)
     return opening(title, 'None for these grades', el('p', {}, 'We found standards for other grades only.'))
-  const left = gradesNotCompared(documents, counts, grades)
+  const left = gradesNotCompared(documents, comparedOnly(counts), grades)
   return opening(
     title,
     coverage
