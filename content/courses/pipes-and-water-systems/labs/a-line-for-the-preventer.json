@@ -142,7 +142,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "They hang at the gear wall."
+          "hint": "They hang at the gear wall.",
+          "stays": true
         },
         {
           "id": "measure-stock",
@@ -270,7 +271,8 @@
             "unit": "in"
           },
           "hint": "The coupling takes 1 inch of pipe.",
-          "feedback": "It has to go in 1 inch."
+          "feedback": "It has to go in 1 inch.",
+          "stays": true
         },
         {
           "id": "push-pump",
@@ -285,7 +287,8 @@
             "unit": "in"
           },
           "hint": "The same depth as the other one.",
-          "feedback": "It has to go in 1 inch."
+          "feedback": "It has to go in 1 inch.",
+          "stays": true
         },
         {
           "id": "join-street",
@@ -296,7 +299,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "Pick it up, and bring it to the wall."
+          "hint": "Pick it up, and bring it to the wall.",
+          "stays": true
         },
         {
           "id": "join-pump",
@@ -307,7 +311,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "It goes beside the first one."
+          "hint": "It goes beside the first one.",
+          "stays": true
         },
         {
           "id": "join-coupling",
@@ -318,7 +323,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "It goes on the test wall, too."
+          "hint": "It goes on the test wall, too.",
+          "stays": true
         },
         {
           "id": "open-valve",
@@ -347,7 +353,40 @@
             "unit": "psi"
           },
           "hint": "Use the pressure gauge. Both numbers have to be the same.",
-          "feedback": "The pressure has dropped. Something leaks."
+          "feedback": "The pressure has dropped. Something leaks.",
+          "given": [
+            {
+              "target": "red-valve",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              },
+              "feedback": "The valve is closed, so no water presses on the pipes. Open the valve, and measure again."
+            },
+            {
+              "target": "street-piece",
+              "check": {
+                "type": "range",
+                "property": "length",
+                "min": 15.625,
+                "max": 15.625,
+                "unit": "in"
+              },
+              "feedback": "The pipe on the street side does not have the length of the job card. Start again with new pipes."
+            },
+            {
+              "target": "pump-piece",
+              "check": {
+                "type": "range",
+                "property": "length",
+                "min": 11.375,
+                "max": 11.375,
+                "unit": "in"
+              },
+              "feedback": "The pipe on the pump side does not have the length of the job card. Start again with new pipes."
+            }
+          ]
         },
         {
           "id": "close-valve",
@@ -357,7 +396,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "Then the test wall runs empty."
+          "hint": "Then the test wall runs empty.",
+          "stays": true
         }
       ]
     },
@@ -431,7 +471,7 @@
     },
     {
       "id": "no-glasses-2",
-      "name": "Cutting a pipe without safety glasses",
+      "name": "Smoothing a pipe without safety glasses",
       "severity": "danger",
       "teaching": "Bits of metal can fly off when you cut and smooth a pipe. Put on your safety glasses first, and keep them on.",
       "rule": {
@@ -455,7 +495,7 @@
     },
     {
       "id": "no-glasses-4",
-      "name": "Cutting a pipe without safety glasses",
+      "name": "Smoothing a pipe without safety glasses",
       "severity": "danger",
       "teaching": "Bits of metal can fly off when you cut and smooth a pipe. Put on your safety glasses first, and keep them on.",
       "rule": {

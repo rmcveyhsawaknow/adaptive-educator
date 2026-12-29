@@ -25,6 +25,7 @@ npm run check:size   # after a build: download budgets, see docs/quality/perform
 npm run wiki:pictures # take the pictures of the app for the wiki again (docs/wiki/)
 npm run board    # sort the issues on the community board, needs BOARD_TOKEN, see docs/community-board.md
 npm run format   # Prettier
+npm run merge -- <number> # merge a green pull request into develop, see CONTRIBUTING.md
 ```
 
 ## Layout

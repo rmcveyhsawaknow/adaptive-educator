@@ -1,0 +1,832 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "house-check",
+  "minutes": 45,
+  "title": "Show what you can do",
+  "summary": "Sixteen questions about furnaces, carbon monoxide, gas pipes and ducts, a house to look after, and a look at the model.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "furnace",
+      "title": "The furnace",
+      "domains": ["practical.heating.furnace"],
+      "floor": 0.25
+    },
+    {
+      "id": "monoxide",
+      "title": "Carbon monoxide",
+      "domains": ["practical.heating.carbon-monoxide"],
+      "floor": 0.25
+    },
+    {
+      "id": "gas",
+      "title": "Gas pipes",
+      "domains": ["practical.heating.gas-limits"],
+      "floor": 0.25
+    },
+    {
+      "id": "ducts",
+      "title": "Ducts",
+      "domains": ["practical.heating.ducts"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-only-hum",
+      "type": "choice",
+      "skills": ["practical.heating.furnace"],
+      "prompt": "The small fan hums. After that, nothing happens. What do you look at first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the end of the vent, from the ground"
+        },
+        {
+          "id": "b",
+          "text": "the filter",
+          "feedback": "A full filter shows itself later."
+        },
+        {
+          "id": "c",
+          "text": "the flame sensor",
+          "feedback": "There was no flame that it could feel."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which step comes after the hum?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The draft switch did not close, so maybe the vent is blocked.",
+      "difficulty": 1.5,
+      "sources": ["steps"]
+    },
+    {
+      "id": "check-glow-first",
+      "type": "choice",
+      "skills": ["practical.heating.furnace"],
+      "prompt": "Which order is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "flame, draft, big fan",
+          "feedback": "A flame without a draft would send fumes into the house."
+        },
+        {
+          "id": "b",
+          "text": "big fan, flame, draft",
+          "feedback": "The big fan comes last."
+        },
+        {
+          "id": "c",
+          "text": "draft, flame, big fan"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What has to be clear before there is a flame?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Clear the way, make heat, then carry it off.",
+      "difficulty": 2.0,
+      "sources": ["start", "steps"]
+    },
+    {
+      "id": "check-short",
+      "type": "choice",
+      "skills": ["practical.heating.furnace"],
+      "prompt": "A furnace lights each time, and each time the flames are gone after five seconds. The vent is free, and the filter is new. Which part do you name to the technician?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the heat switch",
+          "feedback": "It would not open after five seconds."
+        },
+        {
+          "id": "b",
+          "text": "the flame sensor"
+        },
+        {
+          "id": "c",
+          "text": "the thermostat",
+          "feedback": "It has called, or nothing would have started."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which part has only a few seconds?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has to feel the flame within seconds. If not, the gas is closed.",
+      "difficulty": 2.5,
+      "sources": ["steps", "start"]
+    },
+    {
+      "id": "check-two-airs",
+      "type": "choice",
+      "skills": ["practical.heating.furnace"],
+      "prompt": "The thermostat stops its call. The flames go out, but the big fan runs on for a while. What is this good for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It brings the last heat to the rooms."
+        },
+        {
+          "id": "b",
+          "text": "It blows out the flames.",
+          "feedback": "House air never reaches them."
+        },
+        {
+          "id": "c",
+          "text": "It cleans the filter.",
+          "feedback": "The dust stays in the filter."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is still hot?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The metal is still hot, and its heat would be lost.",
+      "difficulty": 1.5,
+      "sources": ["steps"]
+    },
+    {
+      "id": "check-symptoms",
+      "type": "choice",
+      "skills": ["practical.heating.carbon-monoxide"],
+      "prompt": "Which group of signs fits CO best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "fever and a red throat",
+          "feedback": "CO gives no fever."
+        },
+        {
+          "id": "b",
+          "text": "itching and a runny nose",
+          "feedback": "These fit an allergy better."
+        },
+        {
+          "id": "c",
+          "text": "a headache without a fever"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which sign is missing with CO?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It feels like the flu without a fever.",
+      "difficulty": 1.7,
+      "sources": ["co-questions"]
+    },
+    {
+      "id": "check-camper",
+      "type": "choice",
+      "skills": ["practical.heating.carbon-monoxide"],
+      "prompt": "Friends sleep in a camper. It rains, so they want to bring the warm charcoal grill inside. What is the danger?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The charcoal smells bad.",
+          "feedback": "CO has no smell, and it is the danger."
+        },
+        {
+          "id": "b",
+          "text": "They could die in their sleep."
+        },
+        {
+          "id": "c",
+          "text": "The rain makes the grill cold.",
+          "feedback": "This is not the danger."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does each fire make?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Charcoal makes CO, and people who sleep do not notice it.",
+      "difficulty": 2.2,
+      "sources": ["co-basics"]
+    },
+    {
+      "id": "check-old-alarm",
+      "type": "choice",
+      "skills": ["practical.heating.carbon-monoxide"],
+      "prompt": "An alarm hangs in the hall. Its label says that it was made twelve years ago. It still beeps when you press the button. What do you tell the family?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Get a new one.”"
+        },
+        {
+          "id": "b",
+          "text": "“It beeps, so it is fine.”",
+          "feedback": "Most last only five to seven years."
+        },
+        {
+          "id": "c",
+          "text": "“Hang it lower.”",
+          "feedback": "Its age is the problem."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How long does an alarm last?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The part that feels the gas gets old.",
+      "difficulty": 1.2,
+      "sources": ["co-signs", "beeps"]
+    },
+    {
+      "id": "check-windows",
+      "type": "choice",
+      "skills": ["practical.heating.carbon-monoxide"],
+      "prompt": "The alarm beeps four times, again and again. The wind is icy. Your father wants to stay in, close to an open window. What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stay at the window until it is quiet.",
+          "feedback": "He would still breathe the gas."
+        },
+        {
+          "id": "b",
+          "text": "Take turns at the window.",
+          "feedback": "All of them would still breathe the gas."
+        },
+        {
+          "id": "c",
+          "text": "All go out and call."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is the air at the window the same as outside?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The air at a window is not the air outside. Go out, then call.",
+      "difficulty": 1.7,
+      "sources": ["co-questions"]
+    },
+    {
+      "id": "check-smell-difference",
+      "type": "choice",
+      "skills": ["practical.heating.gas-limits"],
+      "prompt": "It smells like rotten eggs, and the CO alarm is quiet. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because the alarm is quiet.",
+          "feedback": "It does not feel natural gas."
+        },
+        {
+          "id": "b",
+          "text": "Leave, and call from far away."
+        },
+        {
+          "id": "c",
+          "text": "Press its test button.",
+          "feedback": "You should touch no switch now."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which gas has this smell?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "This is the smell of natural gas. A CO alarm says nothing about it.",
+      "difficulty": 1.7,
+      "sources": ["smell", "meter"]
+    },
+    {
+      "id": "check-back-on",
+      "type": "choice",
+      "skills": ["practical.heating.gas-limits"],
+      "prompt": "The gas company has closed a valve after a leak. The leak is repaired, says the tenant. Who opens the valve again?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the tenant, slowly",
+          "feedback": "Nobody in the house turns it on again."
+        },
+        {
+          "id": "b",
+          "text": "you, with a boss on the phone",
+          "feedback": "You do not turn it."
+        },
+        {
+          "id": "c",
+          "text": "the gas company"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who closed it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "After a stop for safety, nobody in the house turns the gas on again.",
+      "difficulty": 2.2,
+      "sources": ["smell"]
+    },
+    {
+      "id": "check-card",
+      "type": "choice",
+      "skills": ["practical.heating.gas-limits"],
+      "prompt": "You are in London. Somebody comes to repair a gas heater in your home. What do you ask to see?",
+      "options": [
+        {
+          "id": "a",
+          "text": "their Gas Safe card"
+        },
+        {
+          "id": "b",
+          "text": "the bill of the last repair",
+          "feedback": "It does not say who may work on gas."
+        },
+        {
+          "id": "c",
+          "text": "a plumber’s name on the van",
+          "feedback": "A name on a van proves nothing."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which register is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Whoever is paid for gas work in a British home must be on the register.",
+      "difficulty": 1.7,
+      "sources": ["britain"]
+    },
+    {
+      "id": "check-gas-side",
+      "type": "choice",
+      "skills": ["practical.heating.gas-limits"],
+      "prompt": "Your boss is on the roof. The burners look dusty, and you have a brush in your hand. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Brush them very carefully.",
+          "feedback": "They are on the gas side."
+        },
+        {
+          "id": "b",
+          "text": "Leave them, and tell the boss."
+        },
+        {
+          "id": "c",
+          "text": "Blow the dust away with the big fan.",
+          "feedback": "Its air does not reach them."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "On which side of the line are the burners?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You may look at the gas side, but not work on it.",
+      "difficulty": 1.2,
+      "sources": ["start"]
+    },
+    {
+      "id": "check-straps",
+      "type": "numeric",
+      "skills": ["practical.heating.ducts"],
+      "prompt": "A duct is 17 meters long. It gets a strap at each end, and the spacing may be 3 meters at most. How many straps do you need at least?",
+      "answer": 7,
+      "unit": "straps",
+      "hints": [
+        {
+          "text": "Round the spaces up, then count the straps.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "17 ÷ 3 = 5.67, so 6 spaces. 6 spaces have 7 straps.",
+      "difficulty": 2.2,
+      "sources": ["duct-rules"],
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "These are the spaces."
+        }
+      ]
+    },
+    {
+      "id": "check-sheet",
+      "type": "numeric",
+      "skills": ["practical.heating.ducts"],
+      "prompt": "A duct is 30 centimeters wide and 20 centimeters high. The seam takes 3 centimeters more. How many centimeters wide is the flat sheet?",
+      "answer": 103,
+      "unit": "cm",
+      "hints": [
+        {
+          "text": "Once around, and the seam.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "30 + 20 + 30 + 20 = 100, and 100 + 3 = 103.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": 53,
+          "feedback": "You counted two sides only."
+        },
+        {
+          "answer": 100,
+          "feedback": "You forgot the seam."
+        }
+      ]
+    },
+    {
+      "id": "check-saved",
+      "type": "numeric",
+      "skills": ["practical.heating.ducts"],
+      "prompt": "A fan moves 800 cubic feet each minute, and 30 percent gets lost. After the work, only 5 percent gets lost. How many more cubic feet (ft³) arrive each minute?",
+      "answer": 200,
+      "unit": "ft³",
+      "hints": [
+        {
+          "text": "How many percent are saved?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "30 − 5 = 25 percent, and 25 percent of 800 is 200.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 760,
+          "feedback": "This is all that arrives now."
+        },
+        {
+          "answer": 240,
+          "feedback": "This is what was lost before."
+        }
+      ]
+    },
+    {
+      "id": "check-fell",
+      "type": "choice",
+      "skills": ["practical.heating.ducts"],
+      "prompt": "A year after a repair, strips of gray cloth hang loose from a duct. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The duct was too warm for metal.",
+          "feedback": "Ducts are made for warm air."
+        },
+        {
+          "id": "b",
+          "text": "The air was too dry.",
+          "feedback": "This is not the reason."
+        },
+        {
+          "id": "c",
+          "text": "The wrong tape was used."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What was holding the strips?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The glue of cloth tape dries out. Mastic or foil tape lasts.",
+      "difficulty": 1.2,
+      "sources": ["duct-rules"]
+    },
+    {
+      "id": "check-house-task",
+      "type": "task",
+      "skills": [
+        "practical.heating.carbon-monoxide",
+        "practical.heating.gas-limits",
+        "practical.heating.ducts"
+      ],
+      "prompt": "Take care of another house, with no hints.",
+      "explanation": "You go outside first, and wait until the helpers let you in. The fumes came from this furnace, so it stays off. A vent that is closed only in part can let a furnace burn and send fumes into the house. The card names a licensed person. The duct gets straps, and its seam is brushed with sealant.",
+      "difficulty": 1.8,
+      "points": 10,
+      "sources": ["co-questions", "works", "duct-rules", "leaks", "duct-work", "backdraft", "asbestos"],
+      "goal": "Another house, another night. Work in this order:\n\n1. *The noise.* Look closely at the alarm, and do what is right. Look closely at the front door to see where you are. Then go back in.\n2. *The furnace.* This time the helpers say: the fumes came from this furnace. A nest had closed its vent only in part, so the draft switch did not stop it. Look closely at the furnace, and see that it is off. Then write on the card who takes care of it.\n3. *The duct.* It sags and leaks. The owner wants no tape on it. Look closely at the end.\n\n*You do not pass if you never go outside, or if you change any setting of the furnace. You also do not pass if you do not look whether it is off, or if the card does not name the right person.*\n\nThis workshop leaves some things out. In a real house:\n\n- An alarm does not sound at once when there is only a little gas. So never wait for it when you feel ill.\n- You count the people outside, and help those who cannot walk.\n- A furnace tries to start a few times before it stops for good.\n- The outside of the vent has to be looked at from the ground. Nobody climbs on a roof for this without training.\n- A duct is fastened with screws before it is sealed. You wear gloves, because its edges are sharp.\n- After work on ducts, it is wise to let a trained person test that the fumes still leave through the vent.\n- Old ducts can have asbestos on them. Nobody touches such a wrap before it was tested.\n- The code of your state says how a duct is hung, and who may work on a furnace.",
+      "materials": [
+        {
+          "id": "t-alarm",
+          "name": "CO alarm",
+          "equipment": "co-alarm",
+          "values": {
+            "level": 90
+          }
+        },
+        {
+          "id": "t-door",
+          "name": "Front door",
+          "equipment": "front-door"
+        },
+        {
+          "id": "t-furnace",
+          "name": "Gas furnace",
+          "equipment": "furnace",
+          "values": {
+            "fault": 1
+          }
+        },
+        {
+          "id": "t-card",
+          "name": "Service card",
+          "equipment": "service-card"
+        },
+        {
+          "id": "t-duct",
+          "name": "Duct",
+          "equipment": "duct"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-alarm-stage",
+          "title": "The alarm",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-hear",
+              "instruction": "Look closely at the alarm.",
+              "action": "inspect",
+              "target": "t-alarm",
+              "check": {
+                "type": "equals",
+                "property": "alarm",
+                "value": "sounding"
+              },
+              "feedback": "Look at the box on the wall before you go out."
+            },
+            {
+              "id": "t-out",
+              "instruction": "Do what comes first.",
+              "action": "set",
+              "target": "t-door",
+              "check": {
+                "type": "equals",
+                "property": "place",
+                "value": "outside"
+              },
+              "feedback": "You stayed in the gas.",
+              "critical": true
+            },
+            {
+              "id": "t-fresh",
+              "instruction": "Look closely at the place where you are now.",
+              "action": "inspect",
+              "target": "t-door",
+              "check": {
+                "type": "equals",
+                "property": "outside",
+                "value": true
+              },
+              "feedback": "Nobody looked at the door while you were outside."
+            },
+            {
+              "id": "t-in",
+              "instruction": "Go back in when you may.",
+              "action": "set",
+              "target": "t-door",
+              "check": {
+                "type": "equals",
+                "property": "place",
+                "value": "inside"
+              },
+              "feedback": "You did not go out and come back in."
+            }
+          ]
+        },
+        {
+          "id": "t-furnace-stage",
+          "title": "The furnace",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-see-off",
+              "instruction": "Look closely at the furnace, to see that it is off.",
+              "action": "inspect",
+              "target": "t-furnace",
+              "check": {
+                "type": "equals",
+                "property": "power",
+                "value": "off"
+              },
+              "feedback": "Nobody has seen that the furnace is off.",
+              "stays": true,
+              "given": [
+                {
+                  "target": "t-door",
+                  "check": {
+                    "type": "equals",
+                    "property": "outside",
+                    "value": false
+                  },
+                  "feedback": "You looked while you stood outside. Go in first."
+                }
+              ],
+              "until": ["t-furnace"],
+              "critical": true
+            },
+            {
+              "id": "t-who",
+              "instruction": "Write on the card who takes care of the furnace.",
+              "action": "set",
+              "target": "t-card",
+              "check": {
+                "type": "equals",
+                "property": "who",
+                "value": "licensed-person"
+              },
+              "feedback": "A furnace that lets fumes into a house is work for a licensed person.",
+              "stays": true,
+              "critical": true
+            }
+          ]
+        },
+        {
+          "id": "t-duct-stage",
+          "title": "The duct",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-hang",
+              "instruction": "Keep the duct from sagging.",
+              "action": "set",
+              "target": "t-duct",
+              "check": {
+                "type": "equals",
+                "property": "hangers",
+                "value": "spaced"
+              },
+              "feedback": "The duct still sags in the middle.",
+              "stays": true
+            },
+            {
+              "id": "t-seal",
+              "instruction": "Close the seam. The owner wants no tape.",
+              "action": "set",
+              "target": "t-duct",
+              "check": {
+                "type": "equals",
+                "property": "seam",
+                "value": "sealant"
+              },
+              "feedback": "The seam is still open, or it has tape on it. The owner wants none.",
+              "stays": true
+            },
+            {
+              "id": "t-air",
+              "instruction": "Look closely at the duct to see how much air it loses.",
+              "action": "inspect",
+              "target": "t-duct",
+              "check": {
+                "type": "range",
+                "property": "air-lost",
+                "min": 0,
+                "max": 5,
+                "unit": "%"
+              },
+              "feedback": "Nobody has looked, or the seam still loses much air.",
+              "given": [
+                {
+                  "target": "t-duct",
+                  "check": {
+                    "type": "equals",
+                    "property": "hangers",
+                    "value": "spaced"
+                  },
+                  "feedback": "The duct sags in the middle."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "id": "t-touch",
+          "name": "Changing a setting of a furnace that let fumes into the house",
+          "severity": "danger",
+          "teaching": "This furnace has to stay off, and as it is, until a licensed person has found the cause.",
+          "rule": {
+            "type": "forbid",
+            "action": "set",
+            "target": "t-furnace"
+          },
+          "sources": ["co-questions"],
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "check-model-task",
+      "type": "task",
+      "skills": ["practical.heating.furnace"],
+      "prompt": "Show how a furnace guards itself, with no hints.",
+      "explanation": "The draft switch feels the pull of the small fan. With a blocked vent it stays open, and no gas comes. With a full filter, the metal gets too hot, and the heat switch opens.",
+      "difficulty": 1.7,
+      "points": 3,
+      "sources": ["start", "steps"],
+      "goal": "Cut the model open. Set the step in which the vent is blocked. Then look closely at the part that notices it. Last, set the step in which the flame is out, but the big fan still runs.",
+      "materials": [
+        {
+          "id": "show",
+          "name": "Study model",
+          "equipment": "study-model",
+          "model": "gas-furnace"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-show",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-cut",
+              "instruction": "Set the view to cutaway.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of the settings of the model."
+            },
+            {
+              "id": "t-nest",
+              "instruction": "Set the step in which the vent is blocked.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "A nest sits on the vent in this step."
+            },
+            {
+              "id": "t-notice",
+              "instruction": "Look closely at the part that notices the blocked vent.",
+              "action": "inspect",
+              "target": "show-draft-switch",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is joined to the small fan by a red hose.",
+              "find": true
+            },
+            {
+              "id": "t-dusty",
+              "instruction": "Set the step in which the flame is out, but the big fan still runs.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "Only a few dots of air move in this step."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
