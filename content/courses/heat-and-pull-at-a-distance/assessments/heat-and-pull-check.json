@@ -1,0 +1,686 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "heat-and-pull-check",
+  "minutes": 38,
+  "title": "Show what you can do",
+  "summary": "Nineteen questions about warmth, forces and fields, and one task at Coulomb’s balance.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "scales",
+      "title": "Energy on two scales",
+      "domains": ["science.energy.two-scales"],
+      "floor": 0.12
+    },
+    {
+      "id": "meet",
+      "title": "Warm meets cold",
+      "domains": ["science.energy.warm-and-cold"],
+      "floor": 0.12
+    },
+    {
+      "id": "pull",
+      "title": "Pull at a distance",
+      "domains": ["science.forces.far-forces"],
+      "floor": 0.12
+    },
+    {
+      "id": "fields",
+      "title": "Energy in fields",
+      "domains": ["science.energy.field-energy"],
+      "floor": 0.12
+    }
+  ],
+  "items": [
+    {
+      "id": "check-steel",
+      "type": "choice",
+      "skills": ["science.energy.two-scales"],
+      "prompt": "A steel bolt cools down from 200 °C to 20 °C. What happens to its particles?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They stop.",
+          "feedback": "At 20 °C they still wobble."
+        },
+        {
+          "id": "b",
+          "text": "They shrink.",
+          "feedback": "Each particle stays as large as it was."
+        },
+        {
+          "id": "c",
+          "text": "They wobble less."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does temperature tell you about motion?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A lower temperature means less energy of motion, on average.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "check-curve",
+      "type": "choice",
+      "skills": ["science.energy.two-scales"],
+      "prompt": "A special wax that melts at 20 °C cools down in a freezer. What happens during part B?",
+      "image": {
+        "src": "media/t-curve.svg",
+        "alt": "A graph. In part A the line falls from 50 to 20 °C. In part B it is flat at 20 °C for 4 minutes. In part C it falls from 20 to −10 °C."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Its particles settle into fixed places and give off energy."
+        },
+        {
+          "id": "b",
+          "text": "It gives off no energy any more, because the line is flat.",
+          "feedback": "The freezer is colder all the time. So energy keeps leaving."
+        },
+        {
+          "id": "c",
+          "text": "Its particles move more and more slowly.",
+          "feedback": "Then the temperature would fall."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What stays the same during part B? What does that tell you about the motion?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The wax turns solid. The energy of place shrinks, while the temperature stays the same.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-bike",
+      "type": "numeric",
+      "skills": ["science.energy.two-scales"],
+      "prompt": "A rolling bike has 900 joules of motion. The rider brakes until it has 250 joules left. By how many joules did the **internal** energy of brakes, tires and road grow?",
+      "answer": 650,
+      "unit": "J",
+      "hints": [
+        {
+          "text": "What the motion has lost must be somewhere.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "900 − 250.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 250,
+          "feedback": "That is what is left of the motion."
+        },
+        {
+          "answer": 1150,
+          "feedback": "The energy in all stays at 900."
+        }
+      ]
+    },
+    {
+      "id": "check-same-temp",
+      "type": "multi",
+      "skills": ["science.energy.two-scales"],
+      "prompt": "A swimming pool and a glass of water both have 25 °C. Which statements are true? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The molecules have the same average energy of motion."
+        },
+        {
+          "id": "b",
+          "text": "Both have the same internal energy.",
+          "feedback": "The pool has far more molecules."
+        },
+        {
+          "id": "c",
+          "text": "The pool can give off more energy when it cools down by 1 °C."
+        },
+        {
+          "id": "d",
+          "text": "Energy goes from the pool into a glass that stands in it.",
+          "feedback": "There is no difference in temperature."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Is it about the average, or about the total?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Temperature is an average. The total depends on how much there is.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "check-mix",
+      "type": "numeric",
+      "skills": ["science.energy.warm-and-cold"],
+      "prompt": "You mix 400 g of water at 20 °C with 100 g at 80 °C. At what temperature do they meet? Leave out the cup.",
+      "answer": 32,
+      "unit": "°C",
+      "hints": [
+        {
+          "text": "Count each temperature by its grams.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "(400 × 20 + 100 × 80) ÷ 500 = 16,000 ÷ 500.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 50,
+          "feedback": "That is the plain average. There is far more cold water."
+        },
+        {
+          "answer": 68,
+          "feedback": "Look again at which water there is more of."
+        }
+      ]
+    },
+    {
+      "id": "check-one-way",
+      "type": "choice",
+      "skills": ["science.energy.warm-and-cold"],
+      "prompt": "A cup of juice and the room around it are both at 20 °C. Could the juice get hot by itself, while the room gets a bit colder?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because no energy would be lost",
+          "feedback": "That is true. But it is not the only rule."
+        },
+        {
+          "id": "b",
+          "text": "No, energy does not gather in one place by itself"
+        },
+        {
+          "id": "c",
+          "text": "Yes, if you wait long enough",
+          "feedback": "The longer you wait, the more evenly the energy is spread."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which way does energy go by itself?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Energy goes from hot to cold. Here, there is no difference, so nothing changes on balance.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "check-brass",
+      "type": "choice",
+      "skills": ["science.energy.warm-and-cold"],
+      "prompt": "100 g of hot metal go into 100 g of cold water. The water gets only a little warmer, but the metal cools down a lot. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Metal gives off cold.",
+          "feedback": "Cold is not a thing that moves."
+        },
+        {
+          "id": "b",
+          "text": "More energy leaves the metal than the water gets.",
+          "feedback": "In a closed cup, both are equal."
+        },
+        {
+          "id": "c",
+          "text": "Metal has a much lower specific heat than water."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the specific heat tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same energy changes the temperature of the metal far more.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-plan",
+      "type": "multi",
+      "skills": ["science.energy.warm-and-cold"],
+      "prompt": "A group wants to test the law of warm and cold with hot metal in water. Their end temperature is far **too low**. Which reasons could explain it? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The cup had no lid, and energy leaked out."
+        },
+        {
+          "id": "b",
+          "text": "They stirred the water.",
+          "feedback": "Stirring only makes the water equally warm everywhere."
+        },
+        {
+          "id": "c",
+          "text": "The metal cooled down in the air on the way to the cup."
+        },
+        {
+          "id": "d",
+          "text": "They used a thermometer that reads too high.",
+          "feedback": "Then the reading would be too high."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Where could energy have gone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In both cases, some energy went into the air and not into the water.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "check-cold-water",
+      "type": "numeric",
+      "skills": ["science.energy.warm-and-cold"],
+      "prompt": "You have 200 g of tea at 90 °C. How many grams of water at 15 °C do you add to get to 65 °C? Tea counts like water. Leave out the cup.",
+      "answer": 100,
+      "unit": "g",
+      "hints": [
+        {
+          "text": "By how much does each part change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The tea falls by 25 degrees, and the water rises by 50. So you need half as much water.",
+      "difficulty": 2.5,
+      "mistakes": [
+        {
+          "answer": 400,
+          "feedback": "You have it the other way round."
+        },
+        {
+          "answer": 200,
+          "feedback": "Then you would get 52.5 °C."
+        }
+      ]
+    },
+    {
+      "id": "check-gravity-double",
+      "type": "choice",
+      "skills": ["science.forces.far-forces"],
+      "prompt": "An asteroid pulls on a probe. The probe moves to **3 times** the distance from the center. What happens to the pull?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It falls to a third.",
+          "feedback": "The distance is squared."
+        },
+        {
+          "id": "b",
+          "text": "It falls to a ninth."
+        },
+        {
+          "id": "c",
+          "text": "It falls to a sixth.",
+          "feedback": "Multiply 3 by itself, not by 2."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to the distance in the rule?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 × 3 = 9, and it stands below the line.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "check-satellite",
+      "type": "numeric",
+      "skills": ["science.forces.far-forces"],
+      "prompt": "A probe weighs 1,000 newtons on the ground of a planet. How many newtons does it weigh **one planet radius above** the ground?",
+      "answer": 250,
+      "unit": "N",
+      "hints": [
+        {
+          "text": "Measure from the center.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is 2 radii from the center. 1,000 ÷ 4.",
+      "difficulty": 2.3,
+      "mistakes": [
+        {
+          "answer": 1000,
+          "feedback": "It is farther from the center now."
+        },
+        {
+          "answer": 500,
+          "feedback": "The distance is squared."
+        },
+        {
+          "answer": 111,
+          "feedback": "That is 3 radii from the center."
+        }
+      ]
+    },
+    {
+      "id": "check-coulomb",
+      "type": "numeric",
+      "skills": ["science.forces.far-forces"],
+      "prompt": "Two charged balls push each other with 8 units of force. You make **one** charge 3 times as large and bring the balls to **half** the distance. How large is the force now?",
+      "answer": 96,
+      "hints": [
+        {
+          "text": "Do one change at a time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8 × 3 × 4.",
+      "difficulty": 2.8,
+      "mistakes": [
+        {
+          "answer": 48,
+          "feedback": "The distance is squared."
+        },
+        {
+          "answer": 24,
+          "feedback": "You left out the distance."
+        },
+        {
+          "answer": 6,
+          "feedback": "Closer means stronger."
+        }
+      ]
+    },
+    {
+      "id": "check-compare",
+      "type": "choice",
+      "skills": ["science.forces.far-forces"],
+      "prompt": "What is **different** between the law of gravity and Coulomb’s law?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only one of them can push things apart."
+        },
+        {
+          "id": "b",
+          "text": "Only one of them gets weaker with distance.",
+          "feedback": "Both do, and in the same way."
+        },
+        {
+          "id": "c",
+          "text": "Only one of them works without touching.",
+          "feedback": "Both reach through empty space."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Think about hair that stands on end.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Masses only attract. Like charges push each other apart.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-force-four",
+      "type": "multi",
+      "skills": ["science.forces.far-forces"],
+      "prompt": "Two charged balls attract each other. Which single change makes the pull **4 times** as strong? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Double both charges."
+        },
+        {
+          "id": "b",
+          "text": "Double one charge.",
+          "feedback": "That makes it twice as strong."
+        },
+        {
+          "id": "c",
+          "text": "Bring them to a quarter of the distance.",
+          "feedback": "That makes it 16 times as strong."
+        },
+        {
+          "id": "d",
+          "text": "Bring them to half the distance."
+        }
+      ],
+      "answers": ["a", "d"],
+      "hints": [
+        {
+          "text": "Try each change with easy numbers.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 × 2 = 4 in both cases.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "check-field-source",
+      "type": "choice",
+      "skills": ["science.energy.field-energy"],
+      "prompt": "Two light carts carry the same kind of charge. You push them close together and lock their wheels. You unlock them, and they roll apart. Where was the energy before?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the locked wheels",
+          "feedback": "The wheels only held the carts still."
+        },
+        {
+          "id": "b",
+          "text": "In the air between the carts",
+          "feedback": "It would work without air, too."
+        },
+        {
+          "id": "c",
+          "text": "In the electric field around them"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did your work change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Your work had gone into the field.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "check-bars",
+      "type": "numeric",
+      "skills": ["science.energy.field-energy"],
+      "prompt": "Two like charges are held in place, and then one is let go. The chart shows the energy at the start and later. The charges start 2 cm apart. How many **cm** are they apart later?",
+      "image": {
+        "src": "media/t-bars.svg",
+        "alt": "Four bars. At the start: field 30, motion 0. Later: field 10, motion 20."
+      },
+      "answer": 6,
+      "unit": "cm",
+      "hints": [
+        {
+          "text": "The energy follows 1 ÷ r.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The field went from 30 to 10, a third. So the distance is 3 times as large.",
+      "difficulty": 2.3,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "It is 3 times the distance. The start was 2 cm."
+        },
+        {
+          "answer": 18,
+          "feedback": "You took 9 times. That is right for the force, not for the energy."
+        }
+      ]
+    },
+    {
+      "id": "check-steps",
+      "type": "choice",
+      "skills": ["science.energy.field-energy"],
+      "prompt": "In which case does energy go **into** the field?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A ball falls to the ground.",
+          "feedback": "Gravity moves it. So energy comes out of the field."
+        },
+        {
+          "id": "b",
+          "text": "You pull a nail off a magnet."
+        },
+        {
+          "id": "c",
+          "text": "A plus charge flies toward a minus charge.",
+          "feedback": "The force moves it itself."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where does somebody work against the force?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You work against the pull of the magnet.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-field-all",
+      "type": "multi",
+      "skills": ["science.energy.field-energy"],
+      "prompt": "Two **unlike** charges are far apart and at rest. You let them go. Which statements are true? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The energy in the field shrinks."
+        },
+        {
+          "id": "b",
+          "text": "The energy in all shrinks.",
+          "feedback": "It only changes its form."
+        },
+        {
+          "id": "c",
+          "text": "Their energy of motion grows."
+        },
+        {
+          "id": "d",
+          "text": "The force on them gets weaker.",
+          "feedback": "They come closer, so it gets stronger."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which way do they move?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They pull each other closer. Energy comes out of the field and turns into motion.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "check-closer",
+      "type": "numeric",
+      "skills": ["science.energy.field-energy"],
+      "prompt": "Two like charges 8 cm apart have 6 units of energy in their field. You push them together until they are 2 cm apart. How many units of energy do you **put in**?",
+      "answer": 18,
+      "hints": [
+        {
+          "text": "First find how much the field holds at 2 cm.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At a quarter of the distance, the field holds 4 times as much: 24. 24 − 6 = 18.",
+      "difficulty": 2.8,
+      "mistakes": [
+        {
+          "answer": 24,
+          "feedback": "That is what the field holds at the end. It had 6 already."
+        },
+        {
+          "answer": 90,
+          "feedback": "You took 16 times. That is right for the force, not for the energy."
+        }
+      ]
+    },
+    {
+      "id": "check-balance",
+      "type": "task",
+      "skills": ["science.forces.far-forces"],
+      "prompt": "Show what you know about the balance, with no hints.",
+      "explanation": "In the third test, the whole twist was 575.5 degrees, about 16 times the 36 degrees of the first test. The silver wire weighs the push.",
+      "difficulty": 2.3,
+      "points": 2,
+      "sources": ["coulomb"],
+      "goal": "The model shows Coulomb’s balance. Set the view to transparent. In the first test, the balls were 36 degrees apart. Set the test in which the push is about **16 times** as strong as that. Then look closely at the part whose twist tells how strong the push is.",
+      "materials": [
+        {
+          "id": "works",
+          "name": "Coulomb’s balance",
+          "equipment": "study-model",
+          "model": "coulomb-balance"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Set the view to transparent.",
+              "action": "set",
+              "target": "works",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings of the model."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the test in which the push is about 16 times as strong as in the first test.",
+              "action": "set",
+              "target": "works",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "16 is 4 × 4. How far apart must the balls be?"
+            },
+            {
+              "id": "t-wire",
+              "instruction": "Look closely at the part whose twist tells how strong the push is.",
+              "action": "inspect",
+              "target": "works-wire",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It hangs between the knob and the needle."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

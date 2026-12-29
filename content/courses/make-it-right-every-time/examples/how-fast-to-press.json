@@ -4,32 +4,32 @@
   "title": "How fast should we run the press?",
   "industry": "pharma-life-sciences",
   "skills": ["practical.pharma-work.powder-to-tablet"],
-  "scenario": "A plant presses a painkiller in batches of 60,000 tablets. The press runs 8 hours a shift. Above 50 turns a minute the weights spread, and a batch whose weights fall outside the band is held and reworked.",
+  "scenario": "A plant presses a painkiller in batches of 60,000 tablets. The press has 12 punch stations, so each turn makes 12 tablets, and it runs 8 hours a shift. Above 50 turns a minute the weights spread, and a batch whose weights fall outside the band is held and reworked.",
   "input": {
     "ask": "At how many turns a minute do we run?",
     "options": [
       {
         "label": "40 turns",
-        "result": 240000,
-        "familiar": 240000,
+        "result": 230400,
+        "familiar": 230400,
         "says": "Every batch of the shift stays inside the weight band, so both ways agree."
       },
       {
         "label": "50 turns",
-        "result": 300000,
-        "familiar": 300000,
+        "result": 288000,
+        "familiar": 288000,
         "says": "The press is at the top of the steady range, and still nothing is held."
       },
       {
         "label": "60 turns",
-        "result": 324000,
-        "familiar": 360000,
+        "result": 311040,
+        "familiar": 345600,
         "says": "About one batch in ten is held for rework, and the two ways now part company."
       },
       {
         "label": "80 turns",
-        "result": 240000,
-        "familiar": 480000,
+        "result": 230400,
+        "familiar": 460800,
         "says": "Half of the batches are held. The press is busy and the plant ships less."
       }
     ]
@@ -41,11 +41,11 @@
   },
   "method": {
     "name": "Count what is released",
-    "about": "Tablets pressed, minus the batches that are held for rework."
+    "about": "Tablets pressed, minus the share of the batches that are held for rework."
   },
   "familiar": {
     "name": "Count what the press makes",
-    "about": "Multiply the turns a minute by the hours of the shift."
+    "about": "Turns a minute times 60, times the hours of the shift, times the 12 tablets in each turn."
   },
   "leavesOut": [
     "Rework costs working time as well as tablets.",

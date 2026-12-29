@@ -1,0 +1,200 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "lists-and-named-steps",
+  "title": "Lists and named steps",
+  "summary": "Design an algorithm with the right structure, and make it shorter and clearer.",
+  "skills": ["computing.algorithms.design-and-choose"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-third",
+        "type": "choice",
+        "skills": ["computing.data.describe-simulate-show"],
+        "prompt": "A picture shows age across and running speed up. How do you add who trains and who does not?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Draw the picture twice as large",
+            "feedback": "That adds room, but no column."
+          },
+          {
+            "id": "b",
+            "text": "Leave out the ages of all the runners in it",
+            "feedback": "Then you lose a column."
+          },
+          {
+            "id": "c",
+            "text": "Give the two groups different shapes"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What else can a dot tell, besides its place?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The shape carries the third column.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Sixty lines or eight",
+      "body": "Two people write steps for the same job. One needs 60 lines, the other one 8. Both work. In a year, something has to change. Which one do you want to be?"
+    },
+    {
+      "id": "structures",
+      "type": "text",
+      "title": "Hold the data",
+      "body": "First, choose how to hold the data:\n\n- A list keeps things in order: the songs of a playlist.\n- A table with names finds a thing by its name: a phone book.\n- A **queue** serves first who came first: a printer.\n\nThe right choice makes the steps short."
+    },
+    {
+      "id": "control",
+      "type": "text",
+      "title": "Repeat and choose",
+      "body": "Then plan the steps. A **loop** does the same for each thing in a list. A choice does one thing or another. If you write the same lines a second time, you want a loop or a named step."
+    },
+    {
+      "id": "named",
+      "type": "text",
+      "title": "Give the step a name",
+      "body": "A **named step**, or **function**, is a small algorithm with a name. You give it something, and it gives something back. Whoever uses it needs to know what it does, not how. It is like a projector: you plug it in, and the picture is there. This is called **abstraction**.",
+      "sources": ["functions"]
+    },
+    {
+      "id": "late",
+      "type": "example",
+      "title": "Late books",
+      "problem": "A library writes to people with late books. Design the steps.",
+      "work": [
+        "Data: a list of loans. Each loan has a name, a book and the date when it is due.",
+        "Named step days-late(date): gives back how many days have gone by since the due date.",
+        "For each loan in the list: if days-late(date) is more than 0, send a letter."
+      ],
+      "answer": "Three short lines. If the library changes how it counts days, you change one place: days-late."
+    },
+    {
+      "id": "try-design",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "order-steps",
+        "type": "order",
+        "skills": ["computing.algorithms.design-and-choose"],
+        "prompt": "An app finds the warmest day in a list of temperatures. Put the steps in order.",
+        "entries": [
+          {
+            "id": "e1",
+            "text": "Take the first temperature as the warmest so far."
+          },
+          {
+            "id": "e2",
+            "text": "Go to the next temperature in the list."
+          },
+          {
+            "id": "e3",
+            "text": "If it is higher than the warmest so far, keep it as the warmest."
+          },
+          {
+            "id": "e4",
+            "text": "When the list is at its end, show the warmest."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you need before you can compare?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The second and third step are the loop. The warmest so far must have a value before the loop begins.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "which-structure",
+          "type": "choice",
+          "skills": ["computing.algorithms.design-and-choose"],
+          "prompt": "An app must find the price of a thing by its name, thousands of times a day. How do you hold the prices?",
+          "options": [
+            {
+              "id": "a",
+              "text": "In a table with names"
+            },
+            {
+              "id": "b",
+              "text": "In a queue",
+              "feedback": "A queue gives you only who came first."
+            },
+            {
+              "id": "c",
+              "text": "In one long sentence that names each thing",
+              "feedback": "The app would have to read all of it each time."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How will the app look for a price?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You look up the name, and there is the price.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "why-named",
+          "type": "choice",
+          "skills": ["computing.algorithms.design-and-choose"],
+          "prompt": "The same five lines that work out a tax stand in 12 places of a program. What is the best way to improve it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Add a clear note to each one of the 12 places",
+              "feedback": "A note does not help when the tax changes."
+            },
+            {
+              "id": "b",
+              "text": "Make one named step, and use it 12 times"
+            },
+            {
+              "id": "c",
+              "text": "Put all 12 places next to each other",
+              "feedback": "There are still 12 places to change."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens when the tax changes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If the tax changes, you change it once. And no place can be forgotten.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Design the steps for this: a cafeteria wants to know which lunch was chosen most often this week. Name your structure, your loop and one named step.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["How do you count each lunch?", "What do you do once all are counted?"],
+      "answer": "I hold the counts in a table with names: for each lunch, a number that starts at 0. Loop: for each order of the week, add 1 to the number of that lunch. Then a named step, largest(table), goes through the table and gives back the name with the highest number. I can use largest again next week, or for the most popular drink.",
+      "sources": ["functions"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Sometimes nobody can write down the rule. Then the computer has to find it."
+    }
+  ]
+}

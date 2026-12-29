@@ -196,7 +196,7 @@ The `conveyor-motor`, the `water-pump` and the `heat-pump` each have a disconnec
 | Stop | `switch-off` the machine | `on` |
 | Cut the power | `set` `disconnect` to `off`. The machine must stand still | `disconnect` |
 | Lock and tag | `place` the `personal-lock` on the machine | `locked`. The switch stays off until the lock is picked up |
-| Try to start | `switch-on` the machine | `tried`. The button goes back to stop, so don't check `on` in this step. While the overload relay is tripped the try shows nothing, and `tried` stays false |
+| Try to start | `switch-on` the machine | `tried`. The button goes back to stop, so don't check `on` in this step. It counts only while a lock is on, so a press before the lock shows nothing, and `tried` goes back to false when the lock comes off. While the overload relay is tripped the try shows nothing, and `tried` stays false |
 | Prove the meter | `measure` the `proving-unit` with the `multimeter` | `voltage`, always 240 |
 | Prove it dead | `measure` the machine with the `multimeter` | `voltage-ab`, `voltage-bc` and `voltage-ca` on the motor and the pump, `voltage` on the heat pump, and `voltage-to-ground` on all three |
 | Open and close | `set` `cover` to `open` or `closed` | `cover` |

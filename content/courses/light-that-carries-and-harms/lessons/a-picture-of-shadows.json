@@ -1,0 +1,222 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-picture-of-shadows",
+  "title": "A picture of shadows",
+  "summary": "Explain how X-rays are made and used, and weigh gain and risk.",
+  "skills": ["science.waves.radiation-claims"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-heat",
+        "type": "choice",
+        "skills": ["science.waves.radiation-claims"],
+        "prompt": "What can radio waves do to matter that takes them in?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Make it warmer"
+          },
+          {
+            "id": "b",
+            "text": "Knock electrons out of its atoms",
+            "feedback": "Their photons are far too weak."
+          },
+          {
+            "id": "c",
+            "text": "Nothing at all",
+            "feedback": "They bring energy. Where does it go?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Can one radio photon break anything?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Their photons make molecules move. That is warmth.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Rays that go through a hand",
+      "body": "In 1895, Wilhelm Röntgen discovered rays that go right through a hand and show the bones inside. How do you make such rays on purpose?",
+      "sources": ["discovery"]
+    },
+    {
+      "id": "race",
+      "type": "scene",
+      "title": "A race for electrons",
+      "cue": "focus",
+      "target": "x-ray-tube",
+      "model": "x-ray-tube",
+      "view": "cutaway",
+      "step": "race",
+      "body": "This tube is cut open. The hot wire on the left gives off electrons. A high voltage pulls them to the slanted plate on the right. A voltage of 60 kilovolts gives each one 60,000 eV. There is hardly any air inside, so nothing slows them down.",
+      "sources": ["tube", "making"]
+    },
+    {
+      "id": "stop",
+      "type": "scene",
+      "title": "A hard stop",
+      "cue": "focus",
+      "target": "x-ray-tube",
+      "model": "x-ray-tube",
+      "view": "cutaway",
+      "step": "stop",
+      "body": "Now they hit the metal and are stopped at once. Most of the energy, more than 99%, turns into **heat**. Less than 1% turns into X-rays. One photon can have at most the whole energy of one electron. So with 60 kilovolts, no photon has more than 60,000 eV. That is 60 **keV**: 1 keV is 1,000 eV.",
+      "sources": ["tube", "making"]
+    },
+    {
+      "id": "shadow",
+      "type": "scene",
+      "title": "Shadows on the plate",
+      "cue": "focus",
+      "target": "x-ray-tube",
+      "model": "x-ray-tube",
+      "view": "cutaway",
+      "step": "picture",
+      "body": "Many X-rays pass through soft parts. Hard, dense parts, such as bones, take in more of them. So the plate gets fewer X-rays there and stays pale. An X-ray picture is a picture of **shadows**.",
+      "sources": ["medical"]
+    },
+    {
+      "id": "dose",
+      "type": "text",
+      "title": "Gain and risk",
+      "body": "How much radiation a body takes in is called the **dose**. For one picture of a tooth or a bone, it is small. A CT scan is made of many pictures, so its dose is larger. The risk of one picture is very low, but it is not zero. The gain can be large: to see a broken bone, or to find an illness in time.",
+      "sources": ["medical", "imaging"]
+    },
+    {
+      "id": "weigh",
+      "type": "text",
+      "title": "It depends on why",
+      "body": "So nobody can say “X-rays are good” or “X-rays are bad”. It depends on **why** one is taken, and whether it changes what the doctor does next. That is why those who take a picture have two rules: only if it is needed, and only as much as it takes. If a picture is needed, going without it can be the larger risk.",
+      "sources": ["imaging", "medical"]
+    },
+    {
+      "id": "try-xray",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "more-kilovolts",
+        "type": "choice",
+        "skills": ["science.waves.radiation-claims"],
+        "prompt": "You raise the voltage of an X-ray tube from 60 to 90 kilovolts. What is true for the photons?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Every one of them now has exactly 90,000 eV.",
+            "feedback": "Most have less. An electron can lose its energy in several steps."
+          },
+          {
+            "id": "b",
+            "text": "The strongest ones now have up to 90,000 eV."
+          },
+          {
+            "id": "c",
+            "text": "Nothing changes. There are only more of them.",
+            "feedback": "Each electron hits the metal with more energy."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How much energy does one electron bring along?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A photon can have at most the whole energy of one electron.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "bone-white",
+          "type": "choice",
+          "skills": ["science.waves.radiation-claims"],
+          "prompt": "Why do bones look pale on an X-ray picture?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They give off light.",
+              "feedback": "The picture shows what gets through."
+            },
+            {
+              "id": "b",
+              "text": "They send the X-rays back to the tube.",
+              "feedback": "They take them in."
+            },
+            {
+              "id": "c",
+              "text": "They let fewer X-rays through."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where do more X-rays reach the plate?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Behind the bones, fewer X-rays hit the plate.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "same-dose",
+          "type": "choice",
+          "skills": ["science.waves.radiation-claims"],
+          "prompt": "Two people get the same CT scan. One has had a bad accident. The other feels fine and is just curious. What is the same, and what is not?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The risk is about the same, but the gain is not."
+            },
+            {
+              "id": "b",
+              "text": "The gain is the same, but the risk is not.",
+              "feedback": "The body takes in about the same dose."
+            },
+            {
+              "id": "c",
+              "text": "Both are the same.",
+              "feedback": "Who learns something that changes what is done next?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look at the dose, and then at what they learn.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For the first person, it can save a life. For the second, there is a small risk and hardly any gain.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "In a dentist’s office, the person who takes the X-ray pictures steps out of the room each time, but the patient stays. Isn’t that unfair? Explain it.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["How often does each of them get a dose?", "Who has a gain from the picture?"],
+      "answer": "The patient gets a small dose once in a while, and has a gain from it: the dentist sees the teeth. The person who takes the pictures would get a dose many times a day, and has no gain from it at all. Small doses add up. So for the one the gain is worth the small risk, and for the other it is not.",
+      "sources": ["medical", "imaging"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you know enough to check what others say about radiation."
+    }
+  ]
+}

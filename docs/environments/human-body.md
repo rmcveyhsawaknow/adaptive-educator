@@ -15,7 +15,7 @@ To see it, run `npm run dev` and open `/docs/environments/reference/study-model/
 | 1   | [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/) 4.0, Database Center for Life Science, Japan | [CC BY 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) since 27 February 2025 | One man: bones, most muscles, skin, organs, vessels and nerves, one file for each        | **Use it.** The sample is made of it                                                       |
 | 2   | Shapes of our own, made with `art/study/solid.ts`                                                              | Ours                                                                                           | Whatever we make. The heart and the eye were made this way                               | Use it for what option 1 lacks. Too much work for about 200 bones and 150 pairs of muscles |
 | 3   | [MHR](https://github.com/facebookresearch/MHR), the body in Human Lab                                          | Apache 2.0                                                                                     | A skin that can take many shapes and poses, with 127 joints. No bones, muscles or organs | Keep it for later, if a body has to walk. Our muscles would not fit its skin without work  |
-| 4   | [Human Reference Atlas](https://humanatlas.io/), organs of a woman and a man                                   | CC BY 4.0 by its lists. Not confirmed file by file                                             | Good organs. Bones and muscles only in part                                              | The best start for organs of a woman's body, once its files are checked                    |
+| 4   | [Human Reference Atlas](https://humanatlas.io/), organs of a woman and a man                                   | CC BY 4.0, read [file by file](#licenses-read-at-the-source) for 38 of them                    | Good organs. Bones and muscles only in part                                              | The start for [a woman's body](#a-second-body-of-a-woman)                                  |
 | 5   | [NIH 3D](https://3d.nih.gov/), "Human Skeleton" 3DPX-016838                                                    | CC BY by its page                                                                              | Bones only                                                                               | Not used. The page does not say what the shapes were made from                             |
 | 6   | [Open Anatomy](https://www.openanatomy.org/)                                                                   | No clear license found on its pages                                                            | Atlases of single regions                                                                | Not used                                                                                   |
 | 7   | [Z-Anatomy](https://www.z-anatomy.com/) and [Open3DModel](https://anatomytool.org/open3dmodel)                 | CC BY-SA 4.0. Z-Anatomy also has parts that may not be sold                                    | The most complete of all, built on BodyParts3D                                           | **Not allowed.** Share-alike does not go with our [license rules](../licensing.md)         |
@@ -158,9 +158,54 @@ These numbers come from the shapes, not from measurements in a real arm, and nob
 
 No nurse, doctor or anatomy teacher has looked at it.
 
+## A second body, of a woman
+
+Report for issue [#1140](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1140), 29 December 2026. All bodies so far are one man, because BodyParts3D has nobody else.
+
+**Recommendation: build her from the Visible Human Female**, the scans of one woman that the US National Library of Medicine gives to everyone. Three sources with licenses that we allow describe this same woman, so their pieces should fit each other. Two organs of the atlas are not hers: the brain comes from the Allen brain atlas, resized to fit, and the large bowel was shaped by hand along the way that hers takes.
+
+### Ways to a dressed woman's body with bones, best first
+
+|     | Way | What it gives | What speaks against it |
+| --- | --- | --- | --- |
+| 1 | **The Visible Human Female, put together.** Organs, skin, knees and breastbone from the Human Reference Atlas. Pelvis, tailbone, legs and feet from the University of Denver. Skull, ribs, spine and arms made by us from the CT scan of the library | Real shapes of a real woman, and our own script for what is missing | About as much work as the first body. The shapes from the scan need cleaning. **There are muscles for the hips and legs only**, so she could match `body-and-bones` and `body-and-organs`, but not `human-body`. Whether the scan has the whole arms and hands is not known. She was 59 years old and heavy for her height, so the outside should come out plainer than the scan, and the face has to be invented, as on the man, because the [art direction](../design/art-direction.md) wants an invented adult and never a real person |
+| 2 | **Change the shapes that we have.** Narrower shoulders, a wider pelvis with a wider angle in front, less height | Everything fits at once, with all muscles. No new license | A man's bones, bent. The pelvis, which differs most, would be our invention. It must not be shown as a woman's skeleton before someone who teaches anatomy has agreed |
+| 3 | **MHR for the outside**, with bones of way 1 or 2 inside | A smooth body in many shapes, under Apache 2.0 | It has no bones, so they would have to be fitted to its joints by hand. Its page does not say in so many words that the license also covers the shape files |
+
+Ways that are not open: the whole-body scans of the [Virtual Skeleton Database](https://zenodo.org/records/8270365) and the [bones made from them](https://zenodo.org/records/8302449) are for noncommercial use and share-alike, and so is the [female pelvis on NIH 3D](https://3d.nih.gov/entries/14841/2).
+
+How much the pelvis differs: in [CT scans of 50 women and 50 men in Malaysia](https://pmc.ncbi.nlm.nih.gov/articles/PMC7118257), the angle below the front of the pelvis was about 87 degrees on average in the women and 69 in the men. Both groups overlap, so a model should say "often wider", never "always".
+
+### Licenses, read at the source
+
+| Source | What was read | License |
+| --- | --- | --- |
+| [Human Reference Atlas, list of the library](https://hubmapconsortium.github.io/ccf/pages/ccf-3d-reference-library.html) | One sentence for all its 3D objects | CC BY 4.0 |
+| The same models on NIH 3D, one page each | 25 of the woman and 13 of the man, listed below | CC BY on every page |
+| [Bones and muscles of the legs, University of Denver](https://digitalcommons.du.edu/visiblehuman/1) | The page of the woman's files, and [the article](https://pmc.ncbi.nlm.nih.gov/articles/PMC9849470) | CC BY 4.0. Pelvis, tailbone, legs and feet, and 76 muscles |
+| [The scans, National Library of Medicine](https://www.nlm.nih.gov/research/visible/getting_data.html) | [The terms](https://www.nlm.nih.gov/databases/download/terms_and_conditions.html) that replaced the license agreement in July 2019 | No registration and no fee. The app has to say "Courtesy of the U.S. National Library of Medicine", must not suggest that the library supports it, and has to say that it may not have the newest data unless it keeps up with it. The terms also ask users to free the library from liability |
+
+The pages on NIH 3D that were read:
+
+- **Woman:** [skin](https://3d.nih.gov/entries/3DPX-020986/2), [brain](https://3d.nih.gov/entries/3DPX-020959), [blood vessels](https://3d.nih.gov/entries/3DPX-020961), eyes ([left](https://3d.nih.gov/entries/3DPX-020962), [right](https://3d.nih.gov/entries/3DPX-020963)), kidneys ([left](https://3d.nih.gov/entries/3DPX-020967), [right](https://3d.nih.gov/entries/3DPX-020968)), the hollow parts of the kidneys ([left](https://3d.nih.gov/entries/3DPX-021621), [right](https://3d.nih.gov/entries/3DPX-021622)), [right ureter](https://3d.nih.gov/entries/3DPX-020994), knees ([left](https://3d.nih.gov/entries/3DPX-020969), [right](https://3d.nih.gov/entries/3DPX-020970)), [large bowel](https://3d.nih.gov/entries/3DPX-020971), [small bowel](https://3d.nih.gov/entries/3DPX-020987), [larynx](https://3d.nih.gov/entries/3DPX-020972), [windpipe](https://3d.nih.gov/entries/3DPX-020991), [lungs](https://3d.nih.gov/entries/3DPX-020974), [pancreas](https://3d.nih.gov/entries/3DPX-020983), [spinal cord](https://3d.nih.gov/entries/3DPX-020988), [thymus](https://3d.nih.gov/entries/3DPX-020990), [mouth](https://3d.nih.gov/entries/3DPX-022826), and the two parts of the breastbone ([top](https://3d.nih.gov/entries/3DPX-021619), [body](https://3d.nih.gov/entries/3DPX-021620)). The two [mammary](https://3d.nih.gov/entries/3DPX-020977) [glands](https://3d.nih.gov/entries/3DPX-020978) were read too, but stay out, like all that has to do with reproduction.
+- **Man:** [body](https://3d.nih.gov/entries/3DPX-021022), [skin](https://3d.nih.gov/entries/3DPX-021016), [blood vessels](https://3d.nih.gov/entries/20997), [lungs](https://3d.nih.gov/entries/3DPX-021008), [pancreas](https://3d.nih.gov/entries/3DPX-021013), [spinal cord](https://3d.nih.gov/entries/3DPX-021018), [left kidney](https://3d.nih.gov/entries/3DPX-021001), ureters ([left](https://3d.nih.gov/entries/3DPX-021023), [right](https://3d.nih.gov/entries/3DPX-021024)), [bladder](https://3d.nih.gov/entries/3DPX-021025) and the hollow parts of the kidneys ([left](https://3d.nih.gov/entries/3DPX-021623), [right](https://3d.nih.gov/entries/3DPX-021624)). The [prostate](https://3d.nih.gov/entries/3DPX-021015) was read too, and stays out.
+
+**Not read:** the pages of the woman's heart, liver, spleen, bladder and pelvis. They were not found, or did not open. For them only the sentence in the library's list is known, and its newer pages, on `purl.humanatlas.io`, did not open either. Old pages of version 1.2 say "All Rights Reserved" at the bottom, against the list. So take the files from NIH 3D, where each page names its license, and read the page of every file before it is used.
+
+No file was downloaded, so nothing is known yet about how good the shapes are.
+
+### Skin color
+
+A model of a person, or of an arm, has `"person": true` in its file. In 3D, a button in the picture then goes through five colors of skin, from light to dark brown. The four besides the model's own are those of the simulated classmates (`SKIN` in `palette.ts`).
+
+- The choice goes for every such model until the page is closed. It is **not stored**, because it could tell something about the learner ([P3](../privacy.md)).
+- It is no action of the lab. No task can ask for it, and nothing in the app reacts to it.
+- **The 2D mode shows the model's own color only.** Its pictures are drawn in advance, and five sets of them would be five times the download.
+- The skin of `arm-under-cuff`, `back-under-load` and `gloved-hand` stays as it is, because a change in a model's file undoes its review. Add the line when one of them is changed anyway.
+
 ## Next steps
 
-1. [#1140](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1140): a second body, of a woman
+1. [#1259](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1259): build the second body, of a woman
 2. [#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141): review the models, with someone who teaches or works with anatomy
 
 The choice of one fixed person, dressed, without camera or editor, was made in the plan. A body that shows reproductive organs still needs the owner's decision.

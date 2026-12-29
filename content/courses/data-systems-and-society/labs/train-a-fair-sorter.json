@@ -1,0 +1,492 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "train-a-fair-sorter",
+  "minutes": 26,
+  "title": "Train a fair sorter",
+  "summary": "Describe and clean sound clips, train a sorter that tells voices from noise, and find whom it fails.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "computing.data.describe-simulate-show",
+    "computing.algorithms.design-and-choose",
+    "computing.design.weigh-consequences"
+  ],
+  "difficulty": 2.2,
+  "goal": "A door in a hospital opens when someone speaks. The sorter must tell a **voice** from **noise** by one number: the pitch, in hertz (Hz). The clips are made up, and real voice programs use much more than pitch. On the table are number lines, a bar chart, charts and cards.\n\n1. **Write the dictionary.** Pitches lie between 50 and 1,000 Hz. The label says if a clip is a voice or a noise. Put one entry card on the chart “Column pitch” and one on the chart “Column label”. Two entries are not precise enough and stay on the table.\n2. **Clean the data.** By your dictionary, put each of the five clips on the chart “Keep” or “Look into it”.\n3. **Plan the steps.** Put the four step cards on the charts “Once, at the start”, “For each clip” and “Once, at the end”.\n4. **Train it.** The clean voices, all of adults, are at 110, 130, 180 and 220 Hz. All noises are at 380 Hz or more. The rule: a clip is a voice if its pitch is **below the limit**. Set the line “Limit” to 20 Hz above the highest voice.\n5. **Test each group.** Test clips of adults: 115, 140, 190, 210 and 235 Hz. Children: 230, 270, 290, 310 and 330 Hz. On the chart “Heard”, set bar 1 to the number of adults below the limit, and bar 2 to the number of children. Then put the card with the best reason for the difference on the chart “My reason”.\n6. **Train it again.** Now add clips of children to the training data: 260, 300 and 330 Hz. Set the line “New limit” by the same rule. Count again, and set bar 3 for adults and bar 4 for children. That has a price. Four new noises are at 340, 390, 420 and 480 Hz. Set bar 5 to the number of them that now open the door.",
+  "materials": [
+    {
+      "id": "col-pitch",
+      "name": "Chart “Column pitch”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "col-label",
+      "name": "Chart “Column label”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "entry-range",
+      "name": "Card: Number, 50 to 1,000, in Hz",
+      "equipment": "card"
+    },
+    {
+      "id": "entry-two",
+      "name": "Card: Text: voice or noise",
+      "equipment": "card"
+    },
+    {
+      "id": "entry-any",
+      "name": "Card: Any number",
+      "equipment": "card"
+    },
+    {
+      "id": "entry-free",
+      "name": "Card: Any text",
+      "equipment": "card"
+    },
+    {
+      "id": "keep",
+      "name": "Chart “Keep”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "check-it",
+      "name": "Chart “Look into it”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "clip-a",
+      "name": "Card: Clip A: 130 Hz, voice",
+      "equipment": "card"
+    },
+    {
+      "id": "clip-b",
+      "name": "Card: Clip B: −40 Hz, voice",
+      "equipment": "card"
+    },
+    {
+      "id": "clip-c",
+      "name": "Card: Clip C: 450 Hz, noise",
+      "equipment": "card"
+    },
+    {
+      "id": "clip-d",
+      "name": "Card: Clip D: 210 Hz, no label",
+      "equipment": "card"
+    },
+    {
+      "id": "clip-e",
+      "name": "Card: Clip E: 1,800 Hz, noise",
+      "equipment": "card"
+    },
+    {
+      "id": "at-start",
+      "name": "Chart “Once, at the start”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "each-clip",
+      "name": "Chart “For each clip”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "at-end",
+      "name": "Chart “Once, at the end”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "zero-card",
+      "name": "Card: Set the count of voices to 0",
+      "equipment": "card"
+    },
+    {
+      "id": "compare-card",
+      "name": "Card: Compare the pitch with the limit",
+      "equipment": "card"
+    },
+    {
+      "id": "add-card",
+      "name": "Card: If it is a voice, add 1 to the count",
+      "equipment": "card"
+    },
+    {
+      "id": "show-card",
+      "name": "Card: Show the final count",
+      "equipment": "card"
+    },
+    {
+      "id": "limit",
+      "name": "Line “Limit”",
+      "equipment": "number-line",
+      "values": {
+        "from": 100,
+        "to": 500,
+        "step": 10,
+        "start": 100,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "new-limit",
+      "name": "Line “New limit”",
+      "equipment": "number-line",
+      "values": {
+        "from": 100,
+        "to": 500,
+        "step": 10,
+        "start": 100,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "heard",
+      "name": "Chart “Heard”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 5,
+        "most": 5,
+        "step": 1
+      }
+    },
+    {
+      "id": "reason",
+      "name": "Chart “My reason”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "no-children",
+      "name": "Card: No child was in the training data",
+      "equipment": "card"
+    },
+    {
+      "id": "too-loud",
+      "name": "Card: The sorter listens for loudness, not for pitch",
+      "equipment": "card"
+    },
+    {
+      "id": "old-laptop",
+      "name": "Card: Too few adults were in the training data",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "dictionary-stage",
+      "title": "Write the dictionary",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-entry-range",
+          "instruction": "The column “pitch”: which entry describes it most precisely? Put the card on its chart.",
+          "action": "place",
+          "target": "entry-range",
+          "to": "col-pitch",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "A good entry stops impossible values.",
+          "feedback": "Would this entry stop a wrong value in this column?",
+          "find": true
+        },
+        {
+          "id": "put-entry-two",
+          "instruction": "The column “label”: which entry describes it most precisely? Put the card on its chart.",
+          "action": "place",
+          "target": "entry-two",
+          "to": "col-label",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "A good entry stops impossible values.",
+          "feedback": "Would this entry stop a wrong value in this column?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "clean-stage",
+      "title": "Clean the data",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-clip-a",
+          "instruction": "Clip A: 130 Hz, voice. Does it fit the dictionary? Put the card on its chart.",
+          "action": "place",
+          "target": "clip-a",
+          "to": "keep",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Pitch: 50 to 1,000 Hz. Label: voice or noise.",
+          "feedback": "Check the number, and then the label."
+        },
+        {
+          "id": "put-clip-b",
+          "instruction": "Clip B: −40 Hz, voice. Does it fit the dictionary? Put the card on its chart.",
+          "action": "place",
+          "target": "clip-b",
+          "to": "check-it",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Pitch: 50 to 1,000 Hz. Label: voice or noise.",
+          "feedback": "Check the number, and then the label."
+        },
+        {
+          "id": "put-clip-c",
+          "instruction": "Clip C: 450 Hz, noise. Does it fit the dictionary? Put the card on its chart.",
+          "action": "place",
+          "target": "clip-c",
+          "to": "keep",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Pitch: 50 to 1,000 Hz. Label: voice or noise.",
+          "feedback": "Check the number, and then the label."
+        },
+        {
+          "id": "put-clip-d",
+          "instruction": "Clip D: 210 Hz, no label. Does it fit the dictionary? Put the card on its chart.",
+          "action": "place",
+          "target": "clip-d",
+          "to": "check-it",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Pitch: 50 to 1,000 Hz. Label: voice or noise.",
+          "feedback": "Check the number, and then the label."
+        },
+        {
+          "id": "put-clip-e",
+          "instruction": "Clip E: 1,800 Hz, noise. Does it fit the dictionary? Put the card on its chart.",
+          "action": "place",
+          "target": "clip-e",
+          "to": "check-it",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Pitch: 50 to 1,000 Hz. Label: voice or noise.",
+          "feedback": "Check the number, and then the label."
+        }
+      ]
+    },
+    {
+      "id": "plan-stage",
+      "title": "Plan the steps",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-compare-card",
+          "instruction": "“Compare the pitch with the limit” When does this step happen? Put the card on its chart.",
+          "action": "place",
+          "target": "compare-card",
+          "to": "each-clip",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The loop goes through the list of clips.",
+          "feedback": "Imagine 100 clips. How many times must this step happen?"
+        },
+        {
+          "id": "put-zero-card",
+          "instruction": "“Set the count of voices to 0” When does this step happen? Put the card on its chart.",
+          "action": "place",
+          "target": "zero-card",
+          "to": "at-start",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The loop goes through the list of clips.",
+          "feedback": "Imagine 100 clips. How many times must this step happen?"
+        },
+        {
+          "id": "put-show-card",
+          "instruction": "“Show the final count” When does this step happen? Put the card on its chart.",
+          "action": "place",
+          "target": "show-card",
+          "to": "at-end",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The loop goes through the list of clips.",
+          "feedback": "Imagine 100 clips. How many times must this step happen?"
+        },
+        {
+          "id": "put-add-card",
+          "instruction": "“If it is a voice, add 1 to the count” When does this step happen? Put the card on its chart.",
+          "action": "place",
+          "target": "add-card",
+          "to": "each-clip",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The loop goes through the list of clips.",
+          "feedback": "Imagine 100 clips. How many times must this step happen?"
+        }
+      ]
+    },
+    {
+      "id": "train-stage",
+      "title": "Train and test",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-limit",
+          "instruction": "The voices, all of adults, are at 110, 130, 180 and 220 Hz. Set the line “Limit” to 20 Hz above the highest voice.",
+          "action": "set",
+          "target": "limit",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 240
+          },
+          "hint": "Which voice is the highest?",
+          "feedback": "Take the highest voice, and add 20.",
+          "stays": true
+        },
+        {
+          "id": "count-adults",
+          "instruction": "Adults: 115, 140, 190, 210 and 235 Hz. How many are below the limit? Set bar 1 of the chart “Heard”.",
+          "action": "set",
+          "target": "heard",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 5
+          },
+          "hint": "Compare each number with the limit.",
+          "feedback": "Go through the five numbers once more."
+        },
+        {
+          "id": "count-children",
+          "instruction": "Children: 230, 270, 290, 310 and 330 Hz. How many are below the limit? Set bar 2.",
+          "action": "set",
+          "target": "heard",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 1
+          },
+          "hint": "Compare each number with the limit.",
+          "feedback": "Go through the five numbers once more."
+        },
+        {
+          "id": "put-reason",
+          "instruction": "Why does the sorter hear adults better than children? Put a card on the chart “My reason”.",
+          "action": "place",
+          "target": "no-children",
+          "to": "reason",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look at the voices that it learned from.",
+          "feedback": "Whom did the sorter hear in training, and whom did it not?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "again-stage",
+      "title": "Train it again",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-new",
+          "instruction": "Add children to the training data: 260, 300 and 330 Hz. Set the line “New limit” by the same rule.",
+          "action": "set",
+          "target": "new-limit",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 350
+          },
+          "hint": "Which voice is the highest now?",
+          "feedback": "Take the highest voice of all, and add 20.",
+          "stays": true
+        },
+        {
+          "id": "count-adults-2",
+          "instruction": "How many of the five adults are below the new limit? Set bar 3 of the chart “Heard”.",
+          "action": "set",
+          "target": "heard",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 5
+          },
+          "hint": "Adults: 115, 140, 190, 210 and 235 Hz.",
+          "feedback": "Compare each number with the new limit."
+        },
+        {
+          "id": "count-children-2",
+          "instruction": "How many of the five children are below the new limit? Set bar 4.",
+          "action": "set",
+          "target": "heard",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 5
+          },
+          "hint": "Children: 230, 270, 290, 310 and 330 Hz.",
+          "feedback": "Compare each number with the new limit."
+        },
+        {
+          "id": "count-noise",
+          "instruction": "Now the price: four new noises are at 340, 390, 420 and 480 Hz. How many does the sorter take for voices? Set bar 5.",
+          "action": "set",
+          "target": "heard",
+          "check": {
+            "type": "equals",
+            "property": "bar-5",
+            "value": 1
+          },
+          "hint": "Below the new limit means voice.",
+          "feedback": "Compare each noise with 350."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 26,
+    "passScore": 0.7
+  },
+  "sources": ["codebook", "variable-types", "learning", "fairness"]
+}
