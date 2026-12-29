@@ -757,6 +757,49 @@ describe('the lab of A closer look at stories', () => {
   })
 })
 
+describe('the lab of A closer look at facts', () => {
+  const lab = () => startLab('look-closer-at-facts', 'plan-a-crab-chart')
+
+  it('takes a fact for one point only, and the fact about the month for none', async () => {
+    const { session, world, upTo, act, attempt } = await lab()
+    upTo('put-fish')
+    for (const [chart, fact] of [
+      ['danger', 'fact-month'],
+      ['help', 'fact-cars'],
+    ] as const) {
+      act(chart, 'place', fact)
+      expect(session.feedback).toMatchObject({
+        kind: 'miss',
+        text: expect.stringMatching(/^This chart needs facts/),
+      })
+      act(fact, 'pick-up')
+      world.perform(`put-back:${fact}`)
+    }
+    for (const step of ['put-fish', 'put-cars', 'put-bridges', 'put-closed']) attempt(step)
+    expect(session.isDone('put-closed')).toBe(true)
+  })
+
+  it('does not take a detail for the main idea', async () => {
+    const { session, act } = await lab()
+    act('main', 'place', 'idea-eggs')
+    expect(session.isDone('put-idea')).toBe(false)
+    expect(session.feedback?.kind).toBe('miss')
+  })
+
+  it('asks again when a plain fact is marked as a view', async () => {
+    const { session, upTo, act, attempt } = await lab()
+    upTo('mark-view')
+    act('highlighter', 'pick-up')
+    act('line-males', 'mark', 'highlighter')
+    expect(session.isDone('mark-view')).toBe(false)
+    expect(session.feedback?.kind).toBe('miss')
+    act('line-males', 'mark', 'highlighter')
+    attempt('mark-view')
+    attempt('mark-cause')
+    expect(session.result).toBeTruthy()
+  })
+})
+
 describe('the lab of Read for meaning', () => {
   const lab = () => startLab('read-for-meaning', 'evidence-chart')
 

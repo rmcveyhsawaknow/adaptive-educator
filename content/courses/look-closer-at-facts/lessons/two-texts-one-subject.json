@@ -1,0 +1,210 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-texts-one-subject",
+  "title": "Two texts, one subject",
+  "summary": "Put facts from two texts together, and choose the text that answers fast.",
+  "skills": ["ela.informational.combine-texts"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-school",
+        "type": "choice",
+        "skills": ["ela.informational.authors-reasons"],
+        "prompt": "Point: “Our school needs a bell.” Which reason holds it up best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A bell is made of metal.",
+            "feedback": "That is true. But why does the school need one?"
+          },
+          {
+            "id": "b",
+            "text": "My uncle once rang a large bell in his old school.",
+            "feedback": "Does that help the school?"
+          },
+          {
+            "id": "c",
+            "text": "Classes start late, because nobody hears the call."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one tells what is wrong now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It names a problem that a bell could solve.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "She wrote it down",
+      "body": "You have read about Abbie and the storm. That text was written long after it. But Abbie wrote about it, too."
+    },
+    {
+      "id": "letter",
+      "type": "text",
+      "title": "Abbie’s letter",
+      "body": "Abbie told a friend about the storm in a letter. Here are some of her own words.\n\n“… seizing a basket, I ran out a few yards after the rollers had passed …” So she got to the hens, “with the water knee deep”, and “rescued all but one”. About the lamps, she wrote: “Though at times greatly exhausted by my labors, not once did the lights fail.”\n\n**Rollers** are long, heavy waves. **Exhausted** means very tired. **Labors** are hard work.",
+      "sources": ["lhf-matinicus"]
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Who was there?",
+      "body": "Abbie was there. Her letter is a **firsthand** text. “The light on the rock” was written by someone who was not there. It is a **secondhand** text. The letter tells how it felt: she was “greatly exhausted”. The other text tells what a letter to a friend may leave out: where the rock is, and why the father was gone.",
+      "sources": ["uslhs-burgess", "nehs-burgess", "lhf-matinicus"]
+    },
+    {
+      "id": "join",
+      "type": "text",
+      "title": "Put them together",
+      "body": "To use two texts, do this.\n\n1. Ask one question.\n\n2. Look for facts in both texts.\n\n3. Write down which fact comes from which text.\n\n4. Say it in one or two sentences of your own.\n\nIf the texts do not agree, say so. Then look for a third one."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How hard were the four weeks for Abbie? Use both texts.",
+      "work": [
+        "“The light on the rock”: a cup of cornmeal and an egg a day for each.",
+        "The letter: she was “at times greatly exhausted”.",
+        "Both fit together: little food, and hard work."
+      ],
+      "answer": "The four weeks were very hard. The text says that there was little to eat, and Abbie writes that she was “greatly exhausted” by the work.",
+      "sources": ["uslhs-burgess", "nehs-burgess", "lhf-matinicus"]
+    },
+    {
+      "id": "fast",
+      "type": "text",
+      "title": "A quick answer",
+      "body": "Sometimes you need just one fact, fast. Do not read all from the start. Which text is likely to have it? Look at the headings, at the pictures and maps, and at the key words. The way from the rock to the mainland? A map tells you faster than a letter."
+    },
+    {
+      "id": "try-two",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "what-both",
+        "type": "choice",
+        "skills": ["ela.informational.combine-texts"],
+        "prompt": "Which fact do you find in **both** texts, in the letter and in “The light on the rock”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The old house was torn down",
+            "feedback": "Read the lines from the letter again. Is there a house?"
+          },
+          {
+            "id": "b",
+            "text": "The lamps never went out"
+          },
+          {
+            "id": "c",
+            "text": "Her father sailed away to get oil",
+            "feedback": "Do the lines from the letter say a word about him?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Go through the lines of the letter, one by one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The letter says “not once did the lights fail”. The other text says that they “had not gone out once”.",
+        "difficulty": 0,
+        "sources": ["uslhs-burgess", "nehs-burgess", "lhf-matinicus"]
+      },
+      "others": [
+        {
+          "id": "first-or-second",
+          "type": "choice",
+          "skills": ["ela.informational.combine-texts"],
+          "prompt": "Which text about a flood is **firsthand**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“I carried my cat up to the roof. The water came up the stairs behind us.”"
+            },
+            {
+              "id": "b",
+              "text": "“In 1950, a flood hit the town. Many people had to climb up to their roofs.”",
+              "feedback": "Was this writer there?"
+            },
+            {
+              "id": "c",
+              "text": "“A flood is water that covers land that is mostly dry.”",
+              "feedback": "This tells what a word means. Who was there?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which writer was there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The writer was there and tells what happened: “I carried my cat”.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "join-facts",
+          "type": "choice",
+          "skills": ["ela.informational.combine-texts"],
+          "prompt": "Text 1: “Owls hunt at night.” Text 2: “Mice come out when it is dark. They eat seeds.” Which sentence puts **both** texts together?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Owls hunt at night, and they have very large eyes.",
+              "feedback": "Which text tells about the eyes?"
+            },
+            {
+              "id": "b",
+              "text": "Mice eat seeds when it is dark.",
+              "feedback": "That is only from text 2."
+            },
+            {
+              "id": "c",
+              "text": "Owls can catch mice, because both are out at night."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look for one fact from each text.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Owls hunt at night” is from text 1, and “mice come out when it is dark” is from text 2. Together they give a new idea.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Which of the two texts would you give to a friend who wants to know what the storm was **like**? Why?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What does each text tell best?", "Use some words from the text that you choose."],
+      "answer": "One good answer: “The letter, because Abbie was there. You can feel the danger when she runs out after the waves ‘had passed’ and stands in the water ‘knee deep’.”",
+      "sources": ["lhf-matinicus"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, you plan a wall chart about millions of crabs on a trip."
+    }
+  ]
+}

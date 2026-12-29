@@ -1,0 +1,208 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-a-text-is-built",
+  "title": "How a text is built",
+  "summary": "Find the plan of a text, compare two plans, and find facts fast.",
+  "skills": ["ela.informational.compare-structures"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-harbor",
+        "type": "choice",
+        "skills": ["ela.informational.subject-words"],
+        "prompt": "“Ships waited in the **harbor**, where the water is calm and deep, until the storm was over.” What is a harbor?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a storm that lasts for days",
+            "feedback": "The storm is what the ships wait for."
+          },
+          {
+            "id": "b",
+            "text": "a large ship",
+            "feedback": "Where do the ships wait?"
+          },
+          {
+            "id": "c",
+            "text": "a safe place for ships"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is the water like there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The water is calm there, and ships wait there until the storm is over.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A plan for a text",
+      "body": "A house has a plan. A text has one, too. If you know the plan, you know where to look."
+    },
+    {
+      "id": "plans",
+      "type": "image",
+      "title": "Four plans",
+      "image": {
+        "src": "media/four-plans.svg",
+        "alt": "Four plans with their signal words. Time order: first, then, at last. Cause and effect: because, so. Problem, solution: trouble, answer. Compare: both, but."
+      },
+      "body": "These are four common plans. Look for the signal words. But do not stop there. Ask what the whole text does."
+    },
+    {
+      "id": "two-texts",
+      "type": "text",
+      "title": "One subject, two plans",
+      "body": "**Text 1.** The sea was only 120 feet from the lighthouse. A wall might not have held. So the tower was moved, and now it is safe.\n\n**Text 2.** In 1870, the lighthouse was finished. In 1936, the Coast Guard gave it up to the sea. In 1999, it was moved.",
+      "sources": ["nps-move", "nps-faq"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What are the plans of text 1 and text 2?",
+      "work": [
+        "Text 1 begins with trouble. It ends with what people did about it.",
+        "Text 2 goes from year to year."
+      ],
+      "answer": "Text 1 is built as problem and solution. Text 2 is in time order. Both are about the same tower, but text 1 tells you why it moved, and text 2 tells you when.",
+      "sources": ["nps-move", "nps-faq"]
+    },
+    {
+      "id": "page",
+      "type": "image",
+      "title": "Find it fast",
+      "image": {
+        "src": "media/web-page.svg",
+        "alt": "A web page. At the top, a search box with the word storm. Below: a heading, an underlined blue link, How a lamp works, and a yellow box, Did you know?"
+      },
+      "body": "A web page has more than text. A **link** takes you to another page. A **sidebar** is a box at the side with extra facts. In the **search box**, type a **key word**: one or two words that name what you look for."
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-plan",
+        "type": "choice",
+        "skills": ["ela.informational.compare-structures"],
+        "prompt": "“Both lighthouses stand on rocks. But one has two towers, and the other has only one.” What is the plan of this text?",
+        "options": [
+          {
+            "id": "a",
+            "text": "time order",
+            "feedback": "Does it tell what came first and what came next?"
+          },
+          {
+            "id": "b",
+            "text": "compare"
+          },
+          {
+            "id": "c",
+            "text": "problem and solution",
+            "feedback": "Is there any trouble in this text?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which signal words do you see?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Both” shows what is the same, and “but” shows what is different.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "key-word",
+          "type": "choice",
+          "skills": ["ela.informational.compare-structures"],
+          "prompt": "You want to know how much the lighthouse at Cape Hatteras weighs. What do you type into the search box?",
+          "options": [
+            {
+              "id": "a",
+              "text": "tell me all about lighthouses and the sea",
+              "feedback": "Would this find a tower?"
+            },
+            {
+              "id": "b",
+              "text": "how big are things",
+              "feedback": "Which thing? A key word names it."
+            },
+            {
+              "id": "c",
+              "text": "Cape Hatteras lighthouse weight"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which words must be on the page that you look for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "These words name the thing and what you want to know about it.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "compare-plans",
+          "type": "choice",
+          "skills": ["ela.informational.compare-structures"],
+          "prompt": "Text 1: “First, soak the beans. Then boil them. At last, add salt.” Text 2: “Beans can be hard to digest, because they have a tough skin. So people soak them.” How do the plans differ?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Text 1 gives the steps in order, and text 2 gives a reason"
+            },
+            {
+              "id": "b",
+              "text": "Text 1 compares two kinds of beans, and text 2 tells a story",
+              "feedback": "How many kinds of beans are there? Look at “first” and “then”."
+            },
+            {
+              "id": "c",
+              "text": "Text 1 gives a reason, and text 2 gives the steps in order",
+              "feedback": "You have them the wrong way around."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look for the signal words in each text.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“First, then, at last” is time order. “Because” and “so” show a cause and its effect.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You write about a lost dog that was found again. Which plan do you choose? Why?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Is there trouble? Is there an answer to it?", "Or do you want to tell it day by day?"],
+      "answer": "Both of these work. With problem and solution, you show what helped to find the dog. In time order, the reader can follow the search from day to day."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: authors do not only give facts. They also want you to agree."
+    }
+  ]
+}
