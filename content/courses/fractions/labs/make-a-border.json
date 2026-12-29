@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "make-a-border",
-  "minutes": 12,
+  "minutes": 14,
   "place": {
     "bay": "desk"
   },
@@ -14,14 +14,14 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 12,
+    "targetMinutes": 14,
     "passScore": 0.7
   },
   "title": "Make a border that fits",
   "summary": "Measure paper strips and join three of them to fit a card exactly.",
   "skills": ["math.fractions.add-like", "math.fractions.add-unlike"],
   "difficulty": 0,
-  "goal": "Cover the 5 inch edge of a card with three strips. Leave no gap and no overlap.",
+  "goal": "Measure the four strips. Strips A and B go on the card first, end to end. Before you lay them, work out how far they reach. Set the marker on the number line there. Then cover the 5 inch edge of the card with three strips. Leave no gap and no overlap. Measure the border at the end.",
   "materials": [
     {
       "id": "ruler",
@@ -67,6 +67,18 @@
       "values": {
         "length": 1.25
       }
+    },
+    {
+      "id": "line",
+      "name": "Number line in inches",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 5,
+        "parts": 8,
+        "start": 0,
+        "label-every": 1
+      }
     }
   ],
   "stages": [
@@ -77,7 +89,7 @@
       "steps": [
         {
           "id": "measure-a",
-          "instruction": "Measure strip A, in inches.",
+          "instruction": "Measure strip A. The ruler tells you its length in inches. Write it down.",
           "action": "measure",
           "target": "strip-a",
           "with": "ruler",
@@ -88,12 +100,12 @@
             "max": 1.56,
             "unit": "in"
           },
-          "hint": "Put the 0 mark at the left end. Each small space is $\\frac{1}{8}$ inch.",
-          "feedback": "Check that the strip starts at 0, not at the edge of the ruler. Then count the small spaces after the last whole inch."
+          "hint": "Pick up the ruler, and measure strip A with it.",
+          "feedback": "Use the ruler on strip A."
         },
         {
           "id": "measure-b",
-          "instruction": "Measure strip B, in inches.",
+          "instruction": "Measure strip B. The ruler tells you its length in inches. Write it down.",
           "action": "measure",
           "target": "strip-b",
           "with": "ruler",
@@ -104,12 +116,12 @@
             "max": 2.435,
             "unit": "in"
           },
-          "hint": "Put the 0 mark at the left end. Each small space is $\\frac{1}{8}$ inch.",
-          "feedback": "Check that the strip starts at 0, not at the edge of the ruler. Then count the small spaces after the last whole inch."
+          "hint": "Pick up the ruler, and measure strip B with it.",
+          "feedback": "Use the ruler on strip B."
         },
         {
           "id": "measure-c",
-          "instruction": "Measure strip C, in inches.",
+          "instruction": "Measure strip C. The ruler tells you its length in inches. Write it down.",
           "action": "measure",
           "target": "strip-c",
           "with": "ruler",
@@ -120,12 +132,12 @@
             "max": 1.185,
             "unit": "in"
           },
-          "hint": "Put the 0 mark at the left end. Each small space is $\\frac{1}{8}$ inch.",
-          "feedback": "Check that the strip starts at 0, not at the edge of the ruler. Then count the small spaces after the last whole inch."
+          "hint": "Pick up the ruler, and measure strip C with it.",
+          "feedback": "Use the ruler on strip C."
         },
         {
           "id": "measure-d",
-          "instruction": "Measure strip D, in inches.",
+          "instruction": "Measure strip D. The ruler tells you its length in inches. Write it down.",
           "action": "measure",
           "target": "strip-d",
           "with": "ruler",
@@ -136,8 +148,8 @@
             "max": 1.31,
             "unit": "in"
           },
-          "hint": "Put the 0 mark at the left end. Each small space is $\\frac{1}{8}$ inch.",
-          "feedback": "Check that the strip starts at 0, not at the edge of the ruler. Then count the small spaces after the last whole inch."
+          "hint": "Pick up the ruler, and measure strip D with it.",
+          "feedback": "Use the ruler on strip D."
         }
       ]
     },
@@ -146,6 +158,21 @@
       "title": "Build the border",
       "ordered": true,
       "steps": [
+        {
+          "id": "where-b-ends",
+          "instruction": "Strips A and B will lie end to end, from 0. How far will they reach? Add their lengths, and set the marker there.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 3.87,
+            "max": 3.88
+          },
+          "hint": "Change the half inch of strip A to eighths. Then add the wholes and the eighths.",
+          "feedback": "Strip A is $1\\frac{4}{8}$ inches, and strip B is $2\\frac{3}{8}$ inches. Add the wholes. Then add the eighths.",
+          "find": true
+        },
         {
           "id": "place-a",
           "instruction": "Place strip A at the left end of the card.",
@@ -179,7 +206,7 @@
             "property": "placed",
             "value": 1
           },
-          "hint": "Work out how much is bare first. Add the lengths of strips A and B in eighths. Then take the sum from 5 inches.",
+          "hint": "Work out how much is bare first. Look at your marker. How far is it from there to 5?",
           "feedback": "Strips A and B make $3\\frac{7}{8}$ inches. The bare part is $5 - 3\\frac{7}{8}$. Which strip is that long?"
         }
       ]
