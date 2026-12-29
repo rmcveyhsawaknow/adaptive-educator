@@ -1,0 +1,260 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-fast-can-it-grow",
+  "title": "How fast can it grow?",
+  "summary": "Turn births and deaths into a growth rate, and find the doubling time.",
+  "skills": ["science.ecology.population-growth"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Half a pond",
+      "body": "A pond has one small patch of duckweed. The patch doubles every two days. On day 60, it covers the whole pond. On which day did it cover *half* of it? Not on day 30."
+    },
+    {
+      "id": "rate",
+      "type": "text",
+      "title": "Change per head",
+      "body": "To compare populations, ecologists use the change **per head**. In a year, 1,000 deer have 350 fawns, and 230 deer die. No deer come or go. Then the growth rate is\n\n*r = (births − deaths) ÷ population = (350 − 230) ÷ 1,000 = 0.12*\n\nThat is 12% a year. If animals move in or out, add those that come and subtract those that leave. (The numbers are made up.)"
+    },
+    {
+      "id": "curve",
+      "type": "image",
+      "title": "A steady rate, a steeper curve",
+      "image": {
+        "src": "media/grow.svg",
+        "alt": "A curve of animals over ten years. It starts at 100 and doubles every three years: 200 in year 3, 400 in year 6, 800 in year 9."
+      },
+      "body": "If r stays the same, the population grows **exponentially**. Each year adds more animals than the year before, because more animals have young. The curve gets steeper and steeper, although the *rate* never changes. (The numbers are made up.)"
+    },
+    {
+      "id": "doubling",
+      "type": "text",
+      "title": "The rule of 70",
+      "body": "How long does it take to double? There is a quick rule:\n\n*doubling time ≈ 70 ÷ growth rate in percent*\n\nAt 2% a year, that is about 35 years. At 7%, it is about 10. The rule is close for rates below about 10%."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A herd of 400 elk grows by 5% a year. How large is it after 28 years, if nothing holds it back? (The numbers are made up.)",
+      "work": ["Doubling time: 70 ÷ 5 = 14 years.", "28 years are two doublings.", "400 × 2 × 2 = 1,600."],
+      "answer": "About 1,600. The exact number, 400 × 1.05²⁸, is 1,568, so the rule is good enough."
+    },
+    {
+      "id": "try-rate",
+      "type": "check",
+      "title": "Births, deaths and moves",
+      "item": {
+        "id": "rate-per-head",
+        "type": "numeric",
+        "skills": ["science.ecology.population-growth"],
+        "prompt": "500 goats live on an island. In one year, 160 are born, 90 die and 20 are taken to the mainland. What is the growth rate, in percent?",
+        "answer": 10,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Which ones are added, and which are lost?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "160 − 90 − 20 = 50, and 50 ÷ 500 = 10%.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 14,
+            "feedback": "The 20 that left are lost, too."
+          },
+          {
+            "answer": 18,
+            "feedback": "Those that leave must be subtracted."
+          },
+          {
+            "answer": 50,
+            "feedback": "This is the number of goats. Divide by 500."
+          },
+          {
+            "answer": 0.1,
+            "feedback": "Write it in percent."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "double-time",
+          "type": "numeric",
+          "skills": ["science.ecology.population-growth"],
+          "prompt": "A population grows by 3.5% a year. After about how many years has it doubled, by the rule of 70?",
+          "answer": 20,
+          "unit": "years",
+          "hints": [
+            {
+              "text": "How does the rule of 70 go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "70 ÷ 3.5 = 20.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 245,
+              "feedback": "Divide, and do not multiply."
+            },
+            {
+              "answer": 28.6,
+              "feedback": "Do not use 100. The growth itself grows, too, so it takes less time. Use 70."
+            },
+            {
+              "answer": 2000,
+              "feedback": "Use the rate in percent: 3.5, and not 0.035."
+            }
+          ]
+        },
+        {
+          "id": "three-doublings",
+          "type": "numeric",
+          "skills": ["science.ecology.population-growth"],
+          "prompt": "A colony of 50 birds doubles every 6 years. How many birds are there after 24 years, if nothing holds them back?",
+          "answer": 800,
+          "unit": "birds",
+          "hints": [
+            {
+              "text": "How many times does it double?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "24 ÷ 6 = 4 doublings: 100, 200, 400, 800.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 400,
+              "feedback": "That is three doublings. Count again."
+            },
+            {
+              "answer": 200,
+              "feedback": "Each doubling starts from the new number."
+            },
+            {
+              "answer": 250,
+              "feedback": "It doubles each time. It does not add 50."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-rate-or-number",
+      "type": "check",
+      "title": "Rate or number?",
+      "item": {
+        "id": "same-rate",
+        "type": "choice",
+        "skills": ["science.ecology.population-growth"],
+        "prompt": "Colony A has 100 seals and grows by 10% a year. Colony B has 10,000 and grows by 2%. Which one adds more animals next year?",
+        "options": [
+          {
+            "id": "a",
+            "text": "colony A, because its rate is higher",
+            "feedback": "10% of 100 is only 10."
+          },
+          {
+            "id": "b",
+            "text": "both the same",
+            "feedback": "Work out the number for each."
+          },
+          {
+            "id": "c",
+            "text": "colony B, because it is so much larger"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Multiply the rate by the number for each one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "B adds 200, and A adds 10. A grows faster, and B grows by more.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "duckweed",
+          "type": "choice",
+          "skills": ["science.ecology.population-growth"],
+          "prompt": "Back to the pond: the patch doubles every two days and covers all of it on day 60. When did it cover half?",
+          "options": [
+            {
+              "id": "a",
+              "text": "on day 58"
+            },
+            {
+              "id": "b",
+              "text": "on day 30",
+              "feedback": "This would be right if it added the same area each day."
+            },
+            {
+              "id": "c",
+              "text": "on day 59",
+              "feedback": "It takes two days to double."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What was there one doubling earlier?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One doubling before the end. This is why such growth takes people by surprise.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "rate-falls",
+          "type": "choice",
+          "skills": ["science.ecology.population-growth"],
+          "prompt": "A population still grows, but by a smaller percentage each year. What can you say for sure?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Next year, there will be fewer animals.",
+              "feedback": "It still grows."
+            },
+            {
+              "id": "b",
+              "text": "It is not growing exponentially."
+            },
+            {
+              "id": "c",
+              "text": "It adds fewer animals each year.",
+              "feedback": "Not always: a smaller part of a larger number can still be more."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What must stay the same in exponential growth?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Exponential growth needs a steady rate.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "type": "text",
+      "title": "Eight billion",
+      "body": "And people? The growth rate of the world’s population was highest in the 1960s, and it has gone down since. It took 12.5 years to go from 7 to 8 billion. The US Census Bureau expects about 14 years for the next billion, and more than 16 for the one after that.",
+      "sources": ["census-world"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Where growth stops”. No pond is endless. What happens when it gets crowded?"
+    }
+  ]
+}

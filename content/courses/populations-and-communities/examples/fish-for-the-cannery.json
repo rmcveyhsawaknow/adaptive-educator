@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "fish-for-the-cannery",
+  "title": "How much fish can the cannery count on each year?",
+  "industry": "food-beverage",
+  "skills": ["science.ecology.population-growth"],
+  "scenario": "A cannery wants to buy one kind of fish for many years. The bay can support 10,000 tons of it. In an empty bay, the fish would grow by 50% a year. How much can be caught without changing the stock?",
+  "input": {
+    "ask": "How much fish lives in the bay now?",
+    "options": [
+      {
+        "label": "2,000 tons",
+        "result": 800,
+        "familiar": 400,
+        "says": "There is much room, so the fish could replace more than the rule takes. A smaller catch lets the stock recover."
+      },
+      {
+        "label": "5,000 tons",
+        "result": 1250,
+        "familiar": 1000,
+        "says": "Half of what the bay can support. Here, most fish are added."
+      },
+      {
+        "label": "6,000 tons",
+        "result": 1200,
+        "familiar": 1200,
+        "says": "Both ways agree. At this size, the rule of a fifth is just right."
+      },
+      {
+        "label": "9,000 tons",
+        "result": 450,
+        "familiar": 1800,
+        "says": "The bay is nearly full, and few fish are added. Such a large catch can’t go on."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Catch that the cannery can plan with, in tons a year"
+  },
+  "method": {
+    "name": "Use the logistic model",
+    "about": "Fish added in a year = 0.5 × stock × the part of the room that is left."
+  },
+  "familiar": {
+    "name": "Take a fifth of the stock",
+    "about": "The more fish there are, the more are caught."
+  },
+  "leavesOut": [
+    "The size of the stock is only an estimate.",
+    "Warm years and cold years change what the bay can support.",
+    "Other animals eat this fish, too."
+  ],
+  "numbers": "made-up"
+}
