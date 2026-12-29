@@ -4,6 +4,7 @@ import { boardMath, boardText } from '../../src/app/text/board-text.ts'
 describe('text for the board of a room', () => {
   it('writes fractions the way a teacher would', () => {
     expect(boardText('Add $1\\frac{5}{6} + 2\\frac{3}{4}$.')).toBe('Add 1 5/6 + 2 3/4.')
+    expect(boardText('It is −1$\\frac{1}{2}$ °C.')).toBe('It is −1 1/2 °C.')
     expect(boardMath('\\frac{1}{2} \\times 3 = \\frac{3}{2}')).toBe('1/2 × 3 = 3/2')
     expect(boardMath('6 \\div 2')).toBe('6 ÷ 2')
   })
