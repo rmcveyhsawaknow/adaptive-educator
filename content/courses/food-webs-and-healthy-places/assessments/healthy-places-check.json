@@ -102,7 +102,7 @@
       "options": [
         {
           "id": "a",
-          "text": "two plants that need the same small spot of light"
+          "text": "two kinds of crabs that need the same few empty shells"
         },
         {
           "id": "b",
@@ -111,7 +111,7 @@
         },
         {
           "id": "c",
-          "text": "a fish and the bird that eats it",
+          "text": "a fish and the bird that catches it and eats it",
           "feedback": "One gains, and one loses."
         }
       ],
@@ -122,14 +122,14 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Both need the light, and there is not enough.",
+      "explanation": "Both need the shells, and there are too few.",
       "difficulty": 0.45
     },
     {
       "id": "check-predator-late",
       "type": "choice",
       "skills": ["science.life.interactions"],
-      "prompt": "On an island, mice become many in 2030. (This is made up.) When do you expect the most owls that eat them?",
+      "prompt": "In a bay, there are very many crabs in 2030. (This is made up.) Octopuses eat crabs. When do you expect the *most* octopuses?",
       "options": [
         {
           "id": "a",
@@ -142,25 +142,25 @@
         },
         {
           "id": "c",
-          "text": "never, because owls do not depend on mice",
+          "text": "in no special year, because octopuses do not depend on crabs",
           "feedback": "They feed on them here."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "What do owls need before they can become more?",
+          "text": "What does a predator need before its number can grow?",
           "cost": 0.25
         }
       ],
-      "explanation": "More food first helps the owls to raise more young. So their peak comes after the peak of the mice.",
+      "explanation": "More food first helps the octopuses to raise more young. So their peak comes after the peak of the crabs.",
       "difficulty": 0.95
     },
     {
       "id": "check-bays",
       "type": "choice",
       "skills": ["science.life.interactions"],
-      "prompt": "Starfish eat mussels. Mussels take the space on the rocks. Look at the table. Why does bay 1 have *more kinds* of sea life?",
+      "prompt": "Starfish eat mussels. Mussels take up the space on the rocks. Look at the table. (The numbers are made up.) Why does bay 1 have *more kinds* of sea life?",
       "image": {
         "src": "media/bays.svg",
         "alt": "Table of two bays. Bay 1: 40 starfish, few mussels, 15 kinds of sea life. Bay 2: no starfish, very many mussels, 8 kinds."
@@ -188,7 +188,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Mussels compete with others for space. A predator that eats mussels leaves room for the others. (The numbers are made up.)",
+      "explanation": "Mussels compete with others for space. A predator that eats mussels leaves room for the others.",
       "difficulty": 1.45
     },
     {
@@ -257,48 +257,47 @@
       "id": "check-prey-limits",
       "type": "choice",
       "skills": ["science.life.interactions"],
-      "prompt": "Lynx live mostly on snowshoe hares. The hares become few. What most likely happens to the lynx?",
+      "prompt": "Ladybugs in a greenhouse live mostly on aphids, which are tiny insects. The number of aphids drops. What most likely happens to the ladybugs?",
       "options": [
         {
           "id": "a",
-          "text": "They become more, because they have more space.",
+          "text": "Their number grows, because they have more space.",
           "feedback": "What will they eat?"
         },
         {
           "id": "b",
-          "text": "They become fewer, because food runs short."
+          "text": "Their number drops, because food runs short."
         },
         {
           "id": "c",
-          "text": "Nothing, because lynx are strong.",
+          "text": "Nothing changes, because ladybugs are strong.",
           "feedback": "Even strong animals need food."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "What does a lynx need to raise young?",
+          "text": "What does a ladybug need to raise young?",
           "cost": 0.25
         }
       ],
       "explanation": "The prey limits the number of predators.",
-      "difficulty": 0.45,
-      "sources": ["nps-hare"]
+      "difficulty": 0.45
     },
     {
       "id": "check-forest-floor",
       "type": "task",
       "skills": ["science.life.matter-energy-flow"],
-      "prompt": "Show where most of the energy of a wood goes, with no hints.",
+      "prompt": "Show where most of the energy of a forest goes, with no hints.",
       "explanation": "Most of what the plants catch is never eaten alive. It falls to the ground as dead leaves and wood, and feeds decomposers.",
       "difficulty": 0.95,
       "points": 1,
       "sources": ["hb-soil-life"],
-      "goal": "Make the model of the wood transparent. Set the step in which leaves come down, and press Check. Then look closely at the layer on the ground that feeds the decomposers.",
+      "goal": "Make the model of the forest transparent. Set the step in which matter and energy from the crowns reach the ground, and press Check. Then look closely at the thin layer on top of the soil where they land.",
       "materials": [
         {
           "id": "test-wood",
-          "name": "Piece of a wood",
+          "name": "Piece of a forest",
           "equipment": "study-model",
           "model": "forest-plot"
         }
@@ -319,11 +318,12 @@
                 "property": "view",
                 "value": "transparent"
               },
-              "feedback": "The view is one of the settings."
+              "feedback": "The view is one of the settings.",
+              "stays": true
             },
             {
               "id": "t-fall",
-              "instruction": "Set the step in which leaves come down.",
+              "instruction": "Set the step in which matter and energy from the crowns reach the ground.",
               "action": "set",
               "target": "test-wood",
               "check": {
@@ -331,11 +331,12 @@
                 "property": "step",
                 "value": 4
               },
-              "feedback": "Read the names of the steps."
+              "feedback": "What brings them down from the crowns?",
+              "stays": true
             },
             {
               "id": "t-litter",
-              "instruction": "Look closely at the layer on the ground that feeds the decomposers.",
+              "instruction": "Look closely at the thin layer on top of the soil where they land.",
               "action": "inspect",
               "target": "test-wood-litter",
               "check": {
@@ -462,41 +463,41 @@
       "difficulty": 0.95
     },
     {
-      "id": "check-around-through",
-      "type": "match",
+      "id": "check-missing-arrow",
+      "type": "choice",
       "skills": ["science.life.matter-energy-flow"],
-      "prompt": "Match each story with what it shows.",
-      "pairs": [
+      "prompt": "A model of a pond has four parts: water, algae, snails and bacteria. Its arrows for *matter* go from water to algae, from algae to snails, and from snails to bacteria. Which arrow is missing to show that matter goes around?",
+      "options": [
         {
-          "id": "p1",
-          "left": "Carbon goes from the air into a tree and back into the air.",
-          "right": "matter that goes around"
+          "id": "a",
+          "text": "from the bacteria to the water"
         },
         {
-          "id": "p2",
-          "left": "Light becomes sugar, and then heat in a running deer.",
-          "right": "energy that passes through"
+          "id": "b",
+          "text": "from the bacteria to the sun",
+          "feedback": "The sun gives energy. No matter goes there."
         },
         {
-          "id": "p3",
-          "left": "A rock rolls down a hill.",
-          "right": "neither of the two"
+          "id": "c",
+          "text": "from the snails to the sun",
+          "feedback": "No matter goes from a pond to the sun."
         }
       ],
+      "answer": "a",
       "hints": [
         {
-          "text": "Which one can’t be used again?",
+          "text": "Where do algae get their matter from?",
           "cost": 0.25
         }
       ],
-      "explanation": "Carbon is matter and is used again. Light brings energy, and it leaves as heat. The rock is not part of a food web.",
+      "explanation": "Bacteria break down dead matter and set it free in the water. There, algae can take it up again. The water is a nonliving part of the pond.",
       "difficulty": 0.95
     },
     {
       "id": "check-more-prey",
       "type": "choice",
       "skills": ["science.life.matter-energy-flow"],
-      "prompt": "Which one can a hectare of land feed in the largest number?",
+      "prompt": "Which animals can one field feed the most of?",
       "options": [
         {
           "id": "a",
@@ -528,27 +529,27 @@
       "id": "check-sealed",
       "type": "choice",
       "skills": ["science.life.matter-energy-flow"],
-      "prompt": "In a closed tank with water plants, snails and bacteria, the light is switched off for good. What runs out first for all of them?",
+      "prompt": "A closed tank holds water plants, snails and bacteria. No matter gets in or out. Now the light is switched off for good. What does life in the tank lack from now on?",
       "options": [
         {
           "id": "a",
-          "text": "energy"
+          "text": "a supply of new energy"
         },
         {
           "id": "b",
-          "text": "matter",
-          "feedback": "No matter can leave the tank."
+          "text": "a supply of new matter from outside",
+          "feedback": "It had none before, and life went on."
         },
         {
           "id": "c",
-          "text": "space",
+          "text": "enough space for the plants",
           "feedback": "The tank does not shrink."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "What can leave a closed tank, and what can’t?",
+          "text": "What came in before the light was switched off?",
           "cost": 0.25
         }
       ],
@@ -599,7 +600,7 @@
         },
         {
           "id": "p2",
-          "left": "“It may not cost more than $700.”",
+          "left": "“It may not cost more than \\$700.”",
           "right": "a limit"
         },
         {
@@ -621,7 +622,7 @@
       "id": "check-park-choice",
       "type": "choice",
       "skills": ["science.life.protect-ecosystems"],
-      "prompt": "Look at the table. The park has $3,000. Which plan should it choose?",
+      "prompt": "Look at the table. Points go from 0 (poor) to 3 (good). The park has \\$3,000. Which plan should it choose?",
       "image": {
         "src": "media/park-plans.svg",
         "alt": "Table of plans for a park, with points for cause and life, then cost. H: 3, 2, $7,000. I: 2, 2, $2,500. J: 0, 1, $300."
@@ -727,7 +728,7 @@
       "options": [
         {
           "id": "a",
-          "text": "“What color is the spray?”",
+          "text": "“How soon can we start?”",
           "feedback": "This does not help to choose."
         },
         {
@@ -754,8 +755,8 @@
       "id": "check-weight",
       "type": "numeric",
       "skills": ["science.life.protect-ecosystems"],
-      "prompt": "A plan gets 2 points for “works on the cause,” 3 points for “helps many kinds” and 1 point for “easy to do.” “Helps many kinds” counts *twice*. How many points does it get in all?",
-      "answer": 9,
+      "prompt": "A plan gets 2 points for “works on the cause,” 3 points for “helps many kinds” and 3 points for “easy to do.” “Helps many kinds” counts *twice*. How many points does it get in all?",
+      "answer": 11,
       "unit": "points",
       "hints": [
         {
@@ -763,7 +764,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "2 + 3 × 2 + 1 = 9.",
+      "explanation": "2 + 3 × 2 + 3 = 11.",
       "difficulty": 0.95
     },
     {

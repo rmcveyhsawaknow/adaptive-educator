@@ -3,8 +3,8 @@
   "id": "the-green-pond",
   "minutes": 24,
   "title": "The green pond",
-  "summary": "Sort pairs from many places, look below a wood, follow the energy, and choose a plan for a pond.",
-  "sources": ["hb-soil-life", "leeds-te", "osu-copper", "psu-pond"],
+  "summary": "Sort pairs from many places, look below a forest, follow the energy, and choose a plan for a pond.",
+  "sources": ["hb-soil-life", "leeds-te", "psu-pond"],
   "guidance": ["guided", "hinted", "independent"],
   "place": {
     "bay": "discovery-table"
@@ -15,7 +15,7 @@
     "science.life.protect-ecosystems"
   ],
   "difficulty": 0.95,
-  "goal": "Work from part 1 to part 5. The model of the wood stands on its own stand. Everything else is on the work table. The numbers for the pond are made up.\n\n1. *Same pattern, other place.* Put each pair on the chart that fits: “One gains, one loses”, “Both gain” or “Both lose something”.\n2. *Below the wood.* Cut the model open. Look closely at the threads of the living things that break down dead leaves. Then set the step in which rot sets carbon free, and press Check.\n3. *Who does what in the pond?* Put each living thing on “Producers”, “Consumers” or “Decomposers”.\n4. *Follow the energy.* The producers of the pond hold 800 units. One tenth is passed on at each step. Set bar 1 to the producers, bar 2 to the snails that eat them, and bar 3 to the perch that eat the snails. Press Check after each bar.\n5. *Choose a plan.* Fertilizer from lawns makes the pond green. The town has \\$6,000. Each plan has points for two goals. “Works on the cause” counts *twice*, and “helps many kinds” counts once.\n - Plan R, a poison against algae: cause 0, many kinds 1. It costs \\$900.\n - Plan S, a wide strip of wild plants on the shore, and less fertilizer: cause 3, many kinds 3. It costs \\$4,500.\n - Plan T, dig out the whole pond and line it: cause 1, many kinds 0. It costs \\$30,000.\n - Set the second bar chart to the points of each plan: bar 1 for R, bar 2 for S, bar 3 for T. Press Check after each bar.\n - Put the best plan that fits the limit on the chart “Our plan”. Add the one card that gives its *weak side*.",
+  "goal": "Work from part 1 to part 5. The model of the forest stands on its own stand. Everything else is on the work table. The numbers for the pond are made up.\n\n1. *Same pattern, other place.* Put each pair on the chart that fits: “One gains, one loses”, “Both gain” or “Both lose something”.\n2. *Below the forest.* Cut the model open. Look closely at the threads of the living things that break down dead leaves. Then set the step that shows how carbon from dead leaves gets back into the air, and press Check.\n3. *Who does what in the pond?* Put each living thing on “Producers”, “Consumers” or “Decomposers”.\n4. *Follow the energy.* The producers of the pond hold 800 units. One tenth is passed on at each step. Set bar 1 to the producers, bar 2 to the snails that eat them, and bar 3 to the perch that eat the snails. Press Check after each bar.\n5. *Choose a plan.* Fertilizer from lawns makes the pond green. The town has \\$6,000. Each plan has points for two goals. “Works on the cause” counts *twice*, and “helps many kinds” counts once.\n - Plan R, a pump that blows air into the water: cause 0, many kinds 1. It costs \\$900.\n - Plan S, a wide strip of wild plants on the shore, and less fertilizer: cause 3, many kinds 3. It costs \\$4,500.\n - Plan T, dig out the whole pond and line it: cause 1, many kinds 0. It costs \\$30,000.\n - Set the second bar chart to the points of each plan: bar 1 for R, bar 2 for S, bar 3 for T. Press Check after each bar.\n - Put the best plan that fits the limit on the chart “Our plan”. Add the one card that gives its *weak side*.",
   "materials": [
     {
       "id": "one",
@@ -52,7 +52,7 @@
     },
     {
       "id": "p-pines",
-      "name": "Card “Two young pines grow in the shade of each other”",
+      "name": "Card “A pine and a birch stand so close that each one shades the other”",
       "equipment": "card"
     },
     {
@@ -67,7 +67,7 @@
     },
     {
       "id": "wood",
-      "name": "Piece of a wood",
+      "name": "Piece of a forest",
       "equipment": "study-model",
       "model": "forest-plot"
     },
@@ -169,6 +169,11 @@
       "id": "weak-cause",
       "name": "Card “It does nothing about the fertilizer”",
       "equipment": "card"
+    },
+    {
+      "id": "weak-cost",
+      "name": "Card “It costs more than the town has”",
+      "equipment": "card"
     }
   ],
   "stages": [
@@ -218,7 +223,7 @@
         },
         {
           "id": "put-p-pines",
-          "instruction": "Who gains, and who loses? Put this pair on the right chart: “Two young pines grow in the shade of each other.”",
+          "instruction": "Who gains, and who loses? Put this pair on the right chart: “A pine and a birch stand so close that each one shades the other.”",
           "action": "place",
           "target": "p-pines",
           "to": "lose",
@@ -259,7 +264,7 @@
     },
     {
       "id": "below",
-      "title": "Look below the wood",
+      "title": "Look below the forest",
       "ordered": true,
       "steps": [
         {
@@ -273,7 +278,8 @@
             "value": "cutaway"
           },
           "hint": "The view is one of its settings.",
-          "feedback": "Set the view to cut open."
+          "feedback": "Set the view to cut open. Leave it so.",
+          "stays": true
         },
         {
           "id": "see-fungi",
@@ -289,7 +295,7 @@
         },
         {
           "id": "set-rot",
-          "instruction": "Set the step in which rot sets carbon free, and press Check.",
+          "instruction": "Set the step that shows how carbon from dead leaves gets back into the air, and press Check.",
           "action": "set",
           "target": "wood",
           "check": {
