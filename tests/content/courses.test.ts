@@ -341,6 +341,21 @@ describe('the Fractions course', () => {
     expect(session.result).toBeTruthy()
   })
 
+  it('says what to swap when two strips are compared the other way around', async () => {
+    const { session, upTo, attempt, act } = await startLab('fractions', 'match-the-strips')
+    upTo('measure-gap')
+    act('one-half', 'measure', 'two-thirds')
+    expect(session.isDone('measure-gap')).toBe(false)
+    expect(session.feedback).toEqual({
+      kind: 'find',
+      text: 'Now do it the other way around. Pick up the one-half strip, and compare the two-thirds strip with it.',
+    })
+    attempt('measure-gap')
+    expect(session.isDone('measure-gap')).toBe(true)
+    // It was no miss.
+    expect(session.result!.missed).toEqual([])
+  })
+
   it('cannot be passed without any question on parts of different sizes', () => {
     const { items, passScore } = content.assessments.get('show-what-you-know')!
     const points = (some: typeof items) => some.reduce((sum, item) => sum + (item.points ?? 1), 0)

@@ -384,7 +384,7 @@ A check on the board can read these. All but the counts are there before the mac
 - **Settings** (`set` with a value or range) count when the learner presses Check or goes on to the next thing. Passing through the right value is not enough.
 - **Several goes**: a step such as covering a strip or filling a beaker can take many actions. Getting closer is progress, and only going past the check is a wrong try.
 - A check reads the `target`. For `place` with a `to`, it reads what the target was laid on first, such as how much of a card is covered.
-- **Measuring** needs a new reading. Set things up first, then measure.
+- **Measuring** needs a new reading. Set things up first, then measure. When two things of one kind are compared, such as strips, `target` is the one that is measured and `with` the one in the hand. The other way around does not count, is no wrong try, and the learner is told to swap them, unless the step has `find`.
 - Do not write `travel` steps. The learner can always walk around, and Show me where takes them there.
 - **Order**: placing on, connecting, using, marking and switching on are refused when their step comes later. The learner hears what is first. Looking, picking up, walking, putting on gear, measuring, setting and switching off are always free, and so is doing a finished step again.
 - **Looking** at something with a check counts at its turn, when the check is true while the learner looks. An earlier look does not count, and neither does an early look at something with `find`, except for a learner who works alone.
