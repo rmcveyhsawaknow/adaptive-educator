@@ -12,7 +12,7 @@ import {
   type BufferGeometry,
 } from 'three'
 import type { Pose, StudySource, Tier } from './kit.ts'
-import { HIDDEN, smoothPath, workshop, type Point } from './parts.ts'
+import { between, HIDDEN, smoothPath, workshop, type Point } from './parts.ts'
 import {
   CELL,
   CHAIN,
@@ -30,6 +30,7 @@ const { abs, cos, max, PI, sign, sin } = Math
 const COLORS = {
   wall: 0xb7a36a,
   face: 0xd9c78f,
+  edge: 0xc98f6a,
   chain: 0x5b4636,
   membrane: 0xe9cdb4,
   vacuole: 0x9fcbe6,
@@ -45,12 +46,13 @@ const COLORS = {
   carbon: 0x33363b,
   oxygen: 0xd23b32,
   hydrogen: 0xf4f6f8,
+  ring: 0x7d838b,
   atp: 0xf39a1d,
 }
 
 export function build(tier: Tier): StudySource {
   const { by, bodies, body, lathe, bar, tube, block } = workshop(tier)
-  const around = [by(16, 44, 80), by(10, 28, 52)] as const
+  const around = [by(15, 44, 80), by(9, 28, 52)] as const
   /** A closed skin between an egg (soft = 2) and a box (soft = 8 or more) */
   const pillow = (
     [x, y, z]: Point,
@@ -84,48 +86,49 @@ export function build(tier: Tier): StudySource {
     })
   }
 
-  // --- The wall, with a chain of sugars that shows what it is made of, and the cell membrane inside it
+  // --- The wall, with a chain of sugars that shows what it is made of, and the cell membrane inside it.
+  // Both have two halves with a face each. The cut takes away the front one.
   const all: Point = [CELL.x, CELL.y, CELL.z]
-  // The wall is thick, so it has two halves with a face each. The cut takes away the front one.
-  const [inside, sides, rings] = [less(all, CELL.wall), by(18, 48, 80), by(6, 14, 22)]
+  const [sides, rings] = [by(20, 72, 112), by(6, 16, 24)]
   const shell = (half: Point, front: boolean, inner: boolean) => {
     const made = pillow([half[0], half[2], half[1]], 7, [sides, rings], PI / 2).rotateX(PI / 2)
     if (!front) made.rotateY(PI)
     return (inner ? insideOut(made) : made).translate(0, CELL.at, 0)
   }
-  const corners = by(32, 96, 160)
+  /** The edge of such a half, corner for corner */
   const rim = (half: Point) =>
-    Array.from({ length: corners }, (_, i) => {
-      const [x, y] = [cos((2 * PI * i) / corners), sin((2 * PI * i) / corners)]
+    Array.from({ length: sides }, (_, i) => {
+      const [x, y] = [cos((2 * PI * i) / sides), sin((2 * PI * i) / sides)]
       const far = (abs(x) ** 7 + abs(y) ** 7) ** (-1 / 7)
       return new Vector2(x * far * half[0], y * far * half[1])
     })
-  for (const front of [false, true]) {
-    const wall = body('cell-wall', front ? 'front-wall' : 'cell-wall')
-    for (const inner of [false, true])
-      wall(shell(inner ? inside : all, front, inner), 'membrane', COLORS.wall, { smooth: true })
-    const face = new Shape(rim(all))
-    face.holes.push(new Path(rim(inside)))
-    const flat = new ShapeGeometry(face)
-    if (front) flat.rotateY(PI)
-    wall(flat.translate(0, CELL.at, front ? 0.0002 : -0.0002), 'membrane', COLORS.face)
+  const halves = (part: string, outside: Point, thick: number, color: number, faceColor: number) => {
+    const inside = less(outside, thick)
+    for (const front of [false, true]) {
+      const put = body(part, front ? `front-${part}` : part)
+      for (const inner of [false, true])
+        put(shell(inner ? inside : outside, front, inner), 'membrane', color, { smooth: true })
+      const face = new Shape(rim(outside))
+      face.holes.push(new Path(rim(inside)))
+      const flat = new ShapeGeometry(face)
+      if (front) flat.rotateY(PI)
+      put(flat.translate(0, CELL.at, front ? 0.0002 : -0.0002), 'membrane', faceColor)
+    }
   }
-  skins(body('cell-membrane'), [0, CELL.at, 0], less(all, CELL.wall + 0.0006), 0.0016, 7, [
-    COLORS.membrane,
-    COLORS.membrane,
-  ])
+  halves('cell-wall', all, CELL.wall, COLORS.wall, COLORS.face)
+  halves('cell-membrane', less(all, CELL.wall + 0.0006), 0.0016, COLORS.membrane, COLORS.edge)
   /** Six dark balls in a ring: the six carbon atoms of a sugar */
   const sugar = (put: ReturnType<typeof body>, [x, y, z]: Point) => {
-    const r = 0.0052
+    const r = 0.0038
     put(
-      new TorusGeometry(r, 0.0009, by(3, 5, 7), 6).rotateZ(PI / 6).translate(x, y, z),
+      new TorusGeometry(r, 0.0007, by(3, 5, 7), 6).rotateZ(PI / 6).translate(x, y, z),
       'plastic',
-      COLORS.hydrogen,
+      COLORS.ring,
     )
     for (let i = 0; i < 6; i++) {
       const a = (PI / 3) * i + PI / 6
       put(
-        new SphereGeometry(0.0021, by(4, 7, 11), by(3, 5, 8)).translate(x + r * cos(a), y + r * sin(a), z),
+        new SphereGeometry(0.0015, by(4, 7, 11), by(3, 5, 8)).translate(x + r * cos(a), y + r * sin(a), z),
         'plastic',
         COLORS.carbon,
       )
@@ -138,10 +141,10 @@ export function build(tier: Tier): StudySource {
     if (i > 0)
       chain(
         bar(
-          [x - CHAIN.step + 0.0054, CHAIN.y, CHAIN.z],
-          [x - 0.0054, CHAIN.y, CHAIN.z],
-          0.0009,
-          0.0009,
+          [x - CHAIN.step + 0.0041, CHAIN.y, CHAIN.z],
+          [x - 0.0041, CHAIN.y, CHAIN.z],
+          0.0008,
+          0.0008,
           by(3, 6, 10),
         ),
         'plastic',
@@ -158,12 +161,12 @@ export function build(tier: Tier): StudySource {
   const { x: gx, y: gy, half } = CHLOROPLAST
   skins(chloroplast, [gx, gy, 0], half, 0.0011, 2.6, [COLORS.green, COLORS.green])
   skins(chloroplast, [gx, gy, 0], less(half, 0.0022), 0.0009, 2.6, [COLORS.green, COLORS.stroma])
-  const small = [by(8, 18, 32), by(6, 12, 22)] as const
+  const small = [by(7, 18, 32), by(5, 12, 22)] as const
   for (const [x, y, z, lean] of [
     [0.0, 0.172, -0.044, 0.1],
-    [-0.105, 0.104, -0.05, 1.2],
-    [0.115, 0.108, -0.049, 1.4],
-    [-0.02, 0.04, -0.052, -0.2],
+    [-0.105, 0.104, -0.046, 1.2],
+    [0.112, 0.116, -0.045, 1.5],
+    [-0.02, 0.04, -0.047, -0.2],
     [0.075, 0.176, -0.045, -0.1],
   ] as const)
     chloroplast(
@@ -241,7 +244,7 @@ export function build(tier: Tier): StudySource {
     ]
   })
   body('nucleus', 'dna')(
-    tube(smoothPath(thread), 0.0011, by(22, 90, 170), by(3, 6, 10)),
+    tube(smoothPath(thread), 0.0011, by(18, 90, 170), by(3, 6, 10)),
     'plastic',
     COLORS.dna,
   )
@@ -266,7 +269,7 @@ export function build(tier: Tier): StudySource {
     { smooth: true },
   )
   mito(
-    place(lathe(skin(0.021, 0.0095), by(8, 18, 28)), 0.03, 0.115, -0.055, 0.35),
+    place(lathe(skin(0.021, 0.0095), by(8, 18, 28)), 0.03, 0.115, -0.05, 0.35),
     'membrane',
     COLORS.mito,
     {
@@ -358,12 +361,18 @@ export function build(tier: Tier): StudySource {
     for (let k = 0; k < 3; k++) atp(ball(0.0015, x + (k - 1) * 0.0021, y), 'plastic', COLORS.atp)
   }
 
+  // A sugar on its way is drawn larger than the ones in the narrow wall.
+  const larger = (name: string, phase: number) =>
+    name === 'sugarToPower' ? 1.4 : name === 'sugarToWall' ? 1.4 - 0.4 * between(phase, 0.42, 0.52) : 1
   const pose = (phase: number) =>
     Object.fromEntries(
-      Object.entries(travel(phase)).map(([name, { at, size }]): [string, Pose] => [
-        name,
-        size > 0.02 ? { position: new Vector3(...at), scale: new Vector3(size, size, size) } : HIDDEN,
-      ]),
+      Object.entries(travel(phase)).map(([name, { at, size }]): [string, Pose] => {
+        const scale = size * larger(name, phase)
+        return [
+          name,
+          size > 0.02 ? { position: new Vector3(...at), scale: new Vector3(scale, scale, scale) } : HIDDEN,
+        ]
+      }),
     )
   return { bodies, pose, frames: by(90, 140, 200) }
 }

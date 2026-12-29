@@ -11,11 +11,13 @@ export const NUCLEUS = { x: -0.093, y: 0.061, r: 0.028 }
 
 /** Everything that travels does so in front of the cut face. */
 const FRONT = 0.007
+/** Sugar and ATP pass in front of the others. */
+const NEAR = 0.0135
 /** The chain of sugars in the wall. The new one goes to its end. */
 export const CHAIN = {
   from: -0.11,
-  step: 0.0156,
-  count: 4,
+  step: 0.012,
+  count: 5,
   y: CELL.at - CELL.y + CELL.wall / 2,
   z: 0.0024,
 }
@@ -67,18 +69,18 @@ export const travel = (phase: number) => ({
   },
   sugarToWall: {
     at: past(phase, [
-      [0.33, [cx - 0.014, cy, FRONT]],
-      [0.4, [-0.012, cy - 0.006, FRONT]],
+      [0.33, [cx - 0.014, cy, NEAR]],
+      [0.4, [-0.048, 0.106, NEAR]],
       [0.52, JOINS],
     ]),
     size: seen(phase, 0.19, 0.27, 0.97, 1),
   },
   sugarToPower: {
     at: past(phase, [
-      [0.33, [cx + 0.012, cy, FRONT]],
-      [0.42, [0.005, cy + 0.01, FRONT]],
-      [0.57, [0.005, cy + 0.01, FRONT]],
-      [0.68, [MITO.x + 0.02, MITO.y, FRONT]],
+      [0.33, [cx + 0.012, cy, NEAR]],
+      [0.42, [0.005, cy + 0.01, NEAR]],
+      [0.57, [0.005, cy + 0.01, NEAR]],
+      [0.68, [MITO.x + 0.02, MITO.y, NEAR]],
     ]),
     size: seen(phase, 0.19, 0.27, 0.69, 0.76),
   },
@@ -114,8 +116,8 @@ export const travel = (phase: number) => ({
   },
   atp: {
     at: past(phase, [
-      [0.82, [MITO.x - 0.029, MITO.y, FRONT]],
-      [0.94, [-0.024, 0.075, FRONT]],
+      [0.82, [MITO.x - 0.029, MITO.y, NEAR]],
+      [0.94, [-0.024, 0.075, NEAR]],
     ]),
     size: seen(phase, 0.71, 0.79, 0.95, 0.99),
   },
