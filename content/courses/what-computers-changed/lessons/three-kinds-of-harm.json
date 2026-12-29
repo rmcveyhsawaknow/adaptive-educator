@@ -1,0 +1,319 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "three-kinds-of-harm",
+  "title": "Three kinds of harm",
+  "summary": "Predict what happens when data leak, are changed, or can’t be reached.",
+  "skills": ["computing.systems.security-harm"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-needs",
+        "type": "choice",
+        "skills": ["computing.systems.choose-devices"],
+        "prompt": "What comes first when you choose a device?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the needs of the people who use it"
+          },
+          {
+            "id": "b",
+            "text": "its color",
+            "feedback": "Does this change the work?"
+          },
+          {
+            "id": "c",
+            "text": "how new it is and who else has it",
+            "feedback": "Does new mean that it fits?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "For whom, and for what?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Then come price, waste and repair.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three in the morning",
+      "body": "October 1, 2021, three o’clock in the morning. At a hospital in Franklin, Indiana, computers are under attack. The staff have to shut systems down. Now nobody can look up what a patient is allergic to. Monitors in the labor ward no longer send a warning to the nurses. What would you do first?",
+      "sources": ["kff-hospital"]
+    },
+    {
+      "id": "story",
+      "type": "text",
+      "title": "A hospital without computers",
+      "body": "Ambulances were sent to other hospitals. For about a month, staff wrote everything with pen and paper, and runners carried test results from floor to floor. A nurse had to stay in each labor room, because the alarms no longer reached them. The attackers asked for three million dollars and said that they had patient data. The hospital did not pay. It took nearly six months until things were almost normal.",
+      "sources": ["kff-hospital"]
+    },
+    {
+      "id": "three",
+      "type": "image",
+      "title": "Secret, correct, there",
+      "image": {
+        "src": "media/three-questions.svg",
+        "alt": "Secret: only the right people see it, confidentiality. Correct: not changed wrongly, integrity. There: you can use it when you need it, availability."
+      },
+      "body": "Data need three kinds of protection.\n\n- **Confidentiality**: Only the right people can see them.\n- **Integrity**: They are correct, and no one has changed them wrongly.\n- **Availability**: They are there when you need them.\n\nThe first letters are C, I and A. At the hospital, *availability* was lost first.",
+      "sources": ["nist-cia"]
+    },
+    {
+      "id": "chain",
+      "type": "text",
+      "title": "Follow the chain",
+      "body": "A loss is never only about computers. Follow the chain: *What is lost? What can people no longer do? Who is harmed, and how badly?*\n\n- Lost secret: A list of patients is posted online. Someone’s illness becomes gossip, or an employer finds out.\n- Lost correctness: Someone changes a blood type from A to B. A patient could get the wrong blood.\n- Lost access: The map of a fire department is down. The truck comes too late."
+    },
+    {
+      "id": "protect",
+      "type": "text",
+      "title": "Plan ahead",
+      "body": "You can also use the three letters to plan ahead.\n\n- *C*: Collect less. Give each person only the access that the job needs. Lock data with a key, which is called *encryption*.\n- *I*: Keep a log of who changed what. Check important data twice.\n- *A*: Keep copies in another place, and practice working without the computer.\n\nMistakes count, too. A cup of coffee on the only computer is also a loss of availability.",
+      "sources": ["nist-cia"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "(Made up.) Someone gets into a school’s grading program and changes ten grades. Nothing is posted, and the program runs. Which kind is lost, and who is harmed?",
+      "work": [
+        "Secret? The attacker could see grades. So confidentiality is harmed, too.",
+        "Correct? No. Ten grades are wrong.",
+        "There? Yes, the program runs.",
+        "Chain: wrong grades, wrong decision about a scholarship, harm to a student who earned it."
+      ],
+      "answer": "Mainly integrity, and also confidentiality. A student may lose a scholarship, and teachers stop trusting *all* grades, because nobody knows which ones are wrong."
+    },
+    {
+      "id": "try-cia",
+      "type": "check",
+      "title": "Which one is lost?",
+      "item": {
+        "id": "match-cia",
+        "type": "match",
+        "skills": ["computing.systems.security-harm"],
+        "prompt": "(Made up.) Match each case with what is lost first.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "A photo app shows your private album to strangers.",
+            "right": "confidentiality"
+          },
+          {
+            "id": "p2",
+            "left": "A virus changes the dose on a list of medicines.",
+            "right": "integrity"
+          },
+          {
+            "id": "p3",
+            "left": "A power cut stops the only server of a store.",
+            "right": "availability"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it seen, changed or gone?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Secret, correct, there: ask which one no longer holds.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "hospital-first",
+          "type": "choice",
+          "skills": ["computing.systems.security-harm"],
+          "prompt": "The staff can’t open the patient files any more. Which kind of protection has failed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "integrity",
+              "feedback": "Do we know that the files were changed?"
+            },
+            {
+              "id": "b",
+              "text": "availability"
+            },
+            {
+              "id": "c",
+              "text": "none, since the files still exist",
+              "feedback": "Can anyone use them?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Secret, correct or there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The data may still exist, but nobody can use them when they are needed.",
+          "difficulty": 0.45,
+          "sources": ["kff-hospital"]
+        },
+        {
+          "id": "silent-change",
+          "type": "choice",
+          "skills": ["computing.systems.security-harm"],
+          "prompt": "Why can a silent change of data be worse than a breakdown?",
+          "options": [
+            {
+              "id": "a",
+              "text": "People go on trusting numbers that are wrong."
+            },
+            {
+              "id": "b",
+              "text": "Changed files take up far more room on the disk.",
+              "feedback": "Would anyone see that?"
+            },
+            {
+              "id": "c",
+              "text": "A breakdown never harms anyone.",
+              "feedback": "What happened at the hospital?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do nurses do when the screen is black? What do they do when it shows a wrong dose?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When a system is down, everyone knows. When it is wrong, people act on it.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "Follow the chain",
+      "item": {
+        "id": "chain-water",
+        "type": "choice",
+        "skills": ["computing.systems.security-harm"],
+        "prompt": "(Made up.) Attackers change the numbers of a sensor in a city’s water plant. It shows “clean,” but the water is not. What is the most serious consequence?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The website of the plant looks bad for some days.",
+            "feedback": "Who drinks the website?"
+          },
+          {
+            "id": "b",
+            "text": "The plant has to buy a new and better sensor.",
+            "feedback": "Is this the worst for people?"
+          },
+          {
+            "id": "c",
+            "text": "People drink bad water, since no alarm goes off."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do people do when the sensor says “clean”?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Follow the chain: wrong number, no alarm, people get ill.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "backup-helps",
+          "type": "choice",
+          "skills": ["computing.systems.security-harm"],
+          "prompt": "What helps most against a loss of *availability*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a secret password for each photo and each file on the computer",
+              "feedback": "Does it bring lost data back?"
+            },
+            {
+              "id": "b",
+              "text": "copies in another place, and a plan for working on paper"
+            },
+            {
+              "id": "c",
+              "text": "fewer users",
+              "feedback": "Does the data come back then?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would the hospital have needed at 3 a.m.?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When one computer fails, you can go on with the copy.",
+          "difficulty": 0.45,
+          "sources": ["nist-cia"]
+        },
+        {
+          "id": "two-kinds",
+          "type": "choice",
+          "skills": ["computing.systems.security-harm"],
+          "prompt": "(Made up.) A shelter for people who had to flee from violence at home loses a laptop with the addresses of its guests. There is a copy of the list in the office. What is the main harm?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Confidentiality: someone could find the guests, so they are in danger."
+            },
+            {
+              "id": "b",
+              "text": "Availability: the shelter no longer has the list of its guests, so it can’t work.",
+              "feedback": "What about the copy?"
+            },
+            {
+              "id": "c",
+              "text": "There is no real harm, because a laptop is cheap and can be replaced soon.",
+              "feedback": "What was on it?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What could a finder do with the addresses?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The list is still there. But it may be in the wrong hands, and this can cost lives. If the laptop was encrypted, the danger is much smaller.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Your school’s computers are down for a week. Which data are missing? Who is harmed the most? What should be ready on paper?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Think of phone numbers, allergies, buses and grades.",
+        "Secret, correct, there: which one is it?"
+      ],
+      "answer": "For example: “Nobody knows which child has a nut allergy. That is the most dangerous. So the kitchen and the nurse should have a list on paper, in a locked drawer, and renew it each month.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Computers also change who does the work. Do machines take jobs away, or do they make new ones?"
+    }
+  ]
+}

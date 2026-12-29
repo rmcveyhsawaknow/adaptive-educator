@@ -66,7 +66,7 @@ export const cardAt = (phase: number) => {
   return {
     x: PLATE.x + (SORT.left + SORT.wide / 2 - PLATE.x) * go,
     y: flat + 0.012 * go * (1 - down) - 0.055 * down + 0.012 * Math.sin(Math.PI * go),
-    z: slotAt(SORT.open) * go,
+    z: slotAt(SORT.open) * go + 0,
     turn: (Math.PI / 2) * go,
     size: phase > 0.765 ? 0 : 1,
   }
