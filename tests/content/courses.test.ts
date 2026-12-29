@@ -935,6 +935,57 @@ describe('the lab of Factors, patterns and order', () => {
   })
 })
 
+describe('the lab of Equal groups', () => {
+  it('sees a button that was moved to another box afterward', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('equal-groups', 'pack-the-boxes')
+    upTo('look-boxes')
+    const button = world.things.find(({ id }) => {
+      const place = world.placeOf(id)
+      return place.at === 'on' && place.id === 'box-2'
+    })!.id
+    act(button, 'pick-up')
+    act('box-3', 'place', button)
+    act('box-3', 'inspect')
+    expect(session.isDone('look-boxes')).toBe(false)
+    expect(session.feedback?.kind).toBe('miss')
+    act(button, 'pick-up')
+    act('box-2', 'place', button)
+    attempt('look-boxes')
+    expect(session.isDone('look-boxes')).toBe(true)
+  })
+})
+
+describe('the lab of Shapes around us', () => {
+  it('takes the cube as a solid shape, and not as a flat one', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('shapes-around-us', 'the-shape-table')
+    upTo('sort-triangle')
+    act('cube', 'pick-up')
+    act('flat-tray', 'place', 'cube')
+    expect(session.feedback).toMatchObject({ kind: 'miss' })
+    expect(session.isDone('sort-cube')).toBe(false)
+    act('cube', 'pick-up')
+    act('solid-tray', 'place', 'cube')
+    expect(session.isDone('sort-cube')).toBe(true)
+    for (const shape of ['triangle', 'cone', 'circle', 'cylinder', 'hexagon', 'sphere'])
+      attempt(`sort-${shape}`)
+    expect(world.placeOf('cube')).toMatchObject({ at: 'on', id: 'solid-tray' })
+    attempt('cover-strip')
+    expect(session.result).toBeTruthy()
+  })
+})
+
+describe('the lab of My place', () => {
+  it('takes the trees and the rain garden in the park as right', async () => {
+    for (const part of ['street-park', 'street-trees', 'street-rain-garden']) {
+      const { session, act } = await startLab('my-place', 'map-a-town')
+      act('street-river', 'inspect')
+      expect(session.isDone('find-park')).toBe(false)
+      act(part, 'inspect')
+      expect(session.isDone('find-park'), part).toBe(true)
+    }
+  })
+})
+
 describe('the lab of Decimals', () => {
   it('is not fooled by more digits, and takes the exact price only', async () => {
     const { session, upTo, attempt, act } = await startLab('decimals', 'market-stall')
