@@ -1,0 +1,295 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-moves-people",
+  "title": "What moves people",
+  "summary": "Find what makes people choose one thing and not another.",
+  "skills": ["social-studies.economics.incentives"],
+  "modalities": ["read", "interact"],
+  "minutes": 8,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-benefit",
+        "type": "choice",
+        "skills": ["social-studies.economics.cost-benefit"],
+        "prompt": "You choose a movie and give up a swim. What is the swim?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the benefit of the movie that you see",
+            "feedback": "The benefit is something good that you get from it."
+          },
+          {
+            "id": "b",
+            "text": "part of the cost of your choice"
+          },
+          {
+            "id": "c",
+            "text": "a present",
+            "feedback": "No one gave it to you."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Did you get the swim or lose it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What you give up is a cost.",
+        "difficulty": -1.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A few cents",
+      "body": "Stores in England once gave away plastic bags for free. In 2015, large stores had to take a small price for each one: 5 pence. That is only a few cents. Would you change what you do because of a few cents?",
+      "sources": ["uk-bags"]
+    },
+    {
+      "id": "chart",
+      "type": "image",
+      "title": "From 140 to 2",
+      "image": {
+        "src": "media/bags.svg",
+        "alt": "Bar chart of plastic bags for each person in England. 2014, before the price: about 140. 2022 to 2023, after: about 2."
+      },
+      "body": "Look at what happened! In 2014, each person took about 140 of these bags from the main stores. Some years later, it was about two. People brought their own bags.",
+      "sources": ["uk-bags"]
+    },
+    {
+      "id": "incentive",
+      "type": "text",
+      "title": "What is an incentive?",
+      "body": "Something that moves people to choose is called an **incentive**. A *positive* incentive is a reward: “Bring your cup, and pay less.” A *negative* incentive is a cost or a penalty: “Pay for the bag.” Both can change what people do.",
+      "sources": ["fed-incentives", "uk-bags"]
+    },
+    {
+      "id": "profit",
+      "type": "text",
+      "title": "Why do sellers sell?",
+      "body": "Sellers have incentives, too. **Profit** is the money that is left after a seller has paid all costs. If kites bring a good profit, more sellers want to sell kites. If the profit is gone, they sell something else."
+    },
+    {
+      "id": "not-money",
+      "type": "text",
+      "title": "More than money",
+      "body": "Not each incentive is money. A smile, a sticker, free time or the thanks of a neighbor can move people, too. And people do not all react in the same way. So a good plan needs a try.",
+      "sources": ["fed-incentives"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Kai’s stand sells lemonade for \\$1 a cup. Each cup costs Kai \\$0.40. What is the profit on a cup? What will Kai do if lemons get so expensive that a cup costs \\$1.10?",
+      "work": [
+        "\\$1.00 – \\$0.40 = \\$0.60. So Kai keeps 60 cents.",
+        "Now a cup costs \\$1.10 and brings only \\$1.00.",
+        "Kai would *lose* 10 cents on each cup."
+      ],
+      "answer": "The profit is 60 cents a cup. With the expensive lemons, there is no profit. So Kai will raise the price or sell something else."
+    },
+    {
+      "id": "try-incentive",
+      "type": "check",
+      "title": "Plus or minus?",
+      "item": {
+        "id": "plus-minus",
+        "type": "match",
+        "skills": ["social-studies.economics.incentives"],
+        "prompt": "Match each sign with what it is.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "“Return your bottle and get 10 cents!”",
+            "right": "a reward for doing something"
+          },
+          {
+            "id": "p2",
+            "left": "“Late books cost 25 cents a day.”",
+            "right": "a cost for doing something"
+          },
+          {
+            "id": "p3",
+            "left": "“The library opens at nine.”",
+            "right": "only a fact"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Do you gain something, lose something, or neither?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first is a positive incentive. The second is a negative one. The third gives you no reason to change what you do.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "find-positive",
+          "type": "choice",
+          "skills": ["social-studies.economics.incentives"],
+          "prompt": "Which one is a *positive* incentive to ride a bike to school?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Parking a car at the school costs \\$5.",
+              "feedback": "This makes the car worse. It is a cost."
+            },
+            {
+              "id": "b",
+              "text": "Each rider gets a free breakfast."
+            },
+            {
+              "id": "c",
+              "text": "Bikes have two wheels.",
+              "feedback": "This is a fact, not a reason to change."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one is a reward?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A free breakfast is a reward for riders.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "goes-wrong",
+          "type": "choice",
+          "skills": ["social-studies.economics.incentives"],
+          "prompt": "A teacher gives a sticker for each book that a child reads. Now many children pick only the thinnest books. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The sticker rewards the *number* of books."
+            },
+            {
+              "id": "b",
+              "text": "Children do not like to get stickers for their books.",
+              "feedback": "They try hard to get them."
+            },
+            {
+              "id": "c",
+              "text": "Thick books are not allowed.",
+              "feedback": "No one said this."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you have to do to get many stickers quickly?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An incentive can move people in a way that no one wanted. A sticker for each hour of reading could work better.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-profit",
+      "type": "check",
+      "title": "What moves a seller?",
+      "item": {
+        "id": "seller-moves",
+        "type": "choice",
+        "skills": ["social-studies.economics.incentives"],
+        "prompt": "A store makes \\$1 on each cap and \\$4 on each hat. It sells the same number of both. There is room for only one of them. What will the store most likely keep?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the caps, because they are smaller and easier to store",
+            "feedback": "The size does not bring in money."
+          },
+          {
+            "id": "b",
+            "text": "neither, because both bring money",
+            "feedback": "It is a store. It wants to sell."
+          },
+          {
+            "id": "c",
+            "text": "the hats, because they bring more profit"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one leaves more money after the costs?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Profit is an incentive for sellers. The hats bring \\$4 each.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "profit-easy",
+          "type": "numeric",
+          "skills": ["social-studies.economics.incentives"],
+          "prompt": "It costs Ama \\$3 to make a birdhouse. Ama sells it for \\$8. How many dollars of profit is this?",
+          "answer": 5,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Take the cost away from the price.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "\\$8 – \\$3 = \\$5. This is left after the cost.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "many-sellers",
+          "type": "choice",
+          "skills": ["social-studies.economics.incentives"],
+          "prompt": "One family sells hot soup at the ski hill and makes a good profit. What will most likely happen next winter?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No one will want to sell soup there any more.",
+              "feedback": "A good profit pulls sellers in."
+            },
+            {
+              "id": "b",
+              "text": "Others will come to sell soup there, too."
+            },
+            {
+              "id": "c",
+              "text": "The snow will melt faster.",
+              "feedback": "Selling soup does not change the snow."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does a good profit tell other sellers?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Profit shows other sellers where they can earn money. So more of them come.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "A clean park",
+      "problem": "People drop litter in Elm Park. Think of one positive and one negative incentive. Which one would you try first, and why?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What could people gain if they use the bin?", "What could it cost them if they do not?"],
+      "answer": "One answer: “Positive: each child who fills a bag gets a free ice cream. Negative: litter costs \\$10. I would try the ice cream first, because it is more fun, and no one has to watch people all day.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A plan for the park is not enough. Someone has to build it. What does it take?"
+    }
+  ]
+}
