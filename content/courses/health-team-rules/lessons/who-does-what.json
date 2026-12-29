@@ -1,0 +1,266 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-does-what",
+  "title": "Who does what, and who to ask",
+  "summary": "Find the right person for a question, and see the edge of your own job.",
+  "skills": ["health.team.roles-limits"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two questions in the corridor",
+      "body": "First day on the ward. A daughter stops you in the corridor: “Can my father have something for the pain? And who will help him at home?” You are a nursing assistant. Both questions are fair. Neither is yours to answer. What now?"
+    },
+    {
+      "id": "team",
+      "type": "image",
+      "title": "The crew",
+      "image": {
+        "src": "media/team.svg",
+        "alt": "Doctor: finds illness, orders. Nurse: plans, gives care. Assistant: daily care, reports. Therapist: trains body or speech. Social worker: money, home, worries."
+      },
+      "body": "A care team is built like a crew, where each person has a trade. The names and tasks differ a little from place to place and from country to country. On a hospital ward or in a nursing home, there is usually one nurse in charge. If you do not know whom to ask, ask that nurse.",
+      "sources": ["na-team"]
+    },
+    {
+      "id": "scope",
+      "type": "text",
+      "title": "The edge of a job",
+      "body": "What your training, the law and your workplace allow you to do is your **scope of practice**. A nursing assistant helps with washing, dressing, eating and walking, measures, and reports changes. Finding out what a change *means* and deciding what to do about it is the job of a nurse or a doctor.\n\nThat makes the assistant no less important. The assistant helps with the small things of the day, and so often sees first that something is different.",
+      "sources": ["na-scope", "na-team"]
+    },
+    {
+      "id": "try-who",
+      "type": "check",
+      "title": "Whose question is it?",
+      "item": {
+        "id": "who-answers",
+        "type": "choice",
+        "skills": ["health.team.roles-limits"],
+        "prompt": "The daughter asks: “Can my father have something for the pain?” What does the nursing assistant say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Yes, I will bring him a tablet right away.”",
+            "feedback": "Giving medicine is not among the tasks of a nursing assistant. Who decides about it?"
+          },
+          {
+            "id": "b",
+            "text": "“I don’t know. Please ask someone else.”",
+            "feedback": "Now the daughter has to search, and the father waits."
+          },
+          {
+            "id": "c",
+            "text": "“I’ll tell his nurse now. Where does it hurt?”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who may decide about medicine? And who carries the question there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The question goes to the person who can answer it, and it brings a useful fact along.",
+        "difficulty": 2.9,
+        "sources": ["na-scope", "na-team"]
+      },
+      "others": [
+        {
+          "id": "who-home",
+          "type": "choice",
+          "skills": ["health.team.roles-limits"],
+          "prompt": "“Who will help my father at home after the hospital?” Who in the team knows most about this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the social worker"
+            },
+            {
+              "id": "b",
+              "text": "the physical therapist",
+              "feedback": "Therapists train movement. Look for the person for home and money."
+            },
+            {
+              "id": "c",
+              "text": "the doctor on the night shift",
+              "feedback": "The doctor treats the illness. Who arranges what comes after?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look at the table. Who takes care of life outside the hospital?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Social workers help with benefits, worries and the move to the next place.",
+          "difficulty": 2.4,
+          "sources": ["na-team"]
+        },
+        {
+          "id": "who-notices",
+          "type": "choice",
+          "skills": ["health.team.roles-limits"],
+          "prompt": "Mrs. Lind always jokes at breakfast. Today she is quiet and pushes her plate away. Nothing measurable is wrong. What should the assistant do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wait until something can be measured.",
+              "feedback": "A change in a person can come before a number changes."
+            },
+            {
+              "id": "b",
+              "text": "Tell the nurse what is different today."
+            },
+            {
+              "id": "c",
+              "text": "Write in the chart that she is depressed.",
+              "feedback": "That is a judgment on what it means. What did you see?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the assistant know that the nurse may not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The assistant knows how she usually is. That makes the change worth reporting, and the nurse looks into the meaning.",
+          "difficulty": 3.4,
+          "sources": ["na-scope", "na-report"]
+        }
+      ]
+    },
+    {
+      "id": "delegate",
+      "type": "text",
+      "title": "Five things that must be right",
+      "body": "A nurse can hand a task to an assistant. This is called **delegating**. Five things have to be right:\n\n1. The *task* is one that assistants here may do.\n2. The *circumstances* fit: the person’s state is stable.\n3. The *person* who gets the task has learned it.\n4. The *directions* are clear: what, how, and when to report back.\n5. The *supervision* is there: the nurse stays reachable and checks.\n\nThe nurse’s judgment can’t be handed over.",
+      "sources": ["delegation"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A nurse calls out in passing: “Can you do Mr. Ito’s blood pressure every now and then?” He was just brought back after a bad turn. Which of the five are not right?",
+      "work": [
+        "Task: measuring blood pressure is often part of the job. Fine.",
+        "Circumstances: he has just had a bad turn, so he is *not* stable.",
+        "Directions: “every now and then” is not clear. From which number on should you call?"
+      ],
+      "answer": "The circumstances and the directions. Say: “He is not stable yet, so I think that one is yours. What can I take off you instead?”",
+      "sources": ["delegation"]
+    },
+    {
+      "id": "try-accept",
+      "type": "check",
+      "title": "Say yes, or say what is missing",
+      "item": {
+        "id": "new-lift",
+        "type": "choice",
+        "skills": ["health.team.roles-limits"],
+        "prompt": "You are asked to move a patient with a lift that you have never used. The nurse is busy, and the patient is waiting. What is the right answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Okay, I will figure it out as I go. It can’t be that hard.”",
+            "feedback": "A lift that is used wrongly can drop a person."
+          },
+          {
+            "id": "b",
+            "text": "“I haven’t learned this lift. Who can show me?”"
+          },
+          {
+            "id": "c",
+            "text": "“No, that’s not my job.”",
+            "feedback": "It may well be your job. What is missing is something else."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which of the five things is missing here?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You turn down the risk and not the work. Saying so is part of doing the job well.",
+        "difficulty": 2.9,
+        "sources": ["na-scope", "delegation"]
+      },
+      "others": [
+        {
+          "id": "pass-on",
+          "type": "choice",
+          "skills": ["health.team.roles-limits"],
+          "prompt": "A nurse delegated a task to you. You run out of time. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hand it to another assistant.",
+              "feedback": "You were chosen for it. The nurse has to know who does it."
+            },
+            {
+              "id": "b",
+              "text": "Leave it, and hope that nobody asks.",
+              "feedback": "The nurse believes that it is done."
+            },
+            {
+              "id": "c",
+              "text": "Tell the nurse right away."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who gave out the task?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The nurse is still responsible, and so has to decide who does it now.",
+          "difficulty": 2.4,
+          "sources": ["delegation"]
+        },
+        {
+          "id": "which-wrong",
+          "type": "choice",
+          "skills": ["health.team.roles-limits"],
+          "prompt": "A nurse is in the next room and calls to a new assistant: “Feed Mrs. Roy, please.” Mrs. Roy had a stroke yesterday and coughs when she swallows. The assistant has no training for this. Which *one* of the five is right here?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the task",
+              "feedback": "Feeding somebody right after a stroke is not a task for an assistant."
+            },
+            {
+              "id": "b",
+              "text": "the supervision"
+            },
+            {
+              "id": "c",
+              "text": "the circumstances",
+              "feedback": "Her state is not stable yet."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look at the task, at the state of Mrs. Roy, and at what the assistant has learned.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the supervision is right, because the nurse is close by. Feeding somebody who has just had a stroke, or who has trouble swallowing, is not a task for an assistant. Do not feed her, even if you have done it with others. Tell the nurse at once that she coughs when she swallows.",
+          "difficulty": 3.4,
+          "sources": ["delegation"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "You know whom to ask. The next question is what you may tell, and to whom."
+    }
+  ]
+}

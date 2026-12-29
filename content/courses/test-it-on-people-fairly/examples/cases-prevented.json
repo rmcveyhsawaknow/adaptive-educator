@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "cases-prevented",
+  "title": "How many cases does the vaccine really prevent?",
+  "industry": "government",
+  "skills": ["science.pharma.trial-bias"],
+  "scenario": "A health office studies a vaccine. In a fair draw, 20 of 10,000 fell ill with the vaccine, and 60 of 10,000 with salt water. A newspaper compares the vaccine with families who refused it.",
+  "input": {
+    "ask": "How many of 10,000 fell ill among those who refused?",
+    "options": [
+      {
+        "label": "30",
+        "result": 40,
+        "familiar": 10,
+        "says": "These families had less illness for other reasons. The vaccine looks weak."
+      },
+      {
+        "label": "45",
+        "result": 40,
+        "familiar": 25,
+        "says": "The newspaper still finds too small an effect."
+      },
+      {
+        "label": "60",
+        "result": 40,
+        "familiar": 40,
+        "says": "By luck, these families are like the others. Both ways agree."
+      },
+      {
+        "label": "80",
+        "result": 40,
+        "familiar": 60,
+        "says": "These families were at higher risk anyway. Now the vaccine looks too good."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Cases prevented among 10,000 people"
+  },
+  "method": {
+    "name": "Compare the groups that were drawn",
+    "about": "Cases with salt water minus cases with the vaccine."
+  },
+  "familiar": {
+    "name": "Compare with those who refused",
+    "about": "Cases among those who said no minus cases with the vaccine."
+  },
+  "leavesOut": [
+    "It does not say how bad the cases were.",
+    "Next year’s illness may be a different one.",
+    "When many are vaccinated, the others are safer, too."
+  ],
+  "numbers": "made-up"
+}

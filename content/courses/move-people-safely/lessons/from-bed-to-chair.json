@@ -1,0 +1,299 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-bed-to-chair",
+  "title": "From the bed to the chair",
+  "summary": "Put the steps with a belt into the right order, and know what each of them prevents.",
+  "skills": ["health.moving.choose-the-aid", "health.moving.prevent-falls"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Before anyone stands up",
+      "body": "Most of the work of a good move happens before anybody stands up. Can you find the seven things that have to be right first?"
+    },
+    {
+      "id": "prepare",
+      "type": "text",
+      "title": "Seven things first",
+      "body": "**Prepare**\n\n1. Read the care plan, clean your hands, check that this is the right person, and explain what you will do.\n2. Put the wheelchair right next to the bed, so that the person moves toward their *stronger* side. Fold its foot rests away.\n3. Lock the wheels of the bed *and* of the wheelchair.\n4. Lower the bed until both feet can stand flat on the floor.\n5. Help the person sit up on the edge, and let them sit for a few minutes.\n6. Ask: “Are you dizzy? Does anything hurt?” If so, or if they turn pale, let them lie down again, stay there, and call the nurse at once.\n7. Shoes that do not slip go on now. Then comes the belt.",
+      "sources": ["checklist", "transfer"]
+    },
+    {
+      "id": "dizzy",
+      "type": "text",
+      "title": "Why wait on the edge?",
+      "body": "Why wait a few minutes? When we sit or stand up, blood sinks into the legs. The blood pressure can fall for a moment, and the person feels dizzy. Many medicines make it worse. If they stand up at once, they can fall before you can do anything.",
+      "sources": ["prevent"]
+    },
+    {
+      "id": "try-prepare",
+      "type": "check",
+      "title": "In what order?",
+      "item": {
+        "id": "prepare-order",
+        "type": "order",
+        "skills": ["health.moving.choose-the-aid"],
+        "prompt": "Put the steps before standing up into the right order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Lock the bed and the wheelchair."
+          },
+          {
+            "id": "b",
+            "text": "Help the person sit on the edge."
+          },
+          {
+            "id": "c",
+            "text": "Wait, and ask if they are dizzy."
+          },
+          {
+            "id": "d",
+            "text": "Put on the shoes, and then the belt."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must be safe before the person moves at all?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First the wheels, then the person, then the belt.",
+        "difficulty": 2.9,
+        "sources": ["checklist", "transfer"]
+      },
+      "others": [
+        {
+          "id": "brakes",
+          "type": "choice",
+          "skills": ["health.moving.choose-the-aid"],
+          "prompt": "You forget to lock the wheelchair. What can happen when the person sits down?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It rolls away, and they fall."
+            },
+            {
+              "id": "b",
+              "text": "It gets damaged.",
+              "feedback": "What happens to the person?"
+            },
+            {
+              "id": "c",
+              "text": "Nothing, if you hold on to the belt.",
+              "feedback": "You can’t hold a chair and a person at once."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do wheels do when something pushes them?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The chair moves back as soon as the legs touch it.",
+          "difficulty": 2.4,
+          "sources": ["checklist"]
+        },
+        {
+          "id": "stronger-side",
+          "type": "choice",
+          "skills": ["health.moving.choose-the-aid"],
+          "prompt": "Since a stroke, the left side of Mr. Adler is weak. He sits on the edge of the bed. Where do you put the wheelchair?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at his left, so that the weak side gets some training",
+              "feedback": "Training belongs to the therapist, and not into a transfer."
+            },
+            {
+              "id": "b",
+              "text": "straight in front of him, two steps away",
+              "feedback": "He would have to walk to it."
+            },
+            {
+              "id": "c",
+              "text": "at his right, close to the bed"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which leg can carry him?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "He moves toward his stronger side. His right leg carries him, and his right hand can reach the arm of the chair.",
+          "difficulty": 3.4,
+          "sources": ["checklist"]
+        }
+      ]
+    },
+    {
+      "id": "stand",
+      "type": "text",
+      "title": "On three",
+      "body": "**Stand up, turn, sit down**\n\n1. Stand in front of the person, with your knees bent and your back straight.\n2. Hold the belt on both sides, palms up.\n3. Say: “Push up from the bed on three. One, two, three.” The person pushes, and you help. You do *not* lift.\n4. Stand for a moment, and tighten the belt if it has become loose. Is the person dizzy, pale, weak or in pain? Then sit them on the bed again, stay there, and call the nurse at once.\n5. Turn together with small steps, until the person feels the chair at the back of the knees.\n6. The person reaches for the arms of the chair, and sits down slowly.\n7. Take off the belt gently. Put the feet on the foot rests before the chair moves, and the call button where they can reach it.\n\nYou learn this with a teacher and with practice, and not from a screen.",
+      "sources": ["checklist", "leaving"]
+    },
+    {
+      "id": "try-stand",
+      "type": "check",
+      "title": "It does not go as planned",
+      "item": {
+        "id": "who-works",
+        "type": "choice",
+        "skills": ["health.moving.choose-the-aid"],
+        "prompt": "On “three”, Mrs. Diaz does not push. You feel her full weight on the belt. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pull harder, because you have already begun.",
+            "feedback": "Her full weight is far more than 35 pounds."
+          },
+          {
+            "id": "b",
+            "text": "Ask her neighbor to pull at her arm.",
+            "feedback": "A neighbor is not trained, and arms are no handles."
+          },
+          {
+            "id": "c",
+            "text": "Let her sit down again, and call the nurse."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How much may you lift?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If she can’t bear her weight, she needs a different aid. Sitting down again is no failure.",
+        "difficulty": 2.9,
+        "sources": ["transfer", "osha"]
+      },
+      "others": [
+        {
+          "id": "when-sit",
+          "type": "choice",
+          "skills": ["health.moving.choose-the-aid"],
+          "prompt": "When may the person sit down?",
+          "options": [
+            {
+              "id": "a",
+              "text": "as soon as they are tired",
+              "feedback": "They might miss the chair."
+            },
+            {
+              "id": "b",
+              "text": "when they feel the chair behind their knees"
+            },
+            {
+              "id": "c",
+              "text": "as soon as you have let go of the belt with both hands",
+              "feedback": "You hold the belt until they sit."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How do they know that the chair is there without looking?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then the seat is right behind them.",
+          "difficulty": 2.4,
+          "sources": ["checklist"]
+        },
+        {
+          "id": "halfway",
+          "type": "choice",
+          "skills": ["health.moving.choose-the-aid"],
+          "prompt": "Mr. Osei stands, turns pale, and says that everything is getting dark. The bed is right behind him. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sit him on the bed again, help him lie down, and call the nurse."
+            },
+            {
+              "id": "b",
+              "text": "Turn him to the wheelchair quickly, because it is ready and locked.",
+              "feedback": "Turning takes longer than sitting down where he is."
+            },
+            {
+              "id": "c",
+              "text": "Let him stand still until it passes.",
+              "feedback": "He may faint while he stands."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which safe place is the nearest?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The nearest safe seat is behind him. Stay with him until the nurse is there.",
+          "difficulty": 3.4,
+          "sources": ["transfer", "prevent"]
+        }
+      ]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Ms. Park is going to move from the bed to the wheelchair. Her right leg is weak. What is wrong here? “The chair stands at her right. It is locked, and the bed, too. She wears socks. The belt is on.”",
+      "work": [
+        "The chair stands at the wrong side. She should move toward her stronger side, and this is the left.",
+        "Socks slip. She needs shoes that do not.",
+        "The wheels are locked, and that is right. Still ask if she is dizzy."
+      ],
+      "answer": "Move the chair to her left and lock it again, put on her shoes, and ask before she stands up.",
+      "sources": ["checklist"]
+    },
+    {
+      "id": "back",
+      "type": "check",
+      "item": {
+        "id": "back-aid",
+        "type": "choice",
+        "skills": ["health.moving.choose-the-aid"],
+        "prompt": "From the last lesson: Mr. Hahn can’t bear any of his weight. What does he need?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a full-body lift and two helpers"
+          },
+          {
+            "id": "b",
+            "text": "a gait belt and two helpers",
+            "feedback": "Two helpers would still have to lift him."
+          },
+          {
+            "id": "c",
+            "text": "a sit-to-stand lift and one helper",
+            "feedback": "For this lift, he has to bear some weight."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How much can he do himself?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The sling carries him, and one helper guides him.",
+        "difficulty": 2.9,
+        "sources": ["transfer"]
+      }
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "Many falls happen when nobody is there. What can you do about these?"
+    }
+  ]
+}
