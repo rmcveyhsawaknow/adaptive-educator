@@ -15,7 +15,7 @@ export const ROD = { x: 0.078, y: 0.135, half: 0.05, r: 0.043 }
 /** How far the skins lie from the outside of the cell, and how thick they are */
 export const SKINS = {
   outer: { from: 0, thick: 0.0018 },
-  wall: { from: 0.0036, thick: 0.0011 },
+  wall: { from: 0.0034, thick: 0.0015 },
   inner: { from: 0.0062, thick: 0.0018 },
 }
 /** The part of the motor that sticks out, and the hook on it */
@@ -45,17 +45,18 @@ export const tumble = (phase: number) => ramp(phase, 0.62, 0.7) * (1 - ramp(phas
 export const TURNS = { run: 9, back: 2 }
 export function turnsAt(phase: number) {
   const { run, back } = TURNS
-  if (phase < 0.62) return (run - 2) * (phase / 0.62)
-  if (phase < 0.64) return run - 2
-  if (phase < 0.86) return run - 2 - back * ((phase - 0.64) / 0.22)
-  if (phase < 0.88) return run - 2 - back
-  return run - 2 - back + 2 * ((phase - 0.88) / 0.12)
+  const first = run * (0.62 / 0.74)
+  if (phase < 0.62) return first * (phase / 0.62)
+  if (phase < 0.64) return first
+  if (phase < 0.86) return first - back * ((phase - 0.64) / 0.22)
+  if (phase < 0.88) return first - back
+  return first - back + (run - first) * ((phase - 0.88) / 0.12)
 }
 
 /** The direction of a filament. In a run all lie side by side, in a tumble each points its own way. */
 export function pointsTo(anchor: Spot, phase: number): Spot {
   const loose = tumble(phase)
-  const apart = -0.14 + 0.94 * loose
+  const apart = -0.2 + 1 * loose
   const way: Spot = [
     -1,
     anchor[1] * apart * 1.1 + (anchor[1] === 0 && anchor[2] === 0 ? 0.24 * loose : 0),

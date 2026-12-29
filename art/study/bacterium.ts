@@ -21,7 +21,7 @@ const { cos, PI, sin, sqrt } = Math
 const COLORS = {
   outer: 0xd9b36c,
   pore: 0x8a6420,
-  wall: 0x6e9a4e,
+  wall: 0x3a9a34,
   inner: 0xe08f78,
   dna: 0x4d5f86,
   plasmid: 0xd03f78,
@@ -126,9 +126,11 @@ export function build(tier: Tier): StudySource {
       COLORS.plasmid,
     )
   const ribosomes = body('ribosomes')
+  const thread = smoothPath(loop, true).getPoints(700)
+  const kept: Vector3[] = []
   const room = ROD.r - SKINS.inner.from - SKINS.inner.thick - 0.0028
   let placed = 0
-  for (let i = 0; i < 4000 && placed < by(46, 130, 220); i++) {
+  for (let i = 0; i < 9000 && placed < by(46, 130, 220); i++) {
     const [x, y, z] = [
       (2 * roll() - 1) * (ROD.half + room),
       (2 * roll() - 1) * room,
@@ -139,6 +141,11 @@ export function build(tier: Tier): StudySource {
     // The DNA has the middle of the cell for itself.
     if ((x / 0.066) ** 2 + (y / 0.026) ** 2 < 1) continue
     if (small.some(([at]) => Math.hypot(ROD.x + x - at[0], ROD.y + y - at[1]) < 0.0105)) continue
+    const spot = new Vector3(ROD.x + x, ROD.y + y, z)
+    if (thread.some((point) => point.distanceTo(spot) < 0.0034)) continue
+    if (kept.some((other) => other.distanceTo(spot) < 0.0036)) continue
+    if (ANCHORS.some((anchor) => vector(above(anchor, -0.013)).distanceTo(spot) < 0.0115)) continue
+    kept.push(spot)
     ribosomes(
       sphere(0.0019, by(5, 7, 9), by(3, 5, 6)).translate(ROD.x + x, ROD.y + y, z),
       'muscle',
@@ -149,6 +156,7 @@ export function build(tier: Tier): StudySource {
 
   // --- Four flagella: the motor in the skins, the hook, and the long filament
   const stators = body('stators')
+  const bearing = body('motor', 'bearing')
   const inner = -SKINS.inner.from
   ANCHORS.forEach((anchor, k) => {
     const way = vector(anchor)
@@ -157,12 +165,12 @@ export function build(tier: Tier): StudySource {
     // Shapes of the motor stand on z, with 0 at the outside of the cell.
     const motor = body('motor', `motor-${k}`, true)
     motor(disk(0.0017, inner - 0.004, 0.0024), 'plastic', COLORS.rotor)
-    motor(disk(0.0042, -SKINS.outer.thick - 0.0002, 0.0005), 'plastic', COLORS.rotor)
-    motor(
-      disk(0.0042, -SKINS.wall.from - SKINS.wall.thick - 0.0004, -SKINS.wall.from + 0.0004),
-      'plastic',
-      COLORS.rotor,
-    )
+    // The two outer rings hold the rod, and do not turn.
+    for (const [low, high] of [
+      [-SKINS.outer.thick - 0.0002, 0.0005],
+      [-SKINS.wall.from - SKINS.wall.thick - 0.0004, -SKINS.wall.from + 0.0004],
+    ] as const)
+      bearing(facing(disk(0.0042, low, high), way, vector(above(anchor, 0))), 'plastic', COLORS.rotor)
     motor(disk(0.0052, inner - 0.0012, inner + 0.0006), 'plastic', COLORS.rotor)
     motor(disk(0.0058, inner - 0.0058, inner - 0.0032), 'plastic', COLORS.rotor)
     for (let i = 0; i < 6; i++) {
