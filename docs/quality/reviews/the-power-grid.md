@@ -1,7 +1,7 @@
 # Review of The power grid
 
 - Verdict: passed
-- Fingerprint: d4e56d1cd6afb380
+- Fingerprint: c88fc2b1712da532
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for college and career](https://claude.ai/code/session_012bX6k7XJjBQSG5DzTUeEDM), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course, the lab has no hazards, and it uses the grid board, the relay panel and the study model only, not the yard or the line bay
@@ -61,4 +61,4 @@ Two points can wait and do not hold up the course. They are on the issue:
 
 ## Later changes
 
-None.
+- 2026-12-29, after the review: `stays` was set on the lab's steps `line-out` and `late-hour`, and `stays: false` on `set-hour`, `set-hydro`, `hold-60` and `hold-n1`, which the board changes again later. This follows the rule in #1040 that a lab must not end while a drawing was changed after its step. Nothing else changed.
