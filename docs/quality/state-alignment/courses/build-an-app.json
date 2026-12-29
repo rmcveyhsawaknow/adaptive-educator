@@ -1,6 +1,6 @@
 {
   "course": "build-an-app",
-  "fingerprint": "1a49a0575b8bdbb4",
+  "fingerprint": "99fe9b1dfdec4bce",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,11 +27,11 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "assessments/build-an-app-check#check-robot",
-          "note": "Half fixed. The goal now asks for the close look, and the perfect program with a look earns both steps. Without the look, the result still says “A tool is still on the board”, which is untrue. And a wrong program that was run last keeps full points."
+          "note": "Mostly fixed. Played: a wrong program that is run last now loses the look, and without a look the feedback asks for it. A wrong program that is laid last but not run still keeps full points."
         },
         {
           "place": "assessments/build-an-app-check#check-smallest-two",
@@ -54,7 +54,7 @@
           "note": "The new sentences on __init__ are right."
         }
       ],
-      "improve": "Let the feedback of the look begin with “Did you look closely at the board at the end?”, and make the look lapse when the board is changed (`stays` and `until`)."
+      "improve": "Say in the goal that the last program that was run counts, or let a change of the blocks end the look."
     },
     {
       "question": "S2",
@@ -181,7 +181,7 @@
         },
         {
           "place": "assessments/build-an-app-check#task-gems",
-          "note": "The goal now asks to switch on and then look at the board. Played as a task: three right programs got both steps, and one that leaves the tools lying got only the first."
+          "note": "Played as a task: a good program that is run and looked at gets both steps. A bad program afterwards takes the second one away, as the goal now says."
         }
       ],
       "improve": "In the lab, let the feedback on photos and badges name the point: too many hours, or the app works without it."
@@ -273,7 +273,7 @@
         },
         {
           "place": "assessments/build-an-app-check#check-robot",
-          "note": "The last task needs a loop and one condition, far below the lessons on dictionaries and classes."
+          "note": "The last task needs a loop and one condition, far below the lessons on dictionaries and classes. It now judges the last program that was run, which is fair, but the level is the same."
         }
       ],
       "improve": "End with a program about data, on the level of the lessons, and keep the robot for comparing two ways."
@@ -349,7 +349,7 @@
         },
         {
           "place": "assessments/build-an-app-check#check-robot",
-          "note": "Full points need one program that picks up both tools and ends on the desk, and then a close look at the board. The goal names both steps. A right program followed by a wrong one loses the point for the tools, so only the last program counts."
+          "note": "Full points need one program that picks up both tools and ends on the desk, and then a close look at the board. The goal now says that the last program counts and that the learner has to look again. Played in code: a right last program with a new look gets all points."
         }
       ],
       "improve": "Ask for two right answers in data and in comparing solutions, because several of these questions need a worked-out result."
@@ -533,16 +533,16 @@
     {
       "role": "subject",
       "place": "assessments/build-an-app-check#check-robot",
-      "what": "Untrue feedback for a perfect program: the result says that a tool is still on the board when only the last look is missing.",
-      "evidence": "Played in code: “repeat until goal, forward, if gem, pick up, end, end” was run and took both tools, but nobody looked at the board. Only task-robot counts. The page of results shows the feedback of each step that is not passed, here “A tool is still on the board. … Change the program, and run it again.” The goal does ask for the look now, so this happens only to those who forget it.",
-      "serious": "fix first"
+      "what": "The task keeps full points when a wrong program lies on the board at the end.",
+      "evidence": "Played in code: right program, run, look, then “repeat 4, forward, end” laid and not run. Both steps count, although the goal says “Your last program counts”. The words “after each new run” only hint that a program that was not run is left out.",
+      "serious": "can wait"
     },
     {
-      "role": "subject",
-      "place": "assessments/build-an-app-check#check-robot",
-      "what": "The task gives full points although the last program leaves both tools on the board.",
-      "evidence": "Played in code: the right program, run and look, then “repeat 4, forward, end” laid and run. The board shows 0 tools picked up, and both steps still count. The look at the earlier program does not lapse.",
-      "serious": "fix first"
+      "role": "tests",
+      "place": "assessments/build-an-app-check#check-build",
+      "what": "Part credit in this ordering question alone reaches the floor of the part on data.",
+      "evidence": "The part asks for 0.75 points. A list of six lines with two neighbors swapped gives 0.87, though such a program does not work. So the part counts as reached without one fully right answer.",
+      "serious": "can wait"
     }
   ],
   "disagreements": [
@@ -552,5 +552,5 @@
       "ended": "The teacher saw the same. T4 stays 2, because it is a task of the check and not a lab. The mistake is listed as “fix first”."
     }
   ],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1283"]
 }

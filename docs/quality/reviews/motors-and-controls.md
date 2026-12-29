@@ -1,10 +1,10 @@
 # Review of Motors and controls
 
 - Verdict: passed
-- Fingerprint: 8c055cee16e82701
+- Fingerprint: 3a97888f2d2cc52d
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/711#issuecomment-8187033136
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/711#issuecomment-8193454511
 
 ## Points
 
@@ -33,4 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: points of [#1221](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1221) were fixed. In the lab `it-does-not-hold`, the overload dial has to be right at the end, and touching the dial before the start button was tried is a new danger. In the task `check-contact-task`, reaching in without the lock, the try or the test now decides that the test is not passed, and so does the bad part. The goal says so. The room keeps the lock on while the panel is open. The dial may be set before or after the repair. The check has a floor for each of its three skills. The task was played in order, without each of its steps, and with each pair of neighboring steps swapped. The right way costs nothing. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. Safety content changed, so the owner has to sign it.

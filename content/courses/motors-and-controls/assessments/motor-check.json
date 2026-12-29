@@ -5,6 +5,26 @@
   "title": "Show what you can do",
   "summary": "Eighteen questions about motors, starters and diagrams, and two tasks with your hands.",
   "passScore": 0.7,
+  "parts": [
+    {
+      "id": "turning",
+      "title": "How motors turn",
+      "domains": ["practical.motor-control.how-motors-turn"],
+      "floor": 0.3
+    },
+    {
+      "id": "starters",
+      "title": "Starters and sensors",
+      "domains": ["practical.motor-control.starters-and-sensors"],
+      "floor": 0.3
+    },
+    {
+      "id": "diagram",
+      "title": "Reading control diagrams",
+      "domains": ["practical.motor-control.control-diagram"],
+      "floor": 0.3
+    }
+  ],
   "delivery": {
     "mode": "fixed"
   },
@@ -597,7 +617,7 @@
       "difficulty": 3.2,
       "points": 10,
       "sources": ["cfr-147", "cfr-147a", "cfr-333", "digikey"],
-      "goal": "*The report:* “For two years it was fine. Since today, conveyor 4 runs only while I hold the button.”\n\nPut on your glasses, and try it. Then lock it out: power, lock, start button, meter. Try the meter before and after. Look if it is safe to work. Open the panel, and look closely at the wires and the parts. Change what is bad, and go back in the right order. Last, prove your repair: see that it runs on, and measure the current. A good motor takes about 6.4 A here. See that Stop stops it, too. While the panel is open, also set the dial of the overload relay to the amps on the plate, 7.6.\n\n*Here it is simpler than in life.* The test points are in the door, and one lock stands for all energy. In life, you also tell everybody before you stop it and before you start it, and see that all are clear. Only a qualified person tests for voltage and works on the wires. A new contactor goes in at once here. In life, you mark each wire before you take it off.",
+      "goal": "*The report:* “For two years it was fine. Since today, conveyor 4 runs only while I hold the button.”\n\nPut on your glasses, and try it. Then lock it out: power, lock, start button, meter. Try the meter before and after. Look if it is safe to work. Open the panel, and look closely at the wires and the parts. Change what is bad, and go back in the right order. Last, prove your repair: see that it runs on, and measure the current. A good motor takes about 6.4 A here. See that Stop stops it, too. While the panel is open, also set the dial of the overload relay to the amps on the plate, 7.6.\n\nTo pass, change the bad part. Before you reach in, your lock is on, the start button is tried, and the meter shows that the wires are dead.\n\n*Here it is simpler than in life.* The test points are in the door, and one lock stands for all energy. In life, you also tell everybody before you stop it and before you start it, and see that all are clear. Only a qualified person tests for voltage and works on the wires. A new contactor goes in at once here. In life, you mark each wire before you take it off.",
       "materials": [
         {
           "id": "conveyor",
@@ -812,7 +832,9 @@
               "check": {
                 "type": "done"
               },
-              "feedback": "Which part should hold the motor on?"
+              "feedback": "Which part should hold the motor on?",
+              "critical": true,
+              "stays": true
             },
             {
               "id": "t-dial",
@@ -826,7 +848,8 @@
                 "max": 7.7,
                 "unit": "A"
               },
-              "feedback": "The plate says 7.6 A."
+              "feedback": "The plate says 7.6 A.",
+              "stays": true
             },
             {
               "id": "t-close",
@@ -917,6 +940,7 @@
           "id": "no-lock-1",
           "name": "Reaching in without your own lock",
           "severity": "danger",
+          "critical": true,
           "teaching": "Anybody could switch the power on while your hand is inside. Put on your own lock and tag before you change a part.",
           "rule": {
             "type": "require-before",
@@ -929,6 +953,7 @@
           "id": "not-tried-1",
           "name": "Reaching in without trying the start button",
           "severity": "danger",
+          "critical": true,
           "teaching": "Perhaps you switched off the wrong machine. Press start before you reach in. If nothing moves, you know that it is the right one.",
           "rule": {
             "type": "require-before",
@@ -938,9 +963,19 @@
           "sources": ["cfr-147a"]
         },
         {
+          "id": "not-tried-2",
+          "name": "Reaching in without trying the start button",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "Perhaps you switched off the wrong machine. Press start before you reach in. If nothing moves, you know that it is the right one.",
+          "rule": { "type": "require-before", "step": "t-still", "before": "t-dial" },
+          "sources": ["cfr-147a"]
+        },
+        {
           "id": "not-tested-1",
           "name": "Reaching in without a test",
           "severity": "danger",
+          "critical": true,
           "teaching": "A switch can fail, and still look as if it is off. Test with a meter that the wires are dead before you change a part.",
           "rule": {
             "type": "require-before",

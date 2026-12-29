@@ -1,0 +1,192 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-pays",
+  "title": "Who pays",
+  "summary": "Trace who ends up paying when carbon is priced, and judge what can be done about it.",
+  "skills": ["social-studies.economics.climate-policy-tools"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall-tools",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cap",
+        "type": "choice",
+        "skills": ["social-studies.economics.climate-policy-tools"],
+        "prompt": "What does a cap and trade program leave open?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how many tons come out",
+            "feedback": "The cap is the tons."
+          },
+          {
+            "id": "b",
+            "text": "what an allowance costs"
+          },
+          {
+            "id": "c",
+            "text": "which plants it covers",
+            "feedback": "The rule names those."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which of the two numbers did the auction settle?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The cap fixes the tons, and the bidding settles the price.",
+        "difficulty": 3.2
+      }
+    },
+    {
+      "id": "passed-on",
+      "type": "text",
+      "title": "Where the charge ends up",
+      "body": "A charge on a ton of carbon dioxide lands first on whoever puts it out. It does not stay there. The Congressional Budget Office put it plainly: “a carbon tax would tend to increase the cost of producing goods and services” that use fossil fuels, and those costs travel into prices, wages and returns. Power, heat, food and bus tickets all carry some of it.",
+      "sources": ["cbo-tax"]
+    },
+    {
+      "id": "share",
+      "type": "text",
+      "title": "Why it falls harder on some",
+      "body": "That matters because households are not alike. A family that spends nearly all it earns feels a price rise on power and fuel at once, and a family that saves much of what it earns does not. The same office found that such a tax “would consume a greater share of income for low-income households than for higher-income households”. The charge is the same for everyone; the share of income it takes is not.",
+      "sources": ["cbo-tax"]
+    },
+    {
+      "id": "money",
+      "type": "text",
+      "title": "What the money can do",
+      "body": "A priced ton also raises money. A tax collects it; an auction collects it. The ten states in the Northeast and mid-Atlantic put theirs into efficiency, renewable energy and direct help with bills. Other designs send the money back as a cheque of the same size to every household. Where the whole of it goes back out, every household that uses less power than the average gets back more than the charge took. Others cut taxes with the money, which does less for the lowest incomes and more for investment.",
+      "sources": ["rggi-72", "crs-compare"]
+    },
+    {
+      "id": "argument",
+      "type": "text",
+      "title": "The argument about it",
+      "body": "This is where the real argument sits. One side says a priced ton is the cheapest way to cut emissions. The money, it adds, can more than make up for what it costs poorer households. The other side says the price lands on people long before the cheques or the programs arrive. Some industries can move abroad rather than pay. And a government that comes to need the money will be slow to let the tons fall. Both are talking about the same policy."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A carbon price adds \\$300 a year to the bills of an average household. The government keeps part of the money for efficiency programs and sends every household an equal cheque of \\$260. A household that uses less power than average pays \\$180. Who comes out ahead? (The numbers in this example are made up.)",
+      "work": [
+        "The average household pays \\$300 and gets \\$260, so it is \\$40 behind.",
+        "The smaller user pays \\$180 and gets the same \\$260, so it is \\$80 ahead.",
+        "A household that uses far more than average pays much more than \\$260 and is further behind."
+      ],
+      "answer": "An equal cheque leaves the smaller users ahead and the larger users behind, whatever they earn. It is the use that decides, not the earnings. How much comes back depends on how much of the money is kept for programs."
+    },
+    {
+      "id": "try-pays",
+      "type": "check",
+      "title": "Think it through",
+      "item": {
+        "id": "who-feels",
+        "type": "choice",
+        "skills": ["social-studies.economics.climate-policy-tools"],
+        "prompt": "Why does a charge on carbon take a larger share of income from a poorer household?",
+        "options": [
+          {
+            "id": "a",
+            "text": "because power and fuel take up more of what they earn"
+          },
+          {
+            "id": "b",
+            "text": "because poorer households use more power than richer ones",
+            "feedback": "On average they use less."
+          },
+          {
+            "id": "c",
+            "text": "because the charge is larger for them",
+            "feedback": "The charge on a ton is the same for everyone."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is being compared: the dollars or the share?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The same dollar amount is a larger share of a smaller income.",
+        "difficulty": 3.2,
+        "sources": ["cbo-tax"]
+      },
+      "others": [
+        {
+          "id": "cheque-who",
+          "type": "choice",
+          "skills": ["social-studies.economics.climate-policy-tools"],
+          "prompt": "A state returns the money as an equal cheque to every household. Who is most likely to come out ahead?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a household that uses less power than the average"
+            },
+            {
+              "id": "b",
+              "text": "a household that uses more power than the average",
+              "feedback": "It pays more than the cheque returns."
+            },
+            {
+              "id": "c",
+              "text": "every household, because the money all comes back",
+              "feedback": "What comes back is equal; what was paid is not."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who paid least into the pot?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Everyone gets the same cheque, so the smaller users keep more of it.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "leakage",
+          "type": "choice",
+          "skills": ["social-studies.economics.climate-policy-tools"],
+          "prompt": "A factory that pays for its tons moves abroad to a country with no such charge. What has the policy achieved for the climate?",
+          "options": [
+            {
+              "id": "a",
+              "text": "it has cut emissions, because the factory no longer puts them out at home",
+              "feedback": "The tons did not stop; they moved."
+            },
+            {
+              "id": "b",
+              "text": "little or nothing, because the tons moved rather than stopped"
+            },
+            {
+              "id": "c",
+              "text": "it has raised emissions, because moving a factory uses energy",
+              "feedback": "The move is a one-off, not the main point."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where did the tons go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Emissions that move rather than fall are a common argument against a price that one country sets alone.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab. Two plans for one region, in the planning room."
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 # Review of Maintenance step by step
 
 - Verdict: passed
-- Fingerprint: 4d500302edfbf0b3
+- Fingerprint: e7fbad9ed863953e
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/714#issuecomment-8187033774
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/714#issuecomment-8193455397
 
 ## Points
 
@@ -33,4 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: points of [#1221](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1221) were fixed. In the task `check-bearing-task`, reaching in without the lock, the try or the test now decides that the test is not passed, and so does the bad part. The goal says so. In the lab `conveyor-four`, the glasses, the belt and its tension have to be right at the end. A rounded answer is right in `check-deflect`. The check has a floor for each of its three skills. The task was played in order, without each of its steps, and with each pair of neighboring steps swapped. The right way costs nothing. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. Safety content changed, so the owner has to sign it.

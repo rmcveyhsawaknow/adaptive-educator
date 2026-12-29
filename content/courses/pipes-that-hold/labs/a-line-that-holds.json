@@ -317,6 +317,15 @@
           "stays": true,
           "given": [
             {
+              "target": "red-valve",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              },
+              "feedback": "The valve is closed, so no water presses on the pipes. Open the valve, and measure again."
+            },
+            {
               "target": "long-pipe",
               "check": {
                 "type": "range",
@@ -329,7 +338,11 @@
             },
             {
               "target": "long-pipe",
-              "check": { "type": "equals", "property": "sharp", "value": false },
+              "check": {
+                "type": "equals",
+                "property": "sharp",
+                "value": false
+              },
               "feedback": "The end of the long pipe is sharp. Close the valve, take the pipe off, and smooth it."
             }
           ]

@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "what-the-fleet-costs",
+  "title": "What does a year of driving really cost us?",
+  "industry": "environment-climate",
+  "skills": ["social-studies.economics.external-costs"],
+  "scenario": "A delivery company runs 900 trucks. They burn \\$38 million of diesel a year and give off 120,000 tons of carbon dioxide. A report is being written for the board, and the harm of a ton is not agreed.",
+  "input": {
+    "ask": "How much harm does a ton do?",
+    "options": [
+      {
+        "label": "$0",
+        "result": 38,
+        "familiar": 38,
+        "says": "If a ton did no harm at all, the diesel bill would be the whole cost. Both ways agree."
+      },
+      {
+        "label": "$100",
+        "result": 50,
+        "familiar": 38,
+        "says": "Even at the low end, the harm adds nearly a third to the diesel bill."
+      },
+      {
+        "label": "$190",
+        "result": 60.8,
+        "familiar": 38,
+        "says": "The harm is now well over half as large again as the diesel."
+      },
+      {
+        "label": "$250",
+        "result": 68,
+        "familiar": 38,
+        "says": "The harm has nearly caught up with the diesel bill itself."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Cost of a year of driving, harm included",
+    "unit": "million $",
+    "better": "less"
+  },
+  "method": {
+    "name": "Count the harm as well",
+    "about": "Cost = the diesel bill + the tons times the harm of a ton."
+  },
+  "familiar": {
+    "name": "Count the diesel bill",
+    "about": "Add up the invoices for fuel."
+  },
+  "leavesOut": [
+    "Soot and nitrogen oxides do harm of their own, which is not counted here.",
+    "Electric trucks would move some of the tons to the power plants.",
+    "Nobody knows which figure a future rule would use."
+  ],
+  "numbers": "made-up"
+}

@@ -5,6 +5,26 @@
   "title": "Show what you can do",
   "summary": "Eighteen questions about faults, parts and plans, and two tasks with your hands.",
   "passScore": 0.7,
+  "parts": [
+    {
+      "id": "method",
+      "title": "Finding the fault",
+      "domains": ["practical.machine-care.fault-method"],
+      "floor": 0.3
+    },
+    {
+      "id": "machine-parts",
+      "title": "Bearings, belts and seals",
+      "domains": ["practical.machine-care.bearings-belts-seals"],
+      "floor": 0.3
+    },
+    {
+      "id": "records",
+      "title": "Plans and records",
+      "domains": ["practical.machine-care.plan-and-record"],
+      "floor": 0.3
+    }
+  ],
   "delivery": {
     "mode": "fixed"
   },
@@ -276,12 +296,9 @@
         {
           "answer": 1.6,
           "feedback": "Divide 40 by 64, not the other way around."
-        },
-        {
-          "answer": 0.63,
-          "feedback": "Almost. Write all decimals: 0.625."
         }
-      ]
+      ],
+      "tolerance": 0.005
     },
     {
       "id": "check-set",
@@ -566,7 +583,7 @@
       "difficulty": 2.9,
       "points": 10,
       "sources": ["cfr-147", "cfr-147a", "cfr-333"],
-      "goal": "*The report:* “Conveyor 4 growls.” On a good day, it runs at 100 feet a minute, its bearing is at 130 °F, and the motor takes 6.4 A.\n\nLook at its speed, and measure the heat of the bearing and the current. Then lock it out: glasses, stop, power, lock, start button, meter. Try the meter before and after. Look if it is safe to work. Open the guard, change the bad part, and go back in the right order. Last, prove your repair: see that the speed is right, and measure the heat.\n\n*Here it is simpler than in life.* The test points are in the door, and one lock stands for all energy. The heat shows at once. In life, run the machine under its normal load for an hour or more before you measure. You also tell everybody before you stop it and before you start it, and see that all are clear. Only a qualified person tests for voltage. A new bearing goes in at once here. In life, the motor is taken apart for this. A part at 210 °F burns you, so wait until it has cooled before you touch it.",
+      "goal": "*The report:* “Conveyor 4 growls.” On a good day, it runs at 100 feet a minute, its bearing is at 130 °F, and the motor takes 6.4 A.\n\nLook at its speed, and measure the heat of the bearing and the current. Then lock it out: glasses, stop, power, lock, start button, meter. Try the meter before and after. Look if it is safe to work. Open the guard, change the bad part, and go back in the right order. Last, prove your repair: see that the speed is right, and measure the heat.\n\nTo pass, change the bad part. Before you reach in, your lock is on, the start button is tried, and the meter shows that the wires are dead.\n\n*Here it is simpler than in life.* The test points are in the door, and one lock stands for all energy. The heat shows at once. In life, run the machine under its normal load for an hour or more before you measure. You also tell everybody before you stop it and before you start it, and see that all are clear. Only a qualified person tests for voltage. A new bearing goes in at once here. In life, the motor is taken apart for this. A part at 210 °F burns you, so wait until it has cooled before you touch it.",
       "materials": [
         {
           "id": "conveyor",
@@ -818,7 +835,9 @@
               "check": {
                 "type": "done"
               },
-              "feedback": "Which number was wrong?"
+              "feedback": "Which number was wrong?",
+              "stays": true,
+              "critical": true
             },
             {
               "id": "t-close",
@@ -902,6 +921,7 @@
           "id": "no-lock-1",
           "name": "Reaching in without your own lock",
           "severity": "danger",
+          "critical": true,
           "teaching": "Anybody could switch the power on while your hand is inside. Put on your own lock and tag before you change a part.",
           "rule": {
             "type": "require-before",
@@ -914,6 +934,7 @@
           "id": "not-tried-1",
           "name": "Reaching in without trying the start button",
           "severity": "danger",
+          "critical": true,
           "teaching": "Perhaps you switched off the wrong machine. Press start before you reach in. If nothing moves, you know that it is the right one.",
           "rule": {
             "type": "require-before",
@@ -926,6 +947,7 @@
           "id": "not-tested-1",
           "name": "Reaching in without a test",
           "severity": "danger",
+          "critical": true,
           "teaching": "A switch can fail, and still look as if it is off. Test with a meter that the wires are dead before you change a part.",
           "rule": {
             "type": "require-before",
