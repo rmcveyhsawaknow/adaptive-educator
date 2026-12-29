@@ -86,7 +86,8 @@ describe('the air quality station', () => {
 
   it('keeps the beta particles out of the solid parts: they end above the detector', () => {
     for (const flow of ['beta-clean', 'beta-dust'] as const)
-      for (const way of WAYS[flow]) for (const place of way) expect(place[1]).toBeGreaterThan(DETECTOR[1] + 3)
+      for (const way of WAYS[flow])
+        for (const place of way) expect(place[1]).toBeGreaterThan(DETECTOR[1] + 3)
   })
 
   it('carries the counted spot of tape under the nozzle and back under the source', () => {

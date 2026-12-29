@@ -1,0 +1,162 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-the-parts",
+  "title": "Read the parts",
+  "summary": "Say what each part of an expression means.",
+  "skills": ["math.algebra.expression-structure"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What can you read off?",
+      "body": "Two banks write to you. Bank A: 500 + 20t dollars after t years. Bank B: $500 \\cdot  1.03^t$ dollars. Before you put in any number, what can you already read off?"
+    },
+    {
+      "id": "names",
+      "type": "text",
+      "title": "Terms, factors, coefficients",
+      "body": "A **term** is a part between plus and minus signs. A **factor** is a part of a product. The number in front of a letter is its **coefficient**.\n\nIn 500 + 20t, the term 500 is the start. The coefficient 20 is what comes in each year: \\$20 more, every year the same."
+    },
+    {
+      "id": "growth",
+      "type": "example",
+      "title": "A growing amount",
+      "problem": "Read $500 \\cdot  1.03^t$.",
+      "work": [
+        "500 is the start: for t = 0, the factor $1.03^0$ is 1.",
+        "1.03 = 1 + 0.03. So the amount grows by 3% each year."
+      ],
+      "answer": "Not 103%, and not \\$3. Each year, the amount is multiplied by 1.03."
+    },
+    {
+      "id": "block",
+      "type": "text",
+      "title": "See a block as one thing",
+      "body": "Read larger blocks as **one thing**. In $P(1 + r)^n$, the P is a factor of its own. The rest does not depend on P. So twice the money makes twice the result, with any r and any n."
+    },
+    {
+      "id": "tea",
+      "type": "example",
+      "title": "A cup of tea",
+      "problem": "A cup of tea has $20 + 65 \\cdot  0.9^m$ degrees Celsius after m minutes. What do 20, 65 and 0.9 mean?",
+      "work": [
+        "For a very large m, $0.9^m$ gets close to 0. So 20 is left: the temperature of the room.",
+        "For m = 0, there are 20 + 65 = 85 degrees. So 65 is how much hotter the tea is at the start.",
+        "0.9 = 1 − 0.1."
+      ],
+      "answer": "The **difference** to the room shrinks by 10% each minute. The numbers are made up."
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "loss-percent",
+        "type": "numeric",
+        "skills": ["math.algebra.expression-structure"],
+        "prompt": "A machine is worth $1200 \\cdot  0.85^t$ dollars after t years. By how many percent does its value fall each year?",
+        "answer": 15,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Write 0.85 as 1 minus something.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.85 = 1 − 0.15.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 85,
+            "feedback": "85% is what is left."
+          },
+          {
+            "answer": 0.15,
+            "feedback": "That is a decimal. How much is it in percent?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "coefficient-meaning",
+          "type": "choice",
+          "skills": ["math.algebra.expression-structure"],
+          "prompt": "A gym costs 40 + 6v dollars for a month with v visits. What does the 6 mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The gym costs \\$6 for a month without visits.",
+              "feedback": "For v = 0, it costs \\$40."
+            },
+            {
+              "id": "b",
+              "text": "Each visit costs \\$6."
+            },
+            {
+              "id": "c",
+              "text": "You may visit 6 times.",
+              "feedback": "v is the number of visits."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens when v grows by 1?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With each visit, the price goes up by 6.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "double-time",
+          "type": "numeric",
+          "skills": ["math.algebra.expression-structure"],
+          "prompt": "A group of animals has $300 \\cdot  2^{t/5}$ members after t years. After how many years are there **1,200**?",
+          "answer": 10,
+          "hints": [
+            {
+              "text": "How often must 300 double?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,200 is 4 times 300, and $4 = 2^2$. So t ÷ 5 = 2.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "That is how often it doubles. How long does each time take?"
+            },
+            {
+              "answer": 20,
+              "feedback": "It doubles every 5 years. How often does it double?"
+            },
+            {
+              "answer": 4,
+              "feedback": "1,200 is 4 times as many. That is not the time yet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "The volume of a cylinder is $\\pi r^2h$. Without any numbers: what happens to the volume if only h is doubled? And if only r is doubled?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which factor changes?", "What happens to r² when r is doubled?"],
+      "answer": "If h is doubled, one factor is doubled, so the volume is doubled. If r is doubled, r² becomes four times as large, so the volume does, too. You see it from the parts, before you put in any number."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you rewrite an expression so that it shows what you want to know."
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-strong",
+  "title": "How strong is the link?",
+  "summary": "Read a correlation coefficient, and say what it does not tell you.",
+  "skills": ["math.data.fit-lines"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-model",
+        "type": "choice",
+        "skills": ["math.data.fit-lines"],
+        "prompt": "Each year, a debt gets 1.2 times as large. Which model fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Exponential"
+          },
+          {
+            "id": "b",
+            "text": "Linear",
+            "feedback": "Then it would grow by the same **amount** each year."
+          },
+          {
+            "id": "c",
+            "text": "Quadratic",
+            "feedback": "It does not turn around."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Same amount or same factor?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It changes by the same factor in each step.",
+        "difficulty": 1.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A number for a link",
+      "body": "“There is a strong link!” says one report. “There is hardly any link,” says another. Both look at the same dots. Is there a number that both must accept?"
+    },
+    {
+      "id": "clouds",
+      "type": "image",
+      "title": "Three clouds",
+      "image": {
+        "src": "media/three-clouds.svg",
+        "alt": "Three clouds of dots. Close to a rising line: r = 0.95. A loose rising cloud: r = 0.6. Close to a falling line: r = −0.9."
+      },
+      "body": "The **correlation coefficient** r tells how close the dots are to a straight line. A calculator or a spreadsheet works it out.",
+      "sources": ["im-a1-3-7"]
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "How to read r",
+      "body": "- r is always between **−1** and **1**.\n\n- The **sign** tells the direction: plus for rising, minus for falling.\n\n- Close to 1 or −1: the dots lie close to a line. Close to 0: no straight line helps.\n\n- r is not the slope. A line that rises only a little can have an r near 1."
+    },
+    {
+      "id": "compute",
+      "type": "example",
+      "title": "Let a spreadsheet do it",
+      "problem": "How do you get r for your own data?",
+      "work": [
+        "Type x into column A of a spreadsheet, and y into column B, one pair in each row.",
+        "For 8 pairs, type =CORREL(A1:A8,B1:B8) into an empty cell."
+      ],
+      "answer": "For the eight apartments of the first lesson, you get about 0.998. Try it: (20, 470), (30, 590), (40, 640), (50, 760), (60, 830), (70, 950), (80, 1010), (90, 1110)."
+    },
+    {
+      "id": "compare",
+      "type": "example",
+      "title": "Which one is stronger?",
+      "problem": "For the size of a shoe and body height, r = 0.8. For the age of a car and its price, r = −0.9. Which link is stronger?",
+      "work": ["Leave out the sign: 0.8 and 0.9.", "0.9 is closer to 1."],
+      "answer": "The second one. The minus only says that older cars cost less. The numbers are made up."
+    },
+    {
+      "id": "not",
+      "type": "text",
+      "title": "What r does not tell you",
+      "body": "A strong link is **not a cause**. Ice cream sales and sunburns rise together, because both follow the sun.",
+      "sources": ["im-a1-3-9"]
+    },
+    {
+      "id": "look",
+      "type": "text",
+      "title": "Look at the graph, too",
+      "body": "Two more warnings:\n\n- r sees only straight lines. The points (−2, 4), (−1, 1), (0, 0), (1, 1) and (2, 4) lie on a clear bend, but r is 0.\n\n- One dot far away can change r a lot. So always look at the graph, too."
+    },
+    {
+      "id": "try-r",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "strongest",
+        "type": "choice",
+        "skills": ["math.data.fit-lines"],
+        "prompt": "Which value of r shows the **strongest** link?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.75",
+            "feedback": "−0.85 is farther from 0."
+          },
+          {
+            "id": "b",
+            "text": "−0.85"
+          },
+          {
+            "id": "c",
+            "text": "0.2",
+            "feedback": "This is close to 0, so it is weak."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Leave out the sign first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What counts is how far r is from 0. The sign gives the direction.",
+        "difficulty": 1.8
+      },
+      "others": [
+        {
+          "id": "sign-of-r",
+          "type": "choice",
+          "skills": ["math.data.fit-lines"],
+          "prompt": "The longer a candle burns, the shorter it is. The dots lie close to a line. What can r be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0.97",
+              "feedback": "Then the height would grow with time."
+            },
+            {
+              "id": "b",
+              "text": "0.03",
+              "feedback": "The dots lie close to a line, so r is far from 0."
+            },
+            {
+              "id": "c",
+              "text": "−0.97"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Does the line rise or fall?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The line falls, and the dots are close to it.",
+          "difficulty": 1.3
+        },
+        {
+          "id": "bend-and-r",
+          "type": "choice",
+          "skills": ["math.data.fit-lines"],
+          "prompt": "The dots lie exactly on the curve $y = x^2$, from x = −3 to x = 3. What is r?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1, because all dots lie on the curve",
+              "feedback": "r measures how close they are to a **straight** line."
+            },
+            {
+              "id": "b",
+              "text": "0, because no straight line helps"
+            },
+            {
+              "id": "c",
+              "text": "−1, because the curve comes down first",
+              "feedback": "It goes up again just as far."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which straight line would fit best here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Left and right cancel out. There is a clear link, but not a straight one.",
+          "difficulty": 2.3
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "In towns with more firefighters at a fire, the damage is larger. r is 0.8. Should a town send fewer firefighters?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What makes both numbers grow?", "What would a fair test look like?"],
+      "answer": "No. A large fire causes both: more firefighters come, and more burns. The number r shows only that the two rise together. To learn about a cause, you would have to compare fires of the same size."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you look at one kind of number at a time, and choose the right picture."
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "plans-that-work",
+  "title": "Plans that work",
+  "summary": "Turn limits into a region, and say which plans make sense.",
+  "skills": ["math.algebra.regions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-side",
+        "type": "choice",
+        "skills": ["math.algebra.regions"],
+        "prompt": "Which pair solves $2x - y \\ge  5$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "(2, 3)",
+            "feedback": "4 − 3 is 1."
+          },
+          {
+            "id": "b",
+            "text": "(4, 3)"
+          },
+          {
+            "id": "c",
+            "text": "(0, 5)",
+            "feedback": "0 − 5 is −5."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Put both numbers in.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 − 3 = 5, and 5 ≥ 5 is true.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Hours and boards",
+      "body": "A small workshop in Accra builds stools and benches. A stool takes 1 hour and 3 boards. A bench takes 2 hours and 2 boards. This week there are 16 hours and 24 boards. How many of each can the workshop build?"
+    },
+    {
+      "id": "limits",
+      "type": "text",
+      "title": "Write each limit",
+      "body": "Say first what the letters mean: x stools and y benches. Then write each limit as an inequality.\n\n- Time: $x + 2y \\le  16$\n\n- Wood: $3x + 2y \\le  24$\n\n- Nobody builds fewer than zero: $x \\ge  0$ and $y \\ge  0$\n\nA plan must keep **all** limits at the same time.",
+      "sources": ["im-a1-2-24"]
+    },
+    {
+      "id": "region",
+      "type": "image",
+      "title": "Where all limits agree",
+      "image": {
+        "src": "media/workshop.svg",
+        "alt": "Stools go across, benches go up. Two falling lines, time and wood, cross at (4, 6). The area under both is shaded and marked: works."
+      },
+      "body": "Each limit allows one side of its line. Only the part under **both** lines is left. Each plan in it, or on its edge, works."
+    },
+    {
+      "id": "corner",
+      "type": "example",
+      "title": "The corner, exactly",
+      "problem": "At the corner, time and wood are both used up. Which plan is that?",
+      "work": [
+        "Time: $x + 2y = 16$. Wood: $3x + 2y = 24$.",
+        "Take the first one from the second one: $2x = 8$, so x = 4.",
+        "Then $4 + 2y = 16$, so y = 6."
+      ],
+      "answer": "4 stools and 6 benches use all 16 hours and all 24 boards."
+    },
+    {
+      "id": "sense",
+      "type": "text",
+      "title": "Not every point is a plan",
+      "body": "Does every point in the region make sense? (2.5, 3) lies inside. But nobody sells half a stool. For things you count, only points with whole numbers are real plans. For flour or paint, the points in between are fine, too."
+    },
+    {
+      "id": "best",
+      "type": "example",
+      "title": "Choose a plan",
+      "problem": "A stool brings \\$30, and a bench brings \\$50. Compare the corners.",
+      "work": ["(8, 0): 8 × 30 = 240.", "(0, 8): 8 × 50 = 400.", "(4, 6): 120 + 300 = 420."],
+      "answer": "Of these plans, 4 stools and 6 benches bring the most: \\$420. With straight limits, no plan in the region beats the best corner. Here the best corner has whole numbers, so you can really use it."
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "check-plan",
+        "type": "choice",
+        "skills": ["math.algebra.regions"],
+        "prompt": "The same workshop: $x + 2y \\le  16$ for time, and $3x + 2y \\le  24$ for wood. Can it build 6 stools and 4 benches?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, both limits hold.",
+            "feedback": "Work out the wood: 3 × 6 + 2 × 4."
+          },
+          {
+            "id": "b",
+            "text": "No, there is too little time.",
+            "feedback": "6 + 8 = 14 hours. That is fine. Look at the wood."
+          },
+          {
+            "id": "c",
+            "text": "No, there is too little wood."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Put the plan into each limit.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Time: 6 + 8 = 14, and that is fine. Wood: 18 + 8 = 26, and there are only 24 boards.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "write-limit",
+          "type": "choice",
+          "skills": ["math.algebra.regions"],
+          "prompt": "A bus has 50 seats. a adults and c children want to ride. Which limit fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$a + c \\le  50$"
+            },
+            {
+              "id": "b",
+              "text": "$a + c \\ge  50$",
+              "feedback": "That means 50 or more. How many can ride at most?"
+            },
+            {
+              "id": "c",
+              "text": "$ac \\le  50$",
+              "feedback": "You need the sum of the people, not the product."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "At most 50 people can ride.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All the people together may be 50 or fewer.",
+          "difficulty": 1.2
+        },
+        {
+          "id": "corner-point",
+          "type": "numeric",
+          "skills": ["math.algebra.regions"],
+          "prompt": "Two limits for a plan are $2x + y \\le  14$ and $x + 3y \\le  17$. Which x uses up both limits?",
+          "answer": 5,
+          "hints": [
+            {
+              "text": "Use = in both, and solve the system.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both with =. Take 3 times the first: $6x + 3y = 42$. Take the second one away: $5x = 25$.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "That is y. What is x?"
+            },
+            {
+              "answer": 7,
+              "feedback": "That is where the first limit meets $y = 0$. Use both limits."
+            },
+            {
+              "answer": 17,
+              "feedback": "That is where the second limit meets $y = 0$. Use both limits."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A friend plans 10 stools and 0 benches and says: “We have 16 hours, and that takes only 10.” What did your friend forget?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which limit did your friend check?", "What does the other limit say?"],
+      "answer": "Your friend checked only the time. Ten stools need 30 boards, and there are 24. A plan works only when it keeps every limit, not just one of them."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, you plan an evening for a food truck. You will draw the limits yourself."
+    }
+  ]
+}

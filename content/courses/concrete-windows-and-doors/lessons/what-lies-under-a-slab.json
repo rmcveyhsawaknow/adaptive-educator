@@ -1,0 +1,324 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-lies-under-a-slab",
+  "title": "What lies under a slab",
+  "summary": "Prepare the ground, the form and the steel, so that a slab stays where it is.",
+  "skills": ["practical.concrete.ground"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Same concrete, two floors",
+      "body": "Two neighbors pour a floor for a shed on the same weekend. After two winters, one floor is as flat as on the first day. The other one is broken, and one half stands an inch higher. Both used the same concrete. What was different *below* it?"
+    },
+    {
+      "id": "simulation",
+      "type": "text",
+      "title": "Before you start",
+      "body": "This simulation teaches ideas, steps and safety. It does not replace hands-on training with a qualified teacher.\n\n**Wet concrete burns skin, and the walls of a trench can fall.** You find out more about both in this course. Do not work with either of them alone because you took it.",
+      "sources": ["cement", "trench"]
+    },
+    {
+      "id": "look-under",
+      "type": "scene",
+      "title": "Under the floor",
+      "cue": "show",
+      "target": "footing-to-window",
+      "model": "footing-to-window",
+      "view": "transparent",
+      "step": "under-slab",
+      "body": "Look under the floor of this house. Wall and ground have faded. From below you see gravel, a dark plastic sheet, and a net of steel bars. Each layer has a job, and nobody can add one later.",
+      "sources": ["slab-guide"]
+    },
+    {
+      "id": "layers",
+      "type": "image",
+      "title": "Four layers",
+      "image": {
+        "src": "media/layers.svg",
+        "alt": "A slab cut open. From below: soil, gravel, a thin dark sheet, and a slab 4 inches thick. Five dots, the ends of steel bars, lie in the middle of the slab."
+      },
+      "body": "This is the order, from the bottom to the top:\n\n1. **Firm soil.** Loose soil is pressed down with a machine. Otherwise it sinks later, and the slab cracks.\n2. **Gravel**, about 4 inches of clean stones. Water drains through it.\n3. **A plastic sheet** under the floor of a room. It keeps damp out.\n4. **The slab**, often 4 inches thick, with steel in it.",
+      "sources": ["slab-guide", "field"]
+    },
+    {
+      "id": "form",
+      "type": "text",
+      "title": "The form",
+      "body": "Wet concrete flows like thick soup. So builders first make a **form**, a frame of boards on edge. The concrete takes its shape, and its upper edge shows how high to fill.\n\nWet concrete is heavy, and it pushes outward. So strong stakes hold the boards from outside. Check the form *before* the truck comes: the right size, square, and at the right height.",
+      "sources": ["field"]
+    },
+    {
+      "id": "steel",
+      "type": "text",
+      "title": "Why there is steel in it",
+      "body": "Concrete can carry a lot when you press it. When you pull or bend it, it cracks easily. Steel can take the pull.\n\nSteel does *not* stop all cracks. It holds them closely together. But it can do this only *inside* the concrete. In a slab 4 inches thick, the bars lie in the middle. In a thicker one, many builders set them a little higher. The drawing says where. Small supports, called **chairs**, hold them up. A bar that lies on the ground does nothing.",
+      "sources": ["steel", "joints", "field"]
+    },
+    {
+      "id": "caps",
+      "type": "text",
+      "title": "Bars that stick up",
+      "body": "Steel bars that stick up out of the ground are a danger. Somebody who falls on one can be pierced. So bars that people could fall on are covered or bent over, in a way that a body cannot be pierced. A small round cap only keeps you from a scratch. Stay away from bare bars, and tell the boss.",
+      "sources": ["rebar-caps", "caps"]
+    },
+    {
+      "id": "look-frost",
+      "type": "scene",
+      "title": "Deeper than the frost",
+      "cue": "show",
+      "target": "footing-to-window",
+      "model": "footing-to-window",
+      "view": "cutaway",
+      "step": "below-frost",
+      "body": "In winter, water in the ground can freeze. The ice pushes the soil up, and all that stands on it. So the **footing** of a house wall goes deeper than the frost. In Florida, this is a few inches. In the far north of the US, it can be more than 6 feet. The office for building in your town knows the number.",
+      "sources": ["frost"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Ada wants a slab that is 4 inches thick. She lays the bars right on the plastic sheet. “I’ll pull them up with a hook while we pour,” she says. What do you tell her?",
+      "work": [
+        "A bar on the sheet is at the bottom, and not in the concrete.",
+        "With a hook, nobody knows where it ends up.",
+        "4 ÷ 2 = 2. The middle of the slab is 2 inches up."
+      ],
+      "answer": "She sets the bars on chairs that are 2 inches high, before the truck comes.",
+      "sources": ["steel", "field"]
+    },
+    {
+      "id": "try-steel",
+      "type": "check",
+      "title": "Look at the steel",
+      "item": {
+        "id": "bars-low",
+        "type": "choice",
+        "skills": ["practical.concrete.ground"],
+        "prompt": "Look at the slab. What is wrong?",
+        "image": {
+          "src": "media/t-layers.svg",
+          "alt": "A slab cut open. From below: soil, gravel, a thin dark sheet, and a slab 4 inches thick. Five dots, the ends of steel bars, lie at the very bottom of the slab."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "The steel lies too low."
+          },
+          {
+            "id": "b",
+            "text": "There is no gravel.",
+            "feedback": "There is a layer of it, right above the soil."
+          },
+          {
+            "id": "c",
+            "text": "The sheet lies under the slab.",
+            "feedback": "That is its place."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where should the dots be?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bars lie at the bottom of the slab. There, they can’t hold a crack together. They belong in the middle.",
+        "difficulty": 1.7,
+        "sources": ["steel"]
+      },
+      "others": [
+        {
+          "id": "chairs-what",
+          "type": "choice",
+          "skills": ["practical.concrete.ground"],
+          "prompt": "What are “chairs” good for in a slab?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They hold the boards of the form.",
+              "feedback": "Stakes do this."
+            },
+            {
+              "id": "b",
+              "text": "They hold the steel up."
+            },
+            {
+              "id": "c",
+              "text": "The workers rest on them.",
+              "feedback": "They are only about as high as your thumb."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would fall to the ground without them?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bars have to end up inside the slab, and not below it.",
+          "difficulty": 1.2,
+          "sources": ["steel"]
+        },
+        {
+          "id": "no-gravel",
+          "type": "choice",
+          "skills": ["practical.concrete.ground"],
+          "prompt": "A crew has no gravel left. The soil is clay, and it gets wet often. “Let’s just make the slab thicker,” says one. Why is this not the same?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A thicker slab is too heavy for clay.",
+              "feedback": "Weight is not the reason here."
+            },
+            {
+              "id": "b",
+              "text": "A thicker slab never gets hard.",
+              "feedback": "It does."
+            },
+            {
+              "id": "c",
+              "text": "Water stays under the slab."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is the job of the gravel?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The gravel is there to drain water away. In winter, wet soil that freezes can lift even a thick slab.",
+          "difficulty": 2.2,
+          "sources": ["slab-guide", "frost"]
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "In which order?",
+      "item": {
+        "id": "layer-order",
+        "type": "order",
+        "skills": ["practical.concrete.ground"],
+        "prompt": "Put the work for a slab in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Press the soil down."
+          },
+          {
+            "id": "b",
+            "text": "Spread the gravel."
+          },
+          {
+            "id": "c",
+            "text": "Lay the plastic sheet."
+          },
+          {
+            "id": "d",
+            "text": "Set the steel on chairs."
+          },
+          {
+            "id": "e",
+            "text": "Pour the concrete."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Begin at the bottom.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each layer lies on the one before it. Nothing can be added below the concrete later.",
+        "difficulty": 1.7,
+        "sources": ["slab-guide", "steel"]
+      },
+      "others": [
+        {
+          "id": "form-check",
+          "type": "choice",
+          "skills": ["practical.concrete.ground"],
+          "prompt": "When do you check the size and the height of the form?",
+          "options": [
+            {
+              "id": "a",
+              "text": "before the concrete comes"
+            },
+            {
+              "id": "b",
+              "text": "while the concrete flows in",
+              "feedback": "Then your hands are full, and time runs."
+            },
+            {
+              "id": "c",
+              "text": "when the concrete is hard",
+              "feedback": "Then it is too late to change anything."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When can you still change something?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Once the concrete is in, the form can’t be moved any more.",
+          "difficulty": 1.2,
+          "sources": ["field"]
+        },
+        {
+          "id": "footing-lift",
+          "type": "choice",
+          "skills": ["practical.concrete.ground"],
+          "prompt": "Look at the footing. What can happen in a cold winter?",
+          "image": {
+            "src": "media/t-frost.svg",
+            "alt": "A wall on a footing in the ground. The upper layer of the ground freezes. The footing ends inside this layer, above the ground that does not freeze."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Ice below it can lift the wall."
+            },
+            {
+              "id": "b",
+              "text": "The wall sinks, because ice is soft.",
+              "feedback": "Ice takes more room, so it pushes."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because concrete is heavier than ice.",
+              "feedback": "Ice can lift a wall."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is the ground right below the footing frozen or not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The ground below this footing still freezes. It has to go deeper, below the frost.",
+          "difficulty": 2.2,
+          "sources": ["frost"]
+        }
+      ]
+    },
+    {
+      "id": "way-in",
+      "type": "text",
+      "title": "Who does it, and how to start",
+      "body": "Who does this work? Concrete crews, carpenters who build forms, and people who set windows and doors. One way in is an apprenticeship: a job in which you earn money while you learn. In Oregon, most programs want you to be 18.\n\nWho needs a license? This differs from state to state. In Oregon, for example, the state gives licenses to *building companies*, through its Construction Contractors Board. Look up the rules of your own state. In other countries, ask the office for work or training.\n\nYou find the jobs, and how many people they need, on the page “Fields and industries” of this app.",
+      "sources": ["apprentice", "contractors"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The form is ready. How much concrete goes in? In “How much to order”, you find out before you call the plant."
+    }
+  ]
+}

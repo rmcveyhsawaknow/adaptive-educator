@@ -11,6 +11,7 @@ import type { QualityTier } from '../src/env/core/quality.ts'
 import { viewsOf } from '../src/env/study/model.ts'
 import type { StudyModel } from '../src/schema/content.ts'
 import budgets from './asset-budgets.json' with { type: 'json' }
+import { readManifest } from './lists.ts'
 
 export interface Cost {
   kilobytes: number
@@ -63,7 +64,7 @@ export function overBudget(name: string, cost: Cost, budget: Partial<Cost>): str
 }
 
 export function checkEntry(name: string, entry: ManifestEntry | undefined): string[] {
-  if (!entry) return [`${name}: has no entry in art/manifest.json`]
+  if (!entry) return [`${name}: has no entry. Add art/manifest/${name}.json`]
   const problems = (['author', 'license', 'source', 'changes'] as const)
     .filter((field) => !entry[field])
     .map((field) => `${name}: the manifest entry has no ${field}`)
@@ -146,9 +147,7 @@ if (import.meta.main) {
   const root = join(import.meta.dirname, '..')
   const shipped = join(root, 'public/assets/models')
   const models = join(root, 'content/models')
-  const manifest: Record<string, ManifestEntry> = JSON.parse(
-    readFileSync(join(root, 'art/manifest.json'), 'utf8'),
-  ).models
+  const manifest = readManifest()
   const io = new NodeIO().registerExtensions(ALL_EXTENSIONS)
   const problems: string[] = []
   const costs = new Map<string, Cost>()

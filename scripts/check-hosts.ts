@@ -1,9 +1,9 @@
-// Fails when the production build names a network host that is not in outbound-hosts.json, or when
+// Fails when the production build names a network host that is not in the list of hosts, or when
 // a page is missing the content security policy that stops the browser from contacting other hosts.
 // Rules: docs/privacy.md. Run it after a build with `npm run check:hosts`.
 import { readdirSync, readFileSync } from 'node:fs'
 import { extname, join, relative } from 'node:path'
-import allowed from './outbound-hosts.json' with { type: 'json' }
+import { readHosts } from './lists.ts'
 
 const BINARY = new Set(
   '.png .jpg .jpeg .webp .avif .gif .ico .ktx2 .hdr .woff .woff2 .mp3 .ogg .wav .mp4 .webm .wasm'.split(
@@ -57,7 +57,7 @@ export function checkPolicy(html: string): string[] {
 export function checkFile(name: string, text: string, hosts: ReadonlySet<string>): string[] {
   const problems = findHosts(text)
     .filter((host) => !hosts.has(host))
-    .map((host) => `names the host ${host}, which is not in scripts/outbound-hosts.json`)
+    .map((host) => `names the host ${host}, which is not in scripts/outbound-hosts/`)
   // Peer connections are not covered by the content security policy.
   if (/\bRTCPeerConnection\b/.test(text)) problems.push('uses RTCPeerConnection')
   if (extname(name) === '.html') problems.push(...checkPolicy(text))
@@ -66,6 +66,7 @@ export function checkFile(name: string, text: string, hosts: ReadonlySet<string>
 
 if (import.meta.main) {
   const dist = join(import.meta.dirname, '../dist')
+  const allowed = readHosts()
   const hosts = new Set([...Object.keys(allowed.links), ...Object.keys(allowed.identifiers)])
   const files = readdirSync(dist, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile() && !BINARY.has(extname(entry.name).toLowerCase()))
