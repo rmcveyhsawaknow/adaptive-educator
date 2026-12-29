@@ -8,6 +8,26 @@
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "temperature-pulse-breathing",
+      "title": "Temperature, pulse and breathing",
+      "domains": ["health.vital-signs.temperature-pulse-breathing"],
+      "floor": 0.15
+    },
+    {
+      "id": "blood-pressure",
+      "title": "Blood pressure",
+      "domains": ["health.vital-signs.blood-pressure"],
+      "floor": 0.15
+    },
+    {
+      "id": "repeat-report",
+      "title": "Repeat and report",
+      "domains": ["health.vital-signs.repeat-report"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-pulse",
@@ -333,7 +353,7 @@
       "explanation": "The artery is shut again in step 4, between two beats. The pump fills the cuff in step 1. In the cut-open view, you can see the artery and the blood.",
       "difficulty": 2.9,
       "points": 3,
-      "goal": "Cut the arm open. Look closely at the vessel that brings blood from the heart. Set the step in which this vessel is shut *between* two taps. Last, set the step in which the pump fills the cuff.",
+      "goal": "Cut the arm open. Set the step in which the vessel that brings blood from the heart is shut *between* two taps. Then look closely at this vessel. Last, set the step in which the pump fills the cuff.",
       "materials": [
         {
           "id": "test-arm",
@@ -361,18 +381,8 @@
               "feedback": "The view is one of its settings."
             },
             {
-              "id": "t-artery",
-              "instruction": "Look closely at the vessel that brings blood from the heart.",
-              "action": "inspect",
-              "target": "test-arm-artery",
-              "check": {
-                "type": "done"
-              },
-              "feedback": "Arteries lead away from the heart, and veins lead back to it."
-            },
-            {
               "id": "t-between",
-              "instruction": "Set the step in which it is shut between two taps.",
+              "instruction": "Set the step in which the vessel that brings blood from the heart is shut between two taps.",
               "action": "set",
               "target": "test-arm",
               "check": {
@@ -381,6 +391,16 @@
                 "value": 4
               },
               "feedback": "The tapping has already begun, but at this moment you hear nothing."
+            },
+            {
+              "id": "t-artery",
+              "instruction": "Look closely at the vessel that brings blood from the heart.",
+              "action": "inspect",
+              "target": "test-arm-artery",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Arteries lead away from the heart, and veins lead back to it."
             },
             {
               "id": "t-pump",
