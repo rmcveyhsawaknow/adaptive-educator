@@ -1,0 +1,163 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "say-what-the-data-mean",
+  "title": "Say what the data mean",
+  "summary": "Write a data dictionary, so that others can use your data without asking you.",
+  "skills": ["computing.data.describe-simulate-show"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What is t?",
+      "body": "A friend sends you a table. One column is called “t”, and it holds 12, 54, 9 and 11. Are these degrees, minutes or tons? Is 54 a mistake? Your friend is on a mountain and does not answer."
+    },
+    {
+      "id": "why-dictionary",
+      "type": "text",
+      "title": "A table about a table",
+      "body": "A **data dictionary** is a second table that explains the first one. It has a line for each column, and it says:\n\n- the name of the column\n- the **type**: a number, text, a date, yes or no\n- the **allowed values**, with the unit\n- how the columns **belong together**",
+      "sources": ["variable-types"]
+    },
+    {
+      "id": "river-dictionary",
+      "type": "image",
+      "title": "The river",
+      "image": {
+        "src": "media/dictionary.svg",
+        "alt": "A data dictionary. temp_c: number, −5 to 40, water in °C. site: text, A, B or C. fish: whole number, 0 or more. rain: yes or no."
+      },
+      "body": "This one is for a class that watches a river. Now a computer can check each new line. A temperature of 54 is stopped at once."
+    },
+    {
+      "id": "types",
+      "type": "text",
+      "title": "Not all digits are numbers",
+      "body": "Watch the type. A phone number is made of digits, but it is not a number to calculate with. Nobody needs the average phone number. It is text. A size such as “small, medium, large” is text, too, but it has an **order**. Say so in the dictionary.",
+      "sources": ["variable-types"]
+    },
+    {
+      "id": "together",
+      "type": "example",
+      "title": "Two columns, one rule",
+      "problem": "The class adds two columns: start time and end time of each visit. What should the dictionary say about both together?",
+      "work": ["Each one alone can be fine: start 14:20, end 13:50.", "Together, they can’t be true."],
+      "answer": "“The end is later than the start.” Such a rule across columns finds mistakes that no single column shows."
+    },
+    {
+      "id": "try-dictionary",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "zip-type",
+        "type": "choice",
+        "skills": ["computing.data.describe-simulate-show"],
+        "prompt": "A table of customers has a column with ZIP codes, such as 02139. Which type belongs in the dictionary?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Number, because it has only digits",
+            "feedback": "Then the computer may drop the first 0. And nobody adds ZIP codes."
+          },
+          {
+            "id": "b",
+            "text": "Text with five digits"
+          },
+          {
+            "id": "c",
+            "text": "Yes or no",
+            "feedback": "There are far more than two values."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Would you ever add two of them?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You never calculate with it, and the first 0 must stay.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "catch-value",
+          "type": "choice",
+          "skills": ["computing.data.describe-simulate-show"],
+          "prompt": "The dictionary says: “fish: whole number, 0 or more”. Which entry is stopped?",
+          "options": [
+            {
+              "id": "a",
+              "text": "−3"
+            },
+            {
+              "id": "b",
+              "text": "0",
+              "feedback": "Zero fish is allowed. It is a real result."
+            },
+            {
+              "id": "c",
+              "text": "41",
+              "feedback": "That is a lot, but it is allowed."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Go through the rule word by word.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can’t see less than zero fish.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "cross-rule",
+          "type": "choice",
+          "skills": ["computing.data.describe-simulate-show"],
+          "prompt": "A table holds the birth date and the date of the first job of 500 people. Each date alone is allowed. Which rule finds the most mistakes that are still hidden?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both dates must have a day, a month and a year.",
+              "feedback": "Each date was checked for that already."
+            },
+            {
+              "id": "b",
+              "text": "The names must be in order.",
+              "feedback": "The order of the lines is no mistake."
+            },
+            {
+              "id": "c",
+              "text": "The first job starts at least 14 years after birth."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which rule looks at both columns at once?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It compares the two columns with each other.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Write the dictionary line for a column “shoe” in a table about your class. Then say which mistake your line would stop, and which one it would not.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Name, type, allowed values, unit.", "Can a wrong value still be an allowed one?"],
+      "answer": "For example: “shoe: number, 3 to 15, in half steps, US adult size.” It would stop 42, which is a European size. It would not stop 9 when the right size is 8. A dictionary finds impossible values, not every wrong one."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "What if you need more data than you have? Next, you make some up, honestly."
+    }
+  ]
+}

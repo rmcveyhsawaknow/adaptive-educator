@@ -1,0 +1,194 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "see-many-things-at-once",
+  "title": "See many things at once",
+  "summary": "Show three or more columns in one picture, and use it to predict.",
+  "skills": ["computing.data.describe-simulate-show"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-percent",
+        "type": "numeric",
+        "skills": ["computing.data.describe-simulate-show"],
+        "prompt": "A computer makes up 200 rainy walks to school. In 50 of them, the shoes get soaked. In what percent is that?",
+        "answer": 25,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Divide the soaked walks by all walks.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "50 ÷ 200 = 0.25.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 50,
+            "feedback": "That is the number of walks. What part of 200 is it?"
+          },
+          {
+            "answer": 0.25,
+            "feedback": "That is right as a decimal. Write it as a percent."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Too warm for fish?",
+      "body": "The class counts fish and finds: the warmer the water, the fewer fish. “Then warm water drives them away,” says one. Is that so?"
+    },
+    {
+      "id": "channels",
+      "type": "text",
+      "title": "More than across and up",
+      "body": "On a flat page you have only two directions. But a dot can say more than where it is. You can give it a **color**, a **shape** or a **size**. So one picture can show three, four or five columns.",
+      "sources": ["variable-types"]
+    },
+    {
+      "id": "river-picture",
+      "type": "image",
+      "title": "A third column",
+      "image": {
+        "src": "media/river.svg",
+        "alt": "Dots for water temperature and fish seen. Four round dots for shade: 8 to 11 °C and 7 to 9 fish. Four square dots for sun: 16 to 19 °C and 3 to 5 fish."
+      },
+      "body": "Here the shape shows a third column: shade or sun. Now you see two groups. In the shade it is cool, **and** trees give cover. In the sun it is warm, and there is no cover. The picture can’t tell which of the two the fish care about."
+    },
+    {
+      "id": "classify",
+      "type": "example",
+      "title": "Guess the place",
+      "problem": "Somebody measured 9 °C and saw 8 fish, but forgot to note the place. What is your best guess?",
+      "work": ["Look for the group around the point (9, 8).", "All dots near it are round."],
+      "answer": "Shade. You have just made a **classification**: you put something new into a group by what it is near to.",
+      "sources": ["classification"]
+    },
+    {
+      "id": "honest",
+      "type": "text",
+      "title": "Keep it readable",
+      "body": "Do not overload the picture. Two or three signs are easy to read, six are not. Do not use color alone, because many people can’t tell red from green. And say in one sentence what question the picture answers."
+    },
+    {
+      "id": "try-picture",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "best-picture",
+        "type": "choice",
+        "skills": ["computing.data.describe-simulate-show"],
+        "prompt": "A table has 200 homes: size, price, age, and town or country. You want to see how the price depends on size, and if this differs between town and country. Which picture fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A bar for each home, sorted by age",
+            "feedback": "200 bars, and nothing about size."
+          },
+          {
+            "id": "b",
+            "text": "Size across, price up, one shape for town and one for country"
+          },
+          {
+            "id": "c",
+            "text": "A circle cut into two parts, one for the town homes and one for the country",
+            "feedback": "It shows how many homes, not what they cost."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which columns does the question name?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It shows just the three columns of your question.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "extra-point",
+          "type": "choice",
+          "skills": ["computing.data.describe-simulate-show"],
+          "prompt": "Look back at the river picture. A new dot is at 18 °C and 4 fish. Which group does it belong to?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Shade",
+              "feedback": "Those dots are between 8 and 11 °C."
+            },
+            {
+              "id": "b",
+              "text": "Sun"
+            },
+            {
+              "id": "c",
+              "text": "Neither of them",
+              "feedback": "Look for the dots next to 18 °C and 4 fish."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which dots are next to it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All dots near it are from sunny places.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "between-groups",
+          "type": "choice",
+          "skills": ["computing.data.describe-simulate-show"],
+          "prompt": "A new dot of the river class is at 13.5 °C and 6 fish, right between the two groups. What is the most honest prediction?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“I can’t tell. I need another column.”"
+            },
+            {
+              "id": "b",
+              "text": "“Shade, for sure.”",
+              "feedback": "It is just as far from the sunny group."
+            },
+            {
+              "id": "c",
+              "text": "“It is half shade and half sun, just in between.”",
+              "feedback": "The place could be that, but nothing in the data shows it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How far is it from each group?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Where groups meet, a prediction is weak. Another column, such as the time of day, may help.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "How could the class find out if the fish care about the temperature or about the cover?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which places are missing from the picture?", "What would you expect to see there?"],
+      "answer": "They need places where the two do not go together: cool water without trees, and warm water with trees. If many fish are in cool open water, the temperature matters. If many are under trees in warm water, the cover matters. As long as both change together, no picture can separate them."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you turn such a guess into steps that a computer can follow."
+    }
+  ]
+}

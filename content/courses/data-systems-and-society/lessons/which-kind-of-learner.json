@@ -1,0 +1,212 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "which-kind-of-learner",
+  "title": "Which kind of learner?",
+  "summary": "Choose the kind of AI algorithm that fits a task, and give reasons.",
+  "skills": ["computing.algorithms.design-and-choose"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-queue",
+        "type": "choice",
+        "skills": ["computing.algorithms.design-and-choose"],
+        "prompt": "People wait for a free computer. Who came first gets the next one. Which structure fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A table with names",
+            "feedback": "It finds by name. But here the order counts."
+          },
+          {
+            "id": "b",
+            "text": "A queue"
+          },
+          {
+            "id": "c",
+            "text": "A picture",
+            "feedback": "A picture does not serve anyone."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What counts here: the name or the order?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First come, first served.",
+        "difficulty": 1.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Rules you can’t write down",
+      "body": "Write a rule that tells a lemon from a melon by size and weight. Easy. Now write a rule that tells a sad voice from a tired one. Hard! Yet you hear it at once."
+    },
+    {
+      "id": "learn",
+      "type": "text",
+      "title": "Learn from examples",
+      "body": "In **machine learning**, a computer gets examples and finds the rule by itself. The examples are the **training data**. Then you check the rule with **test data** that it has never seen.",
+      "sources": ["learning"]
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Three ways to learn",
+      "body": "There are several kinds:\n\n- With **labels**: each example comes with its answer. The computer learns to predict a group (lemon or melon) or a number (the price of a home).\n- Without labels: nobody knows the answers. The computer looks for things that are alike and makes **clusters**.\n- By **reward**: a program tries things out and gets points. That is how computers learn games.",
+      "sources": ["learning", "classification"]
+    },
+    {
+      "id": "nearest",
+      "type": "image",
+      "title": "The nearest neighbor",
+      "image": {
+        "src": "media/neighbor.svg",
+        "alt": "Size and weight. Four round dots, lemons, at the lower left. Four square dots, melons, at the upper right. A triangle, the question mark, is near the lemons."
+      },
+      "body": "One simple way with labels: look for the **nearest neighbor**. The new fruit is closest to lemons, so it is called a lemon. It is easy to explain. But with millions of examples, it gets slow.",
+      "sources": ["classification"]
+    },
+    {
+      "id": "choose",
+      "type": "example",
+      "title": "Pick a kind",
+      "problem": "A shop has a million customers and no idea what kinds there are. Which way fits?",
+      "work": [
+        "Are there labels? No.",
+        "Is there a number to predict? No.",
+        "The shop wants groups of people who are alike."
+      ],
+      "answer": "Clusters, without labels. But the computer does not name the groups. People must look at them and see what they mean.",
+      "sources": ["learning"]
+    },
+    {
+      "id": "reasons",
+      "type": "text",
+      "title": "Four questions",
+      "body": "To give reasons for your choice, answer four questions. Are there labels? Is the answer a group or a number? Must a person be able to follow why? How much time and energy may it take? And ask first: would a simple rule do?"
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "kind-pairs",
+        "type": "match",
+        "skills": ["computing.algorithms.design-and-choose"],
+        "prompt": "Which kind of learning fits which task?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Tell from 5,000 marked photos whether a leaf is ill",
+            "right": "With labels, the answer is a group"
+          },
+          {
+            "id": "p2",
+            "left": "Guess tomorrow’s bike rentals from two years of numbers",
+            "right": "With labels, the answer is a number"
+          },
+          {
+            "id": "p3",
+            "left": "Sort 80,000 old songs by likeness, with no list of styles",
+            "right": "Without labels, make clusters"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does each example come with an answer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Look for labels first. Then ask what the answer looks like.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "simple-rule",
+          "type": "choice",
+          "skills": ["computing.algorithms.design-and-choose"],
+          "prompt": "A machine must stop a bath when the water is higher than a mark. Which way fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One fixed rule, without learning"
+            },
+            {
+              "id": "b",
+              "text": "Clusters",
+              "feedback": "Nobody is looking for groups here."
+            },
+            {
+              "id": "c",
+              "text": "Learning from a million photos of baths",
+              "feedback": "That is a lot of work for a rule that you can write down."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Can you write down the rule yourself?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“If the water is above the mark, stop.” It is clear, cheap, and everybody can check it.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "must-explain",
+          "type": "choice",
+          "skills": ["computing.algorithms.design-and-choose"],
+          "prompt": "A bank must tell people why they did not get a loan. Model A is right in 91% of cases, but nobody can say how it decides. Model B is right in 89%, and it shows the three reasons that counted. Which choice can you defend best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A, because only the share of right answers counts",
+              "feedback": "The bank must also give reasons. A can’t."
+            },
+            {
+              "id": "b",
+              "text": "Neither of them, because both make mistakes",
+              "feedback": "People make mistakes, too. Which one can be checked?"
+            },
+            {
+              "id": "c",
+              "text": "B, because its reasons can be checked"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the task ask for, besides being right?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The small loss buys something that the task demands.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Your town wants to know which streets will have holes next spring. It has ten years of repair lists. Which kind of learning would you choose, and why? What do you need to look out for?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Are there labels?", "Whose streets got into the lists?"],
+      "answer": "There are labels: for each street and year, the list says whether there was a hole. The answer is a group, hole or no hole, so I would take learning with labels. I would choose one that shows its reasons, because people will ask. But the lists hold only holes that somebody reported. If nobody calls from some parts of town, the computer learns that the streets there are fine.",
+      "sources": ["learning", "fairness"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "That last point is a big one. Next, you look at whom a model fails."
+    }
+  ]
+}
