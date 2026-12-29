@@ -5,7 +5,7 @@
   "summary": "Divide big numbers step by step, and decide what to do with what is left over.",
   "skills": ["math.place-value.long-division"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 11,
   "steps": [
     {
       "id": "recall",
@@ -57,7 +57,7 @@
       "id": "rest",
       "type": "text",
       "title": "What is left",
-      "body": "Sometimes a part is left. It is called the **remainder**. 50 ÷ 8 = 6, remainder 2, because 6 × 8 = 48. The remainder must be smaller than the number you divide by."
+      "body": "Sometimes a part is left. It is called the **remainder**. Take 50 ÷ 8. 6 × 8 = 48, and 2 are left. We say: 6, remainder 2. The remainder must be smaller than the number you divide by."
     },
     {
       "id": "worked",
@@ -158,6 +158,35 @@
           ]
         }
       ]
+    },
+    {
+      "id": "try-left",
+      "type": "check",
+      "item": {
+        "id": "ropes-from-reel",
+        "type": "numeric",
+        "skills": ["math.place-value.long-division"],
+        "prompt": "A reel holds 95 meters of rope. Each swing takes 4 meters. How many meters are left when no more swing can be made?",
+        "answer": 3,
+        "hints": [
+          {
+            "text": "4 × 20 = 80. How many more fours fit into 15?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 × 23 = 92. 95 − 92 = 3. That is the remainder.",
+        "difficulty": -0.2,
+        "mistakes": [
+          {
+            "answer": 23,
+            "feedback": "That is how many swings you can make. How many meters are left then?"
+          },
+          {
+            "answer": 15,
+            "feedback": "15 is more than 4. You can still make more swings."
+          }
+        ]
+      }
     },
     {
       "id": "why",

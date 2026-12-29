@@ -5,7 +5,7 @@
   "summary": "Cut a shape into rectangles, and find a side that is missing.",
   "skills": ["math.measurement.area"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 12,
   "steps": [
     {
       "id": "recall",
@@ -130,39 +130,69 @@
           ]
         },
         {
-          "id": "ell-shape",
+          "id": "stage-left-over",
           "type": "numeric",
           "skills": ["math.measurement.area"],
-          "prompt": "The sides of this L are in meters. What is its area in square meters?",
-          "image": {
-            "src": "media/ell-43.svg",
-            "alt": "An L. The left side is 7, the bottom is 9, the right side is 3 and the top is 4."
-          },
-          "answer": 43,
+          "prompt": "A stage is 9 meters long and 6 meters wide. A corner of 3 meters by 2 meters is cut out for the stairs. How many square meters are left?",
+          "answer": 48,
           "hints": [
             {
-              "text": "Cut the L into two parts. How long are the sides of each part?",
+              "text": "How much is the full rectangle? How much is the corner?",
               "cost": 0.25
             }
           ],
-          "explanation": "The lower part is 9 × 3 = 27. The upper part is 4 × 4 = 16, since 7 − 3 = 4. 27 + 16 = 43.",
+          "explanation": "9 × 6 = 54, and 3 × 2 = 6. 54 − 6 = 48.",
           "difficulty": -0.8,
           "mistakes": [
             {
-              "answer": 55,
-              "feedback": "You counted one corner twice. The two parts must not lie on top of each other."
+              "answer": 60,
+              "feedback": "You added the corner. It is cut out."
             },
             {
-              "answer": 63,
-              "feedback": "That is a full rectangle, 9 by 7. A corner is missing here."
-            },
-            {
-              "answer": 23,
-              "feedback": "You added the sides."
+              "answer": 54,
+              "feedback": "That is the full stage. The corner is missing."
             }
           ]
         }
       ]
+    },
+    {
+      "id": "try-ell",
+      "type": "check",
+      "title": "Cut it yourself",
+      "item": {
+        "id": "ell-shape",
+        "type": "numeric",
+        "skills": ["math.measurement.area"],
+        "prompt": "The sides of this L are in meters. What is its area in square meters?",
+        "image": {
+          "src": "media/ell-43.svg",
+          "alt": "An L. The left side is 7, the bottom is 9, the right side is 3 and the top is 4."
+        },
+        "answer": 43,
+        "hints": [
+          {
+            "text": "Cut the L into two parts. How long are the sides of each part?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The lower part is 9 × 3 = 27. The upper part is 4 × 4 = 16, since 7 − 3 = 4. 27 + 16 = 43.",
+        "difficulty": -0.8,
+        "mistakes": [
+          {
+            "answer": 55,
+            "feedback": "You counted one corner twice. The two parts must not lie on top of each other."
+          },
+          {
+            "answer": 63,
+            "feedback": "That is a full rectangle, 9 by 7. A corner is missing here."
+          },
+          {
+            "answer": 23,
+            "feedback": "You added the sides."
+          }
+        ]
+      }
     },
     {
       "id": "missing",
@@ -252,9 +282,15 @@
     },
     {
       "id": "why",
-      "type": "text",
+      "type": "example",
       "title": "Think about it",
-      "body": "A friend cuts the L in a different way. Will the area be the same? Why?"
+      "problem": "A friend cuts the L in a different way. Will the area be the same? Why?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "The L is covered by the same squares, whichever way you cut it.",
+        "Each square lies in just one part, so no square is lost and none is counted twice.",
+        "Try it: cut the L from this lesson upright. The parts are 3 × 6 = 18 and 5 × 2 = 10. 18 + 10 = 28, as before."
+      ],
+      "answer": "Yes, the area stays the same."
     },
     {
       "id": "next",
