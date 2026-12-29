@@ -109,7 +109,7 @@ Screws are only loose when the lab has a `screwdriver`. The model uses exactly 1
 
 ## Wood
 
-A small box takes a `box-base` and four boards. The base is only there when a lab brings it. A board that is cut too short stays short, so give a material that is to be cut a `quantity` with one or two spare pieces. A spare that is a material of its own does not count for the step.
+A small box takes a `box-base` and four boards. The base is only there when a lab brings it. A board that is cut too short stays short. The learner can `set` `piece` of a board to `new-one` at any time before it is nailed or put on a `box-base`, and starts with a board as long as the first one was. `piece` goes back to `this-one` at once, so no step can ask for it.
 
 The bench has room for about six boards of 24 inches. With several longer ones, some things end up on the floor.
 
@@ -120,7 +120,8 @@ The bench has room for about six boards of 24 inches. With several longer ones, 
 | Cut | `use` the `hand-saw`. The board must be in the `vise` and have a line | `length` of the board, which is now where the line was |
 | Assemble | `place` four boards on the `box-base`. The two longest become the front and the back | `placed` |
 | Check | `measure` a board or the `box-base` with the `combination-square` | `angle` in degrees. A board is at 90 unless its `values` say another `angle`, such as 88 for one to sort out. A box is at 90 when sides across from each other are the same length |
-| Nail | `use` the `hammer` on the `box-base` | `nailed` |
+| Nail | `use` the `hammer` on the `box-base`. Boards that are joined without a base: `use` it on one of them, while the `vise` holds one | `nailed`, for the board that was hit and the one in the vise. With only two boards in the lab, always for both |
+| Put a crooked joint right | Give a board a `joint-angle` in `values`, such as 87. The corner has that angle after the first nail, and is square after the `hammer` was used on it once more | `angle`. Before it is nailed, the square checks only the end of the board, and the message says so |
 
 ## Welds
 
@@ -265,7 +266,7 @@ Both coils stand in one cabinet, behind a window, so that the way of the refrige
 
 ## A wall frame
 
-The `wall-frame` is a model at a fifth of the real size. Its numbers are those of a real wall, 4 feet high.
+The `wall-frame` is a model at a fifth of the real size. Its numbers are those of a real wall, 4 feet high. Its panels start at the middle of the first stud, as if the wall went on to the left. At the end of a real wall, the panel starts at the outer edge of the stud.
 
 | Work | How | What a step can check |
 | --- | --- | --- |
@@ -429,6 +430,8 @@ The model leaves out the thickness of the ridge, the notch where a rafter sits o
 
 ## Under the car
 
+Give the `car-wheel` a `pressure` in `values`, in psi. The learner reads it from the `tire-gauge` and can compare it with the job card, and a step can check `pressure`. Without it, the gauge shows no number.
+
 | Equipment | Settings, with the start in bold | Values it takes | Results |
 | --- | --- | --- | --- |
 | `code-reader` | `use` it on the `car`, in the `automotive-bay`. `clear` **`no`** or `yes` | On the `car`: `code`, 301 unless set. 0 is a car without a fault | `code`, a number. The learner sees P0301 and what it means |
@@ -554,6 +557,7 @@ The shop refuses an unsafe action, says why, and says what to do instead. Nothin
 | `band-saw` | Needs `safety-glasses` and `ear-defenders`. Any gloves (`work-gloves` or `welding-gloves`) must be off |
 | `wire-brush`, `hand-saw`, `hammer`, `lug-wrench`, `torque-wrench` | Needs `safety-glasses` |
 | `hand-saw` on a `pine-board` | The board must be in the `vise`. Trying to saw a loose one counts against the safety score |
+| `hammer` on a `pine-board` | A board must be in the `vise`, this one or the one it is nailed to. A blow on a loose one is refused, and does not count against the safety score |
 | `pipe-cutter`, `turning-tool`, `battery-charger` | Needs `safety-glasses` |
 | `lathe` | Needs `safety-glasses`, and gloves must be off. The guard must be down to start it, and stays down while it runs. The bar can only be touched or measured when it stands still |
 | `drill` | Needs `safety-glasses`, and gloves must be off |

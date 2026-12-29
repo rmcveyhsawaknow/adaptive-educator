@@ -53,6 +53,16 @@ describe('under the car', () => {
     expect(take(other, 'code-reader', 'use:car').message).toContain('P0301')
   })
 
+  it('shows a pressure only when the lab has one', () => {
+    const dial = (values?: Record<string, number>) => {
+      const world = at('automotive-bay', material('car-wheel', values), material('tire-gauge'))
+      return take(world, 'tire-gauge', 'measure:car-wheel')
+    }
+    expect(dial({ pressure: 28 }).message).toContain('28 psi')
+    expect(dial()).toMatchObject({ done: true })
+    expect(dial().message).not.toContain('psi')
+  })
+
   it('finds play only where the worn part is', () => {
     const world = at('axle-bay', material('front-axle', { worn: 2 }))
     const play = () => world.value('front-axle', 'play')
