@@ -12,7 +12,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Computing | 0 of 0 | 0 of 8 | 0 of 15 | 0 of 6 | 0 of 0 | 0 of 29 |
 | English | 23 of 23 | 42 of 42 | 39 of 39 | 20 of 22 | 0 of 0 | 124 of 126 |
 | Engineering | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 75 | 0 of 75 |
-| Geography | 4 of 4 | 7 of 7 | 7 of 7 | 4 of 5 | 0 of 0 | 22 of 23 |
+| Geography | 4 of 4 | 7 of 7 | 12 of 12 | 4 of 5 | 0 of 0 | 27 of 28 |
 | Health and care | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 21 | 0 of 21 |
 | Math | 31 of 31 | 43 of 43 | 38 of 38 | 47 of 57 | 0 of 3 | 159 of 172 |
 | Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 9 | 0 of 30 | 8 of 70 |
@@ -46,10 +46,10 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Engineering | computer | 0 of 12 | 13 to 14 |
 | Engineering | systems | 0 of 3 | 15 to 15 |
 | Engineering | capstone | 0 of 3 | 16 to 16 |
-| Geography | maps | 7 of 8 | 1 to 10 |
-| Geography | environment | 6 of 6 | 2 to 10 |
-| Geography | movement | 5 of 5 | 2 to 9 |
-| Geography | regions | 4 of 4 | 3 to 10 |
+| Geography | maps | 8 of 9 | 1 to 10 |
+| Geography | environment | 8 of 8 | 2 to 10 |
+| Geography | movement | 6 of 6 | 2 to 9 |
+| Geography | regions | 5 of 5 | 3 to 10 |
 | Health and care | team | 0 of 3 | 13 to 13 |
 | Health and care | vital-signs | 0 of 3 | 13 to 13 |
 | Health and care | infection-control | 0 of 3 | 13 to 13 |
