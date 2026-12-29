@@ -1,0 +1,261 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-sets-a-wage",
+  "title": "What sets a wage?",
+  "summary": "Follow a wage up and down with supply and demand for a skill.",
+  "skills": ["social-studies.economics.labor-markets"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Same skill, two wages",
+      "body": "Two towns, the same week, the same job. In one, a welder earns \\$30 an hour. In the other, a welder earns \\$40. The welders are equally good. So is somebody being cheated? Perhaps not. To find out, look at how many welders each town has and how many it needs. (The numbers are made up.)"
+    },
+    {
+      "id": "welders",
+      "type": "image",
+      "title": "A shipyard opens",
+      "image": {
+        "src": "media/welders.svg",
+        "alt": "Graph of pay per hour against welders. The lines of employers and workers cross at 50 welders and $30. A dashed line for more demand crosses at 75 and $40."
+      },
+      "body": "Here is a **labor market**. The employers are the buyers, and the workers are the sellers. The wage is the price. Where the two solid lines cross, at \\$30, 50 people want to weld and 50 are wanted. Then a shipyard opens nearby. More welders are wanted at every wage, so the line of the employers moves to the dashed one. The wage rises to \\$40, and 25 more people weld. (The numbers are made up.)",
+      "sources": ["fed-market"]
+    },
+    {
+      "id": "demand",
+      "type": "text",
+      "title": "What an hour is worth",
+      "body": "Why would anyone pay \\$40? Because of what an hour of welding *brings in*. If one more welder adds \\$45 an hour to what a yard can sell, hiring at \\$40 makes sense. At \\$50, it does not. So demand for a skill comes from demand for the things made with it. When ships sell well, welders are wanted. Economists call this **derived demand**.",
+      "sources": ["fed-market"]
+    },
+    {
+      "id": "supply",
+      "type": "text",
+      "title": "Who can do it, and who wants to?",
+      "body": "And why does the wage not fall when 25 more people come? Because they came *for* the higher wage. It falls only if more people want to weld at *every* wage, so that the whole line of the workers moves. But a skill takes time to learn, and not everyone can or wants to do the job. The harder it is to enter a field, the steeper the line of the workers, and the more a wave of demand raises the wage. A license, a long training, hard hours or danger can all keep people away. So can a simple lack of information."
+    },
+    {
+      "id": "mean",
+      "type": "text",
+      "title": "What a wage does not say",
+      "body": "So a wage tells you how scarce a skill is compared with what people will pay for it. It does *not* tell you how much the work matters. Water matters more than diamonds, and it costs less, because there is more of it. Many people who care for the old or for small children do work that others can’t live without. Many can enter this work without long training, and the families or programs that pay often have little to spend."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The employers want 80 cooks at \\$16 an hour, and 60 at \\$20. At \\$16, 40 people want to cook. At \\$20, 60 do. A shop owner complains: “At \\$16, I can’t find anyone!” What is going on? (The numbers are made up.)",
+      "work": [
+        "At \\$16: 80 wanted, 40 there. 40 are missing.",
+        "At \\$20: 60 wanted, 60 there. No one is missing.",
+        "So \\$16 is below the wage at which the two sides meet."
+      ],
+      "answer": "There is no lack of cooks at \\$20. There is one at \\$16. When you read about a *shortage*, always ask: at which wage?"
+    },
+    {
+      "id": "try-shortage",
+      "type": "check",
+      "title": "How many are missing?",
+      "item": {
+        "id": "gap-drivers",
+        "type": "numeric",
+        "skills": ["social-studies.economics.labor-markets"],
+        "prompt": "At \\$22 an hour, employers want 900 drivers, and 650 people want to drive. How many drivers are missing at this wage?",
+        "answer": 250,
+        "unit": "drivers",
+        "hints": [
+          {
+            "text": "Compare the two numbers at the same wage.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "900 − 650 = 250.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 1550,
+            "feedback": "Subtract. Do not add."
+          },
+          {
+            "answer": 650,
+            "feedback": "These are the people who are there."
+          },
+          {
+            "answer": 900,
+            "feedback": "Some of these jobs are filled."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "worth-hour",
+          "type": "numeric",
+          "skills": ["social-studies.economics.labor-markets"],
+          "prompt": "One more baker lets a shop sell 24 more loaves an hour. After flour and power, each loaf leaves \\$1.25. What is the highest wage per hour, in dollars, at which hiring pays?",
+          "answer": 30,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "What does one more hour of baking bring in?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "24 × 1.25 = 30.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 24,
+              "feedback": "These are the loaves. What does each one leave?"
+            },
+            {
+              "answer": 19.2,
+              "feedback": "Multiply, and do not divide."
+            },
+            {
+              "answer": 25.25,
+              "feedback": "Multiply, and do not add."
+            }
+          ]
+        },
+        {
+          "id": "meet-wage",
+          "type": "numeric",
+          "skills": ["social-studies.economics.labor-markets"],
+          "prompt": "For a wage of W dollars, employers want 200 − 5W painters, and 3W + 40 people want to paint. At which wage, in dollars, do the two sides meet?",
+          "answer": 20,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Both numbers must be equal.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "200 − 5W = 3W + 40, so 160 = 8W, and W = 20.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 80,
+              "feedback": "Add 5W to both sides. Then there are 8W, and not 2W."
+            },
+            {
+              "answer": 100,
+              "feedback": "This is the number of painters at that wage."
+            },
+            {
+              "answer": 30,
+              "feedback": "Subtract the 40. Do not add it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-shift",
+      "type": "check",
+      "title": "What moves the wage?",
+      "item": {
+        "id": "which-shift",
+        "type": "choice",
+        "skills": ["social-studies.economics.labor-markets"],
+        "prompt": "A new app does half of the work of a tax preparer. All else stays the same. What will most likely happen in this labor market?",
+        "options": [
+          {
+            "id": "a",
+            "text": "More people want to be tax preparers, so the wage rises.",
+            "feedback": "Why would more people want the job?"
+          },
+          {
+            "id": "b",
+            "text": "Fewer are wanted at each wage, so the wage falls."
+          },
+          {
+            "id": "c",
+            "text": "Nothing happens, because everyone must pay tax each year.",
+            "feedback": "But who does the work?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which of the two lines moves?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Fewer hours of work are needed for the same number of tax forms. But cheaper help may also bring in new customers, so the effect may be smaller.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "license",
+          "type": "choice",
+          "skills": ["social-studies.economics.labor-markets"],
+          "prompt": "A state begins to ask for a one-year course before anyone may work as a barber. What does this do to pay?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It tends to raise it, because fewer people can enter."
+            },
+            {
+              "id": "b",
+              "text": "It tends to lower it, because barbers now have less time to work.",
+              "feedback": "Those who have the license work as before."
+            },
+            {
+              "id": "c",
+              "text": "It has no effect at all, because the number of heads stays the same.",
+              "feedback": "Demand is the same. What about supply?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is it easier or harder to become a barber now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Fewer barbers for the same demand means a higher price. Whether customers also get better haircuts is another question.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "matters",
+          "type": "choice",
+          "skills": ["social-studies.economics.labor-markets"],
+          "prompt": "“Aides are paid less than programmers, so their work matters less.” What is wrong here?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing. Pay shows how much each kind of work matters to people.",
+              "feedback": "Think of water and diamonds."
+            },
+            {
+              "id": "b",
+              "text": "Aides are in fact paid more than programmers in most places.",
+              "feedback": "They are paid less."
+            },
+            {
+              "id": "c",
+              "text": "Pay reflects scarcity and what buyers can spend, not worth."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does a price tell you, and what not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Many people can start as an aide without long training. Few can write programs that sell to millions.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When the simple picture fails”. Real wages differ even within one job, and some employers have power over them."
+    }
+  ]
+}
