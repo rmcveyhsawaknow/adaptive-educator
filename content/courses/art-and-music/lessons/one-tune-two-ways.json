@@ -1,0 +1,328 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-tune-two-ways",
+  "title": "One tune, two ways",
+  "summary": "Hear how loud, soft, fast and slow change what a tune says.",
+  "skills": ["arts.responding.expression-in-music"],
+  "modalities": ["read", "listen", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-tempo",
+        "type": "choice",
+        "skills": ["arts.music.steady-beat"],
+        "prompt": "What does *tempo* tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how high or low the notes are",
+            "feedback": "This is pitch."
+          },
+          {
+            "id": "b",
+            "text": "how fast or slow the beat goes"
+          },
+          {
+            "id": "c",
+            "text": "how many people sing",
+            "feedback": "This does not change the tempo."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of fast and slow claps.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The tempo is the speed of the beat.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "soft",
+      "type": "narrated",
+      "title": "Slow and soft",
+      "transcript": "Listen to this tune. You know it: “By the light of the moon.” Now it is slow and soft. It could help a baby fall asleep.",
+      "audio": {
+        "src": "media/moon-soft.mp3"
+      }
+    },
+    {
+      "id": "loud",
+      "type": "narrated",
+      "title": "Fast and loud",
+      "transcript": "Now the same notes again. But this time, they are fast and loud. It could be a parade! Not one note has changed. So what has changed?",
+      "audio": {
+        "src": "media/moon-loud.mp3"
+      }
+    },
+    {
+      "id": "dynamics",
+      "type": "text",
+      "title": "Loud and soft",
+      "body": "**Dynamics** tell how loud or soft music is. Musicians use words from Italian. **Forte** means loud. **Piano** means soft. In the notes, you see only a letter: *f* or *p*.",
+      "sources": ["classnotes"]
+    },
+    {
+      "id": "growing",
+      "type": "narrated",
+      "title": "Louder and louder",
+      "transcript": "Music can also change on its way. Listen: this one begins softly and gets louder with each note. It feels as if something is coming closer.",
+      "audio": {
+        "src": "media/growing-loud.mp3"
+      }
+    },
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "The player decides",
+      "body": "The notes tell a player *what* to play. The player also chooses *how* to play it: how fast, and how loud. With these choices, the same tune can sound tired, happy or proud. This is called **expression**."
+    },
+    {
+      "id": "parts",
+      "type": "text",
+      "title": "A part that comes back",
+      "body": "The parts of a song matter, too. When a part comes back, you know it, and you can sing along. When a tune stops far from home, you wait for more. So the way a song is built also changes how you feel."
+    },
+    {
+      "id": "place",
+      "type": "text",
+      "title": "What is it for?",
+      "body": "A good choice also fits the place. Who is listening? What is the music for? A song for a sleeping baby is soft and slow. Music for people who march outside is loud, with a steady beat. If you know what music is for, you hear more in it."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A singer wants “Row, Row, Row Your Boat” to sound sleepy. What can the singer do?",
+      "work": [
+        "How does a sleepy person move? Slowly.",
+        "How does a sleepy person talk? Softly.",
+        "So take a slow tempo and soft dynamics."
+      ],
+      "answer": "Sing it slowly and softly. For an excited rower, sing it faster and a little louder."
+    },
+    {
+      "id": "try-hear",
+      "type": "check",
+      "title": "Which music fits?",
+      "item": {
+        "id": "how-match",
+        "type": "match",
+        "skills": ["arts.responding.expression-in-music"],
+        "prompt": "Match each moment in a play with the music that fits.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "A child tiptoes past a sleeping dog.",
+            "right": "slow and very soft"
+          },
+          {
+            "id": "p2",
+            "left": "Everyone runs to win the race.",
+            "right": "fast and loud"
+          },
+          {
+            "id": "p3",
+            "left": "A storm comes closer and closer.",
+            "right": "soft at first, then louder and louder"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How would each moment sound without music?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Tiptoes are quiet. A race is fast. A storm that comes closer gets louder.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "forte-is",
+          "type": "choice",
+          "skills": ["arts.responding.expression-in-music"],
+          "prompt": "You see the letter *f* below the notes. How do you play?",
+          "options": [
+            {
+              "id": "a",
+              "text": "loudly"
+            },
+            {
+              "id": "b",
+              "text": "softly",
+              "feedback": "This would be a *p*."
+            },
+            {
+              "id": "c",
+              "text": "slowly",
+              "feedback": "This would be about the tempo."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which Italian word begins with f?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The *f* stands for forte. It means loud.",
+          "difficulty": -1.1,
+          "sources": ["classnotes"]
+        },
+        {
+          "id": "same-notes",
+          "type": "choice",
+          "skills": ["arts.responding.expression-in-music"],
+          "prompt": "Two pianists play the same notes. The first one sounds angry, and the second one sounds dreamy. How can this be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One of them must have played wrong notes.",
+              "feedback": "They played the same notes."
+            },
+            {
+              "id": "b",
+              "text": "Notes change when another person plays them.",
+              "feedback": "The notes on the page stay the same."
+            },
+            {
+              "id": "c",
+              "text": "They chose another tempo and other dynamics."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can a player choose?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The notes are the same. What they do with them is different.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "try-reason",
+      "type": "check",
+      "title": "Give a reason",
+      "item": {
+        "id": "reason-hear",
+        "type": "choice",
+        "skills": ["arts.responding.expression-in-music"],
+        "prompt": "Which sentence tells a feeling *and* gives a reason that you can hear?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“I like it, because my sister plays it.”",
+            "feedback": "This tells about your sister, not about the sound."
+          },
+          {
+            "id": "b",
+            "text": "“It feels exciting, because it gets faster.”"
+          },
+          {
+            "id": "c",
+            "text": "“It is a long song, and it has four parts in it.”",
+            "feedback": "Where is the feeling?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look for a feeling and for a sound.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Exciting” is the feeling. You can hear that it gets faster.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "too-loud",
+          "type": "choice",
+          "skills": ["arts.responding.expression-in-music"],
+          "prompt": "You sing for a baby who should fall asleep. What should you change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "sing louder and louder",
+              "feedback": "Then the baby wakes up."
+            },
+            {
+              "id": "b",
+              "text": "clap as fast as you can",
+              "feedback": "Then the baby wants to play."
+            },
+            {
+              "id": "c",
+              "text": "sing more softly"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does a sleepy baby need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Soft and slow music fits a baby who should sleep.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "march-fix",
+          "type": "choice",
+          "skills": ["arts.responding.expression-in-music"],
+          "prompt": "A band plays for a parade. The marchers can’t keep time, and people can hardly hear the band. What should the band do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "play louder and keep a steady beat"
+            },
+            {
+              "id": "b",
+              "text": "play softly and change the tempo often",
+              "feedback": "Then it is even harder to walk to it."
+            },
+            {
+              "id": "c",
+              "text": "play the same notes in another order",
+              "feedback": "This does not help people to hear it or to walk."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do walking feet need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Marching people need a beat that they can hear and that stays the same.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your song",
+      "problem": "Think of a song that you know. How is it played? What feeling does it give you, and which sound makes this feeling?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Is it fast or slow? Loud or soft? Does a part come back?",
+        "Now sing or tap it in another way. What did you change? How does it feel now?"
+      ],
+      "answer": "One answer: “Our team song makes me feel brave, because it starts softly and then everyone sings loudly. When I sang it slowly, it sounded sad.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next comes the lab. You choose how music should sound, and you lay rhythms and tunes."
+    }
+  ]
+}
