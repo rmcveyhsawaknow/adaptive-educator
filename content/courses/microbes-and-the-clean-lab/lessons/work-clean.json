@@ -1,0 +1,320 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "work-clean",
+  "title": "Keep the others out",
+  "summary": "Work so that no stray germs get in, and none get out.",
+  "skills": ["science.biology.aseptic-technique"],
+  "modalities": ["read", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-indicator",
+        "type": "choice",
+        "skills": ["science.biology.count-microbes"],
+        "prompt": "You test tap water, and expect no germs or very few. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Thin it in steps to 1 to 1,000, and then spread 0.1 mL of it.",
+            "feedback": "Then you would miss a few germs for certain."
+          },
+          {
+            "id": "b",
+            "text": "Spread 0.1 mL as it is.",
+            "feedback": "You would look at only a thousandth of 100 mL."
+          },
+          {
+            "id": "c",
+            "text": "Pour 100 mL through a filter, and grow what it holds."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Few germs, or many?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With few germs, you need a large volume.",
+        "difficulty": 2.4,
+        "sources": ["swim"]
+      },
+      "others": [
+        {
+          "id": "recall-indicator-easy",
+          "type": "choice",
+          "skills": ["science.biology.count-microbes"],
+          "prompt": "What does *E. coli* in a well tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Feces may have got in."
+            },
+            {
+              "id": "b",
+              "text": "The water is too warm.",
+              "feedback": "It says nothing about this."
+            },
+            {
+              "id": "c",
+              "text": "The pump is too old.",
+              "feedback": "It says nothing about this."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does it come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It lives in the gut of warm-blooded animals.",
+          "difficulty": 1.9,
+          "sources": ["swim"]
+        },
+        {
+          "id": "recall-indicator-hard",
+          "type": "choice",
+          "skills": ["science.biology.count-microbes"],
+          "prompt": "A plate at 37 °C shows no colonies after a day. Which germ could still be in the sample?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one that grows well at 37 °C on this jelly",
+              "feedback": "You would see it."
+            },
+            {
+              "id": "b",
+              "text": "one that grows only below 25 °C"
+            },
+            {
+              "id": "c",
+              "text": "none, as the plate is empty",
+              "feedback": "A plate shows only what grows on it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What decides whether a germ shows up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It had the wrong temperature.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A feast for uninvited guests",
+      "body": "Germs are on your hands, on the bench and on each speck of dust. Your culture is a feast for all of them. The art of keeping them out has a name: **aseptic technique**. It also works the other way, and keeps your germs away from you.",
+      "sources": ["plating"]
+    },
+    {
+      "id": "clean-pic",
+      "type": "image",
+      "title": "How clean is clean?",
+      "image": {
+        "src": "media/how-clean.svg",
+        "alt": "Three rows. Clean: dirt is gone, most germs too. Disinfected: most are dead, but not spores. Sterile: nothing is alive, no spores."
+      },
+      "body": "Three words that are often mixed up. **Sterile** means that nothing is alive any more. Some bacteria can turn into *spores*, which can sleep for years and live through alcohol. (These are not the spores of molds.) So alcohol **disinfects**, but it does not make things sterile.",
+      "sources": ["disinfectants", "canning"]
+    },
+    {
+      "id": "heat",
+      "type": "text",
+      "title": "Steam and alcohol",
+      "body": "Boiling is not enough. Some spores live through it. Steam under pressure is hotter, and kills them, too. The machine is an **autoclave**. A common program is 121 °C for 30 minutes, for wrapped tools. To check it, a strip with very tough spores goes in. If they do not grow later, the machine did its work. For the bench, alcohol with 60 to 90 % works better than pure alcohol, because it needs some water to do its work. *Safety:* alcohol burns. Keep it away from any flame.",
+      "sources": ["steam", "disinfectants", "canning"]
+    },
+    {
+      "id": "order",
+      "type": "text",
+      "title": "The order of work",
+      "body": "- *Before:* tie back long hair. Put away food, drinks and your phone. Wash your hands. Wipe the bench. Let the alcohol dry, and put its bottle far away, before you light a burner.\n- *During:* have all you need within reach. Hold the wire loop in the flame until it glows red, *before and after* each use. Let the loop cool, or it kills what you want to keep. Turn the burner off when you do not need it. Open lids for a moment only, and never lay them face up. Never suck liquid up with your mouth.\n- *After:* wipe the bench again. All that touched germs goes into the autoclave before the trash. Wash your hands.",
+      "sources": ["plating", "teaching-labs", "level-one", "flame"]
+    },
+    {
+      "id": "safety",
+      "type": "text",
+      "title": "Your own safety",
+      "body": "*Safety:* wear goggles, since liquids can splash. Cover any cut in your skin. A burner is a risk of its own. So the guidelines for school labs advise loops that are thrown away after one use. If your lab does use a burner, ask which gloves to wear there. In our lab, you work at the flame without gloves, because thin ones can melt. If something spills, tell the person in charge at once. Never pick up broken glass with your fingers. Never grow microbes from your surroundings at home, and never open a plate that has grown something unknown. Even in a school lab, such plates stay sealed, and you only look at them.",
+      "sources": ["teaching-labs", "level-one", "flame"]
+    },
+    {
+      "id": "streak-pic",
+      "type": "image",
+      "title": "Streak to get one kind",
+      "image": {
+        "src": "media/streak.svg",
+        "alt": "A round plate with four groups of zigzag lines. Part 1 is dense, parts 2 and 3 are thinner, and part 4 has single colonies."
+      },
+      "body": "To get one kind out of a mix, **streak** it. Draw the loop over one part of the plate. Glow it and let it cool. Then pull a little from part 1 into part 2, and so on. In part 4, cells land one by one. A colony there comes from one cell, so it is one kind.",
+      "sources": ["plating"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You dip a loop into bottle A, streak a plate, and then dip the same loop into bottle B. What went wrong, and what does it spoil?",
+      "work": [
+        "*Missing step:* the loop did not go through the flame after the plate.",
+        "*What it carries:* germs from A.",
+        "*What is spoiled:* bottle B, and all that is taken from it later."
+      ],
+      "answer": "One missing flame spoils a whole bottle. The plate from A is still fine.",
+      "sources": ["plating"]
+    },
+    {
+      "id": "clean-check",
+      "type": "check",
+      "item": {
+        "id": "clean-now",
+        "type": "choice",
+        "skills": ["science.biology.aseptic-technique"],
+        "prompt": "You take the loop out of the flame, still red, and dip it into the culture at once. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stray germs from the loop get into the culture.",
+            "feedback": "The flame has killed them."
+          },
+          {
+            "id": "b",
+            "text": "It kills the cells that you want to pick up."
+          },
+          {
+            "id": "c",
+            "text": "Nothing. This is the right way to do it.",
+            "feedback": "Think about how hot it is."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How hot is the wire?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Let the wire cool for some seconds. Touch the jelly where nothing grows, to be sure.",
+        "difficulty": 2.4,
+        "sources": ["plating"]
+      },
+      "others": [
+        {
+          "id": "clean-easy",
+          "type": "choice",
+          "skills": ["science.biology.aseptic-technique"],
+          "prompt": "When does the wire loop go through the flame?",
+          "options": [
+            {
+              "id": "a",
+              "text": "once a day, in the morning",
+              "feedback": "It picks up germs with each use."
+            },
+            {
+              "id": "b",
+              "text": "only when it looks dirty",
+              "feedback": "You cannot see germs."
+            },
+            {
+              "id": "c",
+              "text": "before and after each use"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Think of both directions.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Before: no stray germs get in. After: none get out.",
+          "difficulty": 1.9,
+          "sources": ["plating"]
+        },
+        {
+          "id": "clean-hard",
+          "type": "choice",
+          "skills": ["science.biology.aseptic-technique"],
+          "prompt": "Someone wipes a tool with 70 % alcohol for a cut in the skin, and calls it sterile. What is wrong with this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Spores can live through alcohol."
+            },
+            {
+              "id": "b",
+              "text": "70 % is too weak. It should be pure.",
+              "feedback": "With some water, it works better than pure."
+            },
+            {
+              "id": "c",
+              "text": "Alcohol works only on glass.",
+              "feedback": "It works on many surfaces."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What can sleep through the alcohol?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Alcohol kills most germs, but not the spores. Such tools need steam or another way that kills spores.",
+          "difficulty": 2.9,
+          "sources": ["disinfectants"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-both",
+        "type": "choice",
+        "skills": ["science.biology.aseptic-technique"],
+        "prompt": "*Why* do you glow the loop also *after* you have streaked the plate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "so that the wire does not rust",
+            "feedback": "It has to do with germs."
+          },
+          {
+            "id": "b",
+            "text": "so that the colonies on the plate get more warmth and grow faster",
+            "feedback": "They are not touched by it."
+          },
+          {
+            "id": "c",
+            "text": "so that no living germs get onto the bench or into the next bottle"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is on the loop now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Clean work has two directions: nothing gets in, and nothing gets out.",
+        "difficulty": 2.4,
+        "sources": ["plating"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Clean, disinfected and sterile are not the same.\n- Flame before and after each use, and let the loop cool.\n- Lids open only for a moment.\n- What touched germs goes into the autoclave. Then wash your hands.\n- Do not grow unknown germs at home."
+    }
+  ]
+}

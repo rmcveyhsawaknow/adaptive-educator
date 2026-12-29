@@ -1,0 +1,344 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "inside-a-bacterium",
+  "title": "Inside a bacterium",
+  "summary": "Find the parts of a bacterium, and say what each one does.",
+  "skills": ["science.biology.microbe-types"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-kind",
+        "type": "choice",
+        "skills": ["science.biology.microbe-types"],
+        "prompt": "A white fluff of long threads grows on old bread. What is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a colony of bacteria",
+            "feedback": "They form no such long threads."
+          },
+          {
+            "id": "b",
+            "text": "a virus",
+            "feedback": "You could not see it, and bread has no living cells for it."
+          },
+          {
+            "id": "c",
+            "text": "a mold"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which of the three grows as threads?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Long threads are typical of molds, which are fungi.",
+        "difficulty": 1.9,
+        "sources": ["fungi"]
+      },
+      "others": [
+        {
+          "id": "recall-kind-easy",
+          "type": "choice",
+          "skills": ["science.biology.microbe-types"],
+          "prompt": "What does a yeast have that a bacterium does not?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a nucleus"
+            },
+            {
+              "id": "b",
+              "text": "DNA",
+              "feedback": "Both have it."
+            },
+            {
+              "id": "c",
+              "text": "a wall",
+              "feedback": "Most bacteria have one, too."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of where the DNA lies.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Fungi keep their DNA in a nucleus.",
+          "difficulty": 1.4,
+          "sources": ["fungi", "cell-parts"]
+        },
+        {
+          "id": "recall-kind-hard",
+          "type": "choice",
+          "skills": ["science.biology.microbe-types"],
+          "prompt": "You put a sample on living cells, and they die. On rich jelly without cells, nothing grows, even after a week. What fits best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a yeast",
+              "feedback": "It would grow on the jelly."
+            },
+            {
+              "id": "b",
+              "text": "a virus"
+            },
+            {
+              "id": "c",
+              "text": "a common bacterium of the gut",
+              "feedback": "It would most likely grow on the jelly."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one cannot grow by itself?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It needs living cells. Only a few bacteria are like this, so you would test further.",
+          "difficulty": 2.4,
+          "sources": ["viruses"]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A swimmer with a motor",
+      "body": "A bacterium has no eyes, no brain and no legs. Still, it swims to where the food is. Its motor turns up to 300 times each second. Let us cut one open.",
+      "sources": ["motility"]
+    },
+    {
+      "id": "see-skins",
+      "type": "scene",
+      "title": "Three skins",
+      "cue": "show",
+      "target": "bacterium",
+      "model": "bacterium",
+      "view": "cutaway",
+      "step": "skins",
+      "body": "You see three skins. The outer membrane has fine pores. Under it lies the cell wall, a strong net. It gives the cell its shape, and keeps it from bursting. The inner membrane decides what gets in and out.",
+      "sources": ["structure", "cell-parts"]
+    },
+    {
+      "id": "gram",
+      "type": "text",
+      "title": "Two kinds of wall",
+      "body": "Not all bacteria are built like this. Some have a *thick* wall and no outer membrane. Others have a *thin* wall with an outer membrane around it, like our model. A stain called the **Gram stain** tells the two groups apart. This is one of the first tests on an unknown bacterium, because the outer membrane keeps some drugs out.",
+      "sources": ["envelope"]
+    },
+    {
+      "id": "see-inside",
+      "type": "scene",
+      "title": "No nucleus",
+      "cue": "show",
+      "target": "bacterium",
+      "model": "bacterium",
+      "view": "cutaway",
+      "step": "no-nucleus",
+      "body": "One long ring of DNA lies free in the cell. The green grains are **ribosomes**. They build the proteins.",
+      "sources": ["cell-parts"]
+    },
+    {
+      "id": "see-plasmid",
+      "type": "scene",
+      "title": "Extra genes to swap",
+      "cue": "show",
+      "target": "bacterium",
+      "model": "bacterium",
+      "view": "cutaway",
+      "step": "extra-ring",
+      "body": "The small pink rings are **plasmids**. They hold only a few extra genes, and can pass from one cell to the next.",
+      "sources": ["plasmid"]
+    },
+    {
+      "id": "see-run",
+      "type": "scene",
+      "title": "Straight on",
+      "cue": "show",
+      "target": "bacterium",
+      "model": "bacterium",
+      "view": "complete",
+      "step": "run",
+      "body": "The long screws are the **flagella**. Seen from behind, all turn *counterclockwise*, and push the cell straight on. This is a *run*. It lasts about a second, or a few.",
+      "sources": ["flagella"]
+    },
+    {
+      "id": "see-tumble",
+      "type": "scene",
+      "title": "A new try",
+      "cue": "show",
+      "target": "bacterium",
+      "model": "bacterium",
+      "view": "complete",
+      "step": "tumble",
+      "body": "When a motor switches to *clockwise*, the bundle falls apart. The cell *tumbles*, and starts off in a new direction by chance.",
+      "sources": ["flagella", "steering"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A bacterium swims 20 µm in a second, and is 2 µm long. How fast is this for its size?",
+      "work": [
+        "*In body lengths:* 20 ÷ 2 = 10 lengths each second.",
+        "*A swimmer* of 2 m would need 20 m each second for this."
+      ],
+      "answer": "10 body lengths each second. No human swimmer comes close.",
+      "sources": ["flagella"]
+    },
+    {
+      "id": "parts-check",
+      "type": "check",
+      "item": {
+        "id": "parts-now",
+        "type": "choice",
+        "skills": ["science.biology.microbe-types"],
+        "prompt": "A drug makes holes in the net of the cell wall. The cell sits in plain water. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It loses its DNA to the wall.",
+            "feedback": "The DNA does not hang on the wall."
+          },
+          {
+            "id": "b",
+            "text": "Water streams in, and it bursts."
+          },
+          {
+            "id": "c",
+            "text": "It cannot swim any more, but lives on.",
+            "feedback": "The wall does more than hold the motors."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is the wall for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The wall keeps the cell from bursting.",
+        "difficulty": 1.9,
+        "sources": ["cell-parts", "envelope"]
+      },
+      "others": [
+        {
+          "id": "parts-easy",
+          "type": "choice",
+          "skills": ["science.biology.microbe-types"],
+          "prompt": "Which part builds the proteins?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the flagella",
+              "feedback": "They push the cell."
+            },
+            {
+              "id": "b",
+              "text": "the plasmids",
+              "feedback": "They hold extra genes."
+            },
+            {
+              "id": "c",
+              "text": "the ribosomes"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "They are the many small grains.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They read the copies of the genes.",
+          "difficulty": 1.4,
+          "sources": ["cell-parts"]
+        },
+        {
+          "id": "parts-hard",
+          "type": "choice",
+          "skills": ["science.biology.microbe-types"],
+          "prompt": "A stain shows a thick wall and no outer membrane. A drug that is too large for the pores is at hand. Could it work here?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, no outer membrane holds it back."
+            },
+            {
+              "id": "b",
+              "text": "No, the thick wall means that nothing gets in.",
+              "feedback": "The wall is a net, not a closed skin."
+            },
+            {
+              "id": "c",
+              "text": "Nobody can know without the DNA.",
+              "feedback": "The build of the cell already tells you a lot."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where do the pores sit?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The pores matter only where there is an outer membrane.",
+          "difficulty": 2.4,
+          "sources": ["envelope"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-tumble",
+        "type": "choice",
+        "skills": ["science.biology.microbe-types"],
+        "prompt": "*Why* is a tumble useful to a cell that cannot see where to go?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It gives the motor time to rest and cool down.",
+            "feedback": "A motor does not have to cool down here."
+          },
+          {
+            "id": "b",
+            "text": "It gives a new direction, which may be better."
+          },
+          {
+            "id": "c",
+            "text": "It turns the cell straight toward the food.",
+            "feedback": "The new direction comes by chance."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What would happen without any tumble?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without tumbles, it could only go on in the same direction.",
+        "difficulty": 2.4,
+        "sources": ["steering"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Outer membrane, cell wall, inner membrane. Some have a thick wall and no outer membrane.\n- The DNA lies free. Plasmids carry a few extra genes.\n- Flagella push. Runs go straight, and tumbles give a new direction."
+    }
+  ]
+}

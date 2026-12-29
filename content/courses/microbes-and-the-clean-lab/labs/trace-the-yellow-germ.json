@@ -1,0 +1,686 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "trace-the-yellow-germ",
+  "minutes": 40,
+  "title": "Trace the yellow germ",
+  "summary": "Streak plates with a clean loop, thin and count a culture, and find out which bottle the stray germs came from.",
+  "place": {
+    "bay": "microbes"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.biology.count-microbes",
+    "science.biology.aseptic-technique",
+    "science.biology.microbe-types"
+  ],
+  "difficulty": 2.4,
+  "goal": "A yogurt maker keeps the same harmless bacteria in two bottles, A and B. Yellow strangers have shown up on a plate. Which bottle do they come from? And how many bacteria does Bottle A hold? All numbers are made up. This is a simulation. *Safety:* in a real lab, tie back long hair, wash your hands before and after, and keep plates shut once something has grown on them. At the end, all plates and tips go into the autoclave, and you wipe the bench. In our lab, the burner needs goggles, but no gloves, because thin ones can melt. Do not try this at home.\n\n1. *Streak.* Put on the goggles, and light the burner. Glow the loop, and let it cool for some seconds. Dip it into Bottle A, and streak the plate “Bottle A”. Glow it again, let it cool, and do the same with Bottle B and its plate. Glow it once more. Then switch the burner off.\n2. *Thin.* In a real lab, you would fill a row of tubes. Here, the pipette does it for you. Set it to 3 steps, use it on Bottle A, and then on the plate “1/1,000”. Do the same with 4 steps for “1/10,000”, and 5 steps for “1/100,000”. Leave the plate “Empty” as it is.\n3. *Grow.* Put all six plates into the incubator. Set 37 °C and 24 hours.\n4. *Read.* Look closely at the plate “1/1,000”. Count the other two spread plates with the data logger. Choose the plate that you can trust, and work out the bacteria in 1 mL. Set the line “Millions in 1 mL”. Then count the *other* germs on the plates “Empty”, “Bottle A” and “Bottle B”. Put the card “Yellow germ” on the chart of its source.\n5. *The model.* Cut the model open. Set the step that shows the extra rings of DNA. Look closely at the plasmids.",
+  "materials": [
+    {
+      "id": "goggles",
+      "name": "Goggles",
+      "equipment": "safety-goggles"
+    },
+    {
+      "id": "logger",
+      "name": "Data logger",
+      "equipment": "data-logger"
+    },
+    {
+      "id": "burner",
+      "name": "Gas burner",
+      "equipment": "gas-burner"
+    },
+    {
+      "id": "loop",
+      "name": "Wire loop",
+      "equipment": "wire-loop"
+    },
+    {
+      "id": "pipette",
+      "name": "Pipette",
+      "equipment": "pipette"
+    },
+    {
+      "id": "incubator",
+      "name": "Incubator",
+      "equipment": "incubator"
+    },
+    {
+      "id": "bottle-a",
+      "name": "Bottle A",
+      "equipment": "culture-bottle",
+      "values": {
+        "per-ml": 4000000
+      }
+    },
+    {
+      "id": "bottle-b",
+      "name": "Bottle B",
+      "equipment": "culture-bottle",
+      "values": {
+        "per-ml": 4000000,
+        "contaminated": 1
+      }
+    },
+    {
+      "id": "streak-a",
+      "name": "Plate “Bottle A”",
+      "equipment": "culture-plate"
+    },
+    {
+      "id": "streak-b",
+      "name": "Plate “Bottle B”",
+      "equipment": "culture-plate"
+    },
+    {
+      "id": "empty-plate",
+      "name": "Plate “Empty”",
+      "equipment": "culture-plate"
+    },
+    {
+      "id": "plate-three",
+      "name": "Plate “1/1,000”",
+      "equipment": "culture-plate"
+    },
+    {
+      "id": "plate-four",
+      "name": "Plate “1/10,000”",
+      "equipment": "culture-plate"
+    },
+    {
+      "id": "plate-five",
+      "name": "Plate “1/100,000”",
+      "equipment": "culture-plate"
+    },
+    {
+      "id": "per-ml-line",
+      "name": "Line “Millions in 1 mL”",
+      "equipment": "number-line",
+      "values": {
+        "to": 10,
+        "step": 0.1,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "from-a",
+      "name": "Chart “Bottle A”",
+      "equipment": "chart"
+    },
+    {
+      "id": "from-b",
+      "name": "Chart “Bottle B”",
+      "equipment": "chart"
+    },
+    {
+      "id": "from-plates",
+      "name": "Chart “The plates”",
+      "equipment": "chart"
+    },
+    {
+      "id": "yellow-card",
+      "name": "Card “Yellow germ”",
+      "equipment": "card"
+    },
+    {
+      "id": "model",
+      "name": "Bacterium",
+      "equipment": "study-model",
+      "model": "bacterium"
+    }
+  ],
+  "stages": [
+    {
+      "id": "streak-stage",
+      "title": "Streak",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "goggles-on",
+          "instruction": "Put on the goggles.",
+          "action": "wear",
+          "target": "goggles",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are at the entrance."
+        },
+        {
+          "id": "flame-on",
+          "instruction": "Light the gas burner.",
+          "action": "switch-on",
+          "target": "burner",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Put on the goggles first."
+        },
+        {
+          "id": "glow-one",
+          "instruction": "Hold the wire loop in the flame.",
+          "action": "use",
+          "target": "burner",
+          "with": "loop",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The wire has to glow red.",
+          "feedback": "The flame must be on."
+        },
+        {
+          "id": "dip-a",
+          "instruction": "Dip the loop into Bottle A.",
+          "action": "use",
+          "target": "bottle-a",
+          "with": "loop",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Glow the loop first, and let it cool.",
+          "feedback": "Did the loop come straight from the flame?"
+        },
+        {
+          "id": "streak-one",
+          "instruction": "Streak the plate “Bottle A”.",
+          "action": "use",
+          "target": "streak-a",
+          "with": "loop",
+          "check": {
+            "type": "equals",
+            "property": "way",
+            "value": "streaked"
+          },
+          "hint": "The loop must hold a drop of Bottle A.",
+          "feedback": "Dip the loop into Bottle A first."
+        },
+        {
+          "id": "glow-two",
+          "instruction": "Glow the loop again.",
+          "action": "use",
+          "target": "burner",
+          "with": "loop",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It still holds germs from Bottle A.",
+          "feedback": "The flame must be on."
+        },
+        {
+          "id": "dip-b",
+          "instruction": "Dip the loop into Bottle B.",
+          "action": "use",
+          "target": "bottle-b",
+          "with": "loop",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Glow the loop first, and let it cool.",
+          "feedback": "Did the loop come straight from the flame?"
+        },
+        {
+          "id": "streak-two",
+          "instruction": "Streak the plate “Bottle B”.",
+          "action": "use",
+          "target": "streak-b",
+          "with": "loop",
+          "check": {
+            "type": "equals",
+            "property": "way",
+            "value": "streaked"
+          },
+          "hint": "The loop must hold a drop of Bottle B.",
+          "feedback": "Dip the loop into Bottle B first."
+        },
+        {
+          "id": "glow-three",
+          "instruction": "Glow the loop once more, so that nothing alive is left on it.",
+          "action": "use",
+          "target": "burner",
+          "with": "loop",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Clean work goes in both directions.",
+          "feedback": "The flame must be on."
+        },
+        {
+          "id": "flame-off",
+          "instruction": "Switch the burner off.",
+          "action": "switch-off",
+          "target": "burner",
+          "check": {
+            "type": "done"
+          },
+          "hint": "You do not need the flame any more."
+        }
+      ]
+    },
+    {
+      "id": "thin-stage",
+      "title": "Thin",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "thin-three",
+          "instruction": "Set the pipette to a dilution of 3 steps.",
+          "action": "set",
+          "target": "pipette",
+          "check": {
+            "type": "equals",
+            "property": "dilution",
+            "value": 3
+          },
+          "hint": "Each step thins the liquid ten times.",
+          "feedback": "Set the dilution to 3."
+        },
+        {
+          "id": "take-three",
+          "instruction": "Use the pipette on Bottle A.",
+          "action": "use",
+          "target": "bottle-a",
+          "with": "pipette",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It takes a clean tip each time.",
+          "feedback": "Take the liquid from Bottle A."
+        },
+        {
+          "id": "spread-three",
+          "instruction": "Spread it on the plate “1/1,000”.",
+          "action": "use",
+          "target": "plate-three",
+          "with": "pipette",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It puts 0.1 mL on the plate.",
+          "feedback": "The pipette must hold some of Bottle A."
+        },
+        {
+          "id": "thin-four",
+          "instruction": "Set the pipette to a dilution of 4 steps.",
+          "action": "set",
+          "target": "pipette",
+          "check": {
+            "type": "equals",
+            "property": "dilution",
+            "value": 4
+          },
+          "hint": "Each step thins the liquid ten times.",
+          "feedback": "Set the dilution to 4."
+        },
+        {
+          "id": "take-four",
+          "instruction": "Use the pipette on Bottle A.",
+          "action": "use",
+          "target": "bottle-a",
+          "with": "pipette",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It takes a clean tip each time.",
+          "feedback": "Take the liquid from Bottle A."
+        },
+        {
+          "id": "spread-four",
+          "instruction": "Spread it on the plate “1/10,000”.",
+          "action": "use",
+          "target": "plate-four",
+          "with": "pipette",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It puts 0.1 mL on the plate.",
+          "feedback": "The pipette must hold some of Bottle A."
+        },
+        {
+          "id": "thin-five",
+          "instruction": "Set the pipette to a dilution of 5 steps.",
+          "action": "set",
+          "target": "pipette",
+          "check": {
+            "type": "equals",
+            "property": "dilution",
+            "value": 5
+          },
+          "hint": "Each step thins the liquid ten times.",
+          "feedback": "Set the dilution to 5."
+        },
+        {
+          "id": "take-five",
+          "instruction": "Use the pipette on Bottle A.",
+          "action": "use",
+          "target": "bottle-a",
+          "with": "pipette",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It takes a clean tip each time.",
+          "feedback": "Take the liquid from Bottle A."
+        },
+        {
+          "id": "spread-five",
+          "instruction": "Spread it on the plate “1/100,000”.",
+          "action": "use",
+          "target": "plate-five",
+          "with": "pipette",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It puts 0.1 mL on the plate.",
+          "feedback": "The pipette must hold some of Bottle A."
+        }
+      ]
+    },
+    {
+      "id": "grow-stage",
+      "title": "Grow",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "streak-a-in",
+          "instruction": "Put the plate “Bottle A” into the incubator.",
+          "action": "place",
+          "target": "streak-a",
+          "to": "incubator",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is on the bench.",
+          "feedback": "The incubator has room for six plates."
+        },
+        {
+          "id": "streak-b-in",
+          "instruction": "Put the plate “Bottle B” into the incubator.",
+          "action": "place",
+          "target": "streak-b",
+          "to": "incubator",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is on the bench.",
+          "feedback": "The incubator has room for six plates."
+        },
+        {
+          "id": "empty-plate-in",
+          "instruction": "Put the plate “Empty” into the incubator.",
+          "action": "place",
+          "target": "empty-plate",
+          "to": "incubator",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is on the bench.",
+          "feedback": "The incubator has room for six plates."
+        },
+        {
+          "id": "plate-three-in",
+          "instruction": "Put the plate “1/1,000” into the incubator.",
+          "action": "place",
+          "target": "plate-three",
+          "to": "incubator",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is on the bench.",
+          "feedback": "The incubator has room for six plates."
+        },
+        {
+          "id": "plate-four-in",
+          "instruction": "Put the plate “1/10,000” into the incubator.",
+          "action": "place",
+          "target": "plate-four",
+          "to": "incubator",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is on the bench.",
+          "feedback": "The incubator has room for six plates."
+        },
+        {
+          "id": "plate-five-in",
+          "instruction": "Put the plate “1/100,000” into the incubator.",
+          "action": "place",
+          "target": "plate-five",
+          "to": "incubator",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is on the bench.",
+          "feedback": "The incubator has room for six plates."
+        },
+        {
+          "id": "set-warm",
+          "instruction": "Set the incubator to 37 °C.",
+          "action": "set",
+          "target": "incubator",
+          "check": {
+            "type": "equals",
+            "property": "temperature",
+            "value": 37
+          },
+          "hint": "It is one of its settings.",
+          "feedback": "Set the temperature to 37."
+        },
+        {
+          "id": "set-hours",
+          "instruction": "Set the time to 24 hours.",
+          "action": "set",
+          "target": "incubator",
+          "check": {
+            "type": "equals",
+            "property": "hours",
+            "value": 24
+          },
+          "hint": "Do this last, when all plates are in.",
+          "feedback": "Set the hours to 24."
+        }
+      ]
+    },
+    {
+      "id": "read-stage",
+      "title": "Read",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-three",
+          "instruction": "Look closely at the plate “1/1,000”.",
+          "action": "inspect",
+          "target": "plate-three",
+          "check": {
+            "type": "equals",
+            "property": "too-many",
+            "value": true
+          },
+          "hint": "Can you count it?",
+          "feedback": "Has it been in the incubator for a day?"
+        },
+        {
+          "id": "count-four",
+          "instruction": "Count the colonies on the plate “1/10,000”.",
+          "action": "measure",
+          "target": "plate-four",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "colonies",
+            "min": 30,
+            "max": 50
+          },
+          "hint": "Use the data logger.",
+          "feedback": "Check the dilution of this plate, and the settings of the incubator."
+        },
+        {
+          "id": "count-five",
+          "instruction": "Count the colonies on the plate “1/100,000”.",
+          "action": "measure",
+          "target": "plate-five",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "colonies",
+            "min": 1,
+            "max": 10
+          },
+          "hint": "Use the data logger.",
+          "feedback": "Check the dilution of this plate, and the settings of the incubator."
+        },
+        {
+          "id": "set-millions",
+          "instruction": "Set the line “Millions in 1 mL” to your result for Bottle A.",
+          "action": "set",
+          "target": "per-ml-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 3.3,
+            "max": 3.5
+          },
+          "hint": "Use the plate with 30 to 300 colonies. Divide by 0.1 mL, and undo the thinning.",
+          "feedback": "Colonies ÷ 0.1 × 10,000. Then write it in millions."
+        },
+        {
+          "id": "others-empty",
+          "instruction": "Count the other germs on the plate “Empty”.",
+          "action": "measure",
+          "target": "empty-plate",
+          "with": "logger",
+          "check": {
+            "type": "equals",
+            "property": "other-colonies",
+            "value": 0
+          },
+          "hint": "Choose the colonies of another kind on the data logger.",
+          "feedback": "Choose the colonies of another kind."
+        },
+        {
+          "id": "others-a",
+          "instruction": "Count the other germs on the plate “Bottle A”.",
+          "action": "measure",
+          "target": "streak-a",
+          "with": "logger",
+          "check": {
+            "type": "equals",
+            "property": "other-colonies",
+            "value": 0
+          },
+          "hint": "Choose the colonies of another kind on the data logger.",
+          "feedback": "If there are some, a loop skipped the flame."
+        },
+        {
+          "id": "others-b",
+          "instruction": "Count the other germs on the plate “Bottle B”.",
+          "action": "measure",
+          "target": "streak-b",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "other-colonies",
+            "min": 1,
+            "max": 20
+          },
+          "hint": "Choose the colonies of another kind on the data logger.",
+          "feedback": "Has this plate been in the incubator for a day?"
+        },
+        {
+          "id": "judge-source",
+          "instruction": "Put the card “Yellow germ” on the chart of its source.",
+          "action": "place",
+          "target": "yellow-card",
+          "to": "from-b",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which plates are clean, and which one is not?",
+          "feedback": "The empty plate rules out the plates. What did the bad one touch that the others did not?"
+        }
+      ]
+    },
+    {
+      "id": "model-stage",
+      "title": "The model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-model",
+          "instruction": "Cut the model open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cutaway."
+        },
+        {
+          "id": "ring-step",
+          "instruction": "Set the step that shows the extra rings of DNA.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "It comes after the step about the missing nucleus.",
+          "feedback": "In this step, two small rings stand out."
+        },
+        {
+          "id": "find-rings",
+          "instruction": "Look closely at the plasmids.",
+          "action": "inspect",
+          "target": "model-plasmids",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are the two small, pink rings.",
+          "feedback": "They lie beside the long, blue thread.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "flame-without-goggles",
+      "name": "A flame and germs without goggles",
+      "severity": "caution",
+      "teaching": "Put on the goggles before you light the burner. Drops can splash from a loop in the flame.",
+      "sources": ["teaching-labs"],
+      "rule": {
+        "type": "require-before",
+        "step": "goggles-on",
+        "before": "flame-on"
+      }
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0,
+      "safety": 0.2,
+      "time": 0
+    },
+    "targetMinutes": 40,
+    "passScore": 0.7
+  },
+  "sources": ["plating", "teaching-labs", "meat-lab"]
+}
