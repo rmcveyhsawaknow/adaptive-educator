@@ -742,17 +742,20 @@ describe('the lab of A closer look at stories', () => {
     expect(session.isDone('put-friends')).toBe(true)
   })
 
-  it('asks for the line that proves it when another line is marked', async () => {
-    const { session, upTo, act, attempt } = await lab()
-    upTo('mark-proud')
-    act('highlighter', 'pick-up')
-    act('line-word', 'mark', 'highlighter')
-    expect(session.isDone('mark-proud')).toBe(false)
-    expect(session.feedback?.kind).toBe('miss')
+  it('does not end while a line that proves nothing lies on a chart', async () => {
+    const { session, world, upTo, act, attempt } = await lab()
+    upTo('prove-proud')
+    act('proud', 'place', 'line-word')
+    expect(session.isDone('prove-proud')).toBe(false)
+    expect(session.feedback).toMatchObject({
+      kind: 'miss',
+      text: expect.stringMatching(/^Look only at the cards that begin with “Line”/),
+    })
+    attempt('prove-proud')
+    attempt('prove-like')
     expect(session.result).toBeFalsy()
-    act('line-word', 'mark', 'highlighter')
-    attempt('mark-proud')
-    attempt('mark-friends')
+    act('line-word', 'pick-up')
+    world.perform('put-back:line-word')
     expect(session.result).toBeTruthy()
   })
 })
@@ -786,16 +789,20 @@ describe('the lab of A closer look at facts', () => {
     expect(session.feedback?.kind).toBe('miss')
   })
 
-  it('asks again when a plain fact is marked as a view', async () => {
-    const { session, upTo, act, attempt } = await lab()
-    upTo('mark-view')
-    act('highlighter', 'pick-up')
-    act('line-males', 'mark', 'highlighter')
-    expect(session.isDone('mark-view')).toBe(false)
-    expect(session.feedback?.kind).toBe('miss')
-    act('line-males', 'mark', 'highlighter')
-    attempt('mark-view')
-    attempt('mark-cause')
+  it('does not end while a plain fact lies on the chart for the view', async () => {
+    const { session, world, upTo, act, attempt } = await lab()
+    upTo('put-view')
+    act('view', 'place', 'line-males')
+    expect(session.isDone('put-view')).toBe(false)
+    expect(session.feedback).toMatchObject({
+      kind: 'miss',
+      text: expect.stringMatching(/^Look only at the cards that begin with “Line”/),
+    })
+    attempt('put-view')
+    attempt('put-cause')
+    expect(session.result).toBeFalsy()
+    act('line-males', 'pick-up')
+    world.perform('put-back:line-males')
     expect(session.result).toBeTruthy()
   })
 })
