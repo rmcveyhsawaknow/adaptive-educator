@@ -24,23 +24,38 @@
         "src": "media/add-columns.svg",
         "alt": "48,675 and 27,348 in columns, ones under ones. Small 1s above the tens, hundreds, thousands and ten thousands. Below the line: 76,023."
       },
-      "body": "Write the numbers in **columns**: ones under ones, tens under tens. Start with the ones. 5 + 8 = 13. Write the 3. The 13 has one ten, so write a small 1 above the tens. Then go on, one column at a time."
+      "body": "Write the numbers in **columns**: ones under ones, tens under tens. Start with the ones. 5 + 8 = 13. Write the 3. The 13 has one ten, so write a small 1 above the tens."
+    },
+    {
+      "id": "plus",
+      "type": "example",
+      "title": "Column by column",
+      "problem": "Go on with 48,675 + 27,348, one column at a time.",
+      "work": [
+        "Tens: 7 + 4 + 1 = 12. Write 2, and 1 goes to the hundreds.",
+        "Hundreds: 6 + 3 + 1 = 10. Write 0, and 1 goes to the thousands.",
+        "Thousands: 8 + 7 + 1 = 16. Write 6, and 1 goes to the ten thousands.",
+        "Ten thousands: 4 + 2 + 1 = 7."
+      ],
+      "answer": "48,675 + 27,348 = 76,023."
     },
     {
       "id": "carry",
       "type": "text",
       "title": "Ten of one place",
-      "body": "Why does the small 1 go to the next column? Ten ones make one ten. Ten tens make one hundred. It is the same at each place. So a column never holds more than 9."
+      "body": "Why does the small 1 go to the next column? Ten ones make one ten. Ten tens make one hundred. It is the same at each place. So you write only one digit in each place."
     },
     {
       "id": "minus",
       "type": "example",
       "title": "Take away across zeros",
-      "problem": "What is 50,302 − 18,746?",
+      "problem": "**Subtract** means take away. What is 50,302 − 18,746?",
       "work": [
-        "Ones: 2 is less than 6, and there are no tens. Take 1 hundred. It is 10 tens. Leave 9 tens, and use 1 ten as 10 ones. 12 − 6 = 6.",
+        "Ones: 2 is less than 6, and there are no tens. So trade 1 hundred for 10 tens.",
+        "Leave 9 tens, and trade 1 ten for 10 ones. 12 − 6 = 6.",
         "Tens: 9 − 4 = 5.",
-        "Hundreds: 2 are left. There are no thousands, so take 1 ten thousand. Leave 9 thousands, and use 1 as 10 hundreds. 12 − 7 = 5.",
+        "Hundreds: 2 are left, and there are no thousands. Trade 1 ten thousand for 10 thousands.",
+        "Leave 9 thousands, and trade 1 for 10 hundreds. 12 − 7 = 5.",
         "Thousands: 9 − 8 = 1. Ten thousands: 4 − 1 = 3."
       ],
       "answer": "50,302 − 18,746 = 31,556."
@@ -89,19 +104,23 @@
           "id": "two-farms",
           "type": "numeric",
           "skills": ["math.place-value.add-sub-large"],
-          "prompt": "One farm picks 24,315 apples. Another farm picks 13,482 apples. How many is that in all?",
-          "answer": 37797,
+          "prompt": "One farm picks 24,365 apples. Another farm picks 13,482 apples. How many is that in all?",
+          "answer": 37847,
           "hints": [
             {
               "text": "Write one number under the other. Start with the ones.",
               "cost": 0.25
             }
           ],
-          "explanation": "5 + 2 = 7, 1 + 8 = 9, 3 + 4 = 7, 4 + 3 = 7 and 2 + 1 = 3.",
+          "explanation": "5 + 2 = 7. 6 + 8 = 14: write 4, and 1 goes to the hundreds. 3 + 4 + 1 = 8. 4 + 3 = 7. 2 + 1 = 3.",
           "difficulty": -1.1,
           "mistakes": [
             {
-              "answer": 10833,
+              "answer": 37747,
+              "feedback": "6 tens and 8 tens are 14 tens. The 1 goes to the hundreds."
+            },
+            {
+              "answer": 10883,
               "feedback": "You took away. The story asks for both farms together."
             }
           ]
@@ -127,7 +146,7 @@
             },
             {
               "answer": 104618,
-              "feedback": "You added. Take 4,618 away."
+              "feedback": "That is more than 100,000. Take 4,618 away. First trade the 1 for smaller places."
             }
           ]
         }
@@ -145,7 +164,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next: numbers so large that writing all their zeros is no fun."
+      "body": "Next: numbers so large that it takes a long time to write all the zeros."
     }
   ]
 }

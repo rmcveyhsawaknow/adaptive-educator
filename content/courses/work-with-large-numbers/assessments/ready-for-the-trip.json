@@ -3,7 +3,7 @@
   "id": "ready-for-the-trip",
   "minutes": 25,
   "title": "Show what you can do",
-  "summary": "Nineteen questions about large numbers, decimals and units.",
+  "summary": "Twenty-one questions about large numbers, decimals and units.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -51,23 +51,27 @@
       "id": "check-add",
       "type": "numeric",
       "skills": ["math.place-value.add-sub-large"],
-      "prompt": "A town has 52,380 people. The next town has 16,455. How many people is that in all?",
-      "answer": 68835,
+      "prompt": "A town has 52,780 people. The next town has 16,455. How many people is that in all?",
+      "answer": 69235,
       "hints": [
         {
           "text": "Write ones under ones.",
           "cost": 0.25
         }
       ],
-      "explanation": "0 + 5 = 5. 8 + 5 = 13: write 3, and 1 goes to the hundreds. 3 + 4 + 1 = 8. 2 + 6 = 8. 5 + 1 = 6.",
+      "explanation": "0 + 5 = 5. 8 + 5 = 13: write 3, and 1 goes to the hundreds. 7 + 4 + 1 = 12: write 2, and 1 goes to the thousands. 2 + 6 + 1 = 9. 5 + 1 = 6.",
       "difficulty": -1.1,
       "mistakes": [
         {
-          "answer": 68735,
+          "answer": 68135,
+          "feedback": "You left out the small 1s. Ten of one place make one of the next."
+        },
+        {
+          "answer": 69135,
           "feedback": "8 tens and 5 tens are 13 tens. The 1 goes to the hundreds."
         },
         {
-          "answer": 35925,
+          "answer": 36325,
           "feedback": "You took away. The question asks for both towns together."
         }
       ]
@@ -92,6 +96,10 @@
           "feedback": "You took the smaller digit from the larger one in each column. Take from the place on the left when the top digit is too small."
         },
         {
+          "answer": 47337,
+          "feedback": "You used 1 hundred for the tens. So only 3 hundreds are left."
+        },
+        {
           "answer": 57237,
           "feedback": "You used 1 ten thousand for the thousands. So only 6 ten thousands are left."
         }
@@ -113,6 +121,10 @@
       "difficulty": -0.1,
       "mistakes": [
         {
+          "answer": 171446,
+          "feedback": "You took the smaller digit from the larger one in each column. Take from the place on the left when the top digit is too small."
+        },
+        {
           "answer": 226526,
           "feedback": "You added both years. “How many fewer” asks for the difference."
         }
@@ -122,21 +134,21 @@
       "id": "check-power",
       "type": "choice",
       "skills": ["math.place-value.powers-of-ten"],
-      "prompt": "Which number is the same as $10^5$?",
+      "prompt": "Which number is the same as $10^{6}$?",
       "options": [
         {
           "id": "a",
-          "text": "50",
-          "feedback": "You did 10 × 5. The 5 tells how many tens you multiply."
+          "text": "60",
+          "feedback": "You did 10 × 6. The 6 tells how many tens you multiply."
         },
         {
           "id": "b",
-          "text": "100,000"
+          "text": "1,000,000"
         },
         {
           "id": "c",
-          "text": "500,000",
-          "feedback": "The first digit is 1, because 10 × 10 is 100."
+          "text": "100,000",
+          "feedback": "That is $10^{5}$. It has one ten too few."
         }
       ],
       "answer": "b",
@@ -146,31 +158,31 @@
           "cost": 0.25
         }
       ],
-      "explanation": "10 × 10 × 10 × 10 × 10 = 100,000. Five tens, five zeros.",
+      "explanation": "Six tens, six zeros: 1,000,000. That is one million.",
       "difficulty": -0.5
     },
     {
       "id": "check-same-3400",
       "type": "multi",
       "skills": ["math.place-value.powers-of-ten"],
-      "prompt": "Which ones equal 3,400? Pick every right answer.",
+      "prompt": "Which of these equal 3,400? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "3.4 × $10^3$"
+          "text": "3.4 × $10^{3}$"
         },
         {
           "id": "b",
-          "text": "0.34 × $10^3$",
+          "text": "0.34 × $10^{3}$",
           "feedback": "The digits move three places. That gives 340."
         },
         {
           "id": "c",
-          "text": "34 × $10^2$"
+          "text": "34 × $10^{2}$"
         },
         {
           "id": "d",
-          "text": "340 × $10^2$",
+          "text": "340 × $10^{2}$",
           "feedback": "The digits move two places. That gives 34,000."
         }
       ],
@@ -188,24 +200,28 @@
       "id": "check-times-power",
       "type": "numeric",
       "skills": ["math.place-value.powers-of-ten"],
-      "prompt": "What is 0.72 × $10^3$?",
-      "answer": 720,
+      "prompt": "What is 0.72 × $10^{4}$?",
+      "answer": 7200,
       "hints": [
         {
           "text": "How many places does each digit move?",
           "cost": 0.25
         }
       ],
-      "explanation": "Each digit moves three places to the left. 7 tenths turn into 7 hundreds, and 2 hundredths turn into 2 tens.",
+      "explanation": "Each digit moves four places to the left. 7 tenths turn into 7 thousands, and 2 hundredths turn into 2 hundreds.",
       "difficulty": 0,
       "mistakes": [
         {
-          "answer": 72,
-          "feedback": "The digits moved two places. The exponent is 3."
+          "answer": 720,
+          "feedback": "The digits moved three places. The exponent is 4."
         },
         {
-          "answer": 7200,
-          "feedback": "The digits moved four places. The exponent is 3."
+          "answer": 72000,
+          "feedback": "The digits moved five places. The exponent is 4."
+        },
+        {
+          "answer": 28.8,
+          "feedback": "That is 0.72 × 40. The 4 tells how many tens you multiply."
         },
         {
           "answer": 0.72,
@@ -214,10 +230,41 @@
       ]
     },
     {
+      "id": "check-why-moves",
+      "type": "choice",
+      "skills": ["math.place-value.powers-of-ten"],
+      "prompt": "5.26 × $10^{2}$ = 526. Why are there no digits after the point any more?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Two zeros were put at the end of the number",
+          "feedback": "5.2600 is still 5.26. What happens to the worth of each digit?"
+        },
+        {
+          "id": "b",
+          "text": "Multiplying takes the point away",
+          "feedback": "5.26 × 10 is 52.6, and that still has a point."
+        },
+        {
+          "id": "c",
+          "text": "Each digit is worth 100 times as much"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What was the 6 worth before? What is it worth now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The 6 hundredths turn into 6 ones. So all digits now stand in the ones place or to the left of it.",
+      "difficulty": 0.2
+    },
+    {
       "id": "check-divide-power",
       "type": "numeric",
       "skills": ["math.place-value.powers-of-ten"],
-      "prompt": "What is 5,160 ÷ $10^2$?",
+      "prompt": "What is 5,160 ÷ $10^{2}$?",
       "answer": 51.6,
       "hints": [
         {
@@ -237,6 +284,10 @@
           "feedback": "The digits moved one place. The exponent is 2."
         },
         {
+          "answer": 258,
+          "feedback": "That is 5,160 ÷ 20. $10^{2}$ is 10 × 10 = 100."
+        },
+        {
           "answer": 516000,
           "feedback": "You multiplied. Dividing makes this number smaller."
         }
@@ -246,20 +297,24 @@
       "id": "check-tenth",
       "type": "numeric",
       "skills": ["math.place-value.round-decimals"],
-      "prompt": "Round 12.38 to the nearest tenth.",
+      "prompt": "Round 12.438 to the nearest tenth.",
       "answer": 12.4,
       "hints": [
         {
-          "text": "Look at the hundredths digit.",
+          "text": "Look at one digit only: the hundredths.",
           "cost": 0.25
         }
       ],
-      "explanation": "The digit after the tenths is 8. So the 3 goes up to 4.",
+      "explanation": "The digit after the tenths is 3. So the 4 stays.",
       "difficulty": -0.5,
       "mistakes": [
         {
-          "answer": 12.3,
-          "feedback": "The hundredths digit is 8. So the 3 goes up."
+          "answer": 12.5,
+          "feedback": "The hundredths digit is 3. So the 4 stays."
+        },
+        {
+          "answer": 12.44,
+          "feedback": "That is the nearest hundredth."
         },
         {
           "answer": 12,
@@ -279,7 +334,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "0.845 is just in the middle between 0.84 and 0.85. A number in the middle goes up.",
+      "explanation": "0.845 is exactly in the middle between 0.84 and 0.85. A number in the middle goes up.",
       "difficulty": 0,
       "mistakes": [
         {
@@ -331,7 +386,7 @@
       "answer": 13536,
       "hints": [
         {
-          "text": "Two rows: 423 × 2 and 423 × 30.",
+          "text": "What does the 3 in 32 stand for?",
           "cost": 0.25
         }
       ],
@@ -356,7 +411,7 @@
       "answer": 51595,
       "hints": [
         {
-          "text": "What is 607 × 5? What is 607 × 80?",
+          "text": "What does the 8 in 85 stand for?",
           "cost": 0.25
         }
       ],
@@ -394,7 +449,11 @@
       "mistakes": [
         {
           "answer": 37800,
-          "feedback": "You sold the seats of the helpers, too."
+          "feedback": "You also sold the helpers’ seats."
+        },
+        {
+          "answer": 13460,
+          "feedback": "Your second row is 1,346 × 2. But the 2 stands for 20."
         },
         {
           "answer": 37796,
@@ -428,6 +487,35 @@
       ]
     },
     {
+      "id": "check-box-part",
+      "type": "numeric",
+      "skills": ["math.place-value.divide-two-digits"],
+      "prompt": "The picture shows 864 ÷ 36. The first part is 20 wide. How wide is the second part?",
+      "image": {
+        "src": "media/box-36.svg",
+        "alt": "A box 36 high. The first part is 20 wide and holds 720. The second part holds 144, and a question mark shows how wide it is."
+      },
+      "answer": 4,
+      "hints": [
+        {
+          "text": "How many times does 36 fit into 144?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "36 × 20 = 720. 864 − 720 = 144 are left. 36 × 4 = 144. So 864 ÷ 36 = 24.",
+      "difficulty": -0.1,
+      "mistakes": [
+        {
+          "answer": 24,
+          "feedback": "That is how wide the whole box is. How wide is the second part?"
+        },
+        {
+          "answer": 144,
+          "feedback": "That is how much the second part holds. How wide is it?"
+        }
+      ]
+    },
+    {
       "id": "check-share",
       "type": "numeric",
       "skills": ["math.place-value.divide-two-digits"],
@@ -452,7 +540,7 @@
         },
         {
           "answer": 33,
-          "feedback": "46 × 33 = 1,518. 46 are left. That is one more."
+          "feedback": "46 × 33 = 1,518. 46 are left. That is enough for one more group."
         }
       ]
     },
@@ -468,12 +556,12 @@
           "cost": 0.25
         }
       ],
-      "explanation": "52 × 57 = 2,964. 3,000 − 2,964 = 36. That is less than 52, so the machine stops.",
+      "explanation": "52 × 50 = 2,600, and 400 are left. 52 × 7 = 364, and 400 − 364 = 36. That is less than 52, so the machine stops.",
       "difficulty": 0.5,
       "mistakes": [
         {
           "answer": 57,
-          "feedback": "That is how many bags get full. How many screws are left?"
+          "feedback": "That is how many bags are filled. How many screws are left?"
         },
         {
           "answer": 88,
@@ -494,7 +582,7 @@
       "unit": "cm",
       "hints": [
         {
-          "text": "How many centimeters are 3.2 m?",
+          "text": "How many centimeters are in 3.2 m?",
           "cost": 0.25
         }
       ],
@@ -511,7 +599,7 @@
         },
         {
           "answer": 8,
-          "feedback": "3.2 m are 320 cm, not 32 cm."
+          "feedback": "3.2 m is 320 cm, not 32 cm."
         }
       ]
     },
@@ -553,7 +641,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "3 gallons are 12 quarts. 12 − 1 = 11 quarts go into jars. 11 × 2 = 22 pints.",
+      "explanation": "3 gallons are 12 quarts. 12 − 1 = 11, so 11 quarts go into jars. 11 × 2 = 22 pints.",
       "difficulty": 0.5,
       "mistakes": [
         {
