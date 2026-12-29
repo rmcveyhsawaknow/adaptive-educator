@@ -11,7 +11,7 @@
   "skills": ["science.forces.newtons-second", "science.forces.momentum", "science.waves.wave-equation"],
   "difficulty": 2.3,
   "sources": ["os-second", "os-conserve", "os-impulse", "os-wave", "cfr"],
-  "goal": "Do parts 1 to 4 in order. The helmet is on its own stand. The number lines are on the work table.\n\n1. *Push.* The box has a mass of 2 kg. Rough wood holds back 3 N. Which push from the left gives it an acceleration of 2.5 m/s²? Set the line “Push” to your answer. Then choose rough wood, and set the push from the left. The push from the right stays 0.\n2. *Crash.* Use clay as bumpers. The red cart: 1.5 kg at 2 m/s. The blue cart: 2 kg, and it goes to the left. How fast must the blue one be, so that both carts stand still after the crash? Set all of this, and look closely at the track.\n3. *Protect.* Cut the helmet open. Look closely at the whole thick layer that makes the stop longer, and not at its beads. Set the step in which this layer is crushed and the momentum shrinks. Then set the speed at which the head has 20 kg m/s to lose.\n4. *Shake.* Use the loose spring. On it, waves run at 2 m/s. Set how often it shakes, so that each wave is 0.8 m long, and look closely at it. On the tight spring, waves run at 4 m/s. How long is a wave there, with the *same* frequency? Set the line “Wavelength” to your answer. Then change to the tight spring, and look closely at it.",
+  "goal": "Do parts 1 to 4 in order. The helmet is on its own stand. The number lines are on the work table.\n\n1. *Push.* The box has a mass of 2 kg. Rough wood holds back 3 N. Which push from the left gives it an acceleration of 2.5 m/s²? Set the line “Push” to your answer. Then choose rough wood, and set the push from the left. The push from the right stays 0. Look closely at the box.\n2. *Crash.* Use clay as bumpers. The red cart: 1.5 kg at 2 m/s. The blue cart: 2 kg, and it goes to the left. How fast must the blue one be, so that both carts stand still after the crash? Set all of this, and look closely at the track.\n3. *Protect.* Cut the helmet open. Look closely at the whole thick layer that makes the stop longer, and not at its beads. Set the step in which this layer is crushed and the momentum shrinks. Then set the speed at which the head has 20 kg m/s to lose.\n4. *Shake.* Use the loose spring. On it, waves run at 2 m/s. Set how often it shakes, so that each wave is 0.8 m long, and look closely at it. On the tight spring, waves run at 4 m/s. How long is a wave there, with the *same* frequency? Set the line “Wavelength” to your answer. Then change to the tight spring, and look closely at it.",
   "materials": [
     {
       "id": "box",
@@ -104,6 +104,39 @@
           },
           "hint": "Leave the push from the right at 0.",
           "feedback": "Read the acceleration of the box: it should be 2.5 m/s². The push from the right should be 0. Is your push large enough?"
+        },
+        {
+          "id": "look-push",
+          "instruction": "Look closely at the box. Is its acceleration 2.5 m/s²?",
+          "action": "inspect",
+          "target": "box",
+          "check": {
+            "type": "equals",
+            "property": "acceleration",
+            "value": 2.5
+          },
+          "hint": "Read what the box says about its acceleration.",
+          "feedback": "The acceleration should be 2.5 m/s². Change the push from the left.",
+          "given": [
+            {
+              "target": "box",
+              "check": {
+                "type": "equals",
+                "property": "ground",
+                "value": "rough-wood"
+              },
+              "feedback": "Set the ground to rough wood."
+            },
+            {
+              "target": "box",
+              "check": {
+                "type": "equals",
+                "property": "from-right",
+                "value": 0
+              },
+              "feedback": "Set the push from the right to 0."
+            }
+          ]
         }
       ]
     },
@@ -373,10 +406,13 @@
           "action": "inspect",
           "target": "spring",
           "check": {
-            "type": "done"
+            "type": "range",
+            "property": "wavelength",
+            "min": 1.59,
+            "max": 1.61
           },
           "hint": "Look closely at the long spring.",
-          "feedback": "Look closely at the long spring."
+          "feedback": "The wave should be as long as on your line. Is the frequency still 2.5, and the spring tight?"
         }
       ]
     }

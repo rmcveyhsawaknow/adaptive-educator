@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["math.functions.derivatives", "math.functions.limits"],
   "difficulty": 2.6,
-  "goal": "You test a model rocket and look at the water in a harbor. Do parts 1 to 4 in order. The curves on the graphs are finished: only move the line that touches them.\n\n1. The graph “Rocket” shows its height in meters over 6 seconds. From 1 second on, the average speeds are: 3 meters per second up to second 2, 3.5 up to 1.5, 3.9 up to 1.1, and 3.99 up to 1.01. Show the speed at exactly 1 second on the number line.\n2. Move the touching line on “Rocket” to the moment when the velocity is 0. Then move it to the moment when the velocity is −4.\n3. The graph “Harbor” shows the depth in feet over 12 hours. Move the touching line to the time when the water falls fastest. Then move it to low tide, when the slope is 0.\n4. Four cards say what a function does near x = 2. Put each one on “There is a limit” or “There is no limit”. Three more cards show a story. Put each one on “f′ is positive”, “f′ is 0” or “f′ is negative”.",
+  "goal": "You test a model rocket and look at the water in a harbor. Do parts 1 to 4 in order. The curves on the graphs are finished: only move the line that touches them.\n\n1. The graph “Rocket” shows its height in meters over 6 seconds. From 1 second on, the average speeds are: 3 meters per second up to second 2, 3.5 up to 1.5, 3.9 up to 1.1, and 3.99 up to 1.01. Show the speed at exactly 1 second on the number line.\n2. Move the touching line on “Rocket” to the moment when the velocity is 0, and look closely at the graph. Then move it to the moment when the velocity is −4, and look closely again.\n3. The graph “Harbor” shows the depth in feet over 12 hours. Move the touching line to the time when the water falls fastest, and look closely at the graph. Then move it to low tide, when the slope is 0, and look closely again.\n4. Four cards say what a function does near x = 2. Put each one on “There is a limit” or “There is no limit”. Three more cards show a story. Put each one on “f′ is positive”, “f′ is 0” or “f′ is negative”.",
   "materials": [
     {
       "id": "rocket",
@@ -277,7 +277,49 @@
             "value": 6
           },
           "hint": "Where does the curve go down most steeply?",
-          "feedback": "Move the line along the falling part. Where is it steepest?"
+          "feedback": "Did the curve move? Then set its middle back to 5, its height to 3 and its period to 12. Move the line along the falling part. Where is it steepest?"
+        },
+        {
+          "id": "harbor-fall-look",
+          "instruction": "Look closely at the graph “Harbor”. Does the touching line fall?",
+          "action": "inspect",
+          "target": "harbor",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 6
+          },
+          "hint": "The page tells you the slope of the touching line.",
+          "feedback": "Did the curve move? Then set its middle back to 5, its height to 3 and its period to 12. Move the line along the falling part. Where is it steepest?",
+          "given": [
+            {
+              "target": "harbor",
+              "check": {
+                "type": "equals",
+                "property": "middle",
+                "value": 5
+              },
+              "feedback": "Did the curve move? Then set its middle back to 5, its height to 3 and its period to 12. Then look again."
+            },
+            {
+              "target": "harbor",
+              "check": {
+                "type": "equals",
+                "property": "height",
+                "value": 3
+              },
+              "feedback": "Did the curve move? Then set its middle back to 5, its height to 3 and its period to 12. Then look again."
+            },
+            {
+              "target": "harbor",
+              "check": {
+                "type": "equals",
+                "property": "period",
+                "value": 12
+              },
+              "feedback": "Did the curve move? Then set its middle back to 5, its height to 3 and its period to 12. Then look again."
+            }
+          ]
         },
         {
           "id": "harbor-low",
@@ -290,7 +332,49 @@
             "value": 9
           },
           "hint": "There are two level places. Which one is low?",
-          "feedback": "The line is level at the top and at the bottom. Take the bottom."
+          "feedback": "Did the curve move? Then set its middle back to 5, its height to 3 and its period to 12. The line is level at the top and at the bottom. Take the bottom."
+        },
+        {
+          "id": "harbor-low-look",
+          "instruction": "Look closely at the graph “Harbor”. Is the touching line level now?",
+          "action": "inspect",
+          "target": "harbor",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 9
+          },
+          "hint": "The page tells you the slope of the touching line.",
+          "feedback": "Did the curve move? Then set its middle back to 5, its height to 3 and its period to 12. The line is level at the top and at the bottom. Take the bottom.",
+          "given": [
+            {
+              "target": "harbor",
+              "check": {
+                "type": "equals",
+                "property": "middle",
+                "value": 5
+              },
+              "feedback": "Did the curve move? Then set its middle back to 5, its height to 3 and its period to 12. Then look again."
+            },
+            {
+              "target": "harbor",
+              "check": {
+                "type": "equals",
+                "property": "height",
+                "value": 3
+              },
+              "feedback": "Did the curve move? Then set its middle back to 5, its height to 3 and its period to 12. Then look again."
+            },
+            {
+              "target": "harbor",
+              "check": {
+                "type": "equals",
+                "property": "period",
+                "value": 12
+              },
+              "feedback": "Did the curve move? Then set its middle back to 5, its height to 3 and its period to 12. Then look again."
+            }
+          ]
         }
       ]
     },
