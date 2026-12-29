@@ -1,0 +1,454 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "monday-at-the-vet",
+  "minutes": 30,
+  "title": "Monday at the vet",
+  "summary": "Rank the weak points of a small animal clinic, give each its fix, count what the layers let through, and handle an incident in order.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["computing.security.weak-points", "computing.security.layers", "computing.security.respond"],
+  "difficulty": 3.2,
+  "sources": ["nist-risk", "csf-small", "nist-pass", "nist-ir", "cisa-list"],
+  "goal": "The animal clinic Willow is made up. Do parts 1 to 4 in order.\n\n1. *Rank.* Risk = likely × harm, each from 1 to 5. Remote login with only a password: likely 5, harm 4. A hole in the X-ray program, inside only: likely 2, harm 5. Set the two lines to the risk numbers. Put the one that comes first on “Fix first”.\n2. *Fix.* Put one fix on each of the four weak points: the remote login, the account of someone who left, the waiting room Wi-Fi that reaches the server, and the hole in the X-ray program. One card is of no use here.\n3. *Layers.* 800 bad messages come in. The filter stops 95%. Of the rest, 10% are clicked. Set one line to how many get through the filter, and one to how many are clicked.\n4. *Incident.* On Monday, files on one computer are locked. Put the five steps on “Step 1” to “Step 5”. A strange login was on Wednesday at 8 p.m., and backups are made each day at 2 a.m. Put the last clean backup on “Use this backup”.",
+  "materials": [
+    {
+      "id": "l-login",
+      "name": "Line “Risk of the remote login”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 25,
+        "step": 1,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "l-xray",
+      "name": "Line “Risk of the X-ray program”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 25,
+        "step": 1,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "l-through",
+      "name": "Line “Through the filter”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "l-clicked",
+      "name": "Line “Clicked”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 20,
+        "step": 1,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "first",
+      "name": "Chart “Fix first”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "w-login",
+      "name": "Chart “Remote login with only a password”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "w-left",
+      "name": "Chart “Account of someone who left”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "w-wifi",
+      "name": "Chart “Waiting room Wi-Fi reaches the server”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "w-hole",
+      "name": "Chart “Hole in the X-ray program”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "one",
+      "name": "Chart “Step 1”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "two",
+      "name": "Chart “Step 2”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "three",
+      "name": "Chart “Step 3”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "four",
+      "name": "Chart “Step 4”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "five",
+      "name": "Chart “Step 5”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "backup",
+      "name": "Chart “Use this backup”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "r-login",
+      "name": "Card “The remote login”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-xray",
+      "name": "Card “The X-ray program”",
+      "equipment": "card"
+    },
+    {
+      "id": "f-factor",
+      "name": "Card “Add a security key”",
+      "equipment": "card"
+    },
+    {
+      "id": "f-close",
+      "name": "Card “Close the account”",
+      "equipment": "card"
+    },
+    {
+      "id": "f-zone",
+      "name": "Card “A zone of its own for guests”",
+      "equipment": "card"
+    },
+    {
+      "id": "f-update",
+      "name": "Card “Test and install the update”",
+      "equipment": "card"
+    },
+    {
+      "id": "f-change",
+      "name": "Card “A new password each month for all”",
+      "equipment": "card"
+    },
+    {
+      "id": "i-isolate",
+      "name": "Card “Take the computer off the network”",
+      "equipment": "card"
+    },
+    {
+      "id": "i-call",
+      "name": "Card “Call the people in the plan by phone”",
+      "equipment": "card"
+    },
+    {
+      "id": "i-door",
+      "name": "Card “Find the way in and close it”",
+      "equipment": "card"
+    },
+    {
+      "id": "i-restore",
+      "name": "Card “Restore the files”",
+      "equipment": "card"
+    },
+    {
+      "id": "i-learn",
+      "name": "Card “Meet and write down what to change”",
+      "equipment": "card"
+    },
+    {
+      "id": "b-wed",
+      "name": "Card “Backup of Wednesday, 2 a.m.”",
+      "equipment": "card"
+    },
+    {
+      "id": "b-thu",
+      "name": "Card “Backup of Thursday, 2 a.m.”",
+      "equipment": "card"
+    },
+    {
+      "id": "b-mon",
+      "name": "Card “Backup of Monday, 2 a.m.”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "rank-it",
+      "title": "Rank",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "k-login",
+          "instruction": "The clinic has a remote login with only a password. Likely: 5. Harm: 4. Set the line to its risk number.",
+          "action": "set",
+          "target": "l-login",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 20
+          },
+          "hint": "Multiply the two.",
+          "feedback": "5 × 4.",
+          "stays": true
+        },
+        {
+          "id": "k-xray",
+          "instruction": "The X-ray program has a hole, but it can only be reached from inside. Likely: 2. Harm: 5. Set the line to its risk number.",
+          "action": "set",
+          "target": "l-xray",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 10
+          },
+          "hint": "Multiply the two.",
+          "feedback": "2 × 5.",
+          "stays": true
+        },
+        {
+          "id": "k-first",
+          "instruction": "Which of the two comes first? Put its card on “Fix first”.",
+          "action": "place",
+          "target": "r-login",
+          "to": "first",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the two risk numbers.",
+          "feedback": "The larger number comes first, even if the harm of the other one is a little larger."
+        }
+      ]
+    },
+    {
+      "id": "fix-it",
+      "title": "Fix",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "x-login",
+          "instruction": "The remote login asks only for a password. Which fix takes away this weak point? Put the card on its chart.",
+          "action": "place",
+          "target": "f-factor",
+          "to": "w-login",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What exactly is the weak point? Which card takes away just this?",
+          "feedback": "A fix has to fit its weak point: a second factor for a stolen password, a closed account for someone who left, a zone for guests, an update for a hole."
+        },
+        {
+          "id": "x-left",
+          "instruction": "Someone left in spring, and the account still works. Which fix fits? Put the card on its chart.",
+          "action": "place",
+          "target": "f-close",
+          "to": "w-left",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What exactly is the weak point? Which card takes away just this?",
+          "feedback": "A fix has to fit its weak point: a second factor for a stolen password, a closed account for someone who left, a zone for guests, an update for a hole."
+        },
+        {
+          "id": "x-wifi",
+          "instruction": "Phones in the waiting room can reach the server. Which fix fits? Put the card on its chart.",
+          "action": "place",
+          "target": "f-zone",
+          "to": "w-wifi",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What exactly is the weak point? Which card takes away just this?",
+          "feedback": "A fix has to fit its weak point: a second factor for a stolen password, a closed account for someone who left, a zone for guests, an update for a hole."
+        },
+        {
+          "id": "x-hole",
+          "instruction": "The X-ray program has a known hole. Which fix fits? Put the card on its chart.",
+          "action": "place",
+          "target": "f-update",
+          "to": "w-hole",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What exactly is the weak point? Which card takes away just this?",
+          "feedback": "A fix has to fit its weak point: a second factor for a stolen password, a closed account for someone who left, a zone for guests, an update for a hole."
+        }
+      ]
+    },
+    {
+      "id": "layer-it",
+      "title": "Layers",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "m-through",
+          "instruction": "800 bad messages come in. The filter stops 95%. Set the line to how many get through.",
+          "action": "set",
+          "target": "l-through",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 40
+          },
+          "hint": "How many percent get through?",
+          "feedback": "5% of 800.",
+          "stays": true
+        },
+        {
+          "id": "m-clicked",
+          "instruction": "10% of the messages that got through are clicked. Set the line to how many that is.",
+          "action": "set",
+          "target": "l-clicked",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 4
+          },
+          "hint": "10% of what is left after the filter.",
+          "feedback": "10% of 40.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "monday",
+      "title": "Incident",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "i1",
+          "instruction": "On Monday, the files on one computer are locked. What comes first? Put the card on “Step 1”.",
+          "action": "place",
+          "target": "i-isolate",
+          "to": "one",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What must not happen in the next minutes? What must be done before the files come back?",
+          "feedback": "First stop the spread, then call the team, close the way in, restore from a checked backup, and learn at the end."
+        },
+        {
+          "id": "i2",
+          "instruction": "What comes next, so that others can help? Put the card on “Step 2”.",
+          "action": "place",
+          "target": "i-call",
+          "to": "two",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What must not happen in the next minutes? What must be done before the files come back?",
+          "feedback": "First stop the spread, then call the team, close the way in, restore from a checked backup, and learn at the end."
+        },
+        {
+          "id": "i3",
+          "instruction": "Nothing spreads any more, and the team is there. What comes third? Put the card on “Step 3”.",
+          "action": "place",
+          "target": "i-door",
+          "to": "three",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What must not happen in the next minutes? What must be done before the files come back?",
+          "feedback": "First stop the spread, then call the team, close the way in, restore from a checked backup, and learn at the end."
+        },
+        {
+          "id": "i4",
+          "instruction": "What comes fourth? Put the card on “Step 4”.",
+          "action": "place",
+          "target": "i-restore",
+          "to": "four",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What must not happen in the next minutes? What must be done before the files come back?",
+          "feedback": "First stop the spread, then call the team, close the way in, restore from a checked backup, and learn at the end."
+        },
+        {
+          "id": "i5",
+          "instruction": "What comes last? Put the card on “Step 5”.",
+          "action": "place",
+          "target": "i-learn",
+          "to": "five",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What must not happen in the next minutes? What must be done before the files come back?",
+          "feedback": "First stop the spread, then call the team, close the way in, restore from a checked backup, and learn at the end."
+        },
+        {
+          "id": "i6",
+          "instruction": "The strange login was on Wednesday at 8 p.m. Backups are made each day at 2 a.m. Which is the last clean one? Put the card on “Use this backup”.",
+          "action": "place",
+          "target": "b-wed",
+          "to": "backup",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which backups were made before the login?",
+          "feedback": "Thursday, 2 a.m., is six hours *after* the login. The one from Wednesday, 2 a.m., was made before it."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 30,
+    "passScore": 0.8
+  }
+}
