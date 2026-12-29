@@ -1,7 +1,7 @@
 # Review of Forces and magnets
 
 - Verdict: passed
-- Fingerprint: 7f013fd92cc4e01e
+- Fingerprint: 31a6e3c168670370
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,4 +33,4 @@ The steps `to-the-right` and `fast-cart` ticked on a wrong result. Now a look af
 
 ## Later changes
 
-None.
+- 2026-12-29: The test now needs at least one right answer in each skill. New: a question with two right answers on balanced forces, and a sled at a steady speed. “Think about it” now shows a model answer in several lessons. The lab now explains mass and meters a second. Every lesson, the labs and the test were played to the end in 3D, and in flat view with the keyboard. Every new number and answer was worked out again. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/251#issuecomment-8174180021).

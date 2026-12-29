@@ -1,7 +1,7 @@
 # Review of The changing Earth
 
 - Verdict: passed
-- Fingerprint: e5ccc91466881190
+- Fingerprint: 28a7ec9ece4c98a6
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,4 +33,4 @@ The step `bare-run` ticked while the water ran over plants. Now a look at the ta
 
 ## Later changes
 
-None.
+- 2026-12-29: The test now needs at least one right answer in each skill. New: a question with two right answers on climate, and a short text on why June days are long. “Think about it” now shows a model answer in several lessons. The lab now explains water vapor, asks for a fair test, and names June 24, which is 185 days after December 21. Every lesson, the labs and the test were played to the end in 3D, and in flat view with the keyboard. Every new number and answer was worked out again. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/250#issuecomment-8174179213).

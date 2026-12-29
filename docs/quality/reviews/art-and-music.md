@@ -1,7 +1,7 @@
 # Review of Make art and music
 
 - Verdict: passed
-- Fingerprint: 1bf118b0ea7ecdd4
+- Fingerprint: 2ea499e4ae62e291
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: The test now needs at least one right answer in each skill. New: a question with two right answers on mood and proof, one on reading a note, and one on a card beside a picture. “Think about it” now shows a model answer in several lessons. The new note in the picture is F, as the answer says. The two new pages on the metronome were opened. The patent explains the click and the sliding weight. Every lesson, the labs and the test were played to the end in 3D, and in flat view with the keyboard. Every new number and answer was worked out again. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/257#issuecomment-8174183146).
