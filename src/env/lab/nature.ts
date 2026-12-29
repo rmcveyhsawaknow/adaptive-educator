@@ -58,8 +58,9 @@ export const fieldOf = (power: number) => 180 / power
 export function grow(light: number, water: number, days: number) {
   const lit = between(light / 12, 0, 1)
   const wet = water <= 40 ? water / 40 : between(1 - (water - 60) / 60, 0.3, 1)
-  // In the dark a bean stretches for two weeks on what is stored in the seed, and stays pale.
-  const stretched = 0.6 * Math.min(days, 14) * wet
+  // In the dark a bean stretches for two weeks on what is stored in the seed, and stays pale. Until then it is taller
+  // than one in the light.
+  const stretched = 1.2 * Math.min(days, 14) * wet
   const height = tidy(3 + Math.max(0.9 * days * lit * wet, lit < 0.3 ? stretched : 0))
   const leaves = 2 + 2 * Math.floor((days / 7) * lit * wet)
   const color =

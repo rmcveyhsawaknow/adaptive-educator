@@ -36,7 +36,7 @@ for (const room of [
       null,
     ])
     await page.getByRole('button', { name: 'Set the view to cut open' }).click()
-    await expect(page.getByText(/The front half of the cylinder.* is cut away/).first()).toBeVisible()
+    await expect(page.getByText(/Cut away: the front half of the cylinder/).first()).toBeVisible()
     expect(warnings).toEqual([])
   })
 

@@ -1,7 +1,7 @@
 # Review of From cells to bodies
 
 - Verdict: passed
-- Fingerprint: 16e0896eed92442c
+- Fingerprint: e074a1b2700a07db
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -43,3 +43,4 @@ The recheck of 29 December found these.
 - The study model of a human heart has its own review.
 - 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
 - 2026-12-29, [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): floors in the check and new open questions ([#987](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/987), [#988](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/988)). The lessons and the check were played in 3D and flat. The OpenStax pages were replaced, and each new page was opened. Two right facts go beyond the pages that they name. That a full vacuole presses against the wall was checked at [Florida State University](https://micro.magnet.fsu.edu/cells/plants/vacuole.html). NC State explains firm and wilted cells, but not the part of the vacuole. That one cell does every job, and that cells come only from cells, was checked in [Biology Online](https://www.biologyonline.com/dictionary/cell-theory). Naming these pages can wait.
+- 2026-12-29, [#990](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/990), rechecked by a second agent of the Platform team, not the author: in the lab Cells, plants and a run, the bean in the dark is now taller than the one in the light for two weeks, and then stops. The step says why, and the answer after 21 days is 2 cm. It was 10 to 11 cm. This part of the lab was played in code at all three levels: 2 is accepted, and 1 and 3 are not. The new source, [LibreTexts](https://bio.libretexts.org/Bookshelves/Botany/Botany_%28Ha_Morrow_and_Algiers%29/04%3A_Plant_Physiology_and_Regulation/4.02%3A_Environmental_Responses/4.2.04%3A_Etiolation_and_Shade_Avoidance), was opened through a tool that sums up pages. It says that such a bean grows taller and pale, and dies when the food in its seed is used up. It gives no days or lengths, so the numbers stay typical, not measured. A search of the content found no text that says a plant in the dark is shorter. Only this change was checked again, not the rest of the course. The reviewer did not run it in a browser.
