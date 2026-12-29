@@ -64,8 +64,8 @@
       "id": "t-harm",
       "type": "numeric",
       "skills": ["social-studies.economics.external-costs"],
-      "prompt": "A gas plant puts out 0.96 tons of carbon dioxide for each megawatt-hour and sells 400,000 megawatt-hours in a year. At \\$190 a ton, what is the harm, in millions of dollars, to the nearest million?",
-      "answer": 73,
+      "prompt": "A gas plant puts out 0.435 metric tons of carbon dioxide for each megawatt-hour and sells 400,000 megawatt-hours in a year. At \\$190 a ton, what is the harm, in millions of dollars, to the nearest million?",
+      "answer": 33,
       "unit": "million $",
       "hints": [
         {
@@ -73,17 +73,17 @@
           "cost": 0.25
         }
       ],
-      "explanation": "0.96 × 400,000 = 384,000 tons, and 384,000 × \\$190 = \\$72,960,000, which is \\$73 million.",
+      "explanation": "0.435 × 400,000 = 174,000 tons, and 174,000 × \\$190 = \\$33,060,000, which is \\$33 million.",
       "difficulty": 3.2,
       "sources": ["eia-kwh"],
       "mistakes": [
         {
-          "answer": 384,
+          "answer": 174,
           "feedback": "These are the tons, not the dollars."
         },
         {
           "answer": 76,
-          "feedback": "Check the rate: 0.96 tons, not 1 ton."
+          "feedback": "This uses 1 ton for each megawatt-hour, not 0.435."
         }
       ]
     },
@@ -201,8 +201,8 @@
           "feedback": "This is the cost when it lands."
         },
         {
-          "answer": 5600,
-          "feedback": "Check the power: it is 30 years."
+          "answer": 5000,
+          "feedback": "This divides by 1 + 0.02 × 30. Interest is compounded, not added up."
         }
       ]
     },
@@ -210,31 +210,31 @@
       "id": "t-rate-effect",
       "type": "choice",
       "skills": ["social-studies.economics.cost-benefit-over-time"],
-      "prompt": "Two analysts value the same damage 80 years from now. One gets a much smaller number than the other. What most likely differs?",
+      "prompt": "A council works out that a repair costing \\$9,000 in forty years is worth \\$4,100 today. What does that figure mean?",
       "options": [
         {
           "id": "a",
-          "text": "the year they expect the damage in",
-          "feedback": "They were given the same year."
+          "text": "that the repair will cost \\$4,100 when the time comes, because prices will have fallen",
+          "feedback": "The repair still costs \\$9,000 when it lands."
         },
         {
           "id": "b",
-          "text": "the rate at which they bring it back to today"
+          "text": "that \\$4,100 set aside today, growing at that rate, would pay for the repair when it lands"
         },
         {
           "id": "c",
-          "text": "the currency they wrote it in",
-          "feedback": "Both wrote dollars."
+          "text": "that the council may spend \\$4,100 of the repair money on something else now",
+          "feedback": "It says nothing about what else the money could buy."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "What was the one thing the three published numbers differed by?",
+          "text": "What could you do today with that smaller sum?",
           "cost": 0.25
         }
       ],
-      "explanation": "Over 80 years a change in the rate moves the present value by a large factor.",
+      "explanation": "A present value is the sum that would grow into the later cost at the rate used.",
       "difficulty": 3.2
     },
     {
@@ -250,7 +250,7 @@
         },
         {
           "id": "b",
-          "text": "the budget office, which publishes rates for agencies to use"
+          "text": "the Office of Management and Budget, which publishes the rates for agencies"
         },
         {
           "id": "c",
@@ -265,7 +265,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "The budget office publishes the rates recommended for agency use in regulatory analyses.",
+      "explanation": "The Office of Management and Budget publishes the rates recommended for agency use in regulatory analyses.",
       "difficulty": 3.2,
       "sources": ["omb-a4"]
     },
@@ -321,8 +321,8 @@
           "feedback": "This is the amount when it lands."
         },
         {
-          "answer": 21,
-          "feedback": "Check the power: it is 35 years, not 50."
+          "answer": 22,
+          "feedback": "Check the rate: it is 2 percent, not 2.5."
         }
       ]
     },
@@ -330,31 +330,31 @@
       "id": "t-fix-tons",
       "type": "choice",
       "skills": ["social-studies.economics.climate-policy-tools"],
-      "prompt": "Which policy leaves the number of tons put out to come out as it will?",
+      "prompt": "Under a cap and trade program, a plant wants to put out more tons than its own allowances cover. What does it have to do?",
       "options": [
         {
           "id": "a",
-          "text": "a carbon tax, which fixes the price of a ton"
+          "text": "pay a fine for each ton above its allowances, which the rule sets in advance",
+          "feedback": "A fine is how a rule is enforced, not how the trading works."
         },
         {
           "id": "b",
-          "text": "a cap and trade program, which fixes the number of allowances",
-          "feedback": "That one names the tons."
+          "text": "buy allowances from another plant that does not need all of its own"
         },
         {
           "id": "c",
-          "text": "neither, because both name a number of tons",
-          "feedback": "Only one does."
+          "text": "ask the government to raise the cap for that year",
+          "feedback": "The cap is the one number the rule nails down."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "hints": [
         {
-          "text": "Which number does a tax nail down?",
+          "text": "Where else are there allowances?",
           "cost": 0.25
         }
       ],
-      "explanation": "A tax names the price and lets the tons fall where they fall.",
+      "explanation": "That is what the trade in cap and trade means: the right to put out a ton can be bought and sold under the cap.",
       "difficulty": 2.7,
       "sources": ["crs-compare"]
     },
