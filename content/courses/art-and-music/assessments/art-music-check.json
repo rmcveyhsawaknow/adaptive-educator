@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "art-music-check",
-  "minutes": 24,
+  "minutes": 30,
   "title": "Show what you can do",
-  "summary": "Twenty questions and a task about drawing, pictures, rhythm and tunes.",
+  "summary": "Twenty-eight questions and a task about drawing, pictures, rhythm, tunes and how music sounds.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -22,6 +22,12 @@
       "floor": 0.15
     },
     {
+      "id": "signs",
+      "title": "Signs in pictures",
+      "domains": ["arts.responding.signs-and-purpose"],
+      "floor": 0.25
+    },
+    {
       "id": "steady-beat",
       "title": "The beat",
       "domains": ["arts.music.steady-beat"],
@@ -38,6 +44,12 @@
       "title": "Tunes",
       "domains": ["arts.music.melody"],
       "floor": 0.15
+    },
+    {
+      "id": "expression",
+      "title": "How music sounds",
+      "domains": ["arts.responding.expression-in-music"],
+      "floor": 0.25
     }
   ],
   "items": [
@@ -164,6 +176,37 @@
       ],
       "explanation": "The dark side looks away from the light. So the light came from the right.",
       "difficulty": 0.5
+    },
+    {
+      "id": "check-plan",
+      "type": "choice",
+      "skills": ["arts.visual.observe-draw"],
+      "prompt": "Kim made three small tries of a tree: one with clean lines, one with loose lines, and one with light and dark. Kim wants to show a *wild storm*. How should Kim choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "by the neatest lines, because neat is best",
+          "feedback": "A wild storm is not neat."
+        },
+        {
+          "id": "b",
+          "text": "by asking which one was the quickest to draw",
+          "feedback": "This does not show the storm better."
+        },
+        {
+          "id": "c",
+          "text": "by asking which one feels most like a storm"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What should the picture say?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The best try is the one that fits what Kim wants to say.",
+      "difficulty": 0.1
     },
     {
       "id": "check-describe",
@@ -353,6 +396,134 @@
         }
       ],
       "explanation": "Most doors are not so high. Next to this one, the child looks tiny. That can show a feeling.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-other-view",
+      "type": "choice",
+      "skills": ["arts.responding.describe-art"],
+      "prompt": "Leo says that a painted forest feels *safe*. Ida says it feels *scary*. What makes Ida’s view a strong one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The trees lean in, and the path ends in the dark.”"
+        },
+        {
+          "id": "b",
+          "text": "“I am older than Leo, so I know more.”",
+          "feedback": "Can others see this in the picture?"
+        },
+        {
+          "id": "c",
+          "text": "“I once read a very scary book about a dark forest.”",
+          "feedback": "This is about a book, not about this picture."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which sentence is about something in the picture?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Ida points at something that others can see. Leo’s view needs such a reason, too.",
+      "difficulty": 0.3
+    },
+    {
+      "id": "check-symbol-place",
+      "type": "choice",
+      "skills": ["arts.responding.signs-and-purpose"],
+      "prompt": "In one country, a white flower means “thank you.” In another one, people bring it when someone has died. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One of the two countries must be wrong.",
+          "feedback": "Each group has its own signs."
+        },
+        {
+          "id": "b",
+          "text": "One sign can mean different things."
+        },
+        {
+          "id": "c",
+          "text": "Flowers should not be in pictures.",
+          "feedback": "They can say a lot."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is it the same flower in both countries?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What a sign means depends on the people who use it.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-picture-job",
+      "type": "choice",
+      "skills": ["arts.responding.signs-and-purpose"],
+      "prompt": "Look at the two pictures. Which one was most likely made to change what people *do*?",
+      "image": {
+        "src": "media/check-two-pictures.svg",
+        "alt": "Two pictures. A: a boat with a white sail on calm water. B: a tap with one drop and the words “Save water!” and “Close the tap.”"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A, because the boat and the water look so nice",
+          "feedback": "A nice picture does not ask you to act."
+        },
+        {
+          "id": "b",
+          "text": "both, because they both show water",
+          "feedback": "Showing water is not the same as asking."
+        },
+        {
+          "id": "c",
+          "text": "B, because it asks people to close the tap"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one tells you to act?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Picture B has a message: close the tap, and save water.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-ask-culture",
+      "type": "choice",
+      "skills": ["arts.responding.signs-and-purpose"],
+      "prompt": "A class finds a cloth with a turtle on it. It comes from a people far away. What is the *best* way to learn what the turtle means?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ask or read what these people say about it"
+        },
+        {
+          "id": "b",
+          "text": "vote in class for the meaning that sounds best",
+          "feedback": "A vote does not tell what it means to the people who made it."
+        },
+        {
+          "id": "c",
+          "text": "look up how fast a turtle can walk",
+          "feedback": "This tells about real turtles, not about the sign."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who knows what the sign means?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The people who made the cloth know best what their signs mean.",
       "difficulty": 0.5
     },
     {
@@ -720,6 +891,99 @@
         }
       ],
       "explanation": "“C, D, E” comes two times. Nearly all moves are steps, and the last note is C.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-dynamics",
+      "type": "choice",
+      "skills": ["arts.responding.expression-in-music"],
+      "prompt": "What are the *dynamics* of a piece of music?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how fast or slow it is",
+          "feedback": "This is the tempo."
+        },
+        {
+          "id": "b",
+          "text": "how long it takes from start to end",
+          "feedback": "This is its length."
+        },
+        {
+          "id": "c",
+          "text": "how loud or soft it is"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Think of forte and piano.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Dynamics tell how loud or soft music is.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-fit",
+      "type": "choice",
+      "skills": ["arts.responding.expression-in-music"],
+      "prompt": "A film shows a snail that crosses a quiet garden at night. Which music fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "slow and soft"
+        },
+        {
+          "id": "b",
+          "text": "fast and loud",
+          "feedback": "Does the snail run? Is the garden loud?"
+        },
+        {
+          "id": "c",
+          "text": "slow, and louder than thunder",
+          "feedback": "The garden is quiet."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How does a snail move? How does the garden sound?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The snail is slow, and the garden is quiet.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-two-players",
+      "type": "choice",
+      "skills": ["arts.responding.expression-in-music"],
+      "prompt": "Two drummers play the same rhythm. The first one makes you want to dance. The second one sounds like someone who hides. What did the second one most likely do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "played louder and faster",
+          "feedback": "Would you be loud if you hide?"
+        },
+        {
+          "id": "b",
+          "text": "played softly and more slowly"
+        },
+        {
+          "id": "c",
+          "text": "played a completely different rhythm",
+          "feedback": "It is the same rhythm."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you do when you hide?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Someone who hides is quiet and careful. So soft and slow fits.",
       "difficulty": 0.5
     }
   ]

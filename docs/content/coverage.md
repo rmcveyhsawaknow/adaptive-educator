@@ -8,7 +8,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 
 | Subject | K-2 | 3-5 | 6-8 | 9-12 | College and career | All |
 | --- | --- | --- | --- | --- | --- | --- |
-| Arts | 0 of 2 | 0 of 4 | 0 of 8 | 0 of 2 | 0 of 0 | 0 of 16 |
+| Arts | 0 of 2 | 0 of 6 | 0 of 8 | 0 of 2 | 0 of 0 | 0 of 18 |
 | Computing | 0 of 0 | 0 of 3 | 0 of 15 | 0 of 6 | 0 of 0 | 0 of 24 |
 | English | 15 of 15 | 42 of 42 | 39 of 39 | 12 of 14 | 0 of 0 | 108 of 110 |
 | Engineering | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 75 | 0 of 75 |
@@ -25,7 +25,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | --- | --- | --- | --- |
 | Arts | visual | 0 of 7 | 2 to 10 |
 | Arts | music | 0 of 6 | 1 to 10 |
-| Arts | responding | 0 of 3 | 5 to 8 |
+| Arts | responding | 0 of 5 | 4 to 8 |
 | Computing | algorithms | 0 of 5 | 4 to 10 |
 | Computing | programming | 0 of 6 | 6 to 10 |
 | Computing | data | 0 of 5 | 6 to 9 |

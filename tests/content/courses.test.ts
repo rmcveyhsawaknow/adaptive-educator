@@ -1959,6 +1959,7 @@ describe('the music desk of Make art and music', () => {
         world.perform(`pick-up:${id}`)
         world.perform(`receive:${row}`)
       })
+    upTo('first-rhythm')
     // As many beats, but in another order.
     lay('rhythm-row', 'ta', 'titi', 'too')
     session.check()

@@ -34,7 +34,7 @@ const shapes: Record<string, RegExp> = {
   'qis-key-concepts': /^KC-[1-9]$/,
   'qt-competence': /^[1-8]\.\d{1,2}$/,
   abet: /^EAC\.3\.[1-7]$/,
-  ncas: /^(VA:(Cr|Pr|Re|Cn)\d{1,2}\.\d\.([258]|I)a|MU:(Cr|Pr)\d\.\d\.8[a-c])$/,
+  ncas: /^(VA:(Cr|Pr|Re|Cn)\d{1,2}\.\d\.([258]|I)a|MU:(Cr|Pr|Re|Cn)\d{1,2}\.\d\.[3458][a-c])$/,
 }
 
 /** Codes in each list as read from the source pages. Change a total only after reading the page again. */
@@ -45,7 +45,7 @@ const totals: Record<string, number> = {
   c3: 283,
   csta: 148,
   abet: 7,
-  ncas: 73,
+  ncas: 133,
   cip: 20,
   onet: 30,
   'earth-science-literacy': 9,
