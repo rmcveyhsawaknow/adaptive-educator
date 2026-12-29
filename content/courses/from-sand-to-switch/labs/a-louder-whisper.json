@@ -1,0 +1,350 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-louder-whisper",
+  "minutes": 35,
+  "title": "A louder whisper",
+  "summary": "Look into a transistor. Then find the best bias for one, drive it too far, and build an amplifier that you can trust.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["engineering.electrical.semiconductors", "engineering.electrical.amplifiers"],
+  "difficulty": 3.4,
+  "sources": ["bjt", "bias", "opamp"],
+  "goal": "You work in the electronics bay. The model of a transistor is on its own stand. It is a MOSFET. The one that you put on board A is bipolar. Do parts 1 to 4 in order.\n\n1. *The model.* Cut it open. Stop at the step where a current flows. Look closely at the part that keeps the gate from touching the silicon.\n2. *Bias it.* Connect the transistor to board A. Its $\\beta$ is 150, and the supply has 12 V. Set the load to 5 kΩ. Find the bias that makes the output rest at 6 V. Read the output at rest. Work out the gain, and set it on the line. Then read it.\n3. *Too much.* Raise the signal on board A to 40 mV, and read the output from top to bottom.\n4. *Trust it.* Connect the op-amp to board B, and set the signal there to 100 mV. Set the resistor to ground to 2 kΩ. Choose the other one so that the gain is 50. Read the gain. Then raise the frequency to 100 kHz, and read it again.",
+  "materials": [
+    {
+      "id": "bay-model",
+      "name": "Transistor model",
+      "equipment": "study-model",
+      "model": "chip-transistor"
+    },
+    {
+      "id": "logger",
+      "name": "Data logger",
+      "equipment": "data-logger"
+    },
+    {
+      "id": "board-a",
+      "name": "Board A",
+      "equipment": "amplifier-board"
+    },
+    {
+      "id": "board-b",
+      "name": "Board B",
+      "equipment": "amplifier-board"
+    },
+    {
+      "id": "part",
+      "name": "Transistor",
+      "equipment": "transistor",
+      "values": {
+        "beta": 150
+      }
+    },
+    {
+      "id": "chip",
+      "name": "Op-amp",
+      "equipment": "op-amp"
+    },
+    {
+      "id": "gain-line",
+      "name": "Line for the gain",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 300,
+        "step": 10,
+        "start": 0,
+        "label-every": 50
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "model",
+      "title": "The model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Go to the stand, and cut the transistor open.",
+          "action": "set",
+          "target": "bay-model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of the settings of the model.",
+          "feedback": "Choose the view “cutaway”."
+        },
+        {
+          "id": "stop-on",
+          "instruction": "Stop at the step where electrons run from the source to the drain.",
+          "action": "set",
+          "target": "bay-model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 2
+          },
+          "hint": "What does the gate need, so that electrons gather below it?",
+          "feedback": "Look for the step with the small blue balls."
+        },
+        {
+          "id": "find-glass",
+          "instruction": "Look closely at the part that keeps the gate from touching the silicon.",
+          "action": "inspect",
+          "target": "bay-model-gate-oxide",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is very thin, and it lies right below the gate.",
+          "feedback": "Which part insulates the gate?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "bias",
+      "title": "Bias it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "plug-in",
+          "instruction": "Connect the transistor to board A.",
+          "action": "connect",
+          "target": "part",
+          "to": "board-a",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Take the transistor to the socket of board A.",
+          "feedback": "The transistor belongs into the socket of board A."
+        },
+        {
+          "id": "set-load",
+          "instruction": "Set its load to 5 kΩ.",
+          "action": "set",
+          "target": "part",
+          "check": {
+            "type": "range",
+            "property": "load",
+            "min": 5,
+            "max": 5
+          },
+          "hint": "It is a setting of the transistor.",
+          "feedback": "The load is the resistor to the supply. It must be 5 kΩ."
+        },
+        {
+          "id": "set-bias",
+          "instruction": "β is 150, and the supply has 12 V. Find the current into the base that makes the output rest at 6 V.",
+          "action": "set",
+          "target": "part",
+          "check": {
+            "type": "range",
+            "property": "bias",
+            "min": 8,
+            "max": 8
+          },
+          "hint": "How many milliamperes must flow through 5 kΩ, so that it takes 6 V?",
+          "feedback": "Divide the current through the load by β."
+        },
+        {
+          "id": "read-rest",
+          "instruction": "Read the output without a signal.",
+          "action": "measure",
+          "target": "board-a",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "resting-voltage",
+            "min": 5.95,
+            "max": 6.05
+          },
+          "hint": "Take the data logger to the board.",
+          "feedback": "Check: load 5 kΩ, and a rest at 6 V."
+        },
+        {
+          "id": "say-gain",
+          "instruction": "Now the load takes 6 V. How large is the gain? Set it on the line, to the nearest 10.",
+          "action": "set",
+          "target": "gain-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 230,
+            "max": 230
+          },
+          "hint": "Divide the voltage over the load by 26 mV.",
+          "feedback": "6 V divided by 0.026 V is about 230."
+        },
+        {
+          "id": "read-gain",
+          "instruction": "Read the gain, and compare it with yours.",
+          "action": "measure",
+          "target": "board-a",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "gain",
+            "min": 225,
+            "max": 238
+          },
+          "hint": "Take the data logger to the board.",
+          "feedback": "Check: bias 8 µA, load 5 kΩ, and a signal of 10 mV."
+        }
+      ]
+    },
+    {
+      "id": "too-much",
+      "title": "Too much",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "raise",
+          "instruction": "Raise the signal on board A to 40 mV, and watch the screen.",
+          "action": "set",
+          "target": "board-a",
+          "check": {
+            "type": "range",
+            "property": "signal",
+            "min": 40,
+            "max": 40
+          },
+          "hint": "The height of the signal is a setting of the board.",
+          "feedback": "The signal on board A must be 40 mV."
+        },
+        {
+          "id": "read-cut",
+          "instruction": "Read the output from top to bottom. Without a limit, it would be more than 18 V.",
+          "action": "measure",
+          "target": "board-a",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "output",
+            "min": 11.7,
+            "max": 11.9
+          },
+          "hint": "Take the data logger to the board.",
+          "feedback": "Check: signal 40 mV, bias 8 µA, and load 5 kΩ."
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "title": "Trust it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "plug-chip",
+          "instruction": "Connect the op-amp to board B.",
+          "action": "connect",
+          "target": "chip",
+          "to": "board-b",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Take the op-amp to the socket of board B.",
+          "feedback": "The op-amp belongs into the socket of board B."
+        },
+        {
+          "id": "set-signal",
+          "instruction": "Set the signal on board B to 100 mV.",
+          "action": "set",
+          "target": "board-b",
+          "check": {
+            "type": "range",
+            "property": "signal",
+            "min": 100,
+            "max": 100
+          },
+          "hint": "The height of the signal is a setting of the board.",
+          "feedback": "The signal on board B must be 100 mV."
+        },
+        {
+          "id": "set-ground",
+          "instruction": "Set the resistor to ground to 2 kΩ.",
+          "action": "set",
+          "target": "chip",
+          "check": {
+            "type": "range",
+            "property": "ground",
+            "min": 2,
+            "max": 2
+          },
+          "hint": "It is a setting of the op-amp.",
+          "feedback": "The resistor to ground must be 2 kΩ."
+        },
+        {
+          "id": "set-feedback",
+          "instruction": "Now set the resistor from the output so that the gain is 50.",
+          "action": "set",
+          "target": "chip",
+          "check": {
+            "type": "range",
+            "property": "feedback",
+            "min": 98,
+            "max": 98
+          },
+          "hint": "It is a setting of the op-amp.",
+          "feedback": "The gain is 1 plus the one resistor divided by the other."
+        },
+        {
+          "id": "read-fifty",
+          "instruction": "The signal on board B is 100 mV, at 1 kHz. Read the gain.",
+          "action": "measure",
+          "target": "board-b",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "gain",
+            "min": 49.7,
+            "max": 50.2
+          },
+          "hint": "Take the data logger to the board.",
+          "feedback": "Check: 98 kΩ and 2 kΩ, and 1 kHz."
+        },
+        {
+          "id": "speed-up",
+          "instruction": "Raise the frequency on board B to 100 kHz.",
+          "action": "set",
+          "target": "board-b",
+          "check": {
+            "type": "range",
+            "property": "frequency",
+            "min": 5,
+            "max": 5
+          },
+          "hint": "The frequency is a setting of the board.",
+          "feedback": "The frequency on board B must be 100 kHz."
+        },
+        {
+          "id": "read-slow",
+          "instruction": "Read the gain again. How much of it is left?",
+          "action": "measure",
+          "target": "board-b",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "gain",
+            "min": 9.6,
+            "max": 10
+          },
+          "hint": "Take the data logger to the board.",
+          "feedback": "Check: 98 kΩ and 2 kΩ, and 100 kHz."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 35,
+    "passScore": 0.7
+  }
+}
