@@ -48,7 +48,9 @@ export const boardText = (source: string): string =>
   parseMarkdown(source)
     .flatMap((block) =>
       block.type === 'list'
-        ? block.items.map((item) => `• ${plain(item).trim()}`)
+        ? block.items.map(
+            (item, i) => `${block.ordered ? `${(block.start ?? 1) + i}.` : '•'} ${plain(item).trim()}`,
+          )
         : [plain(block.children).trim()],
     )
     .join('\n')

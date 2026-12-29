@@ -72,7 +72,10 @@ const titleOf = (step: LessonStep) => step.title ?? TITLES[step.type]
 /** The options of a check keep this order while the learner tries again. */
 const SEED = 1
 
-const exampleLines = ({ problem, work, answer }: Of<'example'>) => [problem, ...work, answer].map(speakable)
+const exampleLines = ({ problem, work, answer }: Of<'example'>) => [
+  ...[problem, ...work].map(speakable),
+  speakableLine(answer),
+]
 
 export function createLessonView(options: LessonViewOptions): LessonView {
   const {

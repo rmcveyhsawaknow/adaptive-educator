@@ -29,5 +29,6 @@ describe('text for the board of a room', () => {
 
   it('gives each part of a list a line', () => {
     expect(boardText('Do **this**:\n\n- one\n- two')).toBe('Do this:\n• one\n• two')
+    expect(boardText('1. one\n\n2. two\n\nWait.\n\n3. three')).toBe('1. one\n2. two\nWait.\n3. three')
   })
 })

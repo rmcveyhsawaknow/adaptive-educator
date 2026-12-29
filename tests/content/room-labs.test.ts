@@ -457,6 +457,54 @@ Object.assign(LABS, {
   },
 } satisfies typeof LABS)
 
+const GARMENTS = [
+  'shoe-covers',
+  'hair-net',
+  'face-mask',
+  'coverall',
+  'clean-boots',
+  'goggles',
+  'clean-gloves',
+]
+Object.assign(LABS, {
+  'a batch of tablets, from dressing to the decision': {
+    environment: { kind: 'science', room: 'cleanroom', bay: 'gowning-room' },
+    lab: lab(
+      [
+        ...GARMENTS.map((id) => material(id)),
+        material('sink', 'hand-sink'),
+        material('press', 'tablet-press', { values: { 'powder-density': 48 } }),
+        material('tray', 'sample-tray'),
+        material('scale', 'tablet-scale'),
+        material('jaws', 'hardness-tester'),
+        material('bath', 'dissolution-tester'),
+        material('record', 'batch-record'),
+      ],
+      [
+        ...GARMENTS.slice(0, 2).map((id) => step(id, 'wear', id)),
+        step('wash', 'set', 'sink', { check: range('seconds', 20, 60) }),
+        ...GARMENTS.slice(2).map((id) => step(id, 'wear', id)),
+        step('depth', 'set', 'press', { check: range('fill', 10.2, 10.6) }),
+        step('force', 'set', 'press', { check: range('force', 7, 12) }),
+        step('speed', 'set', 'press', { check: range('speed', 20, 50) }),
+        step('run', 'switch-on', 'press'),
+        step('sample', 'use', 'press', { with: 'tray' }),
+        step('weigh', 'measure', 'scale', {
+          with: 'tray',
+          check: range('average', 475, 525),
+          given: [
+            { target: 'scale', feedback: 'The weights differ too much.', check: range('outside', 0, 2) },
+          ],
+        }),
+        step('break', 'measure', 'jaws', { with: 'tray', check: range('hardness', 70, 120) }),
+        step('time', 'set', 'bath', { check: equals('minutes', 30) }),
+        step('dissolve', 'measure', 'bath', { with: 'tray', check: range('dissolved', 80, 100) }),
+        step('sign', 'set', 'record', { check: equals('decision', 'release') }),
+      ],
+    ),
+  },
+} satisfies typeof LABS)
+
 const research = (bay: string) => ({
   environment: { kind: 'science' as const, room: 'research-lab' as const, bay },
 })
