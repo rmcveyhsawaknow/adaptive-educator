@@ -1,0 +1,924 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "rights-check",
+  "minutes": 22,
+  "title": "Show what you can do",
+  "summary": "Twenty-five questions about rights, points of view, ways to decide, incentives and resources.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "rights",
+      "title": "Rights and duties",
+      "domains": ["social-studies.civics.rights-and-duties"],
+      "floor": 0.15
+    },
+    {
+      "id": "views",
+      "title": "Points of view",
+      "domains": ["social-studies.civics.points-of-view"],
+      "floor": 0.15
+    },
+    {
+      "id": "decide",
+      "title": "Ways to decide",
+      "domains": ["social-studies.civics.ways-to-decide"],
+      "floor": 0.15
+    },
+    {
+      "id": "incentives",
+      "title": "What moves people",
+      "domains": ["social-studies.economics.incentives"],
+      "floor": 0.15
+    },
+    {
+      "id": "resources",
+      "title": "What it takes",
+      "domains": ["social-studies.economics.kinds-of-resources"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "check-right",
+      "type": "choice",
+      "skills": ["social-studies.civics.rights-and-duties"],
+      "prompt": "Which one is on the list of the rights of children?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to go to school"
+        },
+        {
+          "id": "b",
+          "text": "to stay up all night",
+          "feedback": "This is not a right."
+        },
+        {
+          "id": "c",
+          "text": "to be first in every line",
+          "feedback": "Not every child can be first."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one does each child in the world need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each child has a right to an education.",
+      "difficulty": -0.5,
+      "sources": ["unicef-crc"]
+    },
+    {
+      "id": "check-duty",
+      "type": "choice",
+      "skills": ["social-studies.civics.rights-and-duties"],
+      "prompt": "Each child has the right to play. Which act breaks the duty that goes with it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "asking a new child to join the game",
+          "feedback": "This helps others to play."
+        },
+        {
+          "id": "b",
+          "text": "keeping others off the swings all day"
+        },
+        {
+          "id": "c",
+          "text": "waiting for a turn on the slide",
+          "feedback": "This lets others play, too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one stops others from playing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Others have the same right to play.",
+      "difficulty": 0,
+      "sources": ["unicef-crc"]
+    },
+    {
+      "id": "check-equality",
+      "type": "match",
+      "skills": ["social-studies.civics.rights-and-duties"],
+      "prompt": "Match each idea with what happens in a town.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "equality",
+          "right": "A rich voter and a poor voter each have one vote."
+        },
+        {
+          "id": "p2",
+          "left": "honesty",
+          "right": "The town tells people how it lost the money."
+        },
+        {
+          "id": "p3",
+          "left": "respect",
+          "right": "The council listens to a group that it does not agree with."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Where does someone tell the truth?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One vote for each voter is equality. Telling the truth is honesty. Listening is respect.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-take-part",
+      "type": "choice",
+      "skills": ["social-studies.civics.rights-and-duties"],
+      "prompt": "Many people in a town do not like a new plan. But none of them came to the meeting or voted. What should they do next time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "learn about the plan, speak up and vote"
+        },
+        {
+          "id": "b",
+          "text": "stay home and hope that the plan goes away",
+          "feedback": "Then others decide for them."
+        },
+        {
+          "id": "c",
+          "text": "break the new rule and tell no one why",
+          "feedback": "Then no one hears their reasons."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How can they have a say?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A democracy works only if people take part.",
+      "difficulty": 0,
+      "sources": ["uscis-rights"]
+    },
+    {
+      "id": "check-two-rights",
+      "type": "choice",
+      "skills": ["social-studies.civics.rights-and-duties"],
+      "prompt": "Zoe wants to practice the trumpet. The baby next door needs sleep. What fits both rights best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Zoe may never play the trumpet again.",
+          "feedback": "Zoe has a right to play music, too."
+        },
+        {
+          "id": "b",
+          "text": "Zoe plays after the baby’s nap."
+        },
+        {
+          "id": "c",
+          "text": "Zoe plays, and the baby has to get used to it.",
+          "feedback": "The baby needs rest."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Can both of them get what they need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both keep their right when they find a good time.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-experience",
+      "type": "choice",
+      "skills": ["social-studies.civics.points-of-view"],
+      "prompt": "Bo once got lost at a fair. Now Bo wants name tags for the class trip. Where does this point of view come from?",
+      "options": [
+        {
+          "id": "a",
+          "text": "from a law",
+          "feedback": "No law is named here."
+        },
+        {
+          "id": "b",
+          "text": "from the weather on the day of the trip",
+          "feedback": "The weather has nothing to do with it."
+        },
+        {
+          "id": "c",
+          "text": "from something that Bo lived through"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happened to Bo?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Bo’s own experience is behind it.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-reasons",
+      "type": "match",
+      "skills": ["social-studies.civics.points-of-view"],
+      "prompt": "A town plans a big concert. Match each person with a likely reason.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "The nurse at the hospital says no.",
+          "right": "Sick people need quiet."
+        },
+        {
+          "id": "p2",
+          "left": "The hotel owner says yes.",
+          "right": "Guests will need a room."
+        },
+        {
+          "id": "p3",
+          "left": "A teenager says yes.",
+          "right": "My favorite band will play."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does each one do or love?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each one sees the concert from another life.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-value",
+      "type": "choice",
+      "skills": ["social-studies.civics.points-of-view"],
+      "prompt": "“I do not care if the bridge is ugly. It has to be strong!” What is most important to this person?",
+      "options": [
+        {
+          "id": "a",
+          "text": "safety"
+        },
+        {
+          "id": "b",
+          "text": "beauty",
+          "feedback": "The person does not care about this."
+        },
+        {
+          "id": "c",
+          "text": "a low price",
+          "feedback": "The person says nothing about money."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does a strong bridge do for people?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A strong bridge keeps people safe.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-own-blind",
+      "type": "choice",
+      "skills": ["social-studies.civics.points-of-view"],
+      "prompt": "Max can hear well and says: “Our movie night is fine for everyone.” What should Max do *first*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "make the movie louder for everyone",
+          "feedback": "This does not help a person who can’t hear."
+        },
+        {
+          "id": "b",
+          "text": "ask people who can’t hear well"
+        },
+        {
+          "id": "c",
+          "text": "ask only those who were happy last time",
+          "feedback": "Then Max hears the same view again."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Whose view does Max not know yet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Max sees it from one side. People who can’t hear well may need words on the screen.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-both-true",
+      "type": "choice",
+      "skills": ["social-studies.civics.points-of-view"],
+      "prompt": "A farmer is glad about the rain. A family at a wedding is sad about it. Who has the right point of view?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the farmer, because rain is always good",
+          "feedback": "Is it good for a wedding outside?"
+        },
+        {
+          "id": "b",
+          "text": "the family, because rain is always bad",
+          "feedback": "Is it bad for plants?"
+        },
+        {
+          "id": "c",
+          "text": "both, because their needs are different"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does each of them need today?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rain is the same. But it means something else to each of them.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-majority",
+      "type": "numeric",
+      "skills": ["social-studies.civics.ways-to-decide"],
+      "prompt": "A club has 18 members, and all of them vote. How many votes does a plan need *at least* for a majority?",
+      "answer": 10,
+      "hints": [
+        {
+          "text": "First find half of 18.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Half of 18 is 9. More than half is at least 10.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-class-play",
+      "type": "choice",
+      "skills": ["social-studies.civics.ways-to-decide"],
+      "prompt": "Look at the table. In which class did *one person* decide?",
+      "image": {
+        "src": "media/hall-ways.svg",
+        "alt": "Table. How each class chose the play. Red: the teacher chose it. Blue: a vote, 13 to 11. Green: they talked until all could agree."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Red"
+        },
+        {
+          "id": "b",
+          "text": "Blue",
+          "feedback": "They voted."
+        },
+        {
+          "id": "c",
+          "text": "Green",
+          "feedback": "They all talked."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look for the class where the children had no say.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In Red, the teacher chose the play.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-class-compare",
+      "type": "choice",
+      "skills": ["social-studies.civics.ways-to-decide"],
+      "prompt": "What can class Blue say that is *not* true for class Green?",
+      "image": {
+        "src": "media/hall-ways.svg",
+        "alt": "Table. How each class chose the play. Red: the teacher chose it. Blue: a vote, 13 to 11. Green: they talked until all could agree."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "“We all talked until each of us agreed.”",
+          "feedback": "This is class Green."
+        },
+        {
+          "id": "b",
+          "text": "“Eleven of us wanted something else.”"
+        },
+        {
+          "id": "c",
+          "text": "“Our teacher chose for us.”",
+          "feedback": "This is class Red."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at the numbers for Blue.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Blue voted 13 to 11. So 11 children did not get their wish.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-steps",
+      "type": "order",
+      "skills": ["social-studies.civics.ways-to-decide"],
+      "prompt": "A class wants to use an empty room. Put the steps of a fair choice in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Ask: “What should we do with the room?”"
+        },
+        {
+          "id": "b",
+          "text": "Hear what each child would like."
+        },
+        {
+          "id": "c",
+          "text": "Compare the ideas."
+        },
+        {
+          "id": "d",
+          "text": "Vote on the best ideas."
+        },
+        {
+          "id": "e",
+          "text": "After a month, look if it works."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Can you compare ideas before you have heard them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First you ask and listen. Then you compare and decide. At the end, you look again.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-fits",
+      "type": "multi",
+      "skills": ["social-studies.civics.ways-to-decide"],
+      "prompt": "When is it a good idea to talk until *all* agree? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Someone needs help right now.",
+          "feedback": "There is no time for a long talk."
+        },
+        {
+          "id": "b",
+          "text": "Three sisters make rules for their shared room."
+        },
+        {
+          "id": "c",
+          "text": "A million people choose a mayor.",
+          "feedback": "So many people can’t all talk in one room."
+        },
+        {
+          "id": "d",
+          "text": "A small team picks a plan that each one has to carry out."
+        }
+      ],
+      "answers": ["b", "d"],
+      "hints": [
+        {
+          "text": "Look for small groups that have time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It fits small groups with time, where each one has to keep to the plan.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-sign-positive",
+      "type": "choice",
+      "skills": ["social-studies.economics.incentives"],
+      "prompt": "Look at the table. What is the idea of town Ash?",
+      "image": {
+        "src": "media/signs.svg",
+        "alt": "Table. Town Ash gives 10 cents back for each bottle. Town Birch takes a $20 fine for litter."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "a cost for doing something bad",
+          "feedback": "This is town Birch."
+        },
+        {
+          "id": "b",
+          "text": "a rule that has no reason behind it",
+          "feedback": "People gain something in Ash."
+        },
+        {
+          "id": "c",
+          "text": "a reward for doing something good"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Do people in Ash gain or lose money?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In Ash, people get 10 cents back. That is a positive incentive.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-birch",
+      "type": "choice",
+      "skills": ["social-studies.economics.incentives"],
+      "prompt": "Look at the table. Why might people in Birch use the bin?",
+      "image": {
+        "src": "media/signs.svg",
+        "alt": "Table. Town Ash gives 10 cents back for each bottle. Town Birch takes a $20 fine for litter."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "They do not want to pay."
+        },
+        {
+          "id": "b",
+          "text": "They want to earn money.",
+          "feedback": "No one gets money in Birch."
+        },
+        {
+          "id": "c",
+          "text": "They can’t find any bottles.",
+          "feedback": "The fine is for litter."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What could it cost them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The fine is a negative incentive. People want to keep their \\$20.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-profit-choice",
+      "type": "choice",
+      "skills": ["social-studies.economics.incentives"],
+      "prompt": "A farmer grows beans and corn. This year, corn brings \\$2 more profit on each box. What will most likely happen next year?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The farmer will grow only beans.",
+          "feedback": "Beans bring less."
+        },
+        {
+          "id": "b",
+          "text": "The farmer will grow more corn."
+        },
+        {
+          "id": "c",
+          "text": "The farmer will grow the same, because profit does not matter.",
+          "feedback": "Profit is an incentive for sellers."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one leaves more money?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More profit is an incentive to grow more corn.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-profit",
+      "type": "numeric",
+      "skills": ["social-studies.economics.incentives"],
+      "prompt": "A stand sells a sandwich for \\$6. The bread, the filling and the work cost \\$4. How many dollars of profit is this?",
+      "answer": 2,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "What is left when the costs are paid?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "\\$6 – \\$4 = \\$2 is left after all costs.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-side-effect",
+      "type": "choice",
+      "skills": ["social-studies.economics.incentives"],
+      "prompt": "A town pays \\$1 for each rat that people bring in. Soon some people start to *raise* rats at home. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They think that rats are nice pets.",
+          "feedback": "They bring them in for money."
+        },
+        {
+          "id": "b",
+          "text": "The town asked them to do it.",
+          "feedback": "The town wanted fewer rats."
+        },
+        {
+          "id": "c",
+          "text": "More rats mean more money for them."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you need to earn a lot?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The reward is for each rat. So people found a way to get more rats. An incentive can go wrong.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-kitchen",
+      "type": "task",
+      "skills": ["social-studies.economics.kinds-of-resources"],
+      "prompt": "Get a kitchen for hungry neighbors ready, with no hints.",
+      "explanation": "The cook and the helper are people who work. The stove and the sink are things that are used again and again. Rain and soil are gifts of nature.",
+      "difficulty": 0.5,
+      "points": 1,
+      "sources": ["fed-cookie"],
+      "goal": "A kitchen wants to cook for hungry neighbors. Sort what it needs. Put human resources on the chart “Human”, capital resources on the chart “Capital” and natural resources on the chart “Natural”.",
+      "materials": [
+        {
+          "id": "people",
+          "name": "Chart “Human”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "tools",
+          "name": "Chart “Capital”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "nature",
+          "name": "Chart “Natural”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "rain",
+          "name": "Rain for the vegetable garden",
+          "equipment": "card"
+        },
+        {
+          "id": "stove",
+          "name": "A stove",
+          "equipment": "card"
+        },
+        {
+          "id": "cook",
+          "name": "A cook who can make 50 meals",
+          "equipment": "card"
+        },
+        {
+          "id": "sink",
+          "name": "A large sink",
+          "equipment": "card"
+        },
+        {
+          "id": "soil",
+          "name": "Good soil",
+          "equipment": "card"
+        },
+        {
+          "id": "helper",
+          "name": "A helper who drives",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "sort-kitchen",
+          "title": "Sort the cards",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-cook",
+              "instruction": "Put this card on the right chart: “A cook who can make 50 meals”.",
+              "action": "place",
+              "target": "cook",
+              "to": "people",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Is it a person at work, a thing that people made, or a gift of nature?"
+            },
+            {
+              "id": "t-helper",
+              "instruction": "Put this card on the right chart: “A helper who drives”.",
+              "action": "place",
+              "target": "helper",
+              "to": "people",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Is it a person at work, a thing that people made, or a gift of nature?"
+            },
+            {
+              "id": "t-stove",
+              "instruction": "Put this card on the right chart: “A stove”.",
+              "action": "place",
+              "target": "stove",
+              "to": "tools",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Is it a person at work, a thing that people made, or a gift of nature?"
+            },
+            {
+              "id": "t-sink",
+              "instruction": "Put this card on the right chart: “A large sink”.",
+              "action": "place",
+              "target": "sink",
+              "to": "tools",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Is it a person at work, a thing that people made, or a gift of nature?"
+            },
+            {
+              "id": "t-rain",
+              "instruction": "Put this card on the right chart: “Rain for the vegetable garden”.",
+              "action": "place",
+              "target": "rain",
+              "to": "nature",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Is it a person at work, a thing that people made, or a gift of nature?"
+            },
+            {
+              "id": "t-soil",
+              "instruction": "Put this card on the right chart: “Good soil”.",
+              "action": "place",
+              "target": "soil",
+              "to": "nature",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Is it a person at work, a thing that people made, or a gift of nature?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-find-capital",
+      "type": "choice",
+      "skills": ["social-studies.economics.kinds-of-resources"],
+      "prompt": "Which one is a *capital* resource of a hair salon?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the scissors"
+        },
+        {
+          "id": "b",
+          "text": "the hair stylist",
+          "feedback": "This is a person who works."
+        },
+        {
+          "id": "c",
+          "text": "the water",
+          "feedback": "It is a gift of nature."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one is a tool?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People made the scissors, and they are used again and again.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-money",
+      "type": "choice",
+      "skills": ["social-studies.economics.kinds-of-resources"],
+      "prompt": "A bike shop owner says: “My \\$500 in the bank is a capital resource.” What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because money can fix a bike by itself.",
+          "feedback": "Can you turn a screw with a coin?"
+        },
+        {
+          "id": "b",
+          "text": "No, but the tools that it can buy are."
+        },
+        {
+          "id": "c",
+          "text": "No, because money is a gift of nature.",
+          "feedback": "People made money."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the shop use to fix a bike?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can’t fix a bike with money. You can fix it with tools.",
+      "difficulty": 0,
+      "sources": ["fed-factors"]
+    },
+    {
+      "id": "check-missing-kind",
+      "type": "choice",
+      "skills": ["social-studies.economics.kinds-of-resources"],
+      "prompt": "A school garden club has land, seeds, rain and many helpers. But they dig with their bare hands. What would help most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "more natural resources, such as rain",
+          "feedback": "They have rain."
+        },
+        {
+          "id": "b",
+          "text": "more people with bare hands",
+          "feedback": "They have helpers."
+        },
+        {
+          "id": "c",
+          "text": "capital resources, such as shovels"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do they work with now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Tools are missing. With shovels, the same people can do much more.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-both-human",
+      "type": "choice",
+      "skills": ["social-studies.economics.kinds-of-resources"],
+      "prompt": "A clinic sends its nurse to a class about burns. Which resource does it make stronger?",
+      "options": [
+        {
+          "id": "a",
+          "text": "human, because the nurse knows more now"
+        },
+        {
+          "id": "b",
+          "text": "capital, because there are bandages in the class",
+          "feedback": "The tools of the clinic did not change."
+        },
+        {
+          "id": "c",
+          "text": "natural, because cool water is good for a burn",
+          "feedback": "The water did not change."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is different after the class?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What a person knows and can do is part of a human resource.",
+      "difficulty": 0.5
+    }
+  ]
+}
