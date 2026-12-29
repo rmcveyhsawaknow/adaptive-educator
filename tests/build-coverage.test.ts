@@ -57,6 +57,20 @@ describe('the counts for a state', () => {
     expect(two).toBeUndefined()
   })
 
+  test('keep the standards nobody compared for a grade that was compared', () => {
+    const wide = structuredClone(crosswalk)
+    wide.subjects.math!.standards = {
+      ...wide.subjects.math!.standards,
+      '1,2': { total: 2, codes: ['w.a', 'w.b'] },
+      '3,4': { total: 1, codes: ['w.c'] },
+      '2,3': { total: 1, codes: ['w.a'] },
+    }
+    const entries = coverageOfState(wide, facts, [course('x', { A: 'full' })])!.subjects.math!
+    expect(entries.map(({ grades }) => grades)).toEqual([[1], [1, 2]])
+    expect(entries[1]).toMatchObject({ total: 2, covered: [], part: [], missing: [] })
+    expect(entries[1]).not.toHaveProperty('courses')
+  })
+
   test('say missing only for a standard that was compared and is not taught', () => {
     const [one] = math([course('x', { A: 'none' })])!
     expect(one).toMatchObject({ covered: [], part: [], missing: ['1.a', '1.b'] })
