@@ -12,7 +12,7 @@
     "computing.systems.locks-and-permissions"
   ],
   "difficulty": 0,
-  "goal": "Room 12 wants to send its table to a class in another town. Do parts 1 to 5 in order. The router stands on its own stand. Everything else is on the work table.\n\n1. *The table.* Child B tells you: “On Tuesday, the sun was out, and my trip took 9 minutes. On Wednesday, it rained. It took twice as long as on Tuesday. On Friday, there was a strong wind, and it took 13 minutes.” Each day is one row. Put each card on its row. Two cards are private, and the class does not need them. Put them on the chart “Leave it out.”\n2. *The chart.* Set three bars to the minutes. Bar 1 is Tuesday, bar 2 is Wednesday, and bar 3 is Friday. Press Check after each bar.\n3. *The router.* Cut it open. Look closely at the ports for the devices at home, such as a laptop. Then look closely at an antenna, which sends packets out through the air.\n4. *The network.* The table goes from the laptop to the library server in the other town. Press Check after each setting.\n - Set the sender to the laptop.\n - A storm breaks the cable from the home router to the north router. Cut it on the board. Look closely: which way does the message take now?\n - Then the cable from the home router to the south router breaks, too. Cut it. Now there is no way.\n - Repair only the first cable, from the home router to the north router.\n - Lock the message. Let it pass 4 cables, to the library server. Then look closely at the board.\n5. *Who may do what?* Only the teacher may change the table. The two classes may only see it. No one else gets in. Put each card on the right chart.",
+  "goal": "Room 12 wants to send its table to a class in another town. Do parts 1 to 5 in order. The router stands on its own stand. Everything else is on the work table.\n\n1. *The table.* Child B tells you: “On Tuesday, the sun was out, and my trip took 9 minutes. On Wednesday, it rained. It took twice as long as on Tuesday. On Friday, there was a strong wind, and it took 13 minutes.” Each day is one row. Put each card on its row. Two cards are private, and the class does not need them. Put them on the chart “Leave it out.”\n2. *The chart.* Set three bars to the minutes. Bar 1 is Tuesday, bar 2 is Wednesday, and bar 3 is Friday. Press Check after each bar.\n3. *The router.* Cut it open. Look closely at the ports for the devices at home, such as a laptop. Then look closely at an antenna, which sends packets out through the air.\n4. *The network.* The table goes from the laptop to the library *server* in the other town. A server is a computer that keeps files for others. On the way, one router passes the table on to the next. Press Check after each setting.\n - Set the sender to the laptop.\n - A storm breaks the cable from the home router to the north router. Cut it on the board. Look closely: which way does the message take now?\n - Then the cable from the home router to the south router breaks, too. Cut it. Now there is no way.\n - Repair only the first cable, from the home router to the north router.\n - Lock the message. Let it pass 4 cables, to the library server. Then look closely at the board.\n5. *Who may do what?* Only the teacher may change the table. The two classes may only see it. No one else gets in. Put each card on the right chart.",
   "materials": [
     {
       "id": "r-tue",
@@ -351,6 +351,7 @@
           "instruction": "Set the sender to the laptop.",
           "action": "set",
           "target": "net",
+          "stays": true,
           "check": {
             "type": "equals",
             "property": "from",
@@ -390,6 +391,7 @@
           "instruction": "Now the cable from the home router to the south router breaks, too. Cut it.",
           "action": "set",
           "target": "net",
+          "stays": true,
           "check": {
             "type": "equals",
             "property": "home-south",
@@ -403,6 +405,7 @@
           "instruction": "Repair only the cable from the home router to the north router.",
           "action": "set",
           "target": "net",
+          "stays": true,
           "check": {
             "type": "equals",
             "property": "home-north",
@@ -416,6 +419,7 @@
           "instruction": "Lock the message, so that no one can read it on the way.",
           "action": "set",
           "target": "net",
+          "stays": true,
           "check": {
             "type": "equals",
             "property": "lock",
@@ -429,6 +433,7 @@
           "instruction": "Let the message pass 4 cables, so that it comes to the library server.",
           "action": "set",
           "target": "net",
+          "stays": true,
           "check": {
             "type": "equals",
             "property": "at",

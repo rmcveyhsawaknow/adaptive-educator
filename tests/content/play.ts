@@ -481,12 +481,26 @@ function slip(world: World, { target, check }: ProcedureStep): () => void {
     }
   }
   const property = 'property' in check ? check.property : ''
+  const before = world.value(target, property)
   const numbers = controls.filter((control) => control.type === 'number')
   const own = numbers.filter((control) => control.property === property)
-  const before = world.value(target, property)
   const set = (name: string, value: number) => {
     world.pointAt(target)
     world.set(target, name, value)
+  }
+  // Something else is chosen, such as a cable that is cut again.
+  const choice = controls.find((control) => control.type === 'choice' && control.property === property)
+  if (choice) {
+    const choose = (wanted: (value: unknown) => boolean) => {
+      world.pointAt(target)
+      const next = world
+        .actionsFor(target)
+        .find(({ deed }) => deed.action === 'set' && deed.property === property && wanted(deed.value))
+      if (!next) throw new Error(`nothing changes ${property} of ${target}`)
+      world.perform(next.id)
+    }
+    choose((value) => value !== before)
+    return () => choose((value) => value === before)
   }
   // An area, for example, follows from several settings, and not every one of them is free.
   for (const control of own.length ? own : numbers) {
