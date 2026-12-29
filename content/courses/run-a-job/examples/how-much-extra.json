@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "how-much-extra",
+  "title": "How much extra do you order?",
+  "industry": "construction",
+  "skills": ["practical.running-jobs.take-off"],
+  "scenario": "A floor has 1,000 square feet, and tile costs 4 dollars for each square foot. In the end, 8 percent will be cut off or break. If tiles run out, the second truck and the lost day cost 580 dollars.",
+  "input": {
+    "ask": "How much more than 1,000 square feet do you order?",
+    "options": [
+      {
+        "label": "5 percent more",
+        "result": 4900,
+        "familiar": 4900,
+        "says": "Still 30 square feet short. The second truck comes."
+      },
+      {
+        "label": "10 percent more",
+        "result": 4400,
+        "familiar": 4900,
+        "says": "Enough, with a few tiles left for later."
+      },
+      {
+        "label": "15 percent more",
+        "result": 4600,
+        "familiar": 4900,
+        "says": "Enough, but many boxes are left."
+      },
+      {
+        "label": "20 percent more",
+        "result": 4800,
+        "familiar": 4900,
+        "says": "More tiles are left than you needed for waste."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Cost of tile and trucks",
+    "unit": "dollars",
+    "better": "less"
+  },
+  "method": {
+    "name": "Add waste first",
+    "about": "Order the area plus a share for cuts and broken tiles."
+  },
+  "familiar": {
+    "name": "Order the bare area",
+    "about": "Order just 1,000 square feet, and send for the rest later."
+  },
+  "leavesOut": [
+    "A pattern with many corners needs more waste.",
+    "New tiles from another day can have a slightly different color.",
+    "Some stores take back boxes that are still closed."
+  ],
+  "numbers": "made-up"
+}

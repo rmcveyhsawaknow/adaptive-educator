@@ -1646,6 +1646,19 @@ describe('the lab of pipes and water systems', () => {
   })
 })
 
+describe('the lab of run a job', () => {
+  it('takes only the signed change order before the saw starts', async () => {
+    const { session, act, upTo, attempt } = await startLab('run-a-job', 'an-office-in-the-garage')
+    upTo('sign')
+    act('k-nod', 'pick-up')
+    act('start', 'place', 'k-nod')
+    expect(session.isDone('sign')).toBe(false)
+    act('k-nod', 'pick-up')
+    attempt('sign')
+    expect(session.isDone('sign')).toBe(true)
+  })
+})
+
 describe('the lab of electrical work after the first circuit', () => {
   const lab = () => startLab('electrical-work-after-the-first-circuit', 'the-breaker-that-will-not-stay-on')
 
