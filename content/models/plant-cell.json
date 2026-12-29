@@ -1,0 +1,358 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "plant-cell",
+  "name": "Plant cell",
+  "kind": "living",
+  "summary": "A leaf cell in the light. Follow twelve carbon atoms from the air into sugar, and on into the wall or back to the air.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the cell"
+  },
+  "groups": [
+    {
+      "id": "edge",
+      "name": "Holds the cell together"
+    },
+    {
+      "id": "store",
+      "name": "Stores"
+    },
+    {
+      "id": "power",
+      "name": "Works with energy"
+    },
+    {
+      "id": "travels",
+      "name": "Travels"
+    }
+  ],
+  "parts": [
+    {
+      "id": "cell-wall",
+      "name": "Cell wall",
+      "about": "The stiff, tan box around the cell. It is built from sugar. An animal cell has none.",
+      "layer": "shell",
+      "group": "edge",
+      "sources": ["wall"]
+    },
+    {
+      "id": "cellulose",
+      "name": "Cellulose",
+      "about": "A chain of sugars, each drawn as a ring of six dark balls. Many such chains make the cell wall strong.",
+      "layer": "inside",
+      "group": "edge",
+      "sources": ["wall"]
+    },
+    {
+      "id": "cell-membrane",
+      "name": "Cell membrane",
+      "about": "The thin, pale skin just inside the wall. It decides what gets in and out.",
+      "layer": "shell",
+      "group": "edge",
+      "sources": ["nigms"]
+    },
+    {
+      "id": "vacuole",
+      "name": "Vacuole",
+      "about": "The large, light blue bag. It holds water with salts and sugars. Its pressure keeps the cell firm.",
+      "layer": "inside",
+      "group": "store",
+      "sources": ["vacuole", "wall"],
+      "cut": true
+    },
+    {
+      "id": "starch",
+      "name": "Starch",
+      "about": "Two pale grains in the open chloroplast. They are sugar in store.",
+      "layer": "inside",
+      "group": "store",
+      "sources": ["chloroplast"]
+    },
+    {
+      "id": "nucleus",
+      "name": "Nucleus",
+      "about": "The purple ball with a gray-blue thread in it. The thread is the DNA, with the recipes for all proteins.",
+      "layer": "inside",
+      "group": "store",
+      "sources": ["nigms"],
+      "cut": true
+    },
+    {
+      "id": "chloroplasts",
+      "name": "Chloroplasts",
+      "about": "Green capsules with a double skin. They use light to build sugar. One is cut open, and five lie behind it.",
+      "layer": "inside",
+      "group": "power",
+      "sources": ["chloroplast", "plastids"],
+      "cut": true
+    },
+    {
+      "id": "thylakoids",
+      "name": "Thylakoids",
+      "about": "Dark green, flat discs in stacks. They catch the light.",
+      "layer": "inside",
+      "group": "power",
+      "sources": ["plastids", "chloroplast"]
+    },
+    {
+      "id": "mitochondria",
+      "name": "Mitochondria",
+      "about": "Red capsules with a folded inner skin. They break sugar down with oxygen and make ATP.",
+      "layer": "inside",
+      "group": "power",
+      "sources": ["energy"],
+      "cut": true
+    },
+    {
+      "id": "light",
+      "name": "Light",
+      "about": "Three yellow arrows on the open chloroplast. Light brings energy, and no atoms.",
+      "layer": "inside",
+      "group": "travels",
+      "sources": ["chloroplast"]
+    },
+    {
+      "id": "carbon-dioxide",
+      "name": "Carbon dioxide",
+      "about": "One dark carbon ball between two red oxygen balls.",
+      "layer": "inside",
+      "group": "travels",
+      "sources": ["equation"]
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "about": "One red oxygen ball with two small white hydrogen balls.",
+      "layer": "inside",
+      "group": "travels",
+      "sources": ["equation"]
+    },
+    {
+      "id": "oxygen",
+      "name": "Oxygen",
+      "about": "Two red balls side by side.",
+      "layer": "inside",
+      "group": "travels",
+      "sources": ["equation"]
+    },
+    {
+      "id": "sugar",
+      "name": "Sugar",
+      "about": "A ring of six dark balls. They are the six carbon atoms of glucose.",
+      "layer": "inside",
+      "group": "travels",
+      "sources": ["equation"]
+    },
+    {
+      "id": "atp",
+      "name": "ATP",
+      "about": "Orange rows of three balls. ATP carries energy to where the cell needs it.",
+      "layer": "inside",
+      "group": "travels",
+      "sources": ["energy"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "in",
+      "name": "Air and water come in",
+      "body": "Twelve carbon dioxide molecules and twelve water molecules go through the wall to a chloroplast. Light shines on it.",
+      "parts": ["carbon-dioxide", "water", "light", "chloroplasts", "cell-wall"],
+      "at": 0.1,
+      "sources": ["equation", "chloroplast"]
+    },
+    {
+      "id": "build",
+      "name": "Light builds sugar",
+      "body": "The atoms of carbon dioxide and water are put together in a new way. Two sugars and twelve oxygen molecules are there. Energy of the light is now stored in them.",
+      "parts": ["light", "chloroplasts", "thylakoids", "sugar", "oxygen"],
+      "at": 0.285,
+      "sources": ["equation", "chloroplast"]
+    },
+    {
+      "id": "split-up",
+      "name": "Two sugars, two ways",
+      "body": "Six oxygen molecules go out into the air. Six stay in the cell. The two sugars leave the chloroplast.",
+      "parts": ["oxygen", "sugar"],
+      "at": 0.405,
+      "sources": ["chloroplast"]
+    },
+    {
+      "id": "wall",
+      "name": "One sugar becomes a part",
+      "body": "The first sugar joins the end of a chain in the wall. Its carbon is now part of the plant’s body.",
+      "parts": ["sugar", "cellulose", "cell-wall"],
+      "at": 0.55,
+      "sources": ["wall"]
+    },
+    {
+      "id": "burn",
+      "name": "One sugar meets oxygen",
+      "body": "The second sugar and six oxygen molecules reach a mitochondrion.",
+      "parts": ["sugar", "oxygen", "mitochondria"],
+      "at": 0.67,
+      "sources": ["energy"]
+    },
+    {
+      "id": "power",
+      "name": "ATP, and back to the start",
+      "body": "Six carbon dioxide molecules and six water molecules are left. Part of the energy is now in ATP, and the rest is heat.",
+      "parts": ["atp", "carbon-dioxide", "water", "mitochondria"],
+      "at": 0.805,
+      "sources": ["energy", "equation"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "built",
+      "name": "sugars built",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "value": 0
+    },
+    {
+      "property": "used",
+      "name": "sugars broken down with oxygen",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "value": 0
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "readings": [
+    {
+      "property": "taken-in",
+      "name": "carbon dioxide taken in",
+      "setting": "built",
+      "unit": "molecules",
+      "from": 0,
+      "to": 60
+    },
+    {
+      "property": "let-out",
+      "name": "oxygen made",
+      "setting": "built",
+      "unit": "molecules",
+      "from": 0,
+      "to": 60
+    },
+    {
+      "property": "atp-made",
+      "name": "ATP made, about",
+      "setting": "used",
+      "unit": "ATP",
+      "from": 0,
+      "to": 300
+    }
+  ],
+  "facts": [
+    {
+      "text": "Six carbon dioxide molecules and six water molecules become one sugar and six oxygen molecules.",
+      "sources": ["equation"]
+    },
+    {
+      "text": "A cell gets about 30 ATP from one glucose that is fully broken down with oxygen.",
+      "sources": ["energy"]
+    }
+  ],
+  "simplifies": [
+    "The parts do not have their true sizes. All molecules are far too large. A real chloroplast is about 5 to 10 micrometers long.",
+    "In many grown plant cells the vacuole fills up to 90 percent of the space. Here it is smaller, so that the other parts can be seen.",
+    "Many parts are left out, such as ribosomes, the ER and the Golgi. The nucleus has no pores and a single wall here, and its DNA is one thread.",
+    "Colors are chosen to tell the parts apart. In a real leaf cell, mainly the chloroplasts have a color.",
+    "Sugar is not built in one step. Chloroplasts make small sugars with three carbon atoms first. Glucose and other sugars are put together from them.",
+    "The sugar is a ring of six dark balls here. Its hydrogen and oxygen atoms are not drawn. In truth, one corner of the ring is an oxygen atom, and one carbon atom sticks out.",
+    "Glucose is split in the fluid of the cell first. Only its pieces enter the mitochondrion.",
+    "New chains of the wall are made at the cell membrane, from a form of glucose that carries energy. Here the sugar simply joins the end.",
+    "The wall, the skins and the membrane never open in the picture. In a leaf, carbon dioxide and oxygen pass through them, and water comes from the roots.",
+    "Five ATP are drawn. About 30 come from one glucose. Chloroplasts make ATP too, and use it to build the sugar.",
+    "The two settings change only the numbers, not the picture.",
+    "The story takes some seconds here. A cell has a huge number of these reactions at the same time.",
+    "Simpler devices show fewer discs and folds."
+  ],
+  "sources": [
+    {
+      "id": "chloroplast",
+      "title": "Chloroplasts and Photosynthesis, in Molecular Biology of the Cell",
+      "publisher": "NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK26819/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The chlorophyll obtains its electrons from water (H2O), producing O2 as a by-product.",
+        "The inner membrane surrounds a large space called the stroma",
+        "is converted to starch in the stroma",
+        "The sucrose is exported to other tissues as a source of both organic molecules and energy for growth."
+      ]
+    },
+    {
+      "id": "plastids",
+      "title": "Chloroplasts and Other Plastids, in The Cell",
+      "publisher": "NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK9905/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "bounded by a double membrane called the chloroplast envelope",
+        "frequently arranged in stacks called grana"
+      ]
+    },
+    {
+      "id": "energy",
+      "title": "How Cells Obtain Energy from Food, in Molecular Biology of the Cell",
+      "publisher": "NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK26882/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Most of the ATP needed by the plant is synthesized in these mitochondria.",
+        "is used by the cell to produce about 30 molecules of ATP"
+      ]
+    },
+    {
+      "id": "wall",
+      "title": "The Plant Cell Wall, in Molecular Biology of the Cell",
+      "publisher": "NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK26928/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["pushes outward on the cell wall"]
+    },
+    {
+      "id": "vacuole",
+      "title": "A Review of Plant Vacuoles: Formation, Located Proteins, and Functions",
+      "publisher": "Plants, copy of PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6783984/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["vacuoles can account for 90% of the cell"]
+    },
+    {
+      "id": "equation",
+      "title": "Photosynthesis, in Earth 103",
+      "publisher": "Penn State",
+      "url": "https://courses.ems.psu.edu/earth103/node/1020",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["6 CO2 + 6 H2O (light) = C6H12O6 + 6O2"]
+    },
+    {
+      "id": "nigms",
+      "title": "Inside the Cell",
+      "publisher": "National Institute of General Medical Sciences, copy of the Apache Tika project",
+      "url": "https://corpora.tika.apache.org/base/docs/govdocs1/333/333460.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Every cell is contained within a membrane punctuated with special gates, channels, and pumps"
+      ]
+    }
+  ]
+}
