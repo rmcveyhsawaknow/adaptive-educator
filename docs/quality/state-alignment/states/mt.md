@@ -1,0 +1,71 @@
+# Montana
+
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Montana. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+
+Department of education: [Montana Office of Public Instruction](https://opi.mt.gov/), checked 2026-12-28.
+
+## What our courses cover
+
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+
+| Subject        | Grades | Today         | With all courses |
+| -------------- | ------ | ------------- | ---------------- |
+| Math           | K-2    | 0 + 2 of 81   | 12 + 32 of 81    |
+| Math           | 3-5    | 6 + 27 of 118 | 31 + 82 of 118   |
+| Math           | 6-8    | 1 + 7 of 101  | 34 + 67 of 101   |
+| Math           | 9-12   | 0 + 4 of 145  | 5 + 40 of 145    |
+| English        | K-2    | 0 + 0 of 224  | 29 + 63 of 224   |
+| English        | 3-5    | 1 + 8 of 262  | 42 + 121 of 262  |
+| English        | 6-8    | 3 + 5 of 274  | 70 + 101 of 274  |
+| English        | 9-12   | 1 + 2 of 228  | 8 + 46 of 228    |
+| Science        | K-2    | 0 + 1 of 30   | 0 + 8 of 30      |
+| Science        | 3-5    | 2 + 15 of 42  | 11 + 30 of 42    |
+| Science        | 6-8    | 4 + 22 of 52  | 14 + 34 of 52    |
+| Science        | 9-12   | 7 + 20 of 61  | 7 + 32 of 61     |
+| Social studies | K-2    | 0 + 0 of 35   | 1 + 5 of 35      |
+| Social studies | 3-5    | 0 + 0 of 59   | 2 + 16 of 59     |
+| Social studies | 6-8    | 0 + 0 of 33   | 2 + 17 of 33     |
+| Social studies | 9-12   | 1 + 12 of 47  | 1 + 21 of 47     |
+
+Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Montana itself.
+
+## Standards
+
+| Subject                        | Document                                                                                                                                                                                                                                                                               | Checked    |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [Montana PK-12 Mathematics Content Standards](https://opi.mt.gov/Academic-Outcomes/Content-Standards/Mathematics-Standards). Kindergarten to grade 12. Adopted in 2025. Schools have used it since fall 2026. A code looks like this: MT.5.OA.2                                        | 2026-12-28 |
+| English                        | [Montana Content Standards for English Language Arts and Literacy](https://opi.mt.gov/Academic-Outcomes/Content-Standards/English-Language-Arts-Literacy-Standards). Kindergarten to grade 12. Adopted in 2011. Its use ends in spring 2027. A code looks like this: RL.K.1            | 2026-12-28 |
+| English                        | [Montana English Language Arts and Literacy Content Standards](https://opi.mt.gov/Academic-Outcomes/Content-Standards/English-Language-Arts-Literacy-Standards). Kindergarten to grade 12. Adopted in 2025. Schools start to use it in fall 2027. A code looks like this: MT.K.RFO.1.a | 2026-12-28 |
+| Science                        | [Montana Science Content Standards](https://opi.mt.gov/Academic-Outcomes/Content-Standards/Science-Standards). Kindergarten to grade 12. Adopted in 2016. Schools have used it since fall 2017.                                                                                        | 2026-12-28 |
+| Social studies                 | [Montana Content Standards for Social Studies](https://opi.mt.gov/Academic-Outcomes/Content-Standards/Social-Studies-Standards). Kindergarten to grade 12. Schools have used it since fall 2021. A code looks like this: SS.CG.K.1                                                     | 2026-12-28 |
+| Arts                           | [Montana Content Standards for Arts](https://opi.mt.gov/Academic-Outcomes/Content-Standards/Arts-Standards). Kindergarten to grade 12. Adopted in 2016. Schools have used it since fall 2017.                                                                                          | 2026-12-28 |
+| Computing                      | [Montana Content Standards for Computer Science](https://opi.mt.gov/Academic-Outcomes/Content-Standards/Computer-Science). Kindergarten to grade 12. Schools have used it since fall 2021. A code looks like this: CS.DA.K.1                                                           | 2026-12-28 |
+| Computing                      | [Montana Content Standards for Technology Integration](https://opi.mt.gov/Academic-Outcomes/Content-Standards/Technology-Integration-Standards). Kindergarten to grade 12. Schools have used it since fall 2021. A code looks like this: TI.DC.K.1                                     | 2026-12-28 |
+| Career and technical education | [Montana Content Standards for Career and Technical Education](https://opi.mt.gov/Academic-Outcomes/Content-Standards/Career-Technical-Education-Standards). Kindergarten to grade 12. Schools have used it since fall 2021. A code looks like this: CTE.1.1.1                         | 2026-12-28 |
+
+## Tests
+
+| Test                                                                                                          | Who takes it                        | School year | Checked    |
+| ------------------------------------------------------------------------------------------------------------- | ----------------------------------- | ----------- | ---------- |
+| [Montana Aligned to Standards Through-Year (MAST)](https://opi.mt.gov/Academic-Outcomes/Assessment/)          | Math and English: grades 3 to 8     | 2026-27     | 2026-12-28 |
+| [Montana Science Assessment (MSA)](https://opi.mt.gov/Academic-Outcomes/Assessment/)                          | Science: grades 5 and 8             | 2026-27     | 2026-12-28 |
+| [ACT with Writing](https://opi.mt.gov/Academic-Outcomes/Assessment/Required-Assessments/ACT-with-Writing-FAQ) | Math, English and Science: grade 11 | 2026-27     | 2026-12-28 |
+
+## Diploma
+
+### Graduation requirements
+
+Read on [the state’s page](https://opi.mt.gov/Portals/182/Page%20Files/Special%20Education/Guides/MT%20Special%20Education%20Guidance%20Chapter%201%20Graduation.pdf), 2026-12-28. First class: 2026. Total: 20 credits. No test has to be passed. The state's list of requirements names no test. Districts may ask for more than the state does.
+
+| Subject                        | Amount in credits | Note                                                                        |
+| ------------------------------ | ----------------- | --------------------------------------------------------------------------- |
+| English                        | 4                 |                                                                             |
+| Math                           | 2                 |                                                                             |
+| Science                        | 2                 |                                                                             |
+| Social studies                 | 2                 | Includes half a unit of civics or government.                               |
+| Health and physical education  | 1                 |                                                                             |
+| Arts                           | 1                 |                                                                             |
+| Career and technical education | 1                 |                                                                             |
+| Courses the student chooses    | 7                 | The state names 13 of the 20 units. The district decides about the other 7. |
+
+- Half a unit of economics or financial literacy, from the class of 2026. It counts within social studies, mathematics or career and technical education, so the total stays 20.

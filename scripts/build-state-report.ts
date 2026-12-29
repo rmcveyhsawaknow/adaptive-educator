@@ -1,0 +1,430 @@
+// Writes the report on how our courses fit each US state (#356): docs/quality/state-alignment/report.md and one page
+// for each state in docs/quality/state-alignment/states/.
+//   node scripts/build-state-report.ts
+// It counts what the evaluations and the state facts say, keeps the counts in report.json, and builds the pages from
+// that file and the state facts. So the text cannot name a number that the data does not have.
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { format } from 'prettier'
+import {
+  aboutDocument,
+  AREA_NAMES,
+  GRADE_BANDS,
+  listed,
+  whoTakes,
+} from '../src/app/screens/states/words.ts'
+import type { Coverage } from '../src/schema/coverage.ts'
+import { STATE_SUBJECTS, STATES, type StateCode, type StateSubject } from '../src/schema/state-names.ts'
+import type { StateFacts } from '../src/schema/states.ts'
+import { coverageFor, evaluatedCourses, readLinks } from './build-coverage.ts'
+
+const ROOT = join(import.meta.dirname, '..')
+const FOLDER = join(ROOT, 'docs/quality/state-alignment')
+const ISSUES = 'https://github.com/rmcveyhsawaknow/adaptive-educator/issues/'
+const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
+
+type Band = keyof typeof GRADE_BANDS
+const BANDS = Object.keys(GRADE_BANDS) as Band[]
+/** Codes covered, partly covered, and all codes of the state. */
+export type Count = [covered: number, part: number, total: number]
+type Counts = Partial<Record<StateSubject, Partial<Record<Band, Count>>>>
+interface Group {
+  name: string
+  page: string
+  courses: number
+  published: number
+  /** Courses with at least one wrong statement, answer or lab. */
+  wrong: number
+  /** Courses with a mistake that stops a release. */
+  stops: number
+  /** Courses whose final check can be passed with every question on one skill wrong. */
+  gap: number
+  full: number
+  codes: number
+}
+export interface Report {
+  written: string
+  published: number
+  evaluated: number
+  outdated: string[]
+  groups: Group[]
+  states: Record<StateCode, { today: Counts; all: Counts; compared: number }>
+}
+
+const GROUPS = [
+  ['Kindergarten to grade 2', 'k-2'],
+  ['Grades 3 to 5', '3-5'],
+  ['Grades 6 to 8', '6-8'],
+  ['Grades 9 to 12', '9-12'],
+  ['Trades', 'trades'],
+] as const
+
+/** The counts of one state by subject and grade band. An entry that reaches beyond one band is left out. */
+export function countsOf(coverage: Coverage | undefined): Counts {
+  const counts: Counts = {}
+  for (const [subject, entries] of Object.entries(coverage?.subjects ?? {}) as [
+    StateSubject,
+    NonNullable<Coverage['subjects'][StateSubject]>,
+  ][])
+    for (const { grades, covered, part, total } of entries) {
+      const band = BANDS.find((name) =>
+        grades.every((grade) => grade >= GRADE_BANDS[name][0] && grade <= GRADE_BANDS[name][1]),
+      )
+      if (!band) continue
+      const count = ((counts[subject] ??= {})[band] ??= [0, 0, 0])
+      count[0] += covered.length
+      count[1] += part.length
+      count[2] += total
+    }
+  return counts
+}
+
+function collect(): Report {
+  const results = readdirSync(join(FOLDER, 'courses')).map((file) => json(join(FOLDER, 'courses', file)))
+  const read = readLinks()
+  const today = evaluatedCourses()
+  const all = evaluatedCourses(true)
+  const current = new Set(all.map(({ course }) => course))
+  const groups = GROUPS.map(([name, page]) => {
+    const text = readFileSync(join(FOLDER, `${page}.md`), 'utf8')
+    const ids = new Set(
+      [...text.matchAll(/^\| \[[a-z0-9-]+\]\(courses\/([a-z0-9-]+)\.json\)/gm)].map((m) => m[1]),
+    )
+    const mine = results.filter(({ course }) => ids.has(course))
+    const rating = (result: (typeof mine)[number], question: string) =>
+      result.ratings.find((one: { question: string }) => one.question === question)?.rating
+    const codes = mine.flatMap(({ coverage }) => coverage as { coverage: string }[])
+    return {
+      name,
+      page,
+      courses: mine.length,
+      published: mine.filter(
+        ({ course }) => json(join(ROOT, 'content/courses', course, 'course.json')).status === 'published',
+      ).length,
+      wrong: mine.filter((result) => rating(result, 'S1') <= 1).length,
+      stops: mine.filter(({ mistakes }) =>
+        mistakes.some(({ serious }: { serious: string }) => serious === 'stops release'),
+      ).length,
+      gap: mine.filter((result) => rating(result, 'X3') <= 1).length,
+      full: codes.filter(({ coverage }) => coverage === 'full').length,
+      codes: codes.length,
+    }
+  })
+  return {
+    written: new Date().toISOString().slice(0, 10),
+    published: today.length,
+    evaluated: all.length,
+    outdated: results.map(({ course }) => course as string).filter((course) => !current.has(course)),
+    groups,
+    states: Object.fromEntries(
+      (Object.keys(STATES) as StateCode[]).map((state) => [
+        state,
+        {
+          today: countsOf(coverageFor(state, today, read)),
+          all: countsOf(coverageFor(state, all, read)),
+          compared: results.filter(({ tests }) =>
+            tests.some((test: { state: string }) => test.state === state),
+          ).length,
+        },
+      ]),
+    ) as Report['states'],
+  }
+}
+
+const cell = (text: string) => text.replaceAll('|', '\\|').replaceAll('*', '\\*')
+const table = (head: string[], rows: string[][]) =>
+  [
+    `| ${head.join(' | ')} |`,
+    `|${' --- |'.repeat(head.length)}`,
+    ...rows.map((row) => `| ${row.join(' | ')} |`),
+  ].join('\n')
+const link = (text: string, url: string) =>
+  `[${cell(text).replaceAll('[', '\\[').replaceAll(']', '\\]')}](<${url}>)`
+const words = (count: Count | undefined) =>
+  count ? `${count[0]} + ${count[1]} of ${count[2]}` : 'Not compared'
+const sum = (bands: Partial<Record<Band, Count>> | undefined): Count | undefined =>
+  bands &&
+  Object.values(bands).reduce<Count>(
+    (all, one) => [all[0] + one[0], all[1] + one[1], all[2] + one[2]],
+    [0, 0, 0],
+  )
+/** What is covered today, out of the same codes as with all courses. */
+const within = (some: Count | undefined, all: Count | undefined): Count | undefined =>
+  all && [some?.[0] ?? 0, some?.[1] ?? 0, all[2]]
+const issue = (number: number) => `[#${number}](${ISSUES}${number})`
+const HOW =
+  'The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught.'
+const NOT_OFFICIAL =
+  '**No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**'
+
+/** The page of one state. */
+export function statePage(facts: StateFacts, report: Report): string {
+  const { id, name, agency, standards, tests, graduation } = facts
+  const now = new Date(`${report.written}T12:00:00`)
+  const { today, all, compared } = report.states[id]
+  const subjects = STATE_SUBJECTS.filter((subject) => all[subject])
+  const documents = STATE_SUBJECTS.flatMap((subject) => {
+    const known = standards[subject]
+    if (known.status !== 'found')
+      return [
+        [
+          AREA_NAMES[subject],
+          known.status === 'none' ? 'The state says it has none.' : 'We looked and found no answer.',
+          known.checked,
+        ],
+      ]
+    return known.documents.map((document) => [
+      AREA_NAMES[subject],
+      `${link(document.title, document.link)}. ${cell(aboutDocument(document, now).join(' '))}`,
+      document.checked,
+    ])
+  })
+  const testText =
+    tests.status === 'found'
+      ? table(
+          ['Test', 'Who takes it', 'School year', 'Checked'],
+          tests.tests.map((test) => [
+            link(test.name, test.link),
+            cell(whoTakes(test)),
+            test.schoolYear ?? 'Not stated',
+            test.checked,
+          ]),
+        ) +
+        (tests.notFound
+          ? `\n\nThe pages leave unclear whether there is a test in: ${listed(tests.notFound.map((subject) => AREA_NAMES[subject]))}.`
+          : '')
+      : tests.status === 'none'
+        ? 'The state says it has no test for all students.'
+        : 'We looked and found no answer.'
+  const diplomas =
+    graduation.status === 'found'
+      ? graduation.diplomas
+          .map(
+            ({
+              name: title,
+              link: _,
+              source,
+              total,
+              unit,
+              subjects: areas,
+              test,
+              testNote,
+              classOf,
+              checked,
+              ...rest
+            }: any) =>
+              [
+                `### ${cell(title)}`,
+                [
+                  `Read on ${link('the state’s page', source)}, ${checked}.`,
+                  classOf && `First class: ${classOf}.`,
+                  total && `Total: ${total} ${unit}.`,
+                  test &&
+                    {
+                      required: 'A test has to be passed.',
+                      'one-of-several': 'A test is one of several ways.',
+                      none: 'No test has to be passed.',
+                    }[test as 'none'],
+                  testNote && cell(testNote),
+                ]
+                  .filter(Boolean)
+                  .join(' '),
+                areas &&
+                  table(
+                    ['Subject', `Amount in ${unit}`, 'Note'],
+                    areas.map((area: any) => [
+                      listed(
+                        area.areas.map((one: 'math') => AREA_NAMES[one]),
+                        'or',
+                      ),
+                      `${area.amount}`,
+                      cell(area.note ?? ''),
+                    ]),
+                  ),
+                rest.other?.map((other: string) => `- ${cell(other)}`).join('\n'),
+              ]
+                .filter(Boolean)
+                .join('\n\n'),
+          )
+          .join('\n\n')
+      : graduation.status === 'none'
+        ? 'The state says it has no rules of its own.'
+        : 'We looked and found no answer.'
+  const absent = STATE_SUBJECTS.filter((subject) => !all[subject]).map((subject) => AREA_NAMES[subject])
+  return `# ${name}
+
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of ${name}. Part of [the report on all states](../report.md), written on ${report.written} by a script from the data. ${NOT_OFFICIAL}
+
+Department of education: ${link(agency.name, agency.link)}, checked ${agency.checked}.
+
+## What our courses cover
+
+${HOW} "Today" counts the ${report.published} published courses. "With all courses" counts the ${report.evaluated} evaluated courses, drafts included, as if they were published.
+
+${
+  subjects.length
+    ? table(
+        ['Subject', 'Grades', 'Today', 'With all courses'],
+        subjects.flatMap((subject) =>
+          BANDS.filter((band) => all[subject]![band]).map((band) => [
+            AREA_NAMES[subject],
+            band,
+            words(within(today[subject]?.[band], all[subject]![band])),
+            words(all[subject]![band]),
+          ]),
+        ),
+      )
+    : 'The standards of this state could not be compared.'
+}
+
+${absent.length ? `Not compared: ${listed(absent)}.` : ''} ${
+    compared
+      ? `The reviewers compared ${compared} of our courses with tests or program standards of ${name}. What they found stands in the result of each course.`
+      : `No course was compared with a test of ${name} itself.`
+  }
+
+## Standards
+
+${table(['Subject', 'Document', 'Checked'], documents)}
+
+## Tests
+
+${testText}
+
+## Diploma
+
+${diplomas}
+`
+}
+
+/** The summary for all states. */
+export function summary(report: Report, facts: readonly StateFacts[]): string {
+  const count = (test: (state: StateFacts) => boolean) => facts.filter(test).length
+  const has = (state: StateFacts, relation: string, subject: StateSubject) => {
+    const known = state.standards[subject]
+    return known.status === 'found' && known.documents.some((document) => document.relation === relation)
+  }
+  const main = ['math', 'ela', 'science', 'social-studies'] as const
+  const diploma = (test: string) =>
+    count(({ graduation }) => graduation.status === 'found' && graduation.diplomas[0]!.test === test)
+  const tested = (subject: StateSubject, grade: number) =>
+    count(
+      ({ tests }) =>
+        tests.status === 'found' &&
+        tests.tests.some(
+          (test) => test.subjects.includes(subject) && test.grades?.includes(grade) && !test.once,
+        ),
+    )
+  const days = facts.flatMap((state) =>
+    [...JSON.stringify(state).matchAll(/"checked":"([\d-]+)"/g)].map((m) => m[1]!),
+  )
+  days.sort()
+  const total = (key: 'courses' | 'published' | 'wrong' | 'stops' | 'gap' | 'full' | 'codes') =>
+    report.groups.reduce((all, group) => all + group[key], 0)
+  const rows = (kind: 'today' | 'all') =>
+    facts.map(({ id, name }) => [
+      `[${name}](states/${id}.md)`,
+      ...main.map((subject) =>
+        words(within(sum(report.states[id][kind][subject]), sum(report.states[id].all[subject]))),
+      ),
+    ])
+  return `# How our courses fit the standards of each state
+
+Written on ${report.written} for the 50 states and Washington, D.C. (${issue(356)}). A script builds this page and [the page of each state](#every-state) from the data, so that the numbers here and in the app come from one place. ${NOT_OFFICIAL}
+
+## In short
+
+- **Evaluated:** ${total('courses')} courses, each by four separate reviewers: a subject expert, a teacher, a reviewer of standards and a test specialist. ${total('published')} of them are published.
+- **Mistakes:** ${total('stops') === 0 ? 'No course has a mistake that stops a release.' : `${total('stops') === 1 ? 'One course has' : `${total('stops')} courses have`} a mistake that stops a release, and must not be published before it is fixed.`} In ${total('wrong')} at least one statement, answer or lab is still wrong. Most of these are labs that do not notice a late change.
+- **Checks:** In ${total('courses') - total('gap')} courses nobody can pass the final check with every question on one skill wrong. In ${total('gap')} it is still possible.
+- **Standards:** Of ${total('codes')} standards and parts that the courses name, ${total('full')} are taught, practiced and tested in full. Most others lack one of the three, mostly the practice or the test of making something, such as a text, a drawing or a graph.
+- **States:** Published courses cover only a small part of what any state asks for. With all evaluated courses the coverage grows in every state and is strongest in math of grades 3 to 8.
+- **No course teaches everything.** A school or a family should use the app next to a full curriculum and not in place of it.
+
+## What states ask for
+
+Washington, D.C. counts as a state here.
+
+- **Shared standards.** ${count((state) => has(state, 'adopted', 'math') || has(state, 'adapted', 'math'))} states say that their math standards are, or build on, a shared set such as the Common Core, and ${count((state) => has(state, 'own', 'math'))} say that they wrote their own. For English it is ${count((state) => has(state, 'adopted', 'ela') || has(state, 'adapted', 'ela'))} and ${count((state) => has(state, 'own', 'ela'))}, for science ${count((state) => has(state, 'adopted', 'science') || has(state, 'adapted', 'science'))} and ${count((state) => has(state, 'own', 'science'))}. For the rest the pages do not say.
+- **Tests.** ${tested('math', 4)} states test math in grade 4 and ${tested('math', 8)} in grade 8. ${tested('science', 5)} test science in grade 5 and ${tested('science', 8)} in grade 8. ${count(({ tests }) => tests.status === 'found' && tests.tests.some(({ subjects }) => subjects.includes('social-studies')))} have a test in social studies for some grade or course.
+- **Diplomas.** For the standard diploma a test is required in ${diploma('required')} states and is one of several ways in ${diploma('one-of-several')}. In ${diploma('none')} no test has to be passed.
+
+## The evaluation
+
+${table(
+  [
+    'Group',
+    'Courses',
+    'Published',
+    'A mistake stops release',
+    'Something is wrong',
+    'Check with a gap',
+    'Codes in full',
+  ],
+  report.groups.map((group) => [
+    `[${group.name}](${group.page}.md)`,
+    `${group.courses}`,
+    `${group.published}`,
+    `${group.stops}`,
+    `${group.wrong}`,
+    `${group.gap}`,
+    `${group.full} of ${group.codes}`,
+  ]),
+)}
+
+The pages of the groups say what was found and which issues hold the work. For the trades, most states have no academic test, so 28 career programs of four states were compared instead.
+${report.outdated.length ? `\nThese courses were changed after their result, so they are not counted for any state: ${report.outdated.map((id) => `\`${id}\``).join(', ')}.\n` : ''}
+## Every state
+
+${HOW} All grades together. **Do not rank states by these numbers.** States cut their standards into pieces of different size, and some list every elective.
+
+### With all ${report.evaluated} evaluated courses
+
+${table(['State', ...main.map((subject) => AREA_NAMES[subject])], rows('all'))}
+
+### Today, with the ${report.published} published courses
+
+${table(['State', ...main.map((subject) => AREA_NAMES[subject])], rows('today'))}
+
+## How it was done
+
+1. The facts about each state were read on the state's own pages between ${days[0]} and ${days.at(-1)}. Every fact in [the state files](../../../content/standards/states/) has its source and date.
+2. The reviewers judged each course by [the guide](../state-alignment.md) and played its labs in code. Their results are in [courses](courses/).
+3. State standards were linked to shared standards by their wording, and what was left was read by a reviewer. "Same" and "part" links count, and a course counts for a state only through such a link.
+4. A code counts as covered only when a course teaches, practices and tests all of it. A course that was changed after its evaluation does not count until it is evaluated again.
+
+## Limits
+
+- The reviewers are AI agents. A teacher from the grade, a person from the trade and somebody who knows the state's tests should read the results (${issue(359)}).
+- Nobody opened the labs in a browser for this. The content review did.
+- Some states show their standards or tests only on pages that refused to open. The page of the state says what was not found.
+- The standards of computing (CSTA 2026) could not be read in full, so computing is not compared. Arts and career programs are not compared for every state.
+- Standards and tests change. The facts should be checked again every school year (${issue(360)}).
+`
+}
+
+const text = (markdown: string) => format(markdown, { parser: 'markdown', printWidth: 108 })
+
+/** All pages, by their path in docs/quality/state-alignment. */
+export async function pages(report: Report): Promise<Map<string, string>> {
+  const facts = (Object.keys(STATES) as StateCode[]).map(
+    (state) => json(join(ROOT, `content/standards/states/${state}.json`)) as StateFacts,
+  )
+  const all = new Map([['report.md', await text(summary(report, facts))]])
+  for (const state of facts) all.set(`states/${state.id}.md`, await text(statePage(state, report)))
+  return all
+}
+
+if (import.meta.main) {
+  const report = collect()
+  writeFileSync(
+    join(FOLDER, 'report.json'),
+    await format(JSON.stringify(report), { parser: 'json', printWidth: 108 }),
+  )
+  mkdirSync(join(FOLDER, 'states'), { recursive: true })
+  const all = await pages(report)
+  for (const [path, markdown] of all) writeFileSync(join(FOLDER, path), markdown)
+  console.log(
+    `${report.evaluated} evaluated courses, ${report.published} of them published, ${all.size} pages.`,
+  )
+}

@@ -1,0 +1,75 @@
+# District of Columbia
+
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of District of Columbia. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+
+Department of education: [Office of the State Superintendent of Education](https://osse.dc.gov/), checked 2026-12-28.
+
+## What our courses cover
+
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+
+| Subject        | Grades | Today          | With all courses |
+| -------------- | ------ | -------------- | ---------------- |
+| Math           | K-2    | 0 + 3 of 101   | 19 + 45 of 101   |
+| Math           | 3-5    | 12 + 20 of 138 | 61 + 52 of 138   |
+| Math           | 6-8    | 3 + 8 of 150   | 73 + 53 of 150   |
+| Math           | 9-12   | 1 + 3 of 200   | 23 + 74 of 200   |
+| English        | K-2    | 0 + 0 of 224   | 30 + 62 of 224   |
+| English        | 3-5    | 1 + 8 of 262   | 45 + 118 of 262  |
+| English        | 6-8    | 3 + 5 of 273   | 81 + 87 of 273   |
+| English        | 9-12   | 1 + 2 of 228   | 11 + 43 of 228   |
+| Science        | K-2    | 0 + 1 of 33    | 0 + 9 of 33      |
+| Science        | 3-5    | 4 + 13 of 45   | 22 + 22 of 45    |
+| Science        | 6-8    | 6 + 23 of 59   | 19 + 34 of 59    |
+| Science        | 9-12   | 9 + 21 of 71   | 10 + 37 of 71    |
+| Social studies | K-2    | 0 + 0 of 62    | 6 + 6 of 62      |
+| Social studies | 3-5    | 0 + 0 of 151   | 0 + 19 of 151    |
+| Social studies | 6-8    | 0 + 0 of 215   | 4 + 34 of 215    |
+| Social studies | 9-12   | 0 + 23 of 338  | 0 + 32 of 338    |
+
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of District of Columbia. What they found stands in the result of each course.
+
+## Standards
+
+| Subject                        | Document                                                                                                                                                                                                                                          | Checked    |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [Common Core State Standards - Mathematics](https://www.thecorestandards.org/Math/). Kindergarten to grade 12. The same as: ccss-math. Adopted in 2010. Schools have used it since fall 2014. A code looks like this: 3.OA.1                      | 2026-12-28 |
+| English                        | [Common Core State Standards - English Language Arts](https://www.thecorestandards.org/ELA-Literacy/). Kindergarten to grade 12. The same as: ccss-ela. Adopted in 2010. Schools have used it since fall 2014. A code looks like this: CC.3.R.L.9 | 2026-12-28 |
+| Science                        | [Next Generation Science Standards](https://osse.dc.gov/service/next-generation-science-standards-ngss-page). Kindergarten to grade 12. The same as: ngss. Adopted in 2013. A code looks like this: 3-PS2-1                                       | 2026-12-28 |
+| Social studies                 | [Washington, DC K-12 Social Studies Standards](https://osse.dc.gov/service/dc-standards-learning). Kindergarten to grade 12. Written by the state itself. Adopted in 2023. Schools have used it since fall 2024. A code looks like this: K.1      | 2026-12-28 |
+| Arts                           | [Arts Education Learning Standards](https://osse.dc.gov/publication/artsarts-standards). Kindergarten to grade 12. Written by the state itself. Adopted in 2008. Schools have used it since fall 2008. A code looks like this: PK.1.1             | 2026-12-28 |
+| Computing                      | We looked and found no answer.                                                                                                                                                                                                                    | 2026-12-28 |
+| Career and technical education | [Career and Technical Education (CTE) Standards](https://careertechdc.org/programs/standards).                                                                                                                                                    | 2026-12-28 |
+
+## Tests
+
+| Test                                                                                                                                    | Who takes it                              | School year | Checked    |
+| --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ----------- | ---------- |
+| [DC CAPE Next ELA](https://osse.dc.gov/page/dc-cape-next-content-and-test-design-changes-2026-27-school-year-and-beyond)                | English: grades 3 to 8                    | 2026-27     | 2026-12-28 |
+| [DC CAPE Next Math](https://osse.dc.gov/page/dc-cape-next-content-and-test-design-changes-2026-27-school-year-and-beyond)               | Math: grades 3 to 8                       | 2026-27     | 2026-12-28 |
+| [DC CAPE Next ELA, high school](https://osse.dc.gov/page/dc-cape-next-content-and-test-design-changes-2026-27-school-year-and-beyond)   | English: at the end of ELA I or ELA II    | 2026-27     | 2026-12-28 |
+| [DC CAPE Next Math, high school](https://osse.dc.gov/page/dc-cape-next-content-and-test-design-changes-2026-27-school-year-and-beyond)  | Math: at the end of Algebra I or Geometry | 2026-27     | 2026-12-28 |
+| [DC Science](https://osse.dc.gov/page/dc-cape-next-content-and-test-design-changes-2026-27-school-year-and-beyond)                      | Science: grades 5 and 8                   | 2026-27     | 2026-12-28 |
+| [DC Science, high school Biology](https://osse.dc.gov/page/dc-cape-next-content-and-test-design-changes-2026-27-school-year-and-beyond) | Science: at the end of Biology            | 2026-27     | 2026-12-28 |
+
+## Diploma
+
+### High school diploma
+
+Read on [the state’s page](https://osse.dc.gov/service/graduation-requirements), 2026-12-28. First class: 2011. Total: 24 credits. No test has to be passed. The city's rules ask for credits and service hours and name no test.
+
+| Subject                       | Amount in credits | Note                                                                                                      |
+| ----------------------------- | ----------------- | --------------------------------------------------------------------------------------------------------- |
+| English                       | 4                 |                                                                                                           |
+| Math                          | 4                 | With Algebra 1, Geometry and Algebra II.                                                                  |
+| Science                       | 4                 | Three of them laboratory sciences. One of these is Biology for those who entered grade 9 from fall 2009.  |
+| Social studies                | 4                 | World History 1 and 2, United States History, United States Government, and District of Columbia History. |
+| Languages                     | 2                 |                                                                                                           |
+| Arts                          | 1                 | Half a credit of art and half a credit of music.                                                          |
+| Health and physical education | 1.5               |                                                                                                           |
+| Courses the student chooses   | 3.5               |                                                                                                           |
+
+- 100 hours of volunteer community service.
+- At least two of the units in college-level or career preparatory courses approved by the school system.
+- Algebra I no later than grade 10.
+- A graduation plan made at the start of grade 9.
