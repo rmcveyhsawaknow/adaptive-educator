@@ -26,6 +26,7 @@ const COURSES = [
   'line-work-and-substations',
   'maintenance-step-by-step',
   'motors-and-controls',
+  'work-safely-on-energy-equipment',
 ]
 const tests = COURSES.flatMap((id) => {
   const content = library.courses.get(id)!
