@@ -561,6 +561,41 @@ Object.assign(LABS, {
       ],
     ),
   },
+  'finding and correcting a drift': {
+    ...research('entrance'),
+    lab: lab(
+      [
+        material('filter', 'laser-goggles'),
+        logger,
+        material('bench', 'photon-bench', { values: { drift: 100 } }),
+      ],
+      [
+        step('eyes', 'wear', 'filter'),
+        step('source', 'switch-on', 'bench'),
+        read('zero', 'bench', { check: range('detector-2', 100, 200) }),
+        step('quarter', 'set', 'bench', { check: equals('phase', 90) }),
+        read('side', 'bench', { check: range('detector-2', 800, 900) }),
+        step('screw', 'set', 'bench', { check: range('trim', -120, -80) }),
+        step('back', 'set', 'bench', { check: equals('phase', 0) }),
+        step('many', 'set', 'bench', { check: equals('rate', 'ten-thousand') }),
+        read('dark', 'bench', {
+          check: range('detector-2', 0, 100),
+          given: [{ target: 'bench', check: range('path-error', -20, 20), feedback: 'Turn the screw.' }],
+        }),
+      ],
+    ),
+  },
+  'a key and a listener': {
+    ...research('photons'),
+    lab: lab(
+      [logger, material('link', 'key-bench', { values: { listener: 1 } })],
+      [
+        step('link', 'switch-on', 'link'),
+        read('errors', 'link', { check: range('error-rate', 18, 32) }),
+        step('decide', 'set', 'link', { check: equals('decision', 'throw-it-away') }),
+      ],
+    ),
+  },
   'a crash on the air track and a tone on the scope': {
     ...research('motion'),
     lab: lab(
