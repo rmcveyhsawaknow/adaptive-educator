@@ -1,6 +1,6 @@
 {
   "course": "build-an-app",
-  "fingerprint": "93fab50b264ddaf3",
+  "fingerprint": "1a49a0575b8bdbb4",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -31,11 +31,15 @@
       "evidence": [
         {
           "place": "assessments/build-an-app-check#check-robot",
-          "note": "The task is wrong, not the text. A program that meets all three criteria earns only half, unless the learner also looks closely at the board, and the goal never asks for that."
+          "note": "Half fixed. The goal now asks for the close look, and the perfect program with a look earns both steps. Without the look, the result still says “A tool is still on the board”, which is untrue. And a wrong program that was run last keeps full points."
         },
         {
           "place": "assessments/build-an-app-check#check-smallest-two",
           "note": "The new item is right: with 100 as the start, only the lists with all numbers above 100 show the mistake. The other keys were worked out again and are right."
+        },
+        {
+          "place": "assessments/build-an-app-check",
+          "note": "All other answers, wrong options and listed mistakes were worked out again and are right, such as 100 names after 3 looks and 5 for the lamp."
         },
         {
           "place": "labs/a-robot-for-the-tool-library#count-short-way",
@@ -50,7 +54,7 @@
           "note": "The new sentences on __init__ are right."
         }
       ],
-      "improve": "Say in the goal of the task that the learner looks closely at the board at the end, or check the tools without a look."
+      "improve": "Let the feedback of the look begin with “Did you look closely at the board at the end?”, and make the look lapse when the board is changed (`stays` and `until`)."
     },
     {
       "question": "S2",
@@ -177,7 +181,7 @@
         },
         {
           "place": "assessments/build-an-app-check#task-gems",
-          "note": "The feedback now asks where the robot has to pick something up, which is true for every right program."
+          "note": "The goal now asks to switch on and then look at the board. Played as a task: three right programs got both steps, and one that leaves the tools lying got only the first."
         }
       ],
       "improve": "In the lab, let the feedback on photos and badges name the point: too many hours, or the app works without it."
@@ -196,7 +200,7 @@
         },
         {
           "place": "labs/a-robot-for-the-tool-library#choose-program",
-          "note": "Played: the room no longer points at the card of program A. Both cards on the chart are not accepted, and a count changed later has to be put right."
+          "note": "Played at guided and independent: with both cards on the chart the lab stays open and says so, and a count changed later has to be put right."
         },
         {
           "place": "labs/a-robot-for-the-tool-library#plan-free",
@@ -242,7 +246,7 @@
         },
         {
           "place": "assessments/build-an-app-check#check-build",
-          "note": "The closest to writing code with data is one task that puts six given lines in order. The new item check-smallest-two asks for test cases and again not for code. The two standards on data and on modular programs both ask to create a program."
+          "note": "The closest to writing code with data is one task that puts six given lines in order. The item check-smallest-two asks for test cases and not for code. The two standards on data and on modular programs both ask to create a program."
         },
         {
           "place": "course",
@@ -337,7 +341,7 @@
       "evidence": [
         {
           "place": "assessments/build-an-app-check",
-          "note": "21 points, and 14.7 are enough. Each of the three skills now has a part with a floor. Played in code: no right answer on data structures leaves 16, and none on comparing algorithms leaves 15. Neither passes any more."
+          "note": "21 points, and 14.7 are enough. Each of the three skills has a part with a floor. Played in code: no right answer on data structures leaves 16, and none on comparing algorithms leaves 15. Neither passes."
         },
         {
           "place": "assessments/build-an-app-check",
@@ -345,7 +349,7 @@
         },
         {
           "place": "assessments/build-an-app-check#check-robot",
-          "note": "Played with six programs. Full points need one program that picks up both tools and ends on the desk. A right program followed by a wrong one loses the point for the tools, so only the last program counts."
+          "note": "Full points need one program that picks up both tools and ends on the desk, and then a close look at the board. The goal names both steps. A right program followed by a wrong one loses the point for the tools, so only the last program counts."
         }
       ],
       "improve": "Ask for two right answers in data and in comparing solutions, because several of these questions need a worked-out result."
@@ -529,15 +533,15 @@
     {
       "role": "subject",
       "place": "assessments/build-an-app-check#check-robot",
-      "what": "The task gives only half for a perfect program, because it also wants a close look at the board that the goal does not mention.",
-      "evidence": "Played in code: \"repeat until goal, forward, if gem, pick up, end, end\" was run. It has 6 blocks, takes both tools and ends on A5, but only the first of two steps counts. In an assessment the page shows the goal only. The result then says \"A tool is still on the board\", which is untrue.",
+      "what": "Untrue feedback for a perfect program: the result says that a tool is still on the board when only the last look is missing.",
+      "evidence": "Played in code: “repeat until goal, forward, if gem, pick up, end, end” was run and took both tools, but nobody looked at the board. Only task-robot counts. The page of results shows the feedback of each step that is not passed, here “A tool is still on the board. … Change the program, and run it again.” The goal does ask for the look now, so this happens only to those who forget it.",
       "serious": "fix first"
     },
     {
-      "role": "teacher",
+      "role": "subject",
       "place": "assessments/build-an-app-check#check-robot",
-      "what": "A perfect program gets only half of the task, unless the learner also looks closely at the board.",
-      "evidence": "Played as a task in code with two right programs: both tools picked up, on the desk, at most 8 blocks. Only task-robot counted. After a close look at the board, task-gems counted too. The goal, which is all the learner sees, asks for no look.",
+      "what": "The task gives full points although the last program leaves both tools on the board.",
+      "evidence": "Played in code: the right program, run and look, then “repeat 4, forward, end” laid and run. The board shows 0 tools picked up, and both steps still count. The look at the earlier program does not lapse.",
       "serious": "fix first"
     }
   ],
@@ -548,5 +552,5 @@
       "ended": "The teacher saw the same. T4 stays 2, because it is a task of the check and not a lab. The mistake is listed as “fix first”."
     }
   ],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226"]
 }

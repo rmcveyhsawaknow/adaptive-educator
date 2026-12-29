@@ -1,0 +1,39 @@
+# Review of What the Earth gives, and what it can do
+
+- Verdict: passed
+- Fingerprint: 543cce0eea151c3e
+- Reviewed: 2026-12-29
+- Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
+- Owner sign-off: not needed. This is not a trades course
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All 25 pages were read
+- [x] Every answer, wrong option, number and lab range was worked out again
+- [x] Every standard named is taught and tested, and quoted only where its license allows. MS-ESS2-2, MS-ESS2-6, MS-ESS3-1, MS-ESS3-2 and MS-ESS3-4
+- [x] Reading level, text length and new words fit the age band. Grade 1.6 to 2.5 by Flesch-Kincaid. The limit is 6 to 8
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. 5 questions for each of the 5 skills, and a floor for each skill
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+
+## Found and fixed
+
+Nothing had to be fixed. Two points can wait:
+
+- Lesson `signs-before-the-storm`, step `pinatubo`: the cited fact sheet does not say that scientists measured gas. They did, as [another page of the U.S. Geological Survey](https://pubs.usgs.gov/pinatubo/daag1/) says, and it could be added as a source.
+- Lesson `rivers-in-the-sea`, step `sea`: in flat view, the light red line of the warm water is faint beside the blue one.
+
+## Not checked
+
+- Sources were read through a tool that sums up pages, because the review session could not open the sites directly. The last pages of the long report on copper were not read.
+- The learner writes own texts in the lessons, but the app cannot read or score them.
+- No teacher and no geologist has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+None.

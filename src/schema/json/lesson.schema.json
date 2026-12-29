@@ -218,7 +218,7 @@
             "sources": { "$ref": "#/definitions/__schema11" },
             "type": { "$ref": "#/definitions/__schema24" },
             "item": { "$ref": "#/definitions/__schema25" },
-            "others": { "$ref": "#/definitions/__schema96" }
+            "others": { "$ref": "#/definitions/__schema98" }
           },
           "required": ["id", "type", "item"],
           "additionalProperties": false,
@@ -611,7 +611,7 @@
         "materials": { "$ref": "#/definitions/__schema63" },
         "stages": { "$ref": "#/definitions/__schema68" },
         "hazards": { "$ref": "#/definitions/__schema88" },
-        "type": { "$ref": "#/definitions/__schema95" }
+        "type": { "$ref": "#/definitions/__schema97" }
       },
       "required": [
         "id",
@@ -833,7 +833,8 @@
               "properties": {
                 "type": { "$ref": "#/definitions/__schema91" },
                 "step": { "$ref": "#/definitions/__schema1" },
-                "before": { "$ref": "#/definitions/__schema1" }
+                "before": { "$ref": "#/definitions/__schema1" },
+                "exact": { "$ref": "#/definitions/__schema92" }
               },
               "required": ["type", "step", "before"],
               "additionalProperties": false,
@@ -842,7 +843,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema92" },
+                "type": { "$ref": "#/definitions/__schema94" },
                 "action": { "$ref": "#/definitions/__schema71" },
                 "target": { "$ref": "#/definitions/__schema1" }
               },
@@ -853,10 +854,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema93" },
+                "type": { "$ref": "#/definitions/__schema95" },
                 "target": { "$ref": "#/definitions/__schema1" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "max": { "$ref": "#/definitions/__schema94" }
+                "max": { "$ref": "#/definitions/__schema96" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -870,20 +871,25 @@
     },
     "__schema90": { "type": "boolean" },
     "__schema91": { "type": "string", "const": "require-before" },
-    "__schema92": { "type": "string", "const": "forbid" },
-    "__schema93": { "type": "string", "const": "limit" },
-    "__schema94": { "type": "number" },
-    "__schema95": { "type": "string", "const": "task" },
-    "__schema96": {
-      "description": "Items the app may use in place of `item`: on the same skills but easier or harder, or on a prerequisite. See docs/adaptive/lessons.md",
-      "allOf": [{ "$ref": "#/definitions/__schema97" }]
+    "__schema92": {
+      "description": "Only a value that meets the check of the step in before counts, such as opening a switch and not closing it. For a set step with a check",
+      "allOf": [{ "$ref": "#/definitions/__schema93" }]
     },
-    "__schema97": {
+    "__schema93": { "type": "boolean" },
+    "__schema94": { "type": "string", "const": "forbid" },
+    "__schema95": { "type": "string", "const": "limit" },
+    "__schema96": { "type": "number" },
+    "__schema97": { "type": "string", "const": "task" },
+    "__schema98": {
+      "description": "Items the app may use in place of `item`: on the same skills but easier or harder, or on a prerequisite. See docs/adaptive/lessons.md",
+      "allOf": [{ "$ref": "#/definitions/__schema99" }]
+    },
+    "__schema99": {
       "minItems": 1,
       "maxItems": 20,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema98" }
+      "items": { "$ref": "#/definitions/__schema100" }
     },
-    "__schema98": { "allOf": [{ "$ref": "#/definitions/__schema25" }] }
+    "__schema100": { "allOf": [{ "$ref": "#/definitions/__schema25" }] }
   }
 }
