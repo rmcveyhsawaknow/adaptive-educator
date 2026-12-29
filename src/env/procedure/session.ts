@@ -448,7 +448,7 @@ export class ProcedureSession {
     this.#feedback = undefined
     this.#checkLimits()
     const steps = this.#openSteps()
-    for (const id of [deed.to, deed.target, deed.action === 'pick-up' ? this.#liesOn : undefined]) {
+    for (const id of [deed.to, deed.target, this.#liesOn]) {
       const target = id === undefined ? undefined : this.#checks!.material(id)
       if (!target || !steps.some((step) => isSetting(step) && step.target === target)) continue
       this.#changedLast = { target, property: deed.property }

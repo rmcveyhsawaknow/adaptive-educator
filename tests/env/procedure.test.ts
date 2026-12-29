@@ -990,6 +990,31 @@ describe('steps', () => {
       expect(session.result).toMatchObject({ passed: true, accuracy: 1 })
     })
 
+    it('takes moving a card in a row that opened again for a new try', () => {
+      const cards = ['tree', 'seed', 'sprout']
+      const materials = [
+        { id: 'row', name: 'Story', equipment: 'row' },
+        ...cards.map((name) => ({ id: name, name, equipment: `picture-${name}` })),
+      ]
+      const check = { type: 'equals' as const, property: 'order', value: 'seed-sprout-tree' }
+      const { session, world, run, move } = play(materials, [
+        step('order', 'set', 'row', { check, stays: undefined, feedback: 'First the seed.' }),
+      ])
+      for (const name of ['seed', 'sprout', 'tree']) move(name, 'row')
+      session.check()
+      world.set('tree', 'position', 1)
+      const words = 'Look at “Story” again. Something there is not right any more.'
+      expect(run('inspect:end')).toBe(words)
+      session.check()
+      expect(session.feedback?.text).toBe(words)
+      world.set('tree', 'position', 2)
+      session.check()
+      expect(session.feedback?.text).toBe('First the seed.')
+      world.set('tree', 'position', 3)
+      session.check()
+      expect(session.result).toMatchObject({ passed: true })
+    })
+
     it('does not end while a box has too many or too few', () => {
       const boxes = ['box-1', 'box-2', 'box-3']
       const { session, move, run } = play(
