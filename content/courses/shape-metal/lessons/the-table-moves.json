@@ -1,0 +1,326 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-table-moves",
+  "title": "The table moves",
+  "summary": "Work out the speed, the feed and the depth of a cut on a milling machine.",
+  "skills": ["practical.machining.mill"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-gap",
+        "type": "choice",
+        "skills": ["practical.machining.edges"],
+        "prompt": "The tongue of a bench grinder is there to …",
+        "options": [
+          {
+            "id": "a",
+            "text": "hold the work.",
+            "feedback": "The rest does this."
+          },
+          {
+            "id": "b",
+            "text": "hold back pieces of a broken wheel."
+          },
+          {
+            "id": "c",
+            "text": "sharpen the wheel.",
+            "feedback": "This takes another tool."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where does it sit, at the top or in front?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It may be no more than 1/4 inch from the wheel.",
+        "difficulty": 1.2,
+        "sources": ["grinder"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who pushes the table?",
+      "body": "On a drill press, the work lies still and the tool comes down. Now turn this around. The tool stays where it is. A heavy iron table moves, as finely as the width of a hair. Who pushes?"
+    },
+    {
+      "id": "look-screws",
+      "type": "scene",
+      "title": "Three screws",
+      "cue": "show",
+      "target": "knee-mill",
+      "model": "knee-mill",
+      "view": "cutaway",
+      "step": "left-right",
+      "body": "Nobody pushes. Three screws do it. You turn a hand wheel, the wheel turns a screw, and its nut makes the table move. One screw takes it left and right, one to the front and back, and the thick one below lifts it.",
+      "sources": ["mill-build"]
+    },
+    {
+      "id": "look-cut",
+      "type": "scene",
+      "title": "Three numbers for one cut",
+      "cue": "show",
+      "target": "knee-mill",
+      "model": "knee-mill",
+      "view": "complete",
+      "step": "cut-slot",
+      "body": "Here the table carries the work past the cutter. The cutter has four edges. Each one takes off one thin chip. Three things decide how the cut turns out: how fast the cutter turns, how fast the table moves, and how deep the cut is.",
+      "sources": ["mill-parts", "feeds"]
+    },
+    {
+      "id": "feed-rule",
+      "type": "math",
+      "title": "How fast the table goes",
+      "tex": "f = n \\times z \\times c",
+      "spoken": "f equals n times z times c",
+      "body": "*f* is the **feed**, the speed of the table in inches a minute. *n* is how often the cutter turns in a minute. *z* is how many edges it has. *c* is how much each edge should bite off, in inches.\n\nFirst work out *n*, with the same rule as for a drill: 4 × *v* ÷ *d*.",
+      "sources": ["feeds"]
+    },
+    {
+      "id": "table",
+      "type": "text",
+      "title": "A table for a start",
+      "body": "A chart like this one hangs in many shops. These are the numbers for this course, for cutters of common tool steel:\n\n- Mild steel: the edge moves about *100 feet a minute*.\n- Aluminum: about *300 feet a minute*.\n- Each edge of a cutter 1/2 inch wide bites off about *0.002 inch*.\n- In steel, we cut no deeper than *a quarter of the width* of the cutter. This is careful. Some shops go up to half.\n\nThey are only a start. The chart of your shop, or of the maker of the tool, comes first.",
+      "sources": ["or-speed", "feeds", "mill-depth"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A cutter is 1 inch wide and has 4 edges. The metal is mild steel, and each edge should bite off 0.003 inch. How fast does it turn, and how fast does the table go?",
+      "work": ["Turns: 4 × 100 ÷ 1 = 400 a minute.", "Feed: 400 × 4 × 0.003 = 4.8."],
+      "answer": "400 turns a minute, and 4.8 inches a minute.",
+      "sources": ["feeds"]
+    },
+    {
+      "id": "too-much",
+      "type": "text",
+      "title": "How a bad cut looks",
+      "body": "What if a number is wrong?\n\n- *The cutter turns too fast:* its edges wear out soon.\n- *The table goes too fast:* each edge bites off too much. The face gets rough, or an edge breaks.\n- *The table goes too slowly:* the edges hardly bite. They rub, get hot, and dull soon.\n- *The cut is too deep:* the cutter can start to shake. Take two or three thinner cuts.",
+      "sources": ["mill-tips", "mill-trouble", "mill-parts"]
+    },
+    {
+      "id": "way",
+      "type": "image",
+      "title": "Against the cutter",
+      "image": {
+        "src": "media/way.svg",
+        "alt": "A cutter over a block. The block moves right. A curved arrow shows how the cutter turns. At the bottom, its edges go left."
+      },
+      "body": "At the bottom, the edges of this cutter move *against* the work. Each chip starts thin and gets thicker. This is **conventional milling**. On a machine that you turn by hand, work this way.\n\nIf the edges move *with* the work, they can pull it in. An old screw has a little play, so the table jumps. This breaks cutters, and it can hurt people. Machines that are run by a computer have screws without play. There, the other way often gives a better face.",
+      "sources": ["climb"]
+    },
+    {
+      "id": "mill-safe",
+      "type": "text",
+      "title": "Before you switch on",
+      "body": "- *Clamp the work*, and check it before you switch on. Lay no tools on the table.\n- Wear safety glasses, and no gloves near a turning cutter. Close the guard.\n- A cutter is sharp also when it stands still. Hold it with a thick rag.\n- *Stop the machine* before you measure, and before you brush the chips away.\n- Stay with it as long as it runs.",
+      "sources": ["mill-safe", "osha-mill", "shop-rules"]
+    },
+    {
+      "id": "try-feed",
+      "type": "check",
+      "title": "Work out the feed",
+      "item": {
+        "id": "table-feed",
+        "type": "numeric",
+        "skills": ["practical.machining.mill"],
+        "prompt": "A cutter is 1/4 inch wide and has 2 edges. It turns 1,600 times a minute, and each edge should bite off 0.001 inch. How fast does the table go, in inches a minute?",
+        "answer": 3.2,
+        "unit": "in/min",
+        "hints": [
+          {
+            "text": "Turns times edges times bite.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,600 × 2 × 0.001 = 3.2.",
+        "difficulty": 2.0,
+        "sources": ["feeds"],
+        "mistakes": [
+          {
+            "answer": 1.6,
+            "feedback": "You counted only one edge."
+          },
+          {
+            "answer": 32,
+            "feedback": "0.001 is one thousandth. Look at the places."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "what-feed",
+          "type": "choice",
+          "skills": ["practical.machining.mill"],
+          "prompt": "What is the feed of a mill?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how fast the cutter turns",
+              "feedback": "This is its speed."
+            },
+            {
+              "id": "b",
+              "text": "how fast the table moves"
+            },
+            {
+              "id": "c",
+              "text": "how deep the cut is",
+              "feedback": "This is the depth."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What moves past the cutter?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Speed belongs to the cutter, feed to the table.",
+          "difficulty": 1.5,
+          "sources": ["feeds"]
+        },
+        {
+          "id": "new-edges",
+          "type": "numeric",
+          "skills": ["practical.machining.mill"],
+          "prompt": "A job runs well with a cutter of 4 edges at 800 turns and 8 inches a minute. You change to a cutter of the same width with 2 edges. How fast may the table go, so that each edge bites off as much as before, in inches a minute?",
+          "answer": 4,
+          "unit": "in/min",
+          "hints": [
+            {
+              "text": "What does each edge bite off now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8 ÷ (800 × 4) = 0.0025 inch for each edge. 800 × 2 × 0.0025 = 4. Half of the edges allow half of the feed.",
+          "difficulty": 2.5,
+          "sources": ["feeds"],
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "Then each edge would have to bite off twice as much."
+            },
+            {
+              "answer": 16,
+              "feedback": "Fewer edges need a slower table."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-bad",
+      "type": "check",
+      "title": "What went wrong?",
+      "item": {
+        "id": "rubbing",
+        "type": "choice",
+        "skills": ["practical.machining.mill"],
+        "prompt": "The cutter turns at the right speed. But there are hardly any chips, and the edges get hot. What do you change?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Turn the cutter faster.",
+            "feedback": "Then each edge bites off even less."
+          },
+          {
+            "id": "b",
+            "text": "Move the table faster."
+          },
+          {
+            "id": "c",
+            "text": "Cut deeper, at the same feed.",
+            "feedback": "Each edge still only rubs along."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does each edge get to cut?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each edge bites off so little that it only rubs. A faster table gives it something to cut.",
+        "difficulty": 2.0,
+        "sources": ["mill-tips", "mill-parts"]
+      },
+      "others": [
+        {
+          "id": "hand-way",
+          "type": "choice",
+          "skills": ["practical.machining.mill"],
+          "prompt": "You mill by hand on an old machine. Which way does the work go past the cutter?",
+          "options": [
+            {
+              "id": "a",
+              "text": "against its turning edges"
+            },
+            {
+              "id": "b",
+              "text": "with its turning edges",
+              "feedback": "They can pull the work in."
+            },
+            {
+              "id": "c",
+              "text": "It makes no difference.",
+              "feedback": "On an old screw, it does."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "In which case can the cutter pull the table?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Against the edges, the screw is always under load, and the table can’t jump.",
+          "difficulty": 1.5,
+          "sources": ["climb"]
+        },
+        {
+          "id": "passes",
+          "type": "numeric",
+          "skills": ["practical.machining.mill"],
+          "prompt": "A steel block has to get 7/16 inch lower. Your cutter is 1/2 inch wide, and one cut may be a quarter of its width deep. How many cuts do you need at least?",
+          "answer": 4,
+          "hints": [
+            {
+              "text": "How deep may one cut be, in sixteenths?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A quarter of 1/2 is 1/8 inch, or 2/16. 7 ÷ 2 = 3.5, so you need 4.",
+          "difficulty": 2.5,
+          "sources": ["mill-depth"],
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "Three cuts take off 6/16. A sixteenth is left."
+            },
+            {
+              "answer": 3.5,
+              "feedback": "There is no half cut. Round up."
+            },
+            {
+              "answer": 1,
+              "feedback": "This cut would be almost as deep as the cutter is wide."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Three wheels, three directions. What if a computer turns them? Read its orders in “A program for a machine”."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { readContentFolder } from '../../scripts/content-files'
-import outbound from '../../scripts/outbound-hosts.json'
+import { readHosts } from '../../scripts/lists'
 import { INTERESTS } from '../../src/engine/interests'
 import { DIMENSIONS } from '../../src/engine/skill-graph'
 import { validateContent } from '../../src/schema/validate'
@@ -90,7 +90,7 @@ describe('pathways', () => {
     )
     for (const { id, region, sources } of pathway.nextSteps)
       if (sources?.some((source) => american.has(source))) expect(region, id).toBe('US')
-    for (const { url } of pathway.sources) expect(outbound.links).toHaveProperty([new URL(url).hostname])
+    for (const { url } of pathway.sources) expect(readHosts().links).toHaveProperty([new URL(url).hostname])
   })
 
   it.each(
