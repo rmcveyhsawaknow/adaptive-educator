@@ -15,7 +15,7 @@
     "ela.writing.revise-for-a-reader"
   ],
   "difficulty": 2.0,
-  "goal": "A school has a sundial in its yard. A guide next to it should tell visitors how to read the time. (School and dial are made up.) A test reader, Remi, tried it on a day in July and got lost. Repair the guide. Everything is on your desk.\n\n**The draft:** “Reading the time. In summer, there is one more thing to do. Read the number. Find the shadow of the metal rod. The dial was paid for by the class of 1998, which also gave a bench. Stand so that your own shadow is not on the dial.”\n\n**Remi’s notes:**\nNote 1: “The shadow is as wide as my hand. Where do I read?”\nNote 2: “One more thing? What thing?”\nNote 3: “Who paid for it does not help me.”\n\n1. *Order.* Lay the four small “Step” cards on the rack “Steps,” so that each step builds on the one before.\n2. *Notes.* Five cards begin with “Fix.” Put the one that answers each note on the charts “Note 1,” “Note 2” and “Note 3.” Two stay on the desk.\n3. *Sentence.* The guide needs a sentence on what a visitor must bring. Three cards begin with “Sentence.” Put the one with the right mark on the chart “Sentence.”\n4. *Headings.* The second part of the guide tells why the dial and a watch do not agree. Three cards begin with “Heading.” Put the one that tells the reader most on the chart “Heading.”\n5. *Test.* Use your own guide. It is July, and the edge of the shadow is at 10. Set the clock to the time that a watch shows. Then look at the clock.",
+  "goal": "A school has a sundial in its yard. A guide next to it should tell visitors how to read the time. (School and dial are made up. The dial is set so that it agrees with a watch in winter. From March to November, clocks in this town are one hour ahead.) A test reader, Remi, tried it on a day in July and got lost. Repair the guide. Everything is on your desk.\n\n**The draft:** “Reading the time. In summer, there is one more thing to do. Read the number. Find the shadow of the metal rod. The dial was paid for by the class of 1998, which also gave a bench. Stand so that your own shadow is not on the dial.”\n\n**Remi’s notes:**\nNote 1: “The shadow is as wide as my hand. Where do I read?”\nNote 2: “One more thing? What thing?”\nNote 3: “Who paid for it does not help me.”\n\n1. *Order.* Lay the four small “Step” cards on the rack “Steps,” so that each step builds on the one before.\n2. *Notes.* Five cards begin with “Fix.” Put the one that answers each note on the charts “Note 1,” “Note 2” and “Note 3.” Two stay on the desk.\n3. *Sentence.* The guide needs a sentence on what a visitor must bring. Three cards begin with “Sentence.” Put the one with the right mark on the chart “Sentence.”\n4. *Headings.* The second part of the guide tells why the dial and a watch do not agree. Three cards begin with “Heading.” Put the one that tells the reader most on the chart “Heading.”\n5. *Test.* Use your own guide. It is July, and the middle of the shadow is halfway between 10 and 11. Set the clock to the time that a watch shows. Then look at the clock.",
   "materials": [
     {
       "id": "steps",
@@ -24,7 +24,7 @@
     },
     {
       "id": "read",
-      "name": "Step “Read”: Read the number at the edge of the shadow.",
+      "name": "Step “Read”: Read the number under the shadow.",
       "equipment": "word-card"
     },
     {
@@ -39,7 +39,7 @@
     },
     {
       "id": "find",
-      "name": "Step “Find”: Find the shadow of the metal rod.",
+      "name": "Step “Find”: From there, find the shadow of the metal rod.",
       "equipment": "word-card"
     },
     {
@@ -83,8 +83,8 @@
       "equipment": "card"
     },
     {
-      "id": "fix-edge",
-      "name": "Fix: Write “at the left edge of the shadow” instead of “the number.”",
+      "id": "fix-middle",
+      "name": "Fix: Write “the number at the middle of the shadow” instead of “the number.”",
       "equipment": "card"
     },
     {
@@ -150,7 +150,7 @@
             "value": "stand-find-read-add"
           },
           "hint": "Where do I stand? What do I look for? What do I read there? What do I do with the number?",
-          "feedback": "Which step needs another one first? You can’t read at the edge of a shadow that you have not found, and you can’t add to a number that you have not read."
+          "feedback": "Which step needs another one first? You can’t read the number under a shadow that you have not found, and you can’t add to a number that you have not read."
         }
       ]
     },
@@ -160,10 +160,10 @@
       "ordered": false,
       "steps": [
         {
-          "id": "put-edge",
+          "id": "put-middle",
           "instruction": "Note 1: “The shadow is as wide as my hand. Where do I read?” Which “Fix” card answers it? Put it on the chart “Note 1.”",
           "action": "place",
-          "target": "fix-edge",
+          "target": "fix-middle",
           "to": "note-1",
           "check": {
             "type": "range",
@@ -262,7 +262,7 @@
       "steps": [
         {
           "id": "set-hour",
-          "instruction": "Use your own guide. It is July, and the edge of the shadow is at 10. Set the hour that a watch shows.",
+          "instruction": "Use your own guide. It is July, and the middle of the shadow is halfway between 10 and 11. Set the *hour* that a watch shows.",
           "action": "set",
           "target": "clock",
           "check": {
@@ -271,20 +271,20 @@
             "value": 11
           },
           "hint": "Read your last step. What do you do with the number in July?",
-          "feedback": "The dial says 10. Which months does your last step name? Is July one of them?"
+          "feedback": "The dial says half past 10. Which months does your last step name? Is July one of them?"
         },
         {
           "id": "set-minute",
-          "instruction": "Set the minutes. The edge of the shadow is right at the number 10.",
+          "instruction": "Set the *minutes*. The middle of the shadow is halfway between two numbers.",
           "action": "set",
           "target": "clock",
           "check": {
             "type": "equals",
             "property": "minute",
-            "value": 0
+            "value": 30
           },
-          "hint": "Right at the number means a full hour.",
-          "feedback": "The edge is right at the number, not between two numbers."
+          "hint": "From one number to the next is an hour. How much is half of it?",
+          "feedback": "Halfway between two numbers is half an hour."
         }
       ]
     },
@@ -295,7 +295,7 @@
       "steps": [
         {
           "id": "look-clock",
-          "instruction": "Look at the clock. Does it show what a watch shows when the dial says 10 in July?",
+          "instruction": "Look at the clock. Does it show what a watch shows in July when the dial says half past 10?",
           "action": "inspect",
           "target": "clock",
           "check": {
@@ -304,7 +304,7 @@
             "value": 11
           },
           "hint": "Dial time, and one hour more.",
-          "feedback": "The dial says 10, and in July, clocks are one hour ahead. Set the clock again."
+          "feedback": "The dial says half past 10, and in July, clocks are one hour ahead. Set the clock again."
         }
       ]
     }

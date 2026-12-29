@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "second-draft",
-  "minutes": 36,
+  "minutes": 40,
   "title": "Show what you can do",
-  "summary": "Twenty-five questions about readers, order, links, sentences, usage and revision.",
+  "summary": "Twenty-eight questions about readers, order, links, sentences, usage and revision.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -16,7 +16,7 @@
       "id": "subject",
       "title": "Open up a subject",
       "domains": ["ela.writing.open-up-a-subject"],
-      "floor": 0.15
+      "floor": 0.12
     },
     {
       "id": "links",
@@ -28,7 +28,7 @@
       "id": "sentences",
       "title": "Sentences",
       "domains": ["ela.language.shape-sentences"],
-      "floor": 0.12
+      "floor": 0.09
     },
     {
       "id": "usage",
@@ -198,6 +198,37 @@
       ],
       "explanation": "It says what the story means for everybody who uses a map.",
       "difficulty": 2.45
+    },
+    {
+      "id": "check-table",
+      "type": "choice",
+      "skills": ["ela.writing.open-up-a-subject"],
+      "prompt": "You want to show how the price of bread has *changed* over 50 years. What works best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a photo of a loaf of bread",
+          "feedback": "Can you see a change in it?"
+        },
+        {
+          "id": "b",
+          "text": "a line graph with one point for each year"
+        },
+        {
+          "id": "c",
+          "text": "a list of all the bakeries in town",
+          "feedback": "Does it show a price?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What lets you see fifty numbers at one glance?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The eye follows the line up and down. A sentence next to it says what to look for.",
+      "difficulty": 1.55
     },
     {
       "id": "check-link-result",
@@ -444,7 +475,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "The rescue stands in the main clause, at the end, where it weighs most.",
+      "explanation": "That they lived stands in the main clause, at the end, where it weighs most.",
       "difficulty": 2.0
     },
     {
@@ -483,35 +514,97 @@
       "difficulty": 2.45
     },
     {
-      "id": "check-however",
+      "id": "check-therefore",
       "type": "choice",
       "skills": ["ela.language.shape-sentences"],
       "prompt": "Which sentence is right?",
       "options": [
         {
           "id": "a",
-          "text": "The test was long; however, nobody complained."
-        },
-        {
-          "id": "b",
-          "text": "The test was long, however, nobody complained.",
+          "text": "The last ferry leaves at six, therefore, we can’t stay for dinner.",
           "feedback": "Is a comma strong enough between two whole sentences?"
         },
         {
+          "id": "b",
+          "text": "The last ferry leaves at six; therefore, we can’t stay for dinner."
+        },
+        {
           "id": "c",
-          "text": "The test was long; however nobody; complained.",
-          "feedback": "What does the second semicolon split?"
+          "text": "The last ferry leaves; at six, therefore, we can’t stay for dinner.",
+          "feedback": "Where does the first sentence end?"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "hints": [
         {
           "text": "Where does the second sentence begin?",
           "cost": 0.25
         }
       ],
-      "explanation": "A semicolon before “however,” and a comma after it.",
+      "explanation": "Two whole sentences, joined by a semicolon. “Therefore” opens the second one.",
       "difficulty": 2.0
+    },
+    {
+      "id": "check-phrase",
+      "type": "choice",
+      "skills": ["ela.language.shape-sentences"],
+      "prompt": "“The runner crossed the line. Her arms were in the air.” Which version turns the second sentence into a *phrase*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The runner crossed the line, her arms in the air."
+        },
+        {
+          "id": "b",
+          "text": "The runner, who had her arms in the air, crossed the line.",
+          "feedback": "“Who had” has a subject and a verb. What is that?"
+        },
+        {
+          "id": "c",
+          "text": "The runner crossed the line; her arms were in the air.",
+          "feedback": "Can the second part still stand alone?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "In which one has the second part lost its verb?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Her arms in the air” has a noun, but no verb of its own. It is an absolute phrase: a second picture next to the first.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-vary",
+      "type": "choice",
+      "skills": ["ela.language.shape-sentences"],
+      "prompt": "“We packed the car. We locked the house. We drove all night. The hotel was closed.” The writer wants the *closed hotel* to hit the reader. Which version does that best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "We packed the car, locked the house, drove all night, and then the hotel was closed when we came to it.",
+          "feedback": "Where does the surprise stand, and how much room does it get?"
+        },
+        {
+          "id": "b",
+          "text": "The hotel was closed. We had packed the car. We had locked the house. We had driven all night.",
+          "feedback": "What do you feel at the end?"
+        },
+        {
+          "id": "c",
+          "text": "We packed the car, locked the house, and drove all night. The hotel was closed."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one ends with a short, hard stop after a long run?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One long sentence carries you along like the drive. Then a short one stops you.",
+      "difficulty": 2.45
     },
     {
       "id": "check-core",
@@ -548,21 +641,21 @@
       "id": "check-custom",
       "type": "choice",
       "skills": ["ela.language.rules-and-choices"],
-      "prompt": "What is *usage*?",
+      "prompt": "A guide of 1920 calls a word “bad English.” New guides accept it, and careful writers use it every day. What has changed?",
       "options": [
         {
           "id": "a",
-          "text": "a law that says how words must be spelled",
-          "feedback": "Who would make this law?"
+          "text": "nothing, since a word that was once wrong stays wrong",
+          "feedback": "What do guides look at?"
         },
         {
           "id": "b",
-          "text": "a list of words that nobody uses anymore",
-          "feedback": "What do people do with words today?"
+          "text": "the law on how words may be used",
+          "feedback": "Is there such a law?"
         },
         {
           "id": "c",
-          "text": "what the people who use a language agree on"
+          "text": "the custom of the people who use the language"
         }
       ],
       "answer": "c",
@@ -572,7 +665,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "It is a custom. It can change, and people can disagree on it.",
+      "explanation": "Usage is what people agree on. The guides follow it.",
       "difficulty": 1.55
     },
     {
@@ -650,8 +743,8 @@
         },
         {
           "id": "b",
-          "text": "writing it so that nobody can read it",
-          "feedback": "Would that help the reader?"
+          "text": "choosing the one that looks shorter",
+          "feedback": "Does length tell you what is right?"
         },
         {
           "id": "c",
@@ -685,7 +778,7 @@
         },
         {
           "id": "c",
-          "text": "replace every word that has a twin by a longer one.",
+          "text": "replace every word that has a twin with a longer one.",
           "feedback": "Would the text get clearer?"
         }
       ],
@@ -734,31 +827,31 @@
       "id": "check-outline",
       "type": "choice",
       "skills": ["ela.writing.revise-for-a-reader"],
-      "prompt": "A reverse outline of a talk: “1 says why sleep matters. 2 tells about my dog. 3 gives three tips. 4 says why sleep matters.” What do you do?",
+      "prompt": "A reverse outline of a guide for the town: “1 tells how to plant a street tree. 2 says why the town needs trees. 3 tells how to choose one. 4 tells how to water it.” Which change helps most?",
       "options": [
         {
           "id": "a",
-          "text": "Add a part about my cat, so that the dog is not alone.",
-          "feedback": "What does the dog do for the subject?"
+          "text": "Cut 4, because everybody knows how to water a tree.",
+          "feedback": "Does everybody? What happens to the tree if they don’t?"
         },
         {
           "id": "b",
-          "text": "Move the tips to the end, and leave everything else as it is.",
-          "feedback": "What about 2 and 4?"
+          "text": "Move 4 to the front, because trees need water most of all.",
+          "feedback": "Which tree? Do they have one yet?"
         },
         {
           "id": "c",
-          "text": "Cut 2, and join 4 with 1."
+          "text": "Move 2 to the front, and then 3, so that planting comes after choosing."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "What does each part do for the listener?",
+          "text": "What do you do before you plant a tree?",
           "cost": 0.25
         }
       ],
-      "explanation": "Part 2 does no work for the subject, and 4 says what 1 has said.",
+      "explanation": "Why, which one, planting, watering: now the guide follows what a person would do.",
       "difficulty": 2.0
     },
     {
