@@ -119,7 +119,7 @@ export function build(tier: Tier): StudySource {
   halves('cell-membrane', less(all, CELL.wall + 0.0006), 0.0016, COLORS.membrane, COLORS.edge)
   /** Six dark balls in a ring: the six carbon atoms of a sugar */
   const sugar = (put: ReturnType<typeof body>, [x, y, z]: Point) => {
-    const r = 0.0038
+    const r = 0.0035
     put(
       new TorusGeometry(r, 0.0007, by(3, 5, 7), 6).rotateZ(PI / 6).translate(x, y, z),
       'plastic',

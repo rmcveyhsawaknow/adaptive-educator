@@ -15,7 +15,7 @@ const FRONT = 0.007
 const NEAR = 0.0135
 /** The chain of sugars in the wall. The new one goes to its end. */
 export const CHAIN = {
-  from: -0.11,
+  from: -0.076,
   step: 0.012,
   count: 5,
   y: CELL.at - CELL.y + CELL.wall / 2,
@@ -93,7 +93,7 @@ export const travel = (phase: number) => ({
   },
   oxygenOver: {
     at: past(phase, [
-      [0.33, [cx + 0.033, cy + 0.004, FRONT]],
+      [0.33, [cx + 0.03, cy + 0.003, FRONT]],
       [0.42, [0.005, cy - 0.022, FRONT]],
       [0.57, [0.005, cy - 0.022, FRONT]],
       [0.68, [MITO.x - 0.013, MITO.y, FRONT]],
