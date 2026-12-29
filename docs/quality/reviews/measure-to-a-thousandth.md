@@ -1,10 +1,10 @@
 # Review of Measure to a thousandth
 
 - Verdict: passed
-- Fingerprint: 86de3d4814b5f59b
+- Fingerprint: 4af119fb9a1ee725
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/315#issuecomment-8167490041
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/315#issuecomment-8185782344
 
 ## Points
 
@@ -34,4 +34,4 @@ The owner signed the [main safety list](https://github.com/rmcveyhsawaknow/adapt
 
 ## Later changes
 
-None.
+- 2026-12-29: gaps of [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. What is left is named there or under “Not checked”. In `from-bar-to-pin`, only a depth of 0.005 inch counts, the cut does not count at a wrong speed, and the speed, the guard and the depth have to stay right. The goal and a step speak of the chuck key. The new question `check-good-pins` has several right answers, and the check has floors. The lab was played at 300 and 900 turns a minute, and with the glasses off and the guard up. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. Safety sentences and hazards changed. The owner [signed them](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/315#issuecomment-8185782344) on 2026-12-29. The rest of the safety text was [signed before](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/315#issuecomment-8167490041).

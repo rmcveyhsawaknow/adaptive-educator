@@ -1,10 +1,10 @@
 # Review of Gears and machines
 
 - Verdict: passed
-- Fingerprint: d05290ab6c56ff37
+- Fingerprint: 5db5c8bb97d79ed3
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/314#issuecomment-8167489506
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/314#issuecomment-8185781919
 
 ## Points
 
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: gaps of [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. What is left is named there or under “Not checked”. In `gears-for-a-hoist` and the task `t-gears`, the teeth, the direction and the turns have to be right at the last look, and the feedback names the one that is wrong. In `wake-up-a-tired-car`, new hazards stop measuring at the starter and turning the key without safety glasses. The goal says that the key holds the engine at the start, and why the battery may show less after the repair. The new question `t-ratio-same` has several right answers, and the check has floors. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. Safety sentences and hazards changed. The owner [signed them](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/314#issuecomment-8185781919) on 2026-12-29. The rest of the safety text was [signed before](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/314#issuecomment-8167489506).

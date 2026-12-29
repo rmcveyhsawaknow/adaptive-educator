@@ -1,10 +1,10 @@
 # Review of Look after a car
 
 - Verdict: passed
-- Fingerprint: 1f6ad37af7aa2099
+- Fingerprint: 1d80e9914b7b4606
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/320#issuecomment-8167803062
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/320#issuecomment-8185780391
 
 ## Points
 
@@ -33,4 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: the gaps of [#1069](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1069) and [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. The lab `by-the-card` and the task `check-wheel-task` now end with a last round over the nuts with the torque wrench, set to the number on the card. The set number has to stay, and a new hazard stops tightening without safety glasses. The check has floors. Both were played with nuts that were loosened again, a wrong number, no glasses and a skipped last round. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. Safety sentences and hazards changed. The owner [signed them](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/320#issuecomment-8185780391) on 2026-12-29. The rest of the safety text was [signed before](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/320#issuecomment-8167803062).

@@ -282,7 +282,7 @@
             "unit": "in"
           },
           "hint": "Take the hand saw, and use it on the board in the vise.",
-          "feedback": "The end should be 11 inches long. Check the line before you saw."
+          "feedback": "The end should be 11 inches long. Check the line before you saw. A board that is cut too short stays too short. Then start the lab again with new wood."
         },
         {
           "id": "free-end",
@@ -341,7 +341,7 @@
             "unit": "in"
           },
           "hint": "Take the hand saw, and use it on the board in the vise.",
-          "feedback": "The back should be as long as the front. Check the line before you saw."
+          "feedback": "The back should be as long as the front. Check the line before you saw. A board that is cut too short stays too short. Then start the lab again with new wood."
         },
         {
           "id": "check-back",
@@ -372,8 +372,8 @@
     },
     {
       "id": "build-stage",
-      "title": "Build the box",
-      "ordered": true,
+      "title": "Set the boards",
+      "ordered": false,
       "steps": [
         {
           "id": "set-front",
@@ -418,7 +418,14 @@
             "type": "done"
           },
           "hint": "This is the end that you cut."
-        },
+        }
+      ]
+    },
+    {
+      "id": "nail-stage",
+      "title": "Check and nail",
+      "ordered": true,
+      "steps": [
         {
           "id": "check-corners",
           "instruction": "Check the corners with the square before you nail.",
@@ -433,11 +440,21 @@
             "unit": "°"
           },
           "hint": "Take the combination square, and use it on the base.",
-          "feedback": "The corners are not square. Boards across from each other must have the same length."
+          "feedback": "The corners are not square. Boards across from each other must have the same length. If one was cut too short, start the lab again with new wood."
+        },
+        {
+          "id": "check-hammer",
+          "instruction": "Look at the hammer. Check the head and the handle.",
+          "action": "inspect",
+          "target": "hammer-tool",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the head tight? Is the handle free of cracks?"
         },
         {
           "id": "nail-box",
-          "instruction": "Nail the sides to the base.",
+          "instruction": "The base lies firm on the bench. Nail the sides to it. Keep your fingers away from the nail after the first light taps.",
           "action": "use",
           "target": "base",
           "with": "hammer-tool",
@@ -533,6 +550,18 @@
       "rule": {
         "type": "require-before",
         "step": "glasses-on",
+        "before": "nail-box"
+      },
+      "sources": ["osha-3080"]
+    },
+    {
+      "id": "hammer-not-checked",
+      "name": "Using a hammer that you did not check",
+      "severity": "caution",
+      "teaching": "If the handle is loose or cracked, the head can fly off and hit someone. Look at the head and the handle before the first swing. Give a damaged one to your teacher.",
+      "rule": {
+        "type": "require-before",
+        "step": "check-hammer",
         "before": "nail-box"
       },
       "sources": ["osha-3080"]

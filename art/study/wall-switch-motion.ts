@@ -1,5 +1,5 @@
 // How a wall switch opens and closes the loop of a lamp. Lengths in meters, a little larger than real. No three.js. The
-// parts, steps and texts are in content/models/light-switch.json. The room is at the left, the wall at the right. The cut
+// parts, steps and texts are in content/models/wall-switch.json. The room is at the left, the wall at the right. The cut
 // runs through the middle of the switch at z = 0.
 import type { Place } from './bean-plant-motion.ts'
 

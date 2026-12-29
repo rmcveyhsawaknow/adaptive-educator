@@ -8,6 +8,32 @@
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "turn",
+      "title": "Shapes in your mind",
+      "domains": ["practical.drawings.picture-shapes"],
+      "floor": 0.25
+    },
+    {
+      "id": "views",
+      "title": "Front, top and side views",
+      "domains": ["practical.drawings.views"],
+      "floor": 0.25
+    },
+    {
+      "id": "cuts",
+      "title": "Cuts through a solid",
+      "domains": ["math.geometry.cross-sections"],
+      "floor": 0.25
+    },
+    {
+      "id": "sketch",
+      "title": "Sketches with sizes",
+      "domains": ["practical.drawings.sketch-object"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-mirror",
@@ -292,6 +318,45 @@
       "difficulty": 0.5
     },
     {
+      "id": "check-cut-faces",
+      "type": "multi",
+      "skills": ["math.geometry.cross-sections"],
+      "prompt": "A block is 6 cm long, 4 cm wide and 3 cm high. You make one straight cut. It is level, or it goes straight down along one of the sides. Which faces can appear? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a rectangle of 6 cm by 4 cm"
+        },
+        {
+          "id": "b",
+          "text": "a rectangle of 6 cm by 3 cm"
+        },
+        {
+          "id": "c",
+          "text": "a rectangle of 4 cm by 3 cm"
+        },
+        {
+          "id": "d",
+          "text": "a square of 3 cm by 3 cm",
+          "feedback": "Which side of the block is 3 cm, apart from the height?"
+        },
+        {
+          "id": "e",
+          "text": "a rectangle of 10 cm by 3 cm",
+          "feedback": "No side of the block is 10 cm long."
+        }
+      ],
+      "answers": ["a", "b", "c"],
+      "hints": [
+        {
+          "text": "Think of the three directions, one after the other.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each cut shows two of the three sizes. A level cut shows length and width. A cut straight down shows the height, and the length or the width.",
+      "difficulty": 0.95
+    },
+    {
       "id": "check-pyramid-cut",
       "type": "choice",
       "skills": ["math.geometry.cross-sections"],
@@ -573,7 +638,7 @@
       "explanation": "The front view shows the length, 9 cm, and the height. The ramp is 2 cm high at its low end on the left and 5 cm at its high end on the right.",
       "difficulty": 0.5,
       "points": 3,
-      "goal": "A ramp for a toy car is 9 cm long and 4 cm wide. Its left end is 2 cm high. Its right end is 5 cm high. The top is one straight slope. One square is 1 cm. Corners A and B at the bottom are right. Finish the *front view*: put C on top of the right end, and put D on top of the left end.",
+      "goal": "A ramp for a toy car is 9 cm long and 4 cm wide. Its left end is 2 cm high. Its right end is 5 cm high. The top is one straight slope. One square is 1 cm. Corners A and B at the bottom are right. Finish the *front view*: put C on top of the right end, and put D on top of the left end. Last, look closely at the whole drawing.",
       "materials": [
         {
           "id": "ramp-board",
@@ -650,6 +715,90 @@
                 "value": 2
               },
               "feedback": "D is on top of the left end. How high is it?"
+            },
+            {
+              "id": "r-look",
+              "instruction": "Look closely at the whole drawing.",
+              "action": "inspect",
+              "target": "ramp-board",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "All four corners must be right at the end, also A and B.",
+              "given": [
+                {
+                  "target": "ramp-board",
+                  "check": {
+                    "type": "equals",
+                    "property": "x1",
+                    "value": 0
+                  },
+                  "feedback": "All four corners must be right at the end, also A and B."
+                },
+                {
+                  "target": "ramp-board",
+                  "check": {
+                    "type": "equals",
+                    "property": "y1",
+                    "value": 0
+                  },
+                  "feedback": "All four corners must be right at the end, also A and B."
+                },
+                {
+                  "target": "ramp-board",
+                  "check": {
+                    "type": "equals",
+                    "property": "x2",
+                    "value": 9
+                  },
+                  "feedback": "All four corners must be right at the end, also A and B."
+                },
+                {
+                  "target": "ramp-board",
+                  "check": {
+                    "type": "equals",
+                    "property": "y2",
+                    "value": 0
+                  },
+                  "feedback": "All four corners must be right at the end, also A and B."
+                },
+                {
+                  "target": "ramp-board",
+                  "check": {
+                    "type": "equals",
+                    "property": "x3",
+                    "value": 9
+                  },
+                  "feedback": "All four corners must be right at the end, also A and B."
+                },
+                {
+                  "target": "ramp-board",
+                  "check": {
+                    "type": "equals",
+                    "property": "y3",
+                    "value": 5
+                  },
+                  "feedback": "All four corners must be right at the end, also A and B."
+                },
+                {
+                  "target": "ramp-board",
+                  "check": {
+                    "type": "equals",
+                    "property": "x4",
+                    "value": 0
+                  },
+                  "feedback": "All four corners must be right at the end, also A and B."
+                },
+                {
+                  "target": "ramp-board",
+                  "check": {
+                    "type": "equals",
+                    "property": "y4",
+                    "value": 2
+                  },
+                  "feedback": "All four corners must be right at the end, also A and B."
+                }
+              ]
             }
           ]
         }

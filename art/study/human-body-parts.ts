@@ -9,10 +9,8 @@ export const PARTS: [part: string, names: RegExp][] = [
     /^(frontal|occipital|sphenoid|parietal|temporal|zygomatic|nasal|lacrimal|palatine) ?bone|^(ethmoid|vomer|maxilla)|nasal concha|upper .*tooth/,
   ],
   ['spine', /vertebra$|^atlas$|^axis$|^intervertebral disk/],
-  ['ribs', /\brib$/],
-  ['breastbone', /sternum|manubrium|xiphoid|costal cartilage/],
-  ['collarbones', /^clavicle/],
-  ['shoulder-blades', /^scapula/],
+  ['ribs', /\brib$|sternum|manubrium|xiphoid|costal cartilage/],
+  ['shoulder-bones', /^clavicle|^scapula/],
   ['upper-arm-bones', /^humerus/],
   ['forearm-bones', /^(radius|ulna)$/],
   [
@@ -41,7 +39,7 @@ export const PARTS: [part: string, names: RegExp][] = [
     'hand-muscles',
     /of hand$|adductor pollicis|abductor pollicis brevis|opponens pollicis|flexor pollicis brevis/,
   ],
-  ['belly-muscle', /^external oblique/],
+  ['belly-muscles', /^external oblique/],
   ['diaphragm', /^diaphragm/],
   [
     'rib-muscles',
@@ -64,6 +62,9 @@ export const PARTS: [part: string, names: RegExp][] = [
   ['achilles-tendons', /^calcaneal tendon/],
   ['shin-muscles', /^tibialis anterior|^extensor (digitorum|hallucis) longus|^fibularis/],
   ['foot-muscles', /of foot$|hallucis( brevis)?$|flexor accessorius|digitorum brevis|adductor hallucis/],
+  // Shaped in human-body-muscles.ts
+  ['broad-back-muscles', /(?!)/],
+  ['chewing-muscles', /(?!)/],
   // Outside
   ['skin', /^skin$/],
   ['ears', /^external ear/],

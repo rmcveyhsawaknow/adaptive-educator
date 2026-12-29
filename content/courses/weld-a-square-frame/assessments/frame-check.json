@@ -8,6 +8,44 @@
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "drawing",
+      "title": "Reading a drawing",
+      "domains": ["practical.drawings.shop-drawing"],
+      "floor": 0.25
+    },
+    {
+      "id": "joints",
+      "title": "Joints and weld sizes",
+      "domains": ["practical.welding.joints"],
+      "floor": 0.25
+    },
+    {
+      "id": "square",
+      "title": "Square frames",
+      "domains": ["practical.measuring.square-level"],
+      "floor": 0.25
+    },
+    {
+      "id": "bead",
+      "title": "Beads and heat",
+      "domains": ["practical.welding.bead"],
+      "floor": 0.2
+    },
+    {
+      "id": "limits",
+      "title": "Limits for a size",
+      "domains": ["practical.measuring.tolerance"],
+      "floor": 0.25
+    },
+    {
+      "id": "faults",
+      "title": "Finding faults",
+      "domains": ["practical.working.quality-check"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-between",
@@ -395,7 +433,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "D lies across from B, and C across from A. So the heat jumps over the frame each time.",
+      "explanation": "D lies across from B, and C across from A. So the heat jumps over the frame. Only from D to A it goes to the corner beside, because the corner across from D is done.",
       "difficulty": 2.5,
       "sources": ["lw-distortion"]
     },
@@ -558,6 +596,46 @@
       "explanation": "This is an overlap. It looks big, but its edge only lies on the plate.",
       "difficulty": 0.9,
       "sources": ["hii"]
+    },
+    {
+      "id": "check-report-faults",
+      "type": "multi",
+      "skills": ["practical.working.quality-check"],
+      "prompt": "You look at a finished weld. What do you have to report? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a thin crack"
+        },
+        {
+          "id": "b",
+          "text": "even ripples",
+          "feedback": "They show a steady hand."
+        },
+        {
+          "id": "c",
+          "text": "a row of small holes"
+        },
+        {
+          "id": "d",
+          "text": "an edge that only lies on the plate"
+        },
+        {
+          "id": "e",
+          "text": "legs as long as the drawing says",
+          "feedback": "This is what was ordered."
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Which of these make the weld weaker?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A crack is the worst fault. Holes and an edge that did not melt in make the weld weaker, too.",
+      "difficulty": 0.9,
+      "sources": ["hii", "lw-assess"]
     },
     {
       "id": "check-hidden",
@@ -795,7 +873,8 @@
                 "max": 150,
                 "unit": "A"
               },
-              "feedback": "How many thousandths of an inch is the steel?"
+              "feedback": "How many thousandths of an inch is the steel?",
+              "stays": true
             },
             {
               "id": "set-speed",
@@ -809,7 +888,8 @@
                 "max": 16,
                 "unit": "in/min"
               },
-              "feedback": "The gun is still too fast or too slow."
+              "feedback": "The gun is still too fast or too slow.",
+              "stays": true
             },
             {
               "id": "set-wire",
@@ -823,7 +903,8 @@
                 "max": 0.5,
                 "unit": "in"
               },
-              "feedback": "Too much or too little wire shows."
+              "feedback": "Too much or too little wire shows.",
+              "stays": true
             },
             {
               "id": "set-lean",
@@ -837,7 +918,8 @@
                 "max": 15,
                 "unit": "degrees"
               },
-              "feedback": "The gun leans too much or too little."
+              "feedback": "The gun leans too much or too little.",
+              "stays": true
             },
             {
               "id": "hood-on",
@@ -938,7 +1020,39 @@
               "target": "extinguisher",
               "check": {
                 "type": "done"
-              }
+              },
+              "given": [
+                {
+                  "target": "mig-welder",
+                  "check": {
+                    "type": "equals",
+                    "property": "on",
+                    "value": false
+                  },
+                  "feedback": "At the end, the welder is off, and both corners have a good bead. Then look around for sparks."
+                },
+                {
+                  "target": "corner-1",
+                  "check": {
+                    "type": "range",
+                    "property": "bead-score",
+                    "min": 0.8,
+                    "max": 1
+                  },
+                  "feedback": "At the end, the welder is off, and both corners have a good bead. Then look around for sparks."
+                },
+                {
+                  "target": "corner-3",
+                  "check": {
+                    "type": "range",
+                    "property": "bead-score",
+                    "min": 0.8,
+                    "max": 1
+                  },
+                  "feedback": "At the end, the welder is off, and both corners have a good bead. Then look around for sparks."
+                }
+              ],
+              "feedback": "At the end, the welder is off, and both corners have a good bead. Then look around for sparks."
             }
           ]
         }

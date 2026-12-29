@@ -156,7 +156,8 @@
             "value": "brass"
           },
           "hint": "Brass, silver or green?",
-          "feedback": "The hot wire goes to brass. On silver, the side that should be safe is live. On green, the metal case of a tool could be live."
+          "feedback": "The hot wire goes to brass. On silver, the side that should be safe is live. On green, the metal case of a tool could be live.",
+          "stays": true
         },
         {
           "id": "place-neutral",
@@ -169,7 +170,8 @@
             "value": "silver"
           },
           "hint": "The two flat slots each have their own screw. Which one is left?",
-          "feedback": "The neutral goes to silver. On brass it would touch the hot wire and make a short circuit. On green, the ground wire would carry current all the time."
+          "feedback": "The neutral goes to silver. On brass it would touch the hot wire and make a short circuit. On green, the ground wire would carry current all the time.",
+          "stays": true
         },
         {
           "id": "place-ground",
@@ -182,7 +184,8 @@
             "value": "green"
           },
           "hint": "When a US ground wire has a jacket, the jacket is green.",
-          "feedback": "The ground goes to green. On brass it would touch the hot wire and make a short circuit. On silver it would carry current all the time, and metal that people touch could become live."
+          "feedback": "The ground goes to green. On brass it would touch the hot wire and make a short circuit. On silver it would carry current all the time, and metal that people touch could become live.",
+          "stays": true
         },
         {
           "id": "tighten",
@@ -298,7 +301,18 @@
             "unit": "V"
           },
           "hint": "The test outlet has a yellow frame.",
-          "feedback": "The meter should show about 120 volts here."
+          "feedback": "The meter should show about 120 volts here.",
+          "given": [
+            {
+              "target": "panel",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": false
+              },
+              "feedback": "The breaker is on, so the board is live again. Switch it off, and prove the board dead once more."
+            }
+          ]
         }
       ]
     }
@@ -326,6 +340,18 @@
         "type": "require-before",
         "step": "wear-glasses",
         "before": "check-meter"
+      }
+    },
+    {
+      "id": "bare-eyes-prove-dead",
+      "name": "Measure a board without safety glasses",
+      "severity": "danger",
+      "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before the power comes on, and keep them on until the board is dead.",
+      "sources": ["cfr-335"],
+      "rule": {
+        "type": "require-before",
+        "step": "wear-glasses",
+        "before": "prove-dead"
       }
     },
     {

@@ -65,7 +65,7 @@
       "id": "model-switch",
       "name": "Model of a light switch",
       "equipment": "study-model",
-      "model": "light-switch"
+      "model": "wall-switch"
     }
   ],
   "stages": [
@@ -261,7 +261,8 @@
             "value": "hot"
           },
           "hint": "The switch cuts one wire. When it is off, the lamp holder has to be dead.",
-          "feedback": "The switch belongs in the black hot wire. In the white neutral wire, the lamp holder stays live when the lamp is dark. Between black and white, the breaker trips. With no wires, the lamp cannot light."
+          "feedback": "The switch belongs in the black hot wire. In the white neutral wire, the lamp holder stays live when the lamp is dark. Between black and white, the breaker trips. With no wires, the lamp cannot light.",
+          "stays": true
         },
         {
           "id": "tighten",
@@ -411,7 +412,18 @@
             "unit": "V"
           },
           "hint": "The test outlet has a yellow frame.",
-          "feedback": "The meter should show about 120 volts here."
+          "feedback": "The meter should show about 120 volts here.",
+          "given": [
+            {
+              "target": "panel",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": false
+              },
+              "feedback": "The breaker is on, so the board is live again. Switch it off, and prove the board dead once more."
+            }
+          ]
         }
       ]
     }

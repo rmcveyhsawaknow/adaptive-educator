@@ -7,14 +7,10 @@ import { gunzipSync } from 'node:zlib'
 import { MeshoptSimplifier } from 'meshoptimizer'
 import { BufferAttribute, BufferGeometry, Color, Vector3 } from 'three'
 import type { Surface } from '../../src/env/study/finish.ts'
+import { BANDS, beltAt, eased, type Mesh } from './human-body-muscles.ts'
 import type { Body, StudySource, Tier } from './kit.ts'
 
 await MeshoptSimplifier.ready
-
-export interface Mesh {
-  places: Float32Array
-  index: Uint32Array
-}
 
 const COLORS = {
   skin: 0xc98d6b,
@@ -34,9 +30,7 @@ export const BONES = [
   'jaw',
   'spine',
   'ribs',
-  'breastbone',
-  'collarbones',
-  'shoulder-blades',
+  'shoulder-bones',
   'upper-arm-bones',
   'forearm-bones',
   'hand-bones',
@@ -122,7 +116,7 @@ function lighter(mesh: Mesh, share: number): Mesh {
 
 /** How much of the stored detail each tier has. The skin needs the most, or what lies right below it shows through. */
 const SHARES = {
-  low: { skin: 0.06, head: 0.12, clothes: 0.04, small: 0.05, inside: 0.0185, bone: 60, muscle: 210 },
+  low: { skin: 0.06, head: 0.12, clothes: 0.04, small: 0.05, inside: 0.0166, bone: 60, muscle: 225 },
   medium: { skin: 0.32, head: 0.5, clothes: 0.3, small: 0.4, inside: 0.19, bone: 0, muscle: 0 },
   high: { skin: 1, head: 1, clothes: 1, small: 1, inside: 1, bone: 0, muscle: 0 },
 }
@@ -211,7 +205,9 @@ export function build(tier: Tier): StudySource {
   // Large pieces keep a larger share, or a thighbone would have as few triangles as a fingertip.
   // Thin sheets need more, or their two sides pass through each other and they get holes.
   const inside = ({ index }: Mesh, part: string) =>
-    share.inside * (part === 'belly-muscle' ? 2.5 : 1) * Math.min(4, (index.length / 1800) ** 0.6)
+    share.inside *
+    (['belly-muscles', 'broad-back-muscles'].includes(part) ? 2.5 : 1) *
+    Math.min(4, (index.length / 1800) ** 0.6)
   // The light copy goes without the smallest pieces, such as some teeth and the slips of the back muscles.
   const seen = (mesh: Mesh, least: number) =>
     pieces(mesh)
@@ -252,14 +248,94 @@ export function build(tier: Tier): StudySource {
       else
         for (const piece of seen(mesh, share.muscle))
           add(
-            lighter(piece, share.inside === 1 ? 1 : inside(piece, part)),
+            part === 'belly-muscles' && isStraight(piece)
+              ? tier === 'low'
+                ? banded(piece)
+                : piece
+              : lighter(piece, share.inside === 1 ? 1 : inside(piece, part)),
             'muscle',
             part === 'achilles-tendons' ? COLORS.tendon : COLORS.muscle,
-            TENDONS[part] ? tendons(piece, TENDONS[part]) : undefined,
+            tintOf(part, piece),
           )
       return made
     })
   return { bodies }
+}
+
+/** Is this the straight muscle at the front of the belly, not the wide one at the side? */
+const isStraight = ({ places }: Mesh) =>
+  places.length > 900 && places.every((place, i) => i % 3 || Math.abs(place) < 0.075)
+
+/** The straight belly muscle with few triangles, laid so that corners lie along its pale bands. */
+function banded({ places }: Mesh): Mesh {
+  const side = Math.sign(places.reduce((sum, place, i) => (i % 3 ? sum : sum + place), 0))
+  const ys = places.filter((_, i) => i % 3 === 1)
+  const [low, high] = [ys.reduce((a, b) => Math.min(a, b)), ys.reduce((a, b) => Math.max(a, b))]
+  const front = (x: number, y: number) => {
+    let [best, z] = [Infinity, 0]
+    for (let i = 0; i < places.length; i += 3) {
+      // Of the front and the back at the same place, the front is the nearer one.
+      const far = Math.hypot(Math.abs(places[i]) - x, places[i + 1] - y) + (0.3 - places[i + 2]) * 0.25
+      if (far < best) [best, z] = [far, places[i + 2]]
+    }
+    return z
+  }
+  const rows = [
+    low,
+    0.93,
+    0.98,
+    ...[...BANDS].reverse().flatMap((at) => [at - 0.006, at, at + 0.006]),
+    high,
+  ]
+  const spots: number[] = []
+  const index: number[] = []
+  rows.forEach((row, i) => {
+    const wide = beltAt(row)
+    const columns = [0.0006, 0.35 * wide, wide]
+    const ring = columns.map((x) => {
+      const y = i > 2 && row < high ? row - 0.12 * (x - 0.03) : row - (row === high ? 0.6 * (wide - x) : 0)
+      return [x, y, front(x, y)]
+    })
+    ring.push([ring[1][0], ring[1][1], ring[1][2] - 0.012])
+    for (const [x, y, z] of ring) spots.push(side * x, y, z)
+    if (i)
+      for (let k = 0; k < 4; k++) {
+        const [a, b, c, d] = [i * 4 - 4 + k, i * 4 - 4 + ((k + 1) % 4), i * 4 + ((k + 1) % 4), i * 4 + k]
+        index.push(a, b, c, a, c, d)
+      }
+  })
+  const last = spots.length / 3 - 4
+  index.push(0, 2, 1, 0, 3, 2, last, last + 1, last + 2, last, last + 2, last + 3)
+  if (side < 0) index.reverse()
+  return { places: Float32Array.from(spots), index: Uint32Array.from(index) }
+}
+
+/** What is pale in a muscle: its tendons, and the flat sheets of tissue that some of them end in. */
+function tintOf(part: string, piece: Mesh) {
+  if (part === 'broad-back-muscles')
+    return paleWhere((x, y) => {
+      // Toward the lower spine and the pelvis it is one flat tendon.
+      const edge = 0.012 + 0.07 * eased((1.15 - y) / 0.12)
+      return Math.max(1 - eased((x - edge) / 0.02), eased((y - 1.31) / 0.03))
+    })
+  if (part === 'belly-muscles' && isStraight(piece))
+    return paleWhere((x, y) =>
+      Math.max(
+        1 - eased((y - 0.89) / 0.03),
+        1 - eased((x - 0.001) / 0.004),
+        ...BANDS.map((at) => 1 - eased((Math.abs(y - at + 0.12 * (x - 0.03)) - 0.0015) / 0.003)),
+      ),
+    )
+  // The side belly muscle goes over into a flat tendon before it reaches the straight one.
+  if (part === 'belly-muscles')
+    return paleWhere((x, y, z) => (z < 0.12 ? 0 : 1 - eased((x - beltAt(y) - 0.004) / 0.016)))
+  return TENDONS[part] ? tendons(piece, TENDONS[part]) : undefined
+}
+/** `amount` gets real meters, with x from the middle of the body to either side. */
+function paleWhere(amount: (x: number, y: number, z: number) => number) {
+  const pale = new Color(COLORS.tendon)
+  return (at: Vector3, target: Color) =>
+    target.lerp(pale, 0.85 * amount(Math.abs(at.x) / SCALE, at.y / SCALE, at.z / SCALE))
 }
 
 /** Pale toward both ends of a muscle, along the line on which it is longest. */

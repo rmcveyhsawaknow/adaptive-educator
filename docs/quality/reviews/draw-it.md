@@ -1,7 +1,7 @@
 # Review of Draw it so others can build it
 
 - Verdict: passed
-- Fingerprint: 549650d8100fcdc6
+- Fingerprint: af587826df5ccb78
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,3 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
+- 2026-12-29: gaps of [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. What is left is named there or under “Not checked”. The lab `draw-a-door-wedge` and the task `check-draw` now end with a close look that counts only when all corners of the drawing are right, also those that no step asks for. The new question `check-cut-faces` has several right answers, and the check has floors for its four skills. Each corner was moved to a wrong place before the last look, and that is noticed. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. The course has no hazards and no safety text.

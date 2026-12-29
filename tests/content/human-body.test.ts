@@ -39,14 +39,75 @@ describe('the human body', () => {
   })
 
   it('has bones on both sides, in the numbers that the texts give', () => {
-    expect(pieces(shapes.get('ribs')!)).toHaveLength(24)
-    for (const part of ['thigh-bones', 'kneecaps', 'collarbones', 'shoulder-blades', 'upper-arm-bones'])
+    // Pieces of the breastbone and the cartilage lie in the middle, in front of the ends of the ribs.
+    const sides = pieces(shapes.get('ribs')!).filter(({ places }) =>
+      places.some((z, i) => i % 3 === 2 && z < 0.09),
+    )
+    expect(sides).toHaveLength(24)
+    for (const part of ['thigh-bones', 'kneecaps', 'upper-arm-bones'])
       expect(pieces(shapes.get(part)!), part).toHaveLength(2)
-    for (const part of ['forearm-bones', 'lower-leg-bones'])
+    for (const part of ['forearm-bones', 'lower-leg-bones', 'shoulder-bones'])
       expect(pieces(shapes.get(part)!), part).toHaveLength(4)
     expect(pieces(shapes.get('hand-bones')!)).toHaveLength(2 * 27)
     // With the two tiny bones below each big toe
     expect(pieces(shapes.get('foot-bones')!)).toHaveLength(2 * (26 + 2))
+  })
+
+  // Heights and widths of the bones that these muscles are attached to, in meters.
+  it('has the broad back muscles from the spine and the pelvis to the upper arms', () => {
+    const at = 'broad-back-muscles'
+    expect(pieces(shapes.get(at)!)).toHaveLength(2)
+    expect(some(at, (x, y) => Math.abs(x) < 0.01 && y > 1.24)).toBe(true)
+    expect(some(at, (x, y) => Math.abs(x) < 0.01 && y < 1.01)).toBe(true)
+    expect(some(at, (x, y) => Math.abs(x) > 0.08 && y < 1.04)).toBe(true)
+    // At the small of the back it goes in to the spine.
+    expect(some(at, (x, y, z) => Math.abs(x) < 0.005 && y > 1.05 && y < 1.1 && z > 0.02)).toBe(true)
+    for (const side of [-1, 1])
+      expect(some(at, (x, y, z) => x * side > 0.16 && y > 1.32 && z > 0.07)).toBe(true)
+  })
+
+  it('has the straight belly muscle from the pelvis to the ribs, beside the wide one', () => {
+    const [straight, wide] = [true, false].map((isMiddle) =>
+      pieces(shapes.get('belly-muscles')!).filter(
+        ({ places }) => places.every((x, i) => i % 3 || Math.abs(x) < 0.075) === isMiddle,
+      ),
+    )
+    expect(straight).toHaveLength(2)
+    expect(wide).toHaveLength(2)
+    for (const { places } of straight!) {
+      const heights = [...places].filter((_, i) => i % 3 === 1)
+      expect(Math.min(...heights)).toBeLessThan(0.9)
+      expect(Math.max(...heights)).toBeGreaterThan(1.25)
+    }
+    // Its top lies on the front of the cartilage, not behind it.
+    const front = (list: { places: Float32Array }[]) =>
+      Math.max(
+        ...list.flatMap(({ places }) =>
+          [...places].filter((_, i) => {
+            const [x, y] = [Math.abs(places[i - 2]!), places[i - 1]!]
+            return i % 3 === 2 && x > 0.03 && x < 0.05 && y > 1.225 && y < 1.245
+          }),
+        ),
+      )
+    expect(front(straight!)).toBeGreaterThan(front(pieces(shapes.get('ribs')!)))
+    // At the height of the navel the wide one ends where the straight one does.
+    for (const { places } of wide!)
+      for (let i = 0; i < places.length; i += 3)
+        if (Math.abs(places[i + 1]! - 1.05) < 0.03 && places[i + 2]! > 0.12)
+          expect(Math.abs(places[i]!)).toBeGreaterThan(0.054)
+  })
+
+  it('has two chewing muscles on each side, from the skull to the jaw', () => {
+    const muscles = pieces(shapes.get('chewing-muscles')!)
+    expect(muscles).toHaveLength(4)
+    const spans = muscles.map(({ places }) => {
+      const heights = [...places].filter((_, i) => i % 3 === 1)
+      return [Math.min(...heights), Math.max(...heights)] as const
+    })
+    // From the arch of the cheekbone to the corner of the jaw
+    expect(spans.filter(([low, high]) => low < 1.53 && high > 1.57 && high < 1.6)).toHaveLength(2)
+    // From the side of the skull to the jaw below the arch
+    expect(spans.filter(([low, high]) => low < 1.59 && low > 1.55 && high > 1.65)).toHaveLength(2)
   })
 
   it('sorts the names of the archive into parts', () => {

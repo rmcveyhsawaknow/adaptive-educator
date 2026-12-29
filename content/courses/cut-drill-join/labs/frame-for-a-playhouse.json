@@ -15,7 +15,7 @@
     "practical.working.quality-check"
   ],
   "difficulty": 0.8,
-  "goal": "You build one wall frame for a playhouse. It is 4 feet high. Read all of the plan first. You do not need the band saw, the breaker or the welder. Leave them off.\n\n*Plan:* four studs stand between two long boards. From the middle of one stud to the middle of the next, it is 1 ft 4 in. The frame must be square. Then both diagonals are equal. Drive the screws last.\n\nPut on work gloves to carry the rough studs. Then think about what must change before you drill.",
+  "goal": "You build one wall frame for a playhouse. It is 4 feet high. Read all of the plan first. You do not need the band saw, the breaker or the welder. Leave them off.\n\n*Plan:* four studs stand between two long boards. From the middle of one stud to the middle of the next, it is 1 ft 4 in. The frame must be square. Then both diagonals are equal. Drive the screws last.\n\nPut on your safety glasses, and keep them on. Put on work gloves to carry the rough studs. Then think about what must change before you drill.\n\nHere, the frame lies clamped on the bench, and its pilot holes are drilled. On real wood, you do both yourself before you drive a screw.",
   "materials": [
     {
       "id": "glasses",
@@ -70,6 +70,16 @@
       "title": "Set it up",
       "ordered": true,
       "steps": [
+        {
+          "id": "glasses-on",
+          "instruction": "Put on your safety glasses first. Others may be sawing or hammering.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The safety glasses hang at the gear wall."
+        },
         {
           "id": "gloves-on",
           "instruction": "Put on the work gloves. The studs are rough.",
@@ -152,7 +162,18 @@
             "unit": "in"
           },
           "hint": "Take the tape, and use it on the frame again.",
-          "feedback": "The frame still leans."
+          "feedback": "The frame still leans.",
+          "given": [
+            {
+              "target": "frame",
+              "check": {
+                "type": "equals",
+                "property": "spacing",
+                "value": 16
+              },
+              "feedback": "The studs have moved to another spacing. Set it again, and measure once more."
+            }
+          ]
         }
       ]
     },
@@ -170,16 +191,6 @@
             "type": "done"
           },
           "hint": "A turning bit can catch it. Choose the thing that you wear on your hands."
-        },
-        {
-          "id": "glasses-on",
-          "instruction": "Protect your eyes.",
-          "action": "wear",
-          "target": "glasses",
-          "check": {
-            "type": "done"
-          },
-          "hint": "The safety glasses hang at the gear wall."
         },
         {
           "id": "look-drill",
@@ -250,6 +261,18 @@
         "type": "require-before",
         "step": "glasses-on",
         "before": "drive-screws"
+      },
+      "sources": ["ccohs-drills", "osha-3080"]
+    },
+    {
+      "id": "no-glasses-studs",
+      "name": "Carrying wood without safety glasses",
+      "severity": "caution",
+      "teaching": "Others in the shop may be sawing or hammering, and chips fly far. Put on your glasses when you come in, and keep them on.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "set-studs"
       },
       "sources": ["ccohs-drills", "osha-3080"]
     },
