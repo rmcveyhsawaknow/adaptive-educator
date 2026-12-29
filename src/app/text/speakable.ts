@@ -6,6 +6,7 @@ function plain(inlines: readonly Inline[]): string {
     .map((inline) => {
       switch (inline.type) {
         case 'text':
+          return inline.text.replace(/(?<!\w)_{2,}(?!\w)|▢/g, 'blank').replaceAll('□', 'an empty box')
         case 'code':
           return inline.text
         case 'math':

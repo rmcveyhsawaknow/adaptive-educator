@@ -60,6 +60,8 @@ export function createLabView(options: LabViewOptions): LabView {
   /** What is on the page now, so that a change of screen moves the focus and a small change does not. */
   let shown = ''
   let release = () => {}
+  /** The feedback and the hint that were on the page at the last look. */
+  let lastHelp: { feedback?: object; hint?: string } = {}
   // The list of actions already reads out what happens in the room. This says what it means for the lab.
   const news = el('p', { class: 'only-read', role: 'status' })
   const page = el('div', { class: 'lesson' })
@@ -167,7 +169,7 @@ export function createLabView(options: LabViewOptions): LabView {
     page.replaceChildren(
       ...nodes(
         progress('Lab', how.done / how.of, { text: `${how.done} of ${how.of} steps done. ${stage.title}` }),
-        heading(alone ? 'Your goal' : text, speakable(text), () =>
+        heading(alone ? 'Your goal' : text, [speakable(text), ...helpInWords(session!)].join(' '), () =>
           session!.markReadAloud(alone ? undefined : step),
         ),
         alone && el('div', {}, ...markdown(lab.goal)),
@@ -305,10 +307,20 @@ export function createLabView(options: LabViewOptions): LabView {
       const next = changed && !alone && step ? `Next: ${speakable(step.instruction)}` : ''
       if (miss || next) news.textContent = [miss, next].filter(Boolean).join(' ')
     }
-    if (changed && narrate && session && !document.hidden) {
-      const { alarm, result, step, guidance: level } = session
+    const { alarm, result, step, guidance: level, feedback, hint } = session ?? {}
+    // What the learner did just now is answered first. Help that was there before is not said again.
+    const help =
+      session && !alarm && !result
+        ? helpInWords({
+            feedback: feedback !== lastHelp.feedback ? feedback : undefined,
+            hint: !changed && hint !== lastHelp.hint ? hint : undefined,
+          })
+        : []
+    lastHelp = { feedback, hint }
+    if (narrate && session && !document.hidden && (changed || help.length > 0)) {
       const heard = () => session!.markReadAloud(level === 'independent' ? undefined : step)
-      narrator.play({ words: aloud(state) }, alarm || result ? undefined : heard)
+      const words = [...help, changed && aloud(state)].filter(Boolean).join(' ')
+      narrator.play({ words }, changed && !alarm && !result ? heard : undefined)
     }
   }
 
@@ -343,6 +355,15 @@ export function createLabView(options: LabViewOptions): LabView {
     },
   }
 }
+
+/** The feedback and the hint of a step, as someone would say them. */
+const helpInWords = ({
+  feedback,
+  hint,
+}: Partial<Pick<ProcedureSession, 'feedback' | 'hint'>>): string[] => [
+  ...(feedback ? [speakable(feedback.text)] : []),
+  ...(hint ? [`Here is a hint: ${speakable(hint)}`] : []),
+]
 
 const noteKind = { good: 'good', miss: 'info', order: 'info', find: 'info', stop: 'stop' } as const
 
