@@ -118,7 +118,14 @@ export const ROOMS: Rooms = {
     choices: { theme: ['paint', 'theme'], time: ['window', 'time'], lamp: ['lamp', 'on'] },
   },
   workshop: {
-    world: () => import('./rooms/workshop.world'),
+    // Two halves, because one download may not be larger than 60 KB.
+    world: async () => {
+      const [{ workshopWith }, { MORE }] = await Promise.all([
+        import('./rooms/workshop-room'),
+        import('./rooms/workshop-more'),
+      ])
+      return { createWorld: workshopWith(MORE) }
+    },
     scene: () => import('./rooms/workshop'),
     follows: ['materials'],
   },
