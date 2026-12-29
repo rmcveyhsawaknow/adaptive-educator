@@ -1,6 +1,6 @@
 // Puts the content folder into the app. A build gets published courses only. The development server also
 // shows drafts, so authors can see their work.
-import { readdirSync, readFileSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve, sep } from 'node:path'
 import type { Plugin } from 'vite'
 import { gradeBandSchema, type Pathway } from '../src/schema/content.ts'
@@ -28,6 +28,18 @@ export function readContentFolder(root: string): Map<string, string> {
     )
   }
   return files
+}
+
+/** Another text after any file under the folder was added, saved or removed. */
+function printOf(root: string): string {
+  return readdirSync(root, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => {
+      const path = join(entry.parentPath, entry.name)
+      const { mtimeMs, size } = statSync(path)
+      return `${path} ${mtimeMs} ${size}`
+    })
+    .join('\n')
 }
 
 /** Each skill once, the main one first: the skill that most items name first. */
@@ -296,30 +308,27 @@ export function contentFiles(root = 'content', drafts = !!process.env.DRAFTS): P
     },
     // The development server already serves the folder itself, so only the files made here are missing.
     configureServer(server) {
-      // Reading all courses takes a second and holds up every other request, so it is done once for each change.
-      let kept: ReturnType<typeof load> | undefined
-      const made = new Map<string, string>()
+      // Reading and checking all courses takes a second and holds up every other request, so it is done once for each
+      // change. Looking for changed files takes a twentieth of that. The watcher would miss what is saved while the
+      // server starts.
+      let kept: { print: string; from: ReturnType<typeof load>; made: Map<string, string> } | undefined
       const answer = (file: string) => {
-        const { files, library } = (kept ??= load())
-        const text = made.get(file) ?? JSON.stringify(MADE[file]!(library, files))
-        // Without a watcher, nobody would tell of a change.
-        if (server.config.server.watch === null) kept = undefined
-        else made.set(file, text)
-        return text
+        const print = printOf(root)
+        if (kept?.print !== print) kept = { print, from: load(), made: new Map() }
+        const { from, made } = kept
+        if (!made.has(file)) made.set(file, JSON.stringify(MADE[file]!(from.library, from.files)))
+        return made.get(file)!
       }
       // Saved content shows up in the open page at once, which keeps its place in the address.
       const reload = (file: string) => {
-        if (relative(resolve(root), file).startsWith('..')) return
-        kept = undefined
-        made.clear()
-        server.ws.send({ type: 'full-reload' })
+        if (!relative(resolve(root), file).startsWith('..')) server.ws.send({ type: 'full-reload' })
       }
       // The first page does not have to wait for it either. A fault in the content is told when a page asks.
       server.httpServer?.once('listening', () => {
         try {
           for (const file of Object.keys(MADE)) answer(file)
         } catch {
-          kept = undefined
+          // Nothing was kept, so the page reads it again.
         }
       })
       server.watcher.on('change', reload).on('add', reload).on('unlink', reload)

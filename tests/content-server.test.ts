@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import type { ViteDevServer } from 'vite'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { contentFiles } from '../scripts/content-files.ts'
+import type { ContentIndex } from '../src/schema/content-index.ts'
 
 let root: string
 beforeEach(() => {
@@ -20,13 +21,12 @@ const save = (title: string) => {
 }
 
 /** The part of the development server that the plugin uses. */
-function serve(watch: object | null = {}) {
+function serve() {
   const watcher = new EventEmitter()
   const httpServer = new EventEmitter()
   const send = vi.fn()
   let answer: (request: object, response: object, next: (error?: Error) => void) => void
   const server = {
-    config: { server: { watch } },
     watcher,
     httpServer,
     ws: { send },
@@ -47,37 +47,44 @@ function serve(watch: object | null = {}) {
   return { watcher, httpServer, send, get }
 }
 const INDEX = '/content/index.json'
+const titles = (index: unknown) => (index as ContentIndex).subjects.map(({ title }) => title)
 
 it('reads the content once, and again after a change', () => {
   const file = save('Math')
-  const { watcher, httpServer, send, get } = serve()
+  const read = vi.spyOn(JSON, 'parse')
+  const { httpServer, get } = serve()
   httpServer.emit('listening')
-  // Nothing has told of this change yet, so it shows that the page did not wait for the files.
+  const readings = () => read.mock.calls.filter(([text]) => text.startsWith('{"id":"math"')).length
+  const first = readings()
+  expect(first).toBeGreaterThan(0)
+  // The page gets what was read when the server started.
+  expect(titles(get(INDEX))).toEqual(['Math'])
+  expect(titles(get(`${INDEX}?t=1`))).toEqual(['Math'])
+  expect(readings()).toBe(first)
+  read.mockRestore()
+  // Also when nothing tells of the change, as for a file saved while the server starts.
   save('Mathematics')
-  expect(JSON.stringify(get(INDEX))).toContain('"Math"')
-  watcher.emit('change', '/somewhere/else.json')
-  expect(JSON.stringify(get(`${INDEX}?t=1`))).toContain('"Math"')
-  expect(send).not.toHaveBeenCalled()
-  watcher.emit('change', file)
-  expect(send).toHaveBeenCalledWith({ type: 'full-reload' })
-  expect(JSON.stringify(get(INDEX))).toContain('"Mathematics"')
+  expect(titles(get(INDEX))).toEqual(['Mathematics'])
+  rmSync(file)
+  expect(titles(get(INDEX))).toEqual([])
   expect(get('/content/subjects/math.json')).toBe('next')
 })
 
-it('tells of a fault until it is corrected', () => {
-  const file = save('')
-  const { watcher, httpServer, get } = serve()
-  httpServer.emit('listening')
-  expect(get(INDEX)).toBeInstanceOf(Error)
-  save('Math')
+it('reloads the open page after a change in the content only', () => {
+  const file = save('Math')
+  const { watcher, send } = serve()
+  watcher.emit('change', '/somewhere/else.json')
+  expect(send).not.toHaveBeenCalled()
   watcher.emit('change', file)
-  expect(JSON.stringify(get(INDEX))).toContain('"Math"')
+  expect(send).toHaveBeenCalledWith({ type: 'full-reload' })
 })
 
-it('reads the content each time when the files are not watched', () => {
+it('tells of a fault until it is corrected', () => {
+  save('')
+  const { httpServer, get } = serve()
+  httpServer.emit('listening')
+  expect(get(INDEX)).toBeInstanceOf(Error)
+  expect(get(INDEX)).toBeInstanceOf(Error)
   save('Math')
-  const { get } = serve(null)
-  get(INDEX)
-  save('Mathematics')
-  expect(JSON.stringify(get(INDEX))).toContain('"Mathematics"')
+  expect(titles(get(INDEX))).toEqual(['Math'])
 })
