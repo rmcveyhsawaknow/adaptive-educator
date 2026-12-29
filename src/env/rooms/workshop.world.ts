@@ -5,6 +5,7 @@ import { simulateTrades, TRADES } from '../equipment/trades'
 import { simulateWiring } from '../equipment/wiring'
 import type { Control } from '../interaction/world'
 import type { WorldModule } from '../registry'
+import { SERVICE, simulateService } from '../rigs/service'
 
 // The safety rules follow the US workplace rules for eyes and face (29 CFR 1910.133), hands (1910.138), hearing
 // (1910.95), welding (1910.252), woodworking machines (1910.213) and work on circuits (1910.333).
@@ -397,6 +398,7 @@ export const WORKSHOP_EQUIPMENT = {
     holds: { action: 'place', only: ['oil-filter'] },
   },
   ...TRADES,
+  ...SERVICE,
 } satisfies Catalog
 
 export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', materials }) => {
@@ -412,6 +414,9 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
       { id: 'electrical-bench', name: 'electrical bench' },
       { id: 'woodworking-bench', name: 'woodworking bench' },
       { id: 'automotive-bay', name: 'automotive bay' },
+      { id: 'motor-bay', name: 'motor bay' },
+      { id: 'pump-bay', name: 'pump bay' },
+      { id: 'heat-pump-bay', name: 'heat pump bay' },
     ],
     fixed: {
       'gear-wall': [
@@ -430,6 +435,9 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
       'plumbing-bench': ['test-rig', 'water-valve', 'drain-pipe'],
       'machining-bench': ['lathe'],
       'climate-bench': ['condenser', 'air-handler', 'thermostat', 'cut-off'],
+      'motor-bay': ['conveyor-motor'],
+      'pump-bay': ['water-pump'],
+      'heat-pump-bay': ['heat-pump'],
     },
     tools: {
       'welding-booth': ['steel-plate', 'wire-brush', 'welding-gun'],
@@ -478,6 +486,18 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
       ],
       'machining-bench': ['round-bar', 'gauge-part', 'turning-tool', 'caliper', 'micrometer'],
       'climate-bench': ['gauge-set', 'air-thermometer', 'coil-brush', 'air-filter'],
+      'motor-bay': [
+        'personal-lock',
+        'proving-unit',
+        'clamp-meter',
+        'infrared-thermometer',
+        'drive-belt',
+        'motor-bearing',
+        'motor-fuse',
+        'contactor',
+      ],
+      'pump-bay': ['pump-seal', 'pump-strainer'],
+      'heat-pump-bay': ['run-capacitor', 'bleed-resistor'],
     },
     start: bay,
     materials,
@@ -485,5 +505,6 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
   simulateWork(world)
   simulateWiring(world)
   simulateTrades(world)
+  simulateService(world)
   return world
 }
