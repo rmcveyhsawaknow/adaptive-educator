@@ -1,0 +1,841 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "word-cracker-check",
+  "minutes": 25,
+  "title": "Show what you can do",
+  "summary": "Twenty-four questions about reading long words, clues, word parts, dictionaries, shades, signals, and pairs of words.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "read",
+      "title": "Read long words",
+      "domains": ["ela.foundations.unfamiliar-words"],
+      "floor": 0.25
+    },
+    {
+      "id": "clues",
+      "title": "Clues around a word",
+      "domains": ["ela.vocabulary.kinds-of-clues"],
+      "floor": 0.25
+    },
+    {
+      "id": "word-parts",
+      "title": "Parts of a word",
+      "domains": ["ela.vocabulary.known-parts"],
+      "floor": 0.25
+    },
+    {
+      "id": "look-up",
+      "title": "Look it up",
+      "domains": ["ela.vocabulary.look-it-up"],
+      "floor": 0.25
+    },
+    {
+      "id": "shades",
+      "title": "Said and meant",
+      "domains": ["ela.vocabulary.shades"],
+      "floor": 0.25
+    },
+    {
+      "id": "signals",
+      "title": "Signal words",
+      "domains": ["ela.vocabulary.signal-words"],
+      "floor": 0.25
+    },
+    {
+      "id": "pairs",
+      "title": "Twins and opposites",
+      "domains": ["ela.vocabulary.word-relations"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-split",
+      "type": "choice",
+      "skills": ["ela.foundations.unfamiliar-words"],
+      "prompt": "Which way of splitting **misunderstanding** helps you most to read it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "mis / un / der / stand / ing"
+        },
+        {
+          "id": "b",
+          "text": "misu / nder / stan / ding",
+          "feedback": "Can you say “nder”?"
+        },
+        {
+          "id": "c",
+          "text": "m / isund / erst / anding",
+          "feedback": "Is there a beginning you know?"
+        },
+        {
+          "id": "d",
+          "text": "misun / dersta / n / d / i / ng",
+          "feedback": "Can you say “dersta” with ease?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look for a beginning and an ending that you know.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can say each part, and you can see “mis-,” “stand,” and “-ing.”",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-syllable",
+      "type": "choice",
+      "skills": ["ela.foundations.unfamiliar-words"],
+      "prompt": "How many syllables does **potato** have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "two",
+          "feedback": "Say it slowly, and tap each part."
+        },
+        {
+          "id": "b",
+          "text": "three"
+        },
+        {
+          "id": "c",
+          "text": "six",
+          "feedback": "That is the number of letters."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Say it slowly, and tap each part.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Po-ta-to: three vowel sounds, three syllables.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-sound-out",
+      "type": "choice",
+      "skills": ["ela.foundations.unfamiliar-words"],
+      "prompt": "You read *cabin* as “cay-bin.” It does not sound like a word you know. What should you try next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Say “cay-bin” again, but faster",
+          "feedback": "Will the same sounds make another word?"
+        },
+        {
+          "id": "b",
+          "text": "Guess any word that begins with “c”",
+          "feedback": "Many words begin with “c.”"
+        },
+        {
+          "id": "c",
+          "text": "Say the “a” as in “cat”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which sound could you change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With another vowel sound, you hear a word you know: *cab-in*.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-cause",
+      "type": "choice",
+      "skills": ["ela.vocabulary.kinds-of-clues"],
+      "prompt": "“The baby was drowsy. Her eyes fell shut again and again, and she yawned.” What does **drowsy** mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hungry for more",
+          "feedback": "Which clue tells about food?"
+        },
+        {
+          "id": "b",
+          "text": "nearly asleep"
+        },
+        {
+          "id": "c",
+          "text": "very loud",
+          "feedback": "Is a yawn loud?"
+        },
+        {
+          "id": "d",
+          "text": "happy",
+          "feedback": "Which clue shows that she is happy?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you do when you yawn?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Eyes that fall shut and a yawn show that someone is sleepy.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-explained",
+      "type": "choice",
+      "skills": ["ela.vocabulary.kinds-of-clues"],
+      "prompt": "“He played the oud, an instrument with strings and a round back.” How does the sentence help you with **oud**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It explains the word."
+        },
+        {
+          "id": "b",
+          "text": "It gives the opposite.",
+          "feedback": "What would be the opposite of an oud?"
+        },
+        {
+          "id": "c",
+          "text": "It tells what came of it.",
+          "feedback": "Does something happen because of the oud?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What comes after the comma?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "After the comma, the sentence tells you what an oud is.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-contrast",
+      "type": "choice",
+      "skills": ["ela.vocabulary.kinds-of-clues"],
+      "prompt": "“Lena’s room is always tidy. Her brother’s, however, is in disarray.” What does **disarray** mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "fresh paint",
+          "feedback": "Which clue tells about paint?"
+        },
+        {
+          "id": "b",
+          "text": "good order",
+          "feedback": "“However” shows that his room is not like hers."
+        },
+        {
+          "id": "c",
+          "text": "a mess"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does “however” tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“However” shows the opposite of “tidy.”",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-prefix",
+      "type": "choice",
+      "skills": ["ela.vocabulary.known-parts"],
+      "prompt": "“Un-” means “not.” What is an **unknown** song?",
+      "options": [
+        {
+          "id": "a",
+          "text": "one that you know by heart already",
+          "feedback": "What does “un-” do to the word?"
+        },
+        {
+          "id": "b",
+          "text": "one that people do not know"
+        },
+        {
+          "id": "c",
+          "text": "one that you sing again",
+          "feedback": "Which part would mean “again”?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Put “not” and “known” together.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Un-” and “known” together mean “not known.”",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-root",
+      "type": "choice",
+      "skills": ["ela.vocabulary.known-parts"],
+      "prompt": "*Geo* means “earth,” and *graph* means “write” or “draw.” What is **geography** about?",
+      "options": [
+        {
+          "id": "a",
+          "text": "places on the Earth"
+        },
+        {
+          "id": "b",
+          "text": "numbers and sums",
+          "feedback": "Which part would mean “number”?"
+        },
+        {
+          "id": "c",
+          "text": "light and mirrors",
+          "feedback": "Which part would mean “light”?"
+        },
+        {
+          "id": "d",
+          "text": "the lives of artists",
+          "feedback": "What does “geo” mean?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Put “earth” and “write or draw” together.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is about the Earth, and it is written down and drawn, as on maps.",
+      "difficulty": -0.6,
+      "sources": ["iowa-morphemes"]
+    },
+    {
+      "id": "check-musician",
+      "type": "choice",
+      "skills": ["ela.vocabulary.known-parts"],
+      "prompt": "You know the word *music*. What does a **musician** do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "plays or writes music"
+        },
+        {
+          "id": "b",
+          "text": "mends old shoes",
+          "feedback": "Which word do you see in “musician”?"
+        },
+        {
+          "id": "c",
+          "text": "paints pictures",
+          "feedback": "Which word do you see in “musician”?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look for a word you know inside it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Music* and *musician* are one family.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-real-prefix",
+      "type": "multi",
+      "skills": ["ela.vocabulary.known-parts"],
+      "prompt": "In which words does **un-** mean “not”? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "unfair"
+        },
+        {
+          "id": "b",
+          "text": "uniform",
+          "feedback": "Is there a word “iform”?"
+        },
+        {
+          "id": "c",
+          "text": "unsafe"
+        },
+        {
+          "id": "d",
+          "text": "under",
+          "feedback": "Is there a word “der”?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Take “un” away. Is a word left that fits?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Fair” and “safe” are words, and “un-” turns them around.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-entry",
+      "type": "choice",
+      "skills": ["ela.vocabulary.look-it-up"],
+      "prompt": "“**ring** 1. to make the sound of a bell 2. a small band for a finger 3. a circle.” Which sentence uses meaning **3**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Her ring is made of gold.",
+          "feedback": "Try “a small band for a finger.” Does that fit?"
+        },
+        {
+          "id": "b",
+          "text": "Please ring twice at the front door.",
+          "feedback": "Try “to make the sound of a bell.” Does that fit?"
+        },
+        {
+          "id": "c",
+          "text": "We sat in a ring on the floor."
+        },
+        {
+          "id": "d",
+          "text": "The bells ring at noon.",
+          "feedback": "Try “to make the sound of a bell.” Does that fit?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Put each meaning into the sentence.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They sat in a circle.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-helper",
+      "type": "choice",
+      "skills": ["ela.vocabulary.look-it-up"],
+      "prompt": "You want another word for *happy* in your story. Which book helps you best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "an atlas",
+          "feedback": "An atlas has maps."
+        },
+        {
+          "id": "b",
+          "text": "a cookbook",
+          "feedback": "Would you look for words there?"
+        },
+        {
+          "id": "c",
+          "text": "a thesaurus"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one gives words that mean nearly the same?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A thesaurus gives words that mean nearly the same.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-first-step",
+      "type": "choice",
+      "skills": ["ela.vocabulary.look-it-up"],
+      "prompt": "“The whole **cast** bowed at the end.” Meanings: 1. to throw 2. a hard cover for a broken arm 3. the people in a play. Which one fits, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1, because it is the first one in the list",
+          "feedback": "Does its place in the list tell you what fits?"
+        },
+        {
+          "id": "b",
+          "text": "3, because the people in a play bow at the end"
+        },
+        {
+          "id": "c",
+          "text": "2, because a broken arm needs a cover for some weeks",
+          "feedback": "Put it in: “The whole hard cover bowed.”"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who can bow?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“The people in the play bowed at the end” makes sense.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-idiom",
+      "type": "choice",
+      "skills": ["ela.vocabulary.shades"],
+      "prompt": "“The test was a piece of cake.” What is meant?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The test was easy."
+        },
+        {
+          "id": "b",
+          "text": "The test was sweet.",
+          "feedback": "Can you taste a test?"
+        },
+        {
+          "id": "c",
+          "text": "The test was about baking.",
+          "feedback": "Is it really about cake?"
+        },
+        {
+          "id": "d",
+          "text": "The test was short.",
+          "feedback": "A short test can still be hard."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is it easy or hard to eat cake?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a saying for something very easy.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-shades",
+      "type": "choice",
+      "skills": ["ela.vocabulary.shades"],
+      "prompt": "Who is the **most** sure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ela: “I believe the shop is open.”",
+          "feedback": "She thinks so, but she may be wrong."
+        },
+        {
+          "id": "b",
+          "text": "Jon: “I know the shop is open.”"
+        },
+        {
+          "id": "c",
+          "text": "Mia: “I wonder if the shop is open.”",
+          "feedback": "She is asking herself."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who would be very surprised to find it closed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Know” is stronger than “believe” and “wonder.”",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-real-life",
+      "type": "choice",
+      "skills": ["ela.vocabulary.shades"],
+      "prompt": "Which person is **considerate**: someone who thinks of how others feel?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Max, who runs much faster than all of his friends at school",
+          "feedback": "Does speed show that he thinks of others?"
+        },
+        {
+          "id": "b",
+          "text": "Pia, who counts her coins twice each night",
+          "feedback": "Who does Pia think of?"
+        },
+        {
+          "id": "c",
+          "text": "Ali, who turns his music down when his sister sleeps"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who thinks of someone else?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Ali thinks of his sister.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-result",
+      "type": "choice",
+      "skills": ["ela.vocabulary.signal-words"],
+      "prompt": "“The well was dry. ___, the village dug a new one.” Which word fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Similarly",
+          "feedback": "Are the two things alike?"
+        },
+        {
+          "id": "b",
+          "text": "Therefore"
+        },
+        {
+          "id": "c",
+          "text": "Meanwhile",
+          "feedback": "Did both happen at the same time?"
+        },
+        {
+          "id": "d",
+          "text": "However",
+          "feedback": "Is a new well a surprise when the old one is dry?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Why did they dig?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They dug because the old well was dry. “Therefore” shows that.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-time-words",
+      "type": "choice",
+      "skills": ["ela.vocabulary.signal-words"],
+      "prompt": "“We waited at the door. ___, someone opened it.” Which words tell the reader **when**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At last"
+        },
+        {
+          "id": "b",
+          "text": "For example",
+          "feedback": "What comes after these words?"
+        },
+        {
+          "id": "c",
+          "text": "On the other hand",
+          "feedback": "These words show a difference."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which ones have to do with time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“At last” tells that it happened after a long wait.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-describe",
+      "type": "choice",
+      "skills": ["ela.vocabulary.signal-words"],
+      "prompt": "“**Describe** the inside of the truck.” Which answer does what the task asks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The truck is much better and more useful than any car.",
+          "feedback": "That compares two things and gives an opinion."
+        },
+        {
+          "id": "b",
+          "text": "She bought it because the old one broke.",
+          "feedback": "That tells why."
+        },
+        {
+          "id": "c",
+          "text": "It had wooden shelves on both sides and a small lamp."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one lets you see the inside?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "To describe is to tell what something is like.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-antonym",
+      "type": "choice",
+      "skills": ["ela.vocabulary.word-relations"],
+      "prompt": "Which word means the **opposite** of “expand”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "shrink"
+        },
+        {
+          "id": "b",
+          "text": "grow",
+          "feedback": "That is nearly the same as “expand.”"
+        },
+        {
+          "id": "c",
+          "text": "stretch",
+          "feedback": "That is nearly the same as “expand.”"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "A balloon expands when you blow it up. What is the opposite?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "To expand is to get bigger. To shrink is to get smaller.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-homograph",
+      "type": "choice",
+      "skills": ["ela.vocabulary.word-relations"],
+      "prompt": "In which sentence does **wind** mean “turn around and around”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The wind blew my new hat off my head.",
+          "feedback": "That is moving air."
+        },
+        {
+          "id": "b",
+          "text": "A cold wind came up at night.",
+          "feedback": "That is moving air."
+        },
+        {
+          "id": "c",
+          "text": "You have to wind the old clock."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where does someone **do** it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You turn a small key on the clock around and around.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-mirror",
+      "type": "choice",
+      "skills": ["ela.vocabulary.word-relations"],
+      "prompt": "“The lake was a mirror.” What does the writer mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The water was still and smooth."
+        },
+        {
+          "id": "b",
+          "text": "The lake was made of glass.",
+          "feedback": "Is the lake really a mirror?"
+        },
+        {
+          "id": "c",
+          "text": "The lake was very small and round.",
+          "feedback": "Does a mirror have to be small?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can you see in a mirror, and when can you see it in water?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Still water shows you the sky, as a mirror does.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-proverb",
+      "type": "choice",
+      "skills": ["ela.vocabulary.word-relations"],
+      "prompt": "“A stitch in time saves nine.” Which story fits this saying?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tom sews nine buttons on one shirt.",
+          "feedback": "Is the saying only about sewing?"
+        },
+        {
+          "id": "b",
+          "text": "Tom fixes a small leak now, so he does not have to mend the whole roof later."
+        },
+        {
+          "id": "c",
+          "text": "Tom sees a small leak, and waits a year to see if it gets bigger.",
+          "feedback": "He does the opposite of what the saying advises."
+        },
+        {
+          "id": "d",
+          "text": "Tom buys nine new roofs to save time.",
+          "feedback": "Does the saying tell you to buy much?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to a small hole if you wait?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A small repair now saves a big one later.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-synonym-clue",
+      "type": "choice",
+      "skills": ["ela.vocabulary.word-relations"],
+      "prompt": "“She had carried boxes all day. *Weary*, she sank into a chair.” Which word is a **synonym** of “weary”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "thirsty",
+          "feedback": "Does the text tell about a drink?"
+        },
+        {
+          "id": "b",
+          "text": "lively",
+          "feedback": "That is the opposite."
+        },
+        {
+          "id": "c",
+          "text": "tired"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How do you feel after a day of hard work?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Weary” and “tired” mean nearly the same.",
+      "difficulty": 0
+    }
+  ]
+}
