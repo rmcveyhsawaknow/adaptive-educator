@@ -1,7 +1,7 @@
 # Review of Area, perimeter and volume
 
 - Verdict: passed
-- Fingerprint: 8f097f1163190a9f
+- Fingerprint: 2fdd6d1f1f657b35
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -32,4 +32,5 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-The study model of a box of cubes has its own review.
+- The study model of a box of cubes has its own review.
+- 2026-12-29: The test now needs at least one right answer in each skill. New: a question with two right answers, one on an L that is cut twice, and model answers. The numbers in the volume questions are smaller now. Every new number and answer was worked out again. Every lesson, the lab and the test were played to the end in 3D, and in flat view with the keyboard. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/243#issuecomment-8173200633).
