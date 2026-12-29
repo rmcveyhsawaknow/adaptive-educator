@@ -1,0 +1,298 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "knee-mill",
+  "name": "Milling machine",
+  "kind": "machine",
+  "summary": "A milling machine, taller than you, cut open through the middle of its cutter. See how three screws carry the work past a tool that only turns.",
+  "tilt": 0.42,
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the machine"
+  },
+  "groups": [
+    {
+      "id": "turns",
+      "name": "Turns the tool"
+    },
+    {
+      "id": "holds",
+      "name": "Holds the work"
+    },
+    {
+      "id": "carries",
+      "name": "Carries the work"
+    },
+    {
+      "id": "stands",
+      "name": "Stands still"
+    }
+  ],
+  "parts": [
+    {
+      "id": "column",
+      "name": "Column and foot",
+      "about": "The heavy blue-gray iron body. It carries the head on top, and it guides the knee up and down on a smooth steel track.",
+      "layer": "outside",
+      "group": "stands",
+      "cut": true,
+      "sources": ["tor"]
+    },
+    {
+      "id": "head",
+      "name": "Head",
+      "about": "The housing around the spindle. It hangs over the table.",
+      "layer": "shell",
+      "group": "turns"
+    },
+    {
+      "id": "motor",
+      "name": "Motor housing",
+      "about": "The dark can on top. The motor sits inside.",
+      "layer": "shell",
+      "group": "turns"
+    },
+    {
+      "id": "coils",
+      "name": "Coils of the motor",
+      "about": "A copper-colored ring that stands still. Current in it makes the core in the middle turn.",
+      "layer": "inside",
+      "group": "turns",
+      "cut": true
+    },
+    {
+      "id": "quill",
+      "name": "Quill",
+      "about": "A gray sleeve around the spindle. On a real machine, you can push it down with a lever to drill.",
+      "layer": "inside",
+      "group": "turns",
+      "cut": true,
+      "sources": ["tor"]
+    },
+    {
+      "id": "spindle",
+      "name": "Spindle",
+      "about": "The bright shaft in the middle. It turns the tool, and does nothing else.",
+      "layer": "inside",
+      "group": "turns",
+      "sources": ["tor"]
+    },
+    {
+      "id": "holder",
+      "name": "Tool holder",
+      "about": "The dark piece at the lower end of the spindle. It grips the cutter.",
+      "layer": "outside",
+      "group": "turns",
+      "sources": ["tor"]
+    },
+    {
+      "id": "cutter",
+      "name": "Cutter",
+      "about": "The golden tool with four edges that wind around it. The edges cut at the side and at the lower end. They are sharp, also when nothing turns.",
+      "layer": "outside",
+      "group": "turns",
+      "sources": ["tor"]
+    },
+    {
+      "id": "work",
+      "name": "Work",
+      "about": "A block of steel, drawn in light blue. A slot is cut into its top.",
+      "layer": "outside",
+      "group": "holds",
+      "cut": true
+    },
+    {
+      "id": "vise",
+      "name": "Machine vise",
+      "about": "Purple jaws that hold the work. The vise is fixed on the table.",
+      "layer": "outside",
+      "group": "holds",
+      "cut": true,
+      "sources": ["tor"]
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "about": "The long flat plate with grooves. It goes left and right.",
+      "layer": "outside",
+      "group": "carries",
+      "cut": true,
+      "sources": ["tor"]
+    },
+    {
+      "id": "table-screw",
+      "name": "Table screw",
+      "about": "A long screw below the table. Turn it, and the table goes left or right.",
+      "layer": "inside",
+      "group": "carries"
+    },
+    {
+      "id": "saddle",
+      "name": "Saddle",
+      "about": "The orange piece between the table and the knee. It goes to the front and to the back, and takes the table along.",
+      "layer": "outside",
+      "group": "carries",
+      "cut": true
+    },
+    {
+      "id": "saddle-screw",
+      "name": "Saddle screw",
+      "about": "A screw inside the knee, from front to back. It moves the saddle.",
+      "layer": "inside",
+      "group": "carries"
+    },
+    {
+      "id": "knee",
+      "name": "Knee",
+      "about": "The green box that hangs on the column. It goes up and down, with all that lies on it.",
+      "layer": "shell",
+      "group": "carries",
+      "sources": ["tor"]
+    },
+    {
+      "id": "knee-screw",
+      "name": "Knee screw",
+      "about": "The thick upright screw. It lifts the knee.",
+      "layer": "inside",
+      "group": "carries"
+    },
+    {
+      "id": "nuts",
+      "name": "Nuts",
+      "about": "Three golden rings. Each one sits around a screw. When the screw turns, one of the two has to move along.",
+      "layer": "inside",
+      "group": "carries",
+      "cut": true
+    },
+    {
+      "id": "wheels",
+      "name": "Hand wheels",
+      "about": "Wheels with a black grip. Each wheel turns one screw. A ring with fine lines on it shows how far.",
+      "layer": "outside",
+      "group": "carries",
+      "sources": ["tor"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "spindle-turns",
+      "name": "The tool turns",
+      "body": "The motor turns the spindle, and the spindle turns the cutter. The cutter stays in its place. It has not touched the work yet.",
+      "parts": ["motor", "coils", "spindle", "holder", "cutter"],
+      "at": 0.03,
+      "sources": ["tor"]
+    },
+    {
+      "id": "left-right",
+      "name": "Left and right",
+      "body": "A hand wheel turns the table screw. Its nut sits in the saddle and can’t move. So the screw moves, and takes the table with it.",
+      "parts": ["table", "table-screw", "nuts", "wheels", "saddle"],
+      "at": 0.14,
+      "sources": ["tor"]
+    },
+    {
+      "id": "front-back",
+      "name": "To the front",
+      "body": "Another wheel turns the saddle screw. The saddle comes toward you, with the table, the vise and the work on it.",
+      "parts": ["saddle", "saddle-screw", "nuts", "wheels", "table"],
+      "at": 0.285,
+      "sources": ["tor"]
+    },
+    {
+      "id": "up",
+      "name": "Up",
+      "body": "The third wheel turns the thick screw. The knee rises with everything on it. Now the work stands beside the cutter, and high enough for a cut.",
+      "parts": ["knee", "knee-screw", "nuts", "wheels", "work"],
+      "at": 0.6,
+      "sources": ["tor"]
+    },
+    {
+      "id": "cut-slot",
+      "name": "The cut",
+      "body": "The table carries the work past the cutter. Each of the four edges takes off a thin chip. A slot grows behind them.",
+      "parts": ["cutter", "work", "vise", "table", "table-screw"],
+      "at": 0.75,
+      "sources": ["etsu"]
+    }
+  ],
+  "speed": {
+    "from": 0.03,
+    "to": 0.03
+  },
+  "settings": [
+    {
+      "property": "spindle",
+      "name": "speed of the spindle",
+      "min": 600,
+      "max": 900,
+      "step": 100,
+      "value": 800,
+      "unit": "turns/min"
+    }
+  ],
+  "readings": [
+    {
+      "property": "feed",
+      "name": "table speed, four edges, 0.002 in each",
+      "setting": "spindle",
+      "from": 4.8,
+      "to": 7.2,
+      "unit": "in/min"
+    }
+  ],
+  "facts": [
+    {
+      "text": "On a drill press the tool goes down into the work. On this machine, the work also moves, in three directions.",
+      "sources": ["tor"]
+    },
+    {
+      "text": "When each edge begins with a thin chip that gets thicker, this is called conventional milling. On machines that are turned by hand, people mostly work this way.",
+      "sources": ["etsu"]
+    },
+    {
+      "text": "The faster the cutter turns, the faster the table may go, because each edge comes around more often.",
+      "sources": ["penn"]
+    }
+  ],
+  "simplifies": [
+    "The motor sits right on the spindle here. Real machines have belts or gears between them, to change the speed.",
+    "The cutter is drawn three times as wide as the one in the shop of this course, and the slot is much deeper than one cut in steel.",
+    "All guards are left out so that you can see the cutter. A real machine has one, and it stays closed while it runs.",
+    "There are no chips and no oil in the picture. Real chips are hot and sharp.",
+    "The cutter turns slowly here. A real one turns more than ten times in a second.",
+    "The wheels turn by themselves. The gears between the wheel of the knee and its screw are left out.",
+    "The threads are drawn much coarser. On a real machine, one turn moves the table less.",
+    "At the end of a round the slot fills up again. In a shop, somebody puts in a new piece.",
+    "The colors only tell the parts apart."
+  ],
+  "sources": [
+    {
+      "id": "tor",
+      "title": "Module 2: The Mill",
+      "publisher": "University of Toronto, Mechanical and Industrial Engineering",
+      "url": "https://www.mie.utoronto.ca/wp-content/uploads/2016/10/MODULE-2-The-Mill.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["provides a mounting surface for the work-piece or for a vise"]
+    },
+    {
+      "id": "etsu",
+      "title": "Climb and Conventional Milling",
+      "publisher": "East Tennessee State University",
+      "url": "https://faculty.etsu.edu/hemphill/entc3710/nc-prog/nc-05-02.htm",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["causes the resultant chip to begin thin"]
+    },
+    {
+      "id": "penn",
+      "title": "Feeds and Speeds",
+      "publisher": "Penn Engineering, University of Pennsylvania",
+      "url": "https://medesign.seas.upenn.edu/index.php/Guides/FeedsAndSpeeds",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Feed Rate = Chip Load x Teeth x Spindle Speed"]
+    }
+  ]
+}
