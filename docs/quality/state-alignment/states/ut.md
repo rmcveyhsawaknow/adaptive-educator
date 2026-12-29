@@ -6,22 +6,22 @@ Department of education: [Utah State Board of Education](https://schools.utah.go
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 154 published courses. "With all courses" counts the 162 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
 | Math           | K-2    | 20 + 47 of 108 | 20 + 47 of 108   |
 | Math           | 3-5    | 58 + 63 of 155 | 58 + 64 of 155   |
-| Math           | 6-8    | 70 + 58 of 157 | 72 + 56 of 157   |
-| Math           | 9-12   | 28 + 89 of 259 | 46 + 131 of 259  |
+| Math           | 6-8    | 53 + 35 of 157 | 56 + 38 of 157   |
+| Math           | 9-12   | 28 + 88 of 259 | 46 + 131 of 259  |
 | English        | K-2    | 2 + 32 of 139  | 2 + 32 of 139    |
 | English        | 3-5    | 4 + 73 of 137  | 4 + 73 of 137    |
 | English        | 6-8    | 4 + 57 of 88   | 4 + 57 of 88     |
 | English        | 9-12   | 1 + 52 of 92   | 1 + 52 of 92     |
 | Science        | K-2    | 0 + 9 of 32    | 0 + 9 of 32      |
 | Science        | 3-5    | 10 + 29 of 40  | 10 + 29 of 40    |
-| Science        | 6-8    | 17 + 36 of 89  | 17 + 36 of 89    |
-| Science        | 9-12   | 10 + 25 of 217 | 10 + 25 of 217   |
+| Science        | 6-8    | 15 + 32 of 89  | 15 + 32 of 89    |
+| Science        | 9-12   | 10 + 24 of 217 | 10 + 24 of 217   |
 | Social studies | K-2    | 6 + 22 of 53   | 6 + 22 of 53     |
 | Social studies | 3-5    | 1 + 44 of 77   | 1 + 44 of 77     |
 | Social studies | 6-8    | 0 + 9 of 21    | 0 + 9 of 21      |

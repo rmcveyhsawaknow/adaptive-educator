@@ -6,22 +6,22 @@ Department of education: [Minnesota Department of Education](https://education.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 154 published courses. "With all courses" counts the 162 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
 | Math           | K-2    | 6 + 41 of 79   | 6 + 41 of 79     |
 | Math           | 3-5    | 11 + 53 of 109 | 11 + 55 of 109   |
-| Math           | 6-8    | 12 + 63 of 107 | 12 + 66 of 107   |
+| Math           | 6-8    | 9 + 51 of 107  | 9 + 59 of 107    |
 | Math           | 9-12   | 7 + 35 of 78   | 10 + 44 of 78    |
 | English        | K-2    | 2 + 26 of 224  | 2 + 26 of 224    |
 | English        | 3-5    | 7 + 67 of 208  | 7 + 67 of 208    |
-| English        | 6-8    | 10 + 70 of 189 | 10 + 70 of 189   |
+| English        | 6-8    | 9 + 71 of 189  | 9 + 71 of 189    |
 | English        | 9-12   | 6 + 54 of 191  | 6 + 54 of 191    |
 | Science        | K-2    | 1 + 14 of 45   | 1 + 14 of 45     |
 | Science        | 3-5    | 2 + 30 of 40   | 2 + 30 of 40     |
-| Science        | 6-8    | 14 + 37 of 57  | 14 + 37 of 57    |
-| Science        | 9-12   | 8 + 34 of 71   | 8 + 34 of 71     |
+| Science        | 6-8    | 12 + 33 of 57  | 12 + 33 of 57    |
+| Science        | 9-12   | 8 + 33 of 71   | 8 + 33 of 71     |
 | Social studies | K-2    | 2 + 27 of 59   | 2 + 27 of 59     |
 | Social studies | 3-5    | 1 + 34 of 68   | 1 + 34 of 68     |
 | Social studies | 6-8    | 2 + 42 of 104  | 2 + 42 of 104    |

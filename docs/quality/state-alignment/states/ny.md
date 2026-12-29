@@ -6,22 +6,22 @@ Department of education: [New York State Education Department](https://www.nysed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 154 published courses. "With all courses" counts the 162 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 19 + 46 of 90   | 19 + 46 of 90    |
 | Math           | 3-5    | 59 + 61 of 128  | 59 + 62 of 128   |
-| Math           | 6-8    | 63 + 63 of 127  | 66 + 60 of 127   |
-| Math           | 9-12   | 15 + 84 of 211  | 35 + 124 of 211  |
+| Math           | 6-8    | 47 + 41 of 127  | 51 + 43 of 127   |
+| Math           | 9-12   | 15 + 83 of 211  | 35 + 124 of 211  |
 | English        | K-2    | 12 + 43 of 156  | 12 + 43 of 156   |
 | English        | 3-5    | 20 + 76 of 184  | 20 + 76 of 184   |
 | English        | 6-8    | 32 + 103 of 225 | 32 + 103 of 225  |
 | English        | 9-12   | 10 + 45 of 112  | 10 + 45 of 112   |
 | Science        | K-2    | 0 + 9 of 34     | 0 + 9 of 34      |
 | Science        | 3-5    | 24 + 21 of 46   | 24 + 21 of 46    |
-| Science        | 6-8    | 28 + 31 of 62   | 28 + 31 of 62    |
-| Science        | 9-12   | 15 + 37 of 79   | 15 + 37 of 79    |
+| Science        | 6-8    | 24 + 29 of 62   | 24 + 29 of 62    |
+| Science        | 9-12   | 15 + 34 of 79   | 15 + 34 of 79    |
 | Social studies | K-2    | 6 + 26 of 105   | 6 + 26 of 105    |
 | Social studies | 3-5    | 0 + 26 of 95    | 0 + 26 of 95     |
 | Social studies | 6-8    | 0 + 39 of 130   | 0 + 39 of 130    |

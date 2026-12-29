@@ -1,7 +1,7 @@
 # Review of Atoms, bonds and the shapes of molecules
 
 - Verdict: passed
-- Fingerprint: 8a3241ffcb097cd6
+- Fingerprint: d7dad0d41497ad8e
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,3 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-29: the final test now asks for at least one right answer about each skill ([#1175](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1175)). Only the `parts` block was added. Each part names one skill of the course, and one right question reaches its floor. No question, answer or safety text changed. The test was played again in 3D and in the flat view, and it ends with a result for each part.
+- 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: one source was replaced by a page of Oklahoma State University. It was opened, and it says which vitamins the body stores and which it does not. The lesson on ice was played in 3D and flat. No text changed.

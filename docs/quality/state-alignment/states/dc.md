@@ -6,22 +6,22 @@ Department of education: [Office of the State Superintendent of Education](https
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 154 published courses. "With all courses" counts the 162 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 21 + 43 of 101  | 21 + 43 of 101   |
 | Math           | 3-5    | 61 + 52 of 138  | 61 + 53 of 138   |
-| Math           | 6-8    | 73 + 53 of 150  | 76 + 50 of 150   |
-| Math           | 9-12   | 23 + 76 of 200  | 45 + 110 of 200  |
+| Math           | 6-8    | 55 + 33 of 150  | 59 + 35 of 150   |
+| Math           | 9-12   | 23 + 75 of 200  | 45 + 110 of 200  |
 | English        | K-2    | 30 + 62 of 224  | 30 + 62 of 224   |
 | English        | 3-5    | 47 + 114 of 262 | 47 + 114 of 262  |
-| English        | 6-8    | 81 + 88 of 273  | 81 + 88 of 273   |
+| English        | 6-8    | 80 + 88 of 273  | 80 + 88 of 273   |
 | English        | 9-12   | 52 + 66 of 228  | 52 + 66 of 228   |
 | Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
-| Science        | 6-8    | 28 + 31 of 59   | 28 + 31 of 59    |
-| Science        | 9-12   | 15 + 38 of 71   | 15 + 38 of 71    |
+| Science        | 6-8    | 24 + 29 of 59   | 24 + 29 of 59    |
+| Science        | 9-12   | 15 + 35 of 71   | 15 + 35 of 71    |
 | Social studies | K-2    | 6 + 27 of 94    | 6 + 27 of 94     |
 | Social studies | 3-5    | 0 + 38 of 151   | 0 + 38 of 151    |
 | Social studies | 6-8    | 4 + 52 of 215   | 4 + 52 of 215    |

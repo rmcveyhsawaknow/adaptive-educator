@@ -6,22 +6,22 @@ Department of education: [Rhode Island Department of Elementary and Secondary Ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 154 published courses. "With all courses" counts the 162 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 21 + 43 of 79   | 21 + 43 of 79    |
 | Math           | 3-5    | 61 + 52 of 115  | 61 + 53 of 115   |
-| Math           | 6-8    | 71 + 55 of 135  | 74 + 52 of 135   |
-| Math           | 9-12   | 23 + 77 of 200  | 44 + 112 of 200  |
+| Math           | 6-8    | 54 + 34 of 135  | 58 + 36 of 135   |
+| Math           | 9-12   | 23 + 76 of 200  | 44 + 112 of 200  |
 | English        | K-2    | 26 + 56 of 241  | 26 + 56 of 241   |
 | English        | 3-5    | 39 + 117 of 279 | 39 + 117 of 279  |
-| English        | 6-8    | 52 + 107 of 285 | 52 + 107 of 285  |
+| English        | 6-8    | 52 + 106 of 285 | 52 + 106 of 285  |
 | English        | 9-12   | 48 + 71 of 254  | 48 + 71 of 254   |
 | Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
-| Science        | 6-8    | 28 + 31 of 59   | 28 + 31 of 59    |
-| Science        | 9-12   | 15 + 38 of 71   | 15 + 38 of 71    |
+| Science        | 6-8    | 24 + 29 of 59   | 24 + 29 of 59    |
+| Science        | 9-12   | 15 + 35 of 71   | 15 + 35 of 71    |
 | Social studies | K-2    | 0 + 22 of 46    | 0 + 22 of 46     |
 | Social studies | 3-5    | 0 + 21 of 62    | 0 + 21 of 62     |
 | Social studies | 6-8    | 0 + 26 of 52    | 0 + 26 of 52     |

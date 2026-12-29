@@ -6,21 +6,21 @@ Department of education: [Wyoming Department of Education](https://edu.wyoming.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 154 published courses. "With all courses" counts the 162 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 9 + 37 of 78    | 9 + 37 of 78     |
 | Math           | 3-5    | 24 + 51 of 88   | 24 + 51 of 88    |
-| Math           | 6-8    | 32 + 58 of 132  | 33 + 57 of 132   |
+| Math           | 6-8    | 24 + 51 of 132  | 26 + 51 of 132   |
 | Math           | 9-12   | 8 + 35 of 60    | 15 + 41 of 60    |
 | English        | K-2    | 30 + 62 of 224  | 30 + 62 of 224   |
 | English        | 3-5    | 47 + 114 of 262 | 47 + 114 of 262  |
-| English        | 6-8    | 81 + 88 of 273  | 81 + 88 of 273   |
+| English        | 6-8    | 80 + 88 of 273  | 80 + 88 of 273   |
 | English        | 9-12   | 52 + 66 of 228  | 52 + 66 of 228   |
 | Science        | K-2    | 0 + 5 of 9      | 0 + 5 of 9       |
 | Science        | 3-5    | 8 + 9 of 17     | 8 + 9 of 17      |
-| Science        | 6-8    | 10 + 18 of 28   | 10 + 18 of 28    |
+| Science        | 6-8    | 8 + 18 of 28    | 8 + 18 of 28     |
 | Science        | 9-12   | 5 + 19 of 29    | 5 + 19 of 29     |
 | Social studies | K-2    | 0 + 9 of 20     | 0 + 9 of 20      |
 | Social studies | 3-5    | 0 + 17 of 29    | 0 + 17 of 29     |

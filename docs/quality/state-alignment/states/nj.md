@@ -6,22 +6,22 @@ Department of education: [New Jersey Department of Education](https://www.nj.gov
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 154 published courses. "With all courses" counts the 162 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 21 + 43 of 82   | 21 + 43 of 82    |
 | Math           | 3-5    | 58 + 55 of 124  | 58 + 56 of 124   |
-| Math           | 6-8    | 73 + 53 of 129  | 76 + 51 of 129   |
-| Math           | 9-12   | 23 + 76 of 193  | 45 + 109 of 193  |
+| Math           | 6-8    | 55 + 33 of 129  | 59 + 36 of 129   |
+| Math           | 9-12   | 23 + 75 of 193  | 45 + 109 of 193  |
 | English        | K-2    | 13 + 59 of 287  | 13 + 59 of 287   |
 | English        | 3-5    | 20 + 119 of 253 | 20 + 119 of 253  |
 | English        | 6-8    | 33 + 113 of 211 | 33 + 113 of 211  |
 | English        | 9-12   | 20 + 66 of 135  | 20 + 66 of 135   |
 | Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
-| Science        | 6-8    | 28 + 31 of 59   | 28 + 31 of 59    |
-| Science        | 9-12   | 15 + 38 of 71   | 15 + 38 of 71    |
+| Science        | 6-8    | 24 + 29 of 59   | 24 + 29 of 59    |
+| Science        | 9-12   | 15 + 35 of 71   | 15 + 35 of 71    |
 | Social studies | K-2    | 5 + 24 of 54    | 5 + 24 of 54     |
 | Social studies | 3-5    | 4 + 39 of 100   | 4 + 39 of 100    |
 | Social studies | 6-8    | 0 + 40 of 109   | 0 + 40 of 109    |

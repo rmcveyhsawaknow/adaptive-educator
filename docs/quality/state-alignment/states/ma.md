@@ -6,22 +6,22 @@ Department of education: [Massachusetts Department of Elementary and Secondary E
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 154 published courses. "With all courses" counts the 162 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 144 published courses. "With all courses" counts the 152 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
 | Math           | K-2    | 21 + 43 of 79   | 21 + 43 of 79    |
 | Math           | 3-5    | 61 + 52 of 115  | 61 + 53 of 115   |
-| Math           | 6-8    | 71 + 58 of 135  | 74 + 55 of 135   |
-| Math           | 9-12   | 76 + 250 of 672 | 143 + 365 of 672 |
+| Math           | 6-8    | 54 + 37 of 135  | 58 + 39 of 135   |
+| Math           | 9-12   | 76 + 248 of 672 | 143 + 365 of 672 |
 | English        | K-2    | 26 + 57 of 235  | 26 + 57 of 235   |
 | English        | 3-5    | 41 + 117 of 275 | 41 + 117 of 275  |
-| English        | 6-8    | 51 + 111 of 282 | 51 + 111 of 282  |
+| English        | 6-8    | 51 + 110 of 282 | 51 + 110 of 282  |
 | English        | 9-12   | 44 + 75 of 252  | 44 + 75 of 252   |
 | Science        | K-2    | 0 + 8 of 32     | 0 + 8 of 32      |
 | Science        | 3-5    | 13 + 28 of 49   | 13 + 28 of 49    |
-| Science        | 6-8    | 17 + 34 of 73   | 17 + 34 of 73    |
-| Science        | 9-12   | 6 + 25 of 84    | 6 + 25 of 84     |
+| Science        | 6-8    | 14 + 31 of 73   | 14 + 31 of 73    |
+| Science        | 9-12   | 6 + 24 of 84    | 6 + 24 of 84     |
 | Social studies | K-2    | 5 + 25 of 154   | 5 + 25 of 154    |
 | Social studies | 3-5    | 0 + 46 of 234   | 0 + 46 of 234    |
 | Social studies | 6-8    | 0 + 43 of 176   | 0 + 43 of 176    |
