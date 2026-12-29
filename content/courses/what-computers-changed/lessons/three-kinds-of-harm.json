@@ -15,34 +15,34 @@
       "type": "check",
       "title": "Before you start",
       "item": {
-        "id": "recall-needs",
+        "id": "recall-output",
         "type": "choice",
         "skills": ["computing.systems.choose-devices"],
-        "prompt": "What comes first when you choose a device?",
+        "prompt": "(Made up.) In a hospital, a mat in front of a bed feels that a patient gets up. A small computer checks it, and a light goes on at the nurse’s desk. What is the *output*?",
         "options": [
           {
             "id": "a",
-            "text": "the needs of the people who use it"
+            "text": "the light at the nurse’s desk"
           },
           {
             "id": "b",
-            "text": "its color",
-            "feedback": "Does this change the work?"
+            "text": "the feet on the mat",
+            "feedback": "Does this go in, or come out?"
           },
           {
             "id": "c",
-            "text": "how new it is and who else has it",
-            "feedback": "Does new mean that it fits?"
+            "text": "the check by the small computer",
+            "feedback": "Which of the three parts is this?"
           }
         ],
         "answer": "a",
         "hints": [
           {
-            "text": "For whom, and for what?",
+            "text": "What comes out of the device?",
             "cost": 0.25
           }
         ],
-        "explanation": "Then come price, waste and repair.",
+        "explanation": "The mat gives the input, the computer does the processing, and the light is the output. It helps the nurse to come in time.",
         "difficulty": 0.45
       }
     },
@@ -50,7 +50,7 @@
       "id": "hook",
       "type": "text",
       "title": "Three in the morning",
-      "body": "October 1, 2021, three o’clock in the morning. At a hospital in Franklin, Indiana, computers are under attack. The staff have to shut systems down. Now nobody can look up what a patient is allergic to. Monitors in the labor ward no longer send a warning to the nurses. What would you do first?",
+      "body": "October 1, 2021, three o’clock in the morning. At a hospital in Franklin, Indiana, computers are under attack. The staff have to shut systems down. Now nobody can open the patients’ medical records. Monitors in the labor ward no longer send a warning to the nurses. What would you do first?",
       "sources": ["kff-hospital"]
     },
     {
@@ -75,14 +75,14 @@
       "id": "chain",
       "type": "text",
       "title": "Follow the chain",
-      "body": "A loss is never only about computers. Follow the chain: *What is lost? What can people no longer do? Who is harmed, and how badly?*\n\n- Lost secret: A list of patients is posted online. Someone’s illness becomes gossip, or an employer finds out.\n- Lost correctness: Someone changes a blood type from A to B. A patient could get the wrong blood.\n- Lost access: The map of a fire department is down. The truck comes too late."
+      "body": "A loss is never only about computers. Follow the chain: *What is lost? What can people no longer do? Who is harmed, and how badly?*\n\n- Confidentiality lost: A list of patients is posted online. Someone’s illness becomes gossip, or an employer finds out.\n- Integrity lost: Someone changes a blood type from A to B. A patient could get the wrong blood.\n- Availability lost: The map of a fire department is down. The truck comes too late."
     },
     {
       "id": "protect",
       "type": "text",
       "title": "Plan ahead",
       "body": "You can also use the three letters to plan ahead.\n\n- *C*: Collect less. Give each person only the access that the job needs. Lock data with a key, which is called *encryption*.\n- *I*: Keep a log of who changed what. Check important data twice.\n- *A*: Keep copies in another place, and practice working without the computer.\n\nMistakes count, too. A cup of coffee on the only computer is also a loss of availability.",
-      "sources": ["nist-cia"]
+      "sources": ["nist-cia", "cisa-backup"]
     },
     {
       "id": "worked",
@@ -136,7 +136,7 @@
           "id": "hospital-first",
           "type": "choice",
           "skills": ["computing.systems.security-harm"],
-          "prompt": "The staff can’t open the patient files any more. Which kind of protection has failed?",
+          "prompt": "The staff can’t open the patient files anymore. Which kind of protection has failed?",
           "options": [
             {
               "id": "a",
@@ -263,7 +263,7 @@
           ],
           "explanation": "When one computer fails, you can go on with the copy.",
           "difficulty": 0.45,
-          "sources": ["nist-cia"]
+          "sources": ["cisa-backup"]
         },
         {
           "id": "two-kinds",
@@ -307,7 +307,7 @@
         "Think of phone numbers, allergies, buses and grades.",
         "Secret, correct, there: which one is it?"
       ],
-      "answer": "For example: “Nobody knows which child has a nut allergy. That is the most dangerous. So the kitchen and the nurse should have a list on paper, in a locked drawer, and renew it each month.”"
+      "answer": "For example: “Nobody knows which child has a nut allergy. That is the most dangerous. So the kitchen and the nurse should have a list on paper. The staff must reach it at once, but visitors should not see it.”"
     },
     {
       "id": "next",

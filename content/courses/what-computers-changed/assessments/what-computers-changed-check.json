@@ -52,7 +52,7 @@
       "explanation": "The dials keep their numbers when the next card comes. So they grow card by card, and the total can be read at the end of the day.",
       "difficulty": 1.2,
       "points": 1,
-      "goal": "A visitor asks: “One card adds only one. How does the machine get to a total for a whole city?” Cut the model **open**. Set the step in which the *next* card is laid down. Then look closely at the part that remembers all the cards before it.",
+      "goal": "The makers planned this effect: a total for a whole city, without a single mark on paper. Show a visitor how it comes about. Cut the model **open**. Set the step in which the *next* card is laid down. Then look closely at the part that remembers all the cards before it.",
       "materials": [
         {
           "id": "test-counter",
@@ -111,68 +111,65 @@
       "id": "check-effect-kind",
       "type": "choice",
       "skills": ["computing.design.computing-history"],
-      "prompt": "(Made up.) A city builds a subway so that people get to work faster. Soon, shops open at each station, and rents near them double. What are the shops and the rents?",
+      "prompt": "In the 1950s, a researcher showed that traffic was to blame for the smoky air over Los Angeles. New cars today are about 99 percent cleaner than those of 1970. What does this show about technology?",
       "options": [
         {
           "id": "a",
-          "text": "planned effects",
-          "feedback": "What did the city want?"
+          "text": "Smog was one of the goals that the first car makers had in mind.",
+          "feedback": "What were cars built for?"
         },
         {
           "id": "b",
-          "text": "effects that nobody was aiming for"
+          "text": "People can reduce an unplanned harm when they choose to act."
         },
         {
           "id": "c",
-          "text": "mistakes that were made in the tunnel",
-          "feedback": "Did something break?"
+          "text": "Harm to the air goes away by itself after some years.",
+          "feedback": "Would old engines get cleaner alone?"
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "What was the subway built for?",
+          "text": "Was the smog planned? Who changed the cars?",
           "cost": 0.25
         }
       ],
-      "explanation": "The goal was a faster trip. The shops help many, and the rents hurt some.",
-      "difficulty": 0.95
+      "explanation": "Nobody was aiming for smog. It became less because people set rules and built cleaner cars.",
+      "difficulty": 0.95,
+      "sources": ["epa-cars"]
     },
     {
       "id": "check-kinds-makers",
-      "type": "match",
+      "type": "choice",
       "skills": ["computing.design.computing-history"],
-      "prompt": "(Made up.) Match each case with the kind of maker that shapes technology here.",
-      "pairs": [
+      "prompt": "Compare two steps in the history of computers: the first four linked computers of 1969, and the computer of 1976 that a person could own. Who pushed each one on?",
+      "options": [
         {
-          "id": "p1",
-          "left": "Volunteers from many countries write a free program together.",
-          "right": "community"
+          "id": "a",
+          "text": "first a government agency, then a club of hobbyists"
         },
         {
-          "id": "p2",
-          "left": "A ministry pays for a satellite.",
-          "right": "government"
+          "id": "b",
+          "text": "first a club of hobbyists, then a government agency",
+          "feedback": "Who needed a network for defense?"
         },
         {
-          "id": "p3",
-          "left": "A student writes an app that reads signs aloud for her blind brother.",
-          "right": "individual"
-        },
-        {
-          "id": "p4",
-          "left": "A firm sells the same phone in 50 countries.",
-          "right": "organization"
+          "id": "c",
+          "text": "a single firm, both times",
+          "feedback": "Who paid in 1969? Who met in 1976?"
         }
       ],
+      "answer": "a",
       "hints": [
         {
-          "text": "Who decides? Who pays?",
+          "text": "What did each group want?",
           "cost": 0.25
         }
       ],
-      "explanation": "All four shape what others can use, but for different reasons.",
-      "difficulty": 0.95
+      "explanation": "A defense agency paid for ARPANET. The Homebrew Computer Club shared ideas for computers that people could own.",
+      "difficulty": 0.95,
+      "sources": ["nsf-internet", "homebrew"]
     },
     {
       "id": "check-human-choice",
@@ -345,7 +342,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Use a laptop for six years in place of three."
+          "text": "Use a laptop for six years instead of three."
         },
         {
           "id": "b",
@@ -372,6 +369,37 @@
       "explanation": "Both mean that fewer new devices have to be made.",
       "difficulty": 0.95,
       "sources": ["eeb-phones"]
+    },
+    {
+      "id": "check-input",
+      "type": "choice",
+      "skills": ["computing.systems.choose-devices"],
+      "prompt": "(Made up.) On a melon farm, a sensor measures how wet the ground is. A small computer compares the number with a limit. Then a pump starts. What is the input, and how does the device help?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Input: the pump. It saves the farmer the trip to buy melons.",
+          "feedback": "Does the pump give a number to the computer?"
+        },
+        {
+          "id": "b",
+          "text": "Input: the limit. It tells the farmer on which day the melons can be sold.",
+          "feedback": "Does the limit change with the ground?"
+        },
+        {
+          "id": "c",
+          "text": "Input: how wet the ground is. The field gets water only when it needs it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which part tells the computer something new?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sensor gives the input, the computer decides, and the pump is the output.",
+      "difficulty": 0.95
     },
     {
       "id": "check-device-cost",
@@ -406,33 +434,33 @@
     },
     {
       "id": "check-cia-shop",
-      "type": "match",
+      "type": "choice",
       "skills": ["computing.systems.security-harm"],
-      "prompt": "(Made up.) Match each case at a bakery with what is lost first.",
-      "pairs": [
+      "prompt": "(Made up.) At night, someone changes an order in a bakery’s list from 20 cakes to 200. The baker finds out at noon. What was lost, and who is harmed first?",
+      "options": [
         {
-          "id": "p1",
-          "left": "A stranger reads the pay of all workers.",
-          "right": "confidentiality"
+          "id": "a",
+          "text": "confidentiality, and the customer whose name is now public",
+          "feedback": "Was anything shown to strangers?"
         },
         {
-          "id": "p2",
-          "left": "Someone changes an order from 20 cakes to 200.",
-          "right": "integrity"
+          "id": "b",
+          "text": "integrity, and the baker, who has made 180 cakes too many"
         },
         {
-          "id": "p3",
-          "left": "The screen with the orders stays black all morning.",
-          "right": "availability"
+          "id": "c",
+          "text": "availability, and the baker, who could not open the list",
+          "feedback": "Did the list open?"
         }
       ],
+      "answer": "b",
       "hints": [
         {
-          "text": "Secret, correct or there?",
+          "text": "Secret, correct or there? Who acted on the list?",
           "cost": 0.25
         }
       ],
-      "explanation": "Seen by the wrong person, wrong, or gone.",
+      "explanation": "The list could be read, but it was wrong. The baker trusted it and lost work and money.",
       "difficulty": 0.95
     },
     {
@@ -484,8 +512,8 @@
         },
         {
           "id": "c",
-          "text": "The lamps last longer.",
-          "feedback": "Is this a harm?"
+          "text": "Drivers lose a few minutes on their way home.",
+          "feedback": "Is this the worst that can happen?"
         }
       ],
       "answer": "b",
@@ -623,36 +651,36 @@
       "difficulty": 0.45
     },
     {
-      "id": "check-bot-blame",
+      "id": "check-bell",
       "type": "choice",
       "skills": ["computing.design.judge-new-tech"],
-      "prompt": "(Made up.) A city’s chatbot tells a woman that she needs no permit for her food cart. An officer then fines her \\$300. What is the fairest solution?",
+      "prompt": "(Made up.) A school bell rings at the same times each day. A firm offers a large AI model in a data center to ring it. What is the best advice?",
       "options": [
         {
           "id": "a",
-          "text": "The city takes the fine back and repairs the bot."
+          "text": "Use a simple timer. It does the job and needs far less power."
         },
         {
           "id": "b",
-          "text": "She pays, since no one should ever trust a bot.",
-          "feedback": "Whose bot was it?"
+          "text": "Take the AI, since it can learn other jobs later.",
+          "feedback": "Which problem does it solve now?"
         },
         {
           "id": "c",
-          "text": "The bot is switched off for one day, as a punishment.",
-          "feedback": "Does this help her?"
+          "text": "Ring no bell at all, since machines waste power.",
+          "feedback": "How much does a timer need?"
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "Who chose to use the bot? What has to change?",
+          "text": "Is there a simple rule for this job?",
           "cost": 0.25
         }
       ],
-      "explanation": "The city offered the bot, so it answers for it. The mistake must also be repaired for the next person.",
+      "explanation": "The times never change, so a simple rule is enough. A large model would use power and bring no gain.",
       "difficulty": 0.95,
-      "sources": ["cbs-chatbot"]
+      "sources": ["lbl-power"]
     },
     {
       "id": "check-debate",
@@ -662,8 +690,8 @@
       "options": [
         {
           "id": "a",
-          "text": "“Robots are cool, everybody loves them, and people who say no to them are just boring and old.”",
-          "feedback": "Is this an answer to an argument?"
+          "text": "“Robots clean faster than people, they never get tired, and they can also work at night.”",
+          "feedback": "Is this an answer, or one more argument for your own side?"
         },
         {
           "id": "b",
@@ -698,8 +726,8 @@
         },
         {
           "id": "b",
-          "text": "Tell older people to walk faster.",
-          "feedback": "Can they choose to?"
+          "text": "Tell people there to cross at another place.",
+          "feedback": "How far would they have to walk?"
         },
         {
           "id": "c",
@@ -724,8 +752,8 @@
       "options": [
         {
           "id": "a",
-          "text": "baker",
-          "feedback": "Were there bakers before?"
+          "text": "bookkeeper",
+          "feedback": "Did stores keep books before computers?"
         },
         {
           "id": "b",
@@ -733,8 +761,8 @@
         },
         {
           "id": "c",
-          "text": "mail carrier",
-          "feedback": "Was there mail before?"
+          "text": "telephone operator",
+          "feedback": "Were there telephones before computers?"
         }
       ],
       "answer": "b",
@@ -760,7 +788,7 @@
         },
         {
           "id": "p2",
-          "left": "The farmer now plans the robot’s way each evening.",
+          "left": "The farmer now plans the robot’s route each evening.",
           "right": "a job changes"
         },
         {
@@ -848,8 +876,8 @@
       "options": [
         {
           "id": "a",
-          "text": "The 60 get a card that says “thank you.”",
-          "feedback": "Can they pay the rent with it?"
+          "text": "Each of the 60 gets one extra month of pay.",
+          "feedback": "What do they do in the second month?"
         },
         {
           "id": "b",

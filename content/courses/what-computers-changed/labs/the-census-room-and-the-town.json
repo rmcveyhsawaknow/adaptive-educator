@@ -16,7 +16,7 @@
     "computing.design.judge-new-tech"
   ],
   "difficulty": 1,
-  "goal": "The machine is on its own stand, and all else is on the work table. All cases are made up. Do parts 1 to 5.\n\n1. *The machine.* The card has been counted. Where does it go now? Make the model **see-through**. Set the step in which the machine shows the clerk where the card belongs. Then look closely at the part of the sorting box that gives the sign.\n2. *Effects.* A town has a new chip card for its bus. It was made to save time and to spare drivers the work with coins. Put the four cards that begin with “Effect” on the charts **“Planned”** and **“Not planned”**.\n3. *Devices.* Put each card that begins with “Device” on the chart where it is needed most: **“Farm”**, **“Hospital”** or **“Library”**.\n4. *Harm.* Three cards begin with “Case.” What is lost first? Put each one on **“Confidentiality”**, **“Integrity”** or **“Availability”**.\n5. *A town decides.* In the village of Ridge, the next pharmacy is far away. Two drivers bring medicine by car. A firm offers drones. Put the five cards that begin with “Fact” on **“Speaks for drones”**, **“Speaks against drones”** or **“No evidence”**. Then choose one of the three cards that begin with “Plan.” It has to meet three limits: medicine comes on windy days, too; both drivers keep their work; and it costs at most \\$40,000. Put it on **“My plan”**.",
+  "goal": "The machine is on its own stand, and all else is on the work table. All cases are made up. Do parts 1 to 5.\n\n1. *The machine.* The card has been counted. Where does it go now? Make the model **see-through**. Set the step in which the machine shows the clerk where the card belongs. Then look closely at the part of the sorting box that gives the sign.\n2. *Effects.* A town has a new chip card for its bus. The town wanted only two things: to save time, and to spare drivers the work with coins. Sort by what the *town* planned. Put the four cards that begin with “Effect” on the charts **“Planned”** and **“Not planned”**.\n3. *Devices.* Put each card that begins with “Device” on the chart where it is needed most: **“Farm”**, **“Hospital”** or **“Library”**.\n4. *Harm.* Three cards begin with “Case.” What is lost first? Put each one on **“Confidentiality”**, **“Integrity”** or **“Availability”**.\n5. *A town decides.* In the village of Ridge, the next pharmacy is far away. Two drivers bring medicine by car. A firm offers drones. Put the five cards that begin with “Fact” on **“Speaks for drones”**, **“Speaks against drones”** or **“Does not help to decide”**. Then choose one of the three cards that begin with “Plan.” It has to meet three limits: medicine comes on windy days, too; both drivers keep their work; and it costs at most \\$40,000. Put it on **“My plan”**.",
   "materials": [
     {
       "id": "counter",
@@ -81,12 +81,12 @@
     },
     {
       "id": "wipe-card",
-      "name": "Device: a sealed handheld that can be wiped and works 14 hours",
+      "name": "Device: a sealed handheld that can be cleaned of germs after each visit and works all night",
       "equipment": "card"
     },
     {
       "id": "read-card",
-      "name": "Device: a large screen that anyone can use, and that reads text aloud",
+      "name": "Device: a large screen where anyone can search for a book, and that reads text aloud",
       "equipment": "card"
     },
     {
@@ -136,7 +136,7 @@
     },
     {
       "id": "none",
-      "name": "Chart “No evidence”",
+      "name": "Chart “Does not help to decide”",
       "equipment": "chart",
       "only": true
     },
@@ -147,7 +147,7 @@
     },
     {
       "id": "snow-card",
-      "name": "Fact: Snow closed the road on 14 days last year",
+      "name": "Fact: On 14 days last year, snow closed the road, but drones could fly",
       "equipment": "card"
     },
     {
@@ -157,7 +157,7 @@
     },
     {
       "id": "work-card",
-      "name": "Fact: The two drivers would lose half of their income",
+      "name": "Fact: With only drones, the two drivers would lose half of their income",
       "equipment": "card"
     },
     {
@@ -218,7 +218,7 @@
             "value": 4
           },
           "hint": "The card has been counted already.",
-          "feedback": "Not this step. The press is open again, and the card is on its way.",
+          "feedback": "Not this step. Look for the one in which a lid on the sorting box is open.",
           "stays": true
         },
         {
@@ -323,13 +323,13 @@
             "min": 1,
             "max": 1
           },
-          "hint": "Is there power? Does it get dirty? Who uses it?",
+          "hint": "Is there a plug? Are there germs? Who uses it?",
           "feedback": "Think about the place: far from any plug, full of germs, or open to everyone?",
           "find": true
         },
         {
           "id": "put-wipe",
-          "instruction": "Where is this device needed most? Put the card on the right chart: “a sealed handheld that can be wiped and works 14 hours”.",
+          "instruction": "Where is this device needed most? Put the card on the right chart: “a sealed handheld that can be cleaned of germs after each visit and works all night”.",
           "action": "place",
           "target": "wipe-card",
           "to": "ward",
@@ -339,13 +339,13 @@
             "min": 1,
             "max": 1
           },
-          "hint": "Is there power? Does it get dirty? Who uses it?",
+          "hint": "Is there a plug? Are there germs? Who uses it?",
           "feedback": "Think about the place: far from any plug, full of germs, or open to everyone?",
           "find": true
         },
         {
           "id": "put-read",
-          "instruction": "Where is this device needed most? Put the card on the right chart: “a large screen that anyone can use, and that reads text aloud”.",
+          "instruction": "Where is this device needed most? Put the card on the right chart: “a large screen where anyone can search for a book, and that reads text aloud”.",
           "action": "place",
           "target": "read-card",
           "to": "hall",
@@ -355,7 +355,7 @@
             "min": 1,
             "max": 1
           },
-          "hint": "Is there power? Does it get dirty? Who uses it?",
+          "hint": "Is there a plug? Are there germs? Who uses it?",
           "feedback": "Think about the place: far from any plug, full of germs, or open to everyone?",
           "find": true
         }
@@ -439,7 +439,7 @@
         },
         {
           "id": "put-snow",
-          "instruction": "Does this fact help to decide about drones? Put the card on the right chart: “Snow closed the road on 14 days last year”.",
+          "instruction": "Does this fact help to decide about drones? Put the card on the right chart: “On 14 days last year, snow closed the road, but drones could fly”.",
           "action": "place",
           "target": "snow-card",
           "to": "pro",
@@ -471,7 +471,7 @@
         },
         {
           "id": "put-work",
-          "instruction": "Does this fact help to decide about drones? Put the card on the right chart: “The two drivers would lose half of their income”.",
+          "instruction": "Does this fact help to decide about drones? Put the card on the right chart: “With only drones, the two drivers would lose half of their income”.",
           "action": "place",
           "target": "work-card",
           "to": "con",
