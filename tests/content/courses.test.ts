@@ -1558,6 +1558,8 @@ describe('the lab of Angles, shapes and grids', () => {
     expect(session.result).toBeFalsy()
     attempt('d-across')
     session.check()
+    expect(session.result).toBeFalsy()
+    attempt('look-garden')
     expect(session.result).toBeTruthy()
   })
 })
