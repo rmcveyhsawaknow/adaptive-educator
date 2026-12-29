@@ -1,7 +1,7 @@
 import { Document } from '@gltf-transform/core'
 import { describe, expect, it } from 'vitest'
-import { BoxGeometry } from 'three'
-import { write, type Body, type Tier } from '../art/study/kit'
+import { BoxGeometry, BufferGeometry, Float32BufferAttribute } from 'three'
+import { creased, write, type Body, type Tier } from '../art/study/kit'
 import { compress } from '../scripts/build-assets'
 import {
   checkEntry,
@@ -154,6 +154,26 @@ describe('study model files', () => {
       expect(a[1]! + b[1]!).toBeCloseTo(-a[1]!, 1)
       expect(a[2]! + b[2]!).toBeCloseTo(-a[2]!, 1)
     }
+  })
+
+  it('gives each point of a small round shape its own light', () => {
+    // A strip of 1 mm steps that bends a little at each. Its first and last face look 27 degrees apart.
+    const at = Array.from({ length: 10 }, (_, i) => [0.02 * Math.sin(i / 19), 0.02 * Math.cos(i / 19)])
+    const points = at.slice(1).flatMap(([x, y], i) => {
+      const [a, b] = at[i]
+      return [a, b, 0, a, b, 0.01, x, y, 0.01, a, b, 0, x, y, 0.01, x, y, 0]
+    })
+    const strip = new BufferGeometry().setAttribute('position', new Float32BufferAttribute(points, 3))
+    const { position, normal } = creased(strip, 35).attributes
+    expect([...position.array]).toEqual([...strip.attributes.position.array])
+    for (let i = 0; i < position.count; i++) {
+      // On a round shape the light follows the place. At the two ends there is only one face to go by.
+      const along = (normal.getX(i) * position.getX(i) + normal.getY(i) * position.getY(i)) / 0.02
+      expect(Math.abs(along)).toBeGreaterThan(0.9995)
+    }
+    const box = creased(new BoxGeometry(0.004, 0.004, 0.004), 35).attributes.normal
+    for (let i = 0; i < box.count; i++)
+      expect([box.getX(i), box.getY(i), box.getZ(i)].filter((n) => Math.abs(n) > 0.001)).toHaveLength(1)
   })
 
   it('holds each level to its limit', async () => {

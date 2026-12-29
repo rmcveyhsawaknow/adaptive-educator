@@ -949,6 +949,12 @@ export const modelSchema = z
         removes: label.max(60).describe('What is cut away, in words, such as "the front half"'),
       })
       .describe('The cut of the cutaway view'),
+    tilt: z
+      .number()
+      .min(0)
+      .max(1.2)
+      .optional()
+      .describe('From how far above the learner looks at it at first, in radians. 0.2 unless set'),
     layers: z
       .array(
         z.strictObject({

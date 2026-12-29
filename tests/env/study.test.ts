@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { gunzipSync } from 'node:zlib'
 import { readdirSync, readFileSync } from 'node:fs'
-import { Box3, Raycaster, Vector3, type Object3D } from 'three'
+import { Box3, Mesh, Raycaster, Vector3, type BufferGeometry, type Material, type Object3D } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { World } from '../../src/env/interaction/world'
 import {
@@ -347,6 +347,14 @@ describe('the drawn petrol engine', async () => {
     drawn.update(1, true, phase)
     drawn.object.updateMatrixWorld(true)
   }
+
+  it('has no shadow of what is cut away', () => {
+    const { material } = (drawn.object.getObjectByName('barrel') as Object3D).children
+      .flatMap((child) => [child, ...child.children])
+      .find((child) => child instanceof Mesh) as Mesh<BufferGeometry, Material>
+    expect(material.clippingPlanes).toHaveLength(1)
+    expect(material.clipShadows).toBe(true)
+  })
 
   it('moves as its rules say', () => {
     const piston = drawn.object.getObjectByName('piston-body')!

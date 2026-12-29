@@ -60,6 +60,15 @@ test('does the same from the 3D view with the keyboard', async ({ page }) => {
   expect(await page.evaluate(() => window.interaction.world.held)).toBeNull()
 })
 
+test('the keys for a setting do nothing with a thing that has none', async ({ page }) => {
+  const canvas = page.locator('#stage')
+  await canvas.focus()
+  await page.evaluate(() => window.interaction.world.setFocus('screwdriver'))
+  await page.keyboard.press('ArrowUp')
+  await page.keyboard.press('ArrowDown')
+  expect(await deeds(page)).toEqual([])
+})
+
 test('does the same with the mouse', async ({ page }) => {
   const tool = await locate(page, 'screwdriver')
   await hoverThenClick(page, tool)

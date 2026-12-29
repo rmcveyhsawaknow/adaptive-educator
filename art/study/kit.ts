@@ -61,24 +61,38 @@ interface Joined {
   geometry: BufferGeometry
 }
 
+/** Off the round numbers, in millimeters, so that a point on one is not split from its twin by a rounding error. */
+const OFF = 0.0037
+/**
+ * Smooth light, except over edges sharper than `degrees`. For three.js, points in the same hundredth of a unit are one
+ * point, which is a centimeter here, more than many a part has. So it gets a copy in millimeters. The points stay
+ * exactly where they were.
+ */
+export function creased(geometry: BufferGeometry, degrees: number): BufferGeometry {
+  const made = geometry.index ? geometry.toNonIndexed() : geometry.clone()
+  const large = made.clone().scale(1000, 1000, 1000).translate(OFF, OFF, OFF)
+  made.setAttribute('normal', toCreasedNormals(large, (degrees * Math.PI) / 180).getAttribute('normal'))
+  return made
+}
+
 function join(body: Body): Joined[] {
   const surfaces = new Map<Surface, BufferGeometry[]>()
   const point = new Vector3()
   const shade = new Color()
   for (const { geometry, surface, color, tint, crease = 35, smooth } of body.pieces) {
-    const creased = smooth ? geometry.toNonIndexed() : toCreasedNormals(geometry, (crease * Math.PI) / 180)
-    for (const name of Object.keys(creased.attributes))
-      if (name !== 'position' && name !== 'normal') creased.deleteAttribute(name)
-    const { count } = creased.attributes.position
+    const shape = smooth ? geometry.toNonIndexed() : creased(geometry, crease)
+    for (const name of Object.keys(shape.attributes))
+      if (name !== 'position' && name !== 'normal') shape.deleteAttribute(name)
+    const { count } = shape.attributes.position
     const base = new Color(color)
     const colors = new Float32Array(count * 3)
     for (let i = 0; i < count; i++) {
       shade.copy(base)
-      tint?.(point.fromBufferAttribute(creased.attributes.position, i), shade)
+      tint?.(point.fromBufferAttribute(shape.attributes.position, i), shade)
       colors.set([shade.r, shade.g, shade.b], i * 3)
     }
-    creased.setAttribute('color', new BufferAttribute(colors, 3))
-    surfaces.set(surface, [...(surfaces.get(surface) ?? []), creased])
+    shape.setAttribute('color', new BufferAttribute(colors, 3))
+    surfaces.set(surface, [...(surfaces.get(surface) ?? []), shape])
   }
   return [...surfaces].map(([surface, list]) => ({ body, surface, geometry: mergeGeometries(list) }))
 }

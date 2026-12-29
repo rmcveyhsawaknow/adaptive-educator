@@ -1,4 +1,4 @@
-// Test page that puts a study model in any room, the way a lesson does. ?room= &model= &quality= &flat
+// Test page that puts a study model in any room, the way a lesson does. ?room= &model= &quality= &tilt= &flat
 import { NAMED_ROOMS, type EnvironmentId } from '../../src/engine/environment'
 import type { QualityMode } from '../../src/env/core/quality'
 import { PlaceView } from '../../src/env/place-view'
@@ -11,6 +11,7 @@ const query = new URLSearchParams(location.search)
 const room = (query.get('room') ?? 'workshop') as EnvironmentId
 const id = query.get('model') ?? 'petrol-engine'
 const model = (await (await fetch(`/content/models/${id}.json`)).json()) as StudyModel
+if (query.has('tilt')) model.tilt = Number(query.get('tilt'))
 
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const canvas = element<HTMLCanvasElement>('stage')

@@ -581,8 +581,7 @@ test('a learner finds places by latitude and longitude, and reads about them', a
   await expect(words.getByRole('heading')).toHaveText('Kyoto')
 })
 
-test('a long list of choices stays beside the thing it belongs to', async ({ page }, info) => {
-  test.skip(info.project.name === 'phone', 'A phone has no room beside the thing')
+test('a long list of choices leaves the upper half of the picture free', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await openFixture(page, 'room.html?room=workshop&bay=electrical-bench')
   await page.waitForFunction(() => window.room)
@@ -599,9 +598,43 @@ test('a long list of choices stays beside the thing it belongs to', async ({ pag
   // Looking closely puts the thing in the middle of the view.
   const view = (await page.locator('#stage').boundingBox())!
   const list = (await page.locator('.env-bubble').boundingBox())!
-  const middle = view.x + view.width / 2
-  expect(list.height).toBeGreaterThan(view.height / 2)
-  expect(list.x > middle || list.x + list.width < middle).toBe(true)
+  expect(list.y).toBeGreaterThan(view.y + view.height / 2)
+})
+
+test('a bench with many choices shows one kind at a time, and stays at the one that was set', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openFixture(page, 'room.html?room=research-lab&bay=photons&materials=photons')
+  await page.waitForFunction(() => window.room)
+  await page.locator('#stage').focus()
+  await page.evaluate(() => {
+    const { world, stage } = window.room
+    world.setFocus('my-bench')
+    stage.step(16)
+  })
+  const bubble = page.locator('.env-bubble')
+  const buttons = bubble.locator('button')
+  await expect(buttons).toHaveText([
+    'Switch on the source',
+    'Raise to 15 °',
+    /^Look closely/,
+    /^Next: fine screw/,
+  ])
+  // The bench stays in view. It ends a little below the middle.
+  const { y, height } = (await page.locator('#stage').boundingBox())!
+  expect((await bubble.boundingBox())!.y).toBeGreaterThan(y + height * 0.55)
+  const title = bubble.locator('strong')
+  for (let i = 0; i < 12 && !(await title.textContent())!.includes('number sent'); i++)
+    await buttons.filter({ hasText: 'Next' }).click()
+  await expect(title).toHaveText('Lab bench: number sent in a second 1,000')
+  await buttons.getByText('10', { exact: true }).click()
+  await expect(title).toHaveText('Lab bench: number sent in a second 10')
+  // The keys go on with the same setting.
+  await page.locator('#stage').focus()
+  await page.keyboard.press('ArrowUp')
+  await expect(title).toHaveText('Lab bench: number sent in a second 100')
+  expect(await page.evaluate(() => window.room.world.value('my-bench', 'phase'))).toBe(0)
 })
 
 test('a lab turns the globe under the name that it gave it, in 3D and on the small map', async ({
@@ -626,6 +659,51 @@ test('a lab turns the globe under the name that it gave it, in 3D and on the sma
   const after = await look()
   expect(after.picture).not.toBe(before.picture)
   expect(after.marker).not.toBe(before.marker)
+})
+
+test('Enter goes through the options of a choice, and the highlighted action can always be seen', async ({
+  page,
+}, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openFixture(page, 'room.html?room=science-lab&bay=demonstration-table')
+  await page.waitForFunction(() => window.room)
+  const focus = (id: string) =>
+    page.evaluate((id) => {
+      const { world, stage } = window.room
+      const { station } = world.thing(id)
+      if (world.station !== station) world.perform(`travel:${station}`)
+      world.setHidden(id, false)
+      world.setFocus(id)
+      stage.step(16)
+    }, id)
+  const chosen = page.locator('.env-bubble .is-chosen')
+  await focus('microscope')
+  await page.locator('#stage').focus()
+  const seen = new Set<unknown>()
+  for (let i = 0; i < 3; i++) {
+    await expect(chosen).toContainText('magnification')
+    await page.keyboard.press('Enter')
+    seen.add(await page.evaluate(() => window.room.world.value('microscope', 'magnification')))
+  }
+  expect(seen.size).toBe(3)
+
+  await focus('body-model')
+  for (const key of ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'Enter']) {
+    await expect(chosen).toBeVisible()
+    await page.keyboard.press(key)
+  }
+  if (info.project.name === 'phone') return
+  // A menu that is too tall to stand above its thing stands beside it.
+  await page.setViewportSize({ width: 1100, height: 420 })
+  await focus('microscope')
+  await page.evaluate(() => {
+    window.room.world.perform('inspect:microscope')
+    window.room.stage.step(16)
+  })
+  const view = (await page.locator('#stage').boundingBox())!
+  const list = (await page.locator('.env-bubble').boundingBox())!
+  const middle = view.x + view.width / 2
+  expect(list.x > middle || list.x + list.width < middle).toBe(true)
 })
 
 test('a graph with many settings shows one of them at a time below it', async ({ page }) => {
