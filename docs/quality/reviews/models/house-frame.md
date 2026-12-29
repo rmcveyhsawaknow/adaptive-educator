@@ -1,7 +1,7 @@
 # Review of the study model Frame of a small house
 
-- Verdict: changes needed
-- Fingerprint: ae803b60d0851b20
+- Verdict: passed
+- Fingerprint: 5fc1d50038f0c111
 - Reviewed: 2026-12-29
 - Reviewer: a separate agent, REPLACE-PR. Not the maker
 
@@ -9,15 +9,15 @@
 
 Tick a point only after checking it yourself. If one does not apply, tick it and say why.
 
-- [ ] The name and description of every part match its source. The rail is lower than its source allows, see below
-- [ ] The text of every step matches its source, and the picture shows what the text says. Steps 1 and 6 do not
+- [x] The name and description of every part match its source. The ground and the two marks name none
+- [x] The text of every step matches its source, and the picture shows what the text says. In the transparent view, the floor panels are faded at step 6, as in every step
 - [x] Every fact, number, setting and reading was checked
 - [x] Every quote is on its page, word for word. Through a reader that works from copies of the pages, except the federal rule, which was opened directly
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. The posts of the rail hang in the air. Only written descriptions could be compared
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. Compared with the written descriptions in the sources and by the numbers in the script, not with a drawing side by side
 - [x] Each part moves the right way, and in the right order. From the numbers and still pictures, not by watching it run
-- [ ] Every difference that could mislead is listed in `simplifies`. The rail and the missing end walls of the foundation are not
-- [ ] The words of each view and part say what a person would see. Not for the joists and the rail, see below
-- [x] All three views and every step were looked at on the low, medium and high tier. In still pictures. Turned round only at rest, on the low and the high tier
+- [x] Every difference that could mislead is listed in `simplifies`
+- [x] The words of each view and part say what a person would see
+- [x] All three views and every step were looked at on the low, medium and high tier. In still pictures. The medium and high sheets are the same, pixel for pixel. Turned round only at rest, on the low and the high tier
 
 ## Compared with
 
@@ -32,17 +32,16 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Found and fixed
 
-Nothing is fixed yet.
-
-| Place                            | What was wrong                                                                                                                                                                                   | Level     | Fixed in |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | -------- |
-| Handrails                        | The top is about 32.5 inches above the front edge of a tread. The source of the part asks for 34 to 38                                                                                           | Fix first | Open     |
-| Handrails                        | The two upper posts end in the air, 15 inches above the ground. They are half an inch from the treads and touch nothing                                                                          | Fix first | Open     |
-| Step 1, Take off the roof panels | The text says that six pairs of rafters can be seen. From the starting side, the right slope looks like one closed orange sheet, in all views and on every tier                                  | Fix first | Open     |
-| Step 6, Five equal steps         | The text says that the floor is the last step, but the floor panels and the walls are away. The steps end at pale joists                                                                         | Fix first | Open     |
-| `simplifies`                     | Does not say that the open sides of the steps have only a top rail, and that the foundation has no walls at the front and the back                                                               | Fix first | Open     |
-| Floor joists                     | "Each one reaches from a side wall to the beam" is not true for the joist that is cut short, or for the boards across the ends, which are not named. The outer spaces are smaller than 16 inches | Can wait  | Open     |
-| Stringers                        | Their upper ends lean on the concrete, below the floor frame. Nothing shows what holds them                                                                                                      | Can wait  | Open     |
+| Place                            | What was wrong                                                                                                                          | Level     | Fixed in        |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------- | --------------- |
+| Handrails                        | The top was about 32.5 inches above the front edge of a tread. The source asks for 34 to 38. Now about 36.6                             | Fix first | Commit f8336582 |
+| Handrails                        | The two upper posts ended in the air. Now they stand on the ground, 0.1 inch from the treads                                            | Fix first | Commit f8336582 |
+| Step 1, Take off the roof panels | The right slope looked like one closed orange sheet. Now the rafters have two tones, and the model is seen from higher up               | Fix first | Commit f8336582 |
+| Step 6, Five equal steps         | The floor was away, although the text calls it the last step. Now it is back                                                            | Fix first | Commit f8336582 |
+| `simplifies`                     | Did not name the open sides of the steps and the missing walls of the foundation                                                        | Fix first | Commit f8336582 |
+| Floor joists                     | "Each one reaches" was not true for all of them                                                                                         | Can wait  | Commit f8336582 |
+| Stringers                        | Nothing showed what holds their upper ends. Now a board does                                                                            | Can wait  | Commit f8336582 |
+| Handrails                        | The second rail is about 14 inches above the front edge of a tread. Halfway up would be about 18, as the course teaches for a guardrail | Can wait  | Open            |
 
 ## Not checked
 

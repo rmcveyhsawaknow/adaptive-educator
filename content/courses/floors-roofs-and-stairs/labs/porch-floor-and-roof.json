@@ -91,7 +91,7 @@
         },
         {
           "id": "model-pitch",
-          "instruction": "Try a flat roof. Set the model to 4 inches up for every 12 across.",
+          "instruction": "Try a roof that is less steep. Set the model to 4 inches up for every 12 across.",
           "action": "set",
           "target": "model",
           "check": {
@@ -345,6 +345,18 @@
         "type": "require-before",
         "step": "cover",
         "before": "rise"
+      },
+      "sources": ["fall-gear", "fall-duty"]
+    },
+    {
+      "id": "open-run",
+      "name": "Working beside an open hole",
+      "severity": "danger",
+      "teaching": "Somebody can step into the hole. Fasten a marked cover over it first.",
+      "rule": {
+        "type": "require-before",
+        "step": "cover",
+        "before": "run"
       },
       "sources": ["fall-gear", "fall-duty"]
     }

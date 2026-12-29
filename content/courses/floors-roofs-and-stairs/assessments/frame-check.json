@@ -530,7 +530,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "The hole is open while you work there. So a rail or a harness has to keep people safe until the cover is back. At the side where the boards come up, a part of the rail may be taken out.",
+      "explanation": "The hole is open while you work there. So a rail or a harness has to keep people safe until the cover is back. At the side where the boards come up, a part of the rail may be taken out. Whoever leans out there wears a harness with a line to an anchor.",
       "difficulty": 2.2,
       "sources": ["fall-gear", "fall-duty"]
     },
@@ -765,6 +765,19 @@
           },
           "sources": ["fall-gear", "fall-duty"],
           "critical": true
+        },
+        {
+          "id": "t-open-run",
+          "name": "Working beside an open hole",
+          "severity": "danger",
+          "teaching": "Somebody can step into the hole. Fasten a marked cover over it first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-cover",
+            "before": "t-run"
+          },
+          "sources": ["fall-gear", "fall-duty"],
+          "critical": true
         }
       ]
     },
@@ -773,11 +786,11 @@
       "type": "task",
       "skills": ["practical.framing.roofs"],
       "prompt": "Show how a roof is made, with no hints.",
-      "explanation": "With a run of 96 inches, 8 feet, a rise of 64 inches is 8 inches for each foot. So the slope is “8 in 12”. The rafters meet at the ridge board. The ceiling joists tie the walls.",
+      "explanation": "With a run of 96 inches, 8 feet, a rise of 80 inches is 10 inches for each foot. So the slope is “10 in 12”. The rafters meet at the ridge board.",
       "difficulty": 2.0,
       "points": 3,
       "sources": ["roof-math", "frame"],
-      "goal": "Set the view to transparent. Bring the ridge to 64 inches above the walls. You can only set the slope, and the run is 8 feet. Then set the step that shows what keeps the walls from being pushed apart. Last, look closely at the part where the upper ends of the rafters meet.",
+      "goal": "Set the view to transparent. Bring the ridge to 80 inches above the walls. You can only set the slope, and the run is 8 feet. Then set the step that shows the rise and the run as lines. Last, look closely at the part where the upper ends of the rafters meet.",
       "materials": [
         {
           "id": "show",
@@ -806,29 +819,29 @@
             },
             {
               "id": "t-pitch",
-              "instruction": "Make the ridge 64 inches high.",
+              "instruction": "Make the ridge 80 inches high.",
               "action": "set",
               "target": "show",
               "check": {
                 "type": "range",
                 "property": "rise",
-                "min": 64,
-                "max": 64,
+                "min": 80,
+                "max": 80,
                 "unit": "in"
               },
-              "feedback": "64 inches over 8 feet: how many inches for each foot?"
+              "feedback": "80 inches over 8 feet: how many inches for each foot?"
             },
             {
               "id": "t-step",
-              "instruction": "Set the step that shows what keeps the walls from being pushed apart.",
+              "instruction": "Set the step that shows the rise and the run as lines.",
               "action": "set",
               "target": "show",
               "check": {
                 "type": "equals",
                 "property": "step",
-                "value": 3
+                "value": 2
               },
-              "feedback": "It is the step with the boards from wall to wall."
+              "feedback": "It is the step with a red and a blue line."
             },
             {
               "id": "t-ridge",
