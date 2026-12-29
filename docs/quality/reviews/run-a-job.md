@@ -1,7 +1,7 @@
 # Review of Run a job
 
 - Verdict: passed
-- Fingerprint: 4b799afbe2936638
+- Fingerprint: 49982f67927eb90c
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/716#issuecomment-8187034469
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: points of [#1221](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1221) were fixed. In the lab `an-office-in-the-garage`, the numbers for sheets, cost, price, change, days and bill have to be right at the end. The task `check-permit-task` has six new jobs. The question `hold-why` now asks when the money is paid, and its answer says that. The lesson on concrete says that a real job needs more than the form holds. This is our own advice. The check has a floor for each of its three skills. A shelf counts as furniture on the chart of permits, which a learner could doubt. It can wait. The tasks were played in order, without each of their steps, and with each pair of neighboring steps swapped. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. No safety sentence and no critical danger has changed, so the sign-off of the owner still holds.

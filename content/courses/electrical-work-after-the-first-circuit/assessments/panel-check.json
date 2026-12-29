@@ -961,7 +961,7 @@
                 {
                   "target": "garage",
                   "check": { "type": "equals", "property": "neutral-to", "value": "silver" },
-                  "feedback": "The white wire is not on silver. Make the board safe, and put it there. On the green screw, it would make bare metal live."
+                  "feedback": "The white wire is not on silver. Make the board safe, and put it there. On the green screw, it would send current through bare metal."
                 },
                 {
                   "target": "garage",
@@ -1070,6 +1070,15 @@
             "step": "t-lock",
             "before": "t-tight"
           },
+          "sources": ["cfr-333", "osha-group"]
+        },
+        {
+          "id": "no-lock-first-4",
+          "name": "Working without your lock on the breaker",
+          "severity": "danger",
+          "critical": true,
+          "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+          "rule": { "type": "require-before", "step": "t-lock", "before": "t-neutral" },
           "sources": ["cfr-333", "osha-group"]
         },
         {

@@ -1049,6 +1049,23 @@ describe('the step that shows the skill decides (#1226)', () => {
     expect(steps.filter((one) => one.critical && !task!.passed.includes(one.id))).toEqual([])
   })
 
+  it('lets a learner take the finished piece out of the vise', async () => {
+    const { task, to, attempt, act, last } = await start('cut-drill-join', 'check-a-cut')
+    to(last)
+    attempt(last)
+    act('side', 'pick-up')
+    expect(task!.passed).toContain('t-measure')
+  })
+
+  it('stops the white wire without a lock', async () => {
+    const { session, task, to, act, attempt } = await start(...PANEL)
+    to('t-neutral')
+    session.leave()
+    act('lock', 'pick-up')
+    attempt('t-neutral')
+    expect(task!.alarm?.name).toBe('Working without your lock on the breaker')
+  })
+
   it('does not take the wrong pin, or a lathe that was switched on', async () => {
     const wrong = await start('measure-to-a-thousandth', 'check-sort-task')
     wrong.to('save')

@@ -410,7 +410,19 @@
             "unit": "V"
           },
           "hint": "Hot to neutral and hot to ground should both show 120 volts.",
-          "feedback": "You have moved the bare wire already, so no reading is wrong. To see what a missing ground does, make the board safe, let the bare wire hang free again, and measure."
+          "feedback": "You have moved the bare wire already, so no reading is wrong. To see what a missing ground does, make the board safe, let the bare wire hang free again, and measure.",
+          "given": [
+            {
+              "target": "panel",
+              "check": { "type": "equals", "property": "on", "value": true },
+              "feedback": "The breaker is off, so 0 volts says nothing. Switch it on, and measure again."
+            },
+            {
+              "target": "kitchen",
+              "check": { "type": "equals", "property": "neutral-to", "value": "silver" },
+              "feedback": "The white wire is not on silver. Make the board safe, and put it there."
+            }
+          ]
         }
       ]
     },
@@ -565,7 +577,7 @@
             {
               "target": "kitchen",
               "check": { "type": "equals", "property": "neutral-to", "value": "silver" },
-              "feedback": "The white wire is not on silver. Make the board safe, and put it there. On the green screw, it would make bare metal live."
+              "feedback": "The white wire is not on silver. Make the board safe, and put it there. On the green screw, it would send current through bare metal."
             },
             {
               "target": "kitchen",
