@@ -545,11 +545,11 @@
         "practical.safety.holes-and-edges"
       ],
       "prompt": "Prepare the frame of another house, with no hints.",
-      "explanation": "The joists reach 12 feet 6 inches. A 2 × 10 may reach 12 feet 9 inches at 24 inches, so this is the widest spacing. The hole gets a cover that is fastened and marked. The run is 14 feet, and “5 in 12” needs 13 inches for each foot: 182 inches. 57 ÷ 7.75 is about 7.4, so 8 steps, each 7 1/8 inches high.",
+      "explanation": "The joists reach 12 feet 6 inches. A 2 × 10 may reach 12 feet 9 inches at 24 inches, so this is the widest spacing. The hole gets a cover that is fastened and marked. The run is 6.25 feet, and “5 in 12” needs 13 inches for each foot: 81.25 inches. 57 ÷ 7.75 is about 7.4, so 8 steps, each 7 1/8 inches high.",
       "difficulty": 1.7,
       "points": 10,
       "sources": ["prints", "floor-code", "fall-gear", "fall-duty", "roof-math", "stringers", "stair-code"],
-      "goal": "Read all sizes in the drawings.\n\n*The floor:* The joists are 2 × 10 boards, for a light floor covering. They may reach 18 ft at a spacing of 12 inches, 15 ft 7 in at 16 inches, 14 ft 3 in at 19.2 inches, and 12 ft 9 in at 24 inches. Set the widest spacing that is allowed. *Then close the hole in the floor with a cover, before you go on to the roof and the stair.* If you work beside an open hole, you do not pass.\n\n*The roof:* Set the slope, and the length of the rafter from the ridge to the outside of the wall.\n\n*The stair:* As few steps as you can, 7 3/4 inches high at most, 10 inches deep, and all the same.",
+      "goal": "Read the sizes of the house in the drawings. Only the spacing of the joists in them is an old one, 12 inches. You work out a new one.\n\n*The floor:* The joists are 2 × 10 boards, for a light floor covering. They may reach 18 ft at a spacing of 12 inches, 15 ft 7 in at 16 inches, 14 ft 3 in at 19.2 inches, and 12 ft 9 in at 24 inches. Set the widest spacing that is allowed. *Then close the hole in the floor with a cover, before you go on to the roof and the stair.* If you work beside an open hole, you do not pass.\n\n*The roof:* Set the slope, and the length of the rafter from the ridge to the outside of the wall.\n\n*The stair:* As few steps as you can, 7 3/4 inches high at most, 10 inches deep, and all the same.",
       "materials": [
         {
           "id": "drawings",
@@ -557,23 +557,28 @@
           "equipment": "drawing-set",
           "values": {
             "joist-span": 12.5,
-            "span": 28,
+            "span": 12.5,
             "pitch": 5,
-            "total-rise": 57
+            "total-rise": 57,
+            "length": 20,
+            "width": 12.5,
+            "spacing": 12
           }
         },
         {
           "id": "floor",
           "name": "Floor frame",
           "equipment": "floor-frame",
-          "values": { "spacing": 16 }
+          "values": {
+            "spacing": 16
+          }
         },
         {
           "id": "roof",
           "name": "Pair of rafters on the ground",
           "equipment": "roof-frame",
           "values": {
-            "span": 28
+            "span": 12.5
           }
         },
         {
@@ -650,11 +655,11 @@
               "check": {
                 "type": "range",
                 "property": "rafter",
-                "min": 181.875,
-                "max": 182.125,
+                "min": 81.125,
+                "max": 81.375,
                 "unit": "in"
               },
-              "feedback": "The run is 14 feet. For each foot, the rafter needs 13 inches: the square root of 5² + 12².",
+              "feedback": "The run is 6.25 feet. For each foot, the rafter needs 13 inches: the square root of 5² + 12².",
               "stays": true
             }
           ]
@@ -686,8 +691,8 @@
               "check": {
                 "type": "range",
                 "property": "rise",
-                "min": 7.0625,
-                "max": 7.1875,
+                "min": 7.125,
+                "max": 7.125,
                 "unit": "in"
               },
               "feedback": "57 ÷ 8 is 7 1/8 inches.",
