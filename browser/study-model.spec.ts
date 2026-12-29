@@ -4,6 +4,24 @@ import { expect, openFixture, test } from './helpers'
 
 // A build machine draws a detailed model without a graphics card, which takes most of the usual 30 seconds.
 test.describe.configure({ timeout: 90_000 })
+// For the same reason one picture can take more than a second, so a comparison waits for the picture it expects.
+const pictures = expect.configure({ timeout: 20_000 })
+
+/** A picture that is the same again a moment later. */
+async function settled(picture: () => Promise<Buffer>): Promise<Buffer> {
+  let last = await picture()
+  await pictures
+    .poll(
+      async () => {
+        const before = last
+        last = await picture()
+        return last.equals(before)
+      },
+      { intervals: [1000] },
+    )
+    .toBe(true)
+  return last
+}
 
 const open = async (page: Parameters<typeof openFixture>[0], query: string) => {
   await openFixture(page, `study.html?${query}`)
@@ -244,32 +262,31 @@ test('the buttons look at the model from higher up and lower down', async ({ pag
     // Without the outline of the button, which the picture would show.
     await page.evaluate(() => (document.activeElement as HTMLElement).blur())
     await page.mouse.move(5, 5)
-    await page.evaluate(() => new Promise((done) => setTimeout(done, 1000)))
   }
   await press('Turn the model back to the front')
-  const first = await picture()
+  const first = await settled(picture)
   await press('Look at the model from higher up')
-  expect((await picture()).equals(first)).toBe(false)
+  await pictures.poll(async () => (await picture()).equals(first)).toBe(false)
   await press('Look at the model from lower down')
-  expect((await picture()).equals(first)).toBe(true)
+  await pictures.poll(async () => (await picture()).equals(first)).toBe(true)
 })
 
 test('a model can be seen from higher up at first', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  const pictures: Buffer[] = []
+  let first: Buffer | undefined
   for (const tilt of [0.2, 0.2 + Math.PI / 12]) {
     await open(page, `room=workshop&tilt=${tilt}`)
     await page.addStyleTag({ content: '.study-labels { visibility: hidden }' })
     // One press down from the second place is the first.
-    if (pictures.length) {
+    if (first) {
       await page.getByRole('button', { name: 'Look at the model from lower down' }).click()
       await page.evaluate(() => (document.activeElement as HTMLElement).blur())
     }
     await page.mouse.move(5, 5)
-    await page.evaluate(() => new Promise((done) => setTimeout(done, 1000)))
-    pictures.push(await page.locator('#stage').screenshot())
+    const picture = () => page.locator('#stage').screenshot()
+    if (first) await pictures.poll(async () => (await picture()).equals(first!)).toBe(true)
+    else first = await settled(picture)
   }
-  expect(pictures[1].equals(pictures[0])).toBe(true)
 })
 
 test('the lamp in front of a model goes back to its room, and new lamps are taken too', async ({
