@@ -1,0 +1,214 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-color-through-a-glass",
+  "title": "One color through a glass",
+  "summary": "Measure how much of a dye is in a liquid with light of one color.",
+  "skills": ["science.chemistry.calibration"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Which one has more?",
+      "body": "Two glasses of red drink stand side by side. One looks a little darker. How much more dye is in it: 10 percent, or twice as much? Your eyes cannot tell. An instrument can, and it needs only light.\n\nThis course teaches ideas and steps. Work in a real lab needs training, and the protection that its rules ask for."
+    },
+    {
+      "id": "see-choose",
+      "type": "scene",
+      "title": "First, pick one color",
+      "cue": "show",
+      "target": "open-spectrophotometer",
+      "model": "open-spectrophotometer",
+      "view": "cutaway",
+      "step": "choose",
+      "body": "This is a **spectrophotometer**. A lamp gives white light. The *grating*, a shiny plate with fine lines, spreads it into a fan of colors. A narrow gap, the *second slit*, lets only one color through. The color is named by its **wavelength**, in nanometers (nm). Violet light has about 400 nm, and red light has up to 700 nm.",
+      "sources": ["low-cost", "nist-glass"]
+    },
+    {
+      "id": "see-sample",
+      "type": "scene",
+      "title": "Then count what is left",
+      "cue": "show",
+      "target": "open-spectrophotometer",
+      "model": "open-spectrophotometer",
+      "view": "transparent",
+      "step": "sample",
+      "body": "The chosen light goes through a small, clear box, the **cuvette**. The dye takes in some of the light, and the *detector* measures what is left. The **transmittance** is the share that gets through. Here it is 2 of 5 dots, so 40%.",
+      "sources": ["low-cost", "portable"]
+    },
+    {
+      "id": "layers",
+      "type": "image",
+      "title": "Layer after layer",
+      "image": {
+        "src": "media/two-layers.svg",
+        "alt": "Three bars of light. 100% before the first layer of liquid, 40% after it, and 16% after a second layer of the same liquid."
+      },
+      "body": "Each layer takes the same *share* of what arrives, and not the same amount. After two equal layers, 40% of 40% is left. That is 16%. So the transmittance does not fall in a straight line. This makes it awkward to use.",
+      "sources": ["portable"]
+    },
+    {
+      "id": "absorbance",
+      "type": "math",
+      "title": "A number that adds up",
+      "tex": "A = -\\log_{10} T",
+      "spoken": "Absorbance is minus the logarithm, to the base ten, of the transmittance.",
+      "body": "So chemists use the **absorbance** (A). One layer: T = 0.40, so A = 0.40. Two layers: T = 0.16, so A = 0.80. Now two layers give *twice* the number. Absorbance has no unit.",
+      "sources": ["portable", "low-cost"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Ten times less, one step more",
+      "image": {
+        "src": "media/light-table.svg",
+        "alt": "Table. Light that gets through and absorbance: 100% is 0, 40% is 0.40, 10% is 1, 1% is 2, and 0.1% is 3."
+      },
+      "body": "Each step of 1 means ten times less light. Above 2, less than 1% of the light arrives. Then small errors count a lot.",
+      "sources": ["portable"]
+    },
+    {
+      "id": "beer",
+      "type": "math",
+      "title": "The rule behind it",
+      "tex": "A = \\varepsilon \\, c \\, \\ell",
+      "spoken": "Absorbance is the molar absorptivity times the concentration times the path length.",
+      "body": "Twice the dye does the same as twice the way through the liquid. So the absorbance grows in step with the concentration *c* and with the width *ℓ* of the cuvette, usually 1 cm. The factor *ε* (epsilon) is the **molar absorptivity**. It belongs to one substance at one wavelength.",
+      "sources": ["beer-law", "low-cost"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "For the food dye Red 40, a table of food dyes gives 54.0 L/(g·cm) at 501 nm. With 496 g in one mole, that is about ε = 26,800 L/(mol·cm). A drink shows A = 0.67 in a cuvette 1 cm wide. What is the concentration?",
+      "work": [
+        "Turn the rule around: c = A ÷ (ε × ℓ).",
+        "0.67 ÷ (26,800 × 1) = 0.000025 mol/L.",
+        "One mole has a million micromoles (µmol): 0.000025 × 1,000,000 = 25."
+      ],
+      "answer": "25 µmol/L.",
+      "sources": ["fao-red", "beer-law"]
+    },
+    {
+      "id": "which-color",
+      "type": "text",
+      "title": "The right color, and a zero",
+      "body": "Which color should you choose? The one that the dye takes in *most*. A liquid looks red because it lets red light pass and takes in blue-green light. So you measure red with blue-green light. A small change of the dye then gives the largest change of the signal.\n\nGlass and water take a little light, too. So you first measure a **blank**: the same cuvette and the same liquid, without the dye. The instrument sets this to zero.",
+      "sources": ["low-cost", "portable"]
+    },
+    {
+      "id": "try-light",
+      "type": "check",
+      "title": "Red light on a red drink",
+      "item": {
+        "id": "which-light",
+        "type": "choice",
+        "skills": ["science.chemistry.calibration"],
+        "prompt": "You want to measure the same red dye with *red* light of 660 nm. What will happen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The absorbance gets very high, as red fits red.",
+            "feedback": "Why does the liquid look red? Which light gets out of it?"
+          },
+          {
+            "id": "b",
+            "text": "It works just as well, as the dye is the same.",
+            "feedback": "The factor ε is different at each wavelength."
+          },
+          {
+            "id": "c",
+            "text": "The absorbance stays near zero."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does a red liquid do with red light?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The dye lets red light pass. So nearly all of it arrives, and the number says nothing about the amount of dye.",
+        "difficulty": 2.4,
+        "sources": ["low-cost"]
+      },
+      "others": [
+        {
+          "id": "zero-first",
+          "type": "choice",
+          "skills": ["science.chemistry.calibration"],
+          "prompt": "Why do you measure a blank first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to leave out glass and water"
+            },
+            {
+              "id": "b",
+              "text": "to give the lamp the time to warm up",
+              "feedback": "A lamp needs time for this, and not a cuvette."
+            },
+            {
+              "id": "c",
+              "text": "to find out which color the dye has",
+              "feedback": "The blank has no dye in it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is in the blank, and what is missing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What is left after the zero comes from the dye alone.",
+          "difficulty": 1.9,
+          "sources": ["portable"]
+        },
+        {
+          "id": "two-steps",
+          "type": "numeric",
+          "skills": ["science.chemistry.calibration"],
+          "prompt": "A liquid lets 10% of the light through. You pour the same liquid into a cuvette that is twice as wide. How many percent of the light get through now?",
+          "answer": 1,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "What happens to the absorbance when the way is twice as long?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The absorbance doubles from 1 to 2. That means 1% gets through: 10% of 10%.",
+          "difficulty": 2.9,
+          "sources": ["portable"],
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "Half of the light would mean equal *amounts* in each layer. It is equal *shares*."
+            },
+            {
+              "answer": 20,
+              "feedback": "A longer way takes in more light, so less gets through."
+            },
+            {
+              "answer": 0.01,
+              "feedback": "Write it in percent."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You leave a fingerprint on the clear side of the cuvette. In which direction does it change the result, and why?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A line of standards”. Often, no book tells you the factor ε. Then you make your own ruler."
+    }
+  ]
+}

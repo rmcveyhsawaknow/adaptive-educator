@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "which-way-to-dilute",
+  "title": "How much metal is in the waste water?",
+  "industry": "water-sanitation",
+  "skills": ["science.chemistry.calibration"],
+  "scenario": "A factory in Vietnam cleans its waste water. Its lab measures copper with a color test. The highest standard has 5 milligrams in a liter. Above that, the curve of the instrument bends, and a reading comes out too low. The lab wants its results to be right for every sample.",
+  "input": {
+    "ask": "How much copper is really in the sample?",
+    "options": [
+      {
+        "label": "2 mg/L",
+        "result": 0,
+        "familiar": 0,
+        "says": "The sample lies within the standards. Both ways give the right number."
+      },
+      {
+        "label": "6 mg/L",
+        "result": 0,
+        "familiar": 0.2,
+        "says": "A little above the last standard. The error is still small, and nobody notices it."
+      },
+      {
+        "label": "12 mg/L",
+        "result": 0,
+        "familiar": 2,
+        "says": "The undiluted reading says 10. The cleaning looks better than it is."
+      },
+      {
+        "label": "25 mg/L",
+        "result": 0,
+        "familiar": 11,
+        "says": "The undiluted reading says 14. Nearly half of the copper is missing in the report."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "How far the result is off",
+    "unit": "mg/L",
+    "better": "less"
+  },
+  "method": {
+    "name": "Dilute until it fits",
+    "about": "If a reading lies above the highest standard, add a known amount of water, measure again, and multiply back."
+  },
+  "familiar": {
+    "name": "Extend the straight line",
+    "about": "The line fits the standards so well. So go on with it for the strong samples."
+  },
+  "leavesOut": [
+    "The small error that each pipette adds.",
+    "Other metals that change the color.",
+    "The time that a second measurement takes."
+  ],
+  "numbers": "made-up"
+}

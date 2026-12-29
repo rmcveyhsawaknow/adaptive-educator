@@ -1,0 +1,263 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "trust-the-batch",
+  "title": "Trust the batch",
+  "summary": "Use control samples and a complete record to decide if a day’s results can go out.",
+  "skills": ["science.chemistry.quality-control"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-partner",
+        "type": "numeric",
+        "skills": ["science.chemistry.instrument-analysis"],
+        "prompt": "In the standard with 10 mg/L, the ratio to the internal standard is 0.8. In the sample, the peak area is 900, and the internal standard has 1,500. How many mg/L are in the sample?",
+        "answer": 7.5,
+        "unit": "mg/L",
+        "hints": [
+          {
+            "text": "First find the ratio in the sample.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "900 ÷ 1,500 = 0.6. 0.6 ÷ 0.8 × 10 = 7.5.",
+        "difficulty": 2.9,
+        "sources": ["epa-8000"],
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "You have found the ratio. Now compare it with the ratio of the standard."
+          },
+          {
+            "answer": 13.3,
+            "feedback": "The ratio of the sample is smaller than that of the standard."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Forty good results?",
+      "body": "On Friday evening, 40 samples of drinking water are done. All results look fine. On Monday, somebody finds that the water used for diluting was dirty. How could the lab have known on Friday?"
+    },
+    {
+      "id": "controls",
+      "type": "image",
+      "title": "Four extra samples",
+      "image": {
+        "src": "media/what-each-finds.svg",
+        "alt": "Table. Blank finds dirt in water or glass. Check sample: a wrong line or instrument. Spiked sample: the sample disturbs. Duplicate: too much scatter."
+      },
+      "body": "Samples are worked on in groups, called **batches**. Each batch gets extra samples with a known answer. They go through *every* step, like the real ones. If one of them fails, the whole batch is in doubt. The dirty water would have shown up in the blank.",
+      "sources": ["epa-300"]
+    },
+    {
+      "id": "recovery",
+      "type": "math",
+      "title": "Find again what you added",
+      "tex": "\\text{recovery} = \\frac{c_{\\text{spiked}} - c_{\\text{sample}}}{c_{\\text{added}}} \\times 100\\%",
+      "spoken": "Recovery is the spiked result minus the sample, divided by what was added, times one hundred percent.",
+      "body": "A **spike** is a known amount that you add to a part of a real sample. Then you see how much of it you find again. In one US method for drinking water, 75 to 125% is acceptable at first. For **duplicates**, two parts of the same sample, look at the *difference* in percent of the mean. For 39 and 41, the difference is 2 and the mean is 40. That is 5%.",
+      "sources": ["epa-300"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A water sample has 12 mg/L of nitrate. You add 20 mg/L to a part of it. This part reads 29 mg/L. What is the recovery? The limits are 75 and 125%.",
+      "work": ["Found again: 29 − 12 = 17 mg/L.", "17 ÷ 20 × 100% = 85%.", "85% lies between the limits."],
+      "answer": "85%. The spike passes. At 60%, something in the water would be hiding a part of the nitrate. The results of this water would be too low.",
+      "sources": ["epa-300"]
+    },
+    {
+      "id": "chart",
+      "type": "image",
+      "title": "One dot for each day",
+      "image": {
+        "src": "media/ten-days.svg",
+        "alt": "Control chart of a check sample over ten days. Center 50.0, limits 49.4 and 50.6 mg/L. Nine dots lie inside. The dot of day 9 lies below the lower limit."
+      },
+      "body": "Measure the same check sample each day, and plot it. This is a **control chart**. The center is the mean of many good days. The limits lie three standard deviations above and below it. When all is well, only about 3 in 1,000 dots fall outside by chance. So day 9 says: *stop, and look for the cause* before any result goes out.",
+      "sources": ["control-charts", "check-standard"]
+    },
+    {
+      "id": "drift",
+      "type": "text",
+      "title": "A slow climb",
+      "body": "Look at the pattern as well. Six dots in a row that climb, all inside the limits, are a warning, too. The lamp may be aging, or the standard may be drying out. Judge by the limits of your *chart*. The limits on the label of a product say what the customer accepts. They do not say if your work is steady.",
+      "sources": ["chart-rules"]
+    },
+    {
+      "id": "record",
+      "type": "text",
+      "title": "If it is not written down",
+      "body": "All of this is worth nothing without a **record**. Rules for medicines ask five things of data. They are *attributable* (who did it?) and *legible* (can others read it?). They are written down *at the time* of the work. And they are *original* and *accurate*. Not on a scrap of paper to copy later. Rules for safety studies ask the same of a correction: the old number stays readable, with the date, a name and the reason.",
+      "sources": ["records", "corrections"]
+    },
+    {
+      "id": "failed",
+      "type": "text",
+      "title": "The number that nobody wants",
+      "body": "What if a result does not please you? You may not leave it out, or repeat the test until it fits. You may set a result aside only with a *scientific reason* that you can show, such as a cracked cuvette. And even then, the first result stays in the record.",
+      "sources": ["records"]
+    },
+    {
+      "id": "try-batch",
+      "type": "check",
+      "title": "One of four fails",
+      "item": {
+        "id": "spike-low",
+        "type": "choice",
+        "skills": ["science.chemistry.quality-control"],
+        "prompt": "A batch of soil samples: the blank is clean, and the check sample is right. The spiked sample has a recovery of 55%, with limits of 75 and 125%. What does this tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The instrument is broken.",
+            "feedback": "Then the check sample would be wrong, too."
+          },
+          {
+            "id": "b",
+            "text": "The soil hides a part of it."
+          },
+          {
+            "id": "c",
+            "text": "The water in the lab is dirty.",
+            "feedback": "Dirt shows up in the blank, and it makes results *higher*."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which extra sample fails, and which ones pass?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The line and the instrument work, as the check sample shows. Only in the real sample does a part get lost. So the results for this soil are too low.",
+        "difficulty": 2.4,
+        "sources": ["epa-300"]
+      },
+      "others": [
+        {
+          "id": "which-control",
+          "type": "match",
+          "skills": ["science.chemistry.quality-control"],
+          "prompt": "Match each worry with the extra sample that would show it.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "The glassware was not clean.",
+              "right": "blank"
+            },
+            {
+              "id": "p2",
+              "left": "The standards were made up wrongly.",
+              "right": "check sample from another maker"
+            },
+            {
+              "id": "p3",
+              "left": "Results jump up and down from one try to the next.",
+              "right": "duplicate"
+            },
+            {
+              "id": "p4",
+              "left": "Mud in the sample swallows the signal.",
+              "right": "spiked sample"
+            }
+          ],
+          "hints": [
+            {
+              "text": "What is in each extra sample, and what is known about it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each extra sample answers one question. That is why a batch needs several of them.",
+          "difficulty": 1.9,
+          "sources": ["epa-300"]
+        },
+        {
+          "id": "try-spike",
+          "type": "numeric",
+          "skills": ["science.chemistry.quality-control"],
+          "prompt": "A river sample has 8 mg/L of nitrate. You add 10 mg/L to a part of it, and this part reads 17 mg/L. What is the recovery, in percent?",
+          "answer": 90,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How much of the added amount did you find again?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "17 − 8 = 9. 9 ÷ 10 = 90%.",
+          "difficulty": 2.4,
+          "sources": ["epa-300"],
+          "mistakes": [
+            {
+              "answer": 170,
+              "feedback": "Take away what was in the river before."
+            },
+            {
+              "answer": 9,
+              "feedback": "This is in mg/L. Compare it with the 10 that you added."
+            }
+          ]
+        },
+        {
+          "id": "eight-up",
+          "type": "choice",
+          "skills": ["science.chemistry.quality-control"],
+          "prompt": "A control chart has a center of 50.0, and limits of 49.4 and 50.6. The last six dots are 50.0, 50.1, 50.2, 50.3, 50.4 and 50.5. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing, as all dots are inside the limits",
+              "feedback": "What will the next two dots be, if this goes on?"
+            },
+            {
+              "id": "b",
+              "text": "look for the cause now"
+            },
+            {
+              "id": "c",
+              "text": "set the limits farther apart",
+              "feedback": "The limits come from the good days. You cannot move them to feel better."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is this pattern likely by chance?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Chance does not climb step by step. Something is changing slowly. It is cheaper to find it now.",
+          "difficulty": 2.9,
+          "sources": ["chart-rules"]
+        }
+      ]
+    },
+    {
+      "id": "used",
+      "type": "text",
+      "title": "Where this is used",
+      "body": "**Medicines.** Each batch of tablets is tested before it leaves the factory. **Water works.** Labs watch lead, nitrate and many other substances. **Food.** Dyes, vitamins and residues are measured. **Environment.** Samples from rivers and soil may end up in court. *What our simple picture leaves out:* real labs have written rules for each step, and an inspector who checks if they are followed.",
+      "sources": ["epa-300", "records"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A colleague says: “The blank failed, but the samples are far above it. Let us send the results.” When could this be reasonable, and what must be in the report?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab “How much red is in the drink?”. You set the zero, check your line, and report a result with its uncertainty."
+    }
+  ]
+}
