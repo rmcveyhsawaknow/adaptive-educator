@@ -44,7 +44,7 @@ describe('a timeline', () => {
     put(world, 'line', 'tablet', 'press')
     expect(read(world, 'line', 'in-order')).toEqual([false])
     expect(world.set('globe', 'position', 3).message).toContain(
-      'from left to right: the tablet, printing press and the globe',
+      'from left to right: the tablet, “printing press” and the globe',
     )
     expect(read(world, 'line', 'in-order', 'order', 'pieces')).toEqual([true, 'tablet-press-globe', 3])
     world.perform('pick-up:globe')
@@ -56,13 +56,27 @@ describe('a timeline', () => {
     expect(read(world, 'line', 'in-order')).toEqual([true])
   })
 
+  it('reads what is on a card in quotation marks, with its capital letter', () => {
+    const world = createWorld({
+      materials: [
+        one('line', 'timeline'),
+        one('meet', 'event-card', { year: 1861 }, 'Lincoln meets Grace'),
+        one('print', 'event-card', { year: 1450 }, 'Card “The first printed Bibles are ready”'),
+      ],
+    })
+    const [meet, print] = put(world, 'line', 'meet', 'print')
+    expect(meet!.message).toContain('The card “Lincoln meets Grace” is on the line.')
+    expect(print!.message).toContain('The card “The first printed Bibles are ready” is on the line.')
+    expect(print!.message).toContain('“Lincoln meets Grace” and “The first printed Bibles are ready”.')
+  })
+
   it('shows dates only when a lab allows it and the learner asks', () => {
     expect(lab().thing('line').controls).toEqual([])
     const world = lab({ dates: 1 })
     put(world, 'line', 'tablet', 'press')
     expect(stateOf(world, world.thing('line')).join()).not.toContain('3100')
     expect(world.perform('choose.dates.shown:line').message).toContain(
-      'the tablet, 3100 BCE; printing press, 1450.',
+      'the tablet, 3100 BCE; “printing press”, 1450.',
     )
     expect([yearName(-1), yearName(1066)]).toEqual(['1 BCE', '1066'])
   })
