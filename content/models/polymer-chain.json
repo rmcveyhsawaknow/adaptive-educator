@@ -1,0 +1,271 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "polymer-chain",
+  "name": "Polymer chain",
+  "kind": "other",
+  "summary": "Small ethylene molecules join a growing chain of polyethylene, one by one. Below, a piece of the plastic shows how such chains lie in it.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the plastic"
+  },
+  "groups": [
+    {
+      "id": "molecules",
+      "name": "Molecules"
+    },
+    {
+      "id": "plastic-piece",
+      "name": "Piece of plastic"
+    },
+    {
+      "id": "hold",
+      "name": "Board"
+    }
+  ],
+  "parts": [
+    {
+      "id": "carbon",
+      "name": "Carbon atoms",
+      "about": "Dark balls. In the chain, they form a long zigzag. Each free molecule has two of them.",
+      "layer": "outside",
+      "group": "molecules",
+      "sources": ["alkenes"]
+    },
+    {
+      "id": "hydrogen",
+      "name": "Hydrogen atoms",
+      "about": "Small white balls. Each carbon atom holds two of them, before and after it joins the chain.",
+      "layer": "outside",
+      "group": "molecules",
+      "sources": ["alkenes"]
+    },
+    {
+      "id": "single-bonds",
+      "name": "Bonds",
+      "about": "Gray sticks. Each stands for one pair of electrons that two atoms share.",
+      "layer": "outside",
+      "group": "molecules",
+      "sources": ["alkenes"]
+    },
+    {
+      "id": "second-bond",
+      "name": "Second bond",
+      "about": "A yellow stick beside a gray one. Only free ethylene has it. It opens when the molecule joins the chain.",
+      "layer": "outside",
+      "group": "molecules",
+      "sources": ["alkenes"]
+    },
+    {
+      "id": "growing-end",
+      "name": "Free electron",
+      "about": "A red ball at the end of the chain. It is an electron without a partner. This is where the next molecule joins.",
+      "layer": "outside",
+      "group": "molecules",
+      "sources": ["radical"]
+    },
+    {
+      "id": "bracket",
+      "name": "Green brackets",
+      "about": "One marks a free molecule, the monomer. The other marks the unit that it becomes in the chain. Both have the same atoms.",
+      "layer": "outside",
+      "group": "molecules",
+      "sources": ["alkenes"]
+    },
+    {
+      "id": "plastic",
+      "name": "Plastic",
+      "about": "A pale block. It is full of chains.",
+      "layer": "shell",
+      "group": "plastic-piece"
+    },
+    {
+      "id": "ordered",
+      "name": "Ordered chains",
+      "about": "Blue chains that go up and down in even folds, close side by side. Such a region is called crystalline.",
+      "layer": "inside",
+      "group": "plastic-piece",
+      "sources": ["alkenes", "tilt"]
+    },
+    {
+      "id": "tangled",
+      "name": "Tangled chains",
+      "about": "Orange chains that lie in no order. Such a region is called amorphous.",
+      "layer": "inside",
+      "group": "plastic-piece",
+      "sources": ["alkenes"]
+    },
+    {
+      "id": "one-chain",
+      "name": "One long chain",
+      "about": "A purple chain. It runs through one ordered region, through the tangle, and into the next ordered region. It ties them together.",
+      "layer": "inside",
+      "group": "plastic-piece",
+      "sources": ["ties"]
+    },
+    {
+      "id": "board",
+      "name": "Board",
+      "about": "A brown board that carries the piece of plastic.",
+      "layer": "outside",
+      "group": "hold"
+    }
+  ],
+  "steps": [
+    {
+      "id": "monomer",
+      "name": "Free molecules",
+      "body": "Ethylene is the monomer. In each molecule, two bonds hold the two carbon atoms together. At the end of the chain, an electron waits without a partner.",
+      "parts": ["carbon", "hydrogen", "single-bonds", "second-bond", "growing-end", "bracket"],
+      "at": 0.03,
+      "sources": ["radical"]
+    },
+    {
+      "id": "opens",
+      "name": "The second bond opens",
+      "body": "A molecule reaches the end of the chain. Its second bond opens. One of the two electrons makes a new bond to the chain. The other one is left over at the new end.",
+      "parts": ["second-bond", "single-bonds", "carbon", "growing-end"],
+      "at": 0.183,
+      "sources": ["radical"]
+    },
+    {
+      "id": "grows",
+      "name": "One after the other",
+      "body": "The new end is ready for the next molecule. So the chain grows by two carbon atoms each time.",
+      "parts": ["carbon", "hydrogen", "single-bonds", "growing-end"],
+      "at": 0.45,
+      "sources": ["radical"]
+    },
+    {
+      "id": "chain",
+      "name": "A longer chain",
+      "body": "Four molecules have joined. In a factory, this goes on until a chain has thousands of units. No atom is lost or left over.",
+      "parts": ["carbon", "hydrogen", "single-bonds", "bracket"],
+      "at": 0.7,
+      "sources": ["radical", "alkenes"]
+    },
+    {
+      "id": "packed",
+      "name": "Many chains together",
+      "body": "In the plastic, chains lie in two ways. In some regions they are packed in order, in others they are tangled. Chains that run through both hold it all together.",
+      "parts": ["ordered", "tangled", "one-chain", "plastic"],
+      "at": 0.82,
+      "sources": ["alkenes", "ties"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "chain-units",
+      "name": "units in one chain",
+      "min": 2000,
+      "max": 20000,
+      "step": 1000,
+      "value": 10000
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "readings": [
+    {
+      "property": "molar-mass",
+      "name": "mass of one mole of such chains",
+      "setting": "chain-units",
+      "unit": "kg/mol",
+      "from": 56.1,
+      "to": 561.1
+    }
+  ],
+  "facts": [
+    {
+      "text": "One unit, C₂H₄, has 28.05 g/mol. The mass of a chain is this times the number of its units.",
+      "sources": ["ethylene"]
+    },
+    {
+      "text": "A stretched chain gets about 0.255 nm longer with each unit.",
+      "sources": ["cell"]
+    },
+    {
+      "text": "The ways in which a chain can start and stop are not shown. It starts with a free radical, and it stops when two growing ends meet.",
+      "sources": ["radical"]
+    }
+  ],
+  "simplifies": [
+    "Atoms and chains are far too small to see. The molecules above are drawn about 135 million times larger than they are.",
+    "The piece of plastic is drawn at another scale. Real chains are thousands of times thinner than shown here, and there are far more of them.",
+    "Atoms have no color. The colors only help to tell things apart.",
+    "Atoms touch and overlap in real molecules. Here they are small balls on sticks, so that you can see the bonds.",
+    "The two bonds of ethylene are drawn as two equal sticks side by side. In real life, their electrons are spread out in different ways.",
+    "Only the last units of the chain are shown. It goes on at the left.",
+    "Real molecules fly about, turn and hit each other at random. Here they come in turn and by a tidy way.",
+    "In real life, the chain can also grow side branches. They are left out.",
+    "The chain stays straight here. A real chain bends and coils all the time.",
+    "The pictures above and below run on their own. The piece of plastic does not change, and nothing changes with the setting.",
+    "When the picture starts again, the four new units vanish and wait above. In real life they stay in the chain.",
+    "Nothing holds the molecules above the board."
+  ],
+  "sources": [
+    {
+      "id": "alkenes",
+      "title": "The Polymerisation of Alkenes",
+      "publisher": "Chemguide, Jim Clark",
+      "url": "https://www.chemguide.co.uk/organicprops/alkenes/polymerisation.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The number of molecules joining up is very variable, but is in the region of 2000 to 20000.",
+        "High density poly(ethene) has very little branching along the hydrocarbon chains."
+      ]
+    },
+    {
+      "id": "radical",
+      "title": "Free Radical Addition: The Polymerisation of Ethene",
+      "publisher": "Chemguide, Jim Clark",
+      "url": "https://www.chemguide.co.uk/mechanisms/freerad/polym.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Each time a free radical hits an ethene molecule a new longer free radical is formed.",
+        "Eventually two free radicals hit each other producing a final molecule."
+      ]
+    },
+    {
+      "id": "ties",
+      "title": "Molecular Simulations of Hydrogen Sorption in Semicrystalline High-Density Polyethylene: The Impact of the Surface Fraction of Tie-Chains",
+      "publisher": "National Library of Medicine, PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10961721/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["chains linking two different lamellae"]
+    },
+    {
+      "id": "tilt",
+      "title": "Reassessing chain tilt in the lamellar crystals of polyethylene",
+      "publisher": "National Library of Medicine, PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10514264/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["linked with tie chains"]
+    },
+    {
+      "id": "cell",
+      "title": "Electronic Structure of Polyethylene: Role of Chemical, Morphological and Interfacial Complexity",
+      "publisher": "National Library of Medicine, PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5522474/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["c = 2.55"]
+    },
+    {
+      "id": "ethylene",
+      "title": "Ethylene, Chemistry WebBook",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=74-85-1",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["28.0532"]
+    }
+  ]
+}
