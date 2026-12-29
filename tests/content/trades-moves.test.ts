@@ -1120,6 +1120,34 @@ describe('the step that shows the skill decides (#1226)', () => {
     expect(session.isDone('last-look')).toBe(false)
   })
 
+  it('does not take a crooked box', async () => {
+    const { session, world, to, attempt, redo } = await start('measure-and-build', 'build-a-box')
+    to('true-up')
+    expect(world.value('side-two', 'angle')).toBe(87)
+    attempt('check-square')
+    expect(session.isDone('check-square')).toBe(false)
+    attempt('true-up')
+    redo('check-square')
+    expect(session.result?.passed).toBe(true)
+  })
+
+  it('goes on with a new board after a cut that is too short', async () => {
+    const { session, world, redo, to, act, attempt, last } = await start(
+      'cut-drill-join',
+      'build-a-planter-box',
+    )
+    to('saw-back')
+    world.setValue('new-board', 'marked-at', 12)
+    attempt('saw-back')
+    expect(world.value('new-board', 'length')).toBe(12)
+    expect(session.isDone('saw-back')).toBe(false)
+    act('new-board', 'set', 'piece', 'new-one')
+    redo('mark-back')
+    to(last)
+    attempt(last)
+    expect(session.result?.passed).toBe(true)
+  })
+
   it('ends with the key off', async () => {
     const { task, to, attempt, act, last } = await start('find-the-fault', 'check-start-task')
     to(last)
@@ -1127,6 +1155,38 @@ describe('the step that shows the skill decides (#1226)', () => {
     expect(task!.passed).toContain('t-end')
     act('switch', 'switch-on')
     expect(task!.passed).not.toContain('t-end')
+  })
+})
+
+describe('a machine that stores energy', () => {
+  it.each([
+    ['the-charge-that-stays', 'try', 'new-part'],
+    ['check-pump-task', 't-try', 't-seal'],
+  ])('is not opened up in %s before the start button was tried', async (work, trial, part) => {
+    const { session, task, steps, to, attempt } = await start('work-safely-on-energy-equipment', work)
+    to(trial)
+    const from = steps.findIndex(({ id }) => id === trial) + 2
+    const until = steps.findIndex(({ id }) => id === part)
+    // The room itself lets this pass, so the danger has to notice it.
+    for (const { id } of steps.slice(from, until + 1)) attempt(id)
+    expect((task ?? session).alarm?.name).toBe('Reaching in without trying the start button')
+  })
+
+  it('keeps its charge until the tool and the meter were used', async () => {
+    const { session, world, to, act } = await start(
+      'work-safely-on-energy-equipment',
+      'the-charge-that-stays',
+    )
+    to('see-charge')
+    world.pointAt('new-can')
+    world.perform('pick-up:new-can')
+    world.pointAt('cooler')
+    const put = world.actionsFor('cooler').find(({ deed }) => deed.action === 'place')
+    if (put) world.perform(put.id)
+    expect(world.placeOf('new-can').at).not.toBe('on')
+    expect(session.isDone('new-part')).toBe(false)
+    act('cooler', 'set', 'cover', 'closed')
+    expect(world.value('cooler', 'safe-to-work')).toBe(false)
   })
 })
 
@@ -1290,5 +1350,43 @@ describe('a trench and wet concrete', () => {
     expect(world.value('slab', 'pour')).not.toBe('poured')
     expect(session.isDone(`${p}pour`)).toBe(false)
     expect((task ?? session).alarm?.name).toMatch(/Pouring concrete without/)
+  })
+})
+
+describe('gas bottles and a torch', () => {
+  const PLACES = [
+    ['one-cut-with-gas-one-with-air', ''],
+    ['check-cut-task', 't-'],
+  ] as const
+  it.each(PLACES)('sees a bottle that is opened without a chain in %s', async (id, p) => {
+    const { session, task, to, attempt } = await start('cut-and-choose-metals', id)
+    to(`${p}chain`)
+    attempt(`${p}oxygen`)
+    expect((task ?? session).alarm?.name).toBe('Opening a bottle that is not chained')
+  })
+  it.each(PLACES)('sees gas that stays open before the plasma cutter in %s', async (id, p) => {
+    for (const [left, name] of [
+      ['close-fuel', /acetylene is still open/],
+      ['close-oxygen', /oxygen is still open/],
+    ] as const) {
+      const { session, task, to, attempt } = await start('cut-and-choose-metals', id)
+      to(p + left)
+      for (const step of ['face', 'plasma-on']) attempt(p + step)
+      expect((task ?? session).alarm?.name, left).toMatch(name)
+    }
+  })
+  it('does not light a torch that leaks, or that nobody has tested', async () => {
+    for (const step of ['bubbles', 'fuel-off', 'no-bubbles']) {
+      const { world, to, attempt } = await start('cut-and-choose-metals', 'one-cut-with-gas-one-with-air')
+      to(step)
+      for (const gear of ['hands', 'arms', 'eyes', 'light']) attempt(gear)
+      expect(world.value('torch', 'flame'), step).toBe('off')
+    }
+  })
+  it('does not start an arc in goggles for a gas flame', async () => {
+    const { world, to, attempt } = await start('cut-and-choose-metals', 'one-cut-with-gas-one-with-air')
+    to('face')
+    attempt('plasma-on')
+    expect(world.value('plasma', 'on')).not.toBe(true)
   })
 })
