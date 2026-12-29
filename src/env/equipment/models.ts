@@ -28,6 +28,11 @@ export class ModelSet {
     this.#models = models
   }
 
+  /** The same set with more models in it. */
+  with(more: Readonly<Record<string, Model>>): ModelSet {
+    return new ModelSet({ ...this.#models, ...more })
+  }
+
   poseOf(equipment = ''): Model['pose'] {
     return (this.#find(equipment) ?? PLAIN).pose
   }

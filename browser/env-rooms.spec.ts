@@ -18,6 +18,9 @@ const ROOMS = {
     'site-corner',
     'metal-shop',
     'cutting-bay',
+    'house-frame',
+    'slab-and-window',
+    'trench-site',
   ],
   'science-lab': [
     'safety-station',
