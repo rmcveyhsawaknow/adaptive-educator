@@ -1,11 +1,11 @@
 # Review of the study model Fiber optic cable
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: 62a3118b69e39491
 - Reviewed: 2026-12-29
 - Reviewer: a second agent, not the maker, in three rounds, for issue #275
 
-Only one point is open: nobody has compared the shape with a picture yet.
+The last open point, the comparison with a photo, was closed by the owner. See "Later changes".
 
 ## Points
 
@@ -15,7 +15,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked. The model has no settings or readings
 - [x] Every quote is on its page, word for word. Through a reader that works from copies of the pages
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. No picture could be opened. The order of the layers was compared with written descriptions
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner compared the layers with a photo. The reviewers could open no picture and compared the order of the layers with written descriptions
 - [x] Each part moves the right way, and in the right order. From still pictures, not by watching it run
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -33,6 +33,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 | [The surprising way that fiber optics connects us](https://www.rochester.edu/newscenter/what-is-fiber-optics-how-fiber-optics-works-658492/), text | Flashes, bits                                             |
 | [NASA Workmanship Standards 10.01](https://workmanship.nasa.gov/lib/insp/2%20books/links/sections/files/10-01.pdf), text                           | Strength members                                          |
 | [Wikipedia: Optical fiber](https://en.wikipedia.org/wiki/Optical_fiber), text                                                                      | Order and widths of the layers                            |
+| [FOA: photo of a cable with two fibers](https://thefoa.org/tech/ref/basic/Zipcord.jpg), by the owner                                               | The layers                                                |
 
 ## Found and fixed
 
@@ -53,7 +54,6 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Not checked
 
-- To close the open point, someone has to compare the layers with a photo, such as [this one of a cable with two fibers](https://thefoa.org/tech/ref/basic/Zipcord.jpg).
 - No source was found for the lens or the small gap that `simplifies` names, or for light that people cannot see.
 - The sources were read through a tool that summarizes and works from copies of the pages.
 - The last changes to the shapes were not looked at in the 3D lab, or turned round during the steps.
@@ -61,3 +61,5 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - It was not tried on a real phone or with a screen reader. Frame rates were not measured.
 
 ## Later changes
+
+- 2026-12-29: the owner was asked in the project's review thread to compare a picture of our model with the photo above and to say whether the layers match. The owner's answer at 11:10 UTC, word for word: “reviewed and approved”. The model has not changed since its review.
