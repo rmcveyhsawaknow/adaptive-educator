@@ -1,14 +1,14 @@
 # Review of Ratios and percent
 
 - Verdict: passed
-- Fingerprint: a5803e4cfb70808a
+- Fingerprint: 16d9a08a4c9578e8
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
 ## Points
 
-- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. The Illustrative Mathematics, German flag, USGS and LibreTexts pages were read. The three OpenStax links were not opened, because OpenStax does not allow use with AI. Their facts were checked with Illustrative Mathematics Grade 6 Unit 3 instead. Please change the links to those pages when the course is next edited. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/259#issuecomment-8168949824)
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. The Illustrative Mathematics, German flag, USGS and LibreTexts pages were read. The pages of Illustrative Mathematics for Grade 6 Units 2 and 3 were read. They replace the OpenStax links. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/259#issuecomment-8168949824)
 - [x] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. 6.RP.A.1, 6.RP.A.2 and 6.RP.A.3.a to d
 - [x] Reading level, text length and new words fit the age band. Grade 0.4 to 2.8 by Flesch-Kincaid
@@ -27,10 +27,9 @@ Nothing had to be fixed before release.
 ## Not checked
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
-- The OpenStax links were not opened, because OpenStax does not allow use with AI. Other sources carry the same facts.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
 ## Later changes
 
-None.
+- 2026-12-29, [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). The change was read in full. The check has a floor for each skill, and there are new open questions with a sample answer. Every lab was played in code at all levels of help, with the steps in another order, with wrong cards and with earlier settings undone. The lessons and the check were played in 3D and flat.
