@@ -211,7 +211,7 @@
     },
     {
       "id": "bank-stage",
-      "title": "Save the river bank",
+      "title": "Look at the river bank",
       "ordered": true,
       "steps": [
         {
@@ -223,7 +223,14 @@
             "type": "done"
           },
           "hint": "Choose the river bank, and look closely at it."
-        },
+        }
+      ]
+    },
+    {
+      "id": "bank-design",
+      "title": "Save the river bank",
+      "ordered": false,
+      "steps": [
         {
           "id": "hold-bank",
           "instruction": "Choose a ground cover that holds the sand better.",
@@ -236,12 +243,11 @@
           },
           "hint": "What has roots that hold the soil?",
           "feedback": "Change the ground cover. What holds the sand with its roots?",
-          "find": true,
           "stays": true
         },
         {
           "id": "flatter",
-          "instruction": "Now make the slope flatter, but no flatter than you must. At most 100 g may be lost.",
+          "instruction": "Make the slope flatter, but no flatter than you must. At most 100 g may be lost.",
           "action": "set",
           "target": "bank",
           "check": {
@@ -251,10 +257,16 @@
             "max": 4
           },
           "hint": "Go down in small steps. Read the grams after each one.",
-          "feedback": "Read the grams that are lost. Is it at most 100? Would a steeper slope do, too?",
-          "find": true,
+          "feedback": "Is it still the same storm, with the flow at 5 and 10 minutes? Do plants hold the bank? Then read the grams. At most 100 may be lost. Would a steeper slope do, too?",
           "stays": true
-        },
+        }
+      ]
+    },
+    {
+      "id": "bank-test",
+      "title": "Test your design",
+      "ordered": true,
+      "steps": [
         {
           "id": "same-storm",
           "instruction": "Look closely at your river bank. Is it still the same storm, and is at most 100 g of sand lost?",
@@ -296,7 +308,9 @@
             }
           ],
           "hint": "At first, the flow was 5, and the storm lasted 10 minutes.",
-          "feedback": "At most 100 g may be lost, and the bank should be no flatter than you must."
+          "feedback": "At most 100 g may be lost, and the bank should be no flatter than you must.",
+          "until": ["bank"],
+          "stays": true
         },
         {
           "id": "percent-left",
