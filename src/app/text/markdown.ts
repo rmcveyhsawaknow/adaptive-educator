@@ -34,6 +34,19 @@ const token = new RegExp(
   'g',
 )
 
+/**
+ * Takes the whole number off the end of the text before a fraction, as in "1$\frac{1}{2}$". One formula shows,
+ * writes and says it as a mixed number. Two parts would be 11/2 on a board.
+ */
+function wholeNumber(before: Inline[]): string {
+  const last = before.at(-1)
+  const whole = last?.type === 'text' && /(?<![\d.,/])\d+$/.exec(last.text)?.[0]
+  if (!whole) return ''
+  last.text = last.text.slice(0, -whole.length)
+  if (!last.text) before.pop()
+  return whole
+}
+
 export function parseInline(source: string): Inline[] {
   const out: Inline[] = []
   const plain = (text: string) => {
@@ -45,8 +58,10 @@ export function parseInline(source: string): Inline[] {
     plain(source.slice(last, match.index))
     last = match.index + match[0].length
     const { math, code, strong, em, under } = match.groups!
-    if (math) out.push({ type: 'math', text: math.slice(1, -1) })
-    else if (code) out.push({ type: 'code', text: code.slice(1, -1) })
+    if (math) {
+      const text = math.slice(1, -1)
+      out.push({ type: 'math', text: /^\s*\\[dt]?frac/.test(text) ? wholeNumber(out) + text : text })
+    } else if (code) out.push({ type: 'code', text: code.slice(1, -1) })
     else if (strong) out.push({ type: 'strong', children: parseInline(strong) })
     else if (em ?? under) out.push({ type: 'em', children: parseInline(em ?? under) })
     else out.push({ type: 'break' })

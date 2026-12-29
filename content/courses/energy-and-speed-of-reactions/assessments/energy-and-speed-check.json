@@ -1,0 +1,477 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "energy-and-speed-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Thirteen questions about heat, entropy, rates and cells, and one task at the model of a cell.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-neutral",
+      "type": "numeric",
+      "skills": ["science.chemistry.reaction-energy"],
+      "prompt": "A hot piece of metal warms 250 g of water by 6.0 °C. How much heat did the water take, in kJ, to one decimal? Take c = 4.18 J/(g·°C).",
+      "answer": 6.3,
+      "unit": "kJ",
+      "hints": [
+        {
+          "text": "q = m c ΔT. Then turn J into kJ.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "250 × 4.18 × 6.0 = 6,270 J = 6.3 kJ.",
+      "difficulty": 1.9,
+      "sources": ["cup"],
+      "mistakes": [
+        {
+          "answer": 6270,
+          "feedback": "This is in J."
+        },
+        {
+          "answer": 1.5,
+          "feedback": "You forgot the specific heat."
+        }
+      ]
+    },
+    {
+      "id": "check-leak",
+      "type": "choice",
+      "skills": ["science.chemistry.reaction-energy"],
+      "prompt": "A student measures a heat of reaction in a thin paper cup without a lid. The result is −38 kJ/mol. The table says −45. What explains this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The student used too much of both substances.",
+          "feedback": "Then more heat would come out. But it would be shared among more moles."
+        },
+        {
+          "id": "b",
+          "text": "Heat leaked out of the cup, so ΔT was too small."
+        },
+        {
+          "id": "c",
+          "text": "The table is for the reaction in the other direction.",
+          "feedback": "Then the sign would be different."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a bad cup do to the highest temperature?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lost heat makes ΔT, and with it the result, too small.",
+      "difficulty": 2.4,
+      "sources": ["cup"]
+    },
+    {
+      "id": "check-hess",
+      "type": "numeric",
+      "skills": ["science.chemistry.reaction-energy"],
+      "prompt": "N₂ + O₂ → 2 NO has ΔH = +180 kJ. 2 NO + O₂ → 2 NO₂ has ΔH = −114 kJ. What is ΔH for *one* mole of NO₂ from N₂ and O₂, in kJ?",
+      "answer": 33,
+      "unit": "kJ",
+      "hints": [
+        {
+          "text": "Add the two. How many NO₂ is that for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Together: +66 kJ for 2 NO₂. For one mole: +33 kJ.",
+      "difficulty": 2.4,
+      "sources": ["enthalpy"],
+      "mistakes": [
+        {
+          "answer": 66,
+          "feedback": "This is for two moles."
+        },
+        {
+          "answer": 147,
+          "feedback": "Mind the sign of the second reaction."
+        },
+        {
+          "answer": 294,
+          "feedback": "Mind the sign of the second reaction."
+        }
+      ]
+    },
+    {
+      "id": "check-four",
+      "type": "choice",
+      "skills": ["science.chemistry.reaction-energy"],
+      "prompt": "Three moles of gas turn into one mole of gas, and heat comes out. The reaction runs by itself at 300 K. An engineer wants it to stop. What helps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a much higher temperature"
+        },
+        {
+          "id": "b",
+          "text": "a much lower temperature",
+          "feedback": "Then the heat counts even more, and it runs all the better."
+        },
+        {
+          "id": "c",
+          "text": "nothing, because it gives out heat",
+          "feedback": "What does the entropy do when there is less gas?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Find the signs of ΔH and ΔS.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "ΔS is negative. At a high temperature, −TΔS becomes larger than the heat, and ΔG becomes positive.",
+      "difficulty": 2.9,
+      "sources": ["gibbs"]
+    },
+    {
+      "id": "check-gibbs",
+      "type": "numeric",
+      "skills": ["science.chemistry.reaction-energy"],
+      "prompt": "N₂O₄ → 2 NO₂ has ΔH = +57 kJ/mol and ΔS = +176 J/(K·mol). What is ΔG at 350 K, in kJ/mol, to one decimal?",
+      "answer": -4.6,
+      "unit": "kJ/mol",
+      "hints": [
+        {
+          "text": "Turn J into kJ first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "350 × 0.176 = 61.6. ΔG = 57 − 61.6 = −4.6.",
+      "difficulty": 2.9,
+      "sources": ["gibbs"],
+      "mistakes": [
+        {
+          "answer": 118.6,
+          "feedback": "The formula has a minus."
+        },
+        {
+          "answer": 4.6,
+          "feedback": "57 − 61.6 is negative."
+        }
+      ]
+    },
+    {
+      "id": "check-orders",
+      "type": "numeric",
+      "skills": ["science.chemistry.rate-laws"],
+      "prompt": "When [A] is doubled, the rate stays the same. When [B] is doubled, the rate is eight times as large. What is the overall order?",
+      "answer": 3,
+      "hints": [
+        {
+          "text": "Which power of 2 gives 1, and which gives 8?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A: 2⁰ = 1, so 0. B: 2³ = 8, so 3. Together 3.",
+      "difficulty": 2.4,
+      "sources": ["rates"],
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "8 is 2 to which power?"
+        },
+        {
+          "answer": 4,
+          "feedback": "If the rate stays the same, the order is 0, and not 1."
+        }
+      ]
+    },
+    {
+      "id": "check-decay",
+      "type": "numeric",
+      "skills": ["science.chemistry.rate-laws"],
+      "prompt": "A pesticide in soil breaks down with a half-life of 10 days (first order). After how many days are 6.25% left?",
+      "answer": 40,
+      "unit": "days",
+      "hints": [
+        {
+          "text": "Halve 100% until you get to 6.25%.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "100, 50, 25, 12.5, 6.25: these are four half-lives.",
+      "difficulty": 1.9,
+      "sources": ["rates"],
+      "mistakes": [
+        {
+          "answer": 16,
+          "feedback": "The amount is 16 times smaller. How many halvings is that?"
+        },
+        {
+          "answer": 30,
+          "feedback": "After 30 days, 12.5% are left."
+        },
+        {
+          "answer": 160,
+          "feedback": "How many times do you have to halve?"
+        }
+      ]
+    },
+    {
+      "id": "check-ea",
+      "type": "choice",
+      "skills": ["science.chemistry.rate-laws"],
+      "prompt": "You measure k at several temperatures. What do you plot to get the activation energy from the slope of a straight line?",
+      "options": [
+        {
+          "id": "a",
+          "text": "k against T",
+          "feedback": "This gives a curve that climbs steeply."
+        },
+        {
+          "id": "b",
+          "text": "ln k against T",
+          "feedback": "Look at the formula again: where does T stand?"
+        },
+        {
+          "id": "c",
+          "text": "ln k against 1 ÷ T"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which two things stand in the formula?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The Arrhenius equation is a straight line in ln k and 1/T. Its slope is −Eₐ ÷ R.",
+      "difficulty": 2.9,
+      "sources": ["barrier"]
+    },
+    {
+      "id": "check-catalyst",
+      "type": "choice",
+      "skills": ["science.chemistry.rate-laws"],
+      "prompt": "Without a catalyst, a factory gets 30% of the product after a week. At equilibrium, it would be 60%. What can a very good catalyst do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "reach 90% within a day",
+          "feedback": "It cannot move the equilibrium."
+        },
+        {
+          "id": "b",
+          "text": "reach nearly 60% within a day"
+        },
+        {
+          "id": "c",
+          "text": "keep the 30%, but with less heat given out",
+          "feedback": "ΔH does not change."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How far can the reaction go at most?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It brings the reaction to its equilibrium faster, but no farther.",
+      "difficulty": 2.4,
+      "sources": ["catalysts"]
+    },
+    {
+      "id": "check-cell",
+      "type": "numeric",
+      "skills": ["science.chemistry.electrochemistry"],
+      "prompt": "Magnesium (−2.37 V) and silver (+0.80 V) form a cell, each with 1 mol/L. What is its voltage?",
+      "answer": 3.17,
+      "unit": "V",
+      "hints": [
+        {
+          "text": "Cathode minus anode.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.80 − (−2.37) = 3.17 V.",
+      "difficulty": 2.4,
+      "sources": ["nernst"],
+      "mistakes": [
+        {
+          "answer": 1.57,
+          "feedback": "Minus a negative number is plus."
+        },
+        {
+          "answer": 3.97,
+          "feedback": "Do not multiply by the number of electrons."
+        }
+      ]
+    },
+    {
+      "id": "check-bridge",
+      "type": "choice",
+      "skills": ["science.chemistry.electrochemistry"],
+      "prompt": "The tube of a salt bridge is filled with cooking oil by mistake. Oil has no ions in it. What does the voltmeter show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the same as before, because the tube still joins the beakers",
+          "feedback": "The tube is only a holder. What has to move inside it?"
+        },
+        {
+          "id": "b",
+          "text": "more than before, because oil keeps the two liquids apart",
+          "feedback": "The liquids do have to stay apart. But what else must get through?"
+        },
+        {
+          "id": "c",
+          "text": "no steady voltage, because no ions can pass"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What moves in the bridge?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Ions have to move through the bridge to keep both sides neutral. Without them, the circuit is open.",
+      "difficulty": 2.9,
+      "sources": ["cells", "cells-old"]
+    },
+    {
+      "id": "check-nernst",
+      "type": "numeric",
+      "skills": ["science.chemistry.electrochemistry"],
+      "prompt": "A zinc and silver cell runs by Zn + 2 Ag⁺ → Zn²⁺ + 2 Ag, with E° = 1.56 V and n = 2. The solutions have 1 mol/L of Zn²⁺ and 0.01 mol/L of Ag⁺. What is the voltage, to two decimals?",
+      "answer": 1.44,
+      "unit": "V",
+      "hints": [
+        {
+          "text": "Two Ag⁺ are used up. What does the 2 do in Q?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Q = [Zn²⁺] ÷ [Ag⁺]² = 1 ÷ 0.0001 = 10⁴. E = 1.56 − 0.0296 × 4 = 1.44 V.",
+      "difficulty": 3.4,
+      "sources": ["nernst"],
+      "mistakes": [
+        {
+          "answer": 1.5,
+          "feedback": "Ag⁺ has the number 2 in the equation. So square it in Q."
+        },
+        {
+          "answer": 1.68,
+          "feedback": "Q is larger than 1. So the voltage gets lower."
+        }
+      ],
+      "tolerance": 0.005
+    },
+    {
+      "id": "check-pipe",
+      "type": "choice",
+      "skills": ["science.chemistry.electrochemistry"],
+      "prompt": "A steel water pipe (iron −0.44 V) is joined to a copper pipe (+0.34 V). Where will it leak first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in the copper pipe, far from the joint",
+          "feedback": "Copper is the cathode here."
+        },
+        {
+          "id": "b",
+          "text": "in the steel pipe, near the joint"
+        },
+        {
+          "id": "c",
+          "text": "in both at the same time",
+          "feedback": "One of the two metals protects the other."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which metal is the anode?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Iron has the lower potential and becomes the anode. It corrodes most where it touches the copper.",
+      "difficulty": 2.9,
+      "sources": ["nasa"]
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["science.chemistry.electrochemistry"],
+      "prompt": "Show what you know about a cell at the model, with no hints.",
+      "explanation": "Oxidation takes place at the anode, the zinc strip. 2 mL in 2,000 mL is 1,000 times weaker, so 0.001 mol/L, or 10 to the power −3.",
+      "difficulty": 3.4,
+      "points": 3,
+      "goal": "Make the glass transparent. Set the step in which one strip has become thinner and the other thicker. Look closely at the anode. Then work this out: 2 mL of a copper solution with 1 mol/L are filled up to 2,000 mL. Set the power of ten of the new concentration.",
+      "materials": [
+        {
+          "id": "test-model",
+          "name": "Electrochemical cell",
+          "equipment": "study-model",
+          "model": "electrochemical-cell"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the glass transparent.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which one strip has become thinner and the other thicker.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "This takes time. So it comes late."
+            },
+            {
+              "id": "t-part",
+              "instruction": "Look closely at the anode.",
+              "action": "inspect",
+              "target": "test-model-zinc-strip",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "At the anode, metal turns into ions.",
+              "find": true
+            },
+            {
+              "id": "t-power",
+              "instruction": "Set the power of ten of the copper solution after the dilution.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "copper-power",
+                "value": -3
+              },
+              "feedback": "How many times weaker is it?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

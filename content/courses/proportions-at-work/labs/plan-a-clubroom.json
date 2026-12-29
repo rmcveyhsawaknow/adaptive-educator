@@ -1,17 +1,23 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "plan-a-clubroom",
-  "minutes": 15,
+  "minutes": 17,
   "title": "Plan a clubroom",
-  "summary": "Measure an old plan, draw the room at a new scale, and work out the price of the floor.",
+  "summary": "Read the plan of a clubhouse. Then measure an old plan, draw a room at a new scale, and work out the price of the floor.",
   "place": {
     "bay": "desk"
   },
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["math.geometry.scale-drawings", "math.ratios.percent-change", "math.ratios.proportions"],
   "difficulty": 1,
-  "goal": "A club gets a new room. It has four square corners. On the table are two paper strips. They show the long wall and the short wall from an old plan. Its scale is 1 inch to 4 feet.\n\nDo the tasks in order.\n\n1. Measure both strips with the ruler.\n2. Show the real length of the long wall on the number line, in feet. Then show the short wall.\n3. Draw the room on the grid at a new scale: each square is 2 feet wide and 2 feet high. The numbers on the grid count squares, not feet. Points A, B, C and D are the corners, one after the other. The long wall can go across or up.\n4. How many square feet is the real floor? Show it on the number line.\n5. Flooring costs \\$2 for each square foot. Show the full price of the floor on the number line, in dollars. Then the shop takes 15% off. Show the new price.\n6. You can spend \\$300 in all. The price of the floor already includes tax. For paint, 5% tax is added to the price on the card. Put the most expensive paint that still fits on the chart “Buy”.",
+  "goal": "First look at how a plan is made. The model of a clubhouse is on its own stand.\n\n- Go to the step in which its plan is finished.\n- From left to right, each small room of the real clubhouse is 8 feet wide. The large room is a whole number of times as wide. Use the plan to find out how wide the large room is. Show it on the number line, in feet.\n- Find the lines that tell how long a wall is.\n\nThen comes a new plan. Another club gets a new room. It has four square corners. On the table are two paper strips. They show the long wall and the short wall from an old plan. Its scale is 1 inch to 4 feet.\n\nDo these tasks in order.\n\n1. Measure both strips with the ruler.\n2. Show the real length of the long wall on the number line, in feet. Then show the short wall.\n3. Draw the room on the grid at a new scale: each square is 2 feet wide and 2 feet high. The numbers on the grid count squares, not feet. Points A, B, C and D are the corners, one after the other. The long wall can go across or up.\n4. How many square feet is the real floor? Show it on the number line.\n5. Flooring costs \\$2 for each square foot. Show the full price of the floor on the number line, in dollars. Then the shop takes 15% off. Show the new price.\n6. You can spend \\$300 in all. The price of the floor already includes tax. For paint, 5% tax is added to the price on the card. Put the most expensive paint that still fits on the chart “Buy”.",
   "materials": [
+    {
+      "id": "house",
+      "name": "Clubhouse",
+      "equipment": "study-model",
+      "model": "clubhouse"
+    },
     {
       "id": "graph",
       "name": "New plan",
@@ -85,6 +91,51 @@
     }
   ],
   "stages": [
+    {
+      "id": "read-plan",
+      "title": "Read the plan of a clubhouse",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "plan-ready",
+          "instruction": "Go to the step in which the plan is finished.",
+          "action": "set",
+          "target": "house",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "The walls, the symbols and the lines for sizes have to be on the sheet.",
+          "feedback": "Not this step. Something is still missing on the sheet, or it is empty."
+        },
+        {
+          "id": "large-room",
+          "instruction": "From left to right, each small room of the real clubhouse is 8 feet wide. Compare it with the large room on the sheet. The large room is a whole number of times as wide. How many feet wide is the real large room? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 16
+          },
+          "hint": "How many times as wide as a small room is the large one on the sheet? The ratio is the same in the real house.",
+          "feedback": "Compare the two rooms on the sheet from left to right. How many small rooms fit side by side into the large one?"
+        },
+        {
+          "id": "find-sizes",
+          "instruction": "On a real plan, some lines have a number beside them. It tells how long the real wall is. Find these lines, and look closely at them.",
+          "action": "inspect",
+          "target": "house-sizes",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They lie along the outside of the plan and are not walls.",
+          "feedback": "These lines should not stand for a thing in the house. They only show how long something is.",
+          "find": true
+        }
+      ]
+    },
     {
       "id": "measure",
       "title": "Measure the old plan",
@@ -260,7 +311,8 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 15,
+    "targetMinutes": 17,
     "passScore": 0.7
-  }
+  },
+  "sources": ["wiki-plan", "im-scale"]
 }

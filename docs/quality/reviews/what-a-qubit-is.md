@@ -1,7 +1,7 @@
 # Review of What a qubit is
 
 - Verdict: passed
-- Fingerprint: 77ed03b9ab53b850
+- Fingerprint: 732c03b7076e879c
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,4 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: the test task `check-sphere` asks for a look at the arrow between the two step settings, and its goal gives the order. Before, a learner who did everything in the order asked lost one step. Nothing else has changed. Checked by an agent that did not write the edit: every order was tried in the task code, and the task was finished in flat view with the keyboard and in 3D.
