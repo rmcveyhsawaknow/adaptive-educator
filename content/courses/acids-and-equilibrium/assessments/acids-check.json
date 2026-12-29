@@ -1,0 +1,502 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "acids-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Fourteen questions about amounts, equilibrium, pH, buffers and titrations, and one task at the model.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-iv",
+      "type": "numeric",
+      "skills": ["science.chemistry.solution-amounts"],
+      "prompt": "An IV bag holds 500 mL of salt water with 0.154 mol/L. How many mmol of salt are in it?",
+      "answer": 77,
+      "unit": "mmol",
+      "hints": [
+        {
+          "text": "mol/L is the same as mmol/mL.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "500 mL × 0.154 mmol/mL = 77 mmol.",
+      "difficulty": 1.9,
+      "sources": ["si-guide"],
+      "mistakes": [
+        {
+          "answer": 0.077,
+          "feedback": "This is in moles."
+        },
+        {
+          "answer": 3247,
+          "feedback": "Multiply the volume by the concentration."
+        },
+        {
+          "answer": 3246.75,
+          "feedback": "Multiply the volume by the concentration."
+        }
+      ]
+    },
+    {
+      "id": "check-stock",
+      "type": "numeric",
+      "skills": ["science.chemistry.solution-amounts"],
+      "prompt": "A lab has a stock solution with 6.0 mol/L. It needs 600 mL with 0.25 mol/L. How many mL of the stock does it take?",
+      "answer": 25,
+      "unit": "mL",
+      "hints": [
+        {
+          "text": "How many mmol must be in the new solution?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "600 × 0.25 = 150 mmol. 150 ÷ 6.0 = 25 mL.",
+      "difficulty": 2.4,
+      "sources": ["si-guide"],
+      "mistakes": [
+        {
+          "answer": 14400,
+          "feedback": "You need less of the strong solution, and not more."
+        },
+        {
+          "answer": 575,
+          "feedback": "This is the water, more or less. How much stock is needed?"
+        }
+      ]
+    },
+    {
+      "id": "check-lead",
+      "type": "numeric",
+      "skills": ["science.chemistry.solution-amounts"],
+      "prompt": "Pb²⁺ + 2 I⁻ → PbI₂. You mix 50 mL of a lead solution with 0.10 mol/L and 80 mL of an iodide solution with 0.10 mol/L. You get 1.66 g of PbI₂ (461 g/mol). What is the percent yield, to the nearest whole number?",
+      "answer": 90,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Each PbI₂ needs two iodide ions. Which one runs out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lead: 5.0 mmol. Iodide: 8.0 mmol, enough for only 4.0 mmol of PbI₂. 0.0040 × 461 = 1.844 g. 1.66 ÷ 1.844 = 90%.",
+      "difficulty": 2.9,
+      "sources": ["yield"],
+      "mistakes": [
+        {
+          "answer": 72,
+          "feedback": "You took lead as the limiting reactant. Is there enough iodide for it?"
+        },
+        {
+          "answer": 45,
+          "feedback": "8 mmol of iodide give only half as many mmol of PbI₂."
+        }
+      ]
+    },
+    {
+      "id": "check-yield-high",
+      "type": "choice",
+      "skills": ["science.chemistry.solution-amounts"],
+      "prompt": "A student filters and weighs a product, and finds a yield of 112%. What should the student do next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dry the product longer, and weigh it again."
+        },
+        {
+          "id": "b",
+          "text": "Report 112%, because the reaction went very well.",
+          "feedback": "No more can form than the limiting reactant allows."
+        },
+        {
+          "id": "c",
+          "text": "Add more of the limiting reactant to the beaker.",
+          "feedback": "This makes more product. It does not explain the extra mass."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What could add mass without being product?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More than 100% cannot form. So something else is on the scale, and most often it is water.",
+      "difficulty": 2.4,
+      "sources": ["yield"]
+    },
+    {
+      "id": "check-constant",
+      "type": "choice",
+      "skills": ["science.chemistry.equilibrium"],
+      "prompt": "At one temperature, reaction M has K = 2 × 10⁹ and reaction N has K = 3 × 10⁻⁷. What does this tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "M reaches its equilibrium faster than N does.",
+          "feedback": "K says where a reaction ends, not how fast it gets there."
+        },
+        {
+          "id": "b",
+          "text": "M ends with mostly products, and N does not."
+        },
+        {
+          "id": "c",
+          "text": "M gives out heat, and N takes heat.",
+          "feedback": "You would need K at two temperatures for this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What stands on top of the fraction?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A large K means that the top of the fraction, the products, is large.",
+      "difficulty": 2.4,
+      "sources": ["balance"]
+    },
+    {
+      "id": "check-equilibrium",
+      "type": "numeric",
+      "skills": ["science.chemistry.equilibrium"],
+      "prompt": "2 A ⇌ B. At equilibrium, a flask has 0.20 mol/L of A and 0.60 mol/L of B. What is K?",
+      "answer": 15,
+      "hints": [
+        {
+          "text": "The 2 in the equation becomes a power.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "K = 0.60 ÷ 0.20² = 0.60 ÷ 0.040 = 15.",
+      "difficulty": 2.9,
+      "sources": ["balance"],
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "Do not forget the square on [A]."
+        },
+        {
+          "answer": 1.5,
+          "feedback": "The 2 is a power, and not a factor."
+        },
+        {
+          "answer": 0.067,
+          "feedback": "The product stands on top."
+        }
+      ]
+    },
+    {
+      "id": "check-solve",
+      "type": "numeric",
+      "skills": ["science.chemistry.equilibrium"],
+      "prompt": "A + B ⇌ 2 C has K = 16. You start with 0.60 mol/L each of A and B, and no C. What is [C] at equilibrium, in mol/L?",
+      "answer": 0.8,
+      "unit": "mol/L",
+      "hints": [
+        {
+          "text": "Take the root on both sides.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "(2x)² ÷ (0.60 − x)² = 16, so 2x ÷ (0.60 − x) = 4. Then 2x = 2.4 − 4x, and x = 0.40. [C] = 2x = 0.80.",
+      "difficulty": 3.4,
+      "sources": ["balance"],
+      "mistakes": [
+        {
+          "answer": 0.4,
+          "feedback": "This is x. How much C forms from x?"
+        },
+        {
+          "answer": 0.2,
+          "feedback": "This is what is left of A."
+        }
+      ]
+    },
+    {
+      "id": "check-hemoglobin",
+      "type": "choice",
+      "skills": ["science.chemistry.equilibrium"],
+      "prompt": "In your blood, hemoglobin picks up oxygen: Hb + O₂ ⇌ HbO₂. A climber goes up to 4,000 m, where there is less oxygen. After some weeks, the body has made more hemoglobin. How does this help?",
+      "options": [
+        {
+          "id": "a",
+          "text": "More Hb shifts the equilibrium back toward HbO₂."
+        },
+        {
+          "id": "b",
+          "text": "More Hb makes K larger, so each Hb holds more oxygen.",
+          "feedback": "K changes only with the temperature."
+        },
+        {
+          "id": "c",
+          "text": "More Hb brings more oxygen into the air of the lungs.",
+          "feedback": "The air stays as thin as before."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Hb is one of the reactants. What happens when you add some?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Less O₂ shifts it to the left. More Hb, a reactant, shifts it to the right again.",
+      "difficulty": 2.9,
+      "sources": ["shift"]
+    },
+    {
+      "id": "check-lime",
+      "type": "choice",
+      "skills": ["science.chemistry.equilibrium"],
+      "prompt": "A lime kiln runs CaCO₃ (solid) ⇌ CaO (solid) + CO₂ (gas). The way forward takes heat. Which plan makes the *most* lime (CaO)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hot, with the gas shut in",
+          "feedback": "What does the CO₂ do that cannot get out?"
+        },
+        {
+          "id": "b",
+          "text": "cooler, with a stream of air that carries the gas away",
+          "feedback": "The way forward takes heat."
+        },
+        {
+          "id": "c",
+          "text": "hot, with a stream of air that carries the gas away"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look at two things: the heat, and the gas.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Heat favors the way that takes heat. And when CO₂ is removed, more of it forms, together with CaO.",
+      "difficulty": 3.4,
+      "sources": ["shift"]
+    },
+    {
+      "id": "check-stomach",
+      "type": "numeric",
+      "skills": ["science.chemistry.acids-buffers"],
+      "prompt": "The pH in a stomach rises from 2 to 4 after a tablet. By which factor has [H⁺] fallen?",
+      "answer": 100,
+      "hints": [
+        {
+          "text": "What does one step mean?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each step of the pH is a factor of 10. Two steps are 10 × 10.",
+      "difficulty": 2.4,
+      "sources": ["acids"],
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "This is the number of steps. Each step is a factor of 10."
+        },
+        {
+          "answer": 20,
+          "feedback": "The factors are multiplied: 10 × 10."
+        }
+      ]
+    },
+    {
+      "id": "check-weak",
+      "type": "numeric",
+      "skills": ["science.chemistry.acids-buffers"],
+      "prompt": "Lactic acid makes yogurt sour. Take Kₐ = 1.4 × 10⁻⁴ and a concentration of 0.070 mol/L. What is the pH, to one decimal? Use the shortcut.",
+      "answer": 2.5,
+      "hints": [
+        {
+          "text": "x² = Kₐ × c.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "x² = 1.4 × 10⁻⁴ × 0.070 = 9.8 × 10⁻⁶. x = 3.13 × 10⁻³, and pH = 2.5. x is 4.5% of 0.070, so the shortcut is still fine.",
+      "difficulty": 3.4,
+      "sources": ["acids"],
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "Take the root before the logarithm."
+        },
+        {
+          "answer": 1.2,
+          "feedback": "This would be a strong acid."
+        }
+      ],
+      "tolerance": 0.06
+    },
+    {
+      "id": "check-buffer-choice",
+      "type": "choice",
+      "skills": ["science.chemistry.acids-buffers"],
+      "prompt": "A medicine must be kept at pH 7.0. Which acid, together with its conjugate base, makes the best buffer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "lactic acid, pKₐ 3.9",
+          "feedback": "It is more than one step away from 7.0."
+        },
+        {
+          "id": "b",
+          "text": "dihydrogen phosphate, pKₐ 7.2"
+        },
+        {
+          "id": "c",
+          "text": "ammonium, pKₐ 9.2",
+          "feedback": "It is more than one step away from 7.0."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare the pKₐ with the pH that you need.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A buffer works well within about one step of its pKₐ.",
+      "difficulty": 2.9,
+      "sources": ["buffers"]
+    },
+    {
+      "id": "check-attack",
+      "type": "numeric",
+      "skills": ["science.chemistry.acids-buffers"],
+      "prompt": "A buffer has 0.30 mol/L of HA and 0.30 mol/L of A⁻. The pKₐ is 6.8. Then 0.10 mol/L of a strong *base* comes in. What is the pH now? (log 2 = 0.30)",
+      "answer": 7.1,
+      "hints": [
+        {
+          "text": "A base takes H⁺ from HA. How much HA and A⁻ are there afterward?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The base turns HA into A⁻: 0.20 of HA and 0.40 of A⁻. The ratio is 2, so pH = 6.8 + 0.30 = 7.1.",
+      "difficulty": 3.9,
+      "sources": ["buffers"],
+      "mistakes": [
+        {
+          "answer": 6.5,
+          "feedback": "You went the wrong way. A base makes more A⁻."
+        },
+        {
+          "answer": 6.8,
+          "feedback": "That is the pH before the base came in."
+        }
+      ],
+      "tolerance": 0.03
+    },
+    {
+      "id": "check-curve",
+      "type": "choice",
+      "skills": ["science.chemistry.acids-buffers"],
+      "prompt": "A titration curve starts at pH 3.0. It is flat around pH 5.0 at 8 mL, and jumps at 16 mL. The jump is centered at pH 8.8. What can you tell about the acid?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a strong acid, because there is a jump.",
+          "feedback": "A weak acid has one as well. Where is the center of the jump?"
+        },
+        {
+          "id": "b",
+          "text": "It is a weak acid with a pKₐ of 8.8.",
+          "feedback": "Look at the pH half-way to the jump."
+        },
+        {
+          "id": "c",
+          "text": "It is a weak acid with a pKₐ of 5.0."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where is half-way?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8 mL is half of 16 mL. There, the pH is the pKₐ. And a jump centered above 7 shows a weak acid.",
+      "difficulty": 3.4,
+      "sources": ["curves"]
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["science.chemistry.solution-amounts", "science.chemistry.acids-buffers"],
+      "prompt": "Show what you know about a titration at the model, with no hints.",
+      "explanation": "The acid gives one H⁺, so it needs as many mmol of base: 20 × 0.175 = 3.5 mmol. With 0.100 mol/L, this is 35 mL.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "Make the glass transparent. Set the step in which the pink clouds get larger, and the base has to go in drop by drop. Look closely at the part that feels the pH in the liquid. Then work this out: a beaker holds 20 mL of an acid with 0.175 mol/L, and each molecule gives one H⁺. The base in the burette has 0.100 mol/L. Set the volume of base that uses up all the acid.",
+      "materials": [
+        {
+          "id": "test-model",
+          "name": "open",
+          "equipment": "study-model",
+          "model": "titration-setup"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the glass transparent.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which the pink clouds get larger, and the base goes in drop by drop.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "It comes before the whole liquid turns pink."
+            },
+            {
+              "id": "t-part",
+              "instruction": "Look closely at the part that feels the pH in the liquid.",
+              "action": "inspect",
+              "target": "test-model-electrode",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It stands in the liquid, and a wire leads to the meter.",
+              "find": true
+            },
+            {
+              "id": "t-base",
+              "instruction": "Set the volume of base that uses up all the acid.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "base-added",
+                "value": 35
+              },
+              "feedback": "First find the mmol of the acid."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
