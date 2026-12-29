@@ -1,7 +1,7 @@
 # Review of Genes: read, copy, edit
 
 - Verdict: passed
-- Fingerprint: b930fa6a824ff028
+- Fingerprint: b1cf97004caebb46
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/601#issuecomment-8183533243
@@ -28,9 +28,8 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No geneticist or lab safety officer has read the course.
-- `content:lint` says that a learner can pass with no right answer about inheritance. It can wait.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
 ## Later changes
 
-None.
+- 2026-12-29: the final test now asks for at least one right answer about each skill ([#1175](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1175)). Only the `parts` block was added. Each part names one skill of the course, and one right question reaches its floor. No question, answer or safety text changed. The test was played again in 3D and in the flat view, and it ends with a result for each part.

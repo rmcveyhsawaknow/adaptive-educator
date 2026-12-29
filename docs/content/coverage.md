@@ -10,14 +10,14 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | --- | --- | --- | --- | --- | --- | --- |
 | Arts | 0 of 2 | 0 of 6 | 0 of 8 | 0 of 2 | 0 of 0 | 0 of 18 |
 | Computing | 0 of 0 | 0 of 8 | 0 of 15 | 0 of 6 | 0 of 0 | 0 of 29 |
-| English | 15 of 15 | 42 of 42 | 39 of 39 | 12 of 14 | 0 of 0 | 108 of 110 |
+| English | 23 of 23 | 42 of 42 | 39 of 39 | 12 of 14 | 0 of 0 | 116 of 118 |
 | Engineering | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 75 | 0 of 75 |
 | Geography | 4 of 4 | 7 of 7 | 7 of 7 | 4 of 5 | 0 of 0 | 22 of 23 |
 | Health and care | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 21 | 0 of 21 |
-| Math | 21 of 21 | 43 of 43 | 38 of 38 | 47 of 57 | 0 of 3 | 149 of 162 |
+| Math | 26 of 26 | 43 of 43 | 38 of 38 | 47 of 57 | 0 of 3 | 154 of 167 |
 | Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 9 | 0 of 30 | 8 of 70 |
-| Science | 10 of 10 | 37 of 37 | 35 of 38 | 16 of 22 | 0 of 144 | 98 of 251 |
-| Social studies | 8 of 8 | 21 of 21 | 18 of 18 | 10 of 12 | 0 of 18 | 57 of 77 |
+| Science | 10 of 10 | 37 of 37 | 47 of 50 | 16 of 22 | 0 of 144 | 110 of 263 |
+| Social studies | 8 of 8 | 21 of 21 | 24 of 24 | 10 of 12 | 0 of 18 | 63 of 83 |
 
 ## By domain
 
@@ -31,11 +31,11 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Computing | data | 0 of 7 | 4 to 9 |
 | Computing | systems | 0 of 6 | 4 to 9 |
 | Computing | design | 0 of 5 | 5 to 9 |
-| English | foundations | 9 of 9 | K to 5 |
+| English | foundations | 11 of 11 | K to 5 |
 | English | vocabulary | 7 of 7 | K to 9 |
-| English | literature | 25 of 26 | K to 11 |
-| English | informational | 30 of 30 | 1 to 11 |
-| English | writing | 20 of 21 | 1 to 11 |
+| English | literature | 26 of 27 | K to 11 |
+| English | informational | 31 of 31 | 1 to 11 |
+| English | writing | 24 of 25 | 1 to 11 |
 | English | language | 12 of 12 | 2 to 9 |
 | English | speaking | 5 of 5 | 1 to 9 |
 | Engineering | core | 0 of 12 | 13 to 14 |
@@ -58,8 +58,8 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Health and care | records | 0 of 3 | 13 to 13 |
 | Health and care | careers | 0 of 3 | 13 to 13 |
 | Math | counting | 4 of 4 | K to K |
-| Math | operations | 15 of 15 | K to 6 |
-| Math | place-value | 17 of 17 | 1 to 6 |
+| Math | operations | 16 of 16 | K to 6 |
+| Math | place-value | 21 of 21 | 1 to 6 |
 | Math | fractions | 14 of 14 | 2 to 6 |
 | Math | measurement | 13 of 13 | 1 to 5 |
 | Math | geometry | 30 of 30 | K to 10 |
@@ -90,8 +90,8 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Science | electricity | 3 of 7 | 4 to 11 |
 | Science | energy | 5 of 5 | 4 to 11 |
 | Science | waves | 7 of 7 | 1 to 11 |
-| Science | life | 29 of 29 | K to 10 |
-| Science | earth | 26 of 27 | K to 11 |
+| Science | life | 36 of 36 | K to 10 |
+| Science | earth | 31 of 32 | K to 11 |
 | Science | practices | 7 of 7 | 2 to 10 |
 | Science | chemistry | 0 of 15 | 13 to 14 |
 | Science | physics | 0 of 15 | 13 to 13 |
@@ -105,9 +105,9 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Science | energy-systems | 0 of 21 | 13 to 14 |
 | Science | pharma | 0 of 12 | 13 to 14 |
 | Science | ecology | 0 of 18 | 13 to 14 |
-| Social studies | civics | 17 of 17 | K to 11 |
+| Social studies | civics | 21 of 21 | K to 11 |
 | Social studies | economics | 16 of 35 | 1 to 14 |
 | Social studies | history | 17 of 18 | 2 to 12 |
-| Social studies | inquiry | 7 of 7 | 4 to 10 |
+| Social studies | inquiry | 9 of 9 | 4 to 10 |
 
 `npm run content:coverage` counts the standards that the skills cite. The code lists for computing and the arts are not complete yet, and a skill may cover only part of a standard it cites. [Standards](standards.md) says what is missing.

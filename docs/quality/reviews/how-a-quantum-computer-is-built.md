@@ -1,7 +1,7 @@
 # Review of How a quantum computer is built
 
 - Verdict: passed
-- Fingerprint: 1f52cb5eced5b017
+- Fingerprint: 43662dab18afb59b
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,4 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: the test has a floor for each of its three skills, so nobody passes with nothing right on one of them. Nothing else has changed. Checked by an agent that did not write the edit, with the scoring code: one right answer on a skill reaches its floor, also with a hint, none does not, and everything right passes. In a simulation of learners who get 8 of 10 right, a floor held back fewer than 1 in 100 of those who had the pass score. The result page was looked at in another course with the same edit, not in this one.

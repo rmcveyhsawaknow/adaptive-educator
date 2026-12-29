@@ -1,10 +1,10 @@
 # Review of Measure to a thousandth
 
 - Verdict: passed
-- Fingerprint: 4af119fb9a1ee725
+- Fingerprint: bf877dcb475c49e1
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/315#issuecomment-8185782344
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/315#issuecomment-8187798503
 
 ## Points
 
@@ -35,3 +35,5 @@ The owner signed the [main safety list](https://github.com/rmcveyhsawaknow/adapt
 ## Later changes
 
 - 2026-12-29: gaps of [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. What is left is named there or under “Not checked”. In `from-bar-to-pin`, only a depth of 0.005 inch counts, the cut does not count at a wrong speed, and the speed, the guard and the depth have to stay right. The goal and a step speak of the chuck key. The new question `check-good-pins` has several right answers, and the check has floors. The lab was played at 300 and 900 turns a minute, and with the glasses off and the guard up. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. Safety sentences and hazards changed. The owner [signed them](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/315#issuecomment-8185782344) on 2026-12-29. The rest of the safety text was [signed before](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/315#issuecomment-8167490041).
+- 2026-12-29: the safety rule `stays` of [#1119](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1119) was added. In `from-bar-to-pin`, the safety glasses have to be on and the lathe has to be off at the end. In the lab, each worn item was taken off before each later step and put on again, and the lab could always be finished. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. No safety sentence has changed, so the sign-off of the owner still holds.
+- 2026-12-29: points of [#1165](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1165) were fixed. In `from-bar-to-pin`, the guard may go up after the lathe is off, and the dials no longer have to stay. The guard has to be down for the cut, and the pin has to be smooth at the last measurement. Played: the guard lifted to measure, which ends the lab. The guard lifted while the lathe runs, which is refused. A new start with the guard up, which is stopped. A second cut at 2,000 turns a minute, which burns the pin and is noticed. The summary of the check gives the right number of questions. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. Safety content changed, so the owner has to sign it.

@@ -8,7 +8,7 @@ Every number here was read from the linked source on 2026-12-28. The data set bu
 
 1. **Only named public sources.** A statistical office, an international agency, or a named industry study with its method. No number without a link and a year.
 2. **A projection is not a promise.** The US Bureau of Labor Statistics (BLS) projects ten years and says that the effect of AI is very uncertain. The app shows the source, the year and the period beside every number.
-3. **Nobody publishes job counts for 2060.** For a learner who is ten today, working life runs to about 2080. Beyond the ten-year projection the app shows long-range drivers (an aging population, electrification, infrastructure that must be renewed) with their sources, as direction and not as counts.
+3. **Nobody publishes job counts for 2060.** For a learner who is ten today, working life runs to about 2080. Beyond the ten-year projection the app shows long-range drivers (such as an aging population or electrification) with their sources, as direction and not as counts.
 4. **Growth rate and openings are different things.** Solar installers grow fastest in percent but add few jobs. Most openings come from people who retire or change jobs. The app shows both.
 5. **A field is never closed to a learner.** Need is one input beside strengths and interest. The page informs a choice and never ranks people.
 
@@ -72,7 +72,7 @@ Reading: the pure sciences grow near the average. The strong need is where a sci
 
 ## The world
 
-By 2030 employers expect 170 million new roles and 92 million displaced. Nearly 40% of the skills used at work change, and 63% of employers call the skills gap their main barrier ([World Economic Forum, Future of Jobs 2025](https://www.weforum.org/media/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/), a survey of more than 1,000 employers, so opinion and not a count). Energy figures are above. The data set should add the health worker shortfall (World Health Organization), teachers needed (UNESCO) and employment by sector (International Labour Organization). This research did not read those figures.
+By 2030 employers expect 170 million new roles and 92 million displaced. Nearly 40% of the skills used at work change, and 63% of employers call the skills gap a main barrier ([World Economic Forum, Future of Jobs 2025](https://www.weforum.org/media/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/), a survey of more than 1,000 employers, so opinion and not a count). Energy figures are above. The data set should add the health worker shortfall (World Health Organization), teachers needed (UNESCO) and employment by sector (International Labour Organization). This research did not read those figures.
 
 ## Fields with high need that the owner did not name
 

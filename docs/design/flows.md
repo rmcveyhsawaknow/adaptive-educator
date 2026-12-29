@@ -300,7 +300,7 @@ Route: `fields`, in the Paths tab. `#fields=<field>` and `#fields=industry.<indu
 - **No figure** is said in words. It never looks like low need.
 - The star of Fits you stays on under Need, so both can be read together. There is no combined score.
 - Growth and openings are different things, so the page of a field gives both. A small field can grow fast and still have few jobs.
-- **Every number** has its source, its years and one of four labels: official projection, survey, industry study, or direction only. One tap explains the labels.
+- **Every number** has its source, its years and a label: official count or projection, estimate by an agency, survey, industry study, what could happen, or direction only. One tap explains the labels.
 
 **My working years**
 

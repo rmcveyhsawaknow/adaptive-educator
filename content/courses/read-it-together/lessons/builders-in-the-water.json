@@ -1,0 +1,217 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "builders-in-the-water",
+  "title": "Builders in the water",
+  "summary": "Read about beavers, part by part.",
+  "skills": ["ela.informational.parts-and-reasons"],
+  "modalities": ["read", "listen", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-message-slow",
+        "type": "choice",
+        "skills": ["ela.literature.story-problem"],
+        "prompt": "“Snail was slow, but she did not stop. She got to the top of the hill.” What is the message?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Hills are not good for snails.",
+            "feedback": "She got to the top."
+          },
+          {
+            "id": "b",
+            "text": "Do not give up."
+          },
+          {
+            "id": "c",
+            "text": "Be as fast as you can.",
+            "feedback": "Snail was slow."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did Snail do right?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She is slow, but she goes on. So she gets there.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "intro",
+      "type": "text",
+      "title": "Not a story",
+      "body": "This text is about real animals. It has three parts. Each part has a **heading** on top that helps you."
+    },
+    {
+      "id": "p1",
+      "type": "image",
+      "title": "Part one",
+      "image": {
+        "src": "media/beaver-1.svg",
+        "alt": "The first page about beavers. Its heading is: The Dam. Read it out loud. You can hear it in a later step."
+      },
+      "sources": ["nps-glacier", "nps-indiana"]
+    },
+    {
+      "id": "p2",
+      "type": "image",
+      "title": "Part two",
+      "image": {
+        "src": "media/beaver-2.svg",
+        "alt": "The second page about beavers. Its heading is: The Pond. Read it out loud. You can hear it in a later step."
+      },
+      "sources": ["nps-indiana"]
+    },
+    {
+      "id": "p3",
+      "type": "image",
+      "title": "Part three",
+      "image": {
+        "src": "media/beaver-3.svg",
+        "alt": "The third page about beavers. Its heading is: The Home. Read it out loud. You can hear it in the next step."
+      },
+      "sources": ["nps-indiana", "nps-rocky"]
+    },
+    {
+      "id": "hear",
+      "type": "narrated",
+      "title": "Now listen",
+      "transcript": "The dam. Beavers like deep water. It keeps them safe. So they build a wall in a stream: a dam. First, they lay down rocks. Then they add sticks and mud. The pond. Now the water stops, and a pond grows. Is there a leak? They fix it right away. The home. Next, they build a home of sticks. The door is under the water. But inside, it is dry."
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "Step by step",
+      "body": "One thing leads to the next. The dam stops the water. So a pond grows. So they can build a home in it.",
+      "sources": ["ccss-ri2", "nps-glacier"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is part two about?",
+      "work": ["Look at the heading: The Pond.", "All of it tells about the pond."],
+      "answer": "It tells how the pond grows, and how they keep it."
+    },
+    {
+      "id": "try-part",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "part-for-door",
+        "type": "choice",
+        "skills": ["ela.informational.parts-and-reasons"],
+        "prompt": "You want to know where the door is. In which part do you look?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in “The Home”"
+          },
+          {
+            "id": "b",
+            "text": "in “The Dam”",
+            "feedback": "A dam is a wall. It has no door."
+          },
+          {
+            "id": "c",
+            "text": "in “The Pond”",
+            "feedback": "That part tells about the water."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What has a door?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A door belongs to a home. The text says: it is under the water.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "dam-first",
+          "type": "choice",
+          "skills": ["ela.informational.parts-and-reasons"],
+          "prompt": "What do beavers lay down first when they build a dam?",
+          "options": [
+            {
+              "id": "a",
+              "text": "mud",
+              "feedback": "That comes later."
+            },
+            {
+              "id": "b",
+              "text": "rocks"
+            },
+            {
+              "id": "c",
+              "text": "sticks",
+              "feedback": "They come after that."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look for the word “first”.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The text says: “First, they lay down rocks.”",
+          "difficulty": -2.6,
+          "sources": ["nps-indiana"]
+        },
+        {
+          "id": "no-dam",
+          "type": "choice",
+          "skills": ["ela.informational.parts-and-reasons"],
+          "prompt": "What happens to the pond if the dam breaks?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It gets deeper.",
+              "feedback": "What holds the water?"
+            },
+            {
+              "id": "b",
+              "text": "It turns into rocks.",
+              "feedback": "Water does not turn into rocks."
+            },
+            {
+              "id": "c",
+              "text": "The water runs out."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the dam do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The dam stops the water. With no dam, it runs out.",
+          "difficulty": -1.6,
+          "sources": ["nps-indiana"]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Tell someone how beavers build. Use the words first, then and next."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find out why."
+    }
+  ]
+}
