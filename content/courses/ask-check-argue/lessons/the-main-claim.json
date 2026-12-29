@@ -1,0 +1,213 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-main-claim",
+  "title": "The main claim",
+  "summary": "Say in one sentence what a history text claims.",
+  "skills": ["social-studies.history.main-claim"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "variant": "the-flag-case",
+    "bay": "flag-room"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-view",
+        "type": "choice",
+        "skills": ["social-studies.history.view-behind-source"],
+        "prompt": "A rich trader writes in 1700, “All people in this port are glad about my ships.” Why should you be careful?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ships were not yet invented.",
+            "feedback": "Were there ships in 1700?"
+          },
+          {
+            "id": "b",
+            "text": "A trader in 1700 could not write a letter.",
+            "feedback": "Did traders write?"
+          },
+          {
+            "id": "c",
+            "text": "He gains from it, and he speaks for others."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who says it, and what does this person want?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Ask the sailors and the dock workers, too.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A writer wants to tell you something",
+      "body": "You cannot read all old papers yourself. So you also read what others have written about them. Each of these writers says something that you should believe. That is the **main claim**.",
+      "sources": ["c3"]
+    },
+    {
+      "id": "text",
+      "type": "text",
+      "title": "An article in five sentences",
+      "body": "Ed Crews wrote an article about Betsy Ross. Here is what it says, in our own words. Many people know the story. But it first came up in 1870. No paper from her time backs it up. She did make flags for ships. No one can prove that she made the first flag.",
+      "sources": ["cw-crews"]
+    },
+    {
+      "id": "find",
+      "type": "text",
+      "title": "Find it",
+      "body": "What is the main claim? Not “She made flags for ships.” That is a detail. Ask: what should I believe at the *end*? “No one can prove that Betsy Ross made the first flag.” All other sentences lead there.",
+      "sources": ["cw-crews"]
+    },
+    {
+      "id": "careful",
+      "type": "text",
+      "title": "Not louder than the text",
+      "body": "Be exact. The article does *not* say, “The story is a lie.” It says that it *cannot be proved*. That is not the same. If you sum up a text, do not make it louder than it is.",
+      "sources": ["cw-crews"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "“The mill burned in 1890. The new one was built of stone. A letter says that the owner was afraid of fire. So he chose stone because of the fire.” What is the main claim?",
+      "work": [
+        "The fire, the stone, and the letter are facts that should show something.",
+        "The last sentence says what they show."
+      ],
+      "answer": "The owner chose stone because he was afraid of another fire."
+    },
+    {
+      "id": "try-claim",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "claim-of-text",
+        "type": "choice",
+        "skills": ["social-studies.history.main-claim"],
+        "prompt": "“The village had 200 houses in 1600 and 20 in 1700. Letters tell of a sickness. There was no war. It was the sickness that emptied the village. Some people moved to the coast.” Which sentence sums it up best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Some people moved to the coast.",
+            "feedback": "Do the other sentences lead to that?"
+          },
+          {
+            "id": "b",
+            "text": "A sickness made the village lose most of its people."
+          },
+          {
+            "id": "c",
+            "text": "There were many wars in 1600.",
+            "feedback": "What does the text say about war?"
+          },
+          {
+            "id": "d",
+            "text": "Letters from the year 1700 are very hard to read today.",
+            "feedback": "Does the text say that?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What should you believe at the end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The numbers and the letters all lead to this sentence.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "claim-or-detail",
+          "type": "choice",
+          "skills": ["social-studies.history.main-claim"],
+          "prompt": "“Trains made the town rich. In 1880 it had one hotel. In 1890 it had nine.” Which is the **main claim**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Trains made the town rich."
+            },
+            {
+              "id": "b",
+              "text": "In 1880 it had one hotel.",
+              "feedback": "Is that a number that shows something?"
+            },
+            {
+              "id": "c",
+              "text": "In 1890 it had nine hotels.",
+              "feedback": "Is that a number that shows something?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which sentence do the others back up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The numbers of hotels are there to show it.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "too-loud",
+          "type": "choice",
+          "skills": ["social-studies.history.main-claim"],
+          "prompt": "A writer says, “We **cannot be sure** that the ship sank in a storm.” Which sentence sums this up fairly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The ship did not sink at all.",
+              "feedback": "Does the writer say that?"
+            },
+            {
+              "id": "b",
+              "text": "The ship sank in a storm.",
+              "feedback": "Is the writer sure about that?"
+            },
+            {
+              "id": "c",
+              "text": "There was no ship at all, and the story is a lie.",
+              "feedback": "Does the writer say that?"
+            },
+            {
+              "id": "d",
+              "text": "The storm is possible, but it is not proved."
+            }
+          ],
+          "answer": "d",
+          "hints": [
+            {
+              "text": "How sure is the writer?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The writer leaves it open. A fair summary does that, too.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "One page, one sentence",
+      "problem": "Take a page of a book about history or nature. What does it want you to believe? Write one sentence.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which sentence do the others back up?", "Is your sentence louder than the text?"],
+      "answer": "“The page wants me to believe that wolves help a forest. It tells of deer that eat young trees.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you build an argument of your own."
+    }
+  ]
+}
