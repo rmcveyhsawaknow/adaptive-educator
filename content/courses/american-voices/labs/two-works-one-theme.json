@@ -1,0 +1,281 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "two-works-one-theme",
+  "minutes": 22,
+  "title": "Two works, one theme",
+  "summary": "Put the scenes of a story in order, find the turn in two works, and lay them side by side.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "ela.literature.theme-across-works",
+    "ela.literature.order-and-effect",
+    "ela.literature.more-than-it-says"
+  ],
+  "difficulty": 2.0,
+  "goal": "Compare two American stories about what people hide. Everything is on your desk.\n\n**“The Minister’s Black Veil” (Hawthorne, 1836):** One Sunday, a minister covers his face with a black veil. He never says why. The town fears him. The woman whom he was to marry leaves him. He grows old alone. On his deathbed, he says that he sees a veil on every face.\n\n**“The Story of an Hour” (Chopin, 1894):** Mrs. Mallard has a weak heart. She is told that her husband is dead. She weeps. Alone at an open window, she feels something new: she is free. She goes down the stairs. Then her husband walks in: he was never near the accident. She dies. The doctors say: of joy.\n\n1. *Order.* Lay the four small “Hour” cards on the rack “Hour” in the order of the story.\n2. *The turn.* Four cards begin with “Quote.” Put the one that shows the turn of each story on the charts “Turn: Veil” and “Turn: Hour.” Two stay on the desk.\n3. *Compare.* Three cards begin with “Point.” Put one each on the charts “Both stories,” “Only the Veil” and “Only the Hour.”\n4. *Conclude.* Three cards begin with “Theme.” Put the one that fits both stories, and that both support, on the chart “My conclusion.” Two stay on the desk.",
+  "materials": [
+    {
+      "id": "hour",
+      "name": "Rack “Hour”",
+      "equipment": "row"
+    },
+    {
+      "id": "latch",
+      "name": "Hour “Door”: A key turns in the front door.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "pane",
+      "name": "Hour “Window”: She sits at the open window.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "news",
+      "name": "Hour “News”: Her sister tells her about the accident.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "doctors",
+      "name": "Hour “Doctors”: The doctors give their reason.",
+      "equipment": "word-card"
+    },
+    {
+      "id": "turn-veil",
+      "name": "Chart “Turn: Veil”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "turn-hour",
+      "name": "Chart “Turn: Hour”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "both",
+      "name": "Chart “Both stories”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "only-veil",
+      "name": "Chart “Only the Veil”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "only-hour",
+      "name": "Chart “Only the Hour”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "conclusion",
+      "name": "Chart “My conclusion”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "q-free",
+      "name": "Quote: “free, free, free!”",
+      "equipment": "card"
+    },
+    {
+      "id": "q-visage",
+      "name": "Quote: “on every visage a Black Veil!”",
+      "equipment": "card"
+    },
+    {
+      "id": "q-tears",
+      "name": "Quote: “She wept at once”",
+      "equipment": "card"
+    },
+    {
+      "id": "q-porch",
+      "name": "Quote: “The sexton stood in the porch”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-shown",
+      "name": "Point: Everybody can see that something is hidden.",
+      "equipment": "card"
+    },
+    {
+      "id": "p-reader",
+      "name": "Point: Only the reader learns what is hidden.",
+      "equipment": "card"
+    },
+    {
+      "id": "p-wrong",
+      "name": "Point: Others do not understand the person who dies.",
+      "equipment": "card"
+    },
+    {
+      "id": "t-doctors",
+      "name": "Theme: Doctors and ministers should talk more with their patients.",
+      "equipment": "card"
+    },
+    {
+      "id": "t-know",
+      "name": "Theme: People can live side by side and not know what the other one feels.",
+      "equipment": "card"
+    },
+    {
+      "id": "t-never",
+      "name": "Theme: Whoever hides something has done something bad.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "order",
+      "title": "The order of the hour",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "lay-hour",
+          "instruction": "Lay the four “Hour” cards on the rack “Hour,” in the order of the story. Then check.",
+          "action": "set",
+          "target": "hour",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "news-pane-latch-doctors"
+          },
+          "hint": "What does she hear first? Where does she go then? Who comes? Who speaks last?",
+          "feedback": "Go through the story of the hour again: the news, then her room, then the front door, and who has the last word."
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "title": "The turn",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-visage",
+          "instruction": "Which “Quote” card shows the *turn* of the story with the veil, the line that changes what the whole story is about? Put it on the chart “Turn: Veil.”",
+          "action": "place",
+          "target": "q-visage",
+          "to": "turn-veil",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "When does the story stop being about one man?",
+          "feedback": "Read the quote on this chart once more. Does it show the turn of this story? If not, take the card off.",
+          "find": true
+        },
+        {
+          "id": "put-free",
+          "instruction": "Which “Quote” card shows the *turn* of the story of the hour, the word that changes what the news means for her? Put it on the chart “Turn: Hour.”",
+          "action": "place",
+          "target": "q-free",
+          "to": "turn-hour",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What does she whisper at the window?",
+          "feedback": "Read the quote on this chart once more. Does it show the turn of this story? If not, take the card off.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Side by side",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-both",
+          "instruction": "Which “Point” card is true of *both* stories? Think of the townspeople, and of the doctors. Put it on the chart “Both stories.”",
+          "action": "place",
+          "target": "p-wrong",
+          "to": "both",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Do the people around the minister understand him? Do the doctors understand Mrs. Mallard?",
+          "feedback": "Think of both stories. Does this happen in both, only in the story with the veil, or only in the story of the hour? Then move the card.",
+          "find": true
+        },
+        {
+          "id": "put-veil",
+          "instruction": "Which “Point” card is true *only* of the story with the veil? Put it on the chart “Only the Veil.”",
+          "action": "place",
+          "target": "p-shown",
+          "to": "only-veil",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which secret has a sign that everybody can see?",
+          "feedback": "Think of both stories. Does this happen in both, only in the story with the veil, or only in the story of the hour? Then move the card.",
+          "find": true
+        },
+        {
+          "id": "put-hour",
+          "instruction": "Which “Point” card is true *only* of the story of the hour? Put it on the chart “Only the Hour.”",
+          "action": "place",
+          "target": "p-reader",
+          "to": "only-hour",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Who was with her at the window?",
+          "feedback": "Think of both stories. Does this happen in both, only in the story with the veil, or only in the story of the hour? Then move the card.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "conclude",
+      "title": "Your conclusion",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-theme",
+          "instruction": "Which “Theme” card fits *both* stories, and is supported by both? Put it on the chart “My conclusion.”",
+          "action": "place",
+          "target": "t-know",
+          "to": "conclusion",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Try each card on the first story, and then on the second one.",
+          "feedback": "Does this sentence fit both stories? Can you point to a scene in each one that supports it? If not, take the card off.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.7
+  }
+}
