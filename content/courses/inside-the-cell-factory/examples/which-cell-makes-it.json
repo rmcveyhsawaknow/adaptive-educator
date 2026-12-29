@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "which-cell-makes-it",
+  "title": "Which cell should make the drug?",
+  "industry": "pharma-life-sciences",
+  "skills": ["science.biology.gene-expression"],
+  "scenario": "A company in India wants to make a protein as a drug. It can grow bacteria, which are cheap and fast, or cells of a mammal, which are slow and costly. It has to know what the protein needs from the ER and the Golgi.",
+  "input": {
+    "ask": "What does the protein look like?",
+    "options": [
+      {
+        "label": "Small, no sugar, one chain",
+        "result": 88,
+        "familiar": 92,
+        "says": "Bacteria do this well, and at a far lower price. So the simple way wins."
+      },
+      {
+        "label": "Small, with two bridges in the chain",
+        "result": 90,
+        "familiar": 64,
+        "says": "Many of the chains from bacteria fold badly, and have to be thrown away."
+      },
+      {
+        "label": "Large, four chains, no sugar",
+        "result": 85,
+        "familiar": 21,
+        "says": "Bacteria have no ER in which such a large protein can fold."
+      },
+      {
+        "label": "Large, needs its sugar chains",
+        "result": 83,
+        "familiar": 2,
+        "says": "Without a Golgi, there is no such sugar. Almost none of it works."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Molecules that work",
+    "unit": "%",
+    "better": "more"
+  },
+  "method": {
+    "name": "Mammal cells",
+    "about": "They fold the protein in the ER, and finish it in the Golgi, much like our own cells."
+  },
+  "familiar": {
+    "name": "Bacteria",
+    "about": "They read the same code, double in less than an hour, and grow in a cheap broth."
+  },
+  "leavesOut": [
+    "The price of the tank and the food for the cells.",
+    "How the drug is cleaned afterwards.",
+    "Germs that can get into a slow culture."
+  ],
+  "numbers": "made-up"
+}

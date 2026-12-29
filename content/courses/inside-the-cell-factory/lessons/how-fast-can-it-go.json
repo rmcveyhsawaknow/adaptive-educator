@@ -1,0 +1,389 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-fast-can-it-go",
+  "title": "How fast can it go?",
+  "summary": "Use the top speed and the half-speed point of an enzyme, and tell how a blocker works.",
+  "skills": ["science.biology.enzymes"],
+  "modalities": ["read", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-warm",
+        "type": "numeric",
+        "skills": ["science.biology.enzymes"],
+        "prompt": "At 20 °C, an enzyme makes 15 µmol in a minute. How much does it make at 40 °C, in µmol, if the rate doubles every 10 degrees and the enzyme holds?",
+        "answer": 60,
+        "unit": "µmol",
+        "hints": [
+          {
+            "text": "How many steps of 10 degrees?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two steps: 15 × 2 × 2 = 60.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "There are two steps."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-warm-easy",
+          "type": "choice",
+          "skills": ["science.biology.enzymes"],
+          "prompt": "What is left of an enzyme after the reaction?",
+          "options": [
+            {
+              "id": "a",
+              "text": "all of it, ready for the next molecule"
+            },
+            {
+              "id": "b",
+              "text": "half of it",
+              "feedback": "It is not used up at all."
+            },
+            {
+              "id": "c",
+              "text": "nothing, as it turns into product",
+              "feedback": "Only the substrate turns into product."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is an enzyme a tool or a raw material?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An enzyme is not used up.",
+          "difficulty": 1.9,
+          "sources": ["catalysis"]
+        },
+        {
+          "id": "recall-warm-hard",
+          "type": "choice",
+          "skills": ["science.biology.enzymes"],
+          "prompt": "Lemon juice keeps cut apples from turning brown. The browning needs an enzyme. What does the juice most likely do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It adds more enzyme.",
+              "feedback": "Then the apple would turn brown faster."
+            },
+            {
+              "id": "b",
+              "text": "It cools the apple.",
+              "feedback": "It is as warm as the room."
+            },
+            {
+              "id": "c",
+              "text": "Its acid takes the enzyme out of its best pH range."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is special about lemon juice?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Outside its range, an enzyme works badly or not at all.",
+          "difficulty": 2.9,
+          "sources": ["conditions"]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The busy worker",
+      "body": "One worker packs boxes. If one box comes in a minute, they wait most of the time. If ten come, they are busy. If a hundred come, they are no faster than with ten. An enzyme is just such a worker."
+    },
+    {
+      "id": "curve",
+      "type": "image",
+      "title": "Busy, busier, full",
+      "image": {
+        "src": "media/mm-curve.svg",
+        "alt": "A curve that rises fast and then levels off toward 100. A dashed line shows that it reaches half, 50, at 4 mmol/L of substrate."
+      },
+      "body": "With little substrate, twice as much gives nearly twice the rate. With a lot, nearly every enzyme is busy, and the rate comes close to a ceiling, the top speed $v_{\\text{max}}$. The concentration at which the enzyme runs at *half* its top speed is called $K_m$. Here it is 4 mmol/L.",
+      "sources": ["kinetics"]
+    },
+    {
+      "id": "mm",
+      "type": "math",
+      "title": "The rule for the curve",
+      "tex": "v = \\frac{v_{\\text{max}}\\,S}{K_m + S}",
+      "spoken": "v equals v max times S, over K m plus S.",
+      "body": "This is the **Michaelis-Menten equation**. *S* is the concentration of the substrate, and *v* the rate. A small $K_m$ means that the enzyme is already busy with little substrate. It holds on to it well.",
+      "sources": ["kinetics"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "An enzyme has a top speed of 80 µmol a minute and a half-speed point of 3 mmol/L. How fast is it at 9 mmol/L?",
+      "work": ["80 × 9 = 720.", "3 + 9 = 12.", "720 ÷ 12 = 60."],
+      "answer": "60 µmol a minute. That is three quarters of the top speed."
+    },
+    {
+      "id": "speed-check",
+      "type": "check",
+      "item": {
+        "id": "speed-now",
+        "type": "numeric",
+        "skills": ["science.biology.enzymes"],
+        "prompt": "An enzyme has a top speed of 100 µmol a minute and $K_m$ = 5 mmol/L. How fast is it at 15 mmol/L, in µmol a minute?",
+        "answer": 75,
+        "unit": "µmol/min",
+        "hints": [
+          {
+            "text": "Put the numbers into the equation.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "100 × 15 ÷ (5 + 15) = 1,500 ÷ 20 = 75.",
+        "difficulty": 2.4,
+        "sources": ["kinetics"],
+        "mistakes": [
+          {
+            "answer": 300,
+            "feedback": "Divide by the *sum* of both."
+          },
+          {
+            "answer": 25,
+            "feedback": "Put the substrate above the line."
+          },
+          {
+            "answer": 5,
+            "feedback": "Multiply by the substrate first."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "speed-easy",
+          "type": "numeric",
+          "skills": ["science.biology.enzymes"],
+          "prompt": "An enzyme has a top speed of 60 µmol a minute. How fast is it when the substrate is just at $K_m$, in µmol a minute?",
+          "answer": 30,
+          "unit": "µmol/min",
+          "hints": [
+            {
+              "text": "What does $K_m$ mean?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At this point, it runs at half its top speed.",
+          "difficulty": 1.9,
+          "sources": ["kinetics"],
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "It would need far more substrate for this."
+            }
+          ]
+        },
+        {
+          "id": "speed-hard",
+          "type": "numeric",
+          "skills": ["science.biology.enzymes"],
+          "prompt": "An enzyme has a top speed of 100 µmol a minute and $K_m$ = 8 mmol/L. At which concentration does it reach 20 µmol a minute, in mmol/L?",
+          "answer": 2,
+          "unit": "mmol/L",
+          "hints": [
+            {
+              "text": "Solve the equation for *S*.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "20 × (8 + *S*) = 100 × *S*. So 160 = 80 × *S*, and *S* = 2.",
+          "difficulty": 2.9,
+          "sources": ["kinetics"],
+          "mistakes": [
+            {
+              "answer": 1.6,
+              "feedback": "This would be right if the rate grew in step with the substrate."
+            },
+            {
+              "answer": 32,
+              "feedback": "This gives 80, not 20."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "block",
+      "type": "image",
+      "title": "A false key in the lock",
+      "image": {
+        "src": "media/blocked.svg",
+        "alt": "Two curves of the rate. The free one rises fast. The one with a blocker rises more slowly. At high substrate, both come close together."
+      },
+      "body": "An **inhibitor** slows an enzyme down. A **competitive** one looks like the substrate and sits in the active site. The two compete for the same place. So *more substrate* pushes it out again, and the top speed stays the same. The half-speed point moves up. Many drugs work this way.",
+      "sources": ["kinetics", "catalysis"]
+    },
+    {
+      "id": "other",
+      "type": "text",
+      "title": "A hand on the brake",
+      "body": "A **noncompetitive** inhibitor sits somewhere else on the enzyme, and bends it. More substrate cannot push it out. So the top speed itself falls. To tell the two apart, measure the rate with little *and* with much substrate. Does the blocker lose its grip as you add substrate? Then it is competitive.",
+      "sources": ["kinetics"]
+    },
+    {
+      "id": "block-check",
+      "type": "check",
+      "item": {
+        "id": "block-now",
+        "type": "choice",
+        "skills": ["science.biology.enzymes"],
+        "prompt": "With little substrate, blocker X leaves 40 % of the rate. With 20 times as much substrate, it leaves 83 %. What kind is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "competitive"
+          },
+          {
+            "id": "b",
+            "text": "noncompetitive",
+            "feedback": "Then more substrate would not help."
+          },
+          {
+            "id": "c",
+            "text": "none, since the enzyme works again",
+            "feedback": "It does slow the enzyme when there is little substrate."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Does more substrate help?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "More substrate pushes it out of the active site.",
+        "difficulty": 2.4,
+        "sources": ["kinetics"]
+      },
+      "others": [
+        {
+          "id": "block-easy",
+          "type": "choice",
+          "skills": ["science.biology.enzymes"],
+          "prompt": "Where does a competitive inhibitor sit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "on the substrate",
+              "feedback": "It blocks the enzyme."
+            },
+            {
+              "id": "b",
+              "text": "in the cell membrane",
+              "feedback": "It sits on the enzyme itself."
+            },
+            {
+              "id": "c",
+              "text": "in the active site"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do the two compete for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It takes the place of the substrate.",
+          "difficulty": 1.9,
+          "sources": ["kinetics"]
+        },
+        {
+          "id": "block-hard",
+          "type": "numeric",
+          "skills": ["science.biology.enzymes"],
+          "prompt": "An enzyme has a top speed of 90 µmol a minute and $K_m$ = 2 mmol/L. A competitive blocker raises the half-speed point to 6 mmol/L. How fast is it at 3 mmol/L with the blocker, in µmol a minute?",
+          "answer": 30,
+          "unit": "µmol/min",
+          "hints": [
+            {
+              "text": "Only the half-speed point changes.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "90 × 3 ÷ (6 + 3) = 30.",
+          "difficulty": 2.9,
+          "sources": ["kinetics"],
+          "mistakes": [
+            {
+              "answer": 54,
+              "feedback": "This is the rate without the blocker."
+            },
+            {
+              "answer": 45,
+              "feedback": "This is half the top speed. For that, you need 6 mmol/L."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-dose",
+        "type": "choice",
+        "skills": ["science.biology.enzymes"],
+        "prompt": "*Why* does a competitive drug work less well when the body makes more of the natural substrate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The drug is then broken down by the body faster.",
+            "feedback": "This may happen, but it is not the reason here."
+          },
+          {
+            "id": "b",
+            "text": "The enzyme grows a second active site.",
+            "feedback": "Its shape stays the same."
+          },
+          {
+            "id": "c",
+            "text": "The substrate wins the active site more often."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do the drug and the substrate share?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The two compete for one place. The one that comes more often wins more often.",
+        "difficulty": 2.4,
+        "sources": ["kinetics"]
+      }
+    },
+    {
+      "id": "yellow",
+      "type": "text",
+      "title": "Color shows the rate",
+      "body": "How do you *see* a rate? Choose an enzyme whose product has a color. A yellow product takes in violet light. A **spectrophotometer** sends such light through a small glass box, a cuvette, and measures how much is missing. This is the **absorbance**. Twice as much product gives twice the absorbance. A **blank**, a cuvette without product, sets the zero. So the glass and the water do not count.",
+      "sources": ["beer-law"]
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- The rate of an enzyme has a ceiling.\n- At $K_m$, it runs at half its top speed.\n- Competitive: sits in the active site. More substrate helps.\n- Noncompetitive: sits elsewhere. The top speed falls."
+    }
+  ]
+}
