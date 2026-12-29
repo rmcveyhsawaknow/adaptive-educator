@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-long-tunnel",
+  "title": "Will the two tunnels meet?",
+  "industry": "mining-metals",
+  "skills": ["engineering.civil.levels-angles"],
+  "scenario": "In a mine, two crews dig one tunnel from both ends. Each follows a bearing that the surveyors gave. One bearing is off by a tiny angle: 0.01 degree. That is less than the width of a coin seen from across a street.",
+  "input": {
+    "ask": "How far does this crew dig until they should meet?",
+    "options": [
+      {
+        "label": "100 m",
+        "result": 17,
+        "familiar": 17,
+        "says": "Nobody would notice this in a rough wall of rock."
+      },
+      {
+        "label": "1,000 m",
+        "result": 175,
+        "familiar": 17,
+        "says": "The track can be bent to fit, but it takes work."
+      },
+      {
+        "label": "5,000 m",
+        "result": 873,
+        "familiar": 17,
+        "says": "Almost a meter off. The tunnel must be made wider at the meeting point."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Off at the meeting point",
+    "unit": "mm"
+  },
+  "method": {
+    "name": "Multiply by the distance",
+    "about": "The error grows in step with the distance: distance times the sine of the angle."
+  },
+  "familiar": {
+    "name": "Judge by the first stretch",
+    "about": "Check the first 100 m, and expect the same small error at the end."
+  },
+  "leavesOut": [
+    "Surveyors check the bearing again and again while the crews dig.",
+    "Warm and cold air bend the light in a tunnel.",
+    "The other crew has errors of its own."
+  ],
+  "numbers": "made-up"
+}
