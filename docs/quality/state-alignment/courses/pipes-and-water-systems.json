@@ -1,6 +1,6 @@
 {
   "course": "pipes-and-water-systems",
-  "fingerprint": "38ee323be37022ce",
+  "fingerprint": "3ac14bd3239ea55b",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -30,19 +30,23 @@
       "rating": 1,
       "evidence": [
         {
-          "place": "labs/a-line-for-the-preventer#street-cut",
-          "note": "Played in code: after the right cut, the street pipe was set to 10 inches and cut again. The joint is dry, the gauge holds, and the lab ends with score 1."
+          "place": "labs/a-line-for-the-preventer#read-gauge",
+          "note": "The lab is wrong, not the text. Played in code: after the test, the street pipe was taken off, cut to 10 inches, left sharp and put back without a new test. The lab ends with score 1."
         },
         {
-          "place": "labs/a-line-for-the-preventer#open-valve",
-          "note": "Unsafe moves are caught: cutting without glasses, a sharp edge, a pipe not fully in, and moving a pipe under pressure."
+          "place": "labs/a-line-for-the-preventer#street-cut",
+          "note": "The old case is fixed: a pipe that is cut too short before the test does not pass, and the feedback names the pipe. Cutting without glasses and water on a loose pipe are stopped."
+        },
+        {
+          "place": "assessments/water-check#t-read-gauge",
+          "note": "The test does it right: a pipe or coupling that is touched after the reading needs a new reading."
         },
         {
           "place": "lessons/close-to-the-vent#plan-clean",
           "note": "To check: the key asks for a cleanout at both corners of a short drain. Some codes ask for only one within a set length. The code pages could not be opened. All other sums and keys are right."
         }
       ],
-      "improve": "Keep the length of both pipes to the end of the lab. Say that local codes may ask for only one cleanout for corners close together."
+      "improve": "Let the gauge reading of the lab end when a pipe or the coupling is changed, and keep it to the end, as the test does."
     },
     {
       "question": "S2",
@@ -144,14 +148,18 @@
       "evidence": [
         {
           "place": "labs/a-line-for-the-preventer#read-gauge",
-          "note": "The proof of a tight line stays valid after the coupling was taken off again. The lab then passes without a joined line."
+          "note": "The proof of a tight line still counts after the joint was opened and closed again, even with a pipe of the wrong length."
         },
         {
           "place": "labs/a-line-for-the-preventer#street-cut",
           "note": "The hidden ends, the real cut and a leak that shows what went wrong teach what a page cannot."
+        },
+        {
+          "place": "labs/a-line-for-the-preventer#close-valve",
+          "note": "Played: a coupling that is left off, or a valve that is open at the end, is now noticed."
         }
       ],
-      "improve": "Let the pressure test end when a pipe, the coupling or the depth changes, and say stays on it."
+      "improve": "Let the pressure test end when a pipe, the coupling or the depth changes, as the practical task already does."
     },
     {
       "question": "T5",
@@ -249,18 +257,18 @@
     },
     {
       "question": "X3",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "assessments/water-check",
-          "note": "31 points, 21.7 are needed, no floor for a skill. With every point on backflow gone, 22 points (71 percent) pass. With every question on pressure wrong, 25 (81 percent) pass."
+          "note": "Each skill has a floor of 0.3 now. With all six questions on pressure wrong, nobody passes. With all six on backflow wrong, 25 of 31 points remain, and the small task reaches that floor."
         },
         {
-          "place": "assessments/water-check#t-glasses",
-          "note": "Safety glasses are not critical. Played in code: without them the task gives 4.1 of 10 points, and the final can still be passed."
+          "place": "assessments/water-check#check-line-task",
+          "note": "Played in code: without glasses, a smooth edge, full depth, the pressure test or a closed valve at the end, the final is not passed. A pipe of the wrong length does not pass either."
         }
       ],
-      "improve": "Give each skill a floor with `parts`, first of all backflow, and mark the glasses as critical."
+      "improve": "Raise the floor for keeping water clean to 0.4, so that the small task alone is not enough. Then at least one answer on cross-connections, the air gap or the choice of a guard has to be right."
     }
   ],
   "coverage": [
@@ -409,54 +417,33 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "labs/a-line-for-the-preventer#street-cut",
-      "what": "The lab passes with a pipe that is cut far too short.",
-      "evidence": "Street pipe cut again to 10 instead of 15 5/8 inches before it was smoothed: “The joint is dry”, score 1, passed. A learner who takes the wrong pipe for the second cut can do this. The test notices it.",
+      "place": "labs/a-line-for-the-preventer#read-gauge",
+      "what": "The lab passes with a line that was changed after the pressure test and never tested again.",
+      "evidence": "After close-valve: street pipe off, cut again to 10 instead of 15 5/8 inches, not smoothed, back on the wall, pushed in. No word, score 1, safety 1, passed. The coupling can be taken off and put on again without a new test, too. The reading has no “until” in the lab, but has one in the test.",
       "serious": "fix first"
+    },
+    {
+      "role": "subject",
+      "place": "assessments/water-check#t-fall",
+      "what": "The practical task gives full marks for a drain that is set wrong after it was measured.",
+      "evidence": "Fall changed from 1/4 to 1/2 inch after t-level: all 17 steps passed. The goal asks for 1/4 inch on each foot.",
+      "serious": "can wait"
     },
     {
       "role": "teacher",
       "place": "labs/a-line-for-the-preventer#read-gauge",
-      "what": "The lab passes although the tested line was taken apart again. The goal asks for a joined line that holds the pressure.",
-      "evidence": "Played in code: after close-valve the coupling was disconnected, and the drain was then set right. Passed with 1.00 for accuracy, order and safety. The same happens when the depth goes back to 1/2 inch.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "assessments/water-check#check-line-task",
-      "what": "The practical task gives full marks for a line without its coupling, and for a valve that was opened again.",
-      "evidence": "Played in code: 17 of 17 steps counted after the coupling was taken off at the end, and also with the valve open at the end, though the goal says to close it.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "assessments/water-check#check-fall",
-      "what": "6.38 is refused, and the answer then shows the right number.",
-      "evidence": "The answer is 6.375. A learner who rounds to two places reads that all decimals are wanted, together with the number itself.",
-      "serious": "can wait"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/water-check",
-      "what": "Someone can pass the final with no point on backflow, the skill that keeps poison out of drinking water.",
-      "evidence": "6 questions and the 3-point task are lost, 22 of 31 points remain, and 21.7 are enough. The assessment has no `parts`. All six questions on pressure can be missed as well.",
+      "what": "The lab passes with a line that was never tested in its last state, and even with a pipe that is cut to the wrong length after the test.",
+      "evidence": "Played in code, guided and independent: after close-valve, the street pipe was taken off, cut to 12 inches in place of 15 5/8, and joined again, once even with its sharp edge. Passed with 1.00 for all. The coupling off and on again without a new test passes, too. The practical task does notice this.",
       "serious": "fix first"
     },
     {
       "role": "tests",
-      "place": "assessments/water-check#t-glasses",
-      "what": "A learner can pass the final without safety glasses.",
-      "evidence": "Played in code: without glasses the task gives 7 of 17 steps, 4.1 of 10 points, and the final can be passed. OSHA 1910.133 asks for eye protection against flying bits. The step is not critical.",
-      "serious": "fix first"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/water-check#check-fall",
-      "what": "The item asks for all decimals only after a wrong try.",
-      "evidence": "6.38 is refused with a note to write all decimals, but the question does not say so. 6 3/8 is accepted.",
+      "place": "assessments/water-check#check-model-task",
+      "what": "The floor for backflow is reached with the small task alone, so a learner can pass with all 6 questions on it wrong.",
+      "evidence": "The task gives 3 of the 9 points of this part, a share of 0.33, and the floor is 0.3. 25 of 31 points remain, and 21.7 are enough. Such a learner has never found a cross-connection or chosen the right guard.",
       "serious": "can wait"
     }
   ],
   "disagreements": [],
-  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1221"]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1294"]
 }
