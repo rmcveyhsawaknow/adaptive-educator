@@ -829,6 +829,31 @@ Object.assign(LABS, {
       ],
     ),
   },
+  'washing, gloves and taking them off': {
+    environment: { kind: 'science', room: 'clinic', bay: 'wash-station' },
+    lab: lab(
+      [
+        material('sink', 'hand-sink'),
+        material('rub', 'hand-rub'),
+        material('gloves', 'exam-gloves'),
+        material('bin', 'waste-bin'),
+        material('lamp', 'glow-lamp'),
+        material('patient', 'training-manikin'),
+      ],
+      [
+        step('wash', 'set', 'sink', { check: range('seconds', 15, 60) }),
+        step('put-on', 'wear', 'gloves'),
+        step('lay-arm', 'set', 'patient', { check: equals('arm', 'on-a-pillow') }),
+        step('look', 'switch-on', 'lamp', { check: equals('marks', 'on-gloves') }),
+        step('first', 'set', 'bin', { check: equals('first-glove', 'outside-at-wrist') }),
+        step('second', 'set', 'bin', { check: equals('second-glove', 'inside-the-cuff') }),
+        step('take-off', 'place', 'gloves'),
+        step('clean', 'inspect', 'bin', { check: equals('removed', 'cleanly') }),
+        step('wash-again', 'set', 'rub', { check: range('seconds', 20, 60) }),
+        step('nothing-left', 'inspect', 'lamp', { check: equals('marks', 'none') }),
+      ],
+    ),
+  },
 } satisfies typeof LABS)
 
 describe('equipment in a lab', () => {
