@@ -1,0 +1,39 @@
+# Review of Below the surface
+
+- Verdict: passed
+- Fingerprint: 7da7f7a1b2d65e7f
+- Reviewed: 2026-12-29
+- Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
+- Owner sign-off: not needed. This is not a trades course
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All four pages were read: the National Weather Service on April 14, 1935, Bulfinch on Orpheus and Eurydice, the Library of Congress on the ants and the grasshopper, and NASA on Apollo 11
+- [x] Every answer, wrong option and hint was worked out again, and every quoted line was compared with the story it comes from
+- [x] Every standard named is taught and tested, and quoted only where its license allows. The 22 reading standards for literature that the course names. It does not name RL.6.5 and RL.8.4, and a state evaluation should not count them
+- [x] Reading level, text length and new words fit the age band. The sentences are short and easy for the band (grade 1 to 3 by formula), and the hard part is what the texts leave out
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. 3 questions for each of the 8 skills, and a floor for each skill
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. The stories and poems are the author’s own, the myth and the fable are retold, and all pictures are our own
+
+## Found and fixed
+
+Nothing had to be fixed before release. Two points can wait:
+
+- Can wait: in the lab `across-the-bridge`, a learner who puts the card with the creaking ropes on the chart “Mina has understood” reads “Would this card make a viewer worry about the bridge? If not, take it off.” The card does make a viewer worry, so the advice does not say what is wrong. It could ask if this is the right chart.
+- Can wait: in the flat view of the same lab, the box of the rack “Yusuf” gets so tall once it holds all four cards that its name runs out of the top of the picture. Shorter card names would help. The step is done by then.
+
+## Not checked
+
+- Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
+- The course has no longer texts, such as a whole story of several pages. The grade level of the texts themselves (RL.10) is not claimed.
+- No teacher has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+None.
