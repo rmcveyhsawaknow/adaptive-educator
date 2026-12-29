@@ -4,6 +4,7 @@ import type { World } from '../../src/env/interaction/world'
 import type { Procedure, Step } from '../../src/env/procedure/checks'
 import { ProcedureSession } from '../../src/env/procedure/session'
 import { TaskSession } from '../../src/env/procedure/task'
+import { createWorld as science } from '../../src/env/rooms/science-lab.world'
 import { createWorld } from '../../src/env/rooms/workshop.world'
 
 const materials: Procedure['materials'] = [
@@ -314,6 +315,32 @@ describe('a critical danger in a task', () => {
     flip(world, 'on')
     expect(world.value('breaker', 'on')).toBe(false)
     expect(session.dangers).toEqual(['on'])
+  })
+
+  it('is the one that is told when two limits are passed at once', () => {
+    const board = [{ id: 'plate', name: 'Hot plate', equipment: 'hot-plate' }]
+    const world = science({ materials: board })
+    const [property, max] = ['temperature', 80]
+    const limit = (id: string, more: object) => ({
+      ...hazard,
+      id,
+      rule: { type: 'limit' as const, target: 'plate', property, max: max - 2 },
+      ...more,
+    })
+    const session = new TaskSession(world, {
+      procedure: {
+        ...procedure(
+          [step('look', 'inspect', 'plate')],
+          [limit('plain', {}), limit('hot', { critical: true })],
+        ),
+        materials: board,
+      },
+    })
+    // What follows from a deed, and not the deed itself.
+    world.addEffect(({ action }) => void (action === 'inspect' && world.setValue('plate', property, max)))
+    world.perform('inspect:plate')
+    expect(session.alarm?.id).toBe('hot')
+    expect(session.dangers).toEqual(['hot'])
   })
 
   it('is not kept when the hazard is not critical, and stays when the task is done again', () => {

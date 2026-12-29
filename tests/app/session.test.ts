@@ -126,6 +126,11 @@ it('is not passed after a critical danger, also when the learner says that it is
     completed: { floorMissed: true },
   })
   expect(finish(['bare'], true)).toMatchObject({ passed: false, dangers: [{ id: 'bare' }] })
+  // What was dangerous in an earlier try is still known when the learner comes back to it.
+  const { session } = start({ tasks: true, assessment: { ...assessment, items: [task] } })
+  session.respond({ type: 'task', passed: steps, unsafe: [steps[1]!] })
+  session.sayNotLearned()
+  expect(session.answer.response).toEqual({ type: 'task', passed: [], unsafe: [steps[1]] })
   // Only a hazard that is critical decides.
   expect(finish(['other'])).toMatchObject({ passed: true })
   expect(finish(['other']).dangers).toBeUndefined()

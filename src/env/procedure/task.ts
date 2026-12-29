@@ -272,7 +272,8 @@ export class TaskSession {
     // Looking around the room and getting ready is not an answer yet. A part of a study model is, see #look.
     if (matching.length || (!PREPARING.has(deed.action) && !(deed.action === 'place' && !deed.to)))
       this.#touched = true
-    for (const hazard of this.#hazards) {
+    // The learner reads about one of them, so a critical one comes first.
+    for (const hazard of [...this.#hazards].sort((a, b) => +!!b.critical - +!!a.critical)) {
       if (!this.#checks.isBeyond(hazard)) this.#beyond.delete(hazard.id)
       else if (!this.#beyond.has(hazard.id)) {
         this.#beyond.add(hazard.id)
