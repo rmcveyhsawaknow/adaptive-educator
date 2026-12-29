@@ -1,6 +1,6 @@
 // The screens of a lab: the goal, one step at a time, the stop at a hazard, and how it went
 // (docs/design/flows.md, 9). What the learner does happens in the room beside it.
-import type { Guidance, ProcedureSession } from '../../env/procedure/session.ts'
+import type { Feedback, Guidance, ProcedureSession } from '../../env/procedure/session.ts'
 import type { Course, Hazard, Lab } from '../../schema/content.ts'
 import { button, choices, el, note, progress, type Child } from '../../ui'
 import '../lesson/lesson.css'
@@ -58,6 +58,7 @@ export function createLabView(options: LabViewOptions): LabView {
   /** The learner listened to the goal before the start. */
   let heardGoal = false
   /** What is on the page now, so that a change of screen moves the focus and a small change does not. */
+  let told: Feedback | undefined
   let shown = ''
   let release = () => {}
   // The list of actions already reads out what happens in the room. This says what it means for the lab.
@@ -298,12 +299,15 @@ export function createLabView(options: LabViewOptions): LabView {
       const alone = session.guidance === 'independent'
       const said =
         feedback?.kind === 'miss' ||
-        (alone && feedback?.kind === 'good') ||
+        // With step by step words, the next step says that the last one was right.
+        ((alone || !changed) && feedback?.kind === 'good') ||
         // After Show me where, the focus goes to these words.
         (!wasHere && feedback?.kind === 'find')
       const miss = said ? speakable(feedback.text) : ''
       const next = changed && !alone && step ? `Next: ${speakable(step.instruction)}` : ''
-      if (miss || next) news.textContent = [miss, next].filter(Boolean).join(' ')
+      // What was said about the last try must not stay when that is over.
+      if (miss || next || feedback !== told) news.textContent = [miss, next].filter(Boolean).join(' ')
+      told = feedback
     }
     if (changed && narrate && session && !document.hidden) {
       const { alarm, result, step, guidance: level } = session
