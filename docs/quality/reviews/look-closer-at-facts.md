@@ -1,7 +1,7 @@
 # Review of A closer look at facts
 
 - Verdict: passed
-- Fingerprint: 805fb734441e4b37
+- Fingerprint: c61c24a1b413c3b7
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The point that can wait is in the [comme
 
 ## Later changes
 
-None.
+- 2026-12-29: Rechecked after [#1161](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1161) by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not a person and not the author. The changed lab was finished in 3D, and in flat view with the keyboard. The other changes are quotation marks and one sentence on the lighthouse. That a steel tower took over the light in 1935 is right. The cited page gives 1936 for it, but two other pages of the National Park Service give 1935. The comment names one to cite. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/944#issuecomment-8187644146).

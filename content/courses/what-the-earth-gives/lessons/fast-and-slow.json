@@ -1,0 +1,265 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "fast-and-slow",
+  "title": "Fast and slow",
+  "summary": "Explain how the land changes in seconds and in millions of years, and on small and large scales.",
+  "skills": ["science.earth.landscape-change"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-weather",
+        "type": "choice",
+        "skills": ["science.earth.rock-cycle"],
+        "prompt": "Wind and rain break a rock into small grains. A river carries them away. What is the *carrying away* called?",
+        "options": [
+          {
+            "id": "a",
+            "text": "melting",
+            "feedback": "Then the rock would have to get very hot."
+          },
+          {
+            "id": "b",
+            "text": "erosion"
+          },
+          {
+            "id": "c",
+            "text": "an earthquake",
+            "feedback": "The ground does not shake here."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which word is about moving the grains?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Breaking the rock and carrying it away are two steps. The second one is erosion.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One morning",
+      "body": "On the morning of May 18, 1980, Mount St. Helens in Washington was 9,677 feet high. That evening, it was about 1,300 feet lower. The top of the mountain was gone. In the same year, the Grand Canyon looked just as it did the year before. Which of the two changes more?",
+      "sources": ["usgs-helens"]
+    },
+    {
+      "id": "canyon",
+      "type": "text",
+      "title": "A mile deep",
+      "body": "Give the canyon more time. The Colorado River has carried sand and stones along for millions of years. They rub at the rock like sandpaper. In one year, you see nothing. But the canyon is now about a mile deep.",
+      "sources": ["nps-canyon"]
+    },
+    {
+      "id": "fast-slow",
+      "type": "image",
+      "title": "Time and space",
+      "image": {
+        "src": "media/fast-slow.svg",
+        "alt": "Table. A sand grain moves 1 mm in seconds. A hillside slides 1 mile in minutes. A canyon 1 mile deep, and an ocean, take millions of years."
+      },
+      "body": "Changes of the land differ in two ways: in how much **time** they take, and in how much **space**. The table shows four rough examples. Some large changes are fast, and some are slow."
+    },
+    {
+      "id": "processes",
+      "type": "text",
+      "title": "Who does the work?",
+      "body": "What does the work? Moving plates lift mountains and open oceans. Volcanoes build land and blow it away. Water, ice and wind wear it down. All of them are **processes**, which means that they go on step by step. Many work at the same place at the same time."
+    },
+    {
+      "id": "small-large",
+      "type": "text",
+      "title": "Small, but never tired",
+      "body": "A small process can do more than a large one, if it goes on for long enough. A sand grain that rubs off a bit of rock is hardly worth a look. A river that does this day and night, for millions of years, cuts a canyon.",
+      "sources": ["nps-canyon"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Two processes at once",
+      "problem": "A mountain rises by 5 mm a year, because two plates push together. Rain and ice wear 3 mm off its top each year. (The numbers are made up.) How much higher is it after a million years?",
+      "work": [
+        "Each year it gains 5 − 3 = 2 mm.",
+        "A million years: 2 mm × 1,000,000 = 2,000,000 mm.",
+        "2,000,000 mm = 2,000 m."
+      ],
+      "answer": "It is 2,000 m higher. Nobody would notice 2 mm in a year. The answer is right only if both processes go on at the same speed all the time."
+    },
+    {
+      "id": "try-scale",
+      "type": "check",
+      "title": "How fast was it?",
+      "item": {
+        "id": "which-slow",
+        "type": "choice",
+        "skills": ["science.earth.landscape-change"],
+        "prompt": "A valley has a wide, round floor. Long ago, a glacier filled it. How was this valley most likely made?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ice scraped the rock, a little each year, for thousands of years."
+          },
+          {
+            "id": "b",
+            "text": "The glacier melted in one hot summer and washed the whole valley out.",
+            "feedback": "So much rock is not moved in one summer."
+          },
+          {
+            "id": "c",
+            "text": "A strong wind blew the rock away in a few days.",
+            "feedback": "Wind moves dust and sand, but not a whole valley of rock."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How fast does ice move?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Ice moves slowly and carries stones along. Over a long time, this wears down hard rock.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "fast-one",
+          "type": "choice",
+          "skills": ["science.earth.landscape-change"],
+          "prompt": "Which change of the land is the *fastest*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A river cuts a deep canyon.",
+              "feedback": "This takes millions of years."
+            },
+            {
+              "id": "b",
+              "text": "Two continents drift apart.",
+              "feedback": "They move a few centimeters a year."
+            },
+            {
+              "id": "c",
+              "text": "A hillside slides into a lake."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one could you watch from start to end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A slide takes seconds or minutes.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "fast-start",
+          "type": "choice",
+          "skills": ["science.earth.landscape-change"],
+          "prompt": "A large slide blocked a river in one minute. Since then, the river has cut a gap through the pile, little by little. What does this place show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only fast changes matter, because the slide was so much larger than the river.",
+              "feedback": "What has the river done since then?"
+            },
+            {
+              "id": "b",
+              "text": "The river will stop flowing, because each slide ends a river for good.",
+              "feedback": "It has cut a gap."
+            },
+            {
+              "id": "c",
+              "text": "A fast change and a slow one can shape the same place, one after the other."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many processes can you find?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The slide was over in a minute. The river still works on it.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-rate",
+      "type": "check",
+      "title": "Small steps add up",
+      "item": {
+        "id": "cut-rate",
+        "type": "numeric",
+        "skills": ["science.earth.landscape-change"],
+        "prompt": "A river cuts 2 mm into the rock each year. How many *meters* deep does it cut in 50,000 years? (The numbers are made up.)",
+        "answer": 100,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "First find the millimeters. 1,000 mm are 1 m.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 mm × 50,000 = 100,000 mm, and this is 100 m.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "cut-easy",
+          "type": "numeric",
+          "skills": ["science.earth.landscape-change"],
+          "prompt": "A cliff at the sea loses 30 cm each year. How many centimeters does it lose in 10 years? (The numbers are made up.)",
+          "answer": 300,
+          "unit": "cm",
+          "hints": [
+            {
+              "text": "Multiply the loss of one year by the years.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "30 cm × 10 = 300 cm.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "cut-net",
+          "type": "numeric",
+          "skills": ["science.earth.landscape-change"],
+          "prompt": "Two plates push a hill up by 4 mm a year. Rain wears off 1 mm a year. How many *meters* higher is it after 200,000 years? (The numbers are made up.)",
+          "answer": 600,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "What is left of the 4 mm each year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 − 1 = 3 mm a year. 3 mm × 200,000 = 600,000 mm = 600 m.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "A place that you know",
+      "problem": "Choose a place that you know: a hill, a beach or a river. Which change there could happen in a day? Which one takes thousands of years?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What happens in a storm?", "What goes on all the time?"],
+      "answer": "One answer: “At our beach, one storm can take a meter of sand away. And all the time, waves rub at the cliff behind it. In a thousand years, the cliff may stand far behind the place where it is now.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The land changes, sometimes fast and sometimes slowly. But what about the air above it? Why is one place cold and another one mild, when both lie just as far north?"
+    }
+  ]
+}

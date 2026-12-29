@@ -1,0 +1,817 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "grow-sense-act-check",
+  "minutes": 30,
+  "title": "Show what you can do",
+  "summary": "Twenty-four questions about offspring, growth, senses and the brain.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "discovery-table"
+  },
+  "parts": [
+    {
+      "id": "offspring",
+      "title": "More offspring",
+      "domains": ["science.life.raise-offspring"],
+      "floor": 0.09
+    },
+    {
+      "id": "growth",
+      "title": "Genes and place",
+      "domains": ["science.life.growth-factors"],
+      "floor": 0.09
+    },
+    {
+      "id": "signals",
+      "title": "From sense to action",
+      "domains": ["science.life.sense-to-action"],
+      "floor": 0.09
+    }
+  ],
+  "items": [
+    {
+      "id": "check-behavior-step",
+      "type": "match",
+      "skills": ["science.life.raise-offspring"],
+      "prompt": "Match each behavior with the step at which it helps.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "A bird of paradise dances on a branch.",
+          "right": "finding a partner"
+        },
+        {
+          "id": "p2",
+          "left": "A crocodile guards its nest on the bank.",
+          "right": "keeping eggs safe"
+        },
+        {
+          "id": "p3",
+          "left": "A robin brings worms to its chicks.",
+          "right": "feeding the young"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What is there already: no eggs, eggs or young?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The dance draws a partner. The guard keeps hunters off. Worms let the chicks grow.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-turtle-odds",
+      "type": "choice",
+      "skills": ["science.life.raise-offspring"],
+      "prompt": "Look at the table. (The counts are made up.) Which claim fits the data?",
+      "image": {
+        "src": "media/turtles.svg",
+        "alt": "Table with made-up counts. Turtles that dig deep nests: 80 nests, 40 with young. Turtles that dig shallow nests: 60 nests, 15 with young."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Shallow nests are better, because there are fewer of them.",
+          "feedback": "Compare the shares, and not the counts."
+        },
+        {
+          "id": "b",
+          "text": "All young live in deep nests.",
+          "feedback": "40 of 80 is not all."
+        },
+        {
+          "id": "c",
+          "text": "A deep nest raises the odds of the young."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Work out the percent for each row.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40 of 80 is 50 percent. 15 of 60 is 25 percent.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-duck-reason",
+      "type": "choice",
+      "skills": ["science.life.raise-offspring"],
+      "prompt": "In a made-up study, ducks that nest on small islands have more young that live than ducks that nest on the shore. Which *reason* fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Foxes get to an island less often, so fewer eggs are eaten."
+        },
+        {
+          "id": "b",
+          "text": "Ducks that nest on islands are always the fastest swimmers on the lake.",
+          "feedback": "How would this keep the eggs safe?"
+        },
+        {
+          "id": "c",
+          "text": "The ducks like islands much more than the shore.",
+          "feedback": "What does this do for the eggs?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What could harm an egg on the shore?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A reason tells how the behavior leads to the result.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-bat-flower",
+      "type": "choice",
+      "skills": ["science.life.raise-offspring"],
+      "prompt": "A flower in the desert opens at night, is pale and large, and holds a lot of juice. Bats visit it. How does this raise the plant’s odds of offspring?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bats eat the roots of old plants and make room for new ones.",
+          "feedback": "They come for the juice."
+        },
+        {
+          "id": "b",
+          "text": "The bats carry pollen on their fur to the next flower."
+        },
+        {
+          "id": "c",
+          "text": "The juice of the flower waters its own roots.",
+          "feedback": "It is there for the visitors."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What sticks to a bat that puts its head into a flower?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The plant pays with juice, and the bat carries pollen.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-sticky-seed",
+      "type": "choice",
+      "skills": ["science.life.raise-offspring"],
+      "prompt": "Which structure helps a plant to spread its *seeds*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "deep roots that hold the plant",
+          "feedback": "They hold the plant in place."
+        },
+        {
+          "id": "b",
+          "text": "large green leaves that catch as much light as they can",
+          "feedback": "They make food."
+        },
+        {
+          "id": "c",
+          "text": "a sweet fruit that birds swallow with the seeds"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one moves the seeds to another place?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The birds drop the seeds somewhere else.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-risk-gain",
+      "type": "choice",
+      "skills": ["science.life.raise-offspring"],
+      "prompt": "A male peacock has a huge tail. It is heavy, and tigers can catch him more easily. What must be true if the tail still *raises* the number of his offspring?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Females choose males with such tails so often that it is worth the risk."
+        },
+        {
+          "id": "b",
+          "text": "Tigers are so afraid of the bright colors of his tail that they run away.",
+          "feedback": "Then it would be no risk."
+        },
+        {
+          "id": "c",
+          "text": "The tail keeps the eggs warm.",
+          "feedback": "The female sits on the eggs."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the tail cost, and what could it bring?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A structure can cost something and still pay, if it brings more offspring than it loses.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-hatch-percent",
+      "type": "numeric",
+      "skills": ["science.life.raise-offspring"],
+      "prompt": "Gulls that nest in a large group had young in 45 of 60 nests. What percent is this? (The counts are made up.)",
+      "answer": 75,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Divide the part by the whole.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "45 ÷ 60 = 0.75, and that is 75 percent.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-evidence",
+      "type": "choice",
+      "skills": ["science.life.raise-offspring"],
+      "prompt": "Claim: “Bright petals bring more insects.” Which one is *evidence* for it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bright petals are pretty.",
+          "feedback": "This is an opinion."
+        },
+        {
+          "id": "b",
+          "text": "Flowers with bright petals got 40 visits, and flowers with pale petals got 5."
+        },
+        {
+          "id": "c",
+          "text": "Insects should like bright petals, because everyone likes bright colors.",
+          "feedback": "This is a guess."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one was counted?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Evidence is something that was seen or counted. (The numbers are made up.)",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-twin-cows",
+      "type": "choice",
+      "skills": ["science.life.growth-factors"],
+      "prompt": "Two calves are twins with the *same* genes. One grows up on rich grass, and one on a poor, dry field. The first gets much heavier. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The first calf had better genes.",
+          "feedback": "They have the same genes."
+        },
+        {
+          "id": "b",
+          "text": "The environment changes how an animal grows."
+        },
+        {
+          "id": "c",
+          "text": "Genes play no part in how large an animal gets.",
+          "feedback": "These data can’t show this. The genes were the same."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is the same, and what is different?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The genes are the same, so the difference comes from the food.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-corn-water",
+      "type": "choice",
+      "skills": ["science.life.growth-factors"],
+      "prompt": "Look at the table. (The numbers are made up.) Which two fields show what *rain* does?",
+      "image": {
+        "src": "media/corn.svg",
+        "alt": "Table with made-up numbers. Field 1: corn kind X, much rain, 8 feet. Field 2: corn kind X, little rain, 5 feet. Field 3: corn kind Y, much rain, 6 feet."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1 and 2"
+        },
+        {
+          "id": "b",
+          "text": "1 and 3",
+          "feedback": "Here, the kind of corn is different."
+        },
+        {
+          "id": "c",
+          "text": "2 and 3",
+          "feedback": "Here, both rain and kind are different."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What has to be the same in both fields?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Fields 1 and 2 have the same kind of corn. Only the rain is different.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-corn-genes",
+      "type": "choice",
+      "skills": ["science.life.growth-factors"],
+      "prompt": "Look at the table. (The numbers are made up.) What do fields 1 and 3 show?",
+      "image": {
+        "src": "media/corn.svg",
+        "alt": "Table with made-up numbers. Field 1: corn kind X, much rain, 8 feet. Field 2: corn kind X, little rain, 5 feet. Field 3: corn kind Y, much rain, 6 feet."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Rain makes corn grow taller.",
+          "feedback": "Both fields get much rain."
+        },
+        {
+          "id": "b",
+          "text": "The kind of corn makes no difference, as long as there is much rain.",
+          "feedback": "Look at the heights."
+        },
+        {
+          "id": "c",
+          "text": "With the same rain, the kind of corn makes a difference, too."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is the same in fields 1 and 3?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rain is the same, and the kinds are different. So here the genes explain the difference.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-environment",
+      "type": "multi",
+      "skills": ["science.life.growth-factors"],
+      "prompt": "Which of these belong to the *environment* of a young fish? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "how warm the water is"
+        },
+        {
+          "id": "b",
+          "text": "the instructions in its cells",
+          "feedback": "These are its genes."
+        },
+        {
+          "id": "c",
+          "text": "how much food there is"
+        },
+        {
+          "id": "d",
+          "text": "how large its parents could grow",
+          "feedback": "This is in the genes that they gave."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which ones come from outside?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Warmth and food come from outside. The fish gets its genes from its parents.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-goldfish",
+      "type": "choice",
+      "skills": ["science.life.growth-factors"],
+      "prompt": "A goldfish grew up in a tiny, crowded bowl and stayed small. Its young grow up in a large, clean pond with plenty of food. What do you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The young stay as small as their parent.",
+          "feedback": "Did the bowl change the genes?"
+        },
+        {
+          "id": "b",
+          "text": "The young of such a small fish can’t live in a pond.",
+          "feedback": "They are like the young of other goldfish."
+        },
+        {
+          "id": "c",
+          "text": "The young can grow as large as other goldfish."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do the young get from their parent?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bowl kept the parent small. Its genes did not change.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-both",
+      "type": "choice",
+      "skills": ["science.life.growth-factors"],
+      "prompt": "What decides how tall a sunflower gets?",
+      "options": [
+        {
+          "id": "a",
+          "text": "only its genes",
+          "feedback": "Would it get tall in the dark?"
+        },
+        {
+          "id": "b",
+          "text": "its genes and its environment together"
+        },
+        {
+          "id": "c",
+          "text": "only the soil",
+          "feedback": "What about its kind, the light and the water?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of two things that shape growth.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Genes set limits. Light, water and soil decide how much of it the plant reaches.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-bad-test",
+      "type": "choice",
+      "skills": ["science.life.growth-factors"],
+      "prompt": "A student gives 10 beans in the sun a new fertilizer, and 10 beans in the shade none. The first group grows more. What is the *best* way to repair the test?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take 100 beans for each of the two groups, and leave the rest as it is.",
+          "feedback": "Sun and fertilizer still change together."
+        },
+        {
+          "id": "b",
+          "text": "Put both groups in the sun, and give only one the fertilizer."
+        },
+        {
+          "id": "c",
+          "text": "Give the fertilizer to both groups.",
+          "feedback": "Then you can’t see what it does."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many things are different between the groups?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the fertilizer may be different. Then a difference in growth must come from it.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-lost-water",
+      "type": "choice",
+      "skills": ["science.life.growth-factors"],
+      "prompt": "Pieces of one plant grow in five gardens and get very different heights. Which sentence is supported?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The gardens differ in something that matters for growth."
+        },
+        {
+          "id": "b",
+          "text": "The pieces have different genes.",
+          "feedback": "They come from one plant."
+        },
+        {
+          "id": "c",
+          "text": "The tallest piece must have got the most light of them all.",
+          "feedback": "It could also be water, soil or warmth. You can’t tell yet."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do you know for sure, and what is only a guess?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The genes are the same, so the place must matter. What exactly it was, the data do not say.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-eye-bright",
+      "type": "task",
+      "skills": ["science.life.sense-to-action"],
+      "prompt": "Show an action that the eye does by itself, with no hints.",
+      "explanation": "When the lamp gets brighter, the iris makes the pupil small. This is a reflex, and nobody has to decide it.",
+      "difficulty": 0.95,
+      "points": 1,
+      "sources": ["nei-eyes", "cc-pupil"],
+      "goal": "Make the model of the eye transparent. Set the step that shows a reflex of the eye, and press Check. Then look closely at the colored ring that makes the pupil small.",
+      "materials": [
+        {
+          "id": "test-eye",
+          "name": "Eye and apple",
+          "equipment": "study-model",
+          "model": "human-eye"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the model transparent.",
+              "action": "set",
+              "target": "test-eye",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings.",
+              "stays": true
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step that shows a reflex of the eye.",
+              "action": "set",
+              "target": "test-eye",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "In which step does the eye react to a change?",
+              "stays": true
+            },
+            {
+              "id": "t-iris",
+              "instruction": "Look closely at the colored ring that makes the pupil small.",
+              "action": "inspect",
+              "target": "test-eye-iris",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which part makes the pupil wide or small?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-smoke-run",
+      "type": "order",
+      "skills": ["science.life.sense-to-action"],
+      "prompt": "You smell smoke and run outside. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Particles of smoke get into the nose."
+        },
+        {
+          "id": "b",
+          "text": "Receptors turn them into a signal."
+        },
+        {
+          "id": "c",
+          "text": "A nerve carries the signal to the brain."
+        },
+        {
+          "id": "d",
+          "text": "The brain sends a signal to the legs."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What gets into the nose first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In come particles, and receptors start a signal. Out goes a signal to the muscles.",
+      "difficulty": 0.95,
+      "sources": ["nidcd-smell"]
+    },
+    {
+      "id": "check-touch-receptor",
+      "type": "choice",
+      "skills": ["science.life.sense-to-action"],
+      "prompt": "You touch an ice cube. Which part of you reacts *first*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "receptors in the skin"
+        },
+        {
+          "id": "b",
+          "text": "the memory of last winter",
+          "feedback": "It can only come after the signal."
+        },
+        {
+          "id": "c",
+          "text": "the muscles of your arm",
+          "feedback": "They get a signal later."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the ice touch?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Receptors turn the cold into a signal. All else comes after that.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-blind-spot",
+      "type": "choice",
+      "skills": ["science.life.sense-to-action"],
+      "prompt": "A camera chip can send signals straight to the *nerve* of an eye whose receptors no longer work. Why could this help the person to see something?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The chip makes the light in the room so strong that the old receptors work.",
+          "feedback": "More light does not help a retina that no longer works."
+        },
+        {
+          "id": "b",
+          "text": "The nerve can see by itself.",
+          "feedback": "It only carries signals."
+        },
+        {
+          "id": "c",
+          "text": "The brain gets signals again, and signals are what it works with."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which job is missing in this eye?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The chip takes over the job of the receptors: it turns light into signals.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-goalkeeper",
+      "type": "choice",
+      "skills": ["science.life.sense-to-action"],
+      "prompt": "After weeks of practice, a goalkeeper starts to move toward a corner before the ball gets there. What has changed most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Light gets to the eyes faster.",
+          "feedback": "Light does not change its speed."
+        },
+        {
+          "id": "b",
+          "text": "The brain has stored how players move, and uses it."
+        },
+        {
+          "id": "c",
+          "text": "The eyes now send no signal to the brain.",
+          "feedback": "Without a signal, there would be nothing to react to."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does practice change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Memories help the brain to work out sooner what will happen.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-act-memory",
+      "type": "choice",
+      "skills": ["science.life.sense-to-action"],
+      "prompt": "You smell a flower that you know from your grandmother’s garden, and you smile. Which two things did the signal lead to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a reflex and a dream",
+          "feedback": "You did not dream, and a smile here is no reflex."
+        },
+        {
+          "id": "b",
+          "text": "two new smells",
+          "feedback": "There was only one smell."
+        },
+        {
+          "id": "c",
+          "text": "a memory that came back and an action"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What came to your mind? What did your face do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The brain found something that it had kept, and it sent a signal to the muscles of the face.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-slow-link",
+      "type": "choice",
+      "skills": ["science.life.sense-to-action"],
+      "prompt": "In a test, people press a button as soon as they see a light. With a second lamp, they must first decide *which* lamp is on. They take longer. Where does the extra time most likely go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "into the way of the light to the eye",
+          "feedback": "It is the same as before."
+        },
+        {
+          "id": "b",
+          "text": "into the work of the brain"
+        },
+        {
+          "id": "c",
+          "text": "into the nerve from the eye, which gets longer",
+          "feedback": "A nerve does not get longer."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which step is different from the first test?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Eyes, nerves and hand do the same as before. Only the decision is new.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-deer",
+      "type": "choice",
+      "skills": ["science.life.sense-to-action"],
+      "prompt": "A young deer sees a car for the first time and stands still. An older deer runs off when it only *hears* a car. Which evidence would show that the older deer has *learned* this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When it was young, it did not run from this sound."
+        },
+        {
+          "id": "b",
+          "text": "Its ears are larger than those of the young deer.",
+          "feedback": "This says nothing about learning."
+        },
+        {
+          "id": "c",
+          "text": "All deer run from this sound from the day of their birth.",
+          "feedback": "Then it would not be learned."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What must be different between before and now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If it acts in another way now than it did before, something was kept in its brain.",
+      "difficulty": 1.45
+    }
+  ]
+}

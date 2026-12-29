@@ -208,7 +208,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "They hang at the gear wall."
+          "hint": "They hang at the gear wall.",
+          "stays": true
         },
         {
           "id": "load-pin",
@@ -234,8 +235,7 @@
             "value": "down"
           },
           "hint": "The guard is a setting of the lathe.",
-          "feedback": "The guard has to cover the jaws.",
-          "stays": true
+          "feedback": "The guard has to cover the jaws."
         },
         {
           "id": "set-speed",
@@ -250,8 +250,7 @@
             "unit": "turns a minute"
           },
           "hint": "100 × 4 ÷ the width in inches. Take the setting that comes close.",
-          "feedback": "Divide 400 by the width of the pin in inches. A setting close to that is fine.",
-          "stays": true
+          "feedback": "Divide 400 by the width of the pin in inches. A setting close to that is fine."
         },
         {
           "id": "set-depth",
@@ -266,8 +265,7 @@
             "unit": "in"
           },
           "hint": "How much too wide is the pin? The tool cuts on all sides.",
-          "feedback": "Take the size you want from the size now. Then divide by 2.",
-          "stays": true
+          "feedback": "Take the size you want from the size now. Then divide by 2."
         }
       ]
     },
@@ -307,6 +305,11 @@
           "given": [
             {
               "target": "machine",
+              "check": { "type": "equals", "property": "guard", "value": "down" },
+              "feedback": "The guard was up while the pin turned. Switch off the lathe and set the guard to down."
+            },
+            {
+              "target": "machine",
               "check": {
                 "type": "range",
                 "property": "spindle-speed",
@@ -328,7 +331,8 @@
             "property": "on",
             "value": false
           },
-          "feedback": "The lathe has to stand still before anyone measures."
+          "feedback": "The lathe has to stand still before anyone measures.",
+          "stays": true
         },
         {
           "id": "check-bar",
@@ -344,7 +348,14 @@
             "unit": "in"
           },
           "hint": "The micrometer shows a tenth of a thousandth.",
-          "feedback": "The limits are 0.620 and 0.630 inch. Use the micrometer on the pin that you turned."
+          "feedback": "The limits are 0.620 and 0.630 inch. Use the micrometer on the pin that you turned.",
+          "given": [
+            {
+              "target": "pin-b",
+              "check": { "type": "equals", "property": "finish", "value": "smooth" },
+              "feedback": "The last cut did not leave the pin smooth, so the speed was wrong. This pin is scrap. Start the lab again with new steel."
+            }
+          ]
         }
       ]
     }

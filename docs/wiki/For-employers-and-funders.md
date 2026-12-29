@@ -3,7 +3,7 @@ This project builds free, open training that starts with a child's first numbers
 ## Why it may matter to you
 
 - **About half of the US science and technology workforce has no bachelor's degree.** So each new field gets a technician course beside its academic ones.
-- **Employers name the skills gap as their main barrier** (63% in a 2025 survey by the World Economic Forum).
+- **Employers name the skills gap as a main barrier** (63% in a 2025 survey by the World Economic Forum).
 - **People choose work they have seen.** Many schools have dropped shop class. Here everyone can try a trade.
 
 The sources are in the [workforce research](https://github.com/rmcveyhsawaknow/adaptive-educator/blob/develop/docs/research/fields-and-workforce.md).

@@ -171,7 +171,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "They hang at the gear wall."
+          "hint": "They hang at the gear wall.",
+          "stays": true
         },
         {
           "id": "check-saw",
@@ -237,8 +238,8 @@
     },
     {
       "id": "fix-stage",
-      "title": "Cut the wrong end to size",
-      "ordered": true,
+      "title": "Mark and hold the end",
+      "ordered": false,
       "steps": [
         {
           "id": "hold-end",
@@ -267,7 +268,14 @@
           },
           "hint": "Set the place for the line first. Then use the pencil.",
           "feedback": "The plan says 11 inches. Set the place again, and draw a new line."
-        },
+        }
+      ]
+    },
+    {
+      "id": "fix-cut",
+      "title": "Cut the wrong end to size",
+      "ordered": true,
+      "steps": [
         {
           "id": "saw-end",
           "instruction": "Saw along the line.",
@@ -297,8 +305,8 @@
     },
     {
       "id": "back-stage",
-      "title": "Cut the back",
-      "ordered": true,
+      "title": "Mark and hold the back",
+      "ordered": false,
       "steps": [
         {
           "id": "hold-back",
@@ -326,7 +334,14 @@
           },
           "hint": "How many inches are 1 ft 8 in? Set the place first. Then use the pencil.",
           "feedback": "1 foot is 12 inches. Add 8, and draw a new line."
-        },
+        }
+      ]
+    },
+    {
+      "id": "back-cut",
+      "title": "Cut the back",
+      "ordered": true,
+      "steps": [
         {
           "id": "saw-back",
           "instruction": "Saw along the line.",
@@ -464,7 +479,29 @@
             "value": true
           },
           "hint": "Take the hammer, and use it on the base.",
-          "feedback": "All four boards must stand on the base first."
+          "feedback": "All four boards must stand on the base first.",
+          "given": [
+            {
+              "target": "front",
+              "check": { "type": "range", "property": "length", "min": 19.93, "max": 20.07, "unit": "in" },
+              "feedback": "The front does not have the length of the plan any more. Start the lab again with new wood, and check each cut."
+            },
+            {
+              "target": "new-board",
+              "check": { "type": "range", "property": "length", "min": 19.93, "max": 20.07, "unit": "in" },
+              "feedback": "The back does not have the length of the plan any more. Start the lab again with new wood, and check each cut."
+            },
+            {
+              "target": "left-end",
+              "check": { "type": "range", "property": "length", "min": 10.93, "max": 11.07, "unit": "in" },
+              "feedback": "The left end does not have the length of the plan any more. Start the lab again with new wood, and check each cut."
+            },
+            {
+              "target": "right-end",
+              "check": { "type": "range", "property": "length", "min": 10.93, "max": 11.07, "unit": "in" },
+              "feedback": "The right end does not have the length of the plan any more. Start the lab again with new wood, and check each cut."
+            }
+          ]
         }
       ]
     }

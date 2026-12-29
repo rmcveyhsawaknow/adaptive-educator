@@ -1,0 +1,241 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "make-a-trade",
+  "minutes": 10,
+  "title": "Make a trade",
+  "summary": "Add with blocks. Trade ten ones for a ten.",
+  "skills": [
+    "math.place-value.sums-within-1000",
+    "math.place-value.write-1000",
+    "math.place-value.steps-of-ten"
+  ],
+  "goal": "Show $125 + 16$ on the mat. Trade ten small blocks for a long one. Then make it a hundred more. Then make it ten less.",
+  "difficulty": -2.1,
+  "materials": [
+    {
+      "id": "hundred-block",
+      "name": "Flat block",
+      "equipment": "base-ten",
+      "quantity": 3,
+      "values": {
+        "cubes": 100
+      }
+    },
+    {
+      "id": "ten-block",
+      "name": "Long block",
+      "equipment": "base-ten",
+      "quantity": 4,
+      "values": {
+        "cubes": 10
+      }
+    },
+    {
+      "id": "one-block",
+      "name": "Small block",
+      "equipment": "base-ten",
+      "quantity": 11,
+      "values": {
+        "cubes": 1
+      }
+    },
+    {
+      "id": "mat",
+      "name": "Mat",
+      "equipment": "mat",
+      "only": true
+    },
+    {
+      "id": "bank",
+      "name": "Bank",
+      "equipment": "tray",
+      "only": true
+    }
+  ],
+  "stages": [
+    {
+      "id": "first",
+      "title": "Put down 125",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-hundred",
+          "instruction": "Put the hundreds of 125 on the mat.",
+          "action": "place",
+          "target": "hundred-block",
+          "to": "mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which digit is in the hundreds place?",
+          "feedback": "125 has 1 hundred. Count the flat blocks on the mat."
+        },
+        {
+          "id": "lay-tens",
+          "instruction": "Put the tens of 125 on the mat.",
+          "action": "place",
+          "target": "ten-block",
+          "to": "mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 2
+          },
+          "hint": "Which digit is in the tens place?",
+          "feedback": "125 has 2 tens. Count the long blocks on the mat."
+        },
+        {
+          "id": "lay-ones",
+          "instruction": "Put the ones of 125 on the mat.",
+          "action": "place",
+          "target": "one-block",
+          "to": "mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 5
+          },
+          "hint": "Which digit is in the ones place?",
+          "feedback": "125 has 5 ones. Count the small blocks on the mat."
+        }
+      ]
+    },
+    {
+      "id": "plus",
+      "title": "Now add 16",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "add-ten",
+          "instruction": "Add the ten of 16 to the mat.",
+          "action": "place",
+          "target": "ten-block",
+          "to": "mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 3
+          },
+          "hint": "16 is one ten and six ones.",
+          "feedback": "There were 2 tens. One more ten makes 3."
+        },
+        {
+          "id": "add-ones",
+          "instruction": "Add the ones of 16 to the mat.",
+          "action": "place",
+          "target": "one-block",
+          "to": "mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 11
+          },
+          "hint": "16 is one ten and six ones.",
+          "feedback": "There were 5 small blocks. Six more make 11."
+        }
+      ]
+    },
+    {
+      "id": "trade",
+      "title": "Trade",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "ones-to-bank",
+          "instruction": "Now there are 11 small blocks. Put enough of them in the bank to get a long block.",
+          "action": "place",
+          "target": "one-block",
+          "to": "bank",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 10
+          },
+          "hint": "How many ones make a ten?",
+          "feedback": "Ten ones make one ten. Count the small blocks in the bank.",
+          "stays": true
+        },
+        {
+          "id": "new-ten",
+          "instruction": "Take your new long block. Put it on the mat.",
+          "action": "place",
+          "target": "ten-block",
+          "to": "mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 4
+          },
+          "hint": "You gave ten ones. You get one ten.",
+          "feedback": "There were 3 long blocks. With the new one, there are 4."
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "More and less",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "hundred-more",
+          "instruction": "The mat shows 141. Now make it a hundred more.",
+          "action": "place",
+          "target": "hundred-block",
+          "to": "mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 2
+          },
+          "hint": "Which block is a hundred?",
+          "feedback": "There was 1 flat block. A hundred more makes 2.",
+          "stays": true
+        },
+        {
+          "id": "ten-less",
+          "instruction": "Now make it ten less. Put what you take off in the bank.",
+          "action": "place",
+          "target": "ten-block",
+          "to": "bank",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which block is ten?",
+          "feedback": "Ten less is one long block less. Put just one in the bank.",
+          "stays": true
+        },
+        {
+          "id": "read-mat",
+          "instruction": "Look closely at the mat. It must show 231.",
+          "action": "inspect",
+          "target": "mat",
+          "check": {
+            "type": "range",
+            "property": "total",
+            "min": 231,
+            "max": 231
+          },
+          "hint": "2 hundreds, 3 tens, 1 one.",
+          "feedback": "The mat needs 2 flat blocks, 3 long blocks and 1 small block."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 10,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-2nbt"]
+}

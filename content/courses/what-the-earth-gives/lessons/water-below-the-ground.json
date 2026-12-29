@@ -1,0 +1,266 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "water-below-the-ground",
+  "title": "Water below the ground",
+  "summary": "Explain why groundwater is found only in some places, and what happens when people pump it.",
+  "skills": ["science.earth.resource-places"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ore",
+        "type": "choice",
+        "skills": ["science.earth.resource-places"],
+        "prompt": "Oil collects only where a dense layer of rock lies above it. What does this layer do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It turns the oil into gas.",
+            "feedback": "Heat could do this."
+          },
+          {
+            "id": "b",
+            "text": "It stops the oil from moving up."
+          },
+          {
+            "id": "c",
+            "text": "It pulls the oil down from the sea.",
+            "feedback": "The oil comes from below."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which way does oil move?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Oil is light and moves up until something stops it.",
+        "difficulty": 0.45,
+        "sources": ["geo-oil"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Green circles",
+      "body": "The west of Kansas gets little rain, and there is not much water in its rivers. But from a plane, you see hundreds of green circles of corn. Where does the water come from?",
+      "sources": ["kgs-plains"]
+    },
+    {
+      "id": "aquifer",
+      "type": "text",
+      "title": "Water in the gaps",
+      "body": "It comes from below. There is no lake down there. The water sits in the small gaps between grains of sand and gravel. Rock or loose ground that holds water and lets it flow to a well is an **aquifer**.",
+      "sources": ["usgs-aquifer"]
+    },
+    {
+      "id": "where",
+      "type": "text",
+      "title": "Not everywhere",
+      "body": "Not every ground can be one. Sandstone and gravel have gaps that are joined. Water moves well through them. Granite has hardly any gaps. Clay has very many, but they are tiny and not well joined, so water hardly gets through. So one town finds water, and the next one does not.",
+      "sources": ["usgs-aquifer", "usgs-ground"]
+    },
+    {
+      "id": "recharge",
+      "type": "text",
+      "title": "Filled from above",
+      "body": "Rain and melted snow soak down and fill the aquifer again. This is called **recharge**. It depends on the place. In the dry west of Kansas, less than 1 inch of water a year gets down to the aquifer. In the middle of the state, it can be 4 to 6 inches.",
+      "sources": ["usgs-ground", "kgs-plains"]
+    },
+    {
+      "id": "ogallala",
+      "type": "text",
+      "title": "More out than in",
+      "body": "The green circles drink from the *Ogallala Aquifer*. It lies below parts of eight states, from South Dakota to Texas. From Kansas on southward, the water level is mostly going down. Farmers pump out more than the rain puts back.",
+      "sources": ["climate-ogallala"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The bathtub",
+      "problem": "A bathtub model: an aquifer holds 600 units of water. Each year, 10 units come in and 40 go out. (The numbers are made up.) How long will it last? How could it last forever?",
+      "work": [
+        "Each year it loses 40 − 10 = 30 units.",
+        "600 ÷ 30 = 20.",
+        "For it to last, no more may go out than comes in."
+      ],
+      "answer": "It lasts 20 years. If people pump only 10 units a year, it does not get any lower. In real life, the last water is also harder to pump, and wells run dry one after the other."
+    },
+    {
+      "id": "try-ground",
+      "type": "check",
+      "title": "Which ground?",
+      "item": {
+        "id": "best-ground",
+        "type": "choice",
+        "skills": ["science.earth.resource-places"],
+        "prompt": "Three towns drill wells. Below town 1 is granite, below 2 clay, and below 3 gravel. All get the same rain. Which town will most likely get the most water, and why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "town 1, because granite is hard and keeps the water in",
+            "feedback": "Granite has hardly any gaps."
+          },
+          {
+            "id": "b",
+            "text": "town 2, because clay has the most gaps of all",
+            "feedback": "They are too tiny to let the water flow."
+          },
+          {
+            "id": "c",
+            "text": "town 3, because water flows well between the stones"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which ground has large gaps that are joined?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An aquifer needs gaps that are joined.",
+        "difficulty": 0.95,
+        "sources": ["usgs-aquifer"]
+      },
+      "others": [
+        {
+          "id": "aquifer-word",
+          "type": "choice",
+          "skills": ["science.earth.resource-places"],
+          "prompt": "What is an aquifer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ground that holds water and lets it flow to a well"
+            },
+            {
+              "id": "b",
+              "text": "a lake in a cave below the ground",
+              "feedback": "The water sits in small gaps."
+            },
+            {
+              "id": "c",
+              "text": "a long pipe that brings water from a river into a city",
+              "feedback": "People build pipes."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where is the water?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Water fills the gaps between grains.",
+          "difficulty": 0.45,
+          "sources": ["usgs-aquifer"]
+        },
+        {
+          "id": "sponge-lid",
+          "type": "choice",
+          "skills": ["science.earth.resource-places"],
+          "prompt": "Rain falls on a hill. On top is a thick layer of clay. Below it is dry sandstone with many gaps. Why does the sandstone stay dry?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sandstone can’t hold water.",
+              "feedback": "It holds and moves it well."
+            },
+            {
+              "id": "b",
+              "text": "The clay hardly lets the rain through."
+            },
+            {
+              "id": "c",
+              "text": "Rain falls only on clay, and never on sandstone.",
+              "feedback": "The rain falls on the whole hill."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What must the rain pass first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is not enough to have gaps. Water must also be able to get in.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-pump",
+      "type": "check",
+      "title": "In and out",
+      "item": {
+        "id": "years-left",
+        "type": "numeric",
+        "skills": ["science.earth.resource-places"],
+        "prompt": "An aquifer holds 750 units. Each year, 20 units come in, and people pump out 50. After how many years is it empty? (The numbers are made up.)",
+        "answer": 25,
+        "unit": "years",
+        "hints": [
+          {
+            "text": "How much is lost each year?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "50 − 20 = 30 units are lost each year. 750 ÷ 30 = 25.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "loss-easy",
+          "type": "numeric",
+          "skills": ["science.earth.resource-places"],
+          "prompt": "In one year, rain adds 5 units to an aquifer, and wells take out 12. How many units does it lose? (The numbers are made up.)",
+          "answer": 7,
+          "unit": "units",
+          "hints": [
+            {
+              "text": "Out minus in.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 − 5 = 7.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "safe-pump",
+          "type": "numeric",
+          "skills": ["science.earth.resource-places"],
+          "prompt": "Rain adds 24 units a year to an aquifer. Four farms share it, and all pump the same amount. How many units may *each* farm pump, so that the water does not get lower? (The numbers are made up.)",
+          "answer": 6,
+          "unit": "units",
+          "hints": [
+            {
+              "text": "How much may go out in all?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "No more than 24 units may go out. 24 ÷ 4 = 6.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Two villages",
+      "problem": "Two villages lie side by side. One has a good well. The other one drilled twice and found nothing. Explain how this can be.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What could lie below each village?", "What does water need?"],
+      "answer": "One answer: “Below the first village there may be sand or gravel, and below the second one clay or hard rock. The same rain falls on both. But water collects only where the ground has gaps that are joined.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The Earth gives us copper, oil and water. The same Earth can also shake and flood. Can we know when?"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # Review of Ancient Egypt
 
 - Verdict: passed
-- Fingerprint: 8635bfca88f357f6
+- Fingerprint: 8de2b7c8af383a98
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -39,3 +39,4 @@
 - 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
 - 2026-12-29: steps in a lesson, the lab and the test with the model of the Great Pyramid, and new sources in place of OpenStax. Everything that changed was read again, the new sources were opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/51#issuecomment-8173296840).
 - 2026-12-29, [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1041](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041) and [#1042](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1042). What changed: the check has a floor for each skill, wrong options in the check and lessons are longer, and the lab takes no wrong labels any more. Its goal names each look that has to come first. The words about Merer's diary now say why it is strong evidence. Every new option was read as a claim. The lab was played in code with every label in every place, and the lab, the task, all lessons and the check were played in 3D and flat.
+- 2026-12-29, [#1161](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1161), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1148](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148). What changed: in the lab, “Show me where” no longer leads to the right find or label, and a lesson now explains BCE and CE. The lab was played in code with wrong labels. The lab and the lesson were played in 3D and flat.

@@ -144,7 +144,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "They hang at the gear wall."
+          "hint": "They hang at the gear wall.",
+          "stays": true
         },
         {
           "id": "lock-on",
@@ -187,7 +188,8 @@
             "unit": "V"
           },
           "hint": "Hot to neutral, and hot to ground.",
-          "feedback": "There is still voltage on the board. Check the breaker."
+          "feedback": "There is still voltage on the board. Check the breaker.",
+          "until": ["panel"]
         },
         {
           "id": "meter-again",
@@ -231,7 +233,8 @@
           "to": "board",
           "check": {
             "type": "done"
-          }
+          },
+          "stays": true
         },
         {
           "id": "connect-switch",
@@ -241,7 +244,8 @@
           "to": "board",
           "check": {
             "type": "done"
-          }
+          },
+          "stays": true
         },
         {
           "id": "choose-wire",
@@ -272,7 +276,8 @@
           "to": "board",
           "check": {
             "type": "done"
-          }
+          },
+          "stays": true
         },
         {
           "id": "window-outlet-hot",
@@ -324,7 +329,8 @@
           "to": "board",
           "check": {
             "type": "done"
-          }
+          },
+          "stays": true
         },
         {
           "id": "door-outlet-hot",
@@ -380,7 +386,9 @@
             "value": true
           },
           "hint": "Take the screwdriver.",
-          "feedback": "Some screws are still loose."
+          "feedback": "Some screws are still loose.",
+          "until": ["lamp-cable", "window-outlet", "door-outlet"],
+          "stays": true
         }
       ]
     },
@@ -496,7 +504,14 @@
             "unit": "V"
           },
           "hint": "The board shows the voltage at the lamp.",
-          "feedback": "There is still voltage from hot to ground. The light has to be off, and its switch has to be in the hot wire."
+          "feedback": "There is still voltage from hot to ground. The light has to be off, and its switch has to be in the hot wire.",
+          "given": [
+            {
+              "target": "panel",
+              "check": { "type": "equals", "property": "on", "value": true },
+              "feedback": "The breaker is off, so 0 volts says nothing about the switch. Bring the power back first."
+            }
+          ]
         },
         {
           "id": "door-still-live",
@@ -531,7 +546,8 @@
             "property": "on",
             "value": false
           },
-          "feedback": "The breaker is still on."
+          "feedback": "The breaker is still on.",
+          "stays": true
         },
         {
           "id": "last-dead",
@@ -546,7 +562,9 @@
             "max": 1,
             "unit": "V"
           },
-          "feedback": "There is still voltage on the board."
+          "feedback": "There is still voltage on the board.",
+          "until": ["panel"],
+          "stays": true
         },
         {
           "id": "last-meter",
@@ -563,6 +581,11 @@
           },
           "feedback": "The meter should show about 120 volts.",
           "given": [
+            {
+              "target": "board",
+              "check": { "type": "equals", "property": "tight", "value": true },
+              "feedback": "Something on the board is loose. With the breaker off, your lock on it and the board proved dead, put every part back and tighten every screw. Then test again."
+            },
             {
               "target": "panel",
               "check": {

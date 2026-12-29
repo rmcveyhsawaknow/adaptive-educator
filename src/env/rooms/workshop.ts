@@ -5,6 +5,7 @@ import { buildShop, placed, WALL, type Bay } from '../equipment/shop'
 import { COLOR, Kit, SAFETY, SIZE, type Vec3 } from '../look'
 import type { SceneModule } from '../registry'
 import { table } from './furniture'
+import { BUILDING_BAYS, BUILDING_VIEWS } from './workshop-building'
 import { WORKSHOP_MODELS } from './workshop-tools'
 import { SERVICE_BAYS, SERVICE_INDICATORS, SERVICE_VIEWS } from './workshop-service'
 import { TRADE_BAYS, TRADE_INDICATORS, viewTrades } from './workshop-trades'
@@ -285,6 +286,7 @@ function automotiveBay(): Bay {
 
 /** From left to right. The gear wall is in the middle, so no bay is far from it. */
 const BAYS: Record<string, () => Bay> = {
+  ...BUILDING_BAYS,
   'welding-booth': weldingBooth,
   'electrical-bench': electricalBench,
   'climate-bench': TRADE_BAYS['climate-bench']!,
@@ -310,7 +312,7 @@ export const create: SceneModule['create'] = (_context, { bay = '' }, world) => 
   })
   const { scene, camera, objects, views } = shop
   const slots = work.slots(objects, shop.slots)
-  const showTrades = viewTrades(world, objects, slots, SERVICE_VIEWS)
+  const showTrades = viewTrades(world, objects, slots, { ...SERVICE_VIEWS, ...BUILDING_VIEWS })
 
   const particles = new Particles()
   const arc = new Mesh(new SphereGeometry(0.022, 12, 8), new MeshBasicMaterial({ color: COLOR.arc }))
