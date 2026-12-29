@@ -1,7 +1,7 @@
 # Review of Maps that show why
 
 - Verdict: passed
-- Fingerprint: b389593d812c9138
+- Fingerprint: 46a4e2272fca39ef
 - Reviewed: 2026-12-29
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -36,4 +36,4 @@
 
 ## Later changes
 
-None.
+- 2026-12-29, [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). Three new drawings show places from above, and the text says that they are drawings. The goal of the lab names the order, and the thread may not make a detour. In code, each setting of the globe and the thread was changed after every step, and no wrong end passed. The lab, the lesson and the test were played in 3D and in flat view. There is still no real photo.
