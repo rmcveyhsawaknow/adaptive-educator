@@ -1,0 +1,40 @@
+# Review of Push, pull and sound
+
+- Verdict: passed
+- Fingerprint: fdd64f41ef4a0ea2
+- Reviewed: 2026-12-29
+- Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
+- Owner sign-off: not a trades course. The home activities were [approved by Ryan](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/234#issuecomment-8168618267) with the [safety list for the home activities](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/232#issuecomment-8168594059)
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages
+- [x] Every answer, wrong option, number and lab range was worked out again
+- [x] Every standard named is taught and tested, and quoted only where its license allows. K-PS2-1 and 1-PS4-1
+- [x] Reading level, text length and new words fit the age band. Grade -0.6 by Flesch-Kincaid, at most two new words in a lesson
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The labs have no hazards. [Ryan approved](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/234#issuecomment-8168618267) the [safety list for the home activities](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/232#issuecomment-8168594059). "With a grown-up" was added as Ryan chose, and nothing else on the list changed
+- [x] Assessment items cover every skill at three difficulties, and none gives away another
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner. Wrong moves were tried in every lab
+- [x] The whole course was finished in 3D. The study model `hand-drum` has its own [review](models/hand-drum.md)
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+
+## Found and fixed
+
+| Place | What was wrong | Level | Fixed in |
+| --- | --- | --- | --- |
+| Lab `push-the-box`, goal | It said that an equal push stopped the box. It only keeps a still box still | Stops release | [#849](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/849) |
+| Lesson `where-sound-comes-from`, step `highlow` | The cited page does not say which way pitch goes. The K-8 guide of NASA does | Can wait | [#849](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/849) |
+
+The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/234#issuecomment-8168587359) has the details. After the fixes, the lab `push-the-box` and lesson `where-sound-comes-from` were played again in flat view and in 3D.
+
+## Not checked
+
+- Sources were read through a tool that sums up pages, not in a browser.
+- No teacher has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+None.
