@@ -15,7 +15,7 @@
     "science.energy.energy-conversion"
   ],
   "difficulty": 2.1,
-  "sources": ["os-ohm", "os-power", "os-field", "os-induction", "os-machines"],
+  "sources": ["doe-electric", "eia-efficiency"],
   "goal": "Do parts 1 to 5 in order. The coil is on the same bench as the circuit board. The number lines are on the work table, and the generator is on its own stand.\n\n1. *Plan a circuit.* A current of 50 mA should flow through the 200-ohm resistor. Which voltage does this need? Connect the resistor to the board, set the voltage, switch on, and measure the current. Then work out the power in the resistor, in watts, and set the line “Power” to it. Switch off.\n2. *Design a lamp circuit.* The supply now gives 12 V. Criterion: the bulb must get at least 6 V. Constraint: the whole circuit may use at most 0.7 W. (The bulb alone would use 0.96 W.) First connect the bulb in series with the 200-ohm resistor. Switch on, and measure the voltage across the bulb. Then switch off, and change *one* part, so that the circuit meets both. Test it: measure the bulb again. Then work out the power of the whole circuit. Round it to tenths of a watt, and set the line “Power” to it. The bulb has 150 ohms. At the end, switch off.\n3. *Current makes a magnet.* Use the coil with an iron core and 80 turns. Look closely at it with a current of 0. Then change *only* the current, until the coil holds 6 paper clips.\n4. *A magnet makes a current.* Cut the generator open. Look closely at the part that turns and makes the field in the coils change. Set the *first* step in which the lamp is brightest. Then set the turns of the crank so that the highest voltage is 5 V.\n5. *What gets lost?* A person gives this crank 80 J of work. The lamp gets 52 J. Set the line “Efficiency” to the efficiency, in percent.",
   "materials": [
     {
@@ -314,7 +314,8 @@
             "max": 0.61
           },
           "hint": "Add the 100 ohms and the 150 ohms. Find the current, and multiply it by 12 V.",
-          "feedback": "The current is 12 ÷ 250 A. Multiply it by 12 V, and round."
+          "feedback": "The current is 12 ÷ 250 A. Multiply it by 12 V, and round.",
+          "stays": true
         },
         {
           "id": "second-test-off",
@@ -347,7 +348,8 @@
             "value": "iron"
           },
           "hint": "The core is one of the settings of the coil.",
-          "feedback": "Set the core to iron."
+          "feedback": "Set the core to iron.",
+          "stays": true
         },
         {
           "id": "eighty-turns",
@@ -360,7 +362,8 @@
             "value": 80
           },
           "hint": "The turns are one of the settings of the coil.",
-          "feedback": "The coil should have 80 turns."
+          "feedback": "The coil should have 80 turns.",
+          "stays": true
         },
         {
           "id": "no-current",
@@ -382,11 +385,12 @@
           "target": "coil",
           "check": {
             "type": "equals",
-            "property": "current",
-            "value": 1.5
+            "property": "clips",
+            "value": 6
           },
           "hint": "Raise the current step by step, and count.",
-          "feedback": "Count the clips. Are there still 80 turns, and iron inside?"
+          "feedback": "Count the clips. Is there still iron inside, and are there still 80 turns? Then you need more current, or less.",
+          "stays": true
         }
       ]
     },
@@ -464,7 +468,8 @@
             "value": 65
           },
           "hint": "Useful energy out, divided by energy in.",
-          "feedback": "Divide 52 by 80. Then write it in percent."
+          "feedback": "Divide 52 by 80. Then write it in percent.",
+          "stays": true
         }
       ]
     }
