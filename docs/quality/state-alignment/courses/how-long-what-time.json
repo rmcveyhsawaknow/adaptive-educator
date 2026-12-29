@@ -27,8 +27,12 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 3,
+      "rating": 1,
       "evidence": [
+        {
+          "place": "labs/measure-and-pay#set-hour",
+          "note": "The lab is wrong, not the text. The goal says that the clock shows 25 minutes after 8, but the lab ends as passed with the clock at 8:40 or 9:25."
+        },
         {
           "place": "lessons/hands-and-steps#cubit",
           "note": "Now says that the width of the palm was added to the forearm, and the picture shows a palm four fingers wide. This is right."
@@ -50,7 +54,7 @@
           "note": "The three new questions were worked out: graph 2, 2 boxes for cats, and a bar of 3 for birds are right. So is the sum of 18 pets."
         }
       ],
-      "improve": "Say in the text that the palm is only as wide as four fingers, because the step before uses a spread hand."
+      "improve": "Add “stays”: true to the two steps for the clock and to the one for the number line. Say in the text that the palm is only as wide as four fingers, because the step before uses a spread hand."
     },
     {
       "question": "S2",
@@ -212,10 +216,10 @@
         },
         {
           "place": "labs/measure-and-pay#set-minutes",
-          "note": "Setting 8:25 on a clock and laying coins up to 41 cents are good. The steps name nearly each coin."
+          "note": "Setting 8:25 on a clock and laying coins up to 41 cents are good. The steps name nearly each coin. But the lab accepts a wrong clock: played, the minutes were moved to 40 while the hour was set, and the lab ended as passed at 8:40."
         }
       ],
-      "improve": "Let the child slide the strip to 0 and say the number. Hide the names of the times on the wind-up clock while they are asked for."
+      "improve": "Look at the clock again before the lab ends. Let the child slide the strip to 0 and say the number. Hide the names of the times on the wind-up clock while they are asked for."
     },
     {
       "question": "T5",
@@ -641,6 +645,20 @@
   ],
   "mistakes": [
     {
+      "role": "subject",
+      "place": "labs/measure-and-pay#set-hour",
+      "what": "The lab accepts a clock with a wrong time, although the goal says what it shows at the end. The minutes are not looked at again after their step.",
+      "evidence": "Played in code: the minutes are right, then they are moved to 40 while the hour is open, an easy slip on one clock. Check says no, the hour is set to 8, and Check says Done. The lab ends as passed with 8:40. The same holds for 9:25 while paying, and for the number line at 7 and not 5, which the goal names as well. A clock and a number line do not stay by themselves, and the steps have no “stays”.",
+      "serious": "fix first"
+    },
+    {
+      "role": "teacher",
+      "place": "labs/measure-and-pay#set-minutes",
+      "what": "The lab ends as passed with a wrong time on the clock.",
+      "evidence": "Played at guided and independent: minutes 25, Done. At the step for the hour, the minutes are moved to 40, and then the hour is set to 8. The lab says Done and ends with a score of 1 at 8:40, although its goal says that the clock shows 25 minutes after 8. An hour of 3 set later passes too. The steps set-minutes and set-hour have no “stays”.",
+      "serious": "fix first"
+    },
+    {
       "role": "teacher",
       "place": "labs/measure-and-pay#measure-short",
       "what": "The lab does the measuring for the child.",
@@ -673,6 +691,6 @@
   "issues": [
     "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/883",
     "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/887",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/889"
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148"
   ]
 }

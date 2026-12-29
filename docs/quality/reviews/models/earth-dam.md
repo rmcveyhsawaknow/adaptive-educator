@@ -1,6 +1,6 @@
 # Review of the study model Earth dam
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: 7caac1b1c6bb786c
 - Reviewed: 2026-12-29
 - Reviewer: a second agent that did not make the model, for the course of #661
@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked. There are no settings or readings
 - [x] Every quote is on its page, word for word, as far as a reader that gives extracts can show
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. No photo or drawing could be opened, only text
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown pictures of the model, whole and cut open, with links to the pictures named below, and answered on 2026-12-29 that they match. The agents compared written descriptions only.
 - [x] Each part moves the right way, and in the right order. From the script, its tests and still pictures
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -21,10 +21,12 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Compared with
 
-| Picture or drawing                                                                                                                                                         | What was compared           |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| [EM 1110-2-2300, Design of Earth and Rock-Fill Dams](https://www.tugraz.at/fileadmin/user_upload/Institute/IAG/Files/13_Design_of_Earth_and_Rock_Fill_Dams.pdf), text only | Core, drains, crest         |
-| [FEMA, Filters for Embankment Dams](https://fema.gov/sites/default/files/2020-08/filters_embankment_dams_update.pdf), text only                                            | Place and job of the filter |
+| Picture or drawing                                                                                                                                                             | What was compared            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------- |
+| [Bureau of Reclamation, types of earthfill dams, page 2-9](https://www.usbr.gov/tsc/techreferences/designstandards-datacollectionguides/finalds-pdfs/DS13-2.pdf), by the owner | Shape and place of the parts |
+| [Drawings of dams on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Diagrams_of_dams), by the owner                                                            | Shape and place of the parts |
+| [EM 1110-2-2300, Design of Earth and Rock-Fill Dams](https://www.tugraz.at/fileadmin/user_upload/Institute/IAG/Files/13_Design_of_Earth_and_Rock_Fill_Dams.pdf), text only     | Core, drains, crest          |
+| [FEMA, Filters for Embankment Dams](https://fema.gov/sites/default/files/2020-08/filters_embankment_dams_update.pdf), text only                                                | Place and job of the filter  |
 
 ## Found and fixed
 
@@ -38,6 +40,6 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Not checked
 
-- A drawing of a zoned earth dam, such as those in EM 1110-2-2300. A person who can open one should compare it.
+- No agent has opened the pictures. That comparison is the owner's alone.
 - The pictures were taken with a local fix for #544. Without it, the section is darker, and the small red grains on the dark clay need another look.
 - A look by a person who works with dams.

@@ -4,7 +4,7 @@
 - Fingerprint: eb9b0271769e186a
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: not needed. This is not a trades course
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/597#issuecomment-8183532477
 
 ## Points
 

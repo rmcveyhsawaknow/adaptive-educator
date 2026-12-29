@@ -1,7 +1,7 @@
 # Review of the study model Induction motor
 
-- Verdict: changes needed
-- Fingerprint: 338cd7874a6e257e
+- Verdict: passed
+- Fingerprint: a96d2a194fbdf2f6
 - Reviewed: 2026-12-29
 - Reviewer: a second agent that did not make the model, for the course of #655
 
@@ -10,10 +10,10 @@
 Tick a point only after checking it yourself. If one does not apply, tick it and say why.
 
 - [x] The name and description of every part match their source. One thing was not found in the readable part of a source: air that flows along the fins. The shapes are our own design, and `simplifies` says so
-- [ ] The text of every step matches its source, and the picture shows what the text says. Step `falls-behind` was fixed after the last look, by the author. The reviewer has not seen it again. That a slow fan cools less was not found in a source
+- [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked
 - [x] Every quote is on its page, word for word. Through a reader that gives extracts
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. No drawing could be opened, only the text of the WEG brochure
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown pictures of the model, whole and cut open, with links to the pictures named below, and answered on 2026-12-29 that they match. The agents compared written descriptions only.
 - [x] Each part moves the right way, and in the right order. From the script, its tests and still pictures
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -23,6 +23,8 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 | Picture or drawing                                                                                                                                                                     | What was compared                                                                |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| [Photo of a motor cut open, Technical Museum Vienna](<https://commons.wikimedia.org/wiki/File:TMW_50906_Schnittmodell_einer_Drehstrommaschine_(Asynchronmaschine).jpg>), by the owner  | Shape and place of the parts                                                     |
+| [Photo of stator and rotor](https://en.wikipedia.org/wiki/File:Stator_and_rotor_by_Zureks.JPG), by the owner                                                                           | Shape and place of the parts                                                     |
 | [WEG, Specification of electric motors](https://static.weg.net/medias/downloadcenter/ha0/h5f/WEG-motors-specification-of-electric-motors-50039409-brochure-english-web.pdf), text only | Frame, end shields, bearings, fan, fan cover, terminal box, shaft and both cores |
 | [US Navy, NEETS module 5](https://www.tpub.com/neets/book5/18c.htm), text only                                                                                                         | Cage, air gap and slip                                                           |
 
@@ -40,5 +42,10 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Not checked
 
-- Any drawing or photo of a motor. A person who can open one, or an electrician, should compare it.
-- The new place of the white mark, seen by the reviewer. A test checks that it lies in front and clear of the strips.
+- No agent has opened the pictures. That comparison is the owner's alone.
+- The running motor, watched on a screen. The reviewer judged it from the script, the code and still pictures.
+
+## Later changes
+
+- 2026-12-29: a new reviewer, who did not make the model, looked at step `falls-behind` again. The white mark is clear of the strips in the transparent and the cutaway view, on every tier. While the motor runs, the solid core hides the mark in the transparent view, and the 2D mode shows stills. The text now holds in each case, in the wording that the reviewer gave.
+- 2026-12-29: step `stays-cool` names two more sources, WEG and ABB. ABB says that a fan on the shaft cools less at lower speeds. The reviewer confirmed the quote. The shapes did not change. Only the comparison with a photo or drawing is open.

@@ -1,0 +1,97 @@
+# A realistic human body
+
+Report for issue [#493](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/493), 29 December 2026.
+
+**Recommendation: build the body from BodyParts3D.** It has bones, muscles and skin that belong to one body, under a license that this project allows. A working sample, the study model `human-body`, is in this repository. Its full copy is 2.4 MB and stays inside every limit. Human Lab, which set the level of realism, has no muscles or bones of its own that can be taken over with a known license.
+
+![The five views of the sample: complete, transparent, cut open, muscles and bones](reference/study-model/images/human-body.jpg)
+
+To see it, run `npm run dev` and open `/docs/environments/reference/study-model/?model=human-body&detail=high`. No course uses it yet.
+
+## Options, best first
+
+|     | Option                                                                                                         | License, read at the source                                                                    | What it has                                                                              | Verdict                                                                                    |
+| --- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| 1   | [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/) 4.0, Database Center for Life Science, Japan | [CC BY 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) since 27 February 2025 | One man: bones, most muscles, skin, organs, vessels and nerves, one file for each        | **Use it.** The sample is made of it                                                       |
+| 2   | Shapes of our own, made with `art/study/solid.ts`                                                              | Ours                                                                                           | Whatever we make. The heart and the eye were made this way                               | Use it for what option 1 lacks. Too much work for about 200 bones and 150 pairs of muscles |
+| 3   | [MHR](https://github.com/facebookresearch/MHR), the body in Human Lab                                          | Apache 2.0                                                                                     | A skin that can take many shapes and poses, with 127 joints. No bones, muscles or organs | Keep it for later, if a body has to walk. Our muscles would not fit its skin without work  |
+| 4   | [Human Reference Atlas](https://humanatlas.io/), organs of a woman and a man                                   | CC BY 4.0 by its lists. Not confirmed file by file                                             | Good organs. Bones and muscles only in part                                              | The best start for organs of a woman's body, once its files are checked                    |
+| 5   | [NIH 3D](https://3d.nih.gov/), "Human Skeleton" 3DPX-016838                                                    | CC BY by its page                                                                              | Bones only                                                                               | Not used. The page does not say what the shapes were made from                             |
+| 6   | [Open Anatomy](https://www.openanatomy.org/)                                                                   | No clear license found on its pages                                                            | Atlases of single regions                                                                | Not used                                                                                   |
+| 7   | [Z-Anatomy](https://www.z-anatomy.com/) and [Open3DModel](https://anatomytool.org/open3dmodel)                 | CC BY-SA 4.0. Z-Anatomy also has parts that may not be sold                                    | The most complete of all, built on BodyParts3D                                           | **Not allowed.** Share-alike does not go with our [license rules](../licensing.md)         |
+
+Older copies of BodyParts3D still say "CC BY-SA 2.1 Japan". The page of the archive, the readme in the download and the license link in the files all name CC BY 4.0. Take the files only from the archive, never from another collection that has changed them.
+
+## What Human Lab is made of
+
+[Human Lab](https://github.com/ndr3svt/humanLab) loads about 35 MB. Its code is under Apache 2.0.
+
+| Part of Human Lab                             | Where it comes from                                                                                  | For this app                                                                                               |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Skin mesh, joints and the math of body shapes | Meta's MHR, Apache 2.0, made from about 7,000 scans of people                                        | Option 3 above                                                                                             |
+| Muscles and skeleton                          | Its readme names no source for shapes of muscles or bones, and MHR has none                          | Nothing can be taken                                                                                       |
+| Skin shading                                  | Its own                                                                                              | The idea is used already. `finish.ts` lets light through the edge of skin and muscle, without textures     |
+| Motion clips                                  | The motion capture database of Carnegie Mellon University. Free to use, but the data may not be sold | Not used. A few motions of our own are lighter, and can be made to show one muscle at work                 |
+| Body editor, hair simulation                  | Its own                                                                                              | Left out. They do not teach the subject                                                                    |
+| Camera tracking and a face from a photo       | MediaPipe and its own                                                                                | **Left out for privacy.** Rule P7 of [the privacy rules](../privacy.md): the app never asks for the camera |
+
+## The sample
+
+`content/models/human-body.json` has 40 parts: skin, sportswear, hair, eyes, 21 groups of muscles and 15 groups of bones. The views Muscles and Bones take off what lies above.
+
+1. `art/study/human-body-source.ts` reads the archive (137 MB, about 2,200 files), sorts the pieces by name and makes them lighter. It writes `human-body.bin.gz`, 1.3 MB, which is in the repository. It runs only when that choice changes.
+2. `art/study/human-body.ts` makes the three tiers from that file, as for every other model.
+
+| Tier                        | Download | Triangles | Draw calls | Script time per frame | Drawing without a graphics card |
+| --------------------------- | -------- | --------- | ---------- | --------------------- | ------------------------------- |
+| Low                         | 111 KB   | 9,902     | 40         | 0.1 ms                | 40 to 50 ms                     |
+| Medium                      | 556 KB   | 55,442    | 40         | 0.2 ms                | 180 to 210 ms                   |
+| High                        | 2,408 KB | 245,118   | 40         | 0.2 ms                | 400 to 440 ms                   |
+| Heart, high, for comparison | 2,885 KB | 214,821   | 21         | 0.1 to 0.3 ms         | 440 to 640 ms                   |
+
+Cut open, four more draw calls fill the cut faces. The times are from this project's build container at 900 by 900 pixels, for the model alone in its transparent and cut open views. The first view measured is left out because the machine was still warming up. The container has no graphics card, so the last column says only that the body costs about as much as the heart does. **The frame rate on a real phone or laptop is not known yet.**
+
+The target was 6 MB on the high tier. The body needs less than half, so the limit on triangles is what decides, not the download. Bones and muscles take about 177,000 of the 245,000.
+
+### What was changed
+
+- **The face is invented.** The archive was drawn from scans of one man. Both halves of the face are averaged here and the middle is smoothed. The ears and the rest of the head keep their form.
+- **He is always dressed.** The top and the shorts are a part of the model. The skin below them is cut away in the stored file, so no view and no download has it.
+- **The skin stands off by 4.5 to 8 millimeters**, on the head by 3, or a muscle or bone right below it would show through on a slow device.
+- **The low tier is coarse.** It leaves out some teeth and the smallest muscles, and its ribs and skull have few faces. It is good enough to see where things lie, not to study their form.
+
+### What is missing
+
+**Not in the archive:** the broad muscle of the back (latissimus dorsi), the straight belly muscle (rectus abdominis), the two sheets below the side belly muscle, two muscles beside the lower spine (quadratus lumborum and multifidus), the muscles of the face and of chewing, the short extensor of the toes, the tailbone, the ear bones, and the cartilage of ribs 8 to 10.
+
+**In the archive, but left out:**
+
+- Small and deep: the thin sheet at the front of the neck (platysma), the muscles right in front of and behind the upper spine, the short ones from one vertebra to the next, the bone in the throat with its muscles, and the muscles of the eyes
+- The muscles that close the bottom of the pelvis, and everything that has to do with reproduction
+
+The model tells the learner in plain words what it lacks.
+
+No nurse, doctor or anatomy teacher has looked at it.
+
+## What is shown to whom
+
+This follows [the art direction](../design/art-direction.md#bodies-and-people).
+
+| Grade band           | From this body                | Needed first                                                   |
+| -------------------- | ----------------------------- | -------------------------------------------------------------- |
+| K to 2               | The dressed body from outside | A copy without the other views                                 |
+| 3 to 5               | The same, and the bones       | A copy with bones only. The view Muscles is for grade 6 and up |
+| 6 and up, and adults | All five views                | The missing muscles, and the review of the model               |
+
+The model has one set of views for everyone, so a course for younger learners must not use `human-body` as it is.
+
+## Next steps
+
+1. [#1136](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1136): add the muscles that the source lacks
+2. [#1137](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1137): a skeleton and an outside view for younger learners
+3. [#1138](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1138): show a muscle pair at work
+4. [#1139](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1139): organs as a layer, from the same source
+5. [#1140](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1140): a second body, of a woman
+6. [#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141): Review the study model human-body, with someone who teaches or works with anatomy
+
+The choice of one fixed person, dressed, without camera or editor, was made in the plan. A body that shows reproductive organs still needs the owner's decision.

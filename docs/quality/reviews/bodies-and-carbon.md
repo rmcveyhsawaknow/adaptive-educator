@@ -1,7 +1,7 @@
 # Review of Balance in bodies and ecosystems
 
 - Verdict: passed
-- Fingerprint: e7c4bca78a147671
+- Fingerprint: 41cb3101fed3c6a0
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -14,7 +14,7 @@
 - [x] Reading level, text length and new words fit the age band. Grade 0.6 to 3.2 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
-- [x] Assessment items cover every skill at three difficulties, and none gives away another. Fourteen and 13 questions for the two skills, and a task
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. Thirteen to fifteen questions for each skill, the task included
 - [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
 - [x] The whole course was finished in 3D
 - [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: corrections after the state evaluation. Every change was read again and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/299#issuecomment-8183681400).

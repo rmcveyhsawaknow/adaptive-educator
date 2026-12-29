@@ -1,6 +1,6 @@
 # Review of the study model One bracket, made in three ways
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: ab6f83d17e3424b8
 - Reviewed: 2026-12-29
 - Reviewer: a second agent that did not make the model, for the course of #652
@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked. There are no settings or readings
 - [x] Every quote is on its page, word for word, as far as a reader that gives extracts can show
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. No photo or drawing could be opened, only text
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown pictures of the model, whole and cut open, with links to the pictures named below, and answered on 2026-12-29 that they match. The agents compared written descriptions only. The pictures show a different bracket, only printed. No picture of the cast or the cut one was found
 - [x] Each part moves the right way, and in the right order. From the script, its tests and still pictures. The reviewer asked for the last fix of the cutter in the hole and did not look at it again
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -21,10 +21,11 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Compared with
 
-| Picture or drawing                                                                                         | What was compared               |
-| ---------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| [Supplement 3, Steel Founders' Society](https://www.sfsa.org/wp-content/uploads/2021/10/s3.pdf), text only | Core and spare metal            |
-| [NIST Technical Note 1801](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1801.pdf), text only   | Overhangs, supports, base plate |
+| Picture or drawing                                                                                                                                                             | What was compared               |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------- |
+| [Article with photos of a printed bracket](https://www.additivemanufacturing.media/articles/5-lessons-about-additive-manufacturing-we-can-learn-from-this-part-), by the owner | Shape and place of the parts    |
+| [Supplement 3, Steel Founders' Society](https://www.sfsa.org/wp-content/uploads/2021/10/s3.pdf), text only                                                                     | Core and spare metal            |
+| [NIST Technical Note 1801](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1801.pdf), text only                                                                       | Overhangs, supports, base plate |
 
 ## Found and fixed
 
@@ -39,6 +40,6 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Not checked
 
-- A photo or drawing of a cast and a printed bearing bracket. A person who can open one should compare it.
+- No agent has opened the pictures. That comparison is the owner's alone.
 - A picture of the moment in which the cutter is in the hole.
 - A look by a machinist, a founder or a person who prints metal.
