@@ -1,6 +1,7 @@
 import { readContentFolder } from '../../scripts/content-files'
 import { letterOf } from '../../src/env/equipment/arranging'
 import type { World } from '../../src/env/interaction/world'
+import { StepChecks } from '../../src/env/procedure/checks'
 import { ProcedureSession } from '../../src/env/procedure/session'
 import { TaskSession } from '../../src/env/procedure/task'
 import { openWorld, placeFor, roomFor } from '../../src/env/registry'
@@ -126,7 +127,8 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
     const place = world.placeOf(id)
     return place.at === 'on' && place.id === row
   }
-  for (const { id } of world.things.filter(({ id }) => onRow(id))) {
+  const lay = world.things.filter(({ id }) => onRow(id))
+  for (const { id } of lay) {
     take(id)
     world.perform(`put-back:${id}`)
   }
@@ -140,7 +142,10 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
       ? Array<string>(Number(value)).fill('')
       : `${value}`.split(property === 'spells' ? '' : '-')
   for (const part of wanted) {
-    const next = fits.find(
+    // The kind that lay here comes first, and what lies on another row stays there.
+    const free = fits.filter(({ id }) => world.placeOf(id).at !== 'on')
+    const alike = free.filter(({ equipment }) => lay.some((piece) => piece.equipment === equipment))
+    const next = [...alike, ...free, ...fits].find(
       ({ id, equipment, values, material }) =>
         !onRow(id) &&
         (part === '' ||
@@ -403,12 +408,53 @@ export function studyIn(materials: Lab['materials']): StudyRequest | undefined {
   return shown && model && { id: shown.id, name: shown.name, model, media: (file) => file }
 }
 
-/** Plays a lab or a practical task from start to end, by its steps. Returns everything that went wrong. */
+/** Sets what a step has set to something wrong. Returns how to put it right again. */
+function slip(world: World, { target, check }: ProcedureStep): () => void {
+  const { controls = [], equipment } = world.thing(target)
+  if (['row', 'timeline', 'gallery-wall'].includes(equipment ?? '')) {
+    const card = world.things.find(({ id }) => {
+      const place = world.placeOf(id)
+      return place.at === 'on' && place.id === target
+    })!.id
+    world.pointAt(target)
+    if (world.held) world.perform(`put-back:${world.held}`)
+    world.perform(`pick-up:${card}`)
+    world.perform(`put-back:${card}`)
+    return () => {
+      world.pointAt(target)
+      if (equipment !== 'gallery-wall' || ('property' in check && check.property === 'order'))
+        layRow(world, target, check)
+      else hangBalanced(world, target)
+    }
+  }
+  const property = 'property' in check ? check.property : ''
+  const numbers = controls.filter((control) => control.type === 'number')
+  const own = numbers.filter((control) => control.property === property)
+  const before = world.value(target, property)
+  const set = (name: string, value: number) => {
+    world.pointAt(target)
+    world.set(target, name, value)
+  }
+  // An area, for example, follows from several settings, and not every one of them is free.
+  for (const control of own.length ? own : numbers) {
+    const right = world.value(target, control.property) as number
+    set(control.property, right === control.min ? control.max : control.min)
+    if (world.value(target, property) !== before) return () => set(control.property, right)
+    set(control.property, right)
+  }
+  throw new Error(`nothing changes ${property} of ${target}`)
+}
+
+/**
+ * Plays a lab or a practical task from start to end, by its steps. Returns everything that went wrong. After the step
+ * `slipAfter`, the learner changes what it has set by mistake, just before the last step.
+ */
 export async function play(
   course: Pick<Course, 'id' | 'environment'>,
   lab: Pick<Lab, 'goal' | 'materials' | 'stages' | 'hazards'>,
   place: Lab['place'],
   space: 'shared' | 'private',
+  slipAfter?: string,
 ) {
   const journey = library.journeys.get(place?.journey ?? course.environment.journey ?? '')
   const { environment, ...request } = placeFor(
@@ -440,6 +486,12 @@ export async function play(
   const task = new TaskSession(world, { procedure: { ...lab, stages } })
   session.begin()
   const asked = lab.stages.flatMap(({ steps }) => steps)
+  // What is drawn has to be right at the end, although no step says so.
+  const checks = new StepChecks(world, asked)
+  const drawn = asked.filter((step) => step.stays === undefined && checks.stays(step)).map(({ id }) => id)
+  const slipped = asked.find(({ id }) => id === slipAfter)
+  let putRight = () => {}
+  let isOver = false
   for (const [index, step] of stages.flatMap(({ steps }) => steps).entries()) {
     const problem = doStep(world, session, step, piecesOf(lab.materials, step.target))
     const { check } = asked[index]!
@@ -448,9 +500,27 @@ export async function play(
     else if (problem || !session.isDone(step.id))
       problems.push(`${step.id}: ${problem ?? session.feedback?.text ?? 'not done'}`)
     if (problems.length) break
+    if (!slipped || index !== Math.max(asked.indexOf(slipped), asked.length - 2)) continue
+    // The Check of the last step ends a lab. A task goes on until the learner hands it in.
+    isOver = session.result !== undefined
+    putRight = slip(world, slipped)
+  }
+  if (slipped) {
+    const passed = () => session.result?.passed === true
+    // A look at the same drawing can be the last step, and notices it as well. Otherwise the step opens again.
+    const last = asked.at(-1)!
+    const isSeen = problems.length > 0 && last.action === 'inspect' && last.target === slipped.target
+    const isOpen = !problems.length && !passed() && !session.isDone(slipped.id)
+    const noticed = (isOver || isSeen || isOpen) && !task.passed.includes(slipped.id)
+    if (!problems.length && !isOver) {
+      putRight()
+      session.check()
+      if (!passed()) problems.push('does not end after it was put right')
+    }
+    return { problems, missing, passed: task.passed, drawn, noticed }
   }
   if (!problems.length && !(session.result?.accuracy === 1 && session.result.safety === 1))
     problems.push(`ends with ${JSON.stringify(session.result)}`)
   // What an assessment would count, which gives no hints and takes a setting only once the learner goes on.
-  return { problems, missing, passed: task.passed }
+  return { problems, missing, passed: task.passed, drawn, noticed: false }
 }

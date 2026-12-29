@@ -424,6 +424,8 @@ Counters come from one pile, so a learner can take one from a box that was right
 }
 ```
 
+- **A drawing or a row of cards stays by itself.** What a step sets on a `bar-chart`, `graph-board`, `tile-grid`, `grid-board`, `row`, `timeline` or `gallery-wall` has to be right at the end without `stays`, because the learner can change a bar by mistake while working on the next one. When a later step sets the same thing again, only the last one stays, and on a row any later step lays a new one. A step that asks for something worked out from several settings, such as an `area`, does not stay when a later step sets one of them, and the other way around. Say `"stays": false` when the learner may change it afterwards, such as a bar that shows a trial.
+- Number lines, study models and dials do not stay by themselves. They mostly answer one question, and then the next.
 - Use it when the same pieces go to several places, when more pieces could be added after the step was done, or when a card says that its number is right (`matches`).
 - When something is put on a thing that was right and is not any more, the learner reads it at once. This is no wrong try. What was taken away is told at the end, because the learner may be on the way with it.
 - The lab ends only when all these steps are right at the same time. A step that is not opens again, and a setting then waits for Check.
