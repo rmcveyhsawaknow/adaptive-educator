@@ -92,14 +92,15 @@ No nurse, doctor or anatomy teacher has looked at it.
 
 This follows [the art direction](../design/art-direction.md#bodies-and-people).
 
-| Grade band           | Model            | What it shows                                                                     |
-| -------------------- | ---------------- | --------------------------------------------------------------------------------- |
-| K to 2               | None yet         | See below                                                                         |
-| 3 to 5               | `body-and-bones` | The dressed body and its bones, in shorter and plainer words. No muscles anywhere |
-| 6 and up, and adults | `human-body`     | All five views                                                                    |
-| 6 and up, and adults | `bending-arm`    | One arm, with its skin, muscles and bones                                         |
+| Grade band           | Model             | What it shows                                                                     |
+| -------------------- | ----------------- | --------------------------------------------------------------------------------- |
+| K to 2               | None yet          | See below                                                                         |
+| 3 to 5               | `body-and-bones`  | The dressed body and its bones, in shorter and plainer words. No muscles anywhere |
+| 6 and up, and adults | `human-body`      | All five views                                                                    |
+| 6 and up, and adults | `body-and-organs` | The dressed body, its bones and its organs. No muscles but the diaphragm          |
+| 6 and up, and adults | `bending-arm`     | One arm, with its skin, muscles and bones                                         |
 
-A model has one set of views and texts for everyone, so a course for grades 3 to 5 must use `body-and-bones`. None of the three has had its review ([#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141)), so a course that uses one cannot be published yet.
+A model has one set of views and texts for everyone, so a course for grades 3 to 5 must use `body-and-bones`. None of the four models has had its review ([#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141)), so a course that uses one cannot be published yet.
 
 **`body-and-bones`** ([#1137](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1137)) is made by `art/study/body-and-bones.ts` from the same `human-body.bin.gz`. Without the muscles there is room for finer bones on slow devices, and three more parts can be told apart: the breastbone with its cartilage, the collarbones and the shoulder blades. It has 19 parts and draw calls.
 
@@ -133,10 +134,33 @@ These numbers come from the shapes, not from measurements in a real arm, and nob
 | Medium | 1,028 KB | 57,167    | 17         |
 | High   | 1,874 KB | 110,543   | 17         |
 
+## The organs
+
+`body-and-organs` ([#1139](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1139)) shows where the organs lie. It has 36 parts: the four of the outside, seven of bones, and 25 organs and vessels.
+
+![The body from the front: transparent, organs, and deep organs](reference/study-model/images/body-and-organs.jpg)
+
+| Tier   | Download | Triangles | Draw calls |
+| ------ | -------- | --------- | ---------- |
+| Low    | 108 KB   | 9,971     | 36         |
+| Medium | 590 KB   | 58,582    | 36         |
+| High   | 2,176 KB | 220,076   | 36         |
+
+**It is a model of its own.** `human-body` already has the 40 parts and draw calls that a study model may have, and its muscles take most of its triangles.
+
+1. `art/study/human-organs-source.ts` reads the archive, sorts the pieces by name (`human-organs-parts.ts`) and writes `human-organs.bin.gz`, 0.9 MB. The skin and the bones come from `human-body.bin.gz`.
+2. `art/study/body-and-organs.ts` makes the three tiers.
+
+- **The lungs are our own.** The archive has the airways and vessels in the lungs, but not their outer shape. The script fills the room that the ribs, the muscles between them, the diaphragm, the heart, the spine and the large vessels leave, for a ball of 12 millimeters that rolls through it. Then it cuts the lungs into three lobes on the right and two on the left. The place of the cuts is a textbook average. Airways that would stick out of these lungs are cut off.
+- **The liver** is made one shape. In the archive it is in segments, some of them twice.
+- **The low tier** has the large brain, the skull, the small bowel and the spine as one smooth shape each. Their folds, bones, loops and vertebrae would fall apart with so few triangles.
+- **Left out:** the reproductive organs, as the art direction says, the urethra and the muscle that closes the bowel. Also the mouth, the throat, the thyroid gland, the spinal cord, the vessels of the heart itself, and all small vessels.
+
+No nurse, doctor or anatomy teacher has looked at it.
+
 ## Next steps
 
-1. [#1139](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1139): organs as a layer, from the same source
-2. [#1140](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1140): a second body, of a woman
-3. [#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141): review the three models, with someone who teaches or works with anatomy
+1. [#1140](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1140): a second body, of a woman
+2. [#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141): review the models, with someone who teaches or works with anatomy
 
 The choice of one fixed person, dressed, without camera or editor, was made in the plan. A body that shows reproductive organs still needs the owner's decision.

@@ -1,0 +1,43 @@
+# Review of the study model Bending arm
+
+- Verdict: changes needed
+- Fingerprint: 79308cc8765a4de6
+- Reviewed: 2026-12-29
+- Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the maker
+
+## Points
+
+Tick a point only after checking it yourself. If one does not apply, tick it and say why.
+
+- [x] The name and description of every part match its source
+- [x] The text of every step matches its source, and the picture shows what the text says
+- [x] Every fact, number, setting and reading was checked. The model has no settings and no readings
+- [x] Every quote is on its page, word for word. Read through a tool that answers from the pages, so the raw pages were not seen
+- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. The shapes come from the atlas BodyParts3D, and their places agree with the written descriptions named below. The bent positions are worked out by a script and must still be compared with a picture
+- [x] Each part moves the right way, and in the right order. From still pictures, the motion code and its tests
+- [x] Every difference that could mislead is listed in `simplifies`
+- [x] The words of each view and part say what a person would see
+- [x] All three views and every step were looked at on the low, medium and high tier, and turned round
+
+## Compared with
+
+| Picture or drawing | What was compared |
+| --- | --- |
+| [Biceps, Wikipedia](https://en.wikipedia.org/wiki/Biceps), written description | Two heads at the shoulder blade, end at the radius, turns the palm up |
+| [Brachialis muscle, Wikipedia](https://en.wikipedia.org/wiki/Brachialis_muscle), written description | From the lower half of the upper arm bone to the ulna |
+| [Triceps, Wikipedia](https://en.wikipedia.org/wiki/Triceps), written description | Three heads, one of them at the shoulder blade, end at the tip of the elbow |
+
+## Found and fixed
+
+Nothing had to be corrected. The owner's look at a picture of the bent arm next to a drawing is the only open point.
+
+## Not checked
+
+- No agent has opened a picture for comparison.
+- No nurse, doctor or anatomy teacher has looked at it. See [#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141).
+- Not seen while it runs.
+- Known and left: the front page of the book by WisTech Open names a license that forbids commercial use, and the page that is cited names CC BY 4.0. Only facts and four short quotes are taken from it.
+
+## Later changes
+
+None.

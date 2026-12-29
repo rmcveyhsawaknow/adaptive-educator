@@ -1,0 +1,334 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-program-for-someone",
+  "title": "A program for someone",
+  "summary": "Choose music for a purpose and an audience, and say how it should sound.",
+  "skills": ["arts.music.choose-pieces"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "variant": "art-gallery",
+    "bay": "belonging"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-aba",
+        "type": "choice",
+        "skills": ["arts.music.choose-pieces"],
+        "prompt": "A piece has the plan A B A. What comes last?",
+        "options": [
+          {
+            "id": "a",
+            "text": "something that you have never heard",
+            "feedback": "What do the same letters mean?"
+          },
+          {
+            "id": "b",
+            "text": "the first part again"
+          },
+          {
+            "id": "c",
+            "text": "the middle part again",
+            "feedback": "Which letter stands in the middle?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does “Harbor” do at the end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Many listeners enjoy the moment when they know the tune.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two places, one day",
+      "body": "Your group may play for 15 minutes in two places. In the morning, it is the opening of a playground, outdoors, with 60 small children. In the evening, it is a quiet hour in a hospital. You know eight pieces. Would you play the same ones?"
+    },
+    {
+      "id": "criteria",
+      "type": "text",
+      "title": "Five criteria",
+      "body": "Make criteria first, as a curator does.\n\n1. *Purpose*: What should the music do here? Welcome, calm, cheer up, remember?\n2. *Audience and place*: Who listens? Indoors or outdoors? How long can they sit?\n3. *Contrast*: Do the pieces differ in tempo, mood or style?\n4. *Can we play it?* Which piece is hard, and for whom?\n5. *Time*: Does it fit, with clapping and tuning?"
+    },
+    {
+      "id": "pieces",
+      "type": "image",
+      "title": "Which ones for the fair?",
+      "image": {
+        "src": "media/score-pieces.svg",
+        "alt": "A table for a school fair. Piece 1: fast, loud, 3 minutes, known. Piece 2: slow, soft, 6 minutes, not known. Piece 3: fast, loud, 14 minutes, not known."
+      },
+      "body": "(Made up.) At a school fair, people walk around and talk, and you have ten minutes. Piece 1 is a good start. Piece 3 is too long. Piece 2 is a contrast, but it is soft, so few people would hear it. You could take it if you put it in a tent, or play it with more players."
+    },
+    {
+      "id": "smooth",
+      "type": "narrated",
+      "title": "Smooth",
+      "transcript": "Now think of how to play. Here is a short tune: G, E, F, G, A, G, E, and then down to C. This time it is slow and soft, and each note flows into the next one. Musicians call this *legato*. What could it be for?",
+      "audio": {
+        "src": "media/walk-smooth.mp3"
+      },
+      "sources": ["classnotes"]
+    },
+    {
+      "id": "short",
+      "type": "narrated",
+      "title": "Short",
+      "transcript": "The same notes again. Now they are quick, and each one is very short, with a little gap after it. Musicians call this *staccato*. Do you hear someone on tiptoe, or rain on a tin roof?",
+      "audio": {
+        "src": "media/walk-short.mp3"
+      },
+      "sources": ["classnotes"]
+    },
+    {
+      "id": "near",
+      "type": "narrated",
+      "title": "Coming near",
+      "transcript": "And once more the same notes. They begin so softly that you can hardly hear them, and get louder up to the end. Something is coming closer! No note has changed. The players have made a choice about what the music should say.",
+      "audio": {
+        "src": "media/walk-near.mp3"
+      }
+    },
+    {
+      "id": "reasons",
+      "type": "text",
+      "title": "Give your reasons",
+      "body": "Those who play tell the audience, or their group, *why* they chose a piece and *how* they want it to sound. Say it in this way:\n\n“We chose … because …. It is a contrast to …, since …. The hard part is …. We play it … (tempo, dynamics, smooth or short), so that you can hear ….”\n\nTry it yourself: hum the tune or tap it on the table in all three ways. Which one is the hardest to keep even?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "(Made up.) Plan 15 minutes for the hospital. You know five pieces. A march takes 4 minutes, a lullaby 4, and a drum piece 5. A slow folk song that older people know takes 5 minutes. A light dance for two flutes takes 4.",
+      "work": [
+        "Purpose: calm people and cheer them up a little. Some are in pain or asleep.",
+        "Drums and march: too loud here.",
+        "Lullaby, folk song, dance: 4 + 5 + 4 = 13 minutes, and 2 minutes are left to say a few words.",
+        "Contrast: the dance is light and quick, and the other two are slow."
+      ],
+      "answer": "Folk song first, because people know it and feel welcome. Then the dance, played softly and with short notes, as a contrast. The lullaby comes last, slow and smooth, so that the room is quiet when you leave."
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "What fits here?",
+      "item": {
+        "id": "playground",
+        "type": "choice",
+        "skills": ["arts.music.choose-pieces"],
+        "prompt": "(Made up.) The playground opens. There are 60 small children, outdoors, and you have six minutes. Which pair of pieces fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a slow piece for one soft flute, and a sad song for a single voice",
+            "feedback": "Who can hear one flute outdoors?"
+          },
+          {
+            "id": "b",
+            "text": "a march, and the same march again",
+            "feedback": "Is there any contrast?"
+          },
+          {
+            "id": "c",
+            "text": "a loud march to walk to, and a song with claps to join in"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Check purpose, place and contrast.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both can be heard outdoors, both let children move, and they are different from each other.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "first-criterion",
+          "type": "choice",
+          "skills": ["arts.music.choose-pieces"],
+          "prompt": "What should a group ask first when it chooses music for an event?",
+          "options": [
+            {
+              "id": "a",
+              "text": "What should the music do here, and for whom?"
+            },
+            {
+              "id": "b",
+              "text": "Which piece is the longest one that we have?",
+              "feedback": "Is long the same as good?"
+            },
+            {
+              "id": "c",
+              "text": "Which piece did the last group play?",
+              "feedback": "Was it the same event?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of the hospital and the playground.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Purpose and audience come first, as in an exhibition.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "hard-piece",
+          "type": "choice",
+          "skills": ["arts.music.choose-pieces"],
+          "prompt": "(Made up.) A choir has two weeks until a memorial for a teacher. The best song for the purpose has a very high part that only one singer can reach, and she is often ill. What is the best plan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sing it anyway in the high key, and hope that she is well on that day.",
+              "feedback": "What happens if she is not?"
+            },
+            {
+              "id": "b",
+              "text": "Choose it in a lower key, or take a simpler song with the same mood."
+            },
+            {
+              "id": "c",
+              "text": "Sing a funny song that everyone knows.",
+              "feedback": "Does this fit the purpose?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which plan keeps the mood *and* is safe to sing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The purpose stays, and the risk gets smaller. A clean, simple song honors the teacher more than a hard one that breaks down.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-sound",
+      "type": "check",
+      "title": "How should it sound?",
+      "item": {
+        "id": "how-play",
+        "type": "choice",
+        "skills": ["arts.music.choose-pieces"],
+        "prompt": "(Made up.) A group plays a piece called “Snow at night.” It wants listeners to feel how still it is. How should it play?",
+        "options": [
+          {
+            "id": "a",
+            "text": "fast and loud, with short, hard notes",
+            "feedback": "Is this still?"
+          },
+          {
+            "id": "b",
+            "text": "louder and louder, up to a great bang at the end",
+            "feedback": "What does snow at night do?"
+          },
+          {
+            "id": "c",
+            "text": "slowly and softly, with long, smooth notes"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of the three versions of the tune.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Tempo, dynamics and smooth notes all point to stillness.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "staccato-is",
+          "type": "choice",
+          "skills": ["arts.music.choose-pieces"],
+          "prompt": "What does *staccato* mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "very slow",
+              "feedback": "That is about tempo."
+            },
+            {
+              "id": "b",
+              "text": "short notes with small gaps between them"
+            },
+            {
+              "id": "c",
+              "text": "notes that flow into each other",
+              "feedback": "That is the opposite."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which of the three versions had gaps?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You heard it in the version that sounds like tiptoes.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "reason-best",
+          "type": "choice",
+          "skills": ["arts.music.choose-pieces"],
+          "prompt": "(Made up.) A band explains why it plays a slow song after two fast ones. Which reason is the best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“After two fast songs, a slow one lets you breathe, and you can hear the words.”"
+            },
+            {
+              "id": "b",
+              "text": "“We had to play something here, and this song was the only one that was left over from last year.”",
+              "feedback": "Is this a reason for the audience?"
+            },
+            {
+              "id": "c",
+              "text": "“Slow songs are always better than fast ones.”",
+              "feedback": "Then why play the first two?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one speaks about what the audience will hear?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It names the contrast and what listeners gain from it.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Think of someone whom you know, and an event: a birthday, a family dinner, a sad day. Make your own three criteria. Then choose three pieces, and give a reason for each one and for the order.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What should the music do for this person?", "Where is the contrast?"],
+      "answer": "For example: “For my father’s evening after a long shift. My criteria: he knows it, it is not too loud, and one piece makes us move. First comes a calm song that he likes, then something with a beat while we cook, and at the end the song from his wedding.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, a small gallery and a concert hall wait for you. This time, you choose for others."
+    }
+  ]
+}
