@@ -1,0 +1,889 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "climate-and-people-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Twenty-five questions about what shifts the climate, carbon, where people live, forecasts, and plans.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "discovery-table"
+  },
+  "parts": [
+    {
+      "id": "drivers",
+      "title": "What shifts the climate",
+      "domains": ["science.earth.climate-drivers"],
+      "floor": 0.15
+    },
+    {
+      "id": "carbon",
+      "title": "Carbon on its way",
+      "domains": ["science.earth.carbon-model"],
+      "floor": 0.15
+    },
+    {
+      "id": "people",
+      "title": "People and their places",
+      "domains": ["science.earth.people-and-land"],
+      "floor": 0.15
+    },
+    {
+      "id": "forecast",
+      "title": "Forecasts",
+      "domains": ["science.earth.climate-forecast"],
+      "floor": 0.15
+    },
+    {
+      "id": "plans",
+      "title": "Test a plan",
+      "domains": ["science.earth.model-plans"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "check-account",
+      "type": "numeric",
+      "skills": ["science.earth.climate-drivers"],
+      "prompt": "A made-up planet gets 450 watts for each square meter. It reflects 20 of each 100 parts, and gives off 354 watts. How many watts more does it take in than it gives off, on each square meter?",
+      "answer": 6,
+      "unit": "watts",
+      "hints": [
+        {
+          "text": "How much does it take in? Compare it with what it gives off.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 of 100 parts of 450 are 90. 450 − 90 = 360. 360 − 354 = 6.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 90,
+          "feedback": "This is what bounces back."
+        }
+      ]
+    },
+    {
+      "id": "check-snow",
+      "type": "choice",
+      "skills": ["science.earth.climate-drivers"],
+      "prompt": "Snow covers a dark plain. How does this change the energy account there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "More sunlight bounces back, so less is taken in."
+        },
+        {
+          "id": "b",
+          "text": "More sunlight arrives from the Sun than on dark ground.",
+          "feedback": "The Sun does not change."
+        },
+        {
+          "id": "c",
+          "text": "Less heat can leave through the air.",
+          "feedback": "This would be the work of a gas."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which is brighter, snow or dark ground?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Snow is bright, and dark ground takes in much more.",
+      "difficulty": 1.55,
+      "sources": ["budget"]
+    },
+    {
+      "id": "check-causes",
+      "type": "match",
+      "skills": ["science.earth.climate-drivers"],
+      "prompt": "Each line describes a change in climate. Match it with the cause that fits.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "three cool years, and then as before",
+          "right": "a large eruption"
+        },
+        {
+          "id": "p2",
+          "left": "ice ages that come about every 100,000 years",
+          "right": "the path of the Earth"
+        },
+        {
+          "id": "p3",
+          "left": "a steady warming within 100 years",
+          "right": "gases that people add"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which cause is over soon? Which one comes back again and again?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The time tells much about the cause.",
+      "difficulty": 2.0,
+      "sources": ["volcanoes", "orbits", "not-orbits"]
+    },
+    {
+      "id": "check-push",
+      "type": "choice",
+      "skills": ["science.earth.climate-drivers"],
+      "prompt": "In a made-up world, the path of the planet brings a little more light. This alone would warm it by 1 °C. In fact, it warms by 4 °C, and its air holds much more carbon dioxide at the end. What is the best explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The light can’t have had anything to do with it.",
+          "feedback": "It gave the first push."
+        },
+        {
+          "id": "b",
+          "text": "The first warming set free carbon dioxide, and this warmed it further."
+        },
+        {
+          "id": "c",
+          "text": "The planet must have moved much closer to its star, and nobody noticed it.",
+          "feedback": "The question says how much the light alone does."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What could have added the other 3 °C?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A small push can get help from a gas. This is how ice ages on the Earth came to an end.",
+      "difficulty": 2.45,
+      "sources": ["co2-past"]
+    },
+    {
+      "id": "check-suspect",
+      "type": "choice",
+      "skills": ["science.earth.climate-drivers"],
+      "prompt": "Suppose the Sun had become stronger for 40 years. Which measurement would show this most directly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The sea is higher than before.",
+          "feedback": "This can have other causes."
+        },
+        {
+          "id": "b",
+          "text": "The winters are milder than before in nearly all countries.",
+          "feedback": "This can have other causes, too."
+        },
+        {
+          "id": "c",
+          "text": "Satellites above the air measure more sunlight each year."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one looks at the cause itself?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "This measures the cause itself, and not something that can have many causes. In truth, satellites have not found it.",
+      "difficulty": 2.45,
+      "sources": ["not-orbits"]
+    },
+    {
+      "id": "check-stays",
+      "type": "numeric",
+      "skills": ["science.earth.carbon-model"],
+      "prompt": "In a made-up year, 16 billion tons of carbon go into the air. The sea takes up 5 billion tons, and the land takes up 3.5 billion tons. How many billion tons stay in the air?",
+      "answer": 7.5,
+      "unit": "billion tons",
+      "hints": [
+        {
+          "text": "Every ton has to be somewhere.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "16 − 5 − 3.5 = 7.5.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 8.5,
+          "feedback": "This is what the sea and the land take up."
+        }
+      ]
+    },
+    {
+      "id": "check-coal",
+      "type": "choice",
+      "skills": ["science.earth.carbon-model"],
+      "prompt": "Which of these moves carbon from the *slow* part of its round into the fast part?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A leaf falls and rots on the ground.",
+          "feedback": "This is within the fast part."
+        },
+        {
+          "id": "b",
+          "text": "A power plant burns coal."
+        },
+        {
+          "id": "c",
+          "text": "A snail eats a leaf.",
+          "feedback": "This is within the fast part."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which carbon was out of the round for a very long time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The carbon in coal had been underground for millions of years.",
+      "difficulty": 1.55,
+      "sources": ["carbon-cycle"]
+    },
+    {
+      "id": "check-model-step",
+      "type": "numeric",
+      "skills": ["science.earth.carbon-model"],
+      "prompt": "In a made-up model, the sea and the land take up 3 of each 100 tons above 600. There are 800 in the air, and people put in 30. How much is in the air after one year?",
+      "answer": 824,
+      "hints": [
+        {
+          "text": "How much is above 600? Take 3 of each 100 of it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Above 600: 200. Taken up: 6. 800 + 30 − 6 = 824.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 830,
+          "feedback": "This leaves out what is taken up."
+        },
+        {
+          "answer": 806,
+          "feedback": "You used 3 of 100 parts of all 800. Only what is above 600 counts."
+        }
+      ]
+    },
+    {
+      "id": "check-tub",
+      "type": "choice",
+      "skills": ["science.earth.carbon-model"],
+      "prompt": "In a made-up model, people put in 12 a year, and 7 a year are taken up. Then they put in only 9 a year, and still 7 are taken up. What happens to the amount in the air?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It still rises, but more slowly."
+        },
+        {
+          "id": "b",
+          "text": "It falls by 3 a year.",
+          "feedback": "Compare what goes in with what goes out."
+        },
+        {
+          "id": "c",
+          "text": "It stays the same from then on.",
+          "feedback": "For this, both would have to be the same."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is more going in or coming out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9 is still more than 7, so 2 a year are added.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-chain",
+      "type": "order",
+      "skills": ["science.earth.carbon-model"],
+      "prompt": "Put this chain in order, from what people do to what comes back to them.",
+      "entries": [
+        {
+          "id": "burn",
+          "text": "People burn more coal and oil."
+        },
+        {
+          "id": "dissolve",
+          "text": "More carbon dioxide dissolves in the sea."
+        },
+        {
+          "id": "acidic",
+          "text": "The water gets more acidic."
+        },
+        {
+          "id": "shells",
+          "text": "Animals build thinner shells."
+        },
+        {
+          "id": "food",
+          "text": "People find fewer shellfish."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What does carbon dioxide do to sea water?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One act of people runs through air, water and living things, and comes back to them.",
+      "difficulty": 2.45,
+      "sources": ["acid"]
+    },
+    {
+      "id": "check-oasis",
+      "type": "choice",
+      "skills": ["science.earth.people-and-land"],
+      "prompt": "In a desert, nearly all villages lie in a line below a chain of mountains. Which fact would explain this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The mountains are nice to look at.",
+          "feedback": "This does not feed a village."
+        },
+        {
+          "id": "b",
+          "text": "The desert is flat, so roads and houses are easy to build.",
+          "feedback": "Then there could be villages everywhere."
+        },
+        {
+          "id": "c",
+          "text": "Water from the mountains comes out of the ground there."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is missing in the rest of the desert?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Water draws people in a dry land.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-reasons",
+      "type": "multi",
+      "skills": ["science.earth.people-and-land"],
+      "prompt": "Which sentences name something in nature that draws people to a place, or drives them away? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The soil along the river is deep and rich."
+        },
+        {
+          "id": "b",
+          "text": "The mayor of the town was elected twice.",
+          "feedback": "This is about politics."
+        },
+        {
+          "id": "c",
+          "text": "Floods destroyed the village three times."
+        },
+        {
+          "id": "d",
+          "text": "The new train runs every ten minutes.",
+          "feedback": "People made the train."
+        },
+        {
+          "id": "e",
+          "text": "The wells have run dry in a long drought."
+        }
+      ],
+      "answers": ["a", "c", "e"],
+      "hints": [
+        {
+          "text": "Mark first what people have made.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Soil, floods and drought are parts of nature. All three can shape where people live.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-two-causes",
+      "type": "choice",
+      "skills": ["science.earth.people-and-land"],
+      "prompt": "A hillside village is hit by landslides after heavy rain. Fifty years ago, the same rain did no harm. Since then, people have cut the forest on the hill. What is the best explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rain and the missing trees work together."
+        },
+        {
+          "id": "b",
+          "text": "It rains for the first time in fifty years.",
+          "feedback": "The question says that there was the same rain before."
+        },
+        {
+          "id": "c",
+          "text": "The rain alone is to blame, because rain is a part of nature.",
+          "feedback": "The same rain did no harm before."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What was the same as before, and what was different?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is like the Dust Bowl: a danger in nature got worse through what people did to the land.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-compare",
+      "type": "choice",
+      "skills": ["science.earth.people-and-land"],
+      "prompt": "Two towns on the same coast are hit by the same storm. Town X loses 5 houses, and town Y loses 300. Someone says that the dune in front of X saved it. Which fact would make this claim *weaker*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The dune in front of X is 6 meters high.",
+          "feedback": "This fits the claim."
+        },
+        {
+          "id": "b",
+          "text": "Y lies two meters lower than X."
+        },
+        {
+          "id": "c",
+          "text": "The waves were largest right at the coast.",
+          "feedback": "This is true for both towns."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for another difference between the two towns.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Then the lower ground could be the reason, and not the missing dune.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-move",
+      "type": "choice",
+      "skills": ["science.earth.people-and-land"],
+      "prompt": "Tree rings show a dry time from 1130 to 1180 in a valley. Dates from house beams show: in 1100, there were 60 houses, in 1150, there were 40, and in 1200, there were 5. (Made-up numbers.) Which claim can these data carry?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The drought was the only reason why people left the valley.",
+          "feedback": "Other reasons can’t be ruled out."
+        },
+        {
+          "id": "b",
+          "text": "The people moved to the coast.",
+          "feedback": "The data do not say where they went."
+        },
+        {
+          "id": "c",
+          "text": "Many houses were given up during and after the drought."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do the numbers show, and what do they not show?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The times fit together. This supports drought as one reason, but it does not show that it was the only one.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-days",
+      "type": "choice",
+      "skills": ["science.earth.climate-forecast"],
+      "prompt": "Look at the forecast for a made-up town. A hospital wants to be ready for the *worst case* within these ranges. For how many days above 35 °C should it plan?",
+      "image": {
+        "src": "media/test-ranges.svg",
+        "alt": "Made-up forecast for a town in 2080: days above 35 °C in a year. Low emissions: 12 to 20 days. High emissions: 28 to 50 days."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "20 days",
+          "feedback": "This is the most for low emissions only."
+        },
+        {
+          "id": "b",
+          "text": "28 days",
+          "feedback": "This is the least for high emissions."
+        },
+        {
+          "id": "c",
+          "text": "50 days"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which bar reaches farthest to the right?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The largest number in all of the ranges is 50.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-gap",
+      "type": "choice",
+      "skills": ["science.earth.climate-forecast"],
+      "prompt": "Look at the forecast again. Why is there one bar for low and one for high emissions?",
+      "image": {
+        "src": "media/test-ranges.svg",
+        "alt": "Made-up forecast for a town in 2080: days above 35 °C in a year. Low emissions: 12 to 20 days. High emissions: 28 to 50 days."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It depends on what people will do."
+        },
+        {
+          "id": "b",
+          "text": "One bar is for summer, and one is for winter.",
+          "feedback": "Both count days in a whole year."
+        },
+        {
+          "id": "c",
+          "text": "One of the two was made by a computer that is broken.",
+          "feedback": "Both come from models."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is different between the two?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each bar stands for another story of what people do.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-rise",
+      "type": "numeric",
+      "skills": ["science.earth.climate-forecast"],
+      "prompt": "At a made-up city, the sea rises by 4 mm a year, and the land sinks by 2 mm a year. How many *centimeters* does the water climb in 30 years?",
+      "answer": 18,
+      "unit": "cm",
+      "hints": [
+        {
+          "text": "Do the sea and the land add up here?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 + 2 = 6 mm a year. 30 × 6 = 180 mm = 18 cm.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 12,
+          "feedback": "You left out that the land sinks."
+        },
+        {
+          "answer": 180,
+          "feedback": "This is in mm. How many cm is that?"
+        }
+      ]
+    },
+    {
+      "id": "check-old-model",
+      "type": "choice",
+      "skills": ["science.earth.climate-forecast"],
+      "prompt": "Three models are to forecast the rain in a region. Which test tells you most about how far you can trust them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask which of them was written last, and take that one.",
+          "feedback": "New does not mean right."
+        },
+        {
+          "id": "b",
+          "text": "Test each one on the rain of the last 50 years."
+        },
+        {
+          "id": "c",
+          "text": "Take the one in the middle.",
+          "feedback": "The middle can be wrong, too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "For which years do you know the true answer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only a comparison with real data shows how well a model works.",
+      "difficulty": 2.45,
+      "sources": ["models-right"]
+    },
+    {
+      "id": "check-speeds",
+      "type": "numeric",
+      "skills": ["science.earth.climate-forecast"],
+      "prompt": "In a made-up forecast, the sea rises by 5 mm a year for 10 years, and then by 8 mm a year for 15 years. How many *centimeters* is this in all?",
+      "answer": 17,
+      "unit": "cm",
+      "hints": [
+        {
+          "text": "Work out the two times one after the other.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10 × 5 = 50 mm. 15 × 8 = 120 mm. Together, this is 170 mm = 17 cm.",
+      "difficulty": 2.45,
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "This is only the first part."
+        },
+        {
+          "answer": 12,
+          "feedback": "You used the second speed for all years."
+        }
+      ]
+    },
+    {
+      "id": "check-coast-task",
+      "type": "task",
+      "skills": ["science.earth.model-plans"],
+      "prompt": "Show what a marsh does in a storm, and say what this means for the plan.",
+      "explanation": "The stems take energy out of the waves, so smaller waves reach the wall. A wall behind a healthy marsh can be lower.",
+      "difficulty": 1.55,
+      "points": 1,
+      "sources": ["wave-tank", "marsh-wall"],
+      "goal": "Cut the model open, and set the step “A storm hits.” Press Check. Then look closely at the *part that takes energy out of the waves* before they reach the wall. Last, put the card that tells what this means for the *wall* on the chart “What follows?”",
+      "materials": [
+        {
+          "id": "testcoast",
+          "name": "Coast, cut open",
+          "equipment": "study-model",
+          "model": "marsh-and-wall"
+        },
+        {
+          "id": "t-what",
+          "name": "Chart “What follows?”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-high",
+          "name": "Card “The wall has to be higher than without a marsh”",
+          "equipment": "card"
+        },
+        {
+          "id": "t-low",
+          "name": "Card “The wall can be lower than without a marsh”",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the model open.",
+              "action": "set",
+              "target": "testcoast",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of the settings.",
+              "stays": true
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step “A storm hits.”",
+              "action": "set",
+              "target": "testcoast",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "Read the names of the steps.",
+              "stays": true
+            },
+            {
+              "id": "t-part",
+              "instruction": "Look closely at the part that takes energy out of the waves before they reach the wall.",
+              "action": "inspect",
+              "target": "testcoast-grass",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "This is another part. What do the waves run through on their way?",
+              "find": true
+            },
+            {
+              "id": "t-card",
+              "instruction": "Put the card that tells what this means for the wall on the chart.",
+              "action": "place",
+              "target": "t-low",
+              "to": "t-what",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Are the waves at the wall larger or smaller than at sea?",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-lake",
+      "type": "choice",
+      "skills": ["science.earth.model-plans"],
+      "prompt": "Look at the simulation of a made-up lake after 40 years. Why do farms that take the *most* water not earn the most in the end?",
+      "image": {
+        "src": "media/test-lake.svg",
+        "alt": "Made-up model of a lake after 40 years. Take 20 units: 90 left, income 20, 11 frog kinds. Take 35: 70, 35, 9. Take 60: 15, 18, 2."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Frogs eat the harvest.",
+          "feedback": "There are fewer frogs there, and frogs do not eat crops."
+        },
+        {
+          "id": "b",
+          "text": "Little water is left for the later years."
+        },
+        {
+          "id": "c",
+          "text": "They sell the water to the towns and get little for it.",
+          "feedback": "The table does not say this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the second column say about the last row?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What was taken in the first years was missing later.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-constraint",
+      "type": "choice",
+      "skills": ["science.earth.model-plans"],
+      "prompt": "A city plans a new water supply. Which sentence is a constraint?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The water should taste as good as possible.",
+          "feedback": "This is something to reach."
+        },
+        {
+          "id": "b",
+          "text": "It would be nice to use little power.",
+          "feedback": "This is something to reach."
+        },
+        {
+          "id": "c",
+          "text": "The pipe must be no longer than 30 km."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which sentence forbids something?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a limit that no plan may break.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-plan-fit",
+      "type": "choice",
+      "skills": ["science.earth.model-plans"],
+      "prompt": "Look at the runs for a made-up town. It can spend at most 40 million dollars and accepts at most 10 flood days a year, whether the sea rises slowly or fast. Which plan fits?",
+      "image": {
+        "src": "media/test-runs.svg",
+        "alt": "Made-up flood days a year with slow and fast sea rise, and cost in million dollars. Dike: 2, 4, 70. Dune: 1, 12, 20. Pumps: 5, 9, 30."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "pumps"
+        },
+        {
+          "id": "b",
+          "text": "a dune",
+          "feedback": "It has 12 days if the sea rises fast."
+        },
+        {
+          "id": "c",
+          "text": "a dike",
+          "feedback": "It costs 70 million dollars."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Strike out first what breaks a limit.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Pumps cost 30 million dollars, and have 5 or 9 days.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-missing",
+      "type": "choice",
+      "skills": ["science.earth.model-plans"],
+      "prompt": "A simulation says that a new dam gives a town power and water for 80 years. Below the dam, a marsh at the coast lives from the mud of the river. The simulation has only the town and the lake in it. What should be added first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the color of the dam",
+          "feedback": "It changes nothing."
+        },
+        {
+          "id": "b",
+          "text": "a second run with the same numbers, but on a faster computer",
+          "feedback": "It gives the same answer again."
+        },
+        {
+          "id": "c",
+          "text": "the mud that the dam holds back, and the marsh below"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which system does the dam change that is not in the model?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without mud, the marsh can’t keep up with the sea. The model did not know about it.",
+      "difficulty": 2.45,
+      "sources": ["marsh-survival", "marsh-limit"]
+    }
+  ]
+}

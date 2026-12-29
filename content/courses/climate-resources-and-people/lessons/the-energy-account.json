@@ -1,0 +1,290 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-energy-account",
+  "title": "The energy account",
+  "summary": "Compare what comes in with what goes out, and say whether a planet warms or cools.",
+  "skills": ["science.earth.climate-drivers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-weather",
+        "type": "choice",
+        "skills": ["science.earth.climate-change"],
+        "prompt": "What does the word *climate* mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the weather on one special day",
+            "feedback": "This is weather."
+          },
+          {
+            "id": "b",
+            "text": "the usual weather of a place over many years"
+          },
+          {
+            "id": "c",
+            "text": "the air high above the clouds, where airplanes fly",
+            "feedback": "This is a layer of the air."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "One day, or many years?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Weather is what you get today. Climate is what a place gets over many years.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A town has to decide",
+      "body": "A town by the sea has to decide: build a wall, bring back a marsh, or move? The answer depends on climate, on carbon, on people, and on forecasts that nobody can be fully sure about. At the end of this course, you will test two plans for such a town. We start with the largest question: what makes the climate of the whole Earth change?"
+    },
+    {
+      "id": "in",
+      "type": "text",
+      "title": "Energy comes in",
+      "body": "Think of the Earth as a bank account for energy. Sunlight is the income. Spread over the whole globe, by day and by night, about *340 watts* reach each square meter at the top of the air. About 29 of each 100 parts bounce back from clouds, ice and bright land. The air, the sea and the land take in the other 71 parts, about 240 watts.",
+      "sources": ["budget"]
+    },
+    {
+      "id": "out",
+      "type": "text",
+      "title": "Energy goes out",
+      "body": "The Earth also gives off energy: it glows with heat that no eye can see. When it gives off just as much as it takes in, the account is balanced, and the climate stays the same. When more comes in than goes out, energy piles up, and the Earth *warms*. A warmer Earth glows more strongly. So after some time, the account is balanced again, but at a higher temperature.",
+      "sources": ["budget"]
+    },
+    {
+      "id": "three-ways",
+      "type": "text",
+      "title": "Three ways to shift the balance",
+      "body": "So a climate can shift in only three ways:\n\n- *More or less sunlight arrives.* This depends on the Sun and on the path of the Earth.\n- *More or less light bounces back.* Fresh snow is bright. Dark sea takes in much more.\n- *Heat finds it easier or harder to leave.* Gases such as carbon dioxide let sunlight in, but they catch part of the heat on its way out.",
+      "sources": ["budget"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Check an account",
+      "problem": "A made-up planet gets 300 watts for each square meter. It reflects 20 of each 100 parts. It gives off 235 watts. Does it warm or cool?",
+      "work": [
+        "Reflected: 20 of 100 parts of 300 watts are 60 watts.",
+        "Taken in: 300 − 60 = 240 watts.",
+        "In minus out: 240 − 235 = 5 watts."
+      ],
+      "answer": "It takes in 5 watts more than it gives off, on each square meter. So it warms, until it gives off 240 watts, too."
+    },
+    {
+      "id": "try-balance",
+      "type": "check",
+      "title": "Work out the account",
+      "item": {
+        "id": "absorbed",
+        "type": "numeric",
+        "skills": ["science.earth.climate-drivers"],
+        "prompt": "A made-up planet gets 400 watts for each square meter and reflects 25 of each 100 parts. How many watts does it take in for each square meter?",
+        "answer": 300,
+        "unit": "watts",
+        "hints": [
+          {
+            "text": "What part does *not* bounce back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A quarter of 400 is 100. 400 − 100 = 300.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 100,
+            "feedback": "This is what bounces back. How much is left?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "more-out",
+          "type": "choice",
+          "skills": ["science.earth.climate-drivers"],
+          "prompt": "A planet gives off more energy than it takes in. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It cools."
+            },
+            {
+              "id": "b",
+              "text": "It warms.",
+              "feedback": "More would have to come in than goes out."
+            },
+            {
+              "id": "c",
+              "text": "It keeps its temperature.",
+              "feedback": "For this, both would have to be the same."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happens to an account when more goes out than comes in?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It loses energy, so it cools until the account is balanced again.",
+          "difficulty": 1.55,
+          "sources": ["budget"]
+        },
+        {
+          "id": "ice-gone",
+          "type": "numeric",
+          "skills": ["science.earth.climate-drivers"],
+          "prompt": "A made-up planet gets 200 watts for each square meter, reflects 40 of each 100 parts, and is in balance. Then ice melts, and it reflects only 37 of each 100 parts. How many watts more than before does it take in?",
+          "answer": 6,
+          "unit": "watts",
+          "hints": [
+            {
+              "text": "Work out what it takes in before and after.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Before: 120 watts. After: 63 of 100 parts of 200 are 126 watts. 126 − 120 = 6.",
+          "difficulty": 2.45,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "You counted the change in what goes out, too. It has not changed yet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-way",
+      "type": "check",
+      "title": "Which part of the account?",
+      "item": {
+        "id": "way-ash",
+        "type": "choice",
+        "skills": ["science.earth.climate-drivers"],
+        "prompt": "A thin layer of bright dust floats high in the air for two years. Which part of the account does it change first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It makes the Sun shine more weakly.",
+            "feedback": "The Sun does not notice the dust."
+          },
+          {
+            "id": "b",
+            "text": "It keeps the heat of the ground in, so that less goes out.",
+            "feedback": "Bright dust mainly acts on light."
+          },
+          {
+            "id": "c",
+            "text": "It makes more sunlight bounce back."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Does bright stuff take light in, or throw it back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Bright dust throws light back to space. So less comes in, and it gets cooler.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "way-gas",
+          "type": "choice",
+          "skills": ["science.earth.climate-drivers"],
+          "prompt": "What does more carbon dioxide in the air change first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "More sunlight arrives at the top of the air.",
+              "feedback": "That depends on the Sun and on our path."
+            },
+            {
+              "id": "b",
+              "text": "Less heat gets out to space."
+            },
+            {
+              "id": "c",
+              "text": "Less light bounces back from the clouds.",
+              "feedback": "It hardly acts on sunlight."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which part of the account does the gas slow down?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It catches part of the heat on its way out.",
+          "difficulty": 1.55,
+          "sources": ["budget"]
+        },
+        {
+          "id": "way-chain",
+          "type": "order",
+          "skills": ["science.earth.climate-drivers"],
+          "prompt": "More carbon dioxide gets into the air. Put what follows in order.",
+          "entries": [
+            {
+              "id": "less",
+              "text": "Less heat gets out to space."
+            },
+            {
+              "id": "piles",
+              "text": "Energy piles up in the sea and the air."
+            },
+            {
+              "id": "warms",
+              "text": "The Earth gets warmer."
+            },
+            {
+              "id": "glows",
+              "text": "It glows more strongly, until the account is balanced again."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What must happen before the Earth can warm?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The planet warms until as much goes out as comes in.",
+          "difficulty": 2.45,
+          "sources": ["budget"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your explanation",
+      "problem": "Explain to a younger friend why a planet does not get hotter and hotter without end, although the Sun shines on it all the time. Think first. Then open the answer and compare.",
+      "work": ["What does a warm thing give off?", "What happens to this when it gets warmer?"],
+      "answer": "One answer: “A warm planet gives off heat to space. The warmer it is, the more it gives off. So it warms only until it loses just as much energy as it gets. Then its temperature stays the same.”",
+      "sources": ["budget"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You know the three ways. In the next lesson, you find out which of them have changed the climate in the past, and which one does it today."
+    }
+  ]
+}
