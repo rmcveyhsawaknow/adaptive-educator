@@ -235,3 +235,12 @@ it('does not call a model closed when the learner made it transparent and has to
   expect(session.isDone('run')).toBe(true)
   expect(session.result).toMatchObject({ order: 1 })
 })
+
+it('takes the place of a tool with the same id, so that the room still opens', async () => {
+  const model = { ...study.model, id: 'pencil' }
+  const world = await openWorld(ROOMS.workshop!, { study: { ...study, id: 'pencil', model } })
+  expect(world.things.filter(({ id }) => id === 'pencil')).toMatchObject([{ equipment: 'study-model' }])
+  // What a lab brings is never lost without a word.
+  const wrench = { id: 'engine-piston', name: 'Wrench', equipment: 'lug-wrench' }
+  await expect(open('workshop', [wrench])).rejects.toThrow('used twice')
+})

@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "relay-margin",
+  "title": "How much production will faults cost us this year?",
+  "industry": "manufacturing",
+  "skills": ["science.energy-systems.grid-protection"],
+  "scenario": "A plant has a breaker for one machine line and a main breaker for the whole works. Faults hit that line about four times a year. A stop of the line alone costs half an hour, and a stop of the whole plant three hours.",
+  "input": {
+    "ask": "How much longer does the main breaker wait?",
+    "options": [
+      {
+        "label": "0.0 s",
+        "result": 12,
+        "familiar": 2,
+        "says": "Both breakers open together, and the whole plant stops for a fault on one line."
+      },
+      {
+        "label": "0.1 s",
+        "result": 12,
+        "familiar": 2,
+        "says": "The main breaker is still too quick to let the line clear its own fault."
+      },
+      {
+        "label": "0.4 s",
+        "result": 2,
+        "familiar": 2,
+        "says": "The line clears its own fault, so only that line stops. Both ways agree."
+      },
+      {
+        "label": "0.5 s",
+        "result": 2,
+        "familiar": 2,
+        "says": "More waiting changes nothing for the plant, but the fault burns a little longer."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Production lost in a year",
+    "unit": "hours",
+    "better": "less"
+  },
+  "method": {
+    "name": "Ask which breaker opens",
+    "about": "With too small a margin the main breaker opens as well, and everything stops."
+  },
+  "familiar": {
+    "name": "Count the faulty line only",
+    "about": "Assume that a fault stops its own line and nothing else."
+  },
+  "leavesOut": [
+    "A long wait lets the fault damage more metal.",
+    "Starting the plant again may take longer than the stop itself.",
+    "The number of faults in a year is an average, not a promise."
+  ],
+  "numbers": "made-up"
+}

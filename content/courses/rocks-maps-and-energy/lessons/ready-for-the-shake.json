@@ -1,0 +1,333 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "ready-for-the-shake",
+  "title": "Ready for the flood and the shake",
+  "summary": "Compare designs that make natural hazards do less harm.",
+  "skills": ["science.earth.hazard-designs"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-pattern",
+        "type": "choice",
+        "skills": ["science.earth.map-patterns"],
+        "prompt": "Where do most of the large earthquakes happen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in the middle of the plates",
+            "feedback": "Think of the ring on the map."
+          },
+          {
+            "id": "b",
+            "text": "in the coldest places",
+            "feedback": "Heat and cold on land do not matter here."
+          },
+          {
+            "id": "c",
+            "text": "along the Ring of Fire"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of the map with the rows.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "About 8 of 10 of the largest ones happen there.",
+        "difficulty": -1.1,
+        "sources": ["usgs-quakes"]
+      }
+    },
+    {
+      "id": "hazard",
+      "type": "text",
+      "title": "We can’t stop it",
+      "body": "A flood, an earthquake or a volcano can hurt people. We call it a **natural hazard**. No one can stop an earthquake. But people can make it do *less harm*. How? With good designs."
+    },
+    {
+      "id": "flood",
+      "type": "image",
+      "title": "Three ways to meet a flood",
+      "image": {
+        "src": "media/flood-table.svg",
+        "alt": "Table of designs. Raise the house: medium cost, street floods. Flood wall: high cost, may be too low. Save the wetland: low cost, needs much land."
+      },
+      "body": "Three designs for a river town. A **wetland** is land that is wet most of the time, such as a swamp. It can hold water like a tub. One acre holds about a million gallons. (We made up the costs. Real costs differ from place to place.)",
+      "sources": ["fema-retrofit", "epa-wetlands"]
+    },
+    {
+      "id": "criteria",
+      "type": "text",
+      "title": "First make a list",
+      "body": "Which design is best? That depends on what you need. So first write down what a good design must do. For example: “It must keep the water out of the kitchen. It must cost less than a new house.” Then compare each design with your list.",
+      "sources": ["fema-retrofit"]
+    },
+    {
+      "id": "frames",
+      "type": "image",
+      "title": "Strong corners",
+      "image": {
+        "src": "media/two-frames.svg",
+        "alt": "Two frames of a house on shaking ground. Frame A has only straight beams. Frame B has beams that cross from corner to corner, too."
+      },
+      "body": "Now the earthquake. The ground shakes from side to side. Frame A can fold over like an empty box. Frame B has **braces**, beams from corner to corner. They keep its shape.",
+      "sources": ["iris-walls"]
+    },
+    {
+      "id": "alarm",
+      "type": "text",
+      "title": "A few seconds",
+      "body": "There is another way to help. In some places, machines feel the first small waves of an earthquake. They send a warning to phones, just before the strong waves come. People can **drop, cover and hold on**. Trains can slow down.",
+      "sources": ["usgs-warning"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "An old school is in an earthquake place. Plan 1: add braces to the walls. Plan 2: put up a sign that says “Danger.” Which plan is better?",
+      "work": [
+        "What must the plan do? It must keep the children safe.",
+        "Braces help the walls to stay up.",
+        "A sign does not make the walls stronger."
+      ],
+      "answer": "Plan 1 is better. It costs more, but it does what is needed.",
+      "sources": ["iris-walls"]
+    },
+    {
+      "id": "try-flood",
+      "type": "check",
+      "title": "Choose for a town",
+      "item": {
+        "id": "which-design",
+        "type": "choice",
+        "skills": ["science.earth.hazard-designs"],
+        "prompt": "Look at the table. A town has little money. By the river, it has much wet land with no houses. Which design fits best?",
+        "image": {
+          "src": "media/flood-table.svg",
+          "alt": "Table of designs. Raise the house: medium cost, street floods. Flood wall: high cost, may be too low. Save the wetland: low cost, needs much land."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "a flood wall",
+            "feedback": "It has the highest cost."
+          },
+          {
+            "id": "b",
+            "text": "saving the wetland"
+          },
+          {
+            "id": "c",
+            "text": "no design at all, to save money",
+            "feedback": "Then the flood does the most harm."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Read the last two columns.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It costs little, and the town has the wet land for it.",
+        "difficulty": -0.6,
+        "sources": ["epa-wetlands"]
+      },
+      "others": [
+        {
+          "id": "why-raise",
+          "type": "choice",
+          "skills": ["science.earth.hazard-designs"],
+          "prompt": "Why do some people raise their house on posts?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The water can run below the rooms."
+            },
+            {
+              "id": "b",
+              "text": "The house gets less wind and rain up there.",
+              "feedback": "High up, there is more wind."
+            },
+            {
+              "id": "c",
+              "text": "The flood will stay away.",
+              "feedback": "The flood comes, but it does less harm."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where is the water in a flood?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The rooms are higher than the water.",
+          "difficulty": -1.1,
+          "sources": ["fema-retrofit"]
+        },
+        {
+          "id": "wall-too-low",
+          "type": "choice",
+          "skills": ["science.earth.hazard-designs"],
+          "prompt": "A flood wall is 6 feet high. A flood of 8 feet comes. What does this tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Walls are useless, so people should never build one.",
+              "feedback": "It helps in each flood below 6 feet."
+            },
+            {
+              "id": "b",
+              "text": "The wall made the flood.",
+              "feedback": "Rain and rivers make floods."
+            },
+            {
+              "id": "c",
+              "text": "A design has a limit, so plan for more than one way."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Compare the two heights.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The wall works up to 6 feet. For a higher flood, people need another plan, such as a safe place to go.",
+          "difficulty": -0.1,
+          "sources": ["fema-retrofit"]
+        }
+      ]
+    },
+    {
+      "id": "try-quake",
+      "type": "check",
+      "title": "Shake it",
+      "item": {
+        "id": "fair-test",
+        "type": "choice",
+        "skills": ["science.earth.hazard-designs"],
+        "prompt": "You build frames A and B out of sticks. You want to test which one stands better. How do you shake them?",
+        "image": {
+          "src": "media/two-frames.svg",
+          "alt": "Two frames of a house on shaking ground. Frame A has only straight beams. Frame B has beams that cross from corner to corner, too."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "both in the same way"
+          },
+          {
+            "id": "b",
+            "text": "A hard and B softly",
+            "feedback": "Then you can’t tell what made the difference."
+          },
+          {
+            "id": "c",
+            "text": "only frame B, and not A",
+            "feedback": "Then there is nothing to compare."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What must be the same for both?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the braces may be different. Then the test is fair.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "braces",
+          "type": "choice",
+          "skills": ["science.earth.hazard-designs"],
+          "prompt": "What do braces do in an earthquake?",
+          "image": {
+            "src": "media/two-frames.svg",
+            "alt": "Two frames of a house on shaking ground. Frame A has only straight beams. Frame B has beams that cross from corner to corner, too."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "They stop the shaking of the ground.",
+              "feedback": "No one can stop it."
+            },
+            {
+              "id": "b",
+              "text": "They help a wall to keep its shape."
+            },
+            {
+              "id": "c",
+              "text": "They warn people on the phone.",
+              "feedback": "That is another design."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look at frame B.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Beams from corner to corner keep a frame from folding.",
+          "difficulty": -1.1,
+          "sources": ["iris-walls"]
+        },
+        {
+          "id": "both-plans",
+          "type": "choice",
+          "skills": ["science.earth.hazard-designs"],
+          "prompt": "A city has strong walls. Why may it still want an early warning?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Then no earthquake will come.",
+              "feedback": "A warning does not stop it."
+            },
+            {
+              "id": "b",
+              "text": "Then it can take all the braces out of its walls.",
+              "feedback": "The walls still have to be strong."
+            },
+            {
+              "id": "c",
+              "text": "People can take cover from things that fall."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can people do with a few seconds?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two designs help in two ways. Lamps and shelves can fall in a strong house, too.",
+          "difficulty": -0.1,
+          "sources": ["usgs-warning"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Where you live",
+      "problem": "Which natural hazard could happen where you live? Name two ways to make it do less harm, and compare them.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What does the hazard do?", "What does each way help against?", "What does each way cost?"],
+      "answer": "One answer: “We can have floods. We could raise our house or save the wetland. Raising helps only our house. The wetland helps the whole street, but it takes longer.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, a storm hits a hill above a road. You test two designs."
+    }
+  ]
+}

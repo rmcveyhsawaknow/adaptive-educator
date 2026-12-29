@@ -59,6 +59,8 @@ An activity gives its room a `study`: the id, the model and where its files are.
 - The light copy loads with the room. The copy for the device's tier loads once the room can be used, and takes its place. When a copy does not load, the one before it stays. Without any there is no stand, and the words still work.
 - The code for study models is downloaded only for an activity that shows one.
 
+In a lesson, the model goes by the id of its file. When a loose tool of the room has the same id, such as `pencil` in the workshop, the tool is not set out. An id of something fixed, such as `vise`, would keep the room from opening, so `npm test` opens the room of every lesson, lab and task.
+
 ### The three views
 
 - **Complete.** Every part is solid.

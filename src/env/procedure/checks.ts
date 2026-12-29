@@ -37,10 +37,18 @@ export class StepChecks {
   readonly #steps: readonly Step[]
   /** Materials on which nothing else may lie at the end. */
   readonly #only: ReadonlySet<string>
+  /** Steps whose proof does not count any more, see `Proofs`. */
+  readonly #lapsed: ReadonlySet<string>
 
-  constructor(world: World, steps: readonly Step[], materials: Procedure['materials'] = []) {
+  constructor(
+    world: World,
+    steps: readonly Step[],
+    materials: Procedure['materials'] = [],
+    lapsed: ReadonlySet<string> = new Set(),
+  ) {
     this.#world = world
     this.#steps = steps
+    this.#lapsed = lapsed
     this.#only = new Set(materials.flatMap(({ id, only }) => (only ? [id] : [])))
   }
 
@@ -61,7 +69,9 @@ export class StepChecks {
         const [first, then] = [rule.step, rule.before].map((id) =>
           this.#steps.find((step) => step.id === id),
         )
-        if (!first || !then || !this.matches(then, deed)) return false
+        if (!first || !then) return false
+        // Taking a wire off a board is work on it as much as putting it on.
+        if (!this.matches(then, deed) && !(first.until && this.#takesApart(then, deed))) return false
         // A deed that does the first step is the right one, even when a later step asks for the same.
         if (!wasDone(first.id) && this.matches(first, deed)) return false
         // The next board gets the same treatment, and what held the last one is out of the way.
@@ -74,6 +84,16 @@ export class StepChecks {
         return !wasDone(first.id)
       }
     }
+  }
+
+  /** The deed takes away what the step puts in place. Ask before it is done. */
+  #takesApart({ action, target, to }: Step, deed: Deed): boolean {
+    if (!['place', 'connect'].includes(action) || !['pick-up', 'disconnect'].includes(deed.action))
+      return false
+    const place = this.#world.placeOf(deed.target)
+    return (
+      this.material(deed.target) === target && place.at === 'on' && (!to || this.material(place.id) === to)
+    )
   }
 
   isBeyond({ rule }: Hazard): boolean {
@@ -118,17 +138,24 @@ export class StepChecks {
     return this.#world.things.filter(({ id }) => this.material(id) === material).map(({ id }) => id)
   }
 
+  /** The switch that the step is about is on. */
+  isOn({ target, check }: Step): boolean {
+    return this.units(target).some((id) => {
+      const switches = this.#world.thing(id).controls?.filter(({ type }) => type === 'switch') ?? []
+      // A machine can have several switches, and the check can name one.
+      const named = switches.filter(({ property }) => check.type !== 'done' && check.property === property)
+      return (named.length ? named : switches).some(
+        ({ property }) => this.#world.value(id, property) === true,
+      )
+    })
+  }
+
   /** What the step leads to is the case now. */
   holds(step: Step): boolean {
     const world = this.#world
     const { action, target, to } = step
     const units = this.units(target)
     const some = (test: (id: string) => boolean) => units.some(test)
-    const isOn = (id: string) =>
-      world
-        .thing(id)
-        .controls?.some(({ type, property }) => type === 'switch' && world.value(id, property) === true) ??
-      false
     const state = () => {
       switch (action) {
         case 'wear':
@@ -136,9 +163,9 @@ export class StepChecks {
         case 'pick-up':
           return some((id) => world.placeOf(id).at === 'hand')
         case 'switch-on':
-          return some(isOn)
+          return this.isOn(step)
         case 'switch-off':
-          return units.length > 0 && !some(isOn)
+          return units.length > 0 && !this.isOn(step)
         case 'disconnect':
           return units.length > 0 && !some((id) => world.placeOf(id).at === 'on')
         case 'place':
@@ -264,6 +291,7 @@ export class StepChecks {
 
   /** All that the step asked for is so now. */
   isAsLeft(step: Step): boolean {
+    if (step.until) return !this.#lapsed.has(step.id)
     return step.action === 'set' ? this.passes(step) : this.holds(step)
   }
 

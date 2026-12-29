@@ -310,6 +310,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     checkSkillIds(file, bank)
     bank.items.forEach((item, i) => {
       checkItem(item, file, ['items', i], report)
+      checkCritical(item, file, ['items', i], report)
       if (item.type === 'task' && item.materials.some(({ equipment }) => equipment === STUDY_MODEL))
         report(file, ['items', i, 'materials'], 'A study model belongs to a course, not to an item bank')
     })
@@ -622,6 +623,7 @@ function checkCourse(
     lesson.steps.forEach((step, s) => {
       if (step.type !== 'check') return
       courseItem(step.item, file, ['steps', s, 'item'])
+      checkCritical(step.item, file, ['steps', s, 'item'], report)
       const fitting = new Set(step.item.skills.flatMap((id) => [id, ...(needs?.get(id) ?? [])]))
       step.others?.forEach((item, i) => {
         const at = ['steps', s, 'others', i]
@@ -641,6 +643,7 @@ function checkCourse(
     checkSkills(file, [], lab.skills, new Set(course.skills))
     lab.skills.forEach((skill) => taught.add(skill))
     checkProcedure(lab, file, [], report)
+    checkCritical(lab, file, [], report)
     checkGlobe(course, lab.place, lab.materials, file, [], report)
     checkPowders(lab.materials, file, [], report)
     checkReferences(lab, file, root, course.sources, files, report)
@@ -651,6 +654,7 @@ function checkCourse(
     const file = `${root}/assessments/${id}.json`
     assessment.items.forEach((item, i) => {
       courseItem(item, file, ['items', i])
+      if (assessment.delivery.mode === 'adaptive') checkCritical(item, file, ['items', i], report)
       if (item.type === 'task') {
         checkGlobe(course, assessment.place, item.materials, file, ['items', i], report)
         checkPowders(item.materials, file, ['items', i], report)
@@ -1098,6 +1102,51 @@ function checkItem(item: Item, file: string, path: Path, report: Report) {
   if (item.type === 'task') checkProcedure(item, file, path, report)
 }
 
+/** Only an assessment with every item in order can be passed or not, so only its tasks have critical steps. */
+function checkCritical(activity: Lab | Item, file: string, path: Path, report: Report) {
+  if (!('stages' in activity)) return
+  activity.stages.forEach(({ steps }, s) =>
+    steps.forEach(({ critical }, i) => {
+      if (critical)
+        report(
+          file,
+          [...path, 'stages', s, 'steps', i, 'critical'],
+          'Only a practical task in an assessment with fixed delivery has critical steps',
+        )
+    }),
+  )
+}
+
+type ProcedureStep = Lab['stages'][number]['steps'][number]
+
+const PUTTING: readonly string[] = ['place', 'connect']
+const SWITCHING: readonly string[] = ['switch-on', 'switch-off']
+
+/** What an earlier step put the target of this one on, when it is still there. */
+const originOf = (steps: readonly ProcedureStep[], i: number): string | undefined => {
+  const last = steps
+    .slice(0, i)
+    .findLast(
+      ({ action, target }) =>
+        target === steps[i]!.target && ['place', 'connect', 'pick-up', 'disconnect'].includes(action),
+    )
+  return last?.to
+}
+
+/** `from` is what the target was on. The step does something to one of these things, so that what was shown about them before may be wrong now. */
+const endsProof = (step: ProcedureStep, from: string | undefined, things: readonly string[]): boolean => {
+  const { action, target, to } = step
+  const touched =
+    action === 'place' || action === 'pick-up'
+      ? [(to ?? from) && target]
+      : action === 'connect' || action === 'disconnect'
+        ? [target, to, from]
+        : ['set', ...SWITCHING, 'use', 'mark'].includes(action)
+          ? [target]
+          : []
+  return touched.some((id) => id !== undefined && things.includes(id))
+}
+
 /** Checks the ids inside a lab or an in-scene task. */
 function checkProcedure(
   procedure: Pick<Lab, 'materials' | 'stages' | 'hazards'>,
@@ -1114,6 +1163,13 @@ function checkProcedure(
     if (studied !== undefined && id.startsWith(`${studied}-`)) return
     report(file, [...path, ...at], `"${id}" is not listed in materials`)
   }
+  const everyStep = procedure.stages.flatMap((stage) => stage.steps)
+  const isSingle = (id: string) => (procedure.materials.find((one) => one.id === id)?.quantity ?? 1) === 1
+  /** Of several pieces, the one that is fetched is probably a spare. */
+  const originAt = (i: number) =>
+    everyStep[i]!.action === 'pick-up' && !isSingle(everyStep[i]!.target)
+      ? undefined
+      : originOf(everyStep, i)
   const step = (id: string, at: Path) => {
     if (!steps.has(id)) report(file, [...path, ...at], `There is no step "${id}"`)
   }
@@ -1146,16 +1202,29 @@ function checkProcedure(
           [...path, 'stages', s, 'steps', i, 'given'],
           'Only use, mark, measure and inspect steps can have it. Ask for the state in a step of its own',
         )
+      if (entry.until) {
+        const here = [...path, 'stages', s, 'steps', i, 'until']
+        entry.until.forEach((id, u) => material(id, ['stages', s, 'steps', i, 'until', u]))
+        if (!['measure', 'inspect', 'use'].includes(entry.action))
+          report(file, here, 'Only measure, inspect and use steps show something that can end')
+        else if (
+          !entry.stays &&
+          !procedure.hazards.some(({ rule }) => rule.type === 'require-before' && rule.step === entry.id)
+        )
+          report(file, here, 'It needs "stays": true, or a require-before hazard that asks for this step')
+      }
       if (!entry.stays) return
       const at = [...path, 'stages', s, 'steps', i, 'stays']
       const { action, target, to, check } = entry
       const canStay =
-        action === 'set' ? check.type !== 'done' : (action === 'place' && to) || action === 'connect'
+        action === 'set'
+          ? check.type !== 'done'
+          : (action === 'place' && to) || ['connect', 'wear', ...SWITCHING].includes(action) || entry.until
       if (!canStay)
         report(
           file,
           at,
-          'Only a step that puts something on another thing, or a setting with a check, can stay',
+          'Only a step that puts something on another thing, wears it, turns a switch, or has a setting with a check, can stay. One that shows something needs "until"',
         )
       const later = procedure.stages.flatMap(({ steps }, l) =>
         l < s ? [] : l > s ? steps : steps.slice(i + 1),
@@ -1163,15 +1232,32 @@ function checkProcedure(
       // A card is right (`matches`) by the number of its `pieces`, and what lies on a thing changes the thing itself.
       const isSame = (one: string, other: string) =>
         one === other || [one, other].every((name) => ['matches', 'pieces'].includes(name))
-      const next = later.find(
-        (one) =>
+      const next = later.find((one) => {
+        if (entry.until) return endsProof(one, originAt(everyStep.indexOf(one)), entry.until)
+        if (action === 'wear') return one.target === target && ['place', 'pick-up'].includes(one.action)
+        if (SWITCHING.includes(action))
+          return (
+            one.target === target &&
+            SWITCHING.includes(one.action) &&
+            // A machine can have several switches.
+            (check.type === 'done' || one.check.type === 'done' || one.check.property === check.property)
+          )
+        // Of several pieces, a later step can move another one.
+        if (action !== 'set' && one.target === target && isSingle(target))
+          if (
+            ['pick-up', 'disconnect'].includes(one.action) ||
+            (PUTTING.includes(one.action) && one.to !== to)
+          )
+            return true
+        return (
           one.action === action &&
           one.to === to &&
           one.check.type !== 'done' &&
           check.type !== 'done' &&
           isSame(one.check.property, check.property) &&
-          (one.target === target || (action === 'place' && check.property !== 'placed')),
-      )
+          (one.target === target || (action === 'place' && check.property !== 'placed'))
+        )
+      })
       if (next) report(file, at, `The step "${next.id}" changes it again. Only the last one can stay`)
     }),
   )
@@ -1197,6 +1283,33 @@ function checkProcedure(
       if (first === then) report(file, [...path, ...at, 'before'], 'A step cannot come before itself')
       else if (reversed)
         report(file, [...path, ...at], `The steps put "${rule.before}" before "${rule.step}"`)
+      else if (first.until) {
+        const isAgain = (one: ProcedureStep) =>
+          one.action === first.action &&
+          one.target === first.target &&
+          one.with === first.with &&
+          JSON.stringify(one.check) === JSON.stringify(first.check)
+        // The rule also stops the one who does the work again, or takes it apart.
+        const isWork = (one: ProcedureStep, i: number) =>
+          one.target === then.target &&
+          ((one.action === then.action && one.to === then.to) ||
+            (PUTTING.includes(then.action) &&
+              ['pick-up', 'disconnect'].includes(one.action) &&
+              originAt(i) !== undefined))
+        const [ends] = all.flatMap((one, i) => {
+          if (i <= all.indexOf(first) || !isWork(one, i)) return []
+          const last = all
+            .slice(0, i)
+            .findLast((other, o) => isAgain(other) || endsProof(other, originAt(o), first.until!))
+          return last && !isAgain(last) ? [last] : []
+        })
+        if (ends)
+          report(
+            file,
+            [...path, ...at],
+            `The step "${ends.id}" ends what "${first.id}" showed. Before the work, add a step with the same check that shows it again`,
+          )
+      }
       return
     }
     material(rule.target, [...at, 'target'])

@@ -1,0 +1,347 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "same-parents-two-places",
+  "minutes": 13,
+  "title": "Same parents, two places",
+  "summary": "Grow two seeds of one plant in two places. Then sort traits by their cause.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "sources": ["nps-trees", "zoo-flamingo", "illinois-horse", "ucdavis-white"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.life.traits-place", "science.life.inherited-traits"],
+  "difficulty": -1.5,
+  "goal": "You have two bean plants. Their seeds come from the **same** plant. They grow by simple rules.\n\n1. Give the **sunny bean** 10 hours of light a day, and the **shady bean** only 4. Give each one 40 mL of water a day. Let each one grow for 28 days. Look closely at both.\n2. Set the two bars of the chart **Height**, rounded to whole centimeters. Bar 1 is the sunny bean, and bar 2 is the shady bean.\n3. Put each card on **From the parents** or on **From the place**. Ask what the cause of the trait is.",
+  "materials": [
+    {
+      "id": "sunny",
+      "name": "Sunny bean",
+      "equipment": "plant"
+    },
+    {
+      "id": "shady",
+      "name": "Shady bean",
+      "equipment": "plant"
+    },
+    {
+      "id": "height",
+      "name": "Height",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 30,
+        "step": 1
+      }
+    },
+    {
+      "id": "par",
+      "name": "From the parents",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "pla",
+      "name": "From the place",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "foal-card",
+      "name": "A foal has a star like its mother",
+      "equipment": "card"
+    },
+    {
+      "id": "pink-card",
+      "name": "A flamingo turns pink from its food",
+      "equipment": "card"
+    },
+    {
+      "id": "stripe-card",
+      "name": "A kitten has stripes like its father",
+      "equipment": "card"
+    },
+    {
+      "id": "wind-card",
+      "name": "A tree on a peak has branches on one side",
+      "equipment": "card"
+    },
+    {
+      "id": "leaf-card",
+      "name": "A young oak has the leaf shape of all oaks",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "grow",
+      "title": "Grow the two beans",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "sunny-light",
+          "instruction": "Give the sunny bean 10 hours of light a day.",
+          "action": "set",
+          "target": "sunny",
+          "check": {
+            "type": "range",
+            "property": "light",
+            "min": 10,
+            "max": 10
+          },
+          "hint": "Set the light to 10.",
+          "feedback": "The light of the sunny bean should be 10 hours a day."
+        },
+        {
+          "id": "sunny-days",
+          "instruction": "Let the sunny bean grow for 28 days, with 40 mL of water a day.",
+          "action": "set",
+          "target": "sunny",
+          "check": {
+            "type": "range",
+            "property": "days",
+            "min": 28,
+            "max": 28
+          },
+          "hint": "Set the days to 28.",
+          "feedback": "The days should be 28."
+        },
+        {
+          "id": "sunny-look",
+          "instruction": "Look closely at the sunny bean. How tall is it?",
+          "action": "inspect",
+          "target": "sunny",
+          "check": {
+            "type": "range",
+            "property": "height",
+            "min": 23.5,
+            "max": 24.5
+          },
+          "hint": "Set the light and the days first. Then look.",
+          "feedback": "The sunny bean should have 10 hours of light, 40 mL of water and 28 days.",
+          "given": [
+            {
+              "target": "sunny",
+              "check": {
+                "type": "range",
+                "property": "light",
+                "min": 10,
+                "max": 10
+              },
+              "feedback": "This plant should get 10 hours of light a day. Set it back, and look again."
+            },
+            {
+              "target": "sunny",
+              "check": {
+                "type": "range",
+                "property": "water",
+                "min": 40,
+                "max": 40
+              },
+              "feedback": "The water should be 40 mL a day. Set it back, and look again."
+            },
+            {
+              "target": "sunny",
+              "check": {
+                "type": "range",
+                "property": "days",
+                "min": 28,
+                "max": 28
+              },
+              "feedback": "The days should be 28. Set them back, and look again."
+            }
+          ]
+        },
+        {
+          "id": "shady-light",
+          "instruction": "Give the shady bean 4 hours of light a day.",
+          "action": "set",
+          "target": "shady",
+          "check": {
+            "type": "range",
+            "property": "light",
+            "min": 4,
+            "max": 4
+          },
+          "hint": "Set the light to 4.",
+          "feedback": "The light of the shady bean should be 4 hours a day."
+        },
+        {
+          "id": "shady-days",
+          "instruction": "Let the shady bean grow for 28 days, with 40 mL of water a day.",
+          "action": "set",
+          "target": "shady",
+          "check": {
+            "type": "range",
+            "property": "days",
+            "min": 28,
+            "max": 28
+          },
+          "hint": "Set the days to 28.",
+          "feedback": "The days should be 28."
+        },
+        {
+          "id": "shady-look",
+          "instruction": "Look closely at the shady bean. How tall is it?",
+          "action": "inspect",
+          "target": "shady",
+          "check": {
+            "type": "range",
+            "property": "height",
+            "min": 11,
+            "max": 12
+          },
+          "hint": "Set the light and the days first. Then look.",
+          "feedback": "The shady bean should have 4 hours of light, 40 mL of water and 28 days.",
+          "given": [
+            {
+              "target": "shady",
+              "check": {
+                "type": "range",
+                "property": "light",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "This plant should get 4 hours of light a day. Set it back, and look again."
+            },
+            {
+              "target": "shady",
+              "check": {
+                "type": "range",
+                "property": "water",
+                "min": 40,
+                "max": 40
+              },
+              "feedback": "The water should be 40 mL a day. Set it back, and look again."
+            },
+            {
+              "target": "shady",
+              "check": {
+                "type": "range",
+                "property": "days",
+                "min": 28,
+                "max": 28
+              },
+              "feedback": "The days should be 28. Set them back, and look again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graph",
+      "title": "Make the graph",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-sunny",
+          "instruction": "Set bar 1 of the chart Height to the height of the sunny bean, rounded to whole centimeters.",
+          "action": "set",
+          "target": "height",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 24
+          },
+          "hint": "Look at the sunny bean again and read its height.",
+          "feedback": "Bar 1 is the sunny bean. Read its height again."
+        },
+        {
+          "id": "bar-shady",
+          "instruction": "Set bar 2 to the height of the shady bean, rounded to whole centimeters.",
+          "action": "set",
+          "target": "height",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 11
+          },
+          "hint": "11.4 is closer to 11 than to 12.",
+          "feedback": "Bar 2 is the shady bean. Read its height again, and round it."
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "title": "What is the cause?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-foal-card",
+          "instruction": "What is the cause of this trait? Put the card on the right chart: “A foal has a star like its mother”.",
+          "action": "place",
+          "target": "foal-card",
+          "to": "par",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Was it passed on, or did something around it change it?",
+          "feedback": "Ask again: was this trait passed on from the parents? Or did food, light or wind change it?",
+          "find": true
+        },
+        {
+          "id": "put-pink-card",
+          "instruction": "What is the cause of this trait? Put the card on the right chart: “A flamingo turns pink from its food”.",
+          "action": "place",
+          "target": "pink-card",
+          "to": "pla",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Was it passed on, or did something around it change it?",
+          "feedback": "Ask again: was this trait passed on from the parents? Or did food, light or wind change it?",
+          "find": true
+        },
+        {
+          "id": "put-stripe-card",
+          "instruction": "What is the cause of this trait? Put the card on the right chart: “A kitten has stripes like its father”.",
+          "action": "place",
+          "target": "stripe-card",
+          "to": "par",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Was it passed on, or did something around it change it?",
+          "feedback": "Ask again: was this trait passed on from the parents? Or did food, light or wind change it?",
+          "find": true
+        },
+        {
+          "id": "put-wind-card",
+          "instruction": "What is the cause of this trait? Put the card on the right chart: “A tree on a peak has branches on one side”.",
+          "action": "place",
+          "target": "wind-card",
+          "to": "pla",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Was it passed on, or did something around it change it?",
+          "feedback": "Ask again: was this trait passed on from the parents? Or did food, light or wind change it?",
+          "find": true
+        },
+        {
+          "id": "put-leaf-card",
+          "instruction": "What is the cause of this trait? Put the card on the right chart: “A young oak has the leaf shape of all oaks”.",
+          "action": "place",
+          "target": "leaf-card",
+          "to": "par",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Was it passed on, or did something around it change it?",
+          "feedback": "Ask again: was this trait passed on from the parents? Or did food, light or wind change it?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 13,
+    "passScore": 0.7
+  }
+}

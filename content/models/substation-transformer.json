@@ -1,0 +1,245 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "substation-transformer",
+  "name": "Substation transformer",
+  "kind": "machine",
+  "summary": "A transformer in a switchyard. Its tank is about five meters tall, and the largest machines of this kind weigh hundreds of tons. Cut it open and follow the power from the high voltage line to the low voltage one.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the tank, core, coils, oil and tap changer"
+  },
+  "groups": [
+    {
+      "id": "outside",
+      "name": "Outside"
+    },
+    {
+      "id": "coils",
+      "name": "Core and coils"
+    },
+    {
+      "id": "cooling",
+      "name": "Oil and cooling"
+    },
+    {
+      "id": "flows",
+      "name": "What moves"
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "parts": [
+    {
+      "id": "tank",
+      "name": "tank",
+      "layer": "shell",
+      "group": "outside",
+      "about": "A steel tank, about five meters tall. It holds the core, the coils and the oil, and carries everything else."
+    },
+    {
+      "id": "core",
+      "name": "core",
+      "layer": "inside",
+      "group": "coils",
+      "about": "Three upright limbs of steel, joined at the top and bottom into one ring. The steel is stacked from thousands of thin sheets.",
+      "cut": true
+    },
+    {
+      "id": "hv-winding",
+      "name": "high voltage coil",
+      "layer": "inside",
+      "group": "coils",
+      "about": "The outer coil on each limb, wound from copper. The line from the transmission system comes in here, at the higher voltage and the smaller current.",
+      "cut": true
+    },
+    {
+      "id": "lv-winding",
+      "name": "low voltage coil",
+      "layer": "inside",
+      "group": "coils",
+      "about": "The inner coil on each limb, between the high voltage coil and the steel. The power leaves here, at the lower voltage and the larger current.",
+      "cut": true
+    },
+    {
+      "id": "oil",
+      "name": "oil",
+      "layer": "inside",
+      "group": "cooling",
+      "about": "The oil that fills the tank. It does two jobs at once: it keeps the live parts apart, and it carries their heat to the radiators.",
+      "cut": true
+    },
+    {
+      "id": "tap-changer",
+      "name": "tap changer",
+      "layer": "inside",
+      "group": "coils",
+      "about": "A switch below the coils that moves the connection to another turn of the high voltage coil. That changes the voltage that comes out by a few percent, while the transformer keeps working.",
+      "cut": true
+    },
+    {
+      "id": "bushings",
+      "name": "bushings",
+      "layer": "outside",
+      "group": "outside",
+      "about": "The porcelain pillars on the lid. Each carries one live conductor through the steel lid without touching it. The three tall ones are the high voltage side, the three short ones the low voltage side."
+    },
+    {
+      "id": "radiators",
+      "name": "radiators",
+      "layer": "outside",
+      "group": "cooling",
+      "about": "Panels of thin steel on each side, with a fan below. Oil falls through them, gives its heat to the air and comes back colder."
+    },
+    {
+      "id": "conservator",
+      "name": "conservator",
+      "layer": "outside",
+      "group": "cooling",
+      "about": "The drum above the lid. The oil swells when it is warm and shrinks when it is cold, and this drum takes the difference, so that the tank stays full. The yellow pot beside it dries the air that comes in."
+    },
+    {
+      "id": "relay",
+      "name": "pressure relay",
+      "layer": "outside",
+      "group": "outside",
+      "about": "A relay on the lid that watches the pressure in the tank. A sudden rise means a fault inside, and the relay then has the breakers switch the transformer off. Its red flag shows which relay acted."
+    },
+    {
+      "id": "current",
+      "name": "current",
+      "layer": "inside",
+      "group": "flows",
+      "about": "Yellow dots for the current, coming in at a high voltage bushing, round the coils, and out at a low voltage one. Only the piece above a bushing is outside the tank."
+    },
+    {
+      "id": "field",
+      "name": "magnetic field",
+      "layer": "inside",
+      "group": "flows",
+      "about": "Blue dots for the magnetic field, running round the ring of steel. It is drawn in front of the steel so that it can be seen."
+    },
+    {
+      "id": "warm-oil",
+      "name": "warm oil",
+      "layer": "inside",
+      "group": "flows",
+      "about": "Orange dots for warm oil. It rises beside the coils, crosses to a radiator, falls through it and comes back in at the bottom."
+    }
+  ],
+  "steps": [
+    {
+      "id": "power-in",
+      "name": "Power comes in",
+      "body": "The line from the transmission system reaches the three tall bushings. The current goes down through the lid and round the outer coil of each limb.",
+      "parts": ["bushings", "hv-winding", "current"],
+      "at": 0.18,
+      "closeUp": "bushings",
+      "sources": ["doe-lpt", "eia-delivery"]
+    },
+    {
+      "id": "field",
+      "name": "The steel carries a field",
+      "body": "The current in the outer coil makes a magnetic field that runs round the ring of steel. The field grows and falls back with the current. On a grid at sixty hertz that happens a hundred and twenty times a second.",
+      "parts": ["core", "hv-winding", "field", "current"],
+      "at": 0.3,
+      "closeUp": "core",
+      "sources": ["doe-lpt", "nrc-transformer"]
+    },
+    {
+      "id": "power-out",
+      "name": "Power comes out",
+      "body": "The changing field makes a current in the inner coil. That coil has fewer turns, so its voltage is lower and its current is larger. It leaves through the three short bushings.",
+      "parts": ["lv-winding", "core", "field", "current", "bushings"],
+      "at": 0.52,
+      "closeUp": "lv-winding",
+      "sources": ["doe-lpt", "eia-delivery"]
+    },
+    {
+      "id": "cooling",
+      "name": "The oil carries the heat away",
+      "body": "The coils and the steel get warm. The oil beside them rises, crosses to a radiator, falls through its thin panels and comes back in at the bottom, colder.",
+      "parts": ["oil", "warm-oil", "radiators", "conservator"],
+      "at": 0.76,
+      "closeUp": "radiators",
+      "sources": ["nrc-transformer"]
+    },
+    {
+      "id": "tap",
+      "name": "The tap changer holds the voltage",
+      "body": "The voltage on the line moves through the day. The tap changer turns to another turn of the outer coil, which holds the voltage that leaves within a few percent of its target.",
+      "parts": ["tap-changer", "hv-winding"],
+      "at": 0.86,
+      "closeUp": "tap-changer",
+      "sources": ["nrc-transformer"]
+    },
+    {
+      "id": "trip",
+      "name": "A fault trips it off",
+      "body": "An arc inside the tank raises the pressure in a moment. The relay on the lid sees that rise, its red flag comes out, and the breakers at both ends switch the transformer off.",
+      "parts": ["relay", "tank"],
+      "at": 0.96,
+      "closeUp": "relay",
+      "sources": ["nrc-transformer"]
+    }
+  ],
+  "simplifies": [
+    "The current and the field are drawn as dots. Neither is made of anything you could see.",
+    "The dots for the current ride on the conductor itself, so a turn of the coil shows as a bump.",
+    "The magnetic field is drawn in the open space of the cut. It runs inside the steel, not beside it.",
+    "No lead is drawn between a bushing and its coil. In the tank each one is a thick, insulated conductor.",
+    "The tap changer is drawn with a few contacts in the main oil. A real one has more, and a compartment and oil of its own.",
+    "Nothing is drawn of the neutral bushing, or of how the three phases are joined to one another.",
+    "Each coil is drawn with a handful of turns. A real high voltage coil has hundreds of them.",
+    "The core is drawn as plain blocks. It is stacked from thousands of sheets, each thinner than a sheet of paper.",
+    "The oil is drawn see-through, so that the coils can be seen. Transformer oil looks like clear honey.",
+    "One round of the model stands for a few seconds of work, not for a day.",
+    "Cables, the control cabinet, the fire wall and the gravel yard around it are left out.",
+    "The fault in the last step is drawn only by the flag of the relay. Nothing is shown of the arc itself."
+  ],
+  "sources": [
+    {
+      "id": "doe-lpt",
+      "title": "Large Power Transformers and the U.S. Electric Grid",
+      "publisher": "United States Department of Energy, Office of Electricity Delivery and Energy Reliability",
+      "url": "https://www.energy.gov/sites/prod/files/Large%20Power%20Transformer%20Study%20-%20June%202012_0.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "the core, which is made of high-permeability, grain-oriented, silicon electrical steel, layered in pieces",
+        "windings, which are made of copper conductors wound around the core, providing electrical input and output",
+        "an LPT can weigh as much as 410 tons (820,000 lb)"
+      ]
+    },
+    {
+      "id": "nrc-transformer",
+      "title": "Aging of Safety Class 1E Transformers in Safety Systems of Nuclear Power Plants, NUREG/CR-5753",
+      "publisher": "United States Nuclear Regulatory Commission",
+      "url": "https://www.nrc.gov/docs/ML1134/ML11346A528.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The liquid coolants in power transformers are mineral oil or various low-flammability fluids.",
+        "All power transformers have a steel enclosure for the winding and core.",
+        "automatically maintain a constant voltage (±2.5%)",
+        "These currents are harmonics of the base (60-Hz) power frequency.",
+        "Provides alarm/trip in the event of transformer failure."
+      ]
+    },
+    {
+      "id": "eia-delivery",
+      "title": "Electricity explained: Delivery to consumers",
+      "publisher": "United States Energy Information Administration",
+      "url": "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "They either increase (step up) or reduce (step down) voltages to adjust to the different stages of the journey",
+        "Higher-voltage electricity makes long-distance electricity transmission more efficient and less expensive."
+      ]
+    }
+  ]
+}

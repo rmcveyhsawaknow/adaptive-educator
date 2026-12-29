@@ -1,0 +1,276 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-the-place-does",
+  "title": "What the place does",
+  "summary": "Explain how food, light and wind can change a living thing.",
+  "skills": ["science.life.traits-place"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 8,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-scar",
+        "type": "choice",
+        "skills": ["science.life.inherited-traits"],
+        "prompt": "Which one can a calf inherit from a cow?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a bell on its neck",
+            "feedback": "A person put the bell there."
+          },
+          {
+            "id": "b",
+            "text": "white spots on its coat"
+          },
+          {
+            "id": "c",
+            "text": "a cut on its ear from a fence",
+            "feedback": "The cut came later in life."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one was the cow born with?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The calf can get its spots from its mother or its father.",
+        "difficulty": -1.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Gray chick, pink bird",
+      "body": "A flamingo chick is gray and white. Its parents are bright pink. Years later, the chick is pink, too. Where does the pink come from?",
+      "sources": ["zoo-flamingo"]
+    },
+    {
+      "id": "food",
+      "type": "text",
+      "title": "You are what you eat",
+      "body": "It comes from the food! Flamingos eat tiny shrimp and algae. There is a color in this food. It goes into the feathers and turns them pink.",
+      "sources": ["zoo-flamingo"]
+    },
+    {
+      "id": "trees",
+      "type": "image",
+      "title": "Same kind, other shape",
+      "image": {
+        "src": "media/two-places.svg",
+        "alt": "Tall trees with branches on all sides in a valley. On a peak, small trees with branches on one side only. Wind blows from the other side."
+      },
+      "body": "These are trees of the same kind. In the valley they grow tall. High on the mountain, strong and cold wind kills new branches on one side. So the tree stays short, with branches on the other side only.",
+      "sources": ["nps-trees"]
+    },
+    {
+      "id": "both",
+      "type": "text",
+      "title": "Two causes",
+      "body": "So a trait can have two causes. The parents pass it on. And the **environment** can change it. Often, both work together: a tall kind of plant still needs light to grow tall. The environment is everything around a living thing: light, water, food, wind and more.",
+      "sources": ["nps-trees", "zoo-flamingo"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Two seeds come from the same plant. One grows tall in a sunny garden. The other one stays small under a thick bush. What made the difference?",
+      "work": [
+        "The parents are the same. So look for something that is not the same.",
+        "It is the light.",
+        "A plant needs light to grow."
+      ],
+      "answer": "The environment did it. The plant under the bush got less light, so it grew less."
+    },
+    {
+      "id": "try-cause",
+      "type": "check",
+      "title": "What is the cause?",
+      "item": {
+        "id": "blue-corn",
+        "type": "choice",
+        "skills": ["science.life.traits-place"],
+        "prompt": "A farmer plants the same corn in two fields. In the dry field, the corn stays short. Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Its parents were short.",
+            "feedback": "It is the same corn in both fields."
+          },
+          {
+            "id": "b",
+            "text": "It got less water."
+          },
+          {
+            "id": "c",
+            "text": "Short corn is another kind of plant.",
+            "feedback": "It is the same kind."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is the same in both fields? What is different?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The corn is the same, but the water is not. So the environment made the difference.",
+        "difficulty": -1.3
+      },
+      "others": [
+        {
+          "id": "pink-food",
+          "type": "choice",
+          "skills": ["science.life.traits-place"],
+          "prompt": "What turns the feathers of a flamingo pink?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the light of the sun",
+              "feedback": "The color comes from inside."
+            },
+            {
+              "id": "b",
+              "text": "the cold water",
+              "feedback": "Many birds stand in water and are not pink."
+            },
+            {
+              "id": "c",
+              "text": "the food that it eats"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did the chick do for years?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There is a color in the shrimp and algae.",
+          "difficulty": -1.8,
+          "sources": ["zoo-flamingo"]
+        },
+        {
+          "id": "move-seed",
+          "type": "choice",
+          "skills": ["science.life.traits-place"],
+          "prompt": "You take a seed from a short tree on the windy peak. You plant it in the valley. How will the tree grow?",
+          "options": [
+            {
+              "id": "a",
+              "text": "short, like its parent",
+              "feedback": "The wind made the parent short."
+            },
+            {
+              "id": "b",
+              "text": "tall, like the trees around it"
+            },
+            {
+              "id": "c",
+              "text": "not at all, because it needs wind",
+              "feedback": "No tree needs the strong wind of the peak."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What made the parent tree short?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The wind kept the parent short. There is no such wind in the valley.",
+          "difficulty": -0.8,
+          "sources": ["nps-trees"]
+        }
+      ]
+    },
+    {
+      "id": "try-sort",
+      "type": "check",
+      "title": "Parents or place?",
+      "item": {
+        "id": "parent-or-place",
+        "type": "match",
+        "skills": ["science.life.traits-place"],
+        "prompt": "What is the cause of each trait?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "A calf has spots like the cow.",
+            "right": "its parents"
+          },
+          {
+            "id": "p2",
+            "left": "A plant in a dark room is pale.",
+            "right": "too little light"
+          },
+          {
+            "id": "p3",
+            "left": "A tree has branches on one side.",
+            "right": "strong wind"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Would the trait be there in another place, too?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first trait is inherited. The place made the other two.",
+        "difficulty": -1.3,
+        "sources": ["nps-trees"]
+      },
+      "others": [
+        {
+          "id": "twin-pups",
+          "type": "choice",
+          "skills": ["science.life.traits-place"],
+          "prompt": "Two puppies are brother and sister. One gets much more food. A year later, it is much heavier. What is the best explanation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The food made most of the difference."
+            },
+            {
+              "id": "b",
+              "text": "It has other parents.",
+              "feedback": "They are brother and sister."
+            },
+            {
+              "id": "c",
+              "text": "Puppies can’t get heavy.",
+              "feedback": "This one did."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What was not the same for the two?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They have the same parents, but not the same food.",
+          "difficulty": -0.8
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "You, too",
+      "problem": "Name one of your own traits that you were born with. Then name one that your life has changed.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Think of your eyes or your hair.", "Think of what sun, food or practice can change."],
+      "answer": "One answer: “I was born with brown eyes. My legs got strong because I ride my bike each day.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you grow two plants with the same parents. Then you sort traits by their cause."
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import {
   type Stage,
   type Step,
 } from './checks'
+import { Proofs } from './proofs'
 
 // Follows a learner through the steps of a lab or a practical task, whatever room it happens in. It only
 // watches the `World` and may refuse a deed. No three.js and no DOM.
@@ -101,8 +102,8 @@ export class ProcedureSession {
   #changedLast: { target: string; property?: string } | undefined
   /** Steps that have to stay as they are, and were right before the deed that is going on. */
   #stayed: Step[] = []
-  /** Where the thing of the deed that is going on lies until then. */
-  #liesOn: string | undefined
+  /** What each thing was on before its last deed. Taking one thing puts another back first, which is a deed too. */
+  readonly #from = new Map<string, string | undefined>()
   /** Limits that are passed at the moment, so each time counts once. */
   readonly #beyond = new Set<string>()
   #unsafe = 0
@@ -112,6 +113,7 @@ export class ProcedureSession {
   #world: World | undefined
   /** Set together with the room. */
   #checks: StepChecks | undefined
+  readonly #proofs = new Proofs()
   #detach = () => {}
   #feedback: Feedback | undefined
   #alarm: Hazard | undefined
@@ -193,7 +195,7 @@ export class ProcedureSession {
     if (this.#left || this.#result) return // the room took longer than the learner
     this.#detach()
     this.#world = world
-    this.#checks = new StepChecks(world, this.#steps, this.procedure.materials)
+    this.#checks = new StepChecks(world, this.#steps, this.procedure.materials, this.#proofs.lapsed)
     const removeGuard = world.addGuard(this.#guard)
     const unsubscribe = world.subscribe((outcome) => outcome && this.#follow(outcome))
     this.#detach = () => {
@@ -267,6 +269,15 @@ export class ProcedureSession {
     }
     // It leads to the place, and the rest is the task. It says the same whatever the learner holds.
     const [unit] = this.#checks!.units(step.target)
+    if (unit && this.#isToolSought(step)) {
+      world.pointAt(unit)
+      this.#feedback = {
+        kind: 'find',
+        text: `Finding the right tool is your task. You need it for the ${world.thing(unit).name}.`,
+      }
+      this.#changed()
+      return
+    }
     const home = unit && world.thing(unit).station
     const station = world.stations.find(({ id }) => id === home)
     if (station) world.pointAt(station.id)
@@ -289,12 +300,31 @@ export class ProcedureSession {
     const { stage } = this
     if (!find || !to || !stage || stage.ordered) return false
     const others = stage.steps.flatMap((one) => (one.to && one.to !== to ? [one.to] : []))
-    const isNamed = (place: string) => {
-      const { name = place } = this.procedure.materials.find(({ id }) => id === place) ?? {}
-      const words = /[“"]([^”"]+)/.exec(name)?.[1] ?? name
-      return instruction.toLowerCase().includes(words.toLowerCase())
-    }
+    const isNamed = (place: string) => this.#names(instruction, place)
     return others.length > 0 && !(isNamed(to) && !others.some(isNamed))
+  }
+
+  #names(instruction: string, material: string): boolean {
+    const { name = material } = this.procedure.materials.find(({ id }) => id === material) ?? {}
+    const words = /[“"]([^”"]+)/.exec(name)?.[1] ?? name
+    return instruction.toLowerCase().includes(words.toLowerCase())
+  }
+
+  /**
+   * The tool is what the learner has to find: the step names the thing to work on, such as "the battery" for a car
+   * battery, and not what to use. With a mark, the thing itself is what they look for.
+   */
+  #isToolSought({ action, find, with: tool, target, instruction }: Step): boolean {
+    if (!find || !tool || action === 'mark' || this.#names(instruction, tool)) return false
+    // With two batteries, saying which one would give that away.
+    const { equipment } = this.#world!.thing(this.#checks!.units(target)[0] ?? target)
+    if (this.procedure.materials.some((one) => one.id !== target && one.equipment === equipment))
+      return false
+    const kind = this.#nameOf(target).split(' ').at(-1)!.toLowerCase()
+    return instruction
+      .toLowerCase()
+      .split(/[^\p{L}\p{N}-]+/u)
+      .includes(kind)
   }
 
   /** What the learner needs for the open step. Nothing when they have to find it themselves. */
@@ -304,7 +334,10 @@ export class ProcedureSession {
     const has = (id: string) => held !== null && this.#checks!.material(held) === id
     // First the tool, then the place for it, as the learner would do it.
     const order = step.find
-      ? [step.with, held && !(step.with && has(step.with)) && !this.#isSorting(step) ? step.to : undefined]
+      ? [
+          this.#isToolSought(step) ? undefined : step.with,
+          held && !(step.with && has(step.with)) && !this.#isSorting(step) ? step.to : undefined,
+        ]
       : [
           step.with,
           ['place', 'connect'].includes(step.action) ? step.target : undefined,
@@ -365,11 +398,12 @@ export class ProcedureSession {
     if (!this.open) return null
     if (this.#alarm) return 'Read why the work stopped first.'
     const place = this.#world!.placeOf(deed.target)
-    this.#liesOn = place.at === 'on' ? place.id : undefined
+    this.#from.set(deed.target, place.at === 'on' ? place.id : undefined)
     this.#stayed = this.#steps.filter(
       (step) => this.#checks!.stays(step) && this.#done.has(step.id) && this.#checks!.isAsLeft(step),
     )
-    const wasDone = (id: string) => this.#done.has(id) || this.#early.has(id)
+    const wasDone = (id: string) =>
+      (this.#done.has(id) || this.#early.has(id)) && !this.#proofs.lapsed.has(id)
     const hazard = this.procedure.hazards.find((one) => this.#checks!.isUnsafe(one, deed, wasDone))
     if (hazard) {
       this.#stop(hazard)
@@ -446,9 +480,12 @@ export class ProcedureSession {
       return
     }
     this.#feedback = undefined
+    const from = this.#from.get(deed.target)
+    this.#proofs.follow(this.#checks!, this.#steps, deed, from, readings)
+    for (const id of this.#proofs.lapsed) this.#early.delete(id)
     this.#checkLimits()
     const steps = this.#openSteps()
-    for (const id of [deed.to, deed.target, this.#liesOn]) {
+    for (const id of [deed.to, deed.target, from]) {
       const target = id === undefined ? undefined : this.#checks!.material(id)
       if (!target || !steps.some((step) => isSetting(step) && step.target === target)) continue
       this.#changedLast = { target, property: deed.property }
@@ -483,7 +520,9 @@ export class ProcedureSession {
         (other) =>
           (other.action !== 'inspect' ||
             (other.check.type === 'done' && !(other.find && this.#guidance !== 'independent'))) &&
-          !this.#checks!.missing(other, deed.target),
+          !this.#checks!.missing(other, deed.target) &&
+          // A proof has to show what it is for.
+          (!other.until || this.#checks!.passes(other, readings, deed.target)),
       )
       if (!others.some(({ id }) => this.#done.has(id))) for (const { id } of early) this.#early.add(id)
       // The same thing with another tool or in another place, or another thing in its place. Doing any step again or early is no mistake.
@@ -646,9 +685,21 @@ export class ProcedureSession {
       return `Look at ${quoted} again. ${setting ? `The setting “${setting.name}”` : 'Something there'} is not right any more.`
     }
     const surface = this.#nameOf(step.to ?? step.target)
+    const them = isPlural(surface) ? 'them' : 'it'
+    if (step.action === 'wear') return `The ${surface} ${isOrAre(surface)} off. Put ${them} on again.`
+    const on = this.#checks!.isOn(step)
+    if (step.action === (on ? 'switch-off' : 'switch-on'))
+      return `The ${surface} ${isOrAre(surface)} ${on ? 'on' : 'off'}. Switch ${them} ${on ? 'off' : 'on'} again.`
+    if (step.until) {
+      const [did, again] = {
+        measure: ['measured', `Measure ${them} again.`],
+        inspect: ['looked at', `Look at ${them} closely again.`],
+      }[step.action as string] ?? ['worked on', 'Do that work again.']
+      return `Something was changed after you ${did} the ${surface}. ${again}`
+    }
     const isCounted = step.check.type !== 'done' && step.check.property === 'placed'
     if (this.#checks!.stays(step) && !isCounted && (!step.to || this.#checks!.placed(step) > 0))
-      return `The ${surface} ${isOrAre(surface)} not right any more. Look at ${isPlural(surface) ? 'them' : 'it'} again.`
+      return `The ${surface} ${isOrAre(surface)} not right any more. Look at ${them} again.`
     return this.#checks!.hasTooMany(step)
       ? `There is too much on the ${surface}. Count again.`
       : `Something that belongs on the ${surface} is gone.`

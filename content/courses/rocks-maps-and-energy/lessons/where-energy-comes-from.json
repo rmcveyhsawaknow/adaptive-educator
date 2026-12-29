@@ -1,0 +1,324 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-energy-comes-from",
+  "title": "Where does our energy come from?",
+  "summary": "Trace electricity and fuels back to the sun, plants, wind, water and rock.",
+  "skills": ["science.earth.energy-sources"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 8,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-energy",
+        "type": "choice",
+        "skills": ["science.energy.moving-energy"],
+        "prompt": "A lamp is on. What does electricity do in it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It makes water.",
+            "feedback": "A lamp has no water in it."
+          },
+          {
+            "id": "b",
+            "text": "It becomes light and heat."
+          },
+          {
+            "id": "c",
+            "text": "It stays in the lamp for good.",
+            "feedback": "The light leaves the lamp."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What comes out of the lamp?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Energy can change from one kind to another.",
+        "difficulty": -1.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Behind the switch",
+      "body": "You press a switch, and the light goes on. The energy came through a wire. But where was it *before* the wire?"
+    },
+    {
+      "id": "station",
+      "type": "scene",
+      "title": "Back to the fire",
+      "cue": "focus",
+      "target": "power-station",
+      "model": "power-station",
+      "view": "cutaway",
+      "step": "burn",
+      "body": "This is a power station that burns coal. Coal is a **fuel**, something that we burn for its energy. The fire heats water. The steam turns a large wheel, and this makes electricity.",
+      "sources": ["eia-coal", "usgs-plant"]
+    },
+    {
+      "id": "coal",
+      "type": "image",
+      "title": "Old sunshine",
+      "image": {
+        "src": "media/coal-forms.svg",
+        "alt": "Three pictures. First: a swamp with plants. Second: layers of dirt and rock on top of the dead plants. Third: a black layer of coal below more layers of rock."
+      },
+      "body": "Where did the coal get its energy? Long ago, plants grew in swamps. They took in energy from the sun. They died, and dirt and rock covered them. Heat and pressure turned them into coal. It took *millions* of years.",
+      "sources": ["eia-coal", "doe-infobook"]
+    },
+    {
+      "id": "fossil",
+      "type": "text",
+      "title": "Fuels from long ago",
+      "body": "Coal, oil and natural gas all formed from living things of long ago. So we call them **fossil fuels**. We burn oil in cars and gas on stoves. They do not come back in our lifetime. When we have used them up, they are gone.",
+      "sources": ["eia-coal", "eia-oil"]
+    },
+    {
+      "id": "renew",
+      "type": "text",
+      "title": "It comes back",
+      "body": "Other sources come back again and again. The sun shines each day. The wind blows. Rain fills the rivers. We call them **renewable**. They can make electricity, too: solar panels use light, and wind and moving water turn large wheels.",
+      "sources": ["eia-sources"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A train runs on electricity. The electricity comes from coal. Where did the energy come from in the first place?",
+      "work": [
+        "The electricity came from a power station.",
+        "The power station burned coal.",
+        "The coal was once plants.",
+        "The plants got their energy from the sun."
+      ],
+      "answer": "It came from the sun, millions of years ago.",
+      "sources": ["doe-infobook"]
+    },
+    {
+      "id": "try-back",
+      "type": "check",
+      "title": "Trace it back",
+      "item": {
+        "id": "trace-back",
+        "type": "order",
+        "skills": ["science.earth.energy-sources"],
+        "prompt": "Put the way of the energy in order, from long ago until now.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Plants take in light from the sun."
+          },
+          {
+            "id": "b",
+            "text": "The plants turn into coal."
+          },
+          {
+            "id": "c",
+            "text": "A power station burns the coal."
+          },
+          {
+            "id": "d",
+            "text": "A lamp in your room shines."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What did the plants need to grow?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The sun came first. The lamp comes last.",
+        "difficulty": -0.6,
+        "sources": ["doe-infobook"]
+      },
+      "others": [
+        {
+          "id": "fuel-is",
+          "type": "choice",
+          "skills": ["science.earth.energy-sources"],
+          "prompt": "Which one is a fuel?",
+          "options": [
+            {
+              "id": "a",
+              "text": "coal"
+            },
+            {
+              "id": "b",
+              "text": "a lamp",
+              "feedback": "A lamp uses energy. We do not burn it."
+            },
+            {
+              "id": "c",
+              "text": "a wire",
+              "feedback": "A wire only carries electricity."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one do we burn?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "We burn a fuel to get its energy.",
+          "difficulty": -1.1,
+          "sources": ["eia-sources"]
+        },
+        {
+          "id": "wood",
+          "type": "choice",
+          "skills": ["science.earth.energy-sources"],
+          "prompt": "You can burn wood, and new trees can grow in some years. Coal needs millions of years. What does this mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both of them will last forever.",
+              "feedback": "How long does coal need?"
+            },
+            {
+              "id": "b",
+              "text": "Wood can come back in our lifetime, but coal can’t."
+            },
+            {
+              "id": "c",
+              "text": "Coal comes back in our lifetime, and it is faster than wood.",
+              "feedback": "Compare the times again."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compare how long each one needs.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Wood is renewable when people plant as many trees as they cut.",
+          "difficulty": -0.1,
+          "sources": ["eia-sources"]
+        }
+      ]
+    },
+    {
+      "id": "try-kinds",
+      "type": "check",
+      "title": "Does it come back?",
+      "item": {
+        "id": "kinds",
+        "type": "match",
+        "skills": ["science.earth.energy-sources"],
+        "prompt": "Match each source with what is true for it.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "wind",
+            "right": "It is moving air, and it will not run out."
+          },
+          {
+            "id": "p2",
+            "left": "oil",
+            "right": "It formed from tiny living things long ago."
+          },
+          {
+            "id": "p3",
+            "left": "river water",
+            "right": "Rain fills it up again."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one is a fossil fuel?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Wind and water are renewable. Oil is a fossil fuel.",
+        "difficulty": -0.6,
+        "sources": ["eia-sources", "eia-oil"]
+      },
+      "others": [
+        {
+          "id": "renew-is",
+          "type": "choice",
+          "skills": ["science.earth.energy-sources"],
+          "prompt": "Which source is renewable?",
+          "options": [
+            {
+              "id": "a",
+              "text": "natural gas",
+              "feedback": "It is a fossil fuel."
+            },
+            {
+              "id": "b",
+              "text": "coal",
+              "feedback": "It needs millions of years."
+            },
+            {
+              "id": "c",
+              "text": "sunlight"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one is there again tomorrow?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The sun shines again each day.",
+          "difficulty": -1.1,
+          "sources": ["eia-sources"]
+        },
+        {
+          "id": "night",
+          "type": "choice",
+          "skills": ["science.earth.energy-sources"],
+          "prompt": "A town uses only solar panels. What is a problem that it has to solve?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It needs electricity at night, too."
+            },
+            {
+              "id": "b",
+              "text": "The sun will be used up soon.",
+              "feedback": "The sun shines again each day."
+            },
+            {
+              "id": "c",
+              "text": "Solar panels must burn some coal each day.",
+              "feedback": "They use light and no fuel."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When is there no sun?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At night, there is no sunlight. The town has to store energy or use another source as well.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your day",
+      "problem": "Pick one thing that you did today with energy, such as cooking or riding a bus. Trace the energy back as far as you can.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What fuel or electricity did it use?", "What was it before that?"],
+      "answer": "One answer: “I rode the bus. The bus burned fuel. The fuel was made from oil. The oil was once tiny living things. They got their energy from the sun.”",
+      "sources": ["eia-oil"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Energy is useful. But getting it changes the land, the water and the air. That comes next."
+    }
+  ]
+}
