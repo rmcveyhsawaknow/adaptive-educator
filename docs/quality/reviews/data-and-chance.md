@@ -1,6 +1,6 @@
 # Review of Data and chance
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: 39b76fff0fcf45a5
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
@@ -9,7 +9,7 @@
 ## Points
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All seven pages were read: the Census Bureau, the National Park Service on Old Faithful, and five pages of Illustrative Mathematics. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/266#issuecomment-8170233704)
-- [x] Every answer, wrong option, number and lab range was worked out again
+- [ ] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. 6.SP.A.1 to 6.SP.B.5, 7.SP.A.1 to 7.SP.C.8 and 8.SP.A.1 to A.4
 - [x] Reading level, text length and new words fit the age band. Grade 0.9 to 2.6 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
@@ -33,4 +33,4 @@
 
 ## Later changes
 
-None.
+- 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#983](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/983). They have to be fixed and checked before the course can pass again.
