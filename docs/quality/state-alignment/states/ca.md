@@ -6,28 +6,28 @@ Department of education: [California Department of Education](https://www.cde.ca
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 147 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 154 published courses. "With all courses" counts the 162 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
-| Math           | K-2    | 21 + 43 of 78   | 25 + 51 of 78    |
+| Math           | K-2    | 21 + 43 of 78   | 21 + 43 of 78    |
 | Math           | 3-5    | 61 + 52 of 115  | 61 + 53 of 115   |
 | Math           | 6-8    | 73 + 53 of 126  | 76 + 50 of 126   |
-| Math           | 9-12   | 23 + 75 of 239  | 45 + 110 of 239  |
-| English        | K-2    | 29 + 62 of 241  | 42 + 90 of 241   |
-| English        | 3-5    | 42 + 119 of 269 | 54 + 170 of 269  |
-| English        | 6-8    | 79 + 92 of 279  | 79 + 98 of 279   |
+| Math           | 9-12   | 23 + 76 of 239  | 45 + 110 of 239  |
+| English        | K-2    | 29 + 62 of 241  | 29 + 62 of 241   |
+| English        | 3-5    | 42 + 119 of 269 | 42 + 119 of 269  |
+| English        | 6-8    | 79 + 93 of 279  | 79 + 93 of 279   |
 | English        | 9-12   | 50 + 69 of 235  | 50 + 69 of 235   |
-| Science        | K-2    | 0 + 9 of 33     | 7 + 19 of 33     |
+| Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
 | Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
 | Science        | 6-8    | 28 + 31 of 59   | 28 + 31 of 59    |
 | Science        | 9-12   | 15 + 38 of 71   | 15 + 38 of 71    |
-| Social studies | K-2    | 4 + 10 of 40    | 4 + 11 of 40     |
-| Social studies | 3-5    | 2 + 23 of 94    | 2 + 24 of 94     |
-| Social studies | 6-8    | 0 + 24 of 179   | 0 + 27 of 179    |
+| Social studies | K-2    | 4 + 10 of 40    | 4 + 10 of 40     |
+| Social studies | 3-5    | 2 + 24 of 94    | 2 + 24 of 94     |
+| Social studies | 6-8    | 0 + 26 of 179   | 0 + 26 of 179    |
 | Social studies | 9-12   | 0 + 13 of 176   | 0 + 13 of 176    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 33 of our courses with tests or program standards of California. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 35 of our courses with tests or program standards of California. What they found stands in the result of each course.
 
 ## Standards
 
