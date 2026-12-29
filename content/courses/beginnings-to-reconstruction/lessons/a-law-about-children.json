@@ -67,7 +67,7 @@
       "id": "kinds",
       "type": "text",
       "title": "Which source for which question?",
-      "body": "The law shows what those in power *wanted*. It does not show how it felt to live under it. So before you search, ask: *which kind of source could answer my question?* Then weigh each one:\n\n- Who made it, and when?\n- For whom, and why?\n- What could this person know?\n- Do other sources back it up?"
+      "body": "The law shows what those in power *wanted*. It does not show how it felt to live under it. So before you search, ask: *which kind of source could answer my question?* Then weigh each one:\n\n- Who made it, when and *where*?\n- What kind of text is it: a law, a list, a letter, a story?\n- For whom, and why?\n- What could this person know?\n- Do other sources back it up?"
     },
     {
       "id": "book",
@@ -89,7 +89,7 @@
       "id": "experts",
       "type": "text",
       "title": "What experts do",
-      "body": "What do historians do now? They do not throw the book away, and they do not close their eyes. They compare. When reports of sailors and doctors tell of the same crowded decks, then this part of the book stands, wherever its author was born. How experts use a source tells you much about its worth."
+      "body": "What do historians do now? They do not throw the book away, and they do not simply believe it. They compare. When reports of sailors and doctors tell of the same crowded decks, then this part of the book stands, wherever its author was born. How experts use a source tells you much about its worth."
     },
     {
       "id": "worked",
@@ -167,7 +167,7 @@
               "cost": 0.25
             }
           ],
-          "explanation": "A law is a wish with power behind it. Whether and how it was carried out is another question.",
+          "explanation": "A law shows what lawmakers want and can enforce. Whether everyone obeyed it is another question.",
           "difficulty": 1.55
         },
         {
@@ -208,36 +208,35 @@
       "type": "check",
       "title": "How much does it weigh?",
       "item": {
-        "id": "weigh-birth",
+        "id": "weigh-expert",
         "type": "choice",
         "skills": ["social-studies.history.weigh-old-sources"],
-        "prompt": "Equiano’s book says Africa. A church record of 1759 says Carolina. Which way to go on is the best one?",
+        "prompt": "A made-up expert has read the logs of 200 ships. She says that a certain memoir fits them well. What does this add?",
         "options": [
           {
             "id": "a",
-            "text": "Take the book, because he must have known it.",
-            "feedback": "He may have had reasons to tell it so."
+            "text": "The general picture is backed up, but not each detail."
           },
           {
             "id": "b",
-            "text": "Take the record, because a church never makes mistakes.",
-            "feedback": "Someone told the church what to write."
+            "text": "Every single word of the memoir has now been shown to be true.",
+            "feedback": "Logs do not hold every word that was said."
           },
           {
             "id": "c",
-            "text": "Ask who made each one and why, and look for more."
+            "text": "Nothing, because she was not on any of the ships.",
+            "feedback": "She compared many sources from the time."
           }
         ],
-        "answer": "c",
+        "answer": "a",
         "hints": [
           {
-            "text": "Could each of the two be wrong? How?",
+            "text": "What can a ship’s log hold, and what not?",
             "cost": 0.25
           }
         ],
-        "explanation": "Each paper was made by someone for a reason. As long as nothing settles it, historians say so openly.",
-        "difficulty": 2.0,
-        "sources": ["birthplace"]
+        "explanation": "She can say that decks, food and deaths were like this on many ships. A talk that only the author heard can’t be checked this way.",
+        "difficulty": 2.0
       },
       "others": [
         {
@@ -272,35 +271,36 @@
           "difficulty": 1.55
         },
         {
-          "id": "weigh-expert",
+          "id": "weigh-birth",
           "type": "choice",
           "skills": ["social-studies.history.weigh-old-sources"],
-          "prompt": "A made-up expert has read the logs of 200 ships. She says that a certain memoir fits them well. What does this add?",
+          "prompt": "Equiano’s book says Africa. A church record of 1759 says Carolina. Which way to go on is the best one?",
           "options": [
             {
               "id": "a",
-              "text": "The general picture is backed up, but not each detail."
+              "text": "Take the book, because he must have known it.",
+              "feedback": "He may have had reasons to tell it so."
             },
             {
               "id": "b",
-              "text": "Every single word of the memoir has now been shown to be true.",
-              "feedback": "Logs do not hold every word that was said."
+              "text": "Take the record, because a church never makes mistakes.",
+              "feedback": "Someone told the church what to write."
             },
             {
               "id": "c",
-              "text": "Nothing, because she was not on any of the ships.",
-              "feedback": "She compared many sources from the time."
+              "text": "Ask who made each one and why, and look for more."
             }
           ],
-          "answer": "a",
+          "answer": "c",
           "hints": [
             {
-              "text": "What can a ship’s log hold, and what not?",
+              "text": "Could each of the two be wrong? How?",
               "cost": 0.25
             }
           ],
-          "explanation": "She can say that decks, food and deaths were like this on many ships. A talk that only the author heard can’t be checked this way.",
-          "difficulty": 2.45
+          "explanation": "Each paper was made by someone for a reason. As long as nothing settles it, historians say so openly.",
+          "difficulty": 2.45,
+          "sources": ["birthplace"]
         }
       ]
     },
