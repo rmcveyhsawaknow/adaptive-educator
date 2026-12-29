@@ -1,6 +1,6 @@
 {
   "course": "start-to-code",
-  "fingerprint": "1f89f6d7bccf710a",
+  "fingerprint": "15b69cda2192cf01",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -31,22 +31,26 @@
       "evidence": [
         {
           "place": "assessments/start-to-code-check",
-          "note": "I ran every program and number again by hand (26, 13, 56, 40, 2) and also the listed wrong answers. All keys are right."
-        },
-        {
-          "place": "labs/fix-two-machines",
-          "note": "Played right and wrong at guided and independent. The spiral ends on A1 with 5 in memory, as the lab says. No right move was refused."
+          "note": "I ran every program and number again by hand (26, 13, 56, 40, 2). All keys are right."
         },
         {
           "place": "labs/fix-two-machines#repair-spiral",
-          "note": "The feedback names a condition that some wrong programs already meet, so it is misleading for them."
+          "note": "The new feedback names the exact place of the add block and is true for every wrong program that I tried. Both right places are accepted."
+        },
+        {
+          "place": "labs/fix-two-machines#last-number",
+          "note": "The number 5 is right, and wrong numbers are refused with true feedback."
         },
         {
           "place": "lessons/from-problem-to-plan#proc",
-          "note": "The picture is called the main plan of the bucket game, but the win-or-lose choice of the worked plan is not in it."
+          "note": "The text now says that the choice about the prize comes after the picture, so plan and picture agree."
+        },
+        {
+          "place": "labs/fix-two-machines#get-gems",
+          "note": "A program without the if gem block that the goal names is accepted. It still brings all three gems to A1, so the result is not wrong, but the lab checks less than it asks for."
         }
       ],
-      "improve": "Correct the feedback of repair-spiral, and add the choice about 6 points to the flowchart or say that it is left out."
+      "improve": "Check in get-gems that the program holds if gem, or give pick up on an empty square an effect that makes it needed."
     },
     {
       "question": "S2",
@@ -66,7 +70,7 @@
         },
         {
           "place": "lessons/name-a-part#why-parts",
-          "note": "Gives four reasons for functions, and print-return shows why print is not the same as return."
+          "note": "Gives four reasons for functions, and shows why print is not the same as return."
         }
       ],
       "improve": "Say in one sentence why range starts at 0, because three items depend on it."
@@ -130,15 +134,19 @@
           "note": "The trace table turns running a program into a paper method that an 11-year-old can do, and later lessons keep using it."
         },
         {
-          "place": "lessons/choices-in-python#try-choice",
-          "note": "The easier question, meant for a learner who struggles, asks how often for i in range(6) runs. Loops come one lesson later."
-        },
-        {
           "place": "labs/fix-two-machines#run-spiral",
           "note": "The robot blocks set number, repeat number and add to number appear in no lesson. The learner has to link them to Python variables and loops alone."
+        },
+        {
+          "place": "lessons/loops-in-python#try-loop",
+          "note": "The easier question on range now comes after loops are taught."
+        },
+        {
+          "place": "lessons/hunt-the-bug#why",
+          "note": "The new answer uses range with two numbers, which no lesson explains."
         }
       ],
-      "improve": "Move the range question to the loops lesson. Show the number blocks next to the matching Python lines before the lab."
+      "improve": "Show the number blocks of the robot next to the matching Python lines before the lab, and explain range with a start and an end."
     },
     {
       "question": "T2",
@@ -177,14 +185,14 @@
         },
         {
           "place": "labs/fix-two-machines#repair-spiral",
-          "note": "Someone who puts the add block at the start of the outer repeat is told that it must be inside the outer repeat, where it already is."
+          "note": "Played with the add block first, before the repeat and inside the walking loop: the feedback is now true each time. It names the right place at the first miss, so little is left to find."
         }
       ],
-      "improve": "Give the robot step feedback that fits a block that is inside the loop but too early."
+      "improve": "Let the first feedback of the robot step describe what the path shows, and name the place of the block only later."
     },
     {
       "question": "T4",
-      "rating": 2,
+      "rating": 1,
       "evidence": [
         {
           "place": "labs/fix-two-machines#repair-spiral",
@@ -197,9 +205,13 @@
         {
           "place": "labs/fix-two-machines#sort-if",
           "note": "Parts 1 and 2 sort cards for code lines and ages. That works as well on paper, and the ticket machine is never repaired or run."
+        },
+        {
+          "place": "labs/fix-two-machines#get-gems",
+          "note": "Played: a program with pick up but without the asked if gem brings 3 gems and ends the lab with full score. An if gem laid after pick up passes, too."
         }
       ],
-      "improve": "Let the learner build or run the changed ticket rule, so that the tests they wrote really fail and then pass."
+      "improve": "Check in the last step that if gem stands around pick up. Let the learner build or run the changed ticket rule, so that the tests they wrote really fail and then pass."
     },
     {
       "question": "T5",
@@ -252,11 +264,11 @@
           "note": "Judged from the band in the code (MS) and the grades in the skill graph only, because the text of the standards could not be read. All seven codes are middle school codes, and the six skills sit in grades 6 to 8. Variables and plans come first, then choices and loops, then functions and bugs, as the graph asks."
         },
         {
-          "place": "lessons/choices-in-python#for-count",
-          "note": "One item is out of order: it asks for the rounds of a Python `for` loop one lesson before that loop is taught."
+          "place": "lessons/loops-in-python#for-count",
+          "note": "The item on the rounds of a Python `for` loop now stands in the lesson that teaches this loop, so the order inside the course holds. The rating stays at 2 only because the fit with the standards could not be compared."
         }
       ],
-      "improve": "Move `for-count` to `loops-in-python`. Check the order again once the standards can be read."
+      "improve": "Check the fit and the order again once the standards can be read."
     },
     {
       "question": "C3",
@@ -298,30 +310,38 @@
     },
     {
       "question": "X2",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "assessments/start-to-code-check#check-trace",
           "note": "Five of 24 questions want a typed number, with feedback for common wrong ones. This part is good."
         },
         {
-          "place": "assessments/start-to-code-check",
-          "note": "The other 19 are 16 choices with one right answer out of three, two matches and one order. No question has several right answers, although the app has that kind."
+          "place": "assessments/start-to-code-check#check-edge",
+          "note": "The learner now picks all inputs that test an edge, with two right answers of four. It is the only question of this kind in the course, and 15 others are choices with one right answer out of three."
+        },
+        {
+          "place": "lessons/hunt-the-bug#why",
+          "note": "The learner says step by step how to find a bug and compares with a model answer. Three more lessons end in the same way, such as does-it-always-work."
         },
         {
           "place": "lessons/from-problem-to-plan#why",
-          "note": "The learner is asked to write pseudocode of their own, but nothing collects it or shows a sample to compare with. No reason is ever written."
+          "note": "The learner is asked to write pseudocode of their own, but there is no sample to compare with."
         }
       ],
-      "improve": "Turn two or three choices into questions with several right answers, such as all inputs that test an edge. Add one short written answer with a sample answer to compare. Indiana itself wants no written answers."
+      "improve": "Use several right answers in the lessons too, and give the pseudocode task a sample. Indiana itself wants no written answers."
     },
     {
       "question": "X3",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "assessments/start-to-code-check",
-          "note": "24 points, 17 needed, no floors for the skills. Someone can miss every question on any one of the six skills and pass, with 79 to 83 percent."
+          "note": "24 points, 17 needed. Each of the six skills has a part with a floor of 0.15 or 0.25. Questions on two skills count for the whole only, so all questions on one skill alone must not be wrong. Nobody passes with a skill missed completely."
+        },
+        {
+          "place": "assessments/start-to-code-check",
+          "note": "One right answer of three or four is enough for a floor. Most are choices out of three, so a guess can reach it."
         },
         {
           "place": "assessments/start-to-code-check#check-shape",
@@ -329,14 +349,10 @@
         },
         {
           "place": "assessments/start-to-code-check#check-fault",
-          "note": "Debugging has four questions. All are choices out of three, so a guess is right one time in three. The good repair task is only in the lab."
-        },
-        {
-          "place": "assessments/start-to-code-check#check-run",
-          "note": "Testing a plan has one worked question and three on ideas. The set is varied and close to the lessons."
+          "note": "Debugging has four questions, all of them choices. The good repair task is only in the lab."
         }
       ],
-      "improve": "Give each skill its own part with a floor of 0.25, as in docs/adaptive/parts.md. Add a question with a drawn flowchart and one where the learner finds the faulty line."
+      "improve": "Add a question with a drawn flowchart and one where the learner finds the faulty line of a program."
     }
   ],
   "coverage": [
@@ -402,7 +418,8 @@
         "lessons/does-it-always-work#expected",
         "lessons/does-it-always-work#ticket",
         "lessons/does-it-always-work#edges",
-        "lessons/does-it-always-work#enough"
+        "lessons/does-it-always-work#enough",
+        "lessons/does-it-always-work#why"
       ],
       "practiced": [
         "lessons/does-it-always-work#edge-pick",
@@ -460,7 +477,8 @@
         "lessons/names-for-values#types",
         "lessons/names-for-values#join",
         "lessons/follow-the-values#update",
-        "lessons/follow-the-values#trace"
+        "lessons/follow-the-values#trace",
+        "lessons/follow-the-values#why"
       ],
       "practiced": [
         "lessons/names-for-values#which-type",
@@ -488,7 +506,8 @@
         "lessons/loops-in-python#for",
         "lessons/loops-in-python#while",
         "lessons/who-does-what#roles",
-        "lessons/who-does-what#patterns"
+        "lessons/who-does-what#patterns",
+        "lessons/who-does-what#why"
       ],
       "practiced": [
         "lessons/choices-in-python#which-medal",
@@ -511,7 +530,12 @@
       "framework": "csta",
       "code": "MS-PRO-TR-19",
       "coverage": "part",
-      "taught": ["lessons/hunt-the-bug#kinds", "lessons/hunt-the-bug#log", "lessons/hunt-the-bug#method"],
+      "taught": [
+        "lessons/hunt-the-bug#kinds",
+        "lessons/hunt-the-bug#log",
+        "lessons/hunt-the-bug#method",
+        "lessons/hunt-the-bug#why"
+      ],
       "practiced": [
         "lessons/hunt-the-bug#fault-line",
         "lessons/hunt-the-bug#method",
@@ -523,7 +547,7 @@
         "assessments/start-to-code-check#check-log",
         "assessments/start-to-code-check#check-after-fix"
       ],
-      "missing": "The text of this standard was not compared: csteachers.org is refused by the network settings, and no text of it is in the repository or in the reading files. 'part' is a placeholder and the lowest claim the form allows, not a finding that something is absent. The places only show the skill that content/skills links to this code. By skill, testing, finding, fixing and noting a bug are there. The learner reads and judges test logs and never fills one in with feedback."
+      "missing": "The text of this standard was not compared: csteachers.org is refused by the network settings, and no text of it is in the repository or in the reading files. 'part' is a placeholder and the lowest claim the form allows, not a finding that something is absent. The places only show the skill that content/skills links to this code. By skill, testing, finding, fixing and noting a bug are there. A new example lets the learner describe a hunt and compare it with a model answer. The learner reads and judges test logs and never fills one in with feedback."
     }
   ],
   "alsoTeaches": [],
@@ -568,65 +592,47 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "labs/fix-two-machines#repair-spiral",
-      "what": "The feedback for a wrong repair is not true help for wrong programs that are likely.",
-      "evidence": "Played in code: with the add block first inside the outer repeat, or inside the inner repeat, the robot hits the edge. The learner reads that the block must be inside the outer repeat, before the last end. It already is. What is missing is: after the end of the inner repeat.",
-      "serious": "fix first"
-    },
-    {
-      "role": "subject",
-      "place": "lessons/from-problem-to-plan#proc",
-      "what": "The flowchart is presented as the main plan of the bucket game but leaves out its last choice.",
-      "evidence": "The worked plan ends with a choice at 6 points and counts two choices. The main plan in media/proc-chart.svg goes from the loop to show points, with no choice about winning.",
-      "serious": "can wait"
-    },
-    {
-      "role": "subject",
       "place": "labs/fix-two-machines#get-gems",
       "what": "The step asks for if gem, but the lab also ends when the block is left out.",
-      "evidence": "Played in code: forward, pick up, end in the inner loop brings 3 of 3 gems and completes the step, because picking up on an empty square does nothing. The learner can skip the selection that the step is about.",
-      "serious": "can wait"
-    },
-    {
-      "role": "teacher",
-      "place": "lessons/choices-in-python#try-choice",
-      "what": "The easier question asks about range before loops have been taught.",
-      "evidence": "The question for-count asks how often for i in range(6) runs. for and range are first explained in the next lesson, loops-in-python, step for. The coach picks this question for learners who are doing less well.",
+      "evidence": "Played in code: forward, pick up inside the inner loop, without if gem, brings 3 of 3 gems and ends on A1, and the step is done. The result is right, because the pick up block does nothing on an empty square. But the goal names if gem, and the lab does not check it.",
       "serious": "fix first"
     },
     {
       "role": "teacher",
-      "place": "labs/fix-two-machines#repair-spiral",
-      "what": "The feedback is not true for a common wrong place.",
-      "evidence": "Played: with add 1 as the first block inside the outer repeat, the robot hits the edge at E5, and the learner reads that the block must be inside the outer repeat. It is. The trouble is that it comes before the walking.",
-      "serious": "fix first"
+      "place": "lessons/hunt-the-bug#why",
+      "what": "The answer uses a form of range that was never explained.",
+      "evidence": "It compares range(1, 4) with range(1, 5). The loops lesson teaches only range with one number, which starts at 0. A beginner can’t tell from the answer what the first number does or why the last one is left out.",
+      "serious": "can wait"
     },
     {
       "role": "teacher",
-      "place": "lessons/hunt-the-bug#next",
-      "what": "It promises that the learner repairs a ticket machine, and the lab does not do that.",
-      "evidence": "In the lab the ticket machine is only sorted into functions and its expected results are named. The code never gets the new rule. The title of the lab, Fix two machines, says the same.",
-      "serious": "can wait"
+      "place": "labs/fix-two-machines#get-gems",
+      "what": "The lab passes a program in which the asked condition is missing.",
+      "evidence": "Played at hinted and independent: lay only pick up after forward and switch on. The lab ends with full score, although goal and step ask for if gem, pick up and end. The step checks only the number of gems, and pick up does nothing on an empty square, so the learner never needs the condition.",
+      "serious": "fix first"
     },
     {
       "role": "standards",
-      "place": "lessons/choices-in-python#for-count",
-      "what": "The item asks how many rounds `for i in range(6):` runs, before any lesson has shown a Python loop.",
-      "evidence": "The Python `for` and the rule that `range` starts at 0 are first taught in the next lesson, `loops-in-python`, step `for`. Until then a loop was only an arrow in a flowchart. The item is the easier one of the step (difficulty 0.45), so it goes to learners who are already unsure.",
-      "serious": "fix first"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/start-to-code-check",
-      "what": "The final check can be passed without knowing one of the six skills at all.",
-      "evidence": "passScore 0.7 of 24 points means 17. Without variables or functions 19 points are left, without any other skill 20. There are no parts with a floor.",
-      "serious": "fix first"
+      "place": "lessons/hunt-the-bug#why",
+      "what": "The model answer rests on `range(1, 4)` and `range(1, 5)`, but the course never shows a `range` with two numbers.",
+      "evidence": "`loops-in-python`, step `for`, teaches only `range(4)`, which starts at 0. No lesson, item or picture has a first number in `range`. Every learner meets it here for the first time, as the reason for the bug, without an explanation that the last number is left out.",
+      "serious": "can wait"
     }
   ],
-  "disagreements": [],
+  "disagreements": [
+    {
+      "about": "labs/fix-two-machines#get-gems, third evaluation: is a program without the asked block a wrong result?",
+      "views": [
+        "teacher: yes, the asked condition is missing, T4 is 1",
+        "subject: no, the robot does bring the three gems, S1 stays 2"
+      ],
+      "ended": "Both played it again and kept their view. The mistake is listed as “fix first”."
+    }
+  ],
   "issues": [
     "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/986",
     "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/987",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/988"
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/988",
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041"
   ]
 }

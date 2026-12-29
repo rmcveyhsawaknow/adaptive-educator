@@ -1,6 +1,6 @@
 {
   "course": "fractions",
-  "fingerprint": "5fcf5f2f30538eea",
+  "fingerprint": "afaafd651180ee1f",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,15 +27,19 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
-          "place": "labs/match-the-strips#measure-gap",
-          "note": "The lab is wrong, not the text. A learner who holds the two-thirds strip against the one-half strip reads the right difference, 2 twelfths, but the step does not count and nothing says why."
+          "place": "labs/match-the-strips#cover",
+          "note": "Played in the code, guided and independent: the two strips can now be covered in either order."
         },
         {
           "place": "labs/make-a-border#place-b",
-          "note": "Without the steps, strip B is refused when it goes on the card before strip A. The goal names no order, and the sum is the same."
+          "note": "Played in the code: strip B can now go on before strip A, and a border with strip D is sent back with feedback that fits."
+        },
+        {
+          "place": "labs/match-the-strips#measure-gap",
+          "note": "Goal and step now say which strip to hold and which one to measure. The other way around, the learner reads the right difference, 2 twelfths, and gets no word on why the step stays open."
         },
         {
           "place": "assessments/show-what-you-know",
@@ -44,13 +48,9 @@
         {
           "place": "lessons/wholes-and-parts",
           "note": "All sums and differences with mixed numbers are right, also 4 7/12, 2 5/6 and 1 5/6, and the slips lead to the listed numbers."
-        },
-        {
-          "place": "media/ruler-c.svg",
-          "note": "The rulers and strips are drawn to scale. This strip runs from 2/8 to 1 7/8, so 1 5/8 is right."
         }
       ],
-      "improve": "Accept the comparing in both directions, and the covering and the first two border strips in any order."
+      "improve": "When the learner measures the one-half strip with the two-thirds strip, accept it or say what to swap."
     },
     {
       "question": "S2",
@@ -188,26 +188,38 @@
     },
     {
       "question": "T4",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/make-a-border#where-b-ends",
-          "note": "Strong: the learner adds 1 1/2 and 2 3/8 and sets a marker on the line, before any strip is laid."
+          "note": "Strong: the learner adds 1 1/2 and 2 3/8 and sets a marker on the line before any strip is laid."
         },
         {
           "place": "labs/make-a-border#place-last",
-          "note": "The lab gives this answer away. At the level “guided”, which comes first, the room picks out strip C as soon as the step asks which strip fits the bare part."
+          "note": "The room no longer points at strip C. I tried strip D first: it gets the sum and the question which strip is that long. The learner has to work out 5 − 3 7/8."
         },
         {
-          "place": "labs/make-a-border#place-a",
-          "note": "The lab is wrong here. At the level “On my own” the goal only says that A and B go on first, end to end. Laying B before A is refused with “Something else has to be done before that”. The sum is the same."
+          "place": "labs/make-a-border#place-b",
+          "note": "Strip B before strip A is accepted now, also at the level “On my own”. Both orders end with 5 inches."
         },
         {
-          "place": "labs/match-the-strips#cover-one-half",
-          "note": "Covering a half with 6 and two thirds with 8 twelfths shows by hand why the parts must match. It is plain, but worth doing."
+          "place": "labs/make-a-border#measure-a",
+          "note": "The app says each length. The learner uses the ruler four times and never reads a mark."
+        },
+        {
+          "place": "labs/match-the-strips#cover-two-thirds",
+          "note": "Covering a half with 6 and two thirds with 8 twelfths shows by hand why parts must match. The order is free now. A twelfth taken off again afterwards is not noticed, though there is no reason to do so, and the comparison at the end is right."
+        },
+        {
+          "place": "labs/match-the-strips#measure-gap",
+          "note": "The question how many twelfths longer is answered by the app as soon as the strips touch. The learner does not have to count or say it."
+        },
+        {
+          "place": "labs/make-a-border#where-b-ends",
+          "note": "The marker can be moved after its Check and the lab still passes. It only helps to plan. What the goal asks to make is the border, and that is measured at the end, so this is no wrong result."
         }
       ],
-      "improve": "Add \"find\": true to place-last. Let A and B be laid in any order, or say in the goal that A comes first."
+      "improve": "Let the learner say a length and the gap before the app does. Say \"stays\": true on the two covered strips."
     },
     {
       "question": "T5",
@@ -383,7 +395,8 @@
         "lessons/same-amount#try-it",
         "lessons/same-amount#add-or-multiply",
         "labs/match-the-strips#cover-one-half",
-        "lessons/which-is-more#look-back"
+        "lessons/which-is-more#look-back",
+        "labs/match-the-strips#cover-two-thirds"
       ],
       "tested": [
         "assessments/show-what-you-know#fourths-to-twentieths",
@@ -686,41 +699,6 @@
   ],
   "mistakes": [
     {
-      "role": "subject",
-      "place": "labs/match-the-strips#measure-gap",
-      "what": "The lab does not take a right comparison. Only the one-half strip used on the two-thirds strip counts, and not the other way around.",
-      "evidence": "Played in the code, guided and independent: with the two-thirds strip in the hand and used on the one-half strip, the learner reads “2 twelfths of the whole shorter”. The step stays open without feedback, also the second time. The goal of the independent level only asks which one is longer.",
-      "serious": "fix first"
-    },
-    {
-      "role": "subject",
-      "place": "labs/match-the-strips#cover-two-thirds",
-      "what": "Without the steps, the lab refuses a twelfth on the two-thirds strip as long as the one-half strip is not covered.",
-      "evidence": "Played in the code at the independent level: the learner reads “Something else has to be done before that.” The goal asks to show both fractions with twelfths and says nothing of an order. It also costs points for the order.",
-      "serious": "fix first"
-    },
-    {
-      "role": "subject",
-      "place": "labs/make-a-border#place-b",
-      "what": "Without the steps, the lab refuses strip B on the card before strip A.",
-      "evidence": "Played in the code at the independent level, with all strips measured and the marker at 3 7/8: strip B is refused with “Something else has to be done before that.” The goal says only that A and B go on first, end to end. B and then A reaches just as far.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/make-a-border#place-last",
-      "what": "With full guidance the room points at the strip that the learner has to work out.",
-      "evidence": "I ran the lab in code: once strips A and B lie on the card, the focus of the room is strip-c, while the step asks for the strip that fits the bare part. “Show me where” goes there too. The step has no \"find\": true, which docs/environments/labs.md asks for when finding the thing is the task. The step where-b-ends in the same stage has it.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/make-a-border#place-b",
-      "what": "The lab refuses strip B before strip A, although the goal does not ask for that order.",
-      "evidence": "I ran it in code at the level independent: after the marker is set, laying strip B gives “Something else has to be done before that.” and it counts as a step out of order. The learner sees only the goal: “Strips A and B go on the card first, end to end.” B and then A covers the same 3 7/8 inches. Cause: \"ordered\": true on the stage “build”.",
-      "serious": "fix first"
-    },
-    {
       "role": "teacher",
       "place": "lessons/wholes-and-parts",
       "what": "The minutes are too few.",
@@ -738,6 +716,7 @@
   "disagreements": [],
   "issues": [
     "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/363",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/971"
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/971",
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041"
   ]
 }
