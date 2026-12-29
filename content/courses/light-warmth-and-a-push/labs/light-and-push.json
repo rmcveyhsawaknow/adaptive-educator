@@ -1,0 +1,331 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "light-and-push",
+  "minutes": 10,
+  "title": "Light and push",
+  "summary": "Find what makes light, sort things by what light does, and test a push.",
+  "skills": [
+    "science.waves.light-to-see",
+    "science.waves.light-meets-things",
+    "science.energy.sun-warms",
+    "science.forces.does-it-work"
+  ],
+  "goal": "The flashlight is cut open and its light goes to the front. All things lie on the right trays. The box on the wood goes to the right.",
+  "difficulty": -3.1,
+  "materials": [
+    {
+      "id": "torch",
+      "name": "Flashlight",
+      "equipment": "study-model",
+      "model": "flashlight"
+    },
+    {
+      "id": "through-tray",
+      "name": "Tray “Light goes through”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "stop-tray",
+      "name": "Tray “Light stops”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "clear-glass",
+      "name": "Clear glass",
+      "equipment": "word-card"
+    },
+    {
+      "id": "wood-board",
+      "name": "Board of wood",
+      "equipment": "word-card"
+    },
+    {
+      "id": "clear-water",
+      "name": "Clear water",
+      "equipment": "word-card"
+    },
+    {
+      "id": "thick-book",
+      "name": "Thick book",
+      "equipment": "word-card"
+    },
+    {
+      "id": "warm-tray",
+      "name": "Tray “Gets warm”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "cool-tray",
+      "name": "Tray “Stays cooler”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "sand-sun",
+      "name": "Sand in the sun",
+      "equipment": "word-card"
+    },
+    {
+      "id": "under-umbrella",
+      "name": "Lunch under an umbrella",
+      "equipment": "word-card"
+    },
+    {
+      "id": "rock-sun",
+      "name": "Rock in the sun",
+      "equipment": "word-card"
+    },
+    {
+      "id": "push-box",
+      "name": "Box to push",
+      "equipment": "push-box"
+    }
+  ],
+  "stages": [
+    {
+      "id": "open",
+      "title": "Look into the flashlight",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "What is in the flashlight? Set the view to cut open.",
+          "action": "set",
+          "target": "torch",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the flashlight.",
+          "feedback": "It is still closed. Set the view to cut open."
+        },
+        {
+          "id": "to-glow",
+          "instruction": "Go through the steps. Stop when the thin wire glows.",
+          "action": "set",
+          "target": "torch",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "It is after the light goes on.",
+          "feedback": "Look at the bulb. Do you see the wire in it, very big? Try another step."
+        },
+        {
+          "id": "find-wire",
+          "instruction": "What makes the light? Look closely at it.",
+          "action": "inspect",
+          "target": "torch-thin-wire",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is in the bulb.",
+          "feedback": "That is another part. Look into the bulb.",
+          "find": true
+        },
+        {
+          "id": "find-mirror",
+          "instruction": "What sends the light to the front? Look closely at it.",
+          "action": "inspect",
+          "target": "torch-mirror",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is shiny, and it goes around the bulb.",
+          "feedback": "That is another part. Look for the shiny bowl.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "title": "In the way of light",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-clear-glass",
+          "instruction": "You hold clear glass in the light. Put it on the right tray.",
+          "action": "place",
+          "target": "clear-glass",
+          "to": "through-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you see through it?",
+          "feedback": "You can see through clear glass.",
+          "stays": true
+        },
+        {
+          "id": "put-wood-board",
+          "instruction": "You hold a board of wood in the light. Put it on the right tray.",
+          "action": "place",
+          "target": "wood-board",
+          "to": "stop-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you see through it?",
+          "feedback": "You can not see through wood.",
+          "stays": true
+        },
+        {
+          "id": "put-clear-water",
+          "instruction": "The light falls on clear water. Put it on the right tray.",
+          "action": "place",
+          "target": "clear-water",
+          "to": "through-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you see through it?",
+          "feedback": "You can see through clear water.",
+          "stays": true
+        },
+        {
+          "id": "put-thick-book",
+          "instruction": "You hold a thick book in the light. Put it on the right tray.",
+          "action": "place",
+          "target": "thick-book",
+          "to": "stop-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you see through it?",
+          "feedback": "You can not see through a book.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "warm",
+      "title": "Sun and shade",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-sand-sun",
+          "instruction": "Sand lies in the sun. Put it on the right tray.",
+          "action": "place",
+          "target": "sand-sun",
+          "to": "warm-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the sun fall on it?",
+          "feedback": "The sun falls on it. What does that do?",
+          "stays": true
+        },
+        {
+          "id": "put-under-umbrella",
+          "instruction": "Your lunch is under an umbrella. Put it on the right tray.",
+          "action": "place",
+          "target": "under-umbrella",
+          "to": "cool-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the sun fall on it?",
+          "feedback": "An umbrella makes shade.",
+          "stays": true
+        },
+        {
+          "id": "put-rock-sun",
+          "instruction": "A rock lies in the sun. Put it on the right tray.",
+          "action": "place",
+          "target": "rock-sun",
+          "to": "warm-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the sun fall on it?",
+          "feedback": "The sun falls on it. What does that do?",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "push",
+      "title": "Did the push work?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "wood-floor",
+          "instruction": "You want the box to go to the right, on a floor of rough wood. First set the ground to rough wood.",
+          "action": "set",
+          "target": "push-box",
+          "check": {
+            "type": "equals",
+            "property": "ground",
+            "value": "rough-wood"
+          },
+          "hint": "The ground is a setting of the box.",
+          "feedback": "Set the ground to rough wood."
+        },
+        {
+          "id": "small-push",
+          "instruction": "Push from the left with 2. Look: does the box move?",
+          "action": "set",
+          "target": "push-box",
+          "check": {
+            "type": "equals",
+            "property": "from-left",
+            "value": 2
+          },
+          "hint": "Set the push from the left to 2.",
+          "feedback": "Set the push from the left to 2."
+        },
+        {
+          "id": "better-push",
+          "instruction": "The box did not move. So it did not work. Try a push from the left that works.",
+          "action": "set",
+          "target": "push-box",
+          "check": {
+            "type": "range",
+            "property": "from-left",
+            "min": 4,
+            "max": 10
+          },
+          "hint": "Try a bigger push.",
+          "feedback": "Does the box move now? Try a push that is bigger."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": [
+    "guided",
+    "hinted"
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 10,
+    "passScore": 0.6
+  },
+  "sources": [
+    "ngss-k2",
+    "ui-circuit"
+  ]
+}
