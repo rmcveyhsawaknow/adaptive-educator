@@ -155,6 +155,9 @@ test('a young learner sees things to try, and grown-ups see the progress', async
   await open(page, '#fields=building-trades')
   await expect(page).toHaveURL(/#fields=building-trades$/)
   await expect(page.getByRole('progressbar')).toHaveCount(0)
+  // Again once the field is there, because the page has no bar either while it opens.
+  await expect(heading(page)).toHaveText('Building trades')
+  await expect(page.getByRole('progressbar')).toHaveCount(0)
   await page.goBack()
   await expect(page.getByRole('progressbar')).toBeVisible()
   // Back leads where the screen on the page says, so each press waits for its screen.
