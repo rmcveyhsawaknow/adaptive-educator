@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "every-source-has-a-price",
+  "title": "Every source has a price",
+  "summary": "Tell how the use of energy changes the land, the water and the air.",
+  "skills": ["science.earth.energy-sources"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 8,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-renew",
+        "type": "choice",
+        "skills": ["science.earth.energy-sources"],
+        "prompt": "Which one is *not* renewable?",
+        "options": [
+          {
+            "id": "a",
+            "text": "coal"
+          },
+          {
+            "id": "b",
+            "text": "wind",
+            "feedback": "It blows again and again."
+          },
+          {
+            "id": "c",
+            "text": "sunlight",
+            "feedback": "The sun shines each day."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one needs millions of years?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Coal needs millions of years to form.",
+        "difficulty": -1.1,
+        "sources": ["eia-coal"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three groups",
+      "body": "A town needs more electricity. One group wants a coal plant. One wants wind turbines. One wants a dam. Each group says: “Ours is the best!” How can the town choose?"
+    },
+    {
+      "id": "coal",
+      "type": "text",
+      "title": "What coal does",
+      "body": "Some coal lies near the top of the ground. To get it, people take off the soil and rock. This changes the land. Rock and dirt can cover streams. When coal burns, it puts gases and tiny bits of dust into the air. They can make people sick.",
+      "sources": ["eia-coal-env"]
+    },
+    {
+      "id": "dam",
+      "type": "text",
+      "title": "What a dam does",
+      "body": "A dam puts no smoke in the air. But the lake behind it covers land. And the dam can block the way of fish. Some dams have a **fish ladder**. That is a row of small steps with water, so the fish can get up.",
+      "sources": ["eia-hydro-env"]
+    },
+    {
+      "id": "wind",
+      "type": "text",
+      "title": "What wind turbines do",
+      "body": "A **wind turbine** is a tall tower with blades that the wind turns. It puts no smoke in the air, and it needs little ground. But some people do not like the noise. And birds and bats can fly into the blades and die.",
+      "sources": ["eia-wind-env"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Side by side",
+      "image": {
+        "src": "media/energy-table.svg",
+        "alt": "Table. Coal: does not come back; mines, dirty air. Oil: no; spills, dirty air. Wind: comes back; noise, danger for birds. Dam: yes; covers land, blocks fish."
+      },
+      "body": "Here is a short table. An **effect** is what something changes. No source is without effects. Some effects are larger than others, and people can make many of them smaller.",
+      "sources": ["eia-coal-env", "eia-gas-env", "eia-hydro-env", "eia-wind-env", "eia-sources"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A coal plant puts a gas with sulfur in the air. This gas makes the rain sour and is bad for the lungs. What can people do?",
+      "work": [
+        "They can clean the smoke. Many plants have a **scrubber**, a machine that takes out the sulfur.",
+        "They can burn less coal and use another source.",
+        "They can use less electricity."
+      ],
+      "answer": "There is more than one way. A scrubber makes the smoke cleaner, but the mine is still there. To use less energy helps the land *and* the air.",
+      "sources": ["eia-coal-env"]
+    },
+    {
+      "id": "try-effects",
+      "type": "check",
+      "title": "What does it change?",
+      "item": {
+        "id": "effects",
+        "type": "match",
+        "skills": ["science.earth.energy-sources"],
+        "prompt": "Match each source with one of its effects.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "coal",
+            "right": "dust and gases in the air"
+          },
+          {
+            "id": "p2",
+            "left": "dam",
+            "right": "a lake covers the land"
+          },
+          {
+            "id": "p3",
+            "left": "wind turbines",
+            "right": "noise from the blades"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one makes a lake?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each source changes something else.",
+        "difficulty": -0.6,
+        "sources": ["eia-coal-env", "eia-hydro-env", "eia-wind-env"]
+      },
+      "others": [
+        {
+          "id": "ladder",
+          "type": "choice",
+          "skills": ["science.earth.energy-sources"],
+          "prompt": "What is a fish ladder for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It keeps all the fish in the lake.",
+              "feedback": "They have to get past the dam."
+            },
+            {
+              "id": "b",
+              "text": "It helps fish to get past a dam."
+            },
+            {
+              "id": "c",
+              "text": "It makes the river warmer.",
+              "feedback": "It is a way for fish."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does a dam block?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is a row of small steps with water.",
+          "difficulty": -1.1,
+          "sources": ["eia-hydro-env"]
+        },
+        {
+          "id": "no-smoke",
+          "type": "choice",
+          "skills": ["science.earth.energy-sources"],
+          "prompt": "“Wind turbines make no smoke. So they change nothing.” What is wrong with this claim?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wind turbines do make smoke.",
+              "feedback": "They burn no fuel."
+            },
+            {
+              "id": "b",
+              "text": "Nothing is wrong with it, because only smoke counts.",
+              "feedback": "Think of birds and noise."
+            },
+            {
+              "id": "c",
+              "text": "Smoke is only one kind of effect."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What else can a source change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There are effects on animals, land and sound, too.",
+          "difficulty": -0.1,
+          "sources": ["eia-wind-env"]
+        }
+      ]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "What fits here?",
+      "item": {
+        "id": "dry-valley",
+        "type": "choice",
+        "skills": ["science.earth.energy-sources"],
+        "prompt": "A town lies in a dry, flat and very windy place. It wants clean air. Which source fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "wind turbines"
+          },
+          {
+            "id": "b",
+            "text": "a dam",
+            "feedback": "There is no large river here."
+          },
+          {
+            "id": "c",
+            "text": "a coal plant",
+            "feedback": "It puts dust and gases in the air."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does this place have a lot of?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There is a lot of wind, and wind turbines put no smoke in the air.",
+        "difficulty": -0.6,
+        "sources": ["eia-wind-env"]
+      },
+      "others": [
+        {
+          "id": "less",
+          "type": "choice",
+          "skills": ["science.earth.energy-sources"],
+          "prompt": "What helps the land, the water and the air at the same time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "leaving the lights on",
+              "feedback": "This uses more energy."
+            },
+            {
+              "id": "b",
+              "text": "buying a larger car",
+              "feedback": "A larger car burns more fuel."
+            },
+            {
+              "id": "c",
+              "text": "using less energy"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What makes all the effects smaller?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Energy that no one uses has no effects.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "salmon",
+          "type": "choice",
+          "skills": ["science.earth.energy-sources"],
+          "prompt": "A river is full of salmon that swim up it each year. People plan a dam. Which question is the most important one for the fish?",
+          "options": [
+            {
+              "id": "a",
+              "text": "What color is the dam?",
+              "feedback": "The fish do not care about this."
+            },
+            {
+              "id": "b",
+              "text": "How can the fish get past it?"
+            },
+            {
+              "id": "c",
+              "text": "How many lamps will it light?",
+              "feedback": "This matters to people, not to the fish."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do the fish have to do each year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A dam can block their way. So the plan needs a fish ladder or another way.",
+          "difficulty": -0.1,
+          "sources": ["eia-hydro-env"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your choice",
+      "problem": "Which source would you choose for your own town? Tell one good thing and one bad thing about it.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What does your town have: wind, sun, a river?", "What would your source change?"],
+      "answer": "One answer: “I choose solar panels, because we have a lot of sun. They make no smoke. But a large field of panels takes land from plants and animals. So I would put them on roofs.”",
+      "sources": ["eia-solar-env"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The Earth can change *our* places, too, and fast. Next, you plan for floods and earthquakes."
+    }
+  ]
+}

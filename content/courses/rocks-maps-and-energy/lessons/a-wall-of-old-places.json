@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-wall-of-old-places",
+  "title": "A wall of old places",
+  "summary": "Read the layers of a canyon wall to tell how a place changed.",
+  "skills": ["science.earth.landscape-clues"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-river",
+        "type": "choice",
+        "skills": ["science.earth.erosion"],
+        "prompt": "A river runs over soft rock for a very long time. What happens to the rock?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It grows taller.",
+            "feedback": "Water does not build rock up here."
+          },
+          {
+            "id": "b",
+            "text": "The river wears it away."
+          },
+          {
+            "id": "c",
+            "text": "Nothing at all happens to it.",
+            "feedback": "It is slow, but it does happen."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the water carry with it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Moving water carries bits of rock away. This is erosion.",
+        "difficulty": -1.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Shells in the desert",
+      "body": "You stand on the edge of the Grand Canyon in Arizona. It is dry and hot. Then you see shells of sea animals in the rock at your feet! How did they get up here?",
+      "sources": ["nps-fossils"]
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "title": "Old at the bottom",
+      "body": "The wall below you is made of rock layers. Sand, mud and shells piled up, one layer on top of another. Then they turned to rock. So the lowest layer is the *oldest*, and the top layer is the *youngest*.",
+      "sources": ["nps-geology"]
+    },
+    {
+      "id": "wall",
+      "type": "image",
+      "title": "What is in each layer?",
+      "image": {
+        "src": "media/canyon-wall.svg",
+        "alt": "Five rock layers, from top to bottom. A: shells of sea animals. B: tracks in dry sand. C: leaves of plants. D: shells of sea animals. E: burrows in sea mud."
+      },
+      "body": "Here are five of the layers. (There are many more. We made all five equally thick.) In each one, people found a **fossil**. That is something left by a living thing of long ago.",
+      "sources": ["nps-fossils", "nps-layers"]
+    },
+    {
+      "id": "clues",
+      "type": "text",
+      "title": "What does a clue tell?",
+      "body": "Each fossil is a clue. Sea animals need a sea. Tracks stay in dry sand on a **dune**, a hill of sand. Leaves come from plants that grew on land, here near rivers. So each layer tells what the land was like *then*. We call the look of the land a **landscape**.",
+      "sources": ["nps-layers", "nps-fossils"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What was this place like when layer D formed, and later, when layer C formed?",
+      "work": [
+        "Layer D is lower than C, so D is older.",
+        "D has shells of sea animals. So there was a sea.",
+        "C has leaves of plants. So there was land with plants."
+      ],
+      "answer": "First there was a sea. Later there was land with rivers and plants. The landscape changed.",
+      "sources": ["nps-layers", "nps-fossils"]
+    },
+    {
+      "id": "try-wall",
+      "type": "check",
+      "title": "Read the wall",
+      "item": {
+        "id": "layer-b",
+        "type": "choice",
+        "skills": ["science.earth.landscape-clues"],
+        "prompt": "Look at the wall. What was this place like when layer B formed?",
+        "image": {
+          "src": "media/canyon-wall.svg",
+          "alt": "Five rock layers, from top to bottom. A: shells of sea animals. B: tracks in dry sand. C: leaves of plants. D: shells of sea animals. E: burrows in sea mud."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "a deep sea",
+            "feedback": "Look for sea animals. Are there any in B?"
+          },
+          {
+            "id": "b",
+            "text": "a land of sand dunes"
+          },
+          {
+            "id": "c",
+            "text": "a forest that was deep and wet",
+            "feedback": "Leaves are in layer C, not in B."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did people find in layer B?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Tracks in dry sand show that animals walked on dunes.",
+        "difficulty": -0.6,
+        "sources": ["nps-layers", "nps-fossils"]
+      },
+      "others": [
+        {
+          "id": "oldest",
+          "type": "choice",
+          "skills": ["science.earth.landscape-clues"],
+          "prompt": "Which of the five layers is the oldest?",
+          "image": {
+            "src": "media/canyon-wall.svg",
+            "alt": "Five rock layers, from top to bottom. A: shells of sea animals. B: tracks in dry sand. C: leaves of plants. D: shells of sea animals. E: burrows in sea mud."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "layer E"
+            },
+            {
+              "id": "b",
+              "text": "layer A",
+              "feedback": "The top layer came last."
+            },
+            {
+              "id": "c",
+              "text": "layer C",
+              "feedback": "There are two layers below it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one had to be there first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The lowest layer was there first. The others piled up on it.",
+          "difficulty": -1.1,
+          "sources": ["nps-geology"]
+        },
+        {
+          "id": "sea-back",
+          "type": "choice",
+          "skills": ["science.earth.landscape-clues"],
+          "prompt": "The sea was here at D. What do layers C, B and A tell about the time after that?",
+          "image": {
+            "src": "media/canyon-wall.svg",
+            "alt": "Five rock layers, from top to bottom. A: shells of sea animals. B: tracks in dry sand. C: leaves of plants. D: shells of sea animals. E: burrows in sea mud."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "The sea has stayed here all the time since then.",
+              "feedback": "Look at C and B again."
+            },
+            {
+              "id": "b",
+              "text": "The sea never came back.",
+              "feedback": "What was found in layer A?"
+            },
+            {
+              "id": "c",
+              "text": "The sea left, and later it came back."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Go up from D, one layer at a time.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "C and B formed on land. A has sea animals again. So the sea came back.",
+          "difficulty": -0.1,
+          "sources": ["nps-layers"]
+        }
+      ]
+    },
+    {
+      "id": "try-story",
+      "type": "check",
+      "title": "Tell the story",
+      "item": {
+        "id": "story",
+        "type": "order",
+        "skills": ["science.earth.landscape-clues"],
+        "prompt": "A cliff has three layers. From bottom to top: fish, then ferns, then tracks in sand. Put the story of the place in order, from first to last.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "There was a lake with fish."
+          },
+          {
+            "id": "b",
+            "text": "There was wet land with ferns."
+          },
+          {
+            "id": "c",
+            "text": "There was dry land with sand dunes."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Start with the lowest layer.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The lowest layer is the oldest. So the story starts at the bottom.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "no-fossil",
+          "type": "choice",
+          "skills": ["science.earth.landscape-clues"],
+          "prompt": "Why is a fossil of a fish a good clue?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Fish live only in water."
+            },
+            {
+              "id": "b",
+              "text": "Fish are nice to look at.",
+              "feedback": "Does this tell about the place?"
+            },
+            {
+              "id": "c",
+              "text": "Fish can live in rock.",
+              "feedback": "The mud around it turned to rock later."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does each fish need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "We know what a fish needs. So we know what the place had.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "two-clues",
+          "type": "choice",
+          "skills": ["science.earth.landscape-clues"],
+          "prompt": "Which clue shows best that a place was a sea *for a long time*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one large shell on top of a rock",
+              "feedback": "Someone may have dropped it."
+            },
+            {
+              "id": "b",
+              "text": "a thick layer full of sea shells"
+            },
+            {
+              "id": "c",
+              "text": "a drawing of a ship on a wall",
+              "feedback": "This is much younger than the rock."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one needs many years to form?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Many shells piled up here, one on top of another. This takes a long time.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your own words",
+      "problem": "A friend says: “The Grand Canyon is a desert. So it was always a desert.” What do you say?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which clue does not fit a desert?", "In which layer is it?"],
+      "answer": "It was not always a desert. There are shells of sea animals in the rock. They lived in a sea. So there was a sea here before.",
+      "sources": ["nps-fossils"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The layers are old. But who cut the canyon through them? That comes next."
+    }
+  ]
+}
