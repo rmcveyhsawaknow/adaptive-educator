@@ -1,0 +1,269 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "ladder-at-a-roof",
+  "name": "Ladder at a roof",
+  "kind": "other",
+  "summary": "An extension ladder leans on the edge of a flat roof. Watch how its place on the ground, its length and a rope keep it from sliding or tipping.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the near side of the ladder and of the building"
+  },
+  "groups": [
+    {
+      "id": "ladder",
+      "name": "The ladder"
+    },
+    {
+      "id": "place",
+      "name": "Where it stands and leans"
+    },
+    {
+      "id": "rules",
+      "name": "Marks for the rules"
+    },
+    {
+      "id": "person",
+      "name": "The person who climbs"
+    }
+  ],
+  "parts": [
+    {
+      "id": "base-section",
+      "name": "Lower section",
+      "about": "Two long rails of yellow fiberglass, joined by round metal rungs. It stands on the ground and carries the upper section.",
+      "layer": "shell",
+      "group": "ladder",
+      "sources": ["cfr-ladders"]
+    },
+    {
+      "id": "fly-section",
+      "name": "Upper section",
+      "about": "The same kind of rails and rungs, a little narrower. It slides up inside the lower section and makes the ladder longer.",
+      "layer": "shell",
+      "group": "ladder",
+      "sources": ["cfr-ladders"]
+    },
+    {
+      "id": "rung-locks",
+      "name": "Rung locks",
+      "about": "Two steel hooks at the foot of the upper section, one inside each rail. Each hooks over a rung of the lower section and holds the upper one up.",
+      "layer": "inside",
+      "group": "ladder",
+      "sources": ["osha-ladder"],
+      "cut": true
+    },
+    {
+      "id": "feet",
+      "name": "Feet",
+      "about": "Two hinged shoes with rubber under them. They lie flat on the ground, and the rubber keeps them from sliding.",
+      "layer": "outside",
+      "group": "ladder",
+      "sources": ["cfr-ladders"],
+      "cut": true
+    },
+    {
+      "id": "warning-label",
+      "name": "Warning label",
+      "about": "A small white label with a red band on the outside of a rail. It says how much the ladder may carry and what to look out for.",
+      "layer": "outside",
+      "group": "ladder",
+      "sources": ["cfr-ladders"],
+      "cut": true
+    },
+    {
+      "id": "ground",
+      "name": "Ground",
+      "about": "A flat, firm slab. A ladder needs a place that is level and does not give way.",
+      "layer": "outside",
+      "group": "place",
+      "sources": ["cfr-ladders"],
+      "cut": true
+    },
+    {
+      "id": "building",
+      "name": "Building",
+      "about": "A wall with a flat roof. The roof is the landing, the place where the climber steps off.",
+      "layer": "outside",
+      "group": "place",
+      "sources": ["cfr-ladders"],
+      "cut": true
+    },
+    {
+      "id": "roof-edge",
+      "name": "Roof edge",
+      "about": "A straight metal edge at the front of the roof. Both rails of the ladder rest on it.",
+      "layer": "outside",
+      "group": "place",
+      "sources": ["cfr-ladders"],
+      "cut": true
+    },
+    {
+      "id": "tie-ropes",
+      "name": "Tie ropes",
+      "about": "Two short blue ropes near the roof edge. Each goes around one rail and down to a ring on the roof. They keep the top from sliding sideways.",
+      "layer": "outside",
+      "group": "place",
+      "sources": ["cfr-ladders"]
+    },
+    {
+      "id": "ground-strip",
+      "name": "Ground strip",
+      "about": "A strip on the ground with four orange fields, each one foot long. It shows how far the feet are from the wall.",
+      "layer": "outside",
+      "group": "rules",
+      "sources": ["cfr-ladders"]
+    },
+    {
+      "id": "height-strip",
+      "name": "Height strip",
+      "about": "A blue strip that stands on the roof edge. It is three feet high and shows how much of the ladder has to stick out above the roof.",
+      "layer": "outside",
+      "group": "rules",
+      "sources": ["cfr-ladders"]
+    },
+    {
+      "id": "gloves",
+      "name": "Hands",
+      "about": "Two orange gloves. They hold on while the feet move, one hand after the other.",
+      "layer": "outside",
+      "group": "person",
+      "sources": ["osha-ladder"]
+    },
+    {
+      "id": "boots",
+      "name": "Feet of the climber",
+      "about": "Two brown boots on the rungs. The climber faces the ladder, so the toes point to the building.",
+      "layer": "outside",
+      "group": "person",
+      "sources": ["cfr-ladders", "osha-ladder"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "too-steep",
+      "name": "Too close to the wall",
+      "body": "The feet stand on firm, level ground. But they are only 1 1/2 feet from the wall. The rule asks for more.",
+      "parts": ["feet", "ground", "base-section"],
+      "at": 0.04,
+      "sources": ["cfr-ladders"]
+    },
+    {
+      "id": "quarter",
+      "name": "One foot out for every four up",
+      "body": "Now the feet are 4 feet out. The ladder is 16 feet long from its feet to the roof edge, and a quarter of 16 is 4.",
+      "parts": ["ground-strip", "feet", "base-section"],
+      "at": 0.28,
+      "sources": ["cfr-ladders"]
+    },
+    {
+      "id": "locked",
+      "name": "Both locks closed",
+      "body": "The hooks of the upper section sit on a rung of the lower one. If they do not, the upper section can slide down.",
+      "parts": ["rung-locks", "fly-section"],
+      "at": 0.42,
+      "closeUp": "rung-locks",
+      "sources": ["osha-ladder"]
+    },
+    {
+      "id": "above-roof",
+      "name": "Three feet above the roof",
+      "body": "The rails go on for 3 feet above the roof edge. So there is something to hold when the climber steps off.",
+      "parts": ["height-strip", "fly-section", "roof-edge"],
+      "at": 0.56,
+      "sources": ["cfr-ladders"]
+    },
+    {
+      "id": "tied",
+      "name": "Tie the top",
+      "body": "A rope on each side ties the ladder to the roof. Now a push from the side cannot move the top.",
+      "parts": ["tie-ropes", "roof-edge"],
+      "at": 0.7,
+      "closeUp": "tie-ropes",
+      "sources": ["cfr-ladders"]
+    },
+    {
+      "id": "climb",
+      "name": "Climb",
+      "body": "The climber faces the ladder. Two hands and a foot, or two feet and a hand, are on it at any time. Tools go up in another way.",
+      "parts": ["gloves", "boots"],
+      "at": 0.88,
+      "sources": ["osha-ladder", "cfr-ladders"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "settings": [
+    {
+      "property": "working-length",
+      "name": "length from the feet to the roof edge",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "value": 16,
+      "unit": "ft"
+    }
+  ],
+  "readings": [
+    {
+      "property": "feet-out",
+      "name": "distance of the feet from the wall",
+      "setting": "working-length",
+      "from": 2,
+      "to": 6,
+      "unit": "ft"
+    }
+  ],
+  "facts": [
+    {
+      "text": "The length that counts goes along the ladder, from its feet to the place where it leans. The part above the roof does not count.",
+      "sources": ["cfr-ladders"]
+    },
+    {
+      "text": "A ladder with a broken or missing rung is marked “Do Not Use” at once, and nobody uses it until it is repaired.",
+      "sources": ["cfr-ladders"]
+    },
+    {
+      "text": "In places where the climber or the ladder could touch live electric parts, the rails must be of a material that does not carry current.",
+      "sources": ["cfr-ladders"]
+    }
+  ],
+  "simplifies": [
+    "Rails, rungs, ropes and hooks are drawn thicker than they are, so that they can be seen.",
+    "The rope and the pulley that pull up the upper section are left out.",
+    "Only the hands and feet of the climber are shown.",
+    "The ground strip and the height strip are there to compare. A real site does not have them.",
+    "The slider changes only the numbers. The ladder in the picture stays 16 feet long.",
+    "The building is a plain block. A real roof has more layers, and its own edge protection.",
+    "The feet are pulled out in one move here. A real ladder is moved only when nobody is on it.",
+    "The colors only tell the parts apart."
+  ],
+  "sources": [
+    {
+      "id": "cfr-ladders",
+      "title": "29 CFR 1926.1053, Ladders",
+      "publisher": "Legal Information Institute, Cornell Law School",
+      "url": "https://www.law.cornell.edu/cfr/text/29/1926.1053",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "approximately one-quarter of the working length of the ladder (the distance along the ladder between the foot and the top support).",
+        "the ladder side rails shall extend at least 3 feet (.9 m) above the upper landing surface",
+        "Ladders shall be used only on stable and level surfaces unless secured to prevent accidental displacement.",
+        "When ascending or descending a ladder, the user shall face the ladder."
+      ]
+    },
+    {
+      "id": "osha-ladder",
+      "title": "Portable Ladder Safety QuickCard",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://osha.gov/OshDoc/data_Hurricane_Facts/portable_ladder_qc.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Be sure that all locks on an extension ladder are properly engaged."]
+    }
+  ]
+}

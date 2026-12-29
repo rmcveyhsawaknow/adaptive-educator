@@ -1,0 +1,496 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "noors-first-morning",
+  "minutes": 24,
+  "title": "Noor’s first morning",
+  "summary": "Tag a bad ladder and set up a good one, label a bottle with the help of the data sheet, and bring a heavy crate to the shed.",
+  "sources": ["ladders", "ladder-card", "hazcom", "sheet-card", "heavy", "pushing"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "practical.safety.work-at-height",
+    "practical.safety.data-sheets",
+    "practical.safety.move-loads"
+  ],
+  "difficulty": 1.7,
+  "goal": "Three jobs wait for you before the crew can start. The large ladder on its own stand is there to be looked at.\n\n1. *The ladder.* Look at both ladders. One is broken: mark it, and leave it alone. Set up the other one. From its feet to the edge of the roof it is 18 feet long. When you are done, its angle is right, it goes on for at least 3 feet above the edge, both hooks are locked, and the top is tied.\n2. *The glue.* Find out in the data sheet what to do when glue gets into an eye, and how to store the glue. Then label the small bottle for the crew.\n3. *The crate.* Weigh it. Clear the way. Bring it to the shed on the hand truck.\n\nNobody climbs here. On a real site, a trained person sets up the ladder with you.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Large ladder",
+      "equipment": "study-model",
+      "model": "ladder-at-a-roof"
+    },
+    {
+      "id": "hat",
+      "name": "Hard hat",
+      "equipment": "hard-hat"
+    },
+    {
+      "id": "ladder-a",
+      "name": "Ladder A",
+      "equipment": "extension-ladder",
+      "values": {
+        "working-length": 18,
+        "bent-rung": 1
+      }
+    },
+    {
+      "id": "ladder-b",
+      "name": "Ladder B",
+      "equipment": "extension-ladder",
+      "values": {
+        "working-length": 18
+      }
+    },
+    {
+      "id": "tag",
+      "name": "Do Not Use tag",
+      "equipment": "do-not-use-tag"
+    },
+    {
+      "id": "sheet",
+      "name": "Data sheet of Site Bond 40",
+      "equipment": "data-sheet"
+    },
+    {
+      "id": "bottle",
+      "name": "Small bottle of glue",
+      "equipment": "spray-bottle"
+    },
+    {
+      "id": "crate",
+      "name": "Crate of tiles",
+      "equipment": "crate",
+      "values": {
+        "weight": 70
+      }
+    },
+    {
+      "id": "scale",
+      "name": "Floor scale",
+      "equipment": "floor-scale"
+    },
+    {
+      "id": "truck",
+      "name": "Hand truck",
+      "equipment": "hand-truck"
+    },
+    {
+      "id": "way",
+      "name": "Way to the shed",
+      "equipment": "site-path"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "The large ladder",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "see-through",
+          "instruction": "Set the view of the large ladder to transparent.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "transparent"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Choose the view in which the near parts fade."
+        },
+        {
+          "id": "find-locks",
+          "instruction": "Look closely at the part that keeps the upper section from sliding down.",
+          "action": "inspect",
+          "target": "model-rung-locks",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is where the two sections overlap.",
+          "feedback": "What sits on a rung and holds the upper section up?",
+          "find": true
+        },
+        {
+          "id": "ask-length",
+          "instruction": "Set the working length to 18 feet. How far out do the feet stand?",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "range",
+            "property": "working-length",
+            "min": 18,
+            "max": 18,
+            "unit": "ft"
+          },
+          "hint": "The model works out the distance for you. You need it for the real ladder.",
+          "feedback": "Set it to 18 feet."
+        }
+      ]
+    },
+    {
+      "id": "ladder",
+      "title": "The ladder",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "hat-on",
+          "instruction": "Put on the hard hat.",
+          "action": "wear",
+          "target": "hat",
+          "check": {
+            "type": "done"
+          },
+          "hint": "People work above you.",
+          "stays": true
+        },
+        {
+          "id": "look-a",
+          "instruction": "Look closely at ladder A.",
+          "action": "inspect",
+          "target": "ladder-a",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at each rung."
+        },
+        {
+          "id": "look-b",
+          "instruction": "Look closely at ladder B.",
+          "action": "inspect",
+          "target": "ladder-b",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at each rung."
+        },
+        {
+          "id": "tag-a",
+          "instruction": "Put the tag on the ladder that must not be used.",
+          "action": "place",
+          "target": "tag",
+          "to": "ladder-a",
+          "check": {
+            "type": "done"
+          },
+          "hint": "On one of them, something is bent.",
+          "feedback": "This one has no fault. Look at both again.",
+          "stays": true
+        },
+        {
+          "id": "foot-out",
+          "instruction": "Set the feet of the good ladder at the right distance from the wall.",
+          "action": "set",
+          "target": "ladder-b",
+          "check": {
+            "type": "range",
+            "property": "foot-out",
+            "min": 4.5,
+            "max": 4.5,
+            "unit": "ft"
+          },
+          "hint": "Take a quarter of 18 feet.",
+          "feedback": "The working length is 18 feet. What is a quarter of it?",
+          "stays": true
+        },
+        {
+          "id": "above",
+          "instruction": "Let the rails go on far enough above the edge.",
+          "action": "set",
+          "target": "ladder-b",
+          "check": {
+            "type": "range",
+            "property": "above-edge",
+            "min": 3,
+            "max": 5,
+            "unit": "ft"
+          },
+          "hint": "You need something to hold when you step off.",
+          "feedback": "The rails need at least 3 feet above the edge.",
+          "stays": true
+        },
+        {
+          "id": "lock",
+          "instruction": "Close the two hooks.",
+          "action": "set",
+          "target": "ladder-b",
+          "check": {
+            "type": "equals",
+            "property": "locks",
+            "value": "locked"
+          },
+          "hint": "It is one of the settings of the ladder.",
+          "feedback": "The upper part can still slide down.",
+          "stays": true
+        },
+        {
+          "id": "tie",
+          "instruction": "Tie the top.",
+          "action": "set",
+          "target": "ladder-b",
+          "check": {
+            "type": "equals",
+            "property": "tied",
+            "value": "yes"
+          },
+          "hint": "It is one of the settings of the ladder.",
+          "feedback": "The top can still slide to the side.",
+          "stays": true
+        },
+        {
+          "id": "check-b",
+          "instruction": "Look over the good ladder once more.",
+          "action": "inspect",
+          "target": "ladder-b",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Angle, height, hooks, rope.",
+          "given": [
+            {
+              "target": "ladder-b",
+              "check": {
+                "type": "range",
+                "property": "foot-out",
+                "min": 4.5,
+                "max": 4.5,
+                "unit": "ft"
+              },
+              "feedback": "The feet do not stand at a quarter of the working length."
+            },
+            {
+              "target": "ladder-b",
+              "check": {
+                "type": "range",
+                "property": "above-edge",
+                "min": 3,
+                "max": 5,
+                "unit": "ft"
+              },
+              "feedback": "The rails have to go on for at least 3 feet above the edge."
+            },
+            {
+              "target": "ladder-b",
+              "check": {
+                "type": "equals",
+                "property": "locks",
+                "value": "locked"
+              },
+              "feedback": "The two hooks of the upper part are still open."
+            },
+            {
+              "target": "ladder-b",
+              "check": {
+                "type": "equals",
+                "property": "tied",
+                "value": "yes"
+              },
+              "feedback": "The top is not tied yet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glue",
+      "title": "The glue",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-first-aid",
+          "instruction": "Open the data sheet at the section for glue in an eye.",
+          "action": "set",
+          "target": "sheet",
+          "check": {
+            "type": "equals",
+            "property": "section",
+            "value": 4
+          },
+          "hint": "It is first aid.",
+          "feedback": "Which section is about first aid?"
+        },
+        {
+          "id": "read-first-aid",
+          "instruction": "Read what this section says.",
+          "action": "inspect",
+          "target": "sheet",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look closely at the sheet.",
+          "given": [
+            {
+              "target": "sheet",
+              "check": {
+                "type": "equals",
+                "property": "section",
+                "value": 4
+              },
+              "feedback": "Open the section about first aid first."
+            }
+          ]
+        },
+        {
+          "id": "open-storage",
+          "instruction": "Open the section that tells you how to use and store the glue.",
+          "action": "set",
+          "target": "sheet",
+          "check": {
+            "type": "equals",
+            "property": "section",
+            "value": 7
+          },
+          "hint": "Think of the number that comes between a spill and the gear.",
+          "feedback": "Which section is about use and storage?"
+        },
+        {
+          "id": "label",
+          "instruction": "Label the small bottle for the crew.",
+          "action": "set",
+          "target": "bottle",
+          "check": {
+            "type": "equals",
+            "property": "label",
+            "value": "name-and-dangers"
+          },
+          "hint": "The next person has to know what is in it, and what it can do.",
+          "feedback": "A name alone does not say what the glue can do to you.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "crate-job",
+      "title": "The crate",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "weigh",
+          "instruction": "Weigh the crate.",
+          "action": "measure",
+          "target": "crate",
+          "with": "scale",
+          "check": {
+            "type": "range",
+            "property": "weight",
+            "min": 70,
+            "max": 70,
+            "unit": "lb"
+          },
+          "hint": "Use the floor scale. Then compare it with 50 pounds.",
+          "feedback": "Put the crate on the floor scale."
+        },
+        {
+          "id": "clear",
+          "instruction": "Clear the way to the shed.",
+          "action": "set",
+          "target": "way",
+          "check": {
+            "type": "equals",
+            "property": "cleared",
+            "value": "yes"
+          },
+          "hint": "Boards lie on it.",
+          "feedback": "Something still lies on the way.",
+          "stays": true
+        },
+        {
+          "id": "load",
+          "instruction": "Put the crate on the hand truck.",
+          "action": "place",
+          "target": "crate",
+          "to": "truck",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It weighs more than 50 pounds. So the wheels carry it."
+        },
+        {
+          "id": "strap",
+          "instruction": "Strap the crate to the truck.",
+          "action": "set",
+          "target": "truck",
+          "check": {
+            "type": "equals",
+            "property": "strapped",
+            "value": "yes"
+          },
+          "hint": "It is a setting of the hand truck.",
+          "feedback": "The strap is still open."
+        },
+        {
+          "id": "deliver",
+          "instruction": "Bring the loaded truck to the shed.",
+          "action": "place",
+          "target": "truck",
+          "to": "way",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Put the truck at the end of the way."
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "bad-ladder",
+      "name": "Setting up a ladder with a bent rung",
+      "severity": "danger",
+      "teaching": "A bent rung can break under a foot. Mark this ladder, and set up the other one.",
+      "rule": {
+        "type": "forbid",
+        "action": "set",
+        "target": "ladder-a"
+      },
+      "sources": ["ladders"]
+    },
+    {
+      "id": "no-hat",
+      "name": "Working at the ladder without a hard hat",
+      "severity": "danger",
+      "teaching": "People work above you, and things can fall. Put on your hard hat first.",
+      "rule": {
+        "type": "require-before",
+        "step": "hat-on",
+        "before": "foot-out"
+      },
+      "sources": ["hard-hats"]
+    },
+    {
+      "id": "loose-crate",
+      "name": "Moving a crate that is not strapped on",
+      "severity": "danger",
+      "teaching": "The crate can slide off the truck and hit your legs. Strap it on first.",
+      "rule": {
+        "type": "require-before",
+        "step": "strap",
+        "before": "deliver"
+      },
+      "sources": ["pushing"]
+    },
+    {
+      "id": "blocked-way",
+      "name": "Moving a load on a way that is not clear",
+      "severity": "danger",
+      "teaching": "With a load in front of you, you cannot see what lies on the floor. Clear the way first.",
+      "rule": {
+        "type": "require-before",
+        "step": "clear",
+        "before": "deliver"
+      },
+      "sources": ["tidy"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.45,
+      "order": 0.2,
+      "safety": 0.35,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.75
+  }
+}

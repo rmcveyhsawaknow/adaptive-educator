@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-ladder-that-stays-put",
+  "title": "A ladder that stays put",
+  "summary": "Check a ladder, set it up at the right angle, and climb it with your hands free.",
+  "skills": ["practical.safety.work-at-height"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-train",
+        "type": "choice",
+        "skills": ["practical.safety.worker-rights"],
+        "prompt": "Before you use a dangerous material, what does the employer owe you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the promise that nothing will happen",
+            "feedback": "Nobody can promise this."
+          },
+          {
+            "id": "b",
+            "text": "training, and its data sheet"
+          },
+          {
+            "id": "c",
+            "text": "a higher wage for the danger",
+            "feedback": "The law asks for safety, and not for a price."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you need to know?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You have a right to know what it can do to you, and how to protect yourself.",
+        "difficulty": 1.2,
+        "sources": ["hazcom"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Too steep, or too flat",
+      "body": "Two ladders lean on the same roof. One stands almost straight up. The other one leans far out. One of them can tip over backward, and the feet of the other one can slide away. Where is the safe place between them?"
+    },
+    {
+      "id": "check",
+      "type": "text",
+      "title": "Look before you lift it",
+      "body": "First, look at the ladder before you lift it. Are all rungs there? Is a rail split or bent? Is there oil or mud on it?\n\nIs something broken? Then put a tag on it, “Do Not Use”, and take it away. If you just put it back, the next person will climb it.\n\nLook up, too. **Is there a power line?** Then stop, and ask. A ladder that touches a power line can kill you.",
+      "sources": ["ladders", "ladder-card"]
+    },
+    {
+      "id": "quarter",
+      "type": "image",
+      "title": "One foot out for every four",
+      "image": {
+        "src": "media/lad.svg",
+        "alt": "A ladder leans on a wall. From its feet to the wall it is 4 feet. Along the ladder, from its feet to the roof edge, it is 16 feet."
+      },
+      "body": "Then set the feet on firm, level ground. Now the rule for the angle:\n\n**For every 4 feet of ladder, the feet stand 1 foot out from the wall.**\n\nMeasure along the ladder, from its feet to the place where it leans. This is the **working length**. Do not count the part that sticks out above.",
+      "sources": ["ladders"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The ladder is 20 feet long from its feet to the edge of the roof. How far out do the feet stand?",
+      "work": ["One quarter of the working length: 20 ÷ 4 = 5."],
+      "answer": "The feet stand 5 feet from the wall.",
+      "sources": ["ladders"]
+    },
+    {
+      "id": "look-locks",
+      "type": "scene",
+      "title": "Two hooks hold it up",
+      "cue": "show",
+      "target": "ladder-at-a-roof",
+      "model": "ladder-at-a-roof",
+      "view": "transparent",
+      "step": "locked",
+      "body": "Here is an extension ladder with its near rails faded. Its upper part slides up and down. Two hooks hold it, one at each rail. Both have to sit on a rung. If one is open, the upper part can come down with you on it.",
+      "sources": ["ladder-card"]
+    },
+    {
+      "id": "look-above",
+      "type": "scene",
+      "title": "Three feet above the roof",
+      "cue": "show",
+      "target": "ladder-at-a-roof",
+      "model": "ladder-at-a-roof",
+      "view": "complete",
+      "step": "above-roof",
+      "body": "If you want to step onto a roof, the rails have to go on for at least 3 feet above it. Otherwise there is nothing to hold at the moment when you need it most. Tie the top, too. If people or carts pass by, tie the ladder or put up a barrier.",
+      "sources": ["ladders", "ladder-card"]
+    },
+    {
+      "id": "climb",
+      "type": "text",
+      "title": "Three points",
+      "body": "Now climb:\n\n- Face the ladder.\n- Keep **three points** on it: two feet and a hand, or two hands and a foot.\n- Carry nothing that could make you lose your balance. Put small tools in a belt. Pull up the rest with a rope.\n- Do not stand on the three top rungs.\n- Never move a ladder while someone is on it.",
+      "sources": ["ladders", "ladder-card"]
+    },
+    {
+      "id": "try-out",
+      "type": "check",
+      "title": "How far out?",
+      "item": {
+        "id": "out-24",
+        "type": "numeric",
+        "skills": ["practical.safety.work-at-height"],
+        "prompt": "A ladder is 24 feet long from its feet to the edge of the roof. How many feet from the wall do its feet stand?",
+        "answer": 6,
+        "unit": "ft",
+        "hints": [
+          {
+            "text": "Take a quarter of the working length.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "24 ÷ 4 = 6. So the feet stand 6 feet out.",
+        "difficulty": 1.7,
+        "sources": ["ladders"],
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "4 is the number that you divide by. How often does it fit into 24?"
+          },
+          {
+            "answer": 20,
+            "feedback": "You took 4 away. Divide by 4."
+          },
+          {
+            "answer": 96,
+            "feedback": "You multiplied. The feet stand much closer than the ladder is long."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "out-12",
+          "type": "numeric",
+          "skills": ["practical.safety.work-at-height"],
+          "prompt": "A ladder is 12 feet long from its feet to the place where it leans. How many feet from the wall do its feet stand?",
+          "answer": 3,
+          "unit": "ft",
+          "hints": [
+            {
+              "text": "Take a quarter.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 ÷ 4 = 3.",
+          "difficulty": 1.2,
+          "sources": ["ladders"],
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "You took 4 away. Divide by 4."
+            },
+            {
+              "answer": 48,
+              "feedback": "You multiplied. Divide by 4."
+            }
+          ]
+        },
+        {
+          "id": "out-above",
+          "type": "numeric",
+          "skills": ["practical.safety.work-at-height"],
+          "prompt": "A ladder is 25 feet long in all. The last 3 feet stick out above the roof edge. How many feet from the wall do its feet stand?",
+          "answer": 5.5,
+          "unit": "ft",
+          "hints": [
+            {
+              "text": "Which part of the ladder does not count?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The working length is 25 − 3 = 22 feet. 22 ÷ 4 = 5.5.",
+          "difficulty": 2.2,
+          "sources": ["ladders"],
+          "mistakes": [
+            {
+              "answer": 6.25,
+              "feedback": "You counted the part above the roof. Take it away first."
+            },
+            {
+              "answer": 7,
+              "feedback": "You added the 3 feet. Take them away."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-climb",
+      "type": "check",
+      "title": "On the way up",
+      "item": {
+        "id": "paint-can",
+        "type": "choice",
+        "skills": ["practical.safety.work-at-height"],
+        "prompt": "Kofi needs a full paint can on the roof. The ladder stands right. What is the best way?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Carry it up in one hand.",
+            "feedback": "Then he has only one hand to climb with, and the can pulls him sideways."
+          },
+          {
+            "id": "b",
+            "text": "Pull it up with a rope."
+          },
+          {
+            "id": "c",
+            "text": "Hang it over his arm.",
+            "feedback": "It swings, and he can lose his balance."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many hands does he need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both hands stay free for the ladder, and the weight does not pull at him.",
+        "difficulty": 1.7,
+        "sources": ["ladders"]
+      },
+      "others": [
+        {
+          "id": "broken-rung",
+          "type": "choice",
+          "skills": ["practical.safety.work-at-height"],
+          "prompt": "You find a ladder with a loose rung. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Put it back, and take another one.",
+              "feedback": "The next person does not know about it."
+            },
+            {
+              "id": "b",
+              "text": "Use it, but skip this rung.",
+              "feedback": "It may break in another place, too."
+            },
+            {
+              "id": "c",
+              "text": "Tag it, and take it away."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What about the next person?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A ladder with a broken part is marked at once, and nobody uses it until it is repaired.",
+          "difficulty": 1.2,
+          "sources": ["ladders"]
+        },
+        {
+          "id": "why-three-feet",
+          "type": "choice",
+          "skills": ["practical.safety.work-at-height"],
+          "prompt": "A ladder ends just at the edge of the roof. Its angle is right. Why is this still dangerous?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You have nothing to hold there."
+            },
+            {
+              "id": "b",
+              "text": "It is too light to stand firm.",
+              "feedback": "Its weight has not changed much."
+            },
+            {
+              "id": "c",
+              "text": "The feet will slide away.",
+              "feedback": "The angle is right."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do your hands do when you step over?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You step from the ladder to the roof and back. For this, the rails have to go on for 3 feet, so that you can hold on.",
+          "difficulty": 2.2,
+          "sources": ["ladders"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A ladder is good for getting up. To *work* up there for hours, you need a floor. Go on with “A floor in the air”."
+    }
+  ]
+}

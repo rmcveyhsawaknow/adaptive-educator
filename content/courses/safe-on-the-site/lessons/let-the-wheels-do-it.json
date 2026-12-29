@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "let-the-wheels-do-it",
+  "title": "Let the wheels do it",
+  "summary": "Decide how to move a load before you touch it: with wheels, with two people, or by hand.",
+  "skills": ["practical.safety.move-loads"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-sheet",
+        "type": "choice",
+        "skills": ["practical.safety.data-sheets"],
+        "prompt": "You get dizzy while you use a glue. Your friend brings you outdoors. Which section tells them what else to do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "section 6",
+            "feedback": "This is for spills."
+          },
+          {
+            "id": "b",
+            "text": "section 8",
+            "feedback": "This tells you what to wear."
+          },
+          {
+            "id": "c",
+            "text": "section 4"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Is this first aid, use, or gear?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Section 4 is first aid, also for what you breathe in.",
+        "difficulty": 1.7,
+        "sources": ["sheet-card"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A small box",
+      "body": "Omar lifts a box of tiles. It is small, so he does not think about it. His back hurts for three weeks. What should he have asked before he put his hands on it?"
+    },
+    {
+      "id": "questions",
+      "type": "text",
+      "title": "Four questions",
+      "body": "Ask four questions *before* you lift:\n\n1. **How heavy is it?** Read the label, or push it with your foot. Small things can be heavy.\n2. **Can wheels carry it?** Use a hand truck, a cart or a lift whenever you can.\n3. **Is the way free?** Walk it first, without the load. Take away boards, cables and scrap.\n4. **Where does it go?** Have the place ready.",
+      "sources": ["heavy", "pushing", "tidy"]
+    },
+    {
+      "id": "fifty",
+      "type": "text",
+      "title": "More than 50 pounds?",
+      "body": "The safety office gives a number for lifting: **no more than 50 pounds** for one person. For more than this, take wheels, or two or more people. 50 pounds is about 23 kilograms.\n\nIt is not a goal. If a load is hard to grip, or lies on the floor, or you have to twist, then much less can be too much. *Your* limit may be lower, and that is fine. Ask for help.",
+      "sources": ["heavy"]
+    },
+    {
+      "id": "zone",
+      "type": "image",
+      "title": "Close, and at the right height",
+      "image": {
+        "src": "media/carry.svg",
+        "alt": "Three people hold a box. A holds it close, between thigh and chest. B holds it far out with long arms. C holds it down near the feet."
+      },
+      "body": "If you do lift by hand:\n\n- Lift between mid-thigh and mid-chest. This is the **power zone**.\n- Keep the load close to your body.\n- Is it low down? Bend your knees, and lift with your legs.\n- Turn with your *feet*. Do not twist your back.\n\nA holds the box well. For B, the same box feels much heavier, because it is far out. C has to bend for it.",
+      "sources": ["heavy"]
+    },
+    {
+      "id": "truck",
+      "type": "text",
+      "title": "On two wheels",
+      "body": "With a hand truck:\n\n- Set the load low on the plate and against the frame, and strap it on.\n- Do not stack higher than your eyes. You have to see the way.\n- *Push* rather than pull. When you pull, the truck can run into your heels.\n- Take a ramp, not the stairs.",
+      "sources": ["pushing"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A box weighs 38 pounds. It has two good handles and stands on a table. The way is 10 feet long and free. A second box weighs 38 pounds, too, but it stands on the floor in a corner. To get it out, you have to twist. What do you do with each?",
+      "work": [
+        "Both are under 50 pounds.",
+        "The first one is in the power zone, and you can hold it close.",
+        "The second one is low, and you would have to twist."
+      ],
+      "answer": "Lift the first one by hand. For the second one, first clear the corner so that you can face it, or get help.",
+      "sources": ["heavy"]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Make a plan",
+      "item": {
+        "id": "bags",
+        "type": "choice",
+        "skills": ["practical.safety.move-loads"],
+        "prompt": "A bag of concrete mix weighs 80 pounds. It has to go 60 feet across a flat floor. What is the best plan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Carry it on one shoulder.",
+            "feedback": "80 pounds is too much for one person."
+          },
+          {
+            "id": "b",
+            "text": "Put it on a hand truck."
+          },
+          {
+            "id": "c",
+            "text": "Drag it across the floor.",
+            "feedback": "You would pull hard, bent over, all the way."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What can carry it for you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is over 50 pounds, and the floor is flat. So the wheels carry it.",
+        "difficulty": 1.7,
+        "sources": ["heavy", "pushing"]
+      },
+      "others": [
+        {
+          "id": "walk-first",
+          "type": "choice",
+          "skills": ["practical.safety.move-loads"],
+          "prompt": "You have to bring a door to the other end of the site. What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Walk the way without it, and clear it."
+            },
+            {
+              "id": "b",
+              "text": "Lift it, to see how heavy it feels.",
+              "feedback": "Then you stand there with it, and do not know the way."
+            },
+            {
+              "id": "c",
+              "text": "Ask someone to call out what is in the way.",
+              "feedback": "Clear it before you start."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What can you not see with a door in your hands?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With a door in your hands, you cannot see your feet. So the way has to be free before.",
+          "difficulty": 1.2,
+          "sources": ["tidy", "heavy"]
+        },
+        {
+          "id": "split",
+          "type": "numeric",
+          "skills": ["practical.safety.move-loads"],
+          "prompt": "An open box holds 12 tins. Each tin weighs 7 pounds, and the box itself 2 pounds. You carry by hand, and stay at or under 40 pounds with the box. How many tins can you put in at most?",
+          "answer": 5,
+          "hints": [
+            {
+              "text": "Take away the box first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "40 − 2 = 38 pounds are left for tins. 38 ÷ 7 is 5 and a bit. So 5 tins: 5 × 7 + 2 = 37 pounds.",
+          "difficulty": 2.2,
+          "sources": ["heavy"],
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "6 × 7 = 42, which is already more than 40."
+            },
+            {
+              "answer": 12,
+              "feedback": "All of them weigh 86 pounds with the box."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-body",
+      "type": "check",
+      "title": "Use your body well",
+      "item": {
+        "id": "turn",
+        "type": "choice",
+        "skills": ["practical.safety.move-loads"],
+        "prompt": "You hold a box and want to put it on a shelf behind you. How do you turn?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep your feet still, and turn at the waist.",
+            "feedback": "This twists your back under the load."
+          },
+          {
+            "id": "b",
+            "text": "Take small steps until you face the shelf."
+          },
+          {
+            "id": "c",
+            "text": "Swing it around quickly.",
+            "feedback": "Then the box pulls you."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which part of you should do the turning?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Your feet turn you, and your back stays straight.",
+        "difficulty": 1.7,
+        "sources": ["heavy"]
+      },
+      "others": [
+        {
+          "id": "which-one",
+          "type": "choice",
+          "skills": ["practical.safety.move-loads"],
+          "prompt": "Look at the picture. All three boxes weigh the same. Who holds the box best?",
+          "image": {
+            "src": "media/carry.svg",
+            "alt": "Three people hold a box. A holds it close, between thigh and chest. B holds it far out with long arms. C holds it down near the feet."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "A"
+            },
+            {
+              "id": "b",
+              "text": "B",
+              "feedback": "Far out, it pulls much harder at the back."
+            },
+            {
+              "id": "c",
+              "text": "C",
+              "feedback": "C has to bend all the way down."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who holds it close?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A holds it close to the body, between thigh and chest.",
+          "difficulty": 1.2,
+          "sources": ["heavy"]
+        },
+        {
+          "id": "pull-ramp",
+          "type": "choice",
+          "skills": ["practical.safety.move-loads"],
+          "prompt": "A cart with 90 pounds stands in a hall. You can push it or pull it. Why is pushing mostly better?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes the cart lighter.",
+              "feedback": "The weight stays the same."
+            },
+            {
+              "id": "b",
+              "text": "It makes the wheels turn without any force.",
+              "feedback": "They still need a push."
+            },
+            {
+              "id": "c",
+              "text": "It does not roll into your heels."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where are your feet when you pull?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When you pull, you often twist, and the cart can hit your feet. When you push, you see where it goes.",
+          "difficulty": 2.2,
+          "sources": ["pushing"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now it is your turn. In the lab “Noor’s first morning”, you set up the ladder, label the bottle and move the crate."
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "ask-the-sheet",
+  "title": "Ask the sheet",
+  "summary": "Read a label, and find first aid, storage and safety gear in a data sheet within a minute.",
+  "skills": ["practical.safety.data-sheets"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-scaf",
+        "type": "choice",
+        "skills": ["practical.safety.work-at-height"],
+        "prompt": "It rained and stormed last night. Who has to look at the scaffold before the work starts?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the person who goes up first",
+            "feedback": "Then it could be too late."
+          },
+          {
+            "id": "b",
+            "text": "a competent person"
+          },
+          {
+            "id": "c",
+            "text": "nobody, if it was fine yesterday",
+            "feedback": "A storm can change it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who can see the dangers, and may stop the work?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is checked before each shift, and after anything that could have changed it.",
+        "difficulty": 1.7,
+        "sources": ["scaffolds"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Eleven pages, ten seconds",
+      "body": "Glue splashes into Ben’s eye. It burns. His friend grabs the can and reads: “See the data sheet.” The sheet has eleven pages. They have seconds. Where do they look?"
+    },
+    {
+      "id": "label",
+      "type": "image",
+      "title": "What a label tells you",
+      "image": {
+        "src": "media/label.svg",
+        "alt": "Label of a can. Site Bond 40. Danger. Burns very easily. Hurts the eyes. Can make you dizzy. See the data sheet. Pictures: a flame, and an exclamation mark."
+      },
+      "body": "Each can with a dangerous material needs a **label**. This one is for a glue that we made up, Site Bond 40. A label tells you:\n\n- the *name* of the material\n- one *signal word*. “Danger” is for the worse dangers, and “Warning” for the others\n- what it can do, in words and in pictures with a red frame\n- how to protect yourself, and who made it\n\nThe flame means that it burns easily. The exclamation mark stands for things such as sore eyes, or getting dizzy.",
+      "sources": ["hazcom", "label-words"]
+    },
+    {
+      "id": "sections",
+      "type": "image",
+      "title": "Always the same order",
+      "image": {
+        "src": "media/sheet.svg",
+        "alt": "Table of sections. 1: name and who to call. 2: dangers. 4: first aid. 5: fire. 6: spill. 7: use and storage. 8: what to wear."
+      },
+      "body": "The **safety data sheet** tells you more. It always has the same 16 sections, in the same order. So you need not read it all. Learn these seven, and you find your way in *any* sheet in the world that follows this system.\n\nRead section 2, 4 and 8 *before* you open the can. And keep the sheet where everybody can get at it, not locked up in an office.",
+      "sources": ["hazcom", "sheet-card"]
+    },
+    {
+      "id": "first-aid",
+      "type": "text",
+      "title": "Three sections of our glue",
+      "body": "This is what the sheet of Site Bond 40 says, in words that real sheets use, too:\n\n- **Section 4, eyes:** Rinse carefully with water for several minutes. If it still hurts, get medical help.\n- **Section 4, breathing:** Bring the person to fresh air.\n- **Section 7:** Use it only outdoors or where there is a lot of fresh air. Keep the can closed. Keep flames and sparks away.\n- **Section 8:** Wear safety goggles.\n\nFor a real material, only *its own* sheet counts. The next glue may need something else.",
+      "sources": ["label-words", "flammable"]
+    },
+    {
+      "id": "bottle",
+      "type": "text",
+      "title": "The bottle without a name",
+      "body": "Often, people pour a bit into a smaller bottle. Then the *bottle* needs a label, too, with the name and the dangers. There is one exception: you use it up yourself, in the same shift, and it never leaves your hands.\n\nA drink bottle is never the right bottle. Someone may drink from it.",
+      "sources": ["hazcom"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Ines wants to know if she can glue near a heater with an open flame. Which section helps her, and what does it say?",
+      "work": [
+        "It is not first aid, and not a spill. It is about *using* the glue.",
+        "Use and storage are in section 7.",
+        "It says: Keep flames and sparks away."
+      ],
+      "answer": "Section 7. The heater has to be off and cold, or she works somewhere else.",
+      "sources": ["sheet-card", "flammable"]
+    },
+    {
+      "id": "try-find",
+      "type": "check",
+      "title": "Find the section",
+      "item": {
+        "id": "spill-section",
+        "type": "choice",
+        "skills": ["practical.safety.data-sheets"],
+        "prompt": "A can falls over, and glue runs across the floor. Nobody is hurt. Which section do you open?",
+        "image": {
+          "src": "media/sheet.svg",
+          "alt": "Table of sections. 1: name and who to call. 2: dangers. 4: first aid. 5: fire. 6: spill. 7: use and storage. 8: what to wear."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "section 4",
+            "feedback": "This is first aid. Nobody is hurt."
+          },
+          {
+            "id": "b",
+            "text": "section 6"
+          },
+          {
+            "id": "c",
+            "text": "section 8",
+            "feedback": "This tells you what to wear. First you need to know what to do."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which section is about something that got out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Section 6 tells you how to deal with a spill. It may send you on to section 8 for the right gloves.",
+        "difficulty": 1.7,
+        "sources": ["sheet-card"]
+      },
+      "others": [
+        {
+          "id": "eye-section",
+          "type": "choice",
+          "skills": ["practical.safety.data-sheets"],
+          "prompt": "Glue splashes into an eye. Which section do you open?",
+          "image": {
+            "src": "media/sheet.svg",
+            "alt": "Table of sections. 1: name and who to call. 2: dangers. 4: first aid. 5: fire. 6: spill. 7: use and storage. 8: what to wear."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "section 4"
+            },
+            {
+              "id": "b",
+              "text": "section 2",
+              "feedback": "It names the danger, but not what to do now."
+            },
+            {
+              "id": "c",
+              "text": "section 7",
+              "feedback": "It is about use and storage."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which section is about first aid?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Section 4 is first aid. It is the same number in every sheet.",
+          "difficulty": 1.2,
+          "sources": ["sheet-card"]
+        },
+        {
+          "id": "two-sections",
+          "type": "choice",
+          "skills": ["practical.safety.data-sheets"],
+          "prompt": "Before you open a new cleaner, you want to know which gloves you need and if it can burn. Which sections do you read?",
+          "image": {
+            "src": "media/sheet.svg",
+            "alt": "Table of sections. 1: name and who to call. 2: dangers. 4: first aid. 5: fire. 6: spill. 7: use and storage. 8: what to wear."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "1 and 4",
+              "feedback": "1 is the name, and 4 is first aid."
+            },
+            {
+              "id": "b",
+              "text": "5 and 6",
+              "feedback": "5 is for a fire that burns already, and 6 for a spill."
+            },
+            {
+              "id": "c",
+              "text": "2 and 8"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where are the dangers? Where is the gear?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Section 2 names the dangers, such as that it burns. Section 8 says what to wear.",
+          "difficulty": 2.2,
+          "sources": ["sheet-card"]
+        }
+      ]
+    },
+    {
+      "id": "try-bottle",
+      "type": "check",
+      "title": "Which bottle?",
+      "item": {
+        "id": "mystery",
+        "type": "choice",
+        "skills": ["practical.safety.data-sheets"],
+        "prompt": "You find a spray bottle with a clear liquid and no label. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Smell it, to find out what it is.",
+            "feedback": "Some vapors can hurt you with one breath."
+          },
+          {
+            "id": "b",
+            "text": "Use it. It is most likely water.",
+            "feedback": "Many clear liquids are not water."
+          },
+          {
+            "id": "c",
+            "text": "Leave it, and tell the boss."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do you know about it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Nobody can know what is in it. So nobody uses it, and nobody pours it away either.",
+        "difficulty": 1.7,
+        "sources": ["hazcom"]
+      },
+      "others": [
+        {
+          "id": "own-bottle",
+          "type": "choice",
+          "skills": ["practical.safety.data-sheets"],
+          "prompt": "You pour cleaner into a small bottle that the whole crew will use. What goes on it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "its name and its dangers"
+            },
+            {
+              "id": "b",
+              "text": "your own name",
+              "feedback": "It does not tell what is in it."
+            },
+            {
+              "id": "c",
+              "text": "the date",
+              "feedback": "It does not tell what it can do."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the next person need to know?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Everybody who picks it up has to know what it is and what it can do.",
+          "difficulty": 1.2,
+          "sources": ["hazcom"]
+        },
+        {
+          "id": "signal",
+          "type": "choice",
+          "skills": ["practical.safety.data-sheets"],
+          "prompt": "Two glues do the same job. One label says “Danger”, the other one “Warning”. What does this tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The first one glues better.",
+              "feedback": "The words are not about how well it works."
+            },
+            {
+              "id": "b",
+              "text": "The first one is more dangerous."
+            },
+            {
+              "id": "c",
+              "text": "The second one needs no safety gear at all.",
+              "feedback": "“Warning” is still about a danger. Read section 8."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which signal word is for worse dangers?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Danger” stands for the worse dangers. If both do the job, the second one may be the better choice. Compare their sheets.",
+          "difficulty": 2.2,
+          "sources": ["hazcom", "label-words"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The last thing that hurts many workers is not tall or poisonous. It is just heavy. Go on with “Let the wheels do it”."
+    }
+  ]
+}
