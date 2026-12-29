@@ -1,0 +1,483 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "the-price-of-carbon-check",
+  "minutes": 30,
+  "title": "Show what you can do",
+  "summary": "Fifteen questions on external costs, discounting and the two ways to put a price on carbon.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "external",
+      "title": "External costs",
+      "domains": ["social-studies.economics.external-costs"],
+      "floor": 0.25
+    },
+    {
+      "id": "time",
+      "title": "Costs over time",
+      "domains": ["social-studies.economics.cost-benefit-over-time"],
+      "floor": 0.25
+    },
+    {
+      "id": "tools",
+      "title": "Policy tools",
+      "domains": ["social-studies.economics.climate-policy-tools"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "t-define",
+      "type": "choice",
+      "skills": ["social-studies.economics.external-costs"],
+      "prompt": "A truck firm pays for its trucks, its diesel and its drivers. Its exhaust worsens the asthma of children along the road. What is that worsening, in the words of this course?",
+      "options": [
+        {
+          "id": "a",
+          "text": "an external cost of the firm’s work"
+        },
+        {
+          "id": "b",
+          "text": "a running cost of the firm",
+          "feedback": "The firm never pays it."
+        },
+        {
+          "id": "c",
+          "text": "a cost of the children’s own choices",
+          "feedback": "The children chose nothing here."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who in the story pays, and who never agreed to anything?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An external cost falls on somebody outside the deal that caused it.",
+      "difficulty": 2.7
+    },
+    {
+      "id": "t-harm",
+      "type": "numeric",
+      "skills": ["social-studies.economics.external-costs"],
+      "prompt": "A gas plant puts out 0.435 metric tons of carbon dioxide for each megawatt-hour and sells 400,000 megawatt-hours in a year. At \\$190 a ton, what is the harm, in millions of dollars, to the nearest million?",
+      "answer": 33,
+      "unit": "million $",
+      "hints": [
+        {
+          "text": "Find the tons first, then multiply by the harm of a ton.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.435 × 400,000 = 174,000 tons, and 174,000 × \\$190 = \\$33,060,000, which is \\$33 million.",
+      "difficulty": 3.2,
+      "sources": ["eia-kwh"],
+      "mistakes": [
+        {
+          "answer": 174,
+          "feedback": "These are the tons, not the dollars."
+        },
+        {
+          "answer": 76,
+          "feedback": "This uses 1 ton for each megawatt-hour, not 0.435."
+        }
+      ]
+    },
+    {
+      "id": "t-boundary",
+      "type": "choice",
+      "skills": ["social-studies.economics.external-costs"],
+      "prompt": "Two offices in the same country publish different harm per ton, using the same science. One counted only harm inside the country. Which number is theirs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the smaller one"
+        },
+        {
+          "id": "b",
+          "text": "the larger one",
+          "feedback": "Counting less of the world gives less harm, not more."
+        },
+        {
+          "id": "c",
+          "text": "it cannot be told from what is given",
+          "feedback": "What was counted is exactly what decides it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does leaving the rest of the world out do to the total?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The narrower the boundary, the less harm is counted.",
+      "difficulty": 3.2
+    },
+    {
+      "id": "t-rate-side",
+      "type": "choice",
+      "skills": ["social-studies.economics.external-costs"],
+      "prompt": "A group argues that the published harm per ton is too high. Which point belongs to that argument?",
+      "options": [
+        {
+          "id": "a",
+          "text": "several kinds of damage have never been priced by anybody who writes these models",
+          "feedback": "That point says the number is too low."
+        },
+        {
+          "id": "b",
+          "text": "the number counts only the harm inside this country",
+          "feedback": "A narrower count would lower the number, not raise it."
+        },
+        {
+          "id": "c",
+          "text": "the damage models reach centuries ahead, where no one can check them"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which point, if true, would mean the number should come down?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The argument that it is too high rests on how far out and how uncertain the models reach.",
+      "difficulty": 3.7
+    },
+    {
+      "id": "t-not-external",
+      "type": "choice",
+      "skills": ["social-studies.economics.external-costs"],
+      "prompt": "A bakery buys flour, and the price of flour has gone up because many bakeries want it. Is the higher price an external cost of those other bakeries?",
+      "options": [
+        {
+          "id": "a",
+          "text": "yes, because their buying made this bakery worse off without the bakery having any say in it",
+          "feedback": "Being outbid is not the same as being harmed outside a deal."
+        },
+        {
+          "id": "b",
+          "text": "no, because the price moved through the market, which is how it shares out what is scarce"
+        },
+        {
+          "id": "c",
+          "text": "no, because only pollution can be an external cost",
+          "feedback": "Noise, congestion and other harms can be external costs too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Did anything reach the bakery except through the price it pays?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A price that rises because demand rose is the market doing its job. An external cost bypasses the market altogether.",
+      "difficulty": 3.7
+    },
+    {
+      "id": "t-pv",
+      "type": "numeric",
+      "skills": ["social-studies.economics.cost-benefit-over-time"],
+      "prompt": "A repair will cost \\$8,000 in 30 years. At a rate of 2 percent, what is it worth today, to the nearest hundred dollars?",
+      "answer": 4400,
+      "unit": "$",
+      "hints": [
+        {
+          "text": "Divide by (1 + r) to the power of the years.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1.02 to the 30th power is about 1.811, and 8,000 ÷ 1.811 = about \\$4,417, which is \\$4,400 to the nearest hundred.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 8000,
+          "feedback": "This is the cost when it lands."
+        },
+        {
+          "answer": 5000,
+          "feedback": "This divides by 1 + 0.02 × 30. Interest is compounded, not added up."
+        }
+      ]
+    },
+    {
+      "id": "t-rate-effect",
+      "type": "choice",
+      "skills": ["social-studies.economics.cost-benefit-over-time"],
+      "prompt": "A council works out that a repair costing \\$9,000 in forty years is worth \\$4,100 today. What does that figure mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that the repair will cost \\$4,100 when the time comes, because prices will have fallen",
+          "feedback": "The repair still costs \\$9,000 when it lands."
+        },
+        {
+          "id": "b",
+          "text": "that \\$4,100 set aside today, growing at that rate, would pay for the repair when it lands"
+        },
+        {
+          "id": "c",
+          "text": "that the council may spend \\$4,100 of the repair money on something else now",
+          "feedback": "It says nothing about what else the money could buy."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What could you do today with that smaller sum?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A present value is the sum that would grow into the later cost at the rate used.",
+      "difficulty": 3.2
+    },
+    {
+      "id": "t-who-sets",
+      "type": "choice",
+      "skills": ["social-studies.economics.cost-benefit-over-time"],
+      "prompt": "A US agency writes a rule and has to discount costs that land in later years. Who decides which rate it uses?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the agency itself, which picks whichever rate happens to suit the rule it is writing",
+          "feedback": "The rate is not the agency’s to pick."
+        },
+        {
+          "id": "b",
+          "text": "the Office of Management and Budget, which publishes the rates for agencies"
+        },
+        {
+          "id": "c",
+          "text": "the courts, when the rule is challenged",
+          "feedback": "Courts may review a rule, but they do not publish the rate."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where did the 2.0 percent come from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The Office of Management and Budget publishes the rates recommended for agency use in regulatory analyses.",
+      "difficulty": 3.2,
+      "sources": ["omb-a4"]
+    },
+    {
+      "id": "t-which-project",
+      "type": "choice",
+      "skills": ["social-studies.economics.cost-benefit-over-time"],
+      "prompt": "Two projects cost the same today. One avoids \\$50 million of damage in 5 years, the other avoids \\$50 million in 60 years. A government lowers its discount rate. Which project gains more by the change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the five-year one, because its damage comes sooner",
+          "feedback": "Five years of discounting hardly changes with the rate."
+        },
+        {
+          "id": "b",
+          "text": "the sixty-year one, because the rate has most effect far out"
+        },
+        {
+          "id": "c",
+          "text": "both equally, because the damage is the same amount",
+          "feedback": "What the amount is worth today is not the same."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare the ten-year row with the hundred-year row.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A lower rate raises the present value of a distant amount much more than that of a near one.",
+      "difficulty": 3.7
+    },
+    {
+      "id": "t-breakeven",
+      "type": "numeric",
+      "skills": ["social-studies.economics.cost-benefit-over-time"],
+      "prompt": "A wall costs \\$30 million now and avoids \\$60 million of damage in 35 years. At a rate of 2 percent, what is the avoided damage worth today, in millions of dollars, to the nearest million?",
+      "answer": 30,
+      "unit": "million $",
+      "hints": [
+        {
+          "text": "Divide the later amount by (1.02) to the power of 35.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1.02 to the 35th power is about 2.00, and 60 ÷ 2.00 = about \\$30 million.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 60,
+          "feedback": "This is the amount when it lands."
+        },
+        {
+          "answer": 22,
+          "feedback": "Check the years: it is 35, not 50."
+        }
+      ]
+    },
+    {
+      "id": "t-fix-tons",
+      "type": "choice",
+      "skills": ["social-studies.economics.climate-policy-tools"],
+      "prompt": "Under a cap and trade program, a plant wants to put out more tons than its own allowances cover. What does it have to do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "pay a fine for each ton above its allowances, which the rule sets in advance",
+          "feedback": "A fine is how a rule is enforced, not how the trading works."
+        },
+        {
+          "id": "b",
+          "text": "buy allowances from another plant that does not need all of its own"
+        },
+        {
+          "id": "c",
+          "text": "ask the government to raise the cap for that year",
+          "feedback": "The cap is the one number the rule nails down."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where else are there allowances?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "That is what the trade in cap and trade means: the right to put out a ton can be bought and sold under the cap.",
+      "difficulty": 2.7,
+      "sources": ["crs-compare"]
+    },
+    {
+      "id": "t-allowance",
+      "type": "numeric",
+      "skills": ["social-studies.economics.climate-policy-tools"],
+      "prompt": "An auction sells 20,000,000 allowances at \\$35 each. How much does it raise, in millions of dollars?",
+      "answer": 700,
+      "unit": "million $",
+      "hints": [
+        {
+          "text": "Multiply the allowances by the price of one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20,000,000 × \\$35 = \\$700,000,000, which is \\$700 million.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 35,
+          "feedback": "This is the price of one allowance."
+        },
+        {
+          "answer": 70,
+          "feedback": "Check the zeros: 20 million times 35."
+        }
+      ]
+    },
+    {
+      "id": "t-ceiling",
+      "type": "choice",
+      "skills": ["social-studies.economics.climate-policy-tools"],
+      "prompt": "A cap and trade program is given a highest price, above which more allowances are released. What is given up to get it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nothing, because the cap still holds",
+          "feedback": "More allowances mean more tons than the cap named."
+        },
+        {
+          "id": "b",
+          "text": "some certainty about the tons, because the cap can be passed when prices run high"
+        },
+        {
+          "id": "c",
+          "text": "the money from the auctions, which is no longer collected once the ceiling is reached",
+          "feedback": "The extra allowances are sold too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to the tons when extra allowances are released?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A ceiling borrows the price certainty of a tax, and gives up some of the quantity certainty of a cap.",
+      "difficulty": 3.2,
+      "sources": ["crs-compare"]
+    },
+    {
+      "id": "t-share",
+      "type": "choice",
+      "skills": ["social-studies.economics.climate-policy-tools"],
+      "prompt": "A carbon price adds the same dollar amount to the yearly bills of two households, one earning \\$30,000 and one earning \\$300,000. What can be said?",
+      "options": [
+        {
+          "id": "a",
+          "text": "both lose the same share of their income",
+          "feedback": "The dollars are equal; the shares are not."
+        },
+        {
+          "id": "b",
+          "text": "the smaller income loses the larger share of its income"
+        },
+        {
+          "id": "c",
+          "text": "the larger income loses the larger share, because it uses more power",
+          "feedback": "Their bills rose by the same amount here."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Divide the same number by two different incomes.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same dollar amount is a larger share of a smaller income. That is why such a charge is called regressive.",
+      "difficulty": 3.7,
+      "sources": ["cbo-tax"]
+    },
+    {
+      "id": "t-design",
+      "type": "choice",
+      "skills": ["social-studies.economics.climate-policy-tools"],
+      "prompt": "A government wants a carbon price that does not leave the poorest households worse off. Which design does that most directly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "spending all the money on efficiency programs",
+          "feedback": "They help, but only the households they reach, and later."
+        },
+        {
+          "id": "b",
+          "text": "sending every household an equal cheque out of the money"
+        },
+        {
+          "id": "c",
+          "text": "cutting the tax on company profits with the money",
+          "feedback": "That does least for households with the lowest incomes."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who comes out ahead when everyone gets the same amount back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Where the whole of the money goes back out, an equal cheque returns more than the price took from any household that uses less than the average.",
+      "difficulty": 3.7
+    }
+  ]
+}

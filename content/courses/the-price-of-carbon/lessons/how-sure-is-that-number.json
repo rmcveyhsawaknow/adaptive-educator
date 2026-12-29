@@ -1,0 +1,190 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-sure-is-that-number",
+  "title": "How sure is that number?",
+  "summary": "Explain why estimates of the harm of a ton differ, and say what the main arguments on each side are.",
+  "skills": ["social-studies.economics.external-costs"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall-ext",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-what",
+        "type": "choice",
+        "skills": ["social-studies.economics.external-costs"],
+        "prompt": "What makes a cost an external cost?",
+        "options": [
+          {
+            "id": "a",
+            "text": "that it falls on somebody outside the deal that caused it"
+          },
+          {
+            "id": "b",
+            "text": "that it is hard to measure, so nobody can put a firm dollar figure on it",
+            "feedback": "Many costs are hard to measure and are still paid by the buyer."
+          },
+          {
+            "id": "c",
+            "text": "that it is paid later rather than now",
+            "feedback": "When it is paid is a different question."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who pays it, if not the two sides?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An external cost falls outside the deal: neither the buyer nor the seller pays it.",
+        "difficulty": 3.2
+      }
+    },
+    {
+      "id": "rates",
+      "type": "image",
+      "title": "Three numbers, not one",
+      "image": {
+        "src": "media/by-the-rate.svg",
+        "alt": "The harm of one ton of carbon dioxide, in 2020 dollars: at 2.5 percent $120 and $140 in 2030; at 2.0 percent $190 and $230; at 1.5 percent $340 and $380."
+      },
+      "body": "The Environmental Protection Agency does not publish one number. It publishes three, one for each rate at which future harm is brought back to today. At 2.5% a ton put out in 2020 does \\$120 of harm; at 2.0% it does \\$190; at 1.5% it does \\$340. The science behind them is the same. The difference is almost all in that one choice.",
+      "sources": ["epa-scghg"]
+    },
+    {
+      "id": "why-differ",
+      "type": "text",
+      "title": "What moves the number",
+      "body": "Three things move the estimate. The first is the rate just mentioned. The second is the damage model: how much a warmer world costs in crops, health, floods and work, which is read off studies that disagree. The third is whose harm is counted. A number for the harm to the whole world is larger than one for the harm inside one country."
+    },
+    {
+      "id": "both-sides",
+      "type": "text",
+      "title": "Too high or too low",
+      "body": "So the argument is not only about science. Some say the published number is too high: the damage models reach centuries ahead, where nobody can check them, and a US agency writing a US rule should not count harm abroad. Others say it is too low: whole kinds of damage are left out because nobody has priced them yet, among them wars, migration and the loss of species. Both sides are arguing about the same report.",
+      "sources": ["epa-scghg"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A power plant puts out 2 million tons of carbon dioxide in a year. What is the harm at \\$120 a ton, what is it at \\$340 a ton, and how many times larger is the second figure? (The numbers in this example are made up.)",
+      "work": [
+        "2,000,000 × \\$120 = \\$240,000,000, which is \\$240 million.",
+        "2,000,000 × \\$340 = \\$680,000,000, which is \\$680 million.",
+        "\\$680 million ÷ \\$240 million is about 2.8, so the second figure is nearly three times the first."
+      ],
+      "answer": "The same tons, the same science, and a figure nearly three times as large. The rate did all of it."
+    },
+    {
+      "id": "try-sure",
+      "type": "check",
+      "title": "Think it through",
+      "item": {
+        "id": "what-moves",
+        "type": "choice",
+        "skills": ["social-studies.economics.external-costs"],
+        "prompt": "Two estimates of the harm of a ton differ by a factor of three. What is most likely to explain it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "one of them was worked out with a mistake in the arithmetic that nobody has caught",
+            "feedback": "Arithmetic is the one part both sides agree on."
+          },
+          {
+            "id": "b",
+            "text": "one of them used tons and the other used pounds",
+            "feedback": "The units are stated in both."
+          },
+          {
+            "id": "c",
+            "text": "they used different rates for bringing future harm back to today"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which choice did the agency show three versions of?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The rate is the largest single lever on the number.",
+        "difficulty": 3.2,
+        "sources": ["epa-scghg"]
+      },
+      "others": [
+        {
+          "id": "world-or-country",
+          "type": "choice",
+          "skills": ["social-studies.economics.external-costs"],
+          "prompt": "Why is an estimate of harm to the whole world larger than one for a single country?",
+          "options": [
+            {
+              "id": "a",
+              "text": "because more of the damage is counted when more of the world is counted"
+            },
+            {
+              "id": "b",
+              "text": "because other countries have weather that is already harder to live with than ours",
+              "feedback": "That is not the reason."
+            },
+            {
+              "id": "c",
+              "text": "because money is worth less abroad",
+              "feedback": "The estimates are in the same dollars."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What changes when the boundary moves?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The same ton does harm everywhere; which part is counted is a choice.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "left-out",
+          "type": "choice",
+          "skills": ["social-studies.economics.external-costs"],
+          "prompt": "Someone says the published number is too low because some damages are left out. What would most strengthen that argument?",
+          "options": [
+            {
+              "id": "a",
+              "text": "showing that the rate used to bring future harm back to today was far too high",
+              "feedback": "That is the other argument, not this one."
+            },
+            {
+              "id": "b",
+              "text": "showing that the models reach far into the future",
+              "feedback": "Reaching far is what the other side objects to."
+            },
+            {
+              "id": "c",
+              "text": "naming a kind of damage that happens and that the models do not price"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What would somebody who says it is too low have to show?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An argument about what is left out has to name what is left out.",
+          "difficulty": 3.7,
+          "sources": ["epa-scghg"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Money later is worth less now”. The rate that moved the number, and where it comes from."
+    }
+  ]
+}

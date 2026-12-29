@@ -1,0 +1,321 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-right-device",
+  "title": "The right device",
+  "summary": "Compare devices by what users need, and by what they do to people and nature.",
+  "skills": ["computing.systems.choose-devices"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-club",
+        "type": "choice",
+        "skills": ["computing.design.computing-history"],
+        "prompt": "Who paid for the first computer networks in the US?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a club of hobbyists",
+            "feedback": "What did the club build?"
+          },
+          {
+            "id": "b",
+            "text": "the government"
+          },
+          {
+            "id": "c",
+            "text": "newspapers",
+            "feedback": "What did they write about?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which kind of maker can wait for years?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A defense agency paid for ARPANET.",
+        "difficulty": 0.45,
+        "sources": ["nsf-internet"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A robot in the barn",
+      "body": "At five in the morning, a cow walks up to a robot. No farmer is in sight. A collar tells the robot who she is. A laser finds her teats, and an arm puts on the cups. Meanwhile, the robot measures the milk. When the milking is done, she walks off. Is this good for the cow? For the farmer? For everyone?",
+      "sources": ["milk-robots"]
+    },
+    {
+      "id": "industries",
+      "type": "text",
+      "title": "Work shapes the device",
+      "body": "Devices look different in each trade, because the work is different.\n\n- *Farm*: Robots milk. Sensors in the ground tell when a field is dry.\n- *Hospital*: Pumps give medicine drop by drop. Monitors call a nurse.\n- *Store*: Scanners know the price and count what is left.\n- *Building site*: Drones measure a roof, so no one has to climb it.\n\nEach device has *input* (sensors), *processing* and *output* (motors, screens, sounds). Ask what goes in, and what comes out.",
+      "sources": ["milk-robots"]
+    },
+    {
+      "id": "milk",
+      "type": "text",
+      "title": "Good for whom?",
+      "body": "The milking robot helps in one way and costs in another. One family had milked six hours a day before. Now they have more time for each other. Cows can come when they like. But a robot costs several hundred thousand dollars, and it took a farmer about a year to learn to use all its data. In the US, about one dairy farm in ten has robots.\n\nSo “Is it good?” is the wrong question. Ask: *good for whom, and for which job?*",
+      "sources": ["milk-robots"]
+    },
+    {
+      "id": "compare",
+      "type": "image",
+      "title": "Compare fairly",
+      "image": {
+        "src": "media/two-phones.svg",
+        "alt": "A table. Tablet A: $90, lasts 2 years, battery glued in, no screen reader. Tablet B: $160, lasts 5 years, battery can be changed, has a screen reader."
+      },
+      "body": "(Made-up tablets.) Tablet A is cheaper today. Per year, A costs \\$90 ÷ 2 = \\$45, and B costs \\$160 ÷ 5 = \\$32. A student who can’t see well can’t use A at all, since it can’t read text aloud. *Needs come first*, then the price over the whole life."
+    },
+    {
+      "id": "planet",
+      "type": "text",
+      "title": "What it leaves behind",
+      "body": "Devices also leave traces. In 2022, people threw away 62 million metric tons of electronic waste. Less than a quarter was recycled in a way that anyone wrote down. Think of a phone in Europe. About three quarters of its harm to the climate comes from making, shipping and scrapping it. Charging it is the small part.\n\nSo the best thing for the planet is often simple: *use it longer*. A battery that can be changed helps more than a new “green” phone.",
+      "sources": ["ewaste", "eeb-phones"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "(Made up.) A bus company looks for a device for its drivers. It must be read in bright sun, work for a ten-hour shift, and never take the driver’s eyes off the road. Which fits: a phone, a tablet with small text, or a box that speaks?",
+      "work": [
+        "Bright sun: a screen is hard to read.",
+        "Ten hours: the box is wired to the bus, so it never runs empty.",
+        "Eyes on the road: only the box needs no eyes.",
+        "But: a driver who can’t hear well needs another way, such as a light or a buzz."
+      ],
+      "answer": "The box that speaks fits best. Add a light or a buzz for drivers who can’t hear it well. “Best” depends on the needs, not on which one is the newest."
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Which one fits?",
+      "item": {
+        "id": "choose-tablet",
+        "type": "choice",
+        "skills": ["computing.systems.choose-devices"],
+        "prompt": "(Made up.) A nurse needs a device that can be wiped with strong cleaner, fits into a pocket and works all night. Which one fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a thin laptop with a bright screen",
+            "feedback": "Does it fit into a pocket?"
+          },
+          {
+            "id": "b",
+            "text": "a sealed handheld with a 14-hour battery"
+          },
+          {
+            "id": "c",
+            "text": "a new phone with an open charging port, 5 hours",
+            "feedback": "What happens to the port, and at 3 a.m.?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Check each need, one by one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is the only one that meets all three needs.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "needs-first",
+          "type": "choice",
+          "skills": ["computing.systems.choose-devices"],
+          "prompt": "What should you find out first when you choose a device for someone?",
+          "options": [
+            {
+              "id": "a",
+              "text": "which one is the newest and has the best tests",
+              "feedback": "Does new mean that it fits?"
+            },
+            {
+              "id": "b",
+              "text": "which one most of your friends have",
+              "feedback": "Do they do the same job?"
+            },
+            {
+              "id": "c",
+              "text": "what this person has to do with it"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did you ask about the milking robot?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A device is only good for a purpose and for a person.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "per-year",
+          "type": "choice",
+          "skills": ["computing.systems.choose-devices"],
+          "prompt": "(Made up.) Laptop A costs \\$400 and lasts 4 years. Laptop B costs \\$540 and lasts 6 years. Repairs cost \\$10 a year for A and \\$20 a year for B. Which one costs less per year?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both cost \\$110 a year."
+            },
+            {
+              "id": "b",
+              "text": "A, because 400 is less than 540.",
+              "feedback": "For how many years is that?"
+            },
+            {
+              "id": "c",
+              "text": "B, because it lasts longer.",
+              "feedback": "Did you add the repairs?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Divide the price by the years, then add the repairs.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A: 400 ÷ 4 + 10 = 110. B: 540 ÷ 6 + 20 = 110. So other things decide, such as waste or a screen reader.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-effects",
+      "type": "check",
+      "title": "What does it leave behind?",
+      "item": {
+        "id": "phone-climate",
+        "type": "choice",
+        "skills": ["computing.systems.choose-devices"],
+        "prompt": "Most of the harm that a phone does to the climate comes from making, shipping and scrapping it. What follows from this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Charge it only at night, when power is cheap.",
+            "feedback": "How large is the part from charging?"
+          },
+          {
+            "id": "b",
+            "text": "Buy a new one each year, since new ones need less power.",
+            "feedback": "What has to be made each time?"
+          },
+          {
+            "id": "c",
+            "text": "Use it as long as you can, and repair it."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "In which part of its life does the harm arise?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each extra year is a year without a newly made phone.",
+        "difficulty": 0.95,
+        "sources": ["eeb-phones"]
+      },
+      "others": [
+        {
+          "id": "ewaste-share",
+          "type": "choice",
+          "skills": ["computing.systems.choose-devices"],
+          "prompt": "What happens to most electronic waste in the world?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is not recycled in a way that anyone has written down."
+            },
+            {
+              "id": "b",
+              "text": "It is taken apart and turned into new phones and laptops.",
+              "feedback": "How much is less than a quarter?"
+            },
+            {
+              "id": "c",
+              "text": "It is sent back to the makers, who repair it and sell it again.",
+              "feedback": "Is this what the numbers say?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does “less than a quarter” leave?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Less than a quarter is known to be collected and recycled as it should be.",
+          "difficulty": 0.45,
+          "sources": ["ewaste"]
+        },
+        {
+          "id": "robot-tradeoff",
+          "type": "choice",
+          "skills": ["computing.systems.choose-devices"],
+          "prompt": "(Made up.) A small farm with 40 cows thinks about a milking robot. Which question matters most for this farm?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Does the robot come in a color that goes well with the barn?",
+              "feedback": "Does this change the work?"
+            },
+            {
+              "id": "b",
+              "text": "Will the hours it saves be worth its price and the time to learn it?"
+            },
+            {
+              "id": "c",
+              "text": "Do the largest farms in the country already have robots?",
+              "feedback": "Is this farm like a large one?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does it bring? What does it cost? For *this* farm?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One robot can milk up to 60 cows. With 40 cows, the farm pays the full price but doesn’t use all that the robot can do. So it must compare the hours saved with the cost.",
+          "difficulty": 1.45,
+          "sources": ["milk-robots"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Choose a device at your home. Whose need does it meet? Who can’t use it well? How could it last longer?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Think of children, older people, people who can’t see or hear well.",
+        "Can it be opened and repaired?"
+      ],
+      "answer": "For example: “Our coffee machine meets my mother’s need for a quick coffee. My grandfather can’t read its tiny labels. It would last longer if we cleaned the white mineral crust out of it once a month.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A device can also fail, or be attacked. What happens then in a place where lives depend on it?"
+    }
+  ]
+}

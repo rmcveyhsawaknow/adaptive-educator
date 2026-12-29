@@ -1,0 +1,210 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "give-it-shape",
+  "title": "Give it shape",
+  "summary": "Stretch, join and trim sentences, and choose a style that fits.",
+  "skills": ["ela.language.stretch-and-trim"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-pair",
+        "type": "choice",
+        "skills": ["ela.language.pairs-that-link"],
+        "prompt": "“The path was ___ steep and wet.” Which word fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "either",
+            "feedback": "“Either” goes with “or.”"
+          },
+          {
+            "id": "b",
+            "text": "neither",
+            "feedback": "“Neither” goes with “nor.”"
+          },
+          {
+            "id": "c",
+            "text": "both"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look for the other half of the pair.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Both” goes with “and.”",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Four sentences, one idea",
+      "body": "“The wind blew. The wind was cold. It blew all night. It was a cold wind.” Isla wants to say this in *one* good sentence."
+    },
+    {
+      "id": "shape",
+      "type": "text",
+      "title": "Stretch, join, trim",
+      "body": "You can **stretch** a sentence with detail, **join** short ones, or **trim** words that say nothing new. Trimmed: “A cold wind blew all night.” Mix long and short sentences. A short one after a long one stands out.",
+      "sources": ["ccss-l5"]
+    },
+    {
+      "id": "marks",
+      "type": "text",
+      "title": "Marks have a voice",
+      "body": "Marks change the sound of a sentence. “The light is out.” “The light is out?” “The light is out!” The words are the same. One tells, one asks, and one is alarmed.",
+      "sources": ["ccss-l4"]
+    },
+    {
+      "id": "style",
+      "type": "text",
+      "title": "For whom?",
+      "body": "Choose words that say exactly what you mean: not *a thing*, but *a rope*. And think of who reads it. A note to a friend can be short and loose. A letter to an office needs whole sentences.",
+      "sources": ["ccss-l4"]
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Many kinds of English",
+      "body": "People speak English in many ways. In Scotland, people may say *wee* for *small*. *Wee* comes from Scots, a language that is close to English. In a story, a writer may let Grandpa say: “Mind the step, my wee one.” Isla’s report says: “Grandpa told the small child to be careful on the step.” Neither is wrong. Each tells you who speaks, and where.",
+      "sources": ["ccss-l5", "scots-words"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Trim and join: “The bird was a gull. The gull was big. It took my bread. My bread was in my hand.”",
+      "work": ["What matters? A big gull took the bread.", "Where from? *From my hand.*"],
+      "answer": "“A big gull took the bread from my hand.”"
+    },
+    {
+      "id": "try-shape",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "join-short",
+        "type": "choice",
+        "skills": ["ela.language.stretch-and-trim"],
+        "prompt": "Which sentence joins these best? “The stairs were narrow. They were dark. Isla climbed them slowly.”",
+        "options": [
+          {
+            "id": "a",
+            "text": "The stairs were narrow, they were dark, Isla climbed slowly.",
+            "feedback": "Three sentences are only strung together with commas."
+          },
+          {
+            "id": "b",
+            "text": "Isla slowly climbed the dark, narrow stairs."
+          },
+          {
+            "id": "c",
+            "text": "Isla climbed, and the stairs were there and dark and narrow and slow.",
+            "feedback": "What was slow: Isla or the stairs?"
+          },
+          {
+            "id": "d",
+            "text": "Isla climbed the stairs.",
+            "feedback": "What was lost on the way?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one keeps all the ideas in the fewest words?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It keeps every idea and no extra words.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "mark-voice",
+          "type": "choice",
+          "skills": ["ela.language.stretch-and-trim"],
+          "prompt": "Isla is not sure if the boat is back. Which one shows this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The boat is back?"
+            },
+            {
+              "id": "b",
+              "text": "The boat is back.",
+              "feedback": "That tells it as a fact."
+            },
+            {
+              "id": "c",
+              "text": "The boat is back!",
+              "feedback": "That sounds excited, and sure."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which mark asks?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The question mark makes it a question.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "why-dialect",
+          "type": "choice",
+          "skills": ["ela.language.stretch-and-trim"],
+          "prompt": "In a story, Grandpa says, “Come away in, my wee one.” The rest of the story is in school English. Why does the writer do this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The writer made a mistake.",
+              "feedback": "Would a writer make it only when Grandpa speaks?"
+            },
+            {
+              "id": "b",
+              "text": "Everyone in the story is small.",
+              "feedback": "“Wee” is just his word for “small.”"
+            },
+            {
+              "id": "c",
+              "text": "To let you hear where Grandpa is from."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do you learn about Grandpa?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "His own way of speaking tells you who he is and where he lives.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Two notes",
+      "problem": "Write to a friend that you will be late. Then write the same to your teacher.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["To the friend: short and loose.", "To the teacher: a greeting and whole sentences."],
+      "answer": "“Running late, start without me!” — “Dear Ms. Reid, I will be ten minutes late today because I have to see the dentist.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you build a page for the lighthouse book. Then you show what you can do."
+    }
+  ]
+}

@@ -28,6 +28,7 @@ A change outside your paths belongs to another team. Open an issue with their la
 - Every "Done when" box is true, and you tick them in the issue.
 - `npm run check`, `npm test` and `npm run build` pass. Add or update tests with the change.
 - The pull request targets `develop`, uses the template, and says `Closes #<issue>`. The issue closes automatically on merge.
+- When all checks have passed, merge with `npm run merge -- <number>` and in no other way (`CONTRIBUTING.md`). If it says that the branch does not work with the newest `develop`, merge `develop`, repair the branch and push.
 - Visual work includes a phone-width screenshot.
 - Anything you found but did not do becomes a new issue under the right milestone and epic.
 

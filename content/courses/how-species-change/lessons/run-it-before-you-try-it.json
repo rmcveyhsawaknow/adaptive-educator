@@ -1,0 +1,312 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "run-it-before-you-try-it",
+  "title": "Test it on a computer first",
+  "summary": "Use the results of a simulation to test and improve a plan for a species.",
+  "skills": ["science.life.help-a-species"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cause",
+        "type": "choice",
+        "skills": ["science.life.help-a-species"],
+        "prompt": "What should you know *before* you choose a plan for a rare animal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "which plan looks best in a photo",
+            "feedback": "Looks do not help the animal."
+          },
+          {
+            "id": "b",
+            "text": "what makes it rare"
+          },
+          {
+            "id": "c",
+            "text": "which plan was used for some other animal",
+            "feedback": "Another animal may have another problem."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What should the plan work on?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A plan has to work on the cause of the harm.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Play it first",
+      "body": "A plan for a rare animal is an experiment that you can do only once. If it fails, the animal is gone. So scientists let a computer play it first, hundreds of times. This is a **simulation**: a model that runs step by step, with chance built in."
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "Year by year, run by run",
+      "body": "A simple simulation of a small group goes like this, year after year:\n\n1. Each animal lives or dies. The computer “rolls dice” with the real chances.\n2. Each grown female has young, or none, again by chance.\n3. Count who is left. Then start the next year.\n\nAfter 100 years, write down whether the group is still there. Then start again from year 1. Because of chance, each run ends in another way. So the result is not “they will live” or “they will die”. It is a *share of runs*."
+    },
+    {
+      "id": "panther-runs",
+      "type": "image",
+      "title": "What you leave out matters",
+      "image": {
+        "src": "media/runs.svg",
+        "alt": "Table. Chance that fewer than 10 panthers are left within 100 years. Harm of inbreeding left out: 1.4 in 100. Harm counted: 17 in 100."
+      },
+      "body": "In 2019, scientists published such a model for the Florida panther. They asked how likely it is that fewer than 10 panthers are left at some time within 100 years. When they left out the harm that inbreeding does, the answer was 1.4 in 100. When they put it in, it was 17 in 100. The second number is very uncertain. But it shows that a model can look far too good if it leaves out something important.",
+      "sources": ["panther-model"]
+    },
+    {
+      "id": "compare-plans",
+      "type": "text",
+      "title": "Two plans, one surprise",
+      "body": "Then they tested plans. Should new pumas be brought in again? How many, and how often?\n\n- *Plan 1:* 15 pumas every 10 years. Cost over 100 years: \\$1,200,000.\n- *Plan 2:* 5 pumas every 20 years. Cost over 100 years: \\$200,000.\n\nBoth made it about half as likely that the group gets too small. Plan 2 reached this for one sixth of the money. Without the model, who would have guessed?",
+      "sources": ["panther-model"]
+    },
+    {
+      "id": "revise",
+      "type": "text",
+      "title": "Change it, run it again",
+      "body": "A simulation is most useful when you *change the plan and run it again*. Find the weak spot. Change one thing. Compare. And keep checking the model itself: which numbers come from real counts, and which ones are guesses? Then, when the plan is carried out, count the real animals. If they do not follow the model, change the model or the plan."
+    },
+    {
+      "id": "be-computer",
+      "type": "example",
+      "title": "Be the computer",
+      "problem": "Four rare birds nest on the ground in a meadow. Be the computer. Toss a coin for each bird. Heads: it lives and has one young, so add one bird. Tails: it is gone. Play three years, and count who is left. Do five runs. Then *change the model*: a fence keeps foxes out. Now toss two coins for each bird. It is gone only if both show tails. Do five runs again. What changes?",
+      "work": [
+        "In how many of the five runs did the birds die out without the fence?",
+        "And in how many with the fence?",
+        "What would you change next, and what does your model leave out?"
+      ],
+      "answer": "Your numbers will differ from those of others, because of chance. With very many runs, the birds die out in about 23 of 100 without the fence, and in about 1 of 100 with it. The model leaves out a lot, such as how old the birds are, and how many of them the meadow can feed."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Frogs in 50 runs",
+      "problem": "A made-up simulation of a rare frog is run 50 times for each plan. The frogs die out in 30 runs without a plan, in 20 runs with a clean pond, and in 5 runs with a clean pond *and* a second pond. What do you conclude?",
+      "work": [
+        "No plan: 30 ÷ 50 = 60 percent.",
+        "Clean pond: 20 ÷ 50 = 40 percent.",
+        "Clean pond and second pond: 5 ÷ 50 = 10 percent."
+      ],
+      "answer": "The second pond brings the most. If one pond dries up, there is another one. But 10 percent is not zero. And the result is only as good as the numbers that went in."
+    },
+    {
+      "id": "try-runs",
+      "type": "check",
+      "title": "Read the runs",
+      "item": {
+        "id": "compare-runs",
+        "type": "choice",
+        "skills": ["science.life.help-a-species"],
+        "prompt": "A simulation of a rare bird is run 200 times for each plan. (Made-up numbers.) It dies out in 90 runs without a plan, in 30 runs with plan A for \\$40,000, and in 20 runs with plan B for \\$90,000. The limit is \\$70,000. Which plan do you choose?",
+        "options": [
+          {
+            "id": "a",
+            "text": "plan A, because it lowers the risk a lot and keeps to the limit"
+          },
+          {
+            "id": "b",
+            "text": "plan B, because it has the lowest risk of all three of them",
+            "feedback": "It costs more than the limit allows."
+          },
+          {
+            "id": "c",
+            "text": "no plan, because the bird lives on in more than half of the runs without it",
+            "feedback": "A risk of 45 percent is very high."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Turn the runs into percent, and check the limit.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Plan A lowers the risk from 45 to 15 percent within the limit. Plan B reaches 10 percent, but it costs too much.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "run-share",
+          "type": "numeric",
+          "skills": ["science.life.help-a-species"],
+          "prompt": "A simulation is run 80 times. In 12 runs, the animals die out. What percent of the runs is that?",
+          "answer": 15,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Divide by the number of all runs.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 ÷ 80 = 0.15, so 15 percent.",
+          "difficulty": 1.55,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "This is the number of runs. Divide it by 80."
+            }
+          ]
+        },
+        {
+          "id": "one-run",
+          "type": "choice",
+          "skills": ["science.life.help-a-species"],
+          "prompt": "A student runs a simulation once. The animals live for 100 years. The student writes: “The plan works.” What is the most important thing to do next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Run it many more times, with and without the plan."
+            },
+            {
+              "id": "b",
+              "text": "Run it once more, but this time for 200 years and not for 100.",
+              "feedback": "One run is still only one roll of the dice."
+            },
+            {
+              "id": "c",
+              "text": "Make the animals in the model healthier.",
+              "feedback": "This would change the result, not test it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What part does chance play in one run?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One run can be luck. And without runs that have no plan, there is nothing to compare with.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-revise",
+      "type": "check",
+      "title": "Find the weak spot",
+      "item": {
+        "id": "weak-spot",
+        "type": "choice",
+        "skills": ["science.life.help-a-species"],
+        "prompt": "A model for rare foxes shows: with more food, more young are born. But the foxes still die out in most runs, because a disease kills nearly all of them every few years. How do you improve the plan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Give them twice as much food.",
+            "feedback": "Food is not the weak spot."
+          },
+          {
+            "id": "b",
+            "text": "Leave the disease out of the model, because it does not come every year.",
+            "feedback": "Then the model looks better, but the foxes do not do better."
+          },
+          {
+            "id": "c",
+            "text": "Add shots against the disease, and run the model again."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What ends the group in most runs?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The runs show what ends the group: the disease. So the plan has to work on it, and then it is tested again.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "what-sim-does",
+          "type": "choice",
+          "skills": ["science.life.help-a-species"],
+          "prompt": "What can a simulation tell you about a plan for a rare animal?",
+          "options": [
+            {
+              "id": "a",
+              "text": "what will happen for sure",
+              "feedback": "Chance and unknown things remain."
+            },
+            {
+              "id": "b",
+              "text": "how likely a result is, if the model is about right"
+            },
+            {
+              "id": "c",
+              "text": "what the animals would like",
+              "feedback": "It does not ask the animals."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Do all runs end in the same way?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It gives shares of many runs. They are only as good as the model.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "left-out",
+          "type": "choice",
+          "skills": ["science.life.help-a-species"],
+          "prompt": "A simulation says that 200 rare fish in one lake are safe: they die out in only 1 of 100 runs. It counts births, deaths and food. Which thing that was left out worries you most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A single dry summer could empty the lake."
+            },
+            {
+              "id": "b",
+              "text": "The fish differ a little in color.",
+              "feedback": "This hardly matters for whether they live."
+            },
+            {
+              "id": "c",
+              "text": "The computer needs an hour for each run.",
+              "feedback": "This does not change the result."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What could hit all of the fish at once?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All of the fish are in one place. One event could end them all, and the model does not know it.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Two models, two answers",
+      "problem": "Two groups tested the same plan for a rare owl. One model says that the owl dies out in 3 percent of the runs. The other one says 35 percent. Which questions do you ask? Think first. Then open the answer and compare.",
+      "work": ["Where do the numbers come from?", "What could one model have left out?"],
+      "answer": "One answer: “How many runs did each group do? Which chances of living and having young did they use, and were these counted or guessed? Did one of them leave out something, such as inbreeding or fires? I would trust the one more that uses counts from this owl, and I would plan with care until we know more.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "One lesson is left. You will weigh claims about change, as scientists do."
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-front-page",
+  "minutes": 12,
+  "title": "The front page",
+  "summary": "Sort words by their jobs, and build two sentences for the paper.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["ela.language.word-jobs", "ela.language.plurals-and-tenses", "ela.language.join-ideas"],
+  "difficulty": -1.3,
+  "goal": "Two trays stand on the table. Sort the four cards *feather, swoop, luck*, and *listen*. Put the nouns on the tray “Nouns” and the verbs on the tray “Verbs.” Then build two sentences on the racks, from left to right. On the rack “Yesterday,” tell in the past who saw Pepper. On the rack “Why,” tell why he came down. Begin with “He came down.” The cards that do not fit stay on the table.",
+  "materials": [
+    {
+      "id": "noun-tray",
+      "name": "Tray “Nouns”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "verb-tray",
+      "name": "Tray “Verbs”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "feather",
+      "name": "Word “feather”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "swoop",
+      "name": "Word “swoop”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "luck",
+      "name": "Word “luck”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "listen",
+      "name": "Word “listen”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "yesterday",
+      "name": "Rack “Yesterday”",
+      "equipment": "row"
+    },
+    {
+      "id": "why",
+      "name": "Rack “Why”",
+      "equipment": "row"
+    },
+    {
+      "id": "saw",
+      "name": "Word “saw”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "see",
+      "name": "Word “see”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "children",
+      "name": "Words “The children”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "childs",
+      "name": "Words “The childs”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "pepper",
+      "name": "Word “Pepper.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "because",
+      "name": "Word “because”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "hungry",
+      "name": "Words “he was hungry.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "down",
+      "name": "Words “He came down”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "although",
+      "name": "Word “although”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "sort",
+      "title": "Sort the words",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-feather",
+          "instruction": "“Pepper lost a feather.” What does *feather* do here? Put the card on the right tray.",
+          "action": "place",
+          "target": "feather",
+          "to": "noun-tray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Can you put “a” in front of it?",
+          "feedback": "Ask what the word does: does it name something, tell what someone does, or tell more about it?",
+          "stays": true
+        },
+        {
+          "id": "put-swoop",
+          "instruction": "“Parrots swoop down.” What does *swoop* do here? Put the card on the right tray.",
+          "action": "place",
+          "target": "swoop",
+          "to": "verb-tray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Does it name something, or does it tell what they do?",
+          "feedback": "Ask what the word does: does it name something, tell what someone does, or tell more about it?",
+          "stays": true
+        },
+        {
+          "id": "put-luck",
+          "instruction": "“We had luck.” What does *luck* do here? Put the card on the right tray.",
+          "action": "place",
+          "target": "luck",
+          "to": "noun-tray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "You cannot touch it, but it has a name.",
+          "feedback": "Ask what the word does: does it name something, tell what someone does, or tell more about it?",
+          "stays": true
+        },
+        {
+          "id": "put-listen",
+          "instruction": "“Listen to him!” What does *listen* do here? Put the card on the right tray.",
+          "action": "place",
+          "target": "listen",
+          "to": "verb-tray",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Does it name something, or does it tell you what to do?",
+          "feedback": "Ask what the word does: does it name something, tell what someone does, or tell more about it?",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Build the news",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "lay-yesterday",
+          "instruction": "On the rack “Yesterday,” build a sentence about the past: who saw Pepper? Use three cards. Then check.",
+          "action": "set",
+          "target": "yesterday",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "children-saw-pepper"
+          },
+          "hint": "One child, two … And what is the past of “see”?",
+          "feedback": "Look at two of the cards again. Say it out loud: one child, two …; today I see, yesterday I …"
+        },
+        {
+          "id": "lay-why",
+          "instruction": "On the rack “Why,” tell why Pepper came down. Use three cards. Begin with “He came down.” Then check.",
+          "action": "set",
+          "target": "why",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "down-because-hungry"
+          },
+          "hint": "Being hungry is the reason. Which word joins a reason?",
+          "feedback": "Begin with “He came down.” Then comes the joining word for a reason, and then the reason."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 12
+  },
+  "sources": ["ccss-l3"]
+}

@@ -1,7 +1,7 @@
 # Review of Signs of old life
 
 - Verdict: passed
-- Fingerprint: 03c50c5c9da6a76d
+- Fingerprint: b2a4547fd08334b7
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -37,4 +37,4 @@ Nothing had to be fixed. Three points can wait:
 
 ## Later changes
 
-None.
+- 2026-12-29, rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1283](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1283). The first review missed that the right codon in the test task `check-chain-model` was never counted. What changed: the codon is a card now, and it goes on a chart. In code, the right card counted before and after the work on the model, and also after a wrong card was taken off. A wrong card, or a second card beside the right one, did not count. The work on the model alone gives 2 of 3 steps, which is below the floor of its part. The task was played in 3D and flat.

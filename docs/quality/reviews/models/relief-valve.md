@@ -1,0 +1,43 @@
+# Review of the study model Water heater with its relief valve
+
+- Verdict: changes needed
+- Fingerprint: 8eef59905ca7e65e
+- Reviewed: 2026-12-29
+- Reviewer: a separate agent, #1282. Not the maker
+
+## Points
+
+Tick a point only after checking it yourself. If one does not apply, tick it and say why.
+
+- [x] The name and description of every part match its source. Parts without a source say only what can be seen or what the part is for
+- [x] The text of every step matches its source, and the picture shows what the text says
+- [x] Every fact, number, setting and reading was checked. The model names no settings
+- [x] Every quote is on its page. Checked with a reader that gives extracts, not on the raw pages. Two quotes were seen only in part
+- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. Nobody has done this yet. Somebody still has to put a drawing of an electric water heater and of a relief valve beside the model
+- [x] Each part moves the right way, and in the right order. Worked out from the script, its test and still pictures, not by watching it run
+- [x] Every difference that could mislead is listed in `simplifies`
+- [x] The words of each view and part say what a person would see
+- [ ] All three views and every step were looked at on the low, medium and high tier. Only the high tier was looked at
+
+## Compared with
+
+All were compared as text.
+
+| Picture or drawing                                                                                                                                             | What was compared                                     |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| [Washington State Department of Health, water heater safety](https://doh.wa.gov/sites/default/files/2025-08/water_heater.pdf)                                  | When the valve opens, and what happens without it     |
+| [International Code Council, water heater safety](https://www.iccsafe.org/building-safety-journal/bsj-technical/codenotes-water-heater-safety-in-the-i-codes/) | The end of the relief pipe                            |
+| [HomeTips, hot water heaters](https://www.hometips.com/how-it-works/hot-water-heaters.html)                                                                    | Dip tube, anode rod, elements, thermostats, drain tap |
+
+## Found and fixed
+
+- The note on sizes said that the valve is twice as large as a real one. It is three to four times as large, and so is its pipe.
+- A US rule was told as if it held everywhere.
+- The anode rod was said to rust. It is eaten away, so that the tank does not rust.
+- `simplifies` now says that the feeler of a real valve pushes it open, and that water can push back into the street pipe in many houses.
+
+## Not checked
+
+- No plumber has looked at the model.
+- It was not watched while it moves.
+- The course that uses it needs its own review and the owner's sign-off of its safety list.
