@@ -6,26 +6,26 @@ Department of education: [Michigan Department of Education](https://www.michigan
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today          | With all courses |
-| -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 0 + 3 of 77    | 19 + 45 of 77    |
-| Math           | 3-5    | 12 + 20 of 114 | 61 + 52 of 114   |
-| Math           | 6-8    | 3 + 8 of 126   | 73 + 53 of 126   |
-| Math           | 9-12   | 1 + 3 of 192   | 23 + 74 of 192   |
-| English        | K-2    | 0 + 0 of 224   | 30 + 62 of 224   |
-| English        | 3-5    | 1 + 8 of 262   | 45 + 118 of 262  |
-| English        | 6-8    | 3 + 5 of 273   | 81 + 87 of 273   |
-| English        | 9-12   | 1 + 2 of 228   | 11 + 43 of 228   |
-| Science        | K-2    | 0 + 1 of 35    | 0 + 9 of 35      |
-| Science        | 3-5    | 4 + 13 of 49   | 20 + 25 of 49    |
-| Science        | 6-8    | 6 + 23 of 60   | 19 + 34 of 60    |
-| Science        | 9-12   | 9 + 21 of 71   | 10 + 37 of 71    |
-| Social studies | K-2    | 0 + 1 of 105   | 8 + 11 of 105    |
-| Social studies | 3-5    | 0 + 0 of 139   | 1 + 25 of 139    |
-| Social studies | 6-8    | 0 + 0 of 154   | 0 + 25 of 154    |
-| Social studies | 9-12   | 3 + 13 of 138  | 3 + 16 of 138    |
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 21 + 43 of 77   | 21 + 43 of 77    |
+| Math           | 3-5    | 61 + 52 of 114  | 61 + 52 of 114   |
+| Math           | 6-8    | 73 + 53 of 126  | 73 + 53 of 126   |
+| Math           | 9-12   | 23 + 74 of 192  | 23 + 75 of 192   |
+| English        | K-2    | 30 + 62 of 224  | 30 + 62 of 224   |
+| English        | 3-5    | 47 + 114 of 262 | 47 + 114 of 262  |
+| English        | 6-8    | 81 + 87 of 273  | 81 + 87 of 273   |
+| English        | 9-12   | 11 + 44 of 228  | 11 + 44 of 228   |
+| Science        | K-2    | 0 + 9 of 35     | 0 + 9 of 35      |
+| Science        | 3-5    | 22 + 24 of 49   | 22 + 24 of 49    |
+| Science        | 6-8    | 21 + 34 of 60   | 24 + 31 of 60    |
+| Science        | 9-12   | 10 + 37 of 71   | 10 + 38 of 71    |
+| Social studies | K-2    | 8 + 21 of 105   | 8 + 21 of 105    |
+| Social studies | 3-5    | 3 + 32 of 139   | 3 + 32 of 139    |
+| Social studies | 6-8    | 0 + 25 of 154   | 0 + 25 of 154    |
+| Social studies | 9-12   | 3 + 16 of 138   | 3 + 16 of 138    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Michigan itself.
 

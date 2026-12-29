@@ -71,7 +71,7 @@
     "guidance": {
       "minItems": 1,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema38" },
+      "items": { "$ref": "#/definitions/__schema40" },
       "description": "Levels the learner can work through, easiest first"
     },
     "rubric": {
@@ -80,10 +80,10 @@
         "weights": {
           "type": "object",
           "properties": {
-            "accuracy": { "$ref": "#/definitions/__schema39" },
-            "order": { "$ref": "#/definitions/__schema39" },
-            "safety": { "$ref": "#/definitions/__schema39" },
-            "time": { "$ref": "#/definitions/__schema39" }
+            "accuracy": { "$ref": "#/definitions/__schema41" },
+            "order": { "$ref": "#/definitions/__schema41" },
+            "safety": { "$ref": "#/definitions/__schema41" },
+            "time": { "$ref": "#/definitions/__schema41" }
           },
           "required": ["accuracy", "order", "safety", "time"],
           "additionalProperties": false
@@ -92,7 +92,7 @@
           "description": "Time a careful learner needs. Slower work only loses the time share",
           "allOf": [{ "$ref": "#/definitions/__schema7" }]
         },
-        "passScore": { "$ref": "#/definitions/__schema39" }
+        "passScore": { "$ref": "#/definitions/__schema41" }
       },
       "required": ["weights", "targetMinutes", "passScore"],
       "additionalProperties": false
@@ -345,7 +345,8 @@
               "properties": {
                 "type": { "$ref": "#/definitions/__schema34" },
                 "step": { "$ref": "#/definitions/__schema1" },
-                "before": { "$ref": "#/definitions/__schema1" }
+                "before": { "$ref": "#/definitions/__schema1" },
+                "exact": { "$ref": "#/definitions/__schema35" }
               },
               "required": ["type", "step", "before"],
               "additionalProperties": false,
@@ -354,7 +355,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema35" },
+                "type": { "$ref": "#/definitions/__schema37" },
                 "action": { "$ref": "#/definitions/__schema15" },
                 "target": { "$ref": "#/definitions/__schema1" }
               },
@@ -365,10 +366,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema36" },
+                "type": { "$ref": "#/definitions/__schema38" },
                 "target": { "$ref": "#/definitions/__schema1" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "max": { "$ref": "#/definitions/__schema37" }
+                "max": { "$ref": "#/definitions/__schema39" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -382,10 +383,15 @@
     },
     "__schema33": { "type": "boolean" },
     "__schema34": { "type": "string", "const": "require-before" },
-    "__schema35": { "type": "string", "const": "forbid" },
-    "__schema36": { "type": "string", "const": "limit" },
-    "__schema37": { "type": "number" },
-    "__schema38": { "type": "string", "enum": ["guided", "hinted", "independent"] },
-    "__schema39": { "type": "number", "minimum": 0, "maximum": 1 }
+    "__schema35": {
+      "description": "Only a value that meets the check of the step in before counts, such as opening a switch and not closing it. For a set step with a check",
+      "allOf": [{ "$ref": "#/definitions/__schema36" }]
+    },
+    "__schema36": { "type": "boolean" },
+    "__schema37": { "type": "string", "const": "forbid" },
+    "__schema38": { "type": "string", "const": "limit" },
+    "__schema39": { "type": "number" },
+    "__schema40": { "type": "string", "enum": ["guided", "hinted", "independent"] },
+    "__schema41": { "type": "number", "minimum": 0, "maximum": 1 }
   }
 }

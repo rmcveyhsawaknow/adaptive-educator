@@ -6,26 +6,26 @@ Department of education: [Kentucky Department of Education](https://www.educatio
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today         | With all courses |
-| -------------- | ------ | ------------- | ---------------- |
-| Math           | K-2    | 0 + 4 of 109  | 18 + 55 of 109   |
-| Math           | 3-5    | 9 + 24 of 160 | 52 + 70 of 160   |
-| Math           | 6-8    | 3 + 8 of 147  | 61 + 73 of 147   |
-| Math           | 9-12   | 1 + 3 of 306  | 19 + 85 of 306   |
-| English        | K-2    | 0 + 0 of 262  | 10 + 47 of 262   |
-| English        | 3-5    | 0 + 6 of 247  | 21 + 126 of 247  |
-| English        | 6-8    | 2 + 6 of 205  | 36 + 104 of 205  |
-| English        | 9-12   | 0 + 0 of 133  | 5 + 33 of 133    |
-| Science        | K-2    | 0 + 1 of 33   | 0 + 9 of 33      |
-| Science        | 3-5    | 4 + 13 of 45  | 21 + 23 of 45    |
-| Science        | 6-8    | 6 + 23 of 59  | 19 + 34 of 59    |
-| Science        | 9-12   | 9 + 21 of 71  | 10 + 37 of 71    |
-| Social studies | K-2    | 0 + 0 of 98   | 3 + 5 of 98      |
-| Social studies | 3-5    | 0 + 0 of 99   | 1 + 20 of 99     |
-| Social studies | 6-8    | 0 + 0 of 127  | 1 + 38 of 127    |
-| Social studies | 9-12   | 3 + 15 of 130 | 3 + 21 of 130    |
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 19 + 54 of 109  | 19 + 54 of 109   |
+| Math           | 3-5    | 52 + 70 of 160  | 52 + 70 of 160   |
+| Math           | 6-8    | 61 + 73 of 147  | 61 + 73 of 147   |
+| Math           | 9-12   | 19 + 85 of 306  | 19 + 86 of 306   |
+| English        | K-2    | 10 + 47 of 262  | 10 + 47 of 262   |
+| English        | 3-5    | 21 + 125 of 247 | 21 + 125 of 247  |
+| English        | 6-8    | 36 + 104 of 205 | 36 + 104 of 205  |
+| English        | 9-12   | 5 + 36 of 133   | 5 + 36 of 133    |
+| Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
+| Science        | 3-5    | 23 + 22 of 45   | 23 + 22 of 45    |
+| Science        | 6-8    | 21 + 34 of 59   | 24 + 31 of 59    |
+| Science        | 9-12   | 10 + 37 of 71   | 10 + 38 of 71    |
+| Social studies | K-2    | 3 + 14 of 98    | 3 + 14 of 98     |
+| Social studies | 3-5    | 3 + 31 of 99    | 3 + 31 of 99     |
+| Social studies | 6-8    | 1 + 38 of 127   | 1 + 38 of 127    |
+| Social studies | 9-12   | 3 + 21 of 130   | 3 + 21 of 130    |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Kentucky itself.
 
