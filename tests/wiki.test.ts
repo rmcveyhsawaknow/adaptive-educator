@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { wikiPages, wikiPictures } from '../scripts/build-wiki.ts'
 import { readStatus, type Issue } from '../scripts/wiki-status.ts'
@@ -16,9 +16,13 @@ const issue = (number: number, title: string, more: Partial<Issue> = {}): Issue 
   milestone: 'M5 Pathways and expansion',
   ...more,
 })
+/** Any course that is still a draft. Which ones are drafts changes with each release. */
+const DRAFT = readdirSync('content/courses')
+  .map((id) => JSON.parse(readFileSync(`content/courses/${id}/course.json`, 'utf8')))
+  .find(({ title, status }) => status === 'draft' && /^[\w ]+$/.test(title)).title as string
 const ISSUES = [
   issue(214, 'Course: Multiply and divide (grades 3-5)', { labels: ['type:content'] }),
-  issue(300, 'Course: Statistics you can trust (grades 9-12)', { state: 'closed' }),
+  issue(300, `Course: ${DRAFT} (grades 9-12)`, { state: 'closed' }),
   issue(9001, 'Course: Not written (grades 6-8)'),
   issue(9002, 'Course: Given up (grades 6-8)', { state: 'closed' }),
   issue(9003, 'Request: Beekeeping', { labels: ['course-request'], milestone: undefined }),
@@ -81,7 +85,7 @@ describe('the status', () => {
 
   it('says where a course and its issue differ', () => {
     expect(about('Multiply and divide')).toContain('has no review label')
-    expect(about('Statistics you can trust')).toContain('is a draft, but its issue is closed')
+    expect(about(DRAFT)).toContain('is a draft, but its issue is closed')
     expect(about('Wire a light')).toContain('has no course issue')
   })
 

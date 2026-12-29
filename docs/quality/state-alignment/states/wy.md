@@ -1,0 +1,68 @@
+# Wyoming
+
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Wyoming. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+
+Department of education: [Wyoming Department of Education](https://edu.wyoming.gov/), checked 2026-12-28.
+
+## What our courses cover
+
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+
+| Subject        | Grades | Today         | With all courses |
+| -------------- | ------ | ------------- | ---------------- |
+| Math           | K-2    | 0 + 2 of 78   | 6 + 36 of 78     |
+| Math           | 3-5    | 10 + 28 of 88 | 24 + 51 of 88    |
+| Math           | 6-8    | 0 + 8 of 132  | 32 + 57 of 132   |
+| Math           | 9-12   | 0 + 3 of 60   | 8 + 34 of 60     |
+| English        | K-2    | 0 + 0 of 224  | 30 + 62 of 224   |
+| English        | 3-5    | 1 + 8 of 262  | 45 + 118 of 262  |
+| English        | 6-8    | 3 + 5 of 273  | 81 + 87 of 273   |
+| English        | 9-12   | 1 + 2 of 228  | 11 + 43 of 228   |
+| Science        | K-2    | 0 + 1 of 9    | 0 + 5 of 9       |
+| Science        | 3-5    | 1 + 6 of 17   | 8 + 9 of 17      |
+| Science        | 6-8    | 4 + 11 of 28  | 9 + 17 of 28     |
+| Science        | 9-12   | 4 + 10 of 29  | 4 + 17 of 29     |
+| Social studies | K-2    | 0 + 0 of 20   | 0 + 4 of 20      |
+| Social studies | 3-5    | 0 + 0 of 29   | 0 + 9 of 29      |
+| Social studies | 6-8    | 0 + 0 of 35   | 0 + 20 of 35     |
+| Social studies | 9-12   | 0 + 8 of 41   | 0 + 14 of 41     |
+
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 1 of our courses with tests or program standards of Wyoming. What they found stands in the result of each course.
+
+## Standards
+
+| Subject                        | Document                                                                                                                                                                                                                                                                                                      | Checked    |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [2023 Mathematics, Wyoming Content and Performance Standards](https://edu.wyoming.gov/transparency/content-performance-standards/content-areas/). Kindergarten to grade 12. Based on: ccss-math. The state made changes. Adopted in 2024. Schools have used it since fall 2025. A code looks like this: 4.G.2 | 2026-12-28 |
+| English                        | [2012 English Language Arts Standards](https://edu.wyoming.gov/transparency/content-performance-standards/content-areas/). Kindergarten to grade 12. The same as: ccss-ela. Adopted in 2012. Schools have used it since fall 2015. A code looks like this: RL.3.1                                             | 2026-12-28 |
+| Science                        | [2023 Science, Wyoming Content and Performance Standards](https://edu.wyoming.gov/transparency/content-performance-standards/content-areas/). Kindergarten to grade 12. Based on: ngss. The state made changes. Adopted in 2024. Schools have used it since fall 2025. A code looks like this: HS-PS1-1       | 2026-12-28 |
+| Social studies                 | [2018 Social Studies Standards (2014 with 2018 additions)](https://edu.wyoming.gov/transparency/content-performance-standards/content-areas/). Kindergarten to grade 12. Adopted in 2018. Schools have used it since fall 2021. A code looks like this: SS5.1.1                                               | 2026-12-28 |
+| Arts                           | [2023 Fine and Performing Arts, Wyoming Content and Performance Standards](https://edu.wyoming.gov/transparency/content-performance-standards/content-areas/). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2026. A code looks like this: 8.FPA.C3                              | 2026-12-28 |
+| Computing                      | [2023 Computer Science, Wyoming Content and Performance Standards](https://edu.wyoming.gov/transparency/content-performance-standards/content-areas/). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2026. A code looks like this: 2.CS.HS.01                                    | 2026-12-28 |
+| Career and technical education | [2014 Career and Vocational Education Standards](https://edu.wyoming.gov/transparency/content-performance-standards/content-areas/). Kindergarten to grade 12. Written by the state itself. Adopted in 2014. Schools have used it since fall 2017. A code looks like this: CV12.3.4                           | 2026-12-28 |
+
+## Tests
+
+| Test                                                                                      | Who takes it                        | School year | Checked    |
+| ----------------------------------------------------------------------------------------- | ----------------------------------- | ----------- | ---------- |
+| [WY-TOPP Mathematics](https://edu.wyoming.gov/transparency/assessment/wy-topp/)           | Math: grades 3 to 10                | 2026-27     | 2026-12-28 |
+| [WY-TOPP English Language Arts](https://edu.wyoming.gov/transparency/assessment/wy-topp/) | English: grades 3 to 10             | 2026-27     | 2026-12-28 |
+| [WY-TOPP Science](https://edu.wyoming.gov/transparency/assessment/wy-topp/)               | Science: grades 4, 8 and 10         | 2026-27     | 2026-12-28 |
+| [ACT](https://edu.wyoming.gov/college-career-ready/workkeys/)                             | English, Math and Science: grade 11 | 2026-27     | 2026-12-28 |
+
+## Diploma
+
+### High school diploma, Chapter 31 graduation requirements
+
+Read on [the state’s page](https://edu.wyoming.gov/downloads/accountability/Chapter31_CLEAN.pdf), 2026-12-28. Total: 13 years. A test has to be passed. Students pass an exam on the constitutions of the United States and of Wyoming. The school district gives it. No score on a statewide test is needed.
+
+| Subject        | Amount in years | Note                                                                      |
+| -------------- | --------------- | ------------------------------------------------------------------------- |
+| English        | 4               |                                                                           |
+| Math           | 3               |                                                                           |
+| Science        | 3               | One of them may be computer science.                                      |
+| Social studies | 3               | With history, American government, and economic systems and institutions. |
+
+- Students show that they meet the state standards in their courses, as judged by the school district.
+- Lessons on the two constitutions are needed for at least three years up to grade 8 and one year in high school.
+- High school courses taken before grade 9 can count when they follow the high school standards.

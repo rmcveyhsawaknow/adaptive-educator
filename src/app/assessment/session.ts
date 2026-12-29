@@ -5,6 +5,7 @@ import type { EventPlace } from '../../engine/events.ts'
 import { scoreParts, type PartResult } from '../../engine/parts.ts'
 import type { NewEvent } from '../storage/event-log.ts'
 import {
+  criticalDangers,
   criticalMissed,
   earnedPoints,
   fits,
@@ -13,6 +14,7 @@ import {
   pointsFor,
   scoreItem,
   type Response,
+  type TaskHazard,
   type TaskStep,
 } from './score.ts'
 
@@ -80,6 +82,8 @@ export interface AssessmentResult {
   parts?: PartResult[]
   /** Critical steps that are not right, such as a lock on a breaker. With one of these it is not passed. */
   critical?: TaskStep[]
+  /** Critical hazards that stopped the learner, such as sawing without glasses. It is not passed then either. */
+  dangers?: TaskHazard[]
 }
 
 export interface SessionOptions {
@@ -219,7 +223,10 @@ export class AssessmentSession {
   }
 
   sayNotLearned(): void {
-    this.#change({ response: undefined, notLearned: true })
+    const { response } = this.answer
+    // A danger in a practical task happened, whatever the learner says afterwards.
+    const isMarked = response?.type === 'task' && (response.unsafe || response.dangers)
+    this.#change({ response: isMarked ? { ...response, passed: [] } : undefined, notLearned: true })
   }
 
   /** Opens the next hint. */
@@ -403,8 +410,11 @@ export class AssessmentSession {
     const critical = this.#adaptive
       ? []
       : items.flatMap(({ item, answer }) => criticalMissed(item, answer.response))
+    const dangers = this.#adaptive
+      ? []
+      : items.flatMap(({ item, answer }) => criticalDangers(item, answer.response))
     // Reaching the pass score is not enough then.
-    const held = critical.length > 0 || (parts ?? []).some(({ reached }) => !reached)
+    const held = critical.length > 0 || dangers.length > 0 || (parts ?? []).some(({ reached }) => !reached)
     const passed = this.#adaptive ? undefined : enough && !held
     this.#result = {
       items,
@@ -415,6 +425,7 @@ export class AssessmentSession {
       skills,
       ...(parts && { parts }),
       ...(critical.length && { critical }),
+      ...(dangers.length && { dangers }),
     }
     this.#since = undefined
     this.#record({

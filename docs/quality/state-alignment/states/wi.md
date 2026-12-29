@@ -1,0 +1,73 @@
+# Wisconsin
+
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Wisconsin. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+
+Department of education: [Wisconsin Department of Public Instruction](https://dpi.wi.gov/), checked 2026-12-28.
+
+## What our courses cover
+
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+
+| Subject        | Grades | Today        | With all courses |
+| -------------- | ------ | ------------ | ---------------- |
+| Math           | K-2    | 0 + 3 of 72  | 16 + 41 of 72    |
+| Math           | 3-5    | 5 + 16 of 79 | 29 + 48 of 79    |
+| Math           | 6-8    | 2 + 6 of 81  | 44 + 37 of 81    |
+| Math           | 9-12   | 1 + 3 of 152 | 19 + 63 of 152   |
+| English        | K-2    | 0 + 1 of 208 | 8 + 43 of 208    |
+| English        | 3-5    | 0 + 7 of 196 | 15 + 82 of 196   |
+| English        | 6-8    | 2 + 7 of 154 | 19 + 67 of 154   |
+| English        | 9-12   | 0 + 1 of 110 | 3 + 25 of 110    |
+| Science        | 3-5    | 0 + 8 of 184 | 0 + 22 of 184    |
+| Science        | 6-8    | 0 + 16 of 62 | 0 + 31 of 62     |
+| Science        | 9-12   | 0 + 16 of 62 | 0 + 21 of 62     |
+| Social studies | K-2    | 0 + 0 of 63  | 0 + 10 of 63     |
+| Social studies | 3-5    | 0 + 0 of 63  | 1 + 16 of 63     |
+| Social studies | 6-8    | 0 + 0 of 64  | 2 + 33 of 64     |
+| Social studies | 9-12   | 2 + 15 of 64 | 4 + 22 of 64     |
+
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 12 of our courses with tests or program standards of Wisconsin. What they found stands in the result of each course.
+
+## Standards
+
+| Subject                        | Document                                                                                                                                                                                                 | Checked    |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [Wisconsin Standards for Mathematics](https://dpi.wi.gov/math). Kindergarten to grade 12. Based on: ccss-math. The state made changes. Adopted in 2021. A code looks like this: M.K.CC.A.1               | 2026-12-28 |
+| English                        | [Wisconsin Standards for English Language Arts](https://dpi.wi.gov/ela/standards). Kindergarten to grade 12. Based on: ccss-ela. The state made changes. Adopted in 2020. A code looks like this: RF.4.3 | 2026-12-28 |
+| Science                        | [Wisconsin Standards for Science](https://dpi.wi.gov/science/standards). Kindergarten to grade 12. Based on: ngss. The state made changes. Adopted in 2017. A code looks like this: SCI.LS1.A.1          | 2026-12-28 |
+| Social studies                 | [Wisconsin Standards for Social Studies](https://dpi.wi.gov/social-studies/standards). Kindergarten to grade 12. Adopted in 2018. A code looks like this: SS.Inq1.a.e                                    | 2026-12-28 |
+| Arts                           | [Wisconsin Standards for Art and Design](https://dpi.wi.gov/standards). Kindergarten to grade 12. Adopted in 2019. A code looks like this: A.A.Cr.1.e                                                    | 2026-12-28 |
+| Arts                           | [Wisconsin Standards for Music](https://dpi.wi.gov/standards). Kindergarten to grade 12. A code looks like this: MG1.Cr.1.e                                                                              | 2026-12-28 |
+| Arts                           | [Wisconsin Standards for Dance](https://dpi.wi.gov/standards). Kindergarten to grade 12. Adopted in 2019. A code looks like this: D.D.Cr.1.e                                                             | 2026-12-28 |
+| Arts                           | [Wisconsin Standards for Theatre](https://dpi.wi.gov/standards). Kindergarten to grade 12. Based on: ncas. The state made changes. Adopted in 2018. A code looks like this: TP.Cr.1.e                    | 2026-12-28 |
+| Computing                      | [Wisconsin Standards for Computer Science](https://dpi.wi.gov/computer-science). Kindergarten to grade 12. Adopted in 2025. A code looks like this: ALG.1.a.m.1                                          | 2026-12-28 |
+| Computing                      | [Wisconsin Standards for Information and Technology Literacy](https://dpi.wi.gov/imt/it-literacy-standards). Kindergarten to grade 12. Adopted in 2025. A code looks like this: IA1.a.e                  | 2026-12-28 |
+| Career and technical education | [Career and Technical Education Standards](https://dpi.wi.gov/cte/standards). Adopted in 2024. A code looks like this: TE.ENG.2.A.i.1                                                                    | 2026-12-28 |
+
+## Tests
+
+| Test                                                                                                       | Who takes it                               | School year | Checked    |
+| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------ | ----------- | ---------- |
+| [Forward Exam, English language arts and mathematics](https://dpi.wi.gov/assessment/forward)               | English and Math: grades 3 to 8            | 2026-27     | 2026-12-28 |
+| [Forward Exam, science](https://dpi.wi.gov/assessment/forward)                                             | Science: grades 4 and 8                    | 2026-27     | 2026-12-28 |
+| [Forward Exam, social studies](https://dpi.wi.gov/assessment/forward)                                      | Social studies: grades 4, 8 and 10         | 2026-27     | 2026-12-28 |
+| [PreACT Secure](https://dpi.wi.gov/assessment)                                                             | English, Math and Science: grades 9 and 10 | 2026-27     | 2026-12-28 |
+| [The ACT with writing](https://dpi.wi.gov/assessment/act)                                                  | English, Math and Science: grade 11        | 2026-27     | 2026-12-28 |
+| [Early literacy screening (aimswebPlus)](https://dpi.wi.gov/wi-reads/early-literacy-assessment-and-act-20) | English: kindergarten to grade 3           | Not stated  | 2026-12-28 |
+
+## Diploma
+
+### Wisconsin high school diploma
+
+Read on [the state’s page](https://dpi.wi.gov/graduation/requirements), 2026-12-28. First class: 2028. Total: 15.5 credits. A test has to be passed. A civics test of 100 questions taken from the US citizenship test. Students need at least 65 right answers. The district chooses the questions from the national list.
+
+| Subject                       | Amount in credits | Note                                                                                    |
+| ----------------------------- | ----------------- | --------------------------------------------------------------------------------------- |
+| English                       | 4                 |                                                                                         |
+| Math                          | 3                 |                                                                                         |
+| Science                       | 3                 |                                                                                         |
+| Social studies                | 3                 |                                                                                         |
+| Health and physical education | 2                 | 1.5 credits in physical education and half a credit in health, taken in grades 7 to 12. |
+| Personal finance              | 0.5               | A course of its own. It cannot count as mathematics or social studies.                  |
+
+- The state encourages school boards to ask for 8.5 more credits, for example in career education, world languages and fine arts.

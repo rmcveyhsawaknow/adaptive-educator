@@ -149,9 +149,9 @@ const recordFields = {
     )
     .describe('The year it was counted, or the period it covers'),
   kind: z
-    .enum(['count', 'projection', 'survey', 'industry-study'])
+    .enum(['count', 'projection', 'estimate', 'survey', 'industry-study', 'scenario'])
     .describe(
-      '"count" and "projection" only from a statistical office or an international agency. The app shows the kind',
+      '"count" and "projection" only from a statistical office. "estimate" is what another agency worked out, for a past year or for people missing or needed by a later one. "scenario" holds only if something is done, and is never shown as growth. The app shows the kind',
     ),
   sources: ids.describe('Ids of the sources that give this number'),
   note: plainText(300).optional().describe('What a reader has to know to read it right'),
@@ -286,7 +286,11 @@ const driverSchema = z
       .enum(['rising', 'steady', 'falling', 'unknown'])
       .describe('Where the need for people in these fields and industries goes'),
     place: z.enum(['us', 'world']),
-    until: year.optional().describe('How far the source looks ahead'),
+    until: year
+      .optional()
+      .describe(
+        'How far the source looks ahead. Within the official ten years it sets no direction for later',
+      ),
     fields: ids.optional(),
     industries: ids.optional(),
     sources: ids,

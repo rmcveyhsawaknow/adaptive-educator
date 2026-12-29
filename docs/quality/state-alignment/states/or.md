@@ -1,0 +1,72 @@
+# Oregon
+
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Oregon. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+
+Department of education: [Oregon Department of Education](https://www.oregon.gov/ode/Pages/default.aspx), checked 2026-12-28.
+
+## What our courses cover
+
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+
+| Subject        | Grades | Today        | With all courses |
+| -------------- | ------ | ------------ | ---------------- |
+| Math           | K-2    | 0 + 2 of 71  | 13 + 42 of 71    |
+| Math           | 3-5    | 3 + 19 of 80 | 17 + 59 of 80    |
+| Math           | 6-8    | 1 + 7 of 78  | 29 + 47 of 78    |
+| Math           | 9-12   | 1 + 3 of 55  | 4 + 27 of 55     |
+| English        | K-2    | 0 + 0 of 255 | 27 + 65 of 255   |
+| English        | 3-5    | 1 + 8 of 267 | 45 + 111 of 267  |
+| English        | 6-8    | 2 + 8 of 271 | 61 + 115 of 271  |
+| English        | 9-12   | 1 + 2 of 229 | 8 + 54 of 229    |
+| Science        | K-2    | 0 + 0 of 39  | 0 + 6 of 39      |
+| Science        | 3-5    | 3 + 15 of 50 | 21 + 25 of 50    |
+| Science        | 6-8    | 4 + 21 of 60 | 15 + 28 of 60    |
+| Science        | 9-12   | 9 + 12 of 71 | 10 + 20 of 71    |
+| Social studies | K-2    | 0 + 0 of 70  | 3 + 8 of 70      |
+| Social studies | 3-5    | 0 + 0 of 94  | 0 + 25 of 94     |
+| Social studies | 6-8    | 0 + 0 of 84  | 0 + 24 of 84     |
+| Social studies | 9-12   | 1 + 15 of 83 | 1 + 19 of 83     |
+
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 3 of our courses with tests or program standards of Oregon. What they found stands in the result of each course.
+
+## Standards
+
+| Subject                        | Document                                                                                                                                                                                                                                                                                                                            | Checked    |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [2021 Oregon Mathematics Standards](https://www.oregon.gov/ode/educator-resources/standards/mathematics/Pages/default.aspx). Kindergarten to grade 12. Based on: ccss-math. The state made changes. Adopted in 2021. Schools have used it since fall 2023. A code looks like this: 4.OA.A.1                                         | 2026-12-28 |
+| English                        | [Oregon English Language Arts and Literacy Standards (2019)](https://www.oregon.gov/ode/educator-resources/standards/ELA/Documents/__Kinder%20-%20Grade%2012%20ELA%20FINAL.pdf). Kindergarten to grade 12. Based on: ccss-ela. The state made changes. Adopted in 2019. Its use ends in spring 2028. A code looks like this: 2.RL.1 | 2026-12-28 |
+| English                        | [K-12 English Language Arts and Literacy Standards (2026)](https://www.oregon.gov/ode/educator-resources/standards/ELA/Pages/default.aspx). Kindergarten to grade 12. Based on: ccss-ela. The state made changes. Adopted in 2026. Schools start to use it in fall 2028. A code looks like this: ELA.5.RL.3                         | 2026-12-28 |
+| Science                        | [2022 Oregon Science Standards](https://www.oregon.gov/ode/educator-resources/standards/science/Pages/default.aspx). Kindergarten to grade 12. The same as: ngss. Adopted in 2022. A code looks like this: K.PS2.1                                                                                                                  | 2026-12-28 |
+| Social studies                 | [K-12 Social Science Standards](https://www.oregon.gov/ode/educator-resources/standards/socialsciences/Pages/default.aspx). Kindergarten to grade 12. Adopted in 2024. Schools have used it since fall 2026. A code looks like this: K.C.PI.1                                                                                       | 2026-12-28 |
+| Arts                           | [Oregon Arts Standards](https://www.oregon.gov/ode/educator-resources/standards/arts/Pages/default.aspx). Kindergarten to grade 12. Adopted in 2015. A code looks like this: VA.1.CR1.K                                                                                                                                             | 2026-12-28 |
+| Computing                      | The state says it has none.                                                                                                                                                                                                                                                                                                         | 2026-12-28 |
+| Career and technical education | [Oregon Skill Sets: Knowledge and Skill Statements](https://www.oregon.gov/ode/learning-options/cte/resources/pages/cte-oregon-skill-sets.aspx).                                                                                                                                                                                    | 2026-12-28 |
+
+## Tests
+
+| Test                                                                                                                                                                          | Who takes it                           | School year | Checked    |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ----------- | ---------- |
+| [Oregon Statewide Assessment System (OSAS): English language arts and mathematics](https://www.oregon.gov/ode/educator-resources/assessment/Pages/Statewide-Assessments.aspx) | Math and English: grades 3 to 8 and 11 | 2026-27     | 2026-12-28 |
+| [Oregon Statewide Assessment System (OSAS): science](https://www.oregon.gov/ode/educator-resources/assessment/Pages/Statewide-Assessments.aspx)                               | Science: grades 5, 8 and 11            | 2026-27     | 2026-12-28 |
+
+## Diploma
+
+### Oregon Diploma
+
+Read on [the state’s page](https://www.oregon.gov/ode/students-and-family/OregonDiploma/Pages/default.aspx), 2026-12-28. First class: 2027. Total: 24 credits. No test has to be passed. Oregon used to ask students to show essential skills, for example with a state test. The state board has suspended this rule through the 2027-28 school year.
+
+| Subject                                           | Amount in credits | Note                                                                                     |
+| ------------------------------------------------- | ----------------- | ---------------------------------------------------------------------------------------- |
+| English                                           | 4                 |                                                                                          |
+| Math                                              | 3                 | Algebra I and above.                                                                     |
+| Science                                           | 3                 | Includes scientific inquiry and lab work.                                                |
+| Social studies                                    | 3                 | Includes half a credit of civics.                                                        |
+| Languages, Arts or Career and technical education | 3                 | World languages, the arts, or career and technical education, in any mix.                |
+| Health and physical education                     | 2                 | 1 credit of health and 1 credit of physical education.                                   |
+| Personal finance                                  | 0.5               |                                                                                          |
+| Other                                             | 0.5               | Higher education and career path skills, such as applying for jobs, training or college. |
+| Courses the student chooses                       | 5                 |                                                                                          |
+
+- An education plan and profile.
+- An extended application, in which students use what they have learned.
+- Career-related learning experiences.

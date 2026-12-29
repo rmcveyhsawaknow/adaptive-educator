@@ -1,7 +1,7 @@
 # Review of Complex numbers, vectors and matrices
 
 - Verdict: passed
-- Fingerprint: 41dcd446efbce59d
+- Fingerprint: 55d7018ed785cd2f
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,3 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-29: corrections after the state evaluation. Every change was read again, every new source was opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/293#issuecomment-8183679582).
+- 2026-12-29: the points of #1148. Every change was read again, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/293#issuecomment-8186373270).

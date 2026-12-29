@@ -92,20 +92,51 @@ No nurse, doctor or anatomy teacher has looked at it.
 
 This follows [the art direction](../design/art-direction.md#bodies-and-people).
 
-| Grade band           | From this body                | Needed first                                                   |
-| -------------------- | ----------------------------- | -------------------------------------------------------------- |
-| K to 2               | The dressed body from outside | A copy without the other views                                 |
-| 3 to 5               | The same, and the bones       | A copy with bones only. The view Muscles is for grade 6 and up |
-| 6 and up, and adults | All five views                | The review of the model                                        |
+| Grade band           | Model            | What it shows                                                                     |
+| -------------------- | ---------------- | --------------------------------------------------------------------------------- |
+| K to 2               | None yet         | See below                                                                         |
+| 3 to 5               | `body-and-bones` | The dressed body and its bones, in shorter and plainer words. No muscles anywhere |
+| 6 and up, and adults | `human-body`     | All five views                                                                    |
+| 6 and up, and adults | `bending-arm`    | One arm, with its skin, muscles and bones                                         |
 
-The model has one set of views for everyone, so a course for younger learners must not use `human-body` as it is.
+A model has one set of views and texts for everyone, so a course for grades 3 to 5 must use `body-and-bones`. None of the three has had its review ([#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141)), so a course that uses one cannot be published yet.
+
+**`body-and-bones`** ([#1137](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1137)) is made by `art/study/body-and-bones.ts` from the same `human-body.bin.gz`. Without the muscles there is room for finer bones on slow devices, and three more parts can be told apart: the breastbone with its cartilage, the collarbones and the shoulder blades. It has 19 parts and draw calls.
+
+| Tier   | Download | Triangles |
+| ------ | -------- | --------- |
+| Low    | 107 KB   | 9,932     |
+| Medium | 589 KB   | 58,030    |
+| High   | 1,551 KB | 154,436   |
+
+**No model for K to 2, on purpose.** Every study model has the views Transparent and Cut open. A dressed body alone would be empty in both, and a body with bones would show more than the art direction allows at this age. No course for K to 2 has the body as its subject either. When one is written, its model needs parts that a child can name, such as head, elbow and knee, and the app needs a way to offer the complete view only.
+
+## A muscle pair at work
+
+![The arm hanging and bent, complete, cut open, with its muscles and with the muscle pair alone](reference/study-model/images/bending-arm.jpg)
+
+The model `bending-arm` ([#1138](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1138)) is one arm that bends at the elbow and straightens again in five steps. It is for grade 6 and up, like `human-body`.
+
+**Why a model of its own.** In `human-body` the light copy has 159 triangles and the full copy about 4,900 left below the limit, and each bending muscle is stored several times. The arm would also be small there, and a change undoes the review of the whole body. One arm fills the picture and has room for finer muscles.
+
+- `art/study/bending-arm-source.ts` takes the left arm from the same archive and cuts it off from the trunk along a plane. It writes `bending-arm.bin.gz`, 0.5 MB.
+- **The hinge** is the line that fits the round lower end of the upper arm bone best. The bones of the forearm and the hand turn around it by 100 degrees, as one piece.
+- **Soft parts near the elbow** turn by a share that depends only on their direction from the hinge. The order of these directions never changes. Above the elbow the turn fades out, and the shoulder keeps still.
+- **Biceps, brachialis and triceps** slide along a line that bends with the elbow. Their tendons keep their length and stay on the bones. The rest gets shorter or longer: at the full bend, the red part of the biceps has 73% of its length and that of the triceps 112%. The thickness follows, so that each muscle keeps about the same amount of flesh. At the full bend the thick biceps goes up to 6 millimeters into the upper arm bone, out of sight.
+- **The skin** is pushed out by up to 1.2 centimeters over the thick biceps. The skin is stored in two halves, one that turns with the forearm and one that does not. They meet on a line where the skin makes half of the turn, so no gap opens between them. A test takes the shapes and the motion of all three tiers and checks at seven moments that no muscle or bone comes through the skin.
+
+These numbers come from the shapes, not from measurements in a real arm, and nobody who teaches anatomy has checked them.
+
+| Tier   | Download | Triangles | Draw calls |
+| ------ | -------- | --------- | ---------- |
+| Low    | 146 KB   | 9,711     | 17         |
+| Medium | 1,028 KB | 57,167    | 17         |
+| High   | 1,874 KB | 110,543   | 17         |
 
 ## Next steps
 
-1. [#1137](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1137): a skeleton and an outside view for younger learners
-2. [#1138](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1138): show a muscle pair at work
-3. [#1139](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1139): organs as a layer, from the same source
-4. [#1140](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1140): a second body, of a woman
-5. [#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141): Review the study model human-body, with someone who teaches or works with anatomy
+1. [#1139](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1139): organs as a layer, from the same source
+2. [#1140](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1140): a second body, of a woman
+3. [#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141): review the three models, with someone who teaches or works with anatomy
 
 The choice of one fixed person, dressed, without camera or editor, was made in the plan. A body that shows reproductive organs still needs the owner's decision.

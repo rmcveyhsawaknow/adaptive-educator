@@ -124,6 +124,18 @@ export class StepChecks {
     )
   }
 
+  /** Two things of one kind were compared, but the one to be measured was in the hand. */
+  isSwapped({ action, target, with: tool }: Step, deed: Deed): boolean {
+    return (
+      action === 'measure' &&
+      deed.action === 'measure' &&
+      deed.with !== undefined &&
+      tool === this.material(deed.target) &&
+      target === this.material(deed.with) &&
+      this.#world.thing(deed.target).equipment === this.#world.thing(deed.with).equipment
+    )
+  }
+
   #hasControl(id: string, property: string): boolean {
     return this.#world.thing(id).controls?.some((control) => control.property === property) ?? false
   }

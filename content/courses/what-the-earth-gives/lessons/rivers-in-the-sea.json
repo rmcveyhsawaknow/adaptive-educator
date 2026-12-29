@@ -1,0 +1,328 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "rivers-in-the-sea",
+  "title": "Rivers in the sea",
+  "summary": "Explain how ocean currents make places at the same latitude warmer, colder or drier.",
+  "skills": ["science.earth.climate-patterns"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sinking",
+        "type": "choice",
+        "skills": ["science.earth.climate-patterns"],
+        "prompt": "What is the air like where it *sinks*, near 30 degrees?",
+        "options": [
+          {
+            "id": "a",
+            "text": "damp and full of clouds",
+            "feedback": "Clouds form where air rises."
+          },
+          {
+            "id": "b",
+            "text": "dry"
+          },
+          {
+            "id": "c",
+            "text": "icy cold",
+            "feedback": "Air gets warmer as it sinks."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Do clouds form in sinking air?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Sinking air gets warmer, and its clouds disappear.",
+        "difficulty": 0.45,
+        "sources": ["noaa-global", "noaa-surface"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Lost toys",
+      "body": "A ship loses a load of toys in the middle of the ocean. Months later, some of them wash up on a beach thousands of miles away. Nobody rowed them there. How did they travel?"
+    },
+    {
+      "id": "current",
+      "type": "text",
+      "title": "Pulled by the wind",
+      "body": "The ocean moves. Wind drags on the water at the top and pulls it along. A stream of water in the sea is a **current**. Continents get in its way, and the Coriolis effect bends it. So the currents run in huge circles. There are five of them, and each one is called a *gyre*.",
+      "sources": ["noaa-gyres"]
+    },
+    {
+      "id": "sea",
+      "type": "scene",
+      "title": "Heat on the move",
+      "cue": "focus",
+      "target": "earth-and-air",
+      "model": "earth-and-air",
+      "view": "transparent",
+      "step": "sea",
+      "body": "Warm water from the south moves north in the Atlantic. This is the light red line. In the far north it cools, gets heavy, sinks, and flows back in the deep. So the sea carries *heat* from warm places to cold ones.",
+      "sources": ["noaa-amoc"]
+    },
+    {
+      "id": "two-coasts",
+      "type": "image",
+      "title": "Same line, other weather",
+      "image": {
+        "src": "media/two-coasts.svg",
+        "alt": "Map sketch. Canada and England lie on one dashed line. Canada is cold. A warm current flows to England, which is mild."
+      },
+      "body": "The *Gulf Stream* brings warm water from the Gulf of Mexico along the coast of the United States, and on toward Europe. England lies about as far north as cold parts of Canada, but it is much milder. Winds from the sea carry the warmth over the land. This sketch is not to scale.",
+      "sources": ["scijinks-gulf", "noaa-gyres"]
+    },
+    {
+      "id": "cold",
+      "type": "text",
+      "title": "A desert at the sea",
+      "body": "A current can also be *cold*. Along the coast of Chile, cold water flows north. It cools the air above it. Cool air holds little water and does not rise. High mountains block the damp air from the other side, and dry air sinks from above. The result is the Atacama, one of the driest places on Earth. It lies right at the sea!",
+      "sources": ["climate-atacama"]
+    },
+    {
+      "id": "sea-slow",
+      "type": "text",
+      "title": "The slow sea",
+      "body": "Water also warms up and cools down more slowly than land. So places near the sea tend to have cooler summers and milder winters than places far inland, even without a strong current."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Which town is milder?",
+      "problem": "Two towns lie on the west coast of the same ocean, both at 45 degrees north. (They are made up.) A warm current passes town A. A cold one passes town B. Which town has the milder winter? What should you check before you are sure?",
+      "work": [
+        "The latitude is the same, so it can’t be the reason.",
+        "What is different? The current.",
+        "Warm water warms the air above it."
+      ],
+      "answer": "Town A most likely has the milder winter. But first I would check how high both towns lie, and from where the wind blows. If the wind comes from the land, the current matters less."
+    },
+    {
+      "id": "try-current",
+      "type": "check",
+      "title": "Same latitude",
+      "item": {
+        "id": "same-latitude",
+        "type": "choice",
+        "skills": ["science.earth.climate-patterns"],
+        "prompt": "Two ports lie at the same latitude. Port A has mild winters, and port B is frozen for months. Which fact explains this best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Port A is larger, so it has more ships and houses.",
+            "feedback": "Houses do not warm a whole coast."
+          },
+          {
+            "id": "b",
+            "text": "A warm current flows past port A, and a cold one flows past port B."
+          },
+          {
+            "id": "c",
+            "text": "The Sun shines on port A at a much higher angle on each day of the year.",
+            "feedback": "At the same latitude, the angle is the same."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What can differ at the same latitude?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The latitude is the same. The current is what differs.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "what-drives",
+          "type": "choice",
+          "skills": ["science.earth.climate-patterns"],
+          "prompt": "What moves the water at the *top* of the ocean the most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the wind"
+            },
+            {
+              "id": "b",
+              "text": "the fish",
+              "feedback": "They are far too few and too small."
+            },
+            {
+              "id": "c",
+              "text": "the rivers",
+              "feedback": "They bring in little water next to an ocean."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What blows over the sea all the time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Wind drags on the water and pulls it along.",
+          "difficulty": 0.45,
+          "sources": ["noaa-gyres"]
+        },
+        {
+          "id": "current-stops",
+          "type": "choice",
+          "skills": ["science.earth.climate-patterns"],
+          "prompt": "Suppose that much less warm water flowed north in the Atlantic. What would you expect for England?",
+          "options": [
+            {
+              "id": "a",
+              "text": "hotter summers and winters without frost",
+              "feedback": "Less heat would arrive."
+            },
+            {
+              "id": "b",
+              "text": "no change, because its latitude stays the same",
+              "feedback": "Latitude is not all."
+            },
+            {
+              "id": "c",
+              "text": "colder winters"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the current bring?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The current brings heat. With less of it, winters get colder.",
+          "difficulty": 1.45,
+          "sources": ["scijinks-gulf"]
+        }
+      ]
+    },
+    {
+      "id": "try-dry",
+      "type": "check",
+      "title": "A dry coast",
+      "item": {
+        "id": "coast-desert",
+        "type": "choice",
+        "skills": ["science.earth.climate-patterns"],
+        "prompt": "Why does a *cold* current help to keep a coast dry?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It takes the salt out of the air, and rain needs salt.",
+            "feedback": "Salt is not what matters here."
+          },
+          {
+            "id": "b",
+            "text": "It pulls the water of all the rivers back into the sea.",
+            "feedback": "A current can’t do this."
+          },
+          {
+            "id": "c",
+            "text": "It cools the air, so the air does not rise and make rain."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What must air do before it rains?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Rain needs damp air that rises. Cool air stays low.",
+        "difficulty": 0.95,
+        "sources": ["climate-atacama"]
+      },
+      "others": [
+        {
+          "id": "inland",
+          "type": "choice",
+          "skills": ["science.earth.climate-patterns"],
+          "prompt": "Two towns lie at the same latitude. One is at the sea, and one is far inland. Which one most likely has the *colder* winter?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the one far inland"
+            },
+            {
+              "id": "b",
+              "text": "the one at the sea",
+              "feedback": "Water cools down slowly."
+            },
+            {
+              "id": "c",
+              "text": "both the same, because the latitude is the same",
+              "feedback": "The sea makes a difference."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What cools down faster: land or water?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Land cools down fast. Water keeps its heat for longer.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "three-causes",
+          "type": "choice",
+          "skills": ["science.earth.climate-patterns"],
+          "prompt": "The Atacama Desert has more than one cause. Which three work together there?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a warm current, low and flat land, and rising air",
+              "feedback": "This would bring rain."
+            },
+            {
+              "id": "b",
+              "text": "many rivers, thick forest, and strong rain",
+              "feedback": "This is no desert."
+            },
+            {
+              "id": "c",
+              "text": "a cold current, high mountains, and sinking air"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which ones keep rain away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each one keeps rain away. Together, they make one of the driest places on Earth.",
+          "difficulty": 1.45,
+          "sources": ["climate-atacama"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Only the latitude?",
+      "problem": "A friend says: “How warm a place is depends only on how far north it is.” What would you answer?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What is right about it?", "Which two places show that it is not all?"],
+      "answer": "One answer: “Latitude matters, because the Sun is lower in the north. But England and a part of Canada lie just as far north, and England is much milder. Currents, mountains and the distance to the sea count, too.”",
+      "sources": ["scijinks-gulf"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Nature did not spread rain and warmth evenly. It is the same with what lies in the ground."
+    }
+  ]
+}

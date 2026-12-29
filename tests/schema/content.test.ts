@@ -425,6 +425,17 @@ describe('rules across files', () => {
       'stages[0].steps[0].action',
     ],
     [
+      'a critical danger in a lab',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const rule = { type: 'forbid', action: 'use', target: step.target }
+          l.hazards = [{ id: 'h', name: 'H', severity: 'danger', teaching: 'No.', critical: true, rule }]
+        },
+      },
+      'fixed delivery has critical dangers',
+    ],
+    [
       'an unknown material in an assessment task',
       { [assessmentFile]: (a) => (a.items[6].stages[0].steps[0].to = 'saw') },
       'items[6].stages[0].steps[0].to',

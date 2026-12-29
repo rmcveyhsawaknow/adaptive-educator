@@ -74,12 +74,18 @@ export function createTaskView({ item, before, openRoom, onChange }: TaskViewOpt
     if (status.textContent !== text) status.textContent = text
   }
 
-  const drawAlarm = ({ name, teaching }: NonNullable<TaskSession['alarm']>) => {
+  const drawAlarm = ({ name, teaching, critical }: NonNullable<TaskSession['alarm']>) => {
     const box = note('stop', el('b', {}, `Stop. ${name}. `), ...inlineMarkdown(teaching))
     box.tabIndex = -1
     body.replaceChildren(
       box,
-      el('p', {}, 'Nothing happened here, but this part of the task does not count any more.'),
+      el(
+        'p',
+        {},
+        critical
+          ? 'Nothing happened here, but nobody passes with this danger. You can still go on and practice.'
+          : 'Nothing happened here, but this part of the task does not count any more.',
+      ),
       button('I understand', { kind: 'main', onPress: () => session!.goOn() }),
     )
     box.focus()
@@ -96,9 +102,16 @@ export function createTaskView({ item, before, openRoom, onChange }: TaskViewOpt
         const work = new TaskSession(world, {
           procedure: item,
           unsafe: before?.unsafe,
+          dangers: before?.dangers,
           onChange() {
-            const { alarm, passed, unsafe } = work
-            if (work.touched) onChange({ type: 'task', passed, ...(unsafe.length && { unsafe }) })
+            const { alarm, passed, unsafe, dangers } = work
+            if (work.touched)
+              onChange({
+                type: 'task',
+                passed,
+                ...(unsafe.length && { unsafe }),
+                ...(dangers.length && { dangers }),
+              })
             if (!!alarm !== alarmed) {
               alarmed = !!alarm
               if (alarm) drawAlarm(alarm)
@@ -136,7 +149,9 @@ export function createTaskView({ item, before, openRoom, onChange }: TaskViewOpt
   if (before) {
     drawGoal(button('Do the task again', { onPress: () => begin().focus() }))
     status.textContent = `Your work on this task is saved. You can go on.${
-      before.unsafe?.length ? ' What was not safe does not count, also when you do the task again.' : ''
+      before.unsafe?.length || before.dangers?.length
+        ? ' What was not safe does not count, also when you do the task again.'
+        : ''
     }`
   } else begin()
 

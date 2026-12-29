@@ -63,6 +63,33 @@ test('the result names a critical step that is missing', async ({ page }) => {
   )
 })
 
+test('a critical danger is told at once, and named in the result', async ({ page }) => {
+  await disableWebGL(page)
+  await page.route('**/assessments/unit-check.json', async (route) => {
+    const assessment = await (await route.fetch()).json()
+    assessment.items.at(-1).hazards = [
+      {
+        id: 'bare',
+        name: 'Working without gloves',
+        severity: 'danger',
+        teaching: 'Put on gloves first.',
+        critical: true,
+        rule: { type: 'forbid', action: 'pick-up', target: 'fourths' },
+      },
+    ]
+    await route.fulfill({ json: assessment })
+  })
+  await toTheTask(page)
+  await act(page, 'pick-up:fourths')
+  await expect(page.locator('.item-task')).toContainText('nobody passes with this danger')
+  await press(page, 'I understand')
+  await press(page, 'Finish')
+  await press(page, 'Hand in anyway')
+  await expect(page.locator('.assessment .note')).toHaveText(
+    'You did not pass because of this danger:Working without gloves',
+  )
+})
+
 test('a learner can go on when the room of a task does not open', async ({ page }) => {
   await page.route(/study-nook\.world/, (route) => route.abort())
   await page.goto(`${DEV_URL}/#course=sample-fractions&assessment=unit-check`)

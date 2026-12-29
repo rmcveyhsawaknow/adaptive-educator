@@ -1,0 +1,808 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "take-part-check",
+  "minutes": 30,
+  "title": "Show what you can do",
+  "summary": "Twenty-four questions about groups, rules, meetings, plans and arguments.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "groups",
+      "title": "Groups and the press",
+      "domains": ["social-studies.civics.groups-and-press"],
+      "floor": 0.18
+    },
+    {
+      "id": "rules",
+      "title": "What rules are for",
+      "domains": ["social-studies.civics.purpose-of-laws"],
+      "floor": 0.18
+    },
+    {
+      "id": "judge",
+      "title": "Does the rule work?",
+      "domains": ["social-studies.civics.judge-a-policy"],
+      "floor": 0.18
+    },
+    {
+      "id": "decide",
+      "title": "Talk and decide",
+      "domains": ["social-studies.civics.talk-and-decide"],
+      "floor": 0.18
+    },
+    {
+      "id": "problems",
+      "title": "Problems and plans",
+      "domains": ["social-studies.inquiry.problems-and-levers"],
+      "floor": 0.18
+    },
+    {
+      "id": "speak",
+      "title": "Say it and test it",
+      "domains": ["social-studies.inquiry.speak-to-the-public"],
+      "floor": 0.18
+    }
+  ],
+  "items": [
+    {
+      "id": "check-which-player",
+      "type": "choice",
+      "skills": ["social-studies.civics.groups-and-press"],
+      "prompt": "Three made-up groups talk about a new airport. Which one acts as an **interest group**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The Valley Times” asks both sides and prints the answers.",
+          "feedback": "It reports. What does it want for itself?"
+        },
+        {
+          "id": "b",
+          "text": "“The Forward League” puts up five people for the town council.",
+          "feedback": "It wants to win seats. Who does that?"
+        },
+        {
+          "id": "c",
+          "text": "“Quiet Skies” asks lawmakers to vote against the airport."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which group wants just one thing, and does not run for office?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has one cause, and it tries to win over those who decide.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-match-duty",
+      "type": "match",
+      "skills": ["social-studies.civics.groups-and-press"],
+      "prompt": "Match each player with a *duty* that it has.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "a citizen",
+          "right": "to find out about the question before voting"
+        },
+        {
+          "id": "p2",
+          "left": "a party",
+          "right": "to say what it will do if it wins"
+        },
+        {
+          "id": "p3",
+          "left": "the press",
+          "right": "to check a story before it is printed"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which duty goes with which kind of power?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each kind of power comes with its own duty.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-union-life",
+      "type": "choice",
+      "skills": ["social-studies.civics.groups-and-press"],
+      "prompt": "(The place and the people are made up.) After long talks, a union and a hotel agree on two days off each week. How does this shape lives outside of the hotel?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Families and clubs can plan for days on which people are free."
+        },
+        {
+          "id": "b",
+          "text": "It does not, because the deal is only about the hotel.",
+          "feedback": "What do the workers do on their days off?"
+        },
+        {
+          "id": "c",
+          "text": "Everybody else in the town now gets two days off by law, too.",
+          "feedback": "A deal is not a law for the whole town."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who else has more time with these workers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What one group wins can change how a whole town lives.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-press-limit",
+      "type": "choice",
+      "skills": ["social-studies.civics.groups-and-press"],
+      "prompt": "A free press can print hard stories about leaders. Why is this right **not** a right to print anything at all?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The government has to read each story first and say that it is good.",
+          "feedback": "That would not be a free press."
+        },
+        {
+          "id": "b",
+          "text": "False stories that harm a person can be taken to court."
+        },
+        {
+          "id": "c",
+          "text": "Only stories about sports are free.",
+          "feedback": "The right covers the news of all kinds."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What can a person do who has been harmed by a lie?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Freedom of the press protects the search for truth. It does not protect harmful lies about a person.",
+      "difficulty": 1.45,
+      "sources": ["ny-press"]
+    },
+    {
+      "id": "check-constitution-job",
+      "type": "choice",
+      "skills": ["social-studies.civics.purpose-of-laws"],
+      "prompt": "What is a job of a constitution, but not of a normal law?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to set the speed limit on a road",
+          "feedback": "That changes from road to road."
+        },
+        {
+          "id": "b",
+          "text": "to say when each park in a town opens and when it closes",
+          "feedback": "A town can decide this."
+        },
+        {
+          "id": "c",
+          "text": "to say who may make laws, and what no law may do"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which rule stands above the others?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It holds the rules for the rules.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-bird-treaty",
+      "type": "choice",
+      "skills": ["social-studies.civics.purpose-of-laws"],
+      "prompt": "(The place and the people are made up.) Geese spend the summer in Norda and the winter in Suda. In Norda, a law protects them. In Suda, they are hunted, and there are fewer each year. What would help most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a much stricter law in Norda",
+          "feedback": "They are safe there already."
+        },
+        {
+          "id": "b",
+          "text": "a treaty between Norda and Suda"
+        },
+        {
+          "id": "c",
+          "text": "a new constitution for Suda",
+          "feedback": "It would take long, and it is not about geese. What is missing?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where does the law of Norda end?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The problem crosses a border, so the two need a promise to each other.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-treaty-effect",
+      "type": "choice",
+      "skills": ["social-studies.civics.purpose-of-laws"],
+      "prompt": "The ozone treaty of 1987 has had an effect that you can measure. Which one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Almost all of the harmful gases are no longer made."
+        },
+        {
+          "id": "b",
+          "text": "The hole over Antarctica closed within a year.",
+          "feedback": "It will take until the 2060s."
+        },
+        {
+          "id": "c",
+          "text": "Most countries have left the treaty again.",
+          "feedback": "Every country has joined it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What did the countries promise?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "About 99 percent of the substances have been phased out, and the ozone layer is getting better.",
+      "difficulty": 0.95,
+      "sources": ["unep-ozone"]
+    },
+    {
+      "id": "check-later-law",
+      "type": "choice",
+      "skills": ["social-studies.civics.purpose-of-laws"],
+      "prompt": "Berkeley built many ramps in the 1970s. In 1990, a law was passed that asks for ramps at new crossings in the whole country. What does this tell you about how laws come about?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Laws always come first, and people follow.",
+          "feedback": "What came first here?"
+        },
+        {
+          "id": "b",
+          "text": "Cities have to wait until the country has made a law for everyone.",
+          "feedback": "Berkeley did not wait."
+        },
+        {
+          "id": "c",
+          "text": "A local idea can show that it works, and then become a law."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Put the two events in order.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Laws often have a history: people ask, a place tries, others see it, and lawmakers act.",
+      "difficulty": 1.45,
+      "sources": ["ada-toolkit", "resolution-45605"]
+    },
+    {
+      "id": "check-lunch-table",
+      "type": "choice",
+      "skills": ["social-studies.civics.judge-a-policy"],
+      "prompt": "A school wants a shorter lunch line. It can spend \\$5,000. Look at the table. Which plan fits best?",
+      "image": {
+        "src": "media/lunch-plans.svg",
+        "alt": "A table. Now: $0, 20 minutes. Two lines: $2,000, 9 minutes. New kitchen: $90,000, 6 minutes. Sign “Hurry!”: $30, 20 minutes."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "two lines"
+        },
+        {
+          "id": "b",
+          "text": "a new kitchen",
+          "feedback": "Look at its cost."
+        },
+        {
+          "id": "c",
+          "text": "a sign",
+          "feedback": "What did it change?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Check the money first. Then look at the last column.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two lines cut the wait from 20 to 9 minutes, and the cost is below \\$5,000.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-helmet-rule",
+      "type": "choice",
+      "skills": ["social-studies.civics.judge-a-policy"],
+      "prompt": "(The place and the people are made up.) A town wants fewer head injuries. It makes a rule: children must *own* a bike helmet. A year later, nine of ten own one, but the hospital sees as many injuries as before. What is the best judgment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The rule works very well, because nine of ten children own a helmet.",
+          "feedback": "Was this the purpose?"
+        },
+        {
+          "id": "b",
+          "text": "The rule is followed, but owning a helmet is not wearing it."
+        },
+        {
+          "id": "c",
+          "text": "Helmets do not protect anyone.",
+          "feedback": "You can’t tell from this. Were they worn?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did the town want to be lower?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Judge a rule by what it was meant to change, and look for the reason when it does not.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-side-effect",
+      "type": "choice",
+      "skills": ["social-studies.civics.judge-a-policy"],
+      "prompt": "(The place and the people are made up.) A city makes parking downtown cost more, to get cleaner air. The air gets better. But cooks who work late, when no bus runs, now pay \\$90 a month. What should the city do next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because the purpose has been reached.",
+          "feedback": "Who pays for it?"
+        },
+        {
+          "id": "b",
+          "text": "End the policy and never talk about it again.",
+          "feedback": "Then the air gets worse again."
+        },
+        {
+          "id": "c",
+          "text": "Keep the policy, and look for a fair way for people who work late."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What was done when ramps made it harder for blind people?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A policy can reach its purpose and still hurt a group. Then it should be mended.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-right-measure",
+      "type": "choice",
+      "skills": ["social-studies.civics.judge-a-policy"],
+      "prompt": "(The place and the people are made up.) A library drops its late fees “so that more families borrow books.” Which numbers would you compare?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how many families borrow books, before and after"
+        },
+        {
+          "id": "b",
+          "text": "how much money the library has lost since it dropped the fees",
+          "feedback": "That is a cost. It matters, but what was the purpose?"
+        },
+        {
+          "id": "c",
+          "text": "how many books the library owns",
+          "feedback": "This has nothing to do with the fees."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What should go up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You measure the purpose first. Then you can weigh it against the costs.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-behind",
+      "type": "choice",
+      "skills": ["social-studies.civics.talk-and-decide"],
+      "prompt": "(The place and the people are made up.) A baker says: “No street party on our street!” Later he says: “On that day, no one can get to my store.” What is his *interest*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He dislikes music.",
+          "feedback": "Did he say so?"
+        },
+        {
+          "id": "b",
+          "text": "He needs his customers."
+        },
+        {
+          "id": "c",
+          "text": "He wants to move away.",
+          "feedback": "He wants to sell his bread there."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does he lose on that day?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Now the group can look for a plan that brings customers to his store, such as a stand at the party.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-few-rights",
+      "type": "choice",
+      "skills": ["social-studies.civics.talk-and-decide"],
+      "prompt": "A school council votes 28 to 2: students who came to the school this year may not speak in meetings. Which idea does this break most clearly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "majority rule, since only 28 of 30 agreed",
+          "feedback": "28 is far more than half. So what is wrong?"
+        },
+        {
+          "id": "b",
+          "text": "honesty, since somebody must have told a lie",
+          "feedback": "Did anyone lie? Who loses something here?"
+        },
+        {
+          "id": "c",
+          "text": "equality, since each voice should count"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who can’t speak any more, and why?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Even a large majority may not take the voice of others away.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-fit-way",
+      "type": "choice",
+      "skills": ["social-studies.civics.talk-and-decide"],
+      "prompt": "(The place and the people are made up.) A village has to decide where a new school will stand for the next 60 years. There is a year to decide. Which way fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "many meetings, then a vote that needs more than a bare half"
+        },
+        {
+          "id": "b",
+          "text": "the mayor decides today",
+          "feedback": "It will stand for 60 years. Is there a hurry?"
+        },
+        {
+          "id": "c",
+          "text": "the first person in line decides",
+          "feedback": "Does this give each voice the same weight?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How long will they live with it? How much time is there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It touches everyone, and it is hard to undo. So it is worth the time, and it should have broad support.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-jury-assembly",
+      "type": "choice",
+      "skills": ["social-studies.civics.talk-and-decide"],
+      "prompt": "How do a jury in the US and a citizens’ assembly in Ireland *differ*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All jurors have to agree on a verdict. The assembly votes and gives advice."
+        },
+        {
+          "id": "b",
+          "text": "Jurors are picked for being experts. The members of the assembly are picked because they are famous.",
+          "feedback": "Both are ordinary people. What must each group get to at the end?"
+        },
+        {
+          "id": "c",
+          "text": "A jury only gives advice. The word of the assembly is law.",
+          "feedback": "It is the other way around. Who has to follow the assembly?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens with the result of each group?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A verdict can take away a person’s freedom, so all jurors must agree. The assembly helps the parliament to think, and the parliament decides.",
+      "difficulty": 1.45,
+      "sources": ["annenberg-jury", "ireland-ca"]
+    },
+    {
+      "id": "check-regional",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "Smoke from forest fires makes people cough in three states. What size does this problem have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "local",
+          "feedback": "Is it only in one place?"
+        },
+        {
+          "id": "b",
+          "text": "regional"
+        },
+        {
+          "id": "c",
+          "text": "global",
+          "feedback": "Is it all over the world?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many states? How many continents?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is larger than one place, but it does not touch the whole world.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-cause-choice",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "(The place and the people are made up.) At one school, many students are late on Mondays. The bus company has fewer buses on Mondays. Which cause can be changed best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that Monday comes after Sunday",
+          "feedback": "No one can change this."
+        },
+        {
+          "id": "b",
+          "text": "that students live far away",
+          "feedback": "They would have to move."
+        },
+        {
+          "id": "c",
+          "text": "how many buses run on Mondays"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one did someone decide?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a decision of the company, so someone can talk with the company about it.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-levers",
+      "type": "multi",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "A class of 11-year-olds wants a safer bus stop. Which steps fit what they are able to do, and are safe? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "write to the town and add photos taken from the sidewalk"
+        },
+        {
+          "id": "b",
+          "text": "stop the cars on the road themselves",
+          "feedback": "That is dangerous. Who may stop traffic?"
+        },
+        {
+          "id": "c",
+          "text": "ask parents and neighbors to sign a petition"
+        },
+        {
+          "id": "d",
+          "text": "build a new road by summer",
+          "feedback": "What would this take?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which ones could you begin tomorrow without danger?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both are safe and allowed, and they reach the people who decide.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-plan-goal",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.problems-and-levers"],
+      "prompt": "(The place and the people are made up.) A group plans: “We want less waste at lunch. On May 1, we will hang up posters.” In June, no one knows if it helped. What should have been part of the plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "weighing the waste before and after"
+        },
+        {
+          "id": "b",
+          "text": "more colorful posters",
+          "feedback": "Would this tell them if it helped?"
+        },
+        {
+          "id": "c",
+          "text": "a later date",
+          "feedback": "Would they know more then?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would you have to know to say “It helped”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without a number from before, you can’t see a change.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-explain",
+      "type": "order",
+      "skills": ["social-studies.inquiry.speak-to-the-public"],
+      "prompt": "Put this explanation in order: why does a road get holes in winter?",
+      "entries": [
+        {
+          "id": "crack",
+          "text": "Water runs into a thin crack in the road."
+        },
+        {
+          "id": "freeze",
+          "text": "The water freezes. Ice needs more room than water."
+        },
+        {
+          "id": "push",
+          "text": "The ice pushes the crack wider."
+        },
+        {
+          "id": "hole",
+          "text": "Cars break off the loose edges, and there is a hole."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What has to be in the crack before anything can freeze?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each step leads to the next. If one is missing or out of place, the listener can’t follow.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-other-side",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.speak-to-the-public"],
+      "prompt": "(The place and the people are made up.) You ask for a dog park. Someone says: “It will smell.” Which answer makes your argument stronger?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“No, it won’t. Dogs do not smell, and I don’t know who told you that.”",
+          "feedback": "Why not? Give a reason."
+        },
+        {
+          "id": "b",
+          "text": "“You just hate dogs.”",
+          "feedback": "This is about the person."
+        },
+        {
+          "id": "c",
+          "text": "“That can happen. So we need bins, and a team that empties them.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one solves the problem that was named?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It takes the worry seriously and offers a way to deal with it.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-audience",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.speak-to-the-public"],
+      "prompt": "You want a bike rack at the library. The facts stay the same. Which first sentence fits the **director** of the library best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“It costs \\$300, and two parents will put it up.”"
+        },
+        {
+          "id": "b",
+          "text": "“Bikes are the best thing in the world, and I love mine very much!”",
+          "feedback": "Is this what a director needs to know?"
+        },
+        {
+          "id": "c",
+          "text": "“Everybody knows that you need one.”",
+          "feedback": "Who is “everybody”? What will the director ask first?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the director have to take care of?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A director has to think about money and work. This sentence answers both at once.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-two-ways",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.speak-to-the-public"],
+      "prompt": "“Either we cut down the old oak, or children will get hurt.” What is the best way to test this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask how old the speaker is.",
+          "feedback": "This is about the person."
+        },
+        {
+          "id": "b",
+          "text": "Ask if there is a third way, such as cutting only the dead branches."
+        },
+        {
+          "id": "c",
+          "text": "Agree and cut it down, because the safety of children always comes first.",
+          "feedback": "Safety matters. But are these the only two ways?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What else could be done with the tree?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sentence allows only two ways. Often, there are more.",
+      "difficulty": 1.45
+    }
+  ]
+}

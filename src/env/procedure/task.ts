@@ -22,6 +22,8 @@ export interface TaskOptions {
   procedure: Procedure
   /** Steps that were dangerous in an earlier try. They earn nothing in this one either. */
   unsafe?: readonly string[]
+  /** Critical hazards that stopped the learner in an earlier try. */
+  dangers?: readonly string[]
   /** The learner did something that counts, or a hazard stopped or let go of the work. */
   onChange?: () => void
 }
@@ -50,6 +52,7 @@ export class TaskSession {
   readonly #looks = new Map<string, string[]>()
   #lookedAt: string | undefined
   readonly #unsafe: Set<string>
+  readonly #dangers: Set<string>
   /** A setting counts when the learner goes on, so that sliding through the right value does not. */
   #setting: { steps: Step[]; unit: string; property?: string } | undefined
   readonly #beyond = new Set<string>()
@@ -59,7 +62,7 @@ export class TaskSession {
   #touched = false
   readonly #detach: () => void
 
-  constructor(world: World, { procedure, unsafe = [], onChange = () => {} }: TaskOptions) {
+  constructor(world: World, { procedure, unsafe = [], dangers = [], onChange = () => {} }: TaskOptions) {
     this.#world = world
     this.#hazards = procedure.hazards
     this.#onChange = onChange
@@ -67,6 +70,7 @@ export class TaskSession {
     this.#steps = procedure.stages.flatMap(({ steps }) => steps)
     this.#checks = new StepChecks(world, this.#steps, procedure.materials, this.#proofs.lapsed)
     this.#unsafe = new Set(unsafe)
+    this.#dangers = new Set(dangers)
     for (const hazard of this.#hazards) if (this.#checks.isBeyond(hazard)) this.#beyond.add(hazard.id)
     // Nobody has to touch what is right already.
     for (const step of this.#steps) if (this.#isRightFromTheStart(step)) this.#passed.add(step.id)
@@ -128,6 +132,11 @@ export class TaskSession {
     return [...this.#unsafe]
   }
 
+  /** Ids of the critical hazards that stopped the learner. They decide that the assessment is not passed. */
+  get dangers(): string[] {
+    return [...this.#dangers]
+  }
+
   goOn(): void {
     this.#alarm = undefined
     this.#onChange()
@@ -142,13 +151,15 @@ export class TaskSession {
     const place = this.#world.placeOf(deed.target)
     this.#from.set(deed.target, place.at === 'on' ? place.id : undefined)
     const wasDone = (id: string) => this.#passed.has(id) && !this.#proofs.lapsed.has(id)
-    const hazard = this.#hazards.find((candidate) => this.#checks.isUnsafe(candidate, deed, wasDone))
+    const found = this.#hazards.filter((candidate) => this.#checks.isUnsafe(candidate, deed, wasDone))
+    // One deed can be dangerous in several ways. The learner reads about one, and none that is critical is missed.
+    const [hazard] = [...found.filter(({ critical }) => critical), ...found]
     if (!hazard) return null
-    const { rule } = hazard
-    this.#stop(
-      hazard,
-      rule.type === 'require-before' ? [rule.before] : this.#matching(deed).map(({ id }) => id),
-    )
+    for (const one of new Set([hazard, ...found.filter(({ critical }) => critical), found[0]!]))
+      this.#stop(
+        one,
+        one.rule.type === 'require-before' ? [one.rule.before] : this.#matching(deed).map(({ id }) => id),
+      )
     this.#onChange()
     return { message: `Stop. ${hazard.name}. ${speakable(hazard.teaching)}`, unsafe: true }
   }
@@ -199,6 +210,7 @@ export class TaskSession {
   #stop(hazard: Hazard, steps: string[]) {
     this.#touched = true
     this.#alarm ??= hazard
+    if (hazard.critical) this.#dangers.add(hazard.id)
     this.#warning = undefined
     // Something dangerous that is no part of a step costs the one the learner was at. A critical step decides
     // about the whole assessment, so it only pays for a danger of its own.
@@ -260,7 +272,8 @@ export class TaskSession {
     // Looking around the room and getting ready is not an answer yet. A part of a study model is, see #look.
     if (matching.length || (!PREPARING.has(deed.action) && !(deed.action === 'place' && !deed.to)))
       this.#touched = true
-    for (const hazard of this.#hazards) {
+    // The learner reads about one of them, so a critical one comes first.
+    for (const hazard of [...this.#hazards].sort((a, b) => +!!b.critical - +!!a.critical)) {
       if (!this.#checks.isBeyond(hazard)) this.#beyond.delete(hazard.id)
       else if (!this.#beyond.has(hazard.id)) {
         this.#beyond.add(hazard.id)
