@@ -723,6 +723,40 @@ describe('the lab of Long division, decimals and shared factors', () => {
   })
 })
 
+describe('the lab of A closer look at stories', () => {
+  const lab = () => startLab('look-closer-at-stories', 'sort-two-tales')
+
+  it('does not take a card from one tale for both tales', async () => {
+    const { session, upTo, act, attempt } = await lab()
+    upTo('put-stick')
+    act('both', 'place', 'friends')
+    expect(session.isDone('put-stick')).toBe(false)
+    expect(session.feedback).toMatchObject({
+      kind: 'miss',
+      text: expect.stringMatching(/in one of them, or in both/),
+    })
+    act('friends', 'pick-up')
+    attempt('put-stick')
+    attempt('put-friends')
+    expect(session.isDone('put-stick')).toBe(true)
+    expect(session.isDone('put-friends')).toBe(true)
+  })
+
+  it('asks for the line that proves it when another line is marked', async () => {
+    const { session, upTo, act, attempt } = await lab()
+    upTo('mark-proud')
+    act('highlighter', 'pick-up')
+    act('line-word', 'mark', 'highlighter')
+    expect(session.isDone('mark-proud')).toBe(false)
+    expect(session.feedback?.kind).toBe('miss')
+    expect(session.result).toBeFalsy()
+    act('line-word', 'mark', 'highlighter')
+    attempt('mark-proud')
+    attempt('mark-friends')
+    expect(session.result).toBeTruthy()
+  })
+})
+
 describe('the lab of Read for meaning', () => {
   const lab = () => startLab('read-for-meaning', 'evidence-chart')
 
