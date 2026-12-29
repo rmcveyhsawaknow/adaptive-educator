@@ -1,7 +1,7 @@
 # Review of First circuits
 
 - Verdict: passed
-- Fingerprint: ee0eb42e4e68226e
+- Fingerprint: 5536e612f542f250
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: The test now needs at least one right answer in each skill. New: model answers. The lab no longer says that both bulbs are dim. It says that each one is dimmer than one bulb alone, which is what the lab shows. Every new number and answer was worked out again. Every lesson, the lab and the test were played to the end in 3D, and in flat view with the keyboard. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/252#issuecomment-8173204897).
