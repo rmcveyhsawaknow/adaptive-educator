@@ -1,0 +1,277 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "put-a-number-on-it",
+  "title": "Put a number on it",
+  "summary": "Use shares to show that a trait helps, and tell it from chance.",
+  "skills": ["science.life.trait-advantage"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-four",
+        "type": "choice",
+        "skills": ["science.life.four-facts"],
+        "prompt": "Which of these must be true so that a helpful trait can become more common?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is passed on to the young."
+          },
+          {
+            "id": "b",
+            "text": "Each animal wants to have it.",
+            "feedback": "Wanting changes nothing in the genes."
+          },
+          {
+            "id": "c",
+            "text": "It helps in every place on Earth.",
+            "feedback": "It only has to help where the animals live."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do the young have to get?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What is not passed on is gone when the animal dies.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Sticky toes",
+      "body": "Green lizards called anoles live on small islands off the coast of Florida. When brown anoles from Cuba moved in, the green ones were pushed up into the trees. Within 15 years, their toe pads had become larger, with more of the sticky scales that hold on to smooth twigs. That is a claim about a *group*. So the evidence has to be numbers about a group.",
+      "sources": ["anoles"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Before and after a storm",
+      "image": {
+        "src": "media/toe-table.svg",
+        "alt": "Made-up table of lizards. Large toe pads: 60 before the storm, 45 after it. Small toe pads: 140 before, 35 after."
+      },
+      "body": "Here is a made-up group of 200 lizards on one island. A storm comes. Who holds on? More lizards with large pads are left: 45 against 35. But this is not a fair way to compare, because there were many more small-padded ones to begin with."
+    },
+    {
+      "id": "rate",
+      "type": "text",
+      "title": "Compare shares, not counts",
+      "body": "Ask for the **share that survived** in each kind.\n\n- Large pads: 45 of 60 are left. 45 ÷ 60 = 0.75, so 75 percent.\n- Small pads: 35 of 140 are left. 35 ÷ 140 = 0.25, so 25 percent.\n\nNow the advantage is clear. A lizard with large pads was three times as likely to get through the storm."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "What it does to the group",
+      "problem": "Use the same table. What share of the *whole group* had large pads before the storm, and what share after it?",
+      "work": [
+        "Before: 60 of 200. 60 ÷ 200 = 30 percent.",
+        "After the storm, 45 + 35 = 80 lizards are left.",
+        "45 of 80 have large pads. 45 ÷ 80 ≈ 56 percent."
+      ],
+      "answer": "The share rose from 30 to about 56 percent in one storm. If the young are like their parents, the next generation starts from there."
+    },
+    {
+      "id": "chance",
+      "type": "text",
+      "title": "Trait or luck?",
+      "body": "Could it be luck? With 4 lizards, yes. With 200, a gap between 75 and 25 percent is very unlikely by chance alone. Three questions help you to judge:\n\n- Is the group *large*?\n- Is the gap *large*?\n- Does it happen *again* in other places or years?\n\nThe more often you can say yes, the stronger the evidence."
+    },
+    {
+      "id": "hills",
+      "type": "image",
+      "title": "When a hill moves",
+      "image": {
+        "src": "media/two-hills.svg",
+        "alt": "Two rows of bars, 100 birds each, beak depth 8 to 14 mm. Before: 2, 8, 18, 28, 22, 14, 8. Next generation: 8, 18, 30, 24, 13, 6, 1."
+      },
+      "body": "Beaks are not just large or small. They have all sizes. Then you look at the whole hill of bars. (These numbers are made up, but the finches of 2004 showed the same kind of shift.) Before, the bar at 11 mm is the highest. In the next generation, it is the one at 10 mm. The whole hill has moved to the left.",
+      "sources": ["grants"]
+    },
+    {
+      "id": "try-rate",
+      "type": "check",
+      "title": "Work out the advantage",
+      "item": {
+        "id": "survive-share",
+        "type": "numeric",
+        "skills": ["science.life.trait-advantage"],
+        "prompt": "Of 80 dark beetles, 60 survive the winter. Of 200 light beetles, 90 survive. By how many percentage points is the share of dark ones that survive higher? (Made-up numbers.)",
+        "answer": 30,
+        "unit": "percentage points",
+        "hints": [
+          {
+            "text": "Work out the share for each kind first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Dark: 60 ÷ 80 = 75 percent. Light: 90 ÷ 200 = 45 percent. 75 − 45 = 30.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "survive-one",
+          "type": "numeric",
+          "skills": ["science.life.trait-advantage"],
+          "prompt": "Of 50 snails with thick shells, 40 are left after the crabs have come. What percent survived? (Made-up numbers.)",
+          "answer": 80,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Divide those that are left by those at the start.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "40 ÷ 50 = 0.8, so 80 percent.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "new-share",
+          "type": "numeric",
+          "skills": ["science.life.trait-advantage"],
+          "prompt": "A group has 40 spotted and 160 plain fish. A bird comes. 75 percent of the spotted ones and 25 percent of the plain ones survive. What percent of the fish that are left have spots? Round to a whole number. (Made-up numbers.)",
+          "answer": 43,
+          "tolerance": 0.5,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How many of each kind are left? Then divide by all that are left.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "30 spotted and 40 plain fish are left. 30 ÷ 70 ≈ 43 percent.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-hill",
+      "type": "check",
+      "title": "Read the hills",
+      "item": {
+        "id": "read-hills",
+        "type": "choice",
+        "skills": ["science.life.trait-advantage"],
+        "prompt": "Look at the two rows of bars. (Made-up numbers.) What do they show?",
+        "image": {
+          "src": "media/two-hills.svg",
+          "alt": "Two rows of bars, 100 birds each, beak depth 8 to 14 mm. Before: 2, 8, 18, 28, 22, 14, 8. Next generation: 8, 18, 30, 24, 13, 6, 1."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "All birds with a beak of 14 mm lost 4 mm of it during the drought.",
+            "feedback": "No bird’s beak shrank."
+          },
+          {
+            "id": "b",
+            "text": "Large beaks were an advantage in this drought.",
+            "feedback": "Then the hill would move to the right."
+          },
+          {
+            "id": "c",
+            "text": "Smaller beaks became more common, but there is still a wide mix."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look for the highest bar in each row. And how wide is each hill?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The hill moved to the left, and it is about as wide as before.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "read-top",
+          "type": "choice",
+          "skills": ["science.life.trait-advantage"],
+          "prompt": "Look at the two rows of bars. (Made-up numbers.) How many of the 100 birds had a beak of *13 mm or more* before the drought, and how many in the next generation?",
+          "image": {
+            "src": "media/two-hills.svg",
+            "alt": "Two rows of bars, 100 birds each, beak depth 8 to 14 mm. Before: 2, 8, 18, 28, 22, 14, 8. Next generation: 8, 18, 30, 24, 13, 6, 1."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "22 before, and 7 after"
+            },
+            {
+              "id": "b",
+              "text": "14 before, and 6 after",
+              "feedback": "Add the bar at 14 mm, too."
+            },
+            {
+              "id": "c",
+              "text": "7 before, and 22 after",
+              "feedback": "It is the other way around."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Add the last two bars in each row.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Before: 14 + 8 = 22. After: 6 + 1 = 7.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "no-advantage",
+          "type": "choice",
+          "skills": ["science.life.trait-advantage"],
+          "prompt": "In a flood, 48 of 60 brown mice and 80 of 100 gray mice survive. (Made-up numbers.) What follows?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Gray is an advantage, because more gray mice are left.",
+              "feedback": "Compare the shares, not the counts."
+            },
+            {
+              "id": "b",
+              "text": "Neither color was an advantage in this flood."
+            },
+            {
+              "id": "c",
+              "text": "Brown is an advantage, because only 12 brown mice died.",
+              "feedback": "There were fewer brown mice to begin with."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Work out both shares.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "48 ÷ 60 = 80 percent, and 80 ÷ 100 = 80 percent. The shares are equal.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "What is missing?",
+      "problem": "A friend says: “After the frost, 30 long-haired and 50 short-haired caterpillars were left. So short hair helps against frost.” What do you have to ask? Make up numbers that would show the *opposite*. Think first. Then open the answer and compare.",
+      "work": ["What is missing in this sentence?", "How many could there have been before?"],
+      "answer": "One answer: “I need to know how many of each kind there were before. If there were 40 long-haired ones and 200 short-haired ones, then 75 percent of the long-haired and only 25 percent of the short-haired ones survived. Then long hair was the advantage.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you can measure an advantage. Next, follow one over 30 years, on a road in Nebraska."
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "four-facts",
+  "title": "Four facts that lead to change",
+  "summary": "Explain a change in a group of animals from four facts.",
+  "skills": ["science.life.four-facts"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-selection",
+        "type": "choice",
+        "skills": ["science.life.natural-selection"],
+        "prompt": "After a few years, most moths in a sooty wood were dark. What had happened?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each moth had turned dark in its lifetime, so that it could hide better.",
+            "feedback": "A grown moth keeps its color."
+          },
+          {
+            "id": "b",
+            "text": "Birds had eaten more of the light ones, so more dark ones had young."
+          },
+          {
+            "id": "c",
+            "text": "The soot had colored the eggs.",
+            "feedback": "Soot does not change genes."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who was left to have young?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Dark moths were harder to see. More of them lived and had young, and their young were dark, too.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A dry year",
+      "body": "In 2004, there was hardly any rain on the small island of Daphne in the Galápagos. At the start of that year, about 235 medium ground finches lived there. A year later, there were 83. And the young of those that were left had smaller beaks. No bird had tried to change. So what made the beaks of the group smaller?",
+      "sources": ["grants"]
+    },
+    {
+      "id": "beak",
+      "type": "scene",
+      "title": "A tool that you are born with",
+      "cue": "focus",
+      "target": "finch-head",
+      "model": "finch-head",
+      "view": "cutaway",
+      "step": "bite",
+      "body": "This is the head of such a finch, cut open. A bird with a deep beak can crack hard seeds with spines. The red muscle pulls the lower beak up, and the shell breaks. A small beak can’t do this. But a small beak has a good side as well: it is quick with small, soft seeds.",
+      "sources": ["beaks", "stress"]
+    },
+    {
+      "id": "fact-one",
+      "type": "text",
+      "title": "Too many young",
+      "body": "**Fact 1: There are more young than can live.** Say that a pair of finches has 8 young, and then the parents die. If all of the young lived and did the same, each generation would be four times as large as the one before."
+    },
+    {
+      "id": "grow",
+      "type": "image",
+      "title": "What if all of them lived?",
+      "image": {
+        "src": "media/too-many.svg",
+        "alt": "Bars for the number of birds if all young lived. Start: 2. Generation 1: 8. Generation 2: 32. Generation 3: 128. Generation 4: 512."
+      },
+      "body": "After four generations, 2 birds would have become 512. After ten, there would be more than two million. But no island is full of finches. So most young birds die before they have young of their own."
+    },
+    {
+      "id": "fact-two",
+      "type": "text",
+      "title": "Different birds, few seeds",
+      "body": "**Fact 2: They differ, and part of the difference is in the genes.** Changes in DNA make new versions of genes. Mixing in each egg and sperm cell makes new combinations. So some finches grow deeper beaks than others, and their young tend to have deep beaks, too.\n\n**Fact 3: What they need is limited.** In a dry year, few plants make seeds. The birds compete for them."
+    },
+    {
+      "id": "fact-four",
+      "type": "text",
+      "title": "Who gets through?",
+      "body": "**Fact 4: Some traits help more than others, here and now.** In 2004, there was a second player on the island: about 150 *large* ground finches. They were better at eating the big seeds with spines. So the big seeds ran out. Medium finches with large beaks starved more often than those with small beaks, which could live on small seeds. The small-beaked birds had more young.",
+      "sources": ["grants"]
+    },
+    {
+      "id": "so",
+      "type": "text",
+      "title": "The change follows",
+      "body": "Put the four facts together, and the change has to follow. More birds with small beaks are left. They pass on their versions of the genes. In the next generation, small beaks are more common. This is **natural selection**. An **adaptation** is a trait that has become common because it helped in this way.\n\nLook at what did *not* happen: no single bird changed its beak. The *group* changed, because its members were not equally likely to have young."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Mice on a beach",
+      "problem": "Some mice on a pale beach have pale fur, and others have dark fur. Owls hunt there at night. Use the four facts to explain why most mice there will be pale after many generations.",
+      "work": [
+        "More young: the mice have more young than the beach can feed.",
+        "Differences in the genes: fur color is passed on.",
+        "Limited: there are few hiding places and little food.",
+        "Who gets through: owls see dark mice more easily on pale sand."
+      ],
+      "answer": "Pale mice live longer on average and have more young. Their young are mostly pale. So the share of pale mice grows with each generation."
+    },
+    {
+      "id": "try-missing",
+      "type": "check",
+      "title": "Find the gap",
+      "item": {
+        "id": "missing-fact",
+        "type": "choice",
+        "skills": ["science.life.four-facts"],
+        "prompt": "A student writes: “Rabbits have many young. Food is short. Some rabbits are faster. The faster ones escape the fox more often and have more young. So the group gets faster.” Which fact is missing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "that rabbits have many more young than can live",
+            "feedback": "It is in the first sentence."
+          },
+          {
+            "id": "b",
+            "text": "that food is limited",
+            "feedback": "It is in the second sentence."
+          },
+          {
+            "id": "c",
+            "text": "that speed is passed on in the genes"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What must be true of the young of the fast ones?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If speed were not passed on, the young of fast rabbits would be no faster than the others.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "which-fact",
+          "type": "choice",
+          "skills": ["science.life.four-facts"],
+          "prompt": "“A codfish lays millions of eggs, but the number of cod does not grow each year.” Which of the four facts does this show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "There are more young than can live."
+            },
+            {
+              "id": "b",
+              "text": "The young differ in their genes.",
+              "feedback": "The sentence says nothing about differences."
+            },
+            {
+              "id": "c",
+              "text": "Some traits help more than others.",
+              "feedback": "The sentence names no trait."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What must happen to most of the eggs?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Most of the young die before they have young of their own.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "cut-tails",
+          "type": "choice",
+          "skills": ["science.life.four-facts"],
+          "prompt": "Someone cuts the tails of mice for 20 generations. The young are still born with long tails. Which fact explains this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mice have too few young in each litter for any change to show.",
+              "feedback": "They have many."
+            },
+            {
+              "id": "b",
+              "text": "The difference was made by a knife, and it is not in the genes."
+            },
+            {
+              "id": "c",
+              "text": "Twenty generations are never enough for any change.",
+              "feedback": "For some traits, they are."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does the difference between the mice come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only what is in the genes of egg and sperm is passed on. A cut does not change them.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-better",
+      "type": "check",
+      "title": "Say it better",
+      "item": {
+        "id": "better-sentence",
+        "type": "choice",
+        "skills": ["science.life.four-facts"],
+        "prompt": "“The finches made their beaks smaller because there were only small seeds left.” Which sentence says it better?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The finches needed small beaks, so their genes changed to give small beaks to all of their young.",
+            "feedback": "A need does not change genes."
+          },
+          {
+            "id": "b",
+            "text": "More small-beaked finches lived and had young, so small beaks became more common."
+          },
+          {
+            "id": "c",
+            "text": "The small seeds made the beak of each finch shrink over the year.",
+            "feedback": "The beak of a grown bird does not shrink from its food."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What changed: each bird, or the group?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The birds did not change. The mix of birds in the group did.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "who-changes",
+          "type": "choice",
+          "skills": ["science.life.four-facts"],
+          "prompt": "What changes by natural selection?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the body of each single animal",
+              "feedback": "It keeps the genes that it was born with."
+            },
+            {
+              "id": "b",
+              "text": "the plan that an animal has for the bodies of its young",
+              "feedback": "No animal can plan its genes."
+            },
+            {
+              "id": "c",
+              "text": "the share of a trait in a group, over generations"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Think of the finches: did one bird change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Single animals live or die, and have more or fewer young. The group changes.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "same-beaks",
+          "type": "choice",
+          "skills": ["science.life.four-facts"],
+          "prompt": "On an island, all finches have exactly the same genes for their beaks. Then a drought comes, and half of them die. What will the beaks of the next generation be like?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the same as before, because there is no difference to pass on"
+            },
+            {
+              "id": "b",
+              "text": "smaller, because a drought always leads to smaller beaks in the end",
+              "feedback": "In another year, larger beaks helped. And here all are the same."
+            },
+            {
+              "id": "c",
+              "text": "larger, because only the strongest birds were left",
+              "feedback": "They all have the same genes for the beak."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What could the birds that are left pass on that the others did not have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without differences in the genes, it does not matter for the beaks who dies.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "A spray that stopped working",
+      "problem": "A gardener uses the same spray against aphids each week. At first, nearly all of them die. After a year, the spray hardly works. Explain it with all four facts. Think first. Then open the answer and compare.",
+      "work": ["Which aphids were left after the first spray?", "What did they pass on?"],
+      "answer": "One answer: “Aphids have far more young than can live. They differ in their genes, and by chance a few can stand the spray. Plants and safe places are limited, and the spray kills most of the others. So those that can stand it have most of the young, and their young can stand it, too. After many generations, most aphids can.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "“Helps more” is easy to say. In the next lesson, you will put a number on it."
+    }
+  ]
+}

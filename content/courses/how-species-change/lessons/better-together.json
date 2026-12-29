@@ -1,0 +1,315 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "better-together",
+  "title": "Better together?",
+  "summary": "Judge the evidence that living in a group helps an animal to survive.",
+  "skills": ["science.life.group-living"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-outcomes",
+        "type": "choice",
+        "skills": ["science.life.new-place-new-odds"],
+        "prompt": "A place changes quickly. Which species has the best chances?",
+        "options": [
+          {
+            "id": "a",
+            "text": "one with few animals that are all alike",
+            "feedback": "There is little to choose from."
+          },
+          {
+            "id": "b",
+            "text": "one that lives in only one valley",
+            "feedback": "It has no other place to go."
+          },
+          {
+            "id": "c",
+            "text": "one with many animals that differ a lot"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What did selection need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Among many different animals, some may already have what the new place needs.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The price of company",
+      "body": "In the Antarctic winter, male emperor penguins stand packed together, with an egg on their feet. Living so close has a price: others push, steal and make you ill. If a behavior has a price and is still common, it probably has a benefit. But “probably” is not evidence. How could you *test* whether a group helps?"
+    },
+    {
+      "id": "penguins",
+      "type": "text",
+      "title": "Warm in a crowd",
+      "body": "**Test 1: Measure what it saves.** Scientists measured how much energy penguins used. In birds that could huddle, it was about 25 percent lower on average. A bird that eats nothing for months can live longer on its fat this way. So the evidence links the group to *staying alive*, and to an egg that hatches.",
+      "sources": ["penguins"]
+    },
+    {
+      "id": "hawks",
+      "type": "text",
+      "title": "A team of hawks",
+      "body": "**Test 2: Compare small and large groups.** Harris’s hawks live in dry parts of the Southwest. They often hunt in teams of two to six. One dives at a rabbit, and the next one takes over when the first one gets tired. A jackrabbit weighs more than twice as much as a female hawk. A study in New Mexico found that teams caught prey more often. There was even more food *for each bird*, although they had to share.",
+      "sources": ["hawks", "hawk-relay"]
+    },
+    {
+      "id": "hunts",
+      "type": "image",
+      "title": "More caught, more to share",
+      "image": {
+        "src": "media/hunts.svg",
+        "alt": "Made-up table of rabbit hunts. One hawk: 40 hunts, 4 rabbits caught. Three hawks: 40 hunts, 10 caught. Five hawks: 40 hunts, 16 caught."
+      },
+      "body": "Here is how such data can look. (These numbers are made up.) Share of hunts that worked: 1 hawk, 4 ÷ 40 = 10 percent. 3 hawks, 25 percent. 5 hawks, 40 percent. But a good test goes on: is there enough *for each one*? One rabbit for five is a fifth each."
+    },
+    {
+      "id": "experiment",
+      "type": "text",
+      "title": "Take away the bugs",
+      "body": "**Test 3: Change one thing.** Cliff swallows nest side by side, sometimes hundreds of them. In crowded colonies, there are also more *swallow bugs*, which suck blood. Scientists removed the bugs from some colonies and left others as they were. Two results came out. Birds survived better without bugs, so bugs are a real price. And birds in larger colonies survived better, *with or without* bugs. So here, the benefit of company was larger than its price.",
+      "sources": ["swallow-colonies"]
+    },
+    {
+      "id": "group-or-not",
+      "type": "text",
+      "title": "Two traps",
+      "body": "Be careful with two traps.\n\n- *Being in the same place is not yet a group.* Moths around a lamp do not help each other. In a group, the animals react to each other.\n- *Maybe good places draw crowds.* If large colonies are at the best places, the place may be the cause, and not the company. An experiment, or a comparison of like with like, can tell.\n\nAnd whether a group helps depends on the place and the season. Harris’s hawks hunt more often alone when small prey is easy to get.",
+      "sources": ["hawk-relay"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Count for each one",
+      "problem": "Use the made-up hunting data. Say that a rabbit is 10 meals. How many meals does each hawk get from 40 hunts, alone and in a team of 5?",
+      "work": [
+        "Alone: 4 rabbits × 10 meals = 40 meals for one hawk.",
+        "Team of 5: 16 rabbits × 10 meals = 160 meals for five hawks.",
+        "160 ÷ 5 = 32 meals for each."
+      ],
+      "answer": "In these data, a hawk gets *less* in a team: 32 meals instead of 40. So a higher share of successful hunts is not enough. You have to look at each animal. (In the real study, each hawk got more.)"
+    },
+    {
+      "id": "try-group-test",
+      "type": "check",
+      "title": "A fair test of company",
+      "item": {
+        "id": "best-group-test",
+        "type": "choice",
+        "skills": ["science.life.group-living"],
+        "prompt": "Does it help sheep to be in a large flock when wolves are near? Which data answer this best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the share of sheep that wolves kill in a year, in small and in large flocks on similar land"
+          },
+          {
+            "id": "b",
+            "text": "the number of sheep that wolves kill in a year in all of the large flocks of the country together",
+            "feedback": "More sheep live in large flocks. And what about small ones?"
+          },
+          {
+            "id": "c",
+            "text": "how often sheep in large flocks look at each other",
+            "feedback": "This does not say who is killed."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "You need a share, a comparison, and like with like.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It compares shares, for both sizes, and on similar land.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "group-or-crowd",
+          "type": "choice",
+          "skills": ["science.life.group-living"],
+          "prompt": "Which of these is a *group behavior*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Many snails sit on the same wet stone beside the path after the rain.",
+              "feedback": "They only like the same place."
+            },
+            {
+              "id": "b",
+              "text": "Musk oxen form a ring around their calves when wolves come."
+            },
+            {
+              "id": "c",
+              "text": "Two crabs fight over one shell.",
+              "feedback": "They compete."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "In which one do the animals act together?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The oxen react to each other and act together.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "good-place",
+          "type": "choice",
+          "skills": ["science.life.group-living"],
+          "prompt": "Gulls in large colonies raise more chicks than gulls in small ones. A critic says: “Large colonies are where the most fish are.” How can you find out who is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Count the chicks of all large colonies once more, and this time with more helpers.",
+              "feedback": "This gives the same result, and no answer."
+            },
+            {
+              "id": "b",
+              "text": "Ask whether gulls like company.",
+              "feedback": "This does not tell how many chicks they raise."
+            },
+            {
+              "id": "c",
+              "text": "Compare small and large colonies that are at equally good places for fish."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What must be the same, so that only the size of the colony differs?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If large colonies still do better, the fish are not the only cause.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-hunts",
+      "type": "check",
+      "title": "For the team, and for each one",
+      "item": {
+        "id": "each-hawk",
+        "type": "numeric",
+        "skills": ["science.life.group-living"],
+        "prompt": "Look at the table. (Made-up numbers.) A rabbit is 10 meals. How many meals does each hawk in a team of *three* get from the 40 hunts? Round to a whole number.",
+        "image": {
+          "src": "media/hunts.svg",
+          "alt": "Made-up table of rabbit hunts. One hawk: 40 hunts, 4 rabbits caught. Three hawks: 40 hunts, 10 caught. Five hawks: 40 hunts, 16 caught."
+        },
+        "answer": 33,
+        "tolerance": 0.5,
+        "unit": "meals",
+        "hints": [
+          {
+            "text": "First work out all meals. Then share them.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10 rabbits × 10 meals = 100 meals. 100 ÷ 3 ≈ 33.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "hunt-share",
+          "type": "choice",
+          "skills": ["science.life.group-living"],
+          "prompt": "Look at the table. (Made-up numbers.) What happens to the share of hunts that work, as the team grows?",
+          "image": {
+            "src": "media/hunts.svg",
+            "alt": "Made-up table of rabbit hunts. One hawk: 40 hunts, 4 rabbits caught. Three hawks: 40 hunts, 10 caught. Five hawks: 40 hunts, 16 caught."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "It rises from 10 to 25 to 40 percent."
+            },
+            {
+              "id": "b",
+              "text": "It falls, because more hawks have to share.",
+              "feedback": "The share of *hunts that work* is not the share of meat."
+            },
+            {
+              "id": "c",
+              "text": "It stays the same, because there are always 40 hunts.",
+              "feedback": "Look at the last column."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Divide the last column by 40.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4, 10 and 16 of 40 hunts are 10, 25 and 40 percent.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "swallow-both",
+          "type": "choice",
+          "skills": ["science.life.group-living"],
+          "prompt": "Look at the table. (Made-up numbers.) Which statement fits *all four* numbers?",
+          "image": {
+            "src": "media/swallow-costs.svg",
+            "alt": "Made-up table: grams gained by ten chicks in a day. Small colony: 15 without bugs, 12 with bugs. Large colony: 22 without bugs, 16 with bugs."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Bugs do no harm, because chicks in the large colony with bugs still gain 16 g.",
+              "feedback": "Compare with and without bugs in the same colony."
+            },
+            {
+              "id": "b",
+              "text": "Bugs do harm, but the large colony is better for the chicks in both cases."
+            },
+            {
+              "id": "c",
+              "text": "The large colony helps only when there are no bugs.",
+              "feedback": "Compare 16 with 12."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compare the rows, and then the columns.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "22 is more than 15, and 16 is more than 12. And bugs lower the number in both colonies.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Ask for the evidence",
+      "problem": "A documentary says: “Starlings fly in huge flocks to be safe from hawks.” Which evidence would you want to see before you believe it? Think first. Then open the answer and compare.",
+      "work": ["Which share would you measure?", "What could fool you?"],
+      "answer": "One answer: “I want to know how often a hawk catches a starling in flocks of different sizes, as a share of the birds or of the attacks. It should be counted at the same place and time of day. I would also check whether flocks have another use, such as keeping warm in the roost, because then safety would not be the only reason.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A group can be too small to go on. That nearly happened to the panthers of Florida."
+    }
+  ]
+}

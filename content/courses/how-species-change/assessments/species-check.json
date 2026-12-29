@@ -1,0 +1,880 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "species-check",
+  "minutes": 34,
+  "title": "Show what you can do",
+  "summary": "Twenty-five questions about natural selection, numbers, changing places, groups, and plans that help.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "discovery-table"
+  },
+  "parts": [
+    {
+      "id": "four-facts",
+      "title": "Four facts that lead to change",
+      "domains": ["science.life.four-facts"],
+      "floor": 0.15
+    },
+    {
+      "id": "numbers",
+      "title": "Show it with numbers",
+      "domains": ["science.life.trait-advantage"],
+      "floor": 0.15
+    },
+    {
+      "id": "places",
+      "title": "When the place changes",
+      "domains": ["science.life.new-place-new-odds"],
+      "floor": 0.15
+    },
+    {
+      "id": "groups",
+      "title": "Living in groups",
+      "domains": ["science.life.group-living"],
+      "floor": 0.15
+    },
+    {
+      "id": "plans",
+      "title": "Plans that help",
+      "domains": ["science.life.help-a-species"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "check-bite-task",
+      "type": "task",
+      "skills": ["science.life.four-facts"],
+      "prompt": "Show what lets a finch crack a hard seed.",
+      "explanation": "Half of the pull arrives at the seed: 60 N ÷ 2 = 30 N. A bird that is born with a stronger bite can live on seeds that others can’t open.",
+      "difficulty": 1.55,
+      "points": 1,
+      "sources": ["stress"],
+      "goal": "Cut the model open. Set the pull so that a force of *30 N* arrives at the seed. Only half of the pull gets there. Press Check. Then look closely at the *shell of the seed*, in the step “The seed is held”.",
+      "materials": [
+        {
+          "id": "testhead",
+          "name": "Head of a ground finch",
+          "equipment": "study-model",
+          "model": "finch-head"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the model open.",
+              "action": "set",
+              "target": "testhead",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of the settings.",
+              "stays": true
+            },
+            {
+              "id": "t-pull",
+              "instruction": "Set the pull so that 30 N arrive at the seed.",
+              "action": "set",
+              "target": "testhead",
+              "check": {
+                "type": "equals",
+                "property": "pull",
+                "value": 60
+              },
+              "feedback": "Only half of the pull arrives.",
+              "stays": true
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step “The seed is held”.",
+              "action": "set",
+              "target": "testhead",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "Read the names of the steps.",
+              "stays": true
+            },
+            {
+              "id": "t-shell",
+              "instruction": "Look closely at the shell of the seed.",
+              "action": "inspect",
+              "target": "testhead-shell",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "This is another part. Look for the brown one with spines."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-four",
+      "type": "choice",
+      "skills": ["science.life.four-facts"],
+      "prompt": "Oak trees drop thousands of acorns. Young oaks differ, and tall parents tend to have tall young. In a dense forest, light is scarce, and taller young trees get more of it. What follows for the oaks of this forest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each young oak will grow taller than its parents because it needs light.",
+          "feedback": "A need does not change the genes."
+        },
+        {
+          "id": "b",
+          "text": "Nothing, because trees can’t move.",
+          "feedback": "They do not have to move. They have young."
+        },
+        {
+          "id": "c",
+          "text": "Over generations, versions of genes for tall growth become more common."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Go through the four facts.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All four facts are there: too many young, differences in the genes, little light, and a trait that helps.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-not-passed",
+      "type": "choice",
+      "skills": ["science.life.four-facts"],
+      "prompt": "In a drought, only the fattest camels of a herd survive. They were fat because a farmer had fed them. Will the next generation be fatter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, because the difference came from the food and not from the genes."
+        },
+        {
+          "id": "b",
+          "text": "Yes, because the survivors pass on their fat.",
+          "feedback": "Fat from food is not in the genes."
+        },
+        {
+          "id": "c",
+          "text": "Yes, because a drought always makes a herd fatter in the years that come after it.",
+          "feedback": "It depends on what is passed on."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which of the four facts is missing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There was a difference, and it helped. But it is not passed on.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-one-animal",
+      "type": "choice",
+      "skills": ["science.life.four-facts"],
+      "prompt": "Which sentence describes natural selection correctly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A hare grows white fur in its first winter because it sees the snow.",
+          "feedback": "The hare does not choose its fur."
+        },
+        {
+          "id": "b",
+          "text": "Hares with white fur survived more often, so their share grew."
+        },
+        {
+          "id": "c",
+          "text": "All hares became whiter in one hard winter.",
+          "feedback": "One animal does not change like this. The group changes over generations."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which sentence is about a group and its young?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The share of a trait in the group changes, because some have more young than others.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-road-claim",
+      "type": "choice",
+      "skills": ["science.life.four-facts"],
+      "prompt": "City lizards have longer legs than forest lizards of the same species. Which test tells *best* whether this is passed on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Measure the legs of twice as many lizards in the city and in the forest.",
+          "feedback": "This makes the difference surer, but not its cause."
+        },
+        {
+          "id": "b",
+          "text": "Watch whether long legs help on walls.",
+          "feedback": "This tells whether they help."
+        },
+        {
+          "id": "c",
+          "text": "Raise young from eggs of both places in the same room."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How can you make the surroundings the same?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With the same room and food, a difference that remains must come from the genes.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-crab-share",
+      "type": "numeric",
+      "skills": ["science.life.trait-advantage"],
+      "prompt": "Look at the table. (Made-up numbers.) What percent of the crabs with a *thin* shell survived?",
+      "image": {
+        "src": "media/test-crabs.svg",
+        "alt": "Made-up table of crabs before and after a new fish came. Thick shell: 50 before, 40 after. Thin shell: 150 before, 60 after."
+      },
+      "answer": 40,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Divide those after by those before.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60 ÷ 150 = 0.4, so 40 percent.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-crab-claim",
+      "type": "choice",
+      "skills": ["science.life.trait-advantage"],
+      "prompt": "Look at the table. (Made-up numbers.) Which statement is right?",
+      "image": {
+        "src": "media/test-crabs.svg",
+        "alt": "Made-up table of crabs before and after a new fish came. Thick shell: 50 before, 40 after. Thin shell: 150 before, 60 after."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A thick shell helped: 80 percent of these crabs survived, against 40 percent."
+        },
+        {
+          "id": "b",
+          "text": "A thin shell helped: 60 crabs survived, against 40.",
+          "feedback": "There were three times as many of them before."
+        },
+        {
+          "id": "c",
+          "text": "The shell made no difference: some crabs of each kind died when the fish came.",
+          "feedback": "Compare the shares."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Work out the share for each kind.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40 ÷ 50 = 80 percent, and 60 ÷ 150 = 40 percent.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-crab-new",
+      "type": "numeric",
+      "skills": ["science.life.trait-advantage"],
+      "prompt": "Look at the table. (Made-up numbers.) What percent of *all* crabs have a thick shell after the fish came?",
+      "image": {
+        "src": "media/test-crabs.svg",
+        "alt": "Made-up table of crabs before and after a new fish came. Thick shell: 50 before, 40 after. Thin shell: 150 before, 60 after."
+      },
+      "answer": 40,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "How many crabs are left in all?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40 + 60 = 100 crabs are left, and 40 of them have a thick shell.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-flower-shift",
+      "type": "choice",
+      "skills": ["science.life.trait-advantage"],
+      "prompt": "Look at the bars. (Made-up numbers.) Bees with short tongues die out, and only bees with long tongues are left. They push their heads in and carry pollen well only when the tube is 16 mm or longer. What do you expect after many generations?",
+      "image": {
+        "src": "media/test-flowers.svg",
+        "alt": "Made-up bars for 100 flowers by length of the tube in mm. 10: 4 flowers. 12: 12. 14: 30. 16: 34. 18: 16. 20: 4."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The bars stay where they are, because the flowers themselves have no tongues.",
+          "feedback": "Some flowers now have more seeds than others."
+        },
+        {
+          "id": "b",
+          "text": "The hill moves to the right, because long tubes make more seeds."
+        },
+        {
+          "id": "c",
+          "text": "Only the bar at 16 mm is left, because it is the highest one.",
+          "feedback": "Longer tubes do well, too, and the mix of genes goes on."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which flowers have more young now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Flowers with long tubes get more pollen and make more seeds. Their share grows.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-small-sample",
+      "type": "choice",
+      "skills": ["science.life.trait-advantage"],
+      "prompt": "In one pond, 3 of 4 spotted frogs and 1 of 4 plain frogs lived through the winter. In a second study with 400 frogs of each kind, 210 spotted and 205 plain ones lived. (Made-up numbers.) What do you conclude?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Spots help a lot, because 75 percent in the first study is far more than 25 percent.",
+          "feedback": "This was found with only eight frogs."
+        },
+        {
+          "id": "b",
+          "text": "Plain frogs do better, because there are more of them in most ponds.",
+          "feedback": "Nothing here says so."
+        },
+        {
+          "id": "c",
+          "text": "Spots hardly matter, because the large study shows nearly equal shares."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which study would you trust more, and why?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "210 and 205 of 400 are about 53 and 51 percent. With only eight frogs, a gap can easily be luck.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-salt",
+      "type": "choice",
+      "skills": ["science.life.new-place-new-odds"],
+      "prompt": "A lake becomes salty within a few years. One kind of tiny shrimp likes salt. Its food is still there, and the fish that ate it have died. What will probably happen to the shrimp?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It will become more common."
+        },
+        {
+          "id": "b",
+          "text": "It will die out.",
+          "feedback": "It likes the salt, and its enemies are gone."
+        },
+        {
+          "id": "c",
+          "text": "It will turn into a fish and eat other shrimp.",
+          "feedback": "One species does not turn into a very different one like this."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is each change good or bad for the shrimp?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The change suits the shrimp, and nothing eats it now.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-crickets",
+      "type": "choice",
+      "skills": ["science.life.new-place-new-odds"],
+      "prompt": "Crickets of one species live in two valleys. In one, they sing at dusk, and in the other at midnight. Females come only at the hour that they know. What can this lead to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because they still look the same.",
+          "feedback": "Looks do not decide who mates with whom."
+        },
+        {
+          "id": "b",
+          "text": "Two species, because the groups no longer mix their genes."
+        },
+        {
+          "id": "c",
+          "text": "One of the two groups has to die out, because the species is the same.",
+          "feedback": "Both can live on."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Do the two groups still have young together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If they do not mate with each other, each group changes in its own way.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-who-dies",
+      "type": "choice",
+      "skills": ["science.life.new-place-new-odds"],
+      "prompt": "The sea rises over a flat island within 30 years. Which species there is in the greatest danger?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a gull that also nests on 40 other islands",
+          "feedback": "It has other places."
+        },
+        {
+          "id": "b",
+          "text": "a grass that is found on every coast nearby",
+          "feedback": "It lives elsewhere, too."
+        },
+        {
+          "id": "c",
+          "text": "a lizard that lives only there and has few young"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who can move, and who lives nowhere else?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It can’t leave, it lives nowhere else, and it is too slow to adapt.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-factors",
+      "type": "multi",
+      "skills": ["science.life.new-place-new-odds"],
+      "prompt": "Which of these make it *more* likely that a species adapts to a new disease before it dies out? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its group is very large."
+        },
+        {
+          "id": "b",
+          "text": "All of its members are nearly alike.",
+          "feedback": "Then there is little to choose from."
+        },
+        {
+          "id": "c",
+          "text": "Some members already carry a helpful version."
+        },
+        {
+          "id": "d",
+          "text": "It has young soon after birth."
+        },
+        {
+          "id": "e",
+          "text": "The disease kills all members in one year.",
+          "feedback": "Then nobody is left to pass anything on."
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "Ask for each one: does it give selection more to work with, or more time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Large numbers, helpful versions and short generations all speed up a change.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-ice-claim",
+      "type": "choice",
+      "skills": ["science.life.new-place-new-odds"],
+      "prompt": "A bear species hunts on sea ice. The ice melts earlier each year. Someone says: “Bears adapted to ice, so they can adapt to land as well.” What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because what a species did once it can do again at any speed.",
+          "feedback": "Speed matters."
+        },
+        {
+          "id": "b",
+          "text": "Maybe not, because the ice changes within a few bear generations."
+        },
+        {
+          "id": "c",
+          "text": "No, because no species that lives on ice has ever changed.",
+          "feedback": "It did adapt to the ice, over a long time."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many generations do bears have for this?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Adapting to the ice took very many generations. Now the change comes within a few.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-fish-school",
+      "type": "choice",
+      "skills": ["science.life.group-living"],
+      "prompt": "Which sentence tells about a *benefit* of living in a group?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In a large school, there is less food for each fish than in a small one.",
+          "feedback": "This is a cost."
+        },
+        {
+          "id": "b",
+          "text": "Illness spreads faster in a crowded school.",
+          "feedback": "This is a cost."
+        },
+        {
+          "id": "c",
+          "text": "In a large school, a hunter catches a smaller share of the fish."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one helps a fish to live longer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A smaller share caught means a better chance to survive for each one.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-meerkat",
+      "type": "choice",
+      "skills": ["science.life.group-living"],
+      "prompt": "Look at the table. (Made-up numbers.) What do the data show about the *share* of pups that live for a year?",
+      "image": {
+        "src": "media/test-meerkats.svg",
+        "alt": "Made-up table. Groups of 4: 20 pups born, 6 alive after a year. Groups of 8: 30 born, 15 alive. Groups of 16: 40 born, 24 alive."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It rises with the size of the group: 30, 50 and 60 percent."
+        },
+        {
+          "id": "b",
+          "text": "It falls, because more pups die in the largest groups.",
+          "feedback": "16 of 40 died, and that is a smaller share than 14 of 20."
+        },
+        {
+          "id": "c",
+          "text": "It is the same in all groups, because each has some that live.",
+          "feedback": "Divide the last column by the one before."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Divide the pups alive by the pups born.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 ÷ 20 = 30 percent, 15 ÷ 30 = 50 percent, 24 ÷ 40 = 60 percent.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-meerkat-doubt",
+      "type": "choice",
+      "skills": ["science.life.group-living"],
+      "prompt": "Look at the table. (Made-up numbers.) Which finding would make you *doubt* that the size of the group is the cause?",
+      "image": {
+        "src": "media/test-meerkats.svg",
+        "alt": "Made-up table. Groups of 4: 20 pups born, 6 alive after a year. Groups of 8: 30 born, 15 alive. Groups of 16: 40 born, 24 alive."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "In large groups, more animals stand guard.",
+          "feedback": "This would explain how a group helps."
+        },
+        {
+          "id": "b",
+          "text": "The large groups all live where the most food is."
+        },
+        {
+          "id": "c",
+          "text": "The same result was found again in the next two years.",
+          "feedback": "This makes the result stronger."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What else could make pups survive?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Then the food could be the cause, and not the company.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-wolves",
+      "type": "choice",
+      "skills": ["science.life.group-living"],
+      "prompt": "A pack of 6 wolves gets 90 kg of meat in a week. A pack of 2 wolves gets 40 kg. (Made-up numbers.) Which statement is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each wolf gets more in the large pack, because 90 is more than 40.",
+          "feedback": "Share the meat first."
+        },
+        {
+          "id": "b",
+          "text": "Both packs do equally well, because all of them eat.",
+          "feedback": "Work out the meat for each wolf."
+        },
+        {
+          "id": "c",
+          "text": "Each wolf gets less in the large pack: 15 kg against 20 kg."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Divide by the number of wolves.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "90 ÷ 6 = 15, and 40 ÷ 2 = 20. If large packs are still common, they must help in another way, such as guarding the pups.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-ants",
+      "type": "choice",
+      "skills": ["science.life.group-living"],
+      "prompt": "Scientists want to know whether *grooming each other* protects ants from a deadly mold. Which test is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put mold on ants. Keep some in groups and some alone. Compare the shares that live."
+        },
+        {
+          "id": "b",
+          "text": "Put mold on ants in groups. Count how many of them live after a week.",
+          "feedback": "There is nothing to compare with."
+        },
+        {
+          "id": "c",
+          "text": "Look for mold in the nests of large and small groups of ants in the wild.",
+          "feedback": "Nests differ in many ways, and this is not about who lives."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What must be the same, and what must differ?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the company differs. And the test counts who survives.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-cause-snail",
+      "type": "choice",
+      "skills": ["science.life.help-a-species"],
+      "prompt": "A rare snail lives on plants at the edge of one creek. Each fall, workers mow these plants. What should a plan change first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the color of the snail’s shell",
+          "feedback": "The shell is not the problem."
+        },
+        {
+          "id": "b",
+          "text": "the time and place of the mowing"
+        },
+        {
+          "id": "c",
+          "text": "the speed of the water",
+          "feedback": "Nothing says that it does harm."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the harm?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The mowing destroys the snail’s home. So the plan should work on it.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-plans",
+      "type": "choice",
+      "skills": ["science.life.help-a-species"],
+      "prompt": "Look at the table. (Made-up numbers.) The limit is \\$50,000. Which plan is best, and why?",
+      "image": {
+        "src": "media/test-plans.svg",
+        "alt": "Made-up results of 100 runs each. No plan: the birds died out in 60. Nest boxes, $5,000: in 55. No rats on the island, $45,000: in 15."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "nest boxes, because they cost the least",
+          "feedback": "They hardly change the risk."
+        },
+        {
+          "id": "b",
+          "text": "no plan, because it costs nothing and the birds live on in 40 runs",
+          "feedback": "Then the birds die out in 60 of 100 runs."
+        },
+        {
+          "id": "c",
+          "text": "no rats, because the risk falls from 60 to 15 percent, within the limit"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Compare the runs first, and then check the limit.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rats are the main cause, and \\$45,000 is within the limit.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-revise",
+      "type": "choice",
+      "skills": ["science.life.help-a-species"],
+      "prompt": "Look at the table. (Made-up numbers.) In most of the 15 runs that still went wrong, a storm hit the only island on which the birds live. What is the best way to improve the plan “no rats”?",
+      "image": {
+        "src": "media/test-plans.svg",
+        "alt": "Made-up results of 100 runs each. No plan: the birds died out in 60. Nest boxes, $5,000: in 55. No rats on the island, $45,000: in 15."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Bring some of the birds to a second island without rats."
+        },
+        {
+          "id": "b",
+          "text": "Add nest boxes on the same island, as in the cheaper plan.",
+          "feedback": "A storm would hit them, too."
+        },
+        {
+          "id": "c",
+          "text": "Leave storms out of the model.",
+          "feedback": "The birds would not be any safer."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What went wrong in the last 15 runs?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With two islands, one storm can’t end the whole species. Then the new plan has to be run again.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-model-real",
+      "type": "choice",
+      "skills": ["science.life.help-a-species"],
+      "prompt": "A model said that a group of 80 turtles would grow to 120 in ten years. After five years, there are 60. What should the team do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait for the other five years, because the model covers ten years and not five.",
+          "feedback": "The turtles are already going the wrong way."
+        },
+        {
+          "id": "b",
+          "text": "Find out what the model got wrong or left out, and change the plan."
+        },
+        {
+          "id": "c",
+          "text": "Change the count, so that it fits the model.",
+          "feedback": "A model has to fit the counts, and not the other way around."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one is right when the two do not agree: the count or the model?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Real counts are the test of a model. When they do not fit, look for the reason and act.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-small-group",
+      "type": "choice",
+      "skills": ["science.life.help-a-species"],
+      "prompt": "Two groups of a rare deer have 40 animals each. Group 1 gets a new male from outside every few years. Group 2 has been cut off for 60 years. Why is group 2 in greater danger, although both have the same number?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has less food, because it has lived in the same place for longer.",
+          "feedback": "Nothing here says so."
+        },
+        {
+          "id": "b",
+          "text": "It has more males than females.",
+          "feedback": "This is not told."
+        },
+        {
+          "id": "c",
+          "text": "It has less variety, and harmful versions show more often."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the male from outside bring?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In a small group that is cut off, relatives have young together, and variety gets lost.",
+      "difficulty": 2.45
+    }
+  ]
+}
