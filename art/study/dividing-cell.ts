@@ -151,7 +151,9 @@ export function build(tier: Tier): StudySource {
     const core = 1 - between(phase, 0.19, 0.24)
     all.nucleus = core > 0.02 ? shown(0, 0, [core, core, core]) : HIDDEN
     const seen = between(phase, 0.4, 0.44) * (1 - between(phase, 0.535, 0.56))
-    all['threads-one'] = seen > 0.02 ? shown(0, 0, [seen, seen, 1]) : HIDDEN
+    // The bundle gets as narrow as the waist of the cell.
+    const slim = 1 - 0.55 * between(phase, 0.48, 0.53)
+    all['threads-one'] = seen > 0.02 ? shown(0, 0, [seen, seen * slim, 1]) : HIDDEN
     for (const one of ALL) {
       const { at, turn, spin, size } = place(one, phase)
       all[one.id] =
