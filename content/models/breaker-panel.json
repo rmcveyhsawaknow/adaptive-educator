@@ -1,0 +1,350 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "breaker-panel",
+  "name": "Electrical panel of a home",
+  "kind": "machine",
+  "summary": "The main panel of a small home, about two feet high. The power comes in at the top, and one breaker for each circuit sends it on. Take off the cover to see the two hot bars.",
+  "cut": {
+    "axis": "z",
+    "at": 0.0455,
+    "keeps": -1,
+    "removes": "the metal cover"
+  },
+  "groups": [
+    {
+      "id": "in",
+      "name": "Where the power comes in"
+    },
+    {
+      "id": "out",
+      "name": "Where it goes out"
+    },
+    {
+      "id": "back",
+      "name": "The way back, and the safe way"
+    },
+    {
+      "id": "rest",
+      "name": "The rest"
+    }
+  ],
+  "parts": [
+    {
+      "id": "box",
+      "name": "Steel box",
+      "about": "It holds everything, and it is tied to the ground bar. If the hot wire of a circuit touches it, its breaker trips. The wires from the meter have no breaker before them here.",
+      "layer": "shell",
+      "group": "rest"
+    },
+    {
+      "id": "cover",
+      "name": "Metal cover",
+      "about": "It has an opening for each handle. Behind it, bare metal is live. Only a trained person takes it off.",
+      "layer": "shell",
+      "group": "rest",
+      "sources": ["fhb-panel"]
+    },
+    {
+      "id": "service-wires",
+      "name": "Wires from the meter",
+      "about": "Two thick hot wires and one neutral wire. There are 120 volts between a hot wire and the neutral. Between the two hot wires, there are 240 volts.",
+      "layer": "inside",
+      "group": "in",
+      "sources": ["fhb-panel"]
+    },
+    {
+      "id": "lugs",
+      "name": "Main lugs",
+      "about": "Two large screw clamps. They hold the hot wires from the meter. They stay live when the main breaker is off.",
+      "layer": "inside",
+      "group": "in",
+      "sources": ["fhb-panel", "fhb-service"]
+    },
+    {
+      "id": "main-breaker",
+      "name": "Main breaker",
+      "about": "One large switch for the whole home. When it is off, both hot bars are dead.",
+      "layer": "inside",
+      "group": "in",
+      "sources": ["fhb-panel"]
+    },
+    {
+      "id": "bar-one",
+      "name": "First hot bar",
+      "about": "A bare metal bar behind the breakers. It gets its power from one of the hot wires.",
+      "layer": "inside",
+      "group": "out",
+      "sources": ["fhb-panel", "fhb-organize"]
+    },
+    {
+      "id": "bar-two",
+      "name": "Second hot bar",
+      "about": "It gets its power from the other hot wire. The metal tongues of the two bars take turns, row by row.",
+      "layer": "inside",
+      "group": "out",
+      "sources": ["fhb-panel", "fhb-organize"]
+    },
+    {
+      "id": "single-breakers",
+      "name": "Single breakers",
+      "about": "Each one clips onto one tongue, so it gives 120 volts. It protects the wire of its circuit. Odd numbers are on the left, and even numbers on the right.",
+      "layer": "inside",
+      "group": "out",
+      "sources": ["interplay", "se-number"]
+    },
+    {
+      "id": "double-breaker",
+      "name": "Double breaker",
+      "about": "It takes up two rows, so it touches both hot bars and gives 240 volts. It looks like two breakers joined together.",
+      "layer": "inside",
+      "group": "out",
+      "sources": ["fhb-organize", "interplay", "bobvila"]
+    },
+    {
+      "id": "neutral-bar",
+      "name": "Neutral bar",
+      "about": "The white wires of the circuits end here. It carries the current back to the wire from the meter.",
+      "layer": "inside",
+      "group": "back",
+      "sources": ["interplay", "fhb-service"]
+    },
+    {
+      "id": "ground-bar",
+      "name": "Ground bar",
+      "about": "The bare wires end here. In normal use, no current flows through it.",
+      "layer": "inside",
+      "group": "back",
+      "sources": ["fhb-ground"]
+    },
+    {
+      "id": "strap",
+      "name": "Strap between the bars",
+      "about": "It ties the ground bar to the neutral bar. It belongs only in the main panel, never in a second panel.",
+      "layer": "inside",
+      "group": "back",
+      "sources": ["fhb-ground"]
+    },
+    {
+      "id": "circuit-wires",
+      "name": "Wires of the circuits",
+      "about": "They leave in cables at the bottom. Black and red are hot, white is neutral, and bare copper is the ground wire.",
+      "layer": "inside",
+      "group": "out",
+      "sources": ["fhb-service", "bobvila"]
+    },
+    {
+      "id": "current",
+      "name": "Dots for the current",
+      "about": "They show where current flows. The closer and faster they are, the more it is. A real panel has no dots.",
+      "layer": "inside",
+      "group": "rest"
+    },
+    {
+      "id": "live-marks",
+      "name": "Marks for live parts",
+      "about": "A red mark stands on a part that is live, whether current flows or not. Real parts have no marks and look the same when they are live.",
+      "layer": "inside",
+      "group": "rest"
+    }
+  ],
+  "steps": [
+    {
+      "id": "live",
+      "name": "Ready, with nothing in use",
+      "body": "The main breaker is on. All red marks are there, so both hot bars and all hot wires are live. No dots move, because nothing in the home is switched on.",
+      "parts": ["live-marks", "main-breaker", "bar-one", "bar-two", "circuit-wires"],
+      "at": 0.02,
+      "sources": ["fhb-panel"]
+    },
+    {
+      "id": "one",
+      "name": "One lamp circuit",
+      "body": "Circuit 1 is in use. Its current comes in on one hot wire. It goes through the first bar, the breaker and the black wire. The white wire brings it back to the neutral bar.",
+      "parts": ["current", "service-wires", "bar-one", "single-breakers", "circuit-wires", "neutral-bar"],
+      "at": 0.14,
+      "sources": ["fhb-panel", "interplay"]
+    },
+    {
+      "id": "both",
+      "name": "A water heater on 240 volts",
+      "body": "The double breaker is in use. The current goes out through one of its wires and comes back through the other. The neutral bar has nothing to do.",
+      "parts": ["current", "double-breaker", "circuit-wires", "bar-one", "bar-two"],
+      "at": 0.325,
+      "sources": ["fhb-organize", "interplay"]
+    },
+    {
+      "id": "even",
+      "name": "Two equal loads",
+      "body": "Circuits 1 and 4 use the same current, one on each bar. The way back of one is the way out of the other. So the neutral wire to the meter carries nothing.",
+      "parts": [
+        "current",
+        "single-breakers",
+        "circuit-wires",
+        "bar-one",
+        "bar-two",
+        "neutral-bar",
+        "service-wires"
+      ],
+      "at": 0.51,
+      "sources": ["fhb-organize"]
+    },
+    {
+      "id": "fault",
+      "name": "A hot wire touches metal",
+      "body": "A hot wire of circuit 8 has touched a metal box in a room. A very large current runs back through the bare wire and the strap. In the next moment, the breaker trips.",
+      "parts": [
+        "current",
+        "service-wires",
+        "bar-two",
+        "circuit-wires",
+        "ground-bar",
+        "strap",
+        "neutral-bar",
+        "single-breakers"
+      ],
+      "at": 0.66,
+      "sources": ["fhb-ground"]
+    },
+    {
+      "id": "main-off",
+      "name": "The main breaker is off",
+      "body": "The bars and the circuits have lost their marks. But the wires from the meter and the lugs are still live. Only the power company can cut them off here.",
+      "parts": [
+        "main-breaker",
+        "lugs",
+        "service-wires",
+        "live-marks",
+        "bar-one",
+        "bar-two",
+        "circuit-wires"
+      ],
+      "at": 0.86,
+      "sources": ["fhb-panel", "iaei"]
+    }
+  ],
+  "speed": {
+    "from": 0.025,
+    "to": 0.025
+  },
+  "facts": [
+    {
+      "text": "The main breaker does not make a panel safe to touch. An area around it stays hot, even when it is off.",
+      "sources": ["fhb-panel"]
+    },
+    {
+      "text": "The neutral wire carries only the difference between the two sides. That is one reason to share the circuits evenly between the bars.",
+      "sources": ["fhb-organize"]
+    }
+  ],
+  "simplifies": [
+    "In a real home the current changes direction 60 times a second and back. The dots run one way only.",
+    "The breakers sit a little apart here, so that you can see the bars. In most panels they hide them.",
+    "Only seven circuits are shown. A home has many more.",
+    "The thick wires come in at the top. In other homes they come from below or from behind.",
+    "The insides of the breakers are left out, and the dots vanish while they run through them.",
+    "The lamp, the water heater and the metal box in the room are not shown. The dots leave and come back in the cables.",
+    "A real fault trips a breaker in far less than a second. Here it takes longer, so that you can see it.",
+    "Many homes have a switch outdoors, before this panel. Then that switch can make the lugs dead, and the strap is out there.",
+    "The wire to the ground rod, the clamps that hold the cables, and the list of circuits are missing.",
+    "A white wire can be hot, too, for example to a water heater. Then it has to be marked with colored tape. The colors of the hot wires can differ from those here.",
+    "Many new breakers have electronics and a white wire of their own."
+  ],
+  "sources": [
+    {
+      "id": "fhb-panel",
+      "title": "Understanding Service Panels",
+      "publisher": "Fine Homebuilding",
+      "url": "https://www.finehomebuilding.com/project-guides/wiring/understanding-service-panels",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Three-wire service delivers 120v relative to ground, and 240v between the energized conductors.",
+        "In service panels, a small area around the main breaker stays hot even after the breaker is set to the off position.",
+        "This de-energizes the hot buses."
+      ]
+    },
+    {
+      "id": "fhb-service",
+      "title": "Service Panels",
+      "publisher": "Fine Homebuilding",
+      "url": "https://www.finehomebuilding.com/project-guides/wiring/service-panels",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Running down the middle of the panel, buses distribute power to the various branch circuits",
+        "At the service, neutral conductors (white wires), equipment-grounding conductors (bare copper or green insulated wires)",
+        "The terminals above the breaker remain hot even when the main is off, presenting a serious hazard when the cover is off."
+      ]
+    },
+    {
+      "id": "bobvila",
+      "title": "Electrical Panels 101",
+      "publisher": "Bob Vila",
+      "url": "https://bobvila.com/articles/wiring-a-breaker-box",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Handling 240 volts with amperage ratings from 15 to 70, these look like two switches joined together.",
+        "Typically a bare copper wire."
+      ]
+    },
+    {
+      "id": "fhb-organize",
+      "title": "Organizing a Panel Box",
+      "publisher": "Fine Homebuilding",
+      "url": "https://www.finehomebuilding.com/2021/03/03/organizing-a-panel-box",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "bus blades alternate between Phase A and Phase B as you move up or down a panel",
+        "the top jaws of a two-pole breaker must clip onto a Phase A bus and the bottom jaws onto a Phase B bus",
+        "the common neutral will carry 3 amps (or the unbalanced return load) back to the panel"
+      ]
+    },
+    {
+      "id": "fhb-ground",
+      "title": "Separating Grounds and Neutrals",
+      "publisher": "Fine Homebuilding",
+      "url": "https://www.finehomebuilding.com/project-guides/wiring/separating-grounds-and-neutrals",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "only carries current if there's a ground fault",
+        "This is the only point at which the neutral connects to ground."
+      ]
+    },
+    {
+      "id": "iaei",
+      "title": "Residential Electrical System Basics",
+      "publisher": "IAEI Magazine",
+      "url": "https://iaeimagazine.org/electrical-fundamentals/residential-electrical-system-basics/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["electricity is still present in the service wires connecting to the lugs"]
+    },
+    {
+      "id": "interplay",
+      "title": "Circuit Breaker Types and Functions",
+      "publisher": "Interplay Learning",
+      "url": "https://www.interplaylearning.com/blog/circuit-breaker-types-and-functions/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "A Double pole circuit breaker is designed to protect 240 volt equipment.",
+        "the Neutral terminates to the Neutral busbar with Main bonding jumper"
+      ]
+    },
+    {
+      "id": "se-number",
+      "title": "Circuit numbering of panelboards, FAQ FA102254",
+      "publisher": "Schneider Electric",
+      "url": "https://www.se.com/us/en/faqs/FA102254",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Odd numbered circuits are on the left with number 1 at the top.",
+        "Even numbered circuits are on the right with number 2 at the top."
+      ]
+    }
+  ]
+}

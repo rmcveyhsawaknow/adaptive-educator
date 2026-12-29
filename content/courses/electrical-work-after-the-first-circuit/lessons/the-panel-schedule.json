@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-panel-schedule",
+  "title": "The panel schedule",
+  "summary": "Read the list of circuits, balance the two sides, and find room for more.",
+  "skills": ["practical.building-power.electrical-plan"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-home",
+        "type": "choice",
+        "skills": ["practical.building-power.electrical-plan"],
+        "prompt": "An arrow on a plan is marked RP-12. What does this mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "12 wires go to room RP.",
+            "feedback": "RP is a panel."
+          },
+          {
+            "id": "b",
+            "text": "It goes to circuit 12 in panel RP."
+          },
+          {
+            "id": "c",
+            "text": "Panel RP is 12 feet away.",
+            "feedback": "The number is a circuit."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do the letters stand for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First comes the panel, then the circuit.",
+        "difficulty": 2.4,
+        "sources": ["drawer"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Room for one more?",
+      "body": "“Is there room for one more machine?” asks the owner of the workshop. Sam opens the door of the panel and counts empty places. Lena opens the drawing instead. Who can answer the question?"
+    },
+    {
+      "id": "schedule-read",
+      "type": "image",
+      "title": "The list of circuits",
+      "image": {
+        "src": "media/schedule.svg",
+        "alt": "Panel LP in VA. 1 lights 900, 3 lights 600, 5 outlets 1,200, 7 outlets 1,500. 2 and 4 saw, 1,800 each. 6 dust fan 1,000. 8 spare."
+      },
+      "body": "A **panel schedule** lists each circuit: its number, what it feeds, and its load in VA. Real ones also list breaker and wire size. Odd numbers are on the left, even ones on the right, from the top down.\n\nThe saw takes places 2 and 4. Half of its load stands in each. A **spare** is a breaker that is in place but not used.",
+      "sources": ["servicetitan", "drawer", "se-number"]
+    },
+    {
+      "id": "bars",
+      "type": "image",
+      "title": "Which bar is it?",
+      "image": {
+        "src": "media/schedule.svg",
+        "alt": "Panel LP in VA. 1 lights 900, 3 lights 600, 5 outlets 1,200, 7 outlets 1,500. 2 and 4 saw, 1,800 each. 6 dust fan 1,000. 8 spare."
+      },
+      "body": "The bars take turns, row by row. So the first row, 1 and 2, is on bar A, and the second row, 3 and 4, is on bar B. Then it starts again:\n\n- *Bar A:* 1, 2, 5, 6, 9, 10\n- *Bar B:* 3, 4, 7, 8, 11, 12\n\nThis is for a panel with two hot bars. Large buildings often have three, and then the third row is bar C.",
+      "sources": ["fhb-organize", "se-number"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Is panel LP balanced?",
+      "work": [
+        "Bar A: 900 + 1,800 + 1,200 + 1,000 = 4,900 VA.",
+        "Bar B: 600 + 1,800 + 1,500 + 0 = 3,900 VA.",
+        "The difference is 1,000 VA. At 120 V, this is about 8 A in the neutral."
+      ],
+      "answer": "Bar A carries 1,000 VA more. The next small load belongs on bar B, so on place 8.",
+      "sources": ["fhb-organize", "servicetitan"]
+    },
+    {
+      "id": "room",
+      "type": "text",
+      "title": "Is there really room?",
+      "body": "Now the owner’s question. An empty place is not enough. Work it out:\n\n- Panel LP hangs on 60 A. Each bar can carry 60 × 120 = 7,200 VA.\n- A load that runs for three hours or more may fill only 80% of a breaker.\n- Then see if the *main* panel has room for it, too.",
+      "sources": ["iaei-loads"]
+    },
+    {
+      "id": "try-balance",
+      "type": "check",
+      "title": "Balance the bars",
+      "item": {
+        "id": "balance-kp",
+        "type": "numeric",
+        "skills": ["practical.building-power.electrical-plan"],
+        "prompt": "Look at panel KP. How much load is on the bar of the first row, in VA?",
+        "image": {
+          "src": "media/schedule-two.svg",
+          "alt": "Panel KP in VA. 1 and 3 oven, 3,000 each. 5 cooler 1,400. 7 spare. 2 lights 800, 4 lights 700, 6 outlets 900, 8 fan 500."
+        },
+        "answer": 6100,
+        "unit": "VA",
+        "hints": [
+          {
+            "text": "Which places are on the same bar as place 1?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Places 1, 2, 5 and 6: 3,000 + 800 + 1,400 + 900 = 6,100 VA.",
+        "difficulty": 2.9,
+        "sources": ["fhb-organize", "se-number"],
+        "mistakes": [
+          {
+            "answer": 3800,
+            "feedback": "Rows 1 and 3 both belong to this bar."
+          },
+          {
+            "answer": 7400,
+            "feedback": "You added the left side. A bar feeds both sides."
+          },
+          {
+            "answer": 4200,
+            "feedback": "This is the other bar."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-bar",
+          "type": "choice",
+          "skills": ["practical.building-power.electrical-plan"],
+          "prompt": "Which two places are on the same bar?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1 and 3",
+              "feedback": "They lie one above the other, so the bars change."
+            },
+            {
+              "id": "b",
+              "text": "5 and 6"
+            },
+            {
+              "id": "c",
+              "text": "2 and 4",
+              "feedback": "They lie one above the other, so the bars change."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which places are in one row?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 and 6 are in the same row, and one row touches one bar.",
+          "difficulty": 2.4,
+          "sources": ["fhb-organize", "se-number"]
+        },
+        {
+          "id": "new-cooler",
+          "type": "choice",
+          "skills": ["practical.building-power.electrical-plan"],
+          "prompt": "A second cooler with 1,400 VA at 120 V comes into the kitchen. Look at panel KP. Where does it go?",
+          "image": {
+            "src": "media/schedule-two.svg",
+            "alt": "Panel KP in VA. 1 and 3 oven, 3,000 each. 5 cooler 1,400. 7 spare. 2 lights 800, 4 lights 700, 6 outlets 900, 8 fan 500."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "on place 5, together with the first one",
+              "feedback": "Each of them is a large load."
+            },
+            {
+              "id": "b",
+              "text": "on place 9, below place 7",
+              "feedback": "This is bar A, which has more load already."
+            },
+            {
+              "id": "c",
+              "text": "on place 7, where the spare is"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Work out both bars first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Bar A has 6,100 VA, and bar B has 4,200. Place 7 is on bar B: 5,600 VA. Now they are closer.",
+          "difficulty": 3.4,
+          "sources": ["fhb-organize"]
+        }
+      ]
+    },
+    {
+      "id": "try-room",
+      "type": "check",
+      "title": "Room for one more",
+      "item": {
+        "id": "sixty",
+        "type": "numeric",
+        "skills": ["practical.building-power.electrical-plan"],
+        "prompt": "A panel for 240 V hangs on a 100 A breaker. How many VA can each of its two bars carry?",
+        "answer": 12000,
+        "unit": "VA",
+        "hints": [
+          {
+            "text": "How many volts does one bar have to the neutral?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each bar has 120 V to the neutral. 100 × 120 = 12,000 VA.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 24000,
+            "feedback": "This is for both bars together."
+          },
+          {
+            "answer": 6000,
+            "feedback": "Both bars can carry 100 A at the same time."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "wrong-label",
+          "type": "choice",
+          "skills": ["practical.building-power.electrical-plan"],
+          "prompt": "The schedule says that circuit 6 is the dust fan. You switch off 6, and the fan still runs. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Work quickly, because the drawing says it is off.",
+              "feedback": "The fan runs. So it is not off."
+            },
+            {
+              "id": "b",
+              "text": "Find the right breaker, and correct the list."
+            },
+            {
+              "id": "c",
+              "text": "Pull the wires off breaker 6.",
+              "feedback": "This does not stop the fan."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the running fan tell you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Lists get old. Trust the test, not the paper. Then write down what is true, so that the next person is safe.",
+          "difficulty": 2.4,
+          "sources": ["cfr-333"]
+        },
+        {
+          "id": "long-run",
+          "type": "choice",
+          "skills": ["practical.building-power.electrical-plan"],
+          "prompt": "A dust fan runs eight hours a day and takes 17 A at 120 V. Is a 20 A breaker enough?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, because 17 is less than 20.",
+              "feedback": "It runs for more than three hours."
+            },
+            {
+              "id": "b",
+              "text": "Yes, but only if nobody uses the saw.",
+              "feedback": "The saw has its own circuit."
+            },
+            {
+              "id": "c",
+              "text": "No, because 80% of 20 A is 16 A."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is 80% of 20 A?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For loads that run three hours or more, a breaker may be filled to 80 percent only. 17 is more than 16.",
+          "difficulty": 3.4,
+          "sources": ["iaei-loads"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now go to the electrical bench. In “The breaker that will not stay on”, you find two mistakes. Only one of them trips the breaker."
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "follow-the-bump",
+  "title": "Follow the bump",
+  "summary": "Read the motion of a cam, and see why its shape must be smooth.",
+  "skills": ["engineering.mechanical.linkages-cams"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 21,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-stroke",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.linkages-cams"],
+        "prompt": "A crank is 15 mm long, and its rod 39 mm. How far has the piston moved, in mm, after a quarter turn from the outermost point?",
+        "answer": 18,
+        "unit": "mm",
+        "hints": [
+          {
+            "text": "Find both distances from the shaft.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Outermost: 54 mm. Now: $\\sqrt{39^2 - 15^2} = 36$ mm. Moved: 18 mm.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 15,
+            "feedback": "This is half the stroke."
+          },
+          {
+            "answer": 36,
+            "feedback": "This is the distance now."
+          },
+          {
+            "answer": 30,
+            "feedback": "This is the whole stroke."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A motion with a pause",
+      "body": "A crank never rests. But a valve in an engine must open, stay open for a moment, shut, and stay shut for a long time. No crank can do that. For this, you need a wheel that is not round."
+    },
+    {
+      "id": "cam-pic",
+      "type": "image",
+      "title": "A wheel that is not round",
+      "image": {
+        "src": "media/cam.svg",
+        "alt": "An egg-shaped disk turns about a point. Its radius is 20 mm on one side and 28 mm on the other. A follower with a roller rests on its edge."
+      },
+      "body": "This is a **cam**. The part that rides on its edge is the **follower**. Where the edge is a circle around the shaft, the follower rests. Where the radius grows, it is lifted. So you can *draw* a motion into the shape of a disk. A cam that turns once repeats it, again and again.",
+      "sources": ["navy"]
+    },
+    {
+      "id": "time-scene",
+      "type": "scene",
+      "title": "Half as fast",
+      "cue": "show",
+      "target": "petrol-engine",
+      "model": "petrol-engine",
+      "view": "transparent",
+      "step": "time",
+      "body": "Look for the cams above the valves, and for the chain that drives them. Each valve must open once in *four* strokes. Four strokes are two turns of the crank. So the wheel on the cam has twice as many teeth, and the cam turns at half the speed.",
+      "sources": ["nasa"]
+    },
+    {
+      "id": "lift-pic",
+      "type": "image",
+      "title": "Read the diagram",
+      "image": {
+        "src": "media/lift.svg",
+        "alt": "Lift of a cam over one turn. It rises smoothly from 0 to 8 mm in the first 90 degrees, stays there until 180, falls to 0 at 270, and rests until 360."
+      },
+      "body": "This is a **lift diagram**: how high the follower is at each angle of the cam. A flat part is a pause, called a **dwell**. A steep part means that the follower moves fast. From the speed of the cam, you get the times."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The cam in the diagram turns 120 times a minute. For how long does the follower stay fully up?",
+      "work": [
+        "120 turns a minute are 2 turns a second. One turn takes 0.5 s.",
+        "It stays up from 90 to 180 degrees: a quarter of a turn.",
+        "$0.5 \\div 4 = 0.125$ s."
+      ],
+      "answer": "0.125 s."
+    },
+    {
+      "id": "try-cam",
+      "type": "check",
+      "title": "Timing",
+      "item": {
+        "id": "cam-time",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.linkages-cams"],
+        "prompt": "A cam turns 30 times a minute. It holds a gripper shut from 60 to 240 degrees. For how many seconds is the gripper shut?",
+        "answer": 1,
+        "unit": "s",
+        "hints": [
+          {
+            "text": "How long does one turn take?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One turn takes 2 s. 180 degrees are half a turn: 1 s.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "This is a whole turn."
+          },
+          {
+            "answer": 0.5,
+            "feedback": "This is the number of turns a second."
+          },
+          {
+            "answer": 4,
+            "feedback": "Half a turn takes less time than a whole one."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "cam-half",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.linkages-cams"],
+          "prompt": "The crankshaft of a four-stroke engine turns 3,000 times a minute. How many times a minute does one inlet valve open?",
+          "answer": 1500,
+          "hints": [
+            {
+              "text": "How fast does the cam turn?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The cam turns once for two turns of the crank: 1,500 times.",
+          "difficulty": 2.7,
+          "sources": ["nasa"],
+          "mistakes": [
+            {
+              "answer": 3000,
+              "feedback": "This is the crankshaft."
+            },
+            {
+              "answer": 6000,
+              "feedback": "The cam is slower, not faster."
+            },
+            {
+              "answer": 750,
+              "feedback": "One turn of the cam opens the valve once."
+            }
+          ]
+        },
+        {
+          "id": "cam-square",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.linkages-cams"],
+          "prompt": "A follower needs a force of 20 N to be pushed up in time. Now the same cam turns three times as fast. How many newtons does it need? Leave out the weight and the spring.",
+          "answer": 180,
+          "unit": "N",
+          "hints": [
+            {
+              "text": "The distance is the same, and the time is a third. What does this do to the acceleration?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Three times the speed means a third of the time. The acceleration is $3^2 = 9$ times as large: 180 N.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "The speed is three times as large. The acceleration grows with its square."
+            },
+            {
+              "answer": 20,
+              "feedback": "The same distance in less time needs more force."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smooth",
+      "type": "text",
+      "title": "No sharp corners",
+      "body": "Now for the shape. Suppose you draw the rise as a straight line with sharp corners. At the corner, the follower would have to jump from rest to full speed in no time. That would need an infinite force. In truth, the parts bend, hit each other, and make noise. So a good cam starts gently, is fastest in the middle, and ends gently. Not only the lift must be free of jumps, but also the speed and the acceleration."
+    },
+    {
+      "id": "float",
+      "type": "text",
+      "title": "When the follower flies",
+      "body": "A spring holds the follower down on the cam. If the machine runs too fast, the spring can no longer push the follower back in time. It lifts off and drops back with a bang. This sets a top speed for the machine. A stronger spring helps, but it presses harder, and the cam wears out faster."
+    },
+    {
+      "id": "try-shape",
+      "type": "check",
+      "title": "Choose the shape",
+      "item": {
+        "id": "shape-choice",
+        "type": "choice",
+        "skills": ["engineering.mechanical.linkages-cams"],
+        "prompt": "Which rise is the best for a fast cam?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a straight line, because the speed is always the same",
+            "feedback": "At both ends, the speed jumps. This needs a huge force."
+          },
+          {
+            "id": "b",
+            "text": "slow at both ends and fast in the middle"
+          },
+          {
+            "id": "c",
+            "text": "as steep as possible right at the start",
+            "feedback": "The follower would be hit instead of lifted."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens at the ends of the rise?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Then the speed starts and ends at zero, with no jumps.",
+        "difficulty": 3.2
+      },
+      "others": [
+        {
+          "id": "dwell-shape",
+          "type": "choice",
+          "skills": ["engineering.mechanical.linkages-cams"],
+          "prompt": "Look at the lift diagram. What shape does the cam have between 270 and 360 degrees?",
+          "image": {
+            "src": "media/lift.svg",
+            "alt": "Lift of a cam over one turn. It rises smoothly from 0 to 8 mm in the first 90 degrees, stays there until 180, falls to 0 at 270, and rests until 360."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "a part of a circle around the shaft"
+            },
+            {
+              "id": "b",
+              "text": "a flat edge that runs past the shaft",
+              "feedback": "Along a flat edge, the distance to the shaft changes."
+            },
+            {
+              "id": "c",
+              "text": "a sharp tip",
+              "feedback": "At a tip, the follower would be at its highest."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What must the radius do while the follower rests?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The follower rests there. So the radius stays the same, and that is a circle.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "float-fix",
+          "type": "choice",
+          "skills": ["engineering.mechanical.linkages-cams"],
+          "prompt": "Above 5,000 turns a minute, the valves of an engine no longer follow their cams. Which change raises this limit *without* pressing harder on the cam?",
+          "options": [
+            {
+              "id": "a",
+              "text": "stronger springs",
+              "feedback": "They do help, but they press harder."
+            },
+            {
+              "id": "b",
+              "text": "lighter valves"
+            },
+            {
+              "id": "c",
+              "text": "cams with a steeper rise",
+              "feedback": "This needs even more acceleration."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Force is mass times acceleration.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The same spring can bring a smaller mass back faster.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What moves must be pushed”. A small piston can need a pull of 8,000 N."
+    }
+  ]
+}

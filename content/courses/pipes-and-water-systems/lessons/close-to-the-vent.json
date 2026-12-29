@@ -1,0 +1,320 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "close-to-the-vent",
+  "title": "Close to the vent",
+  "summary": "Draw a drain that fits under a floor, with a vent and an opening where they are needed.",
+  "skills": ["practical.pipe-systems.supply-drain-vent"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-width",
+        "type": "choice",
+        "skills": ["practical.pipe-systems.supply-drain-vent"],
+        "prompt": "A drain takes three showers. Each one counts 2 units. A drain of 1 1/2 inches carries 3 units, one of 2 inches 6 units. Which one is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2 inches"
+          },
+          {
+            "id": "b",
+            "text": "1 1/2 inches",
+            "feedback": "3 × 2 = 6 units."
+          },
+          {
+            "id": "c",
+            "text": "Both are right.",
+            "feedback": "One of them carries too little."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Add up the units.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 × 2 = 6 units, and 2 inches carry just that.",
+        "difficulty": 2.4,
+        "sources": ["wisconsin"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A vent that is there, and does not help",
+      "body": "The new sink works well. But each time it drains, it gurgles, and a day later the kitchen smells. There is a trap, and there is a vent. It is only a little far away. How far is too far?"
+    },
+    {
+      "id": "arm",
+      "type": "image",
+      "title": "How far is too far",
+      "image": {
+        "src": "media/arms.svg",
+        "alt": "Farthest vent from a trap. 1 1/4 in: 3 1/2 ft. 1 1/2 in: 5 ft. 2 in: 6 ft, all with 1/4 in of fall on a foot. 3 in, with 1/8 in: 10 ft."
+      },
+      "body": "The pipe between a trap and its vent is called the **trap arm**. If it is too long, running water can fill it, and no air gets to the trap. Then the water is pulled out of the trap.\n\nSo codes say how long it may be. This table is from a builders’ guide. Your code may have other numbers.",
+      "sources": ["jlc-drains"]
+    },
+    {
+      "id": "cleanout",
+      "type": "text",
+      "title": "A door for the cable",
+      "body": "Every drain gets blocked one day. A **cleanout** is a cap that a plumber can open to push a cable in. Codes ask for one where a drain turns sharply, by more than 45 degrees, and along a long drain.\n\nIt has to stay within reach. Never hide it in a wall, and leave free space in front of it.",
+      "sources": ["jlc-drains"]
+    },
+    {
+      "id": "fit",
+      "type": "text",
+      "title": "Does it fit?",
+      "body": "A drain also needs room in height. On each foot, it sinks by 1/4 inch when it is less than 3 inches wide. From 3 inches on, many codes allow 1/8 inch.\n\nSo multiply the length by the fall. Then add the width of the pipe on the outside. This is the room that you need under the floor.",
+      "sources": ["jlc-drains"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A shower drain is 2 inches wide inside, and 2 3/8 inches outside. It runs 14 feet under the floor to the wide pipe in the wall. The space under the floor is 7 inches high. Does it fit?",
+      "work": [
+        "Fall: 14 × 1/4 = 3 1/2 inches.",
+        "Room: 3 1/2 + 2 3/8 = 5 7/8 inches.",
+        "5 7/8 is less than 7."
+      ],
+      "answer": "It fits, with a little more than an inch to spare.",
+      "sources": ["jlc-drains"]
+    },
+    {
+      "id": "try-arm",
+      "type": "check",
+      "title": "Near enough?",
+      "item": {
+        "id": "arm-four",
+        "type": "choice",
+        "skills": ["practical.pipe-systems.supply-drain-vent"],
+        "prompt": "A sink has a trap of 1 1/4 inches. The next vent is 4 1/2 feet away. What can Rosa do?",
+        "image": {
+          "src": "media/arms.svg",
+          "alt": "Farthest vent from a trap. 1 1/4 in: 3 1/2 ft. 1 1/2 in: 5 ft. 2 in: 6 ft, all with 1/4 in of fall on a foot. 3 in, with 1/8 in: 10 ft."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. It is close enough.",
+            "feedback": "The table says 3 1/2 feet."
+          },
+          {
+            "id": "b",
+            "text": "Bring a vent closer to the sink."
+          },
+          {
+            "id": "c",
+            "text": "Let the drain fall faster.",
+            "feedback": "Then the pipe leaves the air even sooner."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Find the row for 1 1/4 inches.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With 1 1/4 inches, the vent may be 3 1/2 feet away at most. A new vent nearby solves it.",
+        "difficulty": 2.9,
+        "sources": ["jlc-drains"]
+      },
+      "others": [
+        {
+          "id": "arm-read",
+          "type": "choice",
+          "skills": ["practical.pipe-systems.supply-drain-vent"],
+          "prompt": "A shower has a trap of 2 inches. How far may its vent be?",
+          "image": {
+            "src": "media/arms.svg",
+            "alt": "Farthest vent from a trap. 1 1/4 in: 3 1/2 ft. 1 1/2 in: 5 ft. 2 in: 6 ft, all with 1/4 in of fall on a foot. 3 in, with 1/8 in: 10 ft."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "6 feet"
+            },
+            {
+              "id": "b",
+              "text": "5 feet",
+              "feedback": "This is for 1 1/2 inches."
+            },
+            {
+              "id": "c",
+              "text": "10 feet",
+              "feedback": "This is for 3 inches."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Find the row for 2 inches.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In the row for 2 inches, it is 6 feet.",
+          "difficulty": 2.4,
+          "sources": ["jlc-drains"]
+        },
+        {
+          "id": "gurgle",
+          "type": "choice",
+          "skills": ["practical.pipe-systems.supply-drain-vent"],
+          "prompt": "A sink has a trap of 1 1/2 inches and a vent 8 feet away. The water runs away fast, but it gurgles. What is going on?",
+          "image": {
+            "src": "media/arms.svg",
+            "alt": "Farthest vent from a trap. 1 1/4 in: 3 1/2 ft. 1 1/2 in: 5 ft. 2 in: 6 ft, all with 1/4 in of fall on a foot. 3 in, with 1/8 in: 10 ft."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "The drain is blocked behind the vent.",
+              "feedback": "Then the water would run slowly, too."
+            },
+            {
+              "id": "b",
+              "text": "Too much air comes in through the vent.",
+              "feedback": "More air would help."
+            },
+            {
+              "id": "c",
+              "text": "Air is pulled through its trap."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How far may the vent be?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The vent is 3 feet too far away. Water fills the long arm, and air from the room is pulled through the trap.",
+          "difficulty": 3.4,
+          "sources": ["jlc-drains"]
+        }
+      ]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Work from the plan",
+      "item": {
+        "id": "plan-fall",
+        "type": "numeric",
+        "skills": ["practical.pipe-systems.supply-drain-vent"],
+        "prompt": "Look at the plan. The drain is 3 inches wide and falls 1/8 inch on each foot. How much lower is its end at the street side than at the toilet, in inches?",
+        "image": {
+          "src": "media/drain-plan.svg",
+          "alt": "Plan of a drain from above. From a toilet 12 feet to corner P, 6 feet to corner Q, then 10 feet on, to the street. Both corners are square turns."
+        },
+        "answer": 3.5,
+        "unit": "in",
+        "hints": [
+          {
+            "text": "Add up all three parts first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 + 6 + 10 = 28 feet. 28 ÷ 8 = 3.5 inches.",
+        "difficulty": 2.9,
+        "sources": ["jlc-drains"],
+        "mistakes": [
+          {
+            "answer": 7,
+            "feedback": "This is for 1/4 inch on each foot."
+          },
+          {
+            "answer": 1.5,
+            "feedback": "This is only the first part."
+          },
+          {
+            "answer": 28,
+            "feedback": "This is the length in feet."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "plan-clean",
+          "type": "choice",
+          "skills": ["practical.pipe-systems.supply-drain-vent"],
+          "prompt": "Look at the plan. Where does the drain turn so sharply that it needs a cleanout?",
+          "image": {
+            "src": "media/drain-plan.svg",
+            "alt": "Plan of a drain from above. From a toilet 12 feet to corner P, 6 feet to corner Q, then 10 feet on, to the street. Both corners are square turns."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "nowhere, because it is short",
+              "feedback": "Look at the corners."
+            },
+            {
+              "id": "b",
+              "text": "only at the toilet",
+              "feedback": "This is where it begins."
+            },
+            {
+              "id": "c",
+              "text": "near P and near Q"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many degrees has a square turn?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both corners are square, so the pipe turns by 90 degrees. This is more than 45.",
+          "difficulty": 2.4,
+          "sources": ["jlc-drains"]
+        },
+        {
+          "id": "floor-room",
+          "type": "numeric",
+          "skills": ["practical.pipe-systems.supply-drain-vent"],
+          "prompt": "A drain is 2 3/8 inches wide outside, and falls 1/4 inch on each foot. The space under the floor is 9 1/4 inches high. How long can the drain be at most, in feet? You may write a decimal.",
+          "answer": 27.5,
+          "unit": "ft",
+          "hints": [
+            {
+              "text": "First take away the width of the pipe.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "9 1/4 − 2 3/8 = 6 7/8 inches for the fall. 6.875 ÷ 0.25 = 27.5 feet.",
+          "difficulty": 3.4,
+          "sources": ["jlc-drains"],
+          "mistakes": [
+            {
+              "answer": 37,
+              "feedback": "The pipe itself needs room, too."
+            },
+            {
+              "answer": 6.875,
+              "feedback": "This is the room for the fall, in inches."
+            },
+            {
+              "answer": 6.88,
+              "feedback": "This is the room for the fall, in inches."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The water runs down. Next, in “The top floor”, you find out why it does not always come up."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-shaking-wheel",
+  "title": "Why does the steering wheel shake?",
+  "industry": "automotive",
+  "skills": ["engineering.mechanical.vibration-balance"],
+  "scenario": "A car wheel has lost a small balance weight of 20 g, which sat 20 cm from the middle. Now one side is too heavy. The driver feels it in the steering wheel, but only on the highway.",
+  "input": {
+    "ask": "How fast does the car go?",
+    "options": [
+      {
+        "label": "in town, 35 miles an hour",
+        "result": 10,
+        "familiar": 0.2,
+        "says": "The driver feels nothing yet."
+      },
+      {
+        "label": "on the highway, 70 miles an hour",
+        "result": 39,
+        "familiar": 0.2,
+        "says": "Now the steering wheel trembles."
+      },
+      {
+        "label": "on a race track, 105 miles an hour",
+        "result": 89,
+        "familiar": 0.2,
+        "says": "The whole car shakes, and the tire wears unevenly."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Pull of the missing 20 g",
+    "unit": "N"
+  },
+  "method": {
+    "name": "Mass times radius times speed squared",
+    "about": "The pull grows with the square of how fast the wheel turns."
+  },
+  "familiar": {
+    "name": "Just weigh it",
+    "about": "20 g weigh next to nothing, so they can’t matter."
+  },
+  "leavesOut": [
+    "The wheel here is 63 cm across. Others turn faster or slower at the same speed of the car.",
+    "The springs of the car have a natural frequency of their own, which can make one speed the worst.",
+    "A bent rim or a worn tire also shakes."
+  ],
+  "numbers": "made-up"
+}
