@@ -1,0 +1,395 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-crossing-on-mill-road",
+  "minutes": 18,
+  "title": "The crossing on Mill Road",
+  "summary": "A made-up town, a dangerous road, and three plans. Find out who can help, choose a plan, decide by the rules, and write to the council.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "social-studies.civics.groups-and-press",
+    "social-studies.civics.judge-a-policy",
+    "social-studies.civics.talk-and-decide",
+    "social-studies.inquiry.problems-and-levers",
+    "social-studies.inquiry.speak-to-the-public"
+  ],
+  "difficulty": 1,
+  "goal": "The town and all numbers are made up. Children can’t cross Mill Road safely. Do five parts. 1. Three cards begin with “Voice.” Put one each on the charts “Party,” “Interest group” and “Press.” 2. Three cards begin with “Plan.” The town can spend at most \\$15,000, and the plan has to help everyone, the whole day. Put the plan that fits on the chart “Keeps both limits.” Put the others on “Too expensive” or “Not the whole day.” 3. The students’ council votes on this plan. All 27 members vote, and it takes two-thirds of them. Set the number line to the smallest number of votes that is enough, and press Check. 4. Lay the four word cards on the rack in the order of a fair meeting, first step on the left. Press Check. 5. Six cards begin with “Message.” Put the four that belong in a good message on the chart “To the council.” The other two stay on the table.",
+  "materials": [
+    {
+      "id": "party",
+      "name": "Chart “Party”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "group",
+      "name": "Chart “Interest group”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "news",
+      "name": "Chart “Press”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "fits",
+      "name": "Chart “Keeps both limits”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "money",
+      "name": "Chart “Too expensive”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "hours",
+      "name": "Chart “Not the whole day”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "letter",
+      "name": "Chart “To the council”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "v-party",
+      "name": "Voice: “Vote for our candidate Kim Adler. She will be a mayor who slows down traffic!”",
+      "equipment": "card"
+    },
+    {
+      "id": "v-group",
+      "name": "Voice: “We are 40 parents with one goal: a safe way across Mill Road. We ask the council to act.”",
+      "equipment": "card"
+    },
+    {
+      "id": "v-news",
+      "name": "Voice: “We asked the police, drivers and parents. Here is what we found out.”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-guard",
+      "name": "Plan 1: A guard helps people across from 8 to 9 a.m. Cost: $9,000.",
+      "equipment": "card"
+    },
+    {
+      "id": "p-raised",
+      "name": "Plan 2: A raised crossing with ramps slows down all cars. Cost: $14,000.",
+      "equipment": "card"
+    },
+    {
+      "id": "p-bridge",
+      "name": "Plan 3: A bridge with an elevator, open day and night. Cost: $400,000.",
+      "equipment": "card"
+    },
+    {
+      "id": "votes",
+      "name": "Number line for the votes",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 27,
+        "step": 1,
+        "label-every": 3
+      }
+    },
+    {
+      "id": "rack",
+      "name": "Rack “A fair meeting”",
+      "equipment": "row"
+    },
+    {
+      "id": "listen",
+      "name": "Word “hear all sides”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "compare",
+      "name": "Word “compare the plans”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "vote",
+      "name": "Word “vote”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "look",
+      "name": "Word “see if it worked”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "m-claim",
+      "name": "Message: “We ask you for a raised crossing on Mill Road.”",
+      "equipment": "card"
+    },
+    {
+      "id": "m-proof",
+      "name": "Message: “We counted 212 children in a week. The police report names three crashes.”",
+      "equipment": "card"
+    },
+    {
+      "id": "m-other",
+      "name": "Message: “Drivers fear a delay. We measured it: it is about five seconds.”",
+      "equipment": "card"
+    },
+    {
+      "id": "m-ask",
+      "name": "Message: “Please vote on it at your meeting in March.”",
+      "equipment": "card"
+    },
+    {
+      "id": "m-lazy",
+      "name": "Message: “You have done nothing for years, because you are lazy.”",
+      "equipment": "card"
+    },
+    {
+      "id": "m-all",
+      "name": "Message: “Everybody in the whole world wants this crossing.”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "voices",
+      "title": "Who is speaking?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-party",
+          "instruction": "Who wants to win an election? Put this voice on the chart “Party.”",
+          "action": "place",
+          "target": "v-party",
+          "to": "party",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Look for the word “vote.”",
+          "feedback": "Look only at the cards that begin with “Voice.” Who runs for office? Who wants one thing? Who reports? If a card is on the wrong chart, move it.",
+          "find": true
+        },
+        {
+          "id": "put-group",
+          "instruction": "Who has one goal and asks the council to act? Put this voice on the chart “Interest group.”",
+          "action": "place",
+          "target": "v-group",
+          "to": "group",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Who has one goal?",
+          "feedback": "Look only at the cards that begin with “Voice.” Who runs for office? Who wants one thing? Who reports? If a card is on the wrong chart, move it.",
+          "find": true
+        },
+        {
+          "id": "put-news",
+          "instruction": "Who asks all sides and reports? Put this voice on the chart “Press.”",
+          "action": "place",
+          "target": "v-news",
+          "to": "news",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Who wants nothing but facts here?",
+          "feedback": "Look only at the cards that begin with “Voice.” Who runs for office? Who wants one thing? Who reports? If a card is on the wrong chart, move it.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "title": "Which plan keeps both limits?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-bridge",
+          "instruction": "Which plan costs more than \\$15,000? Put it on the chart “Too expensive.”",
+          "action": "place",
+          "target": "p-bridge",
+          "to": "money",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Compare each cost with \\$15,000.",
+          "feedback": "Look only at the cards that begin with “Plan.” Check the money first: at most \\$15,000. Then ask if it helps the whole day. If a card is on the wrong chart, move it.",
+          "find": true
+        },
+        {
+          "id": "put-guard",
+          "instruction": "Which plan helps only for a part of the day? Put it on the chart “Not the whole day.”",
+          "action": "place",
+          "target": "p-guard",
+          "to": "hours",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Look for times on the cards.",
+          "feedback": "Look only at the cards that begin with “Plan.” Check the money first: at most \\$15,000. Then ask if it helps the whole day. If a card is on the wrong chart, move it.",
+          "find": true
+        },
+        {
+          "id": "put-raised",
+          "instruction": "Which plan is left? Check both limits, and put it on the chart “Keeps both limits.”",
+          "action": "place",
+          "target": "p-raised",
+          "to": "fits",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Is it \\$15,000 or less? Does it help all day?",
+          "feedback": "Look only at the cards that begin with “Plan.” Check the money first: at most \\$15,000. Then ask if it helps the whole day. If a card is on the wrong chart, move it.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "title": "How many votes?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-votes",
+          "instruction": "All 27 members vote. It takes two-thirds of them. Set the number line to the smallest number of votes that is enough. Then press Check.",
+          "action": "set",
+          "target": "votes",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 18
+          },
+          "hint": "Find one-third of 27 first. Then take it two times.",
+          "feedback": "One-third of 27 is 9. Two-thirds are two of these thirds.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "meeting",
+      "title": "What comes first in a fair meeting?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-rack",
+          "instruction": "Lay the four word cards on the rack in the order of a fair meeting, first step on the left. Then press Check.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "listen-compare-vote-look"
+          },
+          "hint": "Can you compare plans before you have heard what people need?",
+          "feedback": "First you hear all sides. Then you compare, and only then you vote. What can you do only when the plan has been carried out?"
+        }
+      ]
+    },
+    {
+      "id": "message",
+      "title": "What do you tell the council?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-claim",
+          "instruction": "Which card says what you want? Put it on the chart “To the council.”",
+          "action": "place",
+          "target": "m-claim",
+          "to": "letter",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Look for “We ask you for.”",
+          "feedback": "Look only at the cards that begin with “Message.” The message needs a claim, evidence, an answer to the other side, and what should happen now. Take off cards that attack a person or that no one can check.",
+          "find": true
+        },
+        {
+          "id": "put-proof",
+          "instruction": "Which card gives evidence from two sources? Put it on the same chart.",
+          "action": "place",
+          "target": "m-proof",
+          "to": "letter",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which one has numbers that the council can check?",
+          "feedback": "Look only at the cards that begin with “Message.” The message needs a claim, evidence, an answer to the other side, and what should happen now. Take off cards that attack a person or that no one can check.",
+          "find": true
+        },
+        {
+          "id": "put-other",
+          "instruction": "Which card answers the other side? Put it on the same chart.",
+          "action": "place",
+          "target": "m-other",
+          "to": "letter",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "What do drivers fear?",
+          "feedback": "Look only at the cards that begin with “Message.” The message needs a claim, evidence, an answer to the other side, and what should happen now. Take off cards that attack a person or that no one can check.",
+          "find": true
+        },
+        {
+          "id": "put-ask",
+          "instruction": "Which card says what should happen now? Put it on the same chart.",
+          "action": "place",
+          "target": "m-ask",
+          "to": "letter",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which one names a date?",
+          "feedback": "Look only at the cards that begin with “Message.” The message needs a claim, evidence, an answer to the other side, and what should happen now. Take off cards that attack a person or that no one can check.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 18,
+    "passScore": 0.7
+  }
+}

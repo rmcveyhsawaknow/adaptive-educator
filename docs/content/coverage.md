@@ -17,7 +17,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Math | 21 of 21 | 43 of 43 | 38 of 38 | 16 of 26 | 0 of 3 | 118 of 131 |
 | Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 9 | 0 of 30 | 8 of 70 |
 | Science | 10 of 10 | 37 of 37 | 35 of 38 | 16 of 22 | 0 of 144 | 98 of 251 |
-| Social studies | 8 of 8 | 21 of 21 | 18 of 18 | 10 of 12 | 0 of 18 | 57 of 77 |
+| Social studies | 8 of 8 | 21 of 21 | 24 of 24 | 10 of 12 | 0 of 18 | 63 of 83 |
 
 ## By domain
 
@@ -105,9 +105,9 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Science | energy-systems | 0 of 21 | 13 to 14 |
 | Science | pharma | 0 of 12 | 13 to 14 |
 | Science | ecology | 0 of 18 | 13 to 14 |
-| Social studies | civics | 17 of 17 | K to 11 |
+| Social studies | civics | 21 of 21 | K to 11 |
 | Social studies | economics | 16 of 35 | 1 to 14 |
 | Social studies | history | 17 of 18 | 2 to 12 |
-| Social studies | inquiry | 7 of 7 | 4 to 10 |
+| Social studies | inquiry | 9 of 9 | 4 to 10 |
 
 `npm run content:coverage` counts the standards that the skills cite. The code lists for computing and the arts are not complete yet, and a skill may cover only part of a standard it cites. [Standards](standards.md) says what is missing.
