@@ -6,26 +6,26 @@ Department of education: [Office of Superintendent of Public Instruction](https:
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today          | With all courses |
-| -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 0 + 3 of 77    | 19 + 45 of 77    |
-| Math           | 3-5    | 12 + 20 of 114 | 61 + 52 of 114   |
-| Math           | 6-8    | 3 + 8 of 126   | 73 + 53 of 126   |
-| Math           | 9-12   | 1 + 3 of 192   | 23 + 74 of 192   |
-| English        | K-2    | 0 + 0 of 224   | 30 + 62 of 224   |
-| English        | 3-5    | 1 + 8 of 262   | 45 + 118 of 262  |
-| English        | 6-8    | 3 + 5 of 273   | 81 + 87 of 273   |
-| English        | 9-12   | 1 + 2 of 228   | 11 + 43 of 228   |
-| Science        | K-2    | 0 + 1 of 33    | 0 + 9 of 33      |
-| Science        | 3-5    | 4 + 13 of 45   | 22 + 22 of 45    |
-| Science        | 6-8    | 6 + 23 of 59   | 19 + 34 of 59    |
-| Science        | 9-12   | 9 + 21 of 71   | 10 + 37 of 71    |
-| Social studies | K-2    | 0 + 0 of 141   | 5 + 9 of 141     |
-| Social studies | 3-5    | 0 + 0 of 194   | 10 + 29 of 194   |
-| Social studies | 6-8    | 0 + 0 of 72    | 0 + 28 of 72     |
-| Social studies | 9-12   | 5 + 16 of 132  | 8 + 26 of 132    |
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 21 + 43 of 77   | 21 + 43 of 77    |
+| Math           | 3-5    | 61 + 52 of 114  | 61 + 52 of 114   |
+| Math           | 6-8    | 73 + 53 of 126  | 73 + 53 of 126   |
+| Math           | 9-12   | 23 + 74 of 192  | 23 + 75 of 192   |
+| English        | K-2    | 30 + 62 of 224  | 30 + 62 of 224   |
+| English        | 3-5    | 47 + 114 of 262 | 47 + 114 of 262  |
+| English        | 6-8    | 81 + 87 of 273  | 81 + 87 of 273   |
+| English        | 9-12   | 11 + 44 of 228  | 11 + 44 of 228   |
+| Science        | K-2    | 0 + 9 of 33     | 0 + 9 of 33      |
+| Science        | 3-5    | 24 + 21 of 45   | 24 + 21 of 45    |
+| Science        | 6-8    | 21 + 34 of 59   | 24 + 31 of 59    |
+| Science        | 9-12   | 10 + 37 of 71   | 10 + 38 of 71    |
+| Social studies | K-2    | 5 + 16 of 141   | 5 + 16 of 141    |
+| Social studies | 3-5    | 19 + 48 of 194  | 19 + 48 of 194   |
+| Social studies | 6-8    | 0 + 28 of 72    | 0 + 28 of 72     |
+| Social studies | 9-12   | 8 + 26 of 132   | 8 + 26 of 132    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 16 of our courses with tests or program standards of Washington. What they found stands in the result of each course.
 
