@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "line-to-a-wind-farm",
+  "title": "Which voltage for the wind farm?",
+  "industry": "energy-utilities",
+  "skills": ["practical.line-work.poles-and-cables"],
+  "scenario": "A wind farm sends 40 megawatts through a line. At 34.5 kV, the wires would lose 4,000 kilowatts. The company can build the line for a higher voltage, with the same wires. Towers and transformers then cost more.",
+  "input": {
+    "ask": "Which voltage does the line get?",
+    "options": [
+      {
+        "label": "34.5 kV",
+        "result": 4000,
+        "familiar": 4000,
+        "says": "Cheap to build, but a tenth of the power is lost."
+      },
+      {
+        "label": "69 kV",
+        "result": 1000,
+        "familiar": 4000,
+        "says": "Twice the voltage, a quarter of the loss."
+      },
+      {
+        "label": "138 kV",
+        "result": 250,
+        "familiar": 4000,
+        "says": "Four times the voltage, a sixteenth of the loss."
+      },
+      {
+        "label": "345 kV",
+        "result": 40,
+        "familiar": 4000,
+        "says": "Hardly any loss, but far too costly for such a small farm."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Power lost in the wires",
+    "unit": "kW",
+    "better": "less"
+  },
+  "method": {
+    "name": "Raise the voltage",
+    "about": "Ten times the voltage means a hundredth of the loss."
+  },
+  "familiar": {
+    "name": "Keep the voltage of the farm",
+    "about": "Use the 34.5 kV that the wind farm has anyway."
+  },
+  "leavesOut": [
+    "Transformers lose some power, too.",
+    "High towers need more land, and more talks with the neighbors.",
+    "Wind does not blow all the time, so the loss changes from hour to hour."
+  ],
+  "numbers": "made-up"
+}

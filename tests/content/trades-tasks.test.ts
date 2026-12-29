@@ -18,6 +18,7 @@ const COURSES = [
   'heat-and-cool-a-room',
   'heating-and-cooling-systems',
   'electrical-work-after-the-first-circuit',
+  'line-work-and-substations',
 ]
 const tests = COURSES.flatMap((id) => {
   const content = library.courses.get(id)!

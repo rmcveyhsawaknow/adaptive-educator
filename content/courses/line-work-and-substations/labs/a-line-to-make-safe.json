@@ -1,0 +1,522 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-line-to-make-safe",
+  "minutes": 28,
+  "title": "A line to make safe",
+  "summary": "Look into a transformer, make a line dead for a crew, give it back, and plan the repairs after a storm.",
+  "sources": ["bpa", "cfr-960", "cfr-961", "cfr-962", "cfr-333", "osha-dead", "doe-storm", "wiki"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "practical.line-work.poles-and-cables",
+    "practical.line-work.switching-and-grounding",
+    "practical.line-work.storm-repair"
+  ],
+  "difficulty": 3.2,
+  "goal": "A storm has bent a tower of line 7. A crew needs the line dead, and you switch in the yard.\n\n1. *Look.* Cut the large model open. Find the coil with the thin wire. Then set the step in which a generator feeds the line from the wrong side.\n2. *Gear.* Put on all three things before you go to the line.\n3. *Make it safe.* Show that the detector works. Open, lock and tag, test, ground. Use only this order. On a real job, the detector is tried again after the test.\n4. *Give it back.* The crew is done. See that all are clear, and then go the whole way back.\n5. *After the storm.* Four things are broken. Sort the cards from first to last.\n\nReal yards are closed to all but trained workers. There, the crew also puts grounds at the place where it works. The large model on its own stand is only there to be looked at.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Large model",
+      "equipment": "study-model",
+      "model": "pole-top-transformer"
+    },
+    {
+      "id": "hat",
+      "name": "Hard hat",
+      "equipment": "hard-hat"
+    },
+    {
+      "id": "shield",
+      "name": "Face shield",
+      "equipment": "face-shield"
+    },
+    {
+      "id": "gloves",
+      "name": "Insulating gloves",
+      "equipment": "insulating-gloves"
+    },
+    {
+      "id": "stick",
+      "name": "Voltage detector",
+      "equipment": "voltage-detector"
+    },
+    {
+      "id": "line",
+      "name": "Line 7 with its switches",
+      "equipment": "line-bay"
+    },
+    {
+      "id": "before-ground-off",
+      "name": "Chart “Before the ground comes off”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "k-clear",
+      "name": "Card “All workers told, and all are clear”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-lunch",
+      "name": "Card “The crew is at lunch”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-radio",
+      "name": "Card “Somebody said okay”",
+      "equipment": "card"
+    },
+    {
+      "id": "first",
+      "name": "Chart “First”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "second",
+      "name": "Chart “Second”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "third",
+      "name": "Chart “Third”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "last",
+      "name": "Chart “Last”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "k-station",
+      "name": "Card “Substation without power”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-hospital",
+      "name": "Card “Main line to the hospital”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-branch",
+      "name": "Card “Branch line to 90 homes”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-porch",
+      "name": "Card “Wire to one home”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look-inside",
+      "title": "The large model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-model",
+          "instruction": "Set the view of the large model to cut open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Choose the view that takes the front half away."
+        },
+        {
+          "id": "find-coil",
+          "instruction": "Look closely at the coil that takes the 7,200 volts.",
+          "action": "inspect",
+          "target": "model-high-coil",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is the outer one of the two.",
+          "feedback": "Which coil has more turns?",
+          "find": true
+        },
+        {
+          "id": "feed-step",
+          "instruction": "Set the step in which a generator feeds the line.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "A machine stands beside the house in this step.",
+          "feedback": "In which step do the balls run from the house to the line?"
+        }
+      ]
+    },
+    {
+      "id": "gear",
+      "title": "Gear for the yard",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-hat",
+          "instruction": "Put on the hard hat.",
+          "action": "wear",
+          "target": "hat",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lies by the door to the yard."
+        },
+        {
+          "id": "put-shield",
+          "instruction": "Put on the face shield.",
+          "action": "wear",
+          "target": "shield",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lies by the door to the yard."
+        },
+        {
+          "id": "put-gloves",
+          "instruction": "Put on the insulating gloves.",
+          "action": "wear",
+          "target": "gloves",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lies by the door to the yard."
+        }
+      ]
+    },
+    {
+      "id": "make-safe",
+      "title": "Make the line safe",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "live",
+          "instruction": "Try the detector on the live line.",
+          "action": "measure",
+          "target": "line",
+          "with": "stick",
+          "check": {
+            "type": "equals",
+            "property": "line-voltage",
+            "value": 138
+          },
+          "hint": "It has to light up at 138 kV.",
+          "feedback": "The line has to be live for this test."
+        },
+        {
+          "id": "open-breaker",
+          "instruction": "Open the breaker.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "breaker",
+            "value": "open"
+          },
+          "hint": "Only this one can cut the current.",
+          "feedback": "The breaker is still closed."
+        },
+        {
+          "id": "open-isolators",
+          "instruction": "Open the isolators.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "isolators",
+            "value": "open"
+          },
+          "hint": "They make the gap that you can see.",
+          "feedback": "No gap can be seen yet."
+        },
+        {
+          "id": "lock",
+          "instruction": "Put on locks and tags.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "tags",
+            "value": "on"
+          },
+          "hint": "Nobody may close these switches while you work.",
+          "feedback": "Anybody could still close the switches."
+        },
+        {
+          "id": "test",
+          "instruction": "Test the line again.",
+          "action": "measure",
+          "target": "line",
+          "with": "stick",
+          "check": {
+            "type": "equals",
+            "property": "line-voltage",
+            "value": 0
+          },
+          "hint": "The detector has to stay dark now.",
+          "feedback": "It has to show 0 kV, with locks and tags on."
+        },
+        {
+          "id": "earth",
+          "instruction": "Close the ground switch.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "ground",
+            "value": "closed"
+          },
+          "hint": "It joins the line to the ground.",
+          "feedback": "The line has no ground yet."
+        },
+        {
+          "id": "look",
+          "instruction": "Look at the whole bay. Is it safe to work on?",
+          "action": "inspect",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "safe-to-work",
+            "value": true
+          },
+          "hint": "Open, locked, tested, grounded.",
+          "feedback": "Go through the four steps again."
+        }
+      ]
+    },
+    {
+      "id": "give-back",
+      "title": "Give the line back",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "people",
+          "instruction": "What has to be sure before the ground comes off? Put this card on its chart.",
+          "action": "place",
+          "target": "k-clear",
+          "to": "before-ground-off",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Think of the people first.",
+          "feedback": "Would you put your hands on the line now?"
+        },
+        {
+          "id": "unground",
+          "instruction": "Open the ground switch.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "ground",
+            "value": "open"
+          },
+          "hint": "What was done last comes off first.",
+          "feedback": "The line is still joined to the ground."
+        },
+        {
+          "id": "unlock",
+          "instruction": "Take off locks and tags.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "tags",
+            "value": "off"
+          },
+          "hint": "The ground is off, so now you may.",
+          "feedback": "The tags are still on."
+        },
+        {
+          "id": "close-isolators",
+          "instruction": "Close the isolators.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "isolators",
+            "value": "closed"
+          },
+          "hint": "They close before the breaker, without a current.",
+          "feedback": "The gap is still there."
+        },
+        {
+          "id": "close-breaker",
+          "instruction": "Close the breaker.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "breaker",
+            "value": "closed"
+          },
+          "hint": "It comes last.",
+          "feedback": "The breaker is still open."
+        },
+        {
+          "id": "again",
+          "instruction": "Test the line. Is it back?",
+          "action": "measure",
+          "target": "line",
+          "with": "stick",
+          "check": {
+            "type": "equals",
+            "property": "line-voltage",
+            "value": 138
+          },
+          "hint": "Use the detector once more.",
+          "feedback": "The line should have 138 kV again."
+        }
+      ]
+    },
+    {
+      "id": "storm",
+      "title": "After the storm",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "sort-station",
+          "instruction": "Put the card “Substation without power” on its chart.",
+          "action": "place",
+          "target": "k-station",
+          "to": "first",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Go from the station out to the homes.",
+          "feedback": "Who gets power through whom?"
+        },
+        {
+          "id": "sort-hospital",
+          "instruction": "Put the card “Main line to the hospital” on its chart.",
+          "action": "place",
+          "target": "k-hospital",
+          "to": "second",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Go from the station out to the homes.",
+          "feedback": "Who gets power through whom?"
+        },
+        {
+          "id": "sort-branch",
+          "instruction": "Put the card “Branch line to 90 homes” on its chart.",
+          "action": "place",
+          "target": "k-branch",
+          "to": "third",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Go from the station out to the homes.",
+          "feedback": "Who gets power through whom?"
+        },
+        {
+          "id": "sort-porch",
+          "instruction": "Put the card “Wire to one home” on its chart.",
+          "action": "place",
+          "target": "k-porch",
+          "to": "last",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Go from the station out to the homes.",
+          "feedback": "Who gets power through whom?"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "no-gear-1",
+      "name": "No protection in the yard",
+      "severity": "danger",
+      "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
+      "rule": {
+        "type": "require-before",
+        "step": "put-hat",
+        "before": "live"
+      },
+      "sources": ["cfr-960"]
+    },
+    {
+      "id": "no-gear-2",
+      "name": "No protection in the yard",
+      "severity": "danger",
+      "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
+      "rule": {
+        "type": "require-before",
+        "step": "put-shield",
+        "before": "live"
+      },
+      "sources": ["cfr-960"]
+    },
+    {
+      "id": "no-gear-3",
+      "name": "No protection in the yard",
+      "severity": "danger",
+      "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
+      "rule": {
+        "type": "require-before",
+        "step": "put-gloves",
+        "before": "live"
+      },
+      "sources": ["cfr-960"]
+    },
+    {
+      "id": "no-gear-4",
+      "name": "No protection in the yard",
+      "severity": "danger",
+      "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
+      "rule": {
+        "type": "require-before",
+        "step": "put-hat",
+        "before": "open-breaker"
+      },
+      "sources": ["cfr-960"]
+    },
+    {
+      "id": "no-gear-5",
+      "name": "No protection in the yard",
+      "severity": "danger",
+      "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
+      "rule": {
+        "type": "require-before",
+        "step": "put-shield",
+        "before": "open-breaker"
+      },
+      "sources": ["cfr-960"]
+    },
+    {
+      "id": "no-gear-6",
+      "name": "No protection in the yard",
+      "severity": "danger",
+      "teaching": "A line of 138 kV can kill, and an arc can burn. Put on the hard hat, the face shield and the insulating gloves first, and keep them on. Gloves do not make it safe to touch this line.",
+      "rule": {
+        "type": "require-before",
+        "step": "put-gloves",
+        "before": "open-breaker"
+      },
+      "sources": ["cfr-960"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.35,
+      "order": 0.35,
+      "safety": 0.3,
+      "time": 0
+    },
+    "targetMinutes": 28,
+    "passScore": 0.75
+  }
+}
