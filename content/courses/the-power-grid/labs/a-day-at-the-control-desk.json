@@ -11,12 +11,12 @@
     "science.energy-systems.grid-protection"
   ],
   "difficulty": 2.9,
-  "sources": ["nerc-balance", "rus-sect", "nrc-transformer"],
+  "sources": ["nerc-balance", "rus-sect", "nrc-transformer", "blackout"],
   "place": {
     "room": "grid-control",
     "bay": "control-room"
   },
-  "goal": "All numbers on the boards are made up. Do parts 1 to 4 in order. The model of the transformer stands on its own stand, the grid board is on the wall of the control room, and the relay panel is in the relay room.\n\n1. *Look inside.* Cut the transformer open. Look closely at the part that moves the connection to another turn of the high voltage coil. Then set the step whose text tells how the heat leaves the tank.\n2. *The evening peak.* Go to the grid board and set the hour to 18. Then set the plants so that the frequency is between 59.95 and 60.05 hertz. Then set them so that no line would be over its limit if any one line failed, and keep the frequency where it is. Measure the board with the data logger.\n3. *A line out.* Set the hour to 22 and take the north line out of service. Bring the frequency back between 59.95 and 60.05 hertz, with no line over its limit.\n4. *Two relays.* Go to the relay room and put the fault far down the line. Set both start currents so that neither relay starts on the ordinary load. Then set the dials so that only the breaker at B opens, and so that A still waits at least 0.3 seconds longer.",
+  "goal": "All numbers on the boards are made up. Do parts 1 to 4 in order. The model of the transformer stands on its own stand, the grid board is on the wall of the control room, and the relay panel is in the relay room.\n\n1. *Look inside.* Cut the transformer open. Look closely at the part that moves the connection to another turn of the high voltage coil. Then set the step whose text tells how the heat leaves the tank.\n2. *The evening peak.* Go to the grid board and set the hour to 18. Set the plants so that the frequency is between 59.95 and 60.05 hertz. Then set them so that no line would be over its limit if any one line failed, and keep the frequency where it is. Measure the board with the data logger.\n3. *A line out.* Set the hour to 20 and take the north line out of service. First bring every line to its limit or below. Then bring the frequency back between 59.95 and 60.05 hertz.\n4. *Two relays.* Go to the relay room and put the fault far down the line. Set relay B to start at 300 amperes. Then set the dial of relay A so that A waits at least 0.3 seconds longer than B. Measure the panel with the data logger.",
   "materials": [
     {
       "id": "transformer",
@@ -68,7 +68,7 @@
             "type": "done"
           },
           "hint": "It stands beside the coils, in the oil.",
-          "feedback": "It is a switch, not a coil and not a pipe.",
+          "feedback": "It is a switch, and not a coil or a pipe.",
           "find": true
         },
         {
@@ -101,8 +101,8 @@
             "property": "hour",
             "value": 18
           },
-          "hint": "The hour is the first setting on the board.",
-          "feedback": "Set the hour to 18, the hour of the highest use."
+          "hint": "The hour is the first setting of the board.",
+          "feedback": "The board starts at 4 in the morning."
         },
         {
           "id": "hold-60",
@@ -117,7 +117,7 @@
             "unit": "Hz"
           },
           "hint": "The board shows what is used and what is given.",
-          "feedback": "Supply must match demand. Add up the plants and compare with the use."
+          "feedback": "Supply must match demand. Add the plants up, and remember the wind."
         },
         {
           "id": "hold-n1",
@@ -131,11 +131,11 @@
             "max": 100,
             "unit": "%"
           },
-          "hint": "The board shows the fullest line in the worst case.",
-          "feedback": "Power made in the city crosses no line. Move some of it there."
+          "hint": "One of the readings is the fullest line in the worst case.",
+          "feedback": "Power made in the city crosses no line. Make more of it there, and less in the north."
         },
         {
-          "id": "log-it",
+          "id": "log-peak",
           "instruction": "Measure the board with the data logger.",
           "action": "measure",
           "target": "board",
@@ -143,7 +143,7 @@
           "check": {
             "type": "done"
           },
-          "hint": "Take the logger from the control room with you.",
+          "hint": "Take the logger with you to the board.",
           "feedback": "Hold the logger to the board to write its readings down."
         }
       ]
@@ -155,16 +155,16 @@
       "steps": [
         {
           "id": "late-hour",
-          "instruction": "Set the hour to 22.",
+          "instruction": "Set the hour to 20.",
           "action": "set",
           "target": "board",
           "check": {
             "type": "equals",
             "property": "hour",
-            "value": 22
+            "value": 20
           },
-          "hint": "The hour is the first setting on the board.",
-          "feedback": "Set the hour to 22."
+          "hint": "The hour is the first setting of the board.",
+          "feedback": "Set it two hours after the peak."
         },
         {
           "id": "line-out",
@@ -176,27 +176,12 @@
             "property": "line-out",
             "value": "north-city"
           },
-          "hint": "One setting on the board takes a line out.",
+          "hint": "One setting of the board takes a line out.",
           "feedback": "The north line is the one between the north and the city."
         },
         {
-          "id": "hold-again",
-          "instruction": "Bring the frequency back between 59.95 and 60.05 hertz, with no line over its limit.",
-          "action": "set",
-          "target": "board",
-          "check": {
-            "type": "range",
-            "property": "frequency",
-            "min": 59.95,
-            "max": 60.05,
-            "unit": "Hz"
-          },
-          "hint": "Everything from the north and the south now goes over one line.",
-          "feedback": "Make more of the power in the city itself, and less in the north."
-        },
-        {
           "id": "no-overload",
-          "instruction": "Check that the fullest line is at its limit or below.",
+          "instruction": "Bring every line to its limit or below.",
           "action": "set",
           "target": "board",
           "check": {
@@ -206,8 +191,23 @@
             "max": 100,
             "unit": "%"
           },
-          "hint": "The board shows the fullest line in percent.",
-          "feedback": "Take power off the south line by making more in the city."
+          "hint": "Everything that the north has to spare now goes the long way round.",
+          "feedback": "Make less power in the north, so that less of it has to cross the lines."
+        },
+        {
+          "id": "freq-again",
+          "instruction": "Now bring the frequency back between 59.95 and 60.05 hertz, and keep the lines where they are.",
+          "action": "set",
+          "target": "board",
+          "check": {
+            "type": "range",
+            "property": "frequency",
+            "min": 59.95,
+            "max": 60.05,
+            "unit": "Hz"
+          },
+          "hint": "Less is used at 20 o’clock than at 18.",
+          "feedback": "The plants together give more than this hour needs."
         }
       ]
     },
@@ -230,34 +230,21 @@
           "feedback": "A far fault lies behind relay B."
         },
         {
-          "id": "no-false-trip",
-          "instruction": "Set both start currents so that neither relay starts on the ordinary load.",
+          "id": "b-start",
+          "instruction": "Set relay B to start at 300 amperes.",
           "action": "set",
           "target": "relays",
           "check": {
             "type": "equals",
-            "property": "trips-by-itself",
-            "value": false
+            "property": "setting-b",
+            "value": 300
           },
-          "hint": "The panel shows what the customers draw at each relay.",
-          "feedback": "A start current below the load makes the relay trip on a normal day."
+          "hint": "The start current of each relay is a setting of its own.",
+          "feedback": "300 amperes is above what the customers draw there, and far below the fault."
         },
         {
-          "id": "selective",
-          "instruction": "Set the dials so that only the breaker at B opens.",
-          "action": "set",
-          "target": "relays",
-          "check": {
-            "type": "equals",
-            "property": "is-selective",
-            "value": true
-          },
-          "hint": "The nearer relay must be the quicker one.",
-          "feedback": "Give B the smaller dial, so that it opens first."
-        },
-        {
-          "id": "margin",
-          "instruction": "Set them so that A still waits at least 0.3 seconds longer than B.",
+          "id": "a-margin",
+          "instruction": "Set the dial of relay A so that A waits at least 0.3 seconds longer than B.",
           "action": "set",
           "target": "relays",
           "check": {
@@ -267,8 +254,20 @@
             "max": 9,
             "unit": "s"
           },
-          "hint": "The panel shows how much longer A waits.",
-          "feedback": "Raise the dial of A, or lower the dial of B."
+          "hint": "One of the readings is how much longer A waits.",
+          "feedback": "A higher dial makes a relay wait longer."
+        },
+        {
+          "id": "log-relays",
+          "instruction": "Measure the panel with the data logger.",
+          "action": "measure",
+          "target": "relays",
+          "with": "logger",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Take the logger with you to the relay room.",
+          "feedback": "Hold the logger to the panel to write its times down."
         }
       ]
     }
