@@ -630,6 +630,33 @@ describe('the lab of Inside a story', () => {
   })
 })
 
+describe('the lab of Work with large numbers', () => {
+  const lab = () => startLab('work-with-large-numbers', 'plan-the-trip')
+
+  it('asks for one more bus when some people have no seat', async () => {
+    const { session, world, upTo, attempt } = await lab()
+    world.pointAt('seats')
+    world.set('seats', 'at', 576)
+    session.check()
+    expect(session.isDone('find-seats')).toBe(false)
+    upTo('put-buses')
+    attempt('put-buses')
+    expect(session.isDone('put-buses')).toBe(true)
+  })
+
+  it('sends back the row of a learner who forgot that the 1 stands for 10', async () => {
+    const { session, upTo, act, attempt } = await lab()
+    upTo('row-ones')
+    act('sheet', 'place', 'row-385')
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/1 worth/) })
+    act('row-385', 'pick-up')
+    attempt('row-tens')
+    attempt('row-ones')
+    expect(session.isDone('row-tens')).toBe(true)
+    expect(session.isDone('row-ones')).toBe(true)
+  })
+})
+
 describe('the lab of Multiply and share fractions', () => {
   /** Lays the first strips of one kind on another strip. */
   const lay = (
