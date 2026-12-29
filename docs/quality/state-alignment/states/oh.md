@@ -6,24 +6,24 @@ Department of education: [Ohio Department of Education and Workforce](https://ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 44 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 0 + 3 of 79    | 15 + 48 of 79    |
-| Math           | 3-5    | 12 + 20 of 121 | 56 + 56 of 121   |
-| Math           | 6-8    | 3 + 8 of 143   | 68 + 59 of 143   |
-| Math           | 9-12   | 1 + 3 of 234   | 22 + 80 of 234   |
+| Math           | K-2    | 0 + 4 of 79    | 17 + 46 of 79    |
+| Math           | 3-5    | 12 + 23 of 121 | 56 + 56 of 121   |
+| Math           | 6-8    | 4 + 11 of 143  | 68 + 59 of 143   |
+| Math           | 9-12   | 1 + 6 of 234   | 22 + 81 of 234   |
 | English        | K-2    | 0 + 0 of 232   | 26 + 63 of 232   |
-| English        | 3-5    | 1 + 8 of 272   | 38 + 123 of 272  |
-| English        | 6-8    | 3 + 5 of 299   | 78 + 108 of 299  |
-| English        | 9-12   | 0 + 2 of 126   | 1 + 50 of 126    |
+| English        | 3-5    | 1 + 11 of 272  | 40 + 119 of 272  |
+| English        | 6-8    | 4 + 4 of 299   | 78 + 108 of 299  |
+| English        | 9-12   | 0 + 4 of 126   | 1 + 51 of 126    |
 | Science        | K-2    | 0 + 0 of 18    | 0 + 4 of 18      |
-| Science        | 3-5    | 0 + 4 of 23    | 3 + 9 of 23      |
+| Science        | 3-5    | 0 + 4 of 23    | 3 + 10 of 23     |
 | Science        | 6-8    | 0 + 12 of 33   | 1 + 22 of 33     |
 | Science        | 9-12   | 0 + 17 of 115  | 0 + 22 of 115    |
-| Social studies | K-2    | 0 + 0 of 43    | 3 + 10 of 43     |
-| Social studies | 3-5    | 0 + 0 of 58    | 1 + 14 of 58     |
+| Social studies | K-2    | 0 + 0 of 43    | 3 + 17 of 43     |
+| Social studies | 3-5    | 0 + 0 of 58    | 3 + 21 of 58     |
 | Social studies | 6-8    | 0 + 9 of 63    | 2 + 25 of 63     |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 10 of our courses with tests or program standards of Ohio. What they found stands in the result of each course.

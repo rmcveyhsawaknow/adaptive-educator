@@ -6,24 +6,24 @@ Department of education: [Mississippi Department of Education](https://mdek12.or
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 44 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 0 + 3 of 86    | 16 + 47 of 86    |
-| Math           | 3-5    | 10 + 22 of 113 | 51 + 60 of 113   |
-| Math           | 6-8    | 4 + 10 of 193  | 72 + 89 of 193   |
-| Math           | 9-12   | 0 + 3 of 290   | 14 + 43 of 290   |
+| Math           | K-2    | 0 + 4 of 86    | 16 + 47 of 86    |
+| Math           | 3-5    | 10 + 25 of 113 | 51 + 60 of 113   |
+| Math           | 6-8    | 6 + 14 of 193  | 72 + 90 of 193   |
+| Math           | 9-12   | 0 + 4 of 290   | 14 + 43 of 290   |
 | English        | K-2    | 0 + 0 of 220   | 26 + 55 of 220   |
-| English        | 3-5    | 1 + 8 of 272   | 45 + 118 of 272  |
-| English        | 6-8    | 3 + 5 of 276   | 70 + 97 of 276   |
-| English        | 9-12   | 1 + 2 of 548   | 19 + 56 of 548   |
+| English        | 3-5    | 1 + 11 of 272  | 46 + 115 of 272  |
+| English        | 6-8    | 4 + 4 of 276   | 70 + 97 of 276   |
+| English        | 9-12   | 2 + 4 of 548   | 19 + 57 of 548   |
 | Science        | K-2    | 0 + 0 of 81    | 0 + 6 of 81      |
-| Science        | 3-5    | 0 + 17 of 98   | 6 + 31 of 98     |
-| Science        | 6-8    | 3 + 17 of 109  | 9 + 26 of 109    |
-| Science        | 9-12   | 2 + 23 of 608  | 3 + 31 of 608    |
-| Social studies | K-2    | 0 + 0 of 133   | 5 + 6 of 133     |
-| Social studies | 3-5    | 0 + 0 of 122   | 1 + 19 of 122    |
+| Science        | 3-5    | 0 + 17 of 98   | 6 + 33 of 98     |
+| Science        | 6-8    | 3 + 17 of 109  | 9 + 28 of 109    |
+| Science        | 9-12   | 2 + 24 of 608  | 3 + 33 of 608    |
+| Social studies | K-2    | 0 + 0 of 133   | 5 + 15 of 133    |
+| Social studies | 3-5    | 0 + 0 of 122   | 2 + 22 of 122    |
 | Social studies | 6-8    | 0 + 0 of 245   | 1 + 19 of 245    |
 | Social studies | 9-12   | 3 + 18 of 669  | 3 + 20 of 669    |
 

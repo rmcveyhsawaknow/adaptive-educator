@@ -6,25 +6,25 @@ Department of education: [Pennsylvania Department of Education](https://www.pa.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 44 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today         | With all courses |
 | -------------- | ------ | ------------- | ---------------- |
-| Math           | K-2    | 0 + 2 of 32   | 1 + 28 of 32     |
-| Math           | 3-5    | 0 + 13 of 41  | 1 + 37 of 41     |
-| Math           | 6-8    | 0 + 6 of 31   | 2 + 29 of 31     |
+| Math           | K-2    | 0 + 3 of 32   | 1 + 28 of 32     |
+| Math           | 3-5    | 0 + 15 of 41  | 1 + 37 of 41     |
+| Math           | 6-8    | 0 + 8 of 31   | 2 + 29 of 31     |
 | Math           | 9-12   | 1 + 4 of 47   | 1 + 36 of 47     |
 | English        | K-2    | 0 + 0 of 164  | 2 + 29 of 164    |
-| English        | 3-5    | 0 + 9 of 168  | 15 + 95 of 168   |
+| English        | 3-5    | 0 + 13 of 168 | 15 + 95 of 168   |
 | English        | 6-8    | 0 + 12 of 162 | 23 + 83 of 162   |
-| English        | 9-12   | 0 + 0 of 108  | 3 + 32 of 108    |
+| English        | 9-12   | 0 + 1 of 108  | 3 + 32 of 108    |
 | Science        | K-2    | 0 + 1 of 65   | 0 + 9 of 65      |
-| Science        | 3-5    | 4 + 14 of 84  | 16 + 28 of 84    |
-| Science        | 6-8    | 5 + 24 of 121 | 18 + 35 of 121   |
-| Science        | 9-12   | 8 + 22 of 157 | 9 + 38 of 157    |
-| Social studies | K-2    | 0 + 0 of 222  | 4 + 10 of 222    |
-| Social studies | 3-5    | 0 + 0 of 222  | 2 + 28 of 222    |
-| Social studies | 6-8    | 0 + 0 of 252  | 3 + 30 of 252    |
+| Science        | 3-5    | 4 + 14 of 84  | 18 + 27 of 84    |
+| Science        | 6-8    | 5 + 24 of 121 | 23 + 32 of 121   |
+| Science        | 9-12   | 8 + 23 of 157 | 9 + 39 of 157    |
+| Social studies | K-2    | 0 + 0 of 222  | 4 + 16 of 222    |
+| Social studies | 3-5    | 0 + 0 of 222  | 3 + 34 of 222    |
+| Social studies | 6-8    | 0 + 0 of 252  | 3 + 34 of 252    |
 | Social studies | 9-12   | 2 + 15 of 429 | 4 + 20 of 429    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 13 of our courses with tests or program standards of Pennsylvania. What they found stands in the result of each course.

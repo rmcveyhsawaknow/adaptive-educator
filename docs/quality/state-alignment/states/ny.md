@@ -6,24 +6,24 @@ Department of education: [New York State Education Department](https://www.nysed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 44 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 0 + 3 of 90    | 17 + 48 of 90    |
-| Math           | 3-5    | 12 + 21 of 128 | 59 + 61 of 128   |
-| Math           | 6-8    | 3 + 8 of 127   | 63 + 63 of 127   |
-| Math           | 9-12   | 1 + 3 of 211   | 15 + 83 of 211   |
-| English        | K-2    | 0 + 0 of 156   | 11 + 39 of 156   |
-| English        | 3-5    | 0 + 7 of 184   | 20 + 76 of 184   |
-| English        | 6-8    | 1 + 10 of 225  | 25 + 109 of 225  |
+| Math           | K-2    | 0 + 4 of 90    | 19 + 46 of 90    |
+| Math           | 3-5    | 12 + 24 of 128 | 59 + 61 of 128   |
+| Math           | 6-8    | 5 + 10 of 127  | 63 + 63 of 127   |
+| Math           | 9-12   | 1 + 6 of 211   | 15 + 83 of 211   |
+| English        | K-2    | 0 + 0 of 156   | 12 + 39 of 156   |
+| English        | 3-5    | 0 + 10 of 184  | 20 + 76 of 184   |
+| English        | 6-8    | 1 + 11 of 225  | 25 + 109 of 225  |
 | English        | 9-12   | 0 + 0 of 112   | 1 + 33 of 112    |
 | Science        | K-2    | 0 + 1 of 34    | 0 + 9 of 34      |
-| Science        | 3-5    | 4 + 13 of 46   | 22 + 22 of 46    |
-| Science        | 6-8    | 6 + 23 of 62   | 19 + 34 of 62    |
-| Science        | 9-12   | 9 + 21 of 79   | 10 + 37 of 79    |
-| Social studies | K-2    | 0 + 0 of 105   | 5 + 9 of 105     |
-| Social studies | 3-5    | 0 + 0 of 95    | 0 + 21 of 95     |
+| Science        | 3-5    | 4 + 13 of 46   | 24 + 21 of 46    |
+| Science        | 6-8    | 6 + 23 of 62   | 24 + 31 of 62    |
+| Science        | 9-12   | 9 + 22 of 79   | 10 + 38 of 79    |
+| Social studies | K-2    | 0 + 0 of 105   | 5 + 16 of 105    |
+| Social studies | 3-5    | 0 + 0 of 95    | 0 + 24 of 95     |
 | Social studies | 6-8    | 0 + 0 of 130   | 0 + 26 of 130    |
 | Social studies | 9-12   | 3 + 14 of 241  | 5 + 17 of 241    |
 

@@ -6,24 +6,24 @@ Department of education: [Wyoming Department of Education](https://edu.wyoming.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 44 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today         | With all courses |
 | -------------- | ------ | ------------- | ---------------- |
-| Math           | K-2    | 0 + 2 of 78   | 6 + 36 of 78     |
-| Math           | 3-5    | 10 + 28 of 88 | 24 + 51 of 88    |
-| Math           | 6-8    | 0 + 8 of 132  | 32 + 57 of 132   |
+| Math           | K-2    | 0 + 3 of 78   | 8 + 34 of 78     |
+| Math           | 3-5    | 10 + 29 of 88 | 24 + 51 of 88    |
+| Math           | 6-8    | 1 + 11 of 132 | 32 + 57 of 132   |
 | Math           | 9-12   | 0 + 3 of 60   | 8 + 34 of 60     |
 | English        | K-2    | 0 + 0 of 224  | 30 + 62 of 224   |
-| English        | 3-5    | 1 + 8 of 262  | 45 + 118 of 262  |
-| English        | 6-8    | 3 + 5 of 273  | 81 + 87 of 273   |
-| English        | 9-12   | 1 + 2 of 228  | 11 + 43 of 228   |
+| English        | 3-5    | 1 + 11 of 262 | 47 + 114 of 262  |
+| English        | 6-8    | 4 + 4 of 273  | 81 + 87 of 273   |
+| English        | 9-12   | 2 + 4 of 228  | 11 + 44 of 228   |
 | Science        | K-2    | 0 + 1 of 9    | 0 + 5 of 9       |
-| Science        | 3-5    | 1 + 6 of 17   | 8 + 9 of 17      |
-| Science        | 6-8    | 4 + 11 of 28  | 9 + 17 of 28     |
+| Science        | 3-5    | 1 + 7 of 17   | 8 + 9 of 17      |
+| Science        | 6-8    | 4 + 11 of 28  | 10 + 16 of 28    |
 | Science        | 9-12   | 4 + 10 of 29  | 4 + 17 of 29     |
-| Social studies | K-2    | 0 + 0 of 20   | 0 + 4 of 20      |
-| Social studies | 3-5    | 0 + 0 of 29   | 0 + 9 of 29      |
+| Social studies | K-2    | 0 + 0 of 20   | 0 + 7 of 20      |
+| Social studies | 3-5    | 0 + 0 of 29   | 0 + 13 of 29     |
 | Social studies | 6-8    | 0 + 0 of 35   | 0 + 20 of 35     |
 | Social studies | 9-12   | 0 + 8 of 41   | 0 + 14 of 41     |
 

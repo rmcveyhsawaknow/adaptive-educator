@@ -6,27 +6,27 @@ Department of education: [Idaho Department of Education](https://www.sde.idaho.g
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 44 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 0 + 6 of 112   | 17 + 50 of 112   |
-| Math           | 3-5    | 11 + 24 of 175 | 52 + 70 of 175   |
-| Math           | 6-8    | 3 + 8 of 153   | 66 + 59 of 153   |
-| Math           | 9-12   | 1 + 3 of 214   | 23 + 77 of 214   |
-| English        | K-2    | 0 + 0 of 198   | 13 + 50 of 198   |
-| English        | 3-5    | 0 + 9 of 174   | 15 + 76 of 174   |
+| Math           | K-2    | 0 + 7 of 112   | 19 + 48 of 112   |
+| Math           | 3-5    | 11 + 27 of 175 | 52 + 70 of 175   |
+| Math           | 6-8    | 4 + 12 of 153  | 66 + 59 of 153   |
+| Math           | 9-12   | 1 + 6 of 214   | 23 + 78 of 214   |
+| English        | K-2    | 0 + 0 of 198   | 13 + 51 of 198   |
+| English        | 3-5    | 0 + 13 of 174  | 15 + 76 of 174   |
 | English        | 6-8    | 1 + 8 of 165   | 23 + 70 of 165   |
 | English        | 9-12   | 0 + 0 of 111   | 7 + 22 of 111    |
 | Science        | K-2    | 0 + 0 of 31    | 0 + 9 of 31      |
-| Science        | 3-5    | 4 + 13 of 42   | 15 + 23 of 42    |
-| Science        | 6-8    | 3 + 21 of 54   | 14 + 33 of 54    |
-| Science        | 9-12   | 7 + 23 of 71   | 8 + 37 of 71     |
-| Social studies | K-2    | 0 + 0 of 70    | 10 + 3 of 70     |
-| Social studies | 3-5    | 0 + 0 of 122   | 0 + 19 of 122    |
+| Science        | 3-5    | 4 + 13 of 42   | 17 + 22 of 42    |
+| Science        | 6-8    | 3 + 21 of 54   | 15 + 32 of 54    |
+| Science        | 9-12   | 7 + 24 of 71   | 8 + 39 of 71     |
+| Social studies | K-2    | 0 + 0 of 70    | 10 + 7 of 70     |
+| Social studies | 3-5    | 0 + 0 of 122   | 0 + 24 of 122    |
 | Social studies | 9-12   | 0 + 14 of 83   | 0 + 14 of 83     |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 12 of our courses with tests or program standards of Idaho. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 15 of our courses with tests or program standards of Idaho. What they found stands in the result of each course.
 
 ## Standards
 

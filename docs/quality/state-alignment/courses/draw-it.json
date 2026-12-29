@@ -1,6 +1,6 @@
 {
   "course": "draw-it",
-  "fingerprint": "af587826df5ccb78",
+  "fingerprint": "0bd85a1ef6c36a54",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,22 +27,26 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 3,
       "evidence": [
         {
           "place": "labs/draw-a-door-wedge#look-front",
-          "note": "Played in code, guided and independent: a wrong corner is now found by the last look at each view. But when corner A or B of the front view, or a corner of the top view, is moved after that look and before the last one, the lab passes with a full score and a wrong drawing. The lab is wrong, not the text."
+          "note": "Played in code, guided and independent: corner A or B of the front view, or a corner of the top view, moved after its look. The lab does not end until the corner is back and the view was looked at again. The old fault is gone."
+        },
+        {
+          "place": "labs/draw-a-door-wedge#put-long",
+          "note": "A size card moved to the wrong chart before the last look is named and has to go back before the lab ends."
         },
         {
           "place": "assessments/draw-it-check#check-draw",
-          "note": "The task counts all five steps when corner A is moved to 3 across after the look at the drawing."
+          "note": "A corner moved after the last look now costs the look, and a new look with the right corners earns it again."
         },
         {
           "place": "assessments/draw-it-check#check-cut-faces",
-          "note": "The new question is right: 6 by 4, 6 by 3 and 4 by 3 can appear, and the other two cannot. All other questions, cube counts, cuts and pictures are right too."
+          "note": "6 by 4, 6 by 3 and 4 by 3 can appear, the other two cannot. All 17 questions, cube counts and cuts were worked out and are right, and the summary gives this number."
         }
       ],
-      "improve": "Give the three looks and the look in the task \"stays\" with the board in \"until\", so that a later move opens them again."
+      "improve": "Nothing large. Tell learners at the start of the last look that a later move asks for a new look."
     },
     {
       "question": "S2",
@@ -157,18 +161,18 @@
         },
         {
           "place": "labs/draw-a-door-wedge#look-front",
-          "note": "The new last look names the corner that is wrong and the direction, without giving the number away."
+          "note": "The last look names the corner that is wrong and the direction, without giving the number away. A corner moved after the look is told, and the view has to be looked at again."
         }
       ],
       "improve": "Give each size card its own answer, such as what a builder could not cut without it."
     },
     {
       "question": "T4",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/draw-a-door-wedge#look-front",
-          "note": "The lab is wrong. The last look finds a moved corner A or B, but only at the moment of the look. Moved after it, the corner stays wrong and the lab passes with a full score."
+          "note": "Now right. Played at guided and independent: B at 5 in the front view or C at 5 in the top view after the look keeps the lab open until the corner is back and the view was looked at again. A look taken early no longer hides a moved A."
         },
         {
           "place": "labs/draw-a-door-wedge#d-up",
@@ -181,9 +185,13 @@
         {
           "place": "labs/draw-a-door-wedge#put-thin",
           "note": "Cards that are put wrong or moved away later are noticed and have to be put right."
+        },
+        {
+          "place": "labs/draw-a-door-wedge#look-side",
+          "note": "The side view ends without the level line at 1 cm, where the thin end stops. The goal says so, but the learner cannot draw it, so the finished view is not the one a builder would get."
         }
       ],
-      "improve": "Look at all corners of all three views at the same time when the lab ends, or keep the given corners fixed."
+      "improve": "Let the learner add the level line in the side view, or choose the finished view from three pictures at the end."
     },
     {
       "question": "T5",
@@ -226,7 +234,7 @@
         },
         {
           "place": "assessments/draw-it-check#check-cut-faces",
-          "note": "New: the learner picks all faces that level and upright cuts through one block can give. This covers the prism in all three directions."
+          "note": "The learner picks all faces that level and upright cuts through one block can give. This covers the prism in all three directions."
         }
       ],
       "improve": "Small idea: ask everyone for a slanted cut through a box. Now only the extra item corner does that."
@@ -322,6 +330,10 @@
         {
           "place": "assessments/draw-it-check#check-the-glass-box",
           "note": "The task alone reaches the floor for views. With all five questions on views wrong a learner still passes with 78 percent. The same holds for sketching with check-draw."
+        },
+        {
+          "place": "assessments/draw-it-check#check-draw",
+          "note": "Played with the task code: a corner A or B that is moved after the last look now costs that step, so a wrong drawing no longer gets full points."
         },
         {
           "place": "assessments/draw-it-check#check-draw",
@@ -487,71 +499,15 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "labs/draw-a-door-wedge#look-front",
-      "what": "The lab still passes with a wrong drawing when a corner is moved after the last look at its view.",
-      "evidence": "Played in code: look at the front and top views, then set front A to 3 across, front B to 5 across, front A to 2 up, top A to 2 across or top C to 5 across, then look at the side view. Each time: passed, score 1. The goal says that no corner may have moved. Corners that an earlier step has set, such as the height of front C, are noticed.",
-      "serious": "fix first"
-    },
-    {
-      "role": "subject",
-      "place": "assessments/draw-it-check#check-draw",
-      "what": "The drawing task gives all points for a drawing with a wrong bottom corner.",
-      "evidence": "Played in code: all steps right, then A at 3 across after the look. All five steps count. When A is moved before the look, only the look is lost, which is right.",
-      "serious": "fix first"
-    },
-    {
-      "role": "subject",
       "place": "labs/draw-a-door-wedge#put-fall",
       "what": "\"Show me\" tells on which chart the card belongs.",
       "evidence": "None of the six card steps has \"find\": true, so with the card in the hand the view still goes to the right chart, as in the code of the session.",
       "serious": "can wait"
-    },
-    {
-      "role": "subject",
-      "place": "assessments/draw-it-check",
-      "what": "The summary gives the wrong number of questions.",
-      "evidence": "It says sixteen questions and two tasks. With the new item check-cut-faces there are 17 questions and two tasks.",
-      "serious": "can wait"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/draw-a-door-wedge#look-front",
-      "what": "The lab still accepts a wrong drawing at the end when a given corner is moved after its view was looked at.",
-      "evidence": "Played at guided and independent. With all else right, the front view is looked at, then B is moved to 5 across, then the other two views are looked at: passed with a full score, and B is still at 5. The same happens with C at 5 across in the top view. A look right after drawing counts as well: later A was moved to 3 across, and the last look at the front was ticked off by itself. The goal says that no corner may have moved.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "assessments/draw-it-check",
-      "what": "The summary gives the wrong number of questions.",
-      "evidence": "It says sixteen questions and two tasks. With check-cut-faces there are now seventeen questions and two tasks.",
-      "serious": "can wait"
-    },
-    {
-      "role": "standards",
-      "place": "assessments/draw-it-check",
-      "what": "The summary gives the wrong number of questions. It says sixteen, but there are seventeen besides the tasks.",
-      "evidence": "The item check-cut-faces was added, and the summary was not changed. A learner who counts will miss one question or think something is wrong.",
-      "serious": "can wait"
-    },
-    {
-      "role": "tests",
-      "place": "labs/draw-a-door-wedge#last-look",
-      "what": "The lab passes with a wrong drawing when corner A or B is moved after its last look.",
-      "evidence": "Played in code at the level independent: after look-front, A of the front view was set to 2 across. After the other two looks the lab ended as passed with a score of 1, and A was still at 2. Moving B of the top view after look-top gave the same. The goal says that no corner may have moved. Moving C after its look does open its step again.",
-      "serious": "fix first"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/draw-it-check#check-draw",
-      "what": "The task keeps full points when corner A or B is moved after the last look.",
-      "evidence": "Played with the task code: after all five steps, A was set to 2 across, and 5 of 5 steps still counted. C or D moved in the same way costs a step. The drawing that is handed in is wrong.",
-      "serious": "fix first"
     }
   ],
   "disagreements": [],
   "issues": [
     "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1071",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1165"
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226"
   ]
 }

@@ -6,24 +6,24 @@ Department of education: [Minnesota Department of Education](https://education.m
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 44 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today         | With all courses |
 | -------------- | ------ | ------------- | ---------------- |
-| Math           | K-2    | 0 + 3 of 79   | 6 + 33 of 79     |
-| Math           | 3-5    | 4 + 17 of 109 | 11 + 53 of 109   |
-| Math           | 6-8    | 2 + 8 of 107  | 12 + 63 of 107   |
+| Math           | K-2    | 0 + 4 of 79   | 6 + 33 of 79     |
+| Math           | 3-5    | 4 + 20 of 109 | 11 + 53 of 109   |
+| Math           | 6-8    | 4 + 12 of 107 | 12 + 63 of 107   |
 | Math           | 9-12   | 0 + 5 of 78   | 7 + 29 of 78     |
-| English        | K-2    | 0 + 0 of 224  | 2 + 22 of 224    |
-| English        | 3-5    | 0 + 6 of 208  | 5 + 66 of 208    |
+| English        | K-2    | 0 + 0 of 224  | 2 + 24 of 224    |
+| English        | 3-5    | 0 + 9 of 208  | 5 + 65 of 208    |
 | English        | 6-8    | 1 + 8 of 189  | 10 + 70 of 189   |
 | English        | 9-12   | 0 + 0 of 191  | 1 + 33 of 191    |
 | Science        | K-2    | 0 + 3 of 45   | 0 + 14 of 45     |
-| Science        | 3-5    | 0 + 12 of 40  | 2 + 28 of 40     |
-| Science        | 6-8    | 4 + 22 of 57  | 11 + 35 of 57    |
-| Science        | 9-12   | 4 + 19 of 71  | 5 + 32 of 71     |
-| Social studies | K-2    | 0 + 0 of 59   | 2 + 10 of 59     |
-| Social studies | 3-5    | 0 + 0 of 68   | 0 + 18 of 68     |
+| Science        | 3-5    | 0 + 12 of 40  | 2 + 29 of 40     |
+| Science        | 6-8    | 4 + 22 of 57  | 12 + 36 of 57    |
+| Science        | 9-12   | 4 + 20 of 71  | 5 + 33 of 71     |
+| Social studies | K-2    | 0 + 0 of 59   | 2 + 16 of 59     |
+| Social studies | 3-5    | 0 + 0 of 68   | 1 + 23 of 68     |
 | Social studies | 6-8    | 0 + 0 of 104  | 0 + 26 of 104    |
 | Social studies | 9-12   | 0 + 21 of 167 | 0 + 21 of 167    |
 

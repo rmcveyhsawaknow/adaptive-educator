@@ -1,6 +1,6 @@
 {
   "course": "weld-a-square-frame",
-  "fingerprint": "aa91ada3c92d3396",
+  "fingerprint": "b4cb9c1137a7eb20",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,23 +27,23 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/four-corners#last-look",
-          "note": "The lab is wrong. Corner A welded again too fast after the step look-weld scores 0, and the lab still passes with a score of 1. The last look checks only the welder."
+          "note": "Corrected: corner A welded again too fast after look-weld is now found at the last look, with a true message, and can be put right."
+        },
+        {
+          "place": "labs/four-corners#wear-glasses",
+          "note": "Corrected: with the glasses off, each weld is stopped, in the lab and in the test task."
         },
         {
           "place": "assessments/frame-check#check-weld-task",
-          "note": "The task is wrong. It gives all 20 steps when corner 3 comes before corner 1, or when the test piece is welded last."
+          "note": "A corner welded before the test piece now raises an alarm and costs steps, and a welder left on costs a critical step. What keeps it from a 3: corner 3 before corner 1 still gets all 20 steps."
         },
         {
           "place": "lessons/joint-and-size#not-bigger",
           "note": "Corrected: 36 to 64 is 78% more, and the text says almost 80%."
-        },
-        {
-          "place": "labs/four-corners#machine-off",
-          "note": "Corrected: a welder that is on again is noticed at the last look."
         },
         {
           "place": "media/t-diagonals.svg",
@@ -54,7 +54,7 @@
           "note": "The weld symbol is drawn right: upright leg on the left, size left, length right, below the line for the arrow side."
         }
       ],
-      "improve": "Check all four corners in the last look as well, and the order in the test task."
+      "improve": "Check in the test task that corner 1 comes before corner 3, or leave the order of these two free in the goal."
     },
     {
       "question": "S2",
@@ -172,26 +172,26 @@
     },
     {
       "question": "T4",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/four-corners#last-look",
-          "note": "The lab still accepts a wrong end result. After look-weld, corner C was welded again at 200 amps and scored 0. With 95 amps set and the welder off, the lab passed with full score. The lab is wrong, not the text."
+          "note": "Played again, guided and independent: a corner burned at 200 amps after look-weld is now caught here. The learner can weld it again, and then the lab passes."
         },
         {
-          "place": "labs/four-corners#look-weld",
-          "note": "Better than before: a corner burned before the shut-down is caught here, and the learner can weld it again."
-        },
-        {
-          "place": "labs/four-corners",
-          "note": "The frame is already clamped, tacked and square, and the goal says that the plates do not bend. The learner never squares a frame, never sees it pull, and never measures it afterward."
+          "place": "labs/four-corners#bead-first",
+          "note": "Taking the safety glasses off before a corner is now stopped with a reason."
         },
         {
           "place": "labs/four-corners#set-current",
           "note": "Choosing the current for a new thickness and proving it on a test piece is useful practice."
+        },
+        {
+          "place": "labs/four-corners",
+          "note": "The frame is already clamped, tacked and square, and the goal says that the plates do not bend. The learner never squares a frame, never sees it pull, and never measures it afterward. That keeps this from a 3."
         }
       ],
-      "improve": "Check all four corners at the last look too. Let the learner push a leaning frame square with a tape, and measure it again after the welds."
+      "improve": "Let the learner push a leaning frame square with a tape, and measure it again after the welds."
     },
     {
       "question": "T5",
@@ -226,7 +226,7 @@
         },
         {
           "place": "assessments/frame-check#check-weld-task",
-          "note": "The learner finishes a frame from the text of the goal, with no hints."
+          "note": "The learner finishes a frame from the text of the goal, with no hints. The text tells what to do after two corners are done already, but no rule has an exception."
         }
       ],
       "improve": "Put the exception, a shop plan with another order, into a practice item and a check item."
@@ -305,22 +305,26 @@
       "evidence": [
         {
           "place": "assessments/frame-check",
-          "note": "Each of the six skills now has a floor. All drawing, squareness, tolerance or fault questions wrong no longer passes."
-        },
-        {
-          "place": "assessments/frame-check#check-tests",
-          "note": "The floor for beads can be reached without one right answer and without one bead: all three bead questions wrong and the helmet never on still gives 80% and a pass, because setting up earns 13 of 20 steps."
+          "note": "Each of the six skills has a floor. All drawing, squareness, tolerance or fault questions wrong does not pass."
         },
         {
           "place": "assessments/frame-check#check-weld-task",
-          "note": "Never putting on the helmet, with the rest right, gives 89% and a pass."
+          "note": "Played in code: without the fire check, the glasses, the helmet or the extractor nobody passes any more, whatever the points, and neither does someone who leaves the welder on."
+        },
+        {
+          "place": "assessments/frame-check#check-tests",
+          "note": "The floor for beads can still be reached without one right answer and without one bead: getting ready alone earns 16 of 20 steps. All three bead questions wrong and no bead run gives 84% and a pass."
+        },
+        {
+          "place": "assessments/frame-check#check-weld-task",
+          "note": "With the glasses taken off after the welder is on, all beads are refused, and the learner still passes with 94%."
         },
         {
           "place": "assessments/frame-check#check-hidden",
           "note": "The questions themselves are good: each skill has three or four, with new pictures and hard cases."
         }
       ],
-      "improve": "Mark the helmet, switching on the welder and the bead steps with `\"critical\": true`, and raise the floor for beads so that preparing alone does not reach it."
+      "improve": "Mark the bead steps with `\"critical\": true`, or raise the floor for beads so that preparing alone does not reach it."
     }
   ],
   "coverage": [
@@ -364,7 +368,7 @@
     {
       "framework": "ccss-math",
       "code": "HSN.Q.A.3",
-      "coverage": "full",
+      "coverage": "part",
       "where": [
         "lessons/good-enough#tolerance",
         "lessons/good-enough#in-limits",
@@ -372,7 +376,7 @@
         "assessments/frame-check#check-least",
         "assessments/frame-check#check-two"
       ],
-      "note": "Tolerance: how exact a size has to be, and whether a measured size is good enough."
+      "note": "Tolerance: which measured sizes are good enough. The limits are always given. Choosing how exactly to measure or report a size is not asked."
     },
     {
       "framework": "ccss-math",
@@ -454,106 +458,29 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "labs/four-corners#last-look",
-      "what": "The lab still accepts a spoiled corner as a finished frame when it is spoiled late.",
-      "evidence": "Played in code, guided and independent: after look-weld the welder is switched on, corner A welded at 30 inches a minute, the speed set back and the welder switched off. Corner A scores 0, but the lab passes with a score of 1. In first-weld the last look checks the bead too, here it does not.",
-      "serious": "fix first"
-    },
-    {
-      "role": "subject",
-      "place": "labs/four-corners#wear-glasses",
-      "what": "The learner can weld all corners with no safety glasses under the helmet, and nothing says so.",
-      "evidence": "Played in code: glasses taken off after brush-d. Five beads count, and the lab passes with score 1 and safety 1. The hazards ask for glasses only for brushing. The test task gives all 20 steps the same way. The course before this one teaches to wear them under the helmet too.",
-      "serious": "fix first"
-    },
-    {
-      "role": "subject",
       "place": "assessments/frame-check#check-weld-task",
-      "what": "The task gives full points for corner 3 before corner 1, and for a test piece that is welded last, although the goal asks for the test piece, corner 1 and then corner 3.",
-      "evidence": "Played in code in three wrong orders. All 20 steps count each time.",
-      "serious": "fix first"
-    },
-    {
-      "role": "subject",
-      "place": "assessments/frame-check#machine-off",
-      "what": "The task gives full points with the welder on at the end, although the goal says to leave it off.",
-      "evidence": "Played in code: after the last look the welder is switched on again. Result: 20 of 20 steps, welder on.",
-      "serious": "fix first"
-    },
-    {
-      "role": "subject",
-      "place": "assessments/frame-check",
-      "what": "The summary promises eighteen questions, but there are nineteen.",
-      "evidence": "Counted: every item before the two tasks. check-report-faults was added and the summary was not changed.",
-      "serious": "can wait"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/four-corners#last-look",
-      "what": "The lab passes with a burned-through corner in the finished frame.",
-      "evidence": "Played in code, guided and independent. After look-weld: welder on, 200 amps, one more bead on corner C, 0 out of 100, 95 amps, welder off. The lab ended as passed with score 1 and safety 1. The last look checks only that the welder is off.",
+      "what": "The task gives full points for corner 3 before corner 1, although the goal names corner 1 first.",
+      "evidence": "Played in code: 20 of 20 steps. The two corners lie opposite each other and the other two are done and cold, so the frame takes no harm.",
       "serious": "fix first"
     },
     {
       "role": "teacher",
       "place": "assessments/frame-check#check-weld-task",
-      "what": "The practical task gives full marks when the corners are welded before the test piece.",
-      "evidence": "Played in code again: corner 3, corner 1, then the test piece. 20 of 20 steps passed. The goal asks for the test piece first and then corner 1, and the order is what the course teaches.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "labs/four-corners#bead-first",
-      "what": "The corners can be welded without safety glasses under the helmet, and nothing is said.",
-      "evidence": "Played in code, guided and independent. The glasses came off before this bead, and the lab ended as passed with safety 1. The hazards for bare eyes cover only the brushing. “Your first weld” teaches glasses also under the helmet, in dress-and-check#gear.",
-      "serious": "fix first"
-    },
-    {
-      "role": "teacher",
-      "place": "assessments/frame-check",
-      "what": "The summary says eighteen questions, but there are nineteen.",
-      "evidence": "Counted in the file. The question about reporting faults was added, and the summary stayed as it was.",
-      "serious": "can wait"
-    },
-    {
-      "role": "standards",
-      "place": "labs/four-corners",
-      "what": "The safety glasses may come off after the first bead, before the other corners.",
-      "evidence": "Played in code: I took the safety glasses off after the first bead, then welded the other corners. Nothing was said and it ended with full marks. The first course teaches in dress-and-check that glasses belong under the helmet too. The task check-weld-task lets it pass as well.",
-      "serious": "can wait"
-    },
-    {
-      "role": "standards",
-      "place": "assessments/frame-check",
-      "what": "The summary gives the wrong number of questions.",
-      "evidence": "The summary says eighteen. I counted nineteen in the file, because one was added. The learner is told a wrong length.",
-      "serious": "can wait"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/frame-check#check-weld-task",
-      "what": "The final can still be passed without ever putting on the helmet, even with every bead question wrong too. No bead is run then.",
-      "evidence": "Played in code: without the helmet 13 of 20 steps count, 6.5 of 10 points. With the rest right this is 28.5 of 32, 89%. With all three bead questions wrong it is 25.5 of 32, 80%, and the bead part has 6.5 of 13 points against a floor of 20%.",
+      "what": "The practical task gives full marks when corner 3 is welded before corner 1.",
+      "evidence": "Played in code: test piece, then corner 3, then corner 1. 20 of 20 steps count, although the goal names corner 1 first and then the one across from it. The heat is spread either way, so no wrong habit is learned.",
       "serious": "fix first"
     },
     {
       "role": "tests",
       "place": "assessments/frame-check#check-weld-task",
-      "what": "The task gives full points although the welder is switched on again at the end.",
-      "evidence": "Played in code: after the last step it was switched on again, and the task still counts 20 of 20 steps. The goal says to leave the welder off. The learner can go on working until they leave the task. With `stays` on the last switch-off step the same play loses that step.",
+      "what": "The final can be passed without welding one bead and with every bead question wrong.",
+      "evidence": "Played in code: everything done except the three beads gives 16 of 20 steps, 8 of 10 points. With check-lean, check-tests and check-sequence wrong as well it is 27 of 32, 84%, a pass. The bead part has 8 of 13 points against a floor of 20%. The missing helmet and the welder left on are caught now.",
       "serious": "fix first"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/frame-check",
-      "what": "The summary gives the wrong number of questions since a question was added.",
-      "evidence": "The check has nineteen questions besides the two tasks, but its summary still says eighteen.",
-      "serious": "can wait"
     }
   ],
   "disagreements": [],
   "issues": [
     "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1071",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1165"
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1226"
   ]
 }

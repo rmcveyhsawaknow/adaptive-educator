@@ -47,6 +47,8 @@ export interface Report {
   published: number
   evaluated: number
   outdated: string[]
+  /** Career programs that the trades courses were compared with. */
+  programs: number
   groups: Group[]
   states: Record<StateCode, { today: Counts; all: Counts; compared: number }>
 }
@@ -115,6 +117,7 @@ function collect(): Report {
     published: today.length,
     evaluated: all.length,
     outdated: results.map(({ course }) => course as string).filter((course) => !current.has(course)),
+    programs: json(join(FOLDER, 'career-programs.json')).programs.length,
     groups,
     states: Object.fromEntries(
       (Object.keys(STATES) as StateCode[]).map((state) => [
@@ -372,7 +375,7 @@ ${table(
   ]),
 )}
 
-The pages of the groups say what was found and which issues hold the work. For the trades, most states have no academic test, so 28 career programs of four states were compared instead.
+The pages of the groups say what was found and which issues hold the work. For the trades, most states have no academic test, so ${report.programs} career programs of four states were compared instead.
 ${report.outdated.length ? `\nThese courses were changed after their result, so they are not counted for any state: ${report.outdated.map((id) => `\`${id}\``).join(', ')}.\n` : ''}
 ## Every state
 

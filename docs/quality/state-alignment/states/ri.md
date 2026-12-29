@@ -6,24 +6,24 @@ Department of education: [Rhode Island Department of Elementary and Secondary Ed
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 44 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 0 + 3 of 79    | 19 + 45 of 79    |
-| Math           | 3-5    | 12 + 20 of 115 | 61 + 52 of 115   |
-| Math           | 6-8    | 3 + 8 of 135   | 71 + 55 of 135   |
-| Math           | 9-12   | 1 + 3 of 200   | 23 + 75 of 200   |
+| Math           | K-2    | 0 + 4 of 79    | 21 + 43 of 79    |
+| Math           | 3-5    | 12 + 23 of 115 | 61 + 52 of 115   |
+| Math           | 6-8    | 4 + 11 of 135  | 71 + 55 of 135   |
+| Math           | 9-12   | 1 + 6 of 200   | 23 + 76 of 200   |
 | English        | K-2    | 0 + 0 of 241   | 26 + 56 of 241   |
-| English        | 3-5    | 0 + 9 of 279   | 39 + 116 of 279  |
-| English        | 6-8    | 1 + 9 of 285   | 52 + 106 of 285  |
-| English        | 9-12   | 1 + 2 of 254   | 8 + 51 of 254    |
+| English        | 3-5    | 0 + 12 of 279  | 39 + 116 of 279  |
+| English        | 6-8    | 2 + 8 of 285   | 52 + 106 of 285  |
+| English        | 9-12   | 1 + 5 of 254   | 8 + 52 of 254    |
 | Science        | K-2    | 0 + 1 of 33    | 0 + 9 of 33      |
-| Science        | 3-5    | 4 + 13 of 45   | 22 + 22 of 45    |
-| Science        | 6-8    | 6 + 23 of 59   | 19 + 34 of 59    |
-| Science        | 9-12   | 9 + 21 of 71   | 10 + 37 of 71    |
-| Social studies | K-2    | 0 + 0 of 46    | 0 + 7 of 46      |
-| Social studies | 3-5    | 0 + 0 of 62    | 0 + 14 of 62     |
+| Science        | 3-5    | 4 + 13 of 45   | 24 + 21 of 45    |
+| Science        | 6-8    | 6 + 23 of 59   | 24 + 31 of 59    |
+| Science        | 9-12   | 9 + 22 of 71   | 10 + 38 of 71    |
+| Social studies | K-2    | 0 + 0 of 46    | 0 + 16 of 46     |
+| Social studies | 3-5    | 0 + 0 of 62    | 0 + 16 of 62     |
 | Social studies | 6-8    | 0 + 0 of 52    | 0 + 23 of 52     |
 | Social studies | 9-12   | 0 + 12 of 167  | 0 + 14 of 167    |
 

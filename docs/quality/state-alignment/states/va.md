@@ -6,24 +6,24 @@ Department of education: [Virginia Department of Education](https://www.doe.virg
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 44 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today         | With all courses |
 | -------------- | ------ | ------------- | ---------------- |
-| Math           | K-2    | 0 + 5 of 211  | 3 + 48 of 211    |
-| Math           | 3-5    | 4 + 19 of 310 | 12 + 79 of 310   |
-| Math           | 6-8    | 0 + 13 of 265 | 10 + 89 of 265   |
-| Math           | 9-12   | 0 + 6 of 868  | 8 + 90 of 868    |
-| English        | K-2    | 0 + 0 of 234  | 4 + 17 of 234    |
-| English        | 3-5    | 0 + 10 of 257 | 5 + 86 of 257    |
+| Math           | K-2    | 0 + 7 of 211  | 5 + 46 of 211    |
+| Math           | 3-5    | 4 + 23 of 310 | 12 + 79 of 310   |
+| Math           | 6-8    | 0 + 18 of 265 | 10 + 89 of 265   |
+| Math           | 9-12   | 0 + 7 of 868  | 8 + 90 of 868    |
+| English        | K-2    | 0 + 0 of 234  | 5 + 19 of 234    |
+| English        | 3-5    | 0 + 13 of 257 | 5 + 86 of 257    |
 | English        | 6-8    | 1 + 7 of 244  | 13 + 83 of 244   |
 | English        | 9-12   | 0 + 1 of 347  | 7 + 49 of 347    |
 | Science        | K-2    | 0 + 0 of 130  | 0 + 8 of 130     |
-| Science        | 3-5    | 0 + 14 of 150 | 3 + 30 of 150    |
-| Science        | 6-8    | 0 + 26 of 175 | 6 + 35 of 175    |
+| Science        | 3-5    | 0 + 14 of 150 | 3 + 31 of 150    |
+| Science        | 6-8    | 0 + 29 of 175 | 6 + 37 of 175    |
 | Science        | 9-12   | 3 + 16 of 261 | 5 + 22 of 261    |
-| Social studies | K-2    | 0 + 0 of 154  | 1 + 12 of 154    |
-| Social studies | 3-5    | 0 + 0 of 167  | 1 + 27 of 167    |
+| Social studies | K-2    | 0 + 0 of 154  | 1 + 20 of 154    |
+| Social studies | 3-5    | 0 + 0 of 167  | 1 + 32 of 167    |
 | Social studies | 6-8    | 0 + 0 of 210  | 4 + 38 of 210    |
 | Social studies | 9-12   | 0 + 16 of 336 | 0 + 24 of 336    |
 
