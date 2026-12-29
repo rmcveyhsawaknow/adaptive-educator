@@ -1,8 +1,8 @@
 # Review of the study model Metronome
 
 - Verdict: passed
-- Fingerprint: 5da4679b5c8cca6b
-- Reviewed: 2026-12-28
+- Fingerprint: 8922313f87d830f9
+- Reviewed: 2026-12-29
 - Reviewer: Second agent, not the maker (Claude Opus 5.6)
 
 ## Points
@@ -55,3 +55,5 @@ Still open, and can wait: in the task, the row that fills up next is also the on
 - No clockmaker or musician has looked at it.
 
 ## Later changes
+
+- 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: The shapes did not change. Sources that may not be cited were replaced. Each new page was opened, and the quotes are on it. No other text changed.

@@ -1,7 +1,7 @@
 # Review of Take part and make a change
 
 - Verdict: passed
-- Fingerprint: 22dd889b0533e4b5
+- Fingerprint: de25fb98043aa208
 - Reviewed: 2026-12-29
 - Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
 - Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
@@ -35,4 +35,4 @@
 
 ## Later changes
 
-None.
+- 2026-12-29, [#1338](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1338), rechecked by the [Claude session that reviewed the course](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), for the points of the state evaluation in [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). The text on ramps names the US law of 1990, which the cited page of the National Park Service supports. The text on the Constitution says who had no say in 1787. The question on free speech is more exact. Both lessons were played in flat view.

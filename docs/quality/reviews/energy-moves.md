@@ -1,7 +1,7 @@
 # Review of Energy moves
 
 - Verdict: passed
-- Fingerprint: beb506a8f71ef429
+- Fingerprint: 6dcaaaf01f0486f1
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -43,3 +43,4 @@
 - 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
 - 2026-12-29, [#993](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/993), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): the hand bath answers a wrong amount and a wrong time ([#985](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/985)). The check has floors, and there are new open questions. It was played with four amounts and three times, and both labs, the lessons and the check in 3D and flat. No safety text changed. The OpenStax pages were replaced, and each new page was opened. Two right facts go beyond the pages that they name. That a larger difference lets heat flow faster was checked in [Newton's law of cooling](https://en.wikipedia.org/wiki/Newtons_law_of_cooling). That plants store the energy of sunlight was checked at the [Smithsonian](https://ssec.si.edu/stemvisions-blog/what-photosynthesis). Naming these pages can wait.
 - 2026-12-29, [#990](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/990), rechecked by a second agent of the Platform team, not the author: in the lab Inside an engine, “Let the engine run” is now a step of its own, before the throttle is set. Before, the lab could be finished with the engine standing still. The lab was played in code at all three levels: in order, with the throttle set first, and with the engine running early. The hint and the speed range were checked. Only this change was checked again, not the rest of the course. The reviewer did not run it in a browser. The author reports that the browser tests, which finish this lab with the keyboard in 3D and flat view, passed.
+- 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: the curve in the picture of the three carts now runs through its points. The picture was looked at, and the check was played in 3D and flat. Nothing else changed.

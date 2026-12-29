@@ -1,8 +1,8 @@
 # Review of the study model Reactor vessel
 
 - Verdict: passed
-- Fingerprint: 5b8826f07bc23d08
-- Reviewed: 2026-12-28
+- Fingerprint: 72e86dce08bfde1f
+- Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the maker
 
 ## Points
@@ -43,3 +43,5 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 ## Later changes
 
 None. Verdict after the recheck in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/301#issuecomment-8163310204). The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/301#issuecomment-8161405718) names what was checked.
+
+- 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: The shapes did not change. Sources that may not be cited were replaced. Each new page was opened, and the quotes are on it. Fact 3 now says two to three million times, as its source does.

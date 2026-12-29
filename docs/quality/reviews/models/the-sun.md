@@ -1,8 +1,8 @@
 # Review of the study model The Sun
 
 - Verdict: passed
-- Fingerprint: b9c977adf12a73db
-- Reviewed: 2026-12-28
+- Fingerprint: 627b4bc282b9013a
+- Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the maker
 
 ## Points
@@ -42,4 +42,4 @@ Nothing had to be fixed first. These points can wait:
 
 ## Later changes
 
-None.
+- 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: The shapes did not change. Sources that may not be cited were replaced. Each new page was opened, and the quotes are on it. No other text changed.

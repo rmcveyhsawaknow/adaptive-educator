@@ -1,7 +1,7 @@
 # Review of How species change
 
 - Verdict: passed
-- Fingerprint: 6611652beb2258d3
+- Fingerprint: 6d5f69c272141618
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -22,7 +22,9 @@
 
 ## Found and fixed
 
-Nothing had to be corrected. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1096#issuecomment-8197766214).
+Nothing had to be corrected in the first review. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1096#issuecomment-8197766214).
+
+The definition of species, the two meanings of "group" and a coin game that took too long were corrected for [#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340). The new numbers were worked out again, and the changed lessons [were played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1096#issuecomment-8200964914).
 
 ## Not checked
 
