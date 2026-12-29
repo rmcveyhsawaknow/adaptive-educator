@@ -40,7 +40,7 @@
       "id": "check-blood",
       "type": "choice",
       "skills": ["science.biology.inheritance"],
-      "prompt": "A child has group O. Its mother has group B. Which group can the father *not* have?",
+      "prompt": "A child has group O. Its mother has group B. Leave rare exceptions aside. Which group can the father *not* have?",
       "options": [
         {
           "id": "a",
@@ -64,15 +64,15 @@
           "cost": 0.25
         }
       ],
-      "explanation": "The child needs an O from him. A person with AB has no O to give.",
+      "explanation": "The child needs an O from him. As a rule, a person with AB has no O to give.",
       "difficulty": 2.4,
-      "sources": ["codominance"]
+      "sources": ["blood"]
     },
     {
       "id": "check-daughter",
       "type": "choice",
       "skills": ["science.biology.inheritance"],
-      "prompt": "A girl has hemophilia. What do you know about her father?",
+      "prompt": "In a girl, *both* X chromosomes carry the allele for hemophilia. Neither change is new. What do you know about her father?",
       "options": [
         {
           "id": "a",
@@ -85,8 +85,8 @@
         },
         {
           "id": "c",
-          "text": "Nothing, as it came from her mother.",
-          "feedback": "She needs a changed X from *both*."
+          "text": "Nothing, as both came from her mother.",
+          "feedback": "She got one X from each parent."
         }
       ],
       "answer": "a",
@@ -136,29 +136,29 @@
       "id": "check-peas",
       "type": "numeric",
       "skills": ["science.biology.inheritance"],
-      "prompt": "Two plants are *Aa Bb*, on different chromosomes. What share of the seeds is *AA bb*, in %?",
-      "answer": 6.25,
+      "prompt": "One plant is *Aa BB*, and the other one *Aa bb*. The genes are on different chromosomes. What share of the seeds is *aa Bb*, in %?",
+      "answer": 25,
       "unit": "%",
       "hints": [
         {
-          "text": "Take each gene by itself.",
+          "text": "Take each gene by itself. What can the second gene be?",
           "cost": 0.25
         }
       ],
-      "explanation": "1/4 × 1/4 = 1/16 = 6.25 %.",
+      "explanation": "1/4 for *aa*. Every seed gets B from one plant and b from the other. 1/4 × 1 = 25 %.",
       "difficulty": 2.9,
       "mistakes": [
         {
-          "answer": 25,
-          "feedback": "This is for one gene."
-        },
-        {
-          "answer": 50,
-          "feedback": "Multiply. Do not add."
+          "answer": 6.25,
+          "feedback": "Every seed is *Bb* here. Look at both parents."
         },
         {
           "answer": 12.5,
-          "feedback": "*AA* is one field of four, and so is *bb*."
+          "feedback": "Every seed is *Bb* here. Look at both parents."
+        },
+        {
+          "answer": 50,
+          "feedback": "*aa* is one box of four."
         }
       ]
     },
@@ -166,7 +166,7 @@
       "id": "check-tube",
       "type": "numeric",
       "skills": ["science.biology.copy-read-dna"],
-      "prompt": "After 10 rounds, a tube has 1,024,000 pieces. How many were there at the start, at best?",
+      "prompt": "Each round doubled every piece. After 10 rounds, a tube has 1,024,000 pieces. How many were there at the start?",
       "answer": 1000,
       "hints": [
         {
@@ -224,32 +224,33 @@
       "id": "check-lanes",
       "type": "choice",
       "skills": ["science.biology.copy-read-dna"],
-      "prompt": "The usual allele gives 900 base pairs. In the changed one, 300 are missing. A family: father 900 and 600, mother 900 and 600, child 600 only. What is the child?",
+      "prompt": "A single plant has two copies of each gene. The PCR of one gene shows *three* bands: 600, 450 and 300 base pairs. What is most likely?",
       "options": [
         {
           "id": "a",
-          "text": "a carrier like both parents",
-          "feedback": "Then it would show both bands."
+          "text": "It has three alleles of this gene.",
+          "feedback": "With two copies, it can have two at most."
         },
         {
           "id": "b",
-          "text": "a child with two changed copies"
+          "text": "The primers also stuck to a wrong place."
         },
         {
           "id": "c",
-          "text": "not their child",
-          "feedback": "Both parents have a piece of 600 to give."
+          "text": "The gel ran for too long.",
+          "feedback": "This moves the bands, but does not make new ones."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "Which piece did each parent give?",
+          "text": "How many different bands can two copies give?",
           "cost": 0.25
         }
       ],
-      "explanation": "It got the short piece from both.",
-      "difficulty": 2.4
+      "explanation": "Two copies give two bands at most. The third one comes from another place, or from stray DNA. A warmer cool step would help.",
+      "difficulty": 2.4,
+      "sources": ["protocol"]
     },
     {
       "id": "check-reads",
@@ -432,10 +433,10 @@
       "type": "task",
       "skills": ["science.biology.copy-read-dna", "science.biology.gene-editing"],
       "prompt": "Show that you know how DNA is copied and sorted, with no hints.",
-      "explanation": "The enzyme copies at 72 °C. The bands show the lengths. A primer with 8 G or C and 12 A or T lets go at 56 °C, so the cool step is 51 °C. A change of one letter does not change the length, so only sequencing shows it.",
+      "explanation": "The gel holds up long pieces more than short ones. A primer with 8 G or C and 12 A or T lets go at 56 °C, so the cool step is 51 °C. With 300 letters more, the piece is longer. A gel shows this within an hour.",
       "difficulty": 2.9,
       "points": 3,
-      "goal": "Make the model transparent. Set the step in which the gel sorts the DNA. Look closely at the part that shows the lengths. A primer has 8 G or C and 12 A or T. Set the line “Cool step” to the right temperature. Last, an edit has changed one single letter. Put its card on the chart with the method that can prove it.",
+      "goal": "Cut the model open. Set the step in which the DNA goes into the gel. Look closely at the part that will hold up long pieces more than short ones. A primer has 8 G or C and 12 A or T. Set the line “Cool step” to the right temperature. Last, an edit has put 300 letters into a gene. Put its card on the quickest method that can show this.",
       "materials": [
         {
           "id": "test-model",
@@ -470,7 +471,7 @@
         },
         {
           "id": "the-card",
-          "name": "Card “One letter changed”",
+          "name": "Card “300 letters more”",
           "equipment": "card"
         }
       ],
@@ -482,37 +483,37 @@
           "steps": [
             {
               "id": "t-view",
-              "instruction": "Make the model transparent.",
+              "instruction": "Cut the model open.",
               "action": "set",
               "target": "test-model",
               "check": {
                 "type": "equals",
                 "property": "view",
-                "value": "transparent"
+                "value": "cutaway"
               },
               "feedback": "The view is one of its settings."
             },
             {
               "id": "t-step",
-              "instruction": "Set the step in which the gel sorts the DNA.",
+              "instruction": "Set the step in which the DNA goes into the gel.",
               "action": "set",
               "target": "test-model",
               "check": {
                 "type": "equals",
                 "property": "step",
-                "value": 6
+                "value": 5
               },
-              "feedback": "In this step, the orange lines have moved away from the slots."
+              "feedback": "In this step, a pipette stands in one of the slots."
             },
             {
               "id": "t-part",
-              "instruction": "Look closely at the part that shows the lengths.",
+              "instruction": "Look closely at the part that will hold up long pieces more than short ones.",
               "action": "inspect",
-              "target": "test-model-bands",
+              "target": "test-model-gel",
               "check": {
                 "type": "done"
               },
-              "feedback": "They are orange lines in the gel.",
+              "feedback": "It is the soft, cream-colored slab.",
               "find": true
             },
             {
@@ -529,16 +530,16 @@
             },
             {
               "id": "t-card",
-              "instruction": "Put the card “One letter changed” on the right chart.",
+              "instruction": "Put the card “300 letters more” on the right chart.",
               "action": "place",
               "target": "the-card",
-              "to": "by-reading",
+              "to": "by-gel",
               "check": {
                 "type": "equals",
                 "property": "placed",
                 "value": 1
               },
-              "feedback": "The length of the piece stays the same."
+              "feedback": "The piece is longer now. What sorts by length?"
             }
           ]
         }

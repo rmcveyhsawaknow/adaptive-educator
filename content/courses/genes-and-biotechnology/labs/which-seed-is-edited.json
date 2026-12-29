@@ -14,7 +14,7 @@
     "science.biology.inheritance"
   ],
   "difficulty": 2.4,
-  "goal": "A seed company edited a gene of rice. In the edited copies, a piece of the gene is missing. Without the edit, the PCR gives a piece of 700 base pairs. You have DNA from three plants, and a tube without DNA. All numbers are made up. This is a simulation. *Safety:* in a real lab, the power goes off and the leads come out before anyone opens a gel box.\n\n1. *Copy.* Put on the gloves. Put the four tubes into the thermal cycler. Each primer has 9 G or C and 11 A or T. Set the hot step to 95 °C. Work out the cool step, and the time at 72 °C for 700 letters. The enzyme needs a minute for 1,000 letters. Set 30 cycles. Switch the run on, and then off again.\n2. *Sort.* Put the ladder into the gel box first. Then add Plant A, Plant B, Plant C and No DNA, in this order. Set the gel to 1.5 %, 100 V and 60 minutes.\n3. *Read.* Measure the rungs 500 and 1,000 of the ladder with the data logger. Then measure the band of Plant C in lane 4. Set the line “Edited piece” to its length, and the line “Missing” to the number of base pairs that are gone.\n4. *Judge.* Measure lane 2, and both bands of lane 3. Put the card of each plant on the chart that fits. The company crosses Plant B with itself, and gets 400 seeds. Set the line “Both copies edited” to the number of seeds you expect.\n5. *The model.* Cut the model open. Set the step in which the primers find their place. Look closely at the primers. Then set the line “Copies” to what one piece gives after 6 rounds, at best.",
+  "goal": "A seed company edited a gene of rice. In the edited copies, a piece of the gene is missing. Without the edit, the PCR gives a piece of 700 base pairs. You have DNA from three plants, and a tube without DNA. All numbers are made up. This is a simulation. *Safety:* in a real lab, the power goes off and the leads come out before anyone opens a gel box.\n\n1. *Copy.* Put on the gloves. Put the four tubes into the thermal cycler. Each primer has 9 G or C and 11 A or T. Set the hot step to 95 °C. Work out the cool step, and the time at 72 °C for 700 letters. The enzyme needs a minute for 1,000 letters. Set 30 cycles. Switch the run on, and then off again.\n2. *Sort.* Put the ladder into the gel box first. Then add Plant A, Plant B, Plant C and No DNA, in this order. Set the gel to 1.5 %, 100 V and 60 minutes.\n3. *Read.* Measure the rungs 500 and 1,000 of the ladder with the data logger. Then measure the band of Plant C in lane 4. Set the line “Edited piece” to its length, and the line “Missing” to the number of base pairs that are gone.\n4. *Judge.* Measure lane 2, and both bands of lane 3. Put the card of each plant on the chart that fits, and the card “No DNA” on the one that tells what its lane shows. Set the time back to 0, so that the voltage is off. The company crosses Plant B with itself, and gets 400 seeds. Set the line “Both copies edited” to the number of seeds you expect.\n5. *The model.* Cut the model open. Set the step in which the primers find their place. Look closely at the primers. Then set the line “Copies” to what one piece gives after 6 rounds, at best.",
   "materials": [
     {
       "id": "gloves",
@@ -150,6 +150,21 @@
       "equipment": "card"
     },
     {
+      "id": "card-empty",
+      "name": "Card “No DNA”",
+      "equipment": "card"
+    },
+    {
+      "id": "is-clean",
+      "name": "Chart “No stray DNA”",
+      "equipment": "chart"
+    },
+    {
+      "id": "is-stray",
+      "name": "Chart “Stray DNA got in”",
+      "equipment": "chart"
+    },
+    {
       "id": "model",
       "name": "DNA copier and gel box",
       "equipment": "study-model",
@@ -184,7 +199,7 @@
             "value": 1
           },
           "hint": "It is on the bench.",
-          "feedback": "Is the machine switched off, and the time at 0?"
+          "feedback": "Is the run switched off?"
         },
         {
           "id": "plant-b-in",
@@ -198,7 +213,7 @@
             "value": 1
           },
           "hint": "It is on the bench.",
-          "feedback": "Is the machine switched off, and the time at 0?"
+          "feedback": "Is the run switched off?"
         },
         {
           "id": "plant-c-in",
@@ -212,7 +227,7 @@
             "value": 1
           },
           "hint": "It is on the bench.",
-          "feedback": "Is the machine switched off, and the time at 0?"
+          "feedback": "Is the run switched off?"
         },
         {
           "id": "no-dna-in",
@@ -226,7 +241,7 @@
             "value": 1
           },
           "hint": "It is on the bench.",
-          "feedback": "Is the machine switched off, and the time at 0?"
+          "feedback": "Is the run switched off?"
         },
         {
           "id": "set-hot",
@@ -321,7 +336,7 @@
             "value": 1
           },
           "hint": "The tubes go into the lanes one after another.",
-          "feedback": "Is the machine switched off, and the time at 0?"
+          "feedback": "The time must be at 0. Then the voltage is off."
         },
         {
           "id": "plant-a-gel",
@@ -335,7 +350,7 @@
             "value": 1
           },
           "hint": "The tubes go into the lanes one after another.",
-          "feedback": "Is the machine switched off, and the time at 0?"
+          "feedback": "The time must be at 0. Then the voltage is off."
         },
         {
           "id": "plant-b-gel",
@@ -349,7 +364,7 @@
             "value": 1
           },
           "hint": "The tubes go into the lanes one after another.",
-          "feedback": "Is the machine switched off, and the time at 0?"
+          "feedback": "The time must be at 0. Then the voltage is off."
         },
         {
           "id": "plant-c-gel",
@@ -363,7 +378,7 @@
             "value": 1
           },
           "hint": "The tubes go into the lanes one after another.",
-          "feedback": "Is the machine switched off, and the time at 0?"
+          "feedback": "The time must be at 0. Then the voltage is off."
         },
         {
           "id": "no-dna-gel",
@@ -377,7 +392,7 @@
             "value": 1
           },
           "hint": "The tubes go into the lanes one after another.",
-          "feedback": "Is the machine switched off, and the time at 0?"
+          "feedback": "The time must be at 0. Then the voltage is off."
         },
         {
           "id": "set-percent",
@@ -591,6 +606,33 @@
           "feedback": "It has only the short piece."
         },
         {
+          "id": "judge-empty",
+          "instruction": "Put the card “No DNA” on the chart that tells what its lane shows.",
+          "action": "place",
+          "target": "card-empty",
+          "to": "is-clean",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look at lane 5. Is there a band?",
+          "feedback": "A band there would mean that stray DNA got in."
+        },
+        {
+          "id": "gel-off",
+          "instruction": "Set the time of the gel box back to 0.",
+          "action": "set",
+          "target": "gel",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 0
+          },
+          "hint": "At 0, the voltage is off.",
+          "feedback": "In a real lab, the power goes off and the leads come out before anyone opens the box."
+        },
+        {
           "id": "set-seeds",
           "instruction": "Set the line “Both copies edited” to the number of seeds you expect.",
           "action": "set",
@@ -601,7 +643,7 @@
             "value": 100
           },
           "hint": "Draw the square for two parents with one edited copy each.",
-          "feedback": "One field of four has the edit from both sides."
+          "feedback": "One box of four has the edit from both sides."
         }
       ]
     },
