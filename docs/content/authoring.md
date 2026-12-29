@@ -33,6 +33,7 @@ How to write lessons, labs and assessments so that many authors sound like one g
 Several teams merge at the same time. Put what is new into a file of its own, so that two pull requests never change the same lines:
 
 - Hosts of your sources: `scripts/outbound-hosts/<course-id>.json` ([how](../privacy.md#adding-a-host)).
+- The fields of study it belongs to: `content/fields/courses/<course-id>.json` ([how](fields.md#how-they-are-joined)).
 - The license of a study model: `art/manifest/study/<id>.json`.
 - Tests that play one course: `tests/content/<course-id>.test.ts`, with the helpers of `tests/content/play.ts`. `courses.test.ts` is for rules that hold for every course.
 

@@ -1,0 +1,263 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-it-line-by-line",
+  "title": "Read it line by line",
+  "summary": "Follow a short program that works out an average, and say what each line does.",
+  "skills": ["computing.data-work.code-summary"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Can I trust it?",
+      "body": "A coach sends you five lines of Python and writes: “This gives the average time of my runners. But I didn’t write it. Can I trust it?” You don’t need to be a programmer to answer. You need a sheet of paper."
+    },
+    {
+      "id": "about",
+      "type": "text",
+      "title": "What this course is about",
+      "body": "In this course, you read short programs that summarize data. You use them to find out what chance alone can do, and you learn to work so that others can check you. You don’t have to write or run any code. The data are made up, unless a source is named."
+    },
+    {
+      "id": "mean",
+      "type": "image",
+      "title": "Five lines",
+      "image": {
+        "src": "media/mean.svg",
+        "alt": "Code (in = indented). 1: times = [12, 15, 9, 14, 10]. 2: total = 0. 3: for t in times: 4 in: total = total + t. 5: print(total / len(times))."
+      },
+      "body": "Read it as a computer does, one line after the other:\n\n- Line 1 makes a **list** of five times.\n- Line 2 starts a sum at 0.\n- Lines 3 and 4 go through the list. Each time, `t` is the next number, and it is added.\n- Line 5 divides the sum by `len(times)`, the *length* of the list, and shows the result."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Make a table with the values of `t` and `total` for each round. What does line 5 show?",
+      "work": [
+        "Before the loop: total = 0.",
+        "t = 12: total = 12.",
+        "t = 15: total = 27.",
+        "t = 9: total = 36.",
+        "t = 14: total = 50.",
+        "t = 10: total = 60.",
+        "Line 5: 60 ÷ 5."
+      ],
+      "answer": "It shows 12. Five numbers from 9 to 15 can well have an average of 12, so the result makes sense."
+    },
+    {
+      "id": "modules",
+      "type": "text",
+      "title": "Ready-made parts",
+      "body": "You don’t have to write everything yourself. Python has a module *statistics* with `mean`, `median` and `stdev`, the standard deviation. Then one line is enough: `mean(times)`.\n\nIts handbook warns that the mean is strongly affected by outliers, and points to the median. So ask of any program not only “Does it calculate correctly?”, but also “Does it calculate the *right thing*?”",
+      "sources": ["py-stat"]
+    },
+    {
+      "id": "indent",
+      "type": "text",
+      "title": "Two small things",
+      "body": "Two places decide a lot:\n\n- **What is indented?** If line 5 were indented like line 4, it would show a number in each round, five in all.\n- **Where does the list start?** The first place in a Python list is number **0**. So `times[0]` is 12, and `times[:3]` holds the first three: 12, 15 and 9."
+    },
+    {
+      "id": "try-trace",
+      "type": "check",
+      "title": "Follow the numbers",
+      "item": {
+        "id": "trace-total",
+        "type": "numeric",
+        "skills": ["computing.data-work.code-summary"],
+        "prompt": "Look at the program in this lesson. The list is now [20, 5, 8, 11]. What is `total` after the *third* round?",
+        "image": {
+          "src": "media/mean.svg",
+          "alt": "Code (in = indented). 1: times = [12, 15, 9, 14, 10]. 2: total = 0. 3: for t in times: 4 in: total = total + t. 5: print(total / len(times))."
+        },
+        "answer": 33,
+        "hints": [
+          {
+            "text": "Go round by round: which number is t?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "20 + 5 + 8 = 33.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 44,
+            "feedback": "This is after the fourth round."
+          },
+          {
+            "answer": 25,
+            "feedback": "This is after the second round."
+          },
+          {
+            "answer": 11,
+            "feedback": "This is the average at the end."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "trace-result",
+          "type": "numeric",
+          "skills": ["computing.data-work.code-summary"],
+          "prompt": "The list is [20, 5, 8, 11]. What does the program show at the end?",
+          "answer": 11,
+          "hints": [
+            {
+              "text": "The sum, divided by the length of the list.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "44 ÷ 4 = 11.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 44,
+              "feedback": "This is the sum."
+            },
+            {
+              "answer": 8.8,
+              "feedback": "This list has four numbers, not five."
+            }
+          ]
+        },
+        {
+          "id": "indented-print",
+          "type": "choice",
+          "skills": ["computing.data-work.code-summary"],
+          "prompt": "Someone indents line 5 of the program like line 4. With [20, 5, 8, 11], which number does it show *first*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "5"
+            },
+            {
+              "id": "b",
+              "text": "11",
+              "feedback": "This comes in the last round."
+            },
+            {
+              "id": "c",
+              "text": "20",
+              "feedback": "The sum is 20, but it is divided by the length of the list."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the total after one round? What is len(times)?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In the first round, total is 20. The program divides by 4, the length of the *whole* list, and shows 5.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "try-line",
+      "type": "check",
+      "title": "What does it mean?",
+      "item": {
+        "id": "what-line",
+        "type": "choice",
+        "skills": ["computing.data-work.code-summary"],
+        "prompt": "What does `len(times)` stand for?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the longest time in the list",
+            "feedback": "This would be max(times)."
+          },
+          {
+            "id": "b",
+            "text": "the sum of all of the times in the list",
+            "feedback": "This would be sum(times)."
+          },
+          {
+            "id": "c",
+            "text": "how many numbers are in the list"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do you divide by for an average?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is the length of the list.",
+        "difficulty": 2.4
+      },
+      "others": [
+        {
+          "id": "slice",
+          "type": "choice",
+          "skills": ["computing.data-work.code-summary"],
+          "prompt": "`scores = [7, 9, 4, 6, 8]`. What is `scores[:2]`?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the list [7, 9]"
+            },
+            {
+              "id": "b",
+              "text": "the list [7, 9, 4]",
+              "feedback": "The 2 says where to stop. It is not included."
+            },
+            {
+              "id": "c",
+              "text": "the number 4",
+              "feedback": "This would be scores[2], without the colon."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many values are before place 2?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It takes places 0 and 1, the first two.",
+          "difficulty": 2.9
+        },
+        {
+          "id": "constant",
+          "type": "choice",
+          "skills": ["computing.data-work.code-summary"],
+          "prompt": "A program ends with `print(total / 5)` in place of `print(total / len(times))`. When is this a problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "always, because len must be used",
+              "feedback": "With five numbers, the result is the same."
+            },
+            {
+              "id": "b",
+              "text": "as soon as the list has more or fewer than five numbers"
+            },
+            {
+              "id": "c",
+              "text": "never, because 5 is the right number",
+              "feedback": "For this list. And for the next one?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What if a sixth runner comes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It works today, and goes wrong without any warning when a sixth runner comes.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "This program is right. The next ones look just as good, and are wrong. Next is “It runs, and it is wrong”."
+    }
+  ]
+}
