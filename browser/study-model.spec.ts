@@ -224,8 +224,7 @@ test('the close-up goes away with the model, and comes back with it', async ({ p
   })
   await go(other)
   await expect(page.locator('.study-cover')).toBeHidden()
-  await page.evaluate(() => new Promise((done) => setTimeout(done, 300)))
-  const before = await stage.screenshot()
+  const before = await settled(() => stage.screenshot())
   await go(stand)
   await page.evaluate(() => {
     window.study.world.perform('choose.view.cutaway:thing')
@@ -246,7 +245,7 @@ test('the close-up goes away with the model, and comes back with it', async ({ p
   }, other)
   await expect(page.locator('.study-close-up')).toBeHidden()
   // The square was in the picture of the room itself, not in the page over it.
-  await expect.poll(async () => (await stage.screenshot()).equals(before)).toBe(true)
+  await pictures.poll(async () => (await stage.screenshot()).equals(before)).toBe(true)
   await go(stand)
   await expect(copy).toBeVisible()
 })
