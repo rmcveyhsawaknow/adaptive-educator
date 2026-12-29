@@ -427,6 +427,7 @@ Counters come from one pile, so a learner can take one from a box that was right
 - Use it when the same pieces go to several places, when more pieces could be added after the step was done, or when a card says that its number is right (`matches`).
 - When something is put on a thing that was right and is not any more, the learner reads it at once. This is no wrong try. What was taken away is told at the end, because the learner may be on the way with it.
 - The lab ends only when all these steps are right at the same time. A step that is not opens again, and a setting then waits for Check.
+- A look at the end with `given` for the same boxes is not needed then. It would count a wrong try for each look.
 - Leave it out when a later step changes the same thing, such as one more counter on the same card. Say it on the later step.
 - Test it: follow the lab, then undo an early step before the last one.
 

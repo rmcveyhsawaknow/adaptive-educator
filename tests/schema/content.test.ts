@@ -295,6 +295,21 @@ describe('rules across files', () => {
       'Only a step that puts something on another thing, or a setting with a check, can stay',
     ],
     [
+      'a card that has to stay right and gets another counter later',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const set = { ...step, action: 'set', to: undefined }
+          const check = (property: string, value: number | boolean) => ({ type: 'equals', property, value })
+          l.stages[0].steps = [
+            { ...set, id: 'right', check: check('matches', true), stays: true },
+            { ...set, id: 'one-more', check: check('pieces', 4) },
+          ]
+        },
+      },
+      'The step "one-more" changes it again',
+    ],
+    [
       'a setting that has to stay and is changed later',
       {
         [labFile]: (l) => {

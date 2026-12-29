@@ -939,6 +939,22 @@ describe('steps', () => {
       expect(session.result).toMatchObject({ accuracy: 1, passed: true })
     })
 
+    it('says nothing while a box is emptied and filled again', () => {
+      const { session, move, run } = play(
+        [
+          { id: 'box', name: 'Box', equipment: 'tray' },
+          { id: 'button', name: 'Button', equipment: 'counter', quantity: 3 },
+        ],
+        [step('in', 'place', 'button', { to: 'box', check: equals('placed', 3) })],
+      )
+      const buttons = ['button', 'button-2', 'button-3']
+      for (const id of buttons) move(id, 'box')
+      for (const id of buttons) expect(run(`pick-up:${id}`, `put-back:${id}`)).toBeUndefined()
+      for (const id of buttons) expect(move(id, 'box')).toBeUndefined()
+      run('inspect:end')
+      expect(session.result).toMatchObject({ accuracy: 1 })
+    })
+
     it('tells at once that a strip was one too many', () => {
       const { session, move, run } = play(
         [
@@ -982,7 +998,7 @@ describe('steps', () => {
       expect(move('dot', 'one')).toBe('The card with 1 is not right any more. Look at it again.')
       expect(run('inspect:end')).toBe('The card with 2 is not right any more. Look at it again.')
       expect(session.result).toBeUndefined()
-      move('dot', 'two')
+      expect(move('dot', 'two')).toBe('That is right again. Press Check.')
       expect(session.needsCheck).toBe(true)
       session.check()
       session.check()

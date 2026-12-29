@@ -364,6 +364,24 @@ describe('a practical task', () => {
       return session.passed
     }
     expect(passed(true)).toEqual([])
+    // A setting, too, also when other work came after it.
+    const line = [
+      { id: 'line', name: 'line', equipment: 'number-line', values: { from: 0, to: 100, step: 10 } },
+    ]
+    const set: Procedure['materials'] = [...line, ...kit('tray')]
+    const world = nook({ materials: set })
+    const { session } = task(world, set, [
+      step('to-60', 'set', 'line', { check: { type: 'equals', property: 'at', value: 60 }, stays: true }),
+      step('look', 'inspect', 'tray'),
+    ])
+    world.set('line', 'at', 60)
+    world.perform('inspect:tray')
+    expect(session.passed).toEqual(['to-60', 'look'])
+    world.set('line', 'at', 50)
+    world.perform('inspect:tray')
+    expect(session.passed).toEqual(['look'])
+    world.set('line', 'at', 60)
+    expect(session.passed).toEqual(['to-60', 'look'])
     expect(passed(false)).toEqual(['in-a'])
   })
 

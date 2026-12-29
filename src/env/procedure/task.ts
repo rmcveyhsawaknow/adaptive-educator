@@ -109,6 +109,7 @@ export class TaskSession {
   get passed(): string[] {
     const passed = new Set(this.#passed)
     this.#settle(passed)
+    for (const step of this.#steps) if (step.stays && !this.#checks.isAsLeft(step)) passed.delete(step.id)
     // Each thing that lies where it does not belong costs a step there, or putting everything on it would do.
     for (const surface of this.#checks.strays()) {
       const cost = this.#checks.stepsOn(surface).findLast((step) => passed.has(step.id))
@@ -330,7 +331,7 @@ export class TaskSession {
               ((isPut && PUTS.has(action)) || (SWITCHES.has(step.action) && SWITCHES.has(action)))) ||
             (isPut && to === step.to && (check.type !== 'done' || step.check.type !== 'done')),
         ) || this.#isUsed(step)
-      if (step.stays || !goesOn) this.#passed.delete(step.id)
+      if (!goesOn) this.#passed.delete(step.id)
     }
   }
 

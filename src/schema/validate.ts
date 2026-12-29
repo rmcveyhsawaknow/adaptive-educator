@@ -1160,14 +1160,17 @@ function checkProcedure(
       const later = procedure.stages.flatMap(({ steps }, l) =>
         l < s ? [] : l > s ? steps : steps.slice(i + 1),
       )
+      // A card is right (`matches`) by the number of its `pieces`, and what lies on a thing changes the thing itself.
+      const isSame = (one: string, other: string) =>
+        one === other || [one, other].every((name) => ['matches', 'pieces'].includes(name))
       const next = later.find(
         (one) =>
-          one.target === target &&
           one.action === action &&
           one.to === to &&
           one.check.type !== 'done' &&
           check.type !== 'done' &&
-          one.check.property === check.property,
+          isSame(one.check.property, check.property) &&
+          (one.target === target || (action === 'place' && check.property !== 'placed')),
       )
       if (next) report(file, at, `The step "${next.id}" changes it again. Only the last one can stay`)
     }),
