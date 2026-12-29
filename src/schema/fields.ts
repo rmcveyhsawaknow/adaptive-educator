@@ -334,8 +334,8 @@ const methodSchema = z.strictObject({
 
 const optionSchema = z.strictObject({
   label: label.max(40).describe('What the learner picks, with its unit, for example "20 patients"'),
-  result: z.number().min(0),
-  familiar: z.number().min(0),
+  result: z.number().describe('May be below 0, such as degrees to spare when a load is too warm'),
+  familiar: z.number(),
   says: plainText(400).describe('What this shows, in words. It is read aloud'),
 })
 

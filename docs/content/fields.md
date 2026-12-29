@@ -121,7 +121,7 @@ A driver is a reason why the need moves beyond the official ten years. It has a 
 | `title` | The question somebody at work has |
 | `industry`, `skills` | An industry, and skills of the course that the example uses |
 | `scenario` | Markdown. Who asks, and why it matters to them |
-| `input` | `ask` is what the learner changes. `options` are 3 to 9 settings in order, each with a `label`, the `result` of the course's method, the number for the `familiar` way, and `says`, what this shows in words |
+| `input` | `ask` is what the learner changes. `options` are 3 to 9 settings in order, each with a `label`, the `result` of the course's method, the number for the `familiar` way, and `says`, what this shows in words. A number may be below 0. The bars then start at a line that marks 0 |
 | `outcome` | What both numbers count: `name`, and optionally `unit` (`$` and `%` are written the usual way) and which is `better`, `more` or `less` |
 | `method`, `familiar` | The way this course teaches, and what people do without it. Each has a `name` and an `about` |
 | `leavesOut` | 1 to 5 things a real case has and this does not |

@@ -37,7 +37,7 @@ const industry: Industry = {
 const FIELDS: FieldList = { fields: [], industries: [industry], need: [], drivers: [], sources: {} }
 
 /** Adds the example to the sample course. */
-export async function serveExample(page: Page) {
+export async function serveExample(page: Page, example: Example = EXAMPLE) {
   await page.route('**/content/index.json', async (route) => {
     const response = await route.fetch()
     const index = await response.json()
@@ -47,6 +47,6 @@ export async function serveExample(page: Page) {
   })
   await page.route('**/content/fields.json', (route) => route.fulfill({ json: FIELDS }))
   await page.route(`**/content/courses/sample-fractions/examples/${EXAMPLE.id}.json`, (route) =>
-    route.fulfill({ json: EXAMPLE }),
+    route.fulfill({ json: example }),
   )
 }

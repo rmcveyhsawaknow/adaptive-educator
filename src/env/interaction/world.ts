@@ -41,6 +41,12 @@ export function shown({ show, unit }: NumberControl, value: number): string {
   return show ? show(value) : `${value}${unit ? ` ${unit}` : ''}`
 }
 
+/** Where a control starts: at what the lab asks for, when the learner could set that too. */
+function startOf({ min, max, step, value }: NumberControl, asked = NaN): number {
+  const steps = (asked - min) / step
+  return asked >= min && asked <= max && Math.abs(steps - Math.round(steps)) < 1e-6 ? asked : value
+}
+
 export interface SwitchControl {
   type: 'switch'
   property: string
@@ -73,7 +79,10 @@ export interface Thing {
   material?: string
   /** Its name as the lab wrote it, before it was fitted into a sentence. */
   label?: string
-  /** What it measures, such as its length. A room's simulation and lab checks read them like settings. */
+  /**
+   * What it measures, such as its length. A room's simulation and lab checks read them like settings. One with the
+   * name of a number control is where that control starts, if the control can be set to it.
+   */
   values?: Record<string, number>
   /** What the learner reads when inspecting it. */
   about: string
@@ -223,7 +232,7 @@ export class World {
     if (unusable !== undefined) throw new Error(`Use lowercase words joined by hyphens, not "${unusable}"`)
     const repeated = ids.find((id, i) => ids.indexOf(id) !== i)
     if (repeated) throw new Error(`The id "${repeated}" is used twice`)
-    for (const { id, station, controls = [] } of things) {
+    for (const { id, station, controls = [], values = {} } of things) {
       if (!this.#stations.some((known) => known.id === station)) {
         throw new Error(`"${id}" is at the unknown station "${station}"`)
       }
@@ -236,7 +245,11 @@ export class World {
         }
         this.#values.set(
           `${id}.${control.property}`,
-          control.type === 'switch' ? control.on : control.value,
+          control.type === 'switch'
+            ? control.on
+            : control.type === 'number'
+              ? startOf(control, values[control.property])
+              : control.value,
         )
       }
     }
