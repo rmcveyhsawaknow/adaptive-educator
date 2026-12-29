@@ -1,0 +1,293 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-many-kinds",
+  "title": "How many kinds?",
+  "summary": "Measure how rich a place is with two numbers: the kinds, and how evenly they share it.",
+  "skills": ["science.ecology.measure-diversity"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-bias",
+        "type": "choice",
+        "skills": ["science.ecology.mark-recapture"],
+        "prompt": "Marked birds avoid your net after the first time. What happens to the estimate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It comes out too high."
+          },
+          {
+            "id": "b",
+            "text": "It comes out too low.",
+            "feedback": "R is too small. Where does R stand in the formula?"
+          },
+          {
+            "id": "c",
+            "text": "It stays the same, because the number of birds has not changed.",
+            "feedback": "The birds are the same. But what do you see in the net?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Will R be too small or too large?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Fewer marks are found, so the flock seems larger than it is.",
+        "difficulty": 2.9,
+        "sources": ["ebsco-marks"]
+      }
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "Five kinds and five kinds",
+      "image": {
+        "src": "media/two.svg",
+        "alt": "Two bars, each for 100 plants of five kinds. Field A: 80 of one kind and 5 of each of the four others. Field B: 20 of each kind."
+      },
+      "body": "Two fields, 100 plants each, and five kinds in both. The number of kinds is the **richness**. It is 5 in both. But walk through them. In field A, you see almost only one kind. In field B, every step brings something new. The kinds share the field more evenly. This is called **evenness**. Diversity has both parts. (The numbers are made up.)"
+    },
+    {
+      "id": "simpson",
+      "type": "text",
+      "title": "Pick two plants",
+      "body": "How do you put both into one number? Close your eyes, and pick two plants. What is the chance that they are of *different* kinds? In field B, it is high. In field A, it is low. This chance is **Simpson’s index of diversity**. For each kind, take its part *p* of all plants. Square the parts, add them up, and take the sum from 1:\n\n*D = 1 − (p₁² + p₂² + p₃² + …)*\n\nIt goes from 0, when there is only one kind, to nearly 1. (Strictly, you put the first plant back before you pick the second. With many plants, this hardly matters.)",
+      "sources": ["vegan", "null-2"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Work it out for both fields. Field A has 80, 5, 5, 5 and 5 plants. Field B has 20 of each kind. Each field has 100 plants. (The numbers are made up.)",
+      "work": [
+        "A: 0.8² = 0.64, and four times 0.05² = 0.01. Sum: 0.65.",
+        "A: 1 − 0.65 = 0.35.",
+        "B: five times 0.2² = 0.04. Sum: 0.20.",
+        "B: 1 − 0.20 = 0.80."
+      ],
+      "answer": "0.35 against 0.80. In field B, two plants picked at random are of different kinds in 8 of 10 cases."
+    },
+    {
+      "id": "caution",
+      "type": "text",
+      "title": "Same name, other number",
+      "body": "Books and programs do not agree on one form. Some give the sum itself. Then *low* means diverse. Others give 1 divided by the sum. So never compare two numbers before you know how each was made. Another index, by **Shannon**, uses logarithms and pays more attention to rare kinds. A good report gives the richness *and* an index, and names the formula.",
+      "sources": ["vegan"]
+    },
+    {
+      "id": "value",
+      "type": "text",
+      "title": "More is not always better",
+      "body": "And a high number is not always “better”. A wet bog may have few kinds of plants, but some of them live in few other places. In one drained bog in Russia, the kinds rose from 17 to 31 in 50 years. Forest plants had moved in, and the wetland plants had lost ground. So always look at *which* kinds there are. Are they native? Are they rare? Is one of them invasive?",
+      "sources": ["mire"]
+    },
+    {
+      "id": "try-simpson",
+      "type": "check",
+      "title": "Work it out",
+      "item": {
+        "id": "simpson-one",
+        "type": "numeric",
+        "skills": ["science.ecology.measure-diversity"],
+        "prompt": "A pond has 50 snails of three kinds: 25, 15 and 10. What is Simpson’s index 1 − Σp²? Give two decimals.",
+        "answer": 0.62,
+        "hints": [
+          {
+            "text": "First find the part of each kind.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The parts are 0.5, 0.3 and 0.2. 0.25 + 0.09 + 0.04 = 0.38, and 1 − 0.38 = 0.62.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 0.38,
+            "feedback": "This is the sum. Take it from 1."
+          },
+          {
+            "answer": 0,
+            "feedback": "Square each part before you add them."
+          },
+          {
+            "answer": 3,
+            "feedback": "This is the richness."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "simpson-easy",
+          "type": "numeric",
+          "skills": ["science.ecology.measure-diversity"],
+          "prompt": "Two kinds of ants share a yard evenly, half and half. What is Simpson’s index 1 − Σp²?",
+          "answer": 0.5,
+          "hints": [
+            {
+              "text": "What is 0.5 squared?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.5² + 0.5² = 0.5, and 1 − 0.5 = 0.5.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 0,
+              "feedback": "Square each part before you add them."
+            },
+            {
+              "answer": 0.75,
+              "feedback": "There are *two* kinds. Take away 0.25 twice."
+            },
+            {
+              "answer": 0.25,
+              "feedback": "This is one square. Add both, and take the sum from 1."
+            }
+          ]
+        },
+        {
+          "id": "simpson-add",
+          "type": "numeric",
+          "skills": ["science.ecology.measure-diversity"],
+          "prompt": "Four kinds share a field evenly. Then a fifth kind comes, and all five share it evenly. By how much does Simpson’s index 1 − Σp² rise? Give two decimals.",
+          "answer": 0.05,
+          "hints": [
+            {
+              "text": "Work out both numbers.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Before: 1 − 4 × 0.0625 = 0.75. After: 1 − 5 × 0.04 = 0.80.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 0.8,
+              "feedback": "This is the new index. By how much did it rise?"
+            },
+            {
+              "answer": 0.2,
+              "feedback": "This is the new sum of squares, or one part."
+            },
+            {
+              "answer": 1,
+              "feedback": "This is how many kinds were added."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-meaning",
+      "type": "check",
+      "title": "What does it mean?",
+      "item": {
+        "id": "which-diverse",
+        "type": "choice",
+        "skills": ["science.ecology.measure-diversity"],
+        "prompt": "Reef 1 has 12 kinds of fish, but 95% of all fish are of one kind. Reef 2 has 9 kinds in about equal numbers. What do you report?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Reef 1 is more diverse, because 12 is more than 9.",
+            "feedback": "It is richer in kinds. What about the shares?"
+          },
+          {
+            "id": "b",
+            "text": "Reef 2 is more diverse, and the number of kinds does not matter.",
+            "feedback": "It matters, too. It is one of the two parts."
+          },
+          {
+            "id": "c",
+            "text": "Reef 1 is richer, and reef 2 is much more even."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which two parts does diversity have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two numbers tell more than one. Simpson’s index would be far higher for reef 2.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "zero-one",
+          "type": "choice",
+          "skills": ["science.ecology.measure-diversity"],
+          "prompt": "A wheat field has only wheat. What is its Simpson’s index 1 − Σp²?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0"
+            },
+            {
+              "id": "b",
+              "text": "1",
+              "feedback": "Its only part is 1, and 1² = 1. Take this from 1."
+            },
+            {
+              "id": "c",
+              "text": "It can’t be worked out for a single kind.",
+              "feedback": "Try it with p = 1."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the chance to pick two different kinds?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two plants picked at random are never of different kinds.",
+          "difficulty": 2.4,
+          "sources": ["vegan"]
+        },
+        {
+          "id": "two-reports",
+          "type": "choice",
+          "skills": ["science.ecology.measure-diversity"],
+          "prompt": "Report A says “Simpson 0.2”. Report B says “Simpson 0.8”. Both are about the same lake in the same week. What is the most likely reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One of the teams must have made a large mistake.",
+              "feedback": "There is a simpler reason."
+            },
+            {
+              "id": "b",
+              "text": "One team wrote the sum, and the other took it from 1."
+            },
+            {
+              "id": "c",
+              "text": "The lake became four times as diverse within the week.",
+              "feedback": "This would be very odd."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do the two numbers add up to?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.2 and 1 − 0.2 = 0.8 say the same thing in two ways.",
+          "difficulty": 3.4,
+          "sources": ["vegan"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Compare fairly”. The longer you look, the more you find. So who looked longer?"
+    }
+  ]
+}

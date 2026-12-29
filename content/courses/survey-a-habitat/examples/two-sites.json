@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "two-sites",
+  "title": "Which site has more kinds of insects?",
+  "industry": "professional-services",
+  "skills": ["science.ecology.measure-diversity"],
+  "scenario": "A consulting firm compares two sites for a client. At site A, it looked at 1,000 insects and found 40 kinds. Site B had fewer insects in its traps. The client asks how many kinds site A would show for the same number.",
+  "input": {
+    "ask": "How many insects were in the traps at site B?",
+    "options": [
+      {
+        "label": "1,000",
+        "result": 40,
+        "familiar": 40,
+        "says": "With equal numbers, the two sites can be compared as they are."
+      },
+      {
+        "label": "500",
+        "result": 34,
+        "familiar": 40,
+        "says": "Half of the insects, but far more than half of the kinds."
+      },
+      {
+        "label": "200",
+        "result": 24,
+        "familiar": 40,
+        "says": "Site B may have found fewer kinds only because its traps held less."
+      },
+      {
+        "label": "50",
+        "result": 12,
+        "familiar": 40,
+        "says": "So few insects say little about any site. Set the traps again."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Kinds to expect at site A",
+    "unit": "kinds"
+  },
+  "method": {
+    "name": "Draw the same number at random",
+    "about": "A computer draws as many insects from site A as site B had, many times over."
+  },
+  "familiar": {
+    "name": "Take the full list of site A",
+    "about": "All 40 kinds, whatever site B had."
+  },
+  "leavesOut": [
+    "The firm must use the same traps, in the same season.",
+    "Some kinds are hard to tell apart.",
+    "Which kinds live there can matter more than how many."
+  ],
+  "numbers": "made-up"
+}
