@@ -1,0 +1,197 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "add-or-multiply",
+  "title": "Sequences that multiply",
+  "summary": "Write a sequence that multiplies, and choose the rule that fits.",
+  "skills": ["math.functions.sequences"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-seq",
+        "type": "numeric",
+        "skills": ["math.functions.sequences"],
+        "prompt": "What is the 12th number of 9, 13, 17, 21 …?",
+        "answer": 53,
+        "hints": [
+          {
+            "text": "How many steps are there from the 1st to the 12th number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 is added 11 times: 9 + 44.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 57,
+            "feedback": "From the 1st to the 12th number there are 11 steps."
+          },
+          {
+            "answer": 48,
+            "feedback": "That is 4 × 12. Start at 9."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A ball that gets tired",
+      "body": "You drop a ball from 200 cm. After each bounce it rises to 80% of the height before. How high does it get after the 3rd bounce? Is it the same amount less each time?"
+    },
+    {
+      "id": "dots",
+      "type": "image",
+      "title": "Same factor, not same amount",
+      "image": {
+        "src": "media/bounce-dots.svg",
+        "alt": "Dots that fall fast and then slowly: 200, 160, 128, about 102, 82, 66, 52 and 42. Across: bounce. Up: height in cm."
+      },
+      "body": "200, 160, 128, 102.4 … The first drop is 40 cm, and the next one is only 32 cm. The amount changes. But each number is **0.8 times** the one before."
+    },
+    {
+      "id": "two-kinds",
+      "type": "text",
+      "title": "Two kinds",
+      "body": "Two kinds of sequences come up again and again.\n\n- **Arithmetic:** each step **adds** the same number. The all-at-once rule is $a + d(n - 1)$.\n\n- **Geometric:** each step **multiplies** by the same number. The rule is $a \\cdot  r^{n - 1}$.\n\nHere a is the first number, with n = 1.",
+      "sources": ["im-a2-1-2", "im-a2-1-3", "im-a2-1-8", "im-a2-1-9"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Both rules",
+      "problem": "A video has 5 views on day 1, and three times as many each day. Write both rules, and find day 7.",
+      "work": [
+        "Step by step: v(1) = 5, and $v(n) = 3 \\cdot  v(n - 1)$.",
+        "On day n, the 3 was used $n - 1$ times: $v(n) = 5 \\cdot  3^{n - 1}$.",
+        "Day 7: $5 \\cdot  3^6 = 5 \\cdot  729$."
+      ],
+      "answer": "3,645 views on day 7."
+    },
+    {
+      "id": "start",
+      "type": "text",
+      "title": "Does it start at 0 or at 1?",
+      "body": "Watch where the count begins. The ball has 200 cm **before** any bounce. That is n = 0. Then the rule is $h(n) = 200 \\cdot  0.8^n$, without $n - 1$. After the 3rd bounce: 200 × 0.512 = 102.4 cm. Test your rule with the first number you know."
+    },
+    {
+      "id": "try-geo",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "fifth-term",
+        "type": "numeric",
+        "skills": ["math.functions.sequences"],
+        "prompt": "What is the 6th number of 4, 12, 36 …?",
+        "answer": 972,
+        "hints": [
+          {
+            "text": "How many times do you multiply by 3?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 is used 5 times: $4 \\cdot  3^5 = 4 \\cdot  243$.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 2916,
+            "feedback": "That is the 7th number. From the 1st to the 6th there are 5 steps."
+          },
+          {
+            "answer": 324,
+            "feedback": "That is the 5th number."
+          },
+          {
+            "answer": 44,
+            "feedback": "Look again: each step multiplies by 3. It does not add 8."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-kind",
+          "type": "choice",
+          "skills": ["math.functions.sequences"],
+          "prompt": "What kind of sequence is 96, 48, 24, 12 …?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Arithmetic: each step takes 48 away",
+              "feedback": "The next step takes only 24 away."
+            },
+            {
+              "id": "b",
+              "text": "Geometric: each step multiplies by 0.5"
+            },
+            {
+              "id": "c",
+              "text": "Neither",
+              "feedback": "Divide each number by the one before."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Divide each number by the one before it.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "48 ÷ 96, 24 ÷ 48 and 12 ÷ 24 are all 0.5.",
+          "difficulty": 1.2
+        },
+        {
+          "id": "explicit-geo",
+          "type": "choice",
+          "skills": ["math.functions.sequences"],
+          "prompt": "A sequence has g(1) = 6, and $g(n) = 2 \\cdot  g(n - 1)$. Which rule gives g(n) at once?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$g(n) = 6 \\cdot  2^n$",
+              "feedback": "For n = 1 this gives 12. It must give 6."
+            },
+            {
+              "id": "b",
+              "text": "$g(n) = 12^{n - 1}$",
+              "feedback": "For n = 1 this gives 1."
+            },
+            {
+              "id": "c",
+              "text": "$g(n) = 3 \\cdot  2^n$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Test each rule with n = 1 and n = 2.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$6 \\cdot  2^{n - 1}$ is the same as $3 \\cdot  2^n$: for n = 1 it gives 6, and for n = 2 it gives 12.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Offer 1 pays \\$100 today. Each month after that, it pays \\$100 more than the month before. Offer 2 pays \\$1 today. Each month after that, it pays twice as much as the month before. Which one pays more in the month after 12 steps? Which one would you take?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What is each after 12 steps?", "1 doubled 12 times is 4,096."],
+      "answer": "After 12 steps, offer 1 gives $100 + 100 \\cdot  12 = 1,300$ dollars that month. Offer 2 gives $2^{12}$, which is \\$4,096. At first offer 1 is far ahead. If you add up **all** payments up to then, offer 1 still has a little more: \\$9,100 against \\$8,191. One month later, offer 2 leads there, too. Multiplying by a number greater than 1 starts slowly, but in the end it overtakes adding."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you prove that lines always add and powers always multiply."
+    }
+  ]
+}

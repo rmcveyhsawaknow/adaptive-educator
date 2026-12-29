@@ -4,7 +4,7 @@
 - Fingerprint: REPLACE
 - Reviewed: REPLACE with the date
 - Reviewer: REPLACE with a link to the pull request or session. Not the author
-- Owner sign-off: trades courses only. Link to the owner's comment on the course issue
+- Owner sign-off: link to the owner's comment on the course issue, `missing`, or `not needed` with the reason
 
 ## Points
 

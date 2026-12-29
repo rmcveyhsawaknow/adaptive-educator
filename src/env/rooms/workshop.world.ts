@@ -1,4 +1,5 @@
 import { BUILDING, simulateBuilding } from '../equipment/building'
+import { CARPENTRY, simulateCarpentry } from '../equipment/carpentry'
 import { inches } from '../equipment/inches'
 import { outfit, type Catalog } from '../equipment/outfit'
 import { METAL, simulateMetal } from '../equipment/metal'
@@ -403,6 +404,7 @@ export const WORKSHOP_EQUIPMENT = {
   ...SERVICE,
   ...BUILDING,
   ...METAL,
+  ...CARPENTRY,
 } satisfies Catalog
 
 export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', materials }) => {
@@ -424,6 +426,9 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
       { id: 'site-corner', name: 'building site' },
       { id: 'metal-shop', name: 'metal shop' },
       { id: 'cutting-bay', name: 'cutting bay' },
+      { id: 'house-frame', name: 'house frame' },
+      { id: 'slab-and-window', name: 'slab and window' },
+      { id: 'trench-site', name: 'trench' },
     ],
     fixed: {
       'gear-wall': [
@@ -448,6 +453,9 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
       'site-corner': ['hard-hat', 'extension-ladder', 'scaffold', 'site-path'],
       'metal-shop': ['drill-press', 'bench-grinder', 'mill'],
       'cutting-bay': ['gas-cutting-set', 'plasma-cutter', 'cutting-goggles'],
+      'house-frame': ['stair-frame', 'roof-frame', 'floor-frame'],
+      'slab-and-window': ['slab-form', 'window-unit', 'waterproof-gloves'],
+      'trench-site': ['trench'],
     },
     tools: {
       'welding-booth': ['steel-plate', 'wire-brush', 'welding-gun'],
@@ -511,9 +519,11 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
       'site-corner': ['do-not-use-tag', 'data-sheet', 'spray-bottle', 'crate', 'floor-scale', 'hand-truck'],
       'metal-shop': ['metal-plate', 'scriber', 'center-punch', 'hand-tap', 'metal-file'],
       'cutting-bay': ['leak-spray', 'spark-lighter'],
+      'house-frame': ['drawing-set', 'joist'],
     },
-    // Another ladder leans on the same house, wherever the lab starts.
-    materialsAt: (equipment) => (equipment === 'extension-ladder' ? 'site-corner' : undefined),
+    // Another ladder leans on the same house, and another trench lies beside the first, wherever the lab starts.
+    materialsAt: (equipment) =>
+      equipment === 'extension-ladder' ? 'site-corner' : equipment === 'trench' ? 'trench-site' : undefined,
     start: bay,
     materials,
   })
@@ -523,5 +533,6 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
   simulateService(world)
   simulateBuilding(world)
   simulateMetal(world)
+  simulateCarpentry(world)
   return world
 }

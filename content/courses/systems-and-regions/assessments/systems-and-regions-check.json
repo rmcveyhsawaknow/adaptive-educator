@@ -1,0 +1,838 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "systems-and-regions-check",
+  "minutes": 38,
+  "title": "Show what you can do",
+  "summary": "Twenty-five questions about steps, inequalities, systems, graphs and regions.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "reasons",
+      "title": "Reasons for each step",
+      "domains": ["math.algebra.justify-steps"],
+      "floor": 0.12
+    },
+    {
+      "id": "inequalities",
+      "title": "Inequalities and letters",
+      "domains": ["math.algebra.linear-inequalities"],
+      "floor": 0.12
+    },
+    {
+      "id": "adding",
+      "title": "Solve by adding",
+      "domains": ["math.algebra.solve-by-adding"],
+      "floor": 0.12
+    },
+    {
+      "id": "meeting",
+      "title": "Where graphs meet",
+      "domains": ["math.algebra.where-graphs-meet"],
+      "floor": 0.12
+    },
+    {
+      "id": "regions",
+      "title": "Limits and regions",
+      "domains": ["math.algebra.regions"],
+      "floor": 0.12
+    }
+  ],
+  "items": [
+    {
+      "id": "check-reason",
+      "type": "choice",
+      "skills": ["math.algebra.justify-steps"],
+      "prompt": "A solution goes from $6(x - 2) = 30$ to $6x - 12 = 30$. What is the reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The left side was multiplied out."
+        },
+        {
+          "id": "b",
+          "text": "12 was taken from both sides.",
+          "feedback": "Then the right side would be 18."
+        },
+        {
+          "id": "c",
+          "text": "Both sides were divided by 6.",
+          "feedback": "Then the right side would be 5."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Did the right side change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the left side looks different. 6 times $x - 2$ is $6x - 12$.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-wrong-line",
+      "type": "choice",
+      "skills": ["math.algebra.justify-steps"],
+      "prompt": "Which line is the first one that does **not** follow?\n\nLine 1: $4(x + 3) - x = 27$\n\nLine 2: $4x + 12 - x = 27$\n\nLine 3: $3x + 12 = 27$\n\nLine 4: $3x = 39$\n\nLine 5: $x = 13$",
+      "options": [
+        {
+          "id": "a",
+          "text": "Line 2",
+          "feedback": "4 times x is 4x, and 4 times 3 is 12. This line is right."
+        },
+        {
+          "id": "b",
+          "text": "Line 3",
+          "feedback": "4x − x is 3x. This line is right."
+        },
+        {
+          "id": "c",
+          "text": "Line 4"
+        },
+        {
+          "id": "d",
+          "text": "Line 5",
+          "feedback": "It follows from line 4. Look higher up."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Say the reason for each line.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 must be taken from both sides. 27 − 12 is 15, not 39. So x = 5.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-no-x",
+      "type": "choice",
+      "skills": ["math.algebra.justify-steps"],
+      "prompt": "All steps are right, and the last line is 0 = 8. What does it tell you about the equation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its solution is 0.",
+          "feedback": "x has dropped out. The line says nothing about x = 0."
+        },
+        {
+          "id": "b",
+          "text": "Its solution is 8.",
+          "feedback": "x has dropped out. The line says nothing about x = 8."
+        },
+        {
+          "id": "c",
+          "text": "Every number solves it.",
+          "feedback": "That would be so if the last line were true."
+        },
+        {
+          "id": "d",
+          "text": "No number solves it."
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Is 0 = 8 true or false?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If a number solved the first line, then 0 = 8 would be true. It is false. So there is no such number.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-risky",
+      "type": "multi",
+      "skills": ["math.algebra.justify-steps"],
+      "prompt": "Which steps can change the solutions of an equation? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add 7x to both sides",
+          "feedback": "You can undo it for every x: take 7x away."
+        },
+        {
+          "id": "b",
+          "text": "Square both sides"
+        },
+        {
+          "id": "c",
+          "text": "Divide both sides by −3",
+          "feedback": "−3 is never 0. You can undo it: multiply by −3."
+        },
+        {
+          "id": "d",
+          "text": "Divide both sides by x − 2"
+        }
+      ],
+      "answers": ["b", "d"],
+      "hints": [
+        {
+          "text": "Which steps can’t be undone for every x?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Squaring makes 5 and −5 equal, so it can add a false solution. $x - 2$ is 0 for x = 2, so that solution can get lost.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-lost",
+      "type": "numeric",
+      "skills": ["math.algebra.justify-steps"],
+      "prompt": "Ana divides both sides of $x(x - 4) = 9(x - 4)$ by $x - 4$ and gets x = 9. Which solution has she lost?",
+      "answer": 4,
+      "hints": [
+        {
+          "text": "For which x would she divide by 0?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For x = 4, both sides are 0. Dividing by $x - 4$ is not allowed there.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 9,
+          "feedback": "Ana has found 9. Which one is missing?"
+        },
+        {
+          "answer": 0,
+          "feedback": "For x = 0, the sides are 0 and −36."
+        },
+        {
+          "answer": -4,
+          "feedback": "For x = −4, the sides are 32 and −72."
+        }
+      ]
+    },
+    {
+      "id": "check-negative",
+      "type": "choice",
+      "skills": ["math.algebra.linear-inequalities"],
+      "prompt": "Solve $-5x > 30$.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$x > -6$",
+          "feedback": "You divided by −5. Turn the sign."
+        },
+        {
+          "id": "b",
+          "text": "$x < -6$"
+        },
+        {
+          "id": "c",
+          "text": "$x < 6$",
+          "feedback": "30 ÷ (−5) is −6."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "By what do you divide?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Divide by −5, and turn the sign. Test −7: 35 > 30.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-both-sides",
+      "type": "choice",
+      "skills": ["math.algebra.linear-inequalities"],
+      "prompt": "Solve $4x - 9 \\le  7x + 12$.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$x \\le  -7$",
+          "feedback": "Test −8: −41 ≤ −44 is false."
+        },
+        {
+          "id": "b",
+          "text": "$x \\ge  7$",
+          "feedback": "−9 − 12 is −21, and −21 ÷ 3 is −7."
+        },
+        {
+          "id": "c",
+          "text": "$x \\ge  -7$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Bring the x terms to the side where they stay positive.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Take 4x and 12 from both sides: $-21 \\le  3x$. So $-7 \\le  x$.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-solve-letter",
+      "type": "choice",
+      "skills": ["math.algebra.linear-inequalities"],
+      "prompt": "Solve $\\frac{x - n}{m} = p$ for x. Here m is not 0.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$x = m(p + n)$",
+          "feedback": "Multiply by m first. Then add n once."
+        },
+        {
+          "id": "b",
+          "text": "$x = mp + n$"
+        },
+        {
+          "id": "c",
+          "text": "$x = \\frac{p}{m} + n$",
+          "feedback": "x − n was divided by m. So multiply by m."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What was done to x last? Undo that first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Multiply both sides by m: $x - n = mp$. Then add n.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-tank",
+      "type": "numeric",
+      "skills": ["math.algebra.linear-inequalities"],
+      "prompt": "A tank holds 500 gallons of water. A farm uses 35 gallons a day. At least 150 gallons must stay in the tank. For how many days can the farm use the water, at most?",
+      "answer": 10,
+      "hints": [
+        {
+          "text": "How many gallons may be used in all?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$500 - 35d \\ge  150$. Then $-35d \\ge  -350$, and $d \\le  10$.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": 14,
+          "feedback": "After 14 days, only 10 gallons are left. 150 must stay."
+        },
+        {
+          "answer": 18,
+          "feedback": "You added 150. Take it away: 350 gallons may be used."
+        },
+        {
+          "answer": 350,
+          "feedback": "That is how many gallons may be used. For how many days is that?"
+        }
+      ]
+    },
+    {
+      "id": "check-letters-hard",
+      "type": "choice",
+      "skills": ["math.algebra.linear-inequalities"],
+      "prompt": "Solve $a(x + b) = cx$ for x. Here a and c are different.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$x = \\frac{ab}{c - a}$"
+        },
+        {
+          "id": "b",
+          "text": "$x = \\frac{b}{c - a}$",
+          "feedback": "The a multiplies b, too: $ax + ab$."
+        },
+        {
+          "id": "c",
+          "text": "$x = \\frac{ab}{c + a}$",
+          "feedback": "Take ax from both sides. The right side is then $cx - ax$."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Multiply out. Then bring the x terms together.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$ax + ab = cx$. Take ax from both sides: $ab = x(c - a)$. Divide by $c - a$.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-add",
+      "type": "numeric",
+      "skills": ["math.algebra.solve-by-adding"],
+      "prompt": "Solve $5x + 2y = 26$ and $3x - 2y = 6$. What is x?",
+      "answer": 4,
+      "hints": [
+        {
+          "text": "What happens to y when you add?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Add both: $8x = 32$.",
+      "difficulty": 1.2,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "That is y. What is x?"
+        },
+        {
+          "answer": 32,
+          "feedback": "That is 8x. Divide by 8."
+        },
+        {
+          "answer": 10,
+          "feedback": "Add the equations. Then y is gone, and $8x = 32$."
+        }
+      ]
+    },
+    {
+      "id": "check-multiply-add",
+      "type": "numeric",
+      "skills": ["math.algebra.solve-by-adding"],
+      "prompt": "Solve $4x + 3y = 10$ and $6x - 5y = -4$. What is y?",
+      "answer": 2,
+      "hints": [
+        {
+          "text": "Make the x terms 12x and −12x.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First one times 3: $12x + 9y = 30$. Second one times −2: $-12x + 10y = 8$. Added: $19y = 38$.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "That is x. What is y?"
+        },
+        {
+          "answer": 38,
+          "feedback": "That is 19y. Divide by 19."
+        },
+        {
+          "answer": -2,
+          "feedback": "−2 times −4 is 8. So 19y is 38."
+        }
+      ]
+    },
+    {
+      "id": "check-why-add",
+      "type": "choice",
+      "skills": ["math.algebra.solve-by-adding"],
+      "prompt": "You keep equation B and replace equation A by “A plus 5 times B”. Why does the new system have the same solutions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because the new line has the same slope as A",
+          "feedback": "The new line often has another slope. Think of the points."
+        },
+        {
+          "id": "b",
+          "text": "Because all three lines are parallel",
+          "feedback": "Then they would never meet."
+        },
+        {
+          "id": "c",
+          "text": "Because you can take 5 times B away and get A back"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Can the step be undone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A pair that solves A and B solves the new equation. And from the new one and B, you get A back. So nothing is lost, and nothing is added.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-same-point",
+      "type": "choice",
+      "skills": ["math.algebra.solve-by-adding"],
+      "prompt": "The lines $x + 2y = 7$ and $3x - y = 0$ cross in one point. Which line goes through the same point?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$4x + y = 0$",
+          "feedback": "Add the right sides, too: 7 + 0."
+        },
+        {
+          "id": "b",
+          "text": "$4x + y = 7$"
+        },
+        {
+          "id": "c",
+          "text": "$2x - 3y = 7$",
+          "feedback": "That is the second one minus the first one. The right side is 0 − 7."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one do you get when you add both equations?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is the sum of both equations. The point is (1, 3), and 4 + 3 = 7.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-exact",
+      "type": "choice",
+      "skills": ["math.algebra.solve-by-adding"],
+      "prompt": "A drawing shows that $3x + y = 8$ and $x - 2y = 0$ cross near x = 2.3. What is x **exactly**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{16}{7}$"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{23}{10}$",
+          "feedback": "That is the number from the drawing. Work it out."
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{8}{7}$",
+          "feedback": "That is y. What is x?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Multiply the first one by 2, and add.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First one times 2: $6x + 2y = 16$. Add the second one: $7x = 16$.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-on-graph",
+      "type": "choice",
+      "skills": ["math.algebra.where-graphs-meet"],
+      "prompt": "Which point is on the graph of $3x - 2y = 8$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(2, 4)",
+          "feedback": "6 − 8 is −2."
+        },
+        {
+          "id": "b",
+          "text": "(0, 4)",
+          "feedback": "0 − 8 is −8, not 8."
+        },
+        {
+          "id": "c",
+          "text": "(4, 2)"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Put each pair into the equation.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 × 4 − 2 × 2 = 8. The pair makes the equation true.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-read-meet",
+      "type": "choice",
+      "skills": ["math.algebra.where-graphs-meet"],
+      "prompt": "The picture shows $y = x^2 - 4x + 3$ and $y = x - 1$. What are the solutions of $x^2 - 4x + 3 = x - 1$?",
+      "image": {
+        "src": "media/t-two-graphs.svg",
+        "alt": "A grid with a parabola and a rising line. They meet at two marked points: (1, 0) and (4, 3)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "x = 1 and x = 4"
+        },
+        {
+          "id": "b",
+          "text": "x = 0 and x = 3",
+          "feedback": "These are the heights of the points. Read across."
+        },
+        {
+          "id": "c",
+          "text": "x = 1 and x = 3",
+          "feedback": "That is where the curve crosses the axis. Where does it meet the line?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where do the graphs meet? Read across.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The graphs meet at (1, 0) and (4, 3). The x values solve the equation.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-curve-line",
+      "type": "numeric",
+      "skills": ["math.algebra.where-graphs-meet"],
+      "prompt": "$y = x^2 + 1$ and $y = 3x + 5$ meet in two points. One of them has an x greater than 0. What is the **y** of this point?",
+      "answer": 17,
+      "hints": [
+        {
+          "text": "Set them equal, and find x first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$x^2 - 3x - 4 = 0$, so x = 4 or x = −1. For x = 4, y is 3 × 4 + 5 = 17.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": 4,
+          "feedback": "That is x. What is y?"
+        },
+        {
+          "answer": 2,
+          "feedback": "That is the y of the other point, where x = −1."
+        },
+        {
+          "answer": 16,
+          "feedback": "Do not forget the 1 in $x^2 + 1$."
+        }
+      ]
+    },
+    {
+      "id": "check-how-many",
+      "type": "choice",
+      "skills": ["math.algebra.where-graphs-meet"],
+      "prompt": "How many points do $y = x^2 + 3$ and $y = 2x + 2$ share?",
+      "options": [
+        {
+          "id": "a",
+          "text": "None",
+          "feedback": "$x^2 - 2x + 1 = 0$ has a solution."
+        },
+        {
+          "id": "b",
+          "text": "One"
+        },
+        {
+          "id": "c",
+          "text": "Two",
+          "feedback": "$x^2 - 2x + 1$ is $(x - 1)^2$. For how many x is it 0?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Set them equal, and bring all to one side.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Set them equal: $x^2 - 2x + 1 = 0$, or $(x - 1)^2 = 0$. Only x = 1 works. The line touches the curve.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-table",
+      "type": "choice",
+      "skills": ["math.algebra.where-graphs-meet"],
+      "prompt": "The table shows the values of f and g. Both graphs have no gaps. Where is $f(x) = g(x)$?",
+      "image": {
+        "src": "media/t-table.svg",
+        "alt": "x, f, g. 1.6: 3.03 and 3.20. 1.7: 3.25 and 3.30. 1.8: 3.48 and 3.40. 1.9: 3.73 and 3.50."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Between 1.6 and 1.7",
+          "feedback": "At both numbers, f is lower than g."
+        },
+        {
+          "id": "b",
+          "text": "Between 1.7 and 1.8"
+        },
+        {
+          "id": "c",
+          "text": "Between 1.8 and 1.9",
+          "feedback": "At both numbers, f is higher than g."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one is higher in each row?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At 1.7, f is lower than g. At 1.8, f is higher. So they meet in between.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-solves",
+      "type": "choice",
+      "skills": ["math.algebra.regions"],
+      "prompt": "Which pair solves $y > 2x - 3$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(3, 3)",
+          "feedback": "2 × 3 − 3 is 3. The sign is >, so 3 itself does not count."
+        },
+        {
+          "id": "b",
+          "text": "(4, 1)",
+          "feedback": "2 × 4 − 3 is 5, and 1 is not greater."
+        },
+        {
+          "id": "c",
+          "text": "(1, 2)"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Put both numbers in.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 × 1 − 3 = −1, and 2 > −1.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-picture",
+      "type": "choice",
+      "skills": ["math.algebra.regions"],
+      "prompt": "Which inequality does the picture show?",
+      "image": {
+        "src": "media/t-dashed.svg",
+        "alt": "A dashed falling line through (0, 5) and (5, 0). The side with (0, 0) is shaded."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "$y < -x + 5$"
+        },
+        {
+          "id": "b",
+          "text": "$y \\le  -x + 5$",
+          "feedback": "The border is dashed. So it does not belong to it."
+        },
+        {
+          "id": "c",
+          "text": "$y > -x + 5$",
+          "feedback": "Test (0, 0): 0 > 5 is false. But this side is shaded."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is the border solid or dashed? Does (0, 0) work?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The border is dashed, and (0, 0) is in the shaded part. 0 < 5 is true.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-van",
+      "type": "multi",
+      "skills": ["math.algebra.regions"],
+      "prompt": "A van takes at most 8 boxes and at most 150 pounds. A small box weighs 10 pounds, and a large one weighs 30. Which loads are allowed? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 small and 4 large"
+        },
+        {
+          "id": "b",
+          "text": "2 small and 5 large",
+          "feedback": "20 + 150 is 170 pounds."
+        },
+        {
+          "id": "c",
+          "text": "5 small and 3 large"
+        },
+        {
+          "id": "d",
+          "text": "8 small and 1 large",
+          "feedback": "That makes 9 boxes."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Check the number of boxes and the weight.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 and 4: 7 boxes, 150 pounds. 5 and 3: 8 boxes, 140 pounds. Both keep both limits.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-write-limits",
+      "type": "choice",
+      "skills": ["math.algebra.regions"],
+      "prompt": "A baker has 36 eggs. A cake takes 3 eggs, and a pie takes 2. The baker wants at least twice as many pies as cakes. Which limits fit c cakes and p pies?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$3c + 2p \\le  36$ and $c \\ge  2p$",
+          "feedback": "This says: at least twice as many cakes as pies. Test 2 cakes and 4 pies."
+        },
+        {
+          "id": "b",
+          "text": "$3c + 2p \\ge  36$ and $p \\ge  2c$",
+          "feedback": "36 eggs are the most, not the least."
+        },
+        {
+          "id": "c",
+          "text": "$3c + 2p \\le  36$ and $p \\ge  2c$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Test the second limit with 2 cakes and 4 pies.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The eggs used may be 36 or fewer. 2 cakes and 4 pies fit the wish, and 4 ≥ 2 × 2 is true.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-corner",
+      "type": "numeric",
+      "skills": ["math.algebra.regions"],
+      "prompt": "A potter makes x cups and y bowls. The limits are $x + y \\le  9$ for space and $x + 3y \\le  15$ for hours. How many **cups** does the plan have that uses up both limits?",
+      "answer": 6,
+      "hints": [
+        {
+          "text": "Use = in both, and solve the system.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$x + y = 9$ and $x + 3y = 15$. Take the first from the second: $2y = 6$, so y = 3 and x = 6.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "That is the number of bowls. How many cups?"
+        },
+        {
+          "answer": 9,
+          "feedback": "9 cups use up the space. How many hours do they use?"
+        },
+        {
+          "answer": 15,
+          "feedback": "15 cups need more space than there is."
+        }
+      ]
+    }
+  ]
+}

@@ -24,6 +24,8 @@ They go on the issue of the course.
 
 Trades courses also get `needs-owner` while they wait for the sign-off.
 
+The line `Owner sign-off:` of the review says how it stands, whatever room the course is in. It links the comment, or it starts with `not needed`. In a workshop course it is the link alone. While a sign-off is missing, the line says `missing`, and `npm run check:reviews` holds the course back.
+
 ## Steps
 
 1. The author finishes the course as a `draft` in `develop` and adds `review:needed`.
