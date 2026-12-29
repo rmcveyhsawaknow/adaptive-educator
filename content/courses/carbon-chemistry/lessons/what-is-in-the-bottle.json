@@ -1,0 +1,206 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-is-in-the-bottle",
+  "title": "What is in the bottle?",
+  "summary": "Use tests and infrared bands to find the group in an unknown liquid.",
+  "skills": ["science.chemistry.functional-groups"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-group",
+        "type": "choice",
+        "skills": ["science.chemistry.functional-groups"],
+        "prompt": "CH₃–CH₂–CO–CH₃ and CH₃–CH₂–CH₂–CHO: what is the difference?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The first has one more carbon atom.",
+            "feedback": "Count again. Both have four."
+          },
+          {
+            "id": "b",
+            "text": "The first is an ester, and the second is a carboxylic acid.",
+            "feedback": "Neither of them has a second O."
+          },
+          {
+            "id": "c",
+            "text": "The first is a ketone, and the second is an aldehyde."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where in the chain is C=O?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In the first, C=O sits inside the chain. In the second, it is at the end and holds an H.",
+        "difficulty": 2.4,
+        "sources": ["names"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A bottle without a label",
+      "body": "In a cellar, a cleaner finds a bottle without a label. The liquid is clear and has no color. Is it alcohol, acetone or an acid? Never sniff or taste to find out. What would a lab do?"
+    },
+    {
+      "id": "tests",
+      "type": "text",
+      "title": "Four color changes, and bubbles",
+      "body": "Each group gives itself away in some reaction. *Bubbles* with a carbonate: an acid. Orange **bromine water** loses its color: a C=C double bond. Orange **dichromate** turns green: an alcohol that can be oxidized, or an aldehyde. **Brady’s reagent**, called 2,4-DNPH, gives an orange solid: an aldehyde or a ketone. **Tollens’ reagent** leaves a silver mirror: an aldehyde. A ketone does not.\n\nThese reagents are harmful, and dichromate can cause cancer. Use them only in a lab with a trained teacher, with goggles and gloves.",
+      "sources": ["tests", "oxidation", "dichromate"]
+    },
+    {
+      "id": "logic",
+      "type": "text",
+      "title": "Rule out",
+      "body": "One test hardly ever decides. You *rule out*, step by step. Always run two more tubes beside your sample: one with a substance that surely has the group, and one with plain water. If the first does not react, your reagent does not work. If the second reacts, something is dirty."
+    },
+    {
+      "id": "bands",
+      "type": "image",
+      "title": "Bonds that swing",
+      "image": {
+        "src": "media/bands.svg",
+        "alt": "Table of infrared bands in 1/cm. O–H of an alcohol 3230 to 3550, O–H of an acid 2500 to 3300, C–H 2850 to 2960, C=O 1680 to 1750."
+      },
+      "body": "Today, most labs look first with **infrared** light. Bonds swing, and each kind takes in light at its own place, the wavenumber. Look first near 1700. Is there a strong band? Then there is C=O. Next look above 2500. An acid has a very broad band there. An ester has C=O, but no O–H.",
+      "sources": ["infrared"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "An unknown has a strong band at 1715, and nothing above 3000. It gives an orange solid with 2,4-DNPH, and no silver mirror. What is it?",
+      "work": [
+        "1715: there is C=O.",
+        "No O–H: so it is not an acid.",
+        "2,4-DNPH: an aldehyde or a ketone. So it is not an ester.",
+        "No mirror: not an aldehyde."
+      ],
+      "answer": "A ketone.",
+      "sources": ["infrared", "tests"]
+    },
+    {
+      "id": "try-unknown",
+      "type": "check",
+      "title": "Name the unknown",
+      "item": {
+        "id": "which-unknown",
+        "type": "choice",
+        "skills": ["science.chemistry.functional-groups"],
+        "prompt": "A liquid has a band at 1740, and none above 3000. It does not react with a carbonate, with 2,4-DNPH or with dichromate. What is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a ketone, because it has C=O",
+            "feedback": "A ketone gives an orange solid with 2,4-DNPH."
+          },
+          {
+            "id": "b",
+            "text": "an ester"
+          },
+          {
+            "id": "c",
+            "text": "an alcohol, because it has no bubbles",
+            "feedback": "An alcohol has O–H, and no C=O."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which groups hold C=O? Cross them off one by one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It has C=O, but it is no acid, no aldehyde and no ketone. An amide with N–H would have a band above 3000. An ester is left.",
+        "difficulty": 2.4,
+        "sources": ["infrared", "tests"]
+      },
+      "others": [
+        {
+          "id": "bubbles",
+          "type": "choice",
+          "skills": ["science.chemistry.functional-groups"],
+          "prompt": "In a lab, a drop of a liquid makes baking soda bubble. Which group does it have?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a carboxylic acid"
+            },
+            {
+              "id": "b",
+              "text": "an alcohol",
+              "feedback": "Alcohols are far too weak as acids."
+            },
+            {
+              "id": "c",
+              "text": "an alkene",
+              "feedback": "An alkene takes the color from bromine water."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which group is acidic?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The acid sets carbon dioxide free from the hydrogen carbonate.",
+          "difficulty": 1.9,
+          "sources": ["tests"]
+        },
+        {
+          "id": "green-tube",
+          "type": "choice",
+          "skills": ["science.chemistry.functional-groups"],
+          "prompt": "You test three alcohols with the formula C₄H₁₀O. With dichromate, two turn green, and one stays orange. What is special about the last one?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It holds no hydrogen at all.",
+              "feedback": "Its formula has ten of them."
+            },
+            {
+              "id": "b",
+              "text": "Its OH sits at the end of a straight chain.",
+              "feedback": "Such an alcohol is oxidized most easily."
+            },
+            {
+              "id": "c",
+              "text": "The carbon with OH holds three other carbons."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the carbon with OH have to give away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "To make C=O, the carbon with OH has to lose an H. Here it has none. Such an alcohol is called *tertiary*.",
+          "difficulty": 2.9,
+          "sources": ["oxidation", "tests"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Border officers point a small infrared device at white powders. Why do they still send a sample to a lab when it shows an alarm?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Add, swap, remove”. Three moves explain most of the reactions of carbon."
+    }
+  ]
+}
