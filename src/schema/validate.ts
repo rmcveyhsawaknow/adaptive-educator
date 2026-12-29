@@ -1288,6 +1288,12 @@ function checkProcedure(
       const reversed =
         first.stage > then.stage ||
         (first.stage === then.stage && first.ordered && first.place >= then.place)
+      if (rule.exact && (then.action !== 'set' || then.check.type === 'done'))
+        report(
+          file,
+          [...path, ...at, 'exact'],
+          `The step "${rule.before}" has to be a set step with a check on a value`,
+        )
       if (first === then) report(file, [...path, ...at, 'before'], 'A step cannot come before itself')
       else if (reversed)
         report(file, [...path, ...at], `The steps put "${rule.before}" before "${rule.step}"`)
@@ -1300,6 +1306,7 @@ function checkProcedure(
         // The rule also stops the one who does the work again, or takes it apart.
         const isWork = (one: ProcedureStep, i: number) =>
           one.target === then.target &&
+          (!rule.exact || JSON.stringify(one.check) === JSON.stringify(then.check)) &&
           ((one.action === then.action && one.to === then.to) ||
             (PUTTING.includes(then.action) &&
               ['pick-up', 'disconnect'].includes(one.action) &&

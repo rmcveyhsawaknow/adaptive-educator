@@ -454,6 +454,20 @@ describe('rules across files', () => {
       },
       'There is no step "gloves"',
     ],
+    [
+      'an exact hazard before a step that sets nothing',
+      {
+        [labFile]: (l) =>
+          l.hazards.push({
+            id: 'cut',
+            name: 'Paper cut',
+            severity: 'caution',
+            teaching: 'Hold the flat side.',
+            rule: { type: 'require-before', step: 'inspect-whole', before: 'cover-whole', exact: true },
+          }),
+      },
+      'hazards[0].rule.exact: The step "cover-whole" has to be a set step',
+    ],
     ...(
       [
         ['a forbidden action', { type: 'forbid', action: 'place', target: 'fourths' }],

@@ -491,6 +491,7 @@ A dangerous action is stopped before it happens. The learner reads the `teaching
 
 - `require-before` looks at the present. Gear that was put on and taken off again does not count. A measurement counts for good, unless it says [until when](#a-proof-that-ends).
 - `require-before` never stops a deed that does the `step` itself. When `step` and `before` have the same `action`, `target` and `with`, such as two measurements of one board, it therefore stops nothing. Give them different targets. It also stops an earlier step that looks the same as `before`.
+- `require-before` looks at the control, and not at its value. So a hazard before "open the ground switch" also stops the learner who closes that switch earlier. Add `"exact": true` to stop only a value that meets the `check` of the step in `before`: `{ "type": "require-before", "step": "people", "before": "unground", "exact": true }`. It is for a `set` step with a check. Leave it out where no change of that control is safe, because with it any other value passes without a word. A number moves one notch at a time, so a learner who passes the value on the way to another one is stopped too.
 - `limit` also notices a value that rises later, such as a temperature. A machine that starts above the limit sets off nothing until it is turned up.
 - The workshop and the science lab have safety rules of their own, such as gloves for hot glass. A hazard in the lab file is told first. Add one when the lab teaches that point.
 
