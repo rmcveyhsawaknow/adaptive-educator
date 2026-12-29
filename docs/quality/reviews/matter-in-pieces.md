@@ -1,7 +1,7 @@
 # Review of Matter in tiny pieces
 
 - Verdict: passed
-- Fingerprint: be759c9d9120cd98
+- Fingerprint: 69c2afaa84634d71
 - Reviewed: 2026-12-27
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -23,7 +23,7 @@
 ## Found and fixed
 
 | Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
+| ----- | -------------- | ----- | -------- |
 
 ## Not checked
 
@@ -34,3 +34,4 @@
 ## Later changes
 
 - 2026-12-28: a study model of a ball pump in a lesson, in a new lab and in the test. The model has [its own review](models/ball-pump.md). The lessons, labs and the task were played again in 3D and in the flat view, and the new sources were opened. It also names two people who use what the course teaches. Both fit.
+- 2026-12-29: Rechecked by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: in the lab “Mystery powder” the powder comes in a jar without a label, and the learner puts a card with the answer on a chart. A wrong card is refused with the tests to think about, and must come off. New: a floor for each skill, a question with two right answers, and two model answers. The numbers and facts were checked again, and the wrong moves were tried. Each lesson, lab and task was played to the end in 3D and in flat view with the keyboard.
