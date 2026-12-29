@@ -54,17 +54,18 @@
     {
       "id": "hook",
       "name": "Hook",
-      "about": "A shiny ring with a point, below the plate. It turns around the bobbin and catches the loop of the upper thread.",
+      "about": "A shiny ring with a point, below the plate. It turns around the bobbin, twice for each stitch, and catches the loop of the upper thread.",
       "layer": "inside",
       "group": "sew",
-      "sources": ["explain"]
+      "sources": ["explain", "singer"]
     },
     {
       "id": "lever",
       "name": "Take-up lever",
       "about": "A small steel arm at the front. It gives thread to the hook on its way down, and pulls the stitch tight on its way up.",
       "layer": "outside",
-      "group": "sew"
+      "group": "sew",
+      "sources": ["cooper"]
     },
     {
       "id": "dog",
@@ -155,9 +156,10 @@
       "id": "catch",
       "name": "The hook catches the loop",
       "body": "The needle starts to rise again. The thread behind it bends into a small loop. The point of the hook goes right through this loop.",
-      "parts": ["hook", "needle", "upper"],
+      "parts": ["hook", "needle", "upper", "bobbin"],
       "at": 0.455,
-      "sources": ["explain"]
+      "sources": ["explain"],
+      "closeUp": "hook"
     },
     {
       "id": "around",
@@ -165,15 +167,16 @@
       "body": "The hook turns on and pulls the yellow loop around the bobbin with the red thread.",
       "parts": ["hook", "bobbin", "upper"],
       "at": 0.62,
-      "sources": ["explain"]
+      "sources": ["explain"],
+      "closeUp": "hook"
     },
     {
       "id": "tight",
       "name": "The stitch gets tight",
       "body": "The loop slips off the hook. The take-up lever goes up and pulls the yellow thread back. Now both threads are locked in the cloth.",
       "parts": ["lever", "stitch", "upper"],
-      "at": 0.785,
-      "sources": ["explain"]
+      "at": 0.77,
+      "sources": ["explain", "cooper"]
     },
     {
       "id": "feed",
@@ -190,8 +193,8 @@
   },
   "facts": [
     {
-      "text": "In March 1911, a fire killed 146 workers of the Triangle factory in New York, where blouses were sewn. Most of them were young women.",
-      "sources": ["triangle"]
+      "text": "In March 1911, a fire killed 146 of the 500 workers of the Triangle Waist Company in New York. They sewed blouses, called shirtwaists. Many of the workers were women, some only 14 years old.",
+      "sources": ["triangle", "shepherd"]
     }
   ],
   "simplifies": [
@@ -202,6 +205,8 @@
     "After each stitch, the cloth jumps back to its place, so that the motion can begin again.",
     "The case that holds the bobbin still, the springs, the thread tension and the way to lift the foot are left out.",
     "In a factory, many machines stood on long tables, and one long shaft drove all of them. Here the wheel turns alone.",
+    "The parts that move the take-up lever and the feed dog are left out. The length of the thread is not exact.",
+    "Many machines had a shuttle in place of this hook, or gears in place of the belt.",
     "Nobody is shown at the machine."
   ],
   "sources": [
@@ -226,7 +231,27 @@
       "url": "https://trianglefire.ilr.cornell.edu/primary/testimonials/ootss_WilliamShepherd.html",
       "accessed": "2026-12-29",
       "use": "reference",
-      "quotes": ["I remembered their great strike of last year"]
+      "quotes": ["I remembered these girls were the shirtwaist makers."]
+    },
+    {
+      "id": "singer",
+      "title": "US 785,168, Revolving-hook sewing-machine, 1905",
+      "publisher": "US Patent Office, on Google Patents",
+      "url": "https://patents.google.com/patent/US785168",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "two rotations will be imparted to the hooks or loop-takers to each reciprocation of the needlebar"
+      ]
+    },
+    {
+      "id": "cooper",
+      "title": "The Invention of the Sewing Machine, by Grace Rogers Cooper, 1968",
+      "publisher": "Smithsonian Institution, on Project Gutenberg",
+      "url": "https://gutenberg.org/files/32677/32677-h/32677-h.htm",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["served to tighten the thread after each stitch"]
     },
     {
       "id": "triangle",
@@ -235,7 +260,10 @@
       "url": "https://trianglefire.ilr.cornell.edu/story/fire.html",
       "accessed": "2026-12-29",
       "use": "reference",
-      "quotes": ["By the time the fire was over, 146 of the 500 employees had died."]
+      "quotes": [
+        "By the time the fire was over, 146 of the 500 employees had died.",
+        "Many of the Triangle factory workers were women, some as young as 14 years old."
+      ]
     }
   ]
 }

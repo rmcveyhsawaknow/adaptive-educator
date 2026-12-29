@@ -12,6 +12,10 @@ export const SHAFT = { y: TOP + 0.148, crank: 0.017, link: 0.036 } as const
 export const NEEDLE = { bar: 0.1145, tip: 0.003 } as const
 /** The hook below the plate, and the bobbin that stands still inside it. */
 export const HOOK = { y: TOP - 0.035, r: 0.0185, inner: 0.0152, bobbin: 0.0132 } as const
+/** Along z: the ring of the hook turns behind the needle, and the loop runs before and behind the bobbin. */
+export const RING = { front: -0.0016, back: -0.0056 } as const
+export const [BEFORE, BEHIND] = [0.0016, -0.0067]
+export const NEEDLE_R = 0.0011
 export const STITCH = 0.005
 
 /** The upper shaft stands at the top of its way at 0. A cycle begins just after the cloth has moved. */
@@ -57,6 +61,8 @@ export const leverAt = (phase: number) => {
   return LEVER.high - (LEVER.high - LEVER.low) * down
 }
 
+/** How far the tips of the teeth stand above the top of the plate before anything moves them. */
+export const TOOTH = 0.0017
 /** The feed dog pushes while the needle is out of the cloth, then sinks and goes back below the plate. */
 export const [PUSH, STAY] = [0.81, 0.96]
 export const clothAt = (phase: number) => -STITCH * span(phase, PUSH, STAY)
@@ -64,5 +70,5 @@ export const dogAt = (phase: number) => {
   const up = span(phase, PUSH - 0.03, PUSH - 0.005) - span(phase, STAY + 0.005, STAY + 0.03)
   const back = span(phase, 0.1, 0.4)
   const x = phase < PUSH ? -STITCH / 2 + STITCH * back : STITCH / 2 + clothAt(phase)
-  return [x, -0.0022 + 0.0028 * up] as const
+  return [x, -0.0041 + 0.0028 * up] as const
 }

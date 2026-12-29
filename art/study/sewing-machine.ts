@@ -6,6 +6,8 @@ import type { Pose, StudySource, Tier } from './kit.ts'
 import { HIDDEN, turned, workshop, type Point } from './parts.ts'
 import {
   barAt,
+  BEFORE,
+  BEHIND,
   clothAt,
   dogAt,
   eyeAt,
@@ -15,6 +17,7 @@ import {
   loopAt,
   NEEDLE,
   pinAt,
+  RING,
   SHAFT,
   shaftAt,
   STITCH,
@@ -26,6 +29,7 @@ const { cos, sin, PI } = Math
 const COLORS = {
   board: 0x7d5c3c,
   iron: 0x2f3a45,
+  slot: 0x0c1014,
   line: 0xc8a24a,
   steel: 0xb9c2ca,
   dark: 0x66717b,
@@ -41,8 +45,6 @@ const COLORS = {
 }
 const FACE = 0.0004
 const halves = [-1, 1] as const
-/** How far the front and the back thread of the loop lie from the needle. */
-const [BEFORE, BEHIND] = [0.0011, -0.0068]
 
 export function build(tier: Tier): StudySource {
   const { by, bodies, body, block, extruded, bar } = workshop(tier)
@@ -121,6 +123,13 @@ export function build(tier: Tier): StudySource {
   wall.closePath()
   for (const { side, add } of arm)
     add(sideways(extruded(wall, 0.004)).translate(side * (wide / 2 - 0.002), TOP, 0), 'paint', COLORS.iron)
+  // A dark slot in front, in which the take-up lever goes up and down
+  for (const { side, add } of arm)
+    add(
+      new BoxGeometry(0.0034, 0.082, 0.0006).translate(side * 0.0021, TOP + 0.121, 0.0302),
+      'paint',
+      COLORS.slot,
+    )
   twin(arm, COLORS.iron, wide - 0.008, (add) => {
     for (let i = 0; i + 1 < outline.length; i++) {
       const [[z1, y1], [z2, y2]] = [outline[i]!, outline[i + 1]!]
@@ -142,7 +151,7 @@ export function build(tier: Tier): StudySource {
   shaft(round(0.0045, 0.24, by(8, 18, 28)).translate(0, 0, -0.126), 'machined', COLORS.steel)
   shaft(round(0.0225, 0.006).translate(0, 0, -0.009), 'machined', COLORS.steel)
   shaft(round(0.0026, 0.01, by(6, 12, 20)).translate(0, SHAFT.crank, -0.003), 'machined', COLORS.steel)
-  const [big, small, belt] = [0.024, 0.012, -0.168]
+  const [big, small, belt] = [0.018, 0.009, -0.168]
   shaft(round(big, 0.012).translate(0, 0, belt), 'machined', COLORS.steel)
   shaft(new BoxGeometry(0.004, big * 1.7, 0.001).translate(0, 0, belt + 0.0063), 'dark-steel', COLORS.dark)
   const wheel = body('wheel')
@@ -212,7 +221,22 @@ export function build(tier: Tier): StudySource {
   for (let i = 1; i <= many; i++) claw.lineTo(...spot(HOOK.r, head + ((tail - head) * i) / many))
   for (let i = many; i >= 0; i--) claw.lineTo(...spot(HOOK.inner, head + ((tail - head) * i) / many))
   claw.closePath()
-  hook(extruded(claw, 0.0062).translate(0, 0, -0.0046), 'machined', COLORS.hook)
+  hook(
+    extruded(claw, RING.front - RING.back).translate(0, 0, (RING.front + RING.back) / 2),
+    'machined',
+    COLORS.hook,
+  )
+  // Far behind the point, the ring is joined to its disc. Between the two runs the back of the loop
+  const joint = new Shape()
+  const few = by(4, 10, 14)
+  for (let i = 0; i <= few; i++) {
+    const at = spot(HOOK.r, -4.4 - (0.75 * i) / few)
+    if (i) joint.lineTo(...at)
+    else joint.moveTo(...at)
+  }
+  for (let i = few; i >= 0; i--) joint.lineTo(...spot(HOOK.inner, -4.4 - (0.75 * i) / few))
+  joint.closePath()
+  hook(extruded(joint, 0.0024).translate(0, 0, -0.0067), 'machined', COLORS.hook)
   hook(round(HOOK.r, 0.0014).translate(0, 0, -0.0084), 'machined', COLORS.hook)
 
   const bobbin = body('bobbin')
@@ -270,6 +294,9 @@ export function build(tier: Tier): StudySource {
     const [a, b] = [-k * STITCH, -(k + 1) * STITCH]
     thread([a - 0.0003, over, 0], [b + 0.0003, over, 0], COLORS.upper)
     thread([a - 0.0003, under, 0], [b + 0.0003, under, 0], COLORS.lower)
+    // In each hole, the two threads meet in the middle of the cloth
+    thread([b, over, 0], [b, TOP + sheet, 0], COLORS.upper)
+    thread([b, under, 0], [b, TOP + sheet, 0], COLORS.lower)
   }
 
   // --- The threads on their way ---
@@ -291,6 +318,8 @@ export function build(tier: Tier): StudySource {
   const turn: Point = [0.004, TOP + 0.09, 0.0345]
   spool(bar([0, TOP + 0.174, 0.02], guide, 0.0014), 'machined', COLORS.steel)
   spool(bar([0.004, TOP + 0.09, 0.03], [0.004, TOP + 0.09, 0.037], 0.004), 'machined', COLORS.steel)
+  const eyelet: Point = [0, TOP + 0.073, 0.036]
+  spool(bar([0, TOP + 0.084, 0.03], eyelet, 0.0016), 'machined', COLORS.steel)
   thread([0.0095, stand[1] + 0.03, stand[2]], guide, COLORS.upper, spool)
   thread(guide, [0.004, TOP + 0.171, 0.0325], COLORS.upper, spool)
   thread([0.004, TOP + 0.171, 0.0325], [0.0075, turn[1], turn[2]], COLORS.upper, spool)
@@ -298,10 +327,13 @@ export function build(tier: Tier): StudySource {
   const stretch = (part: string, name: string, color: number, r = 0.0007) =>
     body(part, name, true)(new CylinderGeometry(r, r, 1, by(4, 6, 9)).translate(0, 0.5, 0), 'fat', color)
   stretch('upper', 'to-lever', COLORS.upper)
+  stretch('upper', 'to-guide', COLORS.upper)
   stretch('upper', 'to-needle', COLORS.upper)
   stretch('upper', 'to-cloth', COLORS.upper)
   stretch('upper', 'loop-front', COLORS.upper, 0.0008)
   stretch('upper', 'loop-back', COLORS.upper, 0.0008)
+  stretch('upper', 'loop-top', COLORS.upper, 0.0008)
+  stretch('upper', 'loop-end', COLORS.upper, 0.0008)
   stretch('stitch', 'new-upper', COLORS.upper)
   stretch('stitch', 'new-lower', COLORS.lower)
   stretch('bobbin', 'lower-thread', COLORS.lower)
@@ -331,8 +363,11 @@ export function build(tier: Tier): StudySource {
     const [dx, dy] = dogAt(phase)
     const loop = loopAt(phase)
     const hole = clothAt(phase)
-    const strand = (z: number): Pose =>
-      loop ? along([0, TOP - 0.0002, z * 0.2], [loop[0], loop[1], z]) : HIDDEN
+    const start: Point = [0, TOP - 0.0002, 0]
+    // Behind the hook, the loop first goes back over its rim, and then runs flat
+    const rim = HOOK.y + HOOK.r + 0.004
+    const share = loop && loop[1] < rim ? (start[1] - rim) / (start[1] - loop[1]) : 1
+    const bend: Point = loop ? [loop[0] * share, share < 1 ? rim : loop[1], BEHIND] : start
     return {
       'shaft-upper': upper,
       wheel: upper,
@@ -346,10 +381,13 @@ export function build(tier: Tier): StudySource {
       dog: { position: new Vector3(dx, dy, 0) },
       lever: { position: new Vector3(0, high, 0) },
       'to-lever': along([0.0005, turn[1], turn[2]], [-0.0005, high, 0.0425]),
-      'to-needle': along([0, high, 0.0425], [0, top - 0.064, 0.0052]),
+      'to-guide': along([0, high, 0.0425], eyelet),
+      'to-needle': along(eyelet, [0, top - 0.064, 0.0052]),
       'to-cloth': eye > over ? along([0, over, 0], [0, eye, 0.0012]) : HIDDEN,
-      'loop-front': strand(BEFORE),
-      'loop-back': strand(BEHIND),
+      'loop-front': loop ? along(start, [...loop, BEFORE]) : HIDDEN,
+      'loop-top': loop ? along(start, bend) : HIDDEN,
+      'loop-back': loop ? along(bend, [...loop, BEHIND]) : HIDDEN,
+      'loop-end': loop ? along([...loop, BEFORE], [...loop, BEHIND]) : HIDDEN,
       'new-upper': along([hole, over, 0], [0, over, 0]),
       'new-lower': along([hole, under, 0], [0, under, 0]),
       'lower-thread': along([-0.0075, HOOK.y + 0.0108, -0.0004], [0, under, 0]),

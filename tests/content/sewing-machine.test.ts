@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import model from '../../content/models/sewing-machine.json'
 import {
   barAt,
+  BEFORE,
+  BEHIND,
   CATCH,
   clothAt,
   dogAt,
@@ -12,12 +14,15 @@ import {
   leverAt,
   loopAt,
   NEEDLE,
+  NEEDLE_R,
   pinAt,
+  RING,
   ROUND,
   SHAFT,
   shaftAt,
   STITCH,
   TIGHT,
+  TOOTH,
   TOP,
 } from '../../art/study/sewing-machine-motion'
 
@@ -56,6 +61,12 @@ describe('the sewing machine', () => {
     expect(loopAt(0.1)).toBeNull()
   })
 
+  it('turns the hook behind the needle, with the loop on both sides of the bobbin', () => {
+    expect(RING.front).toBeLessThan(-NEEDLE_R)
+    expect(BEFORE).toBeGreaterThan(NEEDLE_R)
+    expect(BEHIND).toBeLessThan(RING.back)
+  })
+
   it('gives thread to the hook, and then pulls it back', () => {
     expect(leverAt(ROUND)).toBeCloseTo(LEVER.low, 3)
     expect(leverAt(0.95)).toBeCloseTo(LEVER.high, 6)
@@ -66,7 +77,9 @@ describe('the sewing machine', () => {
       const moves = Math.abs(clothAt(phase + 0.002) - clothAt(phase - 0.002)) > 1e-7
       if (!moves) continue
       expect(eyeAt(phase) - NEEDLE.tip).toBeGreaterThan(CLOTH)
-      expect(dogAt(phase)[1]).toBeGreaterThan(0)
+      expect(dogAt(phase)[1] + TOOTH).toBeGreaterThan(0)
+      // The teeth press on the lower cloth, but do not go through it
+      expect(dogAt(phase)[1] + TOOTH).toBeLessThan(0.0011)
     }
     expect(clothAt(1)).toBeCloseTo(-STITCH, 9)
   })
