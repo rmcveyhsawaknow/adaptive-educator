@@ -1,0 +1,294 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "slower-beats-throttling",
+  "title": "Slower beats throttling",
+  "summary": "Foresee what a pump does at a new speed, and choose how to turn the flow down.",
+  "skills": ["engineering.fluids.pump-curves"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cross",
+        "type": "numeric",
+        "skills": ["engineering.fluids.pump-curves"],
+        "prompt": "A pump gives $H = 25 - 0.4 Q^2$. The system asks for $H = 7 + 1.6 Q^2$, with $Q$ in L/s. How many liters flow each second?",
+        "answer": 3,
+        "unit": "L/s",
+        "hints": [
+          {
+            "text": "Set the two heads equal.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$18 = 2 Q^2$, so $Q = 3$ L/s.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "This is $Q^2$."
+          },
+          {
+            "answer": 21.4,
+            "feedback": "This is the head in meters."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Foot on the gas and on the brake",
+      "body": "Imagine a driver who holds the gas pedal on the floor all day, and sets the speed with the brake. Nobody would drive like that. Yet many pumps run this way: the motor at full speed, and a half-shut valve behind the pump."
+    },
+    {
+      "id": "affinity",
+      "type": "math",
+      "title": "Three laws of speed",
+      "tex": "\\frac{Q_2}{Q_1} = \\frac{n_2}{n_1}, \\quad \\frac{H_2}{H_1} = \\left( \\frac{n_2}{n_1} \\right)^2, \\quad \\frac{P_2}{P_1} = \\left( \\frac{n_2}{n_1} \\right)^3",
+      "spoken": "The flow goes with the speed n, the head with its square, and the power with its cube.",
+      "body": "These are the **affinity laws**. $n$ is the speed of the shaft. The flow goes in step with it. The head goes with its square. Power is flow times head, so it goes with the cube. They tell how the *whole pump curve* moves.",
+      "sources": ["speed"]
+    },
+    {
+      "id": "speed-scene",
+      "type": "scene",
+      "title": "Turn it up",
+      "cue": "show",
+      "target": "centrifugal-pump",
+      "model": "centrifugal-pump",
+      "view": "complete",
+      "body": "Try it on the model. The slider sets the speed of the shaft. Compare 1,000 and 2,000 turns a minute: the rim and the flow double. The power into the water would be 8 times as large.",
+      "sources": ["speed"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "At 3,000 turns a minute, a pump moves 12 L/s with 40 m of head, and takes 6 kW. All the head goes into friction. What does it do at 2,000?",
+      "work": [
+        "The ratio is $2000 \\div 3000 = 0.667$.",
+        "Flow: $12 \\times 0.667 = 8$ L/s.",
+        "Head: $40 \\times 0.667^2 = 17.8$ m.",
+        "Power: $6 \\times 0.667^3 = 1.8$ kW."
+      ],
+      "answer": "8 L/s for 1.8 kW. Two thirds of the flow cost less than a third of the power."
+    },
+    {
+      "id": "try-affinity",
+      "type": "check",
+      "title": "Use the laws",
+      "item": {
+        "id": "affinity-power",
+        "type": "numeric",
+        "skills": ["engineering.fluids.pump-curves"],
+        "prompt": "A circulation pump takes 1,000 W at full speed. All its head goes into friction. At night, it runs at 80% of the speed. How many watts does it take?",
+        "answer": 512,
+        "unit": "W",
+        "hints": [
+          {
+            "text": "The power goes with the cube of the speed.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.8^3 = 0.512$, so 512 W.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 800,
+            "feedback": "The flow goes in step with the speed. The power falls much more."
+          },
+          {
+            "answer": 640,
+            "feedback": "This is the square. It is right for the head."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "affinity-head",
+          "type": "numeric",
+          "skills": ["engineering.fluids.pump-curves"],
+          "prompt": "At full speed, a pump makes 36 m of head with its outlet shut. How many meters does it make at half speed, also with a shut outlet?",
+          "answer": 9,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "Use the law for the head.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The head goes with the square: $36 \\div 4 = 9$ m.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 18,
+              "feedback": "The head goes with the *square* of the speed."
+            },
+            {
+              "answer": 4.5,
+              "feedback": "This is the cube. It is right for the power."
+            }
+          ]
+        },
+        {
+          "id": "affinity-motor",
+          "type": "numeric",
+          "skills": ["engineering.fluids.pump-curves"],
+          "prompt": "In a loop with friction only, a pump takes 4.0 kW at 1,500 turns a minute. The motor can give 6.912 kW. Up to how many turns a minute may the pump run?",
+          "answer": 1800,
+          "unit": "turns a minute",
+          "hints": [
+            {
+              "text": "Which number, taken three times as a factor, gives 1.728?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$6.912 \\div 4.0 = 1.728 = 1.2^3$. So the speed may be 1.2 times as high: 1,800.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 2592,
+              "feedback": "This would hold if the power grew in step with the speed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-pic",
+      "type": "image",
+      "title": "Two ways to 4 L/s",
+      "image": {
+        "src": "media/two-ways.svg",
+        "alt": "Flow of 4 L/s in two ways. A: at full speed, the pump makes 33.6 m. B: at low speed, it makes 15.6 m, just what the system asks for."
+      },
+      "body": "You need only 4 L/s. In way A, the pump runs at full speed and makes 33.6 m. The pipes need 15.6 m, so a valve must eat 18 m. In way B, the pump runs more slowly, and its whole curve sinks. It makes just the 15.6 m. The flow is the same, but the water gets less than half the power.",
+      "sources": ["book"]
+    },
+    {
+      "id": "lift",
+      "type": "text",
+      "title": "Mind the lift",
+      "body": "Look closely at the picture, though. The system curve starts at 10 m, the lift. The laws move the pump curve, but not the lift. So the flow falls *faster* than the speed. If the head at zero flow sinks below the lift, no water comes at all. Then the pump only stirs and heats the water inside it. So speed control helps the most where friction rules, as in heating loops. It helps less where the lift rules, as in a deep mine.",
+      "sources": ["book", "speed"]
+    },
+    {
+      "id": "try-lift",
+      "type": "check",
+      "title": "When there is a lift",
+      "item": {
+        "id": "lift-stop",
+        "type": "numeric",
+        "skills": ["engineering.fluids.pump-curves"],
+        "prompt": "At 3,000 turns a minute, a pump makes 40 m of head at zero flow. It must lift water by 22.5 m. Below how many turns a minute does no water come out?",
+        "answer": 2250,
+        "unit": "turns a minute",
+        "hints": [
+          {
+            "text": "At which speed is the head at zero flow just 22.5 m?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$22.5 \\div 40 = 0.5625 = 0.75^2$. So at 75% of the speed: 2,250.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 1687.5,
+            "feedback": "The head goes with the square. Take the root of the ratio."
+          },
+          {
+            "answer": 1500,
+            "feedback": "Half the speed gives a quarter of the head: 10 m."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "lift-gain",
+          "type": "choice",
+          "skills": ["engineering.fluids.pump-curves"],
+          "prompt": "Three pumps run at full speed, with their valves fully open. For two of them, less water would do at night. Which one saves the most with a drive that can slow it down?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one that lifts water 200 m out of a mine, through a short, wide pipe",
+              "feedback": "Nearly all of its head is lift, and the lift does not shrink."
+            },
+            {
+              "id": "b",
+              "text": "one that moves water around in a long heating loop"
+            },
+            {
+              "id": "c",
+              "text": "one that must give its full flow day and night",
+              "feedback": "Then it can never slow down."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where is all the head friction?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In a closed loop, all the head is friction. So head and power fall steeply with the speed.",
+          "difficulty": 2.7,
+          "sources": ["book"]
+        },
+        {
+          "id": "lift-point",
+          "type": "numeric",
+          "skills": ["engineering.fluids.pump-curves"],
+          "prompt": "At full speed, a pump gives $H = 50 - 0.25 Q^2$. At 80% of the speed, it gives $H = 32 - 0.25 Q^2$. The system asks for $H = 12 + 0.55 Q^2$, with $Q$ in L/s. How many liters a second flow at 80% of the speed?",
+          "answer": 5,
+          "unit": "L/s",
+          "hints": [
+            {
+              "text": "Set the slow pump equal to the system.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$32 - 12 = 0.8 Q^2$, so $Q^2 = 25$ and $Q = 5$ L/s. At full speed it was 6.9 L/s, so the flow fell to 73%.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 5.5,
+              "feedback": "The system has a lift, so the flow does not fall in step with the speed."
+            },
+            {
+              "answer": 6.9,
+              "feedback": "This is the flow at full speed."
+            },
+            {
+              "answer": 25,
+              "feedback": "This is $Q^2$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "type": "text",
+      "title": "Two pumps",
+      "body": "There is another way: two pumps. *Side by side*, their flows add up at the same head. One of them can rest at night. But in a long pipe, the second pump does not double the flow, because the losses grow, too. *One behind the other*, their heads add up at the same flow. This helps to lift water high.",
+      "sources": ["book"]
+    },
+    {
+      "id": "safety",
+      "type": "text",
+      "title": "Before you touch a real one",
+      "body": "*Safety:* On a real pump, keep hands, hair and loose clothes away from the shaft and the coupling. The guards stay on while it runs. Before a repair, trained people lock the power off. They also let the pressure out of the pipe.",
+      "sources": ["osha", "loto"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When cold water boils”. A pump can rattle as if it were full of gravel."
+    }
+  ]
+}

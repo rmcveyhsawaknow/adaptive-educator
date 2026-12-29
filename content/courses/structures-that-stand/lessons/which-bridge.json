@@ -1,0 +1,387 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "which-bridge",
+  "title": "Which bridge?",
+  "summary": "Match a bridge type to a place, and check the crane and the floor of your station.",
+  "skills": ["engineering.civil.bridges-codes", "engineering.civil.beams-columns"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-combine",
+        "type": "numeric",
+        "skills": ["engineering.civil.bridges-codes"],
+        "prompt": "A beam in a library carries 9 kN/m of dead load and 15 kN/m of live load. How large is the factored load that decides, in kN/m?",
+        "answer": 34.8,
+        "unit": "kN/m",
+        "hints": [
+          {
+            "text": "Two factors, and the larger one is for the books and people.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$1.2 \\times 9 + 1.6 \\times 15 = 10.8 + 24 = 34.8$ kN/m.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 24,
+            "feedback": "These are the plain loads."
+          },
+          {
+            "answer": 32.4,
+            "feedback": "You swapped the two factors."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One for all?",
+      "body": "Three places want a bridge: a creek of 15 m, a rocky gorge, and a sea strait of 1,500 m. One engineer draws the same bridge for all three. It is a beautiful bridge. Why does she not get the job?"
+    },
+    {
+      "id": "types-pic",
+      "type": "image",
+      "title": "Four ideas",
+      "image": {
+        "src": "media/types.svg",
+        "alt": "Four bridges. Beam: road on two supports. Truss: triangles above the road. Arch: a curve below the road. Suspension: the road hangs from a cable on two towers."
+      },
+      "body": "- A **beam** bends. It is simple and cheap for short spans.\n- A **truss** splits the bending into pull and push. So it is light for its length.\n- An **arch** is pushed together, and it pushes *outward* on the ground at both ends. It needs ground that does not give way, such as firm rock.\n- In a **suspension bridge**, cables are pulled. Towers and heavy anchors hold them. It crosses the longest spans, a little over 2,000 m.",
+      "sources": ["gate", "steel", "enr"]
+    },
+    {
+      "id": "try-type",
+      "type": "check",
+      "title": "Choose a type",
+      "item": {
+        "id": "type-strait",
+        "type": "choice",
+        "skills": ["engineering.civil.bridges-codes"],
+        "prompt": "Ships must pass, so no pier may stand in a strait that is 1,500 m wide. Which type can do it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a truss bridge",
+            "feedback": "The Forth Bridge in Scotland, from 1890, reached 521 m, far less than this."
+          },
+          {
+            "id": "b",
+            "text": "an arch bridge",
+            "feedback": "Arches do not reach that far."
+          },
+          {
+            "id": "c",
+            "text": "a suspension bridge"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which type crosses the longest spans?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only suspension bridges cross such spans. The longest today, the 1915 Çanakkale Bridge in Turkey, has a main span of 2,023 m.",
+        "difficulty": 3.2,
+        "sources": ["gate", "enr"]
+      },
+      "others": [
+        {
+          "id": "type-creek",
+          "type": "choice",
+          "skills": ["engineering.civil.bridges-codes"],
+          "prompt": "A country road crosses a creek of 15 m. The town has little money. Which type fits best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a beam bridge"
+            },
+            {
+              "id": "b",
+              "text": "a suspension bridge",
+              "feedback": "Towers and anchors for 15 m would cost far too much."
+            },
+            {
+              "id": "c",
+              "text": "a truss bridge with a roof of steel",
+              "feedback": "It would work, but it has many parts to build and to paint."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which is the simplest one that does the job?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For short spans, plain beams are simple and cheap.",
+          "difficulty": 2.7,
+          "sources": ["gate"]
+        },
+        {
+          "id": "type-soft",
+          "type": "choice",
+          "skills": ["engineering.civil.bridges-codes"],
+          "prompt": "A bridge of 60 m must stand on deep, soft soil on both sides. Which type is the *worst* choice, if nothing else is changed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a truss on two bearings",
+              "feedback": "It only presses down on its bearings."
+            },
+            {
+              "id": "b",
+              "text": "an arch below the road"
+            },
+            {
+              "id": "c",
+              "text": "a beam on two bearings",
+              "feedback": "It only presses down on its bearings."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one pushes sideways on the ground?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An arch pushes outward at its feet. Soft soil gives way, the feet move apart, and the arch sinks.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "chord-scene",
+      "type": "scene",
+      "title": "A beam made of air",
+      "cue": "show",
+      "target": "truss-bridge",
+      "model": "truss-bridge",
+      "view": "cutaway",
+      "step": "chords-hold",
+      "body": "One last look at the truss. It does the same as a beam. The top is squeezed and the bottom is stretched. But all the steel sits where it is needed, at the top and at the bottom. The middle is mostly air. That is why it is light.",
+      "sources": ["steel", "statics"]
+    },
+    {
+      "id": "station-intro",
+      "type": "text",
+      "title": "A bridge inside a building",
+      "body": "Now your made-up power station. Its generator has a rotor of *110 tonnes*, and it weighs 1,079 kN. For repairs, a crane must lift it out. The crane is a bridge on wheels: two **girders** side by side, 14 m long, with the rotor hanging in the middle. Lifting starts with a jerk. So we add 25% for movement."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A small crane in a workshop lifts 40 kN. Movement adds 25%. Two girders of 8 m share the load, with the hook in the middle. The stress may be 210 MPa. How large must the $S$ of each girder be?",
+      "work": [
+        "$40 \\times 1.25 \\div 2 = 25$ kN on each girder.",
+        "$M = 25 \\times 8 \\div 4 = 50$ kN·m, or 50,000,000 N·mm.",
+        "$50{,}000{,}000 \\div 210 = 238{,}000$ mm³, or 238 cm³."
+      ],
+      "answer": "238 cm³. Even beam A would do. We leave out the weight of the girders and the sag."
+    },
+    {
+      "id": "crane-safety",
+      "type": "text",
+      "title": "Under the crane",
+      "body": "*Safety:* Nobody stands or walks under a load that hangs from a crane. OSHA, the United States agency for safety at work, tells crane operators not to carry loads over people. Only trained people work with cranes.",
+      "sources": ["crane"]
+    },
+    {
+      "id": "station-crane",
+      "type": "check",
+      "title": "The crane",
+      "item": {
+        "id": "crane-moment",
+        "type": "numeric",
+        "skills": ["engineering.civil.beams-columns"],
+        "prompt": "The rotor pulls with 1,079 kN, and movement adds 25%. Two girders share it equally, and each spans 14 m. How large is the largest moment in *each* girder, in kN·m? Leave out the weight of the girders, and round to tens.",
+        "answer": 2360,
+        "unit": "kN·m",
+        "hints": [
+          {
+            "text": "What sits in the middle of one girder?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$1{,}079 \\times 1.25 \\div 2 = 674$ kN in the middle of each. $674 \\times 14 \\div 4 = 2{,}360$ kN·m.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 4720,
+            "feedback": "Two girders share the load."
+          },
+          {
+            "answer": 1890,
+            "feedback": "You left out the 25%."
+          },
+          {
+            "answer": 1180,
+            "feedback": "The rotor hangs in the middle, so divide by 4, not by 8."
+          }
+        ],
+        "tolerance": 6
+      },
+      "others": [
+        {
+          "id": "crane-ends",
+          "type": "numeric",
+          "skills": ["engineering.civil.load-paths"],
+          "prompt": "The rotor pulls with 1,079 kN, and movement adds 25%. The two girders have four ends in all. How many kilonewtons press down at each end when the rotor hangs in the middle? Round to whole kilonewtons.",
+          "answer": 337,
+          "unit": "kN",
+          "hints": [
+            {
+              "text": "How many ends share the load?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$1{,}079 \\times 1.25 \\div 4 = 337$ kN.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 270,
+              "feedback": "You left out the 25%."
+            },
+            {
+              "answer": 674,
+              "feedback": "There are four ends."
+            }
+          ],
+          "tolerance": 1
+        },
+        {
+          "id": "crane-section",
+          "type": "numeric",
+          "skills": ["engineering.civil.beams-columns"],
+          "prompt": "Each girder must take 2,360 kN·m. The stress may be 210 MPa. How large must its $S$ be at least, in cm³? Round to hundreds.",
+          "answer": 11200,
+          "unit": "cm³",
+          "hints": [
+            {
+              "text": "Write the moment in N·mm.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2{,}360{,}000{,}000 \\div 210 = 11{,}240{,}000$ mm³ = 11,240 cm³. That is about ten times beam C, so such girders are welded from plates.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 11240000,
+              "feedback": "This is in mm³."
+            }
+          ],
+          "tolerance": 60
+        }
+      ]
+    },
+    {
+      "id": "station-floor",
+      "type": "check",
+      "title": "The floor",
+      "item": {
+        "id": "floor-sag",
+        "type": "numeric",
+        "skills": ["engineering.civil.beams-columns"],
+        "prompt": "A rotor out of balance shakes the floor of your station with 26 kN, *6 times* a second. The floor shall have a natural frequency of 12 Hz, twice as high. How many millimeters may it sag at most under all that always lies on it? Use $f = 18 \\div \\sqrt{\\Delta}$.",
+        "answer": 2.25,
+        "unit": "mm",
+        "hints": [
+          {
+            "text": "Solve the rule for the sag.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\sqrt{\\Delta} = 18 \\div 12 = 1.5$, and $1.5^2 = 2.25$ mm.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 1.5,
+            "feedback": "This is the root of the sag."
+          },
+          {
+            "answer": 9,
+            "feedback": "This is for 6 Hz. There, the floor would swing with the machine."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "floor-nine",
+          "type": "choice",
+          "skills": ["engineering.civil.beams-columns"],
+          "prompt": "A rotor shakes the floor 6 times a second. A first design of the floor sags 9 mm under all that always lies on it. Is this a good floor?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, it moves softly with the machine.",
+              "feedback": "It would move more and more."
+            },
+            {
+              "id": "b",
+              "text": "No, it has just the rhythm of the machine."
+            },
+            {
+              "id": "c",
+              "text": "Yes, because 9 mm is less than the span divided by 360.",
+              "feedback": "A sag inside the limit does not save it from resonance."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Work out its natural frequency.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$18 \\div \\sqrt{9} = 6$ Hz. The floor would swing in resonance.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "wire-tower",
+          "type": "numeric",
+          "skills": ["engineering.civil.load-paths"],
+          "prompt": "In a storm, the wind pushes with 8.2 kN on each wire of your power line. A tower carries three wires, 25 m above the ground. How large is the moment at its foot from the wires, in kN·m?",
+          "answer": 615,
+          "unit": "kN·m",
+          "hints": [
+            {
+              "text": "Force times height, for all wires.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$3 \\times 8.2 = 24.6$ kN. $24.6 \\times 25 = 615$ kN·m. The foundation must hold this.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 205,
+              "feedback": "There are three wires."
+            },
+            {
+              "answer": 153.75,
+              "feedback": "The wind pushes at the top of a post. It is no beam on two supports."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Meets the other disciplines",
+      "body": "You received four things. The task, 50 MW for 6 hours, came from “Think like an engineer”. The shaking, 26 kN and 6 times a second, came from “Machines in motion”. The rotor of 110 tonnes came from “Motors, generators and power”. And the wind of 8.2 kN on each wire came from “Air, lift and drag”. You hand on:\n\n- *A crane whose girders each take 2.36 MN·m*, or 2,360 kN·m, goes to “Design a machine”."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you follow a truck over the bridge, choose a beam that is strong and stiff, and push a rod until it jumps aside."
+    }
+  ]
+}

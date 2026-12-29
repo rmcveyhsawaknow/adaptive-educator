@@ -2,6 +2,7 @@ import { readContentFolder } from '../../scripts/content-files'
 import { letterOf } from '../../src/env/equipment/arranging'
 import type { World } from '../../src/env/interaction/world'
 import { ProcedureSession } from '../../src/env/procedure/session'
+import { TaskSession } from '../../src/env/procedure/task'
 import { openWorld, placeFor, roomFor } from '../../src/env/registry'
 import { STUDY_MODEL } from '../../src/env/study/model'
 import type { StudyRequest } from '../../src/env/study/world'
@@ -69,6 +70,27 @@ export const CIRCUITS: Record<string, string> = {
   // The math behind the qubit
   'run-hsh': 'h:1 s:1 h:1',
   'run-hth': 'h:1 t:1 h:1',
+  // Linked qubits
+  'run-pair': 'h:1 cnot:1,2',
+  'run-no-repair': 'ry:1@60 h:2 cnot:2,3 cnot:1,2 h:1',
+  'run-repair': 'ry:1@60 h:2 cnot:2,3 cnot:1,2 h:1 cnot:2,3 cz:1,3',
+  'run-singlet': 'h:1 z:1 x:2 cnot:1,2',
+  // Quantum algorithms
+  'run-box': 'h:1 h:2 z:1 z:2 h:1 h:2',
+  'run-one': 'h:1 h:2 h:3 mark spread',
+  'run-two': 'h:1 h:2 h:3 mark spread mark spread',
+  'run-too-far': 'h:1 h:2 h:3 mark spread mark spread mark spread',
+  'run-best': 'h:1 h:2 h:3 h:4 mark spread mark spread mark spread',
+  // Noise and repair
+  'run-wait': 'x:1 wait:1',
+  'run-waits': 'x:1 wait:1 wait:1 wait:1 wait:1',
+  'run-code': 'x:1 cnot:1,2 cnot:1,3 wait:1 wait:2 wait:3 cnot:1,2 cnot:1,3 toffoli:2,3,1',
+  'run-protect': 'x:3 cnot:3,1 cnot:3,2 wait:1 wait:2 wait:3 cnot:3,1 cnot:3,2 toffoli:1,2,3',
+  // Quantum in industry: three cases
+  'run-no-cost': 'h:1 h:2 cnot:1,2 phase:2@0 cnot:1,2 h:1 phase:1@-45 h:1 h:2 phase:2@-45 h:2',
+  'run-cost': 'h:1 h:2 cnot:1,2 phase:2@90 cnot:1,2 h:1 phase:1@-45 h:1 h:2 phase:2@-45 h:2',
+  'run-angle': 'ry:1@60',
+  'run-lowest': 'ry:1@-30',
 }
 
 /** Clears a quantum board and lays a circuit such as "h:1 cnot:1,2 ry:1@45 mark@5 spread". */
@@ -283,7 +305,12 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
   }
   // How much water ends at the right temperature is found by trying, always for two minutes on the plate.
   // One pour alone gets so hot that the beaker needs gloves.
-  if (action === 'measure' && check.type === 'range' && check.property === 'temperature')
+  if (
+    action === 'measure' &&
+    check.type === 'range' &&
+    check.property === 'temperature' &&
+    world.things.some(({ equipment }) => equipment === 'hot-plate')
+  )
     for (let pours = 2; pours <= 5 && !inRange(world.value(target, 'temperature')); pours++) {
       const find = (equipment: string) => world.things.find((thing) => thing.equipment === equipment)!.id
       const work = (thing: string, act: string, held: string) => {
@@ -378,6 +405,7 @@ export async function play(
     now: () => 0,
   })
   session.attach(world)
+  const task = new TaskSession(world, { procedure: { ...lab, stages } })
   session.begin()
   const asked = lab.stages.flatMap(({ steps }) => steps)
   for (const [index, step] of stages.flatMap(({ steps }) => steps).entries()) {
@@ -391,5 +419,6 @@ export async function play(
   }
   if (!problems.length && !(session.result?.accuracy === 1 && session.result.safety === 1))
     problems.push(`ends with ${JSON.stringify(session.result)}`)
-  return { problems, missing }
+  // What an assessment would count, which gives no hints and takes a setting only once the learner goes on.
+  return { problems, missing, passed: task.passed }
 }

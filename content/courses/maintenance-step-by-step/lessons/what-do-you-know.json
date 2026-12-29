@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-do-you-know",
+  "title": "What do you know?",
+  "summary": "Turn “it is broken” into a clear sentence and a short list of causes.",
+  "skills": ["practical.machine-care.fault-method"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A notebook first",
+      "body": "Two in the morning at a large bakery. Conveyor 4 stands still, and warm bread piles up. “It is broken,” says the line operator. Inez opens her notebook, not her toolbox. Why?"
+    },
+    {
+      "id": "simulation",
+      "type": "text",
+      "title": "Before you start",
+      "body": "This course prepares you for a job in maintenance, or a technical program. This simulation teaches ideas, steps and safety. It does not replace hands-on training with a qualified teacher.\n\n**A machine that stands still is not a safe machine.** It can start by itself. Only trained people may lock it out and work on it. In this course you learn what they do, and why.\n\nMost people in this work learn on the job for a year or more.",
+      "sources": ["bls", "cfr-147"]
+    },
+    {
+      "id": "method",
+      "type": "text",
+      "title": "Seven steps",
+      "body": "Good technicians follow the same steps each time, and write each one down:\n\n1. Say exactly what is wrong.\n2. Ask and look. Gather facts.\n3. List the possible causes.\n4. Test them, one at a time.\n5. Repair what you have proved.\n6. Prove that the fault is gone.\n7. Record it for the next person.",
+      "sources": ["maintainx", "isa"]
+    },
+    {
+      "id": "sentence",
+      "type": "text",
+      "title": "Step 1: say it exactly",
+      "body": "“It is broken” leads nowhere. A clear sentence has three parts: **which** machine, **what** it does, and **what it should do**.\n\n“Conveyor 4 moves empty trays, but it stops as soon as full trays come. It should carry 20 full trays.” Now you know a lot. The motor runs. The trouble comes with the load."
+    },
+    {
+      "id": "ask",
+      "type": "text",
+      "title": "Step 2: ask and look",
+      "body": "Then ask the people who stand beside the machine all day:\n\n- When did it start?\n- Did it come slowly, or all at once?\n- What was changed before that?\n- What do you hear, smell or see that is new?\n\nWrite down the answers with the time. Do not decide yet. The first idea is often only the loudest one.",
+      "sources": ["isa"]
+    },
+    {
+      "id": "sign",
+      "type": "text",
+      "title": "Sign or cause?",
+      "body": "A **sign** (symptom) is what you notice. A **cause** is what makes it happen. The first cause behind all others is the **root cause**. Oil on the floor is a sign. A closed breather can be the cause. If you only wipe the floor, or only put in a new seal, the oil comes back.",
+      "sources": ["maintainx", "sew-table"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The operator says: “The mixer is loud.” Inez asks more. It has been loud since Monday, only at high speed. On Sunday, somebody put on a new belt. It used to hum quietly. What does she write?",
+      "work": [
+        "Which machine: the mixer.",
+        "What it does: it is loud at high speed, since Monday.",
+        "What it should do: hum quietly at all speeds.",
+        "What changed: a new belt on Sunday."
+      ],
+      "answer": "“Mixer: loud at high speed since Monday. It should hum quietly. New belt on Sunday.” The belt goes on her list of causes, but it is not proved.",
+      "sources": ["isa"]
+    },
+    {
+      "id": "try-sentence",
+      "type": "check",
+      "title": "Say it exactly",
+      "item": {
+        "id": "best-sentence",
+        "type": "choice",
+        "skills": ["practical.machine-care.fault-method"],
+        "prompt": "Which sentence helps the next technician most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Pump 2 is acting up again, and somebody should really have a look at it.”",
+            "feedback": "What does it do?"
+          },
+          {
+            "id": "b",
+            "text": "“Pump 2 runs, but gives 20 psi. It should give 45.”"
+          },
+          {
+            "id": "c",
+            "text": "“Pump 2 needs a new bearing.”",
+            "feedback": "This is an idea about the cause. Nobody has proved it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look for three parts.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says which machine, what it does, and what it should do.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "sign-cause",
+          "type": "choice",
+          "skills": ["practical.machine-care.fault-method"],
+          "prompt": "A fan shakes. A blade has lost a piece. Which one is the sign?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the shaking"
+            },
+            {
+              "id": "b",
+              "text": "the broken blade",
+              "feedback": "This makes the fan shake."
+            },
+            {
+              "id": "c",
+              "text": "both of them",
+              "feedback": "One makes the other happen."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you notice first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You notice the shaking. The broken blade is what causes it.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "what-changed",
+          "type": "choice",
+          "skills": ["practical.machine-care.fault-method"],
+          "prompt": "A saw ran well for years. On Tuesday, its motor was moved by an inch. Since Wednesday, its belt jumps off. What do you write in your notes now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Cause: the motor was moved.”",
+              "feedback": "Likely, but not proved yet."
+            },
+            {
+              "id": "b",
+              "text": "“Cause: the belt is old.”",
+              "feedback": "Nobody has looked at the belt."
+            },
+            {
+              "id": "c",
+              "text": "“Changed on Tuesday: motor moved. Check this first.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do you know, and what do you only think?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A change just before the fault is a strong hint, and still only a hint. Write it as a fact, and test it.",
+          "difficulty": 3.4,
+          "sources": ["isa"]
+        }
+      ]
+    },
+    {
+      "id": "try-ask",
+      "type": "check",
+      "title": "Ask well",
+      "item": {
+        "id": "ask-operator",
+        "type": "choice",
+        "skills": ["practical.machine-care.fault-method"],
+        "prompt": "A conveyor stops three times a week. Which question tells you most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“What is the same each time just before it stops?”"
+          },
+          {
+            "id": "b",
+            "text": "“Who was running the line?”",
+            "feedback": "This looks for somebody to blame."
+          },
+          {
+            "id": "c",
+            "text": "“Is this conveyor as old as all the others in the hall?”",
+            "feedback": "Its age does not tell you what stops it."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Look for a pattern.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If something always comes first, such as a heavy tray or a warm room, you are close to the cause.",
+        "difficulty": 2.9,
+        "sources": ["isa"]
+      },
+      "others": [
+        {
+          "id": "first-step",
+          "type": "choice",
+          "skills": ["practical.machine-care.fault-method"],
+          "prompt": "You arrive at a machine that has stopped. What comes first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Change the part that failed last time.",
+              "feedback": "You do not know yet that it failed again."
+            },
+            {
+              "id": "b",
+              "text": "Find out what it does and what it should do."
+            },
+            {
+              "id": "c",
+              "text": "Switch it on and off a few times, and listen.",
+              "feedback": "Somebody could be inside it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which step has number 1?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First say exactly what is wrong. Then gather facts.",
+          "difficulty": 2.4,
+          "sources": ["maintainx"]
+        },
+        {
+          "id": "steps-order",
+          "type": "order",
+          "skills": ["practical.machine-care.fault-method"],
+          "prompt": "Put the steps in order.",
+          "entries": [
+            {
+              "id": "say",
+              "text": "Say what is wrong."
+            },
+            {
+              "id": "gather",
+              "text": "Ask and look."
+            },
+            {
+              "id": "list",
+              "text": "List the possible causes."
+            },
+            {
+              "id": "test",
+              "text": "Test them one at a time."
+            },
+            {
+              "id": "repair",
+              "text": "Repair what is proved."
+            },
+            {
+              "id": "prove",
+              "text": "Run it, and see if the fault is gone."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Repair only what you have proved.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The repair comes late. Before it, there are four steps that find the cause.",
+          "difficulty": 3.4,
+          "sources": ["maintainx"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Inez has a clear sentence and four causes. Next, in “Test, do not guess”, she finds the right one."
+    }
+  ]
+}

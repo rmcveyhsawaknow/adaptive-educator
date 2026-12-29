@@ -1,0 +1,267 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "water-uphill",
+  "title": "Water uphill",
+  "summary": "Calculate the energy in a lake on a hill, and what is lost on the way.",
+  "skills": ["science.energy-systems.large-storage"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The mountain that stores power",
+      "body": "In Wales, there is a power station inside a mountain. At night, when power is cheap, it pumps water up to a lake. When millions of people switch something on at the same time, the water comes down. If its machines are already spinning, the station can go from 0 to 1,320 megawatts in 12 seconds.",
+      "sources": ["dinorwig"]
+    },
+    {
+      "id": "lakes",
+      "type": "image",
+      "title": "Two lakes and a pipe",
+      "image": {
+        "src": "media/lakes.svg",
+        "alt": "Pumped water. A pipe joins an upper lake to a lower lake, 300 meters below. A machine marked M at the bottom of the pipe pumps water up or makes electricity."
+      },
+      "body": "**Pumped storage** needs two lakes, one high and one low. The same machine works in both directions: as a pump on the way up, and as a turbine on the way down. The largest one in the US is in Virginia. It has about 3,000 megawatts.",
+      "sources": ["bath", "eia-store"]
+    },
+    {
+      "id": "k",
+      "type": "text",
+      "title": "Mass times height",
+      "body": "How much energy is in the upper lake? Lifting water takes\n\n*energy in joules = mass × 9.8 × height*\n\nOne cubic meter of water has a mass of 1,000 kilograms. One kilowatt-hour is 3.6 million joules. So for each cubic meter:\n\n*kilowatt-hours = height in meters ÷ 367*\n\nFrom 300 meters, one cubic meter gives about 0.8 kilowatt-hours. This is as much as 45 of our battery cells hold. So the water is cheap, but you need a lot of it, and a mountain."
+    },
+    {
+      "id": "loss",
+      "type": "text",
+      "title": "There and back",
+      "body": "Pumps, pipes and turbines lose some energy. The **round-trip efficiency** says which part comes back:\n\n*efficiency = energy that comes out ÷ energy that went in*\n\nIn 2019, US pumped storage gave back 79% on average, and large batteries gave back 82%. So a store is never a *source* of energy. It takes in more than it gives. What you get for this is the right *time*.",
+      "sources": ["eia-round"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A lake holds 2 million cubic meters of water, 367 meters above the machine. On the way down, 90% of the energy becomes electricity. How much is that? (The numbers are made up.)",
+      "work": [
+        "Each cubic meter: 367 ÷ 367 = 1 kilowatt-hour.",
+        "The whole lake: 2,000,000 kilowatt-hours, or 2,000 megawatt-hours.",
+        "90% of it: 1,800 megawatt-hours."
+      ],
+      "answer": "1,800 megawatt-hours. At 300 megawatts, this lasts for 6 hours."
+    },
+    {
+      "id": "try-lake",
+      "type": "check",
+      "title": "What is in the lake?",
+      "item": {
+        "id": "lake-energy",
+        "type": "numeric",
+        "skills": ["science.energy-systems.large-storage"],
+        "prompt": "A lake holds 734,000 cubic meters of water, 200 meters above the machine. Each cubic meter gives height ÷ 367 kilowatt-hours. How many megawatt-hours are in the lake, before any losses?",
+        "answer": 400,
+        "unit": "MWh",
+        "hints": [
+          {
+            "text": "First find the energy of one cubic meter. A megawatt-hour has 1,000 kilowatt-hours.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "734,000 × 200 ÷ 367 = 400,000 kilowatt-hours.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 400000,
+            "feedback": "These are kilowatt-hours."
+          },
+          {
+            "answer": 2000,
+            "feedback": "Do not forget the height."
+          },
+          {
+            "answer": 734,
+            "feedback": "Do not forget the height."
+          },
+          {
+            "answer": 146800,
+            "feedback": "Divide by 367, and then by 1,000."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "twice-high",
+          "type": "choice",
+          "skills": ["science.energy-systems.large-storage"],
+          "prompt": "A lake is moved from 100 to 200 meters above the machine. The amount of water stays the same. What happens to the energy?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It stays the same, because the water is the same.",
+              "feedback": "The height counts as well."
+            },
+            {
+              "id": "b",
+              "text": "It doubles."
+            },
+            {
+              "id": "c",
+              "text": "It grows to four times as much, because height counts squared.",
+              "feedback": "The height counts only once."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How does height come into the formula?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Energy = mass × 9.8 × height.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "water-needed",
+          "type": "numeric",
+          "skills": ["science.energy-systems.large-storage"],
+          "prompt": "A valley needs 180 megawatt-hours. The lake can be 367 meters above the machine, and 90% of the energy becomes electricity. How many cubic meters of water are needed?",
+          "answer": 200000,
+          "unit": "cubic meters",
+          "hints": [
+            {
+              "text": "How much electricity does one cubic meter give?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each cubic meter gives 1 × 0.9 = 0.9 kilowatt-hours, and 180,000 ÷ 0.9 = 200,000.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 180000,
+              "feedback": "10% is lost, so more water is needed."
+            },
+            {
+              "answer": 162000,
+              "feedback": "Divide by 0.9, and do not multiply."
+            },
+            {
+              "answer": 200,
+              "feedback": "180 megawatt-hours are 180,000 kilowatt-hours."
+            },
+            {
+              "answer": 198000,
+              "feedback": "Divide by 0.9. Do not add 10%."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-round",
+      "type": "check",
+      "title": "There and back again",
+      "item": {
+        "id": "round-trip",
+        "type": "numeric",
+        "skills": ["science.energy-systems.large-storage"],
+        "prompt": "A pumped store takes in 500 megawatt-hours at night. It gives back 79%. How many megawatt-hours are lost?",
+        "answer": 105,
+        "unit": "MWh",
+        "hints": [
+          {
+            "text": "How many come back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "500 × 0.79 = 395, and 500 − 395 = 105.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 395,
+            "feedback": "These come back. How many are lost?"
+          },
+          {
+            "answer": 21,
+            "feedback": "This is the percentage."
+          },
+          {
+            "answer": 79,
+            "feedback": "This is the percentage that comes back."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "find-round",
+          "type": "numeric",
+          "skills": ["science.energy-systems.large-storage"],
+          "prompt": "A store takes in 250 megawatt-hours and gives back 200. What is its round-trip efficiency in percent?",
+          "answer": 80,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Out ÷ in.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "200 ÷ 250 = 0.8.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 0.8,
+              "feedback": "Write it in percent."
+            },
+            {
+              "answer": 125,
+              "feedback": "It is the other way around: out ÷ in."
+            },
+            {
+              "answer": 50,
+              "feedback": "This is what is lost, in megawatt-hours."
+            },
+            {
+              "answer": 20,
+              "feedback": "This is the part that is lost."
+            }
+          ]
+        },
+        {
+          "id": "worth-it",
+          "type": "choice",
+          "skills": ["science.energy-systems.large-storage"],
+          "prompt": "A store buys power at \\$30 for each megawatt-hour and gives back 80%. At what selling price does it just get back what it paid for the power?",
+          "options": [
+            {
+              "id": "a",
+              "text": "\\$30, because it sells the same power again later",
+              "feedback": "It has less to sell than it bought."
+            },
+            {
+              "id": "b",
+              "text": "\\$24, because 80% of 30 is 24",
+              "feedback": "It must get *more* for each one, because fewer are left."
+            },
+            {
+              "id": "c",
+              "text": "\\$37.50, because only 0.8 is left of each one"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "For each megawatt-hour that it buys, how much can it sell?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "30 ÷ 0.8 = 37.50. The building and the staff are not paid from that yet.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “How much, for how long”. A store has *two* sizes, and people mix them up all the time."
+    }
+  ]
+}

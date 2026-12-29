@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-long-shelf",
+  "title": "How far apart can the posts stand?",
+  "industry": "logistics",
+  "skills": ["engineering.civil.beams-columns"],
+  "scenario": "A warehouse stores heavy boxes on steel shelves. Each shelf beam carries 6 kN on each meter. The owner wants the posts as far apart as possible, so that a forklift can reach more boxes. A beam that sags more than 10 mm makes the boxes slide.",
+  "input": {
+    "ask": "How far apart do the posts stand?",
+    "options": [
+      {
+        "label": "2 m",
+        "result": 2.5,
+        "familiar": 2.5,
+        "says": "The boxes stand level, but there are many posts in the way."
+      },
+      {
+        "label": "2.7 m",
+        "result": 8.3,
+        "familiar": 3.4,
+        "says": "The shelf is just stiff enough, and a wide box fits in."
+      },
+      {
+        "label": "4 m",
+        "result": 40,
+        "familiar": 5,
+        "says": "The beam hangs through like a rope, and the boxes slide to its middle."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Sag to expect in the middle",
+    "unit": "mm"
+  },
+  "method": {
+    "name": "Take the span four times",
+    "about": "Under a spread load, the sag grows with the fourth power of the span."
+  },
+  "familiar": {
+    "name": "In step with the span",
+    "about": "Expect a beam that is longer to sag more, just in step with its length."
+  },
+  "leavesOut": [
+    "The beam must also be strong enough, not only stiff.",
+    "A forklift can hit a post, so posts need guards.",
+    "A beam that runs over several posts sags less."
+  ],
+  "numbers": "made-up"
+}

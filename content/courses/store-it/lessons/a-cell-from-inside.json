@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-cell-from-inside",
+  "title": "A cell from inside",
+  "summary": "Open a lithium-ion cell, and follow what moves inside it and outside it.",
+  "skills": ["science.energy-systems.battery-cells"],
+  "modalities": ["read", "watch"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Full, but of what?",
+      "body": "A phone runs all day on a flat box with no moving parts. In the evening, you plug it in, and the next morning it is as good as before. What is in there? Not a tank of electrons: a full cell holds just as many as an empty one. So what gets used up?"
+    },
+    {
+      "id": "open",
+      "type": "scene",
+      "title": "The minus side",
+      "cue": "show",
+      "target": "graphite",
+      "model": "lithium-cell",
+      "view": "cutaway",
+      "step": "full",
+      "body": "Here is a round cell, cut open. Never do this with a real one: it can catch fire. The layers are drawn much too thick. The black one is **graphite**, as in a pencil. When the cell is charged, lithium sits between its layers of carbon. This is the minus side, called the **anode**.",
+      "sources": ["anl-bat", "ul-runaway"]
+    },
+    {
+      "id": "oxide",
+      "type": "scene",
+      "title": "The plus side",
+      "cue": "show",
+      "target": "oxide",
+      "model": "lithium-cell",
+      "view": "cutaway",
+      "step": "full",
+      "body": "The gray layer is a **metal oxide**, often with nickel, manganese and cobalt. This is the plus side, the **cathode**. Lithium has lower energy here than in the graphite. So it “wants” to get here, as a ball wants to roll downhill.",
+      "sources": ["anl-bat"]
+    },
+    {
+      "id": "separator",
+      "type": "scene",
+      "title": "Two ways",
+      "cue": "show",
+      "target": "separator",
+      "model": "lithium-cell",
+      "view": "cutaway",
+      "step": "cross",
+      "body": "Between them lies the **separator**, a thin sheet with tiny holes. It is wet with a liquid, the **electrolyte**. Lithium can cross it, but only as an **ion**, without one of its electrons. The electrons can’t get through. This is the trick of every battery: two ways, one for each.",
+      "sources": ["anl-bat", "doe-bat"]
+    },
+    {
+      "id": "outside",
+      "type": "scene",
+      "title": "The long way around",
+      "cue": "show",
+      "target": "electrons",
+      "model": "lithium-cell",
+      "view": "cutaway",
+      "step": "outside",
+      "body": "So the electrons have to go around: through the copper foil, the can, the wire and the lamp. On this way they do work. For each ion inside, one electron passes outside. If you open the switch, the electrons stop, and so do the ions.",
+      "sources": ["doe-bat"]
+    },
+    {
+      "id": "charge",
+      "type": "scene",
+      "title": "And back again",
+      "cue": "show",
+      "target": "charger",
+      "model": "lithium-cell",
+      "view": "cutaway",
+      "step": "charge",
+      "body": "A charger pushes the electrons back, and the ions follow. This is uphill, so it takes energy from the socket. The lithium is not used up. It only moves from side to side, thousands of times over the years.",
+      "sources": ["anl-bat", "doe-bat"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A cell has stopped running a lamp. A friend says: “The electrons are used up. We must fill in new ones.” What is wrong, and what does a charger really do?",
+      "work": [
+        "Each electron that leaves at one end comes back at the other. None is lost.",
+        "What has changed is the place of the lithium: it is now in the metal oxide, where its energy is low."
+      ],
+      "answer": "The charger gives no new electrons. It gives *energy*, and this brings the lithium and the electrons back to the graphite."
+    },
+    {
+      "id": "try-ways",
+      "type": "check",
+      "title": "Two ways",
+      "item": {
+        "id": "through-separator",
+        "type": "choice",
+        "skills": ["science.energy-systems.battery-cells"],
+        "prompt": "What would happen if the separator let electrons through as well?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The lamp would get twice as bright, because more electrons would flow.",
+            "feedback": "They would no longer go through the lamp."
+          },
+          {
+            "id": "b",
+            "text": "They would take the short way inside, and the lamp would get almost none."
+          },
+          {
+            "id": "c",
+            "text": "Nothing would change, because electrons always choose the wire.",
+            "feedback": "They would take the easiest way."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which way would be easier for them?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "This is a short circuit inside the cell. The energy turns to heat there. It can start a fire.",
+        "difficulty": 2.9,
+        "sources": ["anl-bat", "ul-runaway"]
+      },
+      "others": [
+        {
+          "id": "charged-where",
+          "type": "choice",
+          "skills": ["science.energy-systems.battery-cells"],
+          "prompt": "The cell is fully charged. Where is most of the lithium that can move?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in the graphite"
+            },
+            {
+              "id": "b",
+              "text": "in the metal oxide",
+              "feedback": "It is there when the cell is empty."
+            },
+            {
+              "id": "c",
+              "text": "in the wire and in the lamp outside",
+              "feedback": "Only electrons go there."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "On which side is its energy higher?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It has the higher energy there.",
+          "difficulty": 2.4,
+          "sources": ["anl-bat"]
+        },
+        {
+          "id": "stop-ions",
+          "type": "choice",
+          "skills": ["science.energy-systems.battery-cells"],
+          "prompt": "You open the switch of the lamp. The electrons stop. Why do the ions stop as well?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The separator closes its holes when no light is on.",
+              "feedback": "It does not change."
+            },
+            {
+              "id": "b",
+              "text": "They have all reached the other side at that moment.",
+              "feedback": "Most are still on the first side."
+            },
+            {
+              "id": "c",
+              "text": "Without electrons, charge piles up and stops them."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What charge does an ion carry?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each ion that crossed alone would leave the minus side more negative and the plus side more positive. This soon stops the next one.",
+          "difficulty": 3.4,
+          "sources": ["doe-bat"]
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "One pair on its way",
+      "item": {
+        "id": "order-use",
+        "type": "order",
+        "skills": ["science.energy-systems.battery-cells"],
+        "prompt": "A charged cell is joined to a lamp. Put in order what one atom of lithium and its electron do.",
+        "entries": [
+          {
+            "id": "sit",
+            "text": "The lithium sits in the graphite with its electron."
+          },
+          {
+            "id": "part",
+            "text": "The electron goes into the copper foil, and an ion is left."
+          },
+          {
+            "id": "cross",
+            "text": "The ion crosses the separator, while the electron runs through the lamp."
+          },
+          {
+            "id": "meet",
+            "text": "Both arrive at the metal oxide."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Where is the lithium when the cell is charged?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They part, take two ways and meet again.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "match-parts",
+          "type": "match",
+          "skills": ["science.energy-systems.battery-cells"],
+          "prompt": "Match each part with its job.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "separator",
+              "right": "keeps the two sides apart"
+            },
+            {
+              "id": "p2",
+              "left": "copper foil",
+              "right": "collects electrons from the graphite"
+            },
+            {
+              "id": "p3",
+              "left": "charger",
+              "right": "brings energy from outside"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which one lets ions through?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each part keeps the two ways in order.",
+          "difficulty": 2.4,
+          "sources": ["anl-bat", "doe-bat"]
+        },
+        {
+          "id": "what-energy",
+          "type": "choice",
+          "skills": ["science.energy-systems.battery-cells"],
+          "prompt": "Where is the energy of a charged cell?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in the extra electrons that the charger has put in",
+              "feedback": "The number of electrons is the same."
+            },
+            {
+              "id": "b",
+              "text": "in lithium that sits where its energy is high"
+            },
+            {
+              "id": "c",
+              "text": "in the light and heat of the liquid",
+              "feedback": "The liquid only lets ions pass."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is different between a full cell and an empty one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is chemical energy, as in a fuel. But here, the change can be turned around.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Volts and ampere-hours”. How much is in a cell, and how do you get from one cell to the battery of a car?"
+    }
+  ]
+}

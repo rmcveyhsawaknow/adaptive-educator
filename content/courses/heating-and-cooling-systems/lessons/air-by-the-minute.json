@@ -1,0 +1,297 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "air-by-the-minute",
+  "title": "Air by the minute",
+  "summary": "Measure how much air a duct carries, and tell if it is enough.",
+  "skills": ["practical.climate-systems.air-flow"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-pair",
+        "type": "choice",
+        "skills": ["practical.climate-systems.cycle-readings"],
+        "prompt": "The air flow is right. Superheat and subcooling are both high. What do you look for?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a place where refrigerant leaks out",
+            "feedback": "Then the subcooling would be low."
+          },
+          {
+            "id": "b",
+            "text": "a tight place in the way of the liquid"
+          },
+          {
+            "id": "c",
+            "text": "a cylinder, to take some refrigerant out",
+            "feedback": "Then the superheat would be low."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where is too much? Where is too little?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It piles up in front of the tight place, and is missing behind it.",
+        "difficulty": 2.9,
+        "sources": ["ferguson"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Cold, but not much",
+      "body": "“The air from this vent is ice cold,” says a customer. “So the unit is fine, but the room is hot.” Hold a strip of paper in front of the vent. It hardly moves. What did the customer not measure?"
+    },
+    {
+      "id": "flow",
+      "type": "image",
+      "title": "Area times speed",
+      "image": {
+        "src": "media/return.svg",
+        "alt": "A flat metal duct, 24 inches wide and 12 inches high. The air in it moves 600 feet a minute."
+      },
+      "body": "Air flow is a volume in a time: cubic feet per minute, or **cfm**. You get it from two things that you can measure:\n\n*air flow = area × speed*\n\nThe area is the opening of the duct, in *square feet*. The speed is in feet per minute. A small instrument with a vane or a thin wire measures it. The air is faster in the middle than at the sides. So measure at many places, and take the average.",
+      "sources": ["achr-air"]
+    },
+    {
+      "id": "tons",
+      "type": "text",
+      "title": "How much is enough?",
+      "body": "Cooling power is often given in **tons**. One ton is 12,000 Btu each hour. The name comes from the time when buildings were cooled with ice.\n\nFor each ton, a unit needs about 400 cfm. For heat pumps, 350 to 400 is usually the least. The maker of the unit says which number is right. With less air, the coil gets too cold and can ice up.",
+      "sources": ["achr-air", "ducts", "gba-heat"]
+    },
+    {
+      "id": "heat-air",
+      "type": "math",
+      "title": "What the air carries",
+      "tex": "\\text{heat} = 1.08 \\times \\text{air flow} \\times \\text{temperature change}",
+      "spoken": "Heat in Btu per hour equals 1.08 times the air flow in cfm, times the change in temperature in degrees Fahrenheit.",
+      "body": "Cold air is only half of the story. The heat that air carries depends on *both*, the flow and the change in temperature. The number 1.08 is right for air near sea level at room temperature. High in the mountains, the air is thinner, and the number is smaller. The formula leaves out the heat that is needed to take water out of the air.",
+      "sources": ["gba-heat"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A unit has 3 tons. The duct in the picture brings all the air back to it. Is this enough air?",
+      "work": [
+        "Make feet out of inches: 24 inches are 2 feet, and 12 inches are 1 foot. The area is 2 × 1 = 2 square feet.",
+        "2 × 600 = 1,200 cfm.",
+        "For each ton: 1,200 ÷ 3 = 400 cfm."
+      ],
+      "answer": "Yes. 400 cfm for each ton is what most units ask for.",
+      "sources": ["achr-air"]
+    },
+    {
+      "id": "try-flow",
+      "type": "check",
+      "title": "How much air?",
+      "item": {
+        "id": "flow-450",
+        "type": "numeric",
+        "skills": ["practical.climate-systems.air-flow"],
+        "prompt": "A duct is 18 inches wide and 16 inches high. The air moves 450 feet a minute. How large is the air flow, in cfm?",
+        "answer": 900,
+        "unit": "cfm",
+        "hints": [
+          {
+            "text": "One square foot has 144 square inches.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "18 × 16 = 288 square inches. 288 ÷ 144 = 2 square feet. 2 × 450 = 900 cfm.",
+        "difficulty": 2.9,
+        "sources": ["achr-air"],
+        "mistakes": [
+          {
+            "answer": 129600,
+            "feedback": "You used square inches. Divide by 144."
+          },
+          {
+            "answer": 10800,
+            "feedback": "One square foot has 144 square inches, not 12."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "flow-500",
+          "type": "numeric",
+          "skills": ["practical.climate-systems.air-flow"],
+          "prompt": "A duct has an area of 1.5 square feet. The air moves 500 feet a minute. How large is the air flow, in cfm?",
+          "answer": 750,
+          "unit": "cfm",
+          "hints": [
+            {
+              "text": "Multiply area and speed.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1.5 × 500 = 750 cfm.",
+          "difficulty": 2.4,
+          "sources": ["achr-air"],
+          "mistakes": [
+            {
+              "answer": 333.3,
+              "feedback": "Multiply. Don’t divide."
+            },
+            {
+              "answer": 333,
+              "feedback": "Multiply. Don’t divide."
+            },
+            {
+              "answer": 333.33,
+              "feedback": "Multiply. Don’t divide."
+            },
+            {
+              "answer": 501.5,
+              "feedback": "Multiply. Don’t add."
+            }
+          ]
+        },
+        {
+          "id": "per-ton",
+          "type": "choice",
+          "skills": ["practical.climate-systems.air-flow"],
+          "prompt": "A unit of 2.5 tons has one return duct of 2 square feet. The air in it moves 400 feet a minute. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is right: 400 for each ton.",
+              "feedback": "400 is the speed here."
+            },
+            {
+              "id": "b",
+              "text": "It is far too much air.",
+              "feedback": "Work out the flow, and divide it by the tons."
+            },
+            {
+              "id": "c",
+              "text": "It is too little: 320 cfm for each ton."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "First the flow, then divide by the tons.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 × 400 = 800 cfm. 800 ÷ 2.5 = 320. Look for a full filter or a tight place in the ducts.",
+          "difficulty": 3.4,
+          "sources": ["ducts", "achr-air"]
+        }
+      ]
+    },
+    {
+      "id": "try-heat",
+      "type": "check",
+      "title": "What does it carry?",
+      "item": {
+        "id": "heat-1000",
+        "type": "numeric",
+        "skills": ["practical.climate-systems.air-flow"],
+        "prompt": "A furnace warms 1,000 cfm of air by 50 °F. How much heat does the air carry, in Btu per hour?",
+        "answer": 54000,
+        "unit": "Btu per hour",
+        "hints": [
+          {
+            "text": "Multiply all three numbers.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1.08 × 1,000 × 50 = 54,000 Btu per hour.",
+        "difficulty": 2.9,
+        "sources": ["gba-heat"],
+        "mistakes": [
+          {
+            "answer": 50000,
+            "feedback": "You left out the 1.08."
+          },
+          {
+            "answer": 21.6,
+            "feedback": "Multiply by the 50. Don’t divide."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "half-air",
+          "type": "choice",
+          "skills": ["practical.climate-systems.air-flow"],
+          "prompt": "The air flow drops to half, and the air still cools down by 20 °F. How much heat leaves the room now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "half as much"
+            },
+            {
+              "id": "b",
+              "text": "just as much",
+              "feedback": "Each cubic foot carries the same, but there are fewer."
+            },
+            {
+              "id": "c",
+              "text": "twice as much",
+              "feedback": "Less air carries less heat."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the formula multiply?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The heat goes with the flow. Half the air at the same change carries half the heat.",
+          "difficulty": 2.4,
+          "sources": ["gba-heat"]
+        },
+        {
+          "id": "colder-worse",
+          "type": "choice",
+          "skills": ["practical.climate-systems.air-flow"],
+          "prompt": "Before: 1,200 cfm, 20 °F cooler. Today: 600 cfm, 28 °F cooler. Which one carries more heat out of the room?",
+          "options": [
+            {
+              "id": "a",
+              "text": "today, because the air is colder",
+              "feedback": "Look at the flow as well."
+            },
+            {
+              "id": "b",
+              "text": "before, by far"
+            },
+            {
+              "id": "c",
+              "text": "Both carry the same.",
+              "feedback": "Multiply flow and change."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Multiply flow and change for each day.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,200 × 20 = 24,000, but 600 × 28 is only 16,800. So the very cold air does less.",
+          "difficulty": 3.4,
+          "sources": ["gba-heat"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “The right duct”, you turn the formula around, and choose the size yourself."
+    }
+  ]
+}

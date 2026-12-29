@@ -1,0 +1,279 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "three-cases",
+  "minutes": 32,
+  "title": "Three cases",
+  "summary": "Find a plan without a clash, the lowest energy of a small model, and the cost of an exact average.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "sources": ["qaoa", "vqe", "risk-analysis", "proportion"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.quantum.plan-schedules",
+    "science.quantum.model-molecules",
+    "science.quantum.average-risk"
+  ],
+  "difficulty": 3.2,
+  "goal": "Everything is on the work table. All qubits start as 0. If a board is still on, switch it off first, and then on again.\n\n**Case 1: a crane.** Two crews need the same crane, in the morning (0) or in the afternoon (1). Equal digits mean a clash. On board A, lay eleven tiles: H on 1 and H on 2. CNOT from 1 to 2, a phase tile on 2, and the same CNOT again. This is the cost step. Then the mix step: H, phase tile, H on qubit 1, and H, phase tile, H on qubit 2. Set the phase tile of the cost step to 0 at first, and the two of the mix step to −45. Switch on. Then set the cost to 90 degrees, and switch on again. Put the card with the right advice on the chart “Case 1”.\n\n**Case 2: a bond.** The energy is −0.5 · z − 0.87 · x. Put the RY tile on board B. Try angles in steps of 15 degrees. Measure in Z and in X. For each, take the share of 0 minus the share of 1. The board also shows the exact chances after each run. Use these, because neighbors are close. Find the angle with the lowest energy, and switch on.\n\n**Case 3: an average.** Put each card on the chart with its number. Samples: 1 ÷ margin². Quantum steps: 3 ÷ margin.",
+  "materials": [
+    {
+      "id": "board-a",
+      "name": "Quantum board A",
+      "equipment": "quantum-board",
+      "values": {
+        "qubits": 2,
+        "seed": 41
+      }
+    },
+    {
+      "id": "case-one",
+      "name": "Chart “Case 1”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "adv-check",
+      "name": "Card “keep a plan with different digits”",
+      "equipment": "card"
+    },
+    {
+      "id": "adv-any",
+      "name": "Card “take any plan, all are equal”",
+      "equipment": "card"
+    },
+    {
+      "id": "adv-same",
+      "name": "Card “keep a plan with equal digits”",
+      "equipment": "card"
+    },
+    {
+      "id": "board-b",
+      "name": "Quantum board B",
+      "equipment": "quantum-board",
+      "values": {
+        "qubits": 1,
+        "seed": 43,
+        "read-controls": 1
+      }
+    },
+    {
+      "id": "n-100",
+      "name": "Chart “100”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "n-30",
+      "name": "Chart “30”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "n-2500",
+      "name": "Chart “2,500”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "n-150",
+      "name": "Chart “150”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-s10",
+      "name": "Card “samples, 10 points”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-q10",
+      "name": "Card “quantum, 10 points”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-s1",
+      "name": "Card “samples, 2 points”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-q1",
+      "name": "Card “quantum, 2 points”",
+      "equipment": "card"
+    },
+    {
+      "id": "tile-h",
+      "name": "H tile",
+      "equipment": "gate-h",
+      "quantity": 6
+    },
+    {
+      "id": "tile-cnot",
+      "name": "CNOT tile",
+      "equipment": "gate-cnot",
+      "quantity": 2
+    },
+    {
+      "id": "tile-phase",
+      "name": "Phase tile",
+      "equipment": "gate-phase",
+      "quantity": 3,
+      "values": {
+        "angle": 0
+      }
+    },
+    {
+      "id": "tile-ry",
+      "name": "RY tile",
+      "equipment": "gate-ry",
+      "values": {
+        "angle": 0
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "plan-stage",
+      "title": "Case 1: a crane",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "run-no-cost",
+          "instruction": "Lay the eleven tiles on board A, with the cost at 0 degrees. Switch board A on.",
+          "action": "switch-on",
+          "target": "board-a",
+          "check": {
+            "type": "equals",
+            "property": "gates",
+            "value": 11
+          },
+          "hint": "H on 1, H on 2, CNOT 1 to 2, phase on 2, CNOT 1 to 2, then H, phase, H on 1, and H, phase, H on 2.",
+          "feedback": "Are all eleven tiles on the board, and is the phase tile between the two CNOT tiles at 0?"
+        },
+        {
+          "id": "run-cost",
+          "instruction": "Set the phase tile between the two CNOT tiles to 90 degrees. Switch board A on again.",
+          "action": "switch-on",
+          "target": "board-a",
+          "check": {
+            "type": "range",
+            "property": "chance-01",
+            "min": 0.499,
+            "max": 0.501
+          },
+          "hint": "The two phase tiles of the mix step are at −45.",
+          "feedback": "Only 01 and 10 should come up. The cost is at 90 degrees, and both tiles of the mix step are at −45."
+        },
+        {
+          "id": "put-adv-check",
+          "instruction": "Put the card with the right advice on the chart “Case 1”.",
+          "action": "place",
+          "target": "adv-check",
+          "to": "case-one",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Different digits mean different slots.",
+          "feedback": "Take this card off, and choose again. What do equal digits mean?"
+        }
+      ]
+    },
+    {
+      "id": "bond-stage",
+      "title": "Case 2: a bond",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "run-angle",
+          "instruction": "Find the angle with the lowest energy, and switch board B on.",
+          "action": "switch-on",
+          "target": "board-b",
+          "check": {
+            "type": "range",
+            "property": "theta-1",
+            "min": 59.5,
+            "max": 60.5
+          },
+          "hint": "Try 45, 60 and 75 degrees. Work out −0.5 · z − 0.87 · x for each.",
+          "feedback": "Another angle has a lower energy. Measure in Z and in X, and compare with the next angles."
+        }
+      ]
+    },
+    {
+      "id": "average-stage",
+      "title": "Case 3: an average",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-c-s10",
+          "instruction": "Put “samples, 10 points” on the chart with the right number.",
+          "action": "place",
+          "target": "c-s10",
+          "to": "n-100",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "10 points are 0.1, and 2 points are 0.02.",
+          "feedback": "Take the last card off. Write its margin as a part of 1, and use the right rule."
+        },
+        {
+          "id": "put-c-q10",
+          "instruction": "Put “quantum, 10 points” on the chart with the right number.",
+          "action": "place",
+          "target": "c-q10",
+          "to": "n-30",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "10 points are 0.1, and 2 points are 0.02.",
+          "feedback": "Take the last card off. Write its margin as a part of 1, and use the right rule."
+        },
+        {
+          "id": "put-c-s1",
+          "instruction": "Put “samples, 2 points” on the chart with the right number.",
+          "action": "place",
+          "target": "c-s1",
+          "to": "n-2500",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "10 points are 0.1, and 2 points are 0.02.",
+          "feedback": "Take the last card off. Write its margin as a part of 1, and use the right rule."
+        },
+        {
+          "id": "put-c-q1",
+          "instruction": "Put “quantum, 2 points” on the chart with the right number.",
+          "action": "place",
+          "target": "c-q1",
+          "to": "n-150",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "10 points are 0.1, and 2 points are 0.02.",
+          "feedback": "Take the last card off. Write its margin as a part of 1, and use the right rule."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 32,
+    "passScore": 0.7
+  }
+}

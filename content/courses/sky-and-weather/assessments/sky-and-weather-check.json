@@ -1,0 +1,411 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "sky-and-weather-check",
+  "minutes": 10,
+  "title": "Show what you know about sky and weather",
+  "summary": "Ten questions, and one of them is with a thermometer.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "weather-patterns",
+      "title": "Weather",
+      "domains": ["science.earth.weather-patterns"],
+      "floor": 0.15
+    },
+    {
+      "id": "sun-patterns",
+      "title": "Sun, moon and stars",
+      "domains": ["science.earth.sun-patterns"],
+      "floor": 0.25
+    },
+    {
+      "id": "maps-landforms",
+      "title": "Land and water",
+      "domains": ["science.earth.maps-landforms"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "a-week-rain",
+      "type": "choice",
+      "skills": ["science.earth.weather-patterns"],
+      "prompt": "The week starts on Sunday, on the left. Point to each day and say its name. What was the weather on Thursday?",
+      "image": {
+        "src": "media/a-week.svg",
+        "alt": "Sunday rain, Monday rain, Tuesday sun, Wednesday rain, Thursday clouds, Friday rain, Saturday sun."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "sun",
+          "feedback": "Start on the left, and say the days: Sunday, Monday, Tuesday, Wednesday, Thursday."
+        },
+        {
+          "id": "b",
+          "text": "clouds"
+        },
+        {
+          "id": "c",
+          "text": "rain",
+          "feedback": "Thursday is next to a day with rain. Look again."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "It is the day after Wednesday.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Under Thursday there is a cloud.",
+      "difficulty": -4.8
+    },
+    {
+      "id": "a-chart-least",
+      "type": "choice",
+      "skills": ["science.earth.weather-patterns"],
+      "prompt": "This chart shows ten days. Which weather came the least?",
+      "image": {
+        "src": "media/a-chart.svg",
+        "alt": "A chart with three rows: 2 suns, 5 clouds, 3 rain pictures."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "sun"
+        },
+        {
+          "id": "b",
+          "text": "clouds",
+          "feedback": "That is the longest row."
+        },
+        {
+          "id": "c",
+          "text": "rain",
+          "feedback": "There are 3. Is there a row with fewer?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Least means: the fewest.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are just 2 suns. That is the shortest row.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "a-therm-task",
+      "type": "task",
+      "skills": ["science.earth.weather-patterns"],
+      "prompt": "Now show it on the thermometer.",
+      "explanation": "On a cold morning the red line is short. When it gets warm, the liquid goes up the thin tube.",
+      "difficulty": -3.8,
+      "points": 2,
+      "goal": "First let it get warm. Look closely at the red line. Then stop the day when it is coldest. Then look closely at the tube that the liquid goes up in.",
+      "materials": [
+        {
+          "id": "test-therm",
+          "name": "Thermometer",
+          "equipment": "study-model",
+          "model": "wall-thermometer"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-warm",
+              "instruction": "First, let it get warm. Stop when the red line goes up.",
+              "action": "set",
+              "target": "test-therm",
+              "check": {
+                "type": "range",
+                "property": "step",
+                "min": 2,
+                "max": 3
+              },
+              "feedback": "Look at the red line. Is it longer than in the morning?"
+            },
+            {
+              "id": "t-line",
+              "instruction": "Look closely at the red line.",
+              "action": "inspect",
+              "target": "test-therm-thread",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That is another part. Look for the thin red line.",
+              "find": true
+            },
+            {
+              "id": "t-cold",
+              "instruction": "Now find the coldest time of the day. Stop there.",
+              "action": "set",
+              "target": "test-therm",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 1
+              },
+              "feedback": "The red line is short when it is cold. When is it the shortest?"
+            },
+            {
+              "id": "t-tube",
+              "instruction": "The liquid goes up in a thin part. Look closely at that part.",
+              "action": "inspect",
+              "target": "test-therm-tube",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That is another part. Look for the thin glass.",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "a-three-times",
+      "type": "choice",
+      "skills": ["science.earth.weather-patterns"],
+      "prompt": "You know the pattern of a day. It was 50 in the morning and 80 in the afternoon. How will it be early the next morning?",
+      "image": {
+        "src": "media/three-times.svg",
+        "alt": "Three thermometers: 50 in the morning, 80 in the afternoon, 60 at night."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "100, very hot",
+          "feedback": "It gets colder in the night."
+        },
+        {
+          "id": "b",
+          "text": "80, just the same",
+          "feedback": "The pattern: warm in the afternoon, and then?"
+        },
+        {
+          "id": "c",
+          "text": "close to 50, cold again"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "When is it cold on most days?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It gets cold in the night. Early the next day it is cold again.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "a-sun-evening",
+      "type": "choice",
+      "skills": ["science.earth.sun-patterns"],
+      "prompt": "Ben sees the sun go down. What time of day is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "morning",
+          "feedback": "Then the sun comes up."
+        },
+        {
+          "id": "b",
+          "text": "evening"
+        },
+        {
+          "id": "c",
+          "text": "noon",
+          "feedback": "Then the sun is high."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you do then? You get ready for bed.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sun sets in the evening.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "a-long-shadow",
+      "type": "choice",
+      "skills": ["science.earth.sun-patterns"],
+      "prompt": "Mia has a long shadow. Where is the sun?",
+      "options": [
+        {
+          "id": "a",
+          "text": "high up in the sky",
+          "feedback": "Then her shadow is short."
+        },
+        {
+          "id": "b",
+          "text": "behind the moon",
+          "feedback": "She has a shadow, so the sun shines on her."
+        },
+        {
+          "id": "c",
+          "text": "low in the sky"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Think of early morning.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sun is low when shadows are long.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "a-moon-month",
+      "type": "choice",
+      "skills": ["science.earth.sun-patterns"],
+      "prompt": "There is a full moon tonight. When will the next full moon be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in about a month"
+        },
+        {
+          "id": "b",
+          "text": "tomorrow night",
+          "feedback": "The moon does not change that fast."
+        },
+        {
+          "id": "c",
+          "text": "in about a year",
+          "feedback": "That is too long. How often does the pattern start again?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How long does it take the moon to grow and get small again?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The pattern of the moon starts again each month.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-map-ocean",
+      "type": "choice",
+      "skills": ["science.earth.maps-landforms"],
+      "prompt": "Look at the key. What is at number 3?",
+      "image": {
+        "src": "media/a-coast-map.svg",
+        "alt": "A map with a key. 1 is on a big blue part at the left. 2 is on a small blue part. 3 is at the brown peaks at the top right."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "water",
+          "feedback": "Water is blue on this map."
+        },
+        {
+          "id": "b",
+          "text": "high land"
+        },
+        {
+          "id": "c",
+          "text": "flat land",
+          "feedback": "Flat land is plain green on this map."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Find the same shape in the key.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The brown peaks are high land. They are mountains.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-map-lake",
+      "type": "choice",
+      "skills": ["science.earth.maps-landforms"],
+      "prompt": "Look at the water at number 2. What is it?",
+      "image": {
+        "src": "media/a-coast-map.svg",
+        "alt": "A map with a key. 1 is on a big blue part at the left. 2 is on a small round blue part with green all around it. 3 is at brown peaks."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "an ocean",
+          "feedback": "An ocean is very big. How big is this?"
+        },
+        {
+          "id": "b",
+          "text": "a river",
+          "feedback": "A river is long and thin."
+        },
+        {
+          "id": "c",
+          "text": "a lake"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is all around it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is water with land all around it. That is a lake.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-map-boat",
+      "type": "choice",
+      "skills": ["science.earth.maps-landforms"],
+      "prompt": "A leaf falls into the river by the mountains. The river takes it all the way down. Where does it end up?",
+      "image": {
+        "src": "media/a-coast-map.svg",
+        "alt": "A map. A river goes from the peaks at 3 to the big water at 1. The small water at 2 is apart from the river."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "at 1, in the ocean"
+        },
+        {
+          "id": "b",
+          "text": "at 2, in the lake",
+          "feedback": "Follow the river. Does it touch the lake?"
+        },
+        {
+          "id": "c",
+          "text": "at 3, in the mountains",
+          "feedback": "That is where the river starts. Water flows down."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Put your finger on the river by the mountains. Go down with it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The river goes from the mountains down to the ocean.",
+      "difficulty": -1.6
+    }
+  ]
+}

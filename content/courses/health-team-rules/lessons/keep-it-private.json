@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "keep-it-private",
+  "title": "What you hear stays here",
+  "summary": "Decide who may know what, and protect it with small habits.",
+  "skills": ["health.team.privacy-consent"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Floor 3, going down",
+      "body": "In the elevator, two colleagues talk about “the man in 12 with the bad test result.” The doors open. The man’s neighbor from home is standing at the back."
+    },
+    {
+      "id": "law",
+      "type": "text",
+      "title": "Three questions",
+      "body": "In the United States, a law called **HIPAA** tells hospitals, most care providers and health insurers to protect facts about a person’s health. It covers what is written, spoken or on a screen. Many other countries have such laws, too. The idea is similar: people tell you things so that you can help them, and for no other reason.\n\nThree questions decide almost every case:\n\n- Does this person *need* it to do their part of the work?\n- How *much* of it do they need?\n- Who else can *hear or see* it?\n\nThe nurse and the doctor who treat the person need the full picture. Never hold anything back from them.",
+      "sources": ["hhs-summary", "hhs-needed"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A cleaner asks: “Is it safe to go into room 12?” The patient there has an infection that spreads by touch. What do you say?",
+      "work": [
+        "Does the cleaner need something? Yes: how to stay safe and what to use.",
+        "How much? The gear and the cleaning product. Not the name of the illness, unless the rules of the workplace say so.",
+        "Who can hear it? Step aside from the visitors first."
+      ],
+      "answer": "“Please follow the sign on the door: gown, gloves and the product named there. If anything is unclear, we ask the nurse.”",
+      "sources": ["hhs-needed"]
+    },
+    {
+      "id": "try-need",
+      "type": "check",
+      "title": "Do you need to know?",
+      "item": {
+        "id": "friend-chart",
+        "type": "choice",
+        "skills": ["health.team.privacy-consent"],
+        "prompt": "A friend of yours is a patient on another floor. You have access to all charts. May you look up how your friend is doing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, because you mean well.",
+            "feedback": "The law asks what you need for your work, and not how you mean it."
+          },
+          {
+            "id": "b",
+            "text": "Yes, if you tell nobody about it.",
+            "feedback": "Looking is already the breach."
+          },
+          {
+            "id": "c",
+            "text": "No. Visit, and ask your friend."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which part of your work needs this chart?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You are not caring for this person, so you have no reason to read the chart.",
+        "difficulty": 2.9,
+        "sources": ["hhs-needed", "hhs-ucla"]
+      },
+      "others": [
+        {
+          "id": "elevator",
+          "type": "choice",
+          "skills": ["health.team.privacy-consent"],
+          "prompt": "What was wrong in the elevator?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Others could hear it, and tell who was meant."
+            },
+            {
+              "id": "b",
+              "text": "They should not have talked about the test at all.",
+              "feedback": "If both care for him, they may have to. But where?"
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because they did not say his name.",
+              "feedback": "A room and a detail can be enough."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who else was there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The talk may be needed. The place was wrong.",
+          "difficulty": 2.4,
+          "sources": ["hhs-incidental"]
+        },
+        {
+          "id": "photo-post",
+          "type": "choice",
+          "skills": ["health.team.privacy-consent"],
+          "prompt": "A colleague posts a photo of the team at work. No patient is in it. Behind them hangs a board with room numbers, first names and treatments. What is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is fine, because the patients are not in the photo.",
+              "feedback": "What can you read behind the team?"
+            },
+            {
+              "id": "b",
+              "text": "It gives away who is there, and why."
+            },
+            {
+              "id": "c",
+              "text": "It is fine if the board is hard to read.",
+              "feedback": "Anybody can zoom in on a photo."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Read the photo as a stranger would.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A name with a treatment is a health fact about a person. A camera takes in more than you look at.",
+          "difficulty": 3.4,
+          "sources": ["hhs-summary", "social-media"]
+        }
+      ]
+    },
+    {
+      "id": "snoop",
+      "type": "text",
+      "title": "When curiosity gets expensive",
+      "body": "Curiosity can cost a lot. From 2005 to 2008, workers of a hospital group in California looked at the records of famous patients, and of many others, without a reason. The group paid \\$865,500 to settle the case. Computers record who opened which chart. People who look out of curiosity can be punished at work.",
+      "sources": ["hhs-ucla"]
+    },
+    {
+      "id": "habits",
+      "type": "text",
+      "title": "Five habits",
+      "body": "Small habits do most of the work:\n\n- Talk quietly, and not in corridors, elevators or the cafeteria.\n- Leave out names where others can hear you.\n- Lock the screen when you get up, even for a minute.\n- Turn papers over, and never leave them lying around.\n- Post nothing about patients, not even without a name. A room number or an illness can be enough to know who it is.\n\nNobody can shut out every ear. If you were allowed to share it, took care, and someone still overhears a word, that is not a violation. Not taking care is one.",
+      "sources": ["hhs-incidental", "na-duties", "social-media"]
+    },
+    {
+      "id": "family",
+      "type": "text",
+      "title": "And the family?",
+      "body": "What about the family? Most of all, the patient decides. In the United States, you may tell family or friends who help with the care what they need for it, if the patient agrees. Often a simple question is enough: “Is it all right if I talk with your sister about this?” The news itself is for the nurse or the doctor to share. If the patient can’t answer, they also decide what the family may know.",
+      "sources": ["hhs-summary"]
+    },
+    {
+      "id": "try-call",
+      "type": "check",
+      "title": "May I tell?",
+      "item": {
+        "id": "phone-aunt",
+        "type": "choice",
+        "skills": ["health.team.privacy-consent"],
+        "prompt": "The phone rings: “This is Mr. Cho’s aunt. What did the doctor say today?” Mr. Cho is awake in his room. What is the best answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“The doctor said that all of the results of today’s test are very good.”",
+            "feedback": "Good news is private, too. And who is calling?"
+          },
+          {
+            "id": "b",
+            "text": "“I can’t say anything on the phone. May I take your number?”"
+          },
+          {
+            "id": "c",
+            "text": "“We tell nobody anything here.”",
+            "feedback": "That may be wrong. What if Mr. Cho would like her to know?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Whose decision is it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You cannot see who is calling, and even “he is here” would give something away. Pass the number on. If Mr. Cho agrees, his nurse can call back.",
+        "difficulty": 2.9,
+        "sources": ["hhs-summary"]
+      },
+      "others": [
+        {
+          "id": "visitor-near",
+          "type": "choice",
+          "skills": ["health.team.privacy-consent"],
+          "prompt": "You come in to talk with a patient about a bath. A visitor sits by the bed. What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Start at once, because visitors are like family.",
+              "feedback": "Maybe it is only a neighbor."
+            },
+            {
+              "id": "b",
+              "text": "Send the visitor out without a word.",
+              "feedback": "The patient may want them to stay."
+            },
+            {
+              "id": "c",
+              "text": "Ask the patient if this is a good moment."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who decides who may listen?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The patient can decide without having to explain, for example: “Could you wait outside for a minute?”",
+          "difficulty": 2.4,
+          "sources": ["hhs-summary", "first-meeting"]
+        },
+        {
+          "id": "secret",
+          "type": "choice",
+          "skills": ["health.team.privacy-consent"],
+          "prompt": "An old man whispers: “My son hits me. Please don’t tell anybody.” What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Keep it to yourself, because he asked you to.",
+              "feedback": "Then he stays in danger. Some things must not stay secret."
+            },
+            {
+              "id": "b",
+              "text": "Ask the son about it when he visits.",
+              "feedback": "That could put the man in more danger."
+            },
+            {
+              "id": "c",
+              "text": "Stay with him, and have the nurse called."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Whom does the secret protect?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Tell him kindly that you can’t keep this to yourself, because you want him to be safe. In the US, state laws require nursing assistants to report a suspicion that a child, an older person or an adult who can’t protect themselves is abused or neglected. Tell the nurse at once. If nothing happens, or the nurse is part of it, go to the nurse in charge or the administrator.",
+          "difficulty": 3.4,
+          "sources": ["na-duties"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "Facts belong to the person. So does the body. Next: how to ask before you touch, and what to do with a no."
+    }
+  ]
+}

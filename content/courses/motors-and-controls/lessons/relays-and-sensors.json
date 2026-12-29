@@ -1,0 +1,334 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "relays-and-sensors",
+  "title": "Relays and sensors",
+  "summary": "Choose a relay or a sensor for a job, and know what none of them can do.",
+  "skills": ["practical.motor-control.starters-and-sensors"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-trip",
+        "type": "choice",
+        "skills": ["practical.motor-control.starters-and-sensors"],
+        "prompt": "An overload relay has tripped. What comes first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Find out why."
+          },
+          {
+            "id": "b",
+            "text": "Press reset, and go on.",
+            "feedback": "Then it trips again, or the motor burns."
+          },
+          {
+            "id": "c",
+            "text": "Turn the dial up a little.",
+            "feedback": "Then the relay no longer protects the motor."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "It is a message. What does it ask?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The relay says that the motor was too hot. Something made it so.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who sees the bottle?",
+      "body": "Bottles come down a belt, 8 each second. A machine has to put a cap on each one, and nothing on an empty place. Nobody can press a button that fast. So something has to *see* the bottle."
+    },
+    {
+      "id": "relay",
+      "type": "text",
+      "title": "Relays",
+      "body": "A **relay** is a small relative of a contactor. A coil moves small contacts. With it, a weak signal can switch a stronger one, and one signal can switch many. The large currents of a motor are for contactors.\n\nContacts have two names, for the state *at rest*:\n\n- **Normally open** (NO): closes when the coil has current.\n- **Normally closed** (NC): opens when the coil has current.",
+      "sources": ["relays", "wiki-contactor"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Choose a sensor",
+      "image": {
+        "src": "media/sensors.svg",
+        "alt": "Limit switch: what pushes its lever. Inductive: metal, very close. Capacitive: any material, close. Photoelectric: things farther away. Ultrasonic: also clear."
+      },
+      "body": "A **sensor** tells the control what is there. Ask four questions: What is the thing made of? How far away is it? May something touch it? What is around: dust, water, steam?\n\nInductive and capacitive sensors work well up to about 40 millimeters. A limit switch is simple and cheap, but it wears out, and it can scratch the thing.",
+      "sources": ["sensors"]
+    },
+    {
+      "id": "trap",
+      "type": "text",
+      "title": "Strong and weak sides",
+      "body": "Each sensor has its weak side. For a photoelectric one, color, shine and clear glass matter. Dirt in front of it can hide a thing, or look like one. A capacitive sensor can feel through a thin plastic wall, so it can tell from outside how full a box is.",
+      "sources": ["sensors"]
+    },
+    {
+      "id": "wires",
+      "type": "text",
+      "title": "Three wires",
+      "body": "Many sensors have three wires: plus, minus and signal. A **PNP** sensor puts 24 volts on the signal wire. An **NPN** sensor connects the signal wire to 0 volts. The input that it goes to must fit. Read both data sheets before you order.",
+      "sources": ["sensors"]
+    },
+    {
+      "id": "fail",
+      "type": "text",
+      "title": "If a wire breaks",
+      "body": "What if a wire breaks? A good circuit then stops the machine. So a stop button is normally **closed**: a broken wire has the same effect as a pressed button. With an open one, nobody would notice the broken wire, until somebody needs to stop.",
+      "sources": ["fail-safe"]
+    },
+    {
+      "id": "not-lock",
+      "type": "text",
+      "title": "What none of them can do",
+      "body": "**A button, a sensor or a gate switch is never a lockout.** They work in the small control circuit. A contact can stick, and a wire can touch another one. Then the motor starts, although the button says stop. Before a hand goes in: disconnect switch off, your own lock on, try, test.",
+      "sources": ["etool", "cfr-147", "cfr-333", "fail-safe"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A sensor should see steel caps that pass 5 millimeters in front of it. There is steam, and drops of juice splash about. Which one fits?",
+      "work": [
+        "The caps are steel, and close: an inductive sensor can see them.",
+        "Drops of juice are no metal, so it does not mind them.",
+        "A photoelectric one could take steam or drops for a cap."
+      ],
+      "answer": "An inductive sensor.",
+      "sources": ["sensors"]
+    },
+    {
+      "id": "try-sensor",
+      "type": "check",
+      "title": "Choose a sensor",
+      "item": {
+        "id": "clear-bottle",
+        "type": "choice",
+        "skills": ["practical.motor-control.starters-and-sensors"],
+        "prompt": "Empty bottles of clear glass pass at 150 millimeters. Nothing may touch them. Which sensor fits best?",
+        "image": {
+          "src": "media/sensors.svg",
+          "alt": "Limit switch: what pushes its lever. Inductive: metal, very close. Capacitive: any material, close. Photoelectric: things farther away. Ultrasonic: also clear."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "inductive",
+            "feedback": "Glass is no metal, and it is too far away."
+          },
+          {
+            "id": "b",
+            "text": "a limit switch",
+            "feedback": "It would touch the bottle."
+          },
+          {
+            "id": "c",
+            "text": "ultrasonic"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one also finds clear things?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Sound comes back from clear glass, too. And 150 millimeters are no problem.",
+        "difficulty": 2.9,
+        "sources": ["sensors"]
+      },
+      "others": [
+        {
+          "id": "door-switch",
+          "type": "choice",
+          "skills": ["practical.motor-control.starters-and-sensors"],
+          "prompt": "A lift table must stop when it reaches the top. It is large, slow and made of steel, and may touch something. What is simple and cheap?",
+          "image": {
+            "src": "media/sensors.svg",
+            "alt": "Limit switch: what pushes its lever. Inductive: metal, very close. Capacitive: any material, close. Photoelectric: things farther away. Ultrasonic: also clear."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "a limit switch"
+            },
+            {
+              "id": "b",
+              "text": "an ultrasonic sensor",
+              "feedback": "It works, but it costs more."
+            },
+            {
+              "id": "c",
+              "text": "no sensor, just a sign",
+              "feedback": "A sign stops nothing."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "May something touch it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The table pushes a lever, and the lever opens a contact.",
+          "difficulty": 2.4,
+          "sources": ["sensors"]
+        },
+        {
+          "id": "level-wall",
+          "type": "choice",
+          "skills": ["practical.motor-control.starters-and-sensors"],
+          "prompt": "A plastic box holds dry powder. You want to know when it is nearly empty. No hole may be cut into the thin wall. Which sensor fits?",
+          "image": {
+            "src": "media/sensors.svg",
+            "alt": "Limit switch: what pushes its lever. Inductive: metal, very close. Capacitive: any material, close. Photoelectric: things farther away. Ultrasonic: also clear."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "inductive",
+              "feedback": "Powder is no metal."
+            },
+            {
+              "id": "b",
+              "text": "capacitive"
+            },
+            {
+              "id": "c",
+              "text": "a limit switch",
+              "feedback": "It cannot reach the powder."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one can feel through plastic?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It can feel the powder through a thin plastic wall.",
+          "difficulty": 3.4,
+          "sources": ["sensors"]
+        }
+      ]
+    },
+    {
+      "id": "try-safe",
+      "type": "check",
+      "title": "Safe or not?",
+      "item": {
+        "id": "gate-open",
+        "type": "choice",
+        "skills": ["practical.motor-control.starters-and-sensors"],
+        "prompt": "A gate switch stops the belt when the gate is open. A bottle is stuck. May you open the gate and reach in?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. The belt cannot run while the gate is open.",
+            "feedback": "A contact can stick."
+          },
+          {
+            "id": "b",
+            "text": "No. First it has to be locked out, tried and tested."
+          },
+          {
+            "id": "c",
+            "text": "Yes, if a helper stands at the stop button.",
+            "feedback": "A button is no lock, and a helper can be too slow."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is a gate switch a lockout?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The gate switch is a good guard, but no lock. It works only in the control circuit.",
+        "difficulty": 2.9,
+        "sources": ["etool", "cfr-147"]
+      },
+      "others": [
+        {
+          "id": "nc-name",
+          "type": "choice",
+          "skills": ["practical.motor-control.starters-and-sensors"],
+          "prompt": "A contact is “normally closed”. When does it open?",
+          "options": [
+            {
+              "id": "a",
+              "text": "when nobody uses the machine",
+              "feedback": "“Normally” means: at rest, with no current in the coil."
+            },
+            {
+              "id": "b",
+              "text": "never",
+              "feedback": "Then it would be a plain wire."
+            },
+            {
+              "id": "c",
+              "text": "when its coil gets current"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does “normally” mean?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Normally” is the state at rest. With current in the coil, it changes.",
+          "difficulty": 2.4,
+          "sources": ["relays"]
+        },
+        {
+          "id": "broken-wire",
+          "type": "choice",
+          "skills": ["practical.motor-control.starters-and-sensors"],
+          "prompt": "Somebody has built a stop button that is normally *open*. A wire to it breaks. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing at first. But then the button no longer stops the machine."
+            },
+            {
+              "id": "b",
+              "text": "The machine stops at once, and cannot be started again until it is mended.",
+              "feedback": "This would be so with a closed one."
+            },
+            {
+              "id": "c",
+              "text": "The machine starts by itself.",
+              "feedback": "This wire only leads to the stop button."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does a broken wire look like to the circuit?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A fault that nobody can see is the worst kind. This is why stop buttons are normally closed.",
+          "difficulty": 3.4,
+          "sources": ["fail-safe"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Buttons, contacts, coils: thirty wires in a gray box. Next, in “Read the ladder”, they become a drawing that you can read like a sentence."
+    }
+  ]
+}

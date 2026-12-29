@@ -77,6 +77,8 @@ const rows: [string, string[]][] = [
     'Relay current',
     [`${s.relayCurrent.toFixed(2)} A generating`, `${s.relayCurrentPumping.toFixed(2)} A pumping`],
   ],
+  ['Speed for “too fast”', [`${s.rpm * c.tooFast} rpm`]],
+  ['Relay trips at', [`${s.relayTripsAt.toFixed(1)} A`]],
   ['Heat to carry away', [`${mega(s.machineHeat, 2)} MW`, `${s.coolingFlow.toFixed(1)} kg/s`]],
   ['Water against 1 m of dam', [`${mega(s.waterPush, 2)} MN`, `${s.waterPushHeight.toFixed(1)} m above`]],
   ['Weight of 1 m of dam', [`${mega(s.damWeight)} MN`, `${whole(s.damBase)} m |`]],
@@ -124,6 +126,7 @@ describe('the shared station of the engineering courses', () => {
     expect(s.roundTrip).toBeGreaterThan(0.7)
     expect(s.suctionHeadAvailable).toBeGreaterThan(s.suctionHeadNeeded)
     expect(s.overspeedAtMost).toBeLessThan(c.overspeedLimit)
+    expect(c.tooFast).toBeLessThan(s.overspeed)
     expect(s.machineStart / s.waterStart).toBeGreaterThan(5)
     expect(s.generatorOutput / c.powerFactor).toBeLessThan(c.ratedPower)
     expect(s.motorInput / c.powerFactor).toBeLessThan(c.ratedPower)

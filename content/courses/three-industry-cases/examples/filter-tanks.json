@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "filter-tanks",
+  "title": "Cleaning the filters",
+  "industry": "water-sanitation",
+  "skills": ["science.quantum.plan-schedules"],
+  "scenario": "A water plant has two pumps to clean five filters. During the cleaning, the plant runs at half speed. On the list, the oldest filter comes last. The other four take 25, 15, 20 and 20 minutes, in this order.",
+  "input": {
+    "ask": "How long does the oldest filter take?",
+    "options": [
+      {
+        "label": "15 minutes",
+        "result": 50,
+        "familiar": 50,
+        "says": "The oldest filter fits into a gap, so the order costs nothing."
+      },
+      {
+        "label": "30 minutes",
+        "result": 55,
+        "familiar": 65,
+        "says": "In order, the oldest filter starts last and runs on while the rest stands still."
+      },
+      {
+        "label": "45 minutes",
+        "result": 65,
+        "familiar": 80,
+        "says": "The longer the oldest filter takes, the more it pays to start it early."
+      },
+      {
+        "label": "80 minutes",
+        "result": 80,
+        "familiar": 115,
+        "says": "In a best plan, the oldest filter starts right away and has a pump of its own."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Time until all is done",
+    "unit": "minutes",
+    "better": "less"
+  },
+  "method": {
+    "name": "Compare all plans",
+    "about": "Try every way to share out the jobs, and keep the one that ends first. For a quantum method, this end time takes the place of the clashes."
+  },
+  "familiar": {
+    "name": "Follow the list",
+    "about": "Each job goes to whoever is free first."
+  },
+  "leavesOut": [
+    "A laptop compares all plans of this size at once. Taking the longest job first comes close, too.",
+    "Enough clean filters must stay in use at any time."
+  ],
+  "numbers": "made-up"
+}

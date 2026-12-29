@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-the-job",
+  "title": "Read the job",
+  "summary": "Find sizes, notes and weld signs on a shop drawing, and write a cut list.",
+  "skills": ["practical.drawings.shop-drawing"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Four inches too long",
+      "body": "Tomasz has to weld a frame for a tool cart. He reads “24” on the drawing, cuts four bars, and welds them. The frame is straight and strong. But the cart does not fit on it: the frame is four inches too long. What did he not read?"
+    },
+    {
+      "id": "simulation",
+      "type": "text",
+      "title": "Before you start",
+      "body": "This course builds on “Your first weld”. Take that one first. You need its rules for light, smoke, current and fire here, too. This simulation teaches ideas, steps and safety. It does not replace hands-on training with a qualified teacher.\n\n**Never weld or grind without a trained adult beside you.**"
+    },
+    {
+      "id": "drawing-step",
+      "type": "image",
+      "title": "First the notes, then the sizes",
+      "image": {
+        "src": "media/drawing.svg",
+        "alt": "Shop drawing of a frame, 24 inches wide and 18 high, from bar 2 inches wide. Slanted lines in the corners. Notes: bar 2 × 1/8, sizes ± 1/16, corners cut at 45°."
+      },
+      "body": "This is the frame, seen from above. Read a drawing in this order:\n\n1. *Notes and title block.* Which steel? Which unit? How exact?\n2. *Sizes.* From where to where does each arrow go? Here both go from *outside to outside*.\n3. *Details.* How do the ends meet? The slanted lines show a cut of 45 degrees.\n\nSome drawings say NTS. It means “not to scale”. Never measure on the paper. Use the numbers.",
+      "sources": ["wa-prints"]
+    },
+    {
+      "id": "cut-list",
+      "type": "text",
+      "title": "Make a cut list",
+      "body": "From the drawing you make a **cut list**: how many pieces, how long, and how their ends look.\n\n- With cuts of 45 degrees, each bar is as long as its side of the frame: two of 24 inches, and two of 18.\n- With straight ends, two bars run the full length. The other two fit *between* them. So they are shorter, by twice the width of the bar."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The same frame, 24 by 18 inches, gets straight ends. The two bars of 24 inches run the full length, and the bar is 2 inches wide. How long are the other two?",
+      "work": [
+        "From outside to outside, the short side is 18 inches.",
+        "Each long bar takes 2 inches of that: 2 + 2 = 4.",
+        "18 − 4 = 14 inches."
+      ],
+      "answer": "14 inches. Tomasz made the same mistake the other way around: he put bars of full length between two others, and the frame grew by 4 inches."
+    },
+    {
+      "id": "try-cut",
+      "type": "check",
+      "title": "How long is the bar?",
+      "item": {
+        "id": "cut-between",
+        "type": "numeric",
+        "skills": ["practical.drawings.shop-drawing"],
+        "prompt": "A frame is 40 by 30 inches from outside to outside. The bar is 3 inches wide, with straight ends. The two bars of 40 inches run the full length. How long are the two between them, in inches?",
+        "answer": 24,
+        "unit": "in",
+        "hints": [
+          {
+            "text": "Which part of the 30 inches do the long bars take?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 − 3 − 3 = 24 inches.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "This would make the frame 36 inches wide."
+          },
+          {
+            "answer": 27,
+            "feedback": "There is a long bar on both sides."
+          },
+          {
+            "answer": 34,
+            "feedback": "This is the other side. Which bars lie between the others?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "from-where",
+          "type": "choice",
+          "skills": ["practical.drawings.shop-drawing"],
+          "prompt": "Look at the drawing. What is 24 inches long?",
+          "image": {
+            "src": "media/drawing.svg",
+            "alt": "Shop drawing of a frame, 24 inches wide and 18 high, from bar 2 inches wide. Slanted lines in the corners. Notes: bar 2 × 1/8, sizes ± 1/16, corners cut at 45°."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "the opening inside the frame",
+              "feedback": "Look at where the arrow ends."
+            },
+            {
+              "id": "b",
+              "text": "the whole side of the frame"
+            },
+            {
+              "id": "c",
+              "text": "one of the slanted cuts",
+              "feedback": "Those have no size of their own here."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Follow the thin lines from the arrow to the steel.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The thin lines start at the outer edges. So 24 counts from outside to outside.",
+          "difficulty": 1.2
+        },
+        {
+          "id": "from-inside",
+          "type": "numeric",
+          "skills": ["practical.drawings.shop-drawing"],
+          "prompt": "A toolbox needs an *opening* of 30 by 20 inches. The frame is made from bar 2 inches wide, with cuts of 45 degrees. How long is each long bar, in inches?",
+          "answer": 34,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "The size is given for the inside. Where does the bar end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bar adds 2 inches on each side: 30 + 2 + 2 = 34. With cuts of 45 degrees, the bar goes to the outer corner.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 30,
+              "feedback": "This is the opening. The bar lies around it."
+            },
+            {
+              "answer": 32,
+              "feedback": "There is a corner at both ends."
+            },
+            {
+              "answer": 24,
+              "feedback": "This is the short side."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "symbol-step",
+      "type": "image",
+      "title": "Signs for welds",
+      "image": {
+        "src": "media/symbol.svg",
+        "alt": "A tee joint. An arrow points at its left corner. On the line of the arrow hangs a triangle, with 1/8 to its left and 2 to its right."
+      },
+      "body": "Small signs tell the welder where a weld goes. Read this one from left to right:\n\n- The **arrow** points at the joint.\n- The **triangle** stands for a fillet weld, a weld in a corner.\n- The number on its *left* is the size: 1/8 inch.\n- The number on its *right* is the length: 2 inches.\n- The triangle hangs *below* the line. So the weld goes on the side where the arrow points. Above the line, it would go on the other side. Both together mean both sides.",
+      "sources": ["or-symbols"]
+    },
+    {
+      "id": "elsewhere",
+      "type": "text",
+      "title": "Not the same everywhere",
+      "body": "Drawings from other countries can look different. Many follow a rule called ISO. There, a second line of dashes can stand for the other side. The size often has a letter, such as **a** or **z**. In the next lesson you see why this letter matters.",
+      "sources": ["twi-symbols"]
+    },
+    {
+      "id": "try-symbol",
+      "type": "check",
+      "title": "Read the sign",
+      "item": {
+        "id": "read-symbol",
+        "type": "choice",
+        "skills": ["practical.drawings.shop-drawing"],
+        "prompt": "What does this sign ask for?",
+        "image": {
+          "src": "media/symbol.svg",
+          "alt": "A tee joint. An arrow points at its left corner. On the line of the arrow hangs a triangle, with 1/8 to its left and 2 to its right."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "a weld of 2 inches, on both sides",
+            "feedback": "There is only one triangle."
+          },
+          {
+            "id": "b",
+            "text": "a fillet weld of 1/8 inch, 2 inches long"
+          },
+          {
+            "id": "c",
+            "text": "a gap of 1/8 inch, every 2 inches",
+            "feedback": "The triangle stands for a weld."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which number stands left of the triangle?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Size on the left, length on the right, one triangle below the line.",
+        "difficulty": 1.7,
+        "sources": ["or-symbols"]
+      },
+      "others": [
+        {
+          "id": "which-side",
+          "type": "choice",
+          "skills": ["practical.drawings.shop-drawing"],
+          "prompt": "On this sign, on which side of the upright does the weld go?",
+          "image": {
+            "src": "media/symbol.svg",
+            "alt": "A tee joint. An arrow points at its left corner. On the line of the arrow hangs a triangle, with 1/8 to its left and 2 to its right."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "on the side of the arrow"
+            },
+            {
+              "id": "b",
+              "text": "on the side away from the arrow",
+              "feedback": "Then the triangle would stand above the line."
+            },
+            {
+              "id": "c",
+              "text": "on both sides",
+              "feedback": "Then there would be two triangles."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Does the triangle stand above the line or below it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The triangle hangs below the line. That is the side of the arrow.",
+          "difficulty": 1.2,
+          "sources": ["or-symbols"]
+        },
+        {
+          "id": "no-triangle",
+          "type": "choice",
+          "skills": ["practical.drawings.shop-drawing"],
+          "prompt": "You want two welds on this joint, 3 inches long on both sides. What do you change on the sign?",
+          "image": {
+            "src": "media/symbol.svg",
+            "alt": "A tee joint. An arrow points at its left corner. On the line of the arrow hangs a triangle, with 1/8 to its left and 2 to its right."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the 2: it becomes a 3.",
+              "feedback": "This gives one longer weld."
+            },
+            {
+              "id": "b",
+              "text": "Add a second arrow to the right corner.",
+              "feedback": "One arrow is enough. Think of the line."
+            },
+            {
+              "id": "c",
+              "text": "Add a triangle above the line, and write 3 beside each."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How does a sign say “the other side”?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Below and above the line stand for the two sides. The length stands to the right of each triangle.",
+          "difficulty": 2.2,
+          "sources": ["or-symbols"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “The right joint, the right size”, you look inside a weld."
+    }
+  ]
+}

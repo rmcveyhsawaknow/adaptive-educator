@@ -6,6 +6,7 @@ import { COLOR, Kit, SAFETY, SIZE, type Vec3 } from '../look'
 import type { SceneModule } from '../registry'
 import { table } from './furniture'
 import { WORKSHOP_MODELS } from './workshop-tools'
+import { SERVICE_BAYS, SERVICE_INDICATORS, SERVICE_VIEWS } from './workshop-service'
 import { TRADE_BAYS, TRADE_INDICATORS, viewTrades } from './workshop-trades'
 import { viewWork } from './workshop-work'
 
@@ -292,6 +293,7 @@ const BAYS: Record<string, () => Bay> = {
   'woodworking-bench': woodworkingBench,
   'machining-bench': TRADE_BAYS['machining-bench']!,
   'automotive-bay': automotiveBay,
+  ...SERVICE_BAYS,
 }
 
 export const create: SceneModule['create'] = (_context, { bay = '' }, world) => {
@@ -308,7 +310,7 @@ export const create: SceneModule['create'] = (_context, { bay = '' }, world) => 
   })
   const { scene, camera, objects, views } = shop
   const slots = work.slots(objects, shop.slots)
-  const showTrades = viewTrades(world, objects, slots)
+  const showTrades = viewTrades(world, objects, slots, SERVICE_VIEWS)
 
   const particles = new Particles()
   const arc = new Mesh(new SphereGeometry(0.022, 12, 8), new MeshBasicMaterial({ color: COLOR.arc }))
@@ -368,4 +370,5 @@ const INDICATORS: Record<string, Vec3> = {
   breaker: [0, -0.15, 0.065],
   'band-saw': [0.08, 1.86, 0.09],
   ...TRADE_INDICATORS,
+  ...SERVICE_INDICATORS,
 }

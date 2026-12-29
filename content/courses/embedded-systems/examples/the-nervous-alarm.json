@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-nervous-alarm",
+  "title": "When should the alarm believe a sensor?",
+  "industry": "healthcare",
+  "skills": ["engineering.computer.sensors-loads", "engineering.computer.real-time"],
+  "scenario": "A bed in a hospital has a sensor that tells when a patient gets up. The signal flickers when the patient turns over. False alarms wake everyone, and tired nurses stop running. The signal is read ten times a second. The alarm must come within two seconds.",
+  "input": {
+    "ask": "How many equal readings in a row does it need?",
+    "options": [
+      {
+        "label": "one",
+        "result": 40,
+        "familiar": 0,
+        "says": "It is very quick, and it rings for each turn of the patient."
+      },
+      {
+        "label": "ten",
+        "result": 1,
+        "familiar": 0,
+        "says": "It waits for one second, and most flickers are over by then."
+      },
+      {
+        "label": "a hundred",
+        "result": 0,
+        "familiar": 0,
+        "says": "It is quiet, but the patient may be out of the door by then."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "False alarms to expect in a night"
+  },
+  "method": {
+    "name": "Wait until it is steady",
+    "about": "Believe a signal once it has stayed the same for a while, but keep the deadline."
+  },
+  "familiar": {
+    "name": "Believe every reading",
+    "about": "A sensor says what is true, so no alarm is false."
+  },
+  "leavesOut": [
+    "Real devices for patients are tested and approved before use.",
+    "A broken sensor must also raise an alarm.",
+    "Nurses should help to choose the time, because they know the patients."
+  ],
+  "numbers": "made-up"
+}

@@ -1,0 +1,213 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-sun-in-the-sky",
+  "title": "The sun in the sky",
+  "summary": "See how the sun goes over the sky each day.",
+  "skills": ["science.earth.sun-patterns"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-seasons",
+        "type": "order",
+        "skills": ["science.earth.weather-patterns"],
+        "prompt": "Put the seasons in order. Start with winter.",
+        "entries": [
+          {
+            "id": "winter",
+            "text": "winter"
+          },
+          {
+            "id": "spring",
+            "text": "spring"
+          },
+          {
+            "id": "summer",
+            "text": "summer"
+          },
+          {
+            "id": "fall",
+            "text": "fall"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What comes after winter?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Winter, spring, summer, fall. Then it starts again.",
+        "difficulty": -3.8
+      }
+    },
+    {
+      "id": "safe",
+      "type": "text",
+      "title": "Stop! First a rule",
+      "body": "Never look right at the sun. It can hurt your eyes.",
+      "sources": ["ucar-shadows"]
+    },
+    {
+      "id": "way",
+      "type": "image",
+      "title": "The way of the sun",
+      "image": {
+        "src": "media/sun-way.svg",
+        "alt": "A house. The sun is low on the left in the morning, high over the house at noon, and low on the right in the evening."
+      },
+      "body": "In the morning the sun comes up. We say it **rises**. At noon it is high. In the evening it goes down. We say it **sets**.",
+      "sources": ["starchild-rise", "ngss-1ess1"]
+    },
+    {
+      "id": "each",
+      "type": "text",
+      "title": "Each day",
+      "body": "It does that each day. It comes up on one side and goes down on the other side. You can not see it when there are clouds. But it is there!",
+      "sources": ["starchild-rise", "ngss-1ess1"]
+    },
+    {
+      "id": "shadows",
+      "type": "image",
+      "title": "Look at the shadow",
+      "image": {
+        "src": "media/shadows.svg",
+        "alt": "A post with a shadow. 1: the sun is low on the left, and the shadow is long. 2: the sun is high, short. 3: low on the right, long."
+      },
+      "body": "You can see it in a shadow. When the sun is low, the shadow is long. When the sun is high, the shadow is short.",
+      "sources": ["ucar-shadows"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Your shadow is very short. What time can it be?",
+      "work": ["A short shadow means: the sun is high.", "The sun is high at noon."],
+      "answer": "It can be noon."
+    },
+    {
+      "id": "try-sun",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "sun-low-where",
+        "type": "choice",
+        "skills": ["science.earth.sun-patterns"],
+        "prompt": "You see the sun come up over the trees. You wait till noon. Where is the sun then?",
+        "options": [
+          {
+            "id": "a",
+            "text": "back down in the trees",
+            "feedback": "It does not turn around. It goes on up."
+          },
+          {
+            "id": "b",
+            "text": "high up in the sky"
+          },
+          {
+            "id": "c",
+            "text": "still over the trees",
+            "feedback": "The sun goes over the sky all day."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the picture with the house.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The sun goes up. At noon it is high.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "sun-rise-when",
+          "type": "choice",
+          "skills": ["science.earth.sun-patterns"],
+          "prompt": "When does the sun come up?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in the morning"
+            },
+            {
+              "id": "b",
+              "text": "at noon",
+              "feedback": "At noon the sun is high up."
+            },
+            {
+              "id": "c",
+              "text": "in the evening",
+              "feedback": "In the evening the sun goes down."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When do you wake up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The sun rises in the morning.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "shadow-evening",
+          "type": "choice",
+          "skills": ["science.earth.sun-patterns"],
+          "prompt": "It is noon. Your shadow is short. What will it be like in the evening?",
+          "image": {
+            "src": "media/shadows.svg",
+            "alt": "A post with a shadow. 1: the sun is low, and the shadow is long. 2: the sun is high, short. 3: the sun is low, long."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "It will be shorter.",
+              "feedback": "In the evening the sun is low. Look at the pictures."
+            },
+            {
+              "id": "b",
+              "text": "It will be just the same.",
+              "feedback": "The sun will not be in the same place."
+            },
+            {
+              "id": "c",
+              "text": "It will be long."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is the sun high or low in the evening?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In the evening the sun is low. So your shadow is long.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why is it hard to find shade at noon?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Stand in the sun in the morning. Wear sunscreen or a hat. A grown-up marks the end of your shadow with chalk. Do it again at noon on the same spot. Look down, not at the sun."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you look at the sky at night."
+    }
+  ]
+}

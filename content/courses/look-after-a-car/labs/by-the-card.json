@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "by-the-card",
+  "minutes": 22,
+  "title": "By the card",
+  "summary": "Look into a brake. Then loosen and tighten the nuts of a wheel by the numbers of a job card, and put the old filter where it belongs.",
+  "sources": ["cfr-133", "cdc-falling", "hse-under", "mtd", "tirerack", "aaa-tire", "nhtsa", "epa-oil"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "practical.working.sequence-steps",
+    "practical.tools.fasteners",
+    "practical.working.quality-check"
+  ],
+  "difficulty": 0.9,
+  "goal": "*The job card:* tire pressure, cold: 32 psi. Lug nuts: 120 N·m, dry threads, in a star. Old oil filter: into the drain pan, for recycling.\n\nThe car hangs on a workshop lift. On this lift, a teacher has locked the brakes, so the wheel cannot turn. The wheel stays on in this lab: you loosen its nuts and tighten them again. This works only here, because the lift holds the car and the brakes are locked. With a jack, loosen and fully tighten the nuts only while the wheel stands on the ground. The large wheel on its own stand is there to be looked at.\n\n1. *Look.* Cut the large wheel open. Look closely at the part that the fluid pushes. Then set the step in which the nuts go on in a star.\n2. *Get ready.* Glasses on. Check that the car stands firm.\n3. *The wheel.* Measure the tire while it is cold. The gauge gives no number here. In a shop, you write it on the card. Loosen the nuts. Set the torque wrench to the number on the card, and tighten.\n4. *Finish.* Put the old filter into the pan. Then look at the wheel once more.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Large wheel",
+      "equipment": "study-model",
+      "model": "wheel-and-brake"
+    },
+    {
+      "id": "wheel",
+      "name": "Front wheel",
+      "equipment": "car-wheel"
+    },
+    {
+      "id": "lifted-car",
+      "name": "Car on the lift",
+      "equipment": "car"
+    },
+    {
+      "id": "glasses",
+      "name": "Safety glasses",
+      "equipment": "safety-glasses"
+    },
+    {
+      "id": "breaker-bar",
+      "name": "Lug wrench",
+      "equipment": "lug-wrench"
+    },
+    {
+      "id": "clicker",
+      "name": "Torque wrench",
+      "equipment": "torque-wrench"
+    },
+    {
+      "id": "gauge",
+      "name": "Tire gauge",
+      "equipment": "tire-gauge"
+    },
+    {
+      "id": "old-filter",
+      "name": "Old oil filter",
+      "equipment": "oil-filter"
+    },
+    {
+      "id": "pan",
+      "name": "Drain pan",
+      "equipment": "drain-pan"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look-inside",
+      "title": "The large wheel",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-model",
+          "instruction": "Set the view of the large wheel to cut open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Choose the view that takes the front half away."
+        },
+        {
+          "id": "find-piston",
+          "instruction": "Look closely at the part that the brake fluid pushes.",
+          "action": "inspect",
+          "target": "model-piston",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is a steel cup inside the red caliper.",
+          "feedback": "The fluid is behind it, and a pad is in front of it.",
+          "find": true
+        },
+        {
+          "id": "star-step",
+          "instruction": "Set the step in which the nuts go on in a star.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "Some nuts are tight in this step, and others are not.",
+          "feedback": "In which step do the nuts go on one after the other?"
+        }
+      ]
+    },
+    {
+      "id": "get-ready",
+      "title": "Get ready",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "glasses-on",
+          "instruction": "Put on the safety glasses.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They hang at the gear wall."
+        },
+        {
+          "id": "look-car",
+          "instruction": "Check that the car stands firm on its lift.",
+          "action": "inspect",
+          "target": "lifted-car",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is in the automotive bay. Look, and stay beside it."
+        }
+      ]
+    },
+    {
+      "id": "the-wheel",
+      "title": "The wheel",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "measure-tire",
+          "instruction": "Measure the pressure of the tire while it is cold.",
+          "action": "measure",
+          "target": "wheel",
+          "with": "gauge",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Take the tire gauge."
+        },
+        {
+          "id": "loosen",
+          "instruction": "Loosen the nuts of the wheel.",
+          "action": "use",
+          "target": "wheel",
+          "with": "breaker-bar",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The lug wrench is for loosening."
+        },
+        {
+          "id": "set-torque",
+          "instruction": "Set the torque wrench to the number on the card.",
+          "action": "set",
+          "target": "clicker",
+          "check": {
+            "type": "range",
+            "property": "torque",
+            "min": 120,
+            "max": 120,
+            "unit": "N·m"
+          },
+          "hint": "The number stands behind “lug nuts”.",
+          "feedback": "The card says 120 N·m."
+        },
+        {
+          "id": "tighten",
+          "instruction": "Tighten the nuts of the wheel to this number.",
+          "action": "use",
+          "target": "wheel",
+          "with": "clicker",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use the wrench that clicks."
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "Finish",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "filter-away",
+          "instruction": "Put the old oil filter into the drain pan. In a real shop, wear nitrile gloves for this.",
+          "action": "place",
+          "target": "old-filter",
+          "to": "pan",
+          "check": {
+            "type": "done"
+          },
+          "hint": "There is still oil in it. So it must not lie on the floor."
+        },
+        {
+          "id": "last-look",
+          "instruction": "Compare with the card: look at the wheel once more.",
+          "action": "inspect",
+          "target": "wheel",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Are all five nuts there, and flat on the wheel?"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "no-glasses",
+      "name": "Working on a wheel without safety glasses",
+      "severity": "danger",
+      "teaching": "Rust and grit fall from a car. They can get into your eyes. Put on your safety glasses first.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "loosen"
+      },
+      "sources": ["cfr-133"]
+    },
+    {
+      "id": "not-looked",
+      "name": "Working on a lifted car that nobody looked at",
+      "severity": "danger",
+      "teaching": "A lifted car can fall. First check that it stands firm on its lift, and keep your body out from under it.",
+      "rule": {
+        "type": "require-before",
+        "step": "look-car",
+        "before": "loosen"
+      },
+      "sources": ["cdc-falling", "hse-under"]
+    },
+    {
+      "id": "no-number",
+      "name": "Tightening without the right number",
+      "severity": "danger",
+      "teaching": "Too loose, and the wheel can come off. Too tight, and a stud can break. Set the torque from the job card first.",
+      "rule": {
+        "type": "require-before",
+        "step": "set-torque",
+        "before": "tighten"
+      },
+      "sources": ["mtd", "tirerack"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.45,
+      "order": 0.2,
+      "safety": 0.35,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.75
+  }
+}

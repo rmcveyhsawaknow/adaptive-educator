@@ -1,0 +1,254 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "follow-the-load",
+  "title": "Follow the load",
+  "summary": "Follow the weight of a thing through a structure, and find how much each part gets.",
+  "skills": ["engineering.civil.load-paths"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 23,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What holds that up?",
+      "body": "You stand on a bridge. Something holds you up. But what holds *that* up? And what holds that? Ask again and again, and you walk down a chain of parts, until you reach the ground. If one link is missing, there is no bridge."
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course can do",
+      "body": "This course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs."
+    },
+    {
+      "id": "deck-scene",
+      "type": "scene",
+      "title": "The first links",
+      "cue": "show",
+      "target": "truss-bridge",
+      "model": "truss-bridge",
+      "view": "transparent",
+      "step": "wheels-press",
+      "body": "Here is a **truss bridge** with a truck of 400 kN on it. This chain of parts has a name: the **load path**. The first links are thin. The deck reaches only from one **stringer** to the next. A stringer reaches only from one floor beam to the next.",
+      "sources": ["txdot"]
+    },
+    {
+      "id": "side-scene",
+      "type": "scene",
+      "title": "Out to both sides",
+      "cue": "show",
+      "target": "truss-bridge",
+      "model": "truss-bridge",
+      "view": "cutaway",
+      "step": "beams-share",
+      "body": "The floor beam goes across the road, and hands the load to the two trusses. If the truck drives in the middle of the road, each truss gets half: 200 kN. The arrows show this case. If it keeps to one side, as in the picture, the truss on that side gets more.",
+      "sources": ["txdot"]
+    },
+    {
+      "id": "try-share",
+      "type": "check",
+      "title": "How much for each truss?",
+      "item": {
+        "id": "share-side",
+        "type": "numeric",
+        "skills": ["engineering.civil.load-paths"],
+        "prompt": "On another bridge, the trusses stand 8 m apart. A truck of 320 kN stands on a floor beam, 2 m from the left truss. How many kilonewtons does the *left* truss get?",
+        "answer": 240,
+        "unit": "kN",
+        "hints": [
+          {
+            "text": "Take moments around the right truss.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The load is 6 m from the right truss. $320 \\times 6 \\div 8 = 240$ kN.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 80,
+            "feedback": "This is the share of the right truss. The nearer one gets more."
+          },
+          {
+            "answer": 160,
+            "feedback": "The truck is not in the middle."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "share-half",
+          "type": "numeric",
+          "skills": ["engineering.civil.load-paths"],
+          "prompt": "A floor beam rests on two trusses. A bus of 180 kN stands exactly in its middle. How many kilonewtons does each truss get?",
+          "answer": 90,
+          "unit": "kN",
+          "hints": [
+            {
+              "text": "The load is just as far from both.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Half of 180 kN is 90 kN.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 180,
+              "feedback": "There are two trusses."
+            }
+          ]
+        },
+        {
+          "id": "share-where",
+          "type": "numeric",
+          "skills": ["engineering.civil.load-paths"],
+          "prompt": "Two trusses stand 9 m apart. A truck of 360 kN stands on a floor beam. The left truss may get at most 280 kN. How many meters must the truck keep from the left truss?",
+          "answer": 2,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "First find how far it is from the right truss.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$360 \\times x \\div 9 = 280$ gives $x = 7$ m from the right truss. So it is 2 m from the left one.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 7,
+              "feedback": "This is the distance from the right truss."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strips-pic",
+      "type": "image",
+      "title": "Which part is mine?",
+      "image": {
+        "src": "media/strips.svg",
+        "alt": "A floor from above, on five beams. The strip that beam B carries is colored. It reaches half way to beam A on one side, and half way to beam C on the other."
+      },
+      "body": "A crowd or a layer of snow is not a point. It lies *everywhere*. Then each beam carries a strip of the floor: half way to its neighbor on one side, and half way on the other. This is its **tributary area**. The load on each square meter, times the width of the strip, gives the load on each meter of the beam."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A floor carries 4 kN on each square meter. Its beams are 8 m long and lie 3 m apart. How much does each beam press on each of its two supports?",
+      "work": [
+        "The strip is 3 m wide: 1.5 m on each side.",
+        "$4 \\times 3 = 12$ kN on each meter of the beam.",
+        "$12 \\times 8 = 96$ kN in all, and half of it on each support."
+      ],
+      "answer": "48 kN. If the beams lay 6 m apart, each would carry twice as much."
+    },
+    {
+      "id": "try-strip",
+      "type": "check",
+      "title": "Whose load is it?",
+      "item": {
+        "id": "strip-support",
+        "type": "numeric",
+        "skills": ["engineering.civil.load-paths"],
+        "prompt": "A floor carries 5 kN/m². Its beams are 6 m long and lie 2.5 m apart. How many kilonewtons does a beam in the middle of the floor press on each of its two supports?",
+        "answer": 37.5,
+        "unit": "kN",
+        "hints": [
+          {
+            "text": "First find the load on each meter of the beam.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$5 \\times 2.5 = 12.5$ kN/m. $12.5 \\times 6 = 75$ kN. Half of it is 37.5 kN.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 75,
+            "feedback": "This is the whole beam. It has two supports."
+          },
+          {
+            "answer": 15,
+            "feedback": "You left out that the strip is 2.5 m wide."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "strip-line",
+          "type": "numeric",
+          "skills": ["engineering.civil.load-paths"],
+          "prompt": "A floor carries 6 kN/m². Its beams lie 2 m apart. How many kilonewtons does a beam in the middle carry on each meter of its length?",
+          "answer": 12,
+          "unit": "kN",
+          "hints": [
+            {
+              "text": "How wide is the strip of one beam?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$6 \\times 2 = 12$ kN/m.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "Multiply by the width. Do not divide."
+            },
+            {
+              "answer": 24,
+              "feedback": "The strip is 1 m on each side, so 2 m in all."
+            }
+          ]
+        },
+        {
+          "id": "strip-column",
+          "type": "numeric",
+          "skills": ["engineering.civil.load-paths"],
+          "prompt": "Columns stand in a grid, 6 m apart one way and 8 m the other. Three floors above rest on them, with 5 kN/m² each. How many kilonewtons press on a column in the middle, at the bottom?",
+          "answer": 720,
+          "unit": "kN",
+          "hints": [
+            {
+              "text": "How much floor belongs to one column?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Its area is $6 \\times 8 = 48$ m². $48 \\times 5 \\times 3 = 720$ kN.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 240,
+              "feedback": "There are three floors."
+            },
+            {
+              "answer": 180,
+              "feedback": "Half way on *both* sides makes the full 6 m and 8 m."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web-scene",
+      "type": "scene",
+      "title": "Along the truss",
+      "cue": "show",
+      "target": "truss-bridge",
+      "model": "truss-bridge",
+      "view": "cutaway",
+      "step": "web-carries",
+      "body": "Now the load goes along the truss, step by step. A **diagonal** pulls it up to the next top joint. A **vertical** pushes it down again, one panel closer to the end. In “Forces in balance”, you found such forces joint by joint. Here you see them all at once.",
+      "sources": ["statics", "steel"]
+    },
+    {
+      "id": "look",
+      "type": "text",
+      "title": "Around you",
+      "body": "Stand in a stairway, a garage or under a balcony. Follow the load: slab, beam, column, ground. Can you find each link?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Down to the ground”. Not only weight needs a path."
+    }
+  ]
+}

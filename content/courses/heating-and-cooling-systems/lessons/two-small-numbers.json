@@ -1,0 +1,335 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-small-numbers",
+  "title": "Two small numbers",
+  "summary": "Use superheat and subcooling together to tell one fault from another.",
+  "skills": ["practical.climate-systems.cycle-readings"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-superheat",
+        "type": "numeric",
+        "skills": ["practical.climate-systems.cycle-readings"],
+        "prompt": "The low side is at 85 psi, and the pipe to the compressor is at 34 °F. How large is the superheat, in °F?",
+        "image": {
+          "src": "media/chart.svg",
+          "alt": "Chart for R-410A. 85 psi: 24 °F. 100: 32. 120: 41. 140: 49. 260: 87. 320: 100. 340: 105. 390: 115."
+        },
+        "answer": 10,
+        "unit": "°F",
+        "hints": [
+          {
+            "text": "Use the chart first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At 85 psi, it boils at 24 °F. 34 − 24 = 10.",
+        "difficulty": 2.9,
+        "sources": ["pt"],
+        "mistakes": [
+          {
+            "answer": 51,
+            "feedback": "You subtracted a temperature from a pressure."
+          },
+          {
+            "answer": 58,
+            "feedback": "Subtract, don’t add."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The same clue twice",
+      "body": "A unit cools badly. The superheat is high, so the coil gets too little refrigerant. “It’s low, fill it up,” says Leo. But a second fault looks just the same from here. How do you tell them apart?"
+    },
+    {
+      "id": "look-liquid",
+      "type": "scene",
+      "title": "Only liquid",
+      "cue": "show",
+      "target": "cooling-loop",
+      "model": "cooling-loop",
+      "view": "cutaway",
+      "step": "release",
+      "body": "Look at the other side of the loop. In the hot coil, the gas turns back into a liquid. At the end, there should be only liquid. If there is a little more of it, it waits there and cools down some more.",
+      "sources": ["psu"]
+    },
+    {
+      "id": "subcooling",
+      "type": "image",
+      "title": "Cooler than the chart",
+      "image": {
+        "src": "media/probes.svg",
+        "alt": "Loop at 120 psi low, 340 psi high. Place 1: pipe from the coil indoors to the compressor, 53 °F. Place 2: pipe from the coil outdoors to the valve."
+      },
+      "body": "How many degrees *cooler* the liquid is than the chart says is called **subcooling**. Clamp the thermometer to pipe 2:\n\n*subcooling = saturation temperature of the high side − temperature of pipe 2*\n\nAt 340 psi, the chart says 105 °F. If pipe 2 is at 94 °F, the subcooling is 11 degrees. Often about 10 to 12 are right. Again, the manual decides. Subcooling is proof that no gas gets to the valve.",
+      "sources": ["ferguson", "pt-high"]
+    },
+    {
+      "id": "together",
+      "type": "image",
+      "title": "Four faults, four pairs",
+      "image": {
+        "src": "media/faults.svg",
+        "alt": "Fault, superheat, subcooling. None: 12, 11. Refrigerant low: high, low. Too much: low, high. Valve too tight: high, high. Too open: low, low."
+      },
+      "body": "Each number tells how well one coil is filled. High superheat: the cold coil has too little. High subcooling: liquid piles up in the hot coil.\n\n- *Refrigerant is low:* there is too little everywhere.\n- *Too much of it:* both coils are too full.\n- *Valve too tight:* it piles up in front of the valve, and is missing behind it.\n- *Valve too open:* it runs through and piles up nowhere.",
+      "sources": ["ferguson"]
+    },
+    {
+      "id": "air-first",
+      "type": "text",
+      "title": "Air comes first",
+      "body": "These pairs are right only when enough *air* moves through both coils. A full filter indoors also lowers the pressure and the superheat. A dirty coil outdoors raises the pressure on the high side. So look at the filter, the fans and the fins first. Then read the pairs. Even without power, parts inside the outdoor unit can hold a dangerous charge. Clean the fins from outside, and leave the electrical cover closed.\n\nThe valve matters, too. Some valves open and close by themselves, to hold the superheat steady. With this kind, the subcooling tells you how much refrigerant is in the unit.",
+      "sources": ["achr-pillars", "ferguson", "lowes"]
+    },
+    {
+      "id": "reverse",
+      "type": "text",
+      "title": "When the flow turns around",
+      "body": "A *heat pump* has one more part: the **reversing valve**. In summer, it sends the hot gas outdoors. In winter, it turns the flow around, and sends the hot gas into the house. Then the coil outdoors is the cold one.\n\nSo ask first: is it heating or cooling now? The names of the coils change places. The two formulas stay the same. The manual gives other target numbers for heating.",
+      "sources": ["valve"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Air flow and fins are fine. Low side 100 psi, pipe 1 at 58 °F. High side 340 psi, pipe 2 at 85 °F. What is wrong?",
+      "work": [
+        "Superheat: 58 − 32 = 26 degrees. This is high.",
+        "Subcooling: 105 − 85 = 20 degrees. This is high as well.",
+        "High and high: too little gets through, and it piles up in front of the valve."
+      ],
+      "answer": "The way to the cold coil is too tight. More refrigerant would only raise the high side.",
+      "sources": ["pt", "pt-high", "ferguson"]
+    },
+    {
+      "id": "try-sub",
+      "type": "check",
+      "title": "The second number",
+      "item": {
+        "id": "sub-390",
+        "type": "numeric",
+        "skills": ["practical.climate-systems.cycle-readings"],
+        "prompt": "The high side is at 390 psi, and pipe 2 is at 97 °F. How large is the subcooling, in °F?",
+        "image": {
+          "src": "media/chart.svg",
+          "alt": "Chart for R-410A. 85 psi: 24 °F. 100: 32. 120: 41. 140: 49. 260: 87. 320: 100. 340: 105. 390: 115."
+        },
+        "answer": 18,
+        "unit": "°F",
+        "hints": [
+          {
+            "text": "Find 390 psi in the chart. The pipe is cooler than that.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At 390 psi, the chart says 115 °F. 115 − 97 = 18. This is high.",
+        "difficulty": 2.9,
+        "sources": ["pt-high"],
+        "mistakes": [
+          {
+            "answer": 293,
+            "feedback": "You subtracted a temperature from a pressure."
+          },
+          {
+            "answer": 8,
+            "feedback": "This is for 340 psi. Look at the row for 390 psi."
+          },
+          {
+            "answer": -18,
+            "feedback": "The pipe is cooler than the chart says. Turn it around."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "sub-zero",
+          "type": "choice",
+          "skills": ["practical.climate-systems.cycle-readings"],
+          "prompt": "The subcooling is 0. What may reach the valve?",
+          "options": [
+            {
+              "id": "a",
+              "text": "liquid that is too cold",
+              "feedback": "Then the subcooling would be high."
+            },
+            {
+              "id": "b",
+              "text": "gas together with the liquid"
+            },
+            {
+              "id": "c",
+              "text": "water from the air",
+              "feedback": "The loop is closed."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is there at the boiling point?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At the boiling point, liquid and gas can be together. Gas in the valve takes the place of liquid, and the coil gets less.",
+          "difficulty": 2.4,
+          "sources": ["achr-pillars"]
+        },
+        {
+          "id": "winter",
+          "type": "choice",
+          "skills": ["practical.climate-systems.cycle-readings"],
+          "prompt": "It is winter, and a heat pump *heats* the house. Where do you find the superheat?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at the end of the coil indoors",
+              "feedback": "This one is the hot coil now."
+            },
+            {
+              "id": "b",
+              "text": "nowhere, because it does not cool",
+              "feedback": "It takes heat from outdoors now."
+            },
+            {
+              "id": "c",
+              "text": "at the end of the coil outdoors"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which coil takes in heat in winter?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The flow has turned around. Now the refrigerant boils in the coil outdoors, so the gas leaves there.",
+          "difficulty": 3.4,
+          "sources": ["valve"]
+        }
+      ]
+    },
+    {
+      "id": "try-pair",
+      "type": "check",
+      "title": "Name the fault",
+      "item": {
+        "id": "leo-pair",
+        "type": "choice",
+        "skills": ["practical.climate-systems.cycle-readings"],
+        "prompt": "Leo’s unit has enough air. The superheat is 25 °F, and the subcooling is 2 °F. What fits?",
+        "image": {
+          "src": "media/faults.svg",
+          "alt": "Fault, superheat, subcooling. None: 12, 11. Refrigerant low: high, low. Too much: low, high. Valve too tight: high, high. Too open: low, low."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "The refrigerant is low."
+          },
+          {
+            "id": "b",
+            "text": "The valve is too tight.",
+            "feedback": "Then the liquid would pile up in front of it."
+          },
+          {
+            "id": "c",
+            "text": "There is too much refrigerant.",
+            "feedback": "Then the superheat would be low."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Is each number high or low?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "High and low: both coils have too little. So some of it got out, and there is a leak to be found.",
+        "difficulty": 2.9,
+        "sources": ["ferguson"]
+      },
+      "others": [
+        {
+          "id": "pair-full",
+          "type": "choice",
+          "skills": ["practical.climate-systems.cycle-readings"],
+          "prompt": "After a “repair”, the superheat is 3 °F and the subcooling is 21 °F. What happened?",
+          "image": {
+            "src": "media/faults.svg",
+            "alt": "Fault, superheat, subcooling. None: 12, 11. Refrigerant low: high, low. Too much: low, high. Valve too tight: high, high. Too open: low, low."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Some refrigerant got out.",
+              "feedback": "Then the superheat would be high."
+            },
+            {
+              "id": "b",
+              "text": "The valve is stuck, and too tight.",
+              "feedback": "Then both would be high."
+            },
+            {
+              "id": "c",
+              "text": "Someone filled in too much."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Find the row with low and high.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Low and high: both coils are too full. Liquid could reach the compressor.",
+          "difficulty": 2.4,
+          "sources": ["ferguson"]
+        },
+        {
+          "id": "air-trap",
+          "type": "choice",
+          "skills": ["practical.climate-systems.cycle-readings"],
+          "prompt": "The superheat is 3 °F. The filter is gray with dust. A helper wants to take out some refrigerant. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Yes. Low superheat means too much of it.”",
+              "feedback": "Too little air does the same."
+            },
+            {
+              "id": "b",
+              "text": "“New filter first. Then we measure again.”"
+            },
+            {
+              "id": "c",
+              "text": "“No. We should add some.”",
+              "feedback": "The coil already has more than it can boil."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What else makes the superheat low?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With little air, there is little heat, and the refrigerant cannot boil off. The number looks like too much refrigerant, but the filter is the reason.",
+          "difficulty": 3.4,
+          "sources": ["achr-pillars"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Air comes first. But how much air is enough? Find out in “Air by the minute”."
+    }
+  ]
+}

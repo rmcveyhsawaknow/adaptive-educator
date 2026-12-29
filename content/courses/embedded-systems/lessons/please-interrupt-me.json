@@ -1,0 +1,354 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "please-interrupt-me",
+  "title": "Please interrupt me",
+  "summary": "Let events interrupt a program, and keep shared numbers from being torn apart.",
+  "skills": ["engineering.computer.pins-timers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-timer",
+        "type": "numeric",
+        "skills": ["engineering.computer.pins-timers"],
+        "prompt": "The clock runs at 8 MHz, and the prescaler is 64. A timer must give a signal every 2 ms. What is its largest count?",
+        "answer": 249,
+        "hints": [
+          {
+            "text": "First find the steps in 2 ms.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$8{,}000{,}000 \\div 64 = 125{,}000$ steps a second, so 250 in 2 ms. From 0, this goes up to 249.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 250,
+            "feedback": "The count starts at 0."
+          },
+          {
+            "answer": 124,
+            "feedback": "This is for 1 ms."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The doorbell",
+      "body": "You wait for a parcel. You could go to the door every minute and look. Or you could read a book until the bell rings. Going to look is called **polling**. The bell is an **interrupt**."
+    },
+    {
+      "id": "int-pic",
+      "type": "image",
+      "title": "What happens in the chip",
+      "image": {
+        "src": "media/interrupt.svg",
+        "alt": "A line of time. The main program runs. A pulse arrives. The program stops, a short handler runs, and then the program goes on where it stopped."
+      },
+      "body": "A pulse arrives at a pin, or a timer reaches its value. The chip finishes the order that it is working on. It keeps in mind where it was, and jumps to a small extra piece of program, the **interrupt handler**. After that, it goes on as if nothing had happened. The chip of the well-known learner’s board starts to jump after as little as four ticks.",
+      "sources": ["intr"]
+    },
+    {
+      "id": "try-poll",
+      "type": "check",
+      "title": "What does it miss?",
+      "item": {
+        "id": "poll-missed",
+        "type": "numeric",
+        "skills": ["engineering.computer.pins-timers"],
+        "prompt": "A pulse lasts 2 ms. A program polls the pin once in each round of its loop. A round takes 8 ms, and the pulses come at random times. What percent of the pulses does the program see?",
+        "answer": 25,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "How large a part of the round does a pulse fill?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It looks at one moment every 8 ms. The pulse is there for 2 of these 8 ms: 25%.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 75,
+            "feedback": "This is the share that it misses."
+          },
+          {
+            "answer": 100,
+            "feedback": "Most pulses are over before the program looks."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "poll-which",
+          "type": "choice",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "Which job calls for an interrupt, and not for a look once a second?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the temperature of a swimming pool",
+              "feedback": "It changes slowly. A look once a second is plenty."
+            },
+            {
+              "id": "b",
+              "text": "short pulses from a fast wheel"
+            },
+            {
+              "id": "c",
+              "text": "a clock on a wall display",
+              "feedback": "Once a second is just right for it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is over quickly?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The pulses are short, and none may be missed.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "poll-round",
+          "type": "numeric",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "A pulse lasts 6 ms. A program polls its pin once in each round. Other work in the round takes 4.5 ms. The new part of the program may take how many milliseconds at most, so that no pulse is ever missed?",
+          "answer": 1.5,
+          "unit": "ms",
+          "hints": [
+            {
+              "text": "How long may one round be?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The round may not take longer than the pulse: $6 - 4.5 = 1.5$ ms.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "The other work is in the same round."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short",
+      "type": "text",
+      "title": "Get in, get out",
+      "body": "While a handler runs, the rest of the program stands still. Other interrupts often wait, too. So keep a handler **short**. It counts a pulse, or notes a time, and leaves. The slow work stays in the main loop: working out the speed, writing to a display, sending a message."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A wheel gives 500 pulses a second. For each one, a handler runs for 60 µs. How much of its time does the chip spend in it? What if the handler also writes to a display, for 1.5 ms?",
+      "work": [
+        "$500 \\times 60 = 30{,}000$ µs in each second. This is 3%.",
+        "With the display: $500 \\times 1{,}560 = 780{,}000$ µs, or 78%."
+      ],
+      "answer": "3% against 78%. With the display, the main loop would hardly get a turn."
+    },
+    {
+      "id": "try-load",
+      "type": "check",
+      "title": "How busy is it?",
+      "item": {
+        "id": "load-share",
+        "type": "numeric",
+        "skills": ["engineering.computer.pins-timers"],
+        "prompt": "A wheel gives 2,000 pulses a second. For each one, a handler runs for 40 µs. What percent of its time does the chip spend in it?",
+        "answer": 8,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "How long do all handlers of one second take?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$2{,}000 \\times 40 = 80{,}000$ µs in each second. This is 0.08 s, or 8%.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 80,
+            "feedback": "80,000 µs are 0.08 s, not 0.8 s."
+          },
+          {
+            "answer": 92,
+            "feedback": "This is what is left for the rest."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "load-what",
+          "type": "choice",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "A pulse arrives. What belongs in the handler?",
+          "options": [
+            {
+              "id": "a",
+              "text": "adding 1 to a counter"
+            },
+            {
+              "id": "b",
+              "text": "writing the speed to a display",
+              "feedback": "This is slow. The main loop can do it."
+            },
+            {
+              "id": "c",
+              "text": "waiting 50 ms for the next pulse",
+              "feedback": "All other work would stand still."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is quick, and cannot wait?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It takes a few ticks, and cannot wait.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "load-most",
+          "type": "numeric",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "A handler takes 25 µs. The chip may spend 10% of its time in it. How many pulses a second can it take at most?",
+          "answer": 4000,
+          "hints": [
+            {
+              "text": "How many microseconds may it use in a second?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10% of a second is 100,000 µs. $100{,}000 \\div 25 = 4{,}000$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 40000,
+              "feedback": "This would fill the whole second."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "torn",
+      "type": "text",
+      "title": "A number that never was",
+      "body": "Now a trap that has cost many engineers their sleep. A chip of 8 bits keeps a counter in *two* bytes. It holds 255: high byte 0, low byte 255. The main program reads the low byte: 255. In this very moment, an interrupt adds 1. The counter is 256 now: high byte 1, low byte 0. The program goes on, and reads the high byte: 1. It puts together $256 + 255 = 511$. Both reads were right, and the number was never there. This is a **race**.",
+      "sources": ["atomic", "race"]
+    },
+    {
+      "id": "try-race",
+      "type": "check",
+      "title": "Torn apart",
+      "item": {
+        "id": "race-read",
+        "type": "numeric",
+        "skills": ["engineering.computer.pins-timers"],
+        "prompt": "A counter of two bytes holds 767: high byte 2, low byte 255. The program reads the *high* byte first. Then an interrupt adds 1, and the program reads the low byte. Which number does it get?",
+        "answer": 512,
+        "hints": [
+          {
+            "text": "Write down both bytes after the interrupt.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It read 2. Now the counter is 768: high byte 3, low byte 0. So it gets $2 \\times 256 + 0 = 512$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 768,
+            "feedback": "The high byte was read before the interrupt."
+          },
+          {
+            "answer": 1023,
+            "feedback": "This would come from the high byte *after* and the low byte *before*."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "race-byte",
+          "type": "numeric",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "A counter of two bytes has the high byte 3 and the low byte 7. Which number does it hold?",
+          "answer": 775,
+          "hints": [
+            {
+              "text": "One step in the high byte is worth 256.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$3 \\times 256 + 7 = 775$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "The high byte counts 256 for each step."
+            },
+            {
+              "answer": 37,
+              "feedback": "These are bytes, and not decimal places."
+            }
+          ]
+        },
+        {
+          "id": "race-fix",
+          "type": "choice",
+          "skills": ["engineering.computer.pins-timers"],
+          "prompt": "How does the main program read such a counter safely?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It reads the counter faster.",
+              "feedback": "The gap gets smaller, but it stays."
+            },
+            {
+              "id": "b",
+              "text": "It reads the counter twice, and takes the larger number.",
+              "feedback": "A torn number can be too large. Then you take just that one."
+            },
+            {
+              "id": "c",
+              "text": "It holds back interrupts while it reads both bytes."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How can you be sure that nothing comes between?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For these few ticks, nothing can come between the two reads. Then the waiting interrupt runs. Keep this part short, because it makes others wait.",
+          "difficulty": 3.7,
+          "sources": ["atomic"]
+        }
+      ]
+    },
+    {
+      "id": "bounce",
+      "type": "text",
+      "title": "One press, seven signals",
+      "body": "One more surprise. Press a button *once*, and the interrupt may come seven times. The metal contacts **bounce** off each other, like a ball. So the program waits until the pin has been quiet for some milliseconds, and only then believes it. This is **debouncing**.",
+      "sources": ["bounce"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “From volts to numbers”. Most of the world is neither on nor off."
+    }
+  ]
+}

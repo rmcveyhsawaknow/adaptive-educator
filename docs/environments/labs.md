@@ -10,7 +10,7 @@ A lab runs from its content file in the room of its course. The [content schema]
 | [Science lab](science-lab.md)                                               | The equipment of the lab as in the workshop. Everything under [Things for the work table](#things-for-the-work-table) is on a work table in the same bay, one step away. The learner starts at the bench |
 | Study nook, classroom, [museum](museum.md) and [historic places](places.md) | On a work table that only a lab has. The learner starts there and can still walk around. A lab can also use the [globe](#turning-the-globe)                                                              |
 
-With a `quantity`, each piece is a thing of its own, called for example "one-fourth strips 2". Steps name the material and accept any piece. `values` say how large each piece is, and the check compares with them.
+With a `quantity`, each piece is a thing of its own, called for example "one-fourth strips 2", or "rod of 10, piece 2" when the name has a number in it. What stands on a `card` or a `word-card` is read in quotation marks, as in: The card “Monday: rain” is on the tray. Names that say what the thing is, such as "Picture of a barn", stay as they are. Steps name the material and accept any piece. `values` say how large each piece is, and the check compares with them.
 
 An `equipment` id that a room does not know appears as a small box with the name of the material. A test of the courses fails then, and names the lab and the id. A material must not have the id of something that belongs to the room, such as `lamp`, `book` or `board`, or `globe` unless it is one, or of a station such as `desk`. A test sets out every lab to catch that.
 
@@ -187,7 +187,7 @@ A `bar-chart` has `bars` in its `values`, from 1 to 8 and 4 unless set, `most` f
 
 ### Pictures, letters and words
 
-For learners who cannot read yet. The screen of a lab reads its goal, steps, hints and feedback aloud for them (grades K to 2, or when it is switched on in the settings).
+For learners who cannot read yet. The screen of a lab reads its goal, steps, hints and feedback aloud for them by itself (grades K to 2, or when it is switched on in the settings). The button Read aloud repeats the step with the feedback and the hints on the page.
 
 | `equipment`   |                                                                                                                          |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -387,8 +387,8 @@ A check on the board can read these. All but the counts are there before the mac
 - **Measuring** needs a new reading. Set things up first, then measure.
 - Do not write `travel` steps. The learner can always walk around, and Show me where takes them there.
 - **Order**: placing on, connecting, using, marking and switching on are refused when their step comes later. The learner hears what is first. Looking, picking up, walking, putting on gear, measuring, setting and switching off are always free, and so is doing a finished step again.
-- **Looking** at something with a check counts at its turn, when the check is true while the learner looks. An earlier look does not count.
-- **Finding** something is the task when a step has `"find": true`, such as "Only one rod weighs more than 100 g. Put it on the scale". The room then never points at the `target`. It points at the tool in `with` and, once the learner holds something, at the place in `to`. Show me where leads only to the station. Name the wrong ones in no hint, and give each thing an `about` or a reading that tells it apart. Use it only for steps where the instruction does not name the thing.
+- **Looking** at something with a check counts at its turn, when the check is true while the learner looks. An earlier look does not count, and neither does an early look at something with `find`, except for a learner who works alone.
+- **Finding** something is the task when a step has `"find": true`, such as "Only one rod weighs more than 100 g. Put it on the scale". The room then never points at the `target`. It points at the tool in `with` and, once the learner holds something, at the place in `to`. In a stage without an order whose steps have different places, the place is the answer unless the instruction names it, and the room leads only to its station. Show me where leads only to the station, and for something in the hand of a stage without an order it helps with the step for that thing. In an `inspect` step, a look at a wrong one tells the learner so and is no miss, since looking is how one finds. It does not show the step's `feedback`. Name the wrong ones in no hint, and give each thing an `about` or a reading that tells it apart. Use it only for steps where the instruction does not name the thing.
 - **Marks** on cards can be taken off again. In a practical task the marks at the end are the answer, so a mark on another card costs the step.
 - **A wrong try** is one with the wrong tool, the wrong place, a mark on the wrong card or a value outside the check. The learner reads the `feedback` and tries again.
 

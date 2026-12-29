@@ -1,0 +1,306 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "plan-the-crews",
+  "title": "Plan the crews",
+  "summary": "Share out the repairs, brief a crew, and work with people from other places.",
+  "skills": ["practical.line-work.storm-repair"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-stages",
+        "type": "choice",
+        "skills": ["practical.line-work.storm-repair"],
+        "prompt": "Which of these is repaired first after a storm?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a substation for the whole town"
+          },
+          {
+            "id": "b",
+            "text": "the wire to a single home",
+            "feedback": "This comes last."
+          },
+          {
+            "id": "c",
+            "text": "the lines of one neighborhood at the edge of town",
+            "feedback": "They need the substation."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who needs whom?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without the substation, nothing behind it gets power.",
+        "difficulty": 2.7,
+        "sources": ["doe-storm"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Help from far away",
+      "body": "Three trucks from another state roll into the yard. “We are here to help,” says the driver. “What do we do?” Now you need a plan that also works for people who have never seen your town."
+    },
+    {
+      "id": "aid",
+      "type": "text",
+      "title": "Mutual aid",
+      "body": "After big storms, power companies help each other. This is **mutual aid**. They have signed for it long before. The crews know their work, but not your lines. So give them a map, a person who knows the place, and your rules for switching.",
+      "sources": ["eversource-aid"]
+    },
+    {
+      "id": "look-first",
+      "type": "text",
+      "title": "First look, then plan",
+      "body": "Before the plan comes a look. Teams go along the lines first and write down what is broken: poles, wires, transformers. Then you know how many crews, poles and trucks you need, and where.",
+      "sources": ["rec"]
+    },
+    {
+      "id": "briefing",
+      "type": "image",
+      "title": "Five things before each job",
+      "image": {
+        "src": "media/brief.svg",
+        "alt": "A job briefing with five lines: dangers, how we work, special care, energy, and gear. Each line says what counts today."
+      },
+      "body": "Each job starts with a **job briefing**. The person in charge talks with all workers about five things: the dangers, the way of working, special care, how the energy is kept off, and the gear.\n\nThere is at least one before the first job of each day or shift. When something important changes, there is another one.",
+      "sources": ["cfr-952", "osha-brief"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "There are 5 repairs, 4 hours each. There are 2 crews, and the jobs do not depend on each other. When is the last one done?",
+      "work": [
+        "One crew can do 3 jobs: 3 × 4 = 12 hours.",
+        "The other one does 2 jobs: 8 hours.",
+        "The last job ends after 12 hours."
+      ],
+      "answer": "After 12 hours. It is not 5 × 4 ÷ 2 = 10, because half a job helps nobody."
+    },
+    {
+      "id": "people",
+      "type": "text",
+      "title": "Tired hands, dark homes",
+      "body": "A tired worker makes mistakes, and a mistake at a line can be the last one. So a good plan has breaks and a second shift in it. This is our own advice, and most companies have rules of their own for it.\n\nPeople at home need care, too. Say honestly what you know: “We are at the main line now. Your street comes after that.”"
+    },
+    {
+      "id": "try-crews",
+      "type": "check",
+      "title": "Share the work",
+      "item": {
+        "id": "two-crews-time",
+        "type": "numeric",
+        "skills": ["practical.line-work.storm-repair"],
+        "prompt": "The main line comes first and takes 3 hours. Two crews work on it together. After that, there are 4 branches, 2 hours each, and each crew works alone. After how many hours do all have power?",
+        "answer": 7,
+        "unit": "hours",
+        "hints": [
+          {
+            "text": "First the main line. Then share the branches.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 hours for the main line. Then 4 branches ÷ 2 crews = 2 each, which is 4 hours. 3 + 4 = 7.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 11,
+            "feedback": "Two crews share the branches."
+          },
+          {
+            "answer": 5,
+            "feedback": "Each crew has two branches."
+          },
+          {
+            "answer": 5.5,
+            "feedback": "The 3 hours are already for both crews together."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "brief-when",
+          "type": "choice",
+          "skills": ["practical.line-work.storm-repair"],
+          "prompt": "A crew has had its briefing in the morning. At noon, it starts to snow hard, and a second crew joins. What now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Go on. One briefing a day is enough.",
+              "feedback": "Something important has changed."
+            },
+            {
+              "id": "b",
+              "text": "Stop, and have another briefing."
+            },
+            {
+              "id": "c",
+              "text": "Only the new crew needs a briefing.",
+              "feedback": "The snow is new for all."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is it still the same job as in the morning?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "New weather and new people change the dangers. So all talk again.",
+          "difficulty": 2.7,
+          "sources": ["cfr-952"]
+        },
+        {
+          "id": "crews-needed",
+          "type": "numeric",
+          "skills": ["practical.line-work.storm-repair"],
+          "prompt": "There are 14 repairs, 3 hours each, that do not depend on each other. All have to be done in 9 hours. How many crews do you need at least?",
+          "answer": 5,
+          "unit": "crews",
+          "hints": [
+            {
+              "text": "How many repairs can one crew do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One crew does 9 ÷ 3 = 3 repairs. 14 ÷ 3 = 4.7, so 5 crews.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "4 crews do only 12 repairs."
+            },
+            {
+              "answer": 4.7,
+              "feedback": "Nobody sends a part of a crew."
+            },
+            {
+              "answer": 3,
+              "feedback": "This is how many repairs one crew does."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-brief",
+      "type": "check",
+      "title": "Ready to go?",
+      "item": {
+        "id": "brief-missing",
+        "type": "choice",
+        "skills": ["practical.line-work.storm-repair"],
+        "prompt": "A foreman says: “The pole is broken. We follow order 7, and the line is locked and grounded. Hard hats, gloves, glasses. The street is closed.” Which question is still open?",
+        "image": {
+          "src": "media/brief.svg",
+          "alt": "A job briefing with five lines: dangers, how we work, special care, energy, and gear. Each line says what counts today."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Which gear do we have to wear?",
+            "feedback": "He has said it."
+          },
+          {
+            "id": "b",
+            "text": "Is the line dead?",
+            "feedback": "He has said it."
+          },
+          {
+            "id": "c",
+            "text": "Which other dangers are there?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Go through the five lines.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He has named the broken pole, but nothing else that could hurt you, such as ice, traffic or a bent wire. Ask.",
+        "difficulty": 3.2,
+        "sources": ["cfr-952"]
+      },
+      "others": [
+        {
+          "id": "guest-crew",
+          "type": "choice",
+          "skills": ["practical.line-work.storm-repair"],
+          "prompt": "A crew from another state wants to open a switch “as we do it at home”. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Here, we all follow the same switching order.”"
+            },
+            {
+              "id": "b",
+              "text": "“Good. You know your work, so do it your own way.”",
+              "feedback": "They do not know your lines."
+            },
+            {
+              "id": "c",
+              "text": "“Only if you are quick.”",
+              "feedback": "Speed does not make it safe."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who else is on the lines?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One plan for all. Otherwise, someone may switch on a line where others work.",
+          "difficulty": 2.7,
+          "sources": ["cfr-961"]
+        },
+        {
+          "id": "one-more-hour",
+          "type": "choice",
+          "skills": ["practical.line-work.storm-repair"],
+          "prompt": "It is late, and the crew has worked since dawn. One more hour would bring back 30 homes. A second shift comes in an hour. What is the better plan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Go on for one more hour, because 30 homes are waiting.",
+              "feedback": "A mistake at a line can kill."
+            },
+            {
+              "id": "b",
+              "text": "Send half of the crew home, and go on.",
+              "feedback": "Too few tired people are even worse."
+            },
+            {
+              "id": "c",
+              "text": "Leave the site safe, and brief the second shift."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can go wrong when people are tired?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "30 homes wait an hour longer. A tired crew at a line risks a life.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now go into the yard. In “A line to make safe”, a crew waits for you."
+    }
+  ]
+}

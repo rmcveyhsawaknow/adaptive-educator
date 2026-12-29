@@ -1,0 +1,386 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "not-at-that-speed",
+  "title": "Not at that speed",
+  "summary": "Find the speed at which a machine swings by itself, and keep the power station away from it.",
+  "skills": ["engineering.mechanical.vibration-balance", "engineering.mechanical.machine-forces"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-balance",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.vibration-balance"],
+        "prompt": "A pulley has two heavy spots at a right angle: 50 g·cm and 120 g·cm. The weight goes 10 cm from the shaft. How many grams must it have?",
+        "answer": 13,
+        "unit": "g",
+        "hints": [
+          {
+            "text": "Add them as arrows.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\sqrt{50^2 + 120^2} = 130$ g·cm. $130 \\div 10 = 13$ g.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 17,
+            "feedback": "You added the numbers. The arrows point in different directions."
+          },
+          {
+            "answer": 130,
+            "feedback": "This is mass times radius."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The dance in the middle",
+      "body": "A washing machine starts to spin. At first it only hums. Then, for a few seconds, it dances across the floor. The drum gets even faster, and the machine calms down. Why is the middle speed the worst?"
+    },
+    {
+      "id": "natural",
+      "type": "math",
+      "title": "Its own beat",
+      "tex": "\\omega_n = \\sqrt{\\frac{k}{m}}",
+      "spoken": "The natural speed omega n equals the square root of the stiffness k divided by the mass m.",
+      "body": "Push anything that is springy and let go: it swings at its own **natural frequency**. A stiff spring makes it fast, and a large mass makes it slow. $k$ is the stiffness, in newtons for each meter. Divide $\\omega_n$ by $2\\pi$ to get swings a second, called hertz.",
+      "sources": ["siemens"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A motor of 40 kg stands on soft pads. They have a stiffness of 64,000 N/m together. At which speed does it swing by itself?",
+      "work": [
+        "$\\omega_n = \\sqrt{64000 \\div 40} = 40$ rad/s.",
+        "$40 \\div 2\\pi = 6.37$ swings a second.",
+        "Times 60: 382 a minute."
+      ],
+      "answer": "382 swings a minute. If the motor turns at about 382 turns a minute, each push of its heavy spot comes just in time to make the swing larger."
+    },
+    {
+      "id": "swing-pic",
+      "type": "image",
+      "title": "Pushes that add up",
+      "image": {
+        "src": "media/swing.svg",
+        "alt": "How far a rotor swings over its speed. It grows slowly at first, shoots up to 5 at 1,000 turns a minute, falls again, and levels off a little above 1."
+      },
+      "body": "This is **resonance**. The picture shows how far a rotor swings at each speed. Near the natural frequency, small pushes add up. For a rotor, this is called the **critical speed**. Only friction and other damping keep the swing from growing on and on.\n\nLook at the high speeds, too. Far *above* the critical speed, the rotor is calm again. This is why the washing machine calms down.",
+      "sources": ["siemens", "nptel"]
+    },
+    {
+      "id": "try-natural",
+      "type": "check",
+      "title": "Find the worst speed",
+      "item": {
+        "id": "natural-speed",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.vibration-balance"],
+        "prompt": "A fan with its frame has a mass of 100 kg. It stands on springs with 90,000 N/m. At how many turns a minute does it shake the most?",
+        "answer": 286,
+        "unit": "turns a minute",
+        "hints": [
+          {
+            "text": "First find the natural speed in radians a second.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\sqrt{90000 \\div 100} = 30$ rad/s. $30 \\times 60 \\div 2\\pi = 286$ turns a minute.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "This is in radians a second."
+          },
+          {
+            "answer": 1800,
+            "feedback": "You forgot to divide by 2π."
+          },
+          {
+            "answer": 4.8,
+            "feedback": "This is in swings a second."
+          }
+        ],
+        "tolerance": 2
+      },
+      "others": [
+        {
+          "id": "stiffer",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.vibration-balance"],
+          "prompt": "A machine swings by itself 5 times a second. You make its supports four times as stiff. How many times a second does it swing now?",
+          "answer": 10,
+          "hints": [
+            {
+              "text": "The stiffness stands under a root.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The root of 4 is 2. So it swings twice as fast.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "The stiffness stands under a root."
+            },
+            {
+              "answer": 2.5,
+              "feedback": "Stiffer supports make it faster."
+            }
+          ]
+        },
+        {
+          "id": "stiffness-factor",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.vibration-balance"],
+          "prompt": "A blower must run at 600 turns a minute. Its frame swings by itself 10 times a second, and that is just the same. You want to raise this to 15 times a second. By which factor must the stiffness grow, if the mass stays the same?",
+          "answer": 2.25,
+          "hints": [
+            {
+              "text": "Turn the root around.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$(15 \\div 10)^2 = 2.25$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 1.5,
+              "feedback": "The frequency grows only with the root of the stiffness."
+            },
+            {
+              "answer": 5,
+              "feedback": "Use the ratio, not the difference."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lag",
+      "type": "text",
+      "title": "The high spot comes late",
+      "body": "There is another surprise. The place where a rotor swings out most, its **high spot**, is not always its heavy spot. Far below the critical speed, they lie together. *At* the critical speed, the high spot comes a quarter turn later. Its angle on the rotor is 90 degrees *smaller*. Far above, it lies on the opposite side: the rotor then turns about its true center of mass. So if you simply put the weight across from the high spot, you may make it worse. The trial weight protects you. Its arrow is turned by the same angle.",
+      "sources": ["nptel", "usbr", "tamu"]
+    },
+    {
+      "id": "try-lag",
+      "type": "check",
+      "title": "Where is it heavy?",
+      "item": {
+        "id": "lag-above",
+        "type": "choice",
+        "skills": ["engineering.mechanical.vibration-balance"],
+        "prompt": "A rotor runs far above its critical speed. Someone fixes a weight across from the high spot. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The shaking goes away.",
+            "feedback": "This is true only far below the critical speed."
+          },
+          {
+            "id": "b",
+            "text": "The shaking gets worse."
+          },
+          {
+            "id": "c",
+            "text": "Nothing, because weights do not work at that speed.",
+            "feedback": "A weight still pulls, and very hard."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where is the heavy spot at that speed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Far above the critical speed, the heavy spot is across from the high spot. So the weight lands on the heavy spot.",
+        "difficulty": 3.2,
+        "sources": ["nptel", "tamu"]
+      },
+      "others": [
+        {
+          "id": "lag-below",
+          "type": "choice",
+          "skills": ["engineering.mechanical.vibration-balance"],
+          "prompt": "A rotor runs far *below* its critical speed. Where is its heavy spot?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at the high spot"
+            },
+            {
+              "id": "b",
+              "text": "across from the high spot",
+              "feedback": "This is true only far above the critical speed."
+            },
+            {
+              "id": "c",
+              "text": "a quarter turn away from the high spot",
+              "feedback": "This is true only at the critical speed."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does a slow, bendy rotor do on its heavy side?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Slowly turning, the rotor simply bends out toward its heavy side.",
+          "difficulty": 2.7,
+          "sources": ["nptel", "tamu"]
+        },
+        {
+          "id": "avoid-ways",
+          "type": "choice",
+          "skills": ["engineering.mechanical.vibration-balance"],
+          "prompt": "A pump runs at 1,800 turns a minute, and its critical speed is 1,850. The balance is already very good. What helps the most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "balancing it once more, even better",
+              "feedback": "So close to the critical speed, even a tiny imbalance is made large."
+            },
+            {
+              "id": "b",
+              "text": "stiffer supports, so that the critical speed rises"
+            },
+            {
+              "id": "c",
+              "text": "a heavier rotor on the same supports, by a few percent",
+              "feedback": "Then the critical speed falls a little, and comes even closer to 1,800."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How far apart are the two speeds?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The best way is to move the critical speed away from the working speed, or the other way around.",
+          "difficulty": 3.7,
+          "sources": ["siemens"]
+        }
+      ]
+    },
+    {
+      "id": "station",
+      "type": "text",
+      "title": "Two hairs off",
+      "body": "Now your made-up power station. The rotor has a mass of 110,000 kg and turns 360 times a minute. That is 6 turns a second, or 37.7 rad/s. The limit for balance is often given as a **grade**. We use G 6.3 here, a grade that is common for pumps and fans. It means: the center of mass may move at most 6.3 mm a second on its small circle.\n\nSo it may be off by $6.3 \\div 37.7 = 0.167$ mm. This is the width of two hairs. And the force?\n\n$F = 110{,}000 \\times 0.000167 \\times 37.7^2 = 26{,}000$ N.\n\nThe bearing leaves a gap of 0.30 mm for the shaft to move. So with a good balance, and far from resonance, it does not touch.",
+      "sources": ["tamu"]
+    },
+    {
+      "id": "station-check",
+      "type": "check",
+      "title": "Check the station",
+      "item": {
+        "id": "station-overspeed",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.vibration-balance"],
+        "prompt": "At 1.2 times the normal speed, the sensors say “too fast”. How many *kilonewtons* does the same imbalance give then? At normal speed it is 26 kN. Round to whole kilonewtons.",
+        "answer": 37,
+        "unit": "kN",
+        "hints": [
+          {
+            "text": "The force grows with the square of the speed.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$26 \\times 1.2^2 = 37.4$, so 37 kN.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 31,
+            "feedback": "The force grows with the square of the speed."
+          },
+          {
+            "answer": 26,
+            "feedback": "A higher speed gives a larger force."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "station-teeth",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.vibration-balance"],
+          "prompt": "A wheel with 60 teeth sits on the shaft. A sensor gives one pulse for each tooth. The shaft turns 6 times a second. How many pulses come in a second?",
+          "answer": 360,
+          "hints": [
+            {
+              "text": "How many teeth pass in one turn?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$60 \\times 6 = 360$ pulses a second.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "You divided."
+            },
+            {
+              "answer": 21600,
+              "feedback": "This is in one minute."
+            }
+          ]
+        },
+        {
+          "id": "station-floor",
+          "type": "choice",
+          "skills": ["engineering.mechanical.vibration-balance"],
+          "prompt": "The floor under the station swings by itself 6.5 times a second. The rotor turns 6 times a second. What do you tell the engineers of the building?",
+          "options": [
+            {
+              "id": "a",
+              "text": "All is well, because 6 and 6.5 are not the same.",
+              "feedback": "Near the natural frequency, the swing is already large."
+            },
+            {
+              "id": "b",
+              "text": "Make the floor a bit softer.",
+              "feedback": "Then its frequency falls, and may meet exactly 6."
+            },
+            {
+              "id": "c",
+              "text": "Make the floor much stiffer than it is."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which way leads *away* from 6, and not through it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "So close together, even a small force makes a large swing. With a much stiffer floor, the rotor never meets the beat of the floor, not even while it speeds up or runs too fast.",
+          "difficulty": 3.7,
+          "sources": ["siemens"]
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Meets the other disciplines",
+      "body": "You received three things. The task, 50 MW for 6 hours, came from “Think like an engineer”. It sets how large the machine is. The gap of 0.30 mm in the bearing came from “Drawings, tolerances and models”. The rotor of 110,000 kg comes from “Motors, generators and power”. You hand on two.\n\n- *26 kN, 6 times a second*, go to “Structures that stand”. The floor must not swing at that rate.\n- *360 pulses a second*, from a wheel with 60 teeth, go to “Embedded systems”. With them, the computer knows the speed.\n\nWe left out the push of the water and the pull of the magnets on the rotor. In a real station, they can shake it, too."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, a rotor shakes, and nobody knows why. You find its heavy spot with one trial weight."
+    }
+  ]
+}

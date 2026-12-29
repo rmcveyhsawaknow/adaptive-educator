@@ -198,7 +198,7 @@ export const TRADES = {
     movable: true,
     needs: {
       gear: ['safety-glasses', 'work-gloves'],
-      why: 'Refrigerant that sprays out freezes skin and eyes.',
+      why: 'Refrigerant that sprays out can freeze your eyes, and the fins have sharp edges. Work gloves do not protect you from refrigerant.',
     },
   },
   'air-thermometer': {
@@ -734,11 +734,12 @@ export function simulateTrades(world: World): void {
           [
             studs ? `${studs} of ${STUDS} studs in place` : 'no studs in it yet',
             ...(is('fastened') ? ['screwed together'] : []),
-            `the edge of a 4-foot panel would lie ${panelFits(spacing) ? 'on the middle of a stud' : spacing < 16 ? 'past the last stud' : 'between two studs'}`,
+            // Whether the edge of a panel has a stud behind it is for the learner to find out.
+            `the marks for the studs are at ${listed(Array.from({ length: STUDS }, (_, i) => rounded(i * spacing)))} inches, and a 4-foot panel reaches from 0 to 48`,
           ].join(', '),
         )
       } else if (equipment === 'car-battery') {
-        world.setNote(id, has(id, 'corroded') ? 'a white crust covers the posts' : 'the posts are clean')
+        world.setNote(id, has(id, 'corroded') ? 'something white sits on the posts' : 'the posts are clean')
       } else if (equipment === 'ignition-key') {
         const { crank } = start()
         world.setValue(id, 'crank', crank)
@@ -750,6 +751,9 @@ export function simulateTrades(world: World): void {
   showWork()
   world.addEffect(() => void showWork())
 }
+
+const rounded = (value: number) => Math.round(value * 10) / 10
+const listed = (items: number[]) => `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`
 
 /** As a person reads it off a tape. */
 const sixteenth = (value: number) => inches(Math.round(value * 16) / 16)

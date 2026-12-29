@@ -105,6 +105,7 @@ function translate(tex: string): string {
     [/\\rightarrow/g, ' gives '],
     [/\\mid(?![a-z])/g, ' given '],
     [/\\infty/g, ' infinity '],
+    [/\\square(?![a-z])|□/g, ' an empty box '],
     [/\\langle/g, ' the vector '],
     [/\\rangle/g, ' '],
     [/\\(pi|lambda|theta)(?![a-z])/g, ' $1 '],

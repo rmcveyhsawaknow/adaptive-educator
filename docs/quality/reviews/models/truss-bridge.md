@@ -1,0 +1,43 @@
+# Review of the study model Truss bridge
+
+- Verdict: changes needed
+- Fingerprint: b880a61cab351801
+- Reviewed: 2026-12-29
+- Reviewer: a second agent that did not make the model, for the course of #660
+
+## Points
+
+Tick a point only after checking it yourself. If one does not apply, tick it and say why.
+
+- [x] The name and description of every part match their source. The shapes are our own design, and `simplifies` says so
+- [x] The text of every step matches its source, and the picture shows what the text says
+- [x] Every fact, number, setting and reading was checked. One sentence of a fact was changed after the last look, to the wording the reviewer asked for
+- [ ] Every quote is on its page, word for word. The glossary of Texas gave the reviewer only paraphrases that agree. The author read its quotes through a reader that gives extracts
+- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. No drawing could be opened, only written definitions
+- [x] Each part moves the right way, and in the right order. From the script, its tests and still pictures
+- [x] Every difference that could mislead is listed in `simplifies`
+- [x] The words of each view and part say what a person would see
+- [x] All three views and every step were looked at on the low, medium and high tier
+
+## Compared with
+
+| Picture or drawing                                                                                                                      | What was compared                                                           |
+| --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [TxDOT, glossary of metal truss bridges](https://ftp.txdot.gov/pub/txdot-info/env/historic-bridges/metal-truss/glossary.pdf), text only | Chords, end posts, verticals, diagonals, floor beams, stringers and portals |
+| [Steel Bridge Design Handbook, volume 4](https://rosap.ntl.bts.gov/view/dot/49743/dot_49743_DS1.pdf), text only                         | Portals, bearings, and members that are pulled or pushed                    |
+
+## Found and fixed
+
+| Place              | What was wrong                                                                                              | Level     | Fixed in |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- | --------- | -------- |
+| Step `beams-share` | The truck stands in its lane, but the arrows count it in the middle, and the text did not say so            | Fix first | #660     |
+| Bearings           | Their source did not speak of bearings that slide or let a bridge grow                                      | Fix first | #660     |
+| Second fact        | It said that all verticals are pushed. The outermost ones are pulled when they carry load                   | Fix first | #660     |
+| End floor beams    | They ran into the stone of the abutments                                                                    | Improve   | #660     |
+| Deck               | A gap of 1 m was left at both ends of the road                                                              | Improve   | #660     |
+| `simplifies`       | Longer real trucks, forces that change while a truck drives, and wind arrows in the cutaway were not listed | Improve   | #660     |
+
+## Not checked
+
+- Any photo or drawing of a real truss bridge. A person who can open one should compare it.
+- A look by a structural engineer.

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-warm-river",
+  "title": "How much should the plant give?",
+  "industry": "energy-utilities",
+  "skills": ["engineering.mechanical.heat-cycles"],
+  "scenario": "It is a dry summer, and the river is low. A power plant takes in 1,000 MW of heat. 40% of it becomes electric power, and the rest goes into the river. The river can take no more than 420 MW today, or the fish suffer.",
+  "input": {
+    "ask": "How far do you turn the plant down?",
+    "options": [
+      {
+        "label": "Not at all",
+        "result": 600,
+        "familiar": 400,
+        "says": "The river gets too warm, and the plant breaks its permit."
+      },
+      {
+        "label": "To 70% of full load",
+        "result": 420,
+        "familiar": 280,
+        "says": "The river can take this heat, and the grid still gets most of its power."
+      },
+      {
+        "label": "To half load",
+        "result": 300,
+        "familiar": 200,
+        "says": "The fish are safe, but the grid is short of power that it could have had."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Heat to expect in the river",
+    "unit": "MW"
+  },
+  "method": {
+    "name": "Count the heat that leaves",
+    "about": "What does not become work must leave, and here it goes into the river."
+  },
+  "familiar": {
+    "name": "Take it to be like the power",
+    "about": "As much heat goes into the river as power goes into the grid."
+  },
+  "leavesOut": [
+    "At part load, the efficiency falls a bit.",
+    "A cooling tower would spare the river, but it uses up water.",
+    "Permits often limit the temperature of the river as well."
+  ],
+  "numbers": "made-up"
+}

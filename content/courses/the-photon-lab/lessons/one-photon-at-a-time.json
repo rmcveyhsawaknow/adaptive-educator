@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-photon-at-a-time",
+  "title": "One photon at a time",
+  "summary": "Predict what a single photon does at a splitter, and tell it from weak laser light.",
+  "skills": ["science.quantum.single-photons"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-half",
+        "type": "choice",
+        "skills": ["science.quantum.single-photons"],
+        "prompt": "A qubit is in an even mix. You measure it once. What do you get?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a value between 0 and 1",
+            "feedback": "A single result is never in between."
+          },
+          {
+            "id": "b",
+            "text": "0 or 1"
+          },
+          {
+            "id": "c",
+            "text": "both values at once",
+            "feedback": "One measurement gives one result."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many results does one measurement give?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One measurement gives one of the two results. Only many of them show the chances.",
+        "difficulty": 2.7,
+        "sources": ["pauli"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Turn down the light",
+      "body": "You turn down a lamp further and further. What happens at the very end? Does the light get weaker without a limit, or is there a smallest piece?"
+    },
+    {
+      "id": "piece",
+      "type": "text",
+      "title": "The smallest piece",
+      "body": "There is a smallest piece: the **photon**. A detector never finds half of one. It *clicks*, or it does not. In the best detectors, a photon that arrives gives a short pulse of voltage that a counter can count.",
+      "sources": ["detectors"]
+    },
+    {
+      "id": "split",
+      "type": "image",
+      "title": "At a splitter",
+      "image": {
+        "src": "media/one-splitter.svg",
+        "alt": "A photon flies to a glass cube with a diagonal line. One way leads on to detector 1, the other up to detector 2. Each gets half."
+      },
+      "body": "A **splitter** is a half mirror. Half of the light goes through it, and half is turned aside. What does one photon do there? It clicks at detector 1 *or* at detector 2, each in half of the cases, and never at both. So it does not split into two smaller photons.",
+      "sources": ["tutorial"]
+    },
+    {
+      "id": "test",
+      "type": "text",
+      "title": "A test for the source",
+      "body": "This is also the test for a source. Send one flash after another. With single photons, both detectors never click in the same flash. If they do, there was more than one photon. Real detectors sometimes click without any photon, so a few pairs are normal even with a good source.",
+      "sources": ["wheeler", "quantum-keys"]
+    },
+    {
+      "id": "dim",
+      "type": "text",
+      "title": "A weak laser is different",
+      "body": "Can’t you just use a very weak laser? Not quite. Its flashes hold a number of photons by chance. Say that there is one photon *on average*. Then 37% of the flashes are empty, 37% hold one, and 26% hold two or more. With a weaker laser, double photons get rare, but most flashes are empty.",
+      "sources": ["quantum-keys"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A source sends 2,000 single photons to a splitter. Detector 1 clicks 1,030 times, and detector 2 clicks 970 times. Is the splitter uneven?",
+      "work": [
+        "The share of detector 1 is 1,030 ÷ 2,000 = 51.5%.",
+        "The margin is at most about 1 ÷ √2,000 = 2.2%.",
+        "51.5% is within 50% ± 2.2%."
+      ],
+      "answer": "These counts give no reason to think so.",
+      "sources": ["proportion"]
+    },
+    {
+      "id": "safety",
+      "type": "text",
+      "title": "Light that you can’t see",
+      "body": "A word on safety. In many labs, the laser light can’t be seen, and it can still harm your eyes, even as a reflection. So people there wear goggles made for the wavelength and the power of *their* laser. In our lab, you put them on *before* you switch the source on. Even with goggles, never look into the beam. Only trained people work there, and a laser safety officer sets the rules.",
+      "sources": ["laser-classes", "laser-manual"]
+    },
+    {
+      "id": "try-both",
+      "type": "check",
+      "title": "What kind of source?",
+      "item": {
+        "id": "both-click",
+        "type": "choice",
+        "skills": ["science.quantum.single-photons"],
+        "prompt": "A source sends 10,000 flashes to a splitter. In 300 of them, both detectors click. The detectors hardly ever click by mistake. What do you say about the source?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It sends single photons.",
+            "feedback": "A few pairs could be false clicks, but not 300."
+          },
+          {
+            "id": "b",
+            "text": "Some of its flashes hold more than one photon."
+          },
+          {
+            "id": "c",
+            "text": "It sends photons that split in half at the glass cube.",
+            "feedback": "A photon never gives half a click."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many photons do two clicks need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two clicks need two photons.",
+        "difficulty": 3.2,
+        "sources": ["wheeler"]
+      },
+      "others": [
+        {
+          "id": "both-easy",
+          "type": "choice",
+          "skills": ["science.quantum.single-photons"],
+          "prompt": "One photon flies to a splitter. What can happen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One of the two detectors clicks."
+            },
+            {
+              "id": "b",
+              "text": "Both click, but more weakly.",
+              "feedback": "There are no half clicks."
+            },
+            {
+              "id": "c",
+              "text": "Neither clicks, because it is cut in two.",
+              "feedback": "It is never cut in two."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Can a photon be found in two places?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All of the photon is found in one place.",
+          "difficulty": 2.7,
+          "sources": ["tutorial"]
+        },
+        {
+          "id": "both-hard",
+          "type": "choice",
+          "skills": ["science.quantum.single-photons"],
+          "prompt": "P and Q send 1,000 flashes each to a splitter with two detectors. With P, 370 flashes give no click, and the rest give one. With Q, 370 give no click, and 170 give two. Which is the weak laser?",
+          "options": [
+            {
+              "id": "a",
+              "text": "P, because it has empty flashes",
+              "feedback": "A source of single photons can lose some of them, too."
+            },
+            {
+              "id": "b",
+              "text": "It can’t be said, as both have 370 empty flashes.",
+              "feedback": "Look at the flashes with two clicks."
+            },
+            {
+              "id": "c",
+              "text": "Q, because it gives two clicks at once"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can a source of single photons never do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two clicks need two photons, and a weak laser sends them at times. Empty flashes prove nothing: P may just lose photons on the way.",
+          "difficulty": 3.7,
+          "sources": ["quantum-keys"]
+        }
+      ]
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "Count them",
+      "item": {
+        "id": "chain-count",
+        "type": "numeric",
+        "skills": ["science.quantum.single-photons"],
+        "prompt": "A splitter sends half of the photons on to a second splitter, which again halves them. 6,000 single photons start. How many reach *each* of the two detectors behind the second splitter, on average?",
+        "answer": 1500,
+        "unit": "photons",
+        "hints": [
+          {
+            "text": "Halve once for each splitter.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Half of 6,000 are 3,000, and half of these are 1,500.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 3000,
+            "feedback": "There is a second splitter."
+          },
+          {
+            "answer": 2000,
+            "feedback": "There are three detectors, but they do not get the same share."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "chain-easy",
+          "type": "numeric",
+          "skills": ["science.quantum.single-photons"],
+          "prompt": "4,000 single photons fly to a splitter. About how many clicks does detector 2 count?",
+          "answer": 2000,
+          "unit": "clicks",
+          "hints": [
+            {
+              "text": "What share goes to each detector?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Half of them go each way.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 4000,
+              "feedback": "Only half of them go to detector 2."
+            },
+            {
+              "answer": 1000,
+              "feedback": "There is only one splitter."
+            }
+          ]
+        },
+        {
+          "id": "chain-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.single-photons"],
+          "prompt": "A splitter sends 30% to detector 2, and the rest to detector 1. But detector 1 misses 20% of the photons. How many clicks does it count from 5,000 photons, on average?",
+          "answer": 2800,
+          "unit": "clicks",
+          "hints": [
+            {
+              "text": "How many arrive? How many of these are caught?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "70% of 5,000 are 3,500. It catches 80% of these, or 2,800.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 3500,
+              "feedback": "It misses 20% of these."
+            },
+            {
+              "answer": 700,
+              "feedback": "These are the ones that it misses."
+            },
+            {
+              "answer": 1500,
+              "feedback": "These go to detector 2."
+            },
+            {
+              "answer": 1200,
+              "feedback": "You took the 30% that go to detector 2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Whole pieces",
+      "body": "A photon can’t be cut in half. Name something else that comes only in whole pieces, and something that does not."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Two paths at once”. A photon on two paths does something that no ball can do."
+    }
+  ]
+}

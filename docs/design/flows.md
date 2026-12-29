@@ -129,7 +129,7 @@ Route: `placement`. One subject is checked now and a plan follows straight away.
 
 - `#placement` lists the subjects that have a check, with the next one on top: one that was begun, or else reading first. `#placement=<subject>` runs it. A subject without a check says so and starts at the grade.
 - Skipping is always possible and costs nothing. The plan then starts at the grade and offers the checks one a day.
-- Questions are read aloud by themselves unless the learner turns it off. Items that measure reading are not.
+- Questions are read aloud by themselves unless the learner turns it off. Items that measure reading are not. For first words, only what to do is read.
 - Pause is on every question. Kindergarten to grade 2 are offered a break after every five.
 - A question whose picture does not load is replaced and does not count. After three in a row the check stops and can be carried on later.
 - Without a voice on the device, the check asks whether someone is reading to the learner. Those answers count as read aloud.

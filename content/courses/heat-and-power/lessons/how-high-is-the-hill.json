@@ -1,0 +1,338 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-high-is-the-hill",
+  "title": "How high is the hill?",
+  "summary": "Find the best COP that nature allows, and heat a house with cold air.",
+  "skills": ["engineering.mechanical.refrigeration"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cop",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.refrigeration"],
+        "prompt": "The refrigerant carries 390 kJ/kg after the evaporator, 430 after the compressor, and 230 after the condenser. How large is the COP?",
+        "answer": 4,
+        "hints": [
+          {
+            "text": "The valve does not change $h$.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Heat: $390 - 230 = 160$ kJ. Work: $430 - 390 = 40$ kJ. $160 \\div 40 = 4$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "You took the heat that the condenser gives away."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Heat from cold air",
+      "body": "It is freezing outside. A machine takes heat *out of this cold air*, and warms your living room with it. This sounds like a joke. But it is a real way to heat a home."
+    },
+    {
+      "id": "hill",
+      "type": "math",
+      "title": "The limit, backward",
+      "tex": "\\text{COP}_{\\text{max}} = \\frac{T_C}{T_H - T_C}",
+      "spoken": "C O P max equals T C over, T H minus T C.",
+      "body": "Remember the limit of the heat engine. A refrigerator is a heat engine that runs backward, so it has a limit, too. Think of a hill. $T_H - T_C$ is its height. The higher the hill, the more work each unit of heat needs. Again, take kelvin.",
+      "sources": ["cop"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A refrigerator holds 4 °C in a kitchen of 24 °C. What is the best COP that nature allows?",
+      "work": ["$T_C = 277$ K and $T_H = 297$ K.", "$277 \\div 20 = 13.9$."],
+      "answer": "13.9. Real ones reach far less. One reason: the refrigerant must be colder than the food, and hotter than the kitchen. Its hill is higher than ours."
+    },
+    {
+      "id": "try-hill",
+      "type": "check",
+      "title": "How steep is it?",
+      "item": {
+        "id": "hill-freezer",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.refrigeration"],
+        "prompt": "A freezer holds −13 °C in a room of 27 °C. What is the best COP that nature allows?",
+        "answer": 6.5,
+        "hints": [
+          {
+            "text": "Add 273 to both temperatures first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$T_C = 260$ K, and the hill is 40 K high. $260 \\div 40 = 6.5$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 7.5,
+            "feedback": "This is $T_H$ over the difference. It counts for heating."
+          },
+          {
+            "answer": -0.325,
+            "feedback": "You took degrees Celsius. Count from absolute zero."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "hill-easy",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.refrigeration"],
+          "prompt": "A cooler works between 280 K and 300 K. What is the best COP that nature allows?",
+          "answer": 14,
+          "hints": [
+            {
+              "text": "The cold side divided by the difference.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$280 \\div 20 = 14$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 15,
+              "feedback": "Take the *cold* side on top."
+            }
+          ]
+        },
+        {
+          "id": "hill-lab",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.refrigeration"],
+          "prompt": "A laboratory cools a sample to 3 K, and gives the heat to a room of 300 K. How many joules of work does each joule of heat need at least?",
+          "answer": 99,
+          "unit": "J",
+          "hints": [
+            {
+              "text": "Work divided by heat is 1 over the COP.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\text{COP} = 3 \\div 297$, so each joule needs $297 \\div 3 = 99$ J. Close to absolute zero, the hill gets terribly steep.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 0.01,
+              "feedback": "This is the COP. The question asks for the work."
+            },
+            {
+              "answer": 100,
+              "feedback": "Take the height of the hill, 297 K, and not $T_H$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-pump",
+      "type": "text",
+      "title": "The same machine, the other side",
+      "body": "Now use the *warm* side. Put the cold coil outdoors and the warm coil in the room. This is a **heat pump**. The work also ends up in the room, so for heating, the COP counts $Q_{\\text{hot}}$. It is larger by exactly 1. The Department of Energy says that such a machine can deliver up to three times as much heat as the electric energy it uses. An electric heater only gives back what it takes.",
+      "sources": ["pump", "cop"]
+    },
+    {
+      "id": "try-pump",
+      "type": "check",
+      "title": "Heat a house",
+      "item": {
+        "id": "pump-power",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.refrigeration"],
+        "prompt": "A house needs 9 kW of heat. A heat pump gives 3 units of heat for each unit of electric energy. How many kilowatts of heat does it take from the cold air outside?",
+        "answer": 6,
+        "unit": "kW",
+        "hints": [
+          {
+            "text": "First find the electric power.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It uses $9 \\div 3 = 3$ kW of electric power. The other 6 kW come from the air.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "This is the electric power."
+          },
+          {
+            "answer": 9,
+            "feedback": "A part of the 9 kW is the work."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "pump-cop",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.refrigeration"],
+          "prompt": "A heat pump gives 8 kW of heat to a room, and uses 2 kW of electric power. How large is its COP for heating?",
+          "answer": 4,
+          "hints": [
+            {
+              "text": "Heat for the room, divided by the work.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$8 \\div 2 = 4$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "For heating, all of the 8 kW count."
+            }
+          ]
+        },
+        {
+          "id": "pump-fuel",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.refrigeration"],
+          "prompt": "A gas plant turns 45% of its heat into electricity. This drives heat pumps that give 3 units of heat for each unit of electricity. How many units of heat reach the homes for 100 units of heat from the gas? Leave out losses in the lines.",
+          "answer": 135,
+          "hints": [
+            {
+              "text": "How many units of electricity are there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$45 \\times 3 = 135$ units. A gas furnace in the house could never give more than 100.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 48,
+              "feedback": "Multiply. Do not add."
+            },
+            {
+              "answer": 165,
+              "feedback": "You took the 55 units that the plant loses."
+            },
+            {
+              "answer": 300,
+              "feedback": "First, the plant loses 55 of the 100 units."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lower-hill",
+      "type": "text",
+      "title": "A lower hill",
+      "body": "So how do you save power? The formula says it: make the hill lower. Heat with large, lukewarm surfaces such as a floor of 35 °C, and not with a small radiator of 60 °C. Take the heat from the ground, which is warmer than the winter air. Keep the coils clean and large, because a good heat exchanger needs only a small difference.",
+      "sources": ["cop"]
+    },
+    {
+      "id": "try-floor",
+      "type": "check",
+      "title": "Make the hill lower",
+      "item": {
+        "id": "floor-gain",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.refrigeration"],
+        "prompt": "A heat pump takes its heat from the ground at 280 K. For the floor it must reach 308 K, and for old radiators 333 K. For heating, the limit is $T_H \\div (T_H - T_C)$. How large is the limit for the *floor*?",
+        "answer": 11,
+        "hints": [
+          {
+            "text": "How high is the hill to 308 K?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$308 \\div 28 = 11$. For the radiators, it is only $333 \\div 53 = 6.3$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 6.3,
+            "feedback": "This is for the radiators."
+          },
+          {
+            "answer": 10,
+            "feedback": "For heating, take $T_H$ on top."
+          }
+        ],
+        "tolerance": 0.01
+      },
+      "others": [
+        {
+          "id": "floor-which",
+          "type": "choice",
+          "skills": ["engineering.mechanical.refrigeration"],
+          "prompt": "Which of these makes the work of a heat pump easier?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a hotter radiator",
+              "feedback": "It must then lift the heat higher."
+            },
+            {
+              "id": "b",
+              "text": "a colder night",
+              "feedback": "The hill gets higher."
+            },
+            {
+              "id": "c",
+              "text": "a warmer source of heat"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What makes the hill lower?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The closer the two temperatures are, the less work it takes.",
+          "difficulty": 2.7,
+          "sources": ["cop"]
+        },
+        {
+          "id": "floor-coil",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.refrigeration"],
+          "prompt": "A freezer works between coils of 250 K and 312.5 K. Larger coils would bring them to 255 K and 306 K. By which factor does the best possible COP get larger?",
+          "answer": 1.25,
+          "hints": [
+            {
+              "text": "Work out both limits.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$250 \\div 62.5 = 4$. $255 \\div 51 = 5$. $5 \\div 4 = 1.25$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "This is the new limit. Compare it with the old one."
+            },
+            {
+              "answer": 4,
+              "feedback": "This is the old limit. Compare the new one with it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Meets the other disciplines",
+      "body": "Now your cooler takes its place in the power station. **Electrical** engineers gave you 1.08 MW of heat from their motor. You turned it into 25.8 kg of water each second, and into 48 m² of tubes. In “Pipes, pumps and turbines”, **fluids** engineers must now pump this water. And **civil** engineers know what grows in it. In dams on the Colorado River, small mussels settle in the cooling systems of the generators. The generators can then get too hot and have to stop.",
+      "sources": ["mussel"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Show what you can do”. Nine questions, and one task at the heat exchanger."
+    }
+  ]
+}
