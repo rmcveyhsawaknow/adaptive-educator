@@ -246,7 +246,21 @@ const procedureStepSchema = z.strictObject({
     .boolean()
     .optional()
     .describe(
-      'What the step put in place or set has to be so at the end, too, such as the number of counters in a box. For place, connect and set. What is set on a bar chart, a graph board, a tile grid, a grid board, a row, a timeline or a gallery wall stays by itself, unless a later step changes it or this is false',
+      'What the step put in place, put on, switched or set has to be so at the end, too, such as the number of counters in a box or a breaker that is off. With until, what it showed has to count at the end. What is set on a bar chart, a graph board, a tile grid, a grid board, a row, a timeline or a gallery wall stays by itself, unless a later step changes it or this is false',
+    ),
+  until: z
+    .array(id)
+    .min(1)
+    .refine(uniqueValues, 'The same thing is listed twice')
+    .optional()
+    .describe(
+      'What the step showed counts only until one of these things is changed, such as a zero test until the breaker is switched. For measure, inspect and use. It works together with stays, or with a require-before hazard that asks for the step',
+    ),
+  critical: z
+    .boolean()
+    .optional()
+    .describe(
+      'Only in a practical task of an assessment. Without this step the assessment is not passed, whatever the points',
     ),
 })
 

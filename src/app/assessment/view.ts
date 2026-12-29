@@ -1,6 +1,6 @@
 // The screens of an assessment: start, questions, blanks, result and review (docs/design/flows.md, 10).
 import type { Item } from '../../schema/content.ts'
-import { button, el, loading, progress, type Child } from '../../ui'
+import { button, el, loading, note, progress, type Child } from '../../ui'
 import type { Narrator } from '../narrator.ts'
 import { aloudOf, givesPrompt, itemWords, type Aloud } from '../text/item-words.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
@@ -69,6 +69,27 @@ function defaultResult(result: AssessmentResult): ResultScreen {
     title: passed ? 'You can do this' : 'Not there yet',
     body: [el('p', {}, `${points(earned)} of ${points(possible)} points`)],
     words: `${passed ? 'You can do this.' : 'Not there yet.'} ${points(earned)} of ${points(possible)} points.`,
+  }
+}
+
+/** Says which critical steps are missing, whatever else the result says. */
+export function withCritical(
+  { critical }: Pick<AssessmentResult, 'critical'>,
+  screen: ResultScreen,
+): ResultScreen {
+  if (!critical) return screen
+  const lead =
+    critical.length > 1
+      ? 'You need these steps to pass. They were missing or not safe:'
+      : 'You need this step to pass. It was missing or not safe:'
+  const steps = critical.map(({ instruction }) => instruction)
+  return {
+    ...screen,
+    ...(screen.words && { words: [screen.words, lead, ...steps.map(speakable)].join(' ') }),
+    body: [
+      ...screen.body,
+      note('info', lead, el('ul', {}, ...steps.map((step) => el('li', {}, ...inlineMarkdown(step))))),
+    ],
   }
 }
 
@@ -341,13 +362,15 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
       body,
       words,
       actions: more = [],
-    } = await Promise.resolve(made).catch((error: unknown): ResultScreen => {
-      console.error(error)
-      return {
-        title: 'All done',
-        body: [el('p', {}, 'We could not show your result. Your answers are saved.')],
-      }
-    })
+    } = await Promise.resolve(made)
+      .then((screen) => withCritical(result, screen))
+      .catch((error: unknown): ResultScreen => {
+        console.error(error)
+        return {
+          title: 'All done',
+          body: [el('p', {}, 'We could not show your result. Your answers are saved.')],
+        }
+      })
     if (closed) return
     if (words && narrate()) narrator?.play({ words })
     show(

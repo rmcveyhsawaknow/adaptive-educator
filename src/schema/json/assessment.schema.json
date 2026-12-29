@@ -276,8 +276,8 @@
             "goal": { "$ref": "#/definitions/__schema3" },
             "materials": { "$ref": "#/definitions/__schema50" },
             "stages": { "$ref": "#/definitions/__schema55" },
-            "hazards": { "$ref": "#/definitions/__schema73" },
-            "type": { "$ref": "#/definitions/__schema79" }
+            "hazards": { "$ref": "#/definitions/__schema75" },
+            "type": { "$ref": "#/definitions/__schema81" }
           },
           "required": [
             "id",
@@ -599,8 +599,16 @@
           "allOf": [{ "$ref": "#/definitions/__schema71" }]
         },
         "stays": {
-          "description": "What the step put in place or set has to be so at the end, too, such as the number of counters in a box. For place, connect and set. What is set on a bar chart, a graph board, a tile grid, a grid board, a row, a timeline or a gallery wall stays by itself, unless a later step changes it or this is false",
+          "description": "What the step put in place, put on, switched or set has to be so at the end, too, such as the number of counters in a box or a breaker that is off. With until, what it showed has to count at the end. What is set on a bar chart, a graph board, a tile grid, a grid board, a row, a timeline or a gallery wall stays by itself, unless a later step changes it or this is false",
           "allOf": [{ "$ref": "#/definitions/__schema72" }]
+        },
+        "until": {
+          "description": "What the step showed counts only until one of these things is changed, such as a zero test until the breaker is switched. For measure, inspect and use. It works together with stays, or with a require-before hazard that asks for the step",
+          "allOf": [{ "$ref": "#/definitions/__schema73" }]
+        },
+        "critical": {
+          "description": "Only in a practical task of an assessment. Without this step the assessment is not passed, whatever the points",
+          "allOf": [{ "$ref": "#/definitions/__schema74" }]
         }
       },
       "required": ["id", "instruction", "action", "target", "check"],
@@ -673,8 +681,10 @@
     "__schema70": { "type": "boolean" },
     "__schema71": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema1" } },
     "__schema72": { "type": "boolean" },
-    "__schema73": { "type": "array", "items": { "$ref": "#/definitions/__schema74" } },
-    "__schema74": {
+    "__schema73": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema1" } },
+    "__schema74": { "type": "boolean" },
+    "__schema75": { "type": "array", "items": { "$ref": "#/definitions/__schema76" } },
+    "__schema76": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
@@ -690,7 +700,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema75" },
+                "type": { "$ref": "#/definitions/__schema77" },
                 "step": { "$ref": "#/definitions/__schema1" },
                 "before": { "$ref": "#/definitions/__schema1" }
               },
@@ -701,7 +711,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema76" },
+                "type": { "$ref": "#/definitions/__schema78" },
                 "action": { "$ref": "#/definitions/__schema58" },
                 "target": { "$ref": "#/definitions/__schema1" }
               },
@@ -712,10 +722,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema77" },
+                "type": { "$ref": "#/definitions/__schema79" },
                 "target": { "$ref": "#/definitions/__schema1" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "max": { "$ref": "#/definitions/__schema78" }
+                "max": { "$ref": "#/definitions/__schema80" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -727,10 +737,10 @@
       "required": ["id", "name", "severity", "teaching", "rule"],
       "additionalProperties": false
     },
-    "__schema75": { "type": "string", "const": "require-before" },
-    "__schema76": { "type": "string", "const": "forbid" },
-    "__schema77": { "type": "string", "const": "limit" },
-    "__schema78": { "type": "number" },
-    "__schema79": { "type": "string", "const": "task" }
+    "__schema77": { "type": "string", "const": "require-before" },
+    "__schema78": { "type": "string", "const": "forbid" },
+    "__schema79": { "type": "string", "const": "limit" },
+    "__schema80": { "type": "number" },
+    "__schema81": { "type": "string", "const": "task" }
   }
 }
