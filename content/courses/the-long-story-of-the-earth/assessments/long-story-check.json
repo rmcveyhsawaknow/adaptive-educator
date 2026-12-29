@@ -65,37 +65,6 @@
       "difficulty": 2.0
     },
     {
-      "id": "check-lines",
-      "type": "choice",
-      "skills": ["science.earth.big-bang"],
-      "prompt": "In the light of galaxy 1, the dark lines have moved a little toward red. In the light of galaxy 2, they have moved a lot. What does this tell?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Galaxy 2 is hotter.",
-          "feedback": "The place of the lines is about movement."
-        },
-        {
-          "id": "b",
-          "text": "Galaxy 2 moves away faster."
-        },
-        {
-          "id": "c",
-          "text": "Galaxy 2 comes toward us.",
-          "feedback": "Then the lines would move toward blue."
-        }
-      ],
-      "answer": "b",
-      "hints": [
-        {
-          "text": "What stretches the waves more?",
-          "cost": 0.25
-        }
-      ],
-      "explanation": "The larger the shift toward red, the faster a galaxy moves away.",
-      "difficulty": 1.55
-    },
-    {
       "id": "check-three",
       "type": "multi",
       "skills": ["science.earth.big-bang"],
@@ -132,13 +101,14 @@
         }
       ],
       "explanation": "Matter, motion and light tell the same story.",
-      "difficulty": 2.45
+      "difficulty": 2.45,
+      "sources": ["mather"]
     },
     {
       "id": "check-glow",
       "type": "choice",
       "skills": ["science.earth.big-bang"],
-      "prompt": "The first light of the universe came from gas that was thousands of degrees hot. Why does it look so cold today, only 2.7 degrees above absolute zero?",
+      "prompt": "The first light of the universe came from gas that was thousands of degrees hot. Why does it look so cold today, only 2.7 °C above absolute zero?",
       "options": [
         {
           "id": "a",
@@ -163,7 +133,40 @@
         }
       ],
       "explanation": "Stretched waves carry less energy. So the glow looks like the light of something very cold.",
-      "difficulty": 2.0
+      "difficulty": 2.0,
+      "sources": ["cobe", "hubble-shift"]
+    },
+    {
+      "id": "check-old-gas",
+      "type": "choice",
+      "skills": ["science.earth.big-bang"],
+      "prompt": "A cloud of gas has hardly any elements that were made in stars. What is it made of, by mass?",
+      "options": [
+        {
+          "id": "a",
+          "text": "about half iron and half oxygen",
+          "feedback": "Stars made these two, much later."
+        },
+        {
+          "id": "b",
+          "text": "about one quarter hydrogen and three quarters helium",
+          "feedback": "It is the other way around."
+        },
+        {
+          "id": "c",
+          "text": "about three quarters hydrogen and one quarter helium"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which two elements did the first minutes leave, and which one more of?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "This is the mix that the first minutes left.",
+      "difficulty": 1.55,
+      "sources": ["hubble-bang"]
     },
     {
       "id": "check-not-place",
@@ -189,7 +192,7 @@
       "answer": "c",
       "hints": [
         {
-          "text": "Does the growing universe have a center?",
+          "text": "Which part of space was dense and hot at the beginning?",
           "cost": 0.25
         }
       ],
@@ -198,24 +201,24 @@
       "sources": ["mather"]
     },
     {
-      "id": "check-year-25",
+      "id": "check-year-49",
       "type": "numeric",
       "skills": ["science.earth.orbit-rule"],
-      "prompt": "A body circles the Sun at an average distance of 25 AU. 25 × 25 × 25 = 15,625. How many years does one trip take?",
-      "answer": 125,
+      "prompt": "A body circles the Sun at an average distance of 49 AU. 49 × 49 × 49 = 117,649. How many years does one trip take?",
+      "answer": 343,
       "unit": "years",
       "hints": [
         {
-          "text": "Which number, multiplied by itself, gives 15,625? It lies between 120 and 130.",
+          "text": "Which number, multiplied by itself, gives 117,649? It ends in 3, and it is larger than 300.",
           "cost": 0.25
         }
       ],
-      "explanation": "125 × 125 = 15,625.",
+      "explanation": "343 × 343 = 117,649.",
       "difficulty": 2.0,
       "mistakes": [
         {
-          "answer": 75,
-          "feedback": "This is three times 25. You need the number that gives 15,625 when multiplied by itself."
+          "answer": 147,
+          "feedback": "This is three times 49. You need the number that gives 117,649 when multiplied by itself."
         }
       ]
     },
@@ -223,7 +226,7 @@
       "id": "check-slow",
       "type": "choice",
       "skills": ["science.earth.orbit-rule"],
-      "prompt": "On its long path, a comet needs 1 year for the half that is near the Sun, and 40 years for the half that is far away. Why?",
+      "prompt": "On its long path, a comet needs 10 years for the half that is near the Sun, and 40 years for the half that is far away. (Made-up numbers.) Why?",
       "options": [
         {
           "id": "a",
@@ -254,8 +257,8 @@
       "id": "check-comet-speed",
       "type": "numeric",
       "skills": ["science.earth.orbit-rule"],
-      "prompt": "At its nearest point, a comet is 1 AU from the Sun and moves at 40 km/s. At its farthest point, it is 25 AU away. How fast is it there?",
-      "answer": 1.6,
+      "prompt": "At its nearest point, a comet is 0.5 AU from the Sun and moves at 56 km/s. At its farthest point, it is 20 AU away. How fast is it there? (Made-up numbers.)",
+      "answer": 1.4,
       "unit": "km/s",
       "hints": [
         {
@@ -263,12 +266,12 @@
           "cost": 0.25
         }
       ],
-      "explanation": "1 × 40 = 40, and 40 ÷ 25 = 1.6.",
+      "explanation": "0.5 × 56 = 28, and 28 ÷ 20 = 1.4.",
       "difficulty": 2.0,
       "mistakes": [
         {
-          "answer": 1000,
-          "feedback": "Farther away means slower. Divide by 25."
+          "answer": 2.8,
+          "feedback": "You left out the nearest distance."
         }
       ]
     },
@@ -276,70 +279,67 @@
       "id": "check-moon-time",
       "type": "numeric",
       "skills": ["science.earth.orbit-rule"],
-      "prompt": "A planet has two moons. The inner one needs 9 hours for one trip. The outer one is 4 times as far from the center of the planet. How many hours does it need?",
-      "answer": 72,
+      "prompt": "A planet has two moons. The inner one needs 3 hours for one trip. The outer one is 16 times as far from the center of the planet. How many hours does it need? (Made-up numbers.)",
+      "answer": 192,
       "unit": "hours",
       "hints": [
         {
-          "text": "Cube the 4. Which number, multiplied by itself, gives this?",
+          "text": "Cube the 16. Which number, multiplied by itself, gives this?",
           "cost": 0.25
         }
       ],
-      "explanation": "4 × 4 × 4 = 64 = 8 × 8. So it needs 8 times as long: 8 × 9 = 72.",
+      "explanation": "16 × 16 × 16 = 4,096 = 64 × 64. So it needs 64 times as long: 64 × 3 = 192.",
       "difficulty": 2.45,
       "mistakes": [
         {
-          "answer": 36,
-          "feedback": "Four times as far does not mean four times as long."
+          "answer": 48,
+          "feedback": "16 times as far does not mean 16 times as long."
         }
       ]
     },
     {
-      "id": "check-limits",
-      "type": "choice",
+      "id": "check-farthest",
+      "type": "numeric",
       "skills": ["science.earth.orbit-rule"],
-      "prompt": "A comet came back 200 days later than the simple rules had said. What is the best explanation?",
-      "options": [
-        {
-          "id": "a",
-          "text": "The rules are wrong and must be thrown away.",
-          "feedback": "They still work very well for most bodies."
-        },
-        {
-          "id": "b",
-          "text": "The comet was tired after its long trip.",
-          "feedback": "A comet needs no strength to move on."
-        },
-        {
-          "id": "c",
-          "text": "The pull of a large planet changed its path."
-        }
-      ],
-      "answer": "c",
+      "prompt": "A comet needs 8 years for one trip around the Sun. At its nearest point, it is 1.5 AU away. How far away is it at its farthest point? First find its average distance. (Made-up numbers.)",
+      "answer": 6.5,
+      "unit": "AU",
       "hints": [
         {
-          "text": "What do the three rules leave out?",
+          "text": "Rule 3 gives the average distance. Nearest and farthest add up to twice the average.",
           "cost": 0.25
         }
       ],
-      "explanation": "The simple rules look only at the comet and the Sun. Large planets pull, too.",
-      "difficulty": 2.45
+      "explanation": "8 × 8 = 64 = 4 × 4 × 4, so the average is 4 AU. 2 × 4 − 1.5 = 6.5.",
+      "difficulty": 2.45,
+      "mistakes": [
+        {
+          "answer": 3.5,
+          "feedback": "Double the average first, and then take the nearest distance away."
+        }
+      ]
     },
     {
-      "id": "check-k40",
+      "id": "check-charcoal",
       "type": "numeric",
       "skills": ["science.earth.rock-ages"],
-      "prompt": "The half-life of potassium-40 is 1.25 billion years. In a crystal, 1/8 of it is left. How old is the crystal, in billion years?",
-      "answer": 3.75,
-      "unit": "billion years",
+      "prompt": "The half-life of carbon-14 is 5,730 years. In charcoal from an old fire, 1/16 of it is left. How old is the charcoal, in years?",
+      "answer": 22920,
+      "unit": "years",
       "hints": [
         {
-          "text": "How many times do you halve to get 1/8?",
+          "text": "How many times do you halve to get 1/16?",
           "cost": 0.25
         }
       ],
-      "explanation": "1/8 is three times half. 3 × 1.25 = 3.75.",
-      "difficulty": 2.0
+      "explanation": "1/16 is four times half. 4 × 5,730 = 22,920.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 91680,
+          "feedback": "You multiplied by 16. Count how many times you halve."
+        }
+      ]
     },
     {
       "id": "check-floor-speed",
@@ -348,9 +348,9 @@
       "prompt": "Look at the strip of sea floor. (Made-up numbers.) How fast has it moved, in cm a year? 10 km in a million years is 1 cm a year.",
       "image": {
         "src": "media/test-floor.svg",
-        "alt": "Made-up strip of sea floor. Ridge: age 0. At 800 km: 20 million years. 1,600 km: 40. 2,400 km: 60. 3,200 km: 80."
+        "alt": "Made-up strip of sea floor. Ridge: age 0. At 350 km: 10 million years. 700 km: 20. 1,050 km: 30. 1,400 km: 40."
       },
-      "answer": 4,
+      "answer": 3.5,
       "unit": "cm a year",
       "hints": [
         {
@@ -358,39 +358,46 @@
           "cost": 0.25
         }
       ],
-      "explanation": "800 km in 20 million years is 40 km in a million years, or 4 cm a year.",
-      "difficulty": 2.0
+      "explanation": "350 km in 10 million years is 35 km in a million years, or 3.5 cm a year.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 35,
+          "feedback": "This is in km in a million years. 10 km in a million years is 1 cm a year."
+        }
+      ]
     },
     {
-      "id": "check-land-old",
+      "id": "check-land-pattern",
       "type": "choice",
       "skills": ["science.earth.rock-ages"],
-      "prompt": "Why is some rock of the continents much older than any sea floor?",
+      "prompt": "Rocks in the middle of a continent are 3 billion years old. Toward the coast, they are 2 billion, then 1 billion, then 0.4 billion years old. (Made-up numbers.) What is the best explanation?",
       "options": [
         {
           "id": "a",
-          "text": "It is too light to sink into the mantle."
+          "text": "Strips of land were added to an old core, one after the other."
         },
         {
           "id": "b",
-          "text": "Continents formed long before the first sea.",
-          "feedback": "There was water very early on."
+          "text": "New rock forms in the middle and moves outward, as at a ridge in the sea.",
+          "feedback": "Then the middle would be the youngest part."
         },
         {
           "id": "c",
-          "text": "Rock on land is dried by the Sun, and dry rock lasts longer.",
-          "feedback": "Drying has nothing to do with it."
+          "text": "The coast is the oldest part, because the sea wears it down.",
+          "feedback": "The numbers say that it is the youngest."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "What happens at a trench, and to which rock?",
+          "text": "Which part was there first?",
           "cost": 0.25
         }
       ],
-      "explanation": "Light rock stays on top. Cold, dense sea floor goes down at the trenches.",
-      "difficulty": 1.55
+      "explanation": "The core is oldest, and each strip outside came later.",
+      "difficulty": 1.55,
+      "sources": ["terranes"]
     },
     {
       "id": "check-first-crust",
@@ -421,7 +428,8 @@
         }
       ],
       "explanation": "The Earth can’t be younger than a grain that formed on it. But it could be older.",
-      "difficulty": 2.0
+      "difficulty": 2.0,
+      "sources": ["zircon", "earth-age"]
     },
     {
       "id": "check-crater-plain",
@@ -458,12 +466,12 @@
       "id": "check-inside-task",
       "type": "task",
       "skills": ["science.earth.inside-engine"],
-      "prompt": "Show what drives the plates, and explain it.",
-      "explanation": "The old sea floor is cold and dense. It sinks into the hot mantle and pulls the rest of its plate along. The heat inside the Earth keeps the whole mantle turning.",
+      "prompt": "Show where new sea floor forms, and explain it.",
+      "explanation": "At a ridge, two plates move apart. Hot rock from below rises and melts in part. It fills the gap and becomes new sea floor.",
       "difficulty": 1.55,
       "points": 1,
-      "sources": ["forces"],
-      "goal": "Cut the model open, and set the step “A cool plate sinks”. Press Check. Then look closely at the part that *pulls the rest of its plate along*. Last, put the card that tells *why it sinks* on the chart “Why does it sink?”.",
+      "sources": ["nutshell"],
+      "goal": "Cut the model open, and set the step “Plates move apart.” Press Check. Then look closely at the place where *new sea floor forms*. Last, put the card that tells *why melted rock comes up there* on the chart “Why here?”",
       "materials": [
         {
           "id": "testglobe",
@@ -473,18 +481,18 @@
         },
         {
           "id": "t-why",
-          "name": "Chart “Why does it sink?”",
+          "name": "Chart “Why here?”",
           "equipment": "chart",
           "only": true
         },
         {
-          "id": "t-water",
-          "name": "Card “The weight of the sea water pushes it down”",
+          "id": "t-dive",
+          "name": "Card “A cold plate dives down here and pushes hot rock out”",
           "equipment": "card"
         },
         {
-          "id": "t-dense",
-          "name": "Card “It is colder and denser than the rock around it”",
+          "id": "t-gap",
+          "name": "Card “The plates leave a gap, and hot rock from below fills it”",
           "equipment": "card"
         }
       ],
@@ -509,37 +517,39 @@
             },
             {
               "id": "t-step",
-              "instruction": "Set the step “A cool plate sinks”.",
+              "instruction": "Set the step “Plates move apart.”",
               "action": "set",
               "target": "testglobe",
               "check": {
                 "type": "equals",
                 "property": "step",
-                "value": 6
+                "value": 5
               },
               "feedback": "Read the names of the steps.",
               "stays": true
             },
             {
-              "id": "t-slab",
-              "instruction": "Look closely at the part that pulls the rest of its plate along.",
+              "id": "t-ridge",
+              "instruction": "Look closely at the place where new sea floor forms.",
               "action": "inspect",
-              "target": "testglobe-slab",
+              "target": "testglobe-ridge",
               "check": {
                 "type": "done"
               },
-              "feedback": "This is another part. Which one dives into the mantle?"
+              "feedback": "This is another part. Where do two plates move away from each other?",
+              "find": true
             },
             {
               "id": "t-card",
-              "instruction": "Put the card that tells why it sinks on the chart.",
+              "instruction": "Put the card that tells why melted rock comes up there on the chart.",
               "action": "place",
-              "target": "t-dense",
+              "target": "t-gap",
               "to": "t-why",
               "check": {
                 "type": "done"
               },
-              "feedback": "What makes one rock sink in another?"
+              "feedback": "Do the plates move toward each other here, or away?",
+              "find": true
             }
           ]
         }
@@ -547,35 +557,36 @@
       "hazards": []
     },
     {
-      "id": "check-moonquake",
+      "id": "check-density",
       "type": "choice",
       "skills": ["science.earth.inside-engine"],
-      "prompt": "Stations on another planet record P waves on the far side after each quake, but never direct S waves. What follows?",
+      "prompt": "A planet as a whole is twice as dense as the rock on its surface. What follows?",
       "options": [
         {
           "id": "a",
-          "text": "There is a liquid layer inside."
+          "text": "There must be much denser matter deep inside."
         },
         {
           "id": "b",
           "text": "The planet is hollow.",
-          "feedback": "P waves need matter to travel through."
+          "feedback": "Then it would be less dense than its rock."
         },
         {
           "id": "c",
-          "text": "The planet is solid all the way through.",
-          "feedback": "Then S waves would arrive, too."
+          "text": "The whole planet is made of the same rock as its surface.",
+          "feedback": "Then both numbers would be the same."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "What stops only the S waves?",
+          "text": "If the outside is light, what must the inside be?",
           "cost": 0.25
         }
       ],
-      "explanation": "P waves pass through liquids, and S waves do not.",
-      "difficulty": 2.0
+      "explanation": "The average can be higher than the outside only if the inside is denser. In the Earth, this is iron.",
+      "difficulty": 2.0,
+      "sources": ["interior"]
     },
     {
       "id": "check-uplift",
@@ -594,35 +605,36 @@
       "difficulty": 2.0
     },
     {
-      "id": "check-no-heat",
+      "id": "check-sea-map",
       "type": "choice",
       "skills": ["science.earth.inside-engine"],
-      "prompt": "Mars is much smaller than the Earth and has lost more of its inner heat. What would you expect to find there?",
+      "prompt": "On a map of a sea, a long ridge runs down the middle. Along the east coast lies a deep trench, with a row of volcanoes on the land behind it. What happens at these two places?",
       "options": [
         {
           "id": "a",
-          "text": "faster plates and more earthquakes than on the Earth",
-          "feedback": "Less heat means less drive."
+          "text": "A plate sinks at the ridge, and new floor forms at the trench.",
+          "feedback": "It is the other way around."
         },
         {
           "id": "b",
-          "text": "no moving plates, and very old ground at many places"
+          "text": "New floor forms at the ridge, and a plate sinks at the trench."
         },
         {
           "id": "c",
-          "text": "higher rain and wider rivers than here",
-          "feedback": "These get their energy from the Sun, and not from inside."
+          "text": "Plates move apart at both places, and hot rock fills the gaps.",
+          "feedback": "A trench with volcanoes behind it is where a plate sinks."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "What does the inner heat drive?",
+          "text": "Which of the two has volcanoes above a sinking plate?",
           "cost": 0.25
         }
       ],
-      "explanation": "Without enough heat, the turning ends. Then nothing recycles the ground, and it gets old.",
-      "difficulty": 2.45
+      "explanation": "The sea floor is made at the ridge, travels, and is swallowed at the trench.",
+      "difficulty": 2.45,
+      "sources": ["plate-motions"]
     },
     {
       "id": "check-both-forces",
@@ -660,7 +672,7 @@
       "id": "check-red-bands",
       "type": "choice",
       "skills": ["science.earth.life-and-air"],
-      "prompt": "Very old rocks from the sea have thick red bands of rusted iron. What do they tell?",
+      "prompt": "Very old rocks from the sea have thick red bands of rusted iron. What do they tell us?",
       "options": [
         {
           "id": "a",
@@ -760,7 +772,7 @@
         {
           "id": "a",
           "text": "Trees also use up some oxygen at night, when there is no sunlight.",
-          "feedback": "They still make more than they use."
+          "feedback": "This says nothing about what came first."
         },
         {
           "id": "b",
