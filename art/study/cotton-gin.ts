@@ -31,7 +31,7 @@ const COLORS = {
   hopper: 0xc79c67,
   cylinder: 0xa06f3f,
   tooth: 0xc9d0d4,
-  rib: 0x4b5560,
+  rib: 0x8b99a5,
   core: 0x8f6338,
   bristle: 0x2e251e,
   iron: 0x59636c,
@@ -149,6 +149,8 @@ export function build(tier: Tier): StudySource {
       ribs(extruded(rib, thick).translate(CYLINDER.x, CYLINDER.y, side * z), 'dark-steel', COLORS.rib)
     add(FACE + (RIB / 2 - FACE) / 2, RIB / 2 - FACE)
     for (let k = 1; k < 7; k++) add(STEP * k, RIB)
+    // The last slot ends at a narrow rib on the end wall
+    add((STEP * 7 - RIB / 2 + HALF) / 2, HALF - STEP * 7 + RIB / 2)
   }
 
   // --- The brush ---
@@ -298,7 +300,11 @@ export function build(tier: Tier): StudySource {
   for (let i = 0; i < by(16, 60, 80); i++)
     grain(
       heap,
-      [GAP[0] - 0.012 + (chance() - 0.5) * 0.04, 0.004 + 0.007 * chance(), (chance() * 2 - 1) * 0.11],
+      [
+        GAP[0] - 0.012 + (chance() - 0.5) * 0.04,
+        0.0032 + by(0.001, 0.007, 0.007) * chance(),
+        (chance() * 2 - 1) * 0.11,
+      ],
       chance() * 3,
     )
 
