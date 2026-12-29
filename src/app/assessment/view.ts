@@ -72,23 +72,37 @@ function defaultResult(result: AssessmentResult): ResultScreen {
   }
 }
 
-/** Says which critical steps are missing, whatever else the result says. */
+/** Says which critical steps are missing and which dangers decided, whatever else the result says. */
 export function withCritical(
-  { critical }: Pick<AssessmentResult, 'critical'>,
+  { critical = [], dangers = [] }: Pick<AssessmentResult, 'critical' | 'dangers'>,
   screen: ResultScreen,
 ): ResultScreen {
-  if (!critical) return screen
-  const lead =
-    critical.length > 1
-      ? 'You need these steps to pass. They were missing or not safe:'
-      : 'You need this step to pass. It was missing or not safe:'
-  const steps = critical.map(({ instruction }) => instruction)
+  const reasons = [
+    {
+      lead:
+        dangers.length > 1
+          ? 'You did not pass because of these dangers:'
+          : 'You did not pass because of this danger:',
+      entries: dangers.map(({ name }) => name),
+    },
+    {
+      lead:
+        critical.length > 1
+          ? 'You need these steps to pass. They were missing or not safe:'
+          : 'You need this step to pass. It was missing or not safe:',
+      entries: critical.map(({ instruction }) => instruction),
+    },
+  ].filter(({ entries }) => entries.length)
+  if (!reasons.length) return screen
+  const words = reasons.flatMap(({ lead, entries }) => [lead, ...entries.map(speakable)])
   return {
     ...screen,
-    ...(screen.words && { words: [screen.words, lead, ...steps.map(speakable)].join(' ') }),
+    ...(screen.words && { words: [screen.words, ...words].join(' ') }),
     body: [
       ...screen.body,
-      note('info', lead, el('ul', {}, ...steps.map((step) => el('li', {}, ...inlineMarkdown(step))))),
+      ...reasons.map(({ lead, entries }) =>
+        note('info', lead, el('ul', {}, ...entries.map((one) => el('li', {}, ...inlineMarkdown(one))))),
+      ),
     ],
   }
 }

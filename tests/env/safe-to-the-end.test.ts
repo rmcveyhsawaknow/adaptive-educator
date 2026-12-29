@@ -4,6 +4,7 @@ import type { World } from '../../src/env/interaction/world'
 import type { Procedure, Step } from '../../src/env/procedure/checks'
 import { ProcedureSession } from '../../src/env/procedure/session'
 import { TaskSession } from '../../src/env/procedure/task'
+import { createWorld as science } from '../../src/env/rooms/science-lab.world'
 import { createWorld } from '../../src/env/rooms/workshop.world'
 
 const materials: Procedure['materials'] = [
@@ -59,9 +60,9 @@ const lab = (steps: Step[], hazards?: Procedure['hazards']) => {
   session.begin()
   return { world, session }
 }
-const task = (steps: Step[], hazards?: Procedure['hazards']) => {
+const task = (steps: Step[], hazards?: Procedure['hazards'], dangers?: string[]) => {
   const world = bench()
-  return { world, session: new TaskSession(world, { procedure: procedure(steps, hazards) }) }
+  return { world, session: new TaskSession(world, { procedure: procedure(steps, hazards), dangers }) }
 }
 
 const flip = (world: World, to: 'on' | 'off') => world.perform(`switch.on:breaker`).done && to
@@ -277,4 +278,77 @@ it('a danger that belongs to no step does not cost a critical one', () => {
   connect(world)
   expect(session.unsafe).toEqual(['look'])
   expect(session.passed).toEqual(['feed'])
+})
+
+describe('a critical danger in a task', () => {
+  const steps = [
+    dead('dead'),
+    step('locked', 'place', 'lock', { to: 'breaker' }),
+    step('feed', 'connect', 'cable', { to: 'board' }),
+  ]
+  const unlocked: Procedure['hazards'][number] = {
+    ...hazard,
+    id: 'unlocked',
+    critical: true,
+    rule: { type: 'require-before', step: 'locked', before: 'feed' },
+  }
+
+  it('is kept beside the step it costs, also when another danger comes first', () => {
+    const { world, session } = task(steps, [hazard, unlocked])
+    connect(world)
+    expect(session.alarm?.id).toBe('unlocked')
+    expect(session.dangers).toEqual(['unlocked'])
+    expect(session.unsafe).toEqual(['feed'])
+    session.goOn()
+    expect(session.alarm).toBeUndefined()
+  })
+
+  it('can be a deed that no step asks for', () => {
+    const { world, session } = task(steps, [
+      {
+        ...hazard,
+        id: 'on',
+        critical: true,
+        rule: { type: 'forbid', action: 'switch-on', target: 'breaker' },
+      },
+    ])
+    flip(world, 'on')
+    expect(world.value('breaker', 'on')).toBe(false)
+    expect(session.dangers).toEqual(['on'])
+  })
+
+  it('is the one that is told when two limits are passed at once', () => {
+    const board = [{ id: 'plate', name: 'Hot plate', equipment: 'hot-plate' }]
+    const world = science({ materials: board })
+    const [property, max] = ['temperature', 80]
+    const limit = (id: string, more: object) => ({
+      ...hazard,
+      id,
+      rule: { type: 'limit' as const, target: 'plate', property, max: max - 2 },
+      ...more,
+    })
+    const session = new TaskSession(world, {
+      procedure: {
+        ...procedure(
+          [step('look', 'inspect', 'plate')],
+          [limit('plain', {}), limit('hot', { critical: true })],
+        ),
+        materials: board,
+      },
+    })
+    // What follows from a deed, and not the deed itself.
+    world.addEffect(({ action }) => void (action === 'inspect' && world.setValue('plate', property, max)))
+    const { station } = world.thing('plate')
+    if (station !== world.station) world.perform(`travel:${station}`)
+    world.perform('inspect:plate')
+    expect(session.alarm?.id).toBe('hot')
+    expect(session.dangers).toEqual(['hot'])
+  })
+
+  it('is not kept when the hazard is not critical, and stays when the task is done again', () => {
+    const { world, session } = task(steps, [hazard], ['unlocked'])
+    connect(world)
+    expect(session.alarm?.id).toBe('untested')
+    expect(session.dangers).toEqual(['unlocked'])
+  })
 })

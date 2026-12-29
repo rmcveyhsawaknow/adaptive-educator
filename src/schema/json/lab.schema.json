@@ -71,7 +71,7 @@
     "guidance": {
       "minItems": 1,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema37" },
+      "items": { "$ref": "#/definitions/__schema38" },
       "description": "Levels the learner can work through, easiest first"
     },
     "rubric": {
@@ -80,10 +80,10 @@
         "weights": {
           "type": "object",
           "properties": {
-            "accuracy": { "$ref": "#/definitions/__schema38" },
-            "order": { "$ref": "#/definitions/__schema38" },
-            "safety": { "$ref": "#/definitions/__schema38" },
-            "time": { "$ref": "#/definitions/__schema38" }
+            "accuracy": { "$ref": "#/definitions/__schema39" },
+            "order": { "$ref": "#/definitions/__schema39" },
+            "safety": { "$ref": "#/definitions/__schema39" },
+            "time": { "$ref": "#/definitions/__schema39" }
           },
           "required": ["accuracy", "order", "safety", "time"],
           "additionalProperties": false
@@ -92,7 +92,7 @@
           "description": "Time a careful learner needs. Slower work only loses the time share",
           "allOf": [{ "$ref": "#/definitions/__schema7" }]
         },
-        "passScore": { "$ref": "#/definitions/__schema38" }
+        "passScore": { "$ref": "#/definitions/__schema39" }
       },
       "required": ["weights", "targetMinutes", "passScore"],
       "additionalProperties": false
@@ -333,13 +333,17 @@
           "description": "Why it is dangerous and what to do instead",
           "allOf": [{ "$ref": "#/definitions/__schema3" }]
         },
+        "critical": {
+          "description": "Only in a practical task of an assessment. Whom this danger stops does not pass the assessment, whatever the points",
+          "allOf": [{ "$ref": "#/definitions/__schema33" }]
+        },
         "sources": { "$ref": "#/definitions/__schema5" },
         "rule": {
           "oneOf": [
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema33" },
+                "type": { "$ref": "#/definitions/__schema34" },
                 "step": { "$ref": "#/definitions/__schema1" },
                 "before": { "$ref": "#/definitions/__schema1" }
               },
@@ -350,7 +354,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema34" },
+                "type": { "$ref": "#/definitions/__schema35" },
                 "action": { "$ref": "#/definitions/__schema15" },
                 "target": { "$ref": "#/definitions/__schema1" }
               },
@@ -361,10 +365,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema35" },
+                "type": { "$ref": "#/definitions/__schema36" },
                 "target": { "$ref": "#/definitions/__schema1" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "max": { "$ref": "#/definitions/__schema36" }
+                "max": { "$ref": "#/definitions/__schema37" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -376,11 +380,12 @@
       "required": ["id", "name", "severity", "teaching", "rule"],
       "additionalProperties": false
     },
-    "__schema33": { "type": "string", "const": "require-before" },
-    "__schema34": { "type": "string", "const": "forbid" },
-    "__schema35": { "type": "string", "const": "limit" },
-    "__schema36": { "type": "number" },
-    "__schema37": { "type": "string", "enum": ["guided", "hinted", "independent"] },
-    "__schema38": { "type": "number", "minimum": 0, "maximum": 1 }
+    "__schema33": { "type": "boolean" },
+    "__schema34": { "type": "string", "const": "require-before" },
+    "__schema35": { "type": "string", "const": "forbid" },
+    "__schema36": { "type": "string", "const": "limit" },
+    "__schema37": { "type": "number" },
+    "__schema38": { "type": "string", "enum": ["guided", "hinted", "independent"] },
+    "__schema39": { "type": "number", "minimum": 0, "maximum": 1 }
   }
 }
