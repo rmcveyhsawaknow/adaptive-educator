@@ -47,6 +47,22 @@ for (const flat of [false, true])
     await expect(page.locator('.assessment-review > li').last()).toContainText('Place one strip. Right')
   })
 
+test('the result names a critical step that is missing', async ({ page }) => {
+  await disableWebGL(page)
+  await page.route('**/assessments/unit-check.json', async (route) => {
+    const assessment = await (await route.fetch()).json()
+    assessment.items.at(-1).stages[0].steps[0].critical = true
+    await route.fulfill({ json: assessment })
+  })
+  await toTheTask(page)
+  await press(page, 'Finish')
+  await press(page, 'Hand in anyway')
+  await expect(heading(page)).toHaveText('Not there yet')
+  await expect(page.locator('.assessment .note')).toHaveText(
+    'You need this step to pass. It was missing or not safe:Place one strip.',
+  )
+})
+
 test('a learner can go on when the room of a task does not open', async ({ page }) => {
   await page.route(/study-nook\.world/, (route) => route.abort())
   await page.goto(`${DEV_URL}/#course=sample-fractions&assessment=unit-check`)

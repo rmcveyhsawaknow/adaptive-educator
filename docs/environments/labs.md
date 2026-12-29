@@ -410,7 +410,7 @@ A `place` step looks at its own card, so a wrong card on the same chart does not
 
 ## What has to stay as it is
 
-Counters come from one pile, so a learner can take one from a box that was right already. Say `"stays": true` on a `place`, `connect` or `set` step when its result must be so at the end, too:
+Counters come from one pile, so a learner can take one from a box that was right already. Say `"stays": true` on a `place`, `connect`, `set`, `wear`, `switch-on` or `switch-off` step when its result must be so at the end, too:
 
 ```json
 {
@@ -430,8 +430,34 @@ Counters come from one pile, so a learner can take one from a box that was right
 - When something is put on a thing that was right and is not any more, the learner reads it at once. This is no wrong try. What was taken away is told at the end, because the learner may be on the way with it.
 - The lab ends only when all these steps are right at the same time. A step that is not opens again, and a setting then waits for Check.
 - A look at the end with `given` for the same boxes is not needed then. It would count a wrong try for each look.
+- **Say it on what makes the end safe,** such as the breaker that stays off, the lock that stays on it, or the glasses that stay on until the last step. Without it, a learner can switch the breaker on again after the last look at it, and the lab still ends.
 - Leave it out when a later step changes the same thing, such as one more counter on the same card. Say it on the later step.
 - Test it: follow the lab, then undo an early step before the last one.
+
+## A proof that ends
+
+A reading says how things were when it was taken. A board that was dead is not proven dead any more once somebody has switched the breaker on, and a tested pipe joint is untested once it was taken apart. Say in `until` which things the proof depends on:
+
+```json
+{
+  "id": "prove-dead",
+  "instruction": "Measure the board, to show that it is dead.",
+  "action": "measure",
+  "target": "board",
+  "with": "meter",
+  "check": { "type": "equals", "property": "voltage-at-feed", "value": 0 },
+  "until": ["panel"]
+}
+```
+
+It is for `measure`, `inspect` and `use` steps, and it needs at least one of these:
+
+- **A `require-before` hazard whose `step` is the proof.** Say in `before` which work needs it, such as connecting the black wire. When the learner does this work again after the breaker was switched, or takes that wire off, the hazard stops them until they have measured the board dead again. Add a hazard for each step whose work needs the proof.
+- **`"stays": true`.** At the end, a proof that has ended opens again, and the learner has to show it once more. In a practical task the step earns nothing. Use it on the last test of a board, or on a pressure test with the pipes in `until`.
+
+What ends a proof is a deed on one of the things: it is set, switched, used on, marked, put on something or taken off it. Connecting something to it counts, and so does taking that off. Looking at it, measuring it, or laying a lock on it does not. Switching off, on and off again ends it, although all looks the same.
+
+A step of the lab may end the proof, such as switching on to test the lamp. Nothing opens then, as long as the proof has no `stays`. When work that needs the proof comes after such a step, add another proof before it, and name that one in the hazard. `npm run content:check` tells you.
 
 ## What must be true first
 
@@ -463,7 +489,7 @@ Use a property that the thing keeps, such as `on`, and not one that only a meter
 
 A dangerous action is stopped before it happens. The learner reads the `teaching` and goes on when they are ready. Write what would happen in real life and what to do instead.
 
-- `require-before` looks at the present. Gear that was put on and taken off again does not count.
+- `require-before` looks at the present. Gear that was put on and taken off again does not count. A measurement counts for good, unless it says [until when](#a-proof-that-ends).
 - `require-before` never stops a deed that does the `step` itself. When `step` and `before` have the same `action`, `target` and `with`, such as two measurements of one board, it therefore stops nothing. Give them different targets. It also stops an earlier step that looks the same as `before`.
 - `limit` also notices a value that rises later, such as a temperature. A machine that starts above the limit sets off nothing until it is turned up.
 - The workshop and the science lab have safety rules of their own, such as gloves for hot glass. A hazard in the lab file is told first. Add one when the lab teaches that point.

@@ -1,0 +1,230 @@
+// What makes work safe has to be so to the end, and a proof counts only until something was changed (#1076).
+import { describe, expect, it } from 'vitest'
+import type { World } from '../../src/env/interaction/world'
+import type { Procedure, Step } from '../../src/env/procedure/checks'
+import { ProcedureSession } from '../../src/env/procedure/session'
+import { TaskSession } from '../../src/env/procedure/task'
+import { createWorld } from '../../src/env/rooms/workshop.world'
+
+const materials: Procedure['materials'] = [
+  ['board', 'practice-board'],
+  ['breaker', 'breaker'],
+  ['lock', 'breaker-lock'],
+  ['cable', 'electrical-cable'],
+  ['meter', 'multimeter'],
+  ['glasses', 'safety-glasses'],
+].map(([id, equipment]) => ({ id: id!, name: id!, equipment: equipment! }))
+
+const step = (id: string, action: Step['action'], target: string, more: Partial<Step> = {}): Step => ({
+  id,
+  instruction: `Do ${id}.`,
+  action,
+  target,
+  check: { type: 'done' },
+  ...more,
+})
+const isOn = (value: boolean): Step['check'] => ({ type: 'equals', property: 'on', value })
+const dead = (id: string, more: Partial<Step> = {}) =>
+  step(id, 'measure', 'board', {
+    with: 'meter',
+    check: { type: 'equals', property: 'voltage-at-feed', value: 0 },
+    until: ['breaker'],
+    ...more,
+  })
+const hazard: Procedure['hazards'][number] = {
+  id: 'untested',
+  name: 'Working on a board that nobody tested',
+  severity: 'danger',
+  teaching: 'Measure first.',
+  rule: { type: 'require-before', step: 'dead', before: 'feed' },
+}
+const procedure = (steps: Step[], hazards: Procedure['hazards'] = []): Procedure => ({
+  goal: 'G',
+  materials,
+  hazards,
+  stages: [{ id: 's', title: 'S', ordered: true, steps }],
+})
+const bench = () => createWorld({ bay: 'electrical-bench', materials })
+
+const lab = (steps: Step[], hazards?: Procedure['hazards']) => {
+  const world = bench()
+  const session = new ProcedureSession({
+    procedure: procedure(steps, hazards),
+    place: { type: 'lab', activity: 'lab' },
+    skills: [],
+    difficulty: 0,
+    guidance: 'guided',
+  })
+  session.attach(world)
+  session.begin()
+  return { world, session }
+}
+const task = (steps: Step[], hazards?: Procedure['hazards']) => {
+  const world = bench()
+  return { world, session: new TaskSession(world, { procedure: procedure(steps, hazards) }) }
+}
+
+const flip = (world: World, to: 'on' | 'off') => world.perform(`switch.on:breaker`).done && to
+const measure = (world: World) => {
+  if (world.held !== 'meter') {
+    if (world.held) world.perform(`put-back:${world.held}`)
+    world.perform('pick-up:meter')
+  }
+  return world.perform('measure:board')
+}
+const connect = (world: World) => {
+  if (world.held) world.perform(`put-back:${world.held}`)
+  world.perform('pick-up:cable')
+  return world.perform('receive:board')
+}
+
+describe('a switch that has to stay', () => {
+  const steps = [
+    step('on', 'switch-on', 'breaker', { check: isOn(true) }),
+    step('off', 'switch-off', 'breaker', { check: isOn(false), stays: true }),
+    step('look', 'inspect', 'board'),
+    step('last', 'inspect', 'cable'),
+  ]
+
+  it('opens its step again at the end of a lab when it was turned back', () => {
+    const { world, session } = lab(steps)
+    flip(world, 'on')
+    flip(world, 'off')
+    world.perform('inspect:board')
+    flip(world, 'on')
+    world.perform('inspect:cable')
+    expect(session.result).toBeUndefined()
+    expect(session.step?.id).toBe('off')
+    expect(session.feedback?.text).toBe('The breaker is not right any more. Look at it again.')
+    flip(world, 'off')
+    expect(session.result?.passed).toBe(true)
+  })
+
+  it('earns nothing in a task while it is turned back', () => {
+    const { world, session } = task(steps)
+    flip(world, 'on')
+    flip(world, 'off')
+    world.perform('inspect:board')
+    world.perform('inspect:cable')
+    expect(session.passed).toEqual(['on', 'off', 'look', 'last'])
+    flip(world, 'on')
+    expect(session.passed).toEqual(['on', 'look', 'last'])
+    flip(world, 'off')
+    expect(session.passed).toEqual(['on', 'off', 'look', 'last'])
+  })
+})
+
+it('gear that has to stay on has to be put on again at the end', () => {
+  const { world, session } = lab([
+    step('glasses-on', 'wear', 'glasses', { stays: true }),
+    step('look', 'inspect', 'board'),
+  ])
+  world.perform('travel:gear-wall')
+  world.perform('wear:glasses')
+  world.perform('take-off:glasses')
+  world.perform('travel:electrical-bench')
+  world.perform('inspect:board')
+  expect(session.step?.id).toBe('glasses-on')
+  expect(session.feedback?.text).toBe('The glasses are off. Put them on again.')
+  world.perform('travel:gear-wall')
+  world.perform('wear:glasses')
+  expect(session.result?.passed).toBe(true)
+})
+
+describe('a proof that counts until something is changed', () => {
+  const work = [
+    dead('dead'),
+    step('feed', 'connect', 'cable', { to: 'board' }),
+    step('live', 'switch-on', 'breaker', { check: isOn(true) }),
+    step('look', 'inspect', 'board'),
+  ]
+
+  it('is asked for again before the learner works on the board once more, in a lab', () => {
+    const { world, session } = lab(work, [hazard])
+    measure(world)
+    connect(world)
+    expect(session.alarm).toBeUndefined()
+    flip(world, 'on')
+    // The lab asked for this, so nothing opens again.
+    expect(session.step?.id).toBe('look')
+    flip(world, 'off')
+    expect(world.perform('disconnect:cable').done).toBe(false)
+    expect(session.alarm?.id).toBe('untested')
+    session.goOn()
+    expect(measure(world).done).toBe(true)
+    world.perform('put-back:meter')
+    expect(world.perform('disconnect:cable').done).toBe(true)
+    expect(connect(world).done).toBe(true)
+    expect(session.alarm).toBeUndefined()
+  })
+
+  it('is asked for again in a task, where the danger costs the step', () => {
+    const { world, session } = task(work, [hazard])
+    measure(world)
+    connect(world)
+    flip(world, 'on')
+    expect(session.passed).toEqual(['dead', 'feed', 'live'])
+    flip(world, 'off')
+    expect(world.perform('disconnect:cable').done).toBe(false)
+    expect(session.unsafe).toEqual(['feed'])
+    session.goOn()
+    measure(world)
+    world.perform('put-back:meter')
+    expect(world.perform('disconnect:cable').done).toBe(true)
+  })
+
+  it('does not end when the thing is only looked at, or measured', () => {
+    const { world, session } = lab(work, [hazard])
+    measure(world)
+    world.perform('inspect:breaker')
+    measure(world)
+    expect(connect(world).done).toBe(true)
+    expect(session.alarm).toBeUndefined()
+  })
+
+  it('opens its step again at the end when it has to stay', () => {
+    const steps = [dead('dead', { stays: true }), step('look', 'inspect', 'board')]
+    const { world, session } = lab(steps)
+    connect(world)
+    measure(world)
+    flip(world, 'on')
+    flip(world, 'off')
+    world.perform('inspect:board')
+    expect(session.result).toBeUndefined()
+    expect(session.step?.id).toBe('dead')
+    expect(session.feedback?.text).toBe(
+      'Something was changed after you measured the board. Measure it again.',
+    )
+    // With the power on, the measurement proves nothing.
+    flip(world, 'on')
+    measure(world)
+    expect(session.result).toBeUndefined()
+    flip(world, 'off')
+    measure(world)
+    expect(session.result?.passed).toBe(true)
+
+    const { world: room, session: test } = task(steps)
+    measure(room)
+    room.perform('inspect:board')
+    expect(test.passed).toEqual(['dead', 'look'])
+    flip(room, 'on')
+    flip(room, 'off')
+    expect(test.passed).toEqual(['look'])
+    measure(room)
+    expect(test.passed).toEqual(['dead', 'look'])
+  })
+
+  it('does not count early for a later step once it has ended', () => {
+    const { world, session } = lab([
+      step('on', 'switch-on', 'breaker', { check: isOn(true) }),
+      step('off', 'switch-off', 'breaker', { check: isOn(false) }),
+      step('look', 'inspect', 'breaker', { until: ['breaker'], stays: true }),
+    ])
+    world.perform('inspect:breaker')
+    flip(world, 'on')
+    flip(world, 'off')
+    expect(session.step?.id).toBe('look')
+    world.perform('inspect:breaker')
+    expect(session.result?.passed).toBe(true)
+  })
+})

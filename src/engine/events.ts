@@ -53,7 +53,7 @@ export type LearningEvent = { time: number } & (
       verb: 'completed'
       seconds: number
       score?: number
-      /** A discipline of the assessment stayed below its floor, so it was not passed, whatever the score. */
+      /** A part stayed below its floor or a critical step was missing, so it was not passed, whatever the score. */
       floorMissed?: true
       modality?: Modality
     } & EventPlace)

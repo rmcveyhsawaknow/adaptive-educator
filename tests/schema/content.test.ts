@@ -292,7 +292,60 @@ describe('rules across files', () => {
           Object.assign(step, { action: 'inspect', check: { type: 'done' }, stays: true })
         },
       },
-      'Only a step that puts something on another thing, or a setting with a check, can stay',
+      'Only a step that puts something on another thing, wears it, turns a switch',
+    ],
+    [
+      'a switch that has to stay and is turned again later',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const turn = { ...step, to: undefined, check: { type: 'done' } }
+          l.stages[0].steps = [
+            { ...turn, id: 'off', action: 'switch-off', stays: true },
+            { ...turn, id: 'on', action: 'switch-on' },
+          ]
+        },
+      },
+      'The step "on" changes it again',
+    ],
+    [
+      'a proof that nothing asks for',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          Object.assign(step, { action: 'inspect', check: { type: 'done' }, until: [step.target] })
+        },
+      },
+      'It needs "stays": true, or a require-before hazard',
+    ],
+    [
+      'a proof that a step of the lab ends before the work',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const one = { ...step, to: undefined, check: { type: 'done' } }
+          l.stages[0].steps = [
+            { ...one, id: 'dead', action: 'inspect', until: [step.target] },
+            { ...one, id: 'on', action: 'switch-on' },
+            { ...one, id: 'work', action: 'use' },
+          ]
+          l.hazards = [
+            {
+              id: 'untested',
+              name: 'Untested',
+              severity: 'danger',
+              teaching: 'Test first.',
+              rule: { type: 'require-before', step: 'dead', before: 'work' },
+            },
+          ]
+        },
+      },
+      'The step "on" ends what "dead" showed',
+    ],
+    [
+      'a critical step in a lab',
+      { [labFile]: (l) => (l.stages[0].steps[0].critical = true) },
+      'Only a practical task in an assessment with fixed delivery has critical steps',
     ],
     [
       'a card that has to stay right and gets another counter later',

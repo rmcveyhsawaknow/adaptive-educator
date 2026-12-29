@@ -13,6 +13,7 @@ import {
   type Stage,
   type Step,
 } from './checks'
+import { Proofs } from './proofs'
 
 // Follows a learner through the steps of a lab or a practical task, whatever room it happens in. It only
 // watches the `World` and may refuse a deed. No three.js and no DOM.
@@ -112,6 +113,7 @@ export class ProcedureSession {
   #world: World | undefined
   /** Set together with the room. */
   #checks: StepChecks | undefined
+  readonly #proofs = new Proofs()
   #detach = () => {}
   #feedback: Feedback | undefined
   #alarm: Hazard | undefined
@@ -193,7 +195,7 @@ export class ProcedureSession {
     if (this.#left || this.#result) return // the room took longer than the learner
     this.#detach()
     this.#world = world
-    this.#checks = new StepChecks(world, this.#steps, this.procedure.materials)
+    this.#checks = new StepChecks(world, this.#steps, this.procedure.materials, this.#proofs.lapsed)
     const removeGuard = world.addGuard(this.#guard)
     const unsubscribe = world.subscribe((outcome) => outcome && this.#follow(outcome))
     this.#detach = () => {
@@ -369,7 +371,8 @@ export class ProcedureSession {
     this.#stayed = this.#steps.filter(
       (step) => this.#checks!.stays(step) && this.#done.has(step.id) && this.#checks!.isAsLeft(step),
     )
-    const wasDone = (id: string) => this.#done.has(id) || this.#early.has(id)
+    const wasDone = (id: string) =>
+      (this.#done.has(id) || this.#early.has(id)) && !this.#proofs.lapsed.has(id)
     const hazard = this.procedure.hazards.find((one) => this.#checks!.isUnsafe(one, deed, wasDone))
     if (hazard) {
       this.#stop(hazard)
@@ -446,6 +449,8 @@ export class ProcedureSession {
       return
     }
     this.#feedback = undefined
+    this.#proofs.follow(this.#checks!, this.#steps, deed, this.#liesOn, readings)
+    for (const id of this.#proofs.lapsed) this.#early.delete(id)
     this.#checkLimits()
     const steps = this.#openSteps()
     for (const id of [deed.to, deed.target, this.#liesOn]) {
@@ -646,9 +651,18 @@ export class ProcedureSession {
       return `Look at ${quoted} again. ${setting ? `The setting “${setting.name}”` : 'Something there'} is not right any more.`
     }
     const surface = this.#nameOf(step.to ?? step.target)
+    const them = isPlural(surface) ? 'them' : 'it'
+    if (step.action === 'wear') return `The ${surface} ${isOrAre(surface)} off. Put ${them} on again.`
+    if (step.until) {
+      const [did, again] = {
+        measure: ['measured', `Measure ${them} again.`],
+        inspect: ['looked at', `Look at ${them} closely again.`],
+      }[step.action as string] ?? ['worked on', 'Do that work again.']
+      return `Something was changed after you ${did} the ${surface}. ${again}`
+    }
     const isCounted = step.check.type !== 'done' && step.check.property === 'placed'
     if (this.#checks!.stays(step) && !isCounted && (!step.to || this.#checks!.placed(step) > 0))
-      return `The ${surface} ${isOrAre(surface)} not right any more. Look at ${isPlural(surface) ? 'them' : 'it'} again.`
+      return `The ${surface} ${isOrAre(surface)} not right any more. Look at ${them} again.`
     return this.#checks!.hasTooMany(step)
       ? `There is too much on the ${surface}. Count again.`
       : `Something that belongs on the ${surface} is gone.`
