@@ -1,0 +1,851 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "how-we-know-check",
+  "minutes": 22,
+  "title": "Show what you can do",
+  "summary": "Twenty-four questions about sources, their makers, order, causes and claims.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "clues",
+      "title": "Clues from sources",
+      "domains": ["social-studies.history.clues-from-sources"],
+      "floor": 0.15
+    },
+    {
+      "id": "makers",
+      "title": "Who made it, and why",
+      "domains": ["social-studies.history.maker-and-purpose"],
+      "floor": 0.15
+    },
+    {
+      "id": "compare",
+      "title": "Two sources",
+      "domains": ["social-studies.history.compare-accounts"],
+      "floor": 0.15
+    },
+    {
+      "id": "causes",
+      "title": "Order and causes",
+      "domains": ["social-studies.history.order-and-causes"],
+      "floor": 0.15
+    },
+    {
+      "id": "claims",
+      "title": "Claims",
+      "domains": ["social-studies.inquiry.claims-from-sources"],
+      "floor": 0.15
+    }
+  ],
+  "place": {
+    "variant": "how-we-know",
+    "bay": "london"
+  },
+  "items": [
+    {
+      "id": "check-kind",
+      "type": "choice",
+      "skills": ["social-studies.history.clues-from-sources"],
+      "prompt": "Which one is a source about life 300 years ago?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a movie that was made last year",
+          "feedback": "It was made now. It shows what someone thinks today."
+        },
+        {
+          "id": "b",
+          "text": "a spoon that people used then"
+        },
+        {
+          "id": "c",
+          "text": "a new map of your town",
+          "feedback": "It shows the town today."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one comes from that time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The spoon comes from that time.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-lamp-task",
+      "type": "task",
+      "skills": ["social-studies.history.clues-from-sources"],
+      "prompt": "Show what the lamp tells you, with no hints.",
+      "explanation": "The flame at the end of the string shows that this thing gave light. The lamp needs no words to tell you this.",
+      "difficulty": 0,
+      "points": 1,
+      "sources": ["rumble-lamp"],
+      "goal": "A visitor asks: “How do you know that this was a lamp, and not a cup?” Show it. See through it. Set the step that shows it best. Then look closely at the part that a cup never has: the part that gives light.",
+      "materials": [
+        {
+          "id": "test-lamp",
+          "name": "Clay thing",
+          "equipment": "study-model",
+          "model": "oil-lamp"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-lamp",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "See through the lamp.",
+              "action": "set",
+              "target": "test-lamp",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-light",
+              "instruction": "Set the step that shows it best.",
+              "action": "set",
+              "target": "test-lamp",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "Not this step. Read what happens now."
+            },
+            {
+              "id": "t-flame",
+              "instruction": "Look closely at the part that gives light.",
+              "action": "inspect",
+              "target": "test-lamp-flame",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That is another part. If nothing gives light yet, choose another step."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-questions",
+      "type": "match",
+      "skills": ["social-studies.history.clues-from-sources"],
+      "prompt": "Match each question with the best source.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "What games did children play?",
+          "right": "an old toy"
+        },
+        {
+          "id": "p2",
+          "left": "Why did Tom leave his farm?",
+          "right": "a letter by Tom"
+        },
+        {
+          "id": "p3",
+          "left": "How large was the castle?",
+          "right": "the ruin of the castle"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Where would you find the answer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Things show what people used. Letters can tell why. Ruins show the size.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-leaves-out",
+      "type": "choice",
+      "skills": ["social-studies.history.clues-from-sources"],
+      "prompt": "You find a sword with no writing. What does it leave out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how long and how heavy it is",
+          "feedback": "You can measure it."
+        },
+        {
+          "id": "b",
+          "text": "what it is made of",
+          "feedback": "You can look at the metal."
+        },
+        {
+          "id": "c",
+          "text": "why its owner went to war"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What can you not see or measure?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A thing can’t tell what someone thought.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-no-writing",
+      "type": "choice",
+      "skills": ["social-studies.history.clues-from-sources"],
+      "prompt": "The people of a village long ago left no writing. A friend says: “Then we can’t know anything about them.” What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "We can still learn from their things and houses."
+        },
+        {
+          "id": "b",
+          "text": "That is right, so we should not even try.",
+          "feedback": "Think of the clay lamp."
+        },
+        {
+          "id": "c",
+          "text": "We can make up a good story about them and call it history.",
+          "feedback": "A made-up story is not evidence."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which sources have no words?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Things, buildings and told stories are sources, too.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-ad-purpose",
+      "type": "choice",
+      "skills": ["social-studies.history.maker-and-purpose"],
+      "prompt": "Look at the table. Why did the mill owner make the ad?",
+      "image": {
+        "src": "media/mill-sources.svg",
+        "alt": "Table. Worker’s diary, 1905, for the worker: “Loud, hot!” Mill owner’s ad, 1905, for job seekers (people who look for work): “A nice place!”"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "to get people to work there"
+        },
+        {
+          "id": "b",
+          "text": "to warn people about the noise and the heat",
+          "feedback": "The ad does not tell about noise."
+        },
+        {
+          "id": "c",
+          "text": "to keep it a secret from others",
+          "feedback": "It was made for other people."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "For whom was it made?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is for people who want work. The owner wants them to come.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-ad-trust",
+      "type": "choice",
+      "skills": ["social-studies.history.maker-and-purpose"],
+      "prompt": "What does the purpose of the ad tell you about its words?",
+      "image": {
+        "src": "media/mill-sources.svg",
+        "alt": "Table. Worker’s diary, 1905, for the worker: “Loud, hot!” Mill owner’s ad, 1905, for job seekers (people who look for work): “A nice place!”"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "They must be true, because they are printed.",
+          "feedback": "Printed words can be wrong, too."
+        },
+        {
+          "id": "b",
+          "text": "They may leave out the bad things."
+        },
+        {
+          "id": "c",
+          "text": "They were written by a worker.",
+          "feedback": "Look at who made it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would the owner not want to say?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The owner wants people to come. So the ad tells only what sounds good.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-who-saw",
+      "type": "choice",
+      "skills": ["social-studies.history.maker-and-purpose"],
+      "prompt": "A bridge fell down in 1880. Who is the best source for what it looked like *when it fell*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a man who read about it in 1920",
+          "feedback": "He was not there."
+        },
+        {
+          "id": "b",
+          "text": "the woman who built a new bridge in 1885",
+          "feedback": "She came after it."
+        },
+        {
+          "id": "c",
+          "text": "a boy who stood by the river that day"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who was there on that day?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He was there and saw it.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-reader",
+      "type": "choice",
+      "skills": ["social-studies.history.maker-and-purpose"],
+      "prompt": "An old note says: “Mama, I am well. Do not worry. I have enough to eat.” A soldier wrote it. Why might the note *not* tell everything?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The soldier did not know how to write.",
+          "feedback": "The soldier wrote this note."
+        },
+        {
+          "id": "b",
+          "text": "The soldier did not want Mama to worry."
+        },
+        {
+          "id": "c",
+          "text": "The note was for a newspaper.",
+          "feedback": "Who is it for?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who will read the note?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is for a mother. That changes what the soldier says and leaves out.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-use-it",
+      "type": "choice",
+      "skills": ["social-studies.history.maker-and-purpose"],
+      "prompt": "You want to know what *leaders* wanted people to believe in a war. Which source is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a secret diary that an army cook wrote",
+          "feedback": "It tells what the cook thought."
+        },
+        {
+          "id": "b",
+          "text": "a spoon from a soldier",
+          "feedback": "It does not tell what leaders wanted."
+        },
+        {
+          "id": "c",
+          "text": "a poster that the leaders put up"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one did the leaders make?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The leaders made the poster for the people. So it shows what they wanted people to believe.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-mill-agree",
+      "type": "choice",
+      "skills": ["social-studies.history.compare-accounts"],
+      "prompt": "Look at the table. Both sources are about the same mill. What do they *not* agree about?",
+      "image": {
+        "src": "media/mill-sources.svg",
+        "alt": "Table. Worker’s diary, 1905, for the worker: “Loud, hot!” Mill owner’s ad, 1905, for job seekers (people who look for work): “A nice place!”"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "the year",
+          "feedback": "Both are from 1905."
+        },
+        {
+          "id": "b",
+          "text": "what it is like to work there"
+        },
+        {
+          "id": "c",
+          "text": "that there is a mill in the town",
+          "feedback": "Both tell of it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Read the last line of the table.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One says loud and hot. The other says nice.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-mill-why",
+      "type": "choice",
+      "skills": ["social-studies.history.compare-accounts"],
+      "prompt": "Both sources are about the same mill. Why do they most likely tell different things?",
+      "image": {
+        "src": "media/mill-sources.svg",
+        "alt": "Table. Worker’s diary, 1905, for the worker: “Loud, hot!” Mill owner’s ad, 1905, for job seekers (people who look for work): “A nice place!”"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The two makers wanted different things."
+        },
+        {
+          "id": "b",
+          "text": "They lived 100 years apart.",
+          "feedback": "Look at the year of each one."
+        },
+        {
+          "id": "c",
+          "text": "They wrote about two different mills in two towns.",
+          "feedback": "Both are about the same mill."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "For whom was each one made?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The worker wrote a private diary. The owner wanted people to come.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-both-agree",
+      "type": "choice",
+      "skills": ["social-studies.history.compare-accounts"],
+      "prompt": "Nia’s letter says: “The storm took the roof, and we were all safe.” The town’s list says: “Roof lost. No one hurt.” What do they agree on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nia was afraid, and her brother was not.",
+          "feedback": "Neither of them says this."
+        },
+        {
+          "id": "b",
+          "text": "The storm was in May.",
+          "feedback": "Neither of them tells the month."
+        },
+        {
+          "id": "c",
+          "text": "The roof was gone, and people were safe."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look for what is in both.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both tell of the roof, and both say that no one was hurt.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-stone-wood",
+      "type": "choice",
+      "skills": ["social-studies.history.compare-accounts"],
+      "prompt": "An old book says: “The town had no wall.” But people dig up a long, thick wall from the same time. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I believe the book, because old books are always right.",
+          "feedback": "Old books can be wrong, too."
+        },
+        {
+          "id": "b",
+          "text": "I ask who wrote the book, and why it does not fit."
+        },
+        {
+          "id": "c",
+          "text": "I hide the wall and say nothing.",
+          "feedback": "A historian never hides a source."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did you do with the book about Kilwa?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "When sources do not agree, find out more about each one.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-later",
+      "type": "choice",
+      "skills": ["social-studies.history.compare-accounts"],
+      "prompt": "Two people tell about a parade in 1950. Lee wrote it down the same day. Kim told it in 1990. Lee says: “Three bands.” Kim says: “Ten bands.” Which is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lee is more likely right, but look for a photo."
+        },
+        {
+          "id": "b",
+          "text": "Kim is right, because ten bands are more than three.",
+          "feedback": "A larger number is not more true."
+        },
+        {
+          "id": "c",
+          "text": "Both are right, because both were there.",
+          "feedback": "There can’t be three and ten bands at once."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who wrote it down sooner? What else could you look for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lee wrote it down at once. A third source, such as a photo, can help to check.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-fire-order",
+      "type": "order",
+      "skills": ["social-studies.history.order-and-causes"],
+      "prompt": "Put the story of the Great Fire in order, from first to last.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "A fire starts in the house of a baker."
+        },
+        {
+          "id": "b",
+          "text": "The wind carries it from house to house."
+        },
+        {
+          "id": "c",
+          "text": "The wind drops, and the fire goes out."
+        },
+        {
+          "id": "d",
+          "text": "People build new houses."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What must happen before the fire can spread?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The fire had to start before it could spread. People could build only after it was out.",
+      "difficulty": 0,
+      "sources": ["tna-fire"]
+    },
+    {
+      "id": "check-two-towns",
+      "type": "choice",
+      "skills": ["social-studies.history.order-and-causes"],
+      "prompt": "A river runs from Hilltown down to Lowtown. (We made them up.) What was it like in Lowtown *while* it rained in Hilltown?",
+      "image": {
+        "src": "media/two-towns.svg",
+        "alt": "Table. Hilltown: Monday rain, Tuesday rain, Wednesday sun. Lowtown: Monday sun, Tuesday sun, Wednesday flood."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "There was a flood.",
+          "feedback": "The flood came on Wednesday."
+        },
+        {
+          "id": "b",
+          "text": "The sun was out."
+        },
+        {
+          "id": "c",
+          "text": "It rained there, too.",
+          "feedback": "Look at the line of Lowtown."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Find the days with rain first. Then go down to Lowtown.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It rained in Hilltown on Monday and Tuesday. On these days, Lowtown had sun. The water came later.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-cause",
+      "type": "choice",
+      "skills": ["social-studies.history.order-and-causes"],
+      "prompt": "It did not rain for months. The corn died. Many families moved to the city. What was the *cause* of the move?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There was no food, because it did not rain."
+        },
+        {
+          "id": "b",
+          "text": "There were already too many people in the city.",
+          "feedback": "This may be an effect of the move."
+        },
+        {
+          "id": "c",
+          "text": "The corn grew too fast for the farmers.",
+          "feedback": "The corn died."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What came just before they moved?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The dry months killed the corn. Without corn, families had to go.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-two-effects",
+      "type": "choice",
+      "skills": ["social-studies.history.order-and-causes"],
+      "prompt": "A new railroad came to a town in 1870. After that, two things happened *because* of it. Which two?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Snow fell, and the river froze.",
+          "feedback": "A railroad does not make snow."
+        },
+        {
+          "id": "b",
+          "text": "People settled there in 1850, and they built a church.",
+          "feedback": "This was before the railroad."
+        },
+        {
+          "id": "c",
+          "text": "New stores opened, and farmers sold wheat far away."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which ones came after 1870 and have to do with trains?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The railroad brought goods and took wheat away. An effect must come after its cause.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-claim-is",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.claims-from-sources"],
+      "prompt": "Which sentence is a claim about the past that you can check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trains are great!",
+          "feedback": "This is what someone likes."
+        },
+        {
+          "id": "b",
+          "text": "Who lived here in this house in 1900?",
+          "feedback": "This is a question."
+        },
+        {
+          "id": "c",
+          "text": "This house was a bakery in 1900."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one says that something was true?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can look for sources that show if it was a bakery.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-bakery",
+      "type": "multi",
+      "skills": ["social-studies.inquiry.claims-from-sources"],
+      "prompt": "Claim: “This house was a bakery in 1900.” Which two facts back it up? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "There is a huge old oven in the cellar."
+        },
+        {
+          "id": "b",
+          "text": "The house has a red door.",
+          "feedback": "Many houses have red doors."
+        },
+        {
+          "id": "c",
+          "text": "A photo from 1900 shows bread in its window."
+        },
+        {
+          "id": "d",
+          "text": "There is a bakery across the street today.",
+          "feedback": "This is another house, and another time."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which facts have to do with this house and with bread?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The oven and the photo both point to a bakery in this house.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-strong",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.claims-from-sources"],
+      "prompt": "Which claim about an old ship is backed up best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“It sank in a storm. That is what I saw last night in a long dream.”",
+          "feedback": "A dream is not evidence."
+        },
+        {
+          "id": "b",
+          "text": "“It sank in a storm. A sailor’s letter and a weather book say so.”"
+        },
+        {
+          "id": "c",
+          "text": "“It sank in a storm. Everyone knows that ships do.”",
+          "feedback": "Not every ship sinks in a storm."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one names sources that you can check?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two sources from two people tell the same.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-too-far",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.claims-from-sources"],
+      "prompt": "You find one toy from China in an old house in Texas. Which claim is *careful enough*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Something from China came to this house."
+        },
+        {
+          "id": "b",
+          "text": "The family lived in China for many years.",
+          "feedback": "One toy does not show this."
+        },
+        {
+          "id": "c",
+          "text": "All houses in Texas had toys from China.",
+          "feedback": "You know only one house."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How much can one toy tell?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One toy shows one link. It does not show more.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-change-claim",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.claims-from-sources"],
+      "prompt": "You claim: “No one lived on this hill before 1800.” Then someone digs up a pot from 1600 there. What is the best new claim?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No one lived on this hill before 1800, and the pot is a joke.",
+          "feedback": "Do not push away what does not fit."
+        },
+        {
+          "id": "b",
+          "text": "A king lived on this hill in 1600, with many servants.",
+          "feedback": "One pot does not show a king."
+        },
+        {
+          "id": "c",
+          "text": "People may have been on this hill in 1600, so look for more."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the pot show, and what does it not show?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The new source changes the claim. The word “may” shows that one pot is not much.",
+      "difficulty": 0.5
+    }
+  ]
+}
