@@ -1,0 +1,388 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "slab-and-window",
+  "name": "From the footing to the window",
+  "kind": "other",
+  "summary": "The edge of a small house, cut open from the footing in the ground up to a window. See what lies under a slab, and watch the layers go on that keep rain out.",
+  "tilt": 0.4,
+  "cut": {
+    "axis": "x",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the right half of the wall and the slab"
+  },
+  "groups": [
+    {
+      "id": "ground",
+      "name": "In the ground"
+    },
+    {
+      "id": "concrete",
+      "name": "Concrete and steel"
+    },
+    {
+      "id": "wall",
+      "name": "The wooden wall"
+    },
+    {
+      "id": "window",
+      "name": "Window and tapes"
+    }
+  ],
+  "parts": [
+    {
+      "id": "ground",
+      "name": "Ground",
+      "about": "Brown soil below the house and beside it. It was dug out for the footing and filled in again.",
+      "layer": "outside",
+      "group": "ground",
+      "cut": true
+    },
+    {
+      "id": "frost-ground",
+      "name": "Ground that freezes",
+      "about": "The upper layer of soil outside, drawn in light blue. In this example, frost reaches 32 inches deep.",
+      "layer": "outside",
+      "group": "ground",
+      "cut": true,
+      "sources": ["frost"]
+    },
+    {
+      "id": "gravel",
+      "name": "Gravel",
+      "about": "A layer of clean gray stones, 4 inches thick, below the slab. Water can drain through it.",
+      "layer": "outside",
+      "group": "ground",
+      "cut": true,
+      "sources": ["ornl"]
+    },
+    {
+      "id": "sheet",
+      "name": "Plastic sheet",
+      "about": "A thin dark sheet between the gravel and the slab. It keeps damp from the ground out of the concrete.",
+      "layer": "outside",
+      "group": "ground",
+      "cut": true,
+      "sources": ["ornl"]
+    },
+    {
+      "id": "slab",
+      "name": "Slab",
+      "about": "The concrete floor, 4 inches thick. A narrow gap separates it from the foundation wall.",
+      "layer": "shell",
+      "group": "concrete",
+      "sources": ["ornl"]
+    },
+    {
+      "id": "slab-steel",
+      "name": "Steel in the slab",
+      "about": "Rust-red bars that cross each other, in the middle of the slab.",
+      "layer": "inside",
+      "group": "concrete",
+      "cut": true,
+      "sources": ["steel"]
+    },
+    {
+      "id": "chairs",
+      "name": "Chairs",
+      "about": "Small blue supports on the plastic sheet. They hold the bars up while the concrete is poured.",
+      "layer": "inside",
+      "group": "concrete",
+      "cut": true,
+      "sources": ["steel"]
+    },
+    {
+      "id": "footing",
+      "name": "Footing",
+      "about": "A wide strip of concrete at the very bottom. It spreads the weight of the wall over more ground.",
+      "layer": "outside",
+      "group": "concrete",
+      "cut": true,
+      "sources": ["frost"]
+    },
+    {
+      "id": "foundation-wall",
+      "name": "Foundation wall",
+      "about": "A concrete wall, 8 inches thick, from the footing up to the wooden wall. It sticks out of the ground by 10 inches.",
+      "layer": "shell",
+      "group": "concrete",
+      "sources": ["ornl"]
+    },
+    {
+      "id": "wall-steel",
+      "name": "Steel in the wall",
+      "about": "Upright bars from the footing up into the wall, tied to bars that run along it.",
+      "layer": "inside",
+      "group": "concrete",
+      "cut": true,
+      "sources": ["steel"]
+    },
+    {
+      "id": "frame",
+      "name": "Wooden frame",
+      "about": "Studs, a sill below the window, and a strong header above it. The lowest board is treated against rot.",
+      "layer": "inside",
+      "group": "wall",
+      "cut": true
+    },
+    {
+      "id": "drywall",
+      "name": "Drywall",
+      "about": "Smooth white boards on the inside of the wall.",
+      "layer": "shell",
+      "group": "wall"
+    },
+    {
+      "id": "sheathing",
+      "name": "Wood panels",
+      "about": "Panels on the outside of the studs. They stiffen the wall.",
+      "layer": "shell",
+      "group": "wall"
+    },
+    {
+      "id": "wrap",
+      "name": "House wrap",
+      "about": "A pale blue skin over the wood panels. Rain that gets behind the siding runs down on it.",
+      "layer": "shell",
+      "group": "wall",
+      "sources": ["flash"]
+    },
+    {
+      "id": "siding",
+      "name": "Siding",
+      "about": "Blue-gray boards on the very outside. They stop most of the rain, but not all of it.",
+      "layer": "shell",
+      "group": "wall",
+      "sources": ["flash"]
+    },
+    {
+      "id": "sill-tape",
+      "name": "Tape on the sill",
+      "about": "Green tape in the bottom of the opening. It bends down over the wrap, and a little up at both sides.",
+      "layer": "outside",
+      "group": "window",
+      "cut": true,
+      "sources": ["flash"]
+    },
+    {
+      "id": "shims",
+      "name": "Shims",
+      "about": "Two pairs of thin wooden wedges below the window. Push them together, and that side of the window goes up.",
+      "layer": "inside",
+      "group": "window",
+      "cut": true,
+      "sources": ["window-guide"]
+    },
+    {
+      "id": "window",
+      "name": "Window",
+      "about": "A white frame with two panes of glass. Its flat edge, the flange, lies on the wall all around.",
+      "layer": "outside",
+      "group": "window",
+      "cut": true,
+      "sources": ["window-guide"]
+    },
+    {
+      "id": "side-tapes",
+      "name": "Tapes at the sides",
+      "about": "Yellow tapes over the flange at the left and at the right. Their lower ends lie on top of the green tape.",
+      "layer": "outside",
+      "group": "window",
+      "cut": true,
+      "sources": ["flash"]
+    },
+    {
+      "id": "top-tape",
+      "name": "Tape at the top",
+      "about": "Orange tape over the upper flange. It lies on top of both yellow tapes.",
+      "layer": "outside",
+      "group": "window",
+      "cut": true,
+      "sources": ["flash"]
+    },
+    {
+      "id": "wrap-flap",
+      "name": "Flap of the wrap",
+      "about": "A piece of house wrap that was folded up during the work. Now it hangs down over the orange tape.",
+      "layer": "outside",
+      "group": "window",
+      "cut": true,
+      "sources": ["flash"]
+    },
+    {
+      "id": "rain",
+      "name": "Drops of rain",
+      "about": "Large blue drops that run down over the layers.",
+      "layer": "outside",
+      "group": "window"
+    }
+  ],
+  "steps": [
+    {
+      "id": "under-slab",
+      "name": "Under the slab",
+      "body": "From below: soil, gravel, a plastic sheet, and the slab. The steel sits in the middle of the slab. Small supports hold it up.",
+      "parts": ["gravel", "sheet", "slab", "slab-steel", "chairs"],
+      "at": 0.06,
+      "sources": ["ornl", "steel"]
+    },
+    {
+      "id": "below-frost",
+      "name": "Below the frost",
+      "body": "Water in the ground can freeze and lift what stands on it. So the footing stands deeper than the frost reaches in this place.",
+      "parts": ["footing", "frost-ground", "foundation-wall"],
+      "at": 0.17,
+      "sources": ["frost"]
+    },
+    {
+      "id": "sill",
+      "name": "First the bottom",
+      "body": "Siding, window and tapes are off. The first tape goes on the sill, and it laps down over the wrap. Water that gets in can run out here.",
+      "parts": ["sill-tape", "frame", "wrap"],
+      "at": 0.54,
+      "sources": ["flash"]
+    },
+    {
+      "id": "set-window",
+      "name": "Then the window",
+      "body": "The window stands on two pairs of shims. With them, it is made level. Its lower flange gets no tape, so water can still get out.",
+      "parts": ["window", "shims", "sill-tape", "wrap"],
+      "at": 0.65,
+      "sources": ["window-guide", "flash"]
+    },
+    {
+      "id": "sides-first",
+      "name": "Then the sides",
+      "body": "Now both sides are taped. The yellow tapes lie on top of the green one.",
+      "parts": ["side-tapes", "sill-tape", "window", "wrap"],
+      "at": 0.745,
+      "sources": ["flash"]
+    },
+    {
+      "id": "top-last",
+      "name": "Last the top",
+      "body": "The orange tape covers the ends of the yellow ones. The flap of the wrap hangs over it. A drop always runs onto the layer below, and never behind it.",
+      "parts": ["top-tape", "wrap-flap", "side-tapes", "sill-tape", "rain", "window", "wrap"],
+      "at": 0.895,
+      "sources": ["flash"]
+    }
+  ],
+  "speed": {
+    "from": 0.035,
+    "to": 0.035
+  },
+  "settings": [
+    {
+      "property": "thickness",
+      "name": "thickness of the slab",
+      "min": 4,
+      "max": 8,
+      "step": 1,
+      "value": 4,
+      "unit": "in"
+    }
+  ],
+  "readings": [
+    {
+      "property": "concrete",
+      "name": "concrete for 81 square feet of slab",
+      "setting": "thickness",
+      "from": 1,
+      "to": 2,
+      "unit": "yd³"
+    }
+  ],
+  "facts": [
+    {
+      "text": "In the United States, frost reaches from a few inches deep in Florida to more than 6 feet deep in the far north.",
+      "sources": ["frost"]
+    },
+    {
+      "text": "Concrete does not dry to get hard. It needs water, and it is kept damp for some days, often 3 to 7.",
+      "sources": ["cure"]
+    },
+    {
+      "text": "Steel does not stop concrete from cracking. It holds the cracks closely together.",
+      "sources": ["steel"]
+    }
+  ],
+  "simplifies": [
+    "The tapes, the wrap and the gaps between them are drawn thicker than they are, so that they can be seen.",
+    "Insulation is left out: under the slab, at the foundation, in the wall and around the window.",
+    "The slider changes only the number. The slab in the picture always is 4 inches thick.",
+    "The depth of the frost and all sizes are one example. A real house follows its drawings and the code of its town.",
+    "Nails, screws, the bolts that hold the wooden wall down, and the strip in the gap beside the slab are left out.",
+    "A real wall has a drain pipe beside the footing, and a coat against water on the foundation.",
+    "The window is one simple kind with a flange. Other windows are fixed and sealed in other ways. The maker’s sheet counts.",
+    "The colors only tell the parts apart. Real tapes are often black or silver."
+  ],
+  "sources": [
+    {
+      "id": "ornl",
+      "title": "Foundation Design Handbook: Slab-on-grade",
+      "publisher": "Oak Ridge National Laboratory",
+      "url": "https://foundationhandbook.ornl.gov/handbook/section4-4.shtml",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Place minimum 4-inch-thick layer of coarse, clean gravel under the slab",
+        "Place a polyethylene vapor retarder under floor slabs"
+      ]
+    },
+    {
+      "id": "frost",
+      "title": "How It Works: Frost Heave",
+      "publisher": "Fine Homebuilding",
+      "url": "https://www.finehomebuilding.com/project-guides/decks/how-it-works-frost-heave",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Frost heave occurs when freezing temperatures penetrate the ground"]
+    },
+    {
+      "id": "steel",
+      "title": "How To Reinforce Concrete Slab on Ground to Control Cracking",
+      "publisher": "For Construction Pros",
+      "url": "https://www.forconstructionpros.com/concrete/equipment-products/rebar-accessories-equipment/article/10116892/how-to-reinforce-concrete-slab-on-ground-to-control-cracking",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Support reinforcement with chairs or precast-concrete bar supports.",
+        "Steel reinforcing bars and welded wire reinforcement will not prevent cracking."
+      ]
+    },
+    {
+      "id": "cure",
+      "title": "CIP 11: Curing In-Place Concrete",
+      "publisher": "National Ready Mixed Concrete Association",
+      "url": "https://www.nrmca.org/wp-content/uploads/2021/01/11pr.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["for a sufficient period of time, typically 3 to 7 days"]
+    },
+    {
+      "id": "flash",
+      "title": "Fully Flashed Window and Door Openings",
+      "publisher": "Building America Solution Center, Pacific Northwest National Laboratory",
+      "url": "https://basc.pnnl.gov/resource-guides/fully-flashed-window-and-door-openings",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Install side flashing that extends over the pan flashing.",
+        "Install top flashing that extends over the side flashing.",
+        "Do not caulk across the sill."
+      ]
+    },
+    {
+      "id": "window-guide",
+      "title": "Installing and Flashing Windows Correctly",
+      "publisher": "Fine Homebuilding",
+      "url": "https://www.finehomebuilding.com/project-guides/windows-doors/installing-and-flashing-windows-correctly",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "If the sill is out of level, insert shims under one or both side jambs",
+        "caulk along the sides and top of the opening"
+      ]
+    }
+  ]
+}

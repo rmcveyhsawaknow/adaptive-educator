@@ -1,0 +1,349 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "level-square-and-dry",
+  "title": "Level, square and dry",
+  "summary": "Set a window so that it opens easily, and so that rain stays outside.",
+  "skills": ["practical.framing.set-window"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-damp",
+        "type": "choice",
+        "skills": ["practical.concrete.cure"],
+        "prompt": "You pour a slab on Monday. How long do you keep it damp?",
+        "options": [
+          {
+            "id": "a",
+            "text": "until Monday evening",
+            "feedback": "It has only just begun to get strong."
+          },
+          {
+            "id": "b",
+            "text": "at least until Thursday"
+          },
+          {
+            "id": "c",
+            "text": "It must never get damp.",
+            "feedback": "It needs its water to get strong."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of days, and not of hours.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Typically, it is 3 to 7 days.",
+        "difficulty": 1.7,
+        "sources": ["curing"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A dark spot",
+      "body": "The new window looks fine. But it sticks when you open it. And after the first storm, there is a dark spot on the wall *below* it. The glass is not broken, and the frame is not either. How did the water get in?"
+    },
+    {
+      "id": "level",
+      "type": "text",
+      "title": "First: level",
+      "body": "The hole in the wall is a little larger than the window. So you have room to move it. Pairs of thin wooden wedges, called **shims**, go under it. Push two of them together, and that side goes up.\n\nFirst make the lower edge *level*. Put a level on it. Is one side low? Raise that side.",
+      "sources": ["window"]
+    },
+    {
+      "id": "square",
+      "type": "image",
+      "title": "Second: square",
+      "image": {
+        "src": "media/diag.svg",
+        "alt": "A window frame on two pairs of shims. Both diagonals, from corner to corner, are 60 inches long."
+      },
+      "body": "Then make it *square*. The bubble does not tell you this. Measure from corner to corner, both ways. **If both diagonals are the same, all four corners are square.**\n\nIf they differ, one upper corner leans to the side. Push the top until they match. Then fix the upper corners with nails, and *open and close the window*. Only if it runs well do you put in the rest.",
+      "sources": ["window"]
+    },
+    {
+      "id": "look-sill",
+      "type": "scene",
+      "title": "Third: dry. The bottom",
+      "cue": "show",
+      "target": "slab-and-window",
+      "model": "slab-and-window",
+      "view": "complete",
+      "step": "sill",
+      "body": "Now the rain. Some water always gets behind the siding. So the layers have to lead it out again. The green tape on the sill came first, long before the window. It laps down over the blue house wrap.",
+      "sources": ["flash"]
+    },
+    {
+      "id": "look-top",
+      "type": "scene",
+      "title": "The top comes last",
+      "cue": "show",
+      "target": "slab-and-window",
+      "model": "slab-and-window",
+      "view": "complete",
+      "step": "top-last",
+      "body": "Last came the top. The rule is the same as on a roof: **each layer hangs over the one below it.** The sides lie on the sill tape, the top lies on the sides, and the flap of the wrap hangs over the top.",
+      "sources": ["flash"]
+    },
+    {
+      "id": "laps",
+      "type": "image",
+      "title": "In front, not behind",
+      "image": {
+        "src": "media/lap.svg",
+        "alt": "A wall from the side. The upper layer hangs in front of the lower layer, on the outside. Rain runs from the upper one onto the front of the lower one."
+      },
+      "body": "Water runs down. If the upper layer hangs *in front*, the drop falls onto the next layer. If the lower one is in front, it works like a pocket: the drop runs behind it, into the wall.",
+      "sources": ["flash"]
+    },
+    {
+      "id": "open-bottom",
+      "type": "text",
+      "title": "Leave the bottom open",
+      "body": "And here is a mistake that looks like care: sealing the window *all around*. Put the sealant at the sides and at the top, and not at the bottom. Leave the lower edge without tape. Water that gets in has to get out again.\n\nInside, the gap around the frame is closed with a foam that swells only a little. Strong foam can bend the frame. The maker of a window says how to set it. What the maker says counts.",
+      "sources": ["window", "flash"]
+    },
+    {
+      "id": "doors",
+      "type": "text",
+      "title": "And a door?",
+      "body": "A door in its frame works the same way. The hole is about 2 inches larger than the frame. First set the side with the *hinges* straight up and down, with pairs of shims behind the hinges. Then move the other side until the gap around the door is even, about 1/8 inch. At last, close it. It has to latch without a push.",
+      "sources": ["door"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A window stands in its hole. The bubble shows that the right side is 1/8 inch low. The diagonals are 50 inches and 50 1/4 inches. What do you do, and in which order?",
+      "work": [
+        "Raise the right side by 1/8 inch with a pair of shims. Now it is level.",
+        "Measure the diagonals again, because raising a side changes them.",
+        "If they still differ, push the top to the side until they are the same."
+      ],
+      "answer": "First level, then square. Then try if it opens.",
+      "sources": ["window"]
+    },
+    {
+      "id": "try-laps",
+      "type": "check",
+      "title": "Follow the drop",
+      "item": {
+        "id": "wrong-lap",
+        "type": "choice",
+        "skills": ["practical.framing.set-window"],
+        "prompt": "Look at the wall. What happens when it rains?",
+        "image": {
+          "src": "media/t-lap.svg",
+          "alt": "A wall from the side. The lower layer reaches up in front of the upper layer. Rain that runs down the upper one gets behind the lower one."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "The water runs off on the outside.",
+            "feedback": "Follow the arrow down. Where does the lower layer begin?"
+          },
+          {
+            "id": "b",
+            "text": "The water gets behind it."
+          },
+          {
+            "id": "c",
+            "text": "The water stops at the upper layer.",
+            "feedback": "It runs down and goes on."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Follow a drop down the upper layer.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The lower layer is in front. It catches the water like a pocket, and leads it into the wall.",
+        "difficulty": 1.7,
+        "sources": ["flash"]
+      },
+      "others": [
+        {
+          "id": "tape-order",
+          "type": "order",
+          "skills": ["practical.framing.set-window"],
+          "prompt": "In which order do the tapes go on?",
+          "entries": [
+            {
+              "id": "a",
+              "text": "the sill"
+            },
+            {
+              "id": "b",
+              "text": "the two sides"
+            },
+            {
+              "id": "c",
+              "text": "the top"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which one has to lie below all the others?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Work from the bottom to the top. Then each piece laps over the one below it.",
+          "difficulty": 1.2,
+          "sources": ["flash"]
+        },
+        {
+          "id": "all-around",
+          "type": "choice",
+          "skills": ["practical.framing.set-window"],
+          "prompt": "“I have sealed it all around, so no water can get in,” says Finn. Rain still gets in at a tiny gap at the top. What happens to it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It stays in the wall."
+            },
+            {
+              "id": "b",
+              "text": "It dries again at once.",
+              "feedback": "In a closed gap, it stays wet for a long time."
+            },
+            {
+              "id": "c",
+              "text": "It pushes the window out.",
+              "feedback": "A little water has no such force. But it makes wood rot."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does water want to go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "No seal is perfect for ever. So the bottom stays open, and water that got in can run out.",
+          "difficulty": 2.2,
+          "sources": ["window", "flash"]
+        }
+      ]
+    },
+    {
+      "id": "try-square",
+      "type": "check",
+      "title": "Square or not?",
+      "item": {
+        "id": "diag-differ",
+        "type": "choice",
+        "skills": ["practical.framing.set-window"],
+        "prompt": "Look at the window. Its lower edge is level. What is wrong with it?",
+        "image": {
+          "src": "media/t-diag.svg",
+          "alt": "A window frame on two pairs of shims. One diagonal is 65 1/4 inches long, and the other one 65 3/4 inches."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "It is too large for the hole.",
+            "feedback": "The picture does not show this."
+          },
+          {
+            "id": "b",
+            "text": "Nothing. Half an inch does not matter.",
+            "feedback": "Then it can stick."
+          },
+          {
+            "id": "c",
+            "text": "It leans to one side."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Compare the two diagonals.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The diagonals differ by 1/2 inch, so the corners are not square. Push the top to the side until both are the same.",
+        "difficulty": 1.7,
+        "sources": ["window"]
+      },
+      "others": [
+        {
+          "id": "low-side",
+          "type": "choice",
+          "skills": ["practical.framing.set-window"],
+          "prompt": "The left side of a window is too low. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Push the shims under the left side together."
+            },
+            {
+              "id": "b",
+              "text": "Push the shims under the right side together.",
+              "feedback": "Then the right side gets even higher."
+            },
+            {
+              "id": "c",
+              "text": "Put more nails into the left side.",
+              "feedback": "They would only hold it where it is wrong."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which side has to go up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two wedges that slide over each other get thicker, and lift that side.",
+          "difficulty": 1.2,
+          "sources": ["window"]
+        },
+        {
+          "id": "door-gap",
+          "type": "choice",
+          "skills": ["practical.framing.set-window"],
+          "prompt": "A door hangs straight at its hinges. At the top, the gap on the latch side is 1/16 inch, and at the bottom it is 1/4 inch. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Plane the door until it fits.",
+              "feedback": "The door is fine. Its frame is not straight."
+            },
+            {
+              "id": "b",
+              "text": "Take out the hinges and turn them around.",
+              "feedback": "They already hang straight."
+            },
+            {
+              "id": "c",
+              "text": "Move the latch side of the frame."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which side of the frame is not right yet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The hinge side is right, so only the other side is left. Shims bring it to the same gap from top to bottom.",
+          "difficulty": 2.2,
+          "sources": ["door"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "One place on a site is left, and it kills people who only wanted to help. Read “Stay out of the trench” before you go to the lab."
+    }
+  ]
+}

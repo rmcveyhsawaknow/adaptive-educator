@@ -8,6 +8,7 @@ import { library, play } from './play'
 const COURSES = [
   'safe-on-the-site',
   'floors-roofs-and-stairs',
+  'concrete-windows-and-doors',
   'measure-to-a-thousandth',
   'find-the-fault',
   'frame-a-wall',

@@ -1,0 +1,478 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-slab-and-a-window",
+  "minutes": 26,
+  "title": "A slab and a window",
+  "summary": "Close off a trench, prepare and order a small slab, and set a window level, square and dry.",
+  "sources": ["steel", "volume", "cement", "curing", "window", "flash", "dig-walls", "dig-rules"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "practical.concrete.ground",
+    "practical.concrete.order",
+    "practical.concrete.cure",
+    "practical.framing.set-window",
+    "practical.safety.trenches"
+  ],
+  "difficulty": 1.7,
+  "goal": "A small workshop gets a floor and a window. The large model on its own stand is there to be looked at.\n\n1. *The trench.* A trench for a pipe is open beside the house. Look at it from outside, and decide: may anybody go in? If not, close it off, before you do anything else.\n2. *The slab.* It is 10 feet long and 8 feet wide, and it will be 4 inches thick. The steel belongs in its middle. Work out the concrete, add a tenth, and round up to a quarter yard. Protect your hands and eyes, pour it, and do what new concrete needs.\n3. *The window.* The tape on the sill is on already. Seal the window where it has to be sealed. Make it level: raise the low side only. Then make both diagonals the same, and tape it in the right order.\n\nOn a real site, a trained person decides about a trench, and an adult who knows the work pours the concrete with you.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Large model",
+      "equipment": "study-model",
+      "model": "slab-and-window"
+    },
+    {
+      "id": "trench",
+      "name": "Trench for a pipe",
+      "equipment": "trench",
+      "values": {
+        "depth": 6,
+        "box": 0,
+        "water": 0,
+        "ladder": 1
+      }
+    },
+    {
+      "id": "gloves",
+      "name": "Waterproof gloves",
+      "equipment": "waterproof-gloves"
+    },
+    {
+      "id": "glasses",
+      "name": "Safety glasses",
+      "equipment": "safety-glasses"
+    },
+    {
+      "id": "slab",
+      "name": "Form for the slab",
+      "equipment": "slab-form",
+      "values": {
+        "length": 10,
+        "width": 8
+      }
+    },
+    {
+      "id": "window",
+      "name": "Window in its opening",
+      "equipment": "window-unit",
+      "values": {
+        "low-left": 3,
+        "skew": 2
+      }
+    },
+    {
+      "id": "level",
+      "name": "Spirit level",
+      "equipment": "spirit-level"
+    },
+    {
+      "id": "tape",
+      "name": "Tape measure",
+      "equipment": "tape-measure"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "The large model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "see-through",
+          "instruction": "Set the view of the large model to transparent.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "transparent"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Choose the view in which the outer layers fade."
+        },
+        {
+          "id": "find-chairs",
+          "instruction": "Look closely at the parts that hold the steel of the slab up.",
+          "action": "inspect",
+          "target": "model-chairs",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are small, and stand on the dark sheet.",
+          "feedback": "What stands under the bars?",
+          "find": true
+        },
+        {
+          "id": "model-thick",
+          "instruction": "Set the slab to 6 inches. How much more concrete does it need?",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "range",
+            "property": "thickness",
+            "min": 6,
+            "max": 6,
+            "unit": "in"
+          },
+          "hint": "The model works it out for you.",
+          "feedback": "Set it to 6 inches."
+        }
+      ]
+    },
+    {
+      "id": "trench-job",
+      "title": "The trench",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-trench",
+          "instruction": "Look closely at the trench from outside.",
+          "action": "inspect",
+          "target": "trench",
+          "check": {
+            "type": "done"
+          },
+          "hint": "How deep is it? What holds its walls?"
+        },
+        {
+          "id": "close-off",
+          "instruction": "Decide what to do with the trench, and do it.",
+          "action": "set",
+          "target": "trench",
+          "check": {
+            "type": "equals",
+            "property": "barrier",
+            "value": "closed"
+          },
+          "hint": "It is deeper than 5 feet, and nothing holds its walls.",
+          "feedback": "Anybody can still walk to the edge.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "slab-job",
+      "title": "The slab",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "depth",
+          "instruction": "Set the thickness of the slab.",
+          "action": "set",
+          "target": "slab",
+          "check": {
+            "type": "range",
+            "property": "depth",
+            "min": 4,
+            "max": 4,
+            "unit": "in"
+          },
+          "hint": "The goal says how thick it will be.",
+          "feedback": "It has to be 4 inches.",
+          "stays": true
+        },
+        {
+          "id": "bars",
+          "instruction": "Set how high the steel lies above the gravel.",
+          "action": "set",
+          "target": "slab",
+          "check": {
+            "type": "range",
+            "property": "bars-up",
+            "min": 2,
+            "max": 2.5,
+            "unit": "in"
+          },
+          "hint": "It belongs in the middle of the slab.",
+          "feedback": "Take half of the thickness.",
+          "stays": true
+        },
+        {
+          "id": "amount",
+          "instruction": "Set how much concrete you order.",
+          "action": "set",
+          "target": "slab",
+          "check": {
+            "type": "range",
+            "property": "order",
+            "min": 1.25,
+            "max": 1.25,
+            "unit": "yd³"
+          },
+          "hint": "4 inches are 1/3 foot. Divide the cubic feet by 27, add a tenth, and round up to a quarter yard.",
+          "feedback": "10 × 8 × 1/3, divided by 27, times 1.1. Then round up.",
+          "stays": true
+        },
+        {
+          "id": "gloves-on",
+          "instruction": "Protect your hands.",
+          "action": "wear",
+          "target": "gloves",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Wet concrete burns skin.",
+          "stays": true
+        },
+        {
+          "id": "glasses-on",
+          "instruction": "Protect your eyes.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Wet concrete splashes.",
+          "stays": true
+        },
+        {
+          "id": "pour",
+          "instruction": "Pour the concrete.",
+          "action": "set",
+          "target": "slab",
+          "check": {
+            "type": "equals",
+            "property": "pour",
+            "value": "poured"
+          },
+          "hint": "It is a setting of the form.",
+          "feedback": "The form is still empty."
+        },
+        {
+          "id": "damp",
+          "instruction": "Do what the new concrete needs for the next days.",
+          "action": "set",
+          "target": "slab",
+          "check": {
+            "type": "equals",
+            "property": "curing",
+            "value": "damp-sheet"
+          },
+          "hint": "Concrete does not dry. It drinks.",
+          "feedback": "In dry air, it can lose up to half of its strength.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "window-job",
+      "title": "The window",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "seal",
+          "instruction": "Seal the window in the right places.",
+          "action": "set",
+          "target": "window",
+          "check": {
+            "type": "equals",
+            "property": "caulk",
+            "value": "sides-and-top"
+          },
+          "hint": "Water that gets in has to get out again.",
+          "feedback": "Where does water have to be able to run out?",
+          "stays": true
+        },
+        {
+          "id": "see-level",
+          "instruction": "Put the level on the window. Which side is low?",
+          "action": "measure",
+          "target": "window",
+          "with": "level",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use the spirit level on the window."
+        },
+        {
+          "id": "raise",
+          "instruction": "Raise the low side until the window is level.",
+          "action": "set",
+          "target": "window",
+          "check": {
+            "type": "range",
+            "property": "shim-left",
+            "min": 3,
+            "max": 3
+          },
+          "hint": "Push the shims under the low side together, a little at a time, and look at the level again.",
+          "feedback": "Use the level again. Is the left side still low, or is it too high now?",
+          "stays": true
+        },
+        {
+          "id": "see-square",
+          "instruction": "Measure both diagonals of the window.",
+          "action": "measure",
+          "target": "window",
+          "with": "tape",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use the tape measure on the window."
+        },
+        {
+          "id": "push",
+          "instruction": "Push the top to the side until both diagonals are the same.",
+          "action": "set",
+          "target": "window",
+          "check": {
+            "type": "range",
+            "property": "lean",
+            "min": 2,
+            "max": 2
+          },
+          "hint": "Change it a little, and measure again.",
+          "feedback": "Measure again. Both diagonals have to be the same.",
+          "stays": true
+        },
+        {
+          "id": "tapes",
+          "instruction": "Put on the tapes in the right order.",
+          "action": "set",
+          "target": "window",
+          "check": {
+            "type": "equals",
+            "property": "tape",
+            "value": "bottom-up"
+          },
+          "hint": "Each layer hangs over the one below it.",
+          "feedback": "Where would a drop run?",
+          "stays": true
+        },
+        {
+          "id": "last-look",
+          "instruction": "Look over the window once more.",
+          "action": "inspect",
+          "target": "window",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Level, square, dry.",
+          "given": [
+            {
+              "target": "window",
+              "check": {
+                "type": "equals",
+                "property": "caulk",
+                "value": "sides-and-top"
+              },
+              "feedback": "The sealant is not in the right places."
+            },
+            {
+              "target": "window",
+              "check": {
+                "type": "range",
+                "property": "shim-left",
+                "min": 3,
+                "max": 3
+              },
+              "feedback": "It is not level."
+            },
+            {
+              "target": "window",
+              "check": {
+                "type": "range",
+                "property": "shim-right",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "It is not level."
+            },
+            {
+              "target": "window",
+              "check": {
+                "type": "range",
+                "property": "lean",
+                "min": 2,
+                "max": 2
+              },
+              "feedback": "The diagonals are not the same."
+            },
+            {
+              "target": "window",
+              "check": {
+                "type": "equals",
+                "property": "tape",
+                "value": "bottom-up"
+              },
+              "feedback": "The tapes are not in the right order."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "bare-hands",
+      "name": "Pouring concrete without waterproof gloves",
+      "severity": "danger",
+      "teaching": "Wet concrete burns skin, and you often feel it only hours later. Put on the waterproof gloves first.",
+      "rule": {
+        "type": "require-before",
+        "step": "gloves-on",
+        "before": "pour"
+      },
+      "sources": ["cement"]
+    },
+    {
+      "id": "bare-eyes",
+      "name": "Pouring concrete without eye protection",
+      "severity": "danger",
+      "teaching": "Wet concrete can splash into an eye. Put on the safety glasses first.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "pour"
+      },
+      "sources": ["cement"]
+    },
+    {
+      "id": "open-trench-depth",
+      "name": "Working while a dangerous trench is open",
+      "severity": "danger",
+      "teaching": "Anybody could step in, and the walls can fall. Close it off first.",
+      "rule": {
+        "type": "require-before",
+        "step": "close-off",
+        "before": "depth"
+      },
+      "sources": ["trench", "dig-walls"]
+    },
+    {
+      "id": "open-trench-pour",
+      "name": "Working while a dangerous trench is open",
+      "severity": "danger",
+      "teaching": "Anybody could step in, and the walls can fall. Close it off first.",
+      "rule": {
+        "type": "require-before",
+        "step": "close-off",
+        "before": "pour"
+      },
+      "sources": ["trench", "dig-walls"]
+    },
+    {
+      "id": "open-trench-raise",
+      "name": "Working while a dangerous trench is open",
+      "severity": "danger",
+      "teaching": "Anybody could step in, and the walls can fall. Close it off first.",
+      "rule": {
+        "type": "require-before",
+        "step": "close-off",
+        "before": "raise"
+      },
+      "sources": ["trench", "dig-walls"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.5,
+      "order": 0.2,
+      "safety": 0.3,
+      "time": 0
+    },
+    "targetMinutes": 24,
+    "passScore": 0.75
+  }
+}
