@@ -1,6 +1,7 @@
 import type { StudyModel } from '../../schema/content'
 import type { World } from '../interaction/world'
 import { viewsOf } from './model'
+import { nextSkin, skin } from './skin'
 import type { StudyOrbit } from './orbit'
 
 // The controls over the picture of a study model: how it is opened, the steps of its process, and buttons to turn it.
@@ -60,6 +61,27 @@ export function mountBars(world: World, id: string, model: StudyModel, orbit: St
   hidden.setAttribute('aria-hidden', 'true')
   for (const element of hidden.querySelectorAll('button')) element.tabIndex = -1
 
+  // Only the look of the picture changes, so this is not in the list either, and no task can ask for it.
+  const swatch = document.createElement('span')
+  swatch.className = 'study-swatch'
+  const skinButton = button('', () => {
+    nextSkin()
+    showSkin()
+    skinSaid.textContent = `The skin is ${skin().name} now.`
+  })
+  // Not every screen reader reads the new name of a button that has the focus already.
+  const skinSaid = document.createElement('span')
+  skinSaid.className = 'study-said'
+  skinSaid.setAttribute('role', 'status')
+  skinButton.append(swatch)
+  const showSkin = () => {
+    const { name, color } = skin()
+    swatch.style.background = `#${color.toString(16).padStart(6, '0')}`
+    skinButton.title = `Color of the skin: ${name}`
+    skinButton.setAttribute('aria-label', `Change the color of the skin. It is ${name} now`)
+  }
+  showSkin()
+
   // Turning is only for the picture, so it is not in the list, and these are the way for the keyboard.
   const turnBar = group(
     'study-turn',
@@ -69,11 +91,12 @@ export function mountBars(world: World, id: string, model: StudyModel, orbit: St
     button('⤓', () => orbit.step('down'), 'Look at the model from lower down'),
     button('+', () => orbit.step('closer'), 'Come closer to the model'),
     button('−', () => orbit.step('back'), 'Go back from the model'),
+    ...(model.person ? [skinButton] : []),
     button('⌂', () => orbit.reset(), 'Turn the model back to the front'),
   )
   turnBar.setAttribute('role', 'group')
-  turnBar.setAttribute('aria-label', 'Turn the model')
-  const element = group('study-bars', turnBar, hidden)
+  turnBar.setAttribute('aria-label', model.person ? 'Turn the model and color its skin' : 'Turn the model')
+  const element = group('study-bars', turnBar, ...(model.person ? [skinSaid] : []), hidden)
   // The keys go on working after a click, because the picture keeps the focus.
   hidden.addEventListener('mousedown', (event) => event.preventDefault())
 

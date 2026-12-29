@@ -1,0 +1,654 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "reactions-and-energy-check",
+  "minutes": 34,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about products, energy and balance, and one task at the plant.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "predict",
+      "title": "What will it make?",
+      "domains": ["science.matter.predict-products"],
+      "floor": 0.16
+    },
+    {
+      "id": "energy",
+      "title": "Where the energy goes",
+      "domains": ["science.matter.reaction-energy"],
+      "floor": 0.16
+    },
+    {
+      "id": "balance",
+      "title": "Both ways",
+      "domains": ["science.matter.reversible-reactions"],
+      "floor": 0.16
+    }
+  ],
+  "items": [
+    {
+      "id": "check-outer",
+      "type": "numeric",
+      "skills": ["science.matter.predict-products"],
+      "prompt": "Chlorine is in column 17. How many outer electrons does an atom of chlorine have?",
+      "answer": 7,
+      "hints": [
+        {
+          "text": "From column 13 on, take 10 away.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "17 − 10 = 7.",
+      "difficulty": 1.5,
+      "mistakes": [
+        {
+          "answer": 17,
+          "feedback": "Take 10 away for this column."
+        },
+        {
+          "answer": 1,
+          "feedback": "That is how many it is short of eight."
+        }
+      ]
+    },
+    {
+      "id": "check-salt",
+      "type": "choice",
+      "skills": ["science.matter.predict-products"],
+      "prompt": "Lithium is in column 1, and oxygen is in column 16. What do they make?",
+      "options": [
+        {
+          "id": "a",
+          "text": "LiO",
+          "feedback": "Oxygen is short of two electrons."
+        },
+        {
+          "id": "b",
+          "text": "LiO₂",
+          "feedback": "Each lithium atom gives only one electron."
+        },
+        {
+          "id": "c",
+          "text": "Li₂O"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many electrons does each atom give or take?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two lithium atoms give one electron each. One oxygen atom takes both.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-molecule",
+      "type": "choice",
+      "skills": ["science.matter.predict-products"],
+      "prompt": "Carbon is short of 4 electrons, and fluorine is short of 1. Which molecule do you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CF₄"
+        },
+        {
+          "id": "b",
+          "text": "CF",
+          "feedback": "Then carbon has only one bond."
+        },
+        {
+          "id": "c",
+          "text": "C₄F",
+          "feedback": "Fluorine makes only one bond."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many bonds does each atom make?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Carbon makes four bonds, one to each fluorine atom.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-pattern",
+      "type": "multi",
+      "skills": ["science.matter.predict-products"],
+      "prompt": "X is an unknown element in column 2. Which statements do you expect to be true? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "With chlorine, it makes XCl₂."
+        },
+        {
+          "id": "b",
+          "text": "With oxygen, it makes X₂O.",
+          "feedback": "X gives 2 electrons, and oxygen takes 2."
+        },
+        {
+          "id": "c",
+          "text": "Its atoms become ions with two plus charges."
+        },
+        {
+          "id": "d",
+          "text": "It shares electrons with chlorine.",
+          "feedback": "X is a metal. It gives its electrons away."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Compare it with calcium.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "X gives two electrons. Each chlorine atom takes one.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "check-burn",
+      "type": "numeric",
+      "skills": ["science.matter.predict-products"],
+      "prompt": "Butane, C₄H₁₀, burns in plenty of air. How many molecules of water does **one** molecule of butane make?",
+      "answer": 5,
+      "hints": [
+        {
+          "text": "Each molecule of water takes two hydrogen atoms.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The 10 hydrogen atoms fill 5 molecules of H₂O.",
+      "difficulty": 2.5,
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "Each molecule of water takes **two** hydrogen atoms."
+        },
+        {
+          "answer": 4,
+          "feedback": "That is the number of CO₂ molecules."
+        }
+      ]
+    },
+    {
+      "id": "check-why-column",
+      "type": "choice",
+      "skills": ["science.matter.predict-products"],
+      "prompt": "Sodium makes NaF with fluorine, and NaBr with bromine. Why are the formulas so alike?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both atoms are equally large.",
+          "feedback": "Bromine atoms are larger."
+        },
+        {
+          "id": "b",
+          "text": "Both have seven outer electrons."
+        },
+        {
+          "id": "c",
+          "text": "Both are gases, like the air around us.",
+          "feedback": "Bromine is a liquid at room temperature."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where do they stand in the periodic table?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both stand in column 17, so both are short of one electron.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "check-where-heat",
+      "type": "choice",
+      "skills": ["science.matter.reaction-energy"],
+      "prompt": "Hydrogen burns and gives out heat. When does the energy come out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When the bonds in hydrogen and oxygen break",
+          "feedback": "Breaking a bond takes energy in."
+        },
+        {
+          "id": "b",
+          "text": "Before any bond breaks or forms",
+          "feedback": "First, energy has to go in."
+        },
+        {
+          "id": "c",
+          "text": "When the bonds in water form"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one gives energy out: breaking or making a bond?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The new bonds give out more than breaking the old ones takes.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-balance",
+      "type": "numeric",
+      "skills": ["science.matter.reaction-energy"],
+      "prompt": "Breaking the old bonds takes 700 kilojoules. The new bonds give out 1,000. How many kilojoules come out in all?",
+      "answer": 300,
+      "unit": "kJ",
+      "hints": [
+        {
+          "text": "Take what goes in away from what comes out.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,000 − 700.",
+      "difficulty": 1.5,
+      "mistakes": [
+        {
+          "answer": 1700,
+          "feedback": "What goes in must be taken away."
+        }
+      ]
+    },
+    {
+      "id": "check-picture",
+      "type": "choice",
+      "skills": ["science.matter.reaction-energy"],
+      "prompt": "Look at the drawing. What does the height from A to B show?",
+      "image": {
+        "src": "media/t-hill.svg",
+        "alt": "An energy drawing. The line starts at A at a middle height, goes up to B at the top of a hill, and ends at C, lower than A."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The energy that is needed to get started"
+        },
+        {
+          "id": "b",
+          "text": "The heat that comes out in all",
+          "feedback": "That is the difference between A and C."
+        },
+        {
+          "id": "c",
+          "text": "The energy that the new bonds give out",
+          "feedback": "Energy comes out on the way down, from B to C."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which part of the way goes from A to B?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "B is the top of the hill. From A, the molecules have to get up there.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-picture-up",
+      "type": "choice",
+      "skills": ["science.matter.reaction-energy"],
+      "prompt": "Look at the drawing. What is true for this reaction?",
+      "image": {
+        "src": "media/t-hill-up.svg",
+        "alt": "An energy drawing. The line starts at A, low down, goes up to B at the top of a hill, and ends at C, higher than A but below B."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It gives out heat, because the line goes down after B.",
+          "feedback": "Compare only the start and the end."
+        },
+        {
+          "id": "b",
+          "text": "It gives out as much energy as it takes in.",
+          "feedback": "Then A and C would be at the same height."
+        },
+        {
+          "id": "c",
+          "text": "It takes in more energy than it gives out."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Compare the heights of A and C.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "C lies higher than A. The extra energy had to be put in.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "check-weak",
+      "type": "numeric",
+      "skills": ["science.matter.reaction-energy"],
+      "prompt": "The new bonds of a reaction give out 800 kilojoules. In all, the reaction **takes in** 150. How many kilojoules does it take to break the old bonds?",
+      "answer": 950,
+      "unit": "kJ",
+      "hints": [
+        {
+          "text": "Which is larger here: what goes in, or what comes out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "950 go in and 800 come out. The difference is 150.",
+      "difficulty": 2.5,
+      "mistakes": [
+        {
+          "answer": 650,
+          "feedback": "Then the reaction would give out 150."
+        },
+        {
+          "answer": 150,
+          "feedback": "That is the difference."
+        }
+      ]
+    },
+    {
+      "id": "check-exo",
+      "type": "multi",
+      "skills": ["science.matter.reaction-energy"],
+      "prompt": "A reaction gives out heat. Which statements are true? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The things around it get warmer."
+        },
+        {
+          "id": "b",
+          "text": "No energy is needed to break the old bonds.",
+          "feedback": "Breaking bonds always takes energy."
+        },
+        {
+          "id": "c",
+          "text": "The products have less energy than the starting materials."
+        },
+        {
+          "id": "d",
+          "text": "It starts by itself at any temperature.",
+          "feedback": "There can be a high hill before it."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Draw the energy of the reaction first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It ends lower than it starts. But there is a hill in between.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-equilibrium",
+      "type": "choice",
+      "skills": ["science.matter.reversible-reactions"],
+      "prompt": "A closed vessel holds N₂ + 3 H₂ ⇌ 2 NH₃ in equilibrium. What do you know?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There is as much ammonia as nitrogen.",
+          "feedback": "Equally fast does not mean equally much."
+        },
+        {
+          "id": "b",
+          "text": "Ammonia forms as fast as it falls apart."
+        },
+        {
+          "id": "c",
+          "text": "All the hydrogen is used up.",
+          "feedback": "Then ammonia could not form any more."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is equal in an equilibrium?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "So the amounts stay the same, although both ways go on.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "check-game",
+      "type": "numeric",
+      "skills": ["science.matter.reversible-reactions"],
+      "prompt": "A game has 30 squares. A blue one turns red with the chance 2 in 6. A red one turns blue with the chance 1 in 6. How many are **red** once it has settled?",
+      "answer": 20,
+      "hints": [
+        {
+          "text": "The way to red is twice as easy. So there must be twice as many red ones.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With 20 red and 10 blue, 20 ÷ 6 turn each way.",
+      "difficulty": 2.3,
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "Those are the blue ones."
+        },
+        {
+          "answer": 15,
+          "feedback": "Equally fast does not mean equally many."
+        }
+      ]
+    },
+    {
+      "id": "check-pressure",
+      "type": "choice",
+      "skills": ["science.matter.reversible-reactions"],
+      "prompt": "CO + 2 H₂ ⇌ CH₃OH. All three are gases. You raise the pressure. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "More CH₃OH forms."
+        },
+        {
+          "id": "b",
+          "text": "More CO forms.",
+          "feedback": "That is the side with more molecules."
+        },
+        {
+          "id": "c",
+          "text": "Nothing, because gases only get faster.",
+          "feedback": "Count the molecules on both sides."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Count the molecules of gas on each side.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Three molecules turn into one. That makes the pressure smaller.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-more",
+      "type": "multi",
+      "skills": ["science.matter.reversible-reactions"],
+      "prompt": "P + Q ⇌ R. All three are gases, and the way forward gives out heat. The reaction has settled. What makes **more** of P and Q turn into R? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A higher temperature",
+          "feedback": "The way back takes heat in."
+        },
+        {
+          "id": "b",
+          "text": "A higher pressure"
+        },
+        {
+          "id": "c",
+          "text": "A catalyst",
+          "feedback": "It only gets there faster."
+        },
+        {
+          "id": "d",
+          "text": "Taking R out as it forms"
+        }
+      ],
+      "answers": ["b", "d"],
+      "hints": [
+        {
+          "text": "Test one change at a time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are two molecules on the left and one on the right. And R that is gone can’t turn back.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "check-design",
+      "type": "numeric",
+      "skills": ["science.matter.reversible-reactions"],
+      "prompt": "At 300 °C, a plant turns 45% of each batch into product and gets 4 batches through in a day. At 350 °C, it turns 30% and gets 7 through. Each batch has 200 tons. How many tons does the plant make in a day at the **better** temperature?",
+      "answer": 420,
+      "unit": "tons",
+      "hints": [
+        {
+          "text": "First find the tons from one batch at each temperature.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "300 °C: 90 × 4 = 360. 350 °C: 60 × 7 = 420.",
+      "difficulty": 2.8,
+      "mistakes": [
+        {
+          "answer": 360,
+          "feedback": "That is at 300 °C. Compare it with 350 °C."
+        },
+        {
+          "answer": 210,
+          "feedback": "Each batch has 200 tons, not 100."
+        },
+        {
+          "answer": 180,
+          "feedback": "Each batch has 200 tons, not 100. And compare both temperatures."
+        }
+      ]
+    },
+    {
+      "id": "check-recycle",
+      "type": "choice",
+      "skills": ["science.matter.reversible-reactions"],
+      "prompt": "In each pass, only about 15% of the gas turns into ammonia. How can a plant still use almost all of it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It waits until the reaction is finished.",
+          "feedback": "In a closed vessel, it never finishes."
+        },
+        {
+          "id": "b",
+          "text": "It uses twice as much catalyst.",
+          "feedback": "A catalyst does not move the balance."
+        },
+        {
+          "id": "c",
+          "text": "It sends the rest round again."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens to the gas that did not react?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each time, some more reacts. And ammonia that was taken out can’t fall apart.",
+      "difficulty": 2.3,
+      "sources": ["haber"]
+    },
+    {
+      "id": "check-plant",
+      "type": "task",
+      "skills": ["science.matter.reversible-reactions"],
+      "prompt": "Show what you know about the plant, with no hints.",
+      "explanation": "At 250 atmospheres, a third of the gas is ammonia in the test at 450 °C. After the ammonia is taken out, the wheel of the pump pushes the rest back to the reactor.",
+      "difficulty": 2.3,
+      "points": 2,
+      "sources": ["haber"],
+      "goal": "The model shows an ammonia plant. Set the view to transparent. Set the pressure at which **33%** of the gas is ammonia in the test at 450 °C. Then set the step in which the gas that did not react goes back to the reactor. Look closely at the part that turns and pushes this gas along.",
+      "materials": [
+        {
+          "id": "works",
+          "name": "Ammonia plant",
+          "equipment": "study-model",
+          "model": "ammonia-plant"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Set the view to transparent.",
+              "action": "set",
+              "target": "works",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings of the model."
+            },
+            {
+              "id": "t-press",
+              "instruction": "Set the pressure at which 33% of the gas is ammonia in the test at 450 °C.",
+              "action": "set",
+              "target": "works",
+              "check": {
+                "type": "equals",
+                "property": "pressure",
+                "value": 250
+              },
+              "feedback": "Read the line that was tested at 450 °C, and change the pressure."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which the gas that did not react goes back to the reactor.",
+              "action": "set",
+              "target": "works",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 6
+              },
+              "feedback": "First the ammonia must be taken out. What happens to the rest after that?"
+            },
+            {
+              "id": "t-wheel",
+              "instruction": "Look closely at the part that turns and pushes this gas along.",
+              "action": "inspect",
+              "target": "works-wheel",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is inside something on the way back to the reactor."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

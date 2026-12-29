@@ -999,6 +999,10 @@ export const modelSchema = z
       .max(1.2)
       .optional()
       .describe('From how far above the learner looks at it at first, in radians. 0.2 unless set'),
+    person: z
+      .literal(true)
+      .optional()
+      .describe('It shows a person or a part of one, so a learner can choose the color of the skin'),
     layers: z
       .array(
         z.strictObject({
