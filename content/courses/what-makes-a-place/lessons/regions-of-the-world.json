@@ -3,7 +3,7 @@
   "id": "regions-of-the-world",
   "title": "Regions of the world",
   "summary": "Compare large regions by climate, food and faith, and keep an eye on the limits.",
-  "skills": ["geography.regions.place-character"],
+  "skills": ["geography.regions.place-character", "geography.maps.find-patterns"],
   "modalities": ["read", "watch", "interact"],
   "minutes": 10,
   "steps": [
@@ -56,16 +56,16 @@
       "title": "Regions of food",
       "image": {
         "src": "media/staples.svg",
-        "alt": "A table. East Asia: rice, wheat. Mexico and Central America: corn. Andes: corn, potatoes. Near East: wheat, barley. West Africa: millet, yams."
+        "alt": "A world map with main foods. Corn: Mexico. Potatoes: Andes. Wheat: Near East. Millet: Africa south of the Sahara. Rice: South and East Asia."
       },
-      "body": "A **staple** is a food that people eat every day and that gives them most of their energy. A **region** is a part of the world with something in common. Here, it is the staple. Many of these foods were first grown in that same region, thousands of years ago.",
+      "body": "A **staple** is a food that people eat every day and that gives them most of their energy. A **region** is a part of the world with something in common. Here, it is the staple. Each dot stands for a large region, and each region has more than one main food. This is a map of *culture*. You can lay it over a map of climates.",
       "sources": ["fao-staples"]
     },
     {
       "id": "fit",
       "type": "text",
       "title": "Land and taste",
-      "body": "Staples fit the land. Potatoes grow high up in the Andes, where it is too cold for rice. Millet can do with little rain. But land is only one half. Families also pass on *recipes*, *feasts* and ways to farm. And people carry plants along: potatoes came from the Andes, and today they are eaten all over Europe.",
+      "body": "Staples fit the land. Potatoes grow high up in the Andes, where it is too cold for rice. Millet can grow with little rain. But land is only one half. Families also pass on *recipes*, *feasts* and ways to farm. And people carry plants along: potatoes came from the Andes, and today they are eaten all over Europe.",
       "sources": ["fao-staples"]
     },
     {
@@ -79,8 +79,49 @@
       "id": "limits",
       "type": "text",
       "title": "Be careful with regions",
-      "body": "Words like “in East Asia, people eat rice” help you to see a pattern. They also hide a lot. In the north of China, many people eat noodles made of wheat. So:\n\n- say “many” or “most,” not “all,”\n- ask *when*: regions change,\n- never guess about one person from the region he or she comes from.",
-      "sources": ["fao-staples"]
+      "body": "Words like “in East Asia, people eat rice” help you to see a pattern. They also hide a lot. In the north of China, noodles and buns made of wheat are the main food for many. So:\n\n- say “many” or “most,” not “all,”\n- ask *when*: regions change,\n- never guess about one person from the region he or she comes from.",
+      "sources": ["fao-staples", "ibiblio-food"]
+    },
+    {
+      "id": "try-overlay",
+      "type": "check",
+      "title": "Two maps at once",
+      "item": {
+        "id": "overlay-food",
+        "type": "choice",
+        "skills": ["geography.maps.find-patterns"],
+        "prompt": "Lay this map of main foods over the map of climates from the first lesson. What do you find out about *millet*?",
+        "image": {
+          "src": "media/staples.svg",
+          "alt": "A world map with main foods. Millet stands in Africa, just south of the Sahara. Rice: South and East Asia. Wheat: Near East."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "It is grown where winters are very cold.",
+            "feedback": "Find the dot in Africa. What climate is there?"
+          },
+          {
+            "id": "b",
+            "text": "Its region has no pattern, because it lies far from any dry land.",
+            "feedback": "What lies just north of the dot?"
+          },
+          {
+            "id": "c",
+            "text": "Its region is close to the edge of a large dry area."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Find the largest dry area in Africa.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The dot is just south of the Sahara. A plant that needs little rain is useful there.",
+        "difficulty": 0.95,
+        "sources": ["fao-staples", "climate-map"]
+      }
     },
     {
       "id": "try-region",
@@ -293,7 +334,7 @@
       "title": "Think about it",
       "problem": "Name a region that you belong to. It can be small. What do people there have in common? Who does not fit the pattern?\n\nWrite or say your own answer first. Then compare.",
       "work": ["Think of food, language, work, music or weather.", "Does everyone share it?"],
-      "answer": "For example: “I live in the Gulf Coast region. Many people here eat a lot of seafood and know what to do in a hurricane. But my neighbors come from Kansas and don’t like fish.”"
+      "answer": "For example: “I live in the Gulf Coast region. Many people here eat a lot of seafood and know what to do in a hurricane. But my best friend doesn’t like fish at all.”"
     },
     {
       "id": "next",

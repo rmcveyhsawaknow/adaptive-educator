@@ -181,6 +181,12 @@ export function build(tier: Tier): StudySource {
     bricks,
   )
 
+  // The door to the street, with a dark frame, is in the half that the cut takes away
+  const door = body('walls', 'street-door', true)
+  door(new BoxGeometry(0.02, 0.034, 0.0012).translate(0.054, 0.0172, deep + 0.0007), 'wood', COLORS.trunk)
+  door(new BoxGeometry(0.0072, 0.031, 0.0012).translate(0.0499, 0.0157, deep + 0.0013), 'wood', COLORS.door)
+  door(new BoxGeometry(0.0072, 0.031, 0.0012).translate(0.0581, 0.0157, deep + 0.0013), 'wood', COLORS.door)
+
   // --- Roofs over the two rooms. The yard is open to the sky ---
   halves(
     'roof',

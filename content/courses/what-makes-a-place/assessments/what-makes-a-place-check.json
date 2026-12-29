@@ -73,7 +73,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "It says what you see, with the one town that does not fit left open.",
+      "explanation": "It says what you see and leaves room for the one town that does not fit.",
       "difficulty": 0.45
     },
     {
@@ -147,34 +147,34 @@
       "difficulty": 0.95
     },
     {
-      "id": "check-two-maps",
+      "id": "check-same-total",
       "type": "choice",
       "skills": ["geography.maps.find-patterns"],
-      "prompt": "(Made up.) A map shows that people in the north of a country are ill more often. Another map shows more old houses in the north. A reporter writes: “Old houses make people ill.” What is the best comment?",
+      "prompt": "(Made up.) Two climate graphs show 900 mm of rain a year. In town P, all bars are about 75 mm high. In town Q, three bars are 300 mm high, and the others are empty. What does this mean for farmers?",
       "options": [
         {
           "id": "a",
-          "text": "Correct. Two maps with the same pattern prove a cause.",
-          "feedback": "What else could differ in the north?"
+          "text": "Both need the same crops, because the total is the same.",
+          "feedback": "How long do the plants in Q wait for rain?"
         },
         {
           "id": "b",
-          "text": "Wrong. Old houses can never make anyone ill.",
-          "feedback": "Do the maps show that?"
+          "text": "Q is the wetter town, because its bars are higher.",
+          "feedback": "Add up the bars of each town."
         },
         {
           "id": "c",
-          "text": "It is possible, but there may be another cause. More evidence is needed."
+          "text": "Q has a long dry season, so farmers there may have to store water."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "What else could be different in the north?",
+          "text": "Compare the months, not only the total.",
           "cost": 0.25
         }
       ],
-      "explanation": "Perhaps people in the north are older, or have fewer doctors. Maps raise the question.",
+      "explanation": "The total is equal, but the pattern over the year is not. In Q, nine months have no rain.",
       "difficulty": 1.45
     },
     {
@@ -209,77 +209,80 @@
       "difficulty": 0.45
     },
     {
-      "id": "check-two-valleys",
+      "id": "check-two-villages",
       "type": "choice",
       "skills": ["geography.regions.place-character"],
-      "prompt": "(Made up.) Two valleys have the same soil and climate. In one, people grow grapes. In the other, whose people came from another country, they raise sheep. What explains the difference best?",
+      "prompt": "(Made up.) In a cold land, one village fishes in a bay. The next one, a day away, has no water nearby and keeps reindeer. In both, children learn the work from their grandparents. What makes the villages different?",
       "options": [
         {
           "id": "a",
-          "text": "the knowledge and habits that people brought along"
+          "text": "The land offers other things, and each village passes on its own skills."
         },
         {
           "id": "b",
-          "text": "the climate, which is the strongest cause of all",
-          "feedback": "Is it different?"
+          "text": "Only the climate, because cold makes people do different things.",
+          "feedback": "Is the climate different for the two?"
         },
         {
           "id": "c",
-          "text": "the soil, since soil is always the cause",
-          "feedback": "Is it different?"
+          "text": "Only the grandparents, since the land around is exactly the same for both villages.",
+          "feedback": "What does one village have that the other one lacks?"
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "Cross out what is the same in both.",
+          "text": "Look for one thing in the land and one in what people learn.",
           "cost": 0.25
         }
       ],
-      "explanation": "Land and climate are the same, so the difference comes from culture.",
+      "explanation": "A bay or no bay is environment. The skills that people pass on are culture.",
       "difficulty": 0.95
     },
     {
-      "id": "check-region-match",
-      "type": "match",
+      "id": "check-two-regions",
+      "type": "choice",
       "skills": ["geography.regions.place-character"],
-      "prompt": "Match each region with the main foods that you learned about.",
-      "pairs": [
+      "prompt": "The table compares two made-up regions. Which sentence compares them best?",
+      "image": {
+        "src": "media/test-regions.svg",
+        "alt": "A table. Region A: dry, millet, clay walls, mainly Islam. Region B: tropical, rice, wooden homes on posts, Buddhism."
+      },
+      "options": [
         {
-          "id": "p1",
-          "left": "Mexico and Central America",
-          "right": "corn"
+          "id": "a",
+          "text": "People in A are poorer, because they eat millet.",
+          "feedback": "Does the table say anything about money?"
         },
         {
-          "id": "p2",
-          "left": "the Andes",
-          "right": "potatoes and corn"
+          "id": "b",
+          "text": "They differ in climate and in culture, and the food fits the climate in each."
         },
         {
-          "id": "p3",
-          "left": "the Near East",
-          "right": "wheat and barley"
+          "id": "c",
+          "text": "They differ only in their faith.",
+          "feedback": "Go through all of the rows."
         }
       ],
+      "answer": "b",
       "hints": [
         {
-          "text": "Where is it cold and high? Where are tortillas from?",
+          "text": "Which rows are environment? Which are culture?",
           "cost": 0.25
         }
       ],
-      "explanation": "Many staples are eaten most where they were first grown.",
-      "difficulty": 0.95,
-      "sources": ["fao-staples"]
+      "explanation": "Climate is environment. Food, homes and faith are culture. Millet needs less rain than rice, so the food also shows the climate.",
+      "difficulty": 0.95
     },
     {
-      "id": "check-night-house",
+      "id": "check-air-house",
       "type": "task",
       "skills": ["geography.regions.place-character"],
       "prompt": "Use the model to show how the house answers a hot climate, with no hints.",
-      "explanation": "At night, cool air sinks into the yard and flows into the rooms. The thick walls cool down and stay cool for much of the next day. Sun and cool nights are nature. The yard and the walls are ideas of people.",
+      "explanation": "Warm air rises and leaves through the second shaft of the tower, while fresh air comes in through the first. Wind and warm air are nature. A tower with a wall inside is an idea of people.",
       "difficulty": 1.2,
       "points": 1,
-      "goal": "A visitor asks: “What does this house do on a night without wind?” Cut the house open. Then set it to the step that shows the night. Last, look closely at the part that stores the cool of the night for the next day.",
+      "goal": "A visitor asks: “If wind blows in all day, where does the used, warm air go?” Cut the house open. Then set it to the step that answers the question. Last, look closely at the part of the *building* that has a way in *and* a way out for air.",
       "materials": [
         {
           "id": "test-house",
@@ -291,7 +294,7 @@
       "stages": [
         {
           "id": "check-house-stage",
-          "title": "A night without wind",
+          "title": "Where does the air go?",
           "ordered": true,
           "steps": [
             {
@@ -307,26 +310,26 @@
               "feedback": "The view is one of its settings."
             },
             {
-              "id": "t-night",
-              "instruction": "Set the house to the step that shows the night.",
+              "id": "t-leave",
+              "instruction": "Set the house to the step that shows where the used, warm air goes.",
               "action": "set",
               "target": "test-house",
               "check": {
                 "type": "equals",
                 "property": "step",
-                "value": 5
+                "value": 4
               },
-              "feedback": "Which step tells about cool air that sinks into the yard?"
+              "feedback": "Read the name of each step. Which one is about warm air?"
             },
             {
-              "id": "t-walls",
-              "instruction": "Look closely at the part that stores the cool of the night for the next day.",
+              "id": "t-tower",
+              "instruction": "Look closely at the part of the building that has a way in and a way out for air.",
               "action": "inspect",
-              "target": "test-house-walls",
+              "target": "test-house-tower",
               "check": {
                 "type": "done"
               },
-              "feedback": "What is thick and heavy, and warms up slowly?",
+              "feedback": "Which part has two shafts?",
               "find": true
             }
           ]
@@ -352,7 +355,7 @@
         },
         {
           "id": "c",
-          "text": "In many dry regions, people have built with mud, because clay is there and wood is rare."
+          "text": "In many dry regions, people have built with mud, because clay is easy to find there."
         }
       ],
       "answer": "c",
@@ -473,8 +476,8 @@
       "options": [
         {
           "id": "a",
-          "text": "What color is the timber?",
-          "feedback": "Would this change anyone’s life?"
+          "text": "How many ships does the city need to carry the timber?",
+          "feedback": "Does this tell you who gains and who loses?"
         },
         {
           "id": "b",
@@ -504,13 +507,13 @@
       "options": [
         {
           "id": "a",
-          "text": "nobody, since a river never runs out",
-          "feedback": "Where does the water for the fields come from?"
+          "text": "Alba, because its fields are close to the river",
+          "feedback": "Does the water flow back up to Alba?"
         },
         {
           "id": "b",
-          "text": "a country on another continent",
-          "feedback": "Is it on this river?"
+          "text": "both, at the same time and equally",
+          "feedback": "Which way does the river flow?"
         },
         {
           "id": "c",
@@ -540,7 +543,7 @@
         {
           "id": "b",
           "text": "Lakes have no owner, so nobody cares.",
-          "feedback": "Who lives from the lake?"
+          "feedback": "Who depends on the lake?"
         },
         {
           "id": "c",
@@ -562,63 +565,62 @@
       "id": "check-coop",
       "type": "choice",
       "skills": ["geography.environment.shared-water"],
-      "prompt": "The Danube got cleaner after 1994. Why could no country do this alone?",
+      "prompt": "(Made up.) Three countries share a lake. Two of them clean their waste water. The third does not. Five years later, the lake is still dirty. Why?",
       "options": [
         {
           "id": "a",
-          "text": "Each country has its own Danube.",
-          "feedback": "How many rivers are there?"
+          "text": "Cleaning waste water makes a lake dirtier.",
+          "feedback": "What do the two countries take out?"
         },
         {
           "id": "b",
-          "text": "Dirt from one country flows on into the next."
+          "text": "Dirt from one shore spreads through the whole lake."
         },
         {
           "id": "c",
-          "text": "The river stops at each border and starts anew.",
-          "feedback": "Does water know about borders?"
+          "text": "Five years is always too short to change anything in a lake.",
+          "feedback": "What still flows in each day?"
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "What happens to dirt upstream?",
+          "text": "Does water stop at a border?",
           "cost": 0.25
         }
       ],
-      "explanation": "All had to take part, because all share the same water.",
-      "difficulty": 0.95,
-      "sources": ["gef-danube", "icpdr-parties"]
+      "explanation": "They share the water, so they share the dirt. All three have to take part, as the countries of the Danube did.",
+      "difficulty": 0.95
     },
     {
-      "id": "check-best-treaty",
+      "id": "check-dry-year",
       "type": "choice",
       "skills": ["geography.environment.shared-water"],
-      "prompt": "(Made up.) Two countries fight over a river. Which plan deals best with the *cause*?",
+      "prompt": "(Made up.) A treaty says: A gets 60 units of water a year, and B gets 40. In a dry year, the river has only 70. A takes 60, and just 10 are left for B. Which change deals best with the *cause* of this fight?",
       "options": [
         {
           "id": "a",
-          "text": "Each one builds a higher fence along the river.",
-          "feedback": "Will there be more water?"
+          "text": "Both get 50 units in each year.",
+          "feedback": "How much is that in all? How much was in the river?"
         },
         {
           "id": "b",
-          "text": "One pays the other a single time and takes all of the water for good.",
-          "feedback": "What will the other one do in ten years?"
+          "text": "A pays B for one year, and the rule stays as it is.",
+          "feedback": "What happens in the next dry year?"
         },
         {
           "id": "c",
-          "text": "Both agree on shares for wet and dry years, save water in the fields, and measure together."
+          "text": "A gets 60% and B 40% of what the river brings."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "What is there too little of?",
+          "text": "Try each rule with 70 units.",
           "cost": 0.25
         }
       ],
-      "explanation": "The cause is that too little water has to serve too many needs. This plan shares it, needs less of it, and can be checked.",
+      "explanation": "Then a dry year hits both. Of 70 units, A gets 42 and B gets 28.",
       "difficulty": 1.45
     },
     {
@@ -638,8 +640,8 @@
         },
         {
           "id": "c",
-          "text": "the latitude",
-          "feedback": "Has the field moved?"
+          "text": "the shape of the land, such as hills",
+          "feedback": "Is there a new hill?"
         }
       ],
       "answer": "b",
@@ -691,8 +693,8 @@
       "options": [
         {
           "id": "a",
-          "text": "The farmland will grow, because trains carry seeds.",
-          "feedback": "Who will move there, and what will they need?"
+          "text": "The valley will stay as it is, because its people work elsewhere.",
+          "feedback": "Who will want to live there now?"
         },
         {
           "id": "b",
