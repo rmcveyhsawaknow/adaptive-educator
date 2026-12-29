@@ -3,7 +3,7 @@
   "id": "sort-two-tales",
   "minutes": 14,
   "title": "Two tales side by side",
-  "summary": "Sort what is the same and what is different in two old tales. Then mark the words that prove it.",
+  "summary": "Sort what is the same and what is different in two old tales. Then find the lines that prove it.",
   "place": {
     "bay": "desk"
   },
@@ -14,7 +14,7 @@
     "ela.literature.quote-evidence"
   ],
   "difficulty": 0,
-  "goal": "Compare two tales. The Greek tale: a tortoise is tired of his home and wants to see the world. Two ducks carry him on a stick, and he must not speak. A crow calls him a king. “Of course I am,” he says, and he falls. The Indian tale: a turtle has two geese as friends. They want to show him their home. They carry him on a stick, and he must not speak. Children make fun of him. He wants to answer, and he falls. Sort cards 1 to 6. Put two on the chart “Only in the Greek tale”, two on “In both tales”, and two on “Only in the Indian tale”. Then put the best theme on the chart “What both teach”. Last, mark two lines with the highlighter: the line that proves that the tortoise is proud, and the line that proves that the geese like the turtle.",
+  "goal": "Compare two tales. The Greek tale: a tortoise is tired of his home and wants to see the world. Two ducks carry him on a stick, and he must not speak. A crow calls him a king. “Of course I am,” he says, and he falls. The Indian tale: a turtle has two geese as friends. They want to show him their home. They carry him on a stick, and he must not speak. Children make fun of him. He wants to answer, and he falls. Sort cards 1 to 6. Put two on the chart “Only in the Greek tale”, two on “In both tales”, and two on “Only in the Indian tale”. Then put the best theme on the chart “What both teach”. Last, look only at the four cards Line A to Line D. Put the line that proves that the tortoise is proud on the chart “Proves that he is proud”. Put the line that proves that the geese like the turtle on the chart “Proves that they like him”.",
   "materials": [
     {
       "id": "only-greek",
@@ -37,6 +37,18 @@
     {
       "id": "teach",
       "name": "Chart “What both teach”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "proud",
+      "name": "Chart “Proves that he is proud”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "like",
+      "name": "Chart “Proves that they like him”",
       "equipment": "chart",
       "only": true
     },
@@ -104,11 +116,6 @@
       "id": "line-flew",
       "name": "Line D: They flew over a village.",
       "equipment": "card"
-    },
-    {
-      "id": "highlighter",
-      "name": "Highlighter",
-      "equipment": "highlighter"
     }
   ],
   "stages": [
@@ -244,33 +251,35 @@
       "ordered": false,
       "steps": [
         {
-          "id": "mark-proud",
-          "instruction": "Which line proves that the Greek tortoise is proud? Mark it with the highlighter.",
-          "action": "mark",
+          "id": "prove-proud",
+          "instruction": "Which line proves that the Greek tortoise is proud? Put it on the chart “Proves that he is proud”.",
+          "action": "place",
           "target": "line-course",
-          "with": "highlighter",
+          "to": "proud",
           "check": {
-            "type": "equals",
-            "property": "marked",
-            "value": true
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
           },
           "hint": "What does he say when the crow calls him a king?",
-          "feedback": "Does this line show what the tortoise thinks of himself? Take the mark off, and try another line.",
+          "feedback": "Look only at the cards that begin with “Line”. Does the line on this chart prove what the chart says? If not, take it off, and try another line.",
           "find": true
         },
         {
-          "id": "mark-friends",
-          "instruction": "Which line proves that the geese like the turtle? Mark it with the highlighter.",
-          "action": "mark",
+          "id": "prove-like",
+          "instruction": "Which line proves that the geese like the turtle? Put it on the chart “Proves that they like him”.",
+          "action": "place",
           "target": "line-come",
-          "with": "highlighter",
+          "to": "like",
           "check": {
-            "type": "equals",
-            "property": "marked",
-            "value": true
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
           },
           "hint": "What do the geese want to share with him?",
-          "feedback": "Does this line show that the geese want him with them? Take the mark off, and try another line.",
+          "feedback": "Look only at the cards that begin with “Line”. Does the line on this chart prove what the chart says? If not, take it off, and try another line.",
           "find": true
         }
       ]
