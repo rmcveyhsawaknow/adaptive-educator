@@ -1,13 +1,27 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "research-and-present-check",
-  "minutes": 40,
+  "minutes": 42,
   "title": "Show what you can do",
-  "summary": "Twenty-six questions about research and talks. Only a real project and a real talk show all that you can do.",
+  "summary": "Twenty-seven questions about research and talks. Only a real project and a real talk show all that you can do.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "research-project",
+      "title": "Research",
+      "domains": ["ela.writing.research-project"],
+      "floor": 0.15
+    },
+    {
+      "id": "present-findings",
+      "title": "Talks",
+      "domains": ["ela.speaking.present-findings"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-right-size",
@@ -505,6 +519,41 @@
         }
       ],
       "explanation": "New words are not enough. The idea is still the writer’s.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-support-two",
+      "type": "multi",
+      "skills": ["ela.writing.research-project"],
+      "prompt": "Claim: “Our school library has too few seats.” Which facts support it? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "At noon, all 40 chairs are taken on four days a week."
+        },
+        {
+          "id": "b",
+          "text": "Each day, about 25 students leave because they find no chair."
+        },
+        {
+          "id": "c",
+          "text": "The library opened in 1988.",
+          "feedback": "Does its age say anything about seats?"
+        },
+        {
+          "id": "d",
+          "text": "Many students like crime stories.",
+          "feedback": "This is about books, and not about seats."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Which facts are about seats and about the people who need them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Full chairs, and students who leave, show that seats are missing. The other two may be true, but they do not support this claim.",
       "difficulty": 2.3
     },
     {

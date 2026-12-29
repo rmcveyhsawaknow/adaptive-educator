@@ -1,13 +1,39 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "argue-with-care-check",
-  "minutes": 42,
+  "minutes": 44,
   "title": "Show what you can do",
-  "summary": "Twenty-eight questions about weak links, the other side, speakers and great American texts. Only your own text shows how well you argue.",
+  "summary": "Twenty-nine questions about weak links, the other side, speakers and great American texts. Only your own text shows how well you argue.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "delineate-argument",
+      "title": "Links of an argument",
+      "domains": ["ela.informational.delineate-argument"],
+      "floor": 0.12
+    },
+    {
+      "id": "counterclaims",
+      "title": "The other side",
+      "domains": ["ela.writing.counterclaims"],
+      "floor": 0.15
+    },
+    {
+      "id": "evaluate-speaker",
+      "title": "Speakers",
+      "domains": ["ela.speaking.evaluate-speaker"],
+      "floor": 0.15
+    },
+    {
+      "id": "foundational-documents",
+      "title": "American texts",
+      "domains": ["ela.informational.foundational-documents"],
+      "floor": 0.12
+    }
+  ],
   "items": [
     {
       "id": "check-claim",
@@ -27,7 +53,7 @@
         },
         {
           "id": "c",
-          "text": "Trucks should not use the bridge."
+          "text": "The city should no longer let trucks use the bridge."
         }
       ],
       "answer": "c",
@@ -48,7 +74,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Students would eat what grows there."
+          "text": "Students would eat the fruit that grows on these trees."
         },
         {
           "id": "b",
@@ -57,7 +83,7 @@
         },
         {
           "id": "c",
-          "text": "The school has no trees at all now.",
+          "text": "The school has no fruit trees at all now.",
           "feedback": "The argument does not need this."
         }
       ],
@@ -196,6 +222,41 @@
       "difficulty": 2.15
     },
     {
+      "id": "check-relevant-two",
+      "type": "multi",
+      "skills": ["ela.informational.delineate-argument"],
+      "prompt": "Claim: “Our town should replace its water pipes now.” Which facts are *relevant* evidence? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "In one year, the pipes lost a third of the water."
+        },
+        {
+          "id": "b",
+          "text": "Last month, four pipes burst."
+        },
+        {
+          "id": "c",
+          "text": "The pipes were made in another state.",
+          "feedback": "Does this say anything about their condition now?"
+        },
+        {
+          "id": "d",
+          "text": "Nobody likes to pay for water.",
+          "feedback": "This may be true, but it says nothing about the pipes."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Which facts tell you something about the condition of the pipes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lost water and burst pipes show that the pipes are in bad condition. The other two may be true, but they do not help the claim.",
+      "difficulty": 1.7
+    },
+    {
       "id": "check-exact",
       "type": "choice",
       "skills": ["ela.writing.counterclaims"],
@@ -234,7 +295,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Some rich people want to keep the museum for themselves.",
+          "text": "Some rich people want to keep the museum for themselves, and they do not care about anyone else.",
           "feedback": "They would not say this."
         },
         {
@@ -244,7 +305,7 @@
         },
         {
           "id": "c",
-          "text": "With free entry, the rooms could get too crowded."
+          "text": "With free entry, the rooms could get so crowded that nobody enjoys the art."
         }
       ],
       "answer": "c",
@@ -301,11 +362,11 @@
         },
         {
           "id": "b",
-          "text": "In Lowen, gifts and the café now pay the guards."
+          "text": "In Lowen, the museum is free, and gifts and the café now pay all of its guards."
         },
         {
           "id": "c",
-          "text": "Guards should do their work for love, and not for money.",
+          "text": "Guards should do their work for love, and not for money, because art belongs to every one of us.",
           "feedback": "This does not solve the problem."
         }
       ],
@@ -327,7 +388,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Free entry will solve all problems of our city for good.",
+          "text": "Free entry will solve all problems of our city for good, now and in the future.",
           "feedback": "Is this true of any plan?"
         },
         {
@@ -389,7 +450,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Also, the city should build a new zoo next to the river.",
+          "text": "Also, the city should build a new zoo next to the river, with room for lions.",
           "feedback": "This is a new claim."
         },
         {
@@ -487,12 +548,12 @@
         },
         {
           "id": "b",
-          "text": "Honestly, who came up with this lunch thing?",
+          "text": "Honestly, who came up with this lunch thing, and did they ever eat lunch in our cafeteria?",
           "feedback": "This is how you might talk to a friend."
         },
         {
           "id": "c",
-          "text": "The schedule leaves only ten minutes for lunch."
+          "text": "The schedule leaves only ten minutes for lunch, and many students cannot finish."
         }
       ],
       "answer": "c",
@@ -642,7 +703,7 @@
         },
         {
           "id": "b",
-          "text": "Her age says nothing about the plan."
+          "text": "Her age says nothing about whether the plan is good."
         },
         {
           "id": "c",
@@ -668,11 +729,11 @@
       "options": [
         {
           "id": "a",
-          "text": "No ruler may take them away."
+          "text": "No ruler may take these rights away from anyone."
         },
         {
           "id": "b",
-          "text": "A ruler may give them to those who obey.",
+          "text": "A ruler may give them only to those who obey the laws.",
           "feedback": "Then they would come from the ruler."
         },
         {
@@ -769,7 +830,7 @@
         },
         {
           "id": "b",
-          "text": "It puts limits on the government."
+          "text": "It puts limits on the government, and not on the people."
         },
         {
           "id": "c",
@@ -796,7 +857,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It warns the South that it will be punished.",
+          "text": "It warns the people of the South that they will be punished for the war.",
           "feedback": "There is no threat in these words."
         },
         {
@@ -865,11 +926,11 @@
         },
         {
           "id": "b",
-          "text": "Being kept apart does no harm in itself."
+          "text": "Being kept apart does no harm in itself, if both places are equally good."
         },
         {
           "id": "c",
-          "text": "Parks are important for the health of all people.",
+          "text": "Parks are important for the health of all people, whether they rent or own a home.",
           "feedback": "This would make the rule look worse, and not better."
         }
       ],

@@ -1,13 +1,39 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "read-at-work-check",
-  "minutes": 36,
+  "minutes": 38,
   "title": "Show what you can do",
-  "summary": "Twenty-five questions about manuals, exact words, clear sentences and reports. Only your own text shows how well you write.",
+  "summary": "Twenty-six questions about manuals, exact words, clear sentences and reports. Only your own text shows how well you write.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "technical-manual",
+      "title": "Manuals",
+      "domains": ["ela.informational.technical-manual"],
+      "floor": 0.15
+    },
+    {
+      "id": "precise-vocabulary",
+      "title": "Exact words",
+      "domains": ["ela.vocabulary.precise-vocabulary"],
+      "floor": 0.15
+    },
+    {
+      "id": "style",
+      "title": "Clear sentences",
+      "domains": ["ela.language.style"],
+      "floor": 0.12
+    },
+    {
+      "id": "technical-report",
+      "title": "Reports",
+      "domains": ["ela.writing.technical-report"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-stop",
@@ -455,13 +481,13 @@
         },
         {
           "id": "b",
-          "text": "The label says that: “Keep this dry.”",
-          "feedback": "“The label says that” is not a whole sentence."
+          "text": "The label says: that “Keep this dry.”",
+          "feedback": "Read it aloud. The “that” now belongs to nothing."
         },
         {
           "id": "c",
           "text": "The label: gives one rule “Keep this dry.”",
-          "feedback": "What comes after “label”?"
+          "feedback": "“The label” alone is not a whole sentence."
         }
       ],
       "answer": "a",
@@ -783,6 +809,41 @@
       ],
       "explanation": "A warning must come before the step in which it is needed.",
       "difficulty": 2.2
+    },
+    {
+      "id": "check-two-findings",
+      "type": "multi",
+      "skills": ["ela.writing.technical-report"],
+      "prompt": "You write a report about a water pump. Which notes belong under “Findings”? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The pump stopped at 9:40 a.m."
+        },
+        {
+          "id": "b",
+          "text": "There was oil on the floor under the pump."
+        },
+        {
+          "id": "c",
+          "text": "The pump should get a new seal.",
+          "feedback": "This says what should happen. It is a recommendation."
+        },
+        {
+          "id": "d",
+          "text": "This pump is a disaster.",
+          "feedback": "This is a feeling. Nobody can check it."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Which ones could another person check?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A finding is something that you saw or measured. What should happen next comes under “Recommendations.”",
+      "difficulty": 1.7
     }
   ]
 }
