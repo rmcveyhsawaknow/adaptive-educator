@@ -1,7 +1,7 @@
 # Review of Proof and triangles
 
 - Verdict: passed
-- Fingerprint: ba5b781a29186833
+- Fingerprint: 86ac426658bdf5f1
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,3 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-29: corrections after the state evaluation. Every change was read again, every new source was opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/289#issuecomment-8183678494).
+- 2026-12-29, [#1337](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1337), the points of [#1105](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1105). Every change was read, every new number was worked out again, and every new source was opened. The lesson “A famous proof” is new. The changed lessons and the test were played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1105#issuecomment-8201747725).
