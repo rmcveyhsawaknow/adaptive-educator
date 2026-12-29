@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "plan-your-action",
+  "title": "Plan your action",
+  "summary": "Choose an action that fits, predict what it does, and decide in a fair way.",
+  "skills": ["social-studies.inquiry.plan-action"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ways",
+        "type": "choice",
+        "skills": ["social-studies.civics.change-society"],
+        "prompt": "People stop buying from a shop until it treats all customers the same. What is this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a petition",
+            "feedback": "Do they sign something?"
+          },
+          {
+            "id": "b",
+            "text": "a boycott"
+          },
+          {
+            "id": "c",
+            "text": "a policy",
+            "feedback": "Is it a plan of a town?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Do they ask, or do they refuse?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They refuse to buy, and so they put pressure on the shop.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three plans",
+      "body": "The class has raised 60 dollars for the bus stop. Now there are three plans: umbrellas to borrow, two trees, or a letter to the council. Which one? We made up this town."
+    },
+    {
+      "id": "predict",
+      "type": "text",
+      "title": "Soon and later",
+      "body": "For each plan, ask two things. What will happen *soon*? What will happen *later*? Umbrellas help tomorrow, but some will get lost. Trees give shade, but only after years. A letter costs nothing. It may bring a roof, or a “no.”",
+      "sources": ["c3"]
+    },
+    {
+      "id": "who",
+      "type": "text",
+      "title": "Who can change it?",
+      "body": "Then ask: who has the power to change this? Children cannot build on a street. The town council can. So the class needs the council. And they need to show what they found out: 14 people, at three o’clock, in the sun.",
+      "sources": ["c3"]
+    },
+    {
+      "id": "fair",
+      "type": "text",
+      "title": "Decide in a fair way",
+      "body": "How do you decide in a fair way? Hear all sides. Let everyone vote. And look after the few who lose the vote: maybe a part of their idea fits in.",
+      "sources": ["c3"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "24 children vote. Letter: 13. Umbrellas: 7. Trees: 4. What now?",
+      "work": [
+        "More than half want the letter: half of 24 is 12.",
+        "What about the 7 who want umbrellas? It is hot *now*."
+      ],
+      "answer": "They write the letter, and use some of the money for five umbrellas until there is a roof."
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "fits-problem",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.plan-action"],
+        "prompt": "The clock in the school hall is wrong, and many children come late to class. The school has the key and the tools. Which action fits **best**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tell your friends that they should all stop going to school until the clock is fixed.",
+            "feedback": "Is that fair, before anyone has asked?"
+          },
+          {
+            "id": "b",
+            "text": "Paint a picture of the clock.",
+            "feedback": "Does that help anyone to be on time?"
+          },
+          {
+            "id": "c",
+            "text": "Collect names for two years.",
+            "feedback": "Should it take so long to fix a clock?"
+          },
+          {
+            "id": "d",
+            "text": "Tell the principal today, and hang a sign on the clock until it is fixed."
+          }
+        ],
+        "answer": "d",
+        "hints": [
+          {
+            "text": "Who can fix it? How soon is help needed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It goes to the person who can fix it, and it helps at once.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "who-has-power",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.plan-action"],
+          "prompt": "Your class wants the library to stay open later, until seven and not only until five. Whom should you ask?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the people who run the library"
+            },
+            {
+              "id": "b",
+              "text": "the firefighters at the fire station",
+              "feedback": "Do they set the hours of the library?"
+            },
+            {
+              "id": "c",
+              "text": "the bus driver",
+              "feedback": "Does the driver set the hours of the library?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who sets the hours?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They decide when the library is open.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "predict-plan",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.plan-action"],
+          "prompt": "A town closes its only parking lot, so that people take the bus. But the bus comes only twice a day. What is most likely to happen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Everyone takes the bus at once.",
+              "feedback": "What do you do if the bus comes twice a day?"
+            },
+            {
+              "id": "b",
+              "text": "People park in the side streets, and neighbors complain."
+            },
+            {
+              "id": "c",
+              "text": "The bus drives faster.",
+              "feedback": "Does a closed lot do that?"
+            },
+            {
+              "id": "d",
+              "text": "Everyone in town sells their car the same day.",
+              "feedback": "How would they get to town at noon?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would you do if you had to come to town at noon?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bus is no real choice yet. So the plan moves the problem to another place.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Your own plan",
+      "problem": "Take the problem that you chose at your school. Write your plan: what will you do, whom will you ask, and what will happen soon and later?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["One action that fits.", "The person who can change it.", "Soon … Later …"],
+      "answer": "“We will show the principal how long we wait for lunch. We will ask for a second line. Soon, two of us will help to set it up. Later, the youngest will have ten more minutes to eat.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you help the class in Fern Hill. Then you show what you can do."
+    }
+  ]
+}
