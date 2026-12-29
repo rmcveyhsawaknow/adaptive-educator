@@ -1,0 +1,306 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-price-that-is-not-on-the-bill",
+  "title": "The price that is not on the bill",
+  "summary": "Add up what training really costs, and find out when it pays back.",
+  "skills": ["social-studies.economics.training-returns"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-real",
+        "type": "numeric",
+        "skills": ["social-studies.economics.labor-markets"],
+        "prompt": "A job in Lakeview pays \\$77,000. Life there costs 10% more than in your town. How many dollars is this at the prices of your town?",
+        "answer": 70000,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "You need fewer dollars at home to buy the same.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "77,000 ÷ 1.1 = 70,000.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 69300,
+            "feedback": "You took 10% off. Divide by 1.1 instead."
+          },
+          {
+            "answer": 84700,
+            "feedback": "Your dollars buy less there, and not more."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The largest part has no bill",
+      "body": "What does college cost? Most people name the tuition. In 2025, economists at a Federal Reserve bank added it up for four years, with numbers for 2024. After grants and other aid, a typical student paid about \\$30,000 for tuition and fees. The largest part was something else: about *\\$150,000*.",
+      "sources": ["ny-worth"]
+    },
+    {
+      "id": "lost",
+      "type": "text",
+      "title": "The pay you give up",
+      "body": "That \\$150,000 is the pay a student gives up by not working for four years. It is an **opportunity cost**, and no one sends a bill for it. Together, that makes about \\$180,000. Food and a place to live are not in this sum, because you need those with or without college. Only what *changes* with the decision counts.",
+      "sources": ["ny-worth"]
+    },
+    {
+      "id": "gain",
+      "type": "text",
+      "title": "The lead",
+      "body": "On the other side stands the gain. Workers with a bachelor’s degree earned about \\$80,000 a year in the middle, and those with a high school diploma about \\$47,000. This is a lead of more than \\$32,000 a year, for decades. The economists put cost and gain together, like a bank account, and got a **return** of about 12.5% a year. That beats most ways to invest money. But it is a number for the *middle*. The next lesson looks at the others.",
+      "sources": ["ny-worth"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Dana earns \\$36,000 a year in a warehouse. A two-year program costs \\$7,000 a year after aid, and Dana can’t work during it. Afterwards, the pay is \\$52,000. How long until the program has paid for itself? (The numbers are made up.)",
+      "work": [
+        "Bills: 2 × 7,000 = \\$14,000.",
+        "Lost pay: 2 × 36,000 = \\$72,000.",
+        "Full cost: 14,000 + 72,000 = \\$86,000.",
+        "Lead each year: 52,000 − 36,000 = \\$16,000.",
+        "86,000 ÷ 16,000 = 5.4 years."
+      ],
+      "answer": "About five and a half years after the end of the program. This is the **payback time**. Whoever looks only at the bills gets less than one year, which is far too short."
+    },
+    {
+      "id": "two-ways",
+      "type": "image",
+      "title": "Learn and earn",
+      "image": {
+        "src": "media/two-ways.svg",
+        "alt": "Two lanes over time. College: four years in which you pay, then you earn. Paid training: you learn and earn at the same time, then you earn."
+      },
+      "body": "Some training pays *you*. In a US apprenticeship, you learn on the job. Apprentices often earn about half of what a trained worker gets, and more as they learn. Most take about four years, and electricians need four or five. In Germany, it is a normal way into hundreds of jobs. An apprentice there spends about 70% of the time in a company and 30% at a school. In 2017, the average pay was €876 a month. The lost pay is smaller. But here, too, not everyone finishes: in a study of ten US states, just under half did.",
+      "sources": ["bls-learn", "ooh-electric", "cedefop", "dol-ra"]
+    },
+    {
+      "id": "later",
+      "type": "text",
+      "title": "Now and later",
+      "body": "Money that comes later is worth less than money today. You could have saved it, or you may owe interest on a loan. So a gain in 20 years counts for less than one next year. This is why a payback time is only a first check. It also stops counting too early: a program with a slow payback can still win over 40 years. And a person of 20 has more years to earn it back than a person of 55."
+    },
+    {
+      "id": "try-full",
+      "type": "check",
+      "title": "Add it all up",
+      "item": {
+        "id": "full-cost",
+        "type": "numeric",
+        "skills": ["social-studies.economics.training-returns"],
+        "prompt": "Lee earns \\$30,000 a year. A three-year program costs \\$5,000 a year after aid. Lee can earn \\$8,000 a year on the side during it. How many dollars does the program cost in full?",
+        "answer": 81000,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "What does Lee pay, and what does Lee no longer earn?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Bills: 15,000. Lost pay: 3 × (30,000 − 8,000) = 66,000. Together: 81,000.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 15000,
+            "feedback": "These are only the bills."
+          },
+          {
+            "answer": 105000,
+            "feedback": "Lee still earns \\$8,000 a year."
+          },
+          {
+            "answer": 66000,
+            "feedback": "This is only the lost pay."
+          },
+          {
+            "answer": 27000,
+            "feedback": "This is for one year."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "full-easy",
+          "type": "numeric",
+          "skills": ["social-studies.economics.training-returns"],
+          "prompt": "A one-year course costs \\$6,000. You would have earned \\$28,000 in that year. How many dollars is the full cost?",
+          "answer": 34000,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Count the pay you give up.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6,000 + 28,000 = 34,000.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 6000,
+              "feedback": "This is only the bill."
+            },
+            {
+              "answer": 28000,
+              "feedback": "This is only the lost pay."
+            },
+            {
+              "answer": 22000,
+              "feedback": "Add both. You lose the pay *and* pay the bill."
+            }
+          ]
+        },
+        {
+          "id": "pay-back",
+          "type": "numeric",
+          "skills": ["social-studies.economics.training-returns"],
+          "prompt": "A two-year program has bills of \\$11,000 a year, and you give up \\$34,000 a year. Afterwards, you earn \\$54,000 instead of \\$34,000. After how many years of work has it paid back? Give one decimal.",
+          "answer": 4.5,
+          "unit": "years",
+          "hints": [
+            {
+              "text": "First the full cost, and then the lead each year.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Cost: 2 × 45,000 = 90,000. Lead: 20,000 a year. 90,000 ÷ 20,000 = 4.5.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 1.1,
+              "feedback": "You counted only the bills."
+            },
+            {
+              "answer": 2.3,
+              "feedback": "Count both years of the program."
+            },
+            {
+              "answer": 1.7,
+              "feedback": "Divide by the *lead*, and not by the whole new pay."
+            },
+            {
+              "answer": 6.5,
+              "feedback": "You added the two years of the program. The question asks for years of work."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-count",
+      "type": "check",
+      "title": "What belongs in the sum?",
+      "item": {
+        "id": "what-counts",
+        "type": "choice",
+        "skills": ["social-studies.economics.training-returns"],
+        "prompt": "Which of these is *not* part of the cost of going to college?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the pay from a job you give up",
+            "feedback": "You lose it because of the decision."
+          },
+          {
+            "id": "b",
+            "text": "the fees for the laboratory",
+            "feedback": "You pay them only if you go."
+          },
+          {
+            "id": "c",
+            "text": "the food you would buy anyway"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What stays the same, whatever you decide?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You must eat with or without college. Only what changes counts.",
+        "difficulty": 2.9,
+        "sources": ["ny-worth"]
+      },
+      "others": [
+        {
+          "id": "paid-train",
+          "type": "choice",
+          "skills": ["social-studies.economics.training-returns"],
+          "prompt": "Why does paid training often pay back sooner than a course with the same final wage?",
+          "options": [
+            {
+              "id": "a",
+              "text": "There is much less lost pay to make up for."
+            },
+            {
+              "id": "b",
+              "text": "Its teachers know more about the job than those at a college.",
+              "feedback": "Perhaps, but this does not change the sum."
+            },
+            {
+              "id": "c",
+              "text": "People in paid training always earn more in the end.",
+              "feedback": "The final wage is the same here."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which is the largest part of the cost?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You earn something from the first week.",
+          "difficulty": 2.4,
+          "sources": ["bls-learn"]
+        },
+        {
+          "id": "two-people",
+          "type": "choice",
+          "skills": ["social-studies.economics.training-returns"],
+          "prompt": "Two people think about the same four-year degree. Ari is 19 and earns \\$20,000. Bo is 48 and earns \\$60,000. For whom does it pay back more easily?",
+          "options": [
+            {
+              "id": "a",
+              "text": "for Bo, who can pay the bills more easily from a higher wage",
+              "feedback": "Bo gives up this wage for four years."
+            },
+            {
+              "id": "b",
+              "text": "for Ari, with less pay to give up and more years to gain"
+            },
+            {
+              "id": "c",
+              "text": "for both in the same way, because the degree and its bills are the same",
+              "feedback": "The bills are the same. What about the rest of the cost?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does each one give up, and for how long does each one gain?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Bo gives up three times as much and has fewer years to win it back. Bo may still want to do it, for other reasons.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The middle is not you”. The return of 12.5% was for a person in the middle. Who falls short of it?"
+    }
+  ]
+}
