@@ -1,0 +1,324 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-wrote-this",
+  "title": "Who wrote this, and why?",
+  "summary": "Find out who made a source, when, for whom and why.",
+  "skills": ["social-studies.history.maker-and-purpose"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "place": {
+    "variant": "how-we-know",
+    "bay": "london"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-source",
+        "type": "choice",
+        "skills": ["social-studies.history.clues-from-sources"],
+        "prompt": "What can a diary tell you that a clay pot can’t?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how hot the oven was",
+            "feedback": "A diary may not tell this at all."
+          },
+          {
+            "id": "b",
+            "text": "how the pot was made and how it was burned",
+            "feedback": "Look at the pot for this."
+          },
+          {
+            "id": "c",
+            "text": "what someone thought that day"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do people write into a diary?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People put their thoughts into words in a diary.",
+        "difficulty": -0.5
+      }
+    },
+    {
+      "id": "book",
+      "type": "scene",
+      "title": "Fire in the night",
+      "cue": "focus",
+      "target": "pepys-diary",
+      "body": "London, September 2, 1666, at about three in the morning. A servant wakes Samuel Pepys. She has seen a great fire in the city. He gets up, looks and then writes it all down.",
+      "sources": ["pepys", "tna-fire"]
+    },
+    {
+      "id": "says",
+      "type": "text",
+      "title": "What the diary says",
+      "body": "He writes about people who throw their things into boats and into the river. He writes about the *poor pigeons*. They did not want to leave their houses. Two days later, he digs a hole in a garden. He puts his wine and his cheese in it to save them!",
+      "sources": ["pepys"]
+    },
+    {
+      "id": "paper",
+      "type": "scene",
+      "title": "What the newspaper says",
+      "cue": "focus",
+      "target": "gazette-page",
+      "body": "Here is a second source, the *London Gazette*. It says: “About two a clock this morning a sudden and lamentable fire brake out in this City.” **Lamentable** means very sad.",
+      "sources": ["tna-gazette"]
+    },
+    {
+      "id": "ask",
+      "type": "text",
+      "title": "Four questions",
+      "body": "A historian asks the same questions about each source: *Who* made it? *When*? *For whom*? *Why*? The answers help you to see what the source is good for."
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "Side by side",
+      "image": {
+        "src": "media/two-reports.svg",
+        "alt": "Table. Pepys’s diary: a Londoner, for himself, day by day, people, birds. London Gazette: the government, for many readers, while it burned, place and hour."
+      },
+      "body": "Pepys wrote for himself, in quick signs. So he could write what he felt. The Gazette was the newspaper of the government. It told many readers the news. So it had another job, or **purpose**.",
+      "sources": ["magdalene", "tna-gazette"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You want to know what it *felt* like to be in the burning city. Which of the two sources is better for this?",
+      "work": [
+        "Who? Pepys was there. He saw it.",
+        "For whom? He wrote for himself, not for the public.",
+        "What? He tells about people, birds and his own cheese."
+      ],
+      "answer": "The diary is better for this question. For the place and the hour of the start, the Gazette is useful.",
+      "sources": ["pepys", "tna-gazette"]
+    },
+    {
+      "id": "try-who",
+      "type": "check",
+      "title": "Who, for whom, why?",
+      "item": {
+        "id": "gazette-purpose",
+        "type": "choice",
+        "skills": ["social-studies.history.maker-and-purpose"],
+        "prompt": "What was the main purpose of the London Gazette?",
+        "options": [
+          {
+            "id": "a",
+            "text": "to sell wine and cheese",
+            "feedback": "These belong to Pepys and his garden."
+          },
+          {
+            "id": "b",
+            "text": "to give many readers the news of the government"
+          },
+          {
+            "id": "c",
+            "text": "to keep the secrets of one man in London safe for him",
+            "feedback": "This fits the diary better."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who made it, and for whom?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It was the newspaper of the government. So it was made for many readers.",
+        "difficulty": 0,
+        "sources": ["tna-gazette"]
+      },
+      "others": [
+        {
+          "id": "diary-reader",
+          "type": "choice",
+          "skills": ["social-studies.history.maker-and-purpose"],
+          "prompt": "For whom did Pepys write his diary?",
+          "options": [
+            {
+              "id": "a",
+              "text": "mostly for himself"
+            },
+            {
+              "id": "b",
+              "text": "for the king",
+              "feedback": "The king did not get to read it."
+            },
+            {
+              "id": "c",
+              "text": "for all people in London",
+              "feedback": "He wrote in signs that few could read."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who could read his signs?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "He wrote in quick signs that few people could read. No one printed the diary until 1825.",
+          "difficulty": -0.5,
+          "sources": ["magdalene"]
+        },
+        {
+          "id": "poster",
+          "type": "choice",
+          "skills": ["social-studies.history.maker-and-purpose"],
+          "prompt": "A poster from 1900 says: “Our town is the best place on Earth! Come and buy a house!” What does its purpose tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Every word in it must be true, or no one would print it.",
+              "feedback": "Why was the poster made?"
+            },
+            {
+              "id": "b",
+              "text": "It is useless to a historian.",
+              "feedback": "It still shows what the sellers wanted people to think."
+            },
+            {
+              "id": "c",
+              "text": "It wants to sell, so check what it says."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did the makers want people to do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It was made to sell houses. So it will tell the good things and leave out the bad ones.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-use",
+      "type": "check",
+      "title": "What is it good for?",
+      "item": {
+        "id": "letter-eton",
+        "type": "choice",
+        "skills": ["social-studies.history.maker-and-purpose"],
+        "prompt": "Lord Maynard was *not* in London. A week after the fire began, he wrote that he did not know if it came “by treachery or chance.” (**Treachery** means that someone did it on purpose.) What is his letter good for?",
+        "options": [
+          {
+            "id": "a",
+            "text": "to learn what people wondered about"
+          },
+          {
+            "id": "b",
+            "text": "to learn who really started the fire",
+            "feedback": "He says that he does not know."
+          },
+          {
+            "id": "c",
+            "text": "to see how the fire looked",
+            "feedback": "He was not in London."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where was he? What does he say that he knows?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He was not there. But his letter shows what people asked themselves.",
+        "difficulty": 0,
+        "sources": ["tna-chance"]
+      },
+      "others": [
+        {
+          "id": "there",
+          "type": "choice",
+          "skills": ["social-studies.history.maker-and-purpose"],
+          "prompt": "Who saw the Great Fire with their own eyes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a teacher who writes about it today",
+              "feedback": "The teacher lives now."
+            },
+            {
+              "id": "b",
+              "text": "Samuel Pepys"
+            },
+            {
+              "id": "c",
+              "text": "a painter who was born 50 years later",
+              "feedback": "The fire was over by then."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who was in London in 1666?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "He lived in London and went to look at the fire.",
+          "difficulty": -0.5,
+          "sources": ["tna-fire"]
+        },
+        {
+          "id": "best-for",
+          "type": "choice",
+          "skills": ["social-studies.history.maker-and-purpose"],
+          "prompt": "You want to know how many houses burned in all. Why is the diary page of September 2 *not* the best source?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pepys could not count.",
+              "feedback": "He could. But think of the date."
+            },
+            {
+              "id": "b",
+              "text": "Pepys was asleep the whole time and saw nothing.",
+              "feedback": "He was up at about three in the morning."
+            },
+            {
+              "id": "c",
+              "text": "The fire went on for days after this page."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "When was the page written? When did the fire end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "On September 2, the fire had just begun. No one could know the total yet.",
+          "difficulty": 0.5,
+          "sources": ["tna-fire"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Two reports",
+      "problem": "You write two reports about a rainy school trip. One is for your diary. One is for the school newspaper. How are they different, and why?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Who will read each one?", "What would you leave out in one of them?"],
+      "answer": "One answer: “In my diary, I write that I was cold and cross. In the newspaper, I write where we went and what we saw. Other readers want the facts about the trip.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Two sources can tell about the same thing and still not agree. What then?"
+    }
+  ]
+}

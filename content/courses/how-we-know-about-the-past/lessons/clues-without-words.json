@@ -1,0 +1,329 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "clues-without-words",
+  "title": "Clues without words",
+  "summary": "Read an old object as a source, and say what it leaves out.",
+  "skills": ["social-studies.history.clues-from-sources"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 8,
+  "place": {
+    "variant": "how-we-know",
+    "bay": "clues"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-past",
+        "type": "choice",
+        "skills": ["social-studies.history.past-present"],
+        "prompt": "Which question is about the *past*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "What will we eat tomorrow?",
+            "feedback": "Tomorrow is still to come."
+          },
+          {
+            "id": "b",
+            "text": "How did people make light 2,000 years ago?"
+          },
+          {
+            "id": "c",
+            "text": "Who is standing at the front door of the school now?",
+            "feedback": "This is about now."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one is about a time before now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The past is the time before now.",
+        "difficulty": -0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A thing in the ground",
+      "body": "You find a small clay thing in the ground. It has a hole at the top and a hole at the front. There are no words on it. Can it still tell you something?"
+    },
+    {
+      "id": "lamp",
+      "type": "scene",
+      "title": "Look closely",
+      "cue": "focus",
+      "target": "oil-lamp",
+      "model": "oil-lamp",
+      "view": "complete",
+      "step": "empty",
+      "body": "Here is such a thing. Look at it from all sides. It has a ring to hold it. The hole at the end is the place for a string.",
+      "sources": ["rumble-lamp"]
+    },
+    {
+      "id": "burns",
+      "type": "scene",
+      "title": "What was it for?",
+      "cue": "focus",
+      "target": "oil-lamp",
+      "model": "oil-lamp",
+      "view": "cutaway",
+      "step": "light",
+      "body": "It is a lamp! Oil goes in at the top. A string soaks up the oil, and it burns at the end. So the shape of a thing can tell how people used it.",
+      "sources": ["rumble-lamp", "asm-lamp"]
+    },
+    {
+      "id": "source",
+      "type": "text",
+      "title": "What is a source?",
+      "body": "A **source** is anything that tells us about the past. It can be a thing, a building, a letter, a picture or a story. A **historian** is a person who studies the past. Historians read sources like clues."
+    },
+    {
+      "id": "leaves-out",
+      "type": "text",
+      "title": "What it leaves out",
+      "body": "But a source never tells you *everything*. The lamp shows how people made light. It does not tell the name of its owner. It does not tell if the owner was happy. For this, you need other sources."
+    },
+    {
+      "id": "kinds",
+      "type": "image",
+      "title": "Four kinds of sources",
+      "image": {
+        "src": "media/kinds-of-sources.svg",
+        "alt": "Table. Thing (a lamp): how it was used. Building (a ruin): how it was built. Writing (a diary): thoughts, facts. Told story (a song): shared memory."
+      },
+      "body": "Each kind of source is good for something else. So historians like to use more than one kind."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In an old house, you find a child’s shoe. What can it tell you, and what can it not tell you?",
+      "work": [
+        "It is small. So a child wore it.",
+        "It is worn down at the front. So the child ran or walked a lot.",
+        "There is no name in it."
+      ],
+      "answer": "It tells you that a child lived or stayed there and walked a lot. It does not tell you who the child was."
+    },
+    {
+      "id": "try-lamp",
+      "type": "check",
+      "title": "What does it tell?",
+      "item": {
+        "id": "lamp-tells",
+        "type": "choice",
+        "skills": ["social-studies.history.clues-from-sources"],
+        "prompt": "What can the clay lamp tell you by itself?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how people made light with oil"
+          },
+          {
+            "id": "b",
+            "text": "what its owner was called",
+            "feedback": "Is there a name on it?"
+          },
+          {
+            "id": "c",
+            "text": "what the owner thought about the king",
+            "feedback": "A lamp does not show thoughts."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What can you see on the lamp?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The holes, the oil and the string show how it worked.",
+        "difficulty": 0,
+        "sources": ["rumble-lamp"]
+      },
+      "others": [
+        {
+          "id": "source-is",
+          "type": "choice",
+          "skills": ["social-studies.history.clues-from-sources"],
+          "prompt": "Which one is a source about the past?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a plan for next summer",
+              "feedback": "It is about the future."
+            },
+            {
+              "id": "b",
+              "text": "a new cup that you buy in a store today",
+              "feedback": "It may be a source for people one day, but not about the past now."
+            },
+            {
+              "id": "c",
+              "text": "a letter that is 100 years old"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one comes from the past?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The letter comes from the past and tells about it.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "thought",
+          "type": "choice",
+          "skills": ["social-studies.history.clues-from-sources"],
+          "prompt": "You want to know what a farmer *thought* about a flood 200 years ago. Which source is best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the farmer’s old bucket",
+              "feedback": "It shows how the farmer carried water."
+            },
+            {
+              "id": "b",
+              "text": "a diary that the farmer wrote"
+            },
+            {
+              "id": "c",
+              "text": "a stone from the farmer’s wall",
+              "feedback": "It shows how the wall was built."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which source can hold a thought?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Things show what people did. Writing can show what they thought.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-kinds",
+      "type": "check",
+      "title": "Pick a source",
+      "item": {
+        "id": "which-source",
+        "type": "match",
+        "skills": ["social-studies.history.clues-from-sources"],
+        "prompt": "Match each question with the best source.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "How did people cook here?",
+            "right": "an old, black pot"
+          },
+          {
+            "id": "p2",
+            "left": "What did Rosa think of her school?",
+            "right": "a letter by Rosa"
+          },
+          {
+            "id": "p3",
+            "left": "How was the bridge built?",
+            "right": "the ruin of the bridge"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What would you have to look at to find out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A thing, a letter and a ruin each tell something else.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "leaves",
+          "type": "choice",
+          "skills": ["social-studies.history.clues-from-sources"],
+          "prompt": "What does an old coat with no name in it *leave out*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how large it is",
+              "feedback": "You can measure it."
+            },
+            {
+              "id": "b",
+              "text": "who wore it"
+            },
+            {
+              "id": "c",
+              "text": "what it is made of",
+              "feedback": "You can look at the cloth."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What can you not see?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can see and measure the coat. But it does not tell you the name.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "two-kinds",
+          "type": "choice",
+          "skills": ["social-studies.history.clues-from-sources"],
+          "prompt": "Why do historians like to use a building *and* a letter about it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "If there are two sources, then both of them must be right.",
+              "feedback": "A source can be wrong. That is why you compare."
+            },
+            {
+              "id": "b",
+              "text": "Letters are nicer to look at.",
+              "feedback": "This is not a reason to trust it."
+            },
+            {
+              "id": "c",
+              "text": "Each one can tell what the other one leaves out."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does each of them not tell?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The building shows how it was made. The letter can tell why.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your bag as a source",
+      "problem": "Someone finds your school bag in 200 years. What can it tell them about you? What does it leave out?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What is in your bag?", "What could they never find out from it?"],
+      "answer": "One answer: “They can see that I used pencils and ate apples. They can’t see who my friends are or what makes me laugh.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you go to London in 1666. The city burns, and two people pick up a pen."
+    }
+  ]
+}
