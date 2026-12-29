@@ -278,7 +278,17 @@ const hazardSchema = z.strictObject({
   sources: cites,
   rule: z.discriminatedUnion('type', [
     z
-      .strictObject({ type: z.literal('require-before'), step: id, before: id })
+      .strictObject({
+        type: z.literal('require-before'),
+        step: id,
+        before: id,
+        exact: z
+          .boolean()
+          .optional()
+          .describe(
+            'Only a value that meets the check of the step in before counts, such as opening a switch and not closing it. For a set step with a check',
+          ),
+      })
       .describe('One step must be done before another'),
     z
       .strictObject({ type: z.literal('forbid'), action: labActionSchema, target: id })
