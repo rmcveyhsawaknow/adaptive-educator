@@ -48,6 +48,8 @@ export const chosen = {
 
   ratedPower: 60e6, // VA
   overspeedLimit: 1.7, // times the normal speed
+  tooFast: 1.2, // times the normal speed, where a sensor asks for a trip
+  relayTrip: 1.5, // times the current in normal work
   inertiaConstant: 4, // s, stored energy over rated power
   powerFactor: 0.9,
   machineVoltage: 13_800, // V
@@ -158,6 +160,7 @@ export const gridCurrent = gridOutput / (Math.sqrt(3) * c.gridVoltage * c.powerF
 export const pumpingCurrent = motorInput / (Math.sqrt(3) * c.machineVoltage * c.powerFactor)
 export const relayCurrent = machineCurrent / c.currentTransformer
 export const relayCurrentPumping = pumpingCurrent / c.currentTransformer
+export const relayTripsAt = c.relayTrip * relayCurrentPumping
 export const machineHeat = motorInput - shaftPowerPumping
 export const coolingFlow = machineHeat / (c.waterHeatCapacity * c.coolingRise) // kg/s
 export const storedSpin = c.ratedPower * c.inertiaConstant
@@ -201,4 +204,5 @@ export const levelError = c.levelTolerance * Math.sqrt(c.levelRun) // mm
 // Computer
 export const toothRate = turnsPerSecond * c.speedWheelTeeth // Hz
 export const signalAt = (head: number) => 0.004 + (0.016 * head) / c.pressureRange // A
-export const smallestStep = c.pressureRange / (2 ** c.converterBits - 1) // m, over 4 to 20 mA
+/** The converter covers 0 to 5 V, so that a broken wire reads 0. The sensor gives 1 to 5 V. */
+export const smallestStep = (c.pressureRange / 4) * (5 / 2 ** c.converterBits) // m

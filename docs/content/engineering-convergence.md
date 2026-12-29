@@ -33,6 +33,8 @@ At night the station pumps water up to a small reservoir. In the evening the wat
 | Rotor and shaft                                  | Rotor 110 t, balance grade G 6.3, shaft 0.60 m, clearance in the guide bearing 0.30 mm on the radius           |
 | Turning energy                                   | 4 s of the 60 MVA rating                                                                                       |
 | Overspeed limit                                  | 1.7 times the normal speed                                                                                     |
+| A speed sensor says “too fast”                   | At 1.2 times the normal speed                                                                                  |
+| The relay for the current trips                  | At 1.5 times the current in normal work                                                                        |
 | Gates                                            | Close in 10 s                                                                                                  |
 | Cooling water                                    | Warms by 10 K, 4,186 J for each kg and K                                                                       |
 | Dam                                              | Earth, 30 m high, 27 m of water, crest 8 m wide and 300 m long, slopes 3 to 1 upstream and 2.5 to 1 downstream |
@@ -43,7 +45,7 @@ At night the station pumps water up to a small reservoir. In the evening the wat
 | Crane                                            | Span 14 m, two girders, rotor in the middle, 25% extra for movement                                            |
 | Wind and wire                                    | 40 m/s, air 1.225 kg/m³, wire 28 mm, 300 m between towers, drag coefficient 1                                  |
 | Leveling                                         | 1.6 km one way, 12 mm allowed for the square root of 1 km                                                      |
-| Sensors                                          | Pressure 0 to 400 m as 4 to 20 mA across 250 Ω, read with 12 bits over 1 to 5 V. Speed wheel with 60 teeth     |
+| Sensors                                          | Pressure 0 to 400 m as 4 to 20 mA across 250 Ω, read with 12 bits over 0 to 5 V. Speed wheel with 60 teeth     |
 
 ### What follows
 
@@ -76,6 +78,8 @@ At night the station pumps water up to a small reservoir. In the evening the wat
 | Out-of-balance force               | 26 kN, 6 times a second                                                        | balance grade G 6.3                                        |
 | Current                            | 2,377 A generating and 2,506 A pumping at 13.8 kV, 237 A to the grid at 138 kV | power factor 0.9                                           |
 | Relay current                      | 3.96 A generating, 4.18 A pumping                                              | current transformer 3000 to 5                              |
+| Speed for “too fast”               | 432 rpm                                                                        | 1.2 times 360 rpm                                          |
+| Relay trips at                     | 6.3 A                                                                          | 1.5 times 4.18 A                                           |
 | Heat to carry away                 | 1.08 MW, 25.8 kg/s of water warmed by 10 K                                     | 2% of the motor's power                                    |
 | Water against 1 m of dam           | 3.58 MN, acting 9.0 m above the base                                           | 27 m of water                                              |
 | Weight of 1 m of dam               | 54.3 MN on a base of 173 m                                                     | section × 20 kN/m³                                         |
@@ -90,14 +94,14 @@ At night the station pumps water up to a small reservoir. In the evening the wat
 | Wind on one wire                   | 980 Pa, 8.2 kN for each 300 m                                                  | 40 m/s on a 28 mm wire                                     |
 | Level closing error allowed        | 15 mm                                                                          | 12 mm × √1.6 km                                            |
 | Pressure sensor                    | 13.2 mA at 230 m, 16.1 mA at 303 m                                             | 4 to 20 mA for 0 to 400 m                                  |
-| Smallest step the controller sees  | 0.10 m                                                                         | 12 bits over 1 to 5 V                                      |
+| Smallest step the controller sees  | 0.12 m                                                                         | 12 bits over 0 to 5 V, so that a broken wire reads 0       |
 | Speed sensor                       | 360 pulses a second                                                            | 60 teeth                                                   |
 
 ### Closing the gates
 
 This is where all five disciplines pull on one number.
 
-- **Fluids** wants slow gates. Moving water that stops pushes on the pipe. Sudden closing would add 450 m of head. In 10 s it adds 69 m.
+- **Fluids** wants slow gates. Moving water that stops pushes on the pipe. Sudden closing would add 450 m of head. In 10 s it adds 69 m. This uses the simple rule 2Lv / (gT) for a gate that slows the water evenly. Tests on real valves gave higher pressures ([Kodura 2016](https://doi.org/10.1515/heem-2016-0003)), so it is a first estimate only.
 - **Mechanical** wants the pipe wall to hold that pressure: 139 MPa in steel that yields at 350 MPa.
 - **Electrical** wants fast gates. When the grid is lost, nothing holds the rotor back, and it speeds up until the gates are shut.
 - **Civil** has to hold the pipe bend still at the highest pressure.

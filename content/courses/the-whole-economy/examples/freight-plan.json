@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "freight-plan",
+  "title": "How many trucks will we need next quarter?",
+  "industry": "logistics",
+  "skills": ["social-studies.economics.business-cycles", "social-studies.economics.measure-economy"],
+  "scenario": "A freight company moves goods for the whole country. Its planner reads the news: “GDP changes at an annual rate of …” Loads usually follow GDP. How much will they change in *one quarter*?",
+  "input": {
+    "ask": "What annual rate is in the news?",
+    "options": [
+      {
+        "label": "−20%",
+        "result": 946,
+        "familiar": 800,
+        "says": "It sounds like a crash. In three months, it is a fall of about a twentieth."
+      },
+      {
+        "label": "−8%",
+        "result": 979,
+        "familiar": 920,
+        "says": "A bad quarter, but a few trucks fewer are enough."
+      },
+      {
+        "label": "+4%",
+        "result": 1010,
+        "familiar": 1040,
+        "says": "Good growth brings about 1% more loads in a quarter."
+      },
+      {
+        "label": "+12%",
+        "result": 1029,
+        "familiar": 1120,
+        "says": "A strong rebound. Still, nobody needs 12% more trucks at once."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Loads in a quarter, after 1,000 in the last one"
+  },
+  "method": {
+    "name": "Turn the annual rate into a quarter",
+    "about": "A quarter that is repeated four times gives the annual rate."
+  },
+  "familiar": {
+    "name": "Take the number from the news",
+    "about": "Read the annual rate as the change in the quarter."
+  },
+  "leavesOut": [
+    "First numbers get revised.",
+    "Some goods swing far more than GDP does.",
+    "Fuel prices and drivers can matter more than demand."
+  ],
+  "numbers": "made-up"
+}

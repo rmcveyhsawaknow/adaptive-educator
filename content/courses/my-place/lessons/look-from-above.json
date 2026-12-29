@@ -1,0 +1,173 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "look-from-above",
+  "title": "Look from above",
+  "summary": "See a room and a street from above.",
+  "skills": ["geography.maps.map-familiar"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "A bird looks down",
+      "transcript": "A bird flies over your home. It looks down. What does it see? It sees the roof, not the door!"
+    },
+    {
+      "id": "views",
+      "type": "image",
+      "title": "One room, two ways",
+      "image": {
+        "src": "media/two-views.svg",
+        "alt": "The same room two times. From the side: a bed, a desk, a window. From above: a bed, a desk and a round rug."
+      },
+      "body": "Here is one room, two times. From the side you see the legs of the desk. From above you see only the top."
+    },
+    {
+      "id": "map",
+      "type": "text",
+      "title": "What is a map?",
+      "body": "A **map** shows a place from above. It is flat, like a sheet of paper. It is small, but it shows a big place.",
+      "sources": ["nps-maps"]
+    },
+    {
+      "id": "street",
+      "type": "scene",
+      "title": "A street",
+      "cue": "show",
+      "target": "city-street",
+      "model": "city-street",
+      "view": "complete",
+      "body": "This is a street. You see a big house, a road, a park and a river. Can you turn it? Look at it from above."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You want to draw a cup from above. What do you draw?",
+      "work": ["Look down into the cup.", "You see the round rim."],
+      "answer": "You draw a circle."
+    },
+    {
+      "id": "try-above",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "table-above",
+        "type": "choice",
+        "skills": ["geography.maps.map-familiar"],
+        "prompt": "A round table has four legs. You look at it from above. What do you see?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a circle"
+          },
+          {
+            "id": "b",
+            "text": "four legs",
+            "feedback": "The top hides the legs."
+          },
+          {
+            "id": "c",
+            "text": "a table that stands on its side",
+            "feedback": "That is not from above. Look down on it."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of a bird over the table.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From above you see the round top. It hides the legs.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "which-view",
+          "type": "choice",
+          "skills": ["geography.maps.map-familiar"],
+          "prompt": "Look at the two pictures. In one you see the round rug. How did we look at the room?",
+          "image": {
+            "src": "media/two-views.svg",
+            "alt": "Left, from the side: a bed, a desk, a window. Right, from above: a bed, a desk and a round rug."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "from the side",
+              "feedback": "From the side you see the window, but not the rug."
+            },
+            {
+              "id": "b",
+              "text": "from above"
+            },
+            {
+              "id": "c",
+              "text": "from under the floor",
+              "feedback": "The floor would be in the way."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where is the rug?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From above you see the floor. The rug lies on the floor.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "house-above",
+          "type": "choice",
+          "skills": ["geography.maps.map-familiar"],
+          "prompt": "You see a house on a map. What part of the house does the map show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the front door with the bell",
+              "feedback": "You see a door from the front."
+            },
+            {
+              "id": "b",
+              "text": "the windows",
+              "feedback": "You see windows from the side."
+            },
+            {
+              "id": "c",
+              "text": "the roof"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is at the top of a house?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A map shows the house from above. The top of a house is its roof.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why does a map not show the legs of a chair?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Put three toys on the floor. Stand up and look down. Draw what you see."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you make a map of a room."
+    }
+  ]
+}

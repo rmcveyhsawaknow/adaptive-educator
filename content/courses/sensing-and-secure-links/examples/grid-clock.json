@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "grid-clock",
+  "title": "When the satellite time is gone",
+  "industry": "energy-utilities",
+  "skills": ["science.quantum.quantum-sensors"],
+  "scenario": "Meters all over a power grid compare their readings. For this, their clocks may differ by at most one microsecond. They get the time from satellites. During a storm on the sun, the signal is gone.",
+  "input": {
+    "ask": "How long is the signal gone?",
+    "options": [
+      {
+        "label": "10 minutes",
+        "result": 0.006,
+        "familiar": 0.6,
+        "says": "Both clocks hold out."
+      },
+      {
+        "label": "1 hour",
+        "result": 0.036,
+        "familiar": 3.6,
+        "says": "Now the crystal has drifted too far."
+      },
+      {
+        "label": "1 day",
+        "result": 0.86,
+        "familiar": 86,
+        "says": "The atomic clock just makes it."
+      },
+      {
+        "label": "1 week",
+        "result": 6,
+        "familiar": 605,
+        "says": "Both are too far off, and the meters need another source of time."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Clock error",
+    "unit": "microseconds",
+    "better": "less"
+  },
+  "method": {
+    "name": "Small atomic clock",
+    "about": "In this example, it drifts by 1 part in 100 billion."
+  },
+  "familiar": {
+    "name": "Good crystal clock",
+    "about": "In this example, it drifts by 1 part in 1 billion."
+  },
+  "leavesOut": ["Real clocks do not drift at a steady rate.", "Heat makes a crystal drift more."],
+  "numbers": "made-up"
+}

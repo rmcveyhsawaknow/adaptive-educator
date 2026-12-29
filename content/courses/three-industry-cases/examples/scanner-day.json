@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "scanner-day",
+  "title": "Two scanners, one long exam",
+  "industry": "healthcare",
+  "skills": ["science.quantum.plan-schedules"],
+  "scenario": "A hospital has two scanners. The staff can go home when all planned exams are done. On the list, the heart scan comes last. The other four take 30, 20, 30 and 40 minutes, in this order.",
+  "input": {
+    "ask": "How long does the heart scan take?",
+    "options": [
+      {
+        "label": "20 minutes",
+        "result": 70,
+        "familiar": 70,
+        "says": "The heart scan fits into a gap, so the order costs nothing."
+      },
+      {
+        "label": "40 minutes",
+        "result": 80,
+        "familiar": 90,
+        "says": "In order, the heart scan starts last and runs on while the rest stands still."
+      },
+      {
+        "label": "60 minutes",
+        "result": 90,
+        "familiar": 110,
+        "says": "The longer the heart scan takes, the more it pays to start it early."
+      },
+      {
+        "label": "100 minutes",
+        "result": 120,
+        "familiar": 150,
+        "says": "In a best plan, the heart scan starts right away and has a scanner of its own."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Time until all is done",
+    "unit": "minutes",
+    "better": "less"
+  },
+  "method": {
+    "name": "Compare all plans",
+    "about": "Try every way to share out the jobs, and keep the one that ends first. For a quantum method, this end time takes the place of the clashes."
+  },
+  "familiar": {
+    "name": "Follow the list",
+    "about": "Each job goes to whoever is free first."
+  },
+  "leavesOut": [
+    "A laptop compares all plans of this size at once. Taking the longest job first comes close, too.",
+    "Emergencies come first.",
+    "Some patients can only come at certain hours."
+  ],
+  "numbers": "made-up"
+}

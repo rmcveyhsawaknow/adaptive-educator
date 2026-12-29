@@ -390,7 +390,7 @@
       "explanation": "The arrow shows the state. In step 5 it points straight down, and a measurement always gives 1. In the last step, the qubit is measured, and the mix is gone.",
       "difficulty": 2.9,
       "points": 3,
-      "goal": "Cut the qubit sphere open. Look closely at the one part that a gate would turn. Set the step for a qubit that would give 200 ones in 200 tries. Last, set the step in which chance decides where the arrow goes.",
+      "goal": "Do these in order. Cut the qubit sphere open. Set the step for a qubit that would give 200 ones in 200 tries. Next, look closely at the one part that a gate would turn. Last, set the step in which chance decides where the arrow goes.",
       "materials": [
         {
           "id": "test-ball",
@@ -416,22 +416,12 @@
                 "value": "cutaway"
               },
               "feedback": "The view is one of its settings."
-            },
-            {
-              "id": "t-state",
-              "instruction": "Look closely at the one part that a gate would turn.",
-              "action": "inspect",
-              "target": "test-ball-arrow",
-              "check": {
-                "type": "done"
-              },
-              "feedback": "The ball and its ring stay where they are. What moves?"
             }
           ]
         },
         {
           "id": "step-stage",
-          "title": "Set the steps",
+          "title": "Set and look",
           "ordered": true,
           "steps": [
             {
@@ -445,6 +435,16 @@
                 "value": 5
               },
               "feedback": "Where must the arrow point for this?"
+            },
+            {
+              "id": "t-state",
+              "instruction": "Look closely at the one part that a gate would turn.",
+              "action": "inspect",
+              "target": "test-ball-arrow",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The ball and its ring stay where they are. What moves?"
             },
             {
               "id": "t-lost",

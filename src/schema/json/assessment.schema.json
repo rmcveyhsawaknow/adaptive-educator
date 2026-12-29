@@ -58,7 +58,7 @@
       ]
     },
     "parts": {
-      "description": "Disciplines with a result of their own. To pass, the learner reaches the floor of each",
+      "description": "Disciplines or skills with a result of their own. To pass, the learner reaches the floor of each",
       "allOf": [{ "$ref": "#/definitions/__schema11" }]
     },
     "items": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema14" } }
@@ -72,7 +72,17 @@
     "__schema3": { "type": "string", "maxLength": 6000 },
     "__schema4": {
       "type": "string",
-      "enum": ["workshop", "science-lab", "field-station", "test-hall", "research-lab"]
+      "enum": [
+        "workshop",
+        "science-lab",
+        "field-station",
+        "test-hall",
+        "research-lab",
+        "grid-control",
+        "cleanroom",
+        "clinic",
+        "hydro-station"
+      ]
     },
     "__schema5": { "type": "number", "minimum": 0, "maximum": 1 },
     "__schema6": { "type": "string", "const": "fixed" },
@@ -99,7 +109,7 @@
       "required": ["id", "title", "domains", "floor"],
       "additionalProperties": false
     },
-    "__schema13": { "type": "string", "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$" },
+    "__schema13": { "type": "string", "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+){1,2}$" },
     "__schema14": {
       "oneOf": [
         {

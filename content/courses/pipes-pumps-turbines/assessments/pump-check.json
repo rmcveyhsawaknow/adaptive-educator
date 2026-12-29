@@ -1,0 +1,342 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "pump-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Nine questions about losses, pumps and turbines, and one task at the pump.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-hose",
+      "type": "numeric",
+      "skills": ["engineering.fluids.pipe-losses"],
+      "prompt": "A pipe loses 3 m of head. The water then runs at three times the speed, and $f$ stays the same. How many meters are lost now?",
+      "answer": 27,
+      "unit": "m",
+      "hints": [
+        {
+          "text": "How does the speed stand in the formula?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The loss goes with the square of the speed: $3 \\times 9 = 27$ m.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 9,
+          "feedback": "The speed is squared."
+        },
+        {
+          "answer": 81,
+          "feedback": "Square the 3 only once."
+        }
+      ]
+    },
+    {
+      "id": "check-line",
+      "type": "numeric",
+      "skills": ["engineering.fluids.pipe-losses"],
+      "prompt": "A pipe is 45 m long and 30 mm wide, with $f = 0.02$. It has an open globe valve with $K = 10$. $v^2 \\div 2g$ is 0.15 m. How many meters of head are lost in the pipe and the valve together?",
+      "answer": 6,
+      "unit": "m",
+      "hints": [
+        {
+          "text": "Add $K$ to $f L \\div d$.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$0.02 \\times 1500 = 30$. $(30 + 10) \\times 0.15 = 6$ m.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 4.5,
+          "feedback": "You left out the valve."
+        },
+        {
+          "answer": 1.5,
+          "feedback": "This is the valve alone."
+        },
+        {
+          "answer": 14.5,
+          "feedback": "Both parts are multiplied by 0.15 m."
+        }
+      ]
+    },
+    {
+      "id": "check-pipes",
+      "type": "choice",
+      "skills": ["engineering.fluids.pipe-losses"],
+      "prompt": "A water line loses too much head. You may either lay a second, equal pipe next to it, or replace it with one that is 1.5 times as wide. Flow and $f$ stay the same. Which one loses less? Use $1.5^5 = 7.6$.",
+      "options": [
+        {
+          "id": "a",
+          "text": "the second pipe, because it doubles the cross section",
+          "feedback": "Its loss falls to a quarter. Now find what the wider pipe does."
+        },
+        {
+          "id": "b",
+          "text": "the wider pipe"
+        },
+        {
+          "id": "c",
+          "text": "Both lose the same.",
+          "feedback": "One falls to a quarter. The other falls to $1 \\div 1.5^5$."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Find the loss of each as a part of the old one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two pipes: half the speed in each, so a quarter of the loss. The wider pipe: $1 \\div 7.6$, about an eighth.",
+      "difficulty": 3.7
+    },
+    {
+      "id": "check-slow",
+      "type": "numeric",
+      "skills": ["engineering.fluids.pump-curves"],
+      "prompt": "In a loop with friction only, a pump gives 12 L/s at 1,800 turns a minute. How many liters a second does it give at 1,500?",
+      "answer": 10,
+      "unit": "L/s",
+      "hints": [
+        {
+          "text": "Which law holds for the flow?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The flow goes in step with the speed: $12 \\times 1500 \\div 1800 = 10$ L/s.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 8.3,
+          "feedback": "This is the square, which holds for the head."
+        },
+        {
+          "answer": 14.4,
+          "feedback": "It runs slower, so it gives less."
+        }
+      ]
+    },
+    {
+      "id": "check-cross",
+      "type": "numeric",
+      "skills": ["engineering.fluids.pump-curves"],
+      "prompt": "A pump gives $H = 45 - 0.3 Q^2$. The system asks for $H = 9 + 0.7 Q^2$, with $Q$ in L/s. How many meters of head does the pump make at its working point?",
+      "answer": 34.2,
+      "unit": "m",
+      "hints": [
+        {
+          "text": "First find the flow, then put it into one of the curves.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$36 = Q^2$, so $Q = 6$ L/s. $H = 45 - 0.3 \\times 36 = 34.2$ m.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "This is the flow."
+        },
+        {
+          "answer": 45,
+          "feedback": "This is at zero flow."
+        }
+      ]
+    },
+    {
+      "id": "check-night",
+      "type": "choice",
+      "skills": ["engineering.fluids.pump-curves"],
+      "prompt": "A pump lifts water 30 m to a tank through a short, wide pipe. At full speed, it makes 36 m at zero flow. To save power at night, somebody slows it down to 80%. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It gives 80% of the flow, for about half the power.",
+          "feedback": "This would be so with friction only. Here, nearly all the head is lift."
+        },
+        {
+          "id": "b",
+          "text": "It gives the same flow, but more slowly up the pipe.",
+          "feedback": "The flow *is* what goes up the pipe."
+        },
+        {
+          "id": "c",
+          "text": "No water comes out at the top."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How much head does it make at 80% of the speed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At 80%, it makes only $36 \\times 0.64 = 23$ m at zero flow. The lift is 30 m.",
+      "difficulty": 3.7
+    },
+    {
+      "id": "check-turbine",
+      "type": "numeric",
+      "skills": ["engineering.fluids.turbines-cavitation"],
+      "prompt": "A turbine gets 1,000 kW from the water. It passes 870 kW on to its shaft. How large is its efficiency, in percent?",
+      "answer": 87,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "The efficiency compares what comes out with what goes in.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$870 \\div 1000 = 0.87$, or 87%.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 13,
+          "feedback": "This is the part that is lost."
+        },
+        {
+          "answer": 115,
+          "feedback": "You divided the wrong way around."
+        }
+      ]
+    },
+    {
+      "id": "check-suction",
+      "type": "numeric",
+      "skills": ["engineering.fluids.turbines-cavitation"],
+      "prompt": "High in the mountains, the air gives only 8.0 m of water. The vapor takes 0.2 m. A pump stands 1.5 m above the water, its inlet pipe loses 0.8 m, and it needs 4.4 m. How many meters of suction head does it have to spare?",
+      "answer": 1.1,
+      "unit": "m",
+      "hints": [
+        {
+          "text": "First find what is left at the eye.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$8.0 - 0.2 - 1.5 - 0.8 = 5.5$ m are left. $5.5 - 4.4 = 1.1$ m to spare.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 5.5,
+          "feedback": "This is what is left. Now take off what the pump needs."
+        },
+        {
+          "answer": 3.4,
+          "feedback": "The air gives only 8.0 m there."
+        },
+        {
+          "answer": 4.1,
+          "feedback": "The pump stands above the water, so the 1.5 m are taken off."
+        }
+      ],
+      "tolerance": 0.04
+    },
+    {
+      "id": "check-hammer",
+      "type": "numeric",
+      "skills": ["engineering.fluids.turbines-cavitation"],
+      "prompt": "The gate at the end of a pipe of 750 m shuts evenly in 1.2 s. The water ran at 2.0 m/s, and the wave runs at 1,000 m/s. How many meters of head are added? Round to whole meters.",
+      "answer": 204,
+      "unit": "m",
+      "hints": [
+        {
+          "text": "Is the gate shut before the wave comes back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There and back takes 1.5 s, which is longer than 1.2 s. So the gate is fast: $1000 \\times 2 \\div 9.81 = 204$ m.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 255,
+          "feedback": "The formula for slow gates does not fit here. It would give more than a gate that shuts at once."
+        },
+        {
+          "answer": 127,
+          "feedback": "You left out the 2, and the gate is fast."
+        }
+      ],
+      "tolerance": 1
+    },
+    {
+      "id": "check-pump",
+      "type": "task",
+      "skills": ["engineering.fluids.pump-curves"],
+      "prompt": "Show what you know about the pump, with no hints.",
+      "explanation": "The wear ring leaves only a narrow gap around the neck of the impeller. In the spiral casing, the water slows down, and its speed becomes pressure. The power goes with the cube of the speed. So one eighth of the power means half the speed: 1,200 turns a minute.",
+      "difficulty": 3.2,
+      "points": 3,
+      "goal": "Make the model transparent. Look closely at the ring that keeps water from leaking back to the eye. Stop at the step that shows what the spiral casing does for the water. Then set the speed of the shaft. In a loop with friction only, the pump shall take one eighth of the power that it takes at 2,400 turns a minute.",
+      "materials": [
+        {
+          "id": "test-pump",
+          "name": "Pump model",
+          "equipment": "study-model",
+          "model": "centrifugal-pump"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the model transparent.",
+              "action": "set",
+              "target": "test-pump",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings of the model."
+            },
+            {
+              "id": "t-ring",
+              "instruction": "Look closely at the ring that keeps water from leaking back to the eye.",
+              "action": "inspect",
+              "target": "test-pump-wear-ring",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It sits around the neck of the impeller.",
+              "find": true
+            },
+            {
+              "id": "t-slow",
+              "instruction": "Stop at the step that shows what the spiral casing does for the water.",
+              "action": "set",
+              "target": "test-pump",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "The water is fast at the rim. What must happen to it before it climbs a pipe?"
+            },
+            {
+              "id": "t-speed",
+              "instruction": "Set the speed at which the pump takes one eighth of the power that it takes at 2,400 turns a minute, in a loop with friction only.",
+              "action": "set",
+              "target": "test-pump",
+              "check": {
+                "type": "equals",
+                "property": "speed",
+                "value": 1200
+              },
+              "feedback": "The power goes with the cube of the speed."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

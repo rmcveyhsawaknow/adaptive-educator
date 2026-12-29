@@ -1,0 +1,338 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "motor-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Nine questions about transformers, three phases and motors, and one task at the motor.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-turns",
+      "type": "numeric",
+      "skills": ["engineering.electrical.transformers"],
+      "prompt": "A bell needs 16 V. The transformer has 900 turns on the 120 V side. How many turns does the side of the bell have?",
+      "answer": 120,
+      "hints": [
+        {
+          "text": "How many turns belong to each volt?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$900 \\times 16 \\div 120 = 120$ turns.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 6750,
+          "feedback": "A lower voltage needs fewer turns."
+        },
+        {
+          "answer": 56,
+          "feedback": "Look at the ratio of the two voltages again."
+        }
+      ]
+    },
+    {
+      "id": "check-efficiency",
+      "type": "numeric",
+      "skills": ["engineering.electrical.transformers"],
+      "prompt": "A transformer gives 20 kW to its load. Meanwhile, it loses 120 W in the core and 380 W in the copper. How large is its efficiency, in percent? Round to one decimal place.",
+      "answer": 97.6,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "What goes in is what comes out and what is lost.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$20{,}000 \\div 20{,}500 = 0.976$.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 97.5,
+          "feedback": "Divide by what goes *in*, 20,500 W."
+        },
+        {
+          "answer": 2.4,
+          "feedback": "This is the part that is lost."
+        }
+      ],
+      "tolerance": 0.04
+    },
+    {
+      "id": "check-farm",
+      "type": "numeric",
+      "skills": ["engineering.electrical.transformers"],
+      "prompt": "A barn needs 24 kW at 240 V. The two wires to it have 0.5 Ω in all. You could step the voltage up to 2,400 V for the way, with two transformers that lose 200 W each. How many watts would this save in all? Take the power factor as 1.",
+      "answer": 4550,
+      "unit": "W",
+      "hints": [
+        {
+          "text": "Find the loss in the wires for both voltages.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At 240 V: $100^2 \\times 0.5 = 5{,}000$ W. At 2,400 V: $10^2 \\times 0.5 = 50$ W, and 400 W in the transformers. $5000 - 450 = 4{,}550$ W.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 4950,
+          "feedback": "The two transformers lose power, too."
+        },
+        {
+          "answer": 4750,
+          "feedback": "There are two transformers."
+        }
+      ]
+    },
+    {
+      "id": "check-neutral",
+      "type": "numeric",
+      "skills": ["engineering.electrical.three-phase"],
+      "prompt": "A pump in Canada runs on 600 V, three-phase. How many volts are there between one of its wires and the neutral? Round to whole volts.",
+      "answer": 346,
+      "unit": "V",
+      "hints": [
+        {
+          "text": "What does the number on a motor stand for? Which of the two is smaller?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$600 \\div 1.732 = 346$ V.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 1039,
+          "feedback": "To the neutral, there is less."
+        },
+        {
+          "answer": 300,
+          "feedback": "The factor is $\\sqrt{3}$, not 2."
+        }
+      ],
+      "tolerance": 1
+    },
+    {
+      "id": "check-elevator",
+      "type": "numeric",
+      "skills": ["engineering.electrical.three-phase"],
+      "prompt": "The motor of an elevator runs on a 208 V three-phase line. Each wire carries 80 A, and the power factor is 0.85. How many kilowatts does it take? Round to one decimal place.",
+      "answer": 24.5,
+      "unit": "kW",
+      "hints": [
+        {
+          "text": "Three factors and a $\\sqrt{3}$.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$1.732 \\times 208 \\times 80 \\times 0.85 = 24{,}500$ W.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 14.1,
+          "feedback": "You left out the $\\sqrt{3}$."
+        },
+        {
+          "answer": 28.8,
+          "feedback": "You left out the power factor."
+        },
+        {
+          "answer": 42.4,
+          "feedback": "The factor is $\\sqrt{3}$, not 3."
+        }
+      ],
+      "tolerance": 0.1
+    },
+    {
+      "id": "check-oven",
+      "type": "choice",
+      "skills": ["engineering.electrical.three-phase"],
+      "prompt": "An oven has three equal heaters, joined in a delta. For drying, it needs only a third of its full power. The fuses, wires and heaters stay the same. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take out one heater.",
+          "feedback": "Then two thirds of the power are left."
+        },
+        {
+          "id": "b",
+          "text": "Swap two of the three wires.",
+          "feedback": "Heaters do not care about the order of the phases."
+        },
+        {
+          "id": "c",
+          "text": "Join the heaters in a star."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which way gives each heater less voltage?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In a star, each heater gets $V \\div \\sqrt{3}$. Its power falls to a third.",
+      "difficulty": 3.7
+    },
+    {
+      "id": "check-field",
+      "type": "numeric",
+      "skills": ["engineering.electrical.motors-generators"],
+      "prompt": "A pump has a motor with 2 poles. A drive feeds it with 50 Hz. How many turns a minute does the field make?",
+      "answer": 3000,
+      "unit": "turns a minute",
+      "hints": [
+        {
+          "text": "Use the formula for the field.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$120 \\times 50 \\div 2 = 3000$.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 6000,
+          "feedback": "Divide by the number of poles."
+        },
+        {
+          "answer": 1500,
+          "feedback": "This is for 4 poles."
+        }
+      ]
+    },
+    {
+      "id": "check-slip",
+      "type": "numeric",
+      "skills": ["engineering.electrical.motors-generators"],
+      "prompt": "A motor with 6 poles runs on 60 Hz. With little load it makes 1,188 turns a minute, and with full load 1,146. How large is the slip at *full load*, in percent?",
+      "answer": 4.5,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Compare with the field, not with the speed at little load.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The field makes 1,200. $54 \\div 1200 = 0.045$.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 3.5,
+          "feedback": "The slip counts from the speed of the field."
+        },
+        {
+          "answer": 1,
+          "feedback": "This is at little load."
+        }
+      ]
+    },
+    {
+      "id": "check-winch",
+      "type": "numeric",
+      "skills": ["engineering.electrical.motors-generators"],
+      "prompt": "A motor takes 11 kW from the line, with an efficiency of 90%. It turns 1,740 times a minute. How many newton-meters does its shaft give? Round to whole newton-meters.",
+      "answer": 54,
+      "unit": "N·m",
+      "hints": [
+        {
+          "text": "First find the power on the shaft.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The shaft gives 9,900 W. $\\omega = 182.2$ rad/s. $9900 \\div 182.2 = 54$ N·m.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 60,
+          "feedback": "You left out the efficiency."
+        },
+        {
+          "answer": 67,
+          "feedback": "The shaft gives *less* than the motor takes."
+        },
+        {
+          "answer": 5.7,
+          "feedback": "You used turns a minute instead of radians a second."
+        }
+      ],
+      "tolerance": 1
+    },
+    {
+      "id": "check-motor",
+      "type": "task",
+      "skills": ["engineering.electrical.motors-generators"],
+      "prompt": "Show what you know about the motor, with no hints.",
+      "explanation": "The cage gets its currents from the field, without any wire. At the speed of the field, nothing would sweep across the bars, so the rotor always stays a bit behind. It is 54 turns a minute behind. If this is 5%, the field makes $54 \\div 0.05 = 1080$ turns a minute. With 4 poles, this needs $1080 \\times 4 \\div 120 = 36$ Hz.",
+      "difficulty": 3.2,
+      "points": 3,
+      "goal": "Make the model transparent. Look closely at the part that carries large currents, although no wire leads to it. Stop at the step that shows why the rotor can never turn as fast as the field. This rotor is always 54 turns a minute behind its field. Set the frequency at which this is a slip of 5%.",
+      "materials": [
+        {
+          "id": "test-motor",
+          "name": "Motor model",
+          "equipment": "study-model",
+          "model": "induction-motor"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the model transparent.",
+              "action": "set",
+              "target": "test-motor",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings of the model."
+            },
+            {
+              "id": "t-cage",
+              "instruction": "Look closely at the part that carries large currents, although no wire leads to it.",
+              "action": "inspect",
+              "target": "test-motor-cage",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is made of copper, and it turns.",
+              "find": true
+            },
+            {
+              "id": "t-behind",
+              "instruction": "Stop at the step that shows why the rotor can never turn as fast as the field.",
+              "action": "set",
+              "target": "test-motor",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "Which step compares the speed of the rotor with the speed of the field?"
+            },
+            {
+              "id": "t-speed",
+              "instruction": "This rotor is always 54 turns a minute behind its field. Set the frequency at which this is a slip of 5%.",
+              "action": "set",
+              "target": "test-motor",
+              "check": {
+                "type": "equals",
+                "property": "frequency",
+                "value": 36
+              },
+              "feedback": "First find the speed of the field of which 54 turns are 5%. The motor has 4 poles."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

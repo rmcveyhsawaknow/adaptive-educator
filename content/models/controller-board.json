@@ -1,0 +1,427 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "controller-board",
+  "name": "Microcontroller board",
+  "kind": "machine",
+  "summary": "A small computer on a board. It reads the level of water in a tube, decides, and switches a motor. Follow one round through the chip.",
+  "cut": {
+    "axis": "z",
+    "at": 0.0087,
+    "keeps": -1,
+    "removes": "the black top of the chip"
+  },
+  "groups": [
+    {
+      "id": "chip",
+      "name": "In the chip"
+    },
+    {
+      "id": "help",
+      "name": "What the chip needs"
+    },
+    {
+      "id": "input",
+      "name": "The input side"
+    },
+    {
+      "id": "output",
+      "name": "The output side"
+    },
+    {
+      "id": "ways",
+      "name": "Board and wires"
+    }
+  ],
+  "parts": [
+    {
+      "id": "chip",
+      "name": "Chip",
+      "about": "A black square with metal legs on all four sides. It is the microcontroller: a whole small computer in one case.",
+      "layer": "outside",
+      "group": "chip",
+      "sources": ["uno", "sparkfun"]
+    },
+    {
+      "id": "chip-top",
+      "name": "Top of the chip",
+      "about": "The black cover of the chip. It protects the silicon. The cutaway view takes it off.",
+      "layer": "shell",
+      "group": "chip",
+      "sources": ["uno"]
+    },
+    {
+      "id": "silicon",
+      "name": "Silicon",
+      "about": "A thin gray-blue plate in the middle of the chip. All the blocks are made on it.",
+      "layer": "inside",
+      "group": "chip",
+      "sources": ["uno"]
+    },
+    {
+      "id": "converter",
+      "name": "Converter",
+      "about": "The blue block on the left. It turns the voltage at a pin into a number.",
+      "layer": "inside",
+      "group": "chip",
+      "sources": ["uconn"]
+    },
+    {
+      "id": "processor",
+      "name": "Processor",
+      "about": "The orange block in the middle. It carries out the orders of the program, one after the other.",
+      "layer": "inside",
+      "group": "chip",
+      "sources": ["uno"]
+    },
+    {
+      "id": "memories",
+      "name": "Memories",
+      "about": "The purple block at the top. One memory keeps the program, also without power. Another holds the numbers that the program works with.",
+      "layer": "inside",
+      "group": "chip",
+      "sources": ["uno"]
+    },
+    {
+      "id": "timer",
+      "name": "Timer",
+      "about": "The green block on the right. It counts ticks of the clock, and can switch a pin by itself at a set count.",
+      "layer": "inside",
+      "group": "chip",
+      "sources": ["umbc"]
+    },
+    {
+      "id": "watchdog",
+      "name": "Watchdog timer",
+      "about": "The red block at the bottom. It counts down all the time. The program must set it back again and again. If that stops, it restarts the chip.",
+      "layer": "inside",
+      "group": "chip",
+      "sources": ["uconn", "robust"]
+    },
+    {
+      "id": "gold-wires",
+      "name": "Fine wires",
+      "about": "Thin golden wires. They join the silicon to the legs of the chip.",
+      "layer": "inside",
+      "group": "chip",
+      "sources": ["uno"]
+    },
+    {
+      "id": "crystal",
+      "name": "Crystal",
+      "about": "A silver can below the chip. The crystal in it gives a steady beat, the clock.",
+      "layer": "outside",
+      "group": "help",
+      "sources": ["uno"]
+    },
+    {
+      "id": "regulator",
+      "name": "Voltage regulator",
+      "about": "A small black part at the upper left. It gives the chip a steady voltage, whatever comes in.",
+      "layer": "outside",
+      "group": "help",
+      "sources": ["sparkfun"]
+    },
+    {
+      "id": "reset-button",
+      "name": "Reset button",
+      "about": "A red button at the lower left. It starts the program again from the beginning.",
+      "layer": "outside",
+      "group": "help",
+      "sources": ["sparkfun"]
+    },
+    {
+      "id": "level-sensor",
+      "name": "Level sensor",
+      "about": "A clear tube on a white foot. The foot gives a voltage that rises with the water.",
+      "layer": "outside",
+      "group": "input"
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "about": "Blue water in the tube. It sinks while the motor stands still.",
+      "layer": "outside",
+      "group": "input"
+    },
+    {
+      "id": "transistor",
+      "name": "Transistor",
+      "about": "A dark block with a metal tab, at the lower right. It is a switch without moving parts. The weak signal of a pin turns it on and off.",
+      "layer": "outside",
+      "group": "output",
+      "sources": ["itp"]
+    },
+    {
+      "id": "diode",
+      "name": "Diode",
+      "about": "A black cylinder with a white band, between the two wires of the motor. It protects the transistor when the motor is switched off.",
+      "layer": "outside",
+      "group": "output",
+      "sources": ["motor"]
+    },
+    {
+      "id": "motor",
+      "name": "Motor",
+      "about": "A round gray motor with a yellow disk. It drives a pump that is not drawn.",
+      "layer": "outside",
+      "group": "output"
+    },
+    {
+      "id": "supply",
+      "name": "Supply of the motor",
+      "about": "A green block with two screws, at the upper right. The current of the motor comes in here, and not through the chip.",
+      "layer": "outside",
+      "group": "output",
+      "sources": ["itp"]
+    },
+    {
+      "id": "load-current",
+      "name": "Large current",
+      "about": "Red arrows. They show the way of the current through the motor and the transistor.",
+      "layer": "outside",
+      "group": "output",
+      "sources": ["itp"]
+    },
+    {
+      "id": "board",
+      "name": "Circuit board",
+      "about": "A blue plate that holds everything and carries the flat wires.",
+      "layer": "outside",
+      "group": "ways",
+      "sources": ["uno"]
+    },
+    {
+      "id": "signal-wires",
+      "name": "Signal wires",
+      "about": "Thin light lines. They carry small currents to and from the chip.",
+      "layer": "outside",
+      "group": "ways"
+    },
+    {
+      "id": "load-wires",
+      "name": "Load wires",
+      "about": "Wide orange lines. They carry the large current of the motor.",
+      "layer": "outside",
+      "group": "ways"
+    },
+    {
+      "id": "pin-rows",
+      "name": "Rows of pins",
+      "about": "Two black strips with golden holes, left and right of the chip. Wires from outside are plugged in here.",
+      "layer": "outside",
+      "group": "ways",
+      "sources": ["sparkfun"]
+    },
+    {
+      "id": "signals",
+      "name": "Signals",
+      "about": "Pink dots. They show where a signal travels.",
+      "layer": "outside",
+      "group": "ways"
+    },
+    {
+      "id": "stand",
+      "name": "Stand",
+      "about": "A wooden foot that holds the board upright.",
+      "layer": "outside",
+      "group": "ways"
+    }
+  ],
+  "steps": [
+    {
+      "id": "sense",
+      "name": "Feel the level",
+      "body": "The water sinks. The sensor turns its height into a voltage. A thin wire brings this voltage to an input pin of the chip.",
+      "parts": ["level-sensor", "water", "signals", "signal-wires"],
+      "at": 0.09,
+      "sources": ["sparkfun"]
+    },
+    {
+      "id": "convert",
+      "name": "Make a number",
+      "body": "A program can only work with numbers. The converter compares the voltage with a known one, again and again, and closes in on it. With 10 bits, the result is a number from 0 to 1023.",
+      "parts": ["converter", "chip"],
+      "at": 0.24,
+      "closeUp": "silicon",
+      "sources": ["uconn"]
+    },
+    {
+      "id": "decide",
+      "name": "Decide",
+      "body": "The processor takes its orders from the memory. Here they say: if the number is below a limit, run the pump.",
+      "parts": ["processor", "memories"],
+      "at": 0.38,
+      "closeUp": "silicon",
+      "sources": ["uno"]
+    },
+    {
+      "id": "pulse",
+      "name": "Let the timer work",
+      "body": "The program writes one value into the timer. From then on, the timer switches the output pin on and off by itself. The longer it is on in each round, the more power the motor gets.",
+      "parts": ["timer", "signals"],
+      "at": 0.5,
+      "closeUp": "silicon",
+      "sources": ["umbc", "itp"]
+    },
+    {
+      "id": "switch",
+      "name": "Switch the motor",
+      "body": "A pin gives far too little current for a motor. So it only turns on the transistor. The large current comes from its own supply, and runs through the motor and the transistor. The water rises.",
+      "parts": ["transistor", "motor", "load-current", "load-wires", "supply", "water"],
+      "at": 0.7,
+      "sources": ["itp"]
+    },
+    {
+      "id": "restart",
+      "name": "The watchdog bites",
+      "body": "Now imagine that the program hangs. It no longer sets the watchdog back, so the count of the watchdog runs out. It restarts the chip. The motor gets no more signal, and stands still.",
+      "parts": ["watchdog", "motor", "chip"],
+      "at": 0.92,
+      "closeUp": "silicon",
+      "sources": ["uconn", "robust"]
+    }
+  ],
+  "speed": {
+    "from": 0.045,
+    "to": 0.045
+  },
+  "settings": [
+    {
+      "property": "output-value",
+      "name": "value for the output pin",
+      "min": 0,
+      "max": 255,
+      "step": 5,
+      "value": 130
+    }
+  ],
+  "readings": [
+    {
+      "property": "on-time",
+      "name": "time that the pin is on",
+      "setting": "output-value",
+      "from": 0,
+      "to": 100,
+      "unit": "%"
+    },
+    {
+      "property": "mean-voltage",
+      "name": "average voltage for a motor of 12 V",
+      "setting": "output-value",
+      "from": 0,
+      "to": 12,
+      "unit": "V"
+    }
+  ],
+  "facts": [
+    {
+      "text": "The chip on a well-known board for learners holds 32 kB of program and 2 kB of working memory. A single photo from a phone would not fit into it.",
+      "sources": ["uno"]
+    },
+    {
+      "text": "On that chip, one reading of a voltage takes about 0.1 ms. So it can take thousands of readings a second.",
+      "sources": ["uconn"]
+    },
+    {
+      "text": "When a motor is switched off, it gives a kick of voltage the other way. The diode leads this kick back around the motor, so it does not hit the transistor.",
+      "sources": ["motor"]
+    }
+  ],
+  "simplifies": [
+    "The blocks on the silicon are drawn as five colored fields. On a real chip they are not colored, they have other shapes, and there are more of them.",
+    "The chip is drawn far larger than it is, compared with the sensor and the motor. The silicon and the fine wires are drawn thicker.",
+    "Everything runs much slower than in a real controller. A real one goes through this round many times each second.",
+    "In truth, the watchdog counts all the time. Here it lights up only when it restarts the chip.",
+    "The hanging program is part of the show. It comes in each round, and a good program would not do this.",
+    "The dots are only signs for signals, and the arrows only signs for the current. The arrows stay on while the pin goes on and off.",
+    "The way of the kick through the diode is not drawn. The three legs of the transistor are not drawn either.",
+    "The pump, its pipes and the plug for a computer are left out. So are many wires and resistors: the ground of the chip, the other wires of the sensor and the regulator, and the resistor that keeps the transistor off.",
+    "In the complete view, the blocks at work are hidden under the top of the chip. Choose the cutaway view to see them.",
+    "The slider changes the readings, and not the picture. The average voltage leaves out what the transistor loses.",
+    "The board is our own design, and not that of a real product."
+  ],
+  "sources": [
+    {
+      "id": "uno",
+      "title": "Arduino UNO R3, product reference manual",
+      "publisher": "Arduino",
+      "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Watchdog Timer with separate on-chip oscillator", "Six PWM channels"]
+    },
+    {
+      "id": "uconn",
+      "title": "ECE 3411 Microprocessor Application Lab, block 4: Analog input, watchdog timer and PWM",
+      "publisher": "University of Connecticut",
+      "url": "https://scl.engr.uconn.edu/courses/ece3411/material/Block4.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "ADC then maps each sample onto a quantized range of voltages which can be represented by binary values.",
+        "the watchdog will count down to 0 and causes the system to be reset",
+        "Normal Conversion Takes 13 cycles"
+      ]
+    },
+    {
+      "id": "umbc",
+      "title": "CMPE 311, lecture: Timers and Counters",
+      "publisher": "Ryan Robucci, University of Maryland, Baltimore County",
+      "url": "https://eclipse.umbc.edu/robucci/cmpe311/Lectures/Timers_and_Counters",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Timers count clock cycles",
+        "Duty Cycle: fraction of time in a period that a waveform is active (e.g. high)"
+      ]
+    },
+    {
+      "id": "itp",
+      "title": "Lab: Using a transistor to control a high current load",
+      "publisher": "ITP Physical Computing, New York University",
+      "url": "https://itp.nyu.edu/physcomp/labs/motors-and-transistors/using-a-transistor-to-control-a-high-current-load/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The output pins of a microcontroller can only produce a small amount of current and voltage.",
+        "Connect the ground of the motor's supply to the ground of your microcontroller circuit"
+      ]
+    },
+    {
+      "id": "robust",
+      "title": "Embedded Systems, lecture 21: Run-time robustness",
+      "publisher": "University of North Carolina at Charlotte",
+      "url": "https://webpages.charlotte.edu/~jmconrad/ECGR4101Common/notes/UNCC-IESLecture21%20-%20Run-Time%20Robustness.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Goal: detect if software is not operating correctly",
+        "Reset should configure all I/O to safe state"
+      ]
+    },
+    {
+      "id": "motor",
+      "title": "SIK Experiment Guide for Arduino, experiment 12: Driving a Motor",
+      "publisher": "SparkFun Electronics",
+      "url": "https://learn.sparkfun.com/tutorials/sik-experiment-guide-for-arduino---v32/experiment-12-driving-a-motor",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "When we give it a small amount of current, it can switch a much larger current.",
+        "Connect the side of the diode with the band (cathode) to 5V"
+      ]
+    },
+    {
+      "id": "sparkfun",
+      "title": "What is an Arduino? What’s on the board",
+      "publisher": "SparkFun Electronics",
+      "url": "https://learn.sparkfun.com/tutorials/what-is-an-arduino/whats-on-the-board",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "These pins can read the signal from an analog sensor",
+        "it controls the amount of voltage that is let into the Arduino board."
+      ]
+    }
+  ]
+}

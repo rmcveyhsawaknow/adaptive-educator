@@ -1,0 +1,326 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "open-lock-test-ground",
+  "title": "Open, lock, test, ground",
+  "summary": "Make a line safe to work on, in the only order that works.",
+  "skills": ["practical.line-work.switching-and-grounding"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-live",
+        "type": "choice",
+        "skills": ["practical.line-work.poles-and-cables"],
+        "prompt": "Which parts on a pole do you treat as live?",
+        "options": [
+          {
+            "id": "a",
+            "text": "all of them"
+          },
+          {
+            "id": "b",
+            "text": "only the wire at the top",
+            "feedback": "Others can be live, too."
+          },
+          {
+            "id": "c",
+            "text": "only those that hum",
+            "feedback": "A silent wire can kill."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Can you see electricity?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You cannot see voltage. Treat each wire as live until it has been proved dead and grounded.",
+        "difficulty": 2.4,
+        "sources": ["osha-down", "cdc"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“It is off”",
+      "body": "“It is off,” says the man on the radio. Off where? For how long? And who else can switch it on? Three words are not enough when you put your hands on a line."
+    },
+    {
+      "id": "the-bay",
+      "type": "image",
+      "title": "Three kinds of switches",
+      "image": {
+        "src": "media/bay-live.svg",
+        "alt": "From station to line in a row: switch A, box B, switch C. All are shut. Switch D leads from the line to the ground and is open."
+      },
+      "body": "This is where a line leaves the substation. Each part has its own job:\n\n- **B**, the **breaker**, can cut a large current. But it is closed up, so you cannot see its gap.\n- **A** and **C**, the **isolators**, make a gap that you can see. But they cannot cut a large current. An arc would jump across.\n- **D**, the **ground switch**, joins the dead line to the ground.",
+      "sources": ["bpa"]
+    },
+    {
+      "id": "order",
+      "type": "text",
+      "title": "The order that works",
+      "body": "So the order is fixed:\n\n1. **Open** the breaker, and then the isolators.\n2. **Lock and tag** them, so that nobody can close them by mistake.\n3. **Test** that the line is dead. Try your detector on a live part right before and right after, to see that it works.\n4. **Ground** the line. Only now is it safe to work on.\n\nIf you have not tested it and grounded it, it is not dead.",
+      "sources": ["bpa", "cfr-961", "cfr-333", "cfr-962", "cdc"]
+    },
+    {
+      "id": "why-ground",
+      "type": "text",
+      "title": "Why ground a dead line?",
+      "body": "Why ground a line that is dead? Because it can come back to life. Somebody may close the wrong switch. Lightning may hit it miles away. A live line beside it can put a voltage on it, without touching it. With grounds in the right places, the current has a way to the soil, and all that the worker touches has nearly the same voltage.",
+      "sources": ["osha-ground", "cfr-962"]
+    },
+    {
+      "id": "clamps",
+      "type": "image",
+      "title": "Ground end first, and last",
+      "image": {
+        "src": "media/clamp.svg",
+        "alt": "A cable joins a ground rod and a line that was tested dead. Clamp 1 is on the rod. Clamp 2 goes on the line with a long stick."
+      },
+      "body": "On a pole there is no ground switch. Crews use a thick cable with a clamp at each end. The **ground end goes on first**. Then the line end goes on, with a long stick that does not conduct. Off, it is the other way around: the line end first, the ground end last.\n\nSo nobody ever holds a cable that is on the line, but not on the ground.",
+      "sources": ["cfr-962", "osha-ground"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A crew has opened the breaker and the isolators, and has put on locks and tags. The detector stays dark at the line. May they close the ground switch?",
+      "work": [
+        "Does the detector work? They try it on a part that is surely live: it beeps.",
+        "They test the line again: it stays dark.",
+        "They try the detector on the live part once more: it beeps. Now the line is proved dead."
+      ],
+      "answer": "Yes. A dark detector proves something only when you know that it works.",
+      "sources": ["cfr-333", "cfr-962"]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "The right order",
+      "item": {
+        "id": "bay-order",
+        "type": "order",
+        "skills": ["practical.line-work.switching-and-grounding"],
+        "prompt": "Put the work at the line in the right order.",
+        "entries": [
+          {
+            "id": "breaker",
+            "text": "Open the breaker."
+          },
+          {
+            "id": "isolators",
+            "text": "Open the isolators."
+          },
+          {
+            "id": "lock",
+            "text": "Put on locks and tags."
+          },
+          {
+            "id": "test",
+            "text": "Test that the line is dead."
+          },
+          {
+            "id": "ground",
+            "text": "Close the ground switch."
+          }
+        ],
+        "hints": [
+          {
+            "text": "The ground comes last.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Cut the current, make a gap that you can see, lock it, prove it, and ground it.",
+        "difficulty": 3.2,
+        "sources": ["cfr-961", "cfr-962"]
+      },
+      "others": [
+        {
+          "id": "first-switch",
+          "type": "choice",
+          "skills": ["practical.line-work.switching-and-grounding"],
+          "prompt": "Look at the picture. Which one do you open first?",
+          "image": {
+            "src": "media/bay-live.svg",
+            "alt": "From station to line in a row: switch A, box B, switch C. All are shut. Switch D leads from the line to the ground and is open."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "A",
+              "feedback": "It cannot cut the current."
+            },
+            {
+              "id": "b",
+              "text": "B"
+            },
+            {
+              "id": "c",
+              "text": "D",
+              "feedback": "It is open, and it stays open for now."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one can cut a current?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "B is the breaker. Only it can cut a large current.",
+          "difficulty": 2.7,
+          "sources": ["bpa"]
+        },
+        {
+          "id": "dark-detector",
+          "type": "choice",
+          "skills": ["practical.line-work.switching-and-grounding"],
+          "prompt": "Breaker and isolators are open, locked and tagged. The detector stays dark at the line. Then it also stays dark at a part that is surely live. What does this mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The line is dead. Go on.",
+              "feedback": "The detector says nothing any more."
+            },
+            {
+              "id": "b",
+              "text": "The whole station is dead, so go on with the ground switch.",
+              "feedback": "One part is surely live."
+            },
+            {
+              "id": "c",
+              "text": "You know nothing about the line. Get another detector."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does a broken detector show at a live line?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The detector is broken. Its dark light proves nothing. Find one that works, and test again.",
+          "difficulty": 3.7,
+          "sources": ["cfr-333", "cfr-962"]
+        }
+      ]
+    },
+    {
+      "id": "try-ground",
+      "type": "check",
+      "title": "On and off",
+      "item": {
+        "id": "clamp-off",
+        "type": "choice",
+        "skills": ["practical.line-work.switching-and-grounding"],
+        "prompt": "The work is done, and the ground cable comes off. Which end first?",
+        "image": {
+          "src": "media/clamp.svg",
+          "alt": "A cable joins a ground rod and a line that was tested dead. Clamp 1 is on the rod. Clamp 2 goes on the line with a long stick."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "the line end, with the stick"
+          },
+          {
+            "id": "b",
+            "text": "the ground end, by hand",
+            "feedback": "Then you hold a cable that is still on the line."
+          },
+          {
+            "id": "c",
+            "text": "both at the same time, with two workers",
+            "feedback": "One of them could hold a cable without a ground."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which end is safe to touch as long as the other one is on the ground?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The line end comes off first. The ground end stays on until the end.",
+        "difficulty": 3.2,
+        "sources": ["cfr-962"]
+      },
+      "others": [
+        {
+          "id": "why-tag",
+          "type": "choice",
+          "skills": ["practical.line-work.switching-and-grounding"],
+          "prompt": "What is a lock with a tag on a switch for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It shows that the switch is broken, and may not be used.",
+              "feedback": "It is not broken."
+            },
+            {
+              "id": "b",
+              "text": "It keeps others from closing it while you work."
+            },
+            {
+              "id": "c",
+              "text": "It cuts the current a second time.",
+              "feedback": "It cuts nothing."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who else could be there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The lock holds the switch open, and the tag says that people are at work.",
+          "difficulty": 2.7,
+          "sources": ["cfr-961"]
+        },
+        {
+          "id": "beside-live",
+          "type": "choice",
+          "skills": ["practical.line-work.switching-and-grounding"],
+          "prompt": "A dead line is open and locked at both ends. It runs for miles beside a live one. A helper says: “No ground needed here.” Is this right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, because both ends are locked.",
+              "feedback": "A voltage can come without a switch."
+            },
+            {
+              "id": "b",
+              "text": "Yes, as long as the weather is dry and good.",
+              "feedback": "The live line is there in any weather."
+            },
+            {
+              "id": "c",
+              "text": "No. The live line can put a voltage on it."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What else can bring voltage?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The live line beside it can put a dangerous voltage on the dead one. This needs no contact, and no mistake at a switch.",
+          "difficulty": 3.7,
+          "sources": ["osha-ground"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Say it back”, more people join in, and you see how one plan keeps them safe."
+    }
+  ]
+}

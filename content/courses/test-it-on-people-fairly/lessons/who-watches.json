@@ -1,0 +1,297 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-watches",
+  "title": "Who watches?",
+  "summary": "Know who approves and stops a trial, and judge when a placebo is fair.",
+  "skills": ["science.pharma.trial-ethics"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-consent",
+        "type": "choice",
+        "skills": ["science.pharma.trial-ethics"],
+        "prompt": "A form lists all risks, but in words that only doctors understand. Which part of consent is weak?",
+        "options": [
+          {
+            "id": "a",
+            "text": "comprehension"
+          },
+          {
+            "id": "b",
+            "text": "voluntariness",
+            "feedback": "Nobody was put under pressure."
+          },
+          {
+            "id": "c",
+            "text": "none, since all risks are listed",
+            "feedback": "Listing them is not the same as making them clear."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Can the reader understand it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The information is there, but it does not arrive.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "irb",
+      "type": "text",
+      "title": "Someone from outside",
+      "body": "Before the first patient joins, a group that is not part of the research team reads the plan. In the US, it is called an **institutional review board**, or IRB. It can approve a trial, ask for changes, or turn it down, and it looks again while the trial is running. It has at least five members. One of them must *not* be a scientist, and one must have no ties to the place.",
+      "sources": ["irb", "cfr46"]
+    },
+    {
+      "id": "board",
+      "type": "text",
+      "title": "Someone who may look",
+      "body": "While a large trial runs, the doctors are blind. So who would notice that one group is dying more often? A **data and safety monitoring board** may look at the numbers while the trial is still going on. If one group does clearly worse, the board can advise a stop.",
+      "sources": ["dsmb"]
+    },
+    {
+      "id": "register",
+      "type": "text",
+      "title": "No drawers",
+      "body": "There is one more trap. A company runs five trials. One looks good, and that one is printed. The other four stay in a drawer. To prevent this, each trial must be **registered** in public *before* the first person joins. And the results must be made public, good or bad. This is what the Declaration of Helsinki asks for, which doctors from many countries have agreed on. The register also names what the trial will measure. So everyone can see if the team changes its question later.",
+      "sources": ["helsinki", "registry"]
+    },
+    {
+      "id": "placebo-fair",
+      "type": "text",
+      "title": "When is a placebo fair?",
+      "body": "Is it fair to give sick people a placebo? If no treatment is known to work, yes: nobody loses anything that exists. If there is a good one, the new medicine should normally be compared with *that*. A placebo then needs strong reasons, and nobody may be put at risk of serious harm.",
+      "sources": ["helsinki"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A new antibiotic for pneumonia is to be tested. One plan compares it with a placebo, because then a smaller trial is enough. What does the review board say? (The medicine and the numbers are made up.)",
+      "work": [
+        "Pneumonia can kill, and there are antibiotics that work.",
+        "Patients with the placebo would go without a treatment that is known to work.",
+        "A smaller trial saves time and money, but it does not outweigh this risk."
+      ],
+      "answer": "It asks for changes. The new antibiotic must be compared with a good one that is in use, even if that takes more patients."
+    },
+    {
+      "id": "try-placebo",
+      "type": "check",
+      "title": "Fair to the patients?",
+      "item": {
+        "id": "placebo-ok",
+        "type": "choice",
+        "skills": ["science.pharma.trial-ethics"],
+        "prompt": "For which trial is a placebo easiest to justify?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a new medicine for a heart infection that kills without treatment",
+            "feedback": "There are treatments that work."
+          },
+          {
+            "id": "b",
+            "text": "a pill for a mild cold, for which no cure is known"
+          },
+          {
+            "id": "c",
+            "text": "a new insulin for children who can’t live without insulin",
+            "feedback": "Without insulin, they would be in danger."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where do patients lose the least?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "No cure is known, and little harm can come from waiting.",
+        "difficulty": 2.9,
+        "sources": ["helsinki"]
+      },
+      "others": [
+        {
+          "id": "irb-power",
+          "type": "choice",
+          "skills": ["science.pharma.trial-ethics"],
+          "prompt": "What may a review board do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It may only give friendly advice.",
+              "feedback": "It has more power than that."
+            },
+            {
+              "id": "b",
+              "text": "It may prescribe medicines to the patients.",
+              "feedback": "This is a job for doctors."
+            },
+            {
+              "id": "c",
+              "text": "It may turn a trial down."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is it an adviser or a gatekeeper?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It can approve, ask for changes, or say no.",
+          "difficulty": 2.4,
+          "sources": ["irb"]
+        },
+        {
+          "id": "equipoise",
+          "type": "choice",
+          "skills": ["science.pharma.trial-ethics"],
+          "prompt": "Before a trial, all experts are already sure that treatment A is much better than B. Is a random draw between A and B fair?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No, because half of the patients would get what is known to be worse."
+            },
+            {
+              "id": "b",
+              "text": "Yes, because a random draw treats all of the patients in the same way.",
+              "feedback": "It is equal, but it knowingly harms half of them."
+            },
+            {
+              "id": "c",
+              "text": "Yes, if the group is small.",
+              "feedback": "A small group does not make it right."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do we know before the draw?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A draw is fair only as long as there is real doubt about which one is better.",
+          "difficulty": 3.4,
+          "sources": ["helsinki"]
+        }
+      ]
+    },
+    {
+      "id": "try-stop",
+      "type": "check",
+      "title": "When to stop",
+      "item": {
+        "id": "stop-early",
+        "type": "choice",
+        "skills": ["science.pharma.trial-ethics"],
+        "prompt": "Halfway through, 9 of 400 patients have died with the new medicine, and 31 of 400 with the old one. The board is sure that this is not chance. What should happen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Go on to the end, because a plan is a plan.",
+            "feedback": "Half of the patients would go on getting what is worse."
+          },
+          {
+            "id": "b",
+            "text": "Stop, and say nothing until the medicine is on sale.",
+            "feedback": "Patients and doctors need to know."
+          },
+          {
+            "id": "c",
+            "text": "Stop, publish it, and offer the new medicine to all in the trial."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Is there still real doubt?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Once the answer is clear, there is no doubt left that could justify the draw.",
+        "difficulty": 2.9,
+        "sources": ["helsinki"]
+      },
+      "others": [
+        {
+          "id": "drawer",
+          "type": "choice",
+          "skills": ["science.pharma.trial-ethics"],
+          "prompt": "A trial finds that a medicine does nothing. Why must this be published?",
+          "options": [
+            {
+              "id": "a",
+              "text": "So that the company can be punished.",
+              "feedback": "A trial that finds nothing is no offense."
+            },
+            {
+              "id": "b",
+              "text": "So that others do not repeat it or trust the medicine."
+            },
+            {
+              "id": "c",
+              "text": "So that the patients get their money back.",
+              "feedback": "This is not the reason."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who would make a mistake without this result?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If only good results are seen, every medicine looks better than it is.",
+          "difficulty": 2.4,
+          "sources": ["helsinki"]
+        },
+        {
+          "id": "switch",
+          "type": "choice",
+          "skills": ["science.pharma.trial-ethics"],
+          "prompt": "The register says: “Main question: fewer heart attacks?” The report says: “Success! Patients slept better.” What do you suspect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The main question failed, and another one was picked afterward."
+            },
+            {
+              "id": "b",
+              "text": "Better sleep always leads to fewer heart attacks in the end.",
+              "feedback": "The report does not show this."
+            },
+            {
+              "id": "c",
+              "text": "The register is out of date and has to be changed.",
+              "feedback": "It is there so that nobody can change the goal quietly."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the report say about heart attacks?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Who asks twenty questions will find a “success” by luck. The register shows it.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next is the lab. You sort the phases, plan a trial of your own, and find what went wrong in others."
+    }
+  ]
+}

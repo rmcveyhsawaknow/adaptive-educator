@@ -279,7 +279,7 @@ export const TRADE_MODELS: Partial<Record<EquipmentId, Model>> = {
 
 // --- Bays ---
 
-const tools = (x: number) => ({
+export const tools = (x: number) => ({
   board: [x, 1.7, WALL + 0.03] as Vec3,
   bench: { at: [x, BENCH, -2.05] as Vec3, width: 1.45, depth: 0.65 },
 })
@@ -428,8 +428,8 @@ export const TRADE_INDICATORS: Record<string, Vec3> = {
 
 // --- What changes ---
 
-type Draw = (now: { delta: number; still: boolean }) => void
-interface Look {
+export type Draw = (now: { delta: number; still: boolean }) => void
+export interface Look {
   object: Object3D
   read(property: string): unknown
   slots: Object3D[]
@@ -438,7 +438,7 @@ interface Look {
 }
 
 /** Parts that come and go, or change size. They do not count for the size of the thing. */
-function loose(object: Object3D): Object3D {
+export function loose(object: Object3D): Object3D {
   object.traverse((part) => {
     part.userData.resizes = true
     part.castShadow = false
@@ -470,7 +470,8 @@ function gear(teeth: number, color: number, crank = false): Object3D {
 }
 const TOOTH = 0.0021
 
-const VIEWS: Partial<Record<EquipmentId, (look: Look, world: World) => Draw>> = {
+export type View = (look: Look, world: World) => Draw
+const VIEWS: Partial<Record<EquipmentId, View>> = {
   'water-pipe'({ object, read }) {
     // The interaction sets the scale of the object itself, so what changes is one level further in.
     const tube = new Object3D().add(...object.children)
@@ -753,9 +754,11 @@ export function viewTrades(
   world: World,
   objects: Record<string, Object3D>,
   slots: Record<string, Object3D[]>,
+  more: Record<string, View> = {},
 ): Draw {
-  const draws = world.things.flatMap(({ id, equipment }): Draw[] => {
-    const [object, view] = [objects[id], VIEWS[equipment as EquipmentId]]
+  const views: Record<string, View> = { ...VIEWS, ...more }
+  const draws = world.things.flatMap(({ id, equipment = '' }): Draw[] => {
+    const [object, view] = [objects[id], views[equipment]]
     if (!object || !view) return []
     if (equipment === 'wall-frame') {
       slots[id] = Array.from({ length: 4 }, () => new Object3D())

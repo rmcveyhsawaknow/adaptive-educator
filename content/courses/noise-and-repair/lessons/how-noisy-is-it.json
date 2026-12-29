@@ -1,0 +1,319 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-noisy-is-it",
+  "title": "How noisy is it?",
+  "summary": "Work out the error of one gate from rows of gates.",
+  "skills": ["science.quantum.measure-noise"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-phase",
+        "type": "choice",
+        "skills": ["science.quantum.losing-a-state"],
+        "prompt": "Which kind of loss can’t be seen in Z?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the loss of the phase"
+          },
+          {
+            "id": "b",
+            "text": "the loss of energy",
+            "feedback": "More and more qubits fall to 0. This shows in Z."
+          },
+          {
+            "id": "c",
+            "text": "no kind at all",
+            "feedback": "Think of an arrow on the equator."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does Z not ask about?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In Z, the phase never shows.",
+        "difficulty": 2.7,
+        "sources": ["pauli"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One sheet of paper",
+      "body": "You want to know how thick one sheet of paper is. Your ruler shows only millimeters. What do you do?"
+    },
+    {
+      "id": "problem",
+      "type": "text",
+      "title": "A tiny error",
+      "body": "A good gate goes wrong about once in 1,000 times. If you test it once, two things get in the way. The error is tiny. And the *reading* at the end makes errors, too, often far more than the gate. The trick is the same as with paper: take a whole pile.",
+      "sources": ["benchmark"]
+    },
+    {
+      "id": "rows",
+      "type": "image",
+      "title": "A pile of gates",
+      "image": {
+        "src": "media/rows.svg",
+        "alt": "A graph with a straight line of points. 0 gates: 2% wrong. 20 gates: 4% wrong. 40 gates: 6% wrong."
+      },
+      "body": "Take a row of gates that should bring the qubit back to 0, such as X, X, X, X. Measure how often the result is wrong. Do this for short rows and for long ones.\n\n- The value for *no gates* is the error of getting ready and reading. Here, it is 2%.\n- The *slope* is the error of one gate. Here, 40 gates add 4 points. So one gate adds 0.1 points.",
+      "sources": ["benchmark", "random-rows"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Rows of 10 gates give 3.5% wrong results, and rows of 60 gates give 6%. What is the error of one gate, and what is the error of reading?",
+      "work": [
+        "50 more gates add 2.5 points.",
+        "2.5 ÷ 50 = 0.05 points for each gate.",
+        "10 gates make 0.5 points. So 3.5 − 0.5 = 3 points are left for no gates."
+      ],
+      "answer": "One gate: 0.05%. Getting ready and reading: 3%.",
+      "sources": ["benchmark"]
+    },
+    {
+      "id": "random",
+      "type": "text",
+      "title": "Why random rows?",
+      "body": "A row of equal gates has a trap. Suppose that each X turns a little too far. In a row, these errors add up in one direction, or an echo hides them. So labs use rows of *random* gates, and one last gate that brings the qubit back. Then errors of all kinds show up on average. This is called **randomized benchmarking**.",
+      "sources": ["random-rows", "benchmark"]
+    },
+    {
+      "id": "limit",
+      "type": "text",
+      "title": "How long a row?",
+      "body": "The straight line holds only as long as few results are wrong. In long rows, the curve flattens, because it can’t get worse than 50%. And each point has its margin, at most about 1 ÷ √shots. Choose rows that are long enough to show the error, but not so long that nothing is left.",
+      "sources": ["random-rows", "proportion"]
+    },
+    {
+      "id": "product",
+      "type": "text",
+      "title": "What it means for a program",
+      "body": "Now you can predict a whole program. If each gate works with a chance of 99.9%, then 100 gates all work with 0.999 multiplied by itself 100 times, about 90%. With 1,000 gates, it is only 37%. This is why small errors matter so much."
+    },
+    {
+      "id": "try-slope",
+      "type": "check",
+      "title": "Slope and start",
+      "item": {
+        "id": "slope-gate",
+        "type": "numeric",
+        "skills": ["science.quantum.measure-noise"],
+        "prompt": "Rows with no gates give 3% wrong results. Rows of 50 gates give 8%. How large is the error of one gate, in percent?",
+        "answer": 0.1,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "How many points do the 50 gates add?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "50 gates add 5 points. And 5 ÷ 50 = 0.1.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 0.16,
+            "feedback": "Take away the 3% for reading first."
+          },
+          {
+            "answer": 5,
+            "feedback": "This is for all 50 gates."
+          },
+          {
+            "answer": 0.06,
+            "feedback": "The 3% are the reading error, and not the slope."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "slope-easy",
+          "type": "choice",
+          "skills": ["science.quantum.measure-noise"],
+          "prompt": "Why do you measure rows of *several* lengths, and not only one long row?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to give the qubit time to cool",
+              "feedback": "The qubit is reset before each run."
+            },
+            {
+              "id": "b",
+              "text": "because long rows are not allowed",
+              "feedback": "They are, but one length alone is not enough."
+            },
+            {
+              "id": "c",
+              "text": "to separate gate errors from reading errors"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which error stays the same for all lengths?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The reading error is the same for each length. Only the gate errors grow with the row.",
+          "difficulty": 3.0,
+          "sources": ["benchmark"]
+        },
+        {
+          "id": "slope-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.measure-noise"],
+          "prompt": "Each gate works with a chance of 99.8%. How large is the chance that all of 300 gates work, in percent?",
+          "answer": 55,
+          "tolerance": 1,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Multiply the chance by itself for each gate.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.998 multiplied by itself 300 times is about 0.55.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 40,
+              "feedback": "You subtracted 300 · 0.2. The chances have to be multiplied."
+            },
+            {
+              "answer": 99.8,
+              "feedback": "This is for one gate."
+            },
+            {
+              "answer": 60,
+              "feedback": "This is the sum of the errors. Multiply the chances of success."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Plan the test",
+      "item": {
+        "id": "plan-equal",
+        "type": "choice",
+        "skills": ["science.quantum.measure-noise"],
+        "prompt": "Each X gate of a lab turns 1% too far. Why is a row of equal X gates a poor test for its *average* error?",
+        "options": [
+          {
+            "id": "a",
+            "text": "X gates can’t be repeated.",
+            "feedback": "They can. Think about what the extra turns do."
+          },
+          {
+            "id": "b",
+            "text": "All the extra turns add up."
+          },
+          {
+            "id": "c",
+            "text": "The reading error is larger for X gates.",
+            "feedback": "The reading is the same at the end of every row."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do many small turns in the same direction do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After many gates, the arrow is far off, as if the gate were much worse. With random gates, such errors point in many directions.",
+        "difficulty": 3.5,
+        "sources": ["random-rows"]
+      },
+      "others": [
+        {
+          "id": "plan-easy",
+          "type": "choice",
+          "skills": ["science.quantum.measure-noise"],
+          "prompt": "A row with *no* gates gives 4% wrong results. Where do they come from?",
+          "options": [
+            {
+              "id": "a",
+              "text": "from getting ready and reading"
+            },
+            {
+              "id": "b",
+              "text": "from the gates in the row",
+              "feedback": "There were no gates."
+            },
+            {
+              "id": "c",
+              "text": "from chance alone",
+              "feedback": "With enough shots, the 4% stay."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What still happens in a run without gates?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If there is no gate, only the start and the reading can go wrong.",
+          "difficulty": 3.0,
+          "sources": ["benchmark"]
+        },
+        {
+          "id": "plan-hard",
+          "type": "choice",
+          "skills": ["science.quantum.measure-noise"],
+          "prompt": "Rows of 10 gates give 2.1% wrong results, and rows with no gates give 2.0%. Each has 10,000 shots, so the margin is at most 1 point. What do you do next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Report an error of 0.01% for each gate.",
+              "feedback": "The difference is smaller than the margin."
+            },
+            {
+              "id": "b",
+              "text": "Report that the gates make no errors.",
+              "feedback": "A difference that is too small to see is not zero."
+            },
+            {
+              "id": "c",
+              "text": "Use longer rows, such as 100 gates."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How can you make the difference larger without more shots?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Longer rows add up more errors, so the difference grows. Then it stands out from chance.",
+          "difficulty": 4.0,
+          "sources": ["proportion", "random-rows"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "A pile of small things",
+      "body": "Where else do you measure many small things together to learn about one? Find two examples at home or at work."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Three for one”. Three poor qubits can do a better job than one."
+    }
+  ]
+}

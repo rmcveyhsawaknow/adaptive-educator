@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "chance-decides",
+  "title": "Chance decides",
+  "summary": "Use random groups and a hidden order, so that only the medicine differs.",
+  "skills": ["science.pharma.trial-bias"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-surrogate",
+        "type": "choice",
+        "skills": ["science.pharma.trial-phases"],
+        "prompt": "A pill for diabetes lowers blood sugar. A later trial finds that patients have just as many heart attacks and do not live longer. What was the blood sugar here?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the outcome that patients care about most",
+            "feedback": "They want to stay healthy and live longer."
+          },
+          {
+            "id": "b",
+            "text": "a side effect of the pill",
+            "feedback": "It was the effect that the team was looking for."
+          },
+          {
+            "id": "c",
+            "text": "a surrogate that promised too much"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What did the first trial measure, and what did the second?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The stand-in moved, but what it stood for did not.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A happy doctor",
+      "body": "A doctor tests a new medicine. The patients who seem strong enough get it, and the weaker ones do not. After a year, more of the first group are alive. The doctor is delighted. Should you be?"
+    },
+    {
+      "id": "confound",
+      "type": "text",
+      "title": "What nobody has thought of",
+      "body": "The groups were different *before* the first pill. Any difference at the end can come from the medicine or from that. Asking about age and sex helps, but nobody can list everything that matters. So let **chance** decide. In large groups, a random draw spreads out what we know, and also what nobody has thought of. This is called **randomization**.",
+      "sources": ["nih-basics"]
+    },
+    {
+      "id": "draw",
+      "type": "image",
+      "title": "Drawn, and hidden",
+      "image": {
+        "src": "media/draw.svg",
+        "alt": "200 people. Chance decides: 100 go to the medicine group and 100 to the placebo group. At the end, all 100 are counted in each group."
+      },
+      "body": "Chance has to be real. “Every second patient” is not chance, because the doctor can see who is next. A doctor who knows may tell a weak patient to come tomorrow. So the order must be **hidden** until the patient is in the trial."
+    },
+    {
+      "id": "strep",
+      "type": "text",
+      "title": "S or C",
+      "body": "In the 1940s, British doctors tested streptomycin against tuberculosis. The order was made with random numbers and put into sealed envelopes. Only after a patient had been accepted was the next envelope opened: S for streptomycin, C for bed rest alone. After six months, 4 of 55 had died with streptomycin, and 15 of 52 without it. This trial became a model for those that followed. One thing about it would not be allowed today: the patients were not told that they were in a trial.",
+      "sources": ["strep", "strep-hill"]
+    },
+    {
+      "id": "polio",
+      "type": "image",
+      "title": "The children whose parents said no",
+      "image": {
+        "src": "media/polio.svg",
+        "alt": "Table of polio cases in 100,000 children. Got the vaccine: 28. Got salt water: 71. Did not take part: 46."
+      },
+      "body": "In 1954, a vaccine against polio was tested on US schoolchildren. In some places, chance decided between vaccine and salt water. Look at the third row. These children did not take part, mostly because their parents had said no. They had fewer cases than those who got salt water. So the families who said no were different. (Families who said yes were better off, on average.) Whoever compared the vaccine with *them* would have found too small an effect.",
+      "sources": ["polio"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "By what percentage did the vaccine lower the cases? Compare 28 with 71, and then with 46.",
+      "work": [
+        "With the salt water group: (71 − 28) ÷ 71 = 0.61.",
+        "With the families who said no: (46 − 28) ÷ 46 = 0.39."
+      ],
+      "answer": "By 61% in the fair comparison, but only by 39% in the unfair one. The first two groups were made by chance. The third one chose for itself."
+    },
+    {
+      "id": "spare",
+      "type": "text",
+      "title": "One result, three ways to say it",
+      "body": "There are two more ways to say it. Say that 10% fall ill without a medicine, and 6% with it. The risk is 4 **percentage points** lower. So in 100 people, 4 are spared. And 100 ÷ 4 = 25: on average, **25 people** must take it so that one is spared. “40% less risk” and “1 in 25 is helped” are the same result. The first one sounds much better in an advertisement. (The medicine and the numbers are made up.)"
+    },
+    {
+      "id": "try-reduction",
+      "type": "check",
+      "title": "How much does it help?",
+      "item": {
+        "id": "risk-reduction",
+        "type": "numeric",
+        "skills": ["science.pharma.trial-bias"],
+        "prompt": "In a fair trial, 40 of 1,000 people fall ill with a new vaccine, and 100 of 1,000 without it. By what percentage does the vaccine lower the risk?",
+        "answer": 60,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "What part of the 100 cases did not happen?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "(100 − 40) ÷ 100 = 60%.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 40,
+            "feedback": "This part of the cases is still there."
+          },
+          {
+            "answer": 6,
+            "feedback": "This is the difference in points: 10% minus 4%. Compare it with the 10%."
+          },
+          {
+            "answer": 150,
+            "feedback": "Divide by the 100 cases without the vaccine."
+          },
+          {
+            "answer": 0.6,
+            "feedback": "Write it in percent."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "points",
+          "type": "numeric",
+          "skills": ["science.pharma.trial-bias"],
+          "prompt": "20 of 200 patients fall ill with a medicine, and 50 of 200 without it. By how many percentage points is the risk lower with the medicine?",
+          "answer": 15,
+          "unit": "points",
+          "hints": [
+            {
+              "text": "Work out the percentage for each group first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10% and 25%: a difference of 15 points.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 30,
+              "feedback": "This is the number of patients. What part of 200 is it?"
+            },
+            {
+              "answer": 60,
+              "feedback": "This is the part of the risk that is gone. Subtract the two percentages."
+            },
+            {
+              "answer": 0.15,
+              "feedback": "Write it in percent."
+            }
+          ]
+        },
+        {
+          "id": "one-in-how-many",
+          "type": "numeric",
+          "skills": ["science.pharma.trial-bias"],
+          "prompt": "A medicine lowers the risk of a heart attack from 5% to 3%. How many people must take it, so that one of them is spared?",
+          "answer": 50,
+          "unit": "people",
+          "hints": [
+            {
+              "text": "How many of 100 people are spared?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 of 100 are spared, so 1 of 50.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "This is the number that is spared among 100 people."
+            },
+            {
+              "answer": 40,
+              "feedback": "This is the part of the risk that is gone, in percent."
+            },
+            {
+              "answer": 33,
+              "feedback": "Use the difference, and not the 3%."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-draw",
+      "type": "check",
+      "title": "A fair draw",
+      "item": {
+        "id": "good-draw",
+        "type": "choice",
+        "skills": ["science.pharma.trial-bias"],
+        "prompt": "Which way makes fair groups?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Patients born on an odd day of the month get the medicine.",
+            "feedback": "It looks like chance, but the doctor can see it coming."
+          },
+          {
+            "id": "b",
+            "text": "Patients who ask for the medicine get it, and the others are the comparison.",
+            "feedback": "Those who ask differ from those who do not."
+          },
+          {
+            "id": "c",
+            "text": "A computer draws, and it shows the group once a patient is in."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Can the doctor know the group before the patient joins?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is real chance, and nobody can see it coming.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "why-random",
+          "type": "choice",
+          "skills": ["science.pharma.trial-bias"],
+          "prompt": "What is the main reason to make the groups by chance?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The groups are then alike, even in things that nobody measured."
+            },
+            {
+              "id": "b",
+              "text": "Each patient then gets the medicine that suits them best.",
+              "feedback": "Chance knows nothing about the patient."
+            },
+            {
+              "id": "c",
+              "text": "It then takes fewer patients to see a large effect.",
+              "feedback": "This is not what the draw is for."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What would differ if the doctor chose?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "So a difference at the end can come from the medicine, or from bad luck, but not from the choice.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "small-draw",
+          "type": "choice",
+          "skills": ["science.pharma.trial-bias"],
+          "prompt": "By chance, 12 people are put into two groups of 6. One group has five smokers, and the other has one. What does this show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The draw was faked.",
+              "feedback": "This can happen with so few people."
+            },
+            {
+              "id": "b",
+              "text": "With few people, chance alone can make uneven groups."
+            },
+            {
+              "id": "c",
+              "text": "Smoking has nothing to do with the illness.",
+              "feedback": "This says nothing about the illness."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens when you toss a coin only a few times?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Chance evens things out only in large groups. This is one reason why phase 3 is large.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Nobody knows who”. The groups are fair at the start. How do they stay fair?"
+    }
+  ]
+}

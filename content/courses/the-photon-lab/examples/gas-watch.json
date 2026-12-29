@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "gas-watch",
+  "title": "Set the gas sensor to zero",
+  "industry": "environment-climate",
+  "skills": ["science.quantum.correct-drift"],
+  "scenario": "A sensor compares light that goes through clean air with light that goes through the air at a landfill. The difference shows how much gas leaks out. When the day gets warmer, its zero moves by 4 units for each degree. A leak of 10 units has to be seen.",
+  "input": {
+    "ask": "By how much does it get warmer in eight hours?",
+    "options": [
+      {
+        "label": "0 degrees",
+        "result": 0,
+        "familiar": 0,
+        "says": "Nothing drifts, so both ways are fine."
+      },
+      {
+        "label": "3 degrees",
+        "result": 1.5,
+        "familiar": 12,
+        "says": "Setting it once is already too little."
+      },
+      {
+        "label": "8 degrees",
+        "result": 4,
+        "familiar": 32,
+        "says": "The error is now far larger than the leak."
+      },
+      {
+        "label": "16 degrees",
+        "result": 8,
+        "familiar": 64,
+        "says": "On such a day, once an hour is only just enough."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Largest error of the reading",
+    "unit": "units",
+    "better": "less"
+  },
+  "method": {
+    "name": "Set to zero every hour",
+    "about": "The error can grow only for one hour."
+  },
+  "familiar": {
+    "name": "Set to zero in the morning",
+    "about": "The error grows all day."
+  },
+  "leavesOut": [
+    "Real days do not get warmer at a steady rate.",
+    "To set it to zero, someone or a valve has to let clean air in."
+  ],
+  "numbers": "made-up"
+}

@@ -1,0 +1,205 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-the-key",
+  "title": "Read the key",
+  "summary": "Use the key to find places on a map.",
+  "skills": ["geography.maps.map-symbols"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-far",
+        "type": "choice",
+        "skills": ["geography.maps.map-familiar"],
+        "prompt": "On a map, the bed is next to the door. What is true in the real room?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The bed is far from the door.",
+            "feedback": "The map shows them side by side."
+          },
+          {
+            "id": "b",
+            "text": "The bed is close to the door."
+          },
+          {
+            "id": "c",
+            "text": "There is no bed.",
+            "feedback": "The map shows a bed."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "A map shows where things are.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Things that are close on the map are close in the room.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "town",
+      "type": "image",
+      "title": "A map with a key",
+      "image": {
+        "src": "media/town-key.svg",
+        "alt": "A map of a town with a key. The key shows a small picture for house, school, shop, park and river."
+      },
+      "body": "This map shows a town. It has small pictures. We call them **symbols**. What does each one mean? The **key** tells you.",
+      "sources": ["nps-maps"]
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "How to use a key",
+      "body": "Look at a symbol in the key. Read the word next to it. Then find the same symbol on the map.",
+      "sources": ["nps-maps"]
+    },
+    {
+      "id": "color",
+      "type": "text",
+      "title": "Colors help",
+      "body": "A color can be a symbol, too. On many maps, blue means water.",
+      "sources": ["nps-maps"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The key of a map shows a tent. Next to it is the word “camp”. On the map, there is a tent next to a lake. What is there?",
+      "work": ["Find the tent in the key.", "Read the word next to it: camp."],
+      "answer": "There is a camp next to the lake."
+    },
+    {
+      "id": "try-key",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "near-river",
+        "type": "choice",
+        "skills": ["geography.maps.map-symbols"],
+        "prompt": "Look at the map and the key. Which two places are close to the river?",
+        "image": {
+          "src": "media/town-key.svg",
+          "alt": "A map. Top left: a house. Top right: the school, by the river. Bottom left: the park. Bottom right: the shop, by the river."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "the school and the shop"
+          },
+          {
+            "id": "b",
+            "text": "the house and the park",
+            "feedback": "They are on the other side of the town."
+          },
+          {
+            "id": "c",
+            "text": "the house and the school",
+            "feedback": "The school is. But look at the house again."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Find the river in the key first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The river is blue. The school and the shop stand next to it.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "blue-means",
+          "type": "choice",
+          "skills": ["geography.maps.map-symbols"],
+          "prompt": "What does the blue band on this map mean?",
+          "image": {
+            "src": "media/town-key.svg",
+            "alt": "A map. A blue band runs down the right side. The key shows blue for the river."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "a road",
+              "feedback": "The roads are gray."
+            },
+            {
+              "id": "b",
+              "text": "a park",
+              "feedback": "The park has trees."
+            },
+            {
+              "id": "c",
+              "text": "a river"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look for blue in the key.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The key shows blue for the river.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "new-symbol",
+          "type": "choice",
+          "skills": ["geography.maps.map-symbols"],
+          "prompt": "The town gets a new pond. Kofi draws it on the map. What must he add, too?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a new title in big red letters",
+              "feedback": "That does not tell what the pond symbol means."
+            },
+            {
+              "id": "b",
+              "text": "a symbol for the pond in the key"
+            },
+            {
+              "id": "c",
+              "text": "a second river",
+              "feedback": "There is just one river."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How will others know what his symbol means?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The key must show each symbol. Then others know what it means.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "What if a map has no key? What could go wrong?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Go back to the map of your room. Add a key with three symbols."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you make a map of a small town."
+    }
+  ]
+}

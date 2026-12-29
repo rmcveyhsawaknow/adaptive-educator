@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "weather-water-climate-check",
-  "minutes": 30,
+  "minutes": 31,
   "title": "Show what you can do",
-  "summary": "Twenty-four questions about water, weather, human impact and climate.",
+  "summary": "Twenty-five questions about water, weather, human impact and climate.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -587,6 +587,68 @@
       "explanation": "The water should be gone within 48 hours, so that mosquitoes cannot breed.",
       "difficulty": 1.2,
       "sources": ["harford-garden"]
+    },
+    {
+      "id": "check-garden",
+      "type": "task",
+      "skills": ["science.earth.water-cycle"],
+      "prompt": "Show where the water of a storm goes, with no hints.",
+      "explanation": "Water that sinks in can become groundwater. Roots help the water on its way, because they make small gaps in the soil.",
+      "difficulty": 1.2,
+      "points": 3,
+      "goal": "Cut the garden open. Set the step in which water sinks down to the groundwater. Then look closely at the part that makes small gaps in the soil, so that water gets in.",
+      "materials": [
+        {
+          "id": "test-garden",
+          "name": "Rain garden",
+          "equipment": "study-model",
+          "model": "rain-garden"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the garden open.",
+              "action": "set",
+              "target": "test-garden",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-deep",
+              "instruction": "Set the step in which water sinks down to the groundwater.",
+              "action": "set",
+              "target": "test-garden",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "The groundwater is the lowest layer. When does water get there?"
+            },
+            {
+              "id": "t-roots",
+              "instruction": "Look closely at the part that makes small gaps in the soil.",
+              "action": "inspect",
+              "target": "test-garden-roots",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "What grows through the soil?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-claim",

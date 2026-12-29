@@ -118,6 +118,31 @@ describe('advice', () => {
     expect(messages({}, written)).toEqual([])
   })
 
+  it('names a skill that a learner can miss completely and still pass', () => {
+    const { library } = withCourse({}, written)
+    const content = library.courses.get('new-course')!
+    const [id, check] = [...content.assessments][0]!
+    const item = check.items[0]!
+    const skills = ['math.a.one', 'math.a.two', 'math.a.three', 'math.a.four']
+    const ask = (floor?: number) => {
+      const changed = {
+        ...check,
+        passScore: 0.7,
+        items: skills.flatMap((skill) =>
+          [1, 2, 3].map((n) => ({ ...item, id: `${skill}-${n}`, skills: [skill], points: 1 })),
+        ),
+        parts: floor
+          ? skills.map((skill) => ({ id: skill, title: skill, domains: [skill], floor }))
+          : undefined,
+      }
+      return adviseOn('new-course', { ...content, assessments: new Map([[id, changed]]) }, library)
+        .map(({ message }) => message)
+        .filter((message) => message.startsWith('A learner can pass'))
+    }
+    expect(ask()).toEqual([expect.stringContaining('math.a.one, math.a.two, math.a.three, math.a.four')])
+    expect(ask(0.25)).toEqual([])
+  })
+
   it('asks for the words that open a trade course', () => {
     const trade = { skills: ['practical.safety.protective-gear'] }
     expect(adviceFor(trade, written)).toMatchObject([

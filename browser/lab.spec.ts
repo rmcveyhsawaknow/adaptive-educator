@@ -64,7 +64,8 @@ test('a lab runs from its content file with the keyboard, and counts', async ({ 
   // Another time, the room is as it was at first, and the harder level is chosen.
   await page.getByRole('button', { name: 'Try it with less help' }).click()
   await expect(page.getByRole('radio', { name: /On my own/ })).toBeChecked()
-  await expect(page.locator('.env-actions [data-action="pick-up:fourths"]')).toBeVisible()
+  // In the room from before, the whole strip is still in the hand. Until the new one is there, a press is lost.
+  await expect(page.locator('.env-actions [data-action="pick-up:whole"]')).toBeVisible()
   await page.getByRole('button', { name: 'Start', exact: true }).click()
   await expect(title(page)).toHaveText('Your goal')
   await act(page, 'pick-up:fourths')
@@ -80,6 +81,58 @@ test('a lab works the same in flat view', async ({ page }) => {
   await work(page)
   await expect(title(page)).toHaveText('Lab done')
 })
+
+for (const view of ['3D', 'flat'])
+  test(`what was said about a wrong place goes away with the next move, in ${view} view`, async ({
+    page,
+  }) => {
+    if (view === 'flat') await disableWebGL(page)
+    const [animals, plants] = ['animals', 'plants'].map((id) => ({
+      id,
+      name: `Chart ${id}`,
+      equipment: 'chart',
+    }))
+    const step = (target: string, to: string) => ({
+      id: target,
+      instruction: `Where does the ${target} go?`,
+      action: 'place',
+      target,
+      to,
+      check: { type: 'done' },
+      feedback: 'Does it eat, or does it grow from the ground?',
+    })
+    const lab = {
+      ...sample,
+      hazards: [],
+      materials: [
+        animals,
+        plants,
+        { id: 'dog', name: 'Dog', equipment: 'card' },
+        { id: 'oak', name: 'Oak', equipment: 'card' },
+      ],
+      stages: [
+        {
+          id: 'sort',
+          title: 'Sort',
+          ordered: false,
+          steps: [step('dog', 'animals'), step('oak', 'plants')],
+        },
+      ],
+    }
+    await page.route(/fraction-strips[^/]*\.json/, (route) => route.fulfill({ json: lab }))
+    await withLearner(page)
+    await start(page)
+    const said = page.locator('.lab').getByText('Does it eat')
+    await act(page, 'pick-up:oak')
+    await act(page, 'receive:animals')
+    // Once to see and once to hear
+    await expect(said).toHaveCount(2)
+    await act(page, 'pick-up:oak')
+    await expect(said).toHaveCount(0)
+    await act(page, 'receive:plants')
+    await expect(page.locator('.lab .note')).toHaveText('Done.')
+    await expect(said).toHaveCount(0)
+  })
 
 test('a danger stops the work and teaches, and then the learner goes on', async ({ page }) => {
   const hazard = {

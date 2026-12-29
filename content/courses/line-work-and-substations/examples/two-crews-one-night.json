@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "two-crews-one-night",
+  "title": "Which job first?",
+  "industry": "government",
+  "skills": ["practical.line-work.storm-repair"],
+  "scenario": "After a storm, a city has one crew and two jobs. Job 1 brings back 400 homes and takes 4 hours. Job 2 brings back 150 homes. The city wants as few home-hours in the dark as possible. It does job 1 first, or the job with the most homes for each hour of work.",
+  "input": {
+    "ask": "How long does job 2 take?",
+    "options": [
+      {
+        "label": "1 hour",
+        "result": 2150,
+        "familiar": 2350,
+        "says": "150 homes in an hour is more than 100. Job 2 goes first."
+      },
+      {
+        "label": "2 hours",
+        "result": 2500,
+        "familiar": 2500,
+        "says": "75 homes in an hour. Job 1 goes first."
+      },
+      {
+        "label": "3 hours",
+        "result": 2650,
+        "familiar": 2650,
+        "says": "50 homes in an hour. Job 1 goes first."
+      },
+      {
+        "label": "5 hours",
+        "result": 2950,
+        "familiar": 2950,
+        "says": "30 homes in an hour. Job 1 goes first."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Home-hours in the dark",
+    "unit": "home-hours",
+    "better": "less"
+  },
+  "method": {
+    "name": "Homes for each hour",
+    "about": "Start with the job that brings back the most homes in an hour of work."
+  },
+  "familiar": {
+    "name": "The most homes first",
+    "about": "Start with the job that has more homes."
+  },
+  "leavesOut": [
+    "The way between the two jobs takes time.",
+    "A hospital or a water works goes first, whatever the sum says.",
+    "A crew can need longer than planned."
+  ],
+  "numbers": "made-up"
+}

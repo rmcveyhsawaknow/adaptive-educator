@@ -114,6 +114,56 @@ const PLACES: Record<EnvironmentId, { wall: number; shapes: Shape[] }> = {
       ...room(COLOR.concrete, COLOR.slate),
     ],
   },
+  'hydro-station': {
+    wall: COLOR.sky,
+    shapes: [
+      [COLOR.leaf, `M0 130V70h110l130 60z`],
+      [COLOR.denim, `M0 70V42h78l-22 28z`],
+      [COLOR.oak, `M56 70l24-34h10l34 34z`],
+      [COLOR.steel, `M104 74l128 50h40v8h-42L100 82z`],
+      [COLOR.concrete, rect(262, 78, 84, 54)],
+      [COLOR.copper, rect(286, 88, 36, 18)],
+      [COLOR.teal, rect(290, 114, 28, 12)],
+      [COLOR.steel, rect(302, 104, 4, 12)],
+      ...room(COLOR.concrete, COLOR.iron),
+    ],
+  },
+  clinic: {
+    wall: COLOR.mint,
+    shapes: [
+      [COLOR.daylight, rect(28, 34, 60, 52)],
+      [COLOR.steel, rect(120, 104, 8, 40) + rect(222, 104, 8, 40) + rect(116, 84, 6, 34)],
+      [COLOR.paper, rect(120, 98, 112, 14) + rect(122, 90, 26, 10)],
+      [COLOR.sky, rect(150, 92, 82, 10)],
+      [COLOR.slate, rect(290, 44, 72, 46)],
+      [COLOR.oak, rect(280, 108, 92, 8)],
+      ...room(COLOR.concrete, COLOR.steel),
+    ],
+  },
+  cleanroom: {
+    wall: COLOR.paper,
+    shapes: [
+      [COLOR.steel, rect(130, 22, 2, 120) + rect(262, 22, 2, 120) + rect(290, 62, 78, 88)],
+      [COLOR.daylight, rect(24, 36, 84, 54) + rect(300, 76, 58, 34)],
+      [COLOR.denim, rect(40, 104, 30, 46) + rect(78, 104, 30, 46)],
+      [COLOR.concrete, `M182 40h36l22 16-8 16-8-4v66h-20v-30h-8v30h-20v-66l-8 4-8-16z`],
+      ...room(COLOR.concrete, COLOR.steel),
+    ],
+  },
+  'grid-control': {
+    wall: COLOR.slate,
+    shapes: [
+      [COLOR.spruce, rect(70, 22, 260, 84)],
+      [COLOR.daylight, `M112 42h4l172 24-172 24h-4l160-24z` + rect(110, 42, 4, 48)],
+      [COLOR.brass, rect(98, 32, 30, 18) + rect(98, 82, 30, 18) + rect(272, 56, 34, 20)],
+      [COLOR.oak, rect(60, 122, 120, 6) + rect(220, 122, 120, 6)],
+      [
+        COLOR.rubber,
+        rect(80, 100, 34, 20) + rect(124, 100, 34, 20) + rect(240, 100, 34, 20) + rect(284, 100, 34, 20),
+      ],
+      ...room(COLOR.concrete, COLOR.iron),
+    ],
+  },
   museum: {
     wall: COLOR.aubergine,
     shapes: [

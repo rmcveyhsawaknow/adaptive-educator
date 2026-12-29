@@ -1,0 +1,336 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "back-under-load",
+  "name": "Lower back under a load",
+  "kind": "living",
+  "summary": "The trunk of a person from the hips to the chest, about half as large as in life, and a box that they hold. See why the same box is much harder on the back when it is far away.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the half of the trunk toward you"
+  },
+  "groups": [
+    {
+      "id": "spine",
+      "name": "The spine"
+    },
+    {
+      "id": "soft",
+      "name": "What lies around it"
+    },
+    {
+      "id": "forces",
+      "name": "What pulls and presses"
+    },
+    {
+      "id": "help",
+      "name": "What helps"
+    }
+  ],
+  "parts": [
+    {
+      "id": "skin",
+      "name": "Skin and fat",
+      "about": "The outside of the trunk, with a layer of fat below the skin.",
+      "layer": "shell",
+      "group": "soft"
+    },
+    {
+      "id": "belly",
+      "name": "Belly and sides",
+      "about": "Clear, so that you can see the spine. The organs and the muscles of the belly are here.",
+      "layer": "shell",
+      "group": "soft"
+    },
+    {
+      "id": "back-muscles",
+      "name": "Back muscles",
+      "about": "Dark red, behind the spine. They run along both sides of the spine and hold the trunk up. They pull very close to the spine.",
+      "layer": "shell",
+      "group": "soft",
+      "sources": ["niosh"]
+    },
+    {
+      "id": "vertebrae",
+      "name": "Bones of the spine",
+      "about": "Pale blocks on top of each other, with arches and spikes behind them. The five lowest ones belong to the lower back.",
+      "layer": "inside",
+      "cut": true,
+      "group": "spine",
+      "sources": ["spine"]
+    },
+    {
+      "id": "hip-bones",
+      "name": "Hip bones and sacrum",
+      "about": "The pale bones at the bottom. The spine stands on the sacrum, the bone in the middle. It sits between the two hip bones.",
+      "layer": "inside",
+      "cut": true,
+      "group": "spine",
+      "sources": ["sacrum"]
+    },
+    {
+      "id": "discs",
+      "name": "Discs",
+      "about": "Light blue cushions between the bones. The ring is tough, but it gives a little, so the spine can bend.",
+      "layer": "inside",
+      "cut": true,
+      "group": "spine",
+      "sources": ["disc"]
+    },
+    {
+      "id": "jelly",
+      "name": "Soft core of a disc",
+      "about": "Dark blue. It is like jelly, and spreads the pressure over the whole disc.",
+      "layer": "inside",
+      "cut": true,
+      "group": "spine",
+      "sources": ["disc"]
+    },
+    {
+      "id": "nerves",
+      "name": "Nerves",
+      "about": "Yellow. A bundle runs down behind the discs. Next to each disc, one nerve leaves on each side.",
+      "layer": "inside",
+      "group": "spine",
+      "sources": ["disc", "cauda"]
+    },
+    {
+      "id": "load",
+      "name": "Box",
+      "about": "The load. It stands for anything that you lift, and also for a part of the weight of a person.",
+      "layer": "outside",
+      "group": "forces"
+    },
+    {
+      "id": "weight",
+      "name": "Weight of the box",
+      "about": "A blue arrow under the box. It has the same length all the time, because the box never gets heavier.",
+      "layer": "outside",
+      "group": "forces"
+    },
+    {
+      "id": "distance",
+      "name": "Distance",
+      "about": "A bar from the lowest disc to below the middle of the box. Each piece is as long as the short black piece that leads back to the muscles.",
+      "layer": "outside",
+      "group": "forces",
+      "sources": ["niosh"]
+    },
+    {
+      "id": "pull",
+      "name": "Pull of the back muscles",
+      "about": "A purple arrow along the back. Each piece of it stands for one weight of the box.",
+      "layer": "outside",
+      "group": "forces",
+      "sources": ["niosh"]
+    },
+    {
+      "id": "lift",
+      "name": "Lift",
+      "about": "A hook with straps. It stands for a machine that lifts a person or a load.",
+      "layer": "outside",
+      "group": "help",
+      "sources": ["osha"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "rest",
+      "name": "Standing without a load",
+      "body": "The box hangs on the lift. The bones of the spine stand on top of each other, with a disc between each two. The back carries only the upper body.",
+      "parts": ["lift", "load", "vertebrae", "discs", "jelly", "nerves", "hip-bones", "back-muscles"],
+      "at": 0.03,
+      "sources": ["disc", "niosh"]
+    },
+    {
+      "id": "close",
+      "name": "The box close to the body",
+      "body": "The box is held close. It is 4 steps in front of the disc, and the muscle is 1 step behind it. So the muscle must pull with 4 times the weight of the box.",
+      "parts": [
+        "pull",
+        "weight",
+        "distance",
+        "load",
+        "discs",
+        "jelly",
+        "back-muscles",
+        "vertebrae",
+        "hip-bones"
+      ],
+      "at": 0.2,
+      "sources": ["niosh"]
+    },
+    {
+      "id": "far",
+      "name": "The same box, far away",
+      "body": "The arms are stretched out. The box weighs the same, but now it is 8 steps away. The muscle must pull with 8 times its weight. The discs are pressed a little flatter than before.",
+      "parts": [
+        "pull",
+        "weight",
+        "distance",
+        "load",
+        "discs",
+        "jelly",
+        "back-muscles",
+        "vertebrae",
+        "hip-bones"
+      ],
+      "at": 0.42,
+      "sources": ["niosh"]
+    },
+    {
+      "id": "bent",
+      "name": "Bent over the box",
+      "body": "Now the back is bent, too. The box is even farther away: 9 steps. The muscle must pull with 9 times its weight, and it must also hold the upper body. The discs are pressed together at the front, and the soft core moves back, toward the nerves.",
+      "parts": [
+        "jelly",
+        "discs",
+        "nerves",
+        "back-muscles",
+        "pull",
+        "distance",
+        "load",
+        "weight",
+        "vertebrae",
+        "hip-bones"
+      ],
+      "at": 0.64,
+      "sources": ["osha-lift", "herniation", "niosh"]
+    },
+    {
+      "id": "lift",
+      "name": "The lift takes the load",
+      "body": "The hook carries the box. The purple arrow is gone, and the back can stand up straight. The muscles now hold only the upper body. The box still weighs the same, but the machine holds it now.",
+      "parts": [
+        "lift",
+        "load",
+        "weight",
+        "vertebrae",
+        "discs",
+        "jelly",
+        "nerves",
+        "hip-bones",
+        "back-muscles"
+      ],
+      "at": 0.92,
+      "sources": ["osha"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "facts": [
+    {
+      "text": "The back muscles pull only about 6.5 centimeters (2.6 inches) behind the middle of the discs. A box in stretched arms can be up to 63.5 centimeters (25 inches) in front of them.",
+      "sources": ["niosh"]
+    },
+    {
+      "text": "The discs are pressed by everything at once: the upper body, the load and the pull of the muscles. So the force on them can be many times the weight of the load.",
+      "sources": ["niosh"]
+    },
+    {
+      "text": "Researchers suggest that nobody lifts more than 35 pounds (about 16 kilograms) of the weight of a patient, even when everything else is right. With a bent back or stretched arms, it is less. This is a limit, not a safe weight: lifting a patient by hand is never quite safe. Use a lift whenever you can.",
+      "sources": ["niosh", "osha"]
+    },
+    {
+      "text": "Most often, a disc gives way in the lower back, at one of the two lowest discs.",
+      "sources": ["herniation"]
+    }
+  ],
+  "simplifies": [
+    "The head, the arms and the legs are left out. The box hangs in front of the body as if two hands held it.",
+    "The purple arrow counts only the pull that the box needs. The muscles also have to hold the upper body, above all when you bend. This is not drawn.",
+    "The discs are pressed much flatter here than in a real back, and the soft core moves much farther. Otherwise you could not see it.",
+    "The model bends only in the lower back. A real person also bends at the hips.",
+    "The picture shows a disc under pressure, and not an injury. Not every bend harms a disc. But lifting or twisting can injure a back, sometimes in one go and sometimes little by little.",
+    "The model does not twist. Twisting with a load strains the back, too.",
+    "The hip bones are simple plates. The ring that they form at the front and the sockets for the legs are left out.",
+    "The ribs, the organs, the bands between the bones and many small muscles are left out. The belly is one clear mass.",
+    "The nerves are drawn as one thick cord from top to bottom. Really, the cord ends at the top of the lower back. Below that, a loose bundle of many threads runs on.",
+    "You can see the soft core of a disc only in the cut view.",
+    "In the cut view, the cut faces of the skin, the fat and the muscles all have the same red color. Really, fat is yellow.",
+    "The arrow, the bar and the box are not cut. In the complete view, the body hides most of the arrow and a part of the bar."
+  ],
+  "sources": [
+    {
+      "id": "niosh",
+      "title": "Introduction to Ergonomics for Healthcare Workers",
+      "publisher": "US National Institute for Occupational Safety and Health, T. R. Waters",
+      "url": "https://stacks.cdc.gov/view/cdc/188600/cdc_188600_DS1.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "the moment arm for the internal back muscles is very close to the fulcrum (about 6.5 cm or 2.6 in.)",
+        "even a small external load applied in the hands will require a very large muscle force"
+      ]
+    },
+    {
+      "id": "disc",
+      "title": "Intervertebral disc",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Intervertebral_disc",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["to function as a shock absorber for the spine"]
+    },
+    {
+      "id": "herniation",
+      "title": "Spinal disc herniation",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Herniated_nucleus_pulposus",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["The majority of disc herniations occur in the lumbar spine (95% at L4–L5 or L5–S1)."]
+    },
+    {
+      "id": "sacrum",
+      "title": "Sacrum",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Sacrum",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["between the two wings of the pelvis"]
+    },
+    {
+      "id": "cauda",
+      "title": "Cauda equina",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Cauda_equina",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["a bundle of spinal nerves and spinal nerve rootlets"]
+    },
+    {
+      "id": "spine",
+      "title": "Lumbar vertebrae",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Lumbar_vertebrae",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["the largest segments of the vertebral column"]
+    },
+    {
+      "id": "osha-lift",
+      "title": "Materials Handling: Heavy Lifting",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/etools/electrical-contractors/materials-handling/heavy",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["forces the back to support the weight of the upper body"]
+    },
+    {
+      "id": "osha",
+      "title": "Safe Patient Handling: Busting the Myths",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/sites/default/files/publications/OSHA3708.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Experts recommend that lifts be limited to 35 pounds or less.",
+        "There is no such thing as safe manual lifting of a patient."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-moves-the-water",
+  "title": "What moves the water",
+  "summary": "Use the difference in pressure to explain how water climbs, and why it stays in a trap.",
+  "skills": ["science.forces.pressure"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-area",
+        "type": "numeric",
+        "skills": ["math.geometry.circles"],
+        "prompt": "A pipe is 6 inches across on the inside. How large is its area, in square inches? Use 3.14.",
+        "answer": 28.26,
+        "unit": "square inches",
+        "hints": [
+          {
+            "text": "First find the radius.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The radius is 3. And 3.14 × 3 × 3 = 28.26.",
+        "difficulty": 0.9,
+        "mistakes": [
+          {
+            "answer": 113.04,
+            "feedback": "You used the diameter. Take half of it."
+          },
+          {
+            "answer": 18.84,
+            "feedback": "This is the way around."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A pipe that goes up again",
+      "body": "Under every sink, the pipe goes down, then *up* again, and only then into the wall. It looks like a mistake. Some water always stays in the bend. Why would a plumber build a pipe that never gets empty?"
+    },
+    {
+      "id": "climb",
+      "type": "text",
+      "title": "Each foot counts",
+      "body": "Pressure tells how hard water presses on each bit of a wall. In the US, plumbers measure it in **psi**, pounds on each square inch. At the same height, water moves from high pressure to low pressure. To climb, it needs more pressure than the weight of the water above it.\n\nWater has weight. So the lower it is, the more water lies on top of it, and the higher its pressure is. Each foot makes a difference of about 0.43 psi. It does not matter how wide the pipe is.",
+      "sources": ["elevation"]
+    },
+    {
+      "id": "house-step",
+      "type": "image",
+      "title": "Less at the top",
+      "image": {
+        "src": "media/house.svg",
+        "alt": "A house with two floors. A gauge on the pipe at the bottom shows 60 psi. A shower on the upper floor is 20 feet above it."
+      },
+      "body": "A gauge on a closed pipe shows how much pressure is there. When no water runs, a shower 20 feet higher has *less*: 20 feet of water already press on the gauge, but not on the shower.",
+      "sources": ["elevation"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The gauge at the bottom shows 60 psi. No water runs. How much pressure is there at the shower, 20 feet higher? Use 0.43 psi for each foot.",
+      "work": ["The difference: 20 × 0.43 = 8.6 psi.", "Higher means less: 60 − 8.6 = 51.4."],
+      "answer": "51.4 psi. In open air, a gauge shows 0. So this is a lot. The water shoots out.",
+      "sources": ["elevation"]
+    },
+    {
+      "id": "try-height",
+      "type": "check",
+      "title": "Pressure on each floor",
+      "item": {
+        "id": "up-ten",
+        "type": "numeric",
+        "skills": ["science.forces.pressure"],
+        "prompt": "A gauge in the basement shows 50 psi. No water runs. How much pressure is there at a faucet 10 feet higher? Use 0.43 psi for each foot.",
+        "answer": 45.7,
+        "unit": "psi",
+        "hints": [
+          {
+            "text": "Is it more or less higher up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10 × 0.43 = 4.3, and 50 − 4.3 = 45.7 psi.",
+        "difficulty": 0.9,
+        "sources": ["elevation"],
+        "mistakes": [
+          {
+            "answer": 54.3,
+            "feedback": "You added. Higher up there is less."
+          },
+          {
+            "answer": 4.3,
+            "feedback": "This is the difference. Take it away from 50."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-floor",
+          "type": "choice",
+          "skills": ["science.forces.pressure"],
+          "prompt": "No water runs in a house with three floors. Where is the pressure the highest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in the basement"
+            },
+            {
+              "id": "b",
+              "text": "on the top floor",
+              "feedback": "There, the least water lies on top."
+            },
+            {
+              "id": "c",
+              "text": "It is the same everywhere.",
+              "feedback": "Each foot makes a difference."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does the most water press down?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The most water lies on top there.",
+          "difficulty": 0.4,
+          "sources": ["elevation"]
+        },
+        {
+          "id": "wide-pipe",
+          "type": "choice",
+          "skills": ["science.forces.pressure"],
+          "prompt": "The pipe to the upper floor is changed for one that is twice as wide. No water runs. What happens to the pressure at the shower?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It doubles.",
+              "feedback": "There is more water, but also more area to press on."
+            },
+            {
+              "id": "b",
+              "text": "It stays the same."
+            },
+            {
+              "id": "c",
+              "text": "It drops to half.",
+              "feedback": "The height did not change."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Did the height change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the height counts while the water stands still. When it runs, a wider pipe does help.",
+          "difficulty": 1.4,
+          "sources": ["elevation"]
+        }
+      ]
+    },
+    {
+      "id": "look-trap",
+      "type": "scene",
+      "title": "Water as a lid",
+      "cue": "show",
+      "target": "sink-trap",
+      "model": "sink-trap",
+      "view": "cutaway",
+      "step": "sealed",
+      "body": "This is a **trap**, cut open. After each use, some water stays in the bend. Look at its two sides. The water stands equally high, because the air presses on both sides with the same force.\n\nBehind it is gas from the sewer. It stinks, it can make people ill, and in some cases it can even explode. The water closes the way.",
+      "sources": ["wiki-trap", "ndsu"]
+    },
+    {
+      "id": "look-vent",
+      "type": "scene",
+      "title": "When the lid is pushed away",
+      "cue": "show",
+      "target": "sink-trap",
+      "model": "sink-trap",
+      "view": "cutaway",
+      "step": "empty",
+      "body": "Now the vent on the roof is closed, here by frost. When water falls down the pipe, there is less pressure behind it, and no air can come in from above. So the air in the room presses the water out of the bend.\n\nYou can hear it. The drain gurgles. Then the way is open for the gas.",
+      "sources": ["jlc", "ndsu"]
+    },
+    {
+      "id": "vent-why",
+      "type": "text",
+      "title": "Air behind the water",
+      "body": "So every trap needs air behind it. The **vent** is a pipe that goes up through the roof. It lets air in when water runs down, and it lets the gas out, high above the windows.\n\nA lid of water can also dry up. This happens to a sink that nobody uses. Run some water into it once a month.",
+      "sources": ["jlc", "union"]
+    },
+    {
+      "id": "try-trap",
+      "type": "check",
+      "title": "What pushes the water?",
+      "item": {
+        "id": "why-out",
+        "type": "choice",
+        "skills": ["science.forces.pressure"],
+        "prompt": "What moves the water out of a trap when the vent is closed?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The sewer gas pushes it out.",
+            "feedback": "The gas comes from the other side. It would push the water into the sink."
+          },
+          {
+            "id": "b",
+            "text": "Air presses harder on the side of the sink."
+          },
+          {
+            "id": "c",
+            "text": "The falling water is heavier than the water in the trap.",
+            "feedback": "It is about air that can’t get in."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "On which side is the pressure higher?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Behind the falling water, the pressure drops. The air in the room now presses harder, and moves the water.",
+        "difficulty": 0.9,
+        "sources": ["jlc", "ndsu"]
+      },
+      "others": [
+        {
+          "id": "why-equal",
+          "type": "choice",
+          "skills": ["science.forces.pressure"],
+          "prompt": "Nobody uses the sink. Why does the water in the trap stand equally high on both sides?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The air presses the same on both sides."
+            },
+            {
+              "id": "b",
+              "text": "The pipe is equally wide on both sides.",
+              "feedback": "It would be the same with a wider side."
+            },
+            {
+              "id": "c",
+              "text": "The water sticks to the pipe.",
+              "feedback": "It moves easily."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What presses on the water?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With no difference in pressure, nothing moves the water.",
+          "difficulty": 0.4,
+          "sources": ["wiki-trap"]
+        },
+        {
+          "id": "gurgle",
+          "type": "choice",
+          "skills": ["science.forces.pressure"],
+          "prompt": "A sink gurgles each time *another* sink on the same pipe drains. The vent has been covered since the last storm. What happens in the bend?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Warm air from the room makes it boil.",
+              "feedback": "It does not get warm."
+            },
+            {
+              "id": "b",
+              "text": "The other sink pushes gas into the vent.",
+              "feedback": "The vent is closed."
+            },
+            {
+              "id": "c",
+              "text": "Air from the room is pushed through its water."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where is the pressure lower than in the room?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The falling water lowers the pressure in the pipe. Air from the room goes there, through the water. You hear the bubbles.",
+          "difficulty": 1.4,
+          "sources": ["jlc", "ndsu"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “The slow sink”, you look for a fault, and make sure that it is gone."
+    }
+  ]
+}

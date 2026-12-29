@@ -247,10 +247,18 @@ export class ProcedureSession {
 
   /** Takes the learner to what the open step is about, wherever it is. */
   showMe(): void {
-    const [world, { step }] = [this.#world, this]
-    const next = this.#nextThing()
+    const [world, step] = [this.#world, this.#stepInHand()]
+    const next = this.#nextThing(step)
     if (next) world!.pointAt(next)
     if (next || !world || !step?.find) return
+    if (world.held !== null && this.#isSorting(step)) {
+      const [place] = this.#checks!.units(step.to!)
+      if (place) world.pointAt(world.thing(place).station)
+      // It says the same for a thing that belongs nowhere.
+      this.#feedback = { kind: 'find', text: 'It is your task to find out what goes where.' }
+      this.#changed()
+      return
+    }
     // It leads to the place, and the rest is the task. It says the same whatever the learner holds.
     const [unit] = this.#checks!.units(step.target)
     const home = unit && world.thing(unit).station
@@ -263,15 +271,34 @@ export class ProcedureSession {
     this.#changed()
   }
 
+  /** In a stage without an order, the step for what the learner holds. Otherwise the open one. */
+  #stepInHand(): Step | undefined {
+    const held = this.#world?.held
+    const material = held == null ? undefined : this.#checks!.material(held)
+    return this.#openSteps().find((one) => material !== undefined && one.target === material) ?? this.step
+  }
+
+  /** Things go to different places in this stage and the step does not say where, so the place is the answer. */
+  #isSorting({ find, to, instruction }: Step): boolean {
+    const { stage } = this
+    if (!find || !to || !stage || stage.ordered) return false
+    const others = stage.steps.flatMap((one) => (one.to && one.to !== to ? [one.to] : []))
+    const isNamed = (place: string) => {
+      const { name = place } = this.procedure.materials.find(({ id }) => id === place) ?? {}
+      const words = /[“"]([^”"]+)/.exec(name)?.[1] ?? name
+      return instruction.toLowerCase().includes(words.toLowerCase())
+    }
+    return others.length > 0 && !(isNamed(to) && !others.some(isNamed))
+  }
+
   /** What the learner needs for the open step. Nothing when they have to find it themselves. */
-  #nextThing(): string | undefined {
-    const { step } = this
+  #nextThing(step = this.step): string | undefined {
     if (!step || !this.#world) return
     const held = this.#world.held
     const has = (id: string) => held !== null && this.#checks!.material(held) === id
     // First the tool, then the place for it, as the learner would do it.
     const order = step.find
-      ? [step.with, held && !(step.with && has(step.with)) ? step.to : undefined]
+      ? [step.with, held && !(step.with && has(step.with)) && !this.#isSorting(step) ? step.to : undefined]
       : [
           step.with,
           ['place', 'connect'].includes(step.action) ? step.target : undefined,
@@ -334,6 +361,8 @@ export class ProcedureSession {
         )
     const later = matching.find(({ id }) => !this.#done.has(id)) ?? hidden
     if (!later) return null
+    // Looking at each thing is how one finds something, also at one that a later step asks for.
+    if (attempt && this.#isLooking(deed)) return null
     // The wrong one now, although a later step asks for it.
     if (attempt && (attempt.action === 'mark' || attempt.find)) {
       this.#miss(attempt)
@@ -403,12 +432,22 @@ export class ProcedureSession {
       } else if (passes(step)) this.#complete(step)
       else if (this.#checks!.missing(step, deed.target) || !this.#isCloser(step, deed))
         this.#miss(step, deed.target)
+    } else if (this.#isLooking(deed)) {
+      // A wrong one is told but is no miss, and it does not count early for a later step. Someone who works alone
+      // has not been told what to find.
+      if (this.#guidance !== 'independent')
+        this.#feedback = {
+          kind: 'find',
+          text: `That is the ${this.#world!.thing(deed.target).name}, not what you have to find. Keep looking.`,
+        }
     } else {
       const others = this.#steps.filter((other) => this.#checks!.matches(other, deed))
-      // A look at something with a check counts only while the check is true, so it has to come at its turn.
+      // A look at something with a check counts only while the check is true, so it has to come at its turn. So does
+      // a look at what a later step wants found. Someone who works alone hears nothing of steps, so theirs counts.
       const early = others.filter(
         (other) =>
-          (other.action !== 'inspect' || other.check.type === 'done') &&
+          (other.action !== 'inspect' ||
+            (other.check.type === 'done' && !(other.find && this.#guidance !== 'independent'))) &&
           !this.#checks!.missing(other, deed.target),
       )
       if (!others.some(({ id }) => this.#done.has(id))) for (const { id } of early) this.#early.add(id)
@@ -436,6 +475,12 @@ export class ProcedureSession {
     }
     this.#settle()
     this.#changed()
+  }
+
+  /** The learner looks for what the open step is about, and this could be it. */
+  #isLooking(deed: Deed): boolean {
+    const { step } = this
+    return Boolean(step?.find && deed.action === 'inspect' && this.#checks!.isAttempt(step, deed))
   }
 
   /** Only settings are left before this step can be done. */

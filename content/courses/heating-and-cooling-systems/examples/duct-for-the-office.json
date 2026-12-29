@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "duct-for-the-office",
+  "title": "Which duct keeps the office quiet?",
+  "industry": "construction",
+  "skills": ["practical.climate-systems.air-flow"],
+  "scenario": "A crew builds a meeting room that needs 600 cfm of air. The plan allows at most 900 feet a minute. The ceiling lets a duct be only 12 inches high. The crew has to order it today.",
+  "input": {
+    "ask": "How wide is the duct?",
+    "options": [
+      {
+        "label": "6 inches",
+        "result": 1200,
+        "familiar": 900,
+        "says": "Far above the limit. People would have to raise their voices."
+      },
+      {
+        "label": "8 inches",
+        "result": 900,
+        "familiar": 900,
+        "says": "Just at the limit. It works, but any bend makes it worse."
+      },
+      {
+        "label": "12 inches",
+        "result": 600,
+        "familiar": 900,
+        "says": "One square foot. Quiet, and with room to spare."
+      },
+      {
+        "label": "16 inches",
+        "result": 450,
+        "familiar": 900,
+        "says": "Very quiet. But it costs more metal, and has to fit between the lights."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Speed of the air",
+    "unit": "feet a minute",
+    "better": "less"
+  },
+  "method": {
+    "name": "Work out the speed",
+    "about": "Divide the flow by the area of the duct."
+  },
+  "familiar": {
+    "name": "Take the usual size",
+    "about": "Use the 8-inch duct from the last job, whatever the room needs."
+  },
+  "leavesOut": [
+    "Air rubs along the walls, so long ducts need more area.",
+    "The vents make noise as well.",
+    "A flat duct holds air back more than a square one with the same area."
+  ],
+  "numbers": "made-up"
+}

@@ -1,0 +1,310 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "fiber-cable",
+  "name": "Fiber optic cable",
+  "kind": "machine",
+  "summary": "A cable with one thin glass fiber in the middle. Light carries a message through it. At its right end, the layers are stripped back, one after the other.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half"
+  },
+  "groups": [
+    {
+      "id": "ends",
+      "name": "The two ends"
+    },
+    {
+      "id": "cover",
+      "name": "Around the glass"
+    },
+    {
+      "id": "glass",
+      "name": "The glass fiber"
+    },
+    {
+      "id": "light",
+      "name": "Light and signal"
+    }
+  ],
+  "parts": [
+    {
+      "id": "light-source",
+      "name": "Light source",
+      "about": "A small laser in a metal can. It can turn on and off very fast.",
+      "layer": "shell",
+      "group": "ends",
+      "sources": ["nyu-fiber"]
+    },
+    {
+      "id": "light-detector",
+      "name": "Light detector",
+      "about": "It turns light back into an electric signal.",
+      "layer": "shell",
+      "group": "ends",
+      "sources": ["nyu-fiber"]
+    },
+    {
+      "id": "jacket",
+      "name": "Jacket",
+      "about": "The tough plastic skin of the cable. It must stand up to the place where the cable lies.",
+      "layer": "shell",
+      "group": "cover",
+      "sources": ["foa-cable"]
+    },
+    {
+      "id": "yarn",
+      "name": "Strong yarn",
+      "about": "Threads that are also used in bulletproof vests. When someone pulls on the cable, they take the pull, and the glass does not.",
+      "layer": "shell",
+      "group": "cover",
+      "sources": ["foa-cable", "nasa-fiber"]
+    },
+    {
+      "id": "buffer",
+      "name": "Buffer",
+      "about": "A thicker layer of plastic over the coating. It protects the fiber even more.",
+      "layer": "shell",
+      "group": "cover",
+      "sources": ["foa-cable"]
+    },
+    {
+      "id": "coating",
+      "name": "Coating",
+      "about": "A thin layer of plastic right on the glass. It keeps out water and prevents scratches.",
+      "layer": "shell",
+      "group": "cover",
+      "sources": ["foa-fiber"]
+    },
+    {
+      "id": "cladding",
+      "name": "Cladding",
+      "about": "A second kind of glass, around the core. Light is a little faster in it. That is why it can trap light in the core.",
+      "layer": "shell",
+      "group": "glass",
+      "sources": ["fsu-fiber", "foa-fiber"]
+    },
+    {
+      "id": "core",
+      "name": "Core",
+      "about": "The glass in the middle. The light travels in it. In many cables, it is about 9 thousandths of a millimeter wide.",
+      "layer": "inside",
+      "group": "glass",
+      "sources": ["foa-fiber", "fsu-fiber"],
+      "cut": true
+    },
+    {
+      "id": "flash",
+      "name": "Flash of light",
+      "about": "A short flash is a 1. No flash is a 0. Real flashes are far shorter and cannot be seen with the eye.",
+      "layer": "inside",
+      "group": "light",
+      "sources": ["rochester-fiber"]
+    },
+    {
+      "id": "trapped-ray",
+      "name": "Trapped ray",
+      "about": "One ray of light. It hits the edge of the core at a large slant, again and again.",
+      "layer": "inside",
+      "group": "light",
+      "sources": ["fsu-fiber"]
+    },
+    {
+      "id": "lost-ray",
+      "name": "Lost ray",
+      "about": "One ray of light. It hits the edge of the core closer to straight on.",
+      "layer": "inside",
+      "group": "light",
+      "sources": ["fsu-refraction"]
+    },
+    {
+      "id": "signal",
+      "name": "Electric signal",
+      "about": "One block for each bit. A high block is a 1, and a flat block is a 0.",
+      "layer": "outside",
+      "group": "light",
+      "sources": ["nyu-fiber"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "send",
+      "name": "A message leaves",
+      "body": "The laser sends four bits, one after the other: on, off, on, off.",
+      "parts": [
+        "light-source",
+        "light-detector",
+        "jacket",
+        "yarn",
+        "buffer",
+        "coating",
+        "cladding",
+        "core",
+        "flash"
+      ],
+      "at": 0.17,
+      "sources": ["rochester-fiber", "nyu-fiber"]
+    },
+    {
+      "id": "arrive",
+      "name": "The message arrives",
+      "body": "The flashes have come out of the glass. The other end has made an electric signal from them: high, low, high, low.",
+      "parts": [
+        "light-source",
+        "light-detector",
+        "jacket",
+        "yarn",
+        "buffer",
+        "coating",
+        "cladding",
+        "core",
+        "flash",
+        "signal"
+      ],
+      "at": 0.41,
+      "sources": ["nyu-fiber"]
+    },
+    {
+      "id": "trapped",
+      "name": "One ray, trapped",
+      "body": "Look at just one ray. It hits the edge of the core at a large slant, far from straight on. All of it is reflected. So it goes from side to side, all the way to the end.",
+      "parts": [
+        "light-source",
+        "light-detector",
+        "jacket",
+        "yarn",
+        "buffer",
+        "coating",
+        "cladding",
+        "core",
+        "trapped-ray",
+        "signal"
+      ],
+      "at": 0.67,
+      "sources": ["fsu-fiber"]
+    },
+    {
+      "id": "lost",
+      "name": "One ray, lost",
+      "body": "This ray hits the edge of the core closer to straight on. So the slant is too small, and the ray is not trapped. It goes out of the core, and never gets to the other end.",
+      "parts": [
+        "light-source",
+        "light-detector",
+        "jacket",
+        "yarn",
+        "buffer",
+        "coating",
+        "cladding",
+        "core",
+        "lost-ray",
+        "signal"
+      ],
+      "at": 0.88,
+      "sources": ["fsu-refraction"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "facts": [
+    {
+      "text": "The glass fiber, core and cladding together, is only a bit thicker than a hair.",
+      "sources": ["foa-fiber"]
+    },
+    {
+      "text": "One fiber can carry up to 20 billion flashes of light in one second.",
+      "sources": ["fsu-fiber"]
+    },
+    {
+      "text": "Over long distances, the light gets weaker. Then machines on the way must make it stronger again.",
+      "sources": ["nyu-fiber"]
+    }
+  ],
+  "simplifies": [
+    "The layers are not drawn to scale. In a real cable, the glass is far thinner than the plastic around it.",
+    "The cable is drawn very short. Real ones can be many miles long.",
+    "Real light goes through the cable in far less than a blink. Here it is slow.",
+    "The light is drawn in green here. Real cables use other light, and people often cannot see it.",
+    "In a real fiber, trapped rays run almost straight along the core. Here they go up and down much more.",
+    "In very thin cores, light spreads out like a wave. A line from side to side does not show that well.",
+    "The laser and the detector touch the glass here. Many real ones have a lens or a small gap in between.",
+    "The lost ray bends more here than in most real fibers.",
+    "When a ray is lost, a small part of it is still reflected. That part is not shown.",
+    "The electric signal is drawn as blocks. You could not see a real one.",
+    "The two ends are drawn much simpler than they are. Real cables have a plug on each end."
+  ],
+  "sources": [
+    {
+      "id": "rochester-fiber",
+      "title": "The surprising way that fiber optics connects us",
+      "publisher": "University of Rochester",
+      "url": "https://www.rochester.edu/newscenter/what-is-fiber-optics-how-fiber-optics-works-658492/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Data travels through optical fibers as extremely short pulses of light."]
+    },
+    {
+      "id": "fsu-fiber",
+      "title": "Fiber Optics",
+      "publisher": "National High Magnetic Field Laboratory, Florida State University",
+      "url": "https://osa.magnet.fsu.edu/teachersparents/outreach/pdfs/fiberoptics%20-%20new.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Light is trapped and travels in the core which is made of glass.",
+        "The light does not escape out of the side walls because of total internal reflection."
+      ]
+    },
+    {
+      "id": "fsu-refraction",
+      "title": "The Refraction of Light",
+      "publisher": "National High Magnetic Field Laboratory, Florida State University",
+      "url": "https://osa.magnet.fsu.edu/teachersparents/articles/refractionoflight.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "the critical angle of incidence, beyond which the light is reflected back into the material and does not escape."
+      ]
+    },
+    {
+      "id": "nyu-fiber",
+      "title": "Fiber Optics for Information Exchange",
+      "publisher": "Networks at ITP, New York University",
+      "url": "https://itp.nyu.edu/networks/explanations/fiber-optics-cables-for-information-exchange/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["The receiver decodes the signal into an electrical signal"]
+    },
+    {
+      "id": "foa-fiber",
+      "title": "The FOA Reference For Fiber Optics: Optical Fiber",
+      "publisher": "The Fiber Optic Association",
+      "url": "https://www.foa.org/tech/ref/basic/fiber.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["to protect the fiber from moisture and physical damage"]
+    },
+    {
+      "id": "foa-cable",
+      "title": "The FOA Reference For Fiber Optics: Fiber Optic Cable",
+      "publisher": "The Fiber Optic Association",
+      "url": "https://thefoa.org/tech/ref/basic/cable.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Usually aramid yarn, the same used in bulletproof vests, often called by the duPont trade name Kevlar"
+      ]
+    },
+    {
+      "id": "nasa-fiber",
+      "title": "Fiber Optics General Requirements",
+      "publisher": "NASA Workmanship Standards",
+      "url": "https://workmanship.nasa.gov/lib/insp/2%20books/links/sections/files/10-01.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Strength members shall be secured to prevent mechanical stress on the fiber."]
+    }
+  ]
+}

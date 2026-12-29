@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "radio-vote",
+  "title": "Send each bit three times?",
+  "industry": "telecommunications",
+  "skills": ["science.quantum.correct-errors"],
+  "scenario": "A sensor sends its data by radio. Noise flips some of the bits. The engineer thinks about sending each bit three times and taking a vote. It takes three times as long.",
+  "input": {
+    "ask": "How often does the noise flip a bit?",
+    "options": [
+      {
+        "label": "2%",
+        "result": 0.12,
+        "familiar": 2,
+        "says": "Nearly all errors are gone."
+      },
+      {
+        "label": "15%",
+        "result": 6.1,
+        "familiar": 15,
+        "says": "Fewer than half of the errors are left."
+      },
+      {
+        "label": "45%",
+        "result": 42.5,
+        "familiar": 45,
+        "says": "For three times the time, there is hardly any gain."
+      },
+      {
+        "label": "50%",
+        "result": 50,
+        "familiar": 50,
+        "says": "The signal is only noise. No vote can help."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Bits that are wrong in the end",
+    "unit": "%",
+    "better": "less"
+  },
+  "method": {
+    "name": "Send three times and vote",
+    "about": "A bit is wrong only if at least two of its three copies flip."
+  },
+  "familiar": {
+    "name": "Send once",
+    "about": "Every flip is an error."
+  },
+  "leavesOut": [
+    "Real radios use codes that need far fewer extra bits.",
+    "Often, noise hits several bits in a row."
+  ],
+  "numbers": "made-up"
+}

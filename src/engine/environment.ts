@@ -4,7 +4,15 @@
 export type CourseKind = 'book' | 'trade' | 'science' | 'history' | 'geography'
 
 /** Rooms that a course asks for by name, because its kind alone does not lead there. */
-export const NAMED_ROOMS = ['field-station', 'test-hall', 'research-lab'] as const
+export const NAMED_ROOMS = [
+  'field-station',
+  'test-hall',
+  'research-lab',
+  'grid-control',
+  'cleanroom',
+  'clinic',
+  'hydro-station',
+] as const
 
 export type EnvironmentId =
   | 'classroom'

@@ -1,0 +1,274 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "cooling-loop",
+  "name": "Cooling system",
+  "kind": "machine",
+  "summary": "An air conditioner for a house, much smaller than in real life. It picks up heat in the room and lets it go outdoors.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of both units"
+  },
+  "groups": [
+    {
+      "id": "room",
+      "name": "In the house"
+    },
+    {
+      "id": "outdoors",
+      "name": "Outdoors"
+    },
+    {
+      "id": "pipes",
+      "name": "Between them"
+    },
+    {
+      "id": "flow",
+      "name": "What moves"
+    }
+  ],
+  "parts": [
+    {
+      "id": "cabinet",
+      "name": "Indoor unit",
+      "about": "A steel cabinet. Warm air from the room goes in at the bottom, and cool air comes out on top.",
+      "layer": "shell",
+      "group": "room",
+      "sources": ["carrier"]
+    },
+    {
+      "id": "blower",
+      "name": "Indoor fan",
+      "about": "It pulls air out of the room and pushes it past the cold coil.",
+      "layer": "inside",
+      "group": "room",
+      "cut": true,
+      "sources": ["carrier"]
+    },
+    {
+      "id": "filter",
+      "name": "Air filter",
+      "about": "Folded paper that catches dust before it can settle on the cold coil. It has to be changed when it is full.",
+      "layer": "inside",
+      "group": "room",
+      "cut": true,
+      "sources": ["energystar"]
+    },
+    {
+      "id": "cold-coil",
+      "name": "Cold coil",
+      "about": "Copper pipe with thin metal fins. Its real name is evaporator. The refrigerant in it boils and takes heat from the air.",
+      "layer": "inside",
+      "group": "room",
+      "cut": true,
+      "sources": ["psu", "carrier"]
+    },
+    {
+      "id": "pan",
+      "name": "Drip pan",
+      "about": "Water from the air settles on the cold coil, as on a cold glass. It drips into this pan and runs away.",
+      "layer": "inside",
+      "group": "room",
+      "cut": true,
+      "sources": ["carrier"]
+    },
+    {
+      "id": "wall",
+      "name": "Wall of the house",
+      "about": "Two pipes go through it.",
+      "layer": "shell",
+      "group": "pipes"
+    },
+    {
+      "id": "wide-pipe",
+      "name": "Pipe with foam",
+      "about": "It brings cool gas to the compressor. The foam keeps it from picking up heat on the way.",
+      "layer": "shell",
+      "group": "pipes"
+    },
+    {
+      "id": "thin-pipe",
+      "name": "Liquid pipe",
+      "about": "It brings the warm liquid back into the house.",
+      "layer": "shell",
+      "group": "pipes"
+    },
+    {
+      "id": "valve",
+      "name": "Expansion valve",
+      "about": "A very narrow opening. Behind it, the pressure drops, and the refrigerant gets cold.",
+      "layer": "inside",
+      "group": "pipes",
+      "cut": true,
+      "sources": ["psu", "carrier"]
+    },
+    {
+      "id": "case",
+      "name": "Outdoor unit",
+      "about": "A metal box with slits. Air goes in at the sides and comes out on top.",
+      "layer": "shell",
+      "group": "outdoors"
+    },
+    {
+      "id": "compressor",
+      "name": "Compressor",
+      "about": "A closed steel pot with an electric motor. It squeezes the gas, so that the pressure and the temperature go up.",
+      "layer": "shell",
+      "group": "outdoors",
+      "sources": ["psu", "carrier"]
+    },
+    {
+      "id": "motor",
+      "name": "Motor",
+      "about": "It drives the piston. In most units, it is closed in for good.",
+      "layer": "inside",
+      "group": "outdoors",
+      "cut": true
+    },
+    {
+      "id": "piston",
+      "name": "Piston",
+      "about": "It goes up and squeezes the gas.",
+      "layer": "inside",
+      "group": "outdoors",
+      "cut": true
+    },
+    {
+      "id": "hot-pipe",
+      "name": "Hot pipe",
+      "about": "The hottest pipe of all. Do not touch it on a real unit.",
+      "layer": "shell",
+      "group": "outdoors"
+    },
+    {
+      "id": "hot-coil",
+      "name": "Hot coil",
+      "about": "Copper pipe with fins. Its real name is condenser. The gas in it gives its heat to the outdoor air and turns into a liquid.",
+      "layer": "inside",
+      "group": "outdoors",
+      "cut": true,
+      "sources": ["psu", "carrier"]
+    },
+    {
+      "id": "fan",
+      "name": "Outdoor fan",
+      "about": "It pulls outdoor air through the fins of the hot coil.",
+      "layer": "inside",
+      "group": "outdoors",
+      "cut": true,
+      "sources": ["carrier"]
+    },
+    {
+      "id": "refrigerant",
+      "name": "Refrigerant",
+      "about": "The stuff that goes around. Balls are gas, and a full pipe is liquid. Blue is cool, and red and orange are hot. White bubbles show that the liquid begins to boil.",
+      "layer": "inside",
+      "group": "flow",
+      "cut": true,
+      "sources": ["carrier"]
+    },
+    {
+      "id": "air",
+      "name": "Air",
+      "about": "Arrows show where the air goes. Orange is warm, blue is cool, and red is hot.",
+      "layer": "outside",
+      "group": "flow"
+    }
+  ],
+  "steps": [
+    {
+      "id": "absorb",
+      "name": "Heat goes in",
+      "body": "Cold liquid runs into the coil in the house. It boils there. To boil, it takes heat from the air of the room.",
+      "parts": ["cold-coil", "blower", "air", "refrigerant"],
+      "at": 0.12,
+      "sources": ["psu", "carrier"]
+    },
+    {
+      "id": "squeeze",
+      "name": "The gas is squeezed",
+      "body": "The compressor squeezes the cool gas. Now it is under high pressure, and hotter than the air outdoors.",
+      "parts": ["compressor", "motor", "piston", "wide-pipe", "hot-pipe", "refrigerant"],
+      "at": 0.38,
+      "sources": ["psu", "carrier"]
+    },
+    {
+      "id": "release",
+      "name": "Heat goes out",
+      "body": "Outdoors, the hot gas gives its heat to the air. It turns back into a liquid.",
+      "parts": ["hot-coil", "fan", "air", "refrigerant"],
+      "at": 0.62,
+      "sources": ["psu", "carrier"]
+    },
+    {
+      "id": "expand",
+      "name": "The pressure drops",
+      "body": "The warm liquid squeezes through the narrow valve. Behind it, the pressure is low. The liquid gets cold, and it all begins again.",
+      "parts": ["valve", "thin-pipe", "refrigerant"],
+      "at": 0.86,
+      "sources": ["psu", "carrier"]
+    }
+  ],
+  "speed": {
+    "from": 0.03,
+    "to": 0.03
+  },
+  "facts": [
+    {
+      "text": "An air conditioner does not make cold. It carries heat from one place to another.",
+      "sources": ["carrier"]
+    }
+  ],
+  "simplifies": [
+    "The units are much smaller than real ones, and the pipes are too thick for their size.",
+    "Real coils have many more turns, and many more fins.",
+    "Each coil changes its color at one place. In truth, liquid and gas are mixed in a long part of it.",
+    "Refrigerant has no color, and its gas is not made of balls that you can see. Where the balls are close together, the pressure is high.",
+    "Many compressors today have two spirals instead of a piston.",
+    "Real pipes do not all lie in one plane. Here they do, so that the cut shows what is inside.",
+    "The wires, the controls and the drain of the pan are not shown.",
+    "Many indoor units have the filter before the fan. Here it lies above it.",
+    "In a real house, ducts carry the air to and from the indoor unit.",
+    "What holds the coils and the fans is not shown, nor how the motor moves the piston.",
+    "The warm liquid moves as well, but you cannot see it here.",
+    "The outdoor coil goes around the whole box in many units. Here it stands on one side."
+  ],
+  "sources": [
+    {
+      "id": "psu",
+      "title": "How Air Conditioners Work, EGEE 102",
+      "publisher": "Penn State University, College of Earth and Mineral Sciences",
+      "url": "https://courses.ems.psu.edu/egee102/node/2426",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "as a liquid evaporates into a gas, it absorbs heat",
+        "High-pressure liquid refrigerant passes through a small orifice"
+      ]
+    },
+    {
+      "id": "carrier",
+      "title": "How Do Air Conditioners Work?",
+      "publisher": "Carrier",
+      "url": "https://www.carrier.com/us/en/residential/hvac-resources/air-conditioners/how-do-air-conditioners-work/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Air conditioners cool your home by transferring heat from indoor air to the outdoors through a refrigeration cycle.",
+        "Here the liquid refrigerant evaporates, and cools the indoor coil."
+      ]
+    },
+    {
+      "id": "energystar",
+      "title": "Maintenance checklist",
+      "publisher": "ENERGY STAR, US Environmental Protection Agency",
+      "url": "https://www.energystar.gov/saveathome/heating-cooling/maintenance-checklist",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Inspect, clean, or change air filters once a month in your central air conditioner, furnace, and/or heat pump."
+      ]
+    }
+  ]
+}

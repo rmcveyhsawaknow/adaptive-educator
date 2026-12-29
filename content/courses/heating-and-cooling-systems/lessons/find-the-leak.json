@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "find-the-leak",
+  "title": "Find the leak",
+  "summary": "Plan a leak test that is safe, and read what the gauge says.",
+  "skills": ["practical.climate-systems.refrigerant-rules"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-width",
+        "type": "numeric",
+        "skills": ["practical.climate-systems.air-flow"],
+        "prompt": "A supply duct needs an area of 1 square foot, but it may be only 6 inches high. How wide does it have to be, in inches?",
+        "answer": 24,
+        "unit": "inches",
+        "hints": [
+          {
+            "text": "How many square inches are in 1 square foot?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 square foot is 144 square inches. 144 ÷ 6 = 24 inches.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "This is in feet. Give it in inches."
+          },
+          {
+            "answer": 12,
+            "feedback": "This is right for a square duct. This one is 6 inches high."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A hole you cannot see",
+      "body": "Superheat high, subcooling low, air flow fine. So refrigerant is missing. It does not wear out, so there is a hole. It can be smaller than the point of a pin, somewhere in a hundred feet of pipe. Where do you start?"
+    },
+    {
+      "id": "look-first",
+      "type": "text",
+      "title": "From the area to the spot",
+      "body": "Look before you use any instrument. A little oil goes around with the refrigerant. Where it gets out, it leaves a greasy, dusty spot. Look at joints, valves and bends that rub.\n\nThen narrow it down:\n\n1. An **electronic detector** finds the area.\n2. **Soap bubbles** show the exact place.\n\nClean off oil and grease before you use the detector. They can spoil its tip.",
+      "sources": ["esco-cylinder", "achr-leak"]
+    },
+    {
+      "id": "nitrogen",
+      "type": "text",
+      "title": "Pressure with nothing that burns",
+      "body": "Before any nitrogen goes in, *all* the refrigerant has to be recovered, no matter how much is left. Then the technician fills in dry **nitrogen** for the test. A full cylinder of it can have 2,000 psi. So:\n\n- **Never use oxygen or compressed air.** Mixed with refrigerant or oil, they can explode.\n- Always use a **pressure regulator**, and a relief valve in the line behind it.\n- Never go above the test pressure on the label of the unit. Take the one for the low side.\n- Wear safety glasses and gloves that are made for this work.\n- Work with fresh air. In a small room, any gas can push away the air that you breathe.\n\nThis is work for a certified technician, or for a registered apprentice with one close by.",
+      "sources": ["esco-safety", "achr-leak", "achr-nitrogen", "epa-cert", "cfr-tech"]
+    },
+    {
+      "id": "read-test",
+      "type": "image",
+      "title": "What the gauge says",
+      "image": {
+        "src": "media/log.svg",
+        "alt": "Pressure tests with nitrogen. A: 150 psi at 70 °F, an hour later 138 psi at 70 °F. B: 150 psi at 70 °F, an hour later 147 psi at 60 °F."
+      },
+      "body": "Now close it, wait, and read the gauge again. But be careful: a gas that cools down has less pressure, without any leak. At 150 psi, a drop of 10 °F takes away about 3 psi. So write down the temperature, too. The gas in the pipe is what counts, and sun on a pipe warms it.\n\nTest A lost 12 psi, and the air stayed the same. There is a leak. Test B lost 3 psi, and the air got 10 °F cooler. This fits."
+    },
+    {
+      "id": "close-up",
+      "type": "text",
+      "title": "Repair, and prove it",
+      "body": "When the spot is found:\n\n1. Let the nitrogen out, slowly and into the open air. *Never cut or heat a pipe while it is under pressure or holds refrigerant.* Some refrigerants turn into poisonous gas in a flame.\n2. Repair it, and test again with nitrogen.\n3. Pump the system empty with a vacuum pump. This takes out air and water. Water would turn into acid inside.\n4. Close the pump off, and watch. A system that does not hold the vacuum has another leak.\n5. Fill in what the label says, by weight. The manual may ask for more when the pipes are long.",
+      "sources": ["esco-safety", "esco-cylinder"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A test starts with 150 psi at 80 °F in the afternoon. In the evening, it is 60 °F, and the gauge shows 144 psi. Is there a leak?",
+      "work": [
+        "The air is 20 degrees cooler.",
+        "For 10 degrees, it is about 3 psi. For 20, it is about 6.",
+        "150 − 6 = 144."
+      ],
+      "answer": "The cooler air explains the whole drop. Nothing speaks for a leak."
+    },
+    {
+      "id": "try-test",
+      "type": "check",
+      "title": "Safe to test?",
+      "item": {
+        "id": "gauge-140",
+        "type": "choice",
+        "skills": ["practical.climate-systems.refrigerant-rules"],
+        "prompt": "A test starts with 150 psi at 70 °F. The next morning, it is 60 °F, and the gauge shows 140 psi. What do you do?",
+        "image": {
+          "src": "media/log.svg",
+          "alt": "Pressure tests with nitrogen. A: 150 psi at 70 °F, an hour later 138 psi at 70 °F. B: 150 psi at 70 °F, an hour later 147 psi at 60 °F."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Look for the leak with soap bubbles."
+          },
+          {
+            "id": "b",
+            "text": "Start pumping it empty. The cold did this.",
+            "feedback": "The cold explains only about 3 psi."
+          },
+          {
+            "id": "c",
+            "text": "Raise the pressure to 300 psi.",
+            "feedback": "Never go above the pressure on the label."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How much does the cold explain?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The cold explains about 3 psi of the 10. The rest got out somewhere.",
+        "difficulty": 3.2
+      },
+      "others": [
+        {
+          "id": "which-gas",
+          "type": "choice",
+          "skills": ["practical.climate-systems.refrigerant-rules"],
+          "prompt": "The nitrogen is empty. On the truck, there is a cylinder of oxygen for the torch. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use the oxygen, but only at low pressure.",
+              "feedback": "With oil or refrigerant, it can explode."
+            },
+            {
+              "id": "b",
+              "text": "Use an air compressor.",
+              "feedback": "Compressed air has oxygen in it."
+            },
+            {
+              "id": "c",
+              "text": "Get more nitrogen."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which gases can make a fire stronger?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Oxygen and compressed air can explode with refrigerant and oil. Only an inert gas will do.",
+          "difficulty": 2.7,
+          "sources": ["esco-safety", "achr-leak"]
+        },
+        {
+          "id": "no-regulator",
+          "type": "choice",
+          "skills": ["practical.climate-systems.refrigerant-rules"],
+          "prompt": "The regulator is broken. A helper says: “Open the nitrogen just a tiny bit.” The label of the unit allows 235 psi. Why is this still wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nitrogen burns when it is let out too fast.",
+              "feedback": "Nitrogen does not burn."
+            },
+            {
+              "id": "b",
+              "text": "The cylinder can push up to 2,000 psi."
+            },
+            {
+              "id": "c",
+              "text": "The gauge would show too little.",
+              "feedback": "It would go up to its end."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is behind the valve of the cylinder?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without a regulator, nothing holds back the pressure. In seconds, it can be far above what the unit can take, and something bursts.",
+          "difficulty": 3.7,
+          "sources": ["achr-nitrogen", "esco-safety"]
+        }
+      ]
+    },
+    {
+      "id": "try-steps",
+      "type": "check",
+      "title": "In which order?",
+      "item": {
+        "id": "leak-order",
+        "type": "order",
+        "skills": ["practical.climate-systems.refrigerant-rules"],
+        "prompt": "Refrigerant is low. Put the work in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Recover the refrigerant that is left, and pump the system down."
+          },
+          {
+            "id": "b",
+            "text": "Fill in nitrogen, and find the spot."
+          },
+          {
+            "id": "c",
+            "text": "Let the nitrogen out, and repair the pipe."
+          },
+          {
+            "id": "d",
+            "text": "Test again with nitrogen."
+          },
+          {
+            "id": "e",
+            "text": "Pump the system empty."
+          },
+          {
+            "id": "f",
+            "text": "Fill in new refrigerant by weight."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What has to be out before a flame gets near the pipe?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each step makes the next one safe or useful. A test after the repair costs little. A second repair costs a lot.",
+        "difficulty": 3.2,
+        "sources": ["achr-leak", "esco-cylinder", "esco-safety"]
+      },
+      "others": [
+        {
+          "id": "oily-spot",
+          "type": "choice",
+          "skills": ["practical.climate-systems.refrigerant-rules"],
+          "prompt": "Under one joint, the pipe is greasy and full of dust. All other joints are clean. What does this tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Test this joint first."
+            },
+            {
+              "id": "b",
+              "text": "Someone has painted this joint.",
+              "feedback": "Paint is not greasy."
+            },
+            {
+              "id": "c",
+              "text": "This is where the pipe is coldest.",
+              "feedback": "Then it would be wet, not greasy."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What goes around with the refrigerant?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Oil gets out together with the refrigerant. It is a clue, not yet proof. Soap bubbles can prove it.",
+          "difficulty": 2.7,
+          "sources": ["achr-leak"]
+        },
+        {
+          "id": "vacuum-rises",
+          "type": "choice",
+          "skills": ["practical.climate-systems.refrigerant-rules"],
+          "prompt": "The system is pumped empty, and the pump is closed off. Slowly, the pressure rises again. A helper wants to fill in the refrigerant now. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Yes. The refrigerant will push out the air.”",
+              "feedback": "It would mix with the air and the water."
+            },
+            {
+              "id": "b",
+              "text": "“Yes, but a little more than on the label.”",
+              "feedback": "It would only leak again."
+            },
+            {
+              "id": "c",
+              "text": "“No. First we find out what gets in.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What should a tight system do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A system that does not hold the vacuum still has a leak, or there is still water in it. Fill it only when it holds.",
+          "difficulty": 3.7,
+          "sources": ["esco-cylinder"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You know how to find a leak. In “By the book”, you learn what the law asks of you."
+    }
+  ]
+}

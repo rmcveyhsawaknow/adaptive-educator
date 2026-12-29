@@ -1,0 +1,440 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-room-that-stays-warm",
+  "minutes": 24,
+  "title": "The room that stays warm",
+  "summary": "Follow the heat through a cooling system. Then find two faults, one after the other, and prove that it cools again.",
+  "sources": ["psu", "lowes", "handyman", "epa-cert", "achr-coil", "achr-filter"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.matter.states", "practical.safety.lockout", "practical.tools.troubleshoot"],
+  "difficulty": 1,
+  "goal": "The room is at 80 °F, and the cooling does not keep up. *Two* things are wrong. The numbers for this bench are:\n\n- *No fault:* 120 and 340 psi, air out at 60 °F.\n- *Dirty outdoor coil:* 135 and 460 psi, 66 °F.\n- *Full filter:* 95 and 300 psi, 52 °F.\n- *Low refrigerant:* 85 and 260 psi, 70 °F.\n\nWhen two faults come together, the numbers fit no row. The large cooling system on its own stand is there to be looked at.\n\n1. *Look.* Cut the large model open, and find where the pressure drops. Then set the step in which heat leaves the house.\n2. *Measure.* Glasses and gloves on. Set the thermostat to 70. Measure the air, and then both pressures.\n3. *Outdoors.* Cut off the power, look if the unit stands still, clean the fins, and measure again.\n4. *Indoors.* Stop the fan, put in the new filter, and measure again.\n\nOn a real unit, you first shut it down at the thermostat. Then you cut it off, lock it, and try to start it. Only a certified technician puts gauges on. After you switch the cooling off, it stays off for at least five minutes. This bench skips all that.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Large cooling system",
+      "equipment": "study-model",
+      "model": "cooling-loop"
+    },
+    {
+      "id": "outdoor-unit",
+      "name": "Outdoor unit",
+      "equipment": "condenser",
+      "values": {
+        "dirty-coil": 1
+      }
+    },
+    {
+      "id": "indoor-unit",
+      "name": "Indoor unit",
+      "equipment": "air-handler",
+      "values": {
+        "blocked-filter": 1
+      }
+    },
+    {
+      "id": "wall-dial",
+      "name": "Thermostat",
+      "equipment": "thermostat"
+    },
+    {
+      "id": "power-box",
+      "name": "Cut-off switch",
+      "equipment": "cut-off"
+    },
+    {
+      "id": "glasses",
+      "name": "Safety glasses",
+      "equipment": "safety-glasses"
+    },
+    {
+      "id": "gloves",
+      "name": "Work gloves",
+      "equipment": "work-gloves"
+    },
+    {
+      "id": "gauges",
+      "name": "Gauge set",
+      "equipment": "gauge-set"
+    },
+    {
+      "id": "probe",
+      "name": "Air thermometer",
+      "equipment": "air-thermometer"
+    },
+    {
+      "id": "brush",
+      "name": "Fin brush",
+      "equipment": "coil-brush"
+    },
+    {
+      "id": "new-filter",
+      "name": "New air filter",
+      "equipment": "air-filter"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look-inside",
+      "title": "The large cooling system",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-model",
+          "instruction": "Set the view of the large cooling system to cut open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Choose the view that takes the front half away."
+        },
+        {
+          "id": "find-valve",
+          "instruction": "Look closely at the part where the pressure drops.",
+          "action": "inspect",
+          "target": "model-valve",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is a narrow part of brass, near the indoor unit.",
+          "feedback": "Which part is so narrow that the liquid has to squeeze through?",
+          "find": true
+        },
+        {
+          "id": "heat-out",
+          "instruction": "Set the step in which heat leaves the house.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "The gas turns into a liquid outdoors.",
+          "feedback": "In which step does the outdoor air get warmer?"
+        }
+      ]
+    },
+    {
+      "id": "measure",
+      "title": "Measure first",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "glasses-on",
+          "instruction": "Put on the safety glasses.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They hang at the gear wall."
+        },
+        {
+          "id": "gloves-on",
+          "instruction": "Put on the work gloves.",
+          "action": "wear",
+          "target": "gloves",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are at the gear wall, too."
+        },
+        {
+          "id": "ask-cool",
+          "instruction": "Set the thermostat to 70 °F.",
+          "action": "set",
+          "target": "wall-dial",
+          "check": {
+            "type": "range",
+            "property": "cool-to",
+            "min": 70,
+            "max": 70,
+            "unit": "°F"
+          },
+          "hint": "It hangs on the wall. The unit has to run all the time while you measure.",
+          "feedback": "Set it to 70 °F."
+        },
+        {
+          "id": "air-first",
+          "instruction": "Measure the air at the indoor unit.",
+          "action": "measure",
+          "target": "indoor-unit",
+          "with": "probe",
+          "check": {
+            "type": "range",
+            "property": "air-out",
+            "min": 58,
+            "max": 58,
+            "unit": "°F"
+          },
+          "hint": "Use the air thermometer.",
+          "feedback": "The air should come out at 58 °F now. Do the thermostat and the cut-off let the unit run?"
+        },
+        {
+          "id": "gauges-first",
+          "instruction": "Measure both pressures at the outdoor unit.",
+          "action": "measure",
+          "target": "outdoor-unit",
+          "with": "gauges",
+          "check": {
+            "type": "range",
+            "property": "high-side",
+            "min": 420,
+            "max": 420,
+            "unit": "psi"
+          },
+          "hint": "Use the gauge set. Which side is far from normal?",
+          "feedback": "The unit has to run while you measure."
+        }
+      ]
+    },
+    {
+      "id": "outdoors",
+      "title": "Outdoors",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-power",
+          "instruction": "Switch off the cut-off switch.",
+          "action": "switch-off",
+          "target": "power-box",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is the gray box above the outdoor unit."
+        },
+        {
+          "id": "see-still",
+          "instruction": "Look closely at the outdoor unit. Does it stand still?",
+          "action": "inspect",
+          "target": "outdoor-unit",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the fan on top."
+        },
+        {
+          "id": "brush-fins",
+          "instruction": "Clean the fins with the fin brush.",
+          "action": "use",
+          "target": "outdoor-unit",
+          "with": "brush",
+          "check": {
+            "type": "equals",
+            "property": "dirty-coil",
+            "value": 0
+          },
+          "hint": "The brush is soft and wide.",
+          "feedback": "There is still dust on the fins."
+        },
+        {
+          "id": "power-back",
+          "instruction": "Switch on the cut-off switch again.",
+          "action": "switch-on",
+          "target": "power-box",
+          "check": {
+            "type": "done"
+          },
+          "hint": "First your hands are away from the unit. Then the power comes back."
+        },
+        {
+          "id": "gauges-second",
+          "instruction": "Measure both pressures once more.",
+          "action": "measure",
+          "target": "outdoor-unit",
+          "with": "gauges",
+          "check": {
+            "type": "range",
+            "property": "high-side",
+            "min": 300,
+            "max": 300,
+            "unit": "psi"
+          },
+          "hint": "Which row do the numbers fit now?",
+          "feedback": "Are the fins clean, and does the unit run?"
+        }
+      ]
+    },
+    {
+      "id": "indoors",
+      "title": "Indoors",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "stop-fan",
+          "instruction": "Set the thermostat to 85 °F, so that the indoor fan stops.",
+          "action": "set",
+          "target": "wall-dial",
+          "check": {
+            "type": "range",
+            "property": "cool-to",
+            "min": 85,
+            "max": 85,
+            "unit": "°F"
+          },
+          "hint": "85 is higher than the room.",
+          "feedback": "Set it to 85 °F."
+        },
+        {
+          "id": "change-filter",
+          "instruction": "Put the new air filter into the indoor unit.",
+          "action": "place",
+          "target": "new-filter",
+          "to": "indoor-unit",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It goes into the opening near the floor."
+        },
+        {
+          "id": "cool-again",
+          "instruction": "Set the thermostat back to 70 °F.",
+          "action": "set",
+          "target": "wall-dial",
+          "check": {
+            "type": "range",
+            "property": "cool-to",
+            "min": 70,
+            "max": 70,
+            "unit": "°F"
+          },
+          "hint": "Now it asks for cool air again.",
+          "feedback": "Set it to 70 °F."
+        },
+        {
+          "id": "air-last",
+          "instruction": "Measure the air at the indoor unit again.",
+          "action": "measure",
+          "target": "indoor-unit",
+          "with": "probe",
+          "check": {
+            "type": "range",
+            "property": "air-out",
+            "min": 60,
+            "max": 60,
+            "unit": "°F"
+          },
+          "hint": "Compare it with the row for no fault.",
+          "feedback": "The air should come out at 60 °F when nothing is wrong."
+        },
+        {
+          "id": "gauges-last",
+          "instruction": "Measure both pressures a last time.",
+          "action": "measure",
+          "target": "outdoor-unit",
+          "with": "gauges",
+          "check": {
+            "type": "range",
+            "property": "high-side",
+            "min": 340,
+            "max": 340,
+            "unit": "psi"
+          },
+          "hint": "Without this, you do not know if both faults are gone.",
+          "feedback": "Without a fault, the high side is at 340 psi."
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "no-glasses",
+      "name": "Working at the outdoor unit without safety glasses",
+      "severity": "danger",
+      "teaching": "Dust and refrigerant can get into your eyes. Put on your safety glasses first.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "gauges-first"
+      },
+      "sources": ["lowes", "canutec"]
+    },
+    {
+      "id": "no-gloves",
+      "name": "Working at the outdoor unit without gloves",
+      "severity": "danger",
+      "teaching": "The fins have sharp edges. Put on your work gloves first. They do not protect you from refrigerant that sprays out.",
+      "rule": {
+        "type": "require-before",
+        "step": "gloves-on",
+        "before": "gauges-first"
+      },
+      "sources": ["lowes"]
+    },
+    {
+      "id": "no-glasses-brush",
+      "name": "Brushing the fins without safety glasses",
+      "severity": "danger",
+      "teaching": "Dust and bits of leaves fly out of the fins. Put on your safety glasses first.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "brush-fins"
+      },
+      "sources": ["lowes"]
+    },
+    {
+      "id": "no-gloves-brush",
+      "name": "Brushing the fins without gloves",
+      "severity": "danger",
+      "teaching": "The fins have sharp edges. Put on your work gloves first.",
+      "rule": {
+        "type": "require-before",
+        "step": "gloves-on",
+        "before": "brush-fins"
+      },
+      "sources": ["lowes"]
+    },
+    {
+      "id": "power-on",
+      "name": "Cleaning the outdoor unit with the power on",
+      "severity": "danger",
+      "teaching": "The fan can start by itself, and there are 240 volts inside. Switch off the cut-off first.",
+      "rule": {
+        "type": "require-before",
+        "step": "cut-power",
+        "before": "brush-fins"
+      },
+      "sources": ["lowes", "handyman", "osha-3120"]
+    },
+    {
+      "id": "not-checked",
+      "name": "Cleaning before you know that it stands still",
+      "severity": "danger",
+      "teaching": "Look first if the fan has stopped. Only then may a hand come near.",
+      "rule": {
+        "type": "require-before",
+        "step": "see-still",
+        "before": "brush-fins"
+      },
+      "sources": ["osha-3120"]
+    },
+    {
+      "id": "fan-runs",
+      "name": "Opening the filter slot while the fan runs",
+      "severity": "caution",
+      "teaching": "The indoor fan pulls in dust and loose things. Stop it at the thermostat first. On a real unit, cut its power as well.",
+      "rule": {
+        "type": "require-before",
+        "step": "stop-fan",
+        "before": "change-filter"
+      },
+      "sources": ["handyman"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.4,
+      "order": 0.25,
+      "safety": 0.35,
+      "time": 0
+    },
+    "targetMinutes": 24,
+    "passScore": 0.75
+  }
+}

@@ -1,6 +1,8 @@
 // Shapes and small steps that many scripts of study models need. Lengths in meters.
 import {
   BoxGeometry,
+  BufferAttribute,
+  BufferGeometry,
   CatmullRomCurve3,
   CylinderGeometry,
   ExtrudeGeometry,
@@ -10,7 +12,6 @@ import {
   TubeGeometry,
   Vector2,
   Vector3,
-  type BufferGeometry,
 } from 'three'
 import type { Surface } from '../../src/env/study/finish.ts'
 import type { Body, Piece, Pose, Tier } from './kit.ts'
@@ -84,7 +85,45 @@ export function workshop(tier: Tier) {
     shape.absarc(-w + r, -h + r, r, PI, 1.5 * PI)
     return extruded(shape, z, Math.min(round, z / 2) * 0.5, by(2, 4, 6))
   }
-  return { by, bodies, body, extruded, lathe, bar, tube, block }
+  /** A pipe along a flat line. With an inside radius of 0 it is a solid rod. */
+  const pipe = (
+    line: readonly (readonly [number, number])[],
+    inner: number,
+    outer: number,
+    sides = by(10, 18, 28),
+  ) => {
+    const rings = line.map((spot, i) => {
+      const [a, b] = [line[Math.max(0, i - 1)]!, line[Math.min(line.length - 1, i + 1)]!]
+      const length = Math.hypot(b[0] - a[0], b[1] - a[1])
+      const across = [(b[1] - a[1]) / length, -(b[0] - a[0]) / length]
+      return (radius: number, k: number) => {
+        const at = (k / sides) * 2 * PI
+        return [
+          spot[0] + across[0]! * radius * Math.cos(at),
+          spot[1] + across[1]! * radius * Math.cos(at),
+          radius * Math.sin(at),
+        ]
+      }
+    })
+    const places: number[] = []
+    const quad = (a: number[], b: number[], c: number[], d: number[]) =>
+      places.push(...a, ...c, ...b, ...a, ...d, ...c)
+    for (let k = 0; k < sides; k++) {
+      for (let i = 0; i + 1 < rings.length; i++) {
+        const [p, q] = [rings[i]!, rings[i + 1]!]
+        quad(p(outer, k), p(outer, k + 1), q(outer, k + 1), q(outer, k))
+        if (inner) quad(p(inner, k + 1), p(inner, k), q(inner, k), q(inner, k + 1))
+      }
+      const [first, last] = [rings[0]!, rings.at(-1)!]
+      quad(first(inner, k), first(inner, k + 1), first(outer, k + 1), first(outer, k))
+      quad(last(inner, k + 1), last(inner, k), last(outer, k), last(outer, k + 1))
+    }
+    const made = new BufferGeometry()
+    made.setAttribute('position', new BufferAttribute(new Float32Array(places), 3))
+    made.computeVertexNormals()
+    return made
+  }
+  return { by, bodies, body, extruded, lathe, bar, tube, block, pipe }
 }
 
 export const smoothPath = (points: readonly Point[], closed = false) =>

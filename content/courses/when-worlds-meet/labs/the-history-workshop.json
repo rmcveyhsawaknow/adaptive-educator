@@ -1,14 +1,24 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "the-history-workshop",
-  "minutes": 20,
+  "minutes": 23,
   "title": "The history workshop",
-  "summary": "Lay events on a timeline, compare two accounts of one meeting, and sort causes and effects.",
+  "summary": "Lay events on a timeline, compare two accounts, sort causes and effects, and find out what connects two events.",
   "place": {
     "variant": "when-worlds-meet",
     "bay": "one-lifetime"
   },
-  "sources": ["aha-cortes", "aha-mexica", "whe-fall"],
+  "sources": [
+    "aha-cortes",
+    "aha-mexica",
+    "whe-fall",
+    "hist-ships",
+    "imlach",
+    "fm-isabela",
+    "cc-journal",
+    "nmai-taino",
+    "ah-navidad"
+  ],
   "guidance": ["guided", "hinted", "independent"],
   "skills": [
     "social-studies.history.connect-events",
@@ -16,7 +26,7 @@
     "social-studies.history.causes-effects"
   ],
   "difficulty": 1,
-  "goal": "Do parts 1 to 3 in order.\n\n1. Lay the six event cards on the timeline, from the earliest on the left to the latest on the right. Then press Check. No card shows a year, so think of what you have learned.\n2. Read two accounts of the meeting in 1519, retold in short sentences.\n\n   *Account 1, the letter of Cortés:* “I got off my horse and wanted to embrace him. Two lords stopped me, so that I should not touch him. I gave him a necklace of pearls and glass. He gave me two necklaces with golden shrimp. Then he took me by the hand and led me into a large room.”\n\n   *Account 2, the codex of the Nahua writers:* “Moctezuma gave the captain flowers. He put necklaces of gold on him. He welcomed him. Marina put his words into Spanish. Then Cortés took Moctezuma by the hand.”\n\n   Who tells what? Put each card on the chart “Only the letter”, “Only the codex” or “Both”.\n3. Tenochtitlan fell in 1521. Which cards are causes, and which are effects? Put each one on its chart.",
+  "goal": "Do parts 1 to 4 in order.\n\n1. Lay the six event cards on the timeline, from the earliest on the left to the latest on the right. Then press Check. No card shows a year, so think of what you have learned.\n2. Read two accounts of the meeting in 1519, retold in short sentences.\n\n   *Account 1, the letter of Cortés:* “I got off my horse and wanted to embrace him. Two lords stopped me, so that I should not touch him. I gave him a necklace of pearls and glass. He gave me two necklaces with golden shrimp. Then he took me by the hand and led me into a large room.”\n\n   *Account 2, the codex of the Nahua writers:* “Moctezuma gave the captain flowers. He put necklaces of gold on him. He welcomed him. Marina put his words into Spanish. Then Cortés took Moctezuma by the hand.”\n\n   Who tells what? Put each card on the chart “Only the letter”, “Only the codex” or “Both”.\n3. Tenochtitlan fell in 1521. Which cards are causes, and which are effects? Put each one on its chart.\n4. In March 1493, the *Niña* came back to Spain. Later that year, 17 ships left Spain for the Caribbean. Go to the caravel on its own stand. Set the step in which the news was almost lost. Look closely at the thing that was to save the news. Then find the card that shows a real link between the two events. Put it on the chart “Why the two events are connected”. One card is left over.",
   "materials": [
     {
       "id": "line",
@@ -145,6 +155,27 @@
       "id": "c-ruins",
       "name": "Mexico City is built on the ruins",
       "equipment": "card"
+    },
+    {
+      "id": "link-chart",
+      "name": "Chart “Why the two events are connected”",
+      "equipment": "chart"
+    },
+    {
+      "id": "k-news",
+      "name": "Card “The news of the islands came to Spain”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-year",
+      "name": "Card “Both took place in 1493”",
+      "equipment": "card"
+    },
+    {
+      "id": "nina-ship",
+      "name": "Caravel Niña",
+      "equipment": "study-model",
+      "model": "caravel-nina"
     }
   ],
   "stages": [
@@ -316,6 +347,49 @@
           "find": true
         }
       ]
+    },
+    {
+      "id": "link-stage",
+      "title": "Contemporary or connected?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "nina-step",
+          "instruction": "Set the step in which the news was almost lost.",
+          "action": "set",
+          "target": "nina-ship",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "Read the text of each step. In which one is the ship in danger?",
+          "feedback": "Is the ship in danger in this step?"
+        },
+        {
+          "id": "nina-news",
+          "instruction": "Look closely at the thing that was to save the news.",
+          "action": "inspect",
+          "target": "nina-ship-report-barrel",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It stands on the small deck at the back of the ship.",
+          "find": true
+        },
+        {
+          "id": "put-link",
+          "instruction": "Put the card that shows a real link on the chart about the two events.",
+          "action": "place",
+          "target": "k-news",
+          "to": "link-chart",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What traveled from the first event to the second one?",
+          "feedback": "This is true, but it only shows that the events are contemporary. What traveled?"
+        }
+      ]
     }
   ],
   "hazards": [],
@@ -326,7 +400,7 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 20,
+    "targetMinutes": 23,
     "passScore": 0.7
   }
 }
