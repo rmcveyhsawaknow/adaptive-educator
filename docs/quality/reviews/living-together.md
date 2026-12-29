@@ -1,7 +1,7 @@
 # Review of Living together
 
 - Verdict: passed
-- Fingerprint: 55b25532ac5a9bf5
+- Fingerprint: b34710c1e3c627a0
 - Reviewed: 2026-12-29
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,4 +33,4 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
+- 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#886](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/886)): the lab `earn-and-save`, a step on the nickel and the dime, and a question on saving. The changed lessons, the test and the lab were played again. A quarter or a penny on the mat now gets an answer, by keyboard in flat view and in 3D. Facts, answers and pictures of the changed parts were checked again. Can wait: Step `coins` says "In the lab, you use real coins". They are only pictures of real coins on a screen.

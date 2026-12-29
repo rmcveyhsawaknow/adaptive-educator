@@ -1,7 +1,7 @@
 # Review of Push, pull and sound
 
 - Verdict: passed
-- Fingerprint: fdd64f41ef4a0ea2
+- Fingerprint: 2bd612cd019e5c93
 - Reviewed: 2026-12-29
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not a trades course. The home activities were [approved by Ryan](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/234#issuecomment-8168618267) with the [safety list for the home activities](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/232#issuecomment-8168594059)
@@ -37,4 +37,4 @@ The [first review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/2
 
 ## Later changes
 
-None.
+- 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#885](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/885)): the boxes now stand on ice, and the worked example on the drum. The changed lessons and the test were played again, by keyboard in flat view and in 3D. Facts, answers and pictures of the changed parts were checked again.
