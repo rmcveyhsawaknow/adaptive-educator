@@ -92,20 +92,29 @@ No nurse, doctor or anatomy teacher has looked at it.
 
 This follows [the art direction](../design/art-direction.md#bodies-and-people).
 
-| Grade band           | From this body                | Needed first                                                   |
-| -------------------- | ----------------------------- | -------------------------------------------------------------- |
-| K to 2               | The dressed body from outside | A copy without the other views                                 |
-| 3 to 5               | The same, and the bones       | A copy with bones only. The view Muscles is for grade 6 and up |
-| 6 and up, and adults | All five views                | The review of the model                                        |
+| Grade band           | Model            | What it shows                                                                     |
+| -------------------- | ---------------- | --------------------------------------------------------------------------------- |
+| K to 2               | None yet         | See below                                                                         |
+| 3 to 5               | `body-and-bones` | The dressed body and its bones, in shorter and plainer words. No muscles anywhere |
+| 6 and up, and adults | `human-body`     | All five views                                                                    |
 
-The model has one set of views for everyone, so a course for younger learners must not use `human-body` as it is.
+A model has one set of views and texts for everyone, so a course for grades 3 to 5 must use `body-and-bones`. Neither model has had its review ([#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141)), so a course that uses one cannot be published yet.
+
+**`body-and-bones`** ([#1137](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1137)) is made by `art/study/body-and-bones.ts` from the same `human-body.bin.gz`. Without the muscles there is room for finer bones on slow devices, and three more parts can be told apart: the breastbone with its cartilage, the collarbones and the shoulder blades. It has 19 parts and draw calls.
+
+| Tier   | Download | Triangles |
+| ------ | -------- | --------- |
+| Low    | 107 KB   | 9,932     |
+| Medium | 589 KB   | 58,030    |
+| High   | 1,551 KB | 154,436   |
+
+**No model for K to 2, on purpose.** Every study model has the views Transparent and Cut open. A dressed body alone would be empty in both, and a body with bones would show more than the art direction allows at this age. No course for K to 2 has the body as its subject either. When one is written, its model needs parts that a child can name, such as head, elbow and knee, and the app needs a way to offer the complete view only.
 
 ## Next steps
 
-1. [#1137](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1137): a skeleton and an outside view for younger learners
-2. [#1138](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1138): show a muscle pair at work
-3. [#1139](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1139): organs as a layer, from the same source
-4. [#1140](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1140): a second body, of a woman
-5. [#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141): Review the study model human-body, with someone who teaches or works with anatomy
+1. [#1138](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1138): show a muscle pair at work
+2. [#1139](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1139): organs as a layer, from the same source
+3. [#1140](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1140): a second body, of a woman
+4. [#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141): review both models, with someone who teaches or works with anatomy
 
 The choice of one fixed person, dressed, without camera or editor, was made in the plan. A body that shows reproductive organs still needs the owner's decision.

@@ -115,7 +115,7 @@ function lighter(mesh: Mesh, share: number): Mesh {
 }
 
 /** How much of the stored detail each tier has. The skin needs the most, or what lies right below it shows through. */
-const SHARES = {
+export const SHARES = {
   low: { skin: 0.06, head: 0.12, clothes: 0.04, small: 0.05, inside: 0.0166, bone: 60, muscle: 225 },
   medium: { skin: 0.32, head: 0.5, clothes: 0.3, small: 0.4, inside: 0.19, bone: 0, muscle: 0 },
   high: { skin: 1, head: 1, clothes: 1, small: 1, inside: 1, bone: 0, muscle: 0 },
@@ -200,12 +200,24 @@ const TENDONS: Record<string, number> = {
   'foot-muscles': 0.16,
 }
 
-export function build(tier: Tier): StudySource {
-  const share = SHARES[tier]
+/** How much of the stored detail a model takes, and which parts. */
+export interface Choice {
+  share: (typeof SHARES)[Tier]
+  /** All stored parts unless given. */
+  parts?: readonly string[]
+  /** How many times more detail a part gets. */
+  finer?: Readonly<Record<string, number>>
+}
+
+export function build(
+  tier: Tier,
+  { share, parts, finer = {} }: Choice = { share: SHARES[tier] },
+): StudySource {
   // Large pieces keep a larger share, or a thighbone would have as few triangles as a fingertip.
   // Thin sheets need more, or their two sides pass through each other and they get holes.
   const inside = ({ index }: Mesh, part: string) =>
     share.inside *
+    (finer[part] ?? 1) *
     (['belly-muscles', 'broad-back-muscles'].includes(part) ? 2.5 : 1) *
     Math.min(4, (index.length / 1800) ** 0.6)
   // The light copy goes without the smallest pieces, such as some teeth and the slips of the back muscles.
@@ -215,7 +227,7 @@ export function build(tier: Tier): StudySource {
       .filter(({ index }, i) => i < 6 || index.length / 3 >= least)
   const shapes = stored()
   const bodies = [...shapes.keys()]
-    .filter((part) => part !== 'irises')
+    .filter((part) => part !== 'irises' && (!parts || parts.includes(part)))
     .map((part): Body => {
       const made: Body = { part, name: part, pieces: [] }
       const add = (mesh: Mesh, surface: Surface, color: number, tint?: Body['pieces'][number]['tint']) =>
