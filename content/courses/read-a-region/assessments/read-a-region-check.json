@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "read-a-region-check",
-  "minutes": 42,
+  "minutes": 46,
   "title": "Show what you can do",
-  "summary": "Nineteen questions about maps, people and place, decisions and links, and two tasks: layers at new places, and the soil under the grass.",
+  "summary": "Twenty questions about maps, people and place, decisions and links, and two tasks: layers at new places, and the story of a slope.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -37,33 +37,42 @@
   "items": [
     {
       "id": "check-plan",
-      "type": "choice",
+      "type": "multi",
       "skills": ["geography.maps.explain-region"],
-      "prompt": "A map should answer: “Where do elephants cross roads most often?” Which layers does it need?",
+      "prompt": "A map should answer: “Where do elephants cross roads most often?” Which layers does it need? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "Roads and road signs",
-          "feedback": "You see where cars are, but not where elephants walk."
+          "text": "Roads"
         },
         {
           "id": "b",
-          "text": "Elephants, lions and zebras",
-          "feedback": "You see animals, but not where they meet cars."
+          "text": "Languages",
+          "feedback": "They matter to people, but do they show a crossing?"
         },
         {
           "id": "c",
-          "text": "Roads and the paths of elephants"
+          "text": "Paths of elephants"
+        },
+        {
+          "id": "d",
+          "text": "Time zones",
+          "feedback": "They don’t show where elephants walk."
+        },
+        {
+          "id": "e",
+          "text": "Schools",
+          "feedback": "They don’t show where elephants walk."
         }
       ],
-      "answer": "c",
+      "answers": ["a", "c"],
       "hints": [
         {
           "text": "What meets at a crossing?",
           "cost": 0.25
         }
       ],
-      "explanation": "A crossing is where the two layers meet.",
+      "explanation": "A crossing is where these two layers meet.",
       "difficulty": 1.5
     },
     {
@@ -101,31 +110,31 @@
       "id": "check-layers",
       "type": "choice",
       "skills": ["geography.maps.explain-region"],
-      "prompt": "On a hill, it has rained well for six years, but satellites see hardly any plants. What is the best next step?",
+      "prompt": "For ten years, a valley has been getting less green. One group blames the weather, another one blames new pumps upstream. Which layer helps most to decide?",
       "options": [
         {
           "id": "a",
-          "text": "Report that the hill is a desert now.",
-          "feedback": "It may be so. But are there other reasons?"
+          "text": "The borders of the valley",
+          "feedback": "They don’t change with the weather or the pumps."
         },
         {
           "id": "b",
-          "text": "Send somebody to look at the ground."
+          "text": "Rain in each of the ten years"
         },
         {
           "id": "c",
-          "text": "Wait until it rains.",
-          "feedback": "It has rained for six years."
+          "text": "The number of cars in the valley",
+          "feedback": "Neither group says anything about cars."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "Which reasons can’t you see on the map?",
+          "text": "What must be true if the first group is right?",
           "cost": 0.25
         }
       ],
-      "explanation": "The layers don’t match, so something else is at work: lost soil, rock or a new parking lot. Only a closer look can tell.",
+      "explanation": "If the rain has stayed the same, the weather can’t be the reason. If it has dropped, the first group may be right.",
       "difficulty": 2.0
     },
     {
@@ -171,7 +180,7 @@
       "explanation": "The center of Australia is dry and has no large city near it. The Indus valley is dry, too, but many large cities lie around it. The Indus river waters the fields there, as the Nile does in Egypt. The Amazon forest is tropical, with few large cities.",
       "difficulty": 2.0,
       "points": 2,
-      "goal": "Three pins are on the globe. Set the globe to show climates, and look closely at each pin. Then set it to show large cities, press Check, and look at the pins again. Put the card “dry, more than 10 large cities” on the chart of its place. Last, one layer could explain this place. Put its card on the chart “Add this layer”.",
+      "goal": "Three pins are on the globe. Set the globe to show climates, and look closely at each pin. Then set it to show large cities, press Check, and look at the pins again. Put the card “dry, more than 10 large cities” on the chart of its place. So many people need food. Last, choose the layer that shows how fields can get water in this dry place. Put its card on the chart “Add this layer”.",
       "materials": [
         {
           "id": "globe",
@@ -241,8 +250,13 @@
           "equipment": "card"
         },
         {
-          "id": "g-flags",
-          "name": "Card: Flags",
+          "id": "g-height",
+          "name": "Card: Height of the land",
+          "equipment": "card"
+        },
+        {
+          "id": "g-lang",
+          "name": "Card: Languages",
           "equipment": "card"
         }
       ],
@@ -287,7 +301,7 @@
             },
             {
               "id": "t-layer",
-              "instruction": "Put the card of the layer that could explain it on the chart “Add this layer”.",
+              "instruction": "Put the card of the layer that shows how fields can get water there on the chart “Add this layer”.",
               "action": "place",
               "target": "g-river",
               "to": "g-add",
@@ -305,33 +319,33 @@
     },
     {
       "id": "check-variability",
-      "type": "choice",
+      "type": "match",
       "skills": ["geography.environment.two-way-change"],
-      "prompt": "Which record shows long-term climate variability?",
-      "options": [
+      "prompt": "A large grain region gets less rain for thirty years. Match each result with its scale.",
+      "pairs": [
         {
-          "id": "a",
-          "text": "Today is colder than yesterday.",
-          "feedback": "That is weather."
+          "id": "p1",
+          "left": "One village digs a deeper well.",
+          "right": "local"
         },
         {
-          "id": "b",
-          "text": "Each winter is colder than the summer before it.",
-          "feedback": "That is a season."
+          "id": "p2",
+          "left": "People from five neighbor countries move to the coast.",
+          "right": "regional"
         },
         {
-          "id": "c",
-          "text": "For thirty years, most years were wet."
+          "id": "p3",
+          "left": "Bread costs more on several continents.",
+          "right": "global"
         }
       ],
-      "answer": "c",
       "hints": [
         {
-          "text": "Which one is about decades?",
+          "text": "How far away is each result felt?",
           "cost": 0.25
         }
       ],
-      "explanation": "It is about many years in a row.",
+      "explanation": "The same dry decades reach a village, a group of countries and the world market.",
       "difficulty": 1.5
     },
     {
@@ -463,17 +477,50 @@
       "id": "check-soil",
       "type": "task",
       "skills": ["geography.environment.two-way-change"],
-      "prompt": "Show in the soil why grass matters, with no hints.",
-      "explanation": "Grass covers the ground and slows the rain, so that more of it can soak in. The roots hold the topsoil. When grass is gone, wind and water can take the soil away, and the farms suffer.",
+      "prompt": "Show how farmers and soil change each other, with no hints.",
+      "explanation": "Grass covers the ground and slows the rain, so that more of it can soak in. The roots hold the topsoil. When people plow it up, water can take the soil away. Then the harvest shrinks, and people have to react.",
       "difficulty": 2.0,
-      "points": 1,
-      "goal": "A new farmer asks: “Why should I leave grass on the slope?” Set the view of the soil profile to transparent. Look closely at the part that slows the rain down before it reaches the ground. Then set the step in which the roots take up water after the rain.",
+      "points": 2,
+      "goal": "A new farmer asks: “Why should I leave grass on the slope?” Set the view of the soil profile to transparent. Look closely at the part that slows the rain down before it reaches the ground. Then put the three cards on the charts “First”, “Then” and “Last”, so that they tell what happens to a slope, and how the farmers answer.",
       "materials": [
         {
           "id": "soil",
           "name": "Soil profile",
           "equipment": "study-model",
           "model": "soil-profile"
+        },
+        {
+          "id": "o-first",
+          "name": "Chart “First”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "o-then",
+          "name": "Chart “Then”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "o-last",
+          "name": "Chart “Last”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "o-plant",
+          "name": "Card: Farmers plant grass again",
+          "equipment": "card"
+        },
+        {
+          "id": "o-plow",
+          "name": "Card: Farmers plow up the grass",
+          "equipment": "card"
+        },
+        {
+          "id": "o-wash",
+          "name": "Card: Rain washes the topsoil away",
+          "equipment": "card"
         }
       ],
       "stages": [
@@ -503,18 +550,52 @@
                 "type": "done"
               },
               "feedback": "It stands above the ground."
-            },
+            }
+          ]
+        },
+        {
+          "id": "soil-story",
+          "title": "Tell it",
+          "ordered": false,
+          "steps": [
             {
-              "id": "t-roots",
-              "instruction": "Set the step in which the roots take up water after the rain.",
-              "action": "set",
-              "target": "soil",
+              "id": "t-plow",
+              "instruction": "Put the card with the first event on the chart “First”.",
+              "action": "place",
+              "target": "o-plow",
+              "to": "o-first",
               "check": {
                 "type": "equals",
-                "property": "step",
-                "value": 4
+                "property": "placed",
+                "value": 1
               },
-              "feedback": "The rain is over in this step."
+              "feedback": "What holds the soil at the beginning?"
+            },
+            {
+              "id": "t-wash",
+              "instruction": "Put the card with the next event on the chart “Then”.",
+              "action": "place",
+              "target": "o-wash",
+              "to": "o-then",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "When can the rain take the soil?"
+            },
+            {
+              "id": "t-plant",
+              "instruction": "Put the card with the answer of the farmers on the chart “Last”.",
+              "action": "place",
+              "target": "o-plant",
+              "to": "o-last",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Why would they do this?"
             }
           ]
         }
@@ -600,8 +681,8 @@
         },
         {
           "id": "c",
-          "text": "Farms move into the office towers.",
-          "feedback": "That is not a likely result."
+          "text": "Homes in the center cost much more.",
+          "feedback": "Do more people need to live near the offices now?"
         }
       ],
       "answer": "a",
@@ -622,13 +703,13 @@
       "options": [
         {
           "id": "a",
-          "text": "The color of the road signs",
-          "feedback": "That does not change anybody’s life."
+          "text": "How much time trucks save, too",
+          "feedback": "That is one more gain. What about the costs?"
         },
         {
           "id": "b",
-          "text": "The names of the drivers",
-          "feedback": "It does not matter who they are."
+          "text": "How long the road is",
+          "feedback": "The length does not say who gains or pays."
         },
         {
           "id": "c",
@@ -647,29 +728,34 @@
     },
     {
       "id": "check-share",
-      "type": "numeric",
+      "type": "match",
       "skills": ["geography.movement.decisions-shape-land"],
-      "prompt": "A county had 40,000 hectares of farmland in 1990. Today, it has 30,000. By how many percent did the farmland shrink?",
-      "answer": 25,
-      "unit": "%",
+      "prompt": "A city, its suburbs and the farmland around it get a fast train line. Match each result with its zone.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Offices beside the main station rent out quickly.",
+          "right": "urban"
+        },
+        {
+          "id": "p2",
+          "left": "Families in rows of homes sell their second car.",
+          "right": "suburban"
+        },
+        {
+          "id": "p3",
+          "left": "A village sells a wheat field for a parking lot at the last stop.",
+          "right": "rural"
+        }
+      ],
       "hints": [
         {
-          "text": "Compare the loss with the first number.",
+          "text": "Where are the offices, the rows of homes, the wheat?",
           "cost": 0.25
         }
       ],
-      "explanation": "It lost 10,000 hectares. 10,000 ÷ 40,000 = 0.25, or 25%.",
-      "difficulty": 2.0,
-      "mistakes": [
-        {
-          "answer": 75,
-          "feedback": "This is what is left. How much was lost?"
-        },
-        {
-          "answer": 33,
-          "feedback": "Compare the loss with the number of 1990."
-        }
-      ]
+      "explanation": "One decision changes all three zones, each in its own way.",
+      "difficulty": 2.0
     },
     {
       "id": "check-depend",
@@ -679,7 +765,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Rivia buys all its cobalt from this mine."
+          "text": "Rivia buys all its cobalt there and has no store."
         },
         {
           "id": "b",
@@ -719,8 +805,8 @@
         },
         {
           "id": "c",
-          "text": "One side sends warships.",
-          "feedback": "That makes the conflict worse."
+          "text": "One side sends larger boats to catch more.",
+          "feedback": "What will the other side do?"
         },
         {
           "id": "d",
@@ -739,65 +825,97 @@
     },
     {
       "id": "check-threads",
-      "type": "match",
+      "type": "order",
       "skills": ["geography.regions.links-and-shocks"],
-      "prompt": "A volcano covers an island with ash. Match each result with its thread.",
-      "pairs": [
+      "prompt": "A volcano buries the banana fields of an island. Put the results in order.",
+      "entries": [
         {
-          "id": "p1",
-          "left": "Sugar from the island is missing in shops abroad.",
-          "right": "trade"
+          "id": "e1",
+          "text": "The harvest is lost, and no ships come for bananas."
         },
         {
-          "id": "p2",
-          "left": "The parliament argues about who pays for new homes.",
-          "right": "politics"
+          "id": "e2",
+          "text": "Workers get no pay for months."
         },
         {
-          "id": "p3",
-          "left": "Half of the families go to relatives on the mainland.",
-          "right": "migration"
+          "id": "e3",
+          "text": "Many of them move to relatives abroad and find work."
+        },
+        {
+          "id": "e4",
+          "text": "They send money home, and the island begins to live from it."
         }
       ],
       "hints": [
         {
-          "text": "Is it about goods, decisions or moves?",
+          "text": "What must happen before the workers can send money?",
           "cost": 0.25
         }
       ],
-      "explanation": "Goods, decisions and moves: follow all three.",
+      "explanation": "First trade breaks down, then people move. The move makes a new link between the regions.",
       "difficulty": 1.5
     },
     {
       "id": "check-carry",
       "type": "choice",
       "skills": ["geography.regions.links-and-shocks"],
-      "prompt": "In which place would you expect a new disease *first*?",
+      "prompt": "A war closes a narrow sea route. Many ships with oil used to pass there. What will a far country, which takes no part in the war, most likely feel first?",
       "options": [
         {
           "id": "a",
-          "text": "In a village at the end of a mountain road",
-          "feedback": "Few people from far away come there."
+          "text": "Its own borders will change.",
+          "feedback": "Borders change where the fighting is."
         },
         {
           "id": "b",
-          "text": "In a city with a large airport"
+          "text": "Fuel will cost more there."
         },
         {
           "id": "c",
-          "text": "On a farm between two small towns",
-          "feedback": "Few people from far away come there."
+          "text": "Its people will have to leave their homes.",
+          "feedback": "They flee where the fighting is."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "Where do the most people from far away arrive?",
+          "text": "What linked this country with the sea route?",
           "cost": 0.25
         }
       ],
-      "explanation": "Diseases travel with people, along the links with the most traffic.",
+      "explanation": "A catastrophe made by people travels along trade links, too. Less oil arrives, so the price goes up.",
       "difficulty": 2.0
+    },
+    {
+      "id": "check-local",
+      "type": "choice",
+      "skills": ["geography.regions.links-and-shocks"],
+      "prompt": "Car makers abroad want more lithium. So a company pumps more water from under a dry valley, and farmers there block the road. What explains this conflict best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Demand from far away uses up something scarce here."
+        },
+        {
+          "id": "b",
+          "text": "The farmers have always been against cars.",
+          "feedback": "They block the road because of something else. What do they need?"
+        },
+        {
+          "id": "c",
+          "text": "The two countries have an old quarrel over a border.",
+          "feedback": "Company and farmers are in the same valley."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do both sides need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Global trade brings the wish for lithium, and the valley has little water. The conflict arises *within* one country.",
+      "difficulty": 2.5
     },
     {
       "id": "check-later",

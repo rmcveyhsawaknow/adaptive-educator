@@ -7,7 +7,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["geography.maps.explain-region"],
   "difficulty": 2.0,
-  "goal": "Your question: do large cities stay away from dry land? Do the three parts in order. The globe stands away from the work table, so go back and forth.\n\n1. **Two layers.** Set the globe to show climates, and press Check. Look closely at each of the four pins, and write down its climate. Then set the globe to show large cities, press Check, and look at the four pins again. Each time, the globe says how many large cities are within 1,000 kilometers.\n2. **Read the pattern.** Each of the four cards names a climate and a number of cities. Put it on the chart of its place. Then choose the card with the best conclusion, and put it on the chart “We conclude”.\n3. **The next map.** Cairo does not fit. Which layer do you need to find out why? Put its card on the chart “Add this layer”. Put the card with the best title on the chart “Title of the map”.",
+  "goal": "Your question: do large cities stay away from dry land? Do the three parts in order. The globe stands away from the work table, so go back and forth.\n\n1. **Two layers.** Set the globe to show climates, and press Check. Look closely at each of the four pins, and write down its climate. Then set the globe to show large cities, press Check, and look at the four pins again. Each time, the globe says how many large cities are within 1,000 kilometers.\n2. **Read the pattern.** Each of the four cards names a climate and a number of cities. Put it on the chart of its place. Then choose the card with the best conclusion, and put it on the chart “We conclude”.\n3. **The next map.** One place does not fit the idea that dry land has few cities. Plan a map that shows why. Which layer shows how so many people can get water and food there? Put its card on the chart “Add this layer”. This place gets less than 200 millimeters of rain a year. Its neighbors to the south get up to 2,000. Which groups for a layer of rain show the difference? Put the card on the chart “Groups for rain”. Last, put the card with the best title on the chart “Title of the map”.",
   "materials": [
     {
       "id": "globe",
@@ -125,8 +125,29 @@
       "equipment": "card"
     },
     {
-      "id": "l-time",
-      "name": "Card: Time zones",
+      "id": "l-height",
+      "name": "Card: Height of the land",
+      "equipment": "card"
+    },
+    {
+      "id": "l-lang",
+      "name": "Card: Languages",
+      "equipment": "card"
+    },
+    {
+      "id": "groups",
+      "name": "Chart “Groups for rain”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "g-fine",
+      "name": "Card: 0–200, 200–600, over 600 millimeters",
+      "equipment": "card"
+    },
+    {
+      "id": "g-one",
+      "name": "Card: 0–3,000, over 3,000 millimeters",
       "equipment": "card"
     },
     {
@@ -284,7 +305,7 @@
       "steps": [
         {
           "id": "put-l-river",
-          "instruction": "Which layer could explain Cairo? Put its card on the chart “Add this layer”.",
+          "instruction": "One dry place has many large cities. Which layer shows how people get water and food there? Put its card on the chart “Add this layer”.",
           "action": "place",
           "target": "l-river",
           "to": "add",
@@ -294,7 +315,22 @@
             "value": 1
           },
           "hint": "What do people and fields need in dry land?",
-          "feedback": "Would this layer show something that is special about Cairo?",
+          "feedback": "Would this layer show something that is special about this place?",
+          "find": true
+        },
+        {
+          "id": "put-g-fine",
+          "instruction": "Which groups show that this place is much drier than places to the south? Put the card on the chart “Groups for rain”.",
+          "action": "place",
+          "target": "g-fine",
+          "to": "groups",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "With good groups, the two areas get different colors.",
+          "feedback": "Would 200 and 2,000 millimeters get different colors?",
           "find": true
         },
         {
