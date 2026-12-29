@@ -1,0 +1,299 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "warm-air-on-its-way",
+  "title": "Warm air on its way",
+  "summary": "Fasten, hang and seal a duct, so that the heat gets to the rooms.",
+  "skills": ["practical.heating.ducts"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-handle",
+        "type": "choice",
+        "skills": ["practical.heating.gas-limits"],
+        "prompt": "The handle lies along the gas pipe. What does this mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The valve is closed.",
+            "feedback": "Then it would stand across."
+          },
+          {
+            "id": "b",
+            "text": "The valve is open."
+          },
+          {
+            "id": "c",
+            "text": "The pipe is empty.",
+            "feedback": "You cannot tell this from the handle."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Picture the way of the gas.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Along is open. Across is closed.",
+        "difficulty": 1.2,
+        "sources": ["valve"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The warm attic",
+      "body": "The furnace is new, and the bill is high. Still, the bedroom stays cold. The warm air is there. It just goes somewhere else: into the space above the ceiling, through seams that nobody closed."
+    },
+    {
+      "id": "lost",
+      "type": "text",
+      "title": "One part in four",
+      "body": "In a typical US home, 20 to 30 percent of the air in the ducts gets lost through leaks and bad joints. You pay to heat it, and it never reaches a room.",
+      "sources": ["leaks"]
+    },
+    {
+      "id": "fasten",
+      "type": "text",
+      "title": "Screws hold it",
+      "body": "First the joint has to *hold*. The parts are pushed together and fastened with screws. For a round duct, one US guide asks for at least three, evenly spaced. Tape alone does not hold a duct up.\n\nEdges of sheet metal are sharp. Wear work gloves that a cut edge does not go through, and safety glasses.",
+      "sources": ["fasten"]
+    },
+    {
+      "id": "seal",
+      "type": "text",
+      "title": "Paste or foil, not cloth",
+      "body": "Then the joint has to be *tight*. Two things last:\n\n- **Mastic**: a thick paste. You brush it over the seam. Wide gaps get a strip of mesh in it, too.\n- **Metal foil tape** that is made for ducts. The label says so.\n\nAnd the gray cloth tape that people call “duct tape”? It is not for ducts. Its glue dries out in the heat, and it falls off.",
+      "sources": ["duct-rules", "leaks"]
+    },
+    {
+      "id": "hangers",
+      "type": "image",
+      "title": "Straps carry it",
+      "image": {
+        "src": "media/hangers.svg",
+        "alt": "A long duct hangs from the ceiling on three straps. A seam with screws is in the middle. A line marks the spacing between two straps."
+      },
+      "body": "A long duct sags, and its seams open. So it hangs on **straps**. The *spacing* is the way from one to the next. For flat ducts of common size, a US standard allows 10 feet at most, about 3 meters. Plans and codes can ask for less.",
+      "sources": ["duct-rules"]
+    },
+    {
+      "id": "count",
+      "type": "text",
+      "title": "Count the spaces, then the straps",
+      "body": "How many straps are that? Take a duct that is 24 feet long, with a strap at each end. Divide the length by the largest spacing: 24 ÷ 10 = 2.4. So you need *3* spaces, because 2 would be too long. And 3 spaces have 4 straps."
+    },
+    {
+      "id": "sheet",
+      "type": "text",
+      "title": "From a flat sheet",
+      "body": "To make a duct with four sides, you bend one flat sheet. How wide is the sheet? Go once around the duct, and add the strip for the seam.\n\nSo a duct of 14 by 8 inches needs 14 + 8 + 14 + 8 = 44 inches, and the seam strip."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A furnace sends out 1,200 cubic feet of air each minute. A test shows that 25 percent gets lost. After the seams are sealed, only 4 percent gets lost. How much more air reaches the rooms?",
+      "work": [
+        "Before: 75 percent of 1,200 is 900.",
+        "After: 96 percent of 1,200 is 1,152.",
+        "1,152 − 900 = 252."
+      ],
+      "answer": "252 cubic feet more each minute."
+    },
+    {
+      "id": "try-straps",
+      "type": "check",
+      "title": "Plan the duct",
+      "item": {
+        "id": "straps",
+        "type": "numeric",
+        "skills": ["practical.heating.ducts"],
+        "prompt": "A duct is 34 feet long. It gets a strap at each end, and the spacing may be 10 feet at most. How many straps do you need at least?",
+        "answer": 5,
+        "unit": "straps",
+        "hints": [
+          {
+            "text": "Count the spaces first. Round up.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "34 ÷ 10 = 3.4, so 4 spaces. 4 spaces have 5 straps.",
+        "difficulty": 1.7,
+        "sources": ["duct-rules"],
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "These are the spaces. Count the straps."
+          },
+          {
+            "answer": 3.4,
+            "feedback": "Straps come in whole numbers."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "sheet-wide",
+          "type": "numeric",
+          "skills": ["practical.heating.ducts"],
+          "prompt": "A duct is 16 inches wide and 10 inches high. The seam takes 1 1/2 inches more. How many inches wide must the flat sheet be? Give a decimal number.",
+          "answer": 53.5,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "Go once around the duct.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "16 + 10 + 16 + 10 = 52, and 52 + 1.5 = 53.5.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 27.5,
+              "feedback": "You counted two sides only."
+            },
+            {
+              "answer": 52,
+              "feedback": "You forgot the seam."
+            }
+          ]
+        },
+        {
+          "id": "sag",
+          "type": "choice",
+          "skills": ["practical.heating.ducts"],
+          "prompt": "A long duct has no straps in the middle. What happens to its seams?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They get tighter.",
+              "feedback": "The weight pulls them apart."
+            },
+            {
+              "id": "b",
+              "text": "Nothing, the screws hold all.",
+              "feedback": "The duct bends between its ends."
+            },
+            {
+              "id": "c",
+              "text": "They open."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which way does the weight pull?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The duct sags, and air gets out at the seams.",
+          "difficulty": 1.2,
+          "sources": ["duct-rules"]
+        }
+      ]
+    },
+    {
+      "id": "try-seal",
+      "type": "check",
+      "title": "Hold and seal",
+      "item": {
+        "id": "cloth",
+        "type": "choice",
+        "skills": ["practical.heating.ducts"],
+        "prompt": "Which one is wrong for a seam in a warm duct?",
+        "options": [
+          {
+            "id": "a",
+            "text": "mastic",
+            "feedback": "It lasts."
+          },
+          {
+            "id": "b",
+            "text": "gray cloth tape"
+          },
+          {
+            "id": "c",
+            "text": "metal foil tape made for ducts",
+            "feedback": "It lasts."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which glue does not like heat?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Its glue dries out in the heat.",
+        "difficulty": 1.2,
+        "sources": ["duct-rules", "leaks"]
+      },
+      "others": [
+        {
+          "id": "only-tape",
+          "type": "choice",
+          "skills": ["practical.heating.ducts"],
+          "prompt": "A helper joins two round ducts with foil tape only. It is tight. What is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "screws"
+            },
+            {
+              "id": "b",
+              "text": "more tape",
+              "feedback": "Tape does not carry the duct."
+            },
+            {
+              "id": "c",
+              "text": "a layer of paint",
+              "feedback": "Paint does not hold it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What carries the weight?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Tape makes it tight. Screws make it hold.",
+          "difficulty": 1.7,
+          "sources": ["fasten"]
+        },
+        {
+          "id": "lost-air",
+          "type": "numeric",
+          "skills": ["practical.heating.ducts"],
+          "prompt": "A fan moves 1,000 cubic feet each minute. 780 arrive in the rooms. What percent gets lost?",
+          "answer": 22,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "First find what is missing.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,000 − 780 = 220, and 220 of 1,000 is 22 percent.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 78,
+              "feedback": "This is what arrives."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, an alarm waits for you, then a furnace that stops, and a duct that loses its air."
+    }
+  ]
+}

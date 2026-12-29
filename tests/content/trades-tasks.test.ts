@@ -14,6 +14,7 @@ const COURSES = [
   'under-the-car',
   'conduit-and-the-code',
   'sinks-toilets-water-heaters',
+  'heat-the-house',
   'measure-to-a-thousandth',
   'find-the-fault',
   'frame-a-wall',

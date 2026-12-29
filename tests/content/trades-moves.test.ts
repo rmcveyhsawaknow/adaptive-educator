@@ -1227,3 +1227,65 @@ describe('a bathroom and its water heater', () => {
     expect((task ?? session).alarm?.name).toMatch(/with a cap on its relief pipe/)
   })
 })
+
+// #1116: an alarm, a furnace and a duct.
+describe('a house with an alarm, a furnace and a duct', () => {
+  const PLACES = [
+    ['alarm-furnace-duct', ''],
+    ['check-house-task', 't-'],
+  ] as const
+  const COURSE = 'heat-the-house'
+  it.each(PLACES)('lets nobody work while the alarm sounds in %s', async (id, p) => {
+    const { session, world, to, act } = await start(COURSE, id)
+    to(`${p}out`)
+    for (const [target, property, value] of [
+      ['card', 'who', 'licensed-person'],
+      ['duct', 'hangers', 'spaced'],
+      ['alarm', 'test', 'pressed'],
+    ] as const) {
+      const before = world.value(p + target, property)
+      act(p + target, 'set', property, value)
+      expect(world.value(p + target, property), target).toBe(before)
+    }
+    expect(session.isDone(`${p}out`)).toBe(false)
+  })
+  it('fails the test for any setting of the furnace that let fumes in', async () => {
+    for (const [property, value] of [
+      ['power', 'on'],
+      ['call-for-heat', 'on'],
+      ['door', 'open'],
+    ] as const) {
+      const { task, to, act } = await start(COURSE, 'check-house-task')
+      to('t-see-off')
+      act('t-furnace', 'set', property, value)
+      expect(task!.alarm?.name, property).toMatch(/furnace that let fumes/)
+      expect(task!.dangers).toContain('t-touch')
+    }
+  })
+  it('stops a learner who calls before the furnace was watched', async () => {
+    const { session, to, attempt } = await start(COURSE, 'alarm-furnace-duct')
+    to('watch')
+    attempt('who')
+    expect(session.alarm?.name).toMatch(/before you know/)
+  })
+  it.each(PLACES)('accepts only a licensed person in %s', async (id, p) => {
+    const { session, task, to, act } = await start(COURSE, id)
+    to(`${p}who`)
+    act(`${p}card`, 'set', 'who', 'myself')
+    session.check()
+    expect(session.isDone(`${p}who`)).toBe(false)
+    if (task) expect(task.passed).not.toContain('t-who')
+  })
+  it.each(PLACES)('does not accept cloth tape or a duct that sags in %s', async (id, p) => {
+    for (const wrong of ['seal', 'hang']) {
+      const { session, act, to, attempt } = await start(COURSE, id)
+      to(`${p}hang`)
+      if (wrong === 'seal') {
+        attempt(`${p}hang`)
+        act(`${p}duct`, 'set', 'seam', 'cloth-tape')
+      } else act(`${p}duct`, 'set', 'seam', p ? 'sealant' : 'foil-tape')
+      attempt(`${p}air`)
+      expect(session.isDone(`${p}air`), wrong).toBe(false)
+    }
+  })
+})
