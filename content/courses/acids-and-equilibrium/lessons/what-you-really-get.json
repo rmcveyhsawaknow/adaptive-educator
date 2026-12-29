@@ -1,0 +1,194 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-you-really-get",
+  "title": "What you really get",
+  "summary": "Find the limiting reactant in solutions, and compare your product with the most you could get.",
+  "skills": ["science.chemistry.solution-amounts"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-mass",
+        "type": "numeric",
+        "skills": ["science.chemistry.solution-amounts"],
+        "prompt": "How many mmol are in 15 mL of a solution with 0.20 mol/L?",
+        "answer": 3,
+        "unit": "mmol",
+        "hints": [
+          {
+            "text": "Use mmol and mL.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.20 mmol/mL × 15 mL = 3.0 mmol.",
+        "difficulty": 1.9,
+        "sources": ["si-guide"],
+        "mistakes": [
+          {
+            "answer": 0.003,
+            "feedback": "This is in moles."
+          },
+          {
+            "answer": 75,
+            "feedback": "Multiply here. You divided."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Silver in the waste water",
+      "body": "A lab in India has waste water with dissolved silver. Silver is valuable, and it harms fish. So the lab adds salt water, and a white solid falls out: silver chloride. How much salt water is enough? And how much silver chloride will they get? (The numbers in this lesson are made up.)"
+    },
+    {
+      "id": "limiting",
+      "type": "text",
+      "title": "Who runs out first?",
+      "body": "Ag⁺ + Cl⁻ → AgCl. One silver ion needs one chloride ion. The one that is used up first stops the reaction. It is the **limiting reactant**. The other one is left over. Never compare the volumes or the concentrations. Compare the *amounts*.",
+      "sources": ["yield"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Amounts decide",
+      "image": {
+        "src": "media/who-runs-out.svg",
+        "alt": "Table. Silver ions: 30 mL with 0.20 mol/L, 6.0 mmol. Chloride ions: 50 mL with 0.10 mol/L, 5.0 mmol."
+      },
+      "body": "There is more of the chloride *solution*. But it holds only 5.0 mmol, against 6.0 mmol of silver. So chloride runs out first. At most 5.0 mmol of AgCl can form, and 1.0 mmol of silver stays in the water."
+    },
+    {
+      "id": "ratio",
+      "type": "text",
+      "title": "When the equation says two",
+      "body": "Does the equation have other numbers? Then divide each amount by its number in the equation. In 2 Ag⁺ + CrO₄²⁻ → Ag₂CrO₄, 6 mmol of silver are enough for 3 mmol of product. And 4 mmol of chromate would be enough for 4. So silver is the limiting one: 3 is less than 4."
+    },
+    {
+      "id": "percent",
+      "type": "math",
+      "title": "The most, and the real",
+      "tex": "\\text{percent yield} = \\frac{\\text{actual}}{\\text{theoretical}} \\times 100\\%",
+      "spoken": "Percent yield is the actual yield divided by the theoretical yield, times one hundred percent.",
+      "body": "The **theoretical yield** is the most that the limiting reactant can give. The **actual yield** is what you hold in your hand. A part always stays on the filter, dissolves, or turns into something else. If you get *more* than 100%, your product is still wet or dirty.",
+      "sources": ["yield"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The 5.0 mmol of AgCl (143 g/mol) are filtered, dried and weighed: 0.66 g. What is the percent yield?",
+      "work": ["Theoretical: 0.0050 mol × 143 g/mol = 0.715 g.", "0.66 ÷ 0.715 = 0.923."],
+      "answer": "92%.",
+      "sources": ["yield"]
+    },
+    {
+      "id": "try-limit",
+      "type": "check",
+      "title": "Which one stops it?",
+      "item": {
+        "id": "barium-yield",
+        "type": "numeric",
+        "skills": ["science.chemistry.solution-amounts"],
+        "prompt": "Ba²⁺ + SO₄²⁻ → BaSO₄. You mix 20 mL of a barium solution with 0.15 mol/L and 40 mL of a sulfate solution with 0.10 mol/L. How many mmol of BaSO₄ can form at most?",
+        "answer": 3,
+        "unit": "mmol",
+        "hints": [
+          {
+            "text": "Find both amounts. The ratio is one to one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Barium: 20 × 0.15 = 3.0 mmol. Sulfate: 40 × 0.10 = 4.0 mmol. Barium runs out first.",
+        "difficulty": 2.4,
+        "sources": ["yield"],
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "There is enough sulfate for 4.0 mmol. Is there enough barium?"
+          },
+          {
+            "answer": 7,
+            "feedback": "Each BaSO₄ needs one of each. You cannot add the two."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "left-over",
+          "type": "choice",
+          "skills": ["science.chemistry.solution-amounts"],
+          "prompt": "In a reaction with the ratio one to one, 8 mmol of A meet 5 mmol of B. What is in the beaker at the end, if everything reacts that can?",
+          "options": [
+            {
+              "id": "a",
+              "text": "5 mmol of product, and nothing else",
+              "feedback": "What happens to the rest of A?"
+            },
+            {
+              "id": "b",
+              "text": "5 mmol of product and 3 mmol of A"
+            },
+            {
+              "id": "c",
+              "text": "8 mmol of product",
+              "feedback": "Where would the B for the last 3 mmol come from?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one runs out? What is left of the other one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "B runs out after 5 mmol. 8 − 5 = 3 mmol of A have no partner.",
+          "difficulty": 1.9,
+          "sources": ["yield"]
+        },
+        {
+          "id": "two-to-one",
+          "type": "numeric",
+          "skills": ["science.chemistry.solution-amounts"],
+          "prompt": "Mg(OH)₂ + 2 HCl → MgCl₂ + 2 H₂O. A stomach tablet has 6 mmol of Mg(OH)₂. It meets 100 mL of an acid with 0.090 mol/L of HCl. How many mmol of Mg(OH)₂ are left over?",
+          "answer": 1.5,
+          "unit": "mmol",
+          "hints": [
+            {
+              "text": "How much of the tablet do 9 mmol of acid need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "100 × 0.090 = 9.0 mmol of HCl. This uses up 9.0 ÷ 2 = 4.5 mmol of the tablet. 6 − 4.5 = 1.5.",
+          "difficulty": 2.9,
+          "sources": ["yield"],
+          "mistakes": [
+            {
+              "answer": 0,
+              "feedback": "Is there enough acid for the whole tablet?"
+            },
+            {
+              "answer": 4.5,
+              "feedback": "This is what is used up. How much is left?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A factory uses more of the cheap reactant than the equation asks for. Why can this be clever, although a part is left over?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Both ways at once”. Some reactions stop although *nothing* has run out."
+    }
+  ]
+}

@@ -41,3 +41,27 @@ it('reads paragraphs, lists, headings and quotes', () => {
     { type: 'quote', children: [text('said')] },
   ])
 })
+
+describe('lists with empty lines between their items', () => {
+  const list = (ordered: boolean, ...items: string[]) => ({
+    type: 'list',
+    ordered,
+    items: items.map((item) => [text(item)]),
+  })
+  it.each<[string, unknown[]]>([
+    ['1. a\n\n2. b\n\n3. c', [list(true, 'a', 'b', 'c')]],
+    ['- a\n\n- b', [list(false, 'a', 'b')]],
+    ['1. a\n\n- b', [list(true, 'a'), list(false, 'b')]],
+    [
+      '1. a\n\nWait.\n\n2. b\n3. c',
+      [
+        list(true, 'a'),
+        { type: 'paragraph', children: [text('Wait.')] },
+        { ...list(true, 'b', 'c'), start: 2 },
+      ],
+    ],
+    ['1970. a', [{ type: 'paragraph', children: [text('1970. a')] }]],
+  ])('%j', (source, expected) => {
+    expect(parseMarkdown(source)).toEqual(expected)
+  })
+})
