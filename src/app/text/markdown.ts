@@ -5,7 +5,9 @@ import { el } from '../../ui'
 import { mathElement } from './math.ts'
 
 export type Inline =
-  | { type: 'text' | 'code' | 'math'; text: string }
+  | { type: 'text' | 'code'; text: string }
+  /** `display` puts the formula on a line of its own. */
+  | { type: 'math'; text: string; display?: true }
   | { type: 'strong' | 'em'; children: Inline[] }
   | { type: 'break' }
 
@@ -59,7 +61,8 @@ export function parseInline(source: string): Inline[] {
     plain(source.slice(last, match.index))
     last = match.index + match[0].length
     const { math, code, strong, em, under } = match.groups!
-    if (math) {
+    if (math?.startsWith('$$')) out.push({ type: 'math', text: math.slice(2, -2), display: true })
+    else if (math) {
       const text = math.slice(1, -1)
       out.push({ type: 'math', text: /^\s*\\[dt]?frac/.test(text) ? wholeNumber(out) + text : text })
     } else if (code) out.push({ type: 'code', text: code.slice(1, -1) })
@@ -127,7 +130,7 @@ function inlineNodes(inlines: readonly Inline[]): Node[] {
       case 'code':
         return el('code', {}, inline.text)
       case 'math':
-        return mathElement(inline.text)
+        return mathElement(inline.text, { display: inline.display })
       case 'break':
         return el('br')
       default:

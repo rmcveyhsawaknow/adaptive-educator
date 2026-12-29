@@ -131,7 +131,7 @@ export function simulateMuseumTable(world: World): void {
     const shown = world.value(id, 'dates') === 'shown'
     const said = now.map((thing) => {
       const year = yearOf(thing)
-      const name = thing.equipment === 'event-card' ? wordOf(thing) : `the ${thing.name}`
+      const name = thing.equipment === 'event-card' ? `“${wordOf(thing)}”` : `the ${thing.name}`
       return shown && year !== undefined ? `${name}, ${yearName(year)}` : name
     })
     world.setNote(id, shown && now.length ? `with dates: ${said.join('; ')}` : '')

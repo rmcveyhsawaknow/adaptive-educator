@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "let-a-model-try-it",
+  "title": "Let a model try it first",
+  "summary": "Compare plans with the runs of a simulation, and say how far you can trust it.",
+  "skills": ["science.earth.model-plans"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-limit",
+        "type": "choice",
+        "skills": ["science.earth.model-plans"],
+        "prompt": "What is a *constraint*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a wish that would be nice to reach",
+            "feedback": "This is a criterion."
+          },
+          {
+            "id": "b",
+            "text": "a limit that no plan may break"
+          },
+          {
+            "id": "c",
+            "text": "a machine that is used to build a plan",
+            "feedback": "This is a tool."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What must a plan never do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A plan that breaks a constraint is out, however good it is.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Try it without getting wet",
+      "body": "A sea wall should last for a long time. Nobody can build three of them, wait 50 years, and then take the best one. But a computer can. A *simulation* lets a storm hit each plan hundreds of times, and changes one thing after the other."
+    },
+    {
+      "id": "inside",
+      "type": "text",
+      "title": "Rules and numbers",
+      "body": "What goes into such a simulation? Rules for how the parts act on each other: the sea lifts the waves, the marsh slows them, mud lifts the marsh, and the wall sends waves back. And numbers for this place: how deep the water is, how strong the storms are, and how fast the sea rises. The last one is not certain. So good engineers run each plan with *several* forecasts."
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Three plans, two forecasts",
+      "image": {
+        "src": "media/plan-runs.svg",
+        "alt": "Made-up flood days a year at 4 and 8 mm of sea rise, and cost in million dollars. High wall: 1, 6, 60. Marsh, low wall: 1, 14, 35. Raise streets: 3, 5, 50."
+      },
+      "body": "Here are the runs for a made-up town: days with water in the streets in 2070. This town sets two *constraints*: at most 5 days, and at most 55 million dollars. If the sea rises by 4 mm a year, all three plans keep the floods low. At 8 mm a year, the picture changes. The marsh has drowned, and its low wall is not enough."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Read the runs",
+      "problem": "Which plan fits both limits, whichever forecast comes true?",
+      "work": [
+        "High wall: 60 million dollars. This breaks the limit for money.",
+        "Marsh and low wall: 14 days at 8 mm. This breaks the limit of 5 days.",
+        "Raise the streets: 3 and 5 days, and 50 million dollars. Both fit."
+      ],
+      "answer": "Only raising the streets fits in both cases. If the town were sure that the sea rises by only 4 mm a year, the marsh with the low wall would be the best choice: 1 day, and only 35 million dollars."
+    },
+    {
+      "id": "trust",
+      "type": "text",
+      "title": "Three questions",
+      "body": "A simulation is not an answer, but a tool. Ask three questions before you trust one:\n\n1. *Was it tested?* Does it get the floods of the past right?\n2. *What went in?* Which storms, and which forecast for the sea?\n3. *What was left out?* Perhaps people, birds, or what happens to the town next door.",
+      "sources": ["models-right"]
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "Plan the change",
+      "body": "There is also a way to act without being sure. Choose a plan that you can *change later*. Build the low wall on a foot that can carry a higher one. Measure each year how fast the marsh grows and how fast the water climbs. And decide now at which number you will change the plan. This can cost less than being surprised."
+    },
+    {
+      "id": "try-runs",
+      "type": "check",
+      "title": "Use the runs",
+      "item": {
+        "id": "runs-choose",
+        "type": "choice",
+        "skills": ["science.earth.model-plans"],
+        "prompt": "Look at the runs. Another town has the same table. It can spend 65 million dollars, and wants the fewest flood days if the sea rises by *4 mm a year*, and never more than 10 days if it rises by 8 mm. Which plan fits best?",
+        "image": {
+          "src": "media/plan-runs.svg",
+          "alt": "Made-up flood days a year at 4 and 8 mm of sea rise, and cost in million dollars. High wall: 1, 6, 60. Marsh, low wall: 1, 14, 35. Raise streets: 3, 5, 50."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "the high wall"
+          },
+          {
+            "id": "b",
+            "text": "the marsh with a low wall",
+            "feedback": "It has 14 days at 8 mm."
+          },
+          {
+            "id": "c",
+            "text": "raised streets",
+            "feedback": "They have 3 days at 4 mm. Another plan that fits has fewer."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "First strike out what breaks a limit.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It costs 60 million dollars, and has 1 day and 6 days.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "runs-cheap",
+          "type": "choice",
+          "skills": ["science.earth.model-plans"],
+          "prompt": "Look at the runs. Which plan is the cheapest?",
+          "image": {
+            "src": "media/plan-runs.svg",
+            "alt": "Made-up flood days a year at 4 and 8 mm of sea rise, and cost in million dollars. High wall: 1, 6, 60. Marsh, low wall: 1, 14, 35. Raise streets: 3, 5, 50."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "the high wall",
+              "feedback": "It costs the most."
+            },
+            {
+              "id": "b",
+              "text": "raised streets",
+              "feedback": "They cost 50 million dollars."
+            },
+            {
+              "id": "c",
+              "text": "the marsh with a low wall"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look at the last column.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It costs 35 million dollars.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "runs-price",
+          "type": "numeric",
+          "skills": ["science.earth.model-plans"],
+          "prompt": "Look at the runs for a sea that rises by 8 mm a year. Suppose each flood day costs the town 0.1 million dollars, and every one of 50 years is like 2070. What do raised streets cost in all, building and damage together?",
+          "image": {
+            "src": "media/plan-runs.svg",
+            "alt": "Made-up flood days a year at 4 and 8 mm of sea rise, and cost in million dollars. High wall: 1, 6, 60. Marsh, low wall: 1, 14, 35. Raise streets: 3, 5, 50."
+          },
+          "answer": 75,
+          "unit": "million dollars",
+          "hints": [
+            {
+              "text": "Work out the damage of one year first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 days × 0.1 = 0.5 million dollars a year. In 50 years, that is 25. 50 + 25 = 75.",
+          "difficulty": 2.45,
+          "mistakes": [
+            {
+              "answer": 50.5,
+              "feedback": "This is the damage of one year only."
+            },
+            {
+              "answer": 25,
+              "feedback": "This is the damage in 50 years. Building costs something, too."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-trust",
+      "type": "check",
+      "title": "Trust, but ask",
+      "item": {
+        "id": "trust-out",
+        "type": "choice",
+        "skills": ["science.earth.model-plans"],
+        "prompt": "A simulation shows that a dike keeps a town dry. The dike sends the water to a village next to it. The simulation does not have the village in it. Which question was forgotten?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Was it tested?",
+            "feedback": "It may work well for the town."
+          },
+          {
+            "id": "b",
+            "text": "What was left out?"
+          },
+          {
+            "id": "c",
+            "text": "How much does the computer cost?",
+            "feedback": "This does not help the village."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is the village in the model?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A model answers only for what is in it.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "trust-two",
+          "type": "choice",
+          "skills": ["science.earth.model-plans"],
+          "prompt": "Why do engineers run each plan with more than one forecast?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nobody knows which one will come true."
+            },
+            {
+              "id": "b",
+              "text": "The computer needs to warm up first.",
+              "feedback": "One run is not a warm-up."
+            },
+            {
+              "id": "c",
+              "text": "Two runs always give exactly the same result.",
+              "feedback": "Then one would be enough."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is one forecast certain?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A good plan should work in more than one future.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "trust-trigger",
+          "type": "choice",
+          "skills": ["science.earth.model-plans"],
+          "prompt": "A town builds a marsh with a low wall and writes down: “When the water climbs faster than the marsh grows for five years, we raise the wall.” Why is this better than “We will see”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes the sea rise more slowly than it would without it.",
+              "feedback": "A plan does not change the sea."
+            },
+            {
+              "id": "b",
+              "text": "It saves the town from measuring.",
+              "feedback": "It asks the town to measure each year."
+            },
+            {
+              "id": "c",
+              "text": "It says in advance what to measure and when to act."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the first sentence name that the second one does not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "So the town acts in time, and not after the first flood.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Ask the company",
+      "problem": "A company shows your town one single run of a simulation: its wall works perfectly. Write three questions that you would ask. Think first. Then open the answer and compare.",
+      "work": ["Think of tested, put in, and left out."],
+      "answer": "One answer: “Did the simulation get the flood of ten years ago right? How fast does the sea rise in your run, and what happens if it rises twice as fast? What happens to the beach and to the village next to us?”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now it is your turn. In the lab, you make a forecast for a town and test two plans."
+    }
+  ]
+}
