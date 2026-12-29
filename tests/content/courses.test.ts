@@ -1619,3 +1619,29 @@ describe('the room of Heating and cooling systems', () => {
     expect(session.isDone(tried)).toBe(false)
   })
 })
+
+describe('the lab of electrical work after the first circuit', () => {
+  const lab = () => startLab('electrical-work-after-the-first-circuit', 'the-breaker-that-will-not-stay-on')
+
+  it.each([
+    ['Near live parts without safety glasses', 'glasses-on', 'first-meter'],
+    ['Working without your lock on the breaker', 'lock-on', 'connect-kitchen'],
+    ['Working on a board that nobody tested', 'first-dead', 'connect-kitchen'],
+    ['Working without your lock on the breaker', 'lock-two', 'fix-neutral'],
+    ['Working without your lock on the breaker', 'lock-three', 'fix-ground'],
+  ])('stops the learner: %s, %s', async (name, missing, tried) => {
+    const { session, upTo, attempt } = await lab()
+    upTo(missing)
+    attempt(tried)
+    expect(session.alarm?.name).toBe(name)
+    expect(session.isDone(tried)).toBe(false)
+  })
+
+  it('trips the breaker for the first mistake, and not for the second one', async () => {
+    const { world, upTo } = await lab()
+    upTo('lock-two')
+    expect(world.value('panel', 'on')).toBe(false)
+    upTo('power-off')
+    expect(world.value('panel', 'on')).toBe(true)
+  })
+})

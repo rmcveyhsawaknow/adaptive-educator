@@ -15,6 +15,7 @@ const COURSES = [
   'pipes-that-hold',
   'heat-and-cool-a-room',
   'heating-and-cooling-systems',
+  'electrical-work-after-the-first-circuit',
 ]
 const tests = COURSES.flatMap((id) => {
   const content = library.courses.get(id)!
