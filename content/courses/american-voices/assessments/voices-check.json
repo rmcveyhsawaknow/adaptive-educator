@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "voices-check",
-  "minutes": 34,
+  "minutes": 38,
   "title": "Show what you can do",
-  "summary": "Twenty-two questions on themes, words, irony, and the way in which works are built. All of the texts are new.",
+  "summary": "Twenty-five questions on themes, words, irony, and the way in which works are built. All of the texts are new.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -16,7 +16,7 @@
       "id": "themes",
       "title": "Evidence and themes",
       "domains": ["ela.literature.theme-across-works"],
-      "floor": 0.12
+      "floor": 0.09
     },
     {
       "id": "words",
@@ -201,7 +201,7 @@
       "id": "check-compare-works",
       "type": "choice",
       "skills": ["ela.literature.theme-across-works"],
-      "prompt": "Work A (made up, 1840): a farmer hides a runaway in his barn, and prays that God will forgive him for breaking the law. Work B (made up, 1940): a farmer hides a runaway in his barn, and asks why the law has not yet begged *him* for forgiveness. What is the best comparison?",
+      "prompt": "Work A (made up, 1840): a farmer hides a man who has escaped from slavery, and prays that God will forgive him for breaking the law. Work B (made up, 1940): a farmer hides a man who has refused to fight in a war, and asks why the law has not yet begged *him* for forgiveness. What is the best comparison?",
       "options": [
         {
           "id": "a",
@@ -209,7 +209,7 @@
         },
         {
           "id": "b",
-          "text": "Both are the same, since both are about a farmer, a barn and a runaway.",
+          "text": "Both are the same, since both are about a farmer who hides somebody.",
           "feedback": "What does each farmer think about it?"
         },
         {
@@ -225,8 +225,71 @@
           "cost": 0.25
         }
       ],
-      "explanation": "The deed is the same. What has changed is who has to explain himself.",
+      "explanation": "Both hide a man against the law. What has changed is who has to explain himself.",
       "difficulty": 2.45
+    },
+    {
+      "id": "check-same-period",
+      "type": "choice",
+      "skills": ["ela.literature.theme-across-works"],
+      "prompt": "Two works from the 1890s. Chopin’s Mrs. Mallard, told that her husband is dead, whispers alone: “free, free, free!” Dunbar’s poem says: “Nay, let them only see us, while / We wear the mask.” Which *comparison* do both texts support?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both show people who are glad that somebody has died.",
+          "feedback": "Does anybody die in Dunbar’s lines?"
+        },
+        {
+          "id": "b",
+          "text": "In both, people keep their real feelings from the world around them."
+        },
+        {
+          "id": "c",
+          "text": "Both show that people in the 1890s had no real feelings.",
+          "feedback": "What does she whisper, and what does the mask cover?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where does she say it? What does “let them only see us” mean?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She says it only when she is alone, and “we” let the world see only the mask. Two works of the same years, and in both, the true feeling has no place in public.",
+      "difficulty": 2.45,
+      "sources": ["va-hour", "poets-mask"]
+    },
+    {
+      "id": "check-two-themes",
+      "type": "choice",
+      "skills": ["ela.literature.theme-across-works"],
+      "prompt": "In a made-up novel, a pilot learns to trust her own judgment. Each time she does, she has to disobey somebody whom she loves. How do the *two themes*, trust in yourself and loyalty, work together?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They take turns: one chapter is about trust, and the next one about loyalty.",
+          "feedback": "What happens *each time*?"
+        },
+        {
+          "id": "b",
+          "text": "Loyalty is only a side matter, because the book is about a pilot.",
+          "feedback": "What does each step cost her?"
+        },
+        {
+          "id": "c",
+          "text": "Each step toward one of them puts the other one to the test."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens to the one when the other one grows?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The author ties them together in each scene, so neither can be understood without the other.",
+      "difficulty": 2.0
     },
     {
       "id": "check-word-context",
@@ -256,7 +319,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "The boat no longer is it, and it sinks. So “buoyant” is the opposite of sinking.",
+      "explanation": "The boat has lost this quality, and it sinks. So “buoyant” is the opposite of sinking.",
       "difficulty": 1.55
     },
     {
@@ -356,7 +419,7 @@
       "id": "check-speech-means",
       "type": "choice",
       "skills": ["ela.literature.more-than-it-says"],
-      "prompt": "**From a speech** (made up): “Ladies and gentlemen, our school has no problem with noise. The pupils on the third floor can’t hear it at all since the windows fell out. And the library is as quiet as can be, now that there are no books to fight over.”\n\nWhat does the speaker really *mean*?",
+      "prompt": "**From a speech** (made up): “Ladies and gentlemen, our school has no problem with noise. The students on the third floor can’t hear it at all since the windows fell out. And the library is as quiet as can be, now that there are no books to fight over.”\n\nWhat does the speaker really *mean*?",
       "options": [
         {
           "id": "a",
@@ -369,7 +432,7 @@
         },
         {
           "id": "c",
-          "text": "The pupils on the third floor are deaf.",
+          "text": "The students on the third floor are deaf.",
           "feedback": "What has happened to the windows?"
         }
       ],
@@ -387,11 +450,11 @@
       "id": "check-speech-satire",
       "type": "choice",
       "skills": ["ela.literature.more-than-it-says"],
-      "prompt": "**From a speech** (made up): “Ladies and gentlemen, our school has no problem with noise. The pupils on the third floor can’t hear it at all since the windows fell out. And the library is as quiet as can be, now that there are no books to fight over.”\n\nWhom or what does this *satire* make fun of?",
+      "prompt": "**From a speech** (made up): “Ladies and gentlemen, our school has no problem with noise. The students on the third floor can’t hear it at all since the windows fell out. And the library is as quiet as can be, now that there are no books to fight over.”\n\nWhom or what does this *satire* make fun of?",
       "options": [
         {
           "id": "a",
-          "text": "the pupils who fight over books in the library",
+          "text": "the students who fight over books in the library",
           "feedback": "Are they the problem here?"
         },
         {
@@ -477,6 +540,37 @@
       "difficulty": 1.55
     },
     {
+      "id": "check-tone",
+      "type": "choice",
+      "skills": ["ela.literature.more-than-it-says"],
+      "prompt": "“Dear Sir, I thank you for your third letter about my dog. I have read it to him, and he has promised to bark more quietly.” (Made up.) What is the *tone*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "polite and mocking"
+        },
+        {
+          "id": "b",
+          "text": "angry and loud",
+          "feedback": "Are there any loud words?"
+        },
+        {
+          "id": "c",
+          "text": "sorry and ashamed",
+          "feedback": "Would a person who is sorry read the letter to the dog?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Can a dog promise anything? What does this tell you about the writer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Dear Sir” and “I thank you” are polite. A dog that promises something shows that the writer does not take the letter seriously.",
+      "difficulty": 2.0
+    },
+    {
       "id": "check-irony-kind",
       "type": "choice",
       "skills": ["ela.literature.more-than-it-says"],
@@ -542,7 +636,7 @@
       "id": "check-poem-refrain",
       "type": "choice",
       "skills": ["ela.literature.order-and-effect"],
-      "prompt": "**A poem** (made up):\\\n“The clock in the station is always right.\\\nMy father stood under it, day and night.\\\nThe trains came in, and the trains went out,\\\nAnd he looked each face in the crowd about.\\\nThe clock in the station is always right.\\\nIt never was wrong, till the lamp went white\\\nAnd they carried him home. Now I stand there, too.\\\nThe clock in the station is never true.”\n\nThe line about the clock comes back. What does the *change* in the last line do?",
+      "prompt": "**A poem** (made up):\\\n“The clock in the station is always right.\\\nMy father stood under it, day and night.\\\nThe trains came in, and the trains went out,\\\nAnd he looked at each face that turned about.\\\nThe clock in the station is always right.\\\nBut they carried him home on a winter night,\\\nAnd nobody came. Now I stand there, too.\\\nThe clock in the station is never true.”\n\nThe line about the clock comes back. What does the *change* in the last line do?",
       "options": [
         {
           "id": "a",
@@ -562,18 +656,18 @@
       "answer": "b",
       "hints": [
         {
-          "text": "What has happened between the first line and the last one?",
+          "text": "What has happened to the father between the first line and the last one?",
           "cost": 0.25
         }
       ],
-      "explanation": "The line had been the same twice. Now one word turns it around, and the clock, which was “right,” no longer helps anybody.",
+      "explanation": "The line had been the same twice. Now “always right” has become “never true,” and the clock, which was “right,” no longer helps anybody.",
       "difficulty": 2.0
     },
     {
       "id": "check-poem-image",
       "type": "choice",
       "skills": ["ela.literature.order-and-effect"],
-      "prompt": "**A poem** (made up):\\\n“The clock in the station is always right.\\\nMy father stood under it, day and night.\\\nThe trains came in, and the trains went out,\\\nAnd he looked each face in the crowd about.\\\nThe clock in the station is always right.\\\nIt never was wrong, till the lamp went white\\\nAnd they carried him home. Now I stand there, too.\\\nThe clock in the station is never true.”\n\nWhy does the poem say that the clock is “always right” in the *first* line?",
+      "prompt": "**A poem** (made up):\\\n“The clock in the station is always right.\\\nMy father stood under it, day and night.\\\nThe trains came in, and the trains went out,\\\nAnd he looked at each face that turned about.\\\nThe clock in the station is always right.\\\nBut they carried him home on a winter night,\\\nAnd nobody came. Now I stand there, too.\\\nThe clock in the station is never true.”\n\nWhy does the poem say that the clock is “always right” in the *first* line?",
       "options": [
         {
           "id": "a",
