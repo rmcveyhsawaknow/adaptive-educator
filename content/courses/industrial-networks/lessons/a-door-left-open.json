@@ -1,0 +1,391 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-door-left-open",
+  "title": "A door left open",
+  "summary": "Find the weak points of a plant, and choose what to fix first.",
+  "skills": ["engineering.computer.plant-security"],
+  "modalities": ["read", "interact"],
+  "minutes": 21,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-alarms",
+        "type": "numeric",
+        "skills": ["engineering.computer.plant-supervision"],
+        "prompt": "In 5 hours, 150 alarms came. How many is that in 10 minutes, on average?",
+        "answer": 5,
+        "hints": [
+          {
+            "text": "How many times do 10 minutes fit into 5 hours?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 hours have 30 times 10 minutes. $150 \\div 30 = 5$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "This is in one hour."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Password 1111",
+      "body": "In November 2023, strangers got into a controller of a water works in the United States. Most likely, they needed no clever trick. The controller could be reached from the open internet, and its password was weak. For this type, the one from the factory was “1111”. The staff took it off the network, and ran the pumps by hand. The drinking water stayed safe.",
+      "sources": ["water"]
+    },
+    {
+      "id": "differs",
+      "type": "text",
+      "title": "Not like an office",
+      "body": "Security in an office and in a plant are not the same. In an office, the data must stay *secret*. In a plant, people and machines must stay *safe*, and the plant must keep running. A controller may stay in use for 10 to 15 years. You cannot simply restart it at noon. So a guard that makes the plant less safe is not allowed.",
+      "sources": ["ot"]
+    },
+    {
+      "id": "weak",
+      "type": "text",
+      "title": "Five open doors",
+      "body": "These weak points come up again and again:\n\n- a password from the factory\n- a controller that the whole internet can reach\n- one login that all share\n- software that nobody has updated\n- no copy of the program for the day when it is gone\n\nNone of them needs a genius to fix. Someone must *look*.",
+      "sources": ["water", "ot"]
+    },
+    {
+      "id": "try-fix",
+      "type": "check",
+      "title": "Close the doors",
+      "item": {
+        "id": "fix-match",
+        "type": "match",
+        "skills": ["engineering.computer.plant-security"],
+        "prompt": "Which fix fits which weak point?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "The controller still has its factory password.",
+            "right": "Set a long one of its own."
+          },
+          {
+            "id": "p2",
+            "left": "Anyone on the internet can reach the controller.",
+            "right": "Take it off, and put a guarded way in front."
+          },
+          {
+            "id": "p3",
+            "left": "All staff share one login.",
+            "right": "Give each person one, with only the rights they need."
+          },
+          {
+            "id": "p4",
+            "left": "If the controller is wiped, its program is lost.",
+            "right": "Keep a tested copy somewhere else."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What exactly could go wrong in each case?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each fix closes just the door that is open.",
+        "difficulty": 3.2,
+        "sources": ["water", "ot"]
+      },
+      "others": [
+        {
+          "id": "fix-first",
+          "type": "choice",
+          "skills": ["engineering.computer.plant-security"],
+          "prompt": "A new controller comes out of its box. What do you do before it goes on the network?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Change its password."
+            },
+            {
+              "id": "b",
+              "text": "Print its manual.",
+              "feedback": "Useful, but does it close a door?"
+            },
+            {
+              "id": "c",
+              "text": "Give it a shorter name.",
+              "feedback": "A name does not keep anyone out."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does everyone in the world already know about it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The factory passwords are known to all the world.",
+          "difficulty": 2.7,
+          "sources": ["water"]
+        },
+        {
+          "id": "fix-call",
+          "type": "choice",
+          "skills": ["engineering.computer.plant-security"],
+          "prompt": "Someone calls: “I am from the maker of your controllers. There is a dangerous fault. Give me access now, or your plant may fail tonight.” What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Give access, but watch what the caller does.",
+              "feedback": "What if the caller is not who they say they are?"
+            },
+            {
+              "id": "b",
+              "text": "Ask for the name and the number of the caller, and then give access.",
+              "feedback": "Anyone can make up a name and a number."
+            },
+            {
+              "id": "c",
+              "text": "Hang up, and call the maker at the number in your contract."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How can you be sure who it is?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Hurry and fear are the tools of a thief. Someone who is honest will not mind that you call back.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "update",
+      "type": "text",
+      "title": "When can you update?",
+      "body": "An update closes a known hole. But an update can also stop a machine, and a plant may stop only once a year. So first try it on a spare controller. Until the next planned stop, shield the old one: let only one server talk to it. Then install the update when the plant stands still.",
+      "sources": ["ot"]
+    },
+    {
+      "id": "try-update",
+      "type": "check",
+      "title": "Now, or later?",
+      "item": {
+        "id": "update-when",
+        "type": "choice",
+        "skills": ["engineering.computer.plant-security"],
+        "prompt": "An update closes a hole in the controllers of a glass furnace. The furnace must not go cold without a plan. Its next planned stop is in three weeks. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Install it at once on all controllers.",
+            "feedback": "If one of them does not start again, the furnace goes cold."
+          },
+          {
+            "id": "b",
+            "text": "Test it on a spare, shield the controllers, and install it at the stop."
+          },
+          {
+            "id": "c",
+            "text": "Leave it, because the furnace runs well.",
+            "feedback": "The hole is known, also to those who look for it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What could go wrong today, and what could go wrong in three weeks?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You lower the risk today, and take no new one.",
+        "difficulty": 3.2,
+        "sources": ["ot"]
+      },
+      "others": [
+        {
+          "id": "update-test",
+          "type": "choice",
+          "skills": ["engineering.computer.plant-security"],
+          "prompt": "Why do you try an update on a spare controller first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It may stop the machine."
+            },
+            {
+              "id": "b",
+              "text": "It makes the update faster.",
+              "feedback": "Speed is not the point."
+            },
+            {
+              "id": "c",
+              "text": "The maker asks for a photo.",
+              "feedback": "What if something goes wrong?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What if something goes wrong?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A fault on the spare harms nobody.",
+          "difficulty": 2.7,
+          "sources": ["ot"]
+        },
+        {
+          "id": "update-old",
+          "type": "choice",
+          "skills": ["engineering.computer.plant-security"],
+          "prompt": "A controller is 14 years old. Its maker no longer sends updates. A new one can be built in next summer. What helps most until then?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Set a new password each day.",
+              "feedback": "A known hole may not need any password."
+            },
+            {
+              "id": "b",
+              "text": "Watch the controller more often on the screen.",
+              "feedback": "You would see the harm only after it is done."
+            },
+            {
+              "id": "c",
+              "text": "Let only the one server that needs it talk to it."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "You cannot close the hole. Who can reach it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The hole is still there. But hardly anyone can get to it.",
+          "difficulty": 3.7,
+          "sources": ["ot", "depth"]
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "type": "text",
+      "title": "What comes first?",
+      "body": "You cannot fix all at once. So compare. **Risk** is how likely something is, times how bad it would be. If there is a 5% chance each year of a loss of 200,000 dollars, you expect 10,000 dollars a year. Such numbers are rough. And harm to *people* does not go into this sum. It comes first, always."
+    },
+    {
+      "id": "risk-worked",
+      "type": "example",
+      "problem": "A flood could wipe the only copy of a program. The chance is 2% a year, and a new one would cost 90,000 dollars. A copy elsewhere costs 300 dollars a year. Is it worth it?",
+      "work": ["$0.02 \\times 90{,}000 = 1{,}800$ dollars a year.", "1,800 is six times as much as 300."],
+      "answer": "Yes. And it is one of the cheapest fixes there are."
+    },
+    {
+      "id": "try-risk",
+      "type": "check",
+      "title": "How much does it help?",
+      "item": {
+        "id": "risk-drop",
+        "type": "numeric",
+        "skills": ["engineering.computer.plant-security"],
+        "prompt": "A stranger could stop a bottling plant. The chance is 10% a year, and the loss would be 400,000 dollars. A guarded way in brings the chance down to 2%. By how many dollars a year does the expected loss fall?",
+        "answer": 32000,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "Work out the expected loss before and after.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Before: 40,000. After: 8,000. It falls by 32,000 dollars a year.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 40000,
+            "feedback": "This is the loss before. Some of it is left."
+          },
+          {
+            "answer": 8000,
+            "feedback": "This is what is left."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "risk-easy",
+          "type": "numeric",
+          "skills": ["engineering.computer.plant-security"],
+          "prompt": "Each year, there is a chance of 4% that a pump is lost. A new one costs 50,000 dollars. How many dollars a year do you expect to lose?",
+          "answer": 2000,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Chance times loss.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.04 \\times 50{,}000 = 2{,}000$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 200000,
+              "feedback": "4% is 0.04, not 4."
+            },
+            {
+              "answer": 12500,
+              "feedback": "Multiply. Do not divide."
+            }
+          ]
+        },
+        {
+          "id": "risk-budget",
+          "type": "choice",
+          "skills": ["engineering.computer.plant-security"],
+          "prompt": "You have 30,000 dollars. Fix A costs 10,000 and saves 30,000 a year. Fix B costs 20,000 and saves 45,000. Fix C costs 30,000 and saves 60,000. The savings add up. Which do you choose?",
+          "options": [
+            {
+              "id": "a",
+              "text": "fix C, because it saves the most",
+              "feedback": "Is there another way to spend the same money?"
+            },
+            {
+              "id": "b",
+              "text": "fix A alone, because each dollar saves the most",
+              "feedback": "There are 20,000 dollars left."
+            },
+            {
+              "id": "c",
+              "text": "fixes A and B together"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What else can you get for 30,000 dollars?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A and B cost 30,000 as well, and save 75,000.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "type": "text",
+      "title": "Wanted: people who know both",
+      "body": "Who does this work? In 2025, about 193,000 people in the United States worked as information security analysts. Their number is expected to grow by 21% by 2035. Some 14,000 jobs open up each year. Most ask for a bachelor’s degree. People who know both computers *and* machines are rare.",
+      "sources": ["jobs"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Walls inside the house”. One day, someone will get in. How far do they get?"
+    }
+  ]
+}

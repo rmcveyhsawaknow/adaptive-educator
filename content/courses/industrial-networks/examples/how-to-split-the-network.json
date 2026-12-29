@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "how-to-split-the-network",
+  "title": "How should we split the network?",
+  "industry": "water-sanitation",
+  "skills": ["engineering.computer.plant-security"],
+  "scenario": "A water works has 80 office computers, 25 controllers and 15 cameras in one network. One day, a bad email will take over an office computer. The works wants to keep the harm small.",
+  "input": {
+    "ask": "How do you split the network?",
+    "options": [
+      {
+        "label": "Leave it as one network",
+        "result": 119,
+        "familiar": 79,
+        "says": "All pumps are within reach of one bad email."
+      },
+      {
+        "label": "Office apart from the rest",
+        "result": 79,
+        "familiar": 79,
+        "says": "The pumps are out of direct reach, for little money."
+      },
+      {
+        "label": "Office in halves, apart from the rest",
+        "result": 39,
+        "familiar": 39,
+        "says": "It is the best shield, with more boxes to look after."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Other machines within reach",
+    "better": "less"
+  },
+  "method": {
+    "name": "Count the zone",
+    "about": "Count all machines that share a zone with the one that was taken over."
+  },
+  "familiar": {
+    "name": "Count the offices",
+    "about": "Count only the office computers in its zone, and forget that anything else is there."
+  },
+  "leavesOut": [
+    "A copy of the pump data must still get to the office, by a half-way zone.",
+    "A wall that nobody checks gets holes over time.",
+    "Sticks and phones can carry harm around any wall."
+  ],
+  "numbers": "made-up"
+}
