@@ -3,7 +3,7 @@ import { needRecords } from '../../src/schema/fields.ts'
 import { validateContent } from '../../src/schema/validate.ts'
 import { readContentFolder } from '../../scripts/content-files.ts'
 import { readingGrade, sentencesOf } from '../../scripts/reading.ts'
-import hosts from '../../scripts/outbound-hosts.json' with { type: 'json' }
+import { readHosts } from '../../scripts/lists.ts'
 
 const { library } = validateContent(readContentFolder('content'))
 const fields = [...library.fields.values()]
@@ -62,6 +62,6 @@ describe('the need data', () => {
 
   it('link only to hosts that the app may link to', () => {
     const linked = need.flatMap(({ sources }) => sources.map(({ url }) => new URL(url).hostname))
-    expect([...new Set(linked)].filter((host) => !Object.hasOwn(hosts.links, host))).toEqual([])
+    expect([...new Set(linked)].filter((host) => !Object.hasOwn(readHosts().links, host))).toEqual([])
   })
 })

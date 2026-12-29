@@ -15,7 +15,7 @@ function* linksIn(value: unknown, path = ''): Generator<{ path: string; url: str
   }
 }
 
-/** Links to a host that is not in outbound-hosts.json. The page about the states shows these links. */
+/** Links to a host that is not in the list of hosts. The page about the states shows these links. */
 export function linkProblems(
   files: ReadonlyMap<string, object>,
   allowed: Readonly<Record<string, string>>,
@@ -27,7 +27,7 @@ export function linkProblems(
       const { hostname } = new URL(url)
       if (Object.hasOwn(allowed, hostname) || seen.has(hostname)) return []
       seen.add(hostname)
-      const message = `Add ${hostname} to "links" in scripts/outbound-hosts.json`
+      const message = `Add ${hostname} with a reason to a file in scripts/outbound-hosts/`
       return [{ file: `standards/${folder}/${code}.json`, path, message }]
     })
   })

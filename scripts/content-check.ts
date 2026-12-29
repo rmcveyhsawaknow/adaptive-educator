@@ -3,8 +3,9 @@ import { needRecords } from '../src/schema/fields.ts'
 import { validateContent } from '../src/schema/validate.ts'
 import { readContentFolder } from './content-files.ts'
 import { linkProblems } from './states.ts'
-import hosts from './outbound-hosts.json' with { type: 'json' }
+import { readHosts } from './lists.ts'
 
+const hosts = readHosts()
 const root = process.argv[2] ?? 'content'
 const files = readContentFolder(root)
 const { library, problems } = validateContent(files)
