@@ -1,7 +1,7 @@
 # Review of How long, what time, how much
 
 - Verdict: passed
-- Fingerprint: b2ffa7f09f67fa50
+- Fingerprint: 1a1411768bd94bbc
 - Reviewed: 2026-12-29
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,3 +33,4 @@ Nothing had to be fixed before release.
 ## Later changes
 
 - 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#883](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/883)): a graph that every learner picks, a new question on a wrong bar, the royal cubit, and how to write half past. The changed lessons and the test were played again, by keyboard in flat view and in 3D. Facts, answers and pictures of the changed parts were checked again.
+- 2026-12-29: changed in [#934](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/934). The two tests now have a floor for each skill, so nobody passes with every question on one skill wrong. Every question counts for exactly one skill, and one right answer reaches each floor. Both tests were played with none, one and all questions of one skill right, in flat view on a phone screen. The result and the titles fit each time.
