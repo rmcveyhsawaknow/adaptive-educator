@@ -1,0 +1,297 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-land-from-above",
+  "title": "The land from above",
+  "summary": "Use satellite bands to measure how green the land is, and know what a pixel can hide.",
+  "skills": ["science.ecology.remote-sensing"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-correct",
+        "type": "numeric",
+        "skills": ["science.ecology.monitoring"],
+        "prompt": "Beside a station, a sensor reads a mean of 18 micrograms a cubic meter, and the station 12. Today it reads 27. What do you report after the correction?",
+        "answer": 18,
+        "unit": "µg/m³",
+        "hints": [
+          {
+            "text": "First find how many times as much the sensor reads.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "18 ÷ 12 = 1.5, and 27 ÷ 1.5 = 18.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 40.5,
+            "feedback": "You multiplied instead of dividing."
+          },
+          {
+            "answer": 21,
+            "feedback": "Use the factor, not the difference of 6."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A camera that keeps coming back",
+      "body": "Nobody can walk a forest of 4,000 square kilometers every year. But a satellite passes over it again and again. It sends back numbers for every 30 by 30 meter square. Landsat 9 flies the same track every 16 days, and because Landsat 8 flies 8 days apart from it, a place can be seen about every 8 days, if there are no clouds.",
+      "sources": ["usgs-l9"]
+    },
+    {
+      "id": "bands",
+      "type": "image",
+      "title": "Red and the light you cannot see",
+      "image": {
+        "src": "media/bands.svg",
+        "alt": "Red and infrared: healthy forest 0.04 and 0.44, dry grass 0.22 and 0.32, bare soil 0.26 and 0.34, open water 0.05 and 0.03."
+      },
+      "body": "The satellite measures how much light of each color comes back. Two bands matter here. The chlorophyll in a leaf swallows visible light for photosynthesis. The cell structure of the leaf throws back near infrared, which the eye cannot see. So a healthy forest is dark in red and bright in infrared, while bare soil is much the same in both. The numbers in the table are made up, but they are of the usual size.",
+      "sources": ["nasa-ndvi"]
+    },
+    {
+      "id": "ndvi",
+      "type": "text",
+      "title": "Greenness in one number",
+      "body": "One number puts the two together: **NDVI** = (infrared − red) ÷ (infrared + red). It runs from −1 to 1. The densest green growth sits at 0.8 to 0.9, and ground with no green leaves gives a value close to zero. Because it is a ratio of the two bands, it moves less than the bands themselves when the sun stands lower.",
+      "sources": ["usgs-ndvi", "nasa-ndvi"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A pixel of a forest gives red 0.05 and near infrared 0.45. After a fire, the same pixel gives red 0.20 and near infrared 0.24. What is NDVI before and after, and what does the change say? (The numbers are made up.)",
+      "work": [
+        "Before: (0.45 − 0.05) ÷ (0.45 + 0.05) = 0.40 ÷ 0.50 = 0.80.",
+        "After: (0.24 − 0.20) ÷ (0.24 + 0.20) = 0.04 ÷ 0.44 = 0.09."
+      ],
+      "answer": "0.80 before and 0.09 after. The pixel has lost nearly all of its green cover. It does not say whether the trees are dead or only bare: a second look after one growing season tells that.",
+      "sources": ["usgs-ndvi"]
+    },
+    {
+      "id": "pixel",
+      "type": "text",
+      "title": "What fits into one pixel",
+      "body": "A pixel is a square of 30 by 30 meters, which is 900 square meters, about two basketball courts. Whatever lies inside it is averaged into one number. A path, a hedge and a field in the same pixel give one middle value that belongs to none of them. This is a **mixed pixel**. So a satellite shows a clearing of 2 hectares well, and a single felled tree not at all.",
+      "sources": ["usgs-l9"]
+    },
+    {
+      "id": "clouds",
+      "type": "text",
+      "title": "Clouds and seasons",
+      "body": "Clouds are the other limit. In wet regions, months can pass without a clear view, and a thin cloud that nobody notices lifts the red band and lowers NDVI. Two rules follow. Compare the same season with the same season, because the land is greener in June than in October. And say how many clear views each year really had.",
+      "sources": ["usgs-l9"]
+    },
+    {
+      "id": "try-ndvi",
+      "type": "check",
+      "title": "Work out the greenness",
+      "item": {
+        "id": "ndvi-one",
+        "type": "numeric",
+        "skills": ["science.ecology.remote-sensing"],
+        "prompt": "A pixel gives red 0.10 and near infrared 0.50. What is its NDVI? Give two places after the point.",
+        "answer": 0.67,
+        "hints": [
+          {
+            "text": "Difference on top, sum below.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "(0.50 − 0.10) ÷ (0.50 + 0.10) = 0.40 ÷ 0.60 = 0.67.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 0.4,
+            "feedback": "This is only the top of the fraction."
+          },
+          {
+            "answer": 0.6,
+            "feedback": "This is only the bottom."
+          },
+          {
+            "answer": 0.666,
+            "feedback": "Give two places: 0.67."
+          },
+          {
+            "answer": 0.8,
+            "feedback": "Divide by the sum, not by the infrared alone."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "ndvi-easy",
+          "type": "numeric",
+          "skills": ["science.ecology.remote-sensing"],
+          "prompt": "A pixel gives red 0.20 and near infrared 0.60. What is its NDVI?",
+          "answer": 0.5,
+          "hints": [
+            {
+              "text": "Difference on top, sum below.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "(0.60 − 0.20) ÷ (0.60 + 0.20) = 0.40 ÷ 0.80 = 0.5.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 0.4,
+              "feedback": "This is only the difference."
+            },
+            {
+              "answer": 0.8,
+              "feedback": "This is only the sum."
+            }
+          ]
+        },
+        {
+          "id": "ndvi-area",
+          "type": "numeric",
+          "skills": ["science.ecology.remote-sensing"],
+          "prompt": "A clearing covers 56 pixels of Landsat. Each pixel is 30 by 30 meters. How many hectares is the clearing? A hectare is 10,000 square meters.",
+          "answer": 5.04,
+          "unit": "hectares",
+          "hints": [
+            {
+              "text": "First find the square meters of one pixel.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "56 × 900 = 50,400 square meters, and 50,400 ÷ 10,000 = 5.04 hectares.",
+          "difficulty": 3.4,
+          "sources": ["usgs-l9"],
+          "mistakes": [
+            {
+              "answer": 50400,
+              "feedback": "This is in square meters."
+            },
+            {
+              "answer": 1.68,
+              "feedback": "One pixel has 900 square meters, not 300."
+            },
+            {
+              "answer": 5,
+              "feedback": "Give it exactly: 5.04."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-limits",
+      "type": "check",
+      "title": "What a picture hides",
+      "item": {
+        "id": "mixed",
+        "type": "choice",
+        "skills": ["science.ecology.remote-sensing"],
+        "prompt": "A pixel on the edge of a town has NDVI 0.35. What is the safest reading?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A third of the leaves in that square have been lost since the picture before it.",
+            "feedback": "NDVI is not a share of leaves."
+          },
+          {
+            "id": "b",
+            "text": "The ground is bare soil.",
+            "feedback": "Bare ground gives a value close to zero."
+          },
+          {
+            "id": "c",
+            "text": "Something between buildings and green cover lies in this square"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How large is the piece of ground behind one number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One number stands for 900 square meters, whatever lies in them.",
+        "difficulty": 2.9,
+        "sources": ["usgs-ndvi"]
+      },
+      "others": [
+        {
+          "id": "season",
+          "type": "choice",
+          "skills": ["science.ecology.remote-sensing"],
+          "prompt": "You compare a picture from June 2019 with one from October 2026 and find less green. What is the first thing to check?",
+          "options": [
+            {
+              "id": "a",
+              "text": "whether the two pictures show the same season"
+            },
+            {
+              "id": "b",
+              "text": "whether the satellite was newer in 2026",
+              "feedback": "Both satellites measure the same bands."
+            },
+            {
+              "id": "c",
+              "text": "whether the pixels of 2019 were as small as the pixels of the newer picture",
+              "feedback": "They were."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What else changed between the two dates?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In October, leaves have fallen or dried out even where nothing was cut.",
+          "difficulty": 2.4,
+          "sources": ["usgs-ndvi"]
+        },
+        {
+          "id": "thin-cloud",
+          "type": "choice",
+          "skills": ["science.ecology.remote-sensing"],
+          "prompt": "A thin veil of cloud lies over part of a picture. What does it do to NDVI there?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It raises NDVI, because clouds are bright.",
+              "feedback": "Clouds are bright in red as well, and that lowers the fraction."
+            },
+            {
+              "id": "b",
+              "text": "It lowers NDVI, because the red band is lifted"
+            },
+            {
+              "id": "c",
+              "text": "It changes nothing at all, because NDVI is a ratio and a ratio is not touched by cloud.",
+              "feedback": "A ratio of two bands is no protection: haze and cloud both change them."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which of the two bands does a white cloud lift most?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The cloud sends back much red light, so the difference between infrared and red shrinks.",
+          "difficulty": 3.4,
+          "sources": ["usgs-ndvi"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A map is not the truth”. A pretty map can still be wrong."
+    }
+  ]
+}

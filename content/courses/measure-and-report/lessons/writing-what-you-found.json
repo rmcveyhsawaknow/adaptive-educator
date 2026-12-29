@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "writing-what-you-found",
+  "title": "Writing what you found",
+  "summary": "Separate measurement from forecast, and say plainly what is still unknown.",
+  "skills": ["science.ecology.impact-report"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-level",
+        "type": "choice",
+        "skills": ["science.ecology.impact-report"],
+        "prompt": "What does a short study, an environmental assessment, decide?",
+        "options": [
+          {
+            "id": "a",
+            "text": "whether the project may be built",
+            "feedback": "It decides the level of review, not the project."
+          },
+          {
+            "id": "b",
+            "text": "whether the effects are significant enough to need a full statement"
+          },
+          {
+            "id": "c",
+            "text": "how much the project will cost, and whether the agency can pay for it",
+            "feedback": "Cost is not its subject."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What are the two ways out of it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It leads either to a finding of no significant impact or to a full statement.",
+        "difficulty": 2.9,
+        "sources": ["epa-nepa"]
+      }
+    },
+    {
+      "id": "two-kinds",
+      "type": "text",
+      "title": "Measured or expected",
+      "body": "A report holds two kinds of sentences that must never be mixed. “The mean was 15 micrograms a cubic meter at the school in 2025” is a **measurement**. “After the quarry opens, the mean will rise by about 3” is a **forecast**. The first can be checked by anyone with the data. The second rests on a model and on assumptions. Write them in separate paragraphs, and label the forecast as one.",
+      "sources": ["nps-plan"]
+    },
+    {
+      "id": "uncertainty",
+      "type": "text",
+      "title": "Give the span",
+      "body": "Every number needs a span. “1,840 hectares burned” is a claim that nobody can hold. “1,840 hectares, and between 1,650 and 2,030 with 95% confidence, from 200 check points” is a result. The span tells a reader what more work would buy. If a span is so wide that both “no effect” and “a large effect” fit inside it, say that, and do not let the middle value stand alone.",
+      "sources": ["olofsson"]
+    },
+    {
+      "id": "gaps",
+      "type": "text",
+      "title": "Name the gaps",
+      "body": "Say what you do not know. The station failed for three weeks in July. Nobody counted the bats. The model was built for flat ground and this valley is steep. A reader who finds such a gap in the report trusts the rest more. A reader who finds it afterwards trusts nothing. Name each gap, say what it could change, and say what would close it.",
+      "sources": ["nps-plan"]
+    },
+    {
+      "id": "after",
+      "type": "text",
+      "title": "Measures that can be checked",
+      "body": "Then look forward. A report usually ends with measures that are to make the effect smaller. With them goes the monitoring that checks whether they worked: which number, how often, by whom, and what happens if it is exceeded. A measure without a number and without a date is a wish. This is also where the monitoring plan of the first lesson comes back.",
+      "sources": ["nps-plan", "au-baci"]
+    },
+    {
+      "id": "dispute",
+      "type": "text",
+      "title": "Who decides what counts",
+      "body": "One word is argued over: **significant**. Agencies, companies and neighbours read it differently, and the courts have given agencies a wide field for deciding how far their study must reach. Some say this is right, because every chain of effects goes on forever and a line must be drawn. Others say that it lets real harm fall outside the paperwork. Both sides have a point, and whoever writes a report should say plainly where the line was drawn and why."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You measured fine dust for two years at the school: 15.2 micrograms a cubic meter in the year before the quarry opened, 18.4 in the year after. At the control site: 12.0 and 12.3. Write the finding in one or two sentences. (The numbers are made up.)",
+      "work": [
+        "Change at the school: 18.4 − 15.2 = 3.2.",
+        "Change at the control: 12.3 − 12.0 = 0.3.",
+        "The difference that the control cannot explain: 3.2 − 0.3 = 2.9."
+      ],
+      "answer": "“The yearly mean at the school rose by 3.2 micrograms a cubic meter. At the control site it rose by 0.3, so about 2.9 are left that the weather of that year does not explain.” Say next how sure that 2.9 is, and that one year cannot separate the quarry from the new traffic on the same road."
+    },
+    {
+      "id": "try-write",
+      "type": "check",
+      "title": "Say it plainly",
+      "item": {
+        "id": "which-sentence",
+        "type": "choice",
+        "skills": ["science.ecology.impact-report"],
+        "prompt": "Which sentence belongs in the findings as a *measurement*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Traffic through the village will grow by 40% once the quarry is working.",
+            "feedback": "This is a forecast."
+          },
+          {
+            "id": "b",
+            "text": "The stream carried 2.4 milligrams of nitrate a liter in May 2026."
+          },
+          {
+            "id": "c",
+            "text": "The quarry will be a burden for the village.",
+            "feedback": "This is a judgement, and it names no number."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which sentence could somebody check with the data?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what was found, where and when, so anyone can check it.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "span-easy",
+          "type": "choice",
+          "skills": ["science.ecology.impact-report"],
+          "prompt": "Why does a result need a span, such as “1,650 to 2,030 hectares”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Because it shows how precise the number is."
+            },
+            {
+              "id": "b",
+              "text": "Because it makes the report longer.",
+              "feedback": "Pages are limited."
+            },
+            {
+              "id": "c",
+              "text": "Because the law forbids a single number without a span.",
+              "feedback": "It does not."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does a reader learn from the width?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A span says how much the number could move if the work were repeated.",
+          "difficulty": 2.4,
+          "sources": ["olofsson"]
+        },
+        {
+          "id": "gap-hard",
+          "type": "choice",
+          "skills": ["science.ecology.impact-report"],
+          "prompt": "The station failed for three weeks in July, the dustiest month. What is the honest way to handle it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Fill the gap with the mean of the other eleven months, and leave the note about it out of the report.",
+              "feedback": "That hides a hole where the values were highest."
+            },
+            {
+              "id": "b",
+              "text": "Leave July out of the yearly mean without a word.",
+              "feedback": "The mean then comes out too low, and nobody can see why."
+            },
+            {
+              "id": "c",
+              "text": "Report the mean, say which weeks are missing, and say that the true mean is probably higher"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "In which direction does this gap push the result?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The gap sits where the values are high, so it pushes the mean down.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "try-end",
+      "type": "check",
+      "title": "After the decision",
+      "item": {
+        "id": "measure-check",
+        "type": "choice",
+        "skills": ["science.ecology.impact-report"],
+        "prompt": "Which mitigation measure can be checked later?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The company will take dust seriously.",
+            "feedback": "Nothing in it can be measured."
+          },
+          {
+            "id": "b",
+            "text": "Trucks are watered on the yard, and dust at the fence stays below 50 micrograms a cubic meter as a daily mean."
+          },
+          {
+            "id": "c",
+            "text": "Dust from the yard, the road and the crusher will be kept as low as it reasonably can be at all times of the year.",
+            "feedback": "As low as what?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which sentence could you check with an instrument?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It names a number, a place and a kind of mean, so anyone can test it.",
+        "difficulty": 2.9,
+        "sources": ["nps-plan"]
+      },
+      "others": [
+        {
+          "id": "who-decides",
+          "type": "choice",
+          "skills": ["science.ecology.impact-report"],
+          "prompt": "Two sides argue over whether an effect is “significant”. What should the report do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Say where the line was drawn and why, so that readers can judge it."
+            },
+            {
+              "id": "b",
+              "text": "Leave the word out, so that nobody argues.",
+              "feedback": "Then the level of review cannot be explained at all."
+            },
+            {
+              "id": "c",
+              "text": "Let the company that pays for the work decide, because it knows the project best.",
+              "feedback": "The agency carries the responsibility."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What can a reader do with a hidden judgement?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The word carries a judgement, and a judgement must be open to be worth anything.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "follow-up",
+          "type": "choice",
+          "skills": ["science.ecology.impact-report"],
+          "prompt": "Why does a report fix monitoring *after* the decision as well?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Because the law needs more pages.",
+              "feedback": "Pages are limited."
+            },
+            {
+              "id": "b",
+              "text": "Because the forecasts in it are assumptions until somebody measures"
+            },
+            {
+              "id": "c",
+              "text": "Because the monitoring plan from before the decision has run out by then.",
+              "feedback": "It may run for years."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What becomes of a forecast once the work has begun?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Measuring afterwards is the only way to find out whether the forecast and the measures held.",
+          "difficulty": 3.4,
+          "sources": ["au-baci"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab “A year at the station”. You correct a sensor, correct a map, and sort what you may write."
+    }
+  ]
+}
