@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "why-the-wheel-bolt-broke",
+  "title": "A bolt that kept breaking",
+  "industry": "automotive",
+  "skills": ["engineering.mechanical.joints-fasteners", "engineering.mechanical.fatigue-life"],
+  "scenario": "In a truck, a bolt holds a bracket. The load on it goes from 0 to 24 kN and back, at each bump. The bolts keep breaking after a few months. The team has three ideas. The thicker bolt would be 1.5 times as strong, and the better steel twice as strong.",
+  "input": {
+    "ask": "What do you change?",
+    "options": [
+      {
+        "label": "A thicker bolt, only hand-tight",
+        "result": 12,
+        "familiar": 8,
+        "says": "It still feels the whole load at each bump."
+      },
+      {
+        "label": "The same bolt, tightened well",
+        "result": 2,
+        "familiar": 12,
+        "says": "The squeeze takes most of the load. The bolt hardly notices the bumps."
+      },
+      {
+        "label": "A bolt of stronger steel, hand-tight",
+        "result": 12,
+        "familiar": 6,
+        "says": "It holds a larger single pull, but it swings just as much."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Swing of the force in the bolt",
+    "unit": "kN",
+    "better": "less"
+  },
+  "method": {
+    "name": "Follow the load",
+    "about": "A tight bolt feels only a sixth of the load. A loose one feels all of it. The swing is half of the way from the bottom to the top."
+  },
+  "familiar": {
+    "name": "Stronger means safer",
+    "about": "Divide the swing of 12 kN by how many times stronger the bolt is, and leave the wrench out."
+  },
+  "leavesOut": [
+    "If the bracket is soft, the bolt feels a larger share.",
+    "A bolt that loses its squeeze over time must be checked.",
+    "Where no one can reach the bolt again, a weld may be better."
+  ],
+  "numbers": "made-up"
+}

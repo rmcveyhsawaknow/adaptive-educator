@@ -1,0 +1,343 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "slower-and-stronger",
+  "title": "Slower and stronger",
+  "summary": "Work out the speed and the turning force on both sides of a gearbox.",
+  "skills": ["engineering.mechanical.shafts-bearings-gears"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Eight people, one small motor",
+      "body": "A small electric motor spins 1,440 times a minute. Its shaft is no thicker than a broom handle. The same motor lifts an elevator with eight people. Between the two sits a steel box. What does it do?"
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course can do",
+      "body": "This course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs."
+    },
+    {
+      "id": "look-inside",
+      "type": "scene",
+      "title": "Look inside",
+      "cue": "show",
+      "target": "two-stage-gearbox",
+      "model": "two-stage-gearbox",
+      "view": "cutaway",
+      "step": "fast-in-slow-out",
+      "body": "Here is such a box, cut open. A motor turns the blue shaft at the top. Follow the white lines on the shafts down to the green shaft. It turns much more slowly.",
+      "sources": ["course", "manual"]
+    },
+    {
+      "id": "torque-eq",
+      "type": "math",
+      "title": "Power, speed and torque",
+      "tex": "T = \\frac{9{,}550 \\cdot P}{n}",
+      "spoken": "T equals 9,550 times P over n.",
+      "body": "You know that power is torque times turning speed. With $P$ in kilowatts and $n$ in turns a minute (rpm), the torque $T$ comes out in newton-meters. The 9,550 only turns the units. For the same power, a slow shaft needs a *large* torque."
+    },
+    {
+      "id": "torque-worked",
+      "type": "example",
+      "problem": "A motor gives 3 kW at 1,500 rpm. How large is the torque on its shaft?",
+      "work": ["$9{,}550 \\times 3 = 28{,}650$.", "$28{,}650 \\div 1{,}500 = 19.1$."],
+      "answer": "19.1 N·m."
+    },
+    {
+      "id": "try-torque",
+      "type": "check",
+      "title": "The motor of a mixer",
+      "item": {
+        "id": "torque-mixer",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.shafts-bearings-gears"],
+        "prompt": "The motor of a mixer gives 4 kW at 1,440 rpm. How large is the torque on its shaft, in N·m? Give one decimal place.",
+        "answer": 26.5,
+        "unit": "N·m",
+        "hints": [
+          {
+            "text": "Put the power in kilowatts and the speed in rpm.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$9{,}550 \\times 4 \\div 1{,}440 = 26.5$ N·m.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 3438000,
+            "feedback": "Divide the power by the speed, not the other way around."
+          },
+          {
+            "answer": 26527.8,
+            "feedback": "The power goes in as kilowatts, not as watts."
+          }
+        ],
+        "tolerance": 0.06
+      },
+      "others": [
+        {
+          "id": "torque-slow",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "Two shafts carry the same power. The first one has a torque of 12 N·m. The second one turns 5 times more slowly. How large is its torque, in N·m?",
+          "answer": 60,
+          "unit": "N·m",
+          "hints": [
+            {
+              "text": "What happens to the torque when the speed falls and the power stays?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The same power at a fifth of the speed needs 5 times the torque.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 2.4,
+              "feedback": "A slower shaft needs more torque for the same power."
+            }
+          ]
+        },
+        {
+          "id": "torque-drum",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "The drum of a winch needs 800 N·m at 30 rpm. How much power is this, in kilowatts? Give one decimal place.",
+          "answer": 2.5,
+          "unit": "kW",
+          "hints": [
+            {
+              "text": "Solve the formula for $P$.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$P = T \\cdot n \\div 9{,}550 = 800 \\times 30 \\div 9{,}550 = 2.5$ kW.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 24000,
+              "feedback": "Divide by 9,550."
+            },
+            {
+              "answer": 24,
+              "feedback": "Divide by 9,550, not by 1,000."
+            }
+          ],
+          "tolerance": 0.05
+        }
+      ]
+    },
+    {
+      "id": "ratio-eq",
+      "type": "math",
+      "title": "Count the teeth",
+      "tex": "i = \\frac{n_1}{n_2} = \\frac{N_2}{N_1} \\qquad i = i_1 \\cdot i_2",
+      "spoken": "i equals n 1 over n 2, equals big N 2 over big N 1. And i equals i 1 times i 2.",
+      "body": "Teeth pass one by one, so a gear with three times the teeth turns three times more slowly. This is the **gear ratio** $i$. $N$ is the number of teeth. When a second pair follows, the ratios *multiply*. So two pairs of 3 to 1 make 9 to 1.",
+      "sources": ["gears"]
+    },
+    {
+      "id": "try-ratio",
+      "type": "check",
+      "title": "Two steps down",
+      "item": {
+        "id": "ratio-belt",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.shafts-bearings-gears"],
+        "prompt": "A motor turns at 1,440 rpm. In the gearbox, 20 teeth drive 60, and on the same shaft 18 teeth drive 72. How fast does the last shaft turn, in rpm?",
+        "answer": 120,
+        "unit": "rpm",
+        "hints": [
+          {
+            "text": "What does each step do to the speed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The steps are 3 and 4, together 12. $1{,}440 \\div 12 = 120$ rpm.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 205.7,
+            "feedback": "The ratios multiply. They do not add up."
+          },
+          {
+            "answer": 206,
+            "feedback": "The ratios multiply. They do not add up."
+          },
+          {
+            "answer": 17280,
+            "feedback": "The large gears are driven, so the shaft gets *slower*."
+          },
+          {
+            "answer": 480,
+            "feedback": "There is a second step."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "ratio-one",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "A gear with 15 teeth drives one with 45. The small one turns at 600 rpm. How fast does the large one turn, in rpm?",
+          "answer": 200,
+          "unit": "rpm",
+          "hints": [
+            {
+              "text": "How many times does the small gear turn while the large one turns once?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$45 \\div 15 = 3$, so it turns three times more slowly.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 1800,
+              "feedback": "The larger gear is the slower one."
+            }
+          ]
+        },
+        {
+          "id": "ratio-teeth",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "A gearbox should turn 1,450 rpm into 58 rpm. It has two equal steps, and each small gear has 17 teeth. How many teeth does each large gear need?",
+          "answer": 85,
+          "hints": [
+            {
+              "text": "Which number, times itself, gives the whole ratio?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$1{,}450 \\div 58 = 25$. Two equal steps of 5 make 25. $17 \\times 5 = 85$.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 425,
+              "feedback": "Two steps share the work."
+            },
+            {
+              "answer": 212.5,
+              "feedback": "The two steps multiply, so take the square root of the ratio."
+            },
+            {
+              "answer": 213,
+              "feedback": "The two steps multiply, so take the square root of the ratio."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loss",
+      "type": "text",
+      "title": "Nothing for free",
+      "body": "A gearbox makes no power. It trades speed for torque, and it loses a little on the way. Good gears lose 0.5 to 3% in each step. We take 2%, so each step hands on 0.98 of the torque that you would expect. The loss becomes heat. This is one reason why large gearboxes need cooling.",
+      "sources": ["gearing"]
+    },
+    {
+      "id": "try-loss",
+      "type": "check",
+      "title": "What comes out?",
+      "item": {
+        "id": "loss-out",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.shafts-bearings-gears"],
+        "prompt": "A motor gives 20 N·m to a gearbox with a ratio of 12, in two steps. Each step hands on 98%. How large is the torque on the last shaft, in N·m? Round to a whole number.",
+        "answer": 230,
+        "unit": "N·m",
+        "hints": [
+          {
+            "text": "What would come out without any loss?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$20 \\times 12 \\times 0.98 \\times 0.98 = 230$ N·m.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 240,
+            "feedback": "Each step loses 2%."
+          },
+          {
+            "answer": 235,
+            "feedback": "There are two steps, and both lose 2%."
+          }
+        ],
+        "tolerance": 0.6
+      },
+      "others": [
+        {
+          "id": "loss-power",
+          "type": "choice",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "A gearbox makes the torque 9 times larger. What does it do to the power?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes it 9 times larger, too.",
+              "feedback": "The speed is 9 times smaller. What does that do to the power?"
+            },
+            {
+              "id": "b",
+              "text": "It hands on a bit less than it gets."
+            },
+            {
+              "id": "c",
+              "text": "It makes it 9 times smaller.",
+              "feedback": "The torque grew by as much as the speed fell."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Power is torque times speed.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Torque rises and speed falls by the same factor. A little is lost as heat.",
+          "difficulty": 3.0,
+          "sources": ["gearing"]
+        },
+        {
+          "id": "loss-heat",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "10 kW go into a gearbox with two steps. Each step hands on 98%. How much heat must the housing get rid of, in watts? Round to a whole number.",
+          "answer": 396,
+          "unit": "W",
+          "hints": [
+            {
+              "text": "What share comes out at the end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.98 \\times 0.98 = 0.9604$. So 3.96% of 10,000 W become heat: 396 W.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 400,
+              "feedback": "The second step loses 2% of what the first one hands on."
+            },
+            {
+              "answer": 200,
+              "feedback": "There are two steps."
+            },
+            {
+              "answer": 9604,
+              "feedback": "This is the power that comes out."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Teeth that hold”. All of this torque goes through a few teeth of steel."
+    }
+  ]
+}

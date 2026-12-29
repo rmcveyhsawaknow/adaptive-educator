@@ -1,0 +1,358 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "two-stage-gearbox",
+  "name": "Two-stage gearbox",
+  "kind": "machine",
+  "summary": "A gearbox that makes a shaft slower and stronger in two steps. Follow the turning from the blue shaft at the top to the green one at the bottom.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the housing and bearings, not the shafts"
+  },
+  "groups": [
+    {
+      "id": "turning",
+      "name": "Shafts and gears"
+    },
+    {
+      "id": "holding",
+      "name": "Bearings"
+    },
+    {
+      "id": "around",
+      "name": "Housing and oil"
+    },
+    {
+      "id": "unseen",
+      "name": "What you cannot see"
+    }
+  ],
+  "parts": [
+    {
+      "id": "fast-shaft",
+      "name": "Fast shaft",
+      "about": "The thin blue shaft at the top. A motor turns it from the left.",
+      "layer": "inside",
+      "group": "turning"
+    },
+    {
+      "id": "middle-shaft",
+      "name": "Middle shaft",
+      "about": "The orange shaft. It carries two gears, a large one and a small one.",
+      "layer": "inside",
+      "group": "turning"
+    },
+    {
+      "id": "slow-shaft",
+      "name": "Slow shaft",
+      "about": "The thick green shaft at the bottom. It leaves the housing on the right and drives the machine.",
+      "layer": "inside",
+      "group": "turning"
+    },
+    {
+      "id": "first-pinion",
+      "name": "First small gear",
+      "about": "A blue gear with 17 teeth. A small gear like this is also called a pinion.",
+      "layer": "inside",
+      "group": "turning",
+      "sources": ["nasa"]
+    },
+    {
+      "id": "first-gear",
+      "name": "First large gear",
+      "about": "An orange gear with 51 teeth. It turns three times more slowly than the blue one.",
+      "layer": "inside",
+      "group": "turning",
+      "sources": ["tata"]
+    },
+    {
+      "id": "second-pinion",
+      "name": "Second small gear",
+      "about": "An orange gear with 17 teeth. Its teeth are larger and wider than those of the blue one.",
+      "layer": "inside",
+      "group": "turning"
+    },
+    {
+      "id": "second-gear",
+      "name": "Second large gear",
+      "about": "The large green gear with 51 teeth. Its lowest teeth dip into the oil.",
+      "layer": "inside",
+      "group": "turning"
+    },
+    {
+      "id": "keys",
+      "name": "Keys",
+      "about": "A dark bar in the end of the blue shaft, and one in the end of the green shaft. A key makes the part outside turn with the shaft.",
+      "layer": "outside",
+      "group": "turning"
+    },
+    {
+      "id": "bearings",
+      "name": "Bearing rings",
+      "about": "Bright steel rings on both ends of each shaft. The outer ring sits in the housing, and the inner one turns with the shaft.",
+      "layer": "inside",
+      "group": "holding",
+      "sources": ["tata"],
+      "cut": true
+    },
+    {
+      "id": "balls",
+      "name": "Balls",
+      "about": "Shiny balls between the two rings of a bearing. They roll, so that nothing has to slide. In a fine picture, you also see the thin brass rings that keep them apart.",
+      "layer": "inside",
+      "group": "holding",
+      "cut": true
+    },
+    {
+      "id": "seals",
+      "name": "Seals",
+      "about": "Black rings where a shaft leaves the housing. They keep the oil in and the dirt out.",
+      "layer": "inside",
+      "group": "holding",
+      "sources": ["siemens"]
+    },
+    {
+      "id": "housing",
+      "name": "Housing",
+      "about": "The blue-gray box. It holds the bearings exactly in place, so that the teeth meet as planned.",
+      "layer": "shell",
+      "group": "around",
+      "sources": ["siemens"]
+    },
+    {
+      "id": "covers",
+      "name": "Covers",
+      "about": "Dark blue lids over the bearings, three on each side.",
+      "layer": "shell",
+      "group": "around"
+    },
+    {
+      "id": "bolts",
+      "name": "Bolts",
+      "about": "Six dark bolts on each cover.",
+      "layer": "outside",
+      "group": "around",
+      "cut": true
+    },
+    {
+      "id": "oil",
+      "name": "Oil",
+      "about": "A yellow bath at the bottom. Only the large green gear reaches it.",
+      "layer": "inside",
+      "group": "around",
+      "sources": ["siemens"],
+      "cut": true
+    },
+    {
+      "id": "drops",
+      "name": "Oil drops",
+      "about": "Orange drops that the green gear carries up and throws around.",
+      "layer": "inside",
+      "group": "around",
+      "sources": ["siemens"]
+    },
+    {
+      "id": "push",
+      "name": "Push of the teeth",
+      "about": "Two red arrows where the gears meet. The lower one is thicker and longer, because the teeth push harder there.",
+      "layer": "inside",
+      "group": "unseen",
+      "sources": ["nasa"]
+    },
+    {
+      "id": "weak-spots",
+      "name": "Weak spots",
+      "about": "Bright red rings at the foot of each step, where a shaft gets thinner. Under a changing load, cracks like to start in such corners.",
+      "layer": "inside",
+      "group": "unseen",
+      "sources": ["roylance", "wpi"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "fast-in-slow-out",
+      "name": "Fast in, slow out",
+      "body": "A motor turns the blue shaft at the top. The green shaft at the bottom turns nine times more slowly, and with nearly nine times the turning force. Follow the white lines on the shafts.",
+      "parts": [
+        "housing",
+        "covers",
+        "fast-shaft",
+        "middle-shaft",
+        "slow-shaft",
+        "first-pinion",
+        "first-gear",
+        "second-pinion",
+        "second-gear",
+        "keys"
+      ],
+      "at": 0.0,
+      "sources": ["tata"]
+    },
+    {
+      "id": "first-step",
+      "name": "The first step",
+      "body": "A blue gear with 17 teeth drives an orange one with 51. While the orange gear turns once, the blue one must turn three times. And it turns the other way around.",
+      "parts": ["housing", "covers", "fast-shaft", "middle-shaft", "first-pinion", "first-gear"],
+      "at": 0.2,
+      "sources": ["tata"]
+    },
+    {
+      "id": "second-step",
+      "name": "The second step",
+      "body": "The small orange gear drives the large green one, three times more slowly again. Its teeth are larger, because here the gears turn slowly and push hard.",
+      "parts": ["housing", "covers", "middle-shaft", "slow-shaft", "second-pinion", "second-gear"],
+      "at": 0.34,
+      "sources": ["tata"]
+    },
+    {
+      "id": "teeth-push",
+      "name": "How the teeth push",
+      "body": "A red arrow shows how a small gear pushes a large one at the place where they meet. In the second step, the push is much larger. The teeth lean, so that several share the load, and the gears run more quietly.",
+      "parts": [
+        "housing",
+        "covers",
+        "fast-shaft",
+        "middle-shaft",
+        "slow-shaft",
+        "first-pinion",
+        "first-gear",
+        "second-pinion",
+        "second-gear",
+        "push"
+      ],
+      "at": 0.48,
+      "sources": ["nasa", "tata"]
+    },
+    {
+      "id": "bearings-hold",
+      "name": "Who holds the shafts?",
+      "body": "The teeth push the shafts apart and to the side. The bearings hold against it. Leaning teeth also push the shafts sideways, along their length. The slow shaft carries the largest torque. So it is the thickest, and its bearings are the largest.",
+      "parts": ["housing", "covers", "fast-shaft", "middle-shaft", "slow-shaft", "bearings", "balls"],
+      "at": 0.62,
+      "sources": ["tata"]
+    },
+    {
+      "id": "oil-everywhere",
+      "name": "Oil for all",
+      "body": "The green gear dips into the oil and throws it around. So a thin film of oil gets between all the teeth, and into the bearings. The black seals keep it inside.",
+      "parts": [
+        "housing",
+        "covers",
+        "fast-shaft",
+        "middle-shaft",
+        "slow-shaft",
+        "first-pinion",
+        "first-gear",
+        "second-pinion",
+        "second-gear",
+        "oil",
+        "drops",
+        "seals"
+      ],
+      "at": 0.76,
+      "sources": ["siemens"]
+    },
+    {
+      "id": "where-cracks-start",
+      "name": "Where cracks start",
+      "body": "Red rings mark the inner corners where a shaft gets thinner. With each turn, the shaft bends to and fro a little. After millions of turns, a crack may start in such a corner. So corners are made round and smooth.",
+      "parts": ["housing", "covers", "fast-shaft", "middle-shaft", "slow-shaft", "weak-spots"],
+      "at": 0.9,
+      "sources": ["roylance", "wpi"]
+    }
+  ],
+  "speed": {
+    "from": 0.03,
+    "to": 0.03
+  },
+  "facts": [
+    {
+      "text": "In a large collection of damaged gearboxes from wind turbines, bearings were the cause in 76% of the cases. Gears came next, with 17%.",
+      "sources": ["doe"]
+    },
+    {
+      "text": "Good gears lose only 0.5 to 3% of the power in each step. The loss turns into heat.",
+      "sources": ["nasa"]
+    }
+  ],
+  "simplifies": [
+    "In most real gearboxes, the shafts lie side by side. Here, they are one above the other, so that you can see them all. Such a box often needs a pump for its oil.",
+    "The colors only tell the shafts apart. Real ones are plain steel.",
+    "The gears turn far more slowly than in real work. There, you could not see a single tooth.",
+    "The gap between the teeth is drawn larger than it is.",
+    "The corners of the shafts are drawn sharp. In a good shaft, they are rounded.",
+    "The gears sit on their shafts by a tight fit here. The parts that keep them from sliding are left out.",
+    "Oil sprays in a mist, not in a ring of drops.",
+    "The joint where the housing comes apart, so that the gears can be put in, is left out.",
+    "A real bearing leans on the step of its shaft. Here, a small gap is left, so that you can see the red ring in the corner.",
+    "All bearings here are ball bearings. Heavy gearboxes often use rollers.",
+    "The arrows show only the push along the turning. Each push has an equal one back, on the small gear.",
+    "The hole for air, the glass that shows the oil level and the oil drain are left out."
+  ],
+  "sources": [
+    {
+      "id": "nasa",
+      "title": "Gearing, NASA Reference Publication 1152",
+      "publisher": "National Aeronautics and Space Administration",
+      "url": "https://fab.cba.mit.edu/classes/865.18/mechanisms/gears/nasa-gearing.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Although helical gears vibrate less than spur gears because the teeth overlap",
+        "The transmitted tooth load W t is equal to the torque divided by the pitch radius for spur and helical gears"
+      ]
+    },
+    {
+      "id": "tata",
+      "title": "Principles and Use of Gears, Shafts and Bearings",
+      "publisher": "Continuing Education and Development, Robert P. Tata",
+      "url": "https://www.cedengineering.com/userfiles/Principles%20and%20Use%20of%20Gears,%20Shafts%20and%20Bearings-R1.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Because the teeth mesh across a diagonal line, helical gears impose both radial and thrust loads on the shaft.",
+        "It uses helical gears for improved load carrying capacity and quietness of operation."
+      ]
+    },
+    {
+      "id": "siemens",
+      "title": "Gear units, operating instructions 5010en",
+      "publisher": "Siemens",
+      "url": "https://cache.industry.siemens.com/dl/files/502/45171502/att_866832/v1/5010en.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "All shafts are mounted in rolling bearings.",
+        "the teeth and bearings are adequately splash-lubricated with oil"
+      ]
+    },
+    {
+      "id": "roylance",
+      "title": "Fatigue",
+      "publisher": "Massachusetts Institute of Technology, David Roylance",
+      "url": "https://ocw.mit.edu/courses/3-91-mechanical-behavior-of-plastics-spring-2007/ee889472ac45a2049ccce27f914ca57c_24_fatigue.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["the stresses are concentrated"]
+    },
+    {
+      "id": "wpi",
+      "title": "Fatigue failure theories, ME 3320 lecture 14",
+      "publisher": "Worcester Polytechnic Institute",
+      "url": "https://users.wpi.edu/~cfurlong/me3320/lect14/Lect14.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Cracks develop around stress concentrations", "Notches introduce stress-concentrations."]
+    },
+    {
+      "id": "doe",
+      "title": "Statistics Show Bearing Problems Cause the Majority of Wind Turbine Gearbox Failures",
+      "publisher": "United States Department of Energy",
+      "url": "https://www.energy.gov/node/1246711",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["the majority of wind turbine gearbox failures (76%) are caused by the bearings"]
+    }
+  ]
+}
