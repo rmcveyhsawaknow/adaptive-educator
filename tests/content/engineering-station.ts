@@ -204,4 +204,5 @@ export const levelError = c.levelTolerance * Math.sqrt(c.levelRun) // mm
 // Computer
 export const toothRate = turnsPerSecond * c.speedWheelTeeth // Hz
 export const signalAt = (head: number) => 0.004 + (0.016 * head) / c.pressureRange // A
-export const smallestStep = c.pressureRange / (2 ** c.converterBits - 1) // m, over 4 to 20 mA
+/** The converter covers 0 to 5 V, so that a broken wire reads 0. The sensor gives 1 to 5 V. */
+export const smallestStep = (c.pressureRange / 4) * (5 / 2 ** c.converterBits) // m

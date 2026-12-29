@@ -45,7 +45,7 @@ At night the station pumps water up to a small reservoir. In the evening the wat
 | Crane                                            | Span 14 m, two girders, rotor in the middle, 25% extra for movement                                            |
 | Wind and wire                                    | 40 m/s, air 1.225 kg/m³, wire 28 mm, 300 m between towers, drag coefficient 1                                  |
 | Leveling                                         | 1.6 km one way, 12 mm allowed for the square root of 1 km                                                      |
-| Sensors                                          | Pressure 0 to 400 m as 4 to 20 mA across 250 Ω, read with 12 bits over 1 to 5 V. Speed wheel with 60 teeth     |
+| Sensors                                          | Pressure 0 to 400 m as 4 to 20 mA across 250 Ω, read with 12 bits over 0 to 5 V. Speed wheel with 60 teeth     |
 
 ### What follows
 
@@ -94,7 +94,7 @@ At night the station pumps water up to a small reservoir. In the evening the wat
 | Wind on one wire                   | 980 Pa, 8.2 kN for each 300 m                                                  | 40 m/s on a 28 mm wire                                     |
 | Level closing error allowed        | 15 mm                                                                          | 12 mm × √1.6 km                                            |
 | Pressure sensor                    | 13.2 mA at 230 m, 16.1 mA at 303 m                                             | 4 to 20 mA for 0 to 400 m                                  |
-| Smallest step the controller sees  | 0.10 m                                                                         | 12 bits over 1 to 5 V                                      |
+| Smallest step the controller sees  | 0.12 m                                                                         | 12 bits over 0 to 5 V, so that a broken wire reads 0       |
 | Speed sensor                       | 360 pulses a second                                                            | 60 teeth                                                   |
 
 ### Closing the gates

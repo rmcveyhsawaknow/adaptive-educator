@@ -1,0 +1,42 @@
+# Review of the study model Microcontroller board
+
+- Verdict: changes needed
+- Fingerprint: 2963ec0bb8cd18e5
+- Reviewed: 2026-12-29
+- Reviewer: a second agent that did not make the model, for the course of #666
+
+## Points
+
+Tick a point only after checking it yourself. If one does not apply, tick it and say why.
+
+- [x] The name and description of every part match their source. The sensor, the motor, the wires and the stand are our own design and name none
+- [x] The text of every step matches its source, and the picture shows what the text says
+- [x] Every fact, number, setting and reading was checked
+- [ ] Every quote is on its page, word for word. Two quotes were changed after the last look, to the wording the reviewer gave. All pages were read through a reader that gives extracts, so punctuation is not certain
+- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. No photo or drawing could be opened, only text
+- [x] Each part moves the right way, and in the right order. From the script, its tests and still pictures
+- [x] Every difference that could mislead is listed in `simplifies`
+- [x] The words of each view and part say what a person would see
+- [x] All three views and every step were looked at on the low, medium and high tier
+
+## Compared with
+
+| Picture or drawing                                                                                                                                | What was compared                   |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| [SparkFun, Driving a motor](https://learn.sparkfun.com/tutorials/sik-experiment-guide-for-arduino---v32/experiment-12-driving-a-motor), text only | Diode, motor, transistor and supply |
+| [Arduino UNO R3, reference manual](https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf), text only                                 | List of the parts of the board      |
+
+## Found and fixed
+
+| Place        | What was wrong                                                                 | Level     | Fixed in |
+| ------------ | ------------------------------------------------------------------------------ | --------- | -------- |
+| Load wires   | One wire led past the motor and the diode, a short circuit                     | Fix first | #666     |
+| Transistor   | The words “open” and “closed” said the opposite of what they mean for a switch | Fix first | #666     |
+| Diode        | Its source showed another place for the diode                                  | Fix first | #666     |
+| Return wire  | It met the metal tab of the transistor                                         | Improve   | #666     |
+| `simplifies` | Missing wires, resistors and legs were not listed                              | Improve   | #666     |
+
+## Not checked
+
+- Any photo or drawing of a real board or chip. A person who can open one should compare it.
+- A look by an electronics engineer.
