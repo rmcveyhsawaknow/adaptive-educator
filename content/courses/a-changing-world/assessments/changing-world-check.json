@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "changing-world-check",
-  "minutes": 42,
+  "minutes": 44,
   "title": "Show what you can do",
-  "summary": "Nineteen questions about turning points, change, sources and views, and one task at the steam engine.",
+  "summary": "Twenty questions about turning points, change, sources and views, and one task at the steam engine.",
   "passScore": 0.7,
   "place": {
     "variant": "a-changing-world",
@@ -12,6 +12,32 @@
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "world-turning-points",
+      "title": "Turning points",
+      "domains": ["social-studies.history.world-turning-points"],
+      "floor": 0.12
+    },
+    {
+      "id": "us-history-change",
+      "title": "Change in the US",
+      "domains": ["social-studies.history.us-history-change"],
+      "floor": 0.15
+    },
+    {
+      "id": "historical-argument",
+      "title": "Sources and arguments",
+      "domains": ["social-studies.history.historical-argument"],
+      "floor": 0.12
+    },
+    {
+      "id": "historical-interpretations",
+      "title": "Historians’ views",
+      "domains": ["social-studies.history.historical-interpretations"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-poor-engine",
@@ -486,6 +512,41 @@
       "difficulty": 2.3
     },
     {
+      "id": "check-railway-two",
+      "type": "multi",
+      "skills": ["social-studies.history.historical-argument"],
+      "prompt": "Claim: “The railway helped the town of Elm grow.” (The town is made up.) Which pieces of evidence support it? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its population doubled in the ten years after the first train."
+        },
+        {
+          "id": "b",
+          "text": "Three shop owners write that most new customers came by train."
+        },
+        {
+          "id": "c",
+          "text": "The first train was painted red.",
+          "feedback": "Does the color say anything about the town?"
+        },
+        {
+          "id": "d",
+          "text": "The town had grown just as fast before the railway.",
+          "feedback": "This speaks *against* the claim."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Which pieces link the railway and the growth?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Growth after the railway fits the claim, and the letters show how one could lead to the other. The last piece would make the claim weaker.",
+      "difficulty": 2.3
+    },
+    {
       "id": "check-interpretation",
       "type": "choice",
       "skills": ["social-studies.history.historical-interpretations"],
@@ -616,7 +677,7 @@
       "prompt": "Show what you know about the engine, with no hints.",
       "explanation": "The weight on the pump rod pulls the piston up again. In step 1, the steam leaves the cylinder for the condenser. In 9 hours, this engine burns 900 kg, and the older one 2,700 kg.",
       "difficulty": 2,
-      "points": 3,
+      "points": 1,
       "goal": "Make the outer parts transparent. Look closely at the part whose *weight* pulls the piston up again. Set the step in which the steam below the piston rushes into the cold vessel. Last, set the hours of pumping so that this engine burns 900 kg of coal.",
       "materials": [
         {
