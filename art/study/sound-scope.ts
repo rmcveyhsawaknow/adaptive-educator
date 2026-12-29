@@ -75,7 +75,7 @@ export function build(tier: Tier): StudySource {
     sound(
       new TorusGeometry(0.021, 0.0011, by(4, 7, 9), by(18, 36, 56))
         .rotateY(PI / 2)
-        .translate(-0.272 + i * CREST, AXIS, 0),
+        .translate(-0.28 + i * CREST, AXIS, 0),
       'spark',
       COLORS.sound,
     )
@@ -109,8 +109,8 @@ export function build(tier: Tier): StudySource {
       [0.0205, -0.125],
       [0.0142, -0.085],
       [0.0142, -0.074],
-      [0.004, -0.074],
-      [0.004, -0.0755],
+      [0.0021, -0.074],
+      [0.0021, -0.0755],
       [0.0125, -0.0765],
       [0.0125, -0.085],
       [0.0188, -0.1255],
@@ -121,7 +121,8 @@ export function build(tier: Tier): StudySource {
     COLORS.mic,
   )
   const holder = body('mic-case', 'holder')
-  holder(ringOf(0.0184, 0.0212, -0.158, -0.1545), 'plastic', COLORS.chip)
+  holder(ringOf(0.0176, 0.0212, -0.158, -0.1545), 'plastic', COLORS.chip)
+  holder(ringOf(0.0176, 0.0212, -0.1628, -0.1617), 'plastic', COLORS.chip)
   holder(ringOf(0.0164, 0.0211, -0.147, -0.142), 'plastic', COLORS.chip)
 
   const X = DIAPHRAGM
@@ -152,6 +153,19 @@ export function build(tier: Tier): StudySource {
       'machined',
       COLORS.coil,
     )
+  // From the edge of the diaphragm, two wires run past the magnet to the cable, behind the cut.
+  const leads = body('coil', 'leads')
+  for (const side of [-1, 1]) {
+    const out = (x: number, r: number): Point => [x, AXIS + side * r * 0.94, -r * 0.34]
+    const lead = smoothPath([
+      out(-0.1585, 0.0172),
+      out(-0.13, 0.0172),
+      out(-0.11, 0.0125),
+      out(-0.09, 0.0065),
+      out(-0.0745, 0.001),
+    ])
+    leads(tube(lead, 0.0004, by(8, 20, 30)), 'machined', COLORS.coil)
+  }
   const magnet = body('magnet')
   magnet(
     along([
@@ -287,7 +301,7 @@ export function build(tier: Tier): StudySource {
           COLORS.magnet,
         )
   }
-  lane(0.0265, 0.046)
+  lane(0.0236, 0.046)
   lane(0.066, 0.088)
   lane(0.108, 0.13)
   lane(0.15, 0.172)
@@ -366,8 +380,8 @@ export function build(tier: Tier): StudySource {
         scale: new Vector3(1, 1, 1),
       }
       poses[`inside-${i}`] = {
-        position: new Vector3(0.028 + t * 0.148, ROW, PLATE + 0.0072),
-        scale: new Vector3(1, 1, 1),
+        position: new Vector3(0.028 + t * 0.148, ROW, PLATE + 0.0088),
+        scale: new Vector3(1, 1, 1).multiplyScalar(0.028 + t * 0.148 < 0.056 ? 0.7 : 1.5),
       }
     }
     return poses

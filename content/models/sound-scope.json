@@ -62,7 +62,7 @@
     {
       "id": "coil",
       "name": "Coil",
-      "about": "A small coil of copper wire that is fixed to the diaphragm. It moves in the gap of the magnet.",
+      "about": "A small coil of copper wire that is fixed to the diaphragm. It moves in the gap of the magnet. Two thin wires lead to the cable.",
       "layer": "inside",
       "group": "sensor",
       "sources": ["mic"],
@@ -80,7 +80,7 @@
     {
       "id": "stand",
       "name": "Stand",
-      "about": "A gray foot with a post and a clip.",
+      "about": "A gray foot with a dark post and a clip.",
       "layer": "outside",
       "group": "sensor"
     },
@@ -94,14 +94,14 @@
     {
       "id": "case",
       "name": "Case",
-      "about": "A pale gray box with four feet.",
+      "about": "A cream box with four feet.",
       "layer": "shell",
       "group": "scope-group"
     },
     {
       "id": "knobs",
       "name": "Knobs",
-      "about": "Four knobs on the front. They set how much voltage and time each square of the screen stands for.",
+      "about": "Four knobs on the front. Two set how much voltage and time each square of the screen stands for. The others move the curve or hold it still.",
       "layer": "outside",
       "group": "scope-group",
       "sources": ["scope"],
@@ -141,7 +141,7 @@
     {
       "id": "memory",
       "name": "Memory",
-      "about": "An ocher chip. It keeps the numbers in their order.",
+      "about": "An orange-brown chip. It keeps the numbers in their order.",
       "layer": "inside",
       "group": "scope-group",
       "sources": ["scope"]
@@ -173,7 +173,7 @@
     {
       "id": "signal",
       "name": "Signal",
-      "about": "Yellow dots that run through the cable and along the board. They show which way the signal goes.",
+      "about": "Yellow dots that run through the cable and along the board. They show which way the signal goes. A larger dot means a larger voltage.",
       "layer": "inside",
       "group": "signal-group"
     }
@@ -198,7 +198,7 @@
     {
       "id": "cable-run",
       "name": "The signal travels",
-      "body": "The cable takes the voltage to the oscilloscope. It is small. On the way, the cable can also pick up noise from other devices.",
+      "body": "The cable takes the voltage to the oscilloscope. On the way, it can pick up noise from other devices.",
       "parts": ["cable", "signal", "magnet", "coil"],
       "at": 0.3,
       "sources": ["mic", "noise"]
@@ -214,7 +214,7 @@
     {
       "id": "sample",
       "name": "The converter measures",
-      "body": "The converter measures the voltage at equal steps in time. Each number becomes one point on the screen.",
+      "body": "The converter measures the voltage at equal steps in time. The memory keeps the numbers, and each one becomes a point on the screen.",
       "parts": ["converter", "memory", "points", "screen", "signal", "board"],
       "at": 0.68,
       "sources": ["scope"]
@@ -263,14 +263,16 @@
     }
   ],
   "simplifies": [
-    "The diaphragm moves far too much and far too slowly here. In truth, you could not see it move.",
-    "Sound cannot be seen. The rings are drawn by hand, and real crests lie much farther apart.",
+    "The diaphragm moves far too much and far too slowly here, and all of it slides. In truth, its edge is held fast, and you could not see the rest move.",
+    "Sound cannot be seen. The rings are drawn by hand, and real crests lie much farther apart. Real sound also goes on through the grille.",
     "The yellow dots only show the way of the signal. In truth, it is a voltage that changes in the whole wire at nearly the same time.",
     "The curve on the screen is an ideal tone with no noise. A real one is never this smooth.",
     "The screen shows 32 points. A real oscilloscope takes thousands.",
     "Real chips are mostly black, and there are many more of them. The four jobs may sit in one chip.",
     "The socket is usually on the front.",
+    "The coil and the grille have fewer and thicker wires here. The wires from the coil to the edge of the diaphragm are left out.",
     "The setting is not shown in the picture. The screen always draws the same curve.",
+    "Real oscilloscopes can measure far more often than the setting allows here.",
     "A real oscilloscope needs more measurements than the limit, so that the curve has the right shape."
   ],
   "sources": [
@@ -295,6 +297,15 @@
       "accessed": "2026-12-29",
       "use": "reference",
       "quotes": ["it draws a graph of an electrical signal"]
+    },
+    {
+      "id": "noise",
+      "title": "Field Wiring and Noise Considerations for Analog Signals",
+      "publisher": "National Instruments, copy of the University of Colorado Boulder",
+      "url": "https://cires1.colorado.edu/jimenez-group/QAMSResources/Docs/Noise-analog.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["there are four principal noise"]
     },
     {
       "id": "sampling",

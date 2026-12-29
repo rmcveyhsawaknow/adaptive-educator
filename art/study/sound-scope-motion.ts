@@ -32,5 +32,5 @@ export const highest = (rate: number) => rate / 2
 /** The microphone: its axis, and places along it */
 export const AXIS = 0.11
 export const DIAPHRAGM = -0.16
-export const COIL = { from: -0.159, to: -0.1475, inner: 0.0082, outer: 0.0092 }
-export const MAGNET = { pole: 0.0072, inner: 0.0102, outer: 0.0162, front: -0.1505, back: -0.135 }
+export const COIL = { from: -0.1599, to: -0.1475, inner: 0.0082, outer: 0.0092 }
+export const MAGNET = { pole: 0.0072, inner: 0.0102, outer: 0.0162, front: -0.1555, back: -0.135 }
