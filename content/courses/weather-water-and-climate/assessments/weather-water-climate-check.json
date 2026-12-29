@@ -652,9 +652,9 @@
     },
     {
       "id": "check-claim",
-      "type": "choice",
+      "type": "multi",
       "skills": ["science.earth.climate-change"],
-      "prompt": "Which one is evidence for a change of *climate*?",
+      "prompt": "Which of these are evidence for a change of *climate*? Pick every right answer.",
       "options": [
         {
           "id": "a",
@@ -663,24 +663,28 @@
         },
         {
           "id": "b",
+          "text": "Lakes freeze later than they did 100 years ago."
+        },
+        {
+          "id": "c",
           "text": "Tuesday was the hottest day of this year.",
           "feedback": "That is one day."
         },
         {
-          "id": "c",
-          "text": "Lakes freeze later than they did 100 years ago."
+          "id": "d",
+          "text": "The average of ten years is higher than 50 years ago."
         }
       ],
-      "answer": "c",
       "hints": [
         {
-          "text": "Which one covers a long time?",
+          "text": "Which ones cover a long time?",
           "cost": 0.25
         }
       ],
-      "explanation": "It compares many years at many places.",
+      "explanation": "Both compare many years. One event or one day is weather.",
       "difficulty": 0.95,
-      "sources": ["epa-ice"]
+      "sources": ["epa-ice"],
+      "answers": ["b", "d"]
     },
     {
       "id": "check-volcano",
@@ -840,6 +844,32 @@
       "explanation": "Tiny particles from factories reflected sunlight and hid part of the warming. Then the effect of the gases became stronger than that.",
       "difficulty": 1.85,
       "sources": ["nasa-world"]
+    }
+  ],
+  "parts": [
+    {
+      "id": "water-cycle",
+      "title": "Water cycle",
+      "domains": ["science.earth.water-cycle"],
+      "floor": 0.15
+    },
+    {
+      "id": "weather-fronts",
+      "title": "Weather",
+      "domains": ["science.earth.weather-fronts"],
+      "floor": 0.15
+    },
+    {
+      "id": "human-impact",
+      "title": "People and nature",
+      "domains": ["science.earth.human-impact"],
+      "floor": 0.15
+    },
+    {
+      "id": "climate-change",
+      "title": "Climate",
+      "domains": ["science.earth.climate-change"],
+      "floor": 0.15
     }
   ]
 }

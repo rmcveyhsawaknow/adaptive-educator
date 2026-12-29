@@ -143,8 +143,8 @@
             "min": 23,
             "max": 23
           },
-          "hint": "Read what the box shows after each degree. The dew point helps you, too.",
-          "feedback": "Is there a cloud now? Was there already one at a degree more?"
+          "hint": "Read what the box shows after each degree. Does it say that a cloud is there?",
+          "feedback": "Stop at the first temperature at which the box shows a cloud. Go one degree warmer: is the cloud still there? Then you have gone too far down."
         },
         {
           "id": "air-cold",
@@ -252,6 +252,49 @@
           "hint": "Go down in small steps. Read the grams after each one.",
           "feedback": "Read the grams that are lost. Is it at most 100? Would a steeper slope do, too?",
           "find": true
+        },
+        {
+          "id": "same-storm",
+          "instruction": "Look closely at your river bank. Is it still the same storm, and is at most 100 g of sand lost?",
+          "action": "inspect",
+          "target": "bank",
+          "check": {
+            "type": "range",
+            "property": "slope",
+            "min": 4,
+            "max": 4
+          },
+          "given": [
+            {
+              "target": "bank",
+              "check": {
+                "type": "equals",
+                "property": "flow",
+                "value": 5
+              },
+              "feedback": "The storm has changed. Set the flow of the water back to 5, so that the test is fair."
+            },
+            {
+              "target": "bank",
+              "check": {
+                "type": "equals",
+                "property": "minutes",
+                "value": 10
+              },
+              "feedback": "The storm has changed. Set the time back to 10 minutes, so that the test is fair."
+            },
+            {
+              "target": "bank",
+              "check": {
+                "type": "equals",
+                "property": "cover",
+                "value": "plants"
+              },
+              "feedback": "The plants should still hold the bank."
+            }
+          ],
+          "hint": "At first, the flow was 5, and the storm lasted 10 minutes.",
+          "feedback": "At most 100 g may be lost, and the bank should be no flatter than you must."
         },
         {
           "id": "percent-left",

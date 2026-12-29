@@ -11,34 +11,38 @@
   "items": [
     {
       "id": "check-relevant",
-      "type": "choice",
+      "type": "multi",
       "skills": ["ela.informational.evaluate-claims"],
-      "prompt": "Claim: “Our school garden saves the kitchen money.” Which evidence fits the claim?",
+      "prompt": "Claim: “Our school garden saves the kitchen money.” Which evidence fits the claim? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "The garden has 14 beds, a small shed and a long row of berry bushes.",
+          "text": "The garden has 14 beds and a small shed.",
           "feedback": "That describes the garden. What about money?"
         },
         {
           "id": "b",
-          "text": "The kitchen spent $300 less on food this year."
+          "text": "The kitchen spent \\$300 less on food this year."
         },
         {
           "id": "c",
           "text": "Students enjoy working in the garden.",
           "feedback": "That may be true. But what about money?"
+        },
+        {
+          "id": "d",
+          "text": "The kitchen got 90 kilograms of vegetables from it."
         }
       ],
-      "answer": "b",
       "hints": [
         {
           "text": "What would change if the claim were true?",
           "cost": 0.25
         }
       ],
-      "explanation": "It shows money that was not spent. You could still ask if the garden itself cost something.",
-      "difficulty": 0.45
+      "explanation": "Both show what the kitchen did not have to buy. You could still ask if the garden itself cost something.",
+      "difficulty": 0.45,
+      "answers": ["b", "d"]
     },
     {
       "id": "check-sample",
@@ -52,17 +56,17 @@
         },
         {
           "id": "b",
-          "text": "Nine o’clock is much too late for students of this age.",
+          "text": "Nine o’clock is much too late for them.",
           "feedback": "That is about the hour. What about the way the writer found out?"
         },
         {
           "id": "c",
-          "text": "A lesson about sleep would take up too much time in class.",
+          "text": "A lesson about sleep takes too much time.",
           "feedback": "That may be so. But does it show a weak point in the argument?"
         },
         {
           "id": "d",
-          "text": "Members of a running club never tell the truth about sleep.",
+          "text": "Runners never tell the truth.",
           "feedback": "Is there a reason to think so? How many students were asked, and which ones?"
         }
       ],
@@ -89,7 +93,7 @@
         },
         {
           "id": "b",
-          "text": "That is wrong, since music has nothing to do with math.",
+          "text": "No, music has nothing to do with math.",
           "feedback": "You cannot tell that from this. What do we know?"
         },
         {
@@ -233,7 +237,7 @@
         },
         {
           "id": "b",
-          "text": "Is there a better plan for the valley than a new road?",
+          "text": "Is there a better plan?",
           "feedback": "Would the company tell you about it?"
         },
         {
@@ -426,6 +430,32 @@
       ],
       "explanation": "It accepts the new evidence and asks a question that shows how good the survey is.",
       "difficulty": 1.45
+    }
+  ],
+  "parts": [
+    {
+      "id": "evaluate-claims",
+      "title": "Claims and evidence",
+      "domains": ["ela.informational.evaluate-claims"],
+      "floor": 0.25
+    },
+    {
+      "id": "conflicting-texts",
+      "title": "Texts that disagree",
+      "domains": ["ela.informational.conflicting-texts"],
+      "floor": 0.25
+    },
+    {
+      "id": "evaluate-sources",
+      "title": "Sources",
+      "domains": ["social-studies.inquiry.evaluate-sources"],
+      "floor": 0.25
+    },
+    {
+      "id": "discuss-evidence",
+      "title": "Discussion",
+      "domains": ["ela.speaking.discuss-evidence"],
+      "floor": 0.25
     }
   ]
 }
