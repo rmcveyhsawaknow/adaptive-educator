@@ -95,6 +95,7 @@ describe('the substation transformer', () => {
           expect(Math.abs(round - own), `${flow} ${way}`).toBeLessThan(0.8) // the chords of the turn
           expect(Math.abs(round - other), `${flow} ${way}`).toBeGreaterThan(2.4)
           expect(round, `${flow} ${way}`).toBeGreaterThan(CORE.wide)
+          expect(place[2], `${flow} ${way}`).toBeGreaterThan(-0.001) // the open side of the cut
         }
   })
 
@@ -103,7 +104,7 @@ describe('the substation transformer', () => {
       for (const place of walk('field', way)) {
         const near = CORE.at.some((x) => Math.abs(place[0] - x) < CORE.wide / 2 + BALL)
         const high = place[1] > CORE.from - CORE.wide / 2 && place[1] < CORE.to + CORE.wide / 2
-        if (near || high) expect(Math.abs(place[2]), `field ${way}`).toBeGreaterThan(CORE.wide / 2 + BALL / 2) // prettier-ignore
+        if (near || high) expect(place[2], `field ${way}`).toBeGreaterThan(CORE.wide / 2 + BALL / 2) // the open side of the cut // prettier-ignore
       }
   })
 
@@ -116,7 +117,7 @@ describe('the substation transformer', () => {
         if (out) {
           const pipe = Math.min(Math.abs(place[1] - RADIATOR.from), Math.abs(place[1] - RADIATOR.to))
           expect(pipe, `oil ${way}`).toBeLessThan(2.6)
-          expect(Math.abs(place[2] + TANK.deep / 2), `oil ${way}`).toBeLessThan(1)
+          expect(Math.abs(place[2] - 17), `oil ${way}`).toBeLessThan(1) // the header pipes
         }
         expect(place[1], `oil ${way}`).toBeGreaterThan(0)
         expect(Math.abs(place[2]), `oil ${way}`).toBeLessThan(TANK.deep - TANK.wall)

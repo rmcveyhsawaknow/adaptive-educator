@@ -79,14 +79,15 @@
     {
       "id": "worked",
       "type": "example",
-      "problem": "At 18 o’clock a small grid uses 1,000 megawatts. The city itself uses 700 of that, and its own gas plant and battery can give 500 together. The north and the south are joined to the city by lines of 300 and 400 megawatts. The north has 240 megawatts of hydro, the south 300 of steam. Does the plan hold if one line fails? (The numbers are made up.)",
+      "problem": "At 18 o’clock a small grid uses 1,000 megawatts: the city 700, the north 100 and the south 200. The city gas plant gives 400, the north 300 of hydro and the south 300 of steam. The north and the south are each joined to the city by a line, of 300 and 400 megawatts, and to each other by a line of 400. Is there room for one line to fail? (The numbers are made up.)",
       "work": [
-        "The city makes 500 and uses 700, so 200 must come in over the lines.",
-        "The north and the south give 240 + 300 = 540, and 340 of that goes on to the city over two paths.",
-        "If the north line fails, everything from the north goes the long way round, through the south line.",
-        "The south line would then carry 240 + 300 = 540, which is more than its 400."
+        "An area sends out only what it does not use itself.",
+        "The north sends 300 − 100 = 200, and the south sends 300 − 200 = 100.",
+        "If the north line fails, the 200 of the north crosses to the south first.",
+        "It then goes on to the city with the 100 of the south.",
+        "That line would carry 300 of its 400. It holds, with 100 to spare."
       ],
-      "answer": "No. The plan meets the use, but it fails the N minus 1 rule. Making more in the city and less in the north fixes it, and costs more. That is the daily trade: cheap, or safe.",
+      "answer": "Yes, but only just. Move 100 megawatts from the city plant to the north, and the same failure would put 400 on that line: at its limit, with nothing left. That is the daily trade: cheap, or safe.",
       "sources": ["blackout"]
     },
     {

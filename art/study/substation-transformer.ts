@@ -27,6 +27,7 @@ import {
   RELAY,
   TANK,
   TAP,
+  TAP_SHAFT,
   tapAt,
   WAYS,
 } from './substation-transformer-motion.ts'
@@ -115,23 +116,24 @@ export function build(tier: Tier): StudySource {
 
   // --- The oil that fills the tank, and the tap changer in it ---
   const oil = body('oil', 'oil')
-  oil(block([0, (tall - 8) / 2 + 1, -deep / 2], 2 * wide - 2 * wall, tall - 8, deep - wall), 'oil', COLORS.oil, { crease: 90 }) // prettier-ignore
+  oil(block([0, (tall - 2) / 2, 0], 2 * wide - 2 * wall, tall - 2, 2 * deep - 2 * wall), 'oil', COLORS.oil, { crease: 90 }) // prettier-ignore
   const tap = body('tap-changer', 'tap-changer')
-  tap(pipe([0, 0, 0], 9, 16, by(8, 14, 22)), 'dark-steel', COLORS.tap)
-  tap(block([0, 10, 0], 3, 6, 3), 'machined', COLORS.steel)
+  tap(pipe([0, 0, 0], 7, 14, by(8, 14, 22)), 'dark-steel', COLORS.tap)
+  tap(block([0, 9, 0], 3, 6, 3), 'machined', COLORS.steel)
   for (let n = 0; n < by(4, 6, 8); n++) {
     const t = (2 * PI * n) / by(4, 6, 8)
-    tap(block([10 * Math.cos(t), 0, 10 * Math.sin(t)], 3, 4, 3), 'brass', 0xc8a24a)
+    tap(block([8 * Math.cos(t), 0, 8 * Math.sin(t)], 3, 4, 3), 'brass', 0xc8a24a)
   }
   const shaft = body('tap-changer', 'tap-shaft')
-  shaft(pipe([TAP[0], TAP[1] + 24, TAP[2]], 2, 36, by(6, 10, 14)), 'machined', COLORS.steel)
-  shaft(block([TAP[0], tall + 8, TAP[2]], 14, 12, 12), 'paint', COLORS.tap)
+  shaft(pipe([TAP_SHAFT[0], TAP_SHAFT[1], TAP_SHAFT[2]], 2, 2 * (tall - TAP_SHAFT[1]) + 6, by(6, 10, 14)), 'machined', COLORS.steel) // prettier-ignore
+  shaft(lying([(TAP[0] + TAP_SHAFT[0]) / 2, TAP[1] + 10, TAP_SHAFT[2]], 1.6, TAP_SHAFT[0] - TAP[0] + 4), 'machined', COLORS.steel) // prettier-ignore
+  shaft(block([TAP_SHAFT[0], tall + 8, TAP_SHAFT[2]], 12, 12, 12), 'paint', COLORS.tap)
 
   // --- Bushings on the lid: three tall ones for the high voltage, three short ones for the low ---
   const bushings = body('bushings', 'bushings')
   for (const [at, z, high, r] of [
-    [HV_BUSHING.at, HV_BUSHING.z, HV_BUSHING.high, 4.6] as const,
-    [LV_BUSHING.at, LV_BUSHING.z, LV_BUSHING.high, 5.6] as const,
+    [HV_BUSHING.at, HV_BUSHING.z, HV_BUSHING.high, 5.6] as const,
+    [LV_BUSHING.at, LV_BUSHING.z, LV_BUSHING.high, 4.4] as const,
   ])
     for (const x of at) {
       bushings(pipe([x, tall + 3 + high / 2, z], r * 0.5, high, by(8, 14, 22)), 'ceramic', COLORS.porcelain)
@@ -148,26 +150,37 @@ export function build(tier: Tier): StudySource {
       radiators(block([side * RADIATOR.x, (RADIATOR.from + RADIATOR.to) / 2, z], 12, RADIATOR.to - RADIATOR.from, 1.6), 'paint', COLORS.radiator) // prettier-ignore
     }
     for (const y of [RADIATOR.from, RADIATOR.to])
-      radiators(lying([side * (RADIATOR.x - 4), y, -deep / 2], 2.6, 16), 'machined', COLORS.steel)
-    radiators(pipe([side * RADIATOR.x, RADIATOR.from - 6, -deep / 2], 7, 4, by(8, 14, 22)), 'dark-steel', COLORS.dark) // prettier-ignore
+      radiators(lying([side * (RADIATOR.x - 4), y, 17], 2.6, 16), 'machined', COLORS.steel)
+    radiators(pipe([side * RADIATOR.x, RADIATOR.from - 6, 0], 7, 4, by(8, 14, 22)), 'dark-steel', COLORS.dark) // prettier-ignore
   }
 
   // --- The conservator over the lid, its pipe and the relay in it ---
   const conservator = body('conservator', 'conservator')
-  conservator(lying([CONSERVATOR[0], CONSERVATOR[1], CONSERVATOR[2]], 7, 22), 'paint', COLORS.lid)
-  for (const x of [CONSERVATOR[0] - 8, CONSERVATOR[0] + 4])
-    conservator(block([x, (CONSERVATOR[1] + tall + 3) / 2, CONSERVATOR[2]], 3, CONSERVATOR[1] - tall - 6, 3), 'machined', COLORS.steel) // prettier-ignore
+  conservator(lying([CONSERVATOR[0], CONSERVATOR[1], CONSERVATOR[2]], 6, 22), 'paint', COLORS.lid)
+  for (const x of [CONSERVATOR[0] - 8, CONSERVATOR[0] + 8])
+    conservator(block([x, (CONSERVATOR[1] + tall + wall) / 2, CONSERVATOR[2]], 3, CONSERVATOR[1] - tall - wall + 2, 3), 'machined', COLORS.steel) // prettier-ignore
+  conservator(
+    pipe(
+      [CONSERVATOR[0] + 2, (CONSERVATOR[1] + tall + wall) / 2, CONSERVATOR[2]],
+      2.4,
+      CONSERVATOR[1] - tall - wall + 2,
+      by(8, 14, 22),
+    ),
+    'machined',
+    COLORS.steel,
+  ) // the pipe down into the tank // prettier-ignore
   conservator(
     pipe([CONSERVATOR[0] - 13, CONSERVATOR[1] - 2, CONSERVATOR[2]], 3.4, 9, by(8, 14, 22)),
     'plastic',
     0xe0c86a,
   ) // the breather // prettier-ignore
   const relay = body('relay', 'relay')
-  relay(pipe([RELAY[0], (RELAY[1] + tall + 3) / 2, RELAY[2]], 2.6, RELAY[1] - tall - 3, by(8, 14, 22)), 'machined', COLORS.steel) // prettier-ignore
+  relay(pipe([RELAY[0], (RELAY[1] + tall + wall) / 2, RELAY[2]], 2.6, RELAY[1] - tall - wall, by(8, 14, 22)), 'machined', COLORS.steel) // prettier-ignore
   relay(block([RELAY[0], RELAY[1] + 3, RELAY[2]], 7, 7, 7), 'paint', COLORS.tap)
 
+  // The flag stands up out of the relay, so it is built on its floor and only stretched upward.
   const flag = body('relay', 'relay-flag', { unshaded: false })
-  flag(block([RELAY[0], RELAY[1] + 10, RELAY[2]], 7, 5, 5), 'paint', COLORS.flag)
+  flag(block([0, 2.5, 0], 7, 5, 5), 'paint', COLORS.flag)
 
   // --- What moves ---
   const PARTS: Record<Flow, readonly [string, number, number]> = {
@@ -196,7 +209,10 @@ export function build(tier: Tier): StudySource {
         position: new Vector3(...m(TAP)),
         rotation: new Quaternion().setFromAxisAngle(up, 2 * PI * tapAt(phase)),
       },
-      'relay-flag': { scale: new Vector3(1, max(0.001, flagAt(phase)), 1) },
+      'relay-flag': {
+        position: new Vector3(...m([RELAY[0], RELAY[1] + 6.5, RELAY[2]])),
+        scale: new Vector3(1, max(0.001, flagAt(phase)), 1),
+      },
     }
     each((flow, way, nth, name) => {
       const { at, size } = flowAt(flow, way, nth, phase)

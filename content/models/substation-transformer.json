@@ -3,12 +3,12 @@
   "id": "substation-transformer",
   "name": "Substation transformer",
   "kind": "machine",
-  "summary": "A transformer in a switchyard, about five meters tall and as heavy as a loaded train wagon. Cut it open and follow the power from the high voltage line to the low voltage one.",
+  "summary": "A transformer in a switchyard. Its tank is about five meters tall, and the largest machines of this kind weigh hundreds of tons. Cut it open and follow the power from the high voltage line to the low voltage one.",
   "cut": {
     "axis": "z",
     "at": 0,
     "keeps": -1,
-    "removes": "the front wall of the tank and the front of the core"
+    "removes": "the front half of the tank, core, coils, oil and tap changer"
   },
   "groups": [
     {
@@ -77,7 +77,7 @@
       "name": "tap changer",
       "layer": "inside",
       "group": "coils",
-      "about": "A switch beside the coils that moves the connection to another turn of the high voltage coil. That changes the voltage that comes out by a few percent, while the transformer keeps working.",
+      "about": "A switch below the coils that moves the connection to another turn of the high voltage coil. That changes the voltage that comes out by a few percent, while the transformer keeps working.",
       "cut": true
     },
     {
@@ -106,14 +106,14 @@
       "name": "pressure relay",
       "layer": "outside",
       "group": "outside",
-      "about": "A relay in the pipe to the conservator. A sudden rise of pressure inside the tank means an arc, and the relay then has the breakers switch the transformer off."
+      "about": "A relay on the lid that watches the pressure in the tank. A sudden rise means a fault inside, and the relay then has the breakers switch the transformer off. Its red flag shows which relay acted."
     },
     {
       "id": "current",
       "name": "current",
-      "layer": "outside",
+      "layer": "inside",
       "group": "flows",
-      "about": "Yellow dots for the current, coming in at a high voltage bushing and leaving at a low voltage one."
+      "about": "Yellow dots for the current, coming in at a high voltage bushing, round the coils, and out at a low voltage one. Only the piece above a bushing is outside the tank."
     },
     {
       "id": "field",
@@ -126,7 +126,7 @@
       "id": "warm-oil",
       "name": "warm oil",
       "layer": "inside",
-      "group": "cooling",
+      "group": "flows",
       "about": "Orange dots for warm oil. It rises beside the coils, crosses to a radiator, falls through it and comes back in at the bottom."
     }
   ],
@@ -136,24 +136,24 @@
       "name": "Power comes in",
       "body": "The line from the transmission system reaches the three tall bushings. The current goes down through the lid and round the outer coil of each limb.",
       "parts": ["bushings", "hv-winding", "current"],
-      "at": 0.12,
+      "at": 0.18,
       "closeUp": "bushings",
       "sources": ["doe-lpt", "eia-delivery"]
     },
     {
       "id": "field",
       "name": "The steel carries a field",
-      "body": "The current in the outer coil makes a magnetic field that runs round the ring of steel. The field grows and falls back with the current, a hundred and twenty times a second.",
+      "body": "The current in the outer coil makes a magnetic field that runs round the ring of steel. The field grows and falls back with the current. On a grid at sixty hertz that happens a hundred and twenty times a second.",
       "parts": ["core", "hv-winding", "field", "current"],
       "at": 0.3,
       "closeUp": "core",
-      "sources": ["doe-lpt"]
+      "sources": ["doe-lpt", "nrc-transformer"]
     },
     {
       "id": "power-out",
       "name": "Power comes out",
       "body": "The changing field makes a current in the inner coil. That coil has fewer turns, so its voltage is lower and its current is larger. It leaves through the three short bushings.",
-      "parts": ["lv-winding", "field", "current", "bushings"],
+      "parts": ["lv-winding", "core", "field", "current", "bushings"],
       "at": 0.52,
       "closeUp": "lv-winding",
       "sources": ["doe-lpt", "eia-delivery"]
@@ -179,8 +179,8 @@
     {
       "id": "trip",
       "name": "A fault trips it off",
-      "body": "An arc inside the tank raises the pressure in a moment. The relay in the pipe to the conservator sees that rise, its flag comes out, and the breakers at both ends switch the transformer off.",
-      "parts": ["relay", "conservator"],
+      "body": "An arc inside the tank raises the pressure in a moment. The relay on the lid sees that rise, its red flag comes out, and the breakers at both ends switch the transformer off.",
+      "parts": ["relay", "tank"],
       "at": 0.96,
       "closeUp": "relay",
       "sources": ["nrc-transformer"]
@@ -188,13 +188,15 @@
   ],
   "simplifies": [
     "The current and the field are drawn as dots. Neither is made of anything you could see.",
-    "The magnetic field is drawn in front of the steel. It runs inside the steel, not in front of it.",
+    "The dots for the current ride on the conductor itself, so a turn of the coil shows as a bump.",
+    "The magnetic field is drawn in the open space of the cut. It runs inside the steel, not beside it.",
+    "No lead is drawn between a bushing and its coil. In the tank each one is a thick, insulated conductor.",
+    "The tap changer is drawn with a few contacts in the main oil. A real one has more, and a compartment and oil of its own.",
+    "Nothing is drawn of the neutral bushing, or of how the three phases are joined to one another.",
     "Each coil is drawn with a handful of turns. A real high voltage coil has hundreds of them.",
     "The core is drawn as plain blocks. It is stacked from thousands of sheets, each thinner than a sheet of paper.",
     "The oil is drawn see-through, so that the coils can be seen. Transformer oil looks like clear honey.",
     "One round of the model stands for a few seconds of work, not for a day.",
-    "The tap changer is drawn with a few contacts on one drum. A real one has more, and a resistor to carry the current while it moves.",
-    "The tank is drawn smooth. A real tank has ribs, valves, a drain, a thermometer pocket and a nameplate.",
     "Cables, the control cabinet, the fire wall and the gravel yard around it are left out.",
     "The fault in the last step is drawn only by the flag of the relay. Nothing is shown of the arc itself."
   ],
@@ -222,7 +224,9 @@
       "quotes": [
         "The liquid coolants in power transformers are mineral oil or various low-flammability fluids.",
         "All power transformers have a steel enclosure for the winding and core.",
-        "automatically maintain a constant voltage (±2.5%)"
+        "automatically maintain a constant voltage (±2.5%)",
+        "These currents are harmonics of the base (60-Hz) power frequency.",
+        "Provides alarm/trip in the event of transformer failure."
       ]
     },
     {

@@ -16,7 +16,7 @@
     "room": "grid-control",
     "bay": "control-room"
   },
-  "goal": "All numbers on the boards are made up. Do parts 1 to 4 in order. The model of the transformer stands on its own stand, the grid board is on the wall of the control room, and the relay panel is in the relay room.\n\n1. *Look inside.* Cut the transformer open. Look closely at the part that moves the connection to another turn of the high voltage coil. Then set the step whose text tells how the heat leaves the tank.\n2. *The evening peak.* Go to the grid board and set the hour to 18. Set the plants so that the frequency is between 59.95 and 60.05 hertz. Then set them so that no line would be over its limit if any one line failed, and keep the frequency where it is. Measure the board with the data logger.\n3. *A line out.* Set the hour to 20 and take the north line out of service. First bring every line to its limit or below. Then bring the frequency back between 59.95 and 60.05 hertz.\n4. *Two relays.* Go to the relay room and put the fault far down the line. Set relay B to start at 300 amperes. Then set the dial of relay A so that A waits at least 0.3 seconds longer than B. Measure the panel with the data logger.",
+  "goal": "All numbers on the boards are made up. Do parts 1 to 4 in order. The model of the transformer stands on its own stand, the grid board is on the wall of the control room, and the relay panel is in the relay room.\n\n1. *Look inside.* Cut the transformer open. Look closely at the part that moves the connection to another turn of the high voltage coil. Then set the step whose text tells how the heat leaves the tank.\n2. *The evening peak.* Go to the grid board and set the hour to 18. The river is high, so run the hydro plant at 300 megawatts. Set the other plants so that the frequency is between 59.95 and 60.05 hertz. Then set them so that no line would be over its limit if any one line failed, and keep the frequency where it is. Read the board with the data logger.\n3. *A line out.* Set the hour to 20 and take the north line out of service. First bring every line to its limit or below. Then bring the frequency back between 59.95 and 60.05 hertz.\n4. *Two relays.* Go to the relay room and put the fault far down the line. Set relay B to start at 300 amperes. Then set the dial of relay A so that A waits more than 0.35 seconds longer than B. Read the panel with the data logger.",
   "materials": [
     {
       "id": "transformer",
@@ -67,7 +67,7 @@
           "check": {
             "type": "done"
           },
-          "hint": "It stands beside the coils, in the oil.",
+          "hint": "It stands below the coils, in the oil.",
           "feedback": "It is a switch, and not a coil or a pipe.",
           "find": true
         },
@@ -105,8 +105,21 @@
           "feedback": "The board starts at 4 in the morning."
         },
         {
+          "id": "set-hydro",
+          "instruction": "The river is high, so run the hydro plant at 300 megawatts.",
+          "action": "set",
+          "target": "board",
+          "check": {
+            "type": "equals",
+            "property": "hydro",
+            "value": 300
+          },
+          "hint": "Each plant has a setting of its own.",
+          "feedback": "Set the hydro plant, in the north, to 300 megawatts."
+        },
+        {
           "id": "hold-60",
-          "instruction": "Set the plants so that the frequency is between 59.95 and 60.05 hertz.",
+          "instruction": "Now set the other plants so that the frequency is between 59.95 and 60.05 hertz.",
           "action": "set",
           "target": "board",
           "check": {
@@ -136,7 +149,7 @@
         },
         {
           "id": "log-peak",
-          "instruction": "Measure the board with the data logger.",
+          "instruction": "Read the board with the data logger.",
           "action": "measure",
           "target": "board",
           "with": "logger",
@@ -181,7 +194,7 @@
         },
         {
           "id": "no-overload",
-          "instruction": "Bring every line to its limit or below.",
+          "instruction": "Bring every line to its limit or below, and keep it so.",
           "action": "set",
           "target": "board",
           "check": {
@@ -192,7 +205,8 @@
             "unit": "%"
           },
           "hint": "Everything that the north has to spare now goes the long way round.",
-          "feedback": "Make less power in the north, so that less of it has to cross the lines."
+          "feedback": "Make less power in the north, so that less of it has to cross the lines.",
+          "stays": true
         },
         {
           "id": "freq-again",
@@ -207,7 +221,8 @@
             "unit": "Hz"
           },
           "hint": "Less is used at 20 o’clock than at 18.",
-          "feedback": "The plants together give more than this hour needs."
+          "feedback": "The plants together give more than this hour needs.",
+          "stays": true
         }
       ]
     },
@@ -244,22 +259,23 @@
         },
         {
           "id": "a-margin",
-          "instruction": "Set the dial of relay A so that A waits at least 0.3 seconds longer than B.",
+          "instruction": "Set the dial of relay A so that A waits more than 0.35 seconds longer than B.",
           "action": "set",
           "target": "relays",
           "check": {
             "type": "range",
             "property": "margin",
-            "min": 0.3,
+            "min": 0.36,
             "max": 9,
             "unit": "s"
           },
           "hint": "One of the readings is how much longer A waits.",
-          "feedback": "A higher dial makes a relay wait longer."
+          "feedback": "A higher dial makes a relay wait longer.",
+          "stays": true
         },
         {
           "id": "log-relays",
-          "instruction": "Measure the panel with the data logger.",
+          "instruction": "Read the panel with the data logger.",
           "action": "measure",
           "target": "relays",
           "with": "logger",

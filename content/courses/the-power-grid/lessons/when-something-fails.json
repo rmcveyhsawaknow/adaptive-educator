@@ -62,9 +62,9 @@
       "title": "Nearest one first",
       "image": {
         "src": "media/relay.svg",
-        "alt": "A line with relay A at its start, relay B half way and a fault beyond B. A waits 0.5 seconds, B waits 0.2. B opens first, and only its half goes dark."
+        "alt": "A line with relay A at its start, relay B half way and a fault beyond B. A waits 0.6 seconds, B waits 0.2. B opens first, and only its half goes dark."
       },
-      "body": "The nearest device must open first. Here relay B sits half way along the line and waits 0.2 seconds. Relay A sits at the substation and waits 0.5 seconds for the same fault. So B clears it, and the half of the line before B stays on. If B fails, A still opens 0.3 seconds later. That second chance is called backup, and the gap between the two times is the coordination margin.",
+      "body": "The nearest device must open first. Here relay B sits half way along the line and waits 0.2 seconds. Relay A sits at the substation and waits 0.6 seconds for the same fault. So B clears it, and the half of the line before B stays on. If B fails, A still opens 0.4 seconds later. That second chance is called backup, and the gap between the two times is the coordination margin.",
       "sources": ["rus-sect"]
     },
     {
@@ -83,7 +83,7 @@
       "model": "substation-transformer",
       "view": "cutaway",
       "step": "trip",
-      "body": "Inside the transformer the fault is of another kind. An arc in the oil raises the pressure in a moment. A relay in the pipe to the conservator sees that rise, and has the breakers at both ends switch the transformer off. For the windings themselves a differential relay compares what goes in with what comes out, and the rural utilities service names it the usual main protection of a transformer.",
+      "body": "Inside the transformer the fault is of another kind. An arc in the oil raises the pressure in a moment. A relay on the tank watches that pressure, and the nuclear agency lists such a relay as one that “provides alarm/trip in the event of transformer failure”. For the windings themselves a differential relay compares what goes in with what comes out, and the rural utilities service names it the usual main protection of a transformer.",
       "sources": ["rus-sect", "nrc-transformer"]
     },
     {
@@ -96,7 +96,8 @@
         "A would open after 0.60 + 0.1 = 0.70 seconds.",
         "0.70 − 0.35 = 0.35 seconds of margin."
       ],
-      "answer": "B clears the fault, and A still has 0.35 seconds to go when the current stops. A margin of about 0.3 seconds is usual for relays of this kind, so this pair works. If B were set to wait 0.45 seconds, the two would be too close."
+      "answer": "B clears the fault, and A still has 0.35 seconds to go when the current stops. The rural utilities service asks for more than 0.35 seconds between a device on the feeder and one down the line. So this pair is at the edge of what it allows. If B waited 0.45 seconds, the two would be far too close.",
+      "sources": ["rus-sect"]
     },
     {
       "id": "try-protect",
@@ -268,31 +269,31 @@
           "id": "pressure-relay",
           "type": "choice",
           "skills": ["science.energy-systems.grid-protection"],
-          "prompt": "Why does an arc inside the tank raise the pressure so fast?",
+          "prompt": "The pressure in a transformer tank jumps in a fraction of a second. What does that tell the relay?",
           "options": [
             {
               "id": "a",
-              "text": "because the steel of the tank shrinks when it gets hot",
-              "feedback": "Hot steel does not shrink."
+              "text": "that the people who looked after it last topped the oil up too far for the weather",
+              "feedback": "A sudden jump is far too fast for that."
             },
             {
               "id": "b",
-              "text": "because the relay pumps air into the tank as soon as it sees a fault",
-              "feedback": "A relay pumps nothing."
+              "text": "that the load on the transformer has been above its rating for a while",
+              "feedback": "A heavy load warms the oil slowly, over hours."
             },
             {
               "id": "c",
-              "text": "because the arc boils the oil around it into gas in an instant"
+              "text": "that something has failed inside the tank, so the breakers must open"
             }
           ],
           "answer": "c",
           "hints": [
             {
-              "text": "What does an arc do to the liquid around it?",
+              "text": "How fast could a change of load or of oil level do this?",
               "cost": 0.25
             }
           ],
-          "explanation": "A great deal of heat in one spot makes gas from oil, and the tank is full.",
+          "explanation": "The nuclear agency lists a rapid pressure rise relay as one that gives an alarm or a trip when a transformer fails.",
           "difficulty": 3.4,
           "sources": ["nrc-transformer"]
         }

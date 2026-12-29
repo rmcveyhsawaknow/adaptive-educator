@@ -13,14 +13,16 @@ export const CORE = { at: [-26, 0, 26] as readonly number[], wide: 9, from: 18, 
 /** The two coils on each limb: the inner one is the low voltage side. */
 export const COILS = { lv: 12, hv: 17, high: 40, at: 47 } as const
 /** Where the bushings stand on the lid: the high voltage ones at the back, the low voltage ones in front. */
-export const HV_BUSHING = { z: -13, high: 34, at: [-26, 0, 26] as readonly number[] }
-export const LV_BUSHING = { z: -4, high: 18, at: [-42, 0, 42] as readonly number[] }
+export const HV_BUSHING = { z: -16, high: 34, at: [-26, 0, 26] as readonly number[] }
+export const LV_BUSHING = { z: -2, high: 18, at: [-42, 0, 42] as readonly number[] }
 /** The radiator on each side of the tank, and the tap changer beside the coils. */
 export const RADIATOR = { x: 62, from: 22, to: 78 } as const
-export const TAP: Place = [45, 56, -9]
+export const TAP: Place = [43, 16, -6]
+/** The rod that turns the tap changer, and its drive on the lid. */
+export const TAP_SHAFT: Place = [48, 58, -12]
 /** The conservator over the lid, and the relay in the pipe that joins them. */
-export const CONSERVATOR: Place = [-44, 106, -18]
-export const RELAY: Place = [-36, 99, -18]
+export const CONSERVATOR: Place = [-44, 110, -17]
+export const RELAY: Place = [14, 99, -17]
 
 const clamp = (n: number, low = 0, high = 1) => min(max(n, low), high)
 export const smooth = (share: number) => {
@@ -40,11 +42,11 @@ export const WINDOWS = {
 } as const
 export type Flow = keyof typeof WINDOWS
 
-/** Half a turn along a coil, on the side of the cut that stays. The dots ride on the conductor itself. */
+/** Half a turn along a coil, on the open side of the cut. The dots ride on the conductor itself. */
 const round = (x: number, r: number, from: number, to: number, steps = 6): Place[] =>
   Array.from({ length: steps + 1 }, (_, i) => {
     const t = PI * (i / steps)
-    return [x + r * cos(t), mix(from, to, i / steps), -r * sin(t)] as Place
+    return [x + r * cos(t), mix(from, to, i / steps), r * sin(t)] as Place
   })
 
 /** In at a high voltage bushing, down its stem, and round the outer coil. */
@@ -68,27 +70,27 @@ const OUT = (n: number): Place[] => {
     [x, TANK.tall + LV_BUSHING.high + 10, LV_BUSHING.z],
   ]
 }
-/** Round the steel, in front of the core so that it can be seen: up one limb, along the yoke and down the next. */
+/** Round the steel, in the open space of the cut so that it can be seen: up one limb, along the yoke and down the next. */
 const FIELD = (left: number, right: number): Place[] => [
-  [CORE.at[left]!, CORE.from + 4, -7],
-  [CORE.at[left]!, CORE.to - 2, -7],
-  [mix(CORE.at[left]!, CORE.at[right]!, 0.5), CORE.to + 3, -7],
-  [CORE.at[right]!, CORE.to - 2, -7],
-  [CORE.at[right]!, CORE.from + 4, -7],
-  [mix(CORE.at[left]!, CORE.at[right]!, 0.5), CORE.from - 3, -7],
-  [CORE.at[left]!, CORE.from + 4, -7],
+  [CORE.at[left]!, CORE.from + 4, 7],
+  [CORE.at[left]!, CORE.to - 2, 7],
+  [mix(CORE.at[left]!, CORE.at[right]!, 0.5), CORE.to + 3, 7],
+  [CORE.at[right]!, CORE.to - 2, 7],
+  [CORE.at[right]!, CORE.from + 4, 7],
+  [mix(CORE.at[left]!, CORE.at[right]!, 0.5), CORE.from - 3, 7],
+  [CORE.at[left]!, CORE.from + 4, 7],
 ]
 /** Warm oil rises beside the coils, crosses to a radiator, falls through it and comes back in at the bottom. */
 const OIL = (side: number): Place[] => [
-  [side * 40, 24, -18],
-  [side * 44, 70, -18],
-  [side * 50, RADIATOR.to, -11],
-  [side * (RADIATOR.x - 3), RADIATOR.to, -11],
-  [side * (RADIATOR.x - 3), RADIATOR.from, -11],
-  [side * 50, RADIATOR.from, -11],
-  [side * 44, 16, -18],
-  [side * 20, 16, -18],
-  [side * 40, 24, -18],
+  [side * 40, 24, 18],
+  [side * 44, 70, 18],
+  [side * 50, RADIATOR.to, 17],
+  [side * (RADIATOR.x - 3), RADIATOR.to, 17],
+  [side * (RADIATOR.x - 3), RADIATOR.from, 17],
+  [side * 50, RADIATOR.from, 17],
+  [side * 44, 16, 18],
+  [side * 20, 16, 18],
+  [side * 40, 24, 18],
 ]
 
 export const WAYS: Record<Flow, readonly (readonly Place[])[]> = {
