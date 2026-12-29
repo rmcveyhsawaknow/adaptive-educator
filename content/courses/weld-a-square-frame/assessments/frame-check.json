@@ -678,7 +678,7 @@
       "difficulty": 2.5,
       "points": 10,
       "sources": ["cfr-1910-252", "osha-3647", "miller-101"],
-      "goal": "A frame from steel 0.140 inch thick. Corners 1, 2, 3 and 4 go around it, clockwise. Corners 2 and 4 are done, and cold. Work as safely as in a real booth. Brush the three pieces, choose the settings yourself, and run a good bead on the test piece. Then weld corner 1, and after it the corner across. Leave the welder off, and look for sparks at the end. Without a fire check, glasses, jacket, helmet, gloves, the fume extractor, and a welder that is off at the end, the test is not passed.",
+      "goal": "A frame from steel 0.140 inch thick. Corners 1, 2, 3 and 4 go around it, clockwise. Corners 2 and 4 are done, and cold. Work as safely as in a real booth. Brush the three pieces, choose the settings yourself, and run a good bead on the test piece. Then weld corner 1, and after it the corner across. Leave the welder off, and look for sparks at the end. To pass, get ready for a fire, put on the helmet and start the fume extractor before you switch on the welder. Leave it off at the end.",
       "materials": [
         {
           "id": "mig-welder",
@@ -763,8 +763,7 @@
               "target": "extinguisher",
               "check": {
                 "type": "done"
-              },
-              "critical": true
+              }
             },
             {
               "id": "check-machine",
@@ -782,8 +781,7 @@
               "target": "glasses",
               "check": {
                 "type": "done"
-              },
-              "critical": true
+              }
             }
           ]
         },
@@ -836,8 +834,7 @@
               "target": "jacket",
               "check": {
                 "type": "done"
-              },
-              "critical": true
+              }
             },
             {
               "id": "wear-helmet",
@@ -846,8 +843,7 @@
               "target": "helmet",
               "check": {
                 "type": "done"
-              },
-              "critical": true
+              }
             },
             {
               "id": "wear-gloves",
@@ -856,8 +852,7 @@
               "target": "gloves",
               "check": {
                 "type": "done"
-              },
-              "critical": true
+              }
             }
           ]
         },
@@ -936,8 +931,7 @@
                 "property": "on",
                 "value": true
               },
-              "feedback": "The extractor is still off.",
-              "critical": true
+              "feedback": "The extractor is still off."
             },
             {
               "id": "machine-on",
@@ -1009,7 +1003,7 @@
           "steps": [
             {
               "id": "machine-off",
-              "instruction": "Leave the machine safe.",
+              "instruction": "Leave the welder off at the end.",
               "action": "switch-off",
               "target": "mig-welder",
               "check": {
@@ -1106,6 +1100,7 @@
           "id": "no-fire-check",
           "name": "A spark with nothing ready for a fire",
           "severity": "danger",
+          "critical": true,
           "teaching": "Sparks can start a fire. Clear away what burns, close the screen and find the extinguisher before the first spark.",
           "rule": {
             "type": "require-before",
@@ -1130,6 +1125,7 @@
           "id": "no-helmet-1",
           "name": "An arc without a helmet",
           "severity": "danger",
+          "critical": true,
           "teaching": "The arc can burn your eyes within seconds, and you may not feel it until hours later. Put the helmet on before the machine goes on.",
           "rule": {
             "type": "require-before",
@@ -1142,6 +1138,7 @@
           "id": "no-extraction-1",
           "name": "Welding without fume extraction",
           "severity": "danger",
+          "critical": true,
           "teaching": "Welding smoke can damage your lungs. The extractor has to run before the first smoke, close to the weld.",
           "rule": {
             "type": "require-before",

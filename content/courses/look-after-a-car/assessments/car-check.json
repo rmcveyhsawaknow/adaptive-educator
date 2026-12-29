@@ -644,7 +644,7 @@
       "difficulty": 0.9,
       "points": 10,
       "sources": ["aaa-tire", "tirerack", "cdc-falling"],
-      "goal": "*The job card:* tire pressure, cold. Lug nuts: 140 N·m. Old filter: for recycling. The car hangs on a lift, and its brakes are locked. Only because of this may the nuts be tightened in the air. The gauge gives no number here. Work as safely as in a real shop. Measure the tire first. Loosen the nuts, and tighten them to the number on the card. Then take care of the old filter, and look at the wheel. Last of all, go over its nuts once more with the torque wrench. Without safety glasses, a look at how the car stands, and nuts that are tight to the number at the end, the test is not passed.",
+      "goal": "*The job card:* tire pressure, cold. Lug nuts: 140 N·m. Old filter: for recycling. The car hangs on a lift, and its brakes are locked. Only because of this may the nuts be tightened in the air. The gauge gives no number here. Work as safely as in a real shop. Measure the tire first. Loosen the nuts, and tighten them to the number on the card. Then take care of the old filter, and look at the wheel. Last of all, go over its nuts once more with the torque wrench. To pass, wear safety glasses, and look at how the car stands before you work on it. Leave the nuts tight to the number.",
       "materials": [
         {
           "id": "wheel",
@@ -700,8 +700,7 @@
               "target": "glasses",
               "check": {
                 "type": "done"
-              },
-              "critical": true
+              }
             },
             {
               "id": "t-car",
@@ -710,8 +709,7 @@
               "target": "lifted-car",
               "check": {
                 "type": "done"
-              },
-              "critical": true
+              }
             }
           ]
         },
@@ -752,9 +750,7 @@
                 "max": 140,
                 "unit": "N·m"
               },
-              "feedback": "What does the card say about the nuts?",
-              "stays": true,
-              "critical": true
+              "feedback": "What does the card say about the nuts?"
             },
             {
               "id": "t-tighten",
@@ -794,7 +790,7 @@
             },
             {
               "id": "t-check",
-              "instruction": "Prove that the nuts are tight.",
+              "instruction": "Prove at the end that the nuts are tight.",
               "action": "use",
               "target": "wheel",
               "with": "clicker",
@@ -827,6 +823,7 @@
           "id": "no-glasses",
           "name": "Working on a wheel without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "Rust and grit fall from a car. They can get into your eyes. Put on your safety glasses first.",
           "rule": {
             "type": "require-before",
@@ -839,6 +836,7 @@
           "id": "no-glasses-tighten",
           "name": "Working on a wheel without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "Rust and grit fall from a car. They can get into your eyes. Put on your safety glasses first.",
           "rule": {
             "type": "require-before",
@@ -851,6 +849,7 @@
           "id": "not-looked",
           "name": "Working on a lifted car that nobody looked at",
           "severity": "danger",
+          "critical": true,
           "teaching": "A lifted car can fall. First check that it stands firm on its lift, and keep your body out from under it.",
           "rule": {
             "type": "require-before",

@@ -439,6 +439,8 @@ describe('gear in the shop', () => {
     ['check-a-cut', 't-saw', 't-saw-it', /saw that you did not check/],
   ])('is looked at before its use in %s', async (lab, look, use, name) => {
     const { session, world, task, attempt } = await start('cut-drill-join', lab)
+    // The lab next to a test would refuse the work after the step that is left out.
+    if (task) session.leave()
     const steps = (library.courses.get('cut-drill-join')!.labs.get(lab) ??
       library.courses
         .get('cut-drill-join')!
@@ -542,8 +544,8 @@ describe('safety glasses', () => {
 
 describe('what is critical in a test', () => {
   it.each([
-    ['wire-a-light', 'wire-to-plan', 'panel', 'switch-on', ['power-off', 'leave-dead']],
-    ['plan-and-wire-a-room', 'check-outlets-task', 'panel', 'switch-on', ['kill', 'dead-again']],
+    ['wire-a-light', 'wire-to-plan', 'panel', 'switch-on', ['power-off']],
+    ['plan-and-wire-a-room', 'check-outlets-task', 'panel', 'switch-on', ['kill']],
     ['heat-and-cool-a-room', 'check-cooling-task', 'power-box', 'switch-on', ['t-leave-off']],
     ['heating-and-cooling-systems', 'check-hidden-task', 'power-box', 'switch-on', ['t-leave-off']],
     ['pipes-that-hold', 'check-line-task', 'red-valve', 'switch-on', ['t-close']],
@@ -560,5 +562,79 @@ describe('what is critical in a test', () => {
     if (action === 'use') redo('t-loosen')
     else act(target, action)
     expect(critical().map((one) => one.id)).toEqual(missing)
+  })
+
+  it.each([
+    ['wire-a-light', 'wire-to-plan', 'tighten', 'lock', 'pick-up', 'no-lock-tighten'],
+    ['wire-a-light', 'wire-to-plan', 'power-on', 'glasses', 'place', 'bare-eyes'],
+    ['plan-and-wire-a-room', 'check-outlets-task', 'connect-left', 'lock', 'pick-up', 'no-lock-1'],
+    ['find-the-fault', 'check-start-task', 't-mend', 'switch', 'switch-on', 't-key-on'],
+    ['find-the-fault', 'check-start-task', 't-battery', 'goggles', 'place', 't-bare-battery'],
+    ['heat-and-cool-a-room', 'check-cooling-task', 't-brush', 'power-box', 'switch-on', 'power-on'],
+    ['heating-and-cooling-systems', 'check-hidden-task', 't-brush', 'power-box', 'switch-on', 'power-on'],
+    ['first-weld', 'weld-to-plan', 'machine-on', 'helmet', 'place', 'no-helmet'],
+    ['first-weld', 'weld-to-plan', 'machine-on', 'extractor', 'switch-off', 'no-extraction'],
+    ['weld-a-square-frame', 'check-weld-task', 'machine-on', 'helmet', 'place', 'no-helmet-1'],
+    ['weld-a-square-frame', 'check-weld-task', 'machine-on', 'extractor', 'switch-off', 'no-extraction-1'],
+    ['cut-drill-join', 'check-a-cut', 't-saw-it', 'side', 'pick-up', 't-loose'],
+    ['pipes-that-hold', 'check-line-task', 't-open', 'long-pipe', 'push-in', 'not-in'],
+  ])('counts the danger in %s, %s at %s: %s', async (course, id, step, target, action, danger) => {
+    const { session, world, task, to, act, attempt, free } = await start(course, id)
+    to(step)
+    session.leave()
+    if (action === 'push-in') world.set(target, action, 0.5)
+    else act(target, action)
+    if (action === 'pick-up') free()
+    expect(task!.dangers).toEqual([])
+    attempt(step)
+    expect(task!.dangers).toContain(danger)
+  })
+
+  it.each([
+    ['look-after-a-car', 'check-wheel-task', 't-loosen', 't-car', 'not-looked'],
+    ['measure-and-build', 'nail-a-joint', 'drive-nails', 'check-hammer', 'bad-hammer'],
+    ['heat-and-cool-a-room', 'check-cooling-task', 't-brush', 't-still', 'not-checked'],
+    ['weld-a-square-frame', 'check-weld-task', 'machine-on', 'check-extinguisher', 'no-fire-check'],
+  ])('counts the danger in %s, %s at %s without %s', async (course, id, step, left, danger) => {
+    const { session, task, steps, attempt } = await start(course, id)
+    session.leave()
+    for (const one of steps.slice(
+      0,
+      steps.findIndex((one) => one.id === step),
+    ))
+      if (one.id !== left) attempt(one.id)
+    expect(task!.dangers).toEqual([])
+    attempt(step)
+    expect(task!.dangers).toContain(danger)
+  })
+
+  it('is no danger in any of these tests when the work is done in order', async () => {
+    for (const [course, id] of [
+      ['wire-a-light', 'wire-to-plan'],
+      ['find-the-fault', 'check-start-task'],
+      ['plan-and-wire-a-room', 'check-outlets-task'],
+      ['heat-and-cool-a-room', 'check-cooling-task'],
+      ['heating-and-cooling-systems', 'check-hidden-task'],
+      ['look-after-a-car', 'check-wheel-task'],
+      ['pipes-that-hold', 'check-line-task'],
+      ['measure-and-build', 'nail-a-joint'],
+      ['first-weld', 'weld-to-plan'],
+      ['cut-drill-join', 'check-a-cut'],
+      ['weld-a-square-frame', 'check-weld-task'],
+    ] as const) {
+      const { task, steps, to, attempt, last } = await start(course, id)
+      to(last)
+      attempt(last)
+      expect(task!.dangers, course).toEqual([])
+      expect(task!.passed, course).toHaveLength(steps.length)
+    }
+  })
+
+  it('lets a learner turn the torque wrench down once the nuts are proved', async () => {
+    const { task, steps, to, attempt, world, last } = await start('look-after-a-car', 'check-wheel-task')
+    to(last)
+    attempt(last)
+    world.set('clicker', 'torque', 40)
+    expect(task!.passed).toHaveLength(steps.length)
   })
 })

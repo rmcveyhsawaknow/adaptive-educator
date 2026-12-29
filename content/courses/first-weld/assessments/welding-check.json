@@ -420,7 +420,7 @@
       "explanation": "At 1 amp for each thousandth of an inch, 0.100 inch steel starts at 100 amps. The gear and the extractor come before the arc. A steady 15 inches a minute gives an even bead.",
       "difficulty": 2.4,
       "points": 6,
-      "goal": "One even bead on 0.100 inch steel, made at the right current and with no unsafe step. Without a fire check, glasses, jacket, helmet, gloves, the fume extractor, and a welder that is off at the end, the test is not passed.",
+      "goal": "One even bead on 0.100 inch steel, made at the right current and with no unsafe step. To pass, put on the helmet and start the fume extractor before you switch on the welder. Leave the welder off at the end.",
       "materials": [
         {
           "id": "mig-welder",
@@ -489,8 +489,7 @@
               "target": "extinguisher",
               "check": {
                 "type": "done"
-              },
-              "critical": true
+              }
             },
             {
               "id": "check-machine",
@@ -509,8 +508,7 @@
               "check": {
                 "type": "done"
               },
-              "hint": "Look at the gear wall.",
-              "critical": true
+              "hint": "Look at the gear wall."
             }
           ]
         },
@@ -543,8 +541,7 @@
               "target": "jacket",
               "check": {
                 "type": "done"
-              },
-              "critical": true
+              }
             },
             {
               "id": "wear-helmet",
@@ -553,8 +550,7 @@
               "target": "helmet",
               "check": {
                 "type": "done"
-              },
-              "critical": true
+              }
             },
             {
               "id": "wear-gloves",
@@ -563,8 +559,7 @@
               "target": "gloves",
               "check": {
                 "type": "done"
-              },
-              "critical": true
+              }
             }
           ]
         },
@@ -594,8 +589,7 @@
                 "type": "equals",
                 "property": "on",
                 "value": true
-              },
-              "critical": true
+              }
             },
             {
               "id": "machine-on",
@@ -665,7 +659,7 @@
             },
             {
               "id": "machine-off",
-              "instruction": "Make the machine safe.",
+              "instruction": "Leave the welder off at the end.",
               "action": "switch-off",
               "target": "mig-welder",
               "check": {
@@ -715,6 +709,7 @@
           "id": "no-helmet",
           "name": "An arc without a helmet",
           "severity": "danger",
+          "critical": true,
           "teaching": "The arc can burn your eyes within seconds, and you may not feel it until hours later. The helmet goes on before the machine does.",
           "rule": {
             "type": "require-before",
@@ -727,6 +722,7 @@
           "id": "no-extraction",
           "name": "Welding without fume extraction",
           "severity": "danger",
+          "critical": true,
           "teaching": "Welding smoke can damage your lungs over time. The extractor has to run before the first smoke, close to the weld.",
           "rule": {
             "type": "require-before",

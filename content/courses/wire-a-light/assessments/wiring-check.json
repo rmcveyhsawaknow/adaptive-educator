@@ -440,7 +440,7 @@
       "explanation": "The breaker is locked. The meter is checked on a live outlet before and after the board is proved dead. Only then do wires go in. The switch cuts the hot wire. Before the power comes on, all screws are tight, the tools are away, and everyone knows. The lock comes off last. With the light off and the breaker on, the lamp holder shows 0 volts to ground. At the end the board is dead again, and the meter shows it.",
       "difficulty": 2.4,
       "points": 6,
-      "goal": "A tested light circuit with the switch in the right wire. The lamp holder is dead when the light is off, and the board is dead when you leave it. Without safety glasses, your own lock, a board that you proved dead before the work, and a dead board at the end, the test is not passed.",
+      "goal": "A tested light circuit with the switch in the right wire. The lamp holder is dead when the light is off, and the board is dead when you leave it. To pass, keep your safety glasses on. Work on the board only when you have proved it dead and your lock is on. Cut the power at the end.",
       "materials": [
         {
           "id": "board",
@@ -509,8 +509,7 @@
               "target": "glasses",
               "check": {
                 "type": "done"
-              },
-              "critical": true
+              }
             },
             {
               "id": "lock-off",
@@ -520,8 +519,7 @@
               "to": "panel",
               "check": {
                 "type": "done"
-              },
-              "critical": true
+              }
             },
             {
               "id": "check-meter",
@@ -540,7 +538,7 @@
             },
             {
               "id": "prove-dead",
-              "instruction": "Show that the board is dead before you work on it.",
+              "instruction": "Show that the board is dead.",
               "action": "measure",
               "target": "board",
               "with": "meter",
@@ -553,8 +551,7 @@
               },
               "feedback": "There is still voltage on the board. Check the breaker.",
               "hint": "Hot to neutral, and hot to ground.",
-              "until": ["panel"],
-              "critical": true
+              "until": ["panel"]
             },
             {
               "id": "meter-again",
@@ -728,7 +725,7 @@
             },
             {
               "id": "power-off",
-              "instruction": "Make the whole board dead.",
+              "instruction": "Cut the power at the end.",
               "action": "switch-off",
               "target": "panel",
               "check": {
@@ -741,7 +738,7 @@
             },
             {
               "id": "leave-dead",
-              "instruction": "Show that the board is dead when you leave it.",
+              "instruction": "Show that it is dead.",
               "action": "measure",
               "target": "board",
               "with": "meter",
@@ -755,8 +752,7 @@
               "feedback": "There is still voltage. Is the breaker off?",
               "hint": "Use the meter.",
               "until": ["panel"],
-              "stays": true,
-              "critical": true
+              "stays": true
             },
             {
               "id": "meter-last",
@@ -792,6 +788,7 @@
           "id": "bare-eyes",
           "name": "Power on without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before the power comes on, and keep them on until the board is dead.",
           "sources": ["cfr-335"],
           "rule": {
@@ -804,6 +801,7 @@
           "id": "bare-eyes-check-meter",
           "name": "Measure live parts without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before the power comes on, and keep them on until the board is dead.",
           "sources": ["cfr-335"],
           "rule": {
@@ -816,6 +814,7 @@
           "id": "bare-eyes-test-live",
           "name": "Measure live parts without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before the power comes on, and keep them on until the board is dead.",
           "sources": ["cfr-335"],
           "rule": {
@@ -840,6 +839,7 @@
           "id": "not-proved-dead-connect-lamp",
           "name": "Work on a board that nobody tested",
           "severity": "danger",
+          "critical": true,
           "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
           "sources": ["cfr-333"],
           "rule": {
@@ -852,6 +852,7 @@
           "id": "no-lock-connect-lamp",
           "name": "Work without your lock on the breaker",
           "severity": "danger",
+          "critical": true,
           "teaching": "Someone who does not see you can switch the breaker back on while your hands are in the box. Put your own lock on it first, and keep the key.",
           "sources": ["cfr-333"],
           "rule": {
@@ -864,6 +865,7 @@
           "id": "not-proved-dead-connect-switch",
           "name": "Work on a board that nobody tested",
           "severity": "danger",
+          "critical": true,
           "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
           "sources": ["cfr-333"],
           "rule": {
@@ -876,6 +878,7 @@
           "id": "no-lock-connect-switch",
           "name": "Work without your lock on the breaker",
           "severity": "danger",
+          "critical": true,
           "teaching": "Someone who does not see you can switch the breaker back on while your hands are in the box. Put your own lock on it first, and keep the key.",
           "sources": ["cfr-333"],
           "rule": {
@@ -888,6 +891,7 @@
           "id": "not-proved-dead-choose-wire",
           "name": "Work on a board that nobody tested",
           "severity": "danger",
+          "critical": true,
           "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
           "sources": ["cfr-333"],
           "rule": {
@@ -900,6 +904,7 @@
           "id": "no-lock-choose-wire",
           "name": "Work without your lock on the breaker",
           "severity": "danger",
+          "critical": true,
           "teaching": "Someone who does not see you can switch the breaker back on while your hands are in the box. Put your own lock on it first, and keep the key.",
           "sources": ["cfr-333"],
           "rule": {
@@ -912,6 +917,7 @@
           "id": "not-proved-dead-tighten",
           "name": "Work on a board that nobody tested",
           "severity": "danger",
+          "critical": true,
           "teaching": "A breaker can be mislabeled, and a wire can be live from another circuit. Measure before you put your hands in the box.",
           "sources": ["cfr-333"],
           "rule": {
@@ -924,6 +930,7 @@
           "id": "no-lock-tighten",
           "name": "Work without your lock on the breaker",
           "severity": "danger",
+          "critical": true,
           "teaching": "Someone who does not see you can switch the breaker back on while your hands are in the box. Put your own lock on it first, and keep the key.",
           "sources": ["cfr-333"],
           "rule": {

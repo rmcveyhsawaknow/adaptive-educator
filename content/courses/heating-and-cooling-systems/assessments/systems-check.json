@@ -610,7 +610,7 @@
       "difficulty": 3.2,
       "points": 10,
       "sources": ["achr-pillars", "lowes", "osha-3120", "epa-cert", "cfr-tech", "esco-safety"],
-      "goal": "The room is at 80 °F, and it stays warm. The numbers for this bench are:\n\n- *No fault:* 120 and 340 psi, air out at 60 °F.\n- *Dirty outdoor coil:* 135 and 460 psi, 66 °F.\n- *Full filter:* 95 and 300 psi, 52 °F.\n- *Low refrigerant:* 85 and 260 psi, 70 °F.\n\nMore than one thing is wrong. On a real unit, only a certified technician connects gauges, or a registered apprentice with one close by. There, you also cut the power of the indoor unit before you open it, lock the cut-off, and try to start the unit. Even without power, parts inside can hold a dangerous charge. Clean the fins from outside, and leave the electrical cover closed.\n\nProtect yourself, and ask for 70 °F. Measure the air, and then both pressures. Then do the outdoor unit: cut it off, look closely at it, clean the fins, and switch it on again. Measure both pressures. Next, set the thermostat to 85 °F, change the filter, and ask for 70 °F again. Measure both pressures a last time. If the numbers now fit work for a certified technician, leave the outdoor unit without power. Look closely at it once more, to be sure that it stands still. Without glasses and gloves, or if the outdoor unit has power when you clean it or leave it, the test is not passed.",
+      "goal": "The room is at 80 °F, and it stays warm. The numbers for this bench are:\n\n- *No fault:* 120 and 340 psi, air out at 60 °F.\n- *Dirty outdoor coil:* 135 and 460 psi, 66 °F.\n- *Full filter:* 95 and 300 psi, 52 °F.\n- *Low refrigerant:* 85 and 260 psi, 70 °F.\n\nMore than one thing is wrong. On a real unit, only a certified technician connects gauges, or a registered apprentice with one close by. There, you also cut the power of the indoor unit before you open it, lock the cut-off, and try to start the unit. Even without power, parts inside can hold a dangerous charge. Clean the fins from outside, and leave the electrical cover closed.\n\nProtect yourself, and ask for 70 °F. Measure the air, and then both pressures. Then do the outdoor unit: cut it off, look closely at it, clean the fins, and switch it on again. Measure both pressures. Next, set the thermostat to 85 °F, change the filter, and ask for 70 °F again. Measure both pressures a last time. If the numbers now fit work for a certified technician, leave the outdoor unit without power. Look closely at it once more, to be sure that it stands still. To pass, wear glasses and gloves. Clean the unit only when it has no power and you have seen it stand still. Leave it without power.",
       "materials": [
         {
           "id": "outdoor-unit",
@@ -683,8 +683,7 @@
               "target": "glasses",
               "check": {
                 "type": "done"
-              },
-              "critical": true
+              }
             },
             {
               "id": "t-gloves",
@@ -693,8 +692,7 @@
               "target": "gloves",
               "check": {
                 "type": "done"
-              },
-              "critical": true
+              }
             },
             {
               "id": "t-cool",
@@ -754,12 +752,11 @@
               "target": "power-box",
               "check": {
                 "type": "done"
-              },
-              "critical": true
+              }
             },
             {
               "id": "t-still",
-              "instruction": "Check that the outdoor unit is safe before you clean it.",
+              "instruction": "Check that it is safe.",
               "action": "inspect",
               "target": "outdoor-unit",
               "check": {
@@ -777,8 +774,7 @@
                 }
               ],
               "feedback": "First the cut-off, then a close look: does the fan stand still?",
-              "until": ["power-box"],
-              "critical": true
+              "until": ["power-box"]
             },
             {
               "id": "t-brush",
@@ -924,6 +920,7 @@
           "id": "no-glasses",
           "name": "Connecting gauges without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "Refrigerant can spray out of a hose. Put on your safety glasses first.",
           "rule": {
             "type": "require-before",
@@ -936,6 +933,7 @@
           "id": "no-gloves",
           "name": "Connecting gauges without gloves",
           "severity": "danger",
+          "critical": true,
           "teaching": "Refrigerant that sprays out can freeze skin. On a real unit, wear gloves that are made for this. On this bench, put on the pair at the gear wall.",
           "rule": {
             "type": "require-before",
@@ -948,6 +946,7 @@
           "id": "no-glasses-brush",
           "name": "Brushing the fins without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "Dust and bits of leaves fly out of the fins. Put on your safety glasses first.",
           "rule": {
             "type": "require-before",
@@ -960,6 +959,7 @@
           "id": "no-gloves-brush",
           "name": "Brushing the fins without gloves",
           "severity": "danger",
+          "critical": true,
           "teaching": "The fins have sharp edges. Put on your gloves first.",
           "rule": {
             "type": "require-before",
@@ -972,6 +972,7 @@
           "id": "power-on",
           "name": "Cleaning the outdoor unit with the power on",
           "severity": "danger",
+          "critical": true,
           "teaching": "The fan can start by itself, and there are 240 volts inside. Switch off the cut-off first.",
           "rule": {
             "type": "require-before",
@@ -984,6 +985,7 @@
           "id": "not-checked",
           "name": "Cleaning before you know that it stands still",
           "severity": "danger",
+          "critical": true,
           "teaching": "Look first if the fan has stopped. Only then may a hand come near.",
           "rule": {
             "type": "require-before",
