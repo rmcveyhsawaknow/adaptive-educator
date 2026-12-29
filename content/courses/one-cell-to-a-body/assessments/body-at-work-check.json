@@ -1,0 +1,871 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "body-at-work-check",
+  "minutes": 34,
+  "title": "Show what you can do",
+  "summary": "Twenty-six questions about systems, cells that divide and take on jobs, and the path of carbon and energy.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "discovery-table"
+  },
+  "parts": [
+    {
+      "id": "systems",
+      "title": "Systems inside systems",
+      "domains": ["science.life.interacting-systems"],
+      "floor": 0.15
+    },
+    {
+      "id": "kinds",
+      "title": "One cell, many kinds",
+      "domains": ["science.life.cell-differentiation"],
+      "floor": 0.15
+    },
+    {
+      "id": "light",
+      "title": "Light to sugar",
+      "domains": ["science.life.light-to-sugar"],
+      "floor": 0.15
+    },
+    {
+      "id": "parts",
+      "title": "Sugar to parts",
+      "domains": ["science.life.sugar-to-parts"],
+      "floor": 0.15
+    },
+    {
+      "id": "power",
+      "title": "Power, with oxygen and without",
+      "domains": ["science.life.energy-and-oxygen"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "check-fish-gills",
+      "type": "choice",
+      "skills": ["science.life.interacting-systems"],
+      "prompt": "Look at the model of a fish. Its gills are damaged and take in less oxygen. What does the model predict?",
+      "image": {
+        "src": "media/fish-map.svg",
+        "alt": "Map of a fish. Sugar goes from the gut, and oxygen from the gills, to the heart and blood, and on to the muscles. The brain sends a signal to the muscles."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The brain sends more signals, so the fish swims faster.",
+          "feedback": "More signals do not bring oxygen."
+        },
+        {
+          "id": "b",
+          "text": "The muscles get less oxygen, so the fish gets tired sooner."
+        },
+        {
+          "id": "c",
+          "text": "The gut takes in less sugar, so the fish gets thin at once.",
+          "feedback": "Which arrow starts at the gills?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Follow the arrow that starts at the gills.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Less oxygen goes into the blood, so less arrives at the muscles.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-tissue",
+      "type": "choice",
+      "skills": ["science.life.interacting-systems"],
+      "prompt": "Many similar cells lie side by side and do the same job. What is this called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a tissue"
+        },
+        {
+          "id": "b",
+          "text": "an organ",
+          "feedback": "An organ has several kinds of tissue."
+        },
+        {
+          "id": "c",
+          "text": "a system",
+          "feedback": "A system is made of organs."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "It is the level right above the cell.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Similar cells form a tissue. Several tissues form an organ.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-two-signals",
+      "type": "choice",
+      "skills": ["science.life.interacting-systems"],
+      "prompt": "Look at the model of a fish. A big fish comes near. The heartbeat of the small fish changes at once, *before* its muscles do any work. Which arrow is missing in the model?",
+      "image": {
+        "src": "media/fish-map.svg",
+        "alt": "Map of a fish. Sugar goes from the gut, and oxygen from the gills, to the heart and blood, and on to the muscles. The brain sends a signal to the muscles."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "one from the muscles to the gut",
+          "feedback": "Digestion does not change the heartbeat at once."
+        },
+        {
+          "id": "b",
+          "text": "one from the gills to the brain",
+          "feedback": "What makes the *heart* change?"
+        },
+        {
+          "id": "c",
+          "text": "one from the brain to the heart"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who can tell the heart that danger is near?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The heart changes before the muscles work. So a signal must come from the brain to the heart.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-levels-tree",
+      "type": "choice",
+      "skills": ["science.life.interacting-systems"],
+      "prompt": "In a tree, long tubes bring water from the roots to the leaves. A storm breaks off most of the *roots*. Why do the leaves suffer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They get too little water to make sugar."
+        },
+        {
+          "id": "b",
+          "text": "They get too little sugar from the roots.",
+          "feedback": "Sugar goes the other way."
+        },
+        {
+          "id": "c",
+          "text": "They get too much light.",
+          "feedback": "The light is the same as before."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What goes up through the tubes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Roots, tubes and leaves work as one system. Leaves need the water that roots take in.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-model-limit",
+      "type": "choice",
+      "skills": ["science.life.interacting-systems"],
+      "prompt": "A student’s model of the body has only two boxes: “heart” and “muscle”. Which question can it *not* answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Does more blood reach a muscle when the heart pumps more?",
+          "feedback": "Both parts are in the model."
+        },
+        {
+          "id": "b",
+          "text": "Why does a sick lung make the legs weak?"
+        },
+        {
+          "id": "c",
+          "text": "What happens to a muscle when the heart stops?",
+          "feedback": "Both parts are in the model."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which question needs a part that is not there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There is no lung in this model. So it can’t say what the lung does to the legs.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-bacteria",
+      "type": "numeric",
+      "skills": ["science.life.cell-differentiation"],
+      "prompt": "7 cells divide once every 20 minutes, and none of them dies. How many are there after 1 hour? (This is made up.)",
+      "answer": 56,
+      "unit": "cells",
+      "hints": [
+        {
+          "text": "How many times do they divide in 1 hour?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In 1 hour there are 3 rounds. 7 × 2 × 2 × 2 = 56.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-liver-dna",
+      "type": "choice",
+      "skills": ["science.life.cell-differentiation"],
+      "prompt": "A liver cell and a bone cell of the same person look very different. What is true of their DNA?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is different, because the cells are different.",
+          "feedback": "The difference lies in what is used."
+        },
+        {
+          "id": "b",
+          "text": "Only the liver cell has DNA.",
+          "feedback": "Both have it."
+        },
+        {
+          "id": "c",
+          "text": "It is the same, but other genes are on."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where do both cells come from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both come from the same first cell. They use different parts of the same text.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-lizard",
+      "type": "multi",
+      "skills": ["science.life.cell-differentiation"],
+      "prompt": "A lizard loses its tail, and a new one grows. What must happen in the new tail? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cells copy their DNA and divide."
+        },
+        {
+          "id": "b",
+          "text": "Skin cells give away half of their DNA to muscle cells.",
+          "feedback": "Each cell keeps a full set."
+        },
+        {
+          "id": "c",
+          "text": "Some cells take on the job of muscle, others that of skin."
+        },
+        {
+          "id": "d",
+          "text": "Cells change their DNA into the DNA of a tail.",
+          "feedback": "The DNA is the same in all of them."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What makes many? What makes different?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It takes both steps: enough cells, and different kinds of cells.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-twist",
+      "type": "choice",
+      "skills": ["science.life.cell-differentiation"],
+      "prompt": "Scientists take a skin cell and switch some genes on that are normally on only in very young cells. The cell can now become a nerve cell or a heart cell. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The skin cell still had all the genes."
+        },
+        {
+          "id": "b",
+          "text": "The skin cell got the genes of another person.",
+          "feedback": "The genes for nerve and heart cells were already in the skin cell."
+        },
+        {
+          "id": "c",
+          "text": "Skin cells and nerve cells are the same kind of cell.",
+          "feedback": "They do different jobs."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Could it become a nerve cell without the genes for it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If the genes had been lost, the cell could not become something else.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-embryo-block",
+      "type": "choice",
+      "skills": ["science.life.cell-differentiation"],
+      "prompt": "In a very young fish, cells divide as usual. But the genes for *muscle* never turn on in any cell. Cells take on all other jobs. What do you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "no body at all, because every cell needs the muscle genes to live",
+          "feedback": "Skin and nerve cells do not use them."
+        },
+        {
+          "id": "b",
+          "text": "enough cells, but no muscle tissue, so the fish can’t swim"
+        },
+        {
+          "id": "c",
+          "text": "a normal fish, because the cells can swap their jobs later",
+          "feedback": "Without these genes, no cell can take on the job of muscle."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is missing: the number of cells, or one kind of cell?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Division makes enough cells. But without the genes for the job, no muscle cells form, and so no tissue.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-find-discs",
+      "type": "task",
+      "skills": ["science.life.light-to-sugar"],
+      "prompt": "Find the part of a leaf cell that catches light.",
+      "explanation": "The dark green discs in the chloroplast catch light. Here, the energy of light begins its way into sugar.",
+      "difficulty": 1.55,
+      "points": 1,
+      "sources": ["mbc-chloro"],
+      "goal": "Cut the model of the leaf cell open. Set the step in which light builds sugar, and press Check. Then look closely at the part that *catches the light*: flat discs in stacks.",
+      "materials": [
+        {
+          "id": "testleaf",
+          "name": "Leaf cell",
+          "equipment": "study-model",
+          "model": "plant-cell"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the model open.",
+              "action": "set",
+              "target": "testleaf",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of the settings.",
+              "stays": true
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which light builds sugar.",
+              "action": "set",
+              "target": "testleaf",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "Read the names of the steps.",
+              "stays": true
+            },
+            {
+              "id": "t-discs",
+              "instruction": "Look closely at the part that catches the light.",
+              "action": "inspect",
+              "target": "testleaf-thylakoids",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "This part does not catch light. Look for flat discs in the open chloroplast."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-water-in",
+      "type": "numeric",
+      "skills": ["science.life.light-to-sugar"],
+      "prompt": "How many *water* molecules does a leaf need to build 9 glucose molecules?",
+      "answer": 54,
+      "unit": "molecules",
+      "hints": [
+        {
+          "text": "Look back at the short form in your mind: 6 and 6 become 1 and 6.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 for each glucose: 9 × 6 = 54.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-bottle-light",
+      "type": "choice",
+      "skills": ["science.life.light-to-sugar"],
+      "prompt": "Two bottles with the same water plants were alike at first. One stood in light for a day, and the other one in the dark. (The numbers are made up.) What happened in the bottle *in light*?",
+      "image": {
+        "src": "media/lake.svg",
+        "alt": "Made-up table of two bottles with water plants. Both at first: oxygen 8, carbon dioxide 8. After a day in light: 11 and 5. After a day in the dark: 5 and 11."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The plants breathed in more oxygen than they made.",
+          "feedback": "Oxygen went up."
+        },
+        {
+          "id": "b",
+          "text": "Nothing, because plants only grow in soil.",
+          "feedback": "The numbers changed."
+        },
+        {
+          "id": "c",
+          "text": "The plants built sugar and gave off oxygen."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which number went up, and which one went down?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Carbon dioxide went in, and oxygen came out. This is what building sugar does.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-energy-store",
+      "type": "choice",
+      "skills": ["science.life.light-to-sugar"],
+      "prompt": "Dry wood gives off light and heat when it burns. Where was this energy *before* it was in the wood?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in the light of the sun"
+        },
+        {
+          "id": "b",
+          "text": "in the minerals of the soil",
+          "feedback": "They bring atoms, and hardly any energy."
+        },
+        {
+          "id": "c",
+          "text": "in the match",
+          "feedback": "A match only starts the fire."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What did the leaves need to build the sugar?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The tree stored light energy as chemical energy. The fire sets it free again.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-glass-filter",
+      "type": "choice",
+      "skills": ["science.life.light-to-sugar"],
+      "prompt": "In a test, a plant gets marked water, whose *oxygen* atoms can be traced. The mark shows up in the oxygen gas that comes out, and not in the sugar. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The oxygen gas comes from the carbon dioxide.",
+          "feedback": "Then why does the gas have the mark of the water?"
+        },
+        {
+          "id": "b",
+          "text": "The oxygen gas comes from the water."
+        },
+        {
+          "id": "c",
+          "text": "The oxygen gas comes from the light.",
+          "feedback": "Light has no atoms."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What was marked, and where did the mark show up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The mark shows where the atoms go. The gas gets its atoms from the water.",
+      "difficulty": 2.45,
+      "sources": ["mare-oxygen"]
+    },
+    {
+      "id": "check-fat",
+      "type": "choice",
+      "skills": ["science.life.sugar-to-parts"],
+      "prompt": "A fat has only carbon, hydrogen and oxygen. A pig that eats mostly corn, which is full of starch, gets fat. How can this be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Starch turns into energy, and energy turns into fat.",
+          "feedback": "Energy does not turn into atoms."
+        },
+        {
+          "id": "b",
+          "text": "The corn must hold a lot of fat that nobody has seen.",
+          "feedback": "Starch is the main part of it."
+        },
+        {
+          "id": "c",
+          "text": "Its cells use pieces of the starch to build fat."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which atoms does starch bring?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Starch is broken into sugar. The atoms of the sugar can be put together in a new way, as fat.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-cellulose",
+      "type": "choice",
+      "skills": ["science.life.sugar-to-parts"],
+      "prompt": "What is *cellulose* built from?",
+      "options": [
+        {
+          "id": "a",
+          "text": "many different amino acids",
+          "feedback": "They build proteins."
+        },
+        {
+          "id": "b",
+          "text": "a chain of glucose"
+        },
+        {
+          "id": "c",
+          "text": "minerals from the soil",
+          "feedback": "They bring other atoms."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which molecule do plants build with light?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Cellulose is a long chain of glucose. It makes the walls of plant cells strong.",
+      "difficulty": 1.55,
+      "sources": ["mbc-wall"]
+    },
+    {
+      "id": "check-phosphorus",
+      "type": "choice",
+      "skills": ["science.life.sugar-to-parts"],
+      "prompt": "DNA holds carbon, hydrogen, oxygen, nitrogen and phosphorus. Which of these can a cell *not* get from sugar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nitrogen and phosphorus"
+        },
+        {
+          "id": "b",
+          "text": "carbon and nitrogen",
+          "feedback": "Sugar is full of carbon."
+        },
+        {
+          "id": "c",
+          "text": "hydrogen and oxygen",
+          "feedback": "Sugar has both."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which three elements are in sugar?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Sugar has only carbon, hydrogen and oxygen. The other two must be added.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-seed-claim",
+      "type": "choice",
+      "skills": ["science.life.sugar-to-parts"],
+      "prompt": "“Plants get their carbon from the soil, because plants on good soil grow better.” Which finding speaks *most strongly* against this claim?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Plants on good soil have more leaves and grow taller than plants on sand.",
+          "feedback": "This fits the claim, too."
+        },
+        {
+          "id": "b",
+          "text": "Good soil holds more nitrogen.",
+          "feedback": "This does not tell where the carbon comes from."
+        },
+        {
+          "id": "c",
+          "text": "Marked carbon from the air shows up in all of their parts."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one follows the carbon itself?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "This shows the way of the carbon directly. Good soil helps because it brings other elements.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-egg",
+      "type": "choice",
+      "skills": ["science.life.sugar-to-parts"],
+      "prompt": "A chick grows in an egg. Oxygen goes in through the shell, and carbon dioxide comes out. At the end, there is a chick with muscles. What happened to the *food* in the egg?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Part of it became the chick, and part of it was used as fuel."
+        },
+        {
+          "id": "b",
+          "text": "All of it became the chick, because nothing solid can leave the egg.",
+          "feedback": "Then where does the carbon in the carbon dioxide come from?"
+        },
+        {
+          "id": "c",
+          "text": "All of it was used for energy, and the chick was made only from the oxygen that got in.",
+          "feedback": "A body needs carbon and nitrogen, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Carbon dioxide comes out. Where did its carbon come from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Food has two uses: building blocks and fuel. The carbon of the fuel leaves the egg as carbon dioxide.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-atp-sum",
+      "type": "numeric",
+      "skills": ["science.life.energy-and-oxygen"],
+      "prompt": "A cell breaks down 6 glucose molecules with oxygen and 25 without. How many ATP does it get, about? Use 30 and 2.",
+      "answer": 230,
+      "unit": "ATP",
+      "hints": [
+        {
+          "text": "Work out each part. Then add.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 × 30 = 180, and 25 × 2 = 50. Together, that is 230.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-both-ways",
+      "type": "choice",
+      "skills": ["science.life.energy-and-oxygen"],
+      "prompt": "What do the way *with* oxygen and the way *without* it have in common?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both take place in the mitochondria from start to end.",
+          "feedback": "Without oxygen, no mitochondria are needed."
+        },
+        {
+          "id": "b",
+          "text": "Both begin with splitting sugar."
+        },
+        {
+          "id": "c",
+          "text": "Both leave only carbon dioxide and water.",
+          "feedback": "Without oxygen, larger molecules are left."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a cell do first with glucose?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first steps are the same, and they give 2 ATP. Then the ways part.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-yeast",
+      "type": "choice",
+      "skills": ["science.life.energy-and-oxygen"],
+      "prompt": "Look at the table. Why do the cells *with air* grow so much more from the same sugar?",
+      "image": {
+        "src": "media/yeast.svg",
+        "alt": "Table with made-up numbers. Yeast with air uses 10 g of sugar and grows by 5 g. Without air, it uses 10 g and grows by 0.5 g."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Air holds the carbon that the new yeast cells are built from.",
+          "feedback": "Yeast gets its carbon from the sugar."
+        },
+        {
+          "id": "b",
+          "text": "Without air, the sugar is not used at all.",
+          "feedback": "The table shows that 10 g were used."
+        },
+        {
+          "id": "c",
+          "text": "With oxygen, they get far more ATP from it to grow."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do cells get out of sugar, with air and without it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "About 30 ATP instead of 2 for each glucose: so much more can be built.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-bottle-dark",
+      "type": "choice",
+      "skills": ["science.life.energy-and-oxygen"],
+      "prompt": "Two bottles with the same water plants were alike at first. One stood in light for a day, and the other one in the dark. (The numbers are made up.) In the *dark*, oxygen went down and carbon dioxide went up. What does this tell about the plants?",
+      "image": {
+        "src": "media/lake.svg",
+        "alt": "Made-up table of two bottles with water plants. Both at first: oxygen 8, carbon dioxide 8. After a day in light: 11 and 5. After a day in the dark: 5 and 11."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "They break down sugar with oxygen, too."
+        },
+        {
+          "id": "b",
+          "text": "They build sugar without light.",
+          "feedback": "Then carbon dioxide would go down."
+        },
+        {
+          "id": "c",
+          "text": "They are dead.",
+          "feedback": "Dead plants do not take in oxygen by themselves."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which process uses oxygen and gives off carbon dioxide?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Plants have mitochondria. In light, this is hidden, because they make more oxygen than they use.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-two-places",
+      "type": "choice",
+      "skills": ["science.life.energy-and-oxygen"],
+      "prompt": "Leaves fall on a dry forest floor, and others sink into the mud of a pond. Which sentence is right about matter *and* energy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On the forest floor, carbon is destroyed. In the mud, it is kept safe.",
+          "feedback": "Atoms are not destroyed in either place."
+        },
+        {
+          "id": "b",
+          "text": "Carbon goes back to the air only from the forest floor, because nothing lives in mud.",
+          "feedback": "Some living things need no oxygen."
+        },
+        {
+          "id": "c",
+          "text": "Carbon leaves both places as gas, but more energy is set free on the forest floor."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which gases leave each place? Which of them can still burn?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With oxygen, leaves are broken down all the way, to carbon dioxide and water. In the mud, a part leaves as methane, which still holds energy.",
+      "difficulty": 2.0,
+      "sources": ["conrad-mud"]
+    },
+    {
+      "id": "check-lake-mud",
+      "type": "choice",
+      "skills": ["science.life.energy-and-oxygen"],
+      "prompt": "At the bottom of a lake, bubbles rise from the mud. The gas burns when it is lit. What does this tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There is a lot of oxygen down there in the mud, and it burns as soon as you light it.",
+          "feedback": "Oxygen does not burn by itself. It is soon used up in mud."
+        },
+        {
+          "id": "b",
+          "text": "Dead plants broke down without oxygen, and the gas still holds energy."
+        },
+        {
+          "id": "c",
+          "text": "The mud makes energy out of water.",
+          "feedback": "Energy is not made. It was in the dead plants."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is something that can burn broken down all the way?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without oxygen, the matter is not broken down all the way. Methane still holds energy, so it burns.",
+      "difficulty": 2.45,
+      "sources": ["conrad-mud"]
+    }
+  ]
+}

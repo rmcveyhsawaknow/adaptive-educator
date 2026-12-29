@@ -1,0 +1,348 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "most-in-the-middle",
+  "title": "Most in the middle",
+  "summary": "Use counts to explain how a trait is spread in a group.",
+  "skills": ["science.life.genes-and-place", "science.life.trait-shares"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-place",
+        "type": "choice",
+        "skills": ["science.life.genes-and-place"],
+        "prompt": "Two plants have the same genes, but different heights. What is the most likely cause?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They grew in different places."
+          },
+          {
+            "id": "b",
+            "text": "One of them has lost its genes.",
+            "feedback": "They have the same genes."
+          },
+          {
+            "id": "c",
+            "text": "They had different parents.",
+            "feedback": "Then the genes would differ."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What can still be different?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With the same genes, the surroundings make the difference.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Nothing in between?",
+      "body": "Mendel’s seeds were round or wrinkled, with nothing in between. Now look around you in a crowd. People are not “tall or short.” There is every height, and most are somewhere in the middle. Is Mendel wrong for people?"
+    },
+    {
+      "id": "polygenic",
+      "type": "text",
+      "title": "Many small effects",
+      "body": "No. Height just does not depend on *one* gene. It depends on many, and each one adds a little. Such a trait is called **polygenic**. Each single gene still follows the rules of the square. But many small effects add up.",
+      "sources": ["nhgri-polygenic"]
+    },
+    {
+      "id": "hill",
+      "type": "image",
+      "title": "Three genes make a hill",
+      "image": {
+        "src": "media/hill.svg",
+        "alt": "Bars for 64 plants by the number of “tall” versions. 0: 1 plant. 1: 6. 2: 15. 3: 20. 4: 15. 5: 6. 6: 1."
+      },
+      "body": "Take three genes. Each one has a “tall” version and a “short” one, and each “tall” version adds the same bit. Two plants with one of each for all three genes are crossed. So a young plant can get 0 to 6 “tall” versions. The bars show what to expect for 64 plants. Few get none or all six. Most get about three."
+    },
+    {
+      "id": "why-hill",
+      "type": "text",
+      "title": "Twenty ways to the middle",
+      "body": "Why is there a hill? There is just *one* way to get six “tall” versions: every single one must be tall. But there are 20 ways to get three of six. Tossing six coins works the same way. All heads is rare, and three heads is common."
+    },
+    {
+      "id": "blur",
+      "type": "text",
+      "title": "The place blurs the steps",
+      "body": "Now add the place. Some plants get more light or more water. This moves each plant a little up or down, and the steps between the bars blur. You get a smooth hill. Such a picture of how many have which value is called a **distribution**."
+    },
+    {
+      "id": "two-fields",
+      "type": "image",
+      "title": "The whole hill moves",
+      "image": {
+        "src": "media/two-fields.svg",
+        "alt": "Two rows of bars for 40 plants each. Dry field, 30 to 70 cm: 2, 10, 16, 9, 3 plants. Watered field, 50 to 90 cm: 3, 9, 16, 10, 2 plants."
+      },
+      "body": "Seeds of the *same* kind were sown in two fields. (The numbers are made up.) The genes are mixed in the same way in both. Yet the whole hill has moved by about 20 cm. So the *spread inside* one field comes partly from the genes. The *shift between* the fields comes from the water."
+    },
+    {
+      "id": "people",
+      "type": "text",
+      "title": "Taller than great-grandma",
+      "body": "People did this, too. Within a rich country, about 80 percent of the differences in height go along with genes. But the most important cause from outside is food. In the last century, people in many countries became much taller. Their genes had no time to change so much. The hill moved.",
+      "sources": ["height"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Count the tall ones",
+      "problem": "In the dry field, how many of the 40 plants are 60 cm or taller? What percent is that? And in the watered field?",
+      "work": [
+        "Dry: 9 + 3 = 12 plants. 12 ÷ 40 = 30 percent.",
+        "Watered: 9 + 16 + 10 + 2 = 37 plants. 37 ÷ 40 = 92.5 percent."
+      ],
+      "answer": "30 percent in the dry field, and 92.5 percent in the watered one. The seeds were of the same kind, so the water made the difference between the two groups."
+    },
+    {
+      "id": "try-hill",
+      "type": "check",
+      "title": "Read the hill",
+      "item": {
+        "id": "hill-share",
+        "type": "choice",
+        "skills": ["science.life.trait-shares"],
+        "prompt": "Look at the bars. What share of the 64 plants has *five or six* “tall” versions?",
+        "image": {
+          "src": "media/hill.svg",
+          "alt": "Bars for 64 plants by the number of “tall” versions. 0: 1 plant. 1: 6. 2: 15. 3: 20. 4: 15. 5: 6. 6: 1."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "about 2 percent",
+            "feedback": "This is only the last bar."
+          },
+          {
+            "id": "b",
+            "text": "about 11 percent"
+          },
+          {
+            "id": "c",
+            "text": "about 25 percent",
+            "feedback": "Add the last two bars."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Add the last two bars. Then divide by 64.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 + 1 = 7 plants, and 7 ÷ 64 is about 11 percent.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "hill-top",
+          "type": "choice",
+          "skills": ["science.life.trait-shares"],
+          "prompt": "Look at the bars. How many “tall” versions do *most* plants have?",
+          "image": {
+            "src": "media/hill.svg",
+            "alt": "Bars for 64 plants by the number of “tall” versions. 0: 1 plant. 1: 6. 2: 15. 3: 20. 4: 15. 5: 6. 6: 1."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "0",
+              "feedback": "Only 1 plant of 64 has none."
+            },
+            {
+              "id": "b",
+              "text": "6",
+              "feedback": "Only 1 plant of 64 has all six."
+            },
+            {
+              "id": "c",
+              "text": "3"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Find the highest bar.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The highest bar stands at 3, with 20 plants.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "more-genes",
+          "type": "choice",
+          "skills": ["science.life.trait-shares"],
+          "prompt": "What happens to the picture when not 3 but 30 genes add a little each?",
+          "image": {
+            "src": "media/hill.svg",
+            "alt": "Bars for 64 plants by the number of “tall” versions. 0: 1 plant. 1: 6. 2: 15. 3: 20. 4: 15. 5: 6. 6: 1."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "There are many more steps, and the hill looks smooth."
+            },
+            {
+              "id": "b",
+              "text": "The hill turns into two bars, tall and short.",
+              "feedback": "This is what one gene can do."
+            },
+            {
+              "id": "c",
+              "text": "All plants get the same height.",
+              "feedback": "They still get different mixes."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many bars would there be?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With 30 genes, there are 61 possible numbers of “tall” versions. The steps get tiny.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-shift",
+      "type": "check",
+      "title": "Why does it move?",
+      "item": {
+        "id": "shift-cause",
+        "type": "choice",
+        "skills": ["science.life.genes-and-place"],
+        "prompt": "Look at the two fields. (The numbers are made up.) What explains that the *whole* hill lies further to the right in the watered field?",
+        "image": {
+          "src": "media/two-fields.svg",
+          "alt": "Two rows of bars for 40 plants each. Dry field, 30 to 70 cm: 2, 10, 16, 9, 3 plants. Watered field, 50 to 90 cm: 3, 9, 16, 10, 2 plants."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "The watered plants had other genes.",
+            "feedback": "The seeds were of the same kind."
+          },
+          {
+            "id": "b",
+            "text": "The place made all plants taller."
+          },
+          {
+            "id": "c",
+            "text": "A few very tall plants pulled the others up.",
+            "feedback": "All bars have moved."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What was different between the fields?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The mix of genes was the same. The water moved the whole group.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "common-dry",
+          "type": "choice",
+          "skills": ["science.life.genes-and-place"],
+          "prompt": "Look at the two fields. (The numbers are made up.) Which height is the most common one in the *dry* field?",
+          "image": {
+            "src": "media/two-fields.svg",
+            "alt": "Two rows of bars for 40 plants each. Dry field, 30 to 70 cm: 2, 10, 16, 9, 3 plants. Watered field, 50 to 90 cm: 3, 9, 16, 10, 2 plants."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "50 cm"
+            },
+            {
+              "id": "b",
+              "text": "70 cm",
+              "feedback": "This is the most common one in the watered field."
+            },
+            {
+              "id": "c",
+              "text": "30 cm",
+              "feedback": "Only 2 plants are that short."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Find the highest bar in the upper picture.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The highest bar in the dry field stands at 50 cm, with 16 plants.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "seed-short",
+          "type": "choice",
+          "skills": ["science.life.genes-and-place"],
+          "prompt": "Take seeds only from the *tallest* plants of the dry field, and sow them in the same dry field. The new hill lies a little further to the right. What does this show?",
+          "image": {
+            "src": "media/two-fields.svg",
+            "alt": "Two rows of bars for 40 plants each. Dry field, 30 to 70 cm: 2, 10, 16, 9, 3 plants. Watered field, 50 to 90 cm: 3, 9, 16, 10, 2 plants."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "The water has changed the genes.",
+              "feedback": "Both times it was the dry field."
+            },
+            {
+              "id": "b",
+              "text": "Chance alone moves such a hill a bit to the right every time.",
+              "feedback": "Chance has no direction."
+            },
+            {
+              "id": "c",
+              "text": "Part of the spread in the first hill came from genes."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is the same, and what did the parents pass on?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The place was the same. So the tall parents passed something on.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "The moving hill",
+      "problem": "In a town, 12-year-olds are measured every ten years. The hill keeps its shape, but it moves to the right each time. Write a claim with evidence and a reason. Think first. Then open the answer and compare.",
+      "work": ["What moves the whole hill?", "Why not the genes?"],
+      "answer": "One answer: “Claim: the surroundings changed, probably food and health. Evidence: the whole hill moved within a few decades, and its shape stayed the same. Reason: versions of genes do not change so much in a whole town in so short a time, but food can. The spread inside each hill still comes from both genes and surroundings.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You are ready for the greenhouse. Predict, count and explain."
+    }
+  ]
+}

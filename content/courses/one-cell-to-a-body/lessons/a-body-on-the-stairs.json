@@ -1,0 +1,340 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-body-on-the-stairs",
+  "title": "A body on the stairs",
+  "summary": "Use a model to show how the systems of a body work together at a task.",
+  "skills": ["science.life.interacting-systems"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-systems",
+        "type": "choice",
+        "skills": ["science.life.body-systems"],
+        "prompt": "Which two systems bring *oxygen* to a muscle?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the digestive system and the skeleton with its joints",
+            "feedback": "One breaks down food, and the other one holds you up."
+          },
+          {
+            "id": "b",
+            "text": "the lungs, and the heart with its vessels"
+          },
+          {
+            "id": "c",
+            "text": "the nerves and the skin",
+            "feedback": "Nerves carry signals."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where does oxygen get in, and what carries it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The lungs take oxygen in. The blood, pushed by the heart, carries it to the muscle.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Four flights up",
+      "body": "You are late, and the elevator is broken. You run up four flights of stairs. At the top you gasp for air, your heart pounds, and your legs burn. Only your legs did the climbing. So why is the rest of your body in such a hurry?"
+    },
+    {
+      "id": "levels",
+      "type": "text",
+      "title": "Systems inside systems",
+      "body": "A body is built in *levels*. Many similar **cells** form a **tissue**. Several kinds of tissue form an **organ**, such as the stomach. Organs that work together form a **system**. Each level can do something that the one below can’t do alone. One muscle cell can get shorter, but it can’t climb a stair.",
+      "sources": ["seer-body"]
+    },
+    {
+      "id": "zoom",
+      "type": "image",
+      "title": "Boxes inside of boxes",
+      "image": {
+        "src": "media/zoom.svg",
+        "alt": "Five boxes, each inside the next. Outside: the system of all muscles. Then an organ, the biceps. Then muscle tissue, a muscle cell, and a part of it."
+      },
+      "body": "Zoom into your arm. The biceps is an *organ*. Inside it lies muscle *tissue*, next to nerve tissue and blood vessels. The tissue is made of muscle *cells*. In each cell lie smaller parts, such as the ones that make power. So a model of a body has boxes inside of boxes.",
+      "sources": ["seer-muscle"]
+    },
+    {
+      "id": "arm",
+      "type": "scene",
+      "title": "A muscle does not work alone",
+      "cue": "focus",
+      "target": "bending-arm",
+      "model": "bending-arm",
+      "view": "transparent",
+      "step": "bend",
+      "body": "Look at the arm while it bends. The muscle in front pulls, and the forearm goes up. The muscle has no idea *when* to pull. That takes a signal from the brain, which comes through a nerve. And it can’t pull for long without sugar and oxygen from the blood."
+    },
+    {
+      "id": "stairs-map",
+      "type": "image",
+      "title": "Boxes and arrows",
+      "image": {
+        "src": "media/stairs-map.svg",
+        "alt": "Map of a body. Sugar goes from the gut, and oxygen from the lungs, to the heart and blood, and on to the muscles. The brain sends a signal to the muscles."
+      },
+      "body": "This drawing is a **model** of the body on the stairs. The boxes are parts, and the arrows show what goes from one to the next. Some arrows carry *matter*, such as sugar and oxygen. Another one carries *information*. Follow each arrow with your finger."
+    },
+    {
+      "id": "numbers",
+      "type": "text",
+      "title": "Five liters, 25 liters",
+      "body": "Do the arrows get stronger when you climb? Yes. At rest, a heart pumps about 5 liters of blood in a minute. In very hard work, it can be 25 liters. Blood vessels in the working muscles open wide, so most of the blood now goes there.",
+      "sources": ["pmc-heart", "pmc-flow"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Cut one arrow",
+      "problem": "A doctor numbs the nerves that lead to the legs. The heart, the lungs and the leg muscles themselves are healthy. Use the model: can the patient climb stairs?",
+      "work": [
+        "Find the arrow that is cut: the signal from the brain to the leg muscles.",
+        "What still arrives? Sugar and oxygen.",
+        "What is missing? The order to pull."
+      ],
+      "answer": "The legs do not move, although they have all the fuel they need. The model shows why: a muscle needs matter *and* a signal, and they come from two other systems."
+    },
+    {
+      "id": "try-arrow",
+      "type": "check",
+      "title": "Use the model",
+      "item": {
+        "id": "cut-oxygen",
+        "type": "choice",
+        "skills": ["science.life.interacting-systems"],
+        "prompt": "Look at the model. High in the mountains, less oxygen gets into the lungs. What does the model predict for a climber?",
+        "image": {
+          "src": "media/stairs-map.svg",
+          "alt": "Map of a body. Sugar goes from the gut, and oxygen from the lungs, to the heart and blood, and on to the muscles. The brain sends a signal to the muscles."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "The brain sends no signal, so the legs can’t move.",
+            "feedback": "The arrow from the brain is not touched."
+          },
+          {
+            "id": "b",
+            "text": "Less sugar gets out of the gut, so the climber feels hungry.",
+            "feedback": "Which arrow starts at the lungs?"
+          },
+          {
+            "id": "c",
+            "text": "The blood brings less oxygen, so the muscles tire sooner."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which arrow gets weaker? Where does it lead?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The arrow from the lungs gets weaker. So less arrives at the end of the chain, in the muscles.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "arrow-info",
+          "type": "choice",
+          "skills": ["science.life.interacting-systems"],
+          "prompt": "Look at the model. Which arrow carries *information*, and not matter?",
+          "image": {
+            "src": "media/stairs-map.svg",
+            "alt": "Map of a body. Sugar goes from the gut, and oxygen from the lungs, to the heart and blood, and on to the muscles. The brain sends a signal to the muscles."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "the one from the brain to the muscles"
+            },
+            {
+              "id": "b",
+              "text": "the one from the lungs to the blood",
+              "feedback": "This one carries oxygen."
+            },
+            {
+              "id": "c",
+              "text": "the one from the gut to the blood",
+              "feedback": "This one carries sugar."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one tells a part what to do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A signal tells the muscle when to pull. It brings no fuel.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "missing-arrow",
+          "type": "choice",
+          "skills": ["science.life.interacting-systems"],
+          "prompt": "Look at the model. A student says: “Muscles also make carbon dioxide, and it has to leave the body.” How should the model be changed?",
+          "image": {
+            "src": "media/stairs-map.svg",
+            "alt": "Map of a body. Sugar goes from the gut, and oxygen from the lungs, to the heart and blood, and on to the muscles. The brain sends a signal to the muscles."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Add an arrow from the lungs to the gut, so that the gas gets out.",
+              "feedback": "Is there carbon dioxide on its way to the gut?"
+            },
+            {
+              "id": "b",
+              "text": "Add arrows from the muscles to the blood and the lungs."
+            },
+            {
+              "id": "c",
+              "text": "Turn the arrow of the brain around.",
+              "feedback": "The signal has nothing to do with this gas."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does the gas start, and where does it leave the body?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The blood carries the gas back to the lungs, and you breathe it out. A good model shows this way, too.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-level",
+      "type": "check",
+      "title": "Levels",
+      "item": {
+        "id": "level-order",
+        "type": "order",
+        "skills": ["science.life.interacting-systems"],
+        "prompt": "Put these parts of a body in order. Start with the *smallest*.",
+        "entries": [
+          {
+            "id": "fiber",
+            "text": "a muscle cell"
+          },
+          {
+            "id": "tissue",
+            "text": "a sheet of muscle tissue"
+          },
+          {
+            "id": "heart",
+            "text": "the heart"
+          },
+          {
+            "id": "circulation",
+            "text": "the heart with all blood vessels"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one is built from the others?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Cell, tissue, organ, system: each one is built from the one before.",
+        "difficulty": 2.0,
+        "sources": ["seer-body"]
+      },
+      "others": [
+        {
+          "id": "organ-why",
+          "type": "choice",
+          "skills": ["science.life.interacting-systems"],
+          "prompt": "Why is the stomach called an *organ*, and not a tissue?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is larger than a hand, and it has a name.",
+              "feedback": "Size does not decide this."
+            },
+            {
+              "id": "b",
+              "text": "It is made of just one kind of cell.",
+              "feedback": "Then it would be a tissue."
+            },
+            {
+              "id": "c",
+              "text": "It has several kinds of tissue."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many kinds of tissue does it have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Muscle, nerve and other tissues work together in the stomach.",
+          "difficulty": 1.55,
+          "sources": ["seer-body"]
+        },
+        {
+          "id": "leaf-system",
+          "type": "choice",
+          "skills": ["science.life.interacting-systems"],
+          "prompt": "A plant has organs, too. Water comes up from the roots through long tubes, and leaves use it to make sugar. Some of the sugar goes down to the roots. What happens if you cut all the tubes that lead *down*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The roots run out of sugar, and later the leaves get no water."
+            },
+            {
+              "id": "b",
+              "text": "Nothing much, because roots take all of their food from the soil.",
+              "feedback": "They take in water and minerals. Sugar comes from the leaves."
+            },
+            {
+              "id": "c",
+              "text": "Only the leaves suffer, because they have too much sugar.",
+              "feedback": "What do the roots live on?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who feeds the roots? And who brings water to the leaves?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Leaves and roots depend on each other. A harm to one system comes back to the other.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "The hot pan",
+      "problem": "You touch a hot pan and pull your hand back. Draw a model with boxes and arrows, or describe it. Name at least three parts, and say what each arrow carries.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Where does the signal start?", "Which parts keep the arm muscle going?"],
+      "answer": "One answer: “Skin sends a signal to the nerves in the spinal cord. They send a signal to the arm muscle, and it pulls. Blood brings sugar and oxygen to the muscle, so that it can pull. The first two arrows carry information, and the last one carries matter.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "All these parts came from one single cell. How does one become so many?"
+    }
+  ]
+}

@@ -1,0 +1,515 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "trade-papers-and-borders-check",
+  "minutes": 40,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about who pays, papers and landed cost. Paper and a calculator are welcome.",
+  "passScore": 0.75,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "pays",
+      "title": "Who pays for what",
+      "domains": ["practical.logistics.who-pays-for-what"],
+      "floor": 0.33
+    },
+    {
+      "id": "papers",
+      "title": "The papers",
+      "domains": ["practical.logistics.read-the-papers"],
+      "floor": 0.33
+    },
+    {
+      "id": "cost",
+      "title": "Duty and landed cost",
+      "domains": ["practical.logistics.duty-and-landed-cost"],
+      "floor": 0.33
+    }
+  ],
+  "items": [
+    {
+      "id": "check-most-seller",
+      "type": "choice",
+      "skills": ["practical.logistics.who-pays-for-what"],
+      "prompt": "With which rule does the seller pay the most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "EXW",
+          "feedback": "Here the seller pays the least."
+        },
+        {
+          "id": "b",
+          "text": "FOB",
+          "feedback": "The buyer pays the ship and the duty."
+        },
+        {
+          "id": "c",
+          "text": "DDP"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one ends at the buyer’s door with all paid?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Everything, even the duty.",
+      "difficulty": 2.4,
+      "sources": ["dhl-fwd"]
+    },
+    {
+      "id": "check-buyer-adds",
+      "type": "numeric",
+      "skills": ["practical.logistics.who-pays-for-what"],
+      "prompt": "EXW: goods \\$1,500, truck \\$100, ship \\$400, duty \\$90, last truck \\$110. What does the buyer pay in all, in dollars?",
+      "answer": 2200,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "What does the seller pay with EXW?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With EXW, everything after the door is for the buyer. 1,500 + 700 = 2,200.",
+      "difficulty": 2.4,
+      "sources": ["dhl"],
+      "mistakes": [
+        {
+          "answer": 700,
+          "feedback": "The goods are missing."
+        }
+      ]
+    },
+    {
+      "id": "check-cif-risk",
+      "type": "choice",
+      "skills": ["practical.logistics.who-pays-for-what"],
+      "prompt": "CIF, Port of Seattle. Halfway across the ocean, water ruins the goods. Who bears the risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the buyer, although the seller paid the ship"
+        },
+        {
+          "id": "b",
+          "text": "the seller, because the seller paid the ship",
+          "feedback": "Paying and risk are two questions."
+        },
+        {
+          "id": "c",
+          "text": "the port of Seattle, because it is named",
+          "feedback": "It only says how far the ship is paid."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where does the risk pass with CIF?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The risk passed when the goods were on board.",
+      "difficulty": 2.9,
+      "sources": ["dhl"]
+    },
+    {
+      "id": "check-offers",
+      "type": "numeric",
+      "skills": ["practical.logistics.who-pays-for-what"],
+      "prompt": "Offer A: 600 pieces at \\$8, FOB. Ship and insurance \\$500, duty \\$240, last truck \\$260. Offer B: \\$10 a piece, DDP. How many dollars cheaper is A in all?",
+      "answer": 200,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "Bring both offers to the same place.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A: 4,800 + 1,000 = 5,800. B: 6,000.",
+      "difficulty": 2.9,
+      "sources": ["dhl"],
+      "mistakes": [
+        {
+          "answer": 1200,
+          "feedback": "The rest is missing in A."
+        }
+      ]
+    },
+    {
+      "id": "check-not-settled",
+      "type": "choice",
+      "skills": ["practical.logistics.who-pays-for-what"],
+      "prompt": "A contract says only “CIF Lagos, Incoterms 2020, \\$40,000”. What is still open?",
+      "options": [
+        {
+          "id": "a",
+          "text": "who pays for the ship to Lagos",
+          "feedback": "The seller."
+        },
+        {
+          "id": "b",
+          "text": "what happens if the goods come late"
+        },
+        {
+          "id": "c",
+          "text": "where the risk passes to the buyer",
+          "feedback": "On board, at the first port."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do the three letters not say?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rule settles the trip, but not delays, payment or which court decides.",
+      "difficulty": 3.4,
+      "sources": ["trade-terms"]
+    },
+    {
+      "id": "check-insured",
+      "type": "numeric",
+      "skills": ["practical.logistics.who-pays-for-what"],
+      "prompt": "CIF. Goods worth \\$30,000 are on board, and 40% are ruined at sea. The insurance pays 75% of the damage. How much is the buyer’s loss, in dollars?",
+      "answer": 3000,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "What is the damage, and what is left of it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40% of 30,000 = 12,000. 25% of it is 3,000.",
+      "difficulty": 3.4,
+      "sources": ["dhl"],
+      "mistakes": [
+        {
+          "answer": 9000,
+          "feedback": "This is what the insurance pays."
+        }
+      ]
+    },
+    {
+      "id": "check-papers",
+      "type": "match",
+      "skills": ["practical.logistics.read-the-papers"],
+      "prompt": "Which paper answers which question?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "What does one piece cost?",
+          "right": "commercial invoice"
+        },
+        {
+          "id": "p2",
+          "left": "What is in box 7?",
+          "right": "packing list"
+        },
+        {
+          "id": "p3",
+          "left": "What did the ship take on board?",
+          "right": "bill of lading"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who writes it, and for whom?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Price, content, trip: each has its own paper.",
+      "difficulty": 2.4,
+      "sources": ["trade-docs"]
+    },
+    {
+      "id": "check-pieces",
+      "type": "numeric",
+      "skills": ["practical.logistics.read-the-papers"],
+      "prompt": "A packing list: 14 boxes with 36 plates each. How many plates should the invoice name?",
+      "answer": 504,
+      "unit": "plates",
+      "hints": [
+        {
+          "text": "Boxes times plates.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "14 × 36 = 504.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 50,
+          "feedback": "Multiply."
+        }
+      ]
+    },
+    {
+      "id": "check-invoice-sum",
+      "type": "numeric",
+      "skills": ["practical.logistics.read-the-papers"],
+      "prompt": "An invoice: 25 tables at \\$64 and 100 stools at \\$19. The sum says \\$3,400. By how many dollars is it too low?",
+      "answer": 100,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "Work out the sum yourself.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,600 + 1,900 = 3,500.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 3500,
+          "feedback": "This is the right sum."
+        }
+      ]
+    },
+    {
+      "id": "check-title",
+      "type": "choice",
+      "skills": ["practical.logistics.read-the-papers"],
+      "prompt": "Goods are sold while they are at sea. Which paper does the new owner need to get them in port?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the original bill of lading"
+        },
+        {
+          "id": "b",
+          "text": "a copy of the commercial invoice",
+          "feedback": "It says what they cost, but gives no right to them."
+        },
+        {
+          "id": "c",
+          "text": "the packing list with all of the boxes",
+          "feedback": "It only says what is where."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one is like a ticket for a coat?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If it can be passed on, whoever holds it can ask for the goods.",
+      "difficulty": 2.9,
+      "sources": ["unctad-docs"]
+    },
+    {
+      "id": "check-weight",
+      "type": "numeric",
+      "skills": ["practical.logistics.read-the-papers"],
+      "prompt": "A packing list: 45 boxes, net 810 kg, an empty box weighs 2 kg. The bill of lading says 860 kg gross. How many kilograms are missing?",
+      "answer": 40,
+      "unit": "kg",
+      "hints": [
+        {
+          "text": "What should the gross weight be?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "810 + 90 = 900. 900 − 860 = 40. A full box weighs 20 kg. Are two of them missing?",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 50,
+          "feedback": "The empty boxes weigh 90 kg."
+        }
+      ]
+    },
+    {
+      "id": "check-ethics",
+      "type": "choice",
+      "skills": ["practical.logistics.read-the-papers"],
+      "prompt": "A customer asks: “Please write \\$200 on the invoice, not \\$2,000. Then I pay less duty.” What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, but only if they sign that they asked for it.",
+          "feedback": "It is still a false statement by you."
+        },
+        {
+          "id": "b",
+          "text": "Yes, because the customer pays the duty and not us.",
+          "feedback": "You sign the invoice."
+        },
+        {
+          "id": "c",
+          "text": "No. The invoice has to say what was paid."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who signs the invoice?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A false value is fraud, for both.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-duty",
+      "type": "numeric",
+      "skills": ["practical.logistics.duty-and-landed-cost"],
+      "prompt": "Goods are worth \\$4,500, and the rate is 4%. How much is the duty, in dollars?",
+      "answer": 180,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "What is 1%?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4,500 × 0.04 = 180.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 1800,
+          "feedback": "This would be 40%."
+        }
+      ]
+    },
+    {
+      "id": "check-digits",
+      "type": "choice",
+      "skills": ["practical.logistics.duty-and-landed-cost"],
+      "prompt": "A code begins with the same six digits in Japan and in Brazil. What about the digits after that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are the same as well.",
+          "feedback": "Only the first six are."
+        },
+        {
+          "id": "b",
+          "text": "Each country has its own."
+        },
+        {
+          "id": "c",
+          "text": "There are none.",
+          "feedback": "Most countries add some."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is common to all?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "So look them up in the book of the country the goods go to.",
+      "difficulty": 2.7,
+      "sources": ["hs"]
+    },
+    {
+      "id": "check-character",
+      "type": "choice",
+      "skills": ["practical.logistics.duty-and-landed-cost"],
+      "prompt": "Norland: 82.1 knives 10%, 82.2 spoons 4%, 82.9 other kitchen tools 7%. A spoon has a small knife edge on its handle, to open bags. Which rate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10%, because an edge is an edge",
+          "feedback": "Would you cut bread with it?"
+        },
+        {
+          "id": "b",
+          "text": "7%, because it is something new",
+          "feedback": "First look whether one of the others fits."
+        },
+        {
+          "id": "c",
+          "text": "4%, because it is a spoon"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would you use it for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bowl of the spoon gives it its main character.",
+      "difficulty": 3.2
+    },
+    {
+      "id": "check-landed",
+      "type": "numeric",
+      "skills": ["practical.logistics.duty-and-landed-cost"],
+      "prompt": "200 radios at \\$30. Ship and insurance \\$500, duty 5% of the goods only, broker \\$120, truck \\$280. What does a radio cost at the door, in dollars?",
+      "answer": 36,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "Add up all, then divide.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6,000 + 500 + 300 + 120 + 280 = 7,200. ÷ 200 = 36.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 34.5,
+          "feedback": "The duty is missing."
+        }
+      ]
+    },
+    {
+      "id": "check-base",
+      "type": "numeric",
+      "skills": ["practical.logistics.duty-and-landed-cost"],
+      "prompt": "Goods \\$8,000, ship and insurance \\$1,000, rate 12%. How many dollars more is the duty in a country that also counts the trip?",
+      "answer": 120,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "What does the extra \\$1,000 change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12% of 9,000 = 1,080, and 12% of 8,000 = 960.",
+      "difficulty": 3.7,
+      "sources": ["zonos"],
+      "mistakes": [
+        {
+          "answer": 1080,
+          "feedback": "This is the whole duty."
+        }
+      ]
+    },
+    {
+      "id": "check-min-fee",
+      "type": "numeric",
+      "skills": ["practical.logistics.duty-and-landed-cost"],
+      "prompt": "A fee is 0.4% of the value, but at least \\$30. You bring in goods worth \\$24,000 a year. How many dollars of fees do you save if you bring them in 4 times and not 12 times?",
+      "answer": 240,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "Is 0.4% more or less than \\$30?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 × \\$2,000: 0.4% is \\$8, so \\$30 each time: 360. 4 × \\$6,000: 0.4% is \\$24, so \\$30 each time: 120.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 0,
+          "feedback": "The smallest amount counts each time."
+        },
+        {
+          "answer": 120,
+          "feedback": "This is what you still pay."
+        }
+      ]
+    }
+  ]
+}

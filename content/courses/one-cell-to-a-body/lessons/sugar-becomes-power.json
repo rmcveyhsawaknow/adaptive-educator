@@ -1,0 +1,309 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "sugar-becomes-power",
+  "title": "Sugar becomes power",
+  "summary": "Use a model to show how breaking down sugar with oxygen gives a cell usable energy.",
+  "skills": ["science.life.energy-and-oxygen"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cell-energy",
+        "type": "choice",
+        "skills": ["science.life.cell-energy"],
+        "prompt": "What is left when a cell breaks down sugar with oxygen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "oxygen and starch",
+            "feedback": "Oxygen is used up here."
+          },
+          {
+            "id": "b",
+            "text": "nothing, because the sugar turns into energy",
+            "feedback": "Atoms do not vanish."
+          },
+          {
+            "id": "c",
+            "text": "carbon dioxide and water"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "You breathe both of them out.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The atoms of the sugar and the oxygen form carbon dioxide and water.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A slow fire",
+      "body": "A marshmallow in a fire burns with a bright flame. A marshmallow in your body gives off just as much energy, but your stomach does not glow. How does a cell get the energy out without a fire?"
+    },
+    {
+      "id": "burn",
+      "type": "scene",
+      "title": "Sugar meets oxygen",
+      "cue": "focus",
+      "target": "plant-cell",
+      "model": "plant-cell",
+      "view": "cutaway",
+      "step": "burn",
+      "body": "Here is the second sugar. Six oxygen molecules go with it. They reach a **mitochondrion**, the red capsule with folds. Sugar is split into pieces before it goes in. In the mitochondrion, the pieces are broken down, step by step.",
+      "sources": ["mbc-energy"]
+    },
+    {
+      "id": "power",
+      "type": "scene",
+      "title": "ATP comes out",
+      "cue": "focus",
+      "target": "plant-cell",
+      "model": "plant-cell",
+      "view": "cutaway",
+      "step": "power",
+      "body": "Six carbon dioxide and six water molecules are left. Count them: these are the same atoms that came in with the sugar and the oxygen. The orange rows are **ATP**. ATP carries small amounts of energy to all places in the cell where something has to be moved or built.",
+      "sources": ["mbc-energy", "psu-equation"]
+    },
+    {
+      "id": "bond-bars",
+      "type": "image",
+      "title": "Out when bonds form",
+      "image": {
+        "src": "media/bond-bars.svg",
+        "alt": "Three bars. A short one: energy in, to break bonds. A tall one: energy out, when new bonds form. The rest is left over for the cell."
+      },
+      "body": "Where does the energy come from? Many people say: “from breaking bonds.” This is not right. To *break* a bond between atoms, energy must go *in*. Energy comes *out* when new bonds *form*. In carbon dioxide and water, the atoms hold together more strongly than before. So more comes out than went in.",
+      "sources": ["mit-bonds"]
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "Small steps",
+      "body": "In a fire, all this energy comes out at once, as heat and light. A cell does it in many small steps. In this way it can catch about half of the energy in ATP. The other half becomes heat. This heat keeps you warm. A typical car engine does worse: it uses only about a fifth.",
+      "sources": ["mbc-energy"]
+    },
+    {
+      "id": "thirty",
+      "type": "text",
+      "title": "Small change",
+      "body": "From one glucose, a cell gets about 30 ATP. ATP is not a store for the year. It is more like small change in your pocket: used up in a moment, and then charged again with the energy of the next sugar.",
+      "sources": ["mbc-energy"]
+    },
+    {
+      "id": "plants-too",
+      "type": "text",
+      "title": "Plants need them, too",
+      "body": "Do not think that plants have chloroplasts *instead of* mitochondria. They have both. Most of the ATP that a plant needs is made in its mitochondria, day and night. The sugar for it comes from the chloroplasts.",
+      "sources": ["mbc-energy"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Four sugars",
+      "problem": "A cell breaks down 4 glucose molecules with oxygen. How many oxygen molecules does it use? About how many ATP does it get? What happens to the rest of the energy?",
+      "work": [
+        "Oxygen: 6 for each glucose, 4 × 6 = 24.",
+        "ATP: about 30 for each, 4 × 30 = 120.",
+        "ATP holds only about half of the energy."
+      ],
+      "answer": "It uses 24 oxygen molecules and gets about 120 ATP. The rest of the energy becomes heat."
+    },
+    {
+      "id": "try-bonds",
+      "type": "check",
+      "title": "In and out",
+      "item": {
+        "id": "bond-energy",
+        "type": "choice",
+        "skills": ["science.life.energy-and-oxygen"],
+        "prompt": "Why does the reaction of sugar with oxygen *give off* energy?",
+        "image": {
+          "src": "media/bond-bars.svg",
+          "alt": "Three bars. A short one: energy in, to break bonds. A tall one: energy out, when new bonds form. The rest is left over for the cell."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "More energy comes out when new bonds form than it takes to break the old ones."
+          },
+          {
+            "id": "b",
+            "text": "Breaking the bonds in sugar sets their energy free, as if you opened a small box.",
+            "feedback": "Breaking a bond takes energy."
+          },
+          {
+            "id": "c",
+            "text": "Atoms of the sugar are turned into energy, so the cell gets a little lighter.",
+            "feedback": "All atoms are still there."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What needs energy: breaking or forming?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Old bonds are broken, which takes energy. New ones form, which gives more.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "bond-break",
+          "type": "choice",
+          "skills": ["science.life.energy-and-oxygen"],
+          "prompt": "What does it take to *break* a bond between two atoms?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing. It gives energy.",
+              "feedback": "This happens when bonds form."
+            },
+            {
+              "id": "b",
+              "text": "Energy has to go in."
+            },
+            {
+              "id": "c",
+              "text": "It takes a new atom.",
+              "feedback": "You only have to pull the two apart."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of two magnets.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Atoms in a bond hold on to each other. It takes energy to pull them apart.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "bond-net",
+          "type": "numeric",
+          "skills": ["science.life.energy-and-oxygen"],
+          "prompt": "In a made-up reaction, breaking the bonds takes 140 units of energy. When the new bonds form, 225 units come out. A cell catches 40 percent of what is left over. How many units does it catch?",
+          "answer": 34,
+          "unit": "units",
+          "hints": [
+            {
+              "text": "First find out what is left over. Then take 40 percent of it.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "225 − 140 = 85 units are left over. 40 percent of 85 is 34.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-power",
+      "type": "check",
+      "title": "Count the ATP",
+      "item": {
+        "id": "sugars-for-atp",
+        "type": "numeric",
+        "skills": ["science.life.energy-and-oxygen"],
+        "prompt": "A cell needs 240 ATP. One glucose with oxygen gives about 30. How many glucose molecules does it need?",
+        "answer": 8,
+        "unit": "molecules",
+        "hints": [
+          {
+            "text": "How many times does 30 fit into 240?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "240 ÷ 30 = 8.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "where-atoms",
+          "type": "choice",
+          "skills": ["science.life.energy-and-oxygen"],
+          "prompt": "You breathe out carbon dioxide. Where did its *carbon* come from?",
+          "options": [
+            {
+              "id": "a",
+              "text": "from the air that you breathed in a moment ago",
+              "feedback": "That air has very little of it."
+            },
+            {
+              "id": "b",
+              "text": "from the walls of your lungs",
+              "feedback": "They are not used up."
+            },
+            {
+              "id": "c",
+              "text": "from food that your cells broke down"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which molecule in the reaction brings carbon?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The carbon atoms of the sugar leave your body as carbon dioxide.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "poison",
+          "type": "choice",
+          "skills": ["science.life.energy-and-oxygen"],
+          "prompt": "A poison stops the last steps in the mitochondria, those that need oxygen. A person has enough sugar and breathes normally. What goes wrong first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The person runs out of sugar, because it can’t be split anymore.",
+              "feedback": "Sugar is still there."
+            },
+            {
+              "id": "b",
+              "text": "The cells run out of ATP, so muscles and nerves stop working."
+            },
+            {
+              "id": "c",
+              "text": "The blood runs out of oxygen, because the cells take too much.",
+              "feedback": "They can’t use it, so more is left in the blood."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do these steps make?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Fuel and oxygen are there, but the energy does not get into ATP. And ATP is what cells work with.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "A better version",
+      "problem": "Your friend writes: “Food has energy in its bonds. When we digest it, the bonds break, and the energy comes out.” Write a better version.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What takes energy, and what gives it?", "What part does oxygen play?"],
+      "answer": "One answer: “Our cells let food react with oxygen. It takes energy to break the old bonds. But when the atoms form carbon dioxide and water, more energy comes out. Cells catch a part of it in ATP, and the rest is heat.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "On the stairs, your legs burned, and you could not breathe fast enough. What does a cell do when oxygen runs short?"
+    }
+  ]
+}

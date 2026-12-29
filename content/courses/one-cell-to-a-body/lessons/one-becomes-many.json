@@ -1,0 +1,277 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-becomes-many",
+  "title": "One becomes many",
+  "summary": "Explain with a model how cell division makes a body grow and keeps it whole.",
+  "skills": ["science.life.cell-differentiation"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-dna",
+        "type": "choice",
+        "skills": ["science.life.dna"],
+        "prompt": "What does DNA do in a cell?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It holds the instructions for building proteins."
+          },
+          {
+            "id": "b",
+            "text": "It burns sugar to give the cell power.",
+            "feedback": "That happens in other parts of the cell."
+          },
+          {
+            "id": "c",
+            "text": "It holds the cell in shape, as a skeleton does for a body.",
+            "feedback": "DNA carries information."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Is it a tool, a fuel, or a text?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The order of the letters in DNA tells a cell which proteins to build.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "From one to trillions",
+      "body": "You started as one cell, about as small as a fine grain of sand. Scientists have estimated how many cells a grown-up has: about 36 trillion for a man, and about 28 trillion for a woman. That is 28 followed by twelve zeros. Where did they all come from?",
+      "sources": ["pnas-count"]
+    },
+    {
+      "id": "mitosis",
+      "type": "text",
+      "title": "Copy, then split",
+      "body": "Cells come from cells. A cell grows, copies its DNA, and splits into two. The part in which the DNA is shared out is called **mitosis**. Both new cells get a full copy, so they hold the same instructions as the first one.",
+      "sources": ["nigms-split"]
+    },
+    {
+      "id": "split",
+      "type": "image",
+      "title": "The split in four pictures",
+      "image": {
+        "src": "media/split.svg",
+        "alt": "Four drawings. 1: a cell with two threads. 2: each thread is doubled. 3: the halves are pulled apart. 4: two cells, each with both threads."
+      },
+      "body": "The model shows a cell with only two threads of DNA, called *chromosomes*. Human cells have more. First, each thread is copied (2). Then the two copies are pulled to opposite ends (3). At last the cell splits (4). Compare the first cell with the last two: which threads does each one have?",
+      "sources": ["nigms-split"]
+    },
+    {
+      "id": "doubling",
+      "type": "text",
+      "title": "Doubling",
+      "body": "One cell becomes 2, then 4, then 8. After 10 rounds there are 1,024. After 20 rounds there are more than a million. Doubling is slow at first and then very fast. A real body is not so neat. Some cells stop dividing, and others die."
+    },
+    {
+      "id": "repair",
+      "type": "text",
+      "title": "Always under repair",
+      "body": "Growing up does not end it. Cells wear out, and dividing cells replace them. The cells that line your stomach are replaced every few days. A liver cell may take a year. Some nerve cells do not divide at all. So a body is like a river: it looks the same, but parts of it are always new.",
+      "sources": ["nigms-split"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Cells in a dish",
+      "problem": "A scientist watches 5 cells in a dish. They divide once a day, and none of them dies. How many are there after 6 days?",
+      "work": ["Each day, the number doubles.", "6 days: 2 × 2 × 2 × 2 × 2 × 2 = 64.", "5 × 64 = 320."],
+      "answer": "There are 320 cells. All of them hold the same DNA as the 5 cells at the start."
+    },
+    {
+      "id": "try-same",
+      "type": "check",
+      "title": "What is passed on",
+      "item": {
+        "id": "daughter-dna",
+        "type": "choice",
+        "skills": ["science.life.cell-differentiation"],
+        "prompt": "A skin cell with 46 chromosomes divides by mitosis. What do the two new cells have?",
+        "options": [
+          {
+            "id": "a",
+            "text": "23 chromosomes each, because the DNA is shared between them",
+            "feedback": "The DNA is copied first. Then it is shared."
+          },
+          {
+            "id": "b",
+            "text": "46 chromosomes each, the same as the first cell"
+          },
+          {
+            "id": "c",
+            "text": "46 in one, and none in the other",
+            "feedback": "Both need the instructions."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens to the DNA *before* the split?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The DNA is copied before the split. So each new cell gets a full set.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "copy-first",
+          "type": "choice",
+          "skills": ["science.life.cell-differentiation"],
+          "prompt": "What must a cell do *before* it splits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "copy its DNA"
+            },
+            {
+              "id": "b",
+              "text": "get rid of its DNA",
+              "feedback": "Then the new cells would have no instructions."
+            },
+            {
+              "id": "c",
+              "text": "join with another cell",
+              "feedback": "Here, one cell becomes two."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do both new cells need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without a copy, one of the two cells would have no instructions.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "wrong-share",
+          "type": "choice",
+          "skills": ["science.life.cell-differentiation"],
+          "prompt": "In a dish, one copied thread of DNA is *not* pulled apart. Both of its copies go to the same side. What follows?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both new cells are normal, because cells can count their threads and repair this.",
+              "feedback": "The threads are already shared out."
+            },
+            {
+              "id": "b",
+              "text": "Neither cell gets any DNA, because the split fails.",
+              "feedback": "Only one thread went wrong."
+            },
+            {
+              "id": "c",
+              "text": "One new cell has a thread too many, and the other one lacks it."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Draw it: two copies on one side, and none on the other.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The copies must go to opposite sides. If not, one cell has too much and the other one too little DNA.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-count",
+      "type": "check",
+      "title": "Do the doubling",
+      "item": {
+        "id": "three-cells",
+        "type": "numeric",
+        "skills": ["science.life.cell-differentiation"],
+        "prompt": "3 cells divide once every hour, and none of them dies. How many cells are there after 5 hours? (This is made up.)",
+        "answer": 96,
+        "unit": "cells",
+        "hints": [
+          {
+            "text": "Double five times.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 × 2 × 2 × 2 × 2 = 32, and 3 × 32 = 96.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "four-rounds",
+          "type": "numeric",
+          "skills": ["science.life.cell-differentiation"],
+          "prompt": "One cell divides, and all new cells divide again, 4 rounds in all. How many cells are there?",
+          "answer": 16,
+          "unit": "cells",
+          "hints": [
+            {
+              "text": "Start with 1 and double four times.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1, 2, 4, 8, 16.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "steady-skin",
+          "type": "choice",
+          "skills": ["science.life.cell-differentiation"],
+          "prompt": "The skin of a grown-up stays the same size for years, although its cells keep dividing. How can this be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The new cells are half as large each time, so they take less room.",
+              "feedback": "Cells grow before they divide again."
+            },
+            {
+              "id": "b",
+              "text": "About as many cells die and fall off as are made."
+            },
+            {
+              "id": "c",
+              "text": "Mitosis turns two cells back into one.",
+              "feedback": "It makes two from one."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens to the old cells?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Division makes new cells, and old ones get lost. When both are equal, the size stays the same.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "The cut finger",
+      "problem": "You cut your finger. A week later, the skin is closed again. Explain to a younger child what the cells did.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Where did the new skin cells come from?", "Why do they know how to be skin?"],
+      "answer": "One answer: “Skin cells near the cut copied their DNA and split in two, again and again. Each new cell got the same instructions, so it knew how to be skin. When the gap was filled, they slowed down.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "If all cells come from one cell and have the same DNA, why is an eye not a heart?"
+    }
+  ]
+}

@@ -1,0 +1,514 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "plan-a-route-check",
+  "minutes": 40,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about the order of stops, times and limits, and comparing plans. Paper and a calculator are welcome.",
+  "passScore": 0.75,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "order",
+      "title": "The order",
+      "domains": ["practical.logistics.order-stops"],
+      "floor": 0.33
+    },
+    {
+      "id": "limits",
+      "title": "Times and limits",
+      "domains": ["practical.logistics.times-and-limits"],
+      "floor": 0.33
+    },
+    {
+      "id": "compare",
+      "title": "Compare plans",
+      "domains": ["practical.logistics.compare-plans"],
+      "floor": 0.33
+    }
+  ],
+  "items": [
+    {
+      "id": "check-distance",
+      "type": "numeric",
+      "skills": ["practical.logistics.order-stops"],
+      "prompt": "One stop is 1 block east and 2 north of the garage. The next is 4 east and 6 north of it. How many blocks are between them?",
+      "answer": 7,
+      "unit": "blocks",
+      "hints": [
+        {
+          "text": "East or west, plus north or south.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 + 4 = 7.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 13,
+          "feedback": "Take the differences."
+        },
+        {
+          "answer": 5,
+          "feedback": "You drive along the streets."
+        }
+      ]
+    },
+    {
+      "id": "check-ways",
+      "type": "choice",
+      "skills": ["practical.logistics.order-stops"],
+      "prompt": "How many orders are there for 4 stops?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4",
+          "feedback": "For the first stop alone there are 4 choices."
+        },
+        {
+          "id": "b",
+          "text": "16",
+          "feedback": "The choices get fewer from stop to stop."
+        },
+        {
+          "id": "c",
+          "text": "24"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many choices for the first, second, third?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 × 3 × 2 × 1 = 24.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-round",
+      "type": "numeric",
+      "skills": ["practical.logistics.order-stops"],
+      "prompt": "K is 3 north of the garage. L is 5 east and 3 north. M is 5 east. How many blocks is the round trip garage, K, L, M, garage?",
+      "answer": 16,
+      "unit": "blocks",
+      "hints": [
+        {
+          "text": "Four pieces, with the way home.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 + 5 + 3 + 5 = 16.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 11,
+          "feedback": "The way home is missing."
+        }
+      ]
+    },
+    {
+      "id": "check-improve",
+      "type": "choice",
+      "skills": ["practical.logistics.order-stops"],
+      "prompt": "A route goes from the north to the south, back to the north, and again to the south. What helps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do all of the north first, then all of the south."
+        },
+        {
+          "id": "b",
+          "text": "Start an hour earlier, so that it still works.",
+          "feedback": "Then the way is just as long."
+        },
+        {
+          "id": "c",
+          "text": "Drive the same route the other way around.",
+          "feedback": "It would be just as long."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which way is driven three times?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Then the van changes sides only once.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-longer",
+      "type": "numeric",
+      "skills": ["practical.logistics.order-stops"],
+      "prompt": "K is 3 north of the garage, L is 5 east and 3 north, M is 5 east. How many blocks longer is garage, L, K, M, garage than garage, K, L, M, garage?",
+      "answer": 10,
+      "unit": "blocks",
+      "hints": [
+        {
+          "text": "Work out both routes.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8 + 5 + 8 + 5 = 26, against 16.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 26,
+          "feedback": "How much more is it?"
+        }
+      ]
+    },
+    {
+      "id": "check-thumb-end",
+      "type": "choice",
+      "skills": ["practical.logistics.order-stops"],
+      "prompt": "A nearest neighbor route has 9 short ways and a very long last one. What do you try first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Drop the last stop from the plan for good.",
+          "feedback": "The customer is still waiting."
+        },
+        {
+          "id": "b",
+          "text": "Put the last stop between two others."
+        },
+        {
+          "id": "c",
+          "text": "Begin at the same stop, but an hour later.",
+          "feedback": "The route stays the same."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Must the far stop be the last?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Try each gap in the route, and take the one where the detour is smallest.",
+      "difficulty": 3.4,
+      "sources": ["mit-tsp"]
+    },
+    {
+      "id": "check-arrive",
+      "type": "numeric",
+      "skills": ["practical.logistics.times-and-limits"],
+      "prompt": "A van leaves at 9:00. Drive 22 minutes, work 8, drive 15. How many minutes after 9:00 does it reach the second stop?",
+      "answer": 45,
+      "unit": "minutes",
+      "hints": [
+        {
+          "text": "Add up all of it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "22 + 8 + 15 = 45.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 37,
+          "feedback": "The work is missing."
+        }
+      ]
+    },
+    {
+      "id": "check-first-in",
+      "type": "choice",
+      "skills": ["practical.logistics.times-and-limits"],
+      "prompt": "The route is farm, market, hotel. What goes into the van last?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the goods for the hotel",
+          "feedback": "They come out last, so they go in first."
+        },
+        {
+          "id": "b",
+          "text": "the goods for the market",
+          "feedback": "They are in the middle."
+        },
+        {
+          "id": "c",
+          "text": "the goods for the farm"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you need first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What comes out first goes in last.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-both-limits",
+      "type": "numeric",
+      "skills": ["practical.logistics.times-and-limits"],
+      "prompt": "A van takes 900 kg and 6 m³. A crate weighs 30 kg and takes 0.25 m³. How many crates fit?",
+      "answer": 24,
+      "unit": "crates",
+      "hints": [
+        {
+          "text": "Work out both limits.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "900 ÷ 30 = 30, and 6 ÷ 0.25 = 24. The smaller one counts.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "There is no space for 30."
+        }
+      ]
+    },
+    {
+      "id": "check-clocks",
+      "type": "numeric",
+      "skills": ["practical.logistics.times-and-limits"],
+      "prompt": "United States, truck with goods. A driver starts work at 4:00. It is now 14:00, and she has driven 6 hours, with a break. How many hours may she still drive today?",
+      "answer": 4,
+      "unit": "hours",
+      "hints": [
+        {
+          "text": "Work out both clocks.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "11 − 6 = 5. The other clock ends at 18:00: 4 hours. The smaller one counts.",
+      "difficulty": 2.9,
+      "sources": ["fmcsa"],
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "The 14 hours end before this."
+        }
+      ]
+    },
+    {
+      "id": "check-air",
+      "type": "numeric",
+      "skills": ["practical.logistics.times-and-limits"],
+      "prompt": "A market takes goods until 7:00. Before it, there is one stop with 14 minutes of work. The drives take 26 and 35 minutes. With 15 minutes of air, how many minutes before 7:00 does the van leave?",
+      "answer": 90,
+      "unit": "minutes",
+      "hints": [
+        {
+          "text": "Add up all that comes before the market.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "26 + 14 + 35 + 15 = 90.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 75,
+          "feedback": "The air is missing."
+        }
+      ]
+    },
+    {
+      "id": "check-other-land",
+      "type": "choice",
+      "skills": ["practical.logistics.times-and-limits"],
+      "prompt": "A driver knows the US rules by heart. Next week he drives in the European Union. What does the planner do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Look up the rules there, and plan by them."
+        },
+        {
+          "id": "b",
+          "text": "Plan by the US rules, because he knows them.",
+          "feedback": "The law of the place counts."
+        },
+        {
+          "id": "c",
+          "text": "Plan by the longer of the two times.",
+          "feedback": "That could be against the law."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which law counts on a road?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There, it is usually 9 hours a day, and a break after 4½ hours.",
+      "difficulty": 3.4,
+      "sources": ["eu"]
+    },
+    {
+      "id": "check-cost",
+      "type": "numeric",
+      "skills": ["practical.logistics.compare-plans"],
+      "prompt": "A van costs \\$0.50 a mile and \\$25 an hour. What does a day with 80 miles and 6 hours cost, in dollars?",
+      "answer": 190,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "Miles times 0.50, plus hours times 25.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40 + 150 = 190.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 150,
+          "feedback": "The miles are missing."
+        },
+        {
+          "answer": 40,
+          "feedback": "The hours are missing."
+        }
+      ]
+    },
+    {
+      "id": "check-largest",
+      "type": "choice",
+      "skills": ["practical.logistics.compare-plans"],
+      "prompt": "What was the largest part of the cost of a truck mile in the United States in 2025?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the fuel",
+          "feedback": "About a fifth."
+        },
+        {
+          "id": "b",
+          "text": "the driver"
+        },
+        {
+          "id": "c",
+          "text": "the insurance",
+          "feedback": "A small part."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who sits in the truck for many hours?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "About \\$1.03 of \\$2.34, with benefits.",
+      "difficulty": 2.7,
+      "sources": ["atri"]
+    },
+    {
+      "id": "check-stop-cost",
+      "type": "numeric",
+      "skills": ["practical.logistics.compare-plans"],
+      "prompt": "Plan A costs \\$288 for 36 stops. Plan B costs \\$330 for 44 stops. How many cents does a stop in B cost less?",
+      "answer": 50,
+      "unit": "cents",
+      "hints": [
+        {
+          "text": "What does one stop cost in each plan?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "288 ÷ 36 = 8. 330 ÷ 44 = 7.50.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 0.5,
+          "feedback": "Give it in cents."
+        }
+      ]
+    },
+    {
+      "id": "check-bad-days",
+      "type": "choice",
+      "skills": ["practical.logistics.compare-plans"],
+      "prompt": "Plan A costs \\$200 a day, and is never late. Plan B costs \\$185 and is late on 10% of the days. A late day costs \\$200. Which is cheaper on average?",
+      "options": [
+        {
+          "id": "a",
+          "text": "plan B, by \\$15",
+          "feedback": "The late days are missing."
+        },
+        {
+          "id": "b",
+          "text": "both are the same",
+          "feedback": "B costs 185 + 20."
+        },
+        {
+          "id": "c",
+          "text": "plan A, by \\$5"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Add chance times damage to B.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "B costs 185 + 0.1 × 200 = \\$205.",
+      "difficulty": 3.2
+    },
+    {
+      "id": "check-fuel",
+      "type": "numeric",
+      "skills": ["practical.logistics.compare-plans"],
+      "prompt": "Plan B is 60 miles longer than plan A. The truck goes 6 miles on a gallon, and a gallon gives off 10.2 kg of CO₂. How many kilograms more does B give off?",
+      "answer": 102,
+      "unit": "kg",
+      "hints": [
+        {
+          "text": "First the gallons.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60 ÷ 6 = 10 gallons. 10 × 10.2 = 102.",
+      "difficulty": 3.7,
+      "sources": ["epa-factors"],
+      "mistakes": [
+        {
+          "answer": 612,
+          "feedback": "Divide the miles by 6 first."
+        }
+      ]
+    },
+    {
+      "id": "check-replan",
+      "type": "choice",
+      "skills": ["practical.logistics.compare-plans"],
+      "prompt": "At 10:00, a van breaks down with three stops left: a hospital until 11:00, a shop at any time, and a garage that closes at 17:00. Another van is 20 minutes away. What comes first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Send the other van to take over the goods for the hospital."
+        },
+        {
+          "id": "b",
+          "text": "Call the shop, because it is the nearest of all three stops.",
+          "feedback": "The shop can wait."
+        },
+        {
+          "id": "c",
+          "text": "Repair the van, and then go on in the planned order.",
+          "feedback": "The hospital closes at 11:00."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can’t wait?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The tightest and most important window first. Then plan the other two again.",
+      "difficulty": 3.7
+    }
+  ]
+}
