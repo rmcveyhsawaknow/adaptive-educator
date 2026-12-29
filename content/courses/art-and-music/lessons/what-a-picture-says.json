@@ -5,7 +5,7 @@
   "summary": "Describe a picture, and find out how it gives you a feeling.",
   "skills": ["arts.responding.describe-art"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 10,
+  "minutes": 11,
   "steps": [
     {
       "id": "recall",
@@ -247,10 +247,52 @@
       }
     },
     {
+      "id": "try-card",
+      "type": "check",
+      "title": "Read the card",
+      "item": {
+        "id": "card-beside",
+        "type": "choice",
+        "skills": ["arts.responding.describe-art"],
+        "prompt": "A picture shows ships in a storm. A card beside it says: “Print, made for sailors, 1850.” What do you learn from the card that you cannot see in the picture?",
+        "options": [
+          {
+            "id": "a",
+            "text": "that there is a storm",
+            "feedback": "You can see that. What does only the card tell?"
+          },
+          {
+            "id": "b",
+            "text": "for whom it was made"
+          },
+          {
+            "id": "c",
+            "text": "how many ships there are",
+            "feedback": "You can count them in the picture."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which answer needs the words on the card?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The card tells what kind of picture it is, when it was made and for whom. You can see the ships and the storm yourself.",
+        "difficulty": -0.2
+      }
+    },
+    {
       "id": "why",
-      "type": "text",
+      "type": "example",
       "title": "Think about it",
-      "body": "Find a picture near you: on a wall, in a book or on a box. Say one sentence with *because*. Then ask someone else what they see."
+      "problem": "Find a picture near you: on a wall, in a book or on a box. Say one sentence with *because*. Then ask someone else what they see.\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "“It feels lonely, because the house is tiny and stands alone.”",
+        "The first part tells the mood. The part after *because* tells what you can see.",
+        "Another person may say: “It feels calm, because nothing moves.” Both are good, since both have a proof."
+      ],
+      "answer": "Here is a sentence about the picture of a small house."
     },
     {
       "id": "next",

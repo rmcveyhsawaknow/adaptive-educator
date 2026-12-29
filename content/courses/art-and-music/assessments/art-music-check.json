@@ -1,13 +1,45 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "art-music-check",
-  "minutes": 22,
+  "minutes": 24,
   "title": "Show what you can do",
-  "summary": "Eighteen questions and a task about drawing, pictures, rhythm and tunes.",
+  "summary": "Twenty questions and a task about drawing, pictures, rhythm and tunes.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "observe-draw",
+      "title": "Look and draw",
+      "domains": ["arts.visual.observe-draw"],
+      "floor": 0.15
+    },
+    {
+      "id": "describe-art",
+      "title": "What a picture says",
+      "domains": ["arts.responding.describe-art"],
+      "floor": 0.15
+    },
+    {
+      "id": "steady-beat",
+      "title": "The beat",
+      "domains": ["arts.music.steady-beat"],
+      "floor": 0.15
+    },
+    {
+      "id": "read-rhythm",
+      "title": "Rhythm",
+      "domains": ["arts.music.read-rhythm"],
+      "floor": 0.25
+    },
+    {
+      "id": "melody",
+      "title": "Tunes",
+      "domains": ["arts.music.melody"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-plate",
@@ -194,6 +226,41 @@
       ],
       "explanation": "Many people and crossing lines give a busy feeling. You can see both.",
       "difficulty": 0
+    },
+    {
+      "id": "check-mood-and-proof",
+      "type": "multi",
+      "skills": ["arts.responding.describe-art"],
+      "prompt": "Which sentences tell a mood *and* give a proof? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It feels calm because the sea is flat and empty."
+        },
+        {
+          "id": "b",
+          "text": "It is my favorite because I like boats.",
+          "feedback": "That tells about you. What can others see in the picture?"
+        },
+        {
+          "id": "c",
+          "text": "It feels wild because the lines are thick and rough."
+        },
+        {
+          "id": "d",
+          "text": "There are two boats and a gray cloud.",
+          "feedback": "That is what you see. Which mood does it make?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Look for a feeling. Then look for something that you can see.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "*Calm* and *wild* are moods. The flat sea and the rough lines are the proofs.",
+      "difficulty": -0.1
     },
     {
       "id": "check-context",
@@ -389,7 +456,7 @@
       "explanation": "With the weight low down, the arm swings fast. In a fast tempo, less time goes by between two clicks. So the next dots come in the row with the short gaps.",
       "difficulty": -2.6,
       "points": 2,
-      "sources": ["wiki-metronome"],
+      "sources": ["patent-metronome", "arxiv-metronome"],
       "goal": "The dots show the clicks of a metronome. A short gap between two places means a short time. First, stop where the weight is down, but no click has come since then. Then look closely at the row of places that will fill up next.",
       "materials": [
         {
@@ -557,6 +624,41 @@
       ],
       "explanation": "The higher a note sits, the higher its pitch.",
       "difficulty": -0.6
+    },
+    {
+      "id": "check-read-note",
+      "type": "choice",
+      "skills": ["arts.music.melody"],
+      "prompt": "The first note is C. Which note is the second one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "D",
+          "feedback": "D is right above C, below the lowest long line."
+        },
+        {
+          "id": "b",
+          "text": "F"
+        },
+        {
+          "id": "c",
+          "text": "G",
+          "feedback": "G sits on a line. Does this note sit on a line or between two lines?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Go up from C, one place at a time: a line, a space, a line.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From C, the next places up are D, E and F. This note is in the lowest space, and that is F.",
+      "difficulty": 0.2,
+      "image": {
+        "src": "media/check-note.svg",
+        "alt": "A staff with two notes. The first is C, on a short line of its own below the staff. The second is in the lowest space, between the two lowest long lines."
+      }
     },
     {
       "id": "check-finish",

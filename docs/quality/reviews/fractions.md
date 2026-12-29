@@ -1,7 +1,7 @@
 # Review of Fractions
 
 - Verdict: passed
-- Fingerprint: 19204dbf97a111e8
+- Fingerprint: 5fcf5f2f30538eea
 - Reviewed: 2026-12-27
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -47,3 +47,4 @@
   - The two standards pages were opened. The course no longer cites OpenStax.
   - In the lab the ruler still says the length. That is fine now, because the lesson before it has the learner read rulers.
   - Still open, and can wait: three lessons take 11 minutes, and the aim is at most 10.
+- 2026-12-29: Rechecked by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: the test now needs at least one right answer in each skill, and two “Think about it” questions show a model answer. Their numbers were worked out again. Nothing else changed. The whole course was played again in 3D, and in flat view with the keyboard.

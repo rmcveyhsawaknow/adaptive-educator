@@ -1,13 +1,33 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "decimal-check",
-  "minutes": 19,
+  "minutes": 20,
   "title": "Show what you can do",
-  "summary": "Fifteen questions about reading, comparing, adding, multiplying and dividing decimals.",
+  "summary": "Sixteen questions about reading, comparing, adding, multiplying and dividing decimals.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "decimal-fractions",
+      "title": "Tenths and hundredths",
+      "domains": ["math.fractions.decimal-fractions"],
+      "floor": 0.15
+    },
+    {
+      "id": "decimals-read",
+      "title": "Read and compare",
+      "domains": ["math.place-value.decimals-read"],
+      "floor": 0.15
+    },
+    {
+      "id": "decimals-operate",
+      "title": "Work with decimals",
+      "domains": ["math.place-value.decimals-operate"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-write",
@@ -64,6 +84,41 @@
       ],
       "explanation": "8 tenths are 80 hundredths.",
       "difficulty": -0.6
+    },
+    {
+      "id": "check-equal-sixty",
+      "type": "multi",
+      "skills": ["math.fractions.decimal-fractions"],
+      "prompt": "Which ones are the same amount as 0.6? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{6}{10}$"
+        },
+        {
+          "id": "b",
+          "text": "0.06",
+          "feedback": "0.06 is 6 hundredths. That is much less."
+        },
+        {
+          "id": "c",
+          "text": "0.60"
+        },
+        {
+          "id": "d",
+          "text": "$\\frac{6}{100}$",
+          "feedback": "That is 6 hundredths. You need 6 tenths."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "How many hundredths are 6 tenths?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.6 is 6 tenths. That is the same as 60 hundredths, or 0.60.",
+      "difficulty": -0.4
     },
     {
       "id": "check-line",
