@@ -39,12 +39,11 @@ describe('the globe that opens', () => {
     expect(seen('address')).toEqual({ north: 4, east: 5, ring: 1, line: 1, pin: 1 })
   })
 
-  it('has north up, the place on the cut, and east on the right', () => {
+  it('has north up, the place and the prime meridian in front of the cut, and east on the right', () => {
     expect(point(90, 0)[1]).toBeCloseTo(R)
     const [x, , z] = point(PLACE.latitude, PLACE.longitude)
     expect(x).toBeGreaterThan(0)
-    expect(z).toBeCloseTo(0)
-    // The prime meridian is in front of the cut, to the left of the place
+    expect(z).toBeGreaterThan(0)
     expect(point(0, 0)[2]).toBeGreaterThan(0)
     expect(point(0, 0)[0]).toBeLessThan(point(0, PLACE.longitude)[0])
   })

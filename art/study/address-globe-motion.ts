@@ -1,6 +1,6 @@
 // A globe that shows how two angles make an address on Earth. No three.js. Lengths in meters. The parts, steps and texts
-// are in content/models/address-globe.json. North is up. The cut goes through the axis and the place, and east is on the
-// right for someone who looks at the front.
+// are in content/models/address-globe.json. North is up, and east is on the right for someone
+// who looks at the front.
 const { PI, cos, sin, min, max } = Math
 
 const between = (value: number, from: number, to: number) => {
@@ -10,6 +10,8 @@ const between = (value: number, from: number, to: number) => {
 
 /** The place: Baku in Azerbaijan, rounded to full degrees. */
 export const PLACE = { latitude: 40, longitude: 50 } as const
+/** The longitude at the right end of the cut. The slices stand in front of the cut, turned to the learner. */
+export const FACE = 80
 /** Each slice in the globe is this many degrees wide. */
 export const SLICE = 10
 export const NORTH = PLACE.latitude / SLICE
@@ -21,7 +23,7 @@ export const MIDDLE = 0.128
 
 /** A point at a latitude and longitude, seen from the middle of the globe. */
 export const point = (latitude: number, longitude: number, radius = R) => {
-  const [up, turn] = [(latitude * PI) / 180, ((PLACE.longitude - longitude) * PI) / 180]
+  const [up, turn] = [(latitude * PI) / 180, ((FACE - longitude) * PI) / 180]
   return [radius * cos(up) * cos(turn), radius * sin(up), radius * cos(up) * sin(turn)] as const
 }
 
