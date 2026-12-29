@@ -224,7 +224,7 @@
       "id": "check-inland-z",
       "type": "choice",
       "skills": ["science.earth.climate-patterns"],
-      "prompt": "Look at the table. (The places are made up.) Z is even colder in January than Y, which has a cold current. What explains this?",
+      "prompt": "Look at the table. (The places are made up.) Z is even colder in January than Y. What explains this best?",
       "image": {
         "src": "media/three-towns.svg",
         "alt": "Table with made-up places, all at 60° north. X: January 1 °C, warm current. Y: −18 °C, cold current. Z: −25 °C, far from the sea."
@@ -259,47 +259,48 @@
       "id": "check-climate-causes",
       "type": "multi",
       "skills": ["science.earth.climate-patterns"],
-      "prompt": "Two cities lie at the same latitude. Which of these can make their climates different? Pick every right answer.",
+      "prompt": "Which of these changes would alter the large pattern of winds on Earth *a lot*? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "a high mountain range beside one of them"
+          "text": "Every place gets the same heat from the Sun."
         },
         {
           "id": "b",
-          "text": "how high the Sun stands at noon in June",
-          "feedback": "At the same latitude, this is the same."
+          "text": "Far more ships cross the sea.",
+          "feedback": "Ships are tiny next to the air of the whole Earth."
         },
         {
           "id": "c",
-          "text": "a current that flows past one of them"
+          "text": "The Earth stops turning."
         },
         {
           "id": "d",
-          "text": "the number of people who like warm weather",
-          "feedback": "Wishes do not change the climate."
+          "text": "A country builds many tall towers.",
+          "feedback": "Towers slow the wind only close by."
         }
       ],
       "answers": ["a", "c"],
       "hints": [
         {
-          "text": "What can differ at the same latitude?",
+          "text": "What starts the winds, and what bends them?",
           "cost": 0.25
         }
       ],
-      "explanation": "Mountains block damp air, and currents carry heat. The angle of the Sun is the same.",
-      "difficulty": 0.95
+      "explanation": "Uneven heat makes the air rise in one place and sink in another. The turning Earth bends the winds. Both make the pattern.",
+      "difficulty": 0.95,
+      "sources": ["noaa-global", "noaa-surface"]
     },
     {
-      "id": "check-sinking-air",
+      "id": "check-polar-air",
       "type": "task",
       "skills": ["science.earth.climate-patterns"],
-      "prompt": "Show the loop of air that brings rain to the equator, with no hints.",
-      "explanation": "Warm air rises at the equator and sinks near 30 degrees. This loop brings rain to the equator and dry air to the great deserts.",
+      "prompt": "Show the loop of air in which cold air sinks at the pole.",
+      "explanation": "The equator is warm, and the poles are cold. Cold air is heavy. It sinks at the pole and flows away near the ground, so a loop forms there, too.",
       "difficulty": 0.45,
       "points": 1,
       "sources": ["noaa-global"],
-      "goal": "Make the model of the Earth transparent. Set the step in which the air turns over in loops, and press Check. Then look closely at the loop in which air rises at the equator.",
+      "goal": "Make the model of the Earth transparent. Set the step in which the air turns over in loops, and press Check. Then look closely at the loop in which cold air sinks at the pole.",
       "materials": [
         {
           "id": "test-earth",
@@ -342,13 +343,13 @@
             },
             {
               "id": "t-loop",
-              "instruction": "Look closely at the loop in which air rises at the equator.",
+              "instruction": "Look closely at the loop in which cold air sinks at the pole.",
               "action": "inspect",
-              "target": "test-earth-tropical-cells",
+              "target": "test-earth-polar-cells",
               "check": {
                 "type": "done"
               },
-              "feedback": "Which loops lie on both sides of the equator?"
+              "feedback": "This is another loop. Which one ends at the pole?"
             }
           ]
         }
@@ -391,7 +392,7 @@
       "id": "check-wells",
       "type": "choice",
       "skills": ["science.earth.resource-places"],
-      "prompt": "Look at the drawing. All three wells get the same rain. Which one will most likely give the most water?",
+      "prompt": "Look at the drawing. All three wells get the same rain. The people at well 1 say: “Clay has the most gaps, so our well will give the most water.” What is wrong?",
       "image": {
         "src": "media/three-wells.svg",
         "alt": "Cut through the ground below three wells. Well 1 ends in dense clay, well 2 in gravel, and well 3 in granite."
@@ -399,29 +400,29 @@
       "options": [
         {
           "id": "a",
-          "text": "well 1",
-          "feedback": "Water hardly moves through clay."
+          "text": "Clay has no gaps at all, so no water can ever be in it.",
+          "feedback": "It has very many, but how large are they?"
         },
         {
           "id": "b",
-          "text": "well 2"
+          "text": "The gaps in clay are so tiny that water hardly moves to the well."
         },
         {
           "id": "c",
-          "text": "well 3",
-          "feedback": "Granite has hardly any gaps."
+          "text": "Rain does not fall on clay as often as it does on gravel.",
+          "feedback": "All three wells get the same rain."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "Through which ground does water flow best?",
+          "text": "It is not enough to hold water. What else must the ground do?",
           "cost": 0.25
         }
       ],
-      "explanation": "Gravel has large gaps that are joined, so water flows to the well.",
+      "explanation": "To give water, the ground must also let it flow. Gravel does this much better than clay.",
       "difficulty": 0.95,
-      "sources": ["usgs-aquifer"]
+      "sources": ["usgs-aquifer", "usgs-ground"]
     },
     {
       "id": "check-copper-map",
@@ -669,7 +670,7 @@
         },
         {
           "id": "c",
-          "text": "none of the two, because people can never leave in time",
+          "text": "neither one, because people can never leave in time",
           "feedback": "Four days can be enough."
         }
       ],
