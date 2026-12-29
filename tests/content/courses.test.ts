@@ -1684,3 +1684,39 @@ describe('the lab of electrical work after the first circuit', () => {
     expect(world.value('panel', 'on')).toBe(true)
   })
 })
+
+describe('labs that look at the result after a setting', () => {
+  it('sends a learner back whose curve only has the right factor', async () => {
+    const { session, world, attempt } = await startLab('populations-and-communities', 'model-meets-island')
+    attempt('g-first')
+    world.set('graph', 'first', 20)
+    attempt('g-factor')
+    expect(session.isDone('g-factor')).toBe(true)
+    attempt('g-look')
+    expect(session.isDone('g-look')).toBe(false)
+    world.set('graph', 'first', 16)
+    attempt('g-look')
+    expect(session.isDone('g-look')).toBe(true)
+  })
+
+  it('sends a learner back whose thread ends in the wrong city', async () => {
+    const lab = await startLab('trade-growth-and-development', 'one-motor-and-its-risks')
+    const { session, world, upTo, attempt } = lab
+    const endAt = (place: string) => {
+      world.pointAt('thread')
+      const deed = world
+        .actionsFor('thread')
+        .find(({ deed }) => deed.action === 'set' && deed.property === 'to' && deed.value === place)
+      world.perform(deed!.id)
+    }
+    upTo('t-panama')
+    endAt('p-cape')
+    attempt('t-panama')
+    expect(session.isDone('t-panama')).toBe(true)
+    attempt('t-read')
+    expect(session.isDone('t-read')).toBe(false)
+    endAt('p-newyork')
+    attempt('t-read')
+    expect(session.isDone('t-read')).toBe(true)
+  })
+})
