@@ -1,0 +1,209 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-to-someone",
+  "title": "Read to someone",
+  "summary": "Read a short story out loud, more than one time.",
+  "skills": ["ela.foundations.first-fluency"],
+  "modalities": ["read", "listen", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-blend-step",
+        "type": "choice",
+        "skills": ["ela.foundations.blend-and-split"],
+        "prompt": "Put the sounds together: s, t, e, p. Which word is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "stop",
+            "feedback": "Listen to the third sound: e."
+          },
+          {
+            "id": "b",
+            "text": "step"
+          },
+          {
+            "id": "c",
+            "text": "set",
+            "feedback": "You left out the last sound, and you mixed the rest."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Say them faster and faster.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Slide the sounds: s, t, e, p. Step!",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "who",
+      "type": "text",
+      "title": "Find someone",
+      "body": "Who can listen to you? A grown-up, a friend, or a toy cat! Sit close, and get ready to read."
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "title": "A note",
+      "body": "**For a grown-up.** Sit side by side. Let the child point and read. Wait a bit at a hard word. Then say it, and go on. This app does not listen, and it does not judge how a child reads."
+    },
+    {
+      "id": "page",
+      "type": "image",
+      "title": "You read",
+      "image": {
+        "src": "media/hat.svg",
+        "alt": "A page with a story: The Red Hat. There is a hat, a duck and a nest. Read it out loud. You can hear it in the next step."
+      },
+      "body": "Point to each word. Take your time. Then read it one more time."
+    },
+    {
+      "id": "hear",
+      "type": "narrated",
+      "title": "Now listen",
+      "transcript": "Sam has a big red hat. The wind takes it! It goes up, up, up. A duck gets the hat. The duck sits in it. Now it is a nest!"
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Read it again",
+      "body": "Now read it a third time. Was it easier? Each time, your eyes know more of the words. That is how it gets **smooth**.",
+      "sources": ["ccss-rf2"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What did you read about?",
+      "work": ["Who was in it? Sam and a duck.", "What happened? The wind took the hat."],
+      "answer": "The duck made a nest in the hat. If you can tell it, you read it well!"
+    },
+    {
+      "id": "try-think",
+      "type": "check",
+      "title": "Did you get it?",
+      "item": {
+        "id": "hat-is-now",
+        "type": "choice",
+        "skills": ["ela.foundations.first-fluency"],
+        "prompt": "Think of the story. What is the hat at the end?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a nest"
+          },
+          {
+            "id": "b",
+            "text": "a boat",
+            "feedback": "The duck sits in it. But is it on the water?"
+          },
+          {
+            "id": "c",
+            "text": "a cup",
+            "feedback": "The duck sits in it. It does not drink from it."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Read the last line again.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The duck sits in the hat. Now it is a nest.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "hat-who-took",
+          "type": "choice",
+          "skills": ["ela.foundations.first-fluency"],
+          "prompt": "Think of the story. What takes the hat from Sam?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a cat",
+              "feedback": "There is no cat in the story."
+            },
+            {
+              "id": "b",
+              "text": "the wind"
+            },
+            {
+              "id": "c",
+              "text": "the nest",
+              "feedback": "The nest comes at the end."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Read the second line again.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The wind takes it, and it goes up.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "why-read-again",
+          "type": "choice",
+          "skills": ["ela.foundations.first-fluency"],
+          "prompt": "You read a page slowly, word by word. At the end, you do not know what it was about. What is best now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Turn to a new page.",
+              "feedback": "Then you still do not know."
+            },
+            {
+              "id": "b",
+              "text": "Say that you are done.",
+              "feedback": "You read the words. But what do they tell you?"
+            },
+            {
+              "id": "c",
+              "text": "Read it one more time."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What gets easier when you do it again?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The second time, the words are easier. So you can think about the story.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You can read all the words. Is that all there is to reading? Say your own answer first. Then read on.",
+      "work": ["The words tell you something.", "You read to find out what it is."],
+      "answer": "No. You read to know what the page tells you."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Read “The Red Hat” to someone new. Can they tell you what the duck did?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you fix a word that does not fit."
+    }
+  ]
+}

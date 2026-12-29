@@ -1,0 +1,244 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-story-with-a-problem",
+  "title": "A story with a problem",
+  "summary": "Find the problem, and see how it is solved.",
+  "skills": ["ela.literature.story-problem"],
+  "modalities": ["read", "listen", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-voice-shout",
+        "type": "choice",
+        "skills": ["ela.foundations.first-fluency"],
+        "prompt": "“Stop!” called Ana. How do you read “Stop!”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "strong and loud"
+          },
+          {
+            "id": "b",
+            "text": "soft and slow",
+            "feedback": "She calls out. Look at the end mark."
+          },
+          {
+            "id": "c",
+            "text": "like a question",
+            "feedback": "It has no question mark."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Look at the end mark.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She calls, and the mark ! shows that it is strong.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "intro",
+      "type": "text",
+      "title": "Two pages",
+      "body": "This story has two pages. Read them out loud. Is it hard? Take turns with a grown-up, line by line."
+    },
+    {
+      "id": "p1",
+      "type": "image",
+      "title": "Page one",
+      "image": {
+        "src": "media/drum-1.svg",
+        "alt": "The first page of the story: The Rain Drum. There is a drum. Read it out loud. You can hear it in the next step."
+      }
+    },
+    {
+      "id": "p2",
+      "type": "image",
+      "title": "Page two",
+      "image": {
+        "src": "media/drum-2.svg",
+        "alt": "The next page of the story: The Rain Drum. There is rain. Read it out loud. You can hear it in the next step."
+      }
+    },
+    {
+      "id": "hear",
+      "type": "narrated",
+      "title": "Now listen",
+      "transcript": "It was Grandpa’s big day. Nia had a plan. She would play her drum for him. But then she saw a long rip in the drum. “Oh no!” she said. Nia sat down on the step. Rain fell from the roof into the pots. Plink. Plonk. Plink! Nia jumped up. She took two spoons and set out six pots. When Grandpa came, she played. Grandpa danced!"
+    },
+    {
+      "id": "parts",
+      "type": "image",
+      "title": "How the story goes",
+      "image": {
+        "src": "media/story-parts.svg",
+        "alt": "Four boxes. Start: Nia has a plan. Problem: The drum has a rip. What she does: She uses pots. End: Grandpa dances."
+      },
+      "body": "The start tells who and where. Then comes a **problem**. At the end, it is solved.",
+      "sources": ["ccss-rl2"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Why did Nia sit down on the step?",
+      "work": ["What happened just before? She saw the rip.", "What did she say? “Oh no!”"],
+      "answer": "She was sad, because she could not play her drum."
+    },
+    {
+      "id": "try-problem",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "nia-solves",
+        "type": "choice",
+        "skills": ["ela.literature.story-problem"],
+        "prompt": "How does Nia solve her problem?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She fixes the drum.",
+            "feedback": "The rip is still there."
+          },
+          {
+            "id": "b",
+            "text": "She plays on pots."
+          },
+          {
+            "id": "c",
+            "text": "She asks for a new drum.",
+            "feedback": "She does not ask for one."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does she take when she jumps up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She hears the rain in the pots and plays on them.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "nia-problem",
+          "type": "choice",
+          "skills": ["ela.literature.story-problem"],
+          "prompt": "What is Nia’s problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Her drum has a rip."
+            },
+            {
+              "id": "b",
+              "text": "Grandpa does not come.",
+              "feedback": "He comes, and he dances."
+            },
+            {
+              "id": "c",
+              "text": "She has no spoons.",
+              "feedback": "She takes two spoons."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does she see when she says “Oh no”?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "She wants to play for Grandpa, but the drum has a rip.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "nia-idea",
+          "type": "choice",
+          "skills": ["ela.literature.story-problem"],
+          "prompt": "What gives Nia her idea?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Grandpa tells her what to do.",
+              "feedback": "He comes later."
+            },
+            {
+              "id": "b",
+              "text": "She finds it in a book.",
+              "feedback": "There is no book in the story."
+            },
+            {
+              "id": "c",
+              "text": "She hears the rain in the pots."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What comes just before she jumps up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Plink, plonk! The pots sound like drums. Then she jumps up.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "In order",
+      "item": {
+        "id": "drum-order",
+        "type": "order",
+        "skills": ["ela.literature.story-problem"],
+        "prompt": "Put the story in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Nia has a plan."
+          },
+          {
+            "id": "b",
+            "text": "She sees the rip."
+          },
+          {
+            "id": "c",
+            "text": "She hears the pots."
+          },
+          {
+            "id": "d",
+            "text": "Grandpa dances."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What comes before the problem?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First the plan. Then the problem. The pots give her the idea. At the end, Grandpa dances.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Tell the story of Nia to someone. Use your own words."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you look for what a story wants to tell you."
+    }
+  ]
+}

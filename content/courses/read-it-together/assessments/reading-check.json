@@ -1,0 +1,413 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "reading-check",
+  "minutes": 12,
+  "title": "Show how you read",
+  "summary": "Twelve questions. This check does not listen to how you read out loud.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "sounds",
+      "title": "Sounds in words",
+      "domains": ["ela.foundations.blend-and-split"],
+      "floor": 0.25
+    },
+    {
+      "id": "fluency",
+      "title": "Reading out loud",
+      "domains": ["ela.foundations.first-fluency"],
+      "floor": 0.25
+    },
+    {
+      "id": "stories",
+      "title": "Stories",
+      "domains": ["ela.literature.story-problem"],
+      "floor": 0.25
+    },
+    {
+      "id": "real-texts",
+      "title": "Texts about real things",
+      "domains": ["ela.informational.parts-and-reasons"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "a-long-like-home",
+      "type": "choice",
+      "skills": ["ela.foundations.blend-and-split"],
+      "prompt": "Which word has a long sound in it, like “home”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hot",
+          "feedback": "Say it slowly. You do not hear O say its name."
+        },
+        {
+          "id": "b",
+          "text": "mop",
+          "feedback": "Say it slowly. You do not hear O say its name."
+        },
+        {
+          "id": "c",
+          "text": "nose"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "In which one do you hear O?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In “nose”, you hear O say its name, as in “home”.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "a-blend-clap",
+      "type": "choice",
+      "skills": ["ela.foundations.blend-and-split"],
+      "prompt": "Put the sounds together: c, l, a, p. Which word is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "clap"
+        },
+        {
+          "id": "b",
+          "text": "cap",
+          "feedback": "You left out the second sound."
+        },
+        {
+          "id": "c",
+          "text": "clip",
+          "feedback": "Listen to the third sound: a."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Say them faster and faster.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Slide the sounds: c, l, a, p. Clap!",
+      "difficulty": -3.1
+    },
+    {
+      "id": "a-count-spin",
+      "type": "choice",
+      "skills": ["ela.foundations.blend-and-split"],
+      "prompt": "Say “spin” very slowly. How many sounds do you hear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "three",
+          "feedback": "Listen to the start: there are two sounds, s and p."
+        },
+        {
+          "id": "b",
+          "text": "four"
+        },
+        {
+          "id": "c",
+          "text": "two",
+          "feedback": "Put up one finger for each sound."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Put up a finger for each sound.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are four: s, p, i, n.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-fix-moon",
+      "type": "choice",
+      "skills": ["ela.foundations.first-fluency"],
+      "prompt": "Zoe reads: “The man is up in the sky, and it is night.” One word is wrong. What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The moon is up in the sky."
+        },
+        {
+          "id": "b",
+          "text": "The man is up in the tree.",
+          "feedback": "Is that in the sky?"
+        },
+        {
+          "id": "c",
+          "text": "The map is up in the sky.",
+          "feedback": "What shines in the sky at night?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is up in the sky at night?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The moon is in the sky at night. “Man” and “moon” look almost the same.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "a-voice-ask",
+      "type": "choice",
+      "skills": ["ela.foundations.first-fluency"],
+      "prompt": "“Is it time to go?” asked Raj. How does your voice sound at the end?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It gets very loud.",
+          "feedback": "He asks. He does not call."
+        },
+        {
+          "id": "b",
+          "text": "It stops before “go”.",
+          "feedback": "Read on to the end mark."
+        },
+        {
+          "id": "c",
+          "text": "It goes up a bit."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does Raj do: tell or ask?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a question. So your voice goes up at the end.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "a-stuck",
+      "type": "choice",
+      "skills": ["ela.foundations.first-fluency"],
+      "prompt": "You read: “I ate a big red ___.” You can not read the last word. It starts with “a”. What is the best thing to do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Say any word that you like, and go on fast.",
+          "feedback": "Then the story may not make sense."
+        },
+        {
+          "id": "b",
+          "text": "Look at the letters. Which food fits?"
+        },
+        {
+          "id": "c",
+          "text": "Skip the page.",
+          "feedback": "Then you miss the story."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What can help you: the letters, or the words around it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The letters and the other words help you: apple!",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-lost-shoe-problem",
+      "type": "choice",
+      "skills": ["ela.literature.story-problem"],
+      "prompt": "“Kim is ready for the race. But one shoe is gone! Her dog has it. She trades it for a stick.” What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The race is over.",
+          "feedback": "It has not started yet."
+        },
+        {
+          "id": "b",
+          "text": "One shoe is gone."
+        },
+        {
+          "id": "c",
+          "text": "The dog is lost.",
+          "feedback": "The dog has the shoe."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What comes after “but”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She can not race with one shoe.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-lost-shoe-solve",
+      "type": "choice",
+      "skills": ["ela.literature.story-problem"],
+      "prompt": "“Kim is ready for the race. But one shoe is gone! Her dog has it. She trades it for a stick.” How does Kim get her shoe back?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She runs after the dog and gets it.",
+          "feedback": "The story does not say that."
+        },
+        {
+          "id": "b",
+          "text": "She gets a new shoe.",
+          "feedback": "She gets her own shoe back."
+        },
+        {
+          "id": "c",
+          "text": "She gives the dog a stick."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does “trades” mean?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She trades: the dog gets a stick, and she gets the shoe.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-message-seed",
+      "type": "choice",
+      "skills": ["ela.literature.story-problem"],
+      "prompt": "“Ola put a seed in the soil. No plant! He gave it water each day. Still no plant! He did not stop. One day, he saw a small green tip.” What is the message?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Good things can take time."
+        },
+        {
+          "id": "b",
+          "text": "Plants do not need water.",
+          "feedback": "He gave it water each day."
+        },
+        {
+          "id": "c",
+          "text": "Seeds are very small.",
+          "feedback": "That is about seeds. What can you use in your life?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What did Ola do right?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He waits and does not stop. Then it works.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "a-bat-detail",
+      "type": "choice",
+      "skills": ["ela.informational.parts-and-reasons"],
+      "prompt": "“Bats sleep in the day. They hang upside down. At night, they wake up and find food in the dark.” What do bats do in the day?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They wake up.",
+          "feedback": "That is at night."
+        },
+        {
+          "id": "b",
+          "text": "They sleep."
+        },
+        {
+          "id": "c",
+          "text": "They find food.",
+          "feedback": "That is at night."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for the word “day”.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The text says: “Bats sleep in the day.”",
+      "difficulty": -2.6,
+      "sources": ["nps-bats"]
+    },
+    {
+      "id": "a-bat-heading",
+      "type": "choice",
+      "skills": ["ela.informational.parts-and-reasons"],
+      "prompt": "“Bats sleep in the day. They hang upside down. At night, they wake up and find food in the dark.” Which heading fits this text best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bats by day and by night"
+        },
+        {
+          "id": "b",
+          "text": "Why bats hang upside down",
+          "feedback": "Just one sentence is about that. Does it say why?"
+        },
+        {
+          "id": "c",
+          "text": "How to feed a bat",
+          "feedback": "The text does not tell you that."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is all of the text about?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first part is about the day. The end is about the night.",
+      "difficulty": -2.1,
+      "sources": ["nps-bats"]
+    },
+    {
+      "id": "a-reason-garden-sign",
+      "type": "choice",
+      "skills": ["ela.informational.parts-and-reasons"],
+      "prompt": "“Please walk on the path. The new grass is still weak.” Why does the sign tell about the grass?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It tells how to cut the grass.",
+          "feedback": "It does not talk about cutting."
+        },
+        {
+          "id": "b",
+          "text": "It tells where the path is.",
+          "feedback": "Is that about the grass?"
+        },
+        {
+          "id": "c",
+          "text": "It is the reason to stay on the path."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the sign want you to do? And why?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Feet can hurt weak grass. That is why you should stay on the path.",
+      "difficulty": -1.6
+    }
+  ]
+}

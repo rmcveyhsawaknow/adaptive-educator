@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "sounds-and-story",
+  "minutes": 10,
+  "title": "Sounds and a story",
+  "summary": "Sort words by their sound. Then lay a story in order.",
+  "skills": ["ela.foundations.blend-and-split", "ela.literature.story-problem"],
+  "goal": "Each of the six pictures lies on the tray that fits its sound: long or short. On the rack, the story of Omar is in order: start, problem, what he does, end.",
+  "difficulty": -2.1,
+  "materials": [
+    {
+      "id": "long-tray",
+      "name": "Tray “Long sound”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "short-tray",
+      "name": "Tray “Short sound”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "rack",
+      "name": "Story rack",
+      "equipment": "row"
+    },
+    {
+      "id": "bus",
+      "name": "Bus",
+      "equipment": "picture-bus"
+    },
+    {
+      "id": "leaf",
+      "name": "Leaf",
+      "equipment": "picture-leaf"
+    },
+    {
+      "id": "pig",
+      "name": "Pig",
+      "equipment": "picture-pig"
+    },
+    {
+      "id": "snow",
+      "name": "Snow",
+      "equipment": "picture-snow"
+    },
+    {
+      "id": "bee",
+      "name": "Bee",
+      "equipment": "picture-bee"
+    },
+    {
+      "id": "bell",
+      "name": "Bell",
+      "equipment": "picture-bell"
+    },
+    {
+      "id": "dark",
+      "name": "Card “The lamp goes out.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "happy",
+      "name": "Card “They read on.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "plan",
+      "name": "Card “Omar reads to Mia.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "moon",
+      "name": "Card “He opens the curtain.”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "sort",
+      "title": "Long or short?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-bee",
+          "instruction": "Say it slowly: bee. Is the sound long or short? Put it on the right tray.",
+          "action": "place",
+          "target": "bee",
+          "to": "long-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Say the word slowly. Does a vowel say its own name?",
+          "feedback": "Say it slowly one more time. If a vowel says its name, it is long. If not, it is short.",
+          "stays": true
+        },
+        {
+          "id": "put-pig",
+          "instruction": "Say it slowly: pig. Is the sound long or short? Put it on the right tray.",
+          "action": "place",
+          "target": "pig",
+          "to": "short-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Say the word slowly. Does a vowel say its own name?",
+          "feedback": "Say it slowly one more time. If a vowel says its name, it is long. If not, it is short.",
+          "stays": true
+        },
+        {
+          "id": "put-leaf",
+          "instruction": "Say it slowly: leaf. Is the sound long or short? Put it on the right tray.",
+          "action": "place",
+          "target": "leaf",
+          "to": "long-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Say the word slowly. Does a vowel say its own name?",
+          "feedback": "Say it slowly one more time. If a vowel says its name, it is long. If not, it is short.",
+          "stays": true
+        },
+        {
+          "id": "put-bell",
+          "instruction": "Say it slowly: bell. Is the sound long or short? Put it on the right tray.",
+          "action": "place",
+          "target": "bell",
+          "to": "short-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Say the word slowly. Does a vowel say its own name?",
+          "feedback": "Say it slowly one more time. If a vowel says its name, it is long. If not, it is short.",
+          "stays": true
+        },
+        {
+          "id": "put-snow",
+          "instruction": "Say it slowly: snow. Is the sound long or short? Put it on the right tray.",
+          "action": "place",
+          "target": "snow",
+          "to": "long-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Say the word slowly. Does a vowel say its own name?",
+          "feedback": "Say it slowly one more time. If a vowel says its name, it is long. If not, it is short.",
+          "stays": true
+        },
+        {
+          "id": "put-bus",
+          "instruction": "Say it slowly: bus. Is the sound long or short? Put it on the right tray.",
+          "action": "place",
+          "target": "bus",
+          "to": "short-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Say the word slowly. Does a vowel say its own name?",
+          "feedback": "Say it slowly one more time. If a vowel says its name, it is long. If not, it is short.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "title": "Omar and the lamp",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-story",
+          "instruction": "Listen. Omar reads to Mia. All at once, the lamp goes out! It is dark. So Omar opens the curtain. The Moon is so bright that they read on. Now lay the four cards in order on the rack: start, problem, what he does, end. Then press Check.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "plan-dark-moon-happy"
+          },
+          "hint": "What does Omar do before the lamp goes out?",
+          "feedback": "Start on the left. Omar reads. Then comes the problem. Then what he does about it. Then the end."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 10,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-rf1", "ccss-rl2"]
+}
