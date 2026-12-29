@@ -14,7 +14,7 @@
     "practical.safety.trenches"
   ],
   "difficulty": 1.7,
-  "goal": "A small workshop gets a floor and a window. The large model on its own stand is there to be looked at.\n\n1. *The trench.* A trench for a pipe is open beside the house. Look at it from outside, and decide: may anybody go in? If not, close it off, before you do anything else.\n2. *The slab.* It is 10 feet long and 8 feet wide, and it will be 4 inches thick. The steel belongs in its middle. Work out the concrete, add a tenth, and round up to a quarter yard. Protect your hands and eyes, pour it, and do what new concrete needs.\n3. *The window.* The tape on the sill is on already. Seal the window where it has to be sealed. Make it level: raise the low side only. Then make both diagonals the same, and tape it in the right order.\n\nOn a real site, a trained person decides about a trench, and an adult who knows the work pours the concrete with you.",
+  "goal": "A small workshop gets a floor and a window. The large model on its own stand is there to be looked at.\n\n1. *The trench.* A trench for a pipe is open beside the house. Look at it from outside, and decide: may anybody go in? If not, close it off, before you do anything else.\n2. *The slab.* It is 10 feet long and 8 feet wide, and it will be 4 inches thick. The steel belongs in its middle. Work out the concrete, add a tenth, and round up to a quarter yard. Protect your hands and eyes, pour it, and do what new concrete needs.\n3. *The window.* The tape on the sill is on already. Seal the window where it has to be sealed. Make it level: raise the low side only. Then make both diagonals the same, and tape it in the right order.\n\nOn a real site, a trained person decides about a trench, and an adult who knows the work pours the concrete with you. There you also wear high waterproof boots and long sleeves.",
   "materials": [
     {
       "id": "model",
@@ -363,17 +363,7 @@
               "target": "window",
               "check": {
                 "type": "range",
-                "property": "shim-left",
-                "min": 3,
-                "max": 3
-              },
-              "feedback": "It is not level."
-            },
-            {
-              "target": "window",
-              "check": {
-                "type": "range",
-                "property": "shim-right",
+                "property": "out-of-level",
                 "min": 0,
                 "max": 0
               },
@@ -383,9 +373,9 @@
               "target": "window",
               "check": {
                 "type": "range",
-                "property": "lean",
-                "min": 2,
-                "max": 2
+                "property": "difference",
+                "min": 0,
+                "max": 0
               },
               "feedback": "The diagonals are not the same."
             },
@@ -408,7 +398,7 @@
       "id": "bare-hands",
       "name": "Pouring concrete without waterproof gloves",
       "severity": "danger",
-      "teaching": "Wet concrete burns skin, and you often feel it only hours later. Put on the waterproof gloves first.",
+      "teaching": "Wet concrete burns skin, and often it does not hurt at first. Put on the waterproof gloves first.",
       "rule": {
         "type": "require-before",
         "step": "gloves-on",
@@ -441,6 +431,30 @@
       "sources": ["trench", "dig-walls"]
     },
     {
+      "id": "open-trench-bars",
+      "name": "Working while a dangerous trench is open",
+      "severity": "danger",
+      "teaching": "Anybody could step in, and the walls can fall. Close it off first.",
+      "rule": {
+        "type": "require-before",
+        "step": "close-off",
+        "before": "bars"
+      },
+      "sources": ["trench", "dig-walls"]
+    },
+    {
+      "id": "open-trench-amount",
+      "name": "Working while a dangerous trench is open",
+      "severity": "danger",
+      "teaching": "Anybody could step in, and the walls can fall. Close it off first.",
+      "rule": {
+        "type": "require-before",
+        "step": "close-off",
+        "before": "amount"
+      },
+      "sources": ["trench", "dig-walls"]
+    },
+    {
       "id": "open-trench-pour",
       "name": "Working while a dangerous trench is open",
       "severity": "danger",
@@ -453,6 +467,30 @@
       "sources": ["trench", "dig-walls"]
     },
     {
+      "id": "open-trench-damp",
+      "name": "Working while a dangerous trench is open",
+      "severity": "danger",
+      "teaching": "Anybody could step in, and the walls can fall. Close it off first.",
+      "rule": {
+        "type": "require-before",
+        "step": "close-off",
+        "before": "damp"
+      },
+      "sources": ["trench", "dig-walls"]
+    },
+    {
+      "id": "open-trench-seal",
+      "name": "Working while a dangerous trench is open",
+      "severity": "danger",
+      "teaching": "Anybody could step in, and the walls can fall. Close it off first.",
+      "rule": {
+        "type": "require-before",
+        "step": "close-off",
+        "before": "seal"
+      },
+      "sources": ["trench", "dig-walls"]
+    },
+    {
       "id": "open-trench-raise",
       "name": "Working while a dangerous trench is open",
       "severity": "danger",
@@ -461,6 +499,30 @@
         "type": "require-before",
         "step": "close-off",
         "before": "raise"
+      },
+      "sources": ["trench", "dig-walls"]
+    },
+    {
+      "id": "open-trench-push",
+      "name": "Working while a dangerous trench is open",
+      "severity": "danger",
+      "teaching": "Anybody could step in, and the walls can fall. Close it off first.",
+      "rule": {
+        "type": "require-before",
+        "step": "close-off",
+        "before": "push"
+      },
+      "sources": ["trench", "dig-walls"]
+    },
+    {
+      "id": "open-trench-tapes",
+      "name": "Working while a dangerous trench is open",
+      "severity": "danger",
+      "teaching": "Anybody could step in, and the walls can fall. Close it off first.",
+      "rule": {
+        "type": "require-before",
+        "step": "close-off",
+        "before": "tapes"
       },
       "sources": ["trench", "dig-walls"]
     }

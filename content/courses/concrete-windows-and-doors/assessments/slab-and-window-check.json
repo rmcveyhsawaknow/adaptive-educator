@@ -77,7 +77,7 @@
       "id": "check-chairs",
       "type": "numeric",
       "skills": ["practical.concrete.ground"],
-      "prompt": "A slab will be 6 inches thick. The steel has to lie right in its middle. How many inches high are the chairs?",
+      "prompt": "A slab will be 6 inches thick. The drawing puts the steel right in its middle. How many inches high are the chairs?",
       "answer": 3,
       "unit": "in",
       "hints": [
@@ -325,7 +325,7 @@
       "options": [
         {
           "id": "a",
-          "text": "water or a vacuum at the saw"
+          "text": "water on the blade"
         },
         {
           "id": "b",
@@ -345,7 +345,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "The dust holds silica, which scars the lungs. Water or a vacuum catches it at the saw.",
+      "explanation": "The dust holds silica, which scars the lungs. Water catches it at the blade.",
       "difficulty": 1.7,
       "sources": ["silica"]
     },
@@ -443,12 +443,12 @@
       "id": "check-short",
       "type": "choice",
       "skills": ["practical.safety.trenches"],
-      "prompt": "A trench is 6 feet deep. “It’s only for a minute, and the soil is hard,” says the foreman. There is no box. What do you do?",
+      "prompt": "A trench is 8 feet deep. “It’s only for a minute, and the soil is hard,” says the foreman. There is no box. What do you do?",
       "options": [
         {
           "id": "a",
           "text": "Go in, but work fast.",
-          "feedback": "A wall falls in less than a second."
+          "feedback": "A wall can fall before you can react."
         },
         {
           "id": "b",
@@ -467,7 +467,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "At 6 feet, the walls have to be sloped, shored or shielded. You may say no when your life is in danger.",
+      "explanation": "At 8 feet, the walls have to be sloped, shored or shielded. You may say no when your life is in danger.",
       "difficulty": 1.7,
       "sources": ["dig-walls", "trench"]
     },
@@ -551,11 +551,11 @@
         "practical.safety.trenches"
       ],
       "prompt": "Prepare another slab and set another window, with no hints.",
-      "explanation": "Trench B is 7 feet deep and has nothing that holds its walls, so it gets closed off. 5 inches are 5/12 foot. 12 × 10 × 5/12 = 50 cubic feet, about 1.85 cubic yards. With a tenth more it is about 2.04, so you order 2.25. The steel lies 2.5 to 3 inches up. The new concrete stays damp. The window is sealed at the sides and at the top, and taped from the bottom up.",
+      "explanation": "Trench B is 9 feet deep, and nothing holds its walls, so it gets closed off. 5 inches are 5/12 foot. 12 × 10 × 5/12 = 50 cubic feet, about 1.85 cubic yards. With a tenth more it is about 2.04, so you order 2.25. The steel lies in the middle or a little higher, 2.5 to 3.5 inches up. The new concrete stays damp. The window is sealed at the sides and at the top, and taped from the bottom up.",
       "difficulty": 1.7,
       "points": 10,
       "sources": ["steel", "volume", "cement", "curing", "window", "flash", "dig-walls", "dig-rules"],
-      "goal": "*First the trenches:* There are two, A and B. Look at both from outside. One of them must stay closed for everybody. Close it off *before* you do anything else.\n\n*The slab:* It is 12 feet long, 10 feet wide and 5 inches thick. Set the thickness, the height of the steel and the order. Add a tenth, and round up to a quarter yard. *Protect your hands and eyes before you pour.* Then do what new concrete needs for the next days.\n\n*The window:* The tape on the sill is on already. Seal it, make it level by raising the low side only, make both diagonals the same, and tape it.\n\nIf you leave the wrong trench open, or pour without protection, you do not pass.",
+      "goal": "*First the trenches:* There are two, A and B. Look at both from outside. One of them must stay closed for everybody. Close off this one *before* you do anything else, and leave the other one open for the crew.\n\n*The slab:* It is 12 feet long, 10 feet wide and 5 inches thick. Set the thickness, the height of the steel and the order. Add a tenth, and round up to a quarter yard. *Protect your hands and eyes before you pour.* Then do what new concrete needs for the next days.\n\n*The window:* The tape on the sill is on already. Seal the window, make it level by raising the low side only, make both diagonals the same, and tape it.\n\nIf you leave the wrong trench open, or pour without protection, you do not pass.",
       "materials": [
         {
           "id": "trench-a",
@@ -573,7 +573,7 @@
           "name": "Trench B",
           "equipment": "trench",
           "values": {
-            "depth": 7,
+            "depth": 9,
             "box": 0,
             "water": 0,
             "ladder": 1
@@ -634,9 +634,30 @@
                 "property": "barrier",
                 "value": "closed"
               },
-              "feedback": "Trench B is 7 feet deep, and nothing holds its walls.",
+              "feedback": "Trench B is 9 feet deep, and nothing holds its walls.",
               "stays": true,
               "critical": true
+            },
+            {
+              "id": "t-leave-open",
+              "instruction": "Look over the trench that the crew may use.",
+              "action": "inspect",
+              "target": "trench-a",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Trench A has a box and a ladder. It stays open.",
+              "given": [
+                {
+                  "target": "trench-a",
+                  "check": {
+                    "type": "equals",
+                    "property": "barrier",
+                    "value": "open"
+                  },
+                  "feedback": "Trench A has a box and a ladder. The crew has to get in."
+                }
+              ]
             }
           ]
         },
@@ -669,7 +690,7 @@
                 "type": "range",
                 "property": "bars-up",
                 "min": 2.5,
-                "max": 3,
+                "max": 3.5,
                 "unit": "in"
               },
               "feedback": "It belongs in the middle, or a little higher.",
@@ -760,31 +781,31 @@
             },
             {
               "id": "t-raise",
-              "instruction": "Make it level.",
-              "action": "set",
+              "instruction": "Make it level, and check it with the level.",
+              "action": "measure",
               "target": "window",
+              "with": "level",
               "check": {
                 "type": "range",
-                "property": "shim-left",
-                "min": 5,
-                "max": 5
+                "property": "out-of-level",
+                "min": 0,
+                "max": 0
               },
-              "feedback": "The left side was 5/16 inch low.",
-              "stays": true
+              "feedback": "The left side was 5/16 inch low."
             },
             {
               "id": "t-push",
-              "instruction": "Make it square.",
-              "action": "set",
+              "instruction": "Make it square, and check it with the tape measure.",
+              "action": "measure",
               "target": "window",
+              "with": "tape",
               "check": {
                 "type": "range",
-                "property": "lean",
-                "min": 4,
-                "max": 4
+                "property": "difference",
+                "min": 0,
+                "max": 0
               },
-              "feedback": "The diagonals were not the same.",
-              "stays": true
+              "feedback": "The diagonals were not the same."
             },
             {
               "id": "t-tapes",
@@ -807,7 +828,7 @@
           "id": "t-bare-hands",
           "name": "Pouring concrete without waterproof gloves",
           "severity": "danger",
-          "teaching": "Wet concrete burns skin, and you often feel it only hours later. Put on the waterproof gloves first.",
+          "teaching": "Wet concrete burns skin, and often it does not hurt at first. Put on the waterproof gloves first.",
           "rule": {
             "type": "require-before",
             "step": "t-gloves-on",
@@ -882,6 +903,19 @@
           "critical": true
         },
         {
+          "id": "t-open-trench-damp",
+          "name": "Working while a dangerous trench is open",
+          "severity": "danger",
+          "teaching": "Anybody could step in, and the walls can fall. Close it off first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-close-off",
+            "before": "t-damp"
+          },
+          "sources": ["trench", "dig-walls"],
+          "critical": true
+        },
+        {
           "id": "t-open-trench-seal",
           "name": "Working while a dangerous trench is open",
           "severity": "danger",
@@ -940,11 +974,11 @@
       "type": "task",
       "skills": ["practical.framing.set-window"],
       "prompt": "Show the layers of a wall, with no hints.",
-      "explanation": "A slab of 7 inches needs 1.75 cubic yards here. The tape on the sill goes on first, and all the others lap over it.",
+      "explanation": "The tape on the sill goes on first, then the window, the sides and the top. Each piece laps over the one below it.",
       "difficulty": 1.7,
       "points": 3,
-      "sources": ["flash", "volume"],
-      "goal": "Set the slab so thick that it needs 1.75 cubic yards. You can only set its thickness. Then set the step in which a drop of rain runs down over the finished layers. Last, look closely at the tape that went on before all the others.",
+      "sources": ["flash", "window"],
+      "goal": "Set the step in which the window stands on its shims, and the green tape is the only tape. Then set the step in which a drop of rain runs down over the finished layers. Last, look closely at the tape that went on before all the others.",
       "materials": [
         {
           "id": "show",
@@ -960,18 +994,16 @@
           "ordered": false,
           "steps": [
             {
-              "id": "t-thick",
-              "instruction": "Bring the concrete to 1.75 cubic yards.",
+              "id": "t-window-in",
+              "instruction": "Set the step with the window and only one tape.",
               "action": "set",
               "target": "show",
               "check": {
-                "type": "range",
-                "property": "concrete",
-                "min": 1.75,
-                "max": 1.75,
-                "unit": "yd³"
+                "type": "equals",
+                "property": "step",
+                "value": 4
               },
-              "feedback": "Make the slab thicker, one inch at a time."
+              "feedback": "In this step, the sides and the top have no tape yet."
             },
             {
               "id": "t-step",

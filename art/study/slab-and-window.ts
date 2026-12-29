@@ -40,6 +40,7 @@ const COLORS = {
   inside: 0xeeeae2,
   panel: 0xc79a5e,
   wrap: 0xa9cfe0,
+  flap: 0x7fb4cc,
   siding: 0x4f7f93,
   frame: 0xf7f7f5,
   glass: 0x9ccbe0,
@@ -216,7 +217,7 @@ export function build(tier: Tier): StudySource {
   for (const side of [-1, 1])
     sides(box([9.5, 9.65], [low - 4.5, high + 3.5], side < 0 ? [-half - 5, -half + 0.2] : [half - 0.2, half + 5]), COLORS.sides, 'paint') // prettier-ignore
   all(layer('top-tape'), halves([9.75, 9.9], [high - 0.3, high + 4.5], [-half - 7, half + 7]), COLORS.top, 'paint') // prettier-ignore
-  all(layer('wrap-flap'), halves([10, 10.2], [high + 2, high + 12], [-half - 9, half + 9]), COLORS.wrap, 'paint') // prettier-ignore
+  all(layer('wrap-flap'), halves([10, 10.2], [high + 2, high + 12], [-half - 9, half + 9]), COLORS.flap, 'paint') // prettier-ignore
 
   const siding = layer('siding')
   for (let y = 3; y < 95; y += 6.6) {
