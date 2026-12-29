@@ -1,0 +1,316 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "plan-and-hang-a-series",
+  "minutes": 22,
+  "title": "Plan and hang a series",
+  "summary": "Sort first moves, write a plan, read the trail in a painting, and hang four works by the plan.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["arts.visual.plan-series"],
+  "difficulty": 2,
+  "goal": "Jun wants to make a series about waiting. (Jun and the series are made up.) On the table are charts, cards, four pictures and a wall. A painting stands on its own stand. Do the four parts in order.\n\n1. **First moves.** Three cards tell Jun to draw at every seventh stop, to keep tickets, or to draw a seat ten times. Put each one on the chart with the right first move.\n2. **The plan.** Put one card on each of the charts “Question”, “Way of working” and “Frame”. The question must be open, so one card stays on the table.\n3. **The trail.** Cut the painting open. Set the step in which the painter draws the first plan, and see what it looks like. Then set the step in which the painter works in layers of color. Look closely at the quiet layer that covers the sketch first.\n4. **The series.** The plan asks how the stop fills up. Hang the four pictures in the upper row, level 1, from the fewest people on the left to the most on the right. The pictures in the frames only stand in for the photos, so go by the names. Then press Check.",
+  "materials": [
+    {
+      "id": "m-rule",
+      "name": "Chart “Follow a rule”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "m-collect",
+      "name": "Chart “Collect”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "m-look",
+      "name": "Chart “Look”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "s-rule",
+      "name": "Card: At every seventh stop, draw the first thing you see",
+      "equipment": "card"
+    },
+    {
+      "id": "s-collect",
+      "name": "Card: Keep all tickets that people drop",
+      "equipment": "card"
+    },
+    {
+      "id": "s-look",
+      "name": "Card: Draw the same empty seat ten times",
+      "equipment": "card"
+    },
+    {
+      "id": "p-question",
+      "name": "Chart “Question”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p-way",
+      "name": "Chart “Way of working”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p-frame",
+      "name": "Chart “Frame”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-question",
+      "name": "Card: How does a bus stop change as it fills up?",
+      "equipment": "card"
+    },
+    {
+      "id": "c-way",
+      "name": "Card: Photos of the whole stop from far away, so that nobody can be recognized, always from the same spot",
+      "equipment": "card"
+    },
+    {
+      "id": "c-frame",
+      "name": "Card: One bus stop, four photos, two weeks",
+      "equipment": "card"
+    },
+    {
+      "id": "c-topic",
+      "name": "Card: Waiting is boring",
+      "equipment": "card"
+    },
+    {
+      "id": "wall",
+      "name": "Gallery wall",
+      "equipment": "gallery-wall",
+      "values": {
+        "pieces": 4
+      }
+    },
+    {
+      "id": "nine",
+      "name": "Photo “Nine people wait”",
+      "equipment": "art-city"
+    },
+    {
+      "id": "one",
+      "name": "Photo “One person waits”",
+      "equipment": "art-landscape"
+    },
+    {
+      "id": "twenty",
+      "name": "Photo “Twenty people wait”",
+      "equipment": "art-pattern"
+    },
+    {
+      "id": "three",
+      "name": "Photo “Three people wait”",
+      "equipment": "art-shapes"
+    },
+    {
+      "id": "painting",
+      "name": "Framed painting",
+      "equipment": "study-model",
+      "model": "framed-painting"
+    }
+  ],
+  "stages": [
+    {
+      "id": "move-stage",
+      "title": "First moves",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-s-rule",
+          "instruction": "“At every seventh stop, draw the first thing you see.” Put the card on the chart with its first move.",
+          "action": "place",
+          "target": "s-rule",
+          "to": "m-rule",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What decides where Jun draws next?",
+          "feedback": "Is it Jun or the number seven that decides?"
+        },
+        {
+          "id": "put-s-collect",
+          "instruction": "“Keep all tickets that people drop.” Put the card on its chart.",
+          "action": "place",
+          "target": "s-collect",
+          "to": "m-collect",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does Jun have after a week?",
+          "feedback": "A pile of things grows here."
+        },
+        {
+          "id": "put-s-look",
+          "instruction": "“Draw the same empty seat ten times.” Put the card on its chart.",
+          "action": "place",
+          "target": "s-look",
+          "to": "m-look",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does Jun do ten times?",
+          "feedback": "Jun studies one ordinary thing."
+        }
+      ]
+    },
+    {
+      "id": "plan-stage",
+      "title": "The plan",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-c-question",
+          "instruction": "Which card is an open question? Put it on the chart “Question”.",
+          "action": "place",
+          "target": "c-question",
+          "to": "p-question",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "You can’t know the answer yet.",
+          "feedback": "Is this open, and can you look for the answer?",
+          "find": true
+        },
+        {
+          "id": "put-c-way",
+          "instruction": "Which card says how Jun works? Put it on the chart “Way of working”.",
+          "action": "place",
+          "target": "c-way",
+          "to": "p-way",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It says what is made, and how.",
+          "feedback": "Does this card say how the pictures are made?",
+          "find": true
+        },
+        {
+          "id": "put-c-frame",
+          "instruction": "Which card says where, how many and until when? Put it on the chart “Frame”.",
+          "action": "place",
+          "target": "c-frame",
+          "to": "p-frame",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for numbers and a place.",
+          "feedback": "A frame has a place, a number and a time.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "trail-stage",
+      "title": "The trail",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "t-cut",
+          "instruction": "Cut the painting open.",
+          "action": "set",
+          "target": "painting",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the painting.",
+          "feedback": "This is not the cut view yet.",
+          "stays": true
+        },
+        {
+          "id": "t-draw",
+          "instruction": "Set the step in which the painter draws the first plan.",
+          "action": "set",
+          "target": "painting",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "When are there only thin lines on a pale ground?",
+          "feedback": "Look for the step with thin lines and no color."
+        },
+        {
+          "id": "t-colors",
+          "instruction": "Now set the step in which the painter works in layers of color.",
+          "action": "set",
+          "target": "painting",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "It comes right after the sketch.",
+          "feedback": "The sketch gets covered in this step.",
+          "stays": true
+        },
+        {
+          "id": "t-cover",
+          "instruction": "Which layer covers the sketch first? Look closely at it.",
+          "action": "inspect",
+          "target": "painting-first-paint",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lies right on top of the sketch, and it is quiet.",
+          "feedback": "What comes right after the sketch, before the details?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "hang-stage",
+      "title": "The series",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "hang",
+          "instruction": "Hang the four pictures in the upper row, from the fewest people on the left to the most on the right. Then press Check.",
+          "action": "set",
+          "target": "wall",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "one-three-nine-twenty"
+          },
+          "hint": "Go by the names. All four belong on level 1.",
+          "feedback": "Start with one person, and let the stop fill up."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.7
+  },
+  "sources": ["journals"],
+  "place": {
+    "bay": "near-and-far"
+  }
+}
