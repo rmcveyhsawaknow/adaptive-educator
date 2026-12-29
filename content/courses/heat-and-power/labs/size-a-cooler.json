@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "size-a-cooler",
+  "minutes": 35,
+  "title": "Size a cooler",
+  "summary": "Look into a cooler, test a heat exchanger with more and longer tubes, and find the smallest one that does the job.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["engineering.mechanical.heat-exchangers"],
+  "difficulty": 3.3,
+  "sources": ["doe", "mean", "shell"],
+  "goal": "You size a heat exchanger in the machines bay. The model of a cooler is on its own stand. In the heat exchanger, hot water of 80 °C runs through the tubes, and cold water of 15 °C around them. Do parts 1 to 4 in order.\n\n1. *The model.* Cut the cooler open. Look closely at the parts that make the cold water zigzag. Stop at the step where less heat gets through, although all the water still runs.\n2. *Longer tubes.* The heat exchanger starts with 20 tubes of 1 m, and with 1 kg/s on each side. Read how much heat it passes on. Make the tubes 3 m long, and read it again. The hot water now leaves at 58.4 °C. Work out the heat that it gives, with 4.19 kJ for each kilogram and kelvin, and set it on the first line. The difference is 43.4 K all along the tubes, and the area is 3.77 m². Work out $U$, and set it on the second line.\n3. *The other way.* Let the cold water run along with the hot water, and read the heat. Then turn it back.\n4. *Your own size.* Raise the cold flow to 1.5 kg/s. The hot water must leave at 50 °C or colder. Keep the tubes at 3 m, and find the smallest number of tubes that does it. Read the hot water and the area.",
+  "materials": [
+    {
+      "id": "hall-cooler",
+      "name": "Cooler model",
+      "equipment": "study-model",
+      "model": "tube-cooler"
+    },
+    {
+      "id": "logger",
+      "name": "Data logger",
+      "equipment": "data-logger"
+    },
+    {
+      "id": "cooler",
+      "name": "Heat exchanger",
+      "equipment": "heat-exchanger"
+    },
+    {
+      "id": "heat-line",
+      "name": "Line for the heat, in kW",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 150,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "u-line",
+      "name": "Line for U, in W for each m² and K",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 1500,
+        "step": 10,
+        "start": 0,
+        "label-every": 10
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "model",
+      "title": "The model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Go to the stand, and cut the cooler open.",
+          "action": "set",
+          "target": "hall-cooler",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of the settings of the model.",
+          "feedback": "Choose the view “cutaway”."
+        },
+        {
+          "id": "find-plates",
+          "instruction": "Look closely at the parts that make the cold water zigzag.",
+          "action": "inspect",
+          "target": "hall-cooler-plates",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are yellow, and stand across the shell.",
+          "feedback": "Which parts leave a gap once above and once below?",
+          "find": true
+        },
+        {
+          "id": "stop-dirt",
+          "instruction": "Stop at the step where less heat gets through, although all the water still runs.",
+          "action": "set",
+          "target": "hall-cooler",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "What grows in the tubes after months?",
+          "feedback": "Look for a brown layer in the open tube."
+        }
+      ]
+    },
+    {
+      "id": "longer",
+      "title": "Longer tubes",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "read-short",
+          "instruction": "The heat exchanger has 20 tubes of 1 m. Read how much heat it passes on.",
+          "action": "measure",
+          "target": "cooler",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "heat",
+            "min": 38.5,
+            "max": 39.1
+          },
+          "hint": "Take the data logger to it.",
+          "feedback": "Check: 20 tubes, 1 m, 1 kg/s on each side, against each other."
+        },
+        {
+          "id": "set-long",
+          "instruction": "Make the tubes 3 m long. Will it pass on three times as much heat?",
+          "action": "set",
+          "target": "cooler",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 3,
+            "max": 3
+          },
+          "hint": "It is a setting of the heat exchanger.",
+          "feedback": "The tubes must be 3 m long."
+        },
+        {
+          "id": "read-long",
+          "instruction": "Read it again, and compare it with three times the first reading.",
+          "action": "measure",
+          "target": "cooler",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "heat",
+            "min": 90.2,
+            "max": 91
+          },
+          "hint": "Take the data logger to it.",
+          "feedback": "Check: 20 tubes, 3 m, 1 kg/s on each side."
+        },
+        {
+          "id": "say-heat",
+          "instruction": "It passes on less than three times as much. Longer tubes warm the cold water more, so the difference between hot and cold falls from 55.7 K to 43.4 K. 1 kg/s of hot water cools from 80 °C to 58.4 °C. Each kilogram gives 4.19 kJ for each kelvin. How many kilowatts is that? Set it on the line.",
+          "action": "set",
+          "target": "heat-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 90,
+            "max": 92
+          },
+          "hint": "Flow times 4.19 times the change.",
+          "feedback": "1 × 4.19 × 21.6 is about 91 kW. It fits the reading."
+        },
+        {
+          "id": "say-u",
+          "instruction": "The difference between hot and cold is 43.4 K all along the tubes, and the area is 3.77 m². How large is U? Set it on the line.",
+          "action": "set",
+          "target": "u-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 530,
+            "max": 570
+          },
+          "hint": "Divide the heat in watts by the area and by the difference.",
+          "feedback": "90,600 ÷ (3.77 × 43.4) is about 550."
+        }
+      ]
+    },
+    {
+      "id": "other-way",
+      "title": "The other way",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "go-along",
+          "instruction": "Let the cold water run along with the hot water.",
+          "action": "set",
+          "target": "cooler",
+          "check": {
+            "type": "equals",
+            "property": "direction",
+            "value": "along-with-the-hot-water"
+          },
+          "hint": "The direction is a setting of the heat exchanger.",
+          "feedback": "Choose “along with the hot water”."
+        },
+        {
+          "id": "read-along",
+          "instruction": "Read the heat. Is it more or less than the 90.6 kW from before?",
+          "action": "measure",
+          "target": "cooler",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "heat",
+            "min": 85.5,
+            "max": 86.3
+          },
+          "hint": "Take the data logger to it.",
+          "feedback": "Check: 20 tubes, 3 m, 1 kg/s on each side, along with the hot water."
+        },
+        {
+          "id": "go-against",
+          "instruction": "It was less. Turn the cold water back, so that it runs against the hot water.",
+          "action": "set",
+          "target": "cooler",
+          "check": {
+            "type": "equals",
+            "property": "direction",
+            "value": "against-the-hot-water"
+          },
+          "hint": "The direction is a setting of the heat exchanger.",
+          "feedback": "Choose “against the hot water”."
+        }
+      ]
+    },
+    {
+      "id": "own-size",
+      "title": "Your own size",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "more-cold",
+          "instruction": "Raise the cold flow to 1.5 kg/s.",
+          "action": "set",
+          "target": "cooler",
+          "check": {
+            "type": "range",
+            "property": "cold-flow",
+            "min": 1.5,
+            "max": 1.5
+          },
+          "hint": "It is a setting of the heat exchanger.",
+          "feedback": "The cold flow must be 1.5 kg/s."
+        },
+        {
+          "id": "find-tubes",
+          "instruction": "The hot water must leave at 50 °C or colder. Keep the tubes at 3 m, and find the smallest number of tubes that does it.",
+          "action": "set",
+          "target": "cooler",
+          "check": {
+            "type": "range",
+            "property": "tubes",
+            "min": 45,
+            "max": 45
+          },
+          "hint": "Watch the temperature of the hot water as you add tubes, 5 at a time.",
+          "feedback": "With fewer tubes, it leaves too hot. With more, the cooler is larger than it has to be."
+        },
+        {
+          "id": "read-own",
+          "instruction": "Read the temperature of the hot water that leaves.",
+          "action": "measure",
+          "target": "cooler",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "hot-out",
+            "min": 48.9,
+            "max": 49.7
+          },
+          "hint": "Take the data logger to it.",
+          "feedback": "Check: 45 tubes, 3 m, 1 and 1.5 kg/s, against each other."
+        },
+        {
+          "id": "read-area",
+          "instruction": "Read the area. This is what your customer has to pay for. Each new tube helped less than the one before. One reason: the water runs slower in each, and $U$ falls.",
+          "action": "measure",
+          "target": "cooler",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "area",
+            "min": 8.4,
+            "max": 8.6
+          },
+          "hint": "Take the data logger to it.",
+          "feedback": "Check: 45 tubes of 3 m."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 35,
+    "passScore": 0.7
+  }
+}

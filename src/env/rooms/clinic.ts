@@ -19,6 +19,8 @@ const [PLASTIC, SEAM, GLOVE, GOWN, SHEET] = [0x9fbfae, 0x6f9080, 0x5b9bd0, 0xe8d
 const GLOW = 0xb6ff5a
 const INCH = 0.0254
 const CHART = { at: [0, 1.75, 0], size: [2, 1] } satisfies Panel
+/** Where the readings of a manikin are written */
+const BOARD = { at: [1.65, 1.55, WALL + 0.09], size: [0.95, 0.7] } satisfies Panel
 /** Where the body bends when the head end goes up. The head is on the left. */
 const HIP = -0.3
 
@@ -54,6 +56,43 @@ const MODELS: Partial<Record<Id, Model>> = {
         .box([0.1, 0.05, 0.072], WHITE, { at: [s * 0.325, -0.17, 0], turn: [0, 0, s * 0.18] })
     return kit.box([0.43, 0.025, 0.075], 0xd3bb48, { at: [0, 0.02, 0] })
   }),
+  'digital-thermometer': {
+    pose: 'standing',
+    draw: (kit) =>
+      kit
+        .box([0.09, 0.02, 0.028], WHITE, { at: [-0.03, 0.012, 0] })
+        .box([0.035, 0.004, 0.016], COLOR.slate, { at: [-0.04, 0.023, 0] })
+        .cylinder([0.004, 0.007], 0.07, COLOR.steel, { at: [0.05, 0.012, 0], turn: [0, 0, -PI / 2] }),
+  },
+  'pulse-watch': {
+    pose: 'standing',
+    draw: (kit) =>
+      kit
+        .cylinder(0.035, 0.014, COLOR.steel, { at: [0, 0.012, 0], ...STEEL }, 20)
+        .cylinder(0.029, 0.003, COLOR.paper, { at: [0, 0.02, 0] }, 20)
+        .box([0.003, 0.002, 0.024], COLOR.coral, { at: [0.004, 0.0225, -0.009], turn: [0, 0.3, 0] })
+        .box([0.03, 0.006, 0.075], COLOR.slate, { at: [0, 0.005, -0.065] })
+        .box([0.03, 0.006, 0.075], COLOR.slate, { at: [0, 0.005, 0.065] }),
+  },
+  'pressure-cuff': {
+    pose: 'standing',
+    draw: (kit) =>
+      kit
+        .box([0.11, 0.07, 0.1], WHITE, { at: [-0.09, 0.035, 0] })
+        .box([0.08, 0.045, 0.004], COLOR.slate, { at: [-0.09, 0.04, 0.051] })
+        .cylinder(0.055, 0.13, 0x35506b, { at: [0.09, 0.055, 0], turn: [PI / 2, 0, 0] }, 20)
+        .cylinder(0.045, 0.132, 0x22384d, { at: [0.09, 0.055, 0], turn: [PI / 2, 0, 0] }, 20)
+        .cylinder(0.005, 0.09, COLOR.rubber, { at: [0, 0.02, 0.03], turn: [0, 0, PI / 2] }),
+  },
+  'finger-sensor': {
+    pose: 'standing',
+    draw: (kit) =>
+      kit
+        .box([0.06, 0.014, 0.034], 0x7fb2d6, { at: [0, 0.008, 0] })
+        .box([0.06, 0.016, 0.034], WHITE, { at: [0.002, 0.034, 0], turn: [0, 0, 0.16] })
+        .box([0.026, 0.004, 0.022], COLOR.slate, { at: [0, 0.0435, 0], turn: [0, 0, 0.16] })
+        .cylinder(0.008, 0.034, COLOR.iron, { at: [-0.026, 0.02, 0], turn: [PI / 2, 0, 0] }),
+  },
 }
 const MODEL_SET = new ModelSet(MODELS)
 
@@ -132,7 +171,7 @@ function washStation(): Bay {
   }
 }
 
-const bedside = (bed: Id, manikin: Id, wall: number, curtain: number) => (): Bay => ({
+const bedside = (bed: Id, manikin: Id, record: Id, wall: number, curtain: number) => (): Bay => ({
   wall,
   build(kit) {
     kit
@@ -158,6 +197,7 @@ const bedside = (bed: Id, manikin: Id, wall: number, curtain: number) => (): Bay
   fixed: {
     [bed]: placed(new Kit().box([1.5, 0.05, 0.5], COLOR.iron, { at: [0, 0.16, 0] }), [-0.45, 0, -1.75]),
     [manikin]: placed(new Kit(), [-0.45, 0, -1.75]),
+    [record]: placed(casing(new Kit(), [0, 0, 0], BOARD.size), [...BOARD.at]),
   },
   bench: { at: [1.85, 0.83, -2], width: 0.96, depth: 0.46 },
   shadows: [
@@ -351,6 +391,24 @@ const hand = (kit: Kit, side: number, color: number) => {
     .cylinder(0.026, 0.09, color === GLOVE ? GLOVE : 0xc99a77, { at: [side * 0.09, -0.09, 0] })
 }
 
+const bringRecord: Bring = (object, rig) => {
+  const { size } = BOARD
+  const made = screen(object, size, [0, 0, 0], (context, scale) => {
+    const [w, h] = [size[0] * scale, size[1] * scale]
+    const again = String(rig.read('repeat')).replace('pressure', 'blood pressure')
+    text(context, 'Last readings', 0, -0.4 * h, 0.1 * h, COLOR.slate)
+    String(rig.read('lines'))
+      .split('\n')
+      .forEach((line, i) => {
+        const isMarked = line.startsWith(again)
+        text(context, line, 0, (-0.24 + 0.13 * i) * h, 0.075 * h, isMarked ? 0xa8481f : COLOR.slate)
+      })
+    text(context, `Repeat: ${again}`, 0, 0.42 * h, 0.08 * h, 0xa8481f)
+    return w
+  })
+  return () => made.write()
+}
+
 const BRING: Partial<Record<Id, Bring>> = {
   'care-bed': bringBed,
   'second-bed': bringBed,
@@ -414,6 +472,8 @@ const BRING: Partial<Record<Id, Bring>> = {
       )
     }
   },
+  'bedside-record': bringRecord,
+  'second-record': bringRecord,
   'patient-chart'(object, rig) {
     const { at, size } = CHART
     const made = screen(object, size, at, (context, scale) => {
@@ -454,8 +514,8 @@ const BRING: Partial<Record<Id, Bring>> = {
 export const create = siteScene({
   bays: {
     'wash-station': washStation,
-    'bed-one': bedside('care-bed', 'training-manikin', 0xd6e4e8, COLOR.teal),
-    'bed-two': bedside('second-bed', 'second-manikin', 0xe6e2d3, COLOR.coral),
+    'bed-one': bedside('care-bed', 'training-manikin', 'bedside-record', 0xd6e4e8, COLOR.teal),
+    'bed-two': bedside('second-bed', 'second-manikin', 'second-record', 0xe6e2d3, COLOR.coral),
     'chart-desk': chartDesk,
   },
   models: MODEL_SET,

@@ -1,0 +1,1042 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "motor-check",
+  "minutes": 45,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about motors, starters and diagrams, and two tasks with your hands.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-field",
+      "type": "choice",
+      "skills": ["practical.motor-control.how-motors-turn"],
+      "prompt": "The stator of a motor does not move. What does it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It cools the rotor with air.",
+          "feedback": "This is the job of the fan."
+        },
+        {
+          "id": "b",
+          "text": "It makes a magnetic field that turns."
+        },
+        {
+          "id": "c",
+          "text": "It stores power for the next start.",
+          "feedback": "It stores nothing."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do coils with current make?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Its coils get three currents, one after the other. So the field moves around.",
+      "difficulty": 2.4,
+      "sources": ["wiki-motor"]
+    },
+    {
+      "id": "check-poles",
+      "type": "numeric",
+      "skills": ["practical.motor-control.how-motors-turn"],
+      "prompt": "A motor has 8 poles and runs on 60 hertz. How fast does its field turn, in rpm?",
+      "answer": 900,
+      "unit": "rpm",
+      "hints": [
+        {
+          "text": "120 times the frequency, divided by the poles.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "120 × 60 ÷ 8 = 900 rpm.",
+      "difficulty": 2.4,
+      "sources": ["wiki-motor"],
+      "mistakes": [
+        {
+          "answer": 450,
+          "feedback": "Did you use 60 instead of 120?"
+        },
+        {
+          "answer": 7200,
+          "feedback": "Now divide by the poles."
+        }
+      ]
+    },
+    {
+      "id": "check-slip",
+      "type": "choice",
+      "skills": ["practical.motor-control.how-motors-turn"],
+      "prompt": "The field of a motor turns at 1,200 rpm, and the plate says 1,165. What does this tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing is wrong. The rotor is always a little behind."
+        },
+        {
+          "id": "b",
+          "text": "The bearings are worn, and hold it back.",
+          "feedback": "The plate gives the speed of a new motor."
+        },
+        {
+          "id": "c",
+          "text": "The plate is wrong, because the two numbers must be the same.",
+          "feedback": "Then nothing would push the rotor."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is slip?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The slip is 35 rpm, or about 3 percent. This is normal at full load.",
+      "difficulty": 2.9,
+      "sources": ["wiki-motor"]
+    },
+    {
+      "id": "check-kw",
+      "type": "numeric",
+      "skills": ["practical.motor-control.how-motors-turn"],
+      "prompt": "A motor gives 5 HP at an efficiency of 0.88. How much does it take, in kilowatts? Round to one decimal place.",
+      "answer": 4.2,
+      "unit": "kW",
+      "hints": [
+        {
+          "text": "It takes more than it gives.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 × 746 = 3,730 watts. 3,730 ÷ 0.88 = 4,239 watts, or 4.2 kilowatts.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 3.7,
+          "feedback": "This is what it gives."
+        },
+        {
+          "answer": 3.3,
+          "feedback": "Divide by the efficiency."
+        },
+        {
+          "answer": 4239,
+          "feedback": "Write it in kilowatts."
+        }
+      ]
+    },
+    {
+      "id": "check-lost",
+      "type": "choice",
+      "skills": ["practical.motor-control.how-motors-turn"],
+      "prompt": "A motor has run all morning. Now one of its three fuses blows. What is likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It stops at once, all by itself, and nothing gets too hot.",
+          "feedback": "It often goes on."
+        },
+        {
+          "id": "b",
+          "text": "It turns backward.",
+          "feedback": "For this, two wires have to be swapped."
+        },
+        {
+          "id": "c",
+          "text": "It runs on, with too much current in the other wires."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Can two wires do the work of three?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "This is why the overload relay watches all three wires.",
+      "difficulty": 3.4,
+      "sources": ["nidec"]
+    },
+    {
+      "id": "check-load",
+      "type": "choice",
+      "skills": ["practical.motor-control.how-motors-turn"],
+      "prompt": "The plate says 10 amps and a service factor of 1.15. The motor takes 11 amps, day and night. What is the best advice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is within the factor, but it runs hot. Look for the cause."
+        },
+        {
+          "id": "b",
+          "text": "It is fine for good, because this is exactly what the factor is for.",
+          "feedback": "It can bear this, but it gets old sooner."
+        },
+        {
+          "id": "c",
+          "text": "Switch it off this second. It takes six times too much.",
+          "feedback": "It takes 10 percent more."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How long does it run like this?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The factor allows 11.5 amps, but only as a reserve. All day long, the heat makes the motor old early.",
+      "difficulty": 3.4,
+      "sources": ["abb-plate"]
+    },
+    {
+      "id": "check-coil",
+      "type": "choice",
+      "skills": ["practical.motor-control.starters-and-sensors"],
+      "prompt": "What closes the large contacts of a contactor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the finger on the start button",
+          "feedback": "It only sends a small current."
+        },
+        {
+          "id": "b",
+          "text": "the springs that sit beside the core",
+          "feedback": "They open the contacts."
+        },
+        {
+          "id": "c",
+          "text": "a coil that pulls on an iron core"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What turns into a magnet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The coil is a magnet as long as it has current.",
+      "difficulty": 2.4,
+      "sources": ["wiki-contactor"]
+    },
+    {
+      "id": "check-short",
+      "type": "choice",
+      "skills": ["practical.motor-control.starters-and-sensors"],
+      "prompt": "Two bare wires to a motor touch each other. Which part has to act, in an instant?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the fuses"
+        },
+        {
+          "id": "b",
+          "text": "the overload relay",
+          "feedback": "It needs time to get warm."
+        },
+        {
+          "id": "c",
+          "text": "the holding contact",
+          "feedback": "It only holds the coil."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which part does not have to get warm first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A short circuit needs a part that acts at once. The overload relay is too slow for it.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-dial",
+      "type": "numeric",
+      "skills": ["practical.motor-control.starters-and-sensors"],
+      "prompt": "A motor has 8 amps and a service factor of 1.15 on its plate. At how many amps may its relay trip at most?",
+      "answer": 10,
+      "unit": "A",
+      "hints": [
+        {
+          "text": "125 percent of the plate.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8 × 1.25 = 10 amps.",
+      "difficulty": 2.9,
+      "sources": ["dial"],
+      "mistakes": [
+        {
+          "answer": 9.2,
+          "feedback": "This is 115 percent."
+        },
+        {
+          "answer": 8,
+          "feedback": "This is the plate. Now take 125 percent."
+        }
+      ]
+    },
+    {
+      "id": "check-sensor",
+      "type": "choice",
+      "skills": ["practical.motor-control.starters-and-sensors"],
+      "prompt": "Cardboard boxes pass on a belt, half a meter from the place for the sensor. Which one fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "inductive",
+          "feedback": "Cardboard is no metal, and it is too far away."
+        },
+        {
+          "id": "b",
+          "text": "photoelectric"
+        },
+        {
+          "id": "c",
+          "text": "capacitive",
+          "feedback": "Half a meter is too far for it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one reaches that far?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Light reaches far, and cardboard throws it back well.",
+      "difficulty": 2.9,
+      "sources": ["sensors"]
+    },
+    {
+      "id": "check-lock",
+      "type": "choice",
+      "skills": ["practical.motor-control.starters-and-sensors"],
+      "prompt": "A jam is in the capping machine. Somebody has pressed the red emergency stop, and it has clicked in. What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Now reach in. The emergency stop cannot come out by itself.",
+          "feedback": "It works only in the control circuit."
+        },
+        {
+          "id": "b",
+          "text": "Lock it out, try and test it, and only then reach in."
+        },
+        {
+          "id": "c",
+          "text": "Reach in, if you keep one hand on the button.",
+          "feedback": "A contact can stick, and one hand is still inside."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is it a lock?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An emergency stop is a push button. It does not cut the machine off from its power.",
+      "difficulty": 3.4,
+      "sources": ["etool", "cfr-147"]
+    },
+    {
+      "id": "check-relay-one",
+      "type": "choice",
+      "skills": ["practical.motor-control.starters-and-sensors"],
+      "prompt": "One small sensor signal has to start a horn, a lamp, and the coil of a contactor, all on their own wires. What do you put in between?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a second motor",
+          "feedback": "It switches nothing."
+        },
+        {
+          "id": "b",
+          "text": "a fuse for larger currents",
+          "feedback": "It does not give you more contacts."
+        },
+        {
+          "id": "c",
+          "text": "a relay with three contacts"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What makes many out of one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The signal moves one coil, and the coil moves three contacts.",
+      "difficulty": 3.4,
+      "sources": ["relays"]
+    },
+    {
+      "id": "check-or",
+      "type": "choice",
+      "skills": ["practical.motor-control.control-diagram"],
+      "prompt": "In a ladder diagram, two open contacts are side by side before a horn. When does it sound?",
+      "options": [
+        {
+          "id": "a",
+          "text": "when one of them closes, or both"
+        },
+        {
+          "id": "b",
+          "text": "only when both close",
+          "feedback": "This is so when they are in a row."
+        },
+        {
+          "id": "c",
+          "text": "only when none closes",
+          "feedback": "Then there is no way."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many ways are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Side by side means or. One way is enough.",
+      "difficulty": 2.7,
+      "sources": ["ladder"]
+    },
+    {
+      "id": "check-rest",
+      "type": "choice",
+      "skills": ["practical.motor-control.control-diagram"],
+      "prompt": "In a diagram, the contact of the overload relay is drawn closed. The relay has tripped. What do you see on the drawing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is drawn open now, because the relay has really tripped.",
+          "feedback": "A drawing does not change."
+        },
+        {
+          "id": "b",
+          "text": "It has turned red.",
+          "feedback": "A drawing does not change."
+        },
+        {
+          "id": "c",
+          "text": "It still looks closed. A drawing shows the state at rest."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does a drawing show?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You have to think the change yourself.",
+      "difficulty": 2.7,
+      "sources": ["relays"]
+    },
+    {
+      "id": "check-stop-start",
+      "type": "choice",
+      "skills": ["practical.motor-control.control-diagram"],
+      "prompt": "Look at the diagram. Somebody holds Stop, and somebody else presses Start. What happens?",
+      "image": {
+        "src": "media/start-stop.svg",
+        "alt": "Control diagram. One rung: point 1, Stop drawn closed, point 2, Start drawn open with contact M beside it, point 3, coil M, point 4, OL drawn closed."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing. The rung is open at Stop."
+        },
+        {
+          "id": "b",
+          "text": "The motor starts, because Start is newer.",
+          "feedback": "The current cannot get past Stop."
+        },
+        {
+          "id": "c",
+          "text": "The motor runs as long as both are pressed.",
+          "feedback": "The current cannot get past Stop."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Can the current get to Start?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Stop is in a row with all the others. So it always wins.",
+      "difficulty": 3.2,
+      "sources": ["digikey"]
+    },
+    {
+      "id": "check-float",
+      "type": "choice",
+      "skills": ["practical.motor-control.control-diagram"],
+      "prompt": "A pump is worked by a float switch that is closed now. After a storm, the power has been off for an hour. You want to clear leaves from the pump. Why is this dangerous?",
+      "image": {
+        "src": "media/two-wire.svg",
+        "alt": "Control diagram with one rung: a float switch drawn open, coil M, and OL drawn closed."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The float switch could give you a shock through the leaves.",
+          "feedback": "This can be a danger, too. But what will the pump do?"
+        },
+        {
+          "id": "b",
+          "text": "When the power comes back, the pump starts by itself."
+        },
+        {
+          "id": "c",
+          "text": "It is not dangerous. There is no power.",
+          "feedback": "It can come back at any second."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens when the power comes back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Nothing has to be pressed. So switch off the disconnect, and lock it, also when the power is out.",
+      "difficulty": 3.2,
+      "sources": ["wiki-controller", "cfr-147"]
+    },
+    {
+      "id": "check-walk",
+      "type": "choice",
+      "skills": ["practical.motor-control.control-diagram"],
+      "prompt": "A helper holds Start. Nothing clicks. At all four points of this rung, you find 120 volts to the right rail. Which part is open?",
+      "image": {
+        "src": "media/start-stop.svg",
+        "alt": "Control diagram. One rung: point 1, Stop drawn closed, point 2, Start drawn open with contact M beside it, point 3, coil M, point 4, OL drawn closed."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop",
+          "feedback": "The voltage gets past it."
+        },
+        {
+          "id": "b",
+          "text": "the coil M",
+          "feedback": "Then point 4 would show 0."
+        },
+        {
+          "id": "c",
+          "text": "OL"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which part comes after point 4?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Even behind the coil, the voltage is still there. So the way ends after point 4, at the overload contact.",
+      "difficulty": 3.7,
+      "sources": ["walk"]
+    },
+    {
+      "id": "check-loose",
+      "type": "choice",
+      "skills": ["practical.motor-control.control-diagram"],
+      "prompt": "After a repair, a motor starts as soon as the power is switched on. Nobody presses Start. Only Stop can stop it, and only while it is held. What has gone wrong?",
+      "image": {
+        "src": "media/start-stop.svg",
+        "alt": "Control diagram. One rung: point 1, Stop drawn closed, point 2, Start drawn open with contact M beside it, point 3, coil M, point 4, OL drawn closed."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A wire bridges the start button all the time."
+        },
+        {
+          "id": "b",
+          "text": "The stop button is broken, and has to be replaced.",
+          "feedback": "It does stop the motor."
+        },
+        {
+          "id": "c",
+          "text": "The overload relay has tripped.",
+          "feedback": "Then the motor would not run."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would it be like if Start were always pressed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If there is always a way from point 2 to point 3, it is as if somebody held Start for good.",
+      "difficulty": 3.7,
+      "sources": ["digikey"]
+    },
+    {
+      "id": "check-contact-task",
+      "type": "task",
+      "skills": ["practical.motor-control.starters-and-sensors", "practical.motor-control.control-diagram"],
+      "prompt": "A motor does not hold. Find the bad part, change it safely, and prove your repair. There are no hints.",
+      "explanation": "It ran only while Start was held, and the wires of the holding contact were right. So the contact itself was worn. A new contactor brings a new holding contact. The dial stood too high, so the relay would have acted too late.",
+      "difficulty": 3.2,
+      "points": 10,
+      "sources": ["cfr-147", "cfr-147a", "cfr-333", "digikey"],
+      "goal": "*The report:* “For two years it was fine. Since today, conveyor 4 runs only while I hold the button.”\n\nPut on your glasses, and try it. Then lock it out: power, lock, start button, meter. Try the meter before and after. Look if it is safe to work. Open the panel, and look closely at the wires and the parts. Change what is bad, and go back in the right order. Last, prove your repair: see that it runs on, and measure the current. A good motor takes about 6.4 A here. See that Stop stops it, too. While the panel is open, also set the dial of the overload relay to the amps on the plate, 7.6.\n\n*Here it is simpler than in life.* The test points are in the door, and one lock stands for all energy. In life, you also tell everybody before you stop it and before you start it, and see that all are clear. Only a qualified person tests for voltage and works on the wires. A new contactor goes in at once here. In life, you mark each wire before you take it off.",
+      "materials": [
+        {
+          "id": "conveyor",
+          "name": "Conveyor",
+          "equipment": "conveyor-motor",
+          "values": {
+            "worn-contact": 1,
+            "overload": 10
+          }
+        },
+        {
+          "id": "glasses",
+          "name": "Safety glasses",
+          "equipment": "safety-glasses"
+        },
+        {
+          "id": "lock",
+          "name": "Personal lock and tag",
+          "equipment": "personal-lock"
+        },
+        {
+          "id": "meter",
+          "name": "Meter",
+          "equipment": "multimeter"
+        },
+        {
+          "id": "prover",
+          "name": "Proving unit",
+          "equipment": "proving-unit"
+        },
+        {
+          "id": "clamp",
+          "name": "Clamp meter",
+          "equipment": "clamp-meter"
+        },
+        {
+          "id": "block",
+          "name": "New contactor",
+          "equipment": "contactor"
+        },
+        {
+          "id": "fuse",
+          "name": "New fuses",
+          "equipment": "motor-fuse"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-see",
+          "title": "Try it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-goggles",
+              "instruction": "Protect your eyes.",
+              "action": "wear",
+              "target": "glasses",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-first",
+              "instruction": "See for yourself what it does.",
+              "action": "switch-on",
+              "target": "conveyor",
+              "check": {
+                "type": "done"
+              }
+            }
+          ]
+        },
+        {
+          "id": "t-lock",
+          "title": "Make it safe",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-power",
+              "instruction": "Cut the power with the disconnect switch.",
+              "action": "set",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "disconnect",
+                "value": "off"
+              },
+              "feedback": "The disconnect switch has to be off."
+            },
+            {
+              "id": "t-lock",
+              "instruction": "Make sure that nobody can switch it on.",
+              "action": "place",
+              "target": "lock",
+              "to": "conveyor",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-try",
+              "instruction": "Try if it is really off.",
+              "action": "switch-on",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "tried",
+                "value": true
+              },
+              "feedback": "The switch has to be off and locked first."
+            },
+            {
+              "id": "t-still",
+              "instruction": "Look closely if anything moved.",
+              "action": "inspect",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "tried",
+                "value": true
+              },
+              "feedback": "Press the start button first."
+            },
+            {
+              "id": "t-meter-works",
+              "instruction": "Try your meter on the proving unit.",
+              "action": "measure",
+              "target": "prover",
+              "with": "meter",
+              "check": {
+                "type": "equals",
+                "property": "voltage",
+                "value": 240
+              },
+              "feedback": "It should show 240 volts."
+            },
+            {
+              "id": "t-dead",
+              "instruction": "Test that the wires are dead.",
+              "action": "measure",
+              "target": "conveyor",
+              "with": "meter",
+              "check": {
+                "type": "equals",
+                "property": "voltage-ab",
+                "value": 0
+              },
+              "feedback": "It should show 0 volts."
+            },
+            {
+              "id": "t-meter-again",
+              "instruction": "Try your meter once more.",
+              "action": "measure",
+              "target": "prover",
+              "with": "meter",
+              "check": {
+                "type": "equals",
+                "property": "voltage",
+                "value": 240
+              },
+              "feedback": "It should show 240 volts."
+            },
+            {
+              "id": "t-safe",
+              "instruction": "Look closely: is it safe to work?",
+              "action": "inspect",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "safe-to-work",
+                "value": true
+              },
+              "feedback": "Something is missing: the switch, the lock or the test."
+            }
+          ]
+        },
+        {
+          "id": "t-repair",
+          "title": "Repair and prove",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-open",
+              "instruction": "Open the panel.",
+              "action": "set",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "cover",
+                "value": "open"
+              },
+              "feedback": "The door is still closed."
+            },
+            {
+              "id": "t-look",
+              "instruction": "Look closely at the wires and the parts.",
+              "action": "inspect",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "cover",
+                "value": "open"
+              },
+              "feedback": "Open the panel first."
+            },
+            {
+              "id": "t-change",
+              "instruction": "Change the bad part.",
+              "action": "place",
+              "target": "block",
+              "to": "conveyor",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which part should hold the motor on?"
+            },
+            {
+              "id": "t-dial",
+              "instruction": "Set the dial to the amps on the plate.",
+              "action": "set",
+              "target": "conveyor",
+              "check": {
+                "type": "range",
+                "property": "overload",
+                "min": 7.5,
+                "max": 7.7,
+                "unit": "A"
+              },
+              "feedback": "The plate says 7.6 A."
+            },
+            {
+              "id": "t-close",
+              "instruction": "Close the guard and the door.",
+              "action": "set",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "cover",
+                "value": "closed"
+              },
+              "feedback": "The guard is still open."
+            },
+            {
+              "id": "t-unlock",
+              "instruction": "Take off your lock.",
+              "action": "pick-up",
+              "target": "lock",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-power-on",
+              "instruction": "Switch the power on again.",
+              "action": "set",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "disconnect",
+                "value": "on"
+              },
+              "feedback": "The disconnect switch is still off."
+            },
+            {
+              "id": "t-start",
+              "instruction": "Start the conveyor.",
+              "action": "switch-on",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              },
+              "feedback": "It does not run yet."
+            },
+            {
+              "id": "t-holds",
+              "instruction": "See that it runs on by itself.",
+              "action": "inspect",
+              "target": "conveyor",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              },
+              "feedback": "It has to run while you look."
+            },
+            {
+              "id": "t-amps",
+              "instruction": "Measure the current.",
+              "action": "measure",
+              "target": "conveyor",
+              "with": "clamp",
+              "check": {
+                "type": "range",
+                "property": "current",
+                "min": 6,
+                "max": 6.8,
+                "unit": "A"
+              },
+              "feedback": "Measure while it runs."
+            },
+            {
+              "id": "t-stop-works",
+              "instruction": "See that Stop stops it.",
+              "action": "switch-off",
+              "target": "conveyor",
+              "check": {
+                "type": "done"
+              }
+            }
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "id": "no-lock-1",
+          "name": "Reaching in without your own lock",
+          "severity": "danger",
+          "teaching": "Anybody could switch the power on while your hand is inside. Put on your own lock and tag before you change a part.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-lock",
+            "before": "t-change"
+          },
+          "sources": ["cfr-147", "cfr-147a"]
+        },
+        {
+          "id": "not-tried-1",
+          "name": "Reaching in without trying the start button",
+          "severity": "danger",
+          "teaching": "Perhaps you switched off the wrong machine. Press start before you reach in. If nothing moves, you know that it is the right one.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-still",
+            "before": "t-change"
+          },
+          "sources": ["cfr-147a"]
+        },
+        {
+          "id": "not-tested-1",
+          "name": "Reaching in without a test",
+          "severity": "danger",
+          "teaching": "A switch can fail, and still look as if it is off. Test with a meter that the wires are dead before you change a part.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-dead",
+            "before": "t-change"
+          },
+          "sources": ["cfr-333"]
+        },
+        {
+          "id": "meter-not-tried-1",
+          "name": "Trusting a meter that you did not try",
+          "severity": "caution",
+          "teaching": "A broken meter shows 0 at a live wire, too. Try it on the proving unit right before you use it.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-meter-works",
+            "before": "t-dead"
+          },
+          "sources": ["cfr-333"]
+        }
+      ]
+    },
+    {
+      "id": "check-starter-task",
+      "type": "task",
+      "skills": ["practical.motor-control.starters-and-sensors"],
+      "prompt": "Show what stops a motor that takes too much current, with no hints.",
+      "explanation": "The hot strips bend and push the slider. It opens the trip contact, and the coil lets go.",
+      "difficulty": 2.9,
+      "points": 3,
+      "sources": ["wiki-controller", "digikey"],
+      "goal": "Set the view of the model to cut open. Then set the step in which the relay trips. Look closely at the parts that bend when they are hot, and last at the small contact that they open.",
+      "materials": [
+        {
+          "id": "show",
+          "name": "Motor starter",
+          "equipment": "study-model",
+          "model": "motor-starter"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-trip",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "p-view",
+              "instruction": "Set the view to cut open.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of the settings."
+            },
+            {
+              "id": "p-trip",
+              "instruction": "Set the step in which the relay trips.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "In which step does the motor stop?"
+            },
+            {
+              "id": "p-strips",
+              "instruction": "Look closely at the parts that bend when they are hot.",
+              "action": "inspect",
+              "target": "show-bimetals",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "What is made of two metals?",
+              "find": true
+            },
+            {
+              "id": "p-contact",
+              "instruction": "Look closely at the small contact that they open.",
+              "action": "inspect",
+              "target": "show-trip-contact",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is in the lower case, beside the slider.",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

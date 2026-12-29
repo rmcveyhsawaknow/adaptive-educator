@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "never-the-same-twice",
+  "title": "Never the same twice",
+  "summary": "Find a best value from repeated readings, and say how sure you are.",
+  "skills": ["science.physics.error-budget"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One bolt, five numbers",
+      "body": "You weigh the same bolt five times, and get five numbers. Nothing is broken. Every measurement has some doubt. The honest question is not “What is the true value?”, but “How far off could I be?”. Technicians get paid to answer it."
+    },
+    {
+      "id": "kinds",
+      "type": "image",
+      "title": "Two kinds of error",
+      "image": {
+        "src": "media/two-errors.svg",
+        "alt": "Two rows of points and the true value. Above, points are scattered around it. Below, they lie close together, but all to the right of it."
+      },
+      "body": "There are two kinds of error. **Random errors** go both ways, a little up and a little down. **Systematic errors** push all readings the same way, such as a scale that shows 2 g when it is empty. If you repeat, you see the first kind. The second kind stays hidden.",
+      "sources": ["guide"]
+    },
+    {
+      "id": "mean",
+      "type": "text",
+      "title": "Repeat and average",
+      "body": "Against random errors, repeat and take the **mean**. The **standard deviation** *s* tells how far a single reading usually lies from it. To find *s*: take the distance of each reading from the mean, square it, and add up. Divide by the number of readings minus 1. Then take the root.",
+      "sources": ["guide"]
+    },
+    {
+      "id": "sem",
+      "type": "math",
+      "title": "How sure is the mean?",
+      "tex": "u = \\frac{s}{\\sqrt{n}}",
+      "spoken": "u equals s over the square root of n.",
+      "body": "This is the **standard uncertainty** of the mean, from *n* readings. It gets smaller as you repeat, but slowly. For *half* the doubt, you need *four* times as many readings.",
+      "sources": ["guide"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A bolt gives 20.1, 20.3, 20.2, 20.0 and 20.4 g. What is its mass?",
+      "work": [
+        "*Mean:* 101.0 ÷ 5 = 20.2 g.",
+        "*Distances:* −0.1, 0.1, 0, −0.2 and 0.2. The squares add up to 0.10.",
+        "*s* = √(0.10 ÷ 4) = 0.158 g.",
+        "*u* = 0.158 ÷ √5 = 0.071 g."
+      ],
+      "answer": "20.20 g with a standard uncertainty of 0.07 g. The readings are made up."
+    },
+    {
+      "id": "mean-check",
+      "type": "check",
+      "item": {
+        "id": "mean-now",
+        "type": "numeric",
+        "skills": ["science.physics.error-budget"],
+        "prompt": "You measure a voltage 16 times. The standard deviation is 0.12 V. What is the standard uncertainty of the mean, in V?",
+        "answer": 0.03,
+        "unit": "V",
+        "hints": [
+          {
+            "text": "Divide by the root of the number of readings.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.12 ÷ √16 = 0.12 ÷ 4 = 0.03.",
+        "difficulty": 2.4,
+        "sources": ["guide"],
+        "mistakes": [
+          {
+            "answer": 0.0075,
+            "feedback": "Divide by the *root* of 16."
+          },
+          {
+            "answer": 0.48,
+            "feedback": "Divide, do not multiply."
+          },
+          {
+            "answer": 0.12,
+            "feedback": "This is the doubt of *one* reading."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "mean-easy",
+          "type": "choice",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "You take more and more readings, all with the same care. What happens to the doubt of the mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It gets smaller, but ever more slowly."
+            },
+            {
+              "id": "b",
+              "text": "It stays the same.",
+              "feedback": "This is true for a single reading, not for the mean."
+            },
+            {
+              "id": "c",
+              "text": "It grows, because the errors add up.",
+              "feedback": "Random errors go both ways, and partly cancel."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happens to 1 ÷ √*n*?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The doubt goes with 1 ÷ √*n*.",
+          "difficulty": 1.9,
+          "sources": ["guide"]
+        },
+        {
+          "id": "mean-hard",
+          "type": "numeric",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "With 9 readings, the doubt of the mean is 0.6 mm. How many readings do you need for 0.2 mm?",
+          "answer": 81,
+          "hints": [
+            {
+              "text": "The doubt has to fall to a third.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A third of the doubt takes 3² = 9 times as many readings.",
+          "difficulty": 2.9,
+          "sources": ["guide"],
+          "mistakes": [
+            {
+              "answer": 27,
+              "feedback": "The root of *n* has to be three times as large."
+            },
+            {
+              "answer": 18,
+              "feedback": "Ask by which *factor* the doubt falls."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-reading",
+      "type": "text",
+      "title": "When you cannot repeat",
+      "body": "Often, you have only the last digit of a display. A meter that shows 5.3 V may stand for anything from 5.25 to 5.35 V, and every value in it is equally likely. For such a flat range, take *half* its width and divide by √3. Here this is 0.05 ÷ 1.73 = 0.029 V. A data sheet that says “within ± 0.6 °C” is treated in the same way.",
+      "sources": ["type-b"]
+    },
+    {
+      "id": "digit-check",
+      "type": "check",
+      "item": {
+        "id": "digit-now",
+        "type": "numeric",
+        "skills": ["science.physics.error-budget"],
+        "prompt": "The data sheet of a thermometer says “within ± 0.6 °C”. All values in this range are equally likely. What is the standard uncertainty, in °C? Round to two decimals.",
+        "answer": 0.35,
+        "unit": "°C",
+        "hints": [
+          {
+            "text": "0.6 is already half of the width.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.6 ÷ √3 = 0.35.",
+        "difficulty": 2.4,
+        "sources": ["type-b"],
+        "mistakes": [
+          {
+            "answer": 0.17,
+            "feedback": "± 0.6 is already the half width."
+          },
+          {
+            "answer": 0.6,
+            "feedback": "Divide by √3."
+          },
+          {
+            "answer": 0.2,
+            "feedback": "Divide by the *root* of 3."
+          },
+          {
+            "answer": 0.69,
+            "feedback": "0.6 is already the half width."
+          }
+        ],
+        "tolerance": 0.01
+      },
+      "others": [
+        {
+          "id": "digit-easy",
+          "type": "numeric",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "A display shows 24.6 °C. It rounds to one decimal. What is the *half* width of the range that it can stand for, in °C?",
+          "answer": 0.05,
+          "unit": "°C",
+          "hints": [
+            {
+              "text": "From where to where would it show 24.6?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It can be anything from 24.55 to 24.65. Half of this width is 0.05.",
+          "difficulty": 1.9,
+          "mistakes": [
+            {
+              "answer": 0.1,
+              "feedback": "This is the full width."
+            }
+          ]
+        },
+        {
+          "id": "digit-hard",
+          "type": "numeric",
+          "skills": ["science.physics.error-budget"],
+          "prompt": "A caliper shows steps of 0.02 mm and rounds. What is the standard uncertainty from the display, in *thousandths* of a mm? Round to one decimal.",
+          "answer": 5.8,
+          "hints": [
+            {
+              "text": "Take half a step first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Half a step is 0.01 mm. 0.01 ÷ √3 = 0.0058 mm.",
+          "difficulty": 2.9,
+          "sources": ["type-b"],
+          "mistakes": [
+            {
+              "answer": 11.5,
+              "feedback": "Take half a step, not a full one."
+            },
+            {
+              "answer": 10,
+              "feedback": "Divide by √3."
+            }
+          ],
+          "tolerance": 0.1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-not-more",
+        "type": "choice",
+        "skills": ["science.physics.error-budget"],
+        "prompt": "A scale shows 2 g when nothing is on it. *Why* does it not help to weigh the bolt a hundred times?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A hundred times is not enough. A thousand times would do.",
+            "feedback": "The mean gets steady, but at a wrong value."
+          },
+          {
+            "id": "b",
+            "text": "The scale gets tired and shows less.",
+            "feedback": "The point is what repeating can do, and what not."
+          },
+          {
+            "id": "c",
+            "text": "Every reading is shifted the same way, and so is the mean."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Do these errors cancel?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Repeating removes only what goes both ways. For a shift, set the scale to zero, or check it with a known mass.",
+        "difficulty": 2.4,
+        "sources": ["guide"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Random errors scatter. Repeat and take the mean.\n- The doubt of the mean is $u = \\frac{s}{\\sqrt{n}}$.\n- For a flat range, divide the half width by √3.\n- Systematic errors shift all readings. Look for them with a known standard."
+    }
+  ]
+}
