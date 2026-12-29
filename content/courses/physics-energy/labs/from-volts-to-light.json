@@ -146,7 +146,7 @@
             "unit": "mA"
           },
           "hint": "Pick up the ammeter, and use it on the resistor.",
-          "feedback": "Is the supply on, and set to the voltage that you worked out?",
+          "feedback": "Use the ammeter on the resistor. Is the supply on, and set to the voltage that you worked out?",
           "with": "meter"
         },
         {
@@ -259,7 +259,8 @@
             "type": "done"
           },
           "hint": "The bulb must stay. Which part takes most of the voltage?",
-          "feedback": "Take the 200-ohm resistor off the board."
+          "feedback": "The bulb must stay. Which other part takes most of the voltage?",
+          "find": true
         },
         {
           "id": "put-in",
@@ -271,7 +272,8 @@
             "type": "done"
           },
           "hint": "It must hold back less than 200 ohms, but not nothing.",
-          "feedback": "Connect the 100-ohm resistor to the board."
+          "feedback": "Connect the 100-ohm resistor to the board.",
+          "stays": true
         },
         {
           "id": "second-test-on",
@@ -299,8 +301,10 @@
             "unit": "V"
           },
           "hint": "Use the voltmeter on the bulb.",
-          "feedback": "The 100-ohm resistor and the bulb should be in one loop, with 12 V.",
-          "with": "volt-meter"
+          "feedback": "Only the 100-ohm resistor and the bulb should be in the loop, with 12 V and the supply on. Then measure the bulb again.",
+          "with": "volt-meter",
+          "until": ["board"],
+          "stays": true
         },
         {
           "id": "design-power",
