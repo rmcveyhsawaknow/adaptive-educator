@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-short-words",
+  "title": "The short words of directions",
+  "summary": "Turn the shorthand on an order into directions that anyone can follow.",
+  "skills": ["practical.pharma-work.read-prescriptions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A line of code",
+      "body": "“1 gtt o.u. b.i.d.” To a patient, this means nothing. To you, it has to mean exactly one thing. And if it could mean two things, it must not reach the label."
+    },
+    {
+      "id": "short",
+      "type": "image",
+      "title": "The most common ones",
+      "image": {
+        "src": "media/short.svg",
+        "alt": "A table. p.o.: by mouth. b.i.d.: twice a day. t.i.d.: three times. q.i.d.: four times. p.r.n.: as needed. a.c.: before meals. p.c.: after meals. gtt: drop."
+      },
+      "body": "Many short forms on orders come from Latin. These are the ones you will meet most. You read them, and you write the *words* on the label.\n\nWorkplaces keep a list of the short forms that they allow. Use that list, and look up what you do not know.",
+      "sources": ["mn-abbr"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Turn “2 caps p.o. b.i.d. p.c.” into a direction for a label.",
+      "work": ["2 caps: 2 capsules.", "p.o.: by mouth.", "b.i.d.: twice a day.", "p.c.: after meals."],
+      "answer": "“Take 2 capsules by mouth twice a day after meals.”",
+      "sources": ["mn-abbr"]
+    },
+    {
+      "id": "try-sig",
+      "type": "check",
+      "title": "Say it in words",
+      "item": {
+        "id": "sig-tid",
+        "type": "choice",
+        "skills": ["practical.pharma-work.read-prescriptions"],
+        "prompt": "“1 tab p.o. q.i.d. p.r.n.” Which direction is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take 1 tablet by mouth every day until the bottle is empty.",
+            "feedback": "q.i.d. and p.r.n. say something else."
+          },
+          {
+            "id": "b",
+            "text": "Take 1 tablet by mouth three times a day before meals.",
+            "feedback": "Three times is t.i.d., and before meals is a.c."
+          },
+          {
+            "id": "c",
+            "text": "Take 1 tablet by mouth four times a day as needed."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Take the line apart, one piece at a time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "q.i.d. is four times a day, and p.r.n. is as needed.",
+        "difficulty": 2.9,
+        "sources": ["mn-abbr"]
+      },
+      "others": [
+        {
+          "id": "sig-ac",
+          "type": "choice",
+          "skills": ["practical.pharma-work.read-prescriptions"],
+          "prompt": "What does “a.c.” tell the patient?",
+          "options": [
+            {
+              "id": "a",
+              "text": "before meals"
+            },
+            {
+              "id": "b",
+              "text": "after meals",
+              "feedback": "That is p.c."
+            },
+            {
+              "id": "c",
+              "text": "at bedtime only",
+              "feedback": "Meals have to do with it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "It comes in a pair with p.c.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "a.c. is before meals, and p.c. is after meals.",
+          "difficulty": 2.4,
+          "sources": ["mn-abbr"]
+        },
+        {
+          "id": "sig-per-day",
+          "type": "numeric",
+          "skills": ["practical.pharma-work.read-prescriptions"],
+          "prompt": "“2 gtt in each eye t.i.d.” How many drops is that in a day?",
+          "answer": 12,
+          "unit": "drops",
+          "hints": [
+            {
+              "text": "How many eyes, and how many times?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 drops in each of 2 eyes are 4 drops, and 3 times a day makes 12.",
+          "difficulty": 3.4,
+          "sources": ["mn-abbr"],
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "You counted one eye."
+            },
+            {
+              "answer": 4,
+              "feedback": "This is for one time. It is done three times a day."
+            },
+            {
+              "answer": 8,
+              "feedback": "t.i.d. is three times a day, not twice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twins",
+      "type": "text",
+      "title": "Short forms with a twin",
+      "body": "Some short forms have a dangerous twin. The Institute for Safe Medication Practices keeps a list of forms that were misread in real life:\n\n- *q.d.* (every day) was read as *q.i.d.* (four times a day)\n- *o.d., o.s., o.u.* (right, left, each eye) were read as *a.d., a.s., a.u.* (right, left, each ear)\n- *U* (units) was read as a 0 or a 4, which makes a dose ten times as large or more\n- *1/2 tablet* was read as “1 or 2 tablets”\n\nYou still meet them on orders. Never write them yourself. Write “daily”, “right eye”, “units” and “half tablet”.",
+      "sources": ["ismp-list"]
+    },
+    {
+      "id": "try-twin",
+      "type": "check",
+      "title": "Two ways to read it",
+      "item": {
+        "id": "eye-ear",
+        "type": "choice",
+        "skills": ["practical.pharma-work.read-prescriptions"],
+        "prompt": "A handwritten order says “1 gtt”, and then two letters. You can’t tell if they are “o.d.” (right eye) or “a.d.” (right ear). What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ask the pharmacist to clear it up before anything is typed."
+          },
+          {
+            "id": "b",
+            "text": "Choose the eye, because drops are used there more often.",
+            "feedback": "More often is not always. Some ear drops would hurt an eye."
+          },
+          {
+            "id": "c",
+            "text": "Type “o.d. or a.d.” on the label, so that the patient can decide.",
+            "feedback": "The patient does not know the code, and has nothing to decide by."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who knows what was meant?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "When a line can be read in two ways, only the person who wrote it knows which one was meant. The pharmacist finds out.",
+        "difficulty": 2.9,
+        "sources": ["ismp-list"]
+      },
+      "others": [
+        {
+          "id": "qd-label",
+          "type": "choice",
+          "skills": ["practical.pharma-work.read-prescriptions"],
+          "prompt": "An order says “1 tablet q.d.” What do you type on the label?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Take 1 tablet q.d.",
+              "feedback": "The patient can’t read this, and it can be misread as four times."
+            },
+            {
+              "id": "b",
+              "text": "Take 1 tablet daily."
+            },
+            {
+              "id": "c",
+              "text": "Take 1 tablet four times a day.",
+              "feedback": "That is q.i.d., the twin that causes the mix-up."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the letter in the middle change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "q.d. means every day. The word “daily” can’t be mistaken for “four times a day”.",
+          "difficulty": 2.4,
+          "sources": ["ismp-list"]
+        },
+        {
+          "id": "half-tablet",
+          "type": "choice",
+          "skills": ["practical.pharma-work.read-prescriptions"],
+          "prompt": "A label says “Take 1/2 tablet daily”. How would you make it safer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Take 0.5 tablet daily",
+              "feedback": "If the point is overlooked, it reads 05 or 5."
+            },
+            {
+              "id": "b",
+              "text": "Take half a tablet daily"
+            },
+            {
+              "id": "c",
+              "text": "Take 1/2 tab by mouth q.d.",
+              "feedback": "This adds a second form that can be misread."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one holds no number that can be misread?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“1/2” has been read as “1 or 2”. In words, there is only one way to read it.",
+          "difficulty": 3.4,
+          "sources": ["ismp-list"]
+        }
+      ]
+    },
+    {
+      "id": "good-label",
+      "type": "text",
+      "title": "Four questions for a label",
+      "body": "A good direction answers four questions: *What* do I do (take, put, breathe in)? *How much?* *Where* does it go? *How often*, or when? For liquids, give the amount in milliliters (mL). Teaspoon and tablespoon are mistaken for each other, and one holds three times as much as the other.",
+      "sources": ["ismp-list"]
+    },
+    {
+      "id": "back",
+      "type": "check",
+      "item": {
+        "id": "back-fills",
+        "type": "numeric",
+        "skills": ["practical.pharma-work.read-prescriptions"],
+        "prompt": "From the last lesson: “Disp 45. Refills 1.” How many tablets can the person get in all?",
+        "answer": 90,
+        "unit": "tablets",
+        "hints": [
+          {
+            "text": "Refills come on top of the first filling.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first filling and 1 refill are 2 fillings. 2 × 45 = 90.",
+        "difficulty": 2.4,
+        "sources": ["read-rx"],
+        "mistakes": [
+          {
+            "answer": 45,
+            "feedback": "This is one filling. One refill comes on top."
+          },
+          {
+            "answer": 46,
+            "feedback": "Multiply the fillings, and do not add."
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Shorthand saves the writer a few seconds. Who carries the risk when it is misread? What would you say to a colleague who types “U” because “everyone here knows what it means”?"
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "You can now read what is wanted. Next, you will work out how many pieces go into the bottle."
+    }
+  ]
+}

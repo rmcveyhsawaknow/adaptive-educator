@@ -20,6 +20,9 @@ export const { library } = validateContent(readContentFolder('content'))
  */
 export const NOT_SIMULATED: Record<string, string[]> = {}
 
+/** What keeps the heat in a beaker of the science lab. */
+const COVERS_OF_A_BEAKER = new Set(['beaker-lid', 'foam-wrap', 'wool-wrap', 'foil-wrap'])
+
 /** A program for each step that asks for one. The check looks at what the robot does, so others are right as well. */
 export const PROGRAMS: Record<string, string> = {
   'see-bug': 'forward right forward',
@@ -338,6 +341,23 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
       if (!pour) return `nobody can fill ${target} now`
       world.perform(pour.id)
     }
+  // A lid or a wrap goes on a beaker at the bench, and comes off before the beaker goes on the hot plate.
+  if (action === 'place' && to && !COVERS_OF_A_BEAKER.has(world.thing(target).equipment ?? '')) {
+    if (world.thing(to).equipment === 'hot-plate')
+      for (const { id, equipment } of world.things) {
+        const cover = world.placeOf(id)
+        if (!COVERS_OF_A_BEAKER.has(equipment ?? '') || cover.at !== 'on' || cover.id !== target) continue
+        if (world.held) world.perform(`put-back:${world.held}`)
+        world.perform(`pick-up:${id}`)
+      }
+  } else if (action === 'place' && to) {
+    const under = world.placeOf(to)
+    if (under.at === 'on' && world.thing(under.id).equipment === 'hot-plate') {
+      if (world.held) world.perform(`put-back:${world.held}`)
+      world.perform(`pick-up:${to}`)
+      world.perform(`put-back:${to}`)
+    }
+  }
   // The balance holds one thing, so what was weighed before comes off first.
   if (action === 'place' && to && world.thing(to).equipment === 'balance') {
     const last = world.things.find(({ id }) => {

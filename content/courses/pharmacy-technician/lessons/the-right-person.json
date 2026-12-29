@@ -1,0 +1,427 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-right-person",
+  "title": "The right person, and the law",
+  "summary": "Hand over a bag safely, and know what only the pharmacist may do.",
+  "skills": ["practical.pharma-work.error-checks"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Same last name",
+      "body": "A woman who felt very sick from cancer treatment came to a pharmacy for a medicine against nausea. She was asked only for her last name. The bag that she got was meant for another person with the same last name. Days later, she was taken to the hospital, seriously ill.\n\nA second question at the counter could have caught the mix-up.",
+      "sources": ["psnet-retail"]
+    },
+    {
+      "id": "two",
+      "type": "text",
+      "title": "Two facts, said by the person",
+      "body": "So ask for **two identifiers**, such as the *full name* and the *date of birth*. A phone number or an address works as well. Let the person *say* them, and compare them with the bag. If you read them out and ask “Is that right?”, a person who is tired or did not hear you well may simply nod.",
+      "sources": ["psnet-retail", "pt-counter"]
+    },
+    {
+      "id": "try-two",
+      "type": "check",
+      "title": "What do you ask?",
+      "item": {
+        "id": "ask-how",
+        "type": "choice",
+        "skills": ["practical.pharma-work.error-checks"],
+        "prompt": "Which question is the safest at the counter?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Are you Mr. Nguyen, born on 4 June?”",
+            "feedback": "Someone may nod without having heard it."
+          },
+          {
+            "id": "b",
+            "text": "“Please tell me your full name and date of birth.”"
+          },
+          {
+            "id": "c",
+            "text": "“What is your last name, and who is your doctor?”",
+            "feedback": "Many people share a last name, and two of them can have the same doctor."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who should say the facts?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The person gives two facts, and you compare both with the bag.",
+        "difficulty": 2.9,
+        "sources": ["pt-counter"]
+      },
+      "others": [
+        {
+          "id": "which-two",
+          "type": "choice",
+          "skills": ["practical.pharma-work.error-checks"],
+          "prompt": "Which two facts are good identifiers?",
+          "options": [
+            {
+              "id": "a",
+              "text": "full name and date of birth"
+            },
+            {
+              "id": "b",
+              "text": "last name and the kind of medicine",
+              "feedback": "Two people with this name could take the same kind."
+            },
+            {
+              "id": "c",
+              "text": "first name and hair color",
+              "feedback": "Neither is on the bag, or it fits many people."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What fits only one person, and is in the records?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Together, they hardly ever fit two people, and both can be compared with the bag.",
+          "difficulty": 2.4,
+          "sources": ["psnet-retail"]
+        },
+        {
+          "id": "birthday-off",
+          "type": "choice",
+          "skills": ["practical.pharma-work.error-checks"],
+          "prompt": "The name fits. The date of birth that the person says is not the one on the bag. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hand it over, because people mix up the numbers of a date all the time.",
+              "feedback": "It may be another person with the same name."
+            },
+            {
+              "id": "b",
+              "text": "Correct the date in the computer, and hand it over.",
+              "feedback": "You would change a record because of a guess."
+            },
+            {
+              "id": "c",
+              "text": "Keep the bag, and find out for whom it is, with the pharmacist."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What if there are two people with this name?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two people with the same name are no rare case. Until both facts agree, the bag stays with you.",
+          "difficulty": 3.4,
+          "sources": ["psnet-retail"]
+        }
+      ]
+    },
+    {
+      "id": "friend",
+      "type": "text",
+      "title": "Privacy at the counter",
+      "body": "May a friend pick up the medicine? In the United States, federal privacy rules allow it. The pharmacist uses professional judgment, and the patient does not have to send a list of names before. Your state or your pharmacy may ask for more, so ask the pharmacist.\n\nWhat you see at work stays at work. Labels and labeled bottles never go into a trash bin that the public can reach. They are destroyed so that nobody can read them.",
+      "sources": ["hhs-pickup", "hhs-trash"]
+    },
+    {
+      "id": "only",
+      "type": "text",
+      "title": "What to leave to the pharmacist",
+      "body": "In a US pharmacy, leave these things to the **pharmacist**:\n\n- judging if a medicine fits the patient: other medicines, illnesses, allergies, dose and length\n- explaining how to take it, what it can cause and what to do after a missed dose\n- deciding about an order that is unclear\n\nThe rules for the US Medicaid program require an *offer* of this talk to each person with Medicaid, or their caregiver, who brings a prescription. In some states, a technician may make the offer. The talk itself is for the pharmacist.\n\nIf a customer asks you “Can I take this with my other pills?”, the right answer is: “The pharmacist will talk with you about that right now.” Even if you think that you know.",
+      "sources": ["cfr-456-705", "bls-tech"]
+    },
+    {
+      "id": "try-only",
+      "type": "check",
+      "title": "Yours or the pharmacist’s?",
+      "item": {
+        "id": "who-answers",
+        "type": "choice",
+        "skills": ["practical.pharma-work.error-checks"],
+        "prompt": "Four customers ask you something. Which question do you pass to the pharmacist?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“When will my order be ready for me to pick up?”",
+            "feedback": "You can look this up yourself."
+          },
+          {
+            "id": "b",
+            "text": "“How much do I have to pay?”",
+            "feedback": "You can look this up yourself."
+          },
+          {
+            "id": "c",
+            "text": "“How many refills are left?”",
+            "feedback": "This is on the order."
+          },
+          {
+            "id": "d",
+            "text": "“May I crush the tablet? It is hard to swallow.”"
+          }
+        ],
+        "answer": "d",
+        "hints": [
+          {
+            "text": "Which one is about the use of a medicine?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Some tablets work wrongly when they are crushed. This is a question about the use of a medicine, so the pharmacist answers it.",
+        "difficulty": 2.9,
+        "sources": ["cfr-456-705"]
+      },
+      "others": [
+        {
+          "id": "missed-dose",
+          "type": "choice",
+          "skills": ["practical.pharma-work.error-checks"],
+          "prompt": "“I forgot my tablet this morning. Should I take two now?” What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Please wait a moment. The pharmacist will talk with you.”"
+            },
+            {
+              "id": "b",
+              "text": "“Yes, take both of them now, and then it evens out.”",
+              "feedback": "For some medicines, a double dose is dangerous."
+            },
+            {
+              "id": "c",
+              "text": "“No, just skip it. That is what I would do.”",
+              "feedback": "That is advice as well, and it can be wrong for this medicine."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is this a question about the use of a medicine?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What to do after a missed dose is part of the pharmacist’s talk with the patient. It depends on the medicine.",
+          "difficulty": 2.4,
+          "sources": ["cfr-456-705"]
+        },
+        {
+          "id": "allergy",
+          "type": "choice",
+          "skills": ["practical.pharma-work.error-checks"],
+          "prompt": "While you pack a bag, the customer says: “By the way, the last one gave me a rash.” What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Write it down for the next visit, and hand over the bag.",
+              "feedback": "It could be an allergy to what is in the bag."
+            },
+            {
+              "id": "b",
+              "text": "Keep the bag, and tell the pharmacist now."
+            },
+            {
+              "id": "c",
+              "text": "Tell them that rashes are common and pass.",
+              "feedback": "You can’t know that, and it is not yours to judge."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the pharmacist check before the bag goes out?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Allergies are one of the things that the pharmacist checks before a medicine is handed out. This is new information, so the check has to be done again.",
+          "difficulty": 3.4,
+          "sources": ["cfr-456-705"]
+        }
+      ]
+    },
+    {
+      "id": "refill-law",
+      "type": "text",
+      "title": "Refills and the law",
+      "body": "Refills have limits as well. In the United States:\n\n- A pharmacy may refill only what the prescriber has allowed.\n- Medicines on **Schedule II** can’t be refilled. Each time needs a new prescription.\n- Those on **Schedules III and IV** may be refilled up to 5 times, and only within 6 months after the order was issued.\n\nStates can be stricter.",
+      "sources": ["usc-353", "cfr-1306-12", "cfr-1306-22"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A Schedule IV medicine was ordered on 10 January with 5 refills. The first filling and 3 refills are used up. On 2 August, the person asks for the next one. May it be refilled?",
+      "work": [
+        "By number: 3 of 5 refills are used. Two are left.",
+        "By time: 6 months after 10 January is 10 July. 2 August is later.",
+        "Both limits count, and one is passed."
+      ],
+      "answer": "No. The prescriber has to issue a new prescription.",
+      "sources": ["cfr-1306-22"]
+    },
+    {
+      "id": "try-law",
+      "type": "check",
+      "title": "Two limits",
+      "item": {
+        "id": "law-two",
+        "type": "choice",
+        "skills": ["practical.pharma-work.error-checks"],
+        "prompt": "A Schedule III medicine was ordered on 1 March with 5 refills. It is 20 May, and all 5 are used up. May it be filled once more?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, because 6 months are not over yet.",
+            "feedback": "The time limit is only one of two."
+          },
+          {
+            "id": "b",
+            "text": "No, because 5 refills are the most."
+          },
+          {
+            "id": "c",
+            "text": "Yes, if the person pays for it without insurance.",
+            "feedback": "The limits have nothing to do with who pays."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "There are two limits. Which one is reached?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The limits are 5 refills *and* 6 months. The first one that is reached counts.",
+        "difficulty": 2.9,
+        "sources": ["cfr-1306-22"]
+      },
+      "others": [
+        {
+          "id": "law-ii",
+          "type": "choice",
+          "skills": ["practical.pharma-work.error-checks"],
+          "prompt": "A person asks for a refill of a Schedule II medicine. What is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Up to 5 refills are allowed.",
+              "feedback": "That is for Schedules III and IV."
+            },
+            {
+              "id": "b",
+              "text": "One refill is allowed in an emergency.",
+              "feedback": "A refill is not allowed for Schedule II."
+            },
+            {
+              "id": "c",
+              "text": "It needs a new prescription each time."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which schedule has the strictest rule?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Federal law forbids refills for Schedule II.",
+          "difficulty": 2.4,
+          "sources": ["cfr-1306-12"]
+        },
+        {
+          "id": "law-time",
+          "type": "choice",
+          "skills": ["practical.pharma-work.error-checks"],
+          "prompt": "Schedule IV, ordered on 15 April with 3 refills. It is 1 November, and no refill has been used. What is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The time limit is over, so none can be filled."
+            },
+            {
+              "id": "b",
+              "text": "All 3 can still be filled, because none has been used.",
+              "feedback": "The order is older than 6 months."
+            },
+            {
+              "id": "c",
+              "text": "Up to 5 can be filled, because the law allows 5.",
+              "feedback": "The prescriber allowed only 3, and the time is over."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Count the months first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 months after 15 April is 15 October. After that, nothing is left to refill.",
+          "difficulty": 3.4,
+          "sources": ["cfr-1306-22"]
+        }
+      ]
+    },
+    {
+      "id": "speak",
+      "type": "text",
+      "title": "When something went wrong",
+      "body": "And if you notice after closing time that something may have gone wrong? Tell the pharmacist *at once*, also if the mistake was yours. The person may not have taken the medicine yet. A pharmacy where people can say “I made a mistake” can fix it, and learn from it."
+    },
+    {
+      "id": "back",
+      "type": "check",
+      "item": {
+        "id": "back-digits",
+        "type": "choice",
+        "skills": ["practical.pharma-work.error-checks"],
+        "prompt": "From the last lesson: the order needs 98765-217-05. The bottle says 98765-271-05. What now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fill it, because the first and the last part agree.",
+            "feedback": "The middle part is the product."
+          },
+          {
+            "id": "b",
+            "text": "Get another bottle. This is another product."
+          },
+          {
+            "id": "c",
+            "text": "Fill it, and write the other code on the label.",
+            "feedback": "Then the label would hide the mix-up."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which part differs?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "217 and 271 are two products.",
+        "difficulty": 2.4,
+        "sources": ["cfr-207-33"]
+      }
+    },
+    {
+      "id": "job",
+      "type": "text",
+      "title": "Work in a pharmacy",
+      "body": "Is this work for you? In the United States, a pharmacy technician had a median pay of \\$45,750 a year in May 2025. The Bureau of Labor Statistics expects 6% more jobs from 2025 to 2035, and about 44,700 openings a year. A projection is not a promise. Most states regulate the job, and some ask for a certificate, so look up the rules where you live.",
+      "sources": ["bls-tech"]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, three orders wait on your counter. You work out the numbers, take the bottles from the shelf and compare the labels. One of the three must not go out."
+    }
+  ]
+}

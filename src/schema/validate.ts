@@ -1155,6 +1155,16 @@ const endsProof = (step: ProcedureStep, from: string | undefined, things: readon
   return touched.some((id) => id !== undefined && things.includes(id))
 }
 
+/** Whether one value can be right for both. */
+function canBothMeet(one: ProcedureStep['check'], other: ProcedureStep['check']): boolean {
+  if (one.type === 'done' || other.type === 'done' || one.property !== other.property) return false
+  const [a, b] = [one, other].map((check) =>
+    check.type === 'range' ? [check.min, check.max] : [check.value, check.value],
+  ) as [[unknown, unknown], [unknown, unknown]]
+  const isNumber = [...a, ...b].every((value) => typeof value === 'number')
+  return isNumber ? Number(a[0]) <= Number(b[1]) && Number(b[0]) <= Number(a[1]) : a[0] === b[0]
+}
+
 /** Checks the ids inside a lab or an in-scene task. */
 function checkProcedure(
   procedure: Pick<Lab, 'materials' | 'stages' | 'hazards'>,
@@ -1288,6 +1298,26 @@ function checkProcedure(
       const reversed =
         first.stage > then.stage ||
         (first.stage === then.stage && first.ordered && first.place >= then.place)
+      if (rule.exact && (then.action !== 'set' || then.check.type === 'done'))
+        report(
+          file,
+          [...path, ...at, 'exact'],
+          `The step "${rule.before}" has to be a set step with a check on a value`,
+        )
+      const tooEarly =
+        rule.exact &&
+        all
+          .slice(0, all.indexOf(first))
+          .find(
+            (one) =>
+              one.action === 'set' && one.target === then.target && canBothMeet(one.check, then.check),
+          )
+      if (tooEarly)
+        report(
+          file,
+          [...path, ...at],
+          `The step "${tooEarly.id}" sets the same as "${rule.before}", and comes before "${rule.step}"`,
+        )
       if (first === then) report(file, [...path, ...at, 'before'], 'A step cannot come before itself')
       else if (reversed)
         report(file, [...path, ...at], `The steps put "${rule.before}" before "${rule.step}"`)
@@ -1300,6 +1330,7 @@ function checkProcedure(
         // The rule also stops the one who does the work again, or takes it apart.
         const isWork = (one: ProcedureStep, i: number) =>
           one.target === then.target &&
+          (!rule.exact || JSON.stringify(one.check) === JSON.stringify(then.check)) &&
           ((one.action === then.action && one.to === then.to) ||
             (PUTTING.includes(then.action) &&
               ['pick-up', 'disconnect'].includes(one.action) &&
