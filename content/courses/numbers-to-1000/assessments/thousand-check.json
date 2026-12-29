@@ -1,0 +1,510 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "thousand-check",
+  "minutes": 12,
+  "title": "Show what you know to 1,000",
+  "summary": "Fifteen questions. You can draw blocks or jumps on paper.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "to-120",
+      "title": "Count and compare",
+      "domains": ["math.place-value.to-120"],
+      "floor": 0.25
+    },
+    {
+      "id": "sums",
+      "title": "Sums by heart",
+      "domains": ["math.operations.sums-by-heart"],
+      "floor": 0.25
+    },
+    {
+      "id": "tens",
+      "title": "Jumps by tens",
+      "domains": ["math.place-value.steps-of-ten"],
+      "floor": 0.25
+    },
+    {
+      "id": "write",
+      "title": "Write big numbers",
+      "domains": ["math.place-value.write-1000"],
+      "floor": 0.25
+    },
+    {
+      "id": "add-sub",
+      "title": "Big sums",
+      "domains": ["math.place-value.sums-within-1000"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "a-after-109",
+      "type": "choice",
+      "skills": ["math.place-value.to-120"],
+      "prompt": "You count: 107, 108, 109. What comes next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "200",
+          "feedback": "That is a much bigger jump. Go one step."
+        },
+        {
+          "id": "b",
+          "text": "1010",
+          "feedback": "Each place gets just one digit."
+        },
+        {
+          "id": "c",
+          "text": "110"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What comes after 9?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "After 9 ones comes a new ten: 110.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "a-write-102",
+      "type": "choice",
+      "skills": ["math.place-value.to-120"],
+      "prompt": "You hear “one hundred two”. How do you write it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "102"
+        },
+        {
+          "id": "b",
+          "text": "1002",
+          "feedback": "Each place gets just one digit."
+        },
+        {
+          "id": "c",
+          "text": "12",
+          "feedback": "That is twelve. Where is the hundred?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many tens are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One hundred, no tens, two ones: 102.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "a-compare-87-91",
+      "type": "choice",
+      "skills": ["math.place-value.to-120"],
+      "prompt": "Which one is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$87 > 91$",
+          "feedback": "Look at the tens: 8 tens and 9 tens."
+        },
+        {
+          "id": "b",
+          "text": "$87 < 91$"
+        },
+        {
+          "id": "c",
+          "text": "$87 = 91$",
+          "feedback": "They have different tens."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at the tens first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "87 has 8 tens. 91 has 9 tens. So 87 is less.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-sum-2-2",
+      "type": "choice",
+      "skills": ["math.operations.sums-by-heart"],
+      "prompt": "What is $4 + 1$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4",
+          "feedback": "Go one step on from 4."
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "feedback": "That is minus. Plus means put together."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What comes after 4?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One more than 4 is 5.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "a-sum-7-6",
+      "type": "choice",
+      "skills": ["math.operations.sums-by-heart"],
+      "prompt": "What is $7 + 6$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "13"
+        },
+        {
+          "id": "b",
+          "text": "12",
+          "feedback": "That is $6 + 6$. Now one more."
+        },
+        {
+          "id": "c",
+          "text": "14",
+          "feedback": "That is $7 + 7$. Now one less."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Use a double.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 and 6 is 12. One more is 13.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "a-minus-14-8",
+      "type": "choice",
+      "skills": ["math.operations.sums-by-heart"],
+      "prompt": "What is $14 - 8$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5",
+          "feedback": "Check it: $8 + 5 = 13$."
+        },
+        {
+          "id": "b",
+          "text": "8",
+          "feedback": "Check it: $8 + 8 = 16$."
+        },
+        {
+          "id": "c",
+          "text": "6"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "8 and what make 14?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8 and 6 make 14. So $14 - 8 = 6$.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-ten-more-56",
+      "type": "choice",
+      "skills": ["math.place-value.steps-of-ten"],
+      "prompt": "What is 10 more than 56?",
+      "options": [
+        {
+          "id": "a",
+          "text": "57",
+          "feedback": "That is one more."
+        },
+        {
+          "id": "b",
+          "text": "46",
+          "feedback": "That is ten less."
+        },
+        {
+          "id": "c",
+          "text": "66"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which digit changes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 tens become 6 tens. The ones stay: 66.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "a-add-49-7",
+      "type": "choice",
+      "skills": ["math.place-value.steps-of-ten"],
+      "prompt": "What is $49 + 7$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "46",
+          "feedback": "You forgot the new ten. 9 and 7 is 16."
+        },
+        {
+          "id": "b",
+          "text": "56"
+        },
+        {
+          "id": "c",
+          "text": "416",
+          "feedback": "Trade ten of the 16 ones for a new ten."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Fill the ten first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "49 and 1 is 50. Then 6 more is 56.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "a-tens-90-60",
+      "type": "choice",
+      "skills": ["math.place-value.steps-of-ten"],
+      "prompt": "$90 - \\square = 30$. Which number goes in the box?",
+      "options": [
+        {
+          "id": "a",
+          "text": "60"
+        },
+        {
+          "id": "b",
+          "text": "120",
+          "feedback": "That is $90 + 30$. Look at the sign."
+        },
+        {
+          "id": "c",
+          "text": "50",
+          "feedback": "$90 - 50$ is 40."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many jumps of ten is it from 30 to 90?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9 tens take away 6 tens is 3 tens. So the number is 60.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-digits-406",
+      "type": "choice",
+      "skills": ["math.place-value.write-1000"],
+      "prompt": "Which number is $400 + 6$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "460",
+          "feedback": "That is $400 + 60$."
+        },
+        {
+          "id": "b",
+          "text": "406"
+        },
+        {
+          "id": "c",
+          "text": "4006",
+          "feedback": "Each place gets just one digit."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Are there any tens?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 hundreds, no tens, 6 ones: 406.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-words-930",
+      "type": "choice",
+      "skills": ["math.place-value.write-1000"],
+      "prompt": "Which number is “nine hundred thirty”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "930"
+        },
+        {
+          "id": "b",
+          "text": "903",
+          "feedback": "That is nine hundred three."
+        },
+        {
+          "id": "c",
+          "text": "913",
+          "feedback": "That is nine hundred thirteen."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Thirty is three tens.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9 hundreds, 3 tens, no ones: 930.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-sum-form-571",
+      "type": "choice",
+      "skills": ["math.place-value.write-1000"],
+      "prompt": "Which sum is 571?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$500 + 17$",
+          "feedback": "That is 517."
+        },
+        {
+          "id": "b",
+          "text": "$50 + 70 + 1$",
+          "feedback": "The 5 stands for hundreds."
+        },
+        {
+          "id": "c",
+          "text": "$1 + 70 + 500$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does each digit stand for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 hundreds, 7 tens, 1 one. You can add them in any order.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "a-hundred-less-790",
+      "type": "choice",
+      "skills": ["math.place-value.sums-within-1000"],
+      "prompt": "What is 100 less than 790?",
+      "options": [
+        {
+          "id": "a",
+          "text": "780",
+          "feedback": "That is ten less."
+        },
+        {
+          "id": "b",
+          "text": "890",
+          "feedback": "That is a hundred more."
+        },
+        {
+          "id": "c",
+          "text": "690"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which digit changes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7 hundreds become 6 hundreds: 690.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-add-527-246",
+      "type": "choice",
+      "skills": ["math.place-value.sums-within-1000"],
+      "prompt": "What is $527 + 246$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "773"
+        },
+        {
+          "id": "b",
+          "text": "763",
+          "feedback": "You forgot the new ten. 7 and 6 is 13."
+        },
+        {
+          "id": "c",
+          "text": "7613",
+          "feedback": "Trade ten of the 13 ones for a new ten."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Start with the ones.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Ones: 13. That is a new ten and 3. Tens: 2 and 4 and 1 is 7. Hundreds: 7. So 773.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-sub-382-156",
+      "type": "choice",
+      "skills": ["math.place-value.sums-within-1000"],
+      "prompt": "What is $382 - 156$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "234",
+          "feedback": "You took 2 from 6. Take 6 ones from 12 ones."
+        },
+        {
+          "id": "b",
+          "text": "226"
+        },
+        {
+          "id": "c",
+          "text": "236",
+          "feedback": "You opened a ten. Now there are just 7 tens."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Are there enough ones? Open a ten.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Open a ten: $12 - 6$ is 6. 7 tens take away 5 tens is 2 tens. 3 take away 1 is 2. So 226.",
+      "difficulty": -1.6
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "jump-by-tens",
+  "title": "Jump by tens",
+  "summary": "Find ten more and ten less in your head.",
+  "skills": ["math.place-value.steps-of-ten"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sum-8-6",
+        "type": "choice",
+        "skills": ["math.operations.sums-by-heart"],
+        "prompt": "What is $8 + 6$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "13",
+            "feedback": "Fill the ten: 8 and 2. Then how many are left of the 6?"
+          },
+          {
+            "id": "b",
+            "text": "14"
+          },
+          {
+            "id": "c",
+            "text": "16",
+            "feedback": "You added 6 to 10. But you start at 8."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Fill the ten first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 and 2 is 10. Then 4 are left. That makes 14.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "One more sheet",
+      "transcript": "You have 47 stickers. You get a new sheet with ten. Do you have to count them all again?"
+    },
+    {
+      "id": "jump",
+      "type": "image",
+      "title": "Ten more",
+      "image": {
+        "src": "media/jump-47.svg",
+        "alt": "A number line. It starts at 47. Three jumps of ten go to 57, 67 and 77."
+      },
+      "body": "No! One more ten: 47, 57. Look at the digits. Just the tens change. The ones stay.",
+      "sources": ["ccss-1nbt"]
+    },
+    {
+      "id": "less",
+      "type": "text",
+      "title": "Ten less",
+      "body": "Ten less works the same way. Ten less than 47 is 37. One ten is gone.",
+      "sources": ["ccss-1nbt"]
+    },
+    {
+      "id": "tens",
+      "type": "image",
+      "title": "Take tens away",
+      "image": {
+        "src": "media/jump-back-90.svg",
+        "alt": "A number line. It starts at 50. Four jumps of ten go to 60, 70, 80 and 90."
+      },
+      "body": "What is $90 - 50$? Go up from 50 to 90. That is four tens. So $90 - 50 = 40$.",
+      "sources": ["ccss-1nbt"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is $35 + 40$?",
+      "work": ["40 is four tens.", "3 tens and 4 tens are 7 tens.", "The 5 ones stay."],
+      "answer": "$35 + 40 = 75$"
+    },
+    {
+      "id": "try-ten",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "ten-more-83",
+        "type": "choice",
+        "skills": ["math.place-value.steps-of-ten"],
+        "prompt": "What is 10 more than 83?",
+        "options": [
+          {
+            "id": "a",
+            "text": "84",
+            "feedback": "That is one more. Add a ten."
+          },
+          {
+            "id": "b",
+            "text": "810",
+            "feedback": "You wrote 8 and then 10. Add one ten to 8 tens."
+          },
+          {
+            "id": "c",
+            "text": "93"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which digit changes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 tens become 9 tens. The ones stay: 93.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "ten-more-20",
+          "type": "choice",
+          "skills": ["math.place-value.steps-of-ten"],
+          "prompt": "What is 10 more than 20?",
+          "options": [
+            {
+              "id": "a",
+              "text": "30"
+            },
+            {
+              "id": "b",
+              "text": "21",
+              "feedback": "That is one more. Add a ten."
+            },
+            {
+              "id": "c",
+              "text": "10",
+              "feedback": "That is ten less."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Count by tens: 10, 20, …",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 tens become 3 tens: 30.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "ten-less-61",
+          "type": "choice",
+          "skills": ["math.place-value.steps-of-ten"],
+          "prompt": "What is 10 less than 61?",
+          "options": [
+            {
+              "id": "a",
+              "text": "60",
+              "feedback": "That is one less. Take away a ten."
+            },
+            {
+              "id": "b",
+              "text": "51"
+            },
+            {
+              "id": "c",
+              "text": "71",
+              "feedback": "That is ten more."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which digit changes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 tens become 5 tens. The ones stay: 51.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "try-tens-away",
+      "type": "check",
+      "title": "Take tens away",
+      "item": {
+        "id": "tens-80-30",
+        "type": "choice",
+        "skills": ["math.place-value.steps-of-ten"],
+        "prompt": "What is $80 - 30$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "50"
+          },
+          {
+            "id": "b",
+            "text": "77",
+            "feedback": "You took away 3 ones. 30 is three tens."
+          },
+          {
+            "id": "c",
+            "text": "40",
+            "feedback": "Count the jumps back: 70, 60, …"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of $8 - 3$.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 tens take away 3 tens is 5 tens: 50.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "tens-50-10",
+          "type": "choice",
+          "skills": ["math.place-value.steps-of-ten"],
+          "prompt": "What is $50 - 10$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "49",
+              "feedback": "That is one less. Take away a ten."
+            },
+            {
+              "id": "b",
+              "text": "60",
+              "feedback": "That is ten more."
+            },
+            {
+              "id": "c",
+              "text": "40"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Think of $5 - 1$.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 tens take away 1 ten is 4 tens: 40.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "tens-70-missing",
+          "type": "choice",
+          "skills": ["math.place-value.steps-of-ten"],
+          "prompt": "$70 - \\square = 20$. Which number goes in the box?",
+          "options": [
+            {
+              "id": "a",
+              "text": "90",
+              "feedback": "That is $70 + 20$. Look at the sign."
+            },
+            {
+              "id": "b",
+              "text": "50"
+            },
+            {
+              "id": "c",
+              "text": "40",
+              "feedback": "$70 - 40$ is 30."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many jumps of ten is it from 20 to 70?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "7 tens take away 5 tens is 2 tens. So the number is 50.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You add ten to 47. Why do the ones not change? Say your own answer first. Then read on.",
+      "work": [
+        "Ten is one long block. There are no small blocks with it.",
+        "So you have the same 7 small blocks as before."
+      ],
+      "answer": "You only add to the tens."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Say a number. Someone at home says ten more. Then swap."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you add ones and make a new ten."
+    }
+  ]
+}
