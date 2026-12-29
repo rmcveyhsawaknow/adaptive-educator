@@ -1,0 +1,567 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "world-check",
+  "minutes": 20,
+  "title": "Show what you can do",
+  "summary": "Fifteen questions about skills and tools, helpers with money, prices, side effects, and trade.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "work",
+      "title": "Learn more, make more",
+      "domains": ["social-studies.economics.skills-and-tools"],
+      "floor": 0.25
+    },
+    {
+      "id": "helpers",
+      "title": "Helpers with money",
+      "domains": ["social-studies.economics.money-helpers"],
+      "floor": 0.25
+    },
+    {
+      "id": "prices",
+      "title": "Prices and jobs",
+      "domains": ["social-studies.economics.prices-and-jobs"],
+      "floor": 0.25
+    },
+    {
+      "id": "effects",
+      "title": "Costs and benefits for others",
+      "domains": ["social-studies.economics.side-effects"],
+      "floor": 0.25
+    },
+    {
+      "id": "links",
+      "title": "A linked world",
+      "domains": ["social-studies.economics.linked-countries"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-skill",
+      "type": "choice",
+      "skills": ["social-studies.economics.skills-and-tools"],
+      "prompt": "A nurse learns to use a new machine. Which of these is her new **skill**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the machine that she now uses",
+          "feedback": "You can touch a machine."
+        },
+        {
+          "id": "b",
+          "text": "knowing how to use it"
+        },
+        {
+          "id": "c",
+          "text": "the hospital",
+          "feedback": "That is a place."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one goes home with her in her head?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A skill is what a person knows and can do.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-tools",
+      "type": "choice",
+      "skills": ["social-studies.economics.skills-and-tools"],
+      "prompt": "Last year Nii dug 10 meters of ditch a day with a shovel. Now he digs 60 in the same hours with a digging machine. What made the **difference**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a better tool"
+        },
+        {
+          "id": "b",
+          "text": "more hours of work",
+          "feedback": "Read about the hours again."
+        },
+        {
+          "id": "c",
+          "text": "softer rain",
+          "feedback": "Does the text tell about rain?"
+        },
+        {
+          "id": "d",
+          "text": "a longer shovel",
+          "feedback": "Does he still use a shovel?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is new this year?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The hours are the same. The machine makes the difference.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-invest",
+      "type": "choice",
+      "skills": ["social-studies.economics.skills-and-tools"],
+      "prompt": "A course costs 300 cedis. After it, Abla earns 25 cedis more each week. After how many weeks has it paid for itself?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 weeks",
+          "feedback": "3 × 25 = 75. Is that enough?"
+        },
+        {
+          "id": "b",
+          "text": "25 weeks",
+          "feedback": "25 is what she earns more each week."
+        },
+        {
+          "id": "c",
+          "text": "12 weeks"
+        },
+        {
+          "id": "d",
+          "text": "300 weeks",
+          "feedback": "300 is what the course costs."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many times does 25 go into 300?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 × 25 = 300.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-union",
+      "type": "choice",
+      "skills": ["social-studies.economics.money-helpers"],
+      "prompt": "A **credit union** earned more than it needed this year. Where does the money go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "back to its members, for example as lower fees"
+        },
+        {
+          "id": "b",
+          "text": "to the mayor of the town and the town hall",
+          "feedback": "Does a credit union belong to the town?"
+        },
+        {
+          "id": "c",
+          "text": "to the largest bank in the country",
+          "feedback": "Does it belong to a bank?"
+        },
+        {
+          "id": "d",
+          "text": "to the company that insures its house",
+          "feedback": "What does an insurance company do?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who owns a credit union?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It belongs to its members, so they get the money back in some way.",
+      "difficulty": 0,
+      "sources": ["ncua"]
+    },
+    {
+      "id": "check-which-helper",
+      "type": "choice",
+      "skills": ["social-studies.economics.money-helpers"],
+      "prompt": "Rosa wants help with the cost if her bike gets stolen. What is made for this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a savings account",
+          "feedback": "That is only her own money. What if she has not saved enough yet?"
+        },
+        {
+          "id": "b",
+          "text": "insurance"
+        },
+        {
+          "id": "c",
+          "text": "a loan",
+          "feedback": "Would she not have to pay it back?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one helps if something goes wrong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She pays a premium, and if a theft is covered, the company pays.",
+      "difficulty": -0.5,
+      "sources": ["naic"]
+    },
+    {
+      "id": "check-bank-does",
+      "type": "choice",
+      "skills": ["social-studies.economics.money-helpers"],
+      "prompt": "How can a bank **lend** money to one person that another person has saved?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It prints new bills in the back room.",
+          "feedback": "May a bank do that?"
+        },
+        {
+          "id": "b",
+          "text": "It waits until the first person has forgotten the money.",
+          "feedback": "Would you trust such a bank?"
+        },
+        {
+          "id": "c",
+          "text": "It keeps some of the savings ready and lends out a part."
+        },
+        {
+          "id": "d",
+          "text": "It takes the money and never gives it back.",
+          "feedback": "Would people still bring their savings?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Do all people want their money on the same day?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Not all people want their savings on the same day. So a part can be lent.",
+      "difficulty": 0.5,
+      "sources": ["imf-banks"]
+    },
+    {
+      "id": "check-inflation",
+      "type": "choice",
+      "skills": ["social-studies.economics.prices-and-jobs"],
+      "prompt": "What does **inflation** do to the 20 cedis in your drawer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They turn into 21 cedis.",
+          "feedback": "Does money in a drawer grow?"
+        },
+        {
+          "id": "b",
+          "text": "They buy less than before."
+        },
+        {
+          "id": "c",
+          "text": "They buy more than before.",
+          "feedback": "That would be deflation."
+        },
+        {
+          "id": "d",
+          "text": "Nothing, since prices stay the same.",
+          "feedback": "Do prices stay the same in inflation?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to prices?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Prices rise, but your 20 cedis stay 20 cedis.",
+      "difficulty": 0,
+      "sources": ["stl-inflation"]
+    },
+    {
+      "id": "check-unemployed",
+      "type": "choice",
+      "skills": ["social-studies.economics.prices-and-jobs"],
+      "prompt": "Who is **unemployed**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ben, who lost his job and looks for a new one"
+        },
+        {
+          "id": "b",
+          "text": "Lia, who works at night",
+          "feedback": "Does she have a job?"
+        },
+        {
+          "id": "c",
+          "text": "Tom, who is five years old and plays all day",
+          "feedback": "Is he looking for a job?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "No job, able to work, and looking.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He has no job and is looking for one.",
+      "difficulty": -0.5,
+      "sources": ["bls-unemp"]
+    },
+    {
+      "id": "check-chain",
+      "type": "choice",
+      "skills": ["social-studies.economics.prices-and-jobs"],
+      "prompt": "A large factory closes, and 500 people lose their jobs. What is most likely to happen to the small shops nearby?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They sell more, because people have more time to go shopping.",
+          "feedback": "Do people without pay spend more?"
+        },
+        {
+          "id": "b",
+          "text": "Nothing, because they did not close.",
+          "feedback": "Who were their customers?"
+        },
+        {
+          "id": "c",
+          "text": "They sell less, because many customers have less money."
+        },
+        {
+          "id": "d",
+          "text": "They sell more, because prices always rise then.",
+          "feedback": "Does a closed factory make prices rise?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do people do when they have less money?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People who lose their pay buy less. So the shops feel it, too.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-ext-cost",
+      "type": "choice",
+      "skills": ["social-studies.economics.side-effects"],
+      "prompt": "A restaurant burns wood in its oven. The smoke drifts into the school next door. What is the smoke for the school?",
+      "options": [
+        {
+          "id": "a",
+          "text": "an external benefit",
+          "feedback": "Is smoke good for the children?"
+        },
+        {
+          "id": "b",
+          "text": "a price",
+          "feedback": "Does the school buy anything?"
+        },
+        {
+          "id": "c",
+          "text": "a premium",
+          "feedback": "That is for insurance."
+        },
+        {
+          "id": "d",
+          "text": "an external cost"
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Good or bad? And is the school part of the trade?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The school neither cooks nor eats there, but it has the smoke.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-ext-both",
+      "type": "multi",
+      "skills": ["social-studies.economics.side-effects"],
+      "prompt": "A company builds a train line. Which are **external benefits**, good for people who do **not** use the train? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "There are fewer cars, so the air is cleaner for all."
+        },
+        {
+          "id": "b",
+          "text": "Travelers get to work faster.",
+          "feedback": "They use the train, and they pay for it."
+        },
+        {
+          "id": "c",
+          "text": "A family that never takes the train has a quieter street."
+        },
+        {
+          "id": "d",
+          "text": "The company sells many tickets.",
+          "feedback": "The company is part of the trade."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Who gets something good without a ticket?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The cleaner air and the quiet reach people who bought no ticket.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-ext-school",
+      "type": "choice",
+      "skills": ["social-studies.economics.side-effects"],
+      "prompt": "Why do many countries help to pay for schools?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Schools are cheap to build and to keep.",
+          "feedback": "Is that a reason to help?"
+        },
+        {
+          "id": "b",
+          "text": "When people learn, others gain, too."
+        },
+        {
+          "id": "c",
+          "text": "Children are good at saving money.",
+          "feedback": "Is that the reason?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who gains when you learn to read?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People who learn can do more for others. That is an external benefit.",
+      "difficulty": -0.5,
+      "sources": ["fed-ext"]
+    },
+    {
+      "id": "check-link",
+      "type": "choice",
+      "skills": ["social-studies.economics.linked-countries"],
+      "prompt": "A car is built in Mexico with parts from five countries. One of them stops sending parts. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The other four countries stop, too.",
+          "feedback": "Why should they?"
+        },
+        {
+          "id": "b",
+          "text": "The car cannot be finished."
+        },
+        {
+          "id": "c",
+          "text": "The car gets bigger.",
+          "feedback": "Would a missing part do that?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What if one part is missing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The factory depends on each of the five countries.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-gain",
+      "type": "choice",
+      "skills": ["social-studies.economics.linked-countries"],
+      "prompt": "Country A starts to buy rice from country B, where rice is cheaper. Who in country A **gains** first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "rice farmers in A",
+          "feedback": "They now have to compete with cheaper rice."
+        },
+        {
+          "id": "b",
+          "text": "people who sell rice machines to farmers in A",
+          "feedback": "What happens if farmers in A plant less?"
+        },
+        {
+          "id": "c",
+          "text": "families in A who buy rice"
+        },
+        {
+          "id": "d",
+          "text": "nobody at all",
+          "feedback": "Who pays less now?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who pays less now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They pay less for their rice.",
+      "difficulty": 0,
+      "sources": ["stl-trade"]
+    },
+    {
+      "id": "check-help-losers",
+      "type": "choice",
+      "skills": ["social-studies.economics.linked-countries"],
+      "prompt": "Trade makes many things cheaper. But a shirt factory closes, and 80 workers lose their jobs. Which plan helps the **workers** most, and keeps the trade?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell them that shirts are cheaper now.",
+          "feedback": "Does that bring them work?"
+        },
+        {
+          "id": "b",
+          "text": "Stop all ships for ever.",
+          "feedback": "Does that keep the trade?"
+        },
+        {
+          "id": "c",
+          "text": "Pay for classes in which they learn a new trade."
+        },
+        {
+          "id": "d",
+          "text": "Build a statue of the factory.",
+          "feedback": "Does that bring them work?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do they need to find new work?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With new skills they can find other work.",
+      "difficulty": 0.5,
+      "sources": ["stl-trade"]
+    }
+  ]
+}

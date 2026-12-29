@@ -1,0 +1,235 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "your-word-book",
+  "minutes": 12,
+  "title": "Your word book",
+  "summary": "Build a word from its parts, find opposites, and put words in order.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "ela.vocabulary.known-parts",
+    "ela.vocabulary.shades",
+    "ela.vocabulary.signal-words",
+    "ela.vocabulary.word-relations"
+  ],
+  "difficulty": -0.6,
+  "goal": "Fill a page of your word book. On the rack “Word,” build a word that means **cannot be used again**: lay its parts from left to right. Use four parts. The “e” of “use” falls out, so its part is “us.” On the tray “Opposites of scarce,” put the two words that mean the opposite of *scarce*. On the rack “Weak to strong,” lay the three words for fear, the weakest first. On the rack “Signal,” build two sentences in which the second is the **result** of the first. Cards that do not fit stay on the table.",
+  "materials": [
+    {
+      "id": "word-rack",
+      "name": "Rack “Word”",
+      "equipment": "row"
+    },
+    {
+      "id": "able",
+      "name": "Part “able”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "re",
+      "name": "Part “re”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "less",
+      "name": "Part “less”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "un",
+      "name": "Part “un”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "us",
+      "name": "Part “us”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "pre",
+      "name": "Part “pre”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "opposites",
+      "name": "Tray “Opposites of scarce”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "plentiful",
+      "name": "Word “plentiful”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "rare",
+      "name": "Word “rare”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "abundant",
+      "name": "Word “abundant”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "missing",
+      "name": "Word “missing”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "strong-rack",
+      "name": "Rack “Weak to strong”",
+      "equipment": "row"
+    },
+    {
+      "id": "terrified",
+      "name": "Word “terrified”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "uneasy",
+      "name": "Word “uneasy”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "scared",
+      "name": "Word “scared”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "signal-rack",
+      "name": "Rack “Signal”",
+      "equipment": "row"
+    },
+    {
+      "id": "however",
+      "name": "Words “However,”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "stuck",
+      "name": "Words “the truck got stuck.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "mud",
+      "name": "Words “It had rained all night.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "result",
+      "name": "Words “As a result,”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "build",
+      "title": "Build a word",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "lay-word",
+          "instruction": "On the rack “Word,” build a word that means “cannot be used again.” Use four parts. The “e” of “use” falls out, so its part is “us.” Then check.",
+          "action": "set",
+          "target": "word-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "un-re-us-able"
+          },
+          "hint": "“Not” comes first. Then “again.”",
+          "feedback": "Which part means “not”? Which one means “again”? Which one means “can be done”? Put “us” in front of the last one."
+        }
+      ]
+    },
+    {
+      "id": "relate",
+      "title": "Opposites and shades",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-plentiful",
+          "instruction": "*Scarce* means “hard to get, because there is little.” One word has “plenty” in it. Put it on the tray.",
+          "action": "place",
+          "target": "plentiful",
+          "to": "opposites",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Plenty of food is a lot of food.",
+          "feedback": "*Scarce* means that there is little of something. Which card says that there is a lot?",
+          "stays": true,
+          "find": true
+        },
+        {
+          "id": "put-abundant",
+          "instruction": "One more word means the opposite of *scarce*. Use what you know about the others to find it, and put it on the tray.",
+          "action": "place",
+          "target": "abundant",
+          "to": "opposites",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Two of the cards that are left tell about things that are hard to find.",
+          "feedback": "*Scarce* means that there is little of something. Which card says that there is a lot?",
+          "stays": true,
+          "find": true
+        },
+        {
+          "id": "lay-strong",
+          "instruction": "On the rack “Weak to strong,” lay the three words for fear. The weakest comes first. Then check.",
+          "action": "set",
+          "target": "strong-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "uneasy-scared-terrified"
+          },
+          "hint": "Which one would you be in a very bad storm? That one comes last.",
+          "feedback": "The weakest stands on the left. It means that something does not feel quite right."
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "title": "Point the way",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "lay-signal",
+          "instruction": "On the rack “Signal,” lay the rain first. Then lay a signal word for a **result**, and then what came of the rain. Then check.",
+          "action": "set",
+          "target": "signal-rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "mud-result-stuck"
+          },
+          "hint": "Did the truck get stuck because of the rain?",
+          "feedback": "First comes the rain. The truck is what came of it. Which card shows a result?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "passScore": 0.7,
+    "targetMinutes": 12
+  },
+  "sources": ["ccss-l3", "ccss-l4", "ccss-l5"]
+}

@@ -1,0 +1,171 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "measure-and-mark",
+  "title": "Measure and mark",
+  "summary": "Measure to a quarter inch, and show the lengths on a line plot.",
+  "skills": ["math.data.quarter-inch-plots"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-two",
+        "type": "numeric",
+        "skills": ["math.data.graph-stories"],
+        "prompt": "A graph shows 20 red kites, 15 blue ones, and 25 green ones. How many more red and blue kites **together** are there than green ones?",
+        "answer": 10,
+        "unit": "kites",
+        "hints": [
+          {
+            "text": "First add red and blue.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "20 + 15 = 35. 35 − 25 = 10.",
+        "difficulty": -1.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "More than 2, less than 3",
+      "image": {
+        "src": "media/ruler-quarter.svg",
+        "alt": "A green strip above a ruler. The ruler has four parts in each inch. The strip ends at the third mark after 2."
+      },
+      "body": "Mateo found seed pods under a tree. How long is this one? It is more than 2 inches and less than 3."
+    },
+    {
+      "id": "quarter",
+      "type": "text",
+      "title": "Four parts in an inch",
+      "body": "Between 2 and 3, the ruler has four equal parts. Each one is a **quarter** of an inch, or $\\frac{1}{4}$ inch. This pod reaches the third mark: $2\\frac{3}{4}$ inches. The middle mark is $\\frac{2}{4}$, and that is the same as $\\frac{1}{2}$.",
+      "sources": ["ccss-3md"]
+    },
+    {
+      "id": "plot",
+      "type": "image",
+      "title": "One X for each",
+      "image": {
+        "src": "media/seed-plot.svg",
+        "alt": "Line plot of seed pods in inches. 1 at 2, 3 at 2 and one fourth, 2 at 2 and a half, none at 2 and three fourths, 1 at 3."
+      },
+      "body": "A **line plot** shows how often each length comes up. Luz measured seven *other* pods. Make one X for each, above its length. Three pods are $2\\frac{1}{4}$ inches long. Keep the place for $2\\frac{3}{4}$, even if it is empty. We made up the numbers.",
+      "sources": ["ccss-3md"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How many pods are longer than $2\\frac{1}{4}$ inches?",
+      "work": ["At $2\\frac{1}{2}$: 2 pods.", "At $2\\frac{3}{4}$: none.", "At 3: 1 pod."],
+      "answer": "2 + 0 + 1 = 3 pods"
+    },
+    {
+      "id": "try-measure",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "strip-length",
+        "type": "choice",
+        "skills": ["math.data.quarter-inch-plots"],
+        "prompt": "How long is the green strip?",
+        "image": {
+          "src": "media/ruler-half.svg",
+          "alt": "A green strip above a ruler. Each inch has four parts. The strip ends at the second mark after 3."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "3 inches",
+            "feedback": "It goes on after the 3."
+          },
+          {
+            "id": "b",
+            "text": "$3\\frac{1}{4}$ inches",
+            "feedback": "Count the marks after 3. Is it the first one?"
+          },
+          {
+            "id": "c",
+            "text": "$3\\frac{1}{2}$ inches"
+          },
+          {
+            "id": "d",
+            "text": "$2\\frac{1}{2}$ inches",
+            "feedback": "Which whole number did it pass last?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which number did it pass? How many small parts come after that?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It ends at the second of four parts after 3. $\\frac{2}{4}$ is the same as $\\frac{1}{2}$.",
+        "difficulty": -1.3
+      },
+      "others": [
+        {
+          "id": "count-x",
+          "type": "numeric",
+          "skills": ["math.data.quarter-inch-plots"],
+          "prompt": "Look at the line plot of the ribbons. How many ribbons are **3 inches** long?",
+          "image": {
+            "src": "media/ribbon-plot.svg",
+            "alt": "Line plot of ribbons in inches. 2 at 3, 1 at 3 and one fourth, 4 at 3 and a half, 1 at 3 and three fourths, none at 4."
+          },
+          "answer": 2,
+          "unit": "ribbons",
+          "hints": [
+            {
+              "text": "Count the X marks above the 3.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There are 2 X marks above 3.",
+          "difficulty": -1.8
+        },
+        {
+          "id": "shorter-than",
+          "type": "numeric",
+          "skills": ["math.data.quarter-inch-plots"],
+          "prompt": "How many ribbons are **shorter** than $3\\frac{1}{2}$ inches?",
+          "image": {
+            "src": "media/ribbon-plot.svg",
+            "alt": "Line plot of ribbons in inches. 2 at 3, 1 at 3 and one fourth, 4 at 3 and a half, 1 at 3 and three fourths, none at 4."
+          },
+          "answer": 3,
+          "unit": "ribbons",
+          "hints": [
+            {
+              "text": "Which lengths are on the left of $3\\frac{1}{2}$?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 ribbons at 3 inches and 1 at $3\\frac{1}{4}$ inches. 2 + 1 = 3.",
+          "difficulty": -0.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Measure your own",
+      "problem": "Measure five pencils or crayons to the nearest quarter inch. Draw a line plot. No ruler? Use these lengths: 3, $3\\frac{1}{4}$, $3\\frac{1}{4}$, 4, $3\\frac{1}{4}$. What do you see?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Write all quarters on the line, from the shortest to the longest.", "Make one X for each."],
+      "answer": "“Most of my crayons are $3\\frac{1}{4}$ inches long. Only one is 4 inches. Nothing is at $3\\frac{1}{2}$ or $3\\frac{3}{4}$.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you make graphs of your own. Then you show what you can do."
+    }
+  ]
+}
