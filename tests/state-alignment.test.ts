@@ -16,7 +16,7 @@ const QUESTIONS = {
 const ROLES = Object.keys(QUESTIONS) as (keyof typeof QUESTIONS)[]
 
 const text = z.string().trim().min(1)
-const place = z.string().regex(/^(course|(lessons|labs|assessments|media)\/[^#]+)(#.+)?$/)
+const place = z.string().regex(/^(course|(lessons|examples|labs|assessments|media)\/[^#]+)(#.+)?$/)
 const places = z.array(place)
 const grades = z.array(z.number().int().min(0).max(12)).min(1)
 const compared = z.strictObject({ state: z.string().length(2), url: z.url(), note: text })
