@@ -1,0 +1,273 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "three-waves-one-cable",
+  "title": "Three waves, one cable",
+  "summary": "See how three phases work together, and find the voltage between two wires.",
+  "skills": ["engineering.electrical.three-phase"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 21,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-loss",
+        "type": "numeric",
+        "skills": ["engineering.electrical.transformers"],
+        "prompt": "A transformer loses 60 W in its core, and 540 W in the copper at full load. How many watts does it lose in all at one third of the load?",
+        "answer": 120,
+        "unit": "W",
+        "hints": [
+          {
+            "text": "The copper loss goes with the square of the load.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Copper: $540 \\div 9 = 60$ W. Core: 60 W. Together 120 W.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 200,
+            "feedback": "This is a third of everything."
+          },
+          {
+            "answer": 240,
+            "feedback": "The copper loss falls to a ninth."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Always three",
+      "body": "Look up at a power line. The wires hang in groups of *three*. But a lamp needs two, one there and one back. Where is the way back?"
+    },
+    {
+      "id": "waves-pic",
+      "type": "image",
+      "title": "A, B and C",
+      "image": {
+        "src": "media/waves.svg",
+        "alt": "Three equal waves, A, B and C, over two turns. B follows A by 120 degrees, a third of a turn, and C follows B by the same. At any moment, they add up to zero."
+      },
+      "body": "A power station makes three voltages at once. They are equally large, but each one lags the one before by a third of a turn, or 120°. Each is a **phase**. Look at any moment in the picture, and add the three. The sum is always zero! So if three equal loads are connected to them, the three currents add up to zero, too. The way back would carry nothing, and you can leave it out.",
+      "sources": ["utah"]
+    },
+    {
+      "id": "smooth",
+      "type": "text",
+      "title": "Power that does not pulse",
+      "body": "There is a second gift. The power of one phase drops to zero twice in each turn. A lamp does not care, but a motor would shake. With three equal phases, one is always strong while another is weak. Together, their power is the same at each moment. So large motors run smoothly.",
+      "sources": ["utah"]
+    },
+    {
+      "id": "try-neutral",
+      "type": "check",
+      "title": "Cut the wire",
+      "item": {
+        "id": "neutral-cut",
+        "type": "choice",
+        "skills": ["engineering.electrical.three-phase"],
+        "prompt": "Three equal heaters are connected to the three phases. A fourth wire, the **neutral**, joins their common middle to the source. Somebody cuts it. What happens to the heaters?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing."
+          },
+          {
+            "id": "b",
+            "text": "They go off, because the way back is gone.",
+            "feedback": "The three currents are each other’s way back."
+          },
+          {
+            "id": "c",
+            "text": "They get hotter, because less is lost in the wires.",
+            "feedback": "No current was in this wire before."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How much current does the neutral carry?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With three equal loads, the neutral carries no current. So it is not missed.",
+        "difficulty": 3.2,
+        "sources": ["utah"]
+      },
+      "others": [
+        {
+          "id": "neutral-time",
+          "type": "numeric",
+          "skills": ["engineering.electrical.three-phase"],
+          "prompt": "One turn of a 60 Hz voltage takes 16.7 ms. How many milliseconds after phase A does phase B reach its peak?",
+          "answer": 5.57,
+          "unit": "ms",
+          "hints": [
+            {
+              "text": "120° is a third of a turn.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A third of a turn: $16.7 \\div 3 = 5.57$ ms.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 8.35,
+              "feedback": "This is half a turn."
+            },
+            {
+              "answer": 16.7,
+              "feedback": "This is a whole turn."
+            }
+          ],
+          "tolerance": 0.05
+        },
+        {
+          "id": "neutral-one",
+          "type": "numeric",
+          "skills": ["engineering.electrical.three-phase"],
+          "prompt": "Three equal heaters take 10 A each. They are connected to three phases with a neutral. One of them burns out. How many amperes flow in the neutral now?",
+          "answer": 10,
+          "unit": "A",
+          "hints": [
+            {
+              "text": "Before, all three added up to zero. Take one away.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With all three, the sum was zero. Without one of them, the other two add up to just as much as the missing one: 10 A.",
+          "difficulty": 3.7,
+          "sources": ["utah"],
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "The two currents do not peak at the same time."
+            },
+            {
+              "answer": 0,
+              "feedback": "The loads are not equal any more."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "root-three",
+      "type": "math",
+      "title": "Why the odd factor?",
+      "tex": "V_{\\text{wires}} = \\sqrt{3} \\; V_{\\text{neutral}}",
+      "spoken": "The voltage between two wires equals the square root of three times the voltage from one wire to the neutral.",
+      "body": "Two phases do not peak together. So between two wires you do not get twice the voltage of one phase, but only $\\sqrt{3} = 1.73$ times. The number on a motor or on a line is always the voltage *between two wires*, unless it says something else.",
+      "sources": ["utah"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In a building, there are 120 V between each phase and the neutral. What is there between two phases? And in a factory with 480 V between two phases, what is there to the neutral?",
+      "work": ["$120 \\times 1.73 = 208$ V.", "$480 \\div 1.73 = 277$ V."],
+      "answer": "208 V and 277 V. Both pairs are common in the United States."
+    },
+    {
+      "id": "try-root",
+      "type": "check",
+      "title": "Between two wires",
+      "item": {
+        "id": "root-find",
+        "type": "numeric",
+        "skills": ["engineering.electrical.three-phase"],
+        "prompt": "In a line, there are 8.0 kV from each wire to the neutral. How many kilovolts are there between two wires? Round to one decimal place.",
+        "answer": 13.9,
+        "unit": "kV",
+        "hints": [
+          {
+            "text": "Which of the two is larger?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$8.0 \\times 1.73 = 13.9$ kV.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 16,
+            "feedback": "The phases do not peak at the same time."
+          },
+          {
+            "answer": 4.6,
+            "feedback": "Between two wires, there is more, not less."
+          }
+        ],
+        "tolerance": 0.1
+      },
+      "others": [
+        {
+          "id": "root-label",
+          "type": "choice",
+          "skills": ["engineering.electrical.three-phase"],
+          "prompt": "A motor is marked “480 V, three-phase”. Where do you measure these 480 V?",
+          "options": [
+            {
+              "id": "a",
+              "text": "between any two of its three wires"
+            },
+            {
+              "id": "b",
+              "text": "between one wire and the ground",
+              "feedback": "There you would find about 277 V."
+            },
+            {
+              "id": "c",
+              "text": "across all three wires at once",
+              "feedback": "A voltage lies between two points."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the last section say about numbers on motors?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "On three-phase machines, the voltage between two wires is given.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "root-power",
+          "type": "numeric",
+          "skills": ["engineering.electrical.three-phase"],
+          "prompt": "Three heaters of 10 Ω each are connected between the three phases and the neutral. There are 480 V between two wires. How many kilowatts do the three take together? Round to whole kilowatts.",
+          "answer": 23,
+          "unit": "kW",
+          "hints": [
+            {
+              "text": "Which voltage does each heater get?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each gets 277 V and takes $277^2 \\div 10 = 7{,}670$ W. Three of them take 23 kW.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 69,
+              "feedback": "You used 480 V for each heater."
+            },
+            {
+              "answer": 7.7,
+              "feedback": "This is one heater."
+            }
+          ],
+          "tolerance": 0.1
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Star or delta”. The same three coils can take three times the power, if you join them in another way."
+    }
+  ]
+}
