@@ -59,8 +59,8 @@ const FLOWS: Record<string, number> = {
 const HEAD: Record<string, number> = {
   sunlight: 0.0125,
   reflected: 0.0125,
-  'heat-up': 0.0125,
-  'heat-back': 0.0125,
+  'heat-up': 0.0155,
+  'heat-back': 0.0155,
   'heat-out': 0.0155,
   'warm-water': 0.0078,
   'cold-water': 0.0078,
@@ -111,6 +111,7 @@ export function build(tier: Tier): StudySource {
     const east = FACE + 30 + i * 60
     for (const side of [1, -1]) {
       wind([26 * side, east + 12], [8 * side, east - 16])
+      if (i % 2) wind([80 * side, east + 16], [64 * side, east - 14])
       wind([34 * side, east - 16], [54 * side, east + 18])
     }
   }

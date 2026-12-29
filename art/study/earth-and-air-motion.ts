@@ -91,14 +91,15 @@ const straight = (a: Spot, b: Spot, heads: number, z: number): Way => ({
 const radial = (angle: number, from: number, to: number, heads: number, z: number) =>
   straight([from * cos(angle), from * sin(angle)], [to * cos(angle), to * sin(angle)], heads, z)
 
-/** Ten rays of sunlight, each for a tenth: five reach the ground, two end in the air, three turn back. */
+/** Ten rays of sunlight, each for a tenth: five reach the ground, two end in the air, three turn back. The third
+ * one meets the dry, bright ground of Australia. */
 export const RAYS = [
   'ground',
   'cloud',
-  'air',
-  'ground',
-  'ground',
   'bright-ground',
+  'ground',
+  'ground',
+  'air',
   'ground',
   'air',
   'cloud',

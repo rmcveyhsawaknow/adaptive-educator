@@ -96,7 +96,7 @@
       "about": "A green band in the stratosphere. Its gas, ozone, takes in ultraviolet light from the Sun. That warms the layer, and protects life.",
       "layer": "outside",
       "group": "air",
-      "sources": ["layers"]
+      "sources": ["layers", "ozone"]
     },
     {
       "id": "mesosphere",
@@ -141,7 +141,7 @@
     {
       "id": "heat-back",
       "name": "Heat sent back down",
-      "about": "Orange arrows. Greenhouse gases and clouds take in the infrared, and send much of it back to the ground.",
+      "about": "Orange arrows. Greenhouse gases in the air take in the infrared, and send much of it back to the ground.",
       "layer": "outside",
       "group": "energy",
       "sources": ["greenhouse"]
@@ -157,10 +157,10 @@
     {
       "id": "winds",
       "name": "Winds at the ground",
-      "about": "Pale arrows on the globe. Because the Earth turns, they bend to the side.",
+      "about": "Pale arrows on the globe. Because the Earth turns, they bend to the right in the north, and to the left in the south.",
       "layer": "shell",
       "group": "flows",
-      "sources": ["cells"]
+      "sources": ["trades"]
     },
     {
       "id": "tropical-cells",
@@ -168,7 +168,7 @@
       "about": "Orange loops, one on each side of the equator. Air rises near the equator and sinks near 30 degrees. Also called Hadley cells.",
       "layer": "outside",
       "group": "flows",
-      "sources": ["cells"]
+      "sources": ["cells", "trades"]
     },
     {
       "id": "middle-cells",
@@ -215,7 +215,7 @@
     {
       "id": "trap",
       "name": "The air sends heat back",
-      "body": "The warm ground sends out infrared. Greenhouse gases and clouds take most of it in, and send much of it back down. So the ground gets warmer than sunlight alone would make it.",
+      "body": "The warm ground sends out infrared. Greenhouse gases take most of it in, and send much of it back down. So the ground gets warmer than sunlight alone would make it.",
       "parts": ["heat-up", "heat-back", "troposphere"],
       "at": 0.22708333333333333,
       "sources": ["greenhouse"]
@@ -223,10 +223,10 @@
     {
       "id": "out",
       "name": "Heat leaves to space",
-      "body": "Seven parts leave as infrared, on all sides, day and night. With the three parts that went straight back, that makes ten. As much goes out as comes in: this is the energy balance.",
+      "body": "Seven parts leave as infrared, on all sides, day and night. With the three parts that went straight back, that makes ten. When as much goes out as comes in, the Earth is in balance. Today a little less goes out, so the Earth warms up.",
       "parts": ["heat-out", "reflected", "sunlight"],
       "at": 0.39375,
-      "sources": ["budget"]
+      "sources": ["budget", "ocean"]
     },
     {
       "id": "layers",
@@ -234,15 +234,15 @@
       "body": "Going up, the air gets colder, then warmer, then colder, and then warmer again. In the stratosphere, ozone takes in ultraviolet light, so it warms toward the top.",
       "parts": ["troposphere", "stratosphere", "ozone", "mesosphere", "thermosphere"],
       "at": 0.5604166666666667,
-      "sources": ["layers"]
+      "sources": ["layers", "ozone"]
     },
     {
       "id": "cells",
       "name": "The air turns over",
       "body": "The equator gets the most sunlight. Warm air rises there, flows away high up, and sinks near 30 degrees. Two more loops follow on each side. Sinking air is dry, and rising air brings clouds and rain.",
-      "parts": ["tropical-cells", "middle-cells", "polar-cells", "clouds"],
+      "parts": ["tropical-cells", "middle-cells", "polar-cells", "clouds", "winds"],
       "at": 0.7270833333333333,
-      "sources": ["cells"]
+      "sources": ["cells", "trades"]
     },
     {
       "id": "sea",
@@ -288,18 +288,17 @@
     }
   ],
   "simplifies": [
-    "The air is drawn far too thick. On a globe of this size, the troposphere would be about as thick as a hair.",
-    "The layers do not have their true share of the height either. The outer one is really much thicker than all the others together.",
-    "The air lies around the whole globe. Here you see it only as a flat slice.",
-    "Real layers have no sharp edges, and their heights change with place and season.",
-    "Above the thermosphere, very thin air goes on far into space. This exosphere is left out.",
+    "The air is drawn far too thick. On a globe 14 cm wide, the troposphere would be only about 0.14 mm thick, like a thick hair.",
+    "The outer layer is really much thicker than all the others together. And the air lies around the whole globe, not only in a flat slice.",
+    "The inside of the Earth is drawn as one brown rock. Really it has a thin crust, a thick mantle, and a core of metal.",
+    "To keep the picture clear, sunlight and the heat near the ground are on the left, and the loops of air and most of the heat to space on the right. Really they are all around the globe.",
+    "Ice is drawn only as two round lids. Greenland and the edge of Antarctica are really under ice too, and the slice shows none.",
+    "Real layers have no sharp edges. Their heights change with place and season, and very thin air goes on far above the last ring.",
     "Day and night, the tilt of the Earth and its turning are not shown. The Sun would be far away on the left.",
     "The arrows for heat between ground and air are not to scale. The ground also loses heat when water evaporates, and when warm air rises.",
-    "The loops of air are averages of many days. The middle one is weak, and storms cross it all the time.",
-    "The current is one simple line. The real one has many branches, and water comes up again in several places.",
-    "The sea floor and the depth of the sea are drawn far too rough and too deep.",
-    "The setting changes the reading, not the picture.",
-    "Simpler devices show fewer islands and simpler coasts."
+    "The loops of air are averages of many days, and storms cross them all the time. The current is one simple line. The real one has many branches, and water comes up again in several places.",
+    "The sea is drawn far too deep, and its floor far too rough.",
+    "The setting changes the reading, not the picture. Simpler devices show fewer islands."
   ],
   "sources": [
     {
@@ -365,6 +364,27 @@
       "use": "reference",
       "quotes": [
         "approximately 90 percent of the excess energy from an energy imbalance ends up in the ocean"
+      ]
+    },
+    {
+      "id": "ozone",
+      "title": "What is Ozone?",
+      "publisher": "NASA Ozone Watch",
+      "url": "https://ozonewatch.gsfc.nasa.gov/facts/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Ozone in the stratosphere absorbs most of the ultraviolet radiation from the Sun"]
+    },
+    {
+      "id": "trades",
+      "title": "Surface Ocean Currents",
+      "publisher": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents2.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "As the air moves away from the equator, the Coriolis effect deflects it toward the right",
+        "It cools and descends near 30 degrees North latitude"
       ]
     },
     {
