@@ -1,0 +1,160 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "guard-the-laptop",
+  "minutes": 12,
+  "title": "Guard the laptop",
+  "summary": "Find out what a laptop still holds without power, and choose the right protection for three problems.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["computing.systems.system-software-security"],
+  "difficulty": 2,
+  "goal": "The sorter for the hospital door runs on a laptop. It stands on its own stand, and it can be cut open. On the table are three charts, each with a problem, and three cards.\n\n1. **Look into the laptop.** Cut it open. Set the step in which the power goes off. Look closely at the part that still has the saved work.\n2. **Protect it.** Put one card on each of the three problem charts: the measure that helps most.",
+  "materials": [
+    {
+      "id": "lap",
+      "name": "Laptop",
+      "equipment": "study-model",
+      "model": "laptop"
+    },
+    {
+      "id": "stolen",
+      "name": "Chart “A thief wants to read the storage”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "guessed",
+      "name": "Chart “Somebody knows the password”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "erased",
+      "name": "Chart “The data were erased”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "lock-data",
+      "name": "Card: Encryption of the storage",
+      "equipment": "card"
+    },
+    {
+      "id": "second-proof",
+      "name": "Card: A second proof at sign-in",
+      "equipment": "card"
+    },
+    {
+      "id": "spare-copy",
+      "name": "Card: A copy kept in another place",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "laptop-stage",
+      "title": "Look into the laptop",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Cut the laptop open.",
+          "action": "set",
+          "target": "lap",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the model.",
+          "feedback": "This is not the cut view yet."
+        },
+        {
+          "id": "go-off",
+          "instruction": "Set the step in which the power goes off.",
+          "action": "set",
+          "target": "lap",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "The steps are a setting of the model.",
+          "feedback": "Not this step yet."
+        },
+        {
+          "id": "find-storage",
+          "instruction": "Which part still has the saved work? Look closely at it.",
+          "action": "inspect",
+          "target": "lap-storage",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Two cards look alike. Only one of them still shows the letter.",
+          "feedback": "This part does not keep your work without power.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "protect-stage",
+      "title": "Protect it",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-second-proof",
+          "instruction": "A second proof at sign-in: for which problem does it help most? Put the card on its chart.",
+          "action": "place",
+          "target": "second-proof",
+          "to": "guessed",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Each problem chart gets one card.",
+          "feedback": "Which problem is about signing in?"
+        },
+        {
+          "id": "put-lock-data",
+          "instruction": "Encryption of the storage: for which problem does it help most? Put the card on its chart.",
+          "action": "place",
+          "target": "lock-data",
+          "to": "stolen",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Each problem chart gets one card.",
+          "feedback": "What does it do to the data themselves?"
+        },
+        {
+          "id": "put-spare-copy",
+          "instruction": "A copy kept in another place: for which problem does it help most? Put the card on its chart.",
+          "action": "place",
+          "target": "spare-copy",
+          "to": "erased",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Each problem chart gets one card.",
+          "feedback": "When do you need the data a second time?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 12,
+    "passScore": 0.7
+  },
+  "sources": ["security"]
+}

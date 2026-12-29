@@ -1,18 +1,17 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "train-a-fair-sorter",
-  "minutes": 32,
+  "minutes": 26,
   "title": "Train a fair sorter",
-  "summary": "Describe and clean sound clips, train a sorter that tells voices from noise, find whom it fails, and protect the laptop it runs on.",
+  "summary": "Describe and clean sound clips, train a sorter that tells voices from noise, and find whom it fails.",
   "guidance": ["guided", "hinted", "independent"],
   "skills": [
     "computing.data.describe-simulate-show",
     "computing.algorithms.design-and-choose",
-    "computing.systems.system-software-security",
     "computing.design.weigh-consequences"
   ],
   "difficulty": 2.2,
-  "goal": "A door in a hospital opens when someone speaks. The sorter must tell a **voice** from **noise** by one number: the pitch, in hertz (Hz). The clips are made up, and real voice programs use much more than pitch. On the table are number lines, a bar chart, charts and cards. The laptop stands on its own stand.\n\n1. **Write the dictionary.** Pitches lie between 50 and 1,000 Hz. The label says if a clip is a voice or a noise. The day comes from a list of the week. Put one entry card on each of the charts “Column pitch”, “Column label” and “Column day”. Two entries are not precise enough and stay on the table.\n2. **Clean the data.** By your dictionary, put each of the five clips on the chart “Keep” or “Look into it”.\n3. **Plan the steps.** Put the four step cards on the charts “Once, at the start”, “For each clip” and “Once, at the end”.\n4. **Train it.** The clean voices, all of adults, are at 110, 130, 180 and 220 Hz. All noises are at 380 Hz or more. The rule: a clip is a voice if its pitch is **below the limit**. Set the line “Limit” to 20 Hz above the highest voice.\n5. **Test each group.** Test clips of adults: 115, 140, 190, 210 and 235 Hz. Children: 230, 270, 290, 310 and 330 Hz. On the chart “Heard”, set bar 1 to the number of adults below the limit, and bar 2 to the number of children. Then put the card with the best reason for the difference on the chart “My reason”.\n6. **Train it again.** Now add clips of children to the training data: 260, 300 and 330 Hz. Set the line “New limit” by the same rule. Count again, and set bar 3 for adults and bar 4 for children. One new noise, the hum of a machine, is at 340 Hz. Put the card that says what happens to it on the chart “The price”.\n7. **Look into the laptop.** Cut it open. Set the step in which the power goes off. Look closely at the part that still has the saved work.\n8. **Protect it.** Put one card on each of the three problem charts: the measure that helps most.",
+  "goal": "A door in a hospital opens when someone speaks. The sorter must tell a **voice** from **noise** by one number: the pitch, in hertz (Hz). The clips are made up, and real voice programs use much more than pitch. On the table are number lines, a bar chart, charts and cards.\n\n1. **Write the dictionary.** Pitches lie between 50 and 1,000 Hz. The label says if a clip is a voice or a noise. Put one entry card on the chart “Column pitch” and one on the chart “Column label”. Two entries are not precise enough and stay on the table.\n2. **Clean the data.** By your dictionary, put each of the five clips on the chart “Keep” or “Look into it”.\n3. **Plan the steps.** Put the four step cards on the charts “Once, at the start”, “For each clip” and “Once, at the end”.\n4. **Train it.** The clean voices, all of adults, are at 110, 130, 180 and 220 Hz. All noises are at 380 Hz or more. The rule: a clip is a voice if its pitch is **below the limit**. Set the line “Limit” to 20 Hz above the highest voice.\n5. **Test each group.** Test clips of adults: 115, 140, 190, 210 and 235 Hz. Children: 230, 270, 290, 310 and 330 Hz. On the chart “Heard”, set bar 1 to the number of adults below the limit, and bar 2 to the number of children. Then put the card with the best reason for the difference on the chart “My reason”.\n6. **Train it again.** Now add clips of children to the training data: 260, 300 and 330 Hz. Set the line “New limit” by the same rule. Count again, and set bar 3 for adults and bar 4 for children. That has a price. Four new noises are at 340, 390, 420 and 480 Hz. Set bar 5 to the number of them that now open the door.",
   "materials": [
     {
       "id": "col-pitch",
@@ -27,12 +26,6 @@
       "only": true
     },
     {
-      "id": "col-day",
-      "name": "Chart “Column day”",
-      "equipment": "chart",
-      "only": true
-    },
-    {
       "id": "entry-range",
       "name": "Card: Number, 50 to 1,000, in Hz",
       "equipment": "card"
@@ -40,11 +33,6 @@
     {
       "id": "entry-two",
       "name": "Card: Text: voice or noise",
-      "equipment": "card"
-    },
-    {
-      "id": "entry-week",
-      "name": "Card: Text: Mon, Tue, Wed, Thu, Fri, Sat or Sun",
       "equipment": "card"
     },
     {
@@ -161,7 +149,7 @@
       "name": "Chart “Heard”",
       "equipment": "bar-chart",
       "values": {
-        "bars": 4,
+        "bars": 5,
         "most": 5,
         "step": 1
       }
@@ -185,61 +173,6 @@
     {
       "id": "old-laptop",
       "name": "Card: Too few adults were in the training data",
-      "equipment": "card"
-    },
-    {
-      "id": "price",
-      "name": "Chart “The price”",
-      "equipment": "chart",
-      "only": true
-    },
-    {
-      "id": "whistle-in",
-      "name": "Card: The hum now opens the door",
-      "equipment": "card"
-    },
-    {
-      "id": "whistle-out",
-      "name": "Card: The hum is still taken for noise",
-      "equipment": "card"
-    },
-    {
-      "id": "lap",
-      "name": "Laptop",
-      "equipment": "study-model",
-      "model": "laptop"
-    },
-    {
-      "id": "stolen",
-      "name": "Chart “A thief wants to read the storage”",
-      "equipment": "chart",
-      "only": true
-    },
-    {
-      "id": "guessed",
-      "name": "Chart “Somebody knows the password”",
-      "equipment": "chart",
-      "only": true
-    },
-    {
-      "id": "erased",
-      "name": "Chart “The data were erased”",
-      "equipment": "chart",
-      "only": true
-    },
-    {
-      "id": "lock-data",
-      "name": "Card: Encryption of the storage",
-      "equipment": "card"
-    },
-    {
-      "id": "second-proof",
-      "name": "Card: A second proof at sign-in",
-      "equipment": "card"
-    },
-    {
-      "id": "spare-copy",
-      "name": "Card: A copy kept in another place",
       "equipment": "card"
     }
   ],
@@ -270,21 +203,6 @@
           "action": "place",
           "target": "entry-two",
           "to": "col-label",
-          "check": {
-            "type": "equals",
-            "property": "placed",
-            "value": 1
-          },
-          "hint": "A good entry stops impossible values.",
-          "feedback": "Would this entry stop a wrong value in this column?",
-          "find": true
-        },
-        {
-          "id": "put-entry-week",
-          "instruction": "The column “day”: which entry describes it most precisely? Put the card on its chart.",
-          "action": "place",
-          "target": "entry-week",
-          "to": "col-day",
           "check": {
             "type": "equals",
             "property": "placed",
@@ -542,113 +460,17 @@
           "feedback": "Compare each number with the new limit."
         },
         {
-          "id": "put-price",
-          "instruction": "The hum of a machine has 340 Hz. What does the sorter do with it now? Put a card on the chart “The price”.",
-          "action": "place",
-          "target": "whistle-in",
-          "to": "price",
-          "check": {
-            "type": "equals",
-            "property": "placed",
-            "value": 1
-          },
-          "hint": "Is 340 below the new limit?",
-          "feedback": "Use the rule: below the limit means voice.",
-          "find": true
-        }
-      ]
-    },
-    {
-      "id": "laptop-stage",
-      "title": "Look into the laptop",
-      "ordered": true,
-      "steps": [
-        {
-          "id": "cut-open",
-          "instruction": "Cut the laptop open.",
+          "id": "count-noise",
+          "instruction": "Now the price: four new noises are at 340, 390, 420 and 480 Hz. How many does the sorter take for voices? Set bar 5.",
           "action": "set",
-          "target": "lap",
+          "target": "heard",
           "check": {
             "type": "equals",
-            "property": "view",
-            "value": "cutaway"
-          },
-          "hint": "The view is a setting of the model.",
-          "feedback": "This is not the cut view yet."
-        },
-        {
-          "id": "go-off",
-          "instruction": "Set the step in which the power goes off.",
-          "action": "set",
-          "target": "lap",
-          "check": {
-            "type": "equals",
-            "property": "step",
-            "value": 5
-          },
-          "hint": "The steps are a setting of the model.",
-          "feedback": "Not this step yet."
-        },
-        {
-          "id": "find-storage",
-          "instruction": "Which part still has the saved work? Look closely at it.",
-          "action": "inspect",
-          "target": "lap-storage",
-          "check": {
-            "type": "done"
-          },
-          "hint": "Two cards look alike. Only one of them still shows the letter.",
-          "feedback": "This part does not keep your work without power.",
-          "find": true
-        }
-      ]
-    },
-    {
-      "id": "protect-stage",
-      "title": "Protect it",
-      "ordered": false,
-      "steps": [
-        {
-          "id": "put-second-proof",
-          "instruction": "A second proof at sign-in: for which problem does it help most? Put the card on its chart.",
-          "action": "place",
-          "target": "second-proof",
-          "to": "guessed",
-          "check": {
-            "type": "equals",
-            "property": "placed",
+            "property": "bar-5",
             "value": 1
           },
-          "hint": "Each problem chart gets one card.",
-          "feedback": "Which problem is about signing in?"
-        },
-        {
-          "id": "put-lock-data",
-          "instruction": "Encryption of the storage: for which problem does it help most? Put the card on its chart.",
-          "action": "place",
-          "target": "lock-data",
-          "to": "stolen",
-          "check": {
-            "type": "equals",
-            "property": "placed",
-            "value": 1
-          },
-          "hint": "Each problem chart gets one card.",
-          "feedback": "What does it do to the data themselves?"
-        },
-        {
-          "id": "put-spare-copy",
-          "instruction": "A copy kept in another place: for which problem does it help most? Put the card on its chart.",
-          "action": "place",
-          "target": "spare-copy",
-          "to": "erased",
-          "check": {
-            "type": "equals",
-            "property": "placed",
-            "value": 1
-          },
-          "hint": "Each problem chart gets one card.",
-          "feedback": "When do you need the data a second time?"
+          "hint": "Below the new limit means voice.",
+          "feedback": "Compare each noise with 350."
         }
       ]
     }
@@ -661,8 +483,8 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 32,
+    "targetMinutes": 26,
     "passScore": 0.7
   },
-  "sources": ["variable-types", "learning", "fairness", "security"]
+  "sources": ["codebook", "variable-types", "learning", "fairness"]
 }
