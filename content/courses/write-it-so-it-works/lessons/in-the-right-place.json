@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "in-the-right-place",
+  "title": "In the right place, and no longer than needed",
+  "summary": "Put words next to what they describe, and cut what does no work.",
+  "skills": ["ela.language.place-and-trim"],
+  "modalities": ["read", "interact"],
+  "minutes": 8,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-clause",
+        "type": "choice",
+        "skills": ["ela.language.build-sentences"],
+        "prompt": "What does “although” do to a clause?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It can no longer stand alone."
+          },
+          {
+            "id": "b",
+            "text": "It turns it into a question.",
+            "feedback": "Is “although it rained” a question?"
+          },
+          {
+            "id": "c",
+            "text": "It makes it the most important part.",
+            "feedback": "The main clause carries the point."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Say “although it rained,” and stop. What is missing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Although it rained …” makes the reader wait for the rest.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Poor uncle",
+      "body": "“Covered in butter, my uncle ate the corn.” Who was covered in butter?"
+    },
+    {
+      "id": "modifier",
+      "type": "text",
+      "title": "Next to its word",
+      "body": "A **modifier** is a word or a group of words that describes something else. It belongs next to what it describes. “Covered in butter” stands next to “my uncle,” and so the reader sees a man in butter. This is a **misplaced modifier**. Move it, and say which word it belongs to: “My uncle ate the corn that was covered in butter.”",
+      "sources": ["hamilton-modifiers"]
+    },
+    {
+      "id": "dangling",
+      "type": "text",
+      "title": "Nobody is walking",
+      "body": "Sometimes the thing that is described is not there at all. “*Walking to the park*, the rain began.” Who was walking? Not the rain. This is a **dangling modifier**. Put the person in: “Walking to the park, *we* felt the first rain.” Or: “While *we* were walking to the park, the rain began.”",
+      "sources": ["hamilton-modifiers"]
+    },
+    {
+      "id": "only",
+      "type": "text",
+      "title": "Watch out for “only”",
+      "body": "Small words such as “only” and “almost” are modifiers, too. “*Only* Mia ate the bread”: nobody else did. “Mia ate *only* the bread”: she left the soup. One word, two places, two meanings."
+    },
+    {
+      "id": "trim",
+      "type": "text",
+      "title": "No longer than needed",
+      "body": "Now cut what does no work. “At this point in time” means “now.” “Due to the fact that” means “because.” “Free gift” says the same thing twice. **Concise** writing is not short at any price. It has no word that you could lose without losing something."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Repair this: “Running late, the bus was missed by me, due to the fact that I had forgotten my key.”",
+      "work": [
+        "Who was running late? Not the bus. So “I” must stand next to it.",
+        "“Due to the fact that” is “because.”",
+        "“The bus was missed by me” is a long way around."
+      ],
+      "answer": "“Running late, I missed the bus because I had forgotten my key.”"
+    },
+    {
+      "id": "try-place",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "where-belongs",
+        "type": "choice",
+        "skills": ["ela.language.place-and-trim"],
+        "prompt": "Which sentence is clear?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ana saw a bear on the way to school in her pajamas.",
+            "feedback": "Who wears the pajamas? It could be the bear."
+          },
+          {
+            "id": "b",
+            "text": "In her pajamas, a bear was seen by Ana on the way to school.",
+            "feedback": "Now the bear stands right next to the pajamas."
+          },
+          {
+            "id": "c",
+            "text": "On the way to school, Ana, still in her pajamas, saw a bear."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What stands next to “in her pajamas”?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Still in her pajamas” stands next to “Ana,” and so it is about her.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "who-is-described",
+          "type": "choice",
+          "skills": ["ela.language.place-and-trim"],
+          "prompt": "“Full of holes, Ben threw the bag away.” Who or what is full of holes, as it is written?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ben"
+            },
+            {
+              "id": "b",
+              "text": "the bag",
+              "feedback": "That is what the writer means. What stands next to “full of holes”?"
+            },
+            {
+              "id": "c",
+              "text": "nobody",
+              "feedback": "What stands right after the comma?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What comes right after the comma?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Ben” stands next to the modifier. Better: “Ben threw the bag away because it was full of holes.”",
+          "difficulty": 0.45
+        },
+        {
+          "id": "fix-dangling",
+          "type": "choice",
+          "skills": ["ela.language.place-and-trim"],
+          "prompt": "“After baking for hours, the bread was sold out.” Which version repairs it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "After baking for hours, the bread had been sold out.",
+              "feedback": "Who was baking? Is that person in the sentence now?"
+            },
+            {
+              "id": "b",
+              "text": "After baking for hours, we sold all the bread."
+            },
+            {
+              "id": "c",
+              "text": "The bread, after baking for hours, was sold out in the park on that day.",
+              "feedback": "It still sounds as if the bread did the baking for hours."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who was baking? Put them in.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Now the ones who were baking are in the sentence, right next to the modifier.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-trim",
+      "type": "check",
+      "title": "Cut it",
+      "item": {
+        "id": "most-concise",
+        "type": "choice",
+        "skills": ["ela.language.place-and-trim"],
+        "prompt": "Which version says **all** of it with the fewest words? “In spite of the fact that it was raining, we made the decision to go.”",
+        "options": [
+          {
+            "id": "a",
+            "text": "We went.",
+            "feedback": "That is short. But what has been lost?"
+          },
+          {
+            "id": "b",
+            "text": "Although it was raining, we decided to go."
+          },
+          {
+            "id": "c",
+            "text": "In spite of the rain that was falling, we came to the decision that we would go.",
+            "feedback": "What could “came to the decision” become?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one still has the rain and the decision?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Nothing is lost, and seven words are gone. “We went” is shorter, but the rain is missing.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "says-twice",
+          "type": "choice",
+          "skills": ["ela.language.place-and-trim"],
+          "prompt": "In which one is the same thing said **twice**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a hot oven",
+              "feedback": "An oven can be cold, too."
+            },
+            {
+              "id": "b",
+              "text": "a very long and narrow table",
+              "feedback": "Long and narrow are two different things."
+            },
+            {
+              "id": "c",
+              "text": "a round circle"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which word can you cut without losing anything?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Every circle is round. So “circle” is enough.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "only-place",
+          "type": "choice",
+          "skills": ["ela.language.place-and-trim"],
+          "prompt": "You mean that Leo helps **on no other day** than Friday. Which sentence says that?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leo helps only on Fridays."
+            },
+            {
+              "id": "b",
+              "text": "Only Leo helps on Fridays.",
+              "feedback": "That means that nobody else helps."
+            },
+            {
+              "id": "c",
+              "text": "On Fridays, Leo only helps.",
+              "feedback": "That means that he does nothing else on Fridays. What about the other days?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Put “only” right in front of what it is about.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Only” stands right in front of the day that it describes.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Find the two problems and repair them: “Tired and hungry, the smell of the bread was at this point in time really very good to us.”\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Who is tired and hungry? Not the smell.",
+        "“At this point in time” does no work. “Was” already tells the time.",
+        "“Really very good” could be one strong word."
+      ],
+      "answer": "“Tired and hungry, we found the smell of the bread wonderful.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you look at verbs: who does something, and who hides."
+    }
+  ]
+}
