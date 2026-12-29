@@ -147,6 +147,10 @@ export const ROOMS: Rooms = {
     () => import('./rooms/grid-control.world'),
     () => import('./rooms/grid-control'),
   ),
+  clinic: rigs(
+    () => import('./rooms/clinic.world'),
+    () => import('./rooms/clinic'),
+  ),
   cleanroom: rigs(
     () => import('./rooms/cleanroom.world'),
     () => import('./rooms/cleanroom'),

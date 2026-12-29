@@ -36,6 +36,7 @@ const ROOMS = {
     'electronics',
   ],
   'research-lab': ['entrance', 'chemistry', 'light', 'photons', 'motion', 'fields', 'dna', 'microbes'],
+  clinic: ['wash-station', 'bed-one', 'bed-two', 'chart-desk'],
   cleanroom: ['gowning-room', 'production-room', 'quality-bench'],
   'hydro-station': [
     'design-office',
