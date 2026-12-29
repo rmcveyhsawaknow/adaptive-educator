@@ -1,0 +1,31 @@
+# Review of American voices
+
+- Verdict: passed
+- Fingerprint: 826f9da05d77d49c
+- Reviewed: 2026-12-29
+- Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
+- Owner sign-off: not needed. This is not a trades course
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. Quotations were compared phrase by phrase
+- [x] Every answer, wrong option, number and lab range was worked out again
+- [x] Every standard named is taught and tested, and quoted only where its license allows. 16 codes of the Common Core for literature and language, named by code only
+- [x] Reading level, text length and new words fit the age band. Grade 2.0 to 2.9 by Flesch-Kincaid
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. Four to eight questions for each of the four skills
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own. The quoted stories and poems are in the public domain
+
+## Found and fixed
+
+The poems showed a backslash at the end of each line, and their lines ran together. The fault was in the app ([#1284](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1284)), and pull request 1290 repaired it. The lessons and the test were [played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1090#issuecomment-8197169346) after that, and each line now stands on its own. The points that can wait are in the [first comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1090#issuecomment-8193681660).
+
+## Not checked
+
+- Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
+- No teacher of English has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
