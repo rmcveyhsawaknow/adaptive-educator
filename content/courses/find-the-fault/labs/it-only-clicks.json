@@ -8,7 +8,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["practical.tools.troubleshoot", "practical.safety.spot-hazards"],
   "difficulty": 1.7,
-  "goal": "A car only clicks when you turn the key. Find out why, and mend it. The large starter motor stands on its own stand. All else is in the automotive bay.\n\n1. *The starter.* Cut the model open. Look closely at the part that pushes the small gear to the left. Then set the step in which the disk touches both terminals.\n2. *The test.* Measure the battery with the key off. Turn the key on. Measure the battery and the starter while it is on. Turn the key off.\n3. *The repair.* Put on safety glasses and gloves. Use the one tool that mends what your numbers show. In this lab, one use of the brush stands for the whole job: rings off, negative cable off, positive cable off, brush, positive on, negative on.\n4. *The proof.* Turn the key on again, and measure at the starter. Then turn the key off.\n\nHere the car is in Park, and the brake is on. This lab has only safety glasses and work gloves. At a real battery, wear splash goggles and gloves that keep acid out. The key in this lab holds the engine at the start for as long as you need. A real starter must rest after 10 seconds.",
+  "goal": "A car only clicks when you turn the key. Find out why, and mend it. The large starter motor stands on its own stand. All else is in the automotive bay.\n\n1. *The starter.* Cut the model open. Look closely at the part that pushes the small gear to the left. Then set the step in which the disk touches both terminals.\n2. *The test.* Put on the safety glasses before you go near the battery, and keep them on. Measure the battery with the key off. Turn the key on. Measure the battery and the starter while it is on. Turn the key off.\n3. *The repair.* Put on gloves. Use the one tool that mends what your numbers show. In this lab, one use of a tool stands for the whole job. On a real car, rings come off first. If cables must come off, the negative one goes first and comes back last.\n4. *The proof.* Turn the key on again, and measure at the starter. Then turn the key off. The battery may show less now than before. That is no new fault: a starter that turns draws far more current than one that only clicks.\n\nHere the car is in Park, and the brake is on. This lab has only safety glasses and work gloves. At a real battery, wear splash goggles and gloves that keep acid out. The key in this lab holds the engine at the start for as long as you need. A real starter must rest after 10 seconds.",
   "materials": [
     {
       "id": "model",
@@ -112,6 +112,16 @@
       "ordered": true,
       "steps": [
         {
+          "id": "glasses-on",
+          "instruction": "Put on the safety glasses.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They hang at the gear wall."
+        },
+        {
           "id": "rest",
           "instruction": "Measure the battery while the key is off.",
           "action": "measure",
@@ -192,16 +202,6 @@
       "title": "Mend it",
       "ordered": true,
       "steps": [
-        {
-          "id": "glasses-on",
-          "instruction": "Put on the safety glasses.",
-          "action": "wear",
-          "target": "glasses",
-          "check": {
-            "type": "done"
-          },
-          "hint": "They hang at the gear wall."
-        },
         {
           "id": "gloves-on",
           "instruction": "Put on the gloves.",
@@ -291,6 +291,42 @@
         "before": "mend"
       },
       "sources": ["tdi", "hagerty", "haynes-safe"]
+    },
+    {
+      "id": "bare-eyes-battery",
+      "name": "Measuring at a battery without safety glasses",
+      "severity": "danger",
+      "teaching": "A battery holds acid, and it can explode. Both can hurt your eyes for good. Put on safety glasses before you measure, and keep them on.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "rest"
+      },
+      "sources": ["tdi", "osu-bat", "purdue"]
+    },
+    {
+      "id": "bare-eyes-key",
+      "name": "Starting the engine without safety glasses",
+      "severity": "danger",
+      "teaching": "A battery holds acid, and it can explode. Both can hurt your eyes for good. Put on safety glasses before you measure, and keep them on.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "key-on"
+      },
+      "sources": ["tdi", "osu-bat", "purdue"]
+    },
+    {
+      "id": "bare-eyes-starter",
+      "name": "Measuring at the starter without safety glasses",
+      "severity": "danger",
+      "teaching": "A battery holds acid, and it can explode. Both can hurt your eyes for good. Put on safety glasses before you measure, and keep them on.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "starter-load"
+      },
+      "sources": ["tdi", "osu-bat", "purdue"]
     },
     {
       "id": "no-glasses",

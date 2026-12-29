@@ -8,6 +8,20 @@
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "codes",
+      "title": "Rules and codes for building",
+      "domains": ["practical.working.building-codes"],
+      "floor": 0.3
+    },
+    {
+      "id": "dangers",
+      "title": "Dangers at a car battery",
+      "domains": ["practical.safety.spot-hazards"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-note",
@@ -193,7 +207,7 @@
         },
         {
           "id": "f",
-          "text": "Wait an hour, and feel the water."
+          "text": "Turn the power on again, wait an hour, and feel the water."
         }
       ],
       "hints": [
@@ -503,7 +517,7 @@
       "explanation": "The battery drops to 6.2 V under load, and the starter gets 5.9 V. The path loses only 0.3 V, so it is good. The battery is weak. After charging, the engine turns fast.",
       "difficulty": 1.7,
       "points": 8,
-      "goal": "Another car only clicks. It is in Park, with the brake on. The bay door is open, and there is no flame near. This lab has only safety glasses. At a real battery, wear splash goggles and gloves that keep acid out. Turn the key on, and measure the battery and the starter. Turn the key off. Put on safety glasses. Then use the tool that mends the fault on the battery. Last, turn the key on again to prove it.",
+      "goal": "Another car only clicks. It is in Park, with the brake on. The bay door is open, and there is no flame near. This lab has only safety glasses. At a real battery, wear splash goggles and gloves that keep acid out. Put on safety glasses before you go near the battery, and keep them on. Turn the key on, and measure the battery and the starter. Turn the key off. Then use the tool that mends the fault on the battery. Last, turn the key on again to prove it.",
       "materials": [
         {
           "id": "box",
@@ -550,6 +564,15 @@
           "title": "Test",
           "ordered": true,
           "steps": [
+            {
+              "id": "t-eyes",
+              "instruction": "Put on the safety glasses.",
+              "action": "wear",
+              "target": "goggles",
+              "check": {
+                "type": "done"
+              }
+            },
             {
               "id": "t-on",
               "instruction": "Turn the key on.",
@@ -612,15 +635,6 @@
           "ordered": true,
           "steps": [
             {
-              "id": "t-eyes",
-              "instruction": "Put on the safety glasses.",
-              "action": "wear",
-              "target": "goggles",
-              "check": {
-                "type": "done"
-              }
-            },
-            {
               "id": "t-mend",
               "instruction": "Use the tool that mends the fault on the battery.",
               "action": "use",
@@ -649,7 +663,68 @@
           ]
         }
       ],
-      "hazards": []
+      "hazards": [
+        {
+          "id": "t-bare-key",
+          "name": "Starting the engine without safety glasses",
+          "severity": "danger",
+          "teaching": "A battery holds acid, and it can explode. Both can hurt your eyes for good. Put on safety glasses first, and keep them on.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-eyes",
+            "before": "t-on"
+          },
+          "sources": ["tdi", "osu-bat", "purdue"]
+        },
+        {
+          "id": "t-bare-battery",
+          "name": "Measuring at a battery without safety glasses",
+          "severity": "danger",
+          "teaching": "A battery holds acid, and it can explode. Both can hurt your eyes for good. Put on safety glasses first, and keep them on.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-eyes",
+            "before": "t-battery"
+          },
+          "sources": ["tdi", "osu-bat", "purdue"]
+        },
+        {
+          "id": "t-bare-starter",
+          "name": "Measuring at the starter without safety glasses",
+          "severity": "danger",
+          "teaching": "A battery holds acid, and it can explode. Both can hurt your eyes for good. Put on safety glasses first, and keep them on.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-eyes",
+            "before": "t-starter"
+          },
+          "sources": ["tdi", "osu-bat", "purdue"]
+        },
+        {
+          "id": "t-bare-mend",
+          "name": "Working on a battery without safety glasses",
+          "severity": "danger",
+          "teaching": "A battery holds acid, and it can explode. Both can hurt your eyes for good. Put on safety glasses first, and keep them on.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-eyes",
+            "before": "t-mend"
+          },
+          "sources": ["tdi", "osu-bat", "purdue"]
+        },
+        {
+          "id": "t-key-on",
+          "name": "Working on the battery with the key on",
+          "severity": "danger",
+          "teaching": "The engine can turn while your hands are near its belts and fans. Turn the key off before you touch the battery.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-off",
+            "before": "t-mend"
+          },
+          "sources": ["tdi", "hagerty", "haynes-safe"]
+        }
+      ]
     },
     {
       "id": "check-model-task",
