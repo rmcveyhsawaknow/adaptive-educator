@@ -16,12 +16,12 @@ export const R = {
 /** Where each layer ends. They are stripped back, one after the other. */
 export const END = { jacket: -14, yarn: 6, buffer: 24, coating: 44, glass: 91 } as const
 export const START = -91
-/** The faces of the laser and of the light detector. */
-export const LASER = -97
-export const DETECTOR = 97
+/** The faces of the laser and of the light detector. They touch the glass, so no ray bends on its way in or out. */
+export const LASER = -91.3
+export const DETECTOR = 91.3
 
-/** The message: on, off, off, on. */
-export const BITS = [1, 0, 0, 1] as const
+/** The message: on, off, on, off. */
+export const BITS = [1, 0, 1, 0] as const
 export const between = (at: number, from: number, to: number) =>
   Math.min(1, Math.max(0, (at - from) / (to - from)))
 /** How long a flash is on its way, and when each bit leaves. */
@@ -34,7 +34,7 @@ export const flashAt = (bit: number, phase: number) =>
   LASER + FLASH / 2 + (DETECTOR - LASER - FLASH) * wayOf(bit, phase)
 export const flashOn = (bit: number, phase: number) =>
   BITS[bit] === 1 && phase > leaves(bit) && phase < leaves(bit) + TRIP
-/** The electric signal of a bit, from 0 to 1. It goes up when the bit has arrived, and is gone before the ray starts. */
+/** The electric signal of a bit, from 0 to 1. It goes up when the bit has arrived, and stays until the cycle ends. */
 export const receivedAt = (bit: number, phase: number) =>
   between(phase, leaves(bit) + TRIP, leaves(bit) + TRIP + 0.02) * (1 - between(phase, 0.94, 0.97))
 
@@ -50,8 +50,7 @@ export const TRAPPED: readonly Point[] = [
 ]
 /** A ray that hits the edge too steeply. It goes on through the cladding, a bit flatter, and ends in the coating. */
 export const LOST: readonly Point[] = [
-  [LASER, -4],
-  [START, -3],
+  [LASER, -3],
   [START + 7, R.core],
   [START + 15.5, R.cladding[1]],
   [START + 18, 11.6],
@@ -68,6 +67,9 @@ export function pieces(ray: readonly Point[], share: number): number[] {
   })
 }
 export const trappedAt = (phase: number) => between(phase, 0.48, 0.62)
-export const trappedOn = (phase: number) => phase > 0.48 && phase < 0.72
+/** A ray gets thinner at its end, so that it does not vanish at once. */
+export const trappedWide = (phase: number) => 1 - between(phase, 0.7, 0.73)
+export const lostWide = (phase: number) => 1 - between(phase, 0.91, 0.94)
+export const trappedOn = (phase: number) => phase > 0.48 && phase < 0.725
 export const lostAt = (phase: number) => between(phase, 0.76, 0.84)
-export const lostOn = (phase: number) => phase > 0.76 && phase < 0.93
+export const lostOn = (phase: number) => phase > 0.76 && phase < 0.935

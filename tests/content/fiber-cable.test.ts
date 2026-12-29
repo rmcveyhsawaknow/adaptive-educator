@@ -13,6 +13,7 @@ import {
   R,
   RAY,
   receivedAt,
+  START,
   TRAPPED,
   trappedAt,
   trappedOn,
@@ -60,10 +61,12 @@ describe('the fiber optic cable', () => {
     // The slant is measured from the line that stands straight on the edge
     const slant = (line: typeof LOST, i: number) =>
       (Math.atan2(line[i + 1]![0] - line[i]![0], Math.abs(line[i + 1]![1] - line[i]![1])) * 180) / Math.PI
-    expect(slant(LOST, 1)).toBeLessThan(slant(TRAPPED, 1) - 15)
+    expect(slant(LOST, 0)).toBeLessThan(slant(TRAPPED, 1) - 15)
     // Light is faster in the cladding, so the ray bends away from that line
-    expect(slant(LOST, 2)).toBeGreaterThan(slant(LOST, 1))
-    expect(LOST[2]![1]).toBe(R.core)
+    expect(slant(LOST, 1)).toBeGreaterThan(slant(LOST, 0))
+    expect(LOST[1]![1]).toBe(R.core)
+    // It starts at the glass, so it does not bend on its way in
+    expect(Math.abs(LOST[0]![0] - START)).toBeLessThan(0.5)
     const [, end] = LOST.at(-1)!
     expect(end).toBeGreaterThan(R.coating[0])
     expect(end).toBeLessThan(R.coating[1])

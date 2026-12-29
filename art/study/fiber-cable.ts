@@ -20,6 +20,7 @@ import {
   LOST,
   lostAt,
   lostOn,
+  lostWide,
   pieces,
   type Point,
   R,
@@ -29,6 +30,7 @@ import {
   TRAPPED,
   trappedAt,
   trappedOn,
+  trappedWide,
 } from './fiber-cable-motion.ts'
 import type { Body, Piece, Pose, StudySource, Tier } from './kit.ts'
 import { crisp, dice, hose, limb, type Place, turned } from './shapes.ts'
@@ -209,9 +211,9 @@ export function build(tier: Tier): StudySource {
           scale: flashOn(i, phase) ? undefined : none,
         }
       const up = receivedAt(i, phase)
-      // The first bit stands on the right, as if the signal had moved on
+      // The first bit stands on the left, so that the signal reads like a line of text
       made[`signal-${i}`] = {
-        position: new Vector3((107 - i * 8) * MM, 38 * MM, 0),
+        position: new Vector3((83 + i * 8) * MM, 38 * MM, 0),
         scale: up > 0 ? new Vector3(1, up, 1) : none,
       }
     })
@@ -221,13 +223,14 @@ export function build(tier: Tier): StudySource {
     }
     for (const { name, from, to, ray: kind, index } of rays) {
       const share = parts[kind]?.[index] ?? 0
+      const wide = kind === 'lost' ? lostWide(phase) : trappedWide(phase)
       made[name] = {
         position: new Vector3(from[0] * MM, from[1] * MM, 0),
         rotation: new Quaternion().setFromAxisAngle(FRONT, atan2(to[1] - from[1], to[0] - from[0])),
-        scale: share > 0 ? new Vector3(share, 1, 1) : none,
+        scale: share > 0 ? new Vector3(share, wide, wide) : none,
       }
     }
     return made
   }
-  return { bodies, pose, frames: 100, jumps: [0.72, 0.93] }
+  return { bodies, pose, frames: 100, jumps: [] }
 }
