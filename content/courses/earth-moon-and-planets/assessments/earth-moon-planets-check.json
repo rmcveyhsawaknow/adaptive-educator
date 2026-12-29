@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "earth-moon-planets-check",
-  "minutes": 31,
+  "minutes": 35,
   "title": "Show what you can do",
-  "summary": "Twenty-five questions about the Moon, the seasons and the solar system.",
+  "summary": "Twenty-eight questions about the Moon, the seasons and the solar system.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -588,6 +588,69 @@
       "difficulty": 1.4
     },
     {
+      "id": "check-best-evidence",
+      "type": "choice",
+      "skills": ["science.earth.solar-system"],
+      "prompt": "Claim: “A planet with more mass pulls its moon more strongly.” Which observation is the best evidence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A moon close to its planet is faster than another moon of that planet, far out.",
+          "feedback": "Here the distance is different, and the mass of the planet is not."
+        },
+        {
+          "id": "b",
+          "text": "Two equal moons are equally far from two planets. The heavier planet has the faster moon."
+        },
+        {
+          "id": "c",
+          "text": "Two planets have the same mass. One has more moons than the other one.",
+          "feedback": "The number of moons does not show how strong the pull is."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which comparison changes *only* the mass of the planet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The moons and the distances are the same. Only the mass of the planet is different, so it must be the reason.",
+      "difficulty": 1.3
+    },
+    {
+      "id": "check-pull-not-push",
+      "type": "choice",
+      "skills": ["science.earth.solar-system"],
+      "prompt": "Someone says, “Gravity can push things apart, too.” Which observation is the best evidence *against* this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A magnet can push another magnet away.",
+          "feedback": "That is true, but it is about magnets."
+        },
+        {
+          "id": "b",
+          "text": "Heavy balls that hung near each other always moved closer."
+        },
+        {
+          "id": "c",
+          "text": "The Moon and the Sun look about equally large in the sky.",
+          "feedback": "This is about their size and distance. What does gravity do?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would things do if they pushed each other?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With a push, the balls would move apart. They moved closer, each time. So gravity pulled them.",
+      "difficulty": 1.0,
+      "sources": ["nist-gravity"]
+    },
+    {
       "id": "check-crust",
       "type": "choice",
       "skills": ["science.earth.solar-system"],
@@ -710,6 +773,37 @@
           "feedback": "You multiplied 12 by 1.5. Divide to find 1 AU."
         }
       ]
+    },
+    {
+      "id": "check-more-mass",
+      "type": "choice",
+      "skills": ["science.earth.solar-system"],
+      "prompt": "Planets K and L are made up. Each has one moon. The two moons are alike, and they are equally far from their planets. K’s moon needs 4 days for one trip, and L’s moon needs 12. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "L has more mass, because its trip is longer.",
+          "feedback": "Which moon is faster? What must hold it?"
+        },
+        {
+          "id": "b",
+          "text": "Both have the same mass, because the distances are the same.",
+          "feedback": "Then both trips would take the same time."
+        },
+        {
+          "id": "c",
+          "text": "K has more mass, because it holds a faster moon."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which moon moves faster?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "K’s moon is faster at the same distance. Only a stronger pull can hold it, and that takes more mass.",
+      "difficulty": 1.35
     },
     {
       "id": "check-model-limit",
