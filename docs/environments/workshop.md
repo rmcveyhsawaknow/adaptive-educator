@@ -23,6 +23,7 @@ A course names its bay, and a lesson or lab can name another one:
 | `motor-bay` | Bench, `conveyor-motor` with its panel |
 | `pump-bay` | Bench, `water-pump` with its tank |
 | `heat-pump-bay` | Bench, `heat-pump` with a door that opens |
+| `site-corner` | The corner of a house with a roof edge, `extension-ladder`, `scaffold`, `hard-hat`, `site-path`, and a pad where deliveries stand |
 
 A lab's `materials` are its tool set. They replace the tools that usually lie there:
 
@@ -55,6 +56,7 @@ A lab's `materials` are its tool set. They replace the tools that usually lie th
 | Motor | `personal-lock`, `proving-unit`, `clamp-meter`, `infrared-thermometer`, `drive-belt`, `motor-bearing`, `motor-fuse`, `contactor` |
 | Pump | `pump-seal`, `pump-strainer` |
 | Heat pump | `run-capacitor`, `bleed-resistor` |
+| Building site | `do-not-use-tag`, `data-sheet`, `spray-bottle`, `crate`, `floor-scale`, `hand-truck` |
 
 The `multimeter`, the `personal-lock` and the meters work on all three machines. A lab lists the ones it needs.
 
@@ -263,6 +265,39 @@ The `wall-frame` is a model at a fifth of the real size. Its numbers are those o
 
 It starts with the wrong spacing and a lean. The lean is drawn twice as large as it is.
 
+## The building site
+
+Everything that people get wrong starts wrong. The ladder and the scaffold are drawn smaller than life, and their numbers are the real ones. `inspect` tells what is good and what is wrong with each.
+
+| Equipment | Settings, with the start in bold | Results |
+| --- | --- | --- |
+| `extension-ladder` | `foot-out` 1 to 8 ft in steps of 0.5 (**2**), `above-edge` 0 to 5 ft in steps of 0.5 (**1**), the length of rail above the roof edge, `locks` **`open`** or `locked`, `tied` **`no`** or `yes` | `working-length` in feet, 16 unless `values` say so. `pitch` is `working-length` divided by `foot-out`. `steady` is true at a pitch from 3.5 to 4.5 with the locks closed and no bent rung |
+| `do-not-use-tag` | `place` it on a ladder | `tagged` on the ladder. Nobody can set anything on it then, until the tag is picked up |
+| `scaffold` | `top-rail` 30 to 48 in (**32**) above the platform, `planks` **`gaps`** or `full`, `wheels` **`free`** or `locked` | `ready`, true with a rail from 38 to 45 in, no gaps and locked wheels |
+| `data-sheet` | `section` 1 to 16 (**1**). The learner sees the name of each section | The learner reads the text of the open section |
+| `spray-bottle` | `label` **`none`**, `name-only` or `name-and-dangers` | |
+| `crate` | `values`: `weight` in pounds, 40 unless set | `measure` it with the `floor-scale` for `weight` |
+| `hand-truck` | Holds one `crate`. `strapped` **`no`** or `yes` | |
+| `site-path` | `cleared` **`no`** or `yes`. `place` a `crate` or the `hand-truck` on it with `to`, and it goes to the end of the path | `arrived`, for what is there now: `nothing`, `safe`, or `slid-off` when a load on the truck had no strap |
+
+- `values` of `"bent-rung": 1` give a ladder that must not be used. Only `inspect` and the picture tell, not the name and not a message. There is room for two ladders at the house and no more. The first one in the list is seen from its side, which shows how it leans.
+- `steady` leaves out `above-edge` and `tied`, so check those in steps of their own.
+- Site Bond 40 is a made-up glue, and the thing says so. Its 16 sections stand in `src/env/equipment/building.ts`.
+- The learner can pick up any crate, also to put it on the truck. Only the way along the path is refused by hand when it is heavier than 50 lb. At the end of the path it can come off the truck, and the truck can go back for the next one.
+- An empty truck loses its strap, so strap it after loading.
+
+Where the limits come from:
+
+| Limit | Source |
+| --- | --- |
+| The foot stands a quarter of the working length out, and the rails go 3 ft above the edge. A ladder with a bent or broken part gets a tag and is not used | [29 CFR 1926.1053](https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.1053) (b)(5)(i), (b)(1) and (b)(16). The rule says about a quarter. That 3.5 to 4.5 counts is our choice |
+| Top rail from 38 to 45 in, no gap wider than 1 in between planks, hard hats | [29 CFR 1926.451](https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.451) (g)(4)(ii), (b)(1)(i) and (h)(1), and [29 CFR 1926.100](https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.100) (a) for hard hats wherever things can fall. The rule on scaffolds has exceptions for a higher rail and a wider gap, which the workshop leaves out |
+| Locked wheels | [29 CFR 1926.452](https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.452) (w)(2) |
+| Name and dangers on a bottle, and the sections of a data sheet | [29 CFR 1910.1200](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200) (f)(6) and appendix D. A bottle that one person fills and uses up at once needs no label (f)(8), which the workshop leaves out |
+| 50 lb by hand | NIOSH starts at 51 lb for the best way to lift, and takes off for each thing that makes it harder: [Applications manual for the lifting equation](https://stacks.cdc.gov/view/cdc/110725). There is no legal limit |
+
+That the locks have to be closed, and that a load needs a strap, follows from how these things work. The model leaves out soft or sloping ground, wind, power lines, the overlap of the two parts of the ladder, and how to climb. Nobody who works on building sites has checked it yet.
+
 ## Starting and gears
 
 Faults come from `values`: `charge` in percent (100 unless set) and `"corroded": 1` on the `car-battery`, and `"worn": 1` on the `starter`.
@@ -298,14 +333,16 @@ The shop refuses an unsafe action, says why, and says what to do instead. Nothin
 | `gauge-set` | Needs `safety-glasses` and `work-gloves` |
 | `test-rig`, `condenser`, `car-battery` | Work on them only with the `water-valve`, the `cut-off` or the `ignition-key` off. Measuring is allowed at any time |
 | `conveyor-motor`, `water-pump`, `heat-pump` | Needs `safety-glasses` to start or open. Inside only when locked out and proven dead. See [Locking out a machine](#locking-out-a-machine) |
+| `extension-ladder`, `scaffold` | Needs a `hard-hat` to set anything, and to hang a tag on the ladder. It hangs in the bay itself, not at the gear wall |
+| `site-path` | Nothing can be brought along it before it is `cleared`. A crate heavier than 50 lb goes on the `hand-truck` |
 | `practice-board` | Work on it, or on anything connected to it, only with the `breaker` off. Measuring is allowed at any time |
 
 Gear cannot come off while a tool that needs it is in hand or running. Switching off always works. The gear wall also has a `first-aid-kit`.
 
-The rules follow the US workplace rules in 29 CFR 1910: 133 (eyes and face), 138 (hands), 95 (hearing), 147 (lockout), 252 (welding), 212 and 213 (machine guards and woodworking machines) and 333 (work on circuits). The workshop is practice. It does not replace training with a qualified person.
+The rules follow the US workplace rules in 29 CFR 1910: 133 (eyes and face), 138 (hands), 95 (hearing), 147 (lockout), 252 (welding), 212 and 213 (machine guards and woodworking machines) and 333 (work on circuits). Those of the building site are listed [there](#the-building-site). The workshop is practice. It does not replace training with a qualified person.
 
 ## Adding equipment
 
-1. Describe it in `src/env/rooms/workshop.world.ts`, in `src/env/equipment/trades.ts` for the later trades, or in `src/env/rigs/service.ts` for the machines that are locked out: name, what a person would see, what it works with, and its safety rules.
-2. Draw it in `src/env/rooms/workshop-tools.ts`, or in `workshop-trades.ts` or `workshop-service.ts` beside it. A fixture is drawn in its bay in `src/env/rooms/workshop.ts`.
+1. Describe it in `src/env/rooms/workshop.world.ts`, in `src/env/equipment/trades.ts` for the later trades, in `src/env/equipment/building.ts` for the building site, or in `src/env/rigs/service.ts` for the machines that are locked out: name, what a person would see, what it works with, and its safety rules.
+2. Draw it in `src/env/rooms/workshop-tools.ts`, or in `workshop-trades.ts`, `workshop-building.ts` or `workshop-service.ts` beside it. A fixture is drawn in its bay in `src/env/rooms/workshop.ts`.
 3. Add its id to this page. A test checks that all three agree.

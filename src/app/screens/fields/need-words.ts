@@ -20,8 +20,10 @@ export const WHENS: Record<When, string> = { now: 'Now', 'ten-years': '10 years'
 export const KIND_LABELS: Record<NeedRecord['kind'], string> = {
   count: 'Official count',
   projection: 'Official projection',
+  estimate: 'Estimate by an agency',
   survey: 'Survey',
   'industry-study': 'Industry study',
+  scenario: 'What could happen',
 }
 export const EDUCATION_LABELS: Record<Education, string> = {
   none: 'No school certificate',
