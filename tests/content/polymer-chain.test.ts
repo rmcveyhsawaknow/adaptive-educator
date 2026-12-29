@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { Vector3 } from 'three'
-import { build } from '../../art/study/polymer-chain'
+import { Quaternion, Vector3 } from 'three'
+import { build, CHAIN_Y } from '../../art/study/polymer-chain'
 import {
   ADDED,
   bondAt,
@@ -9,6 +9,7 @@ import {
   JOINED,
   joins,
   kilograms,
+  LEAN,
   PITCH,
   RESET,
   sizeAt,
@@ -49,6 +50,7 @@ describe('the polymer chain', () => {
     expect(wayAt(at('monomer'), 0)).toBe(0)
     expect(bondAt(at('opens'), 0)).toBeGreaterThan(0.1)
     expect(bondAt(at('opens'), 0)).toBeLessThan(0.9)
+    expect(electronAt(at('opens'))).toBeGreaterThan(0.5)
     expect(unitsAt(at('grows'))).toBeGreaterThan(START)
     expect(unitsAt(at('chain'))).toBe(START + ADDED)
     expect(sizeAt(at('packed'))).toBe(1)
@@ -71,21 +73,40 @@ describe('the polymer chain', () => {
   })
 
   it('keeps molecules apart that are not bonded', () => {
-    const { pose } = build('low')
-    for (const phase of moments.filter((p) => p < RESET.from)) {
+    const { pose, frames } = build('high')
+    const middle = (k: number) => new Vector3((k - (START + ADDED - 1) / 2) * PITCH * U, CHAIN_Y, 0)
+    const lean = new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), LEAN)
+    const atoms = (position: Vector3, rotation: Quaternion, bond: number) =>
+      (['carbons', 'hydrogens'] as const).flatMap((kind) =>
+        JOINED[kind].map((point, n) => ({
+          r: kind === 'carbons' ? 0.42 : 0.3,
+          at: new Vector3(...point)
+            .lerp(new Vector3(...FREE[kind][n]!), 1 - bond)
+            .multiplyScalar(U)
+            .applyQuaternion(rotation)
+            .add(position),
+        })),
+      )
+    const still = Array.from({ length: START }, (_, k) => atoms(middle(k), lean, 1))
+    for (let f = 0; f / frames! < RESET.from; f++) {
+      const phase = f / frames!
       const poses = pose!(phase)
-      const carbons = (i: number) => {
-        const { position, rotation } = poses[`carbon-${i}`]!
-        const unit = bondAt(phase, i) > 0.5 ? JOINED : FREE
-        return unit.carbons.map((c) =>
-          new Vector3(...c).multiplyScalar(U).applyQuaternion(rotation!).add(position!),
-        )
-      }
-      for (let i = 0; i < ADDED; i++)
-        for (let k = i + 1; k < ADDED; k++)
-          for (const a of carbons(i))
-            for (const b of carbons(k))
-              expect(a.distanceTo(b) / U, `${i} and ${k} at ${phase}`).toBeGreaterThan(1.4)
+      const all = [
+        ...still,
+        ...Array.from({ length: ADDED }, (_, i) => {
+          const { position, rotation } = poses[`carbon-${i}`]!
+          return atoms(position!, rotation!, bondAt(phase, i))
+        }),
+      ]
+      all.forEach((one, i) =>
+        all.slice(i + 1).forEach((other, k) => {
+          for (const a of one)
+            for (const b of other)
+              expect(a.at.distanceTo(b.at) / U, `${i} and ${i + 1 + k} at ${phase}`).toBeGreaterThan(
+                a.r + b.r,
+              )
+        }),
+      )
     }
   })
 

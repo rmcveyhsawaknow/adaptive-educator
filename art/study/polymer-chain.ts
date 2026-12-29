@@ -1,7 +1,7 @@
 // A chain of polyethylene that grows by one ethylene molecule after the other. Below it, a piece of the plastic, with
 // chains that are folded in order and chains that are tangled. The cut takes away the front of that piece.
 // How the molecules join is in polymer-chain-motion.ts.
-import { CylinderGeometry, Quaternion, SphereGeometry, Vector3 } from 'three'
+import { Curve, CylinderGeometry, Quaternion, SphereGeometry, TubeGeometry, Vector3 } from 'three'
 import type { Body, Pose, StudySource, Tier } from './kit.ts'
 import { smoothPath, turned, vector, workshop, type Point } from './parts.ts'
 import {
@@ -40,7 +40,8 @@ const APART = 0.21
 
 const BOARD = 0.012
 /** The heights of the chain and of the row of free molecules */
-const [CHAIN_Y, ROW_Y] = [0.123, 0.19]
+export const CHAIN_Y = 0.123
+const ROW_Y = 0.19
 /** The middle of unit `k` of the chain */
 const unitX = (k: number) => (k - (START + ADDED - 1) / 2) * PITCH * U
 /** The free molecules. The first one stays, the others join the chain. */
@@ -50,6 +51,26 @@ const FLAT = turned('x', PI / 2)
 const INCLINED = turned('z', LEAN)
 
 const mapped = (from: Point, to: Point) => ({ from: vector(from), to: vector(to) })
+
+/** A way straight from point to point. A tube along it has one ring at each point. */
+class Way extends Curve<Vector3> {
+  readonly points: readonly Vector3[]
+  constructor(points: readonly Vector3[]) {
+    super()
+    this.points = points
+  }
+  override getPoint(t: number, target = new Vector3()) {
+    const at = Math.min(Math.max(t, 0), 1) * (this.points.length - 1)
+    const i = Math.min(Math.floor(at), this.points.length - 2)
+    return target.lerpVectors(this.points[i]!, this.points[i + 1]!, at - i)
+  }
+  override getPointAt(t: number, target?: Vector3) {
+    return this.getPoint(t, target)
+  }
+  override getTangentAt(t: number, target?: Vector3) {
+    return this.getTangent(t, target)
+  }
+}
 
 export function build(tier: Tier): StudySource {
   const { by, bodies, body, block, tube } = workshop(tier)
@@ -215,27 +236,37 @@ export function build(tier: Tier): StudySource {
     }
   }
   const THICK = 0.00125
-  const [LOW, TOP] = [BOARD + 0.01, BOARD + HIGH - 0.01]
-  /** A chain that goes up and down in even folds, from x to x */
-  const folded = (from: number, count: number, z: number, first = 1): Point[] =>
-    Array.from({ length: count }, (_, i): Point[] => {
-      const x = from + i * 0.0052
-      const [a, b] = (i % 2 ? -first : first) > 0 ? [LOW, TOP] : [TOP, LOW]
-      return [0, 0.33, 0.67, 1].map((t): Point => [x, a + (b - a) * t, z])
-    }).flat()
-  const FOLDS = 10
-  const [LEFT, RIGHT] = [-0.094, 0.094 - (FOLDS - 1) * 0.0052]
+  const [ROWS, STEP, LONG] = [7, 0.0056, 0.044]
+  const LOW = MID - ((ROWS - 1) / 2) * STEP
+  /** A chain that runs to and fro in even folds. It begins at the lower left and ends at the upper right. */
+  const folded = (from: number, z: number): Vector3[] => {
+    const points: Vector3[] = []
+    const bend = by(3, 6, 10)
+    for (let row = 0; row < ROWS; row++) {
+      const way = row % 2 ? -1 : 1
+      const [a, b] = way > 0 ? [from, from + LONG] : [from + LONG, from]
+      const y = LOW + row * STEP
+      points.push(new Vector3(a, y, z), new Vector3((a + b) / 2, y, z), new Vector3(b, y, z))
+      if (row < ROWS - 1)
+        for (let k = 1; k < bend; k++) {
+          const angle = (k / bend) * PI - PI / 2
+          points.push(
+            new Vector3(b + (way * cos(angle) * STEP) / 2, y + STEP / 2 + (sin(angle) * STEP) / 2, z),
+          )
+        }
+    }
+    return points
+  }
+  const along = (points: readonly Vector3[], radius: number, sides: number) =>
+    new TubeGeometry(new Way(points), points.length - 1, radius, sides)
+  const [LEFT, RIGHT] = [-0.096, 0.052]
   const layers = [-0.024, -0.0165, -0.009]
   const ordered = body('ordered')
   for (const z of layers)
     for (const from of [LEFT, RIGHT])
-      ordered(
-        tube(smoothPath(folded(from, FOLDS, z)), THICK, by(44, 150, 320), by(3, 7, 12)),
-        'plastic',
-        COLORS.ordered,
-      )
+      ordered(along(folded(from, z), THICK, by(3, 8, 12)), 'plastic', COLORS.ordered)
   // The tangled chains wander through the space between, on fixed ways
-  const INNER = 0.036
+  const INNER = 0.042
   const wander = (seed: number): Point[] =>
     Array.from({ length: 15 }, (_, i) => {
       const s = seed * 2.4 + i * 1.35
@@ -252,22 +283,30 @@ export function build(tier: Tier): StudySource {
       'plastic',
       COLORS.tangled,
     )
+  const TOP = LOW + (ROWS - 1) * STEP
+  const between: Point[] = [
+    [LEFT + LONG, TOP, -0.002],
+    [-0.04, TOP - 0.001, -0.002],
+    [-0.024, MID + 0.004, -0.004],
+    [-0.018, LOW + 0.002, -0.002],
+    [-0.004, LOW + 0.004, -0.004],
+    [-0.006, MID + 0.006, -0.002],
+    [0.008, TOP, -0.003],
+    [0.018, MID + 0.004, -0.002],
+    [0.022, LOW + 0.006, -0.003],
+    [0.038, LOW, -0.002],
+    [RIGHT, LOW, -0.002],
+  ]
   body('one-chain')(
-    tube(
-      smoothPath([
-        ...folded(LEFT, FOLDS, -0.002),
-        [-0.034, LOW - 0.002, -0.002],
-        [-0.024, MID - 0.006, -0.004],
-        [-0.012, TOP - 0.004, -0.002],
-        [0.003, MID + 0.002, -0.004],
-        [-0.006, LOW + 0.004, -0.002],
-        [0.014, LOW + 0.002, -0.003],
-        [0.02, MID + 0.008, -0.002],
-        [0.032, TOP + 0.003, -0.003],
-        ...folded(RIGHT, FOLDS, -0.002, -1),
-      ]),
+    along(
+      [
+        ...folded(LEFT, -0.002),
+        ...smoothPath(between)
+          .getSpacedPoints(by(26, 70, 130))
+          .slice(1, -1),
+        ...folded(RIGHT, -0.002),
+      ],
       THICK * 1.3,
-      by(100, 360, 640),
       by(4, 9, 14),
     ),
     'plastic',
@@ -285,11 +324,11 @@ export function build(tier: Tier): StudySource {
     for (let i = 0; i < ADDED; i++) {
       const [way, bond] = [wayAt(phase, i), bondAt(phase, i)]
       const goal = chainPlace(START + i)
-      // It comes from above and from the right, and closes the last gap while the bond forms
-      const near = goal.clone().add(new Vector3(0.011, 0.012, 0))
+      // It comes from the front and from the right, and closes the last gap while the bond forms
+      const near = goal.clone().add(new Vector3(0.016, 0.01, 0.006))
       const position = new Vector3(ROW[i + 1]!, ROW_Y, 0).lerp(near, way)
       position.x += 0.012 * sin(PI * way)
-      position.y -= 0.01 * sin(PI * way)
+      position.z += 0.034 * sin(PI * way)
       position.lerp(goal, bond)
       const rotation = FLAT.clone().slerp(INCLINED, way)
       const shape = { position, rotation, scale: scale(size), morphs: [1 - bond] }

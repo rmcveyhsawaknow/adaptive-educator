@@ -36,7 +36,7 @@
     {
       "id": "hydrogen",
       "name": "Hydrogen atoms",
-      "about": "Small white balls. Each carbon atom holds two of them, before and after it joins the chain.",
+      "about": "Small pale balls. Each carbon atom holds two of them, before and after it joins the chain.",
       "layer": "outside",
       "group": "molecules",
       "sources": ["alkenes"]
@@ -59,11 +59,11 @@
     },
     {
       "id": "growing-end",
-      "name": "Free electron",
+      "name": "Unpaired electron",
       "about": "A red ball at the end of the chain. It is an electron without a partner. This is where the next molecule joins.",
       "layer": "outside",
       "group": "molecules",
-      "sources": ["radical"]
+      "sources": ["radical", "whatis"]
     },
     {
       "id": "bracket",
@@ -76,14 +76,14 @@
     {
       "id": "plastic",
       "name": "Plastic",
-      "about": "A pale block. It is full of chains.",
+      "about": "A pale block. In real life it is full of chains. Here they are drawn only in the back half.",
       "layer": "shell",
       "group": "plastic-piece"
     },
     {
       "id": "ordered",
       "name": "Ordered chains",
-      "about": "Blue chains that go up and down in even folds, close side by side. Such a region is called crystalline.",
+      "about": "Blue chains that run to and fro in even folds, close side by side. Such a region is called crystalline.",
       "layer": "inside",
       "group": "plastic-piece",
       "sources": ["alkenes", "tilt"]
@@ -124,16 +124,16 @@
     {
       "id": "opens",
       "name": "The second bond opens",
-      "body": "A molecule reaches the end of the chain. Its second bond opens. One of the two electrons makes a new bond to the chain. The other one is left over at the new end.",
-      "parts": ["second-bond", "single-bonds", "carbon", "growing-end"],
-      "at": 0.183,
-      "sources": ["radical"]
+      "body": "A molecule reaches the end of the chain. Its second bond opens. One of the two electrons pairs with the electron at the end of the chain. This makes the new bond. The other one is left over at the new end.",
+      "parts": ["second-bond", "single-bonds", "carbon", "hydrogen", "growing-end"],
+      "at": 0.193,
+      "sources": ["radical", "whatis"]
     },
     {
       "id": "grows",
       "name": "One after the other",
       "body": "The new end is ready for the next molecule. So the chain grows by two carbon atoms each time.",
-      "parts": ["carbon", "hydrogen", "single-bonds", "growing-end"],
+      "parts": ["carbon", "hydrogen", "single-bonds", "second-bond", "growing-end"],
       "at": 0.45,
       "sources": ["radical"]
     },
@@ -141,7 +141,7 @@
       "id": "chain",
       "name": "A longer chain",
       "body": "Four molecules have joined. In a factory, this goes on until a chain has thousands of units. No atom is lost or left over.",
-      "parts": ["carbon", "hydrogen", "single-bonds", "bracket"],
+      "parts": ["carbon", "hydrogen", "single-bonds", "second-bond", "growing-end", "bracket"],
       "at": 0.7,
       "sources": ["radical", "alkenes"]
     },
@@ -194,17 +194,16 @@
   ],
   "simplifies": [
     "Atoms and chains are far too small to see. The molecules above are drawn about 135 million times larger than they are.",
-    "The piece of plastic is drawn at another scale. Real chains are thousands of times thinner than shown here, and there are far more of them.",
+    "The piece of plastic is drawn at another scale. Real chains are millions of times thinner than shown here, and there are far more of them.",
     "Atoms have no color. The colors only help to tell things apart.",
     "Atoms touch and overlap in real molecules. Here they are small balls on sticks, so that you can see the bonds.",
     "The two bonds of ethylene are drawn as two equal sticks side by side. In real life, their electrons are spread out in different ways.",
     "Only the last units of the chain are shown. It goes on at the left.",
-    "Real molecules fly about, turn and hit each other at random. Here they come in turn and by a tidy way.",
-    "In real life, the chain can also grow side branches. They are left out.",
+    "Real molecules fly about, turn and hit each other at random. Here they come in turn and along a tidy path. Nothing holds them above the board.",
+    "This way of joining gives chains with many side branches. They are left out. Straighter chains are made with a catalyst.",
     "The chain stays straight here. A real chain bends and coils all the time.",
     "The pictures above and below run on their own. The piece of plastic does not change, and nothing changes with the setting.",
-    "When the picture starts again, the four new units vanish and wait above. In real life they stay in the chain.",
-    "Nothing holds the molecules above the board."
+    "When the picture starts again, the four new units vanish and wait above. In real life they stay in the chain."
   ],
   "sources": [
     {
@@ -230,6 +229,15 @@
         "Each time a free radical hits an ethene molecule a new longer free radical is formed.",
         "Eventually two free radicals hit each other producing a final molecule."
       ]
+    },
+    {
+      "id": "whatis",
+      "title": "What is Free Radical Substitution?",
+      "publisher": "Chemguide, Jim Clark",
+      "url": "https://www.chemguide.co.uk/mechanisms/freerad/whatis.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Free radicals are atoms or groups of atoms which have a single unpaired electron."]
     },
     {
       "id": "ties",
