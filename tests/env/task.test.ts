@@ -345,6 +345,46 @@ describe('a practical task', () => {
     expect([session.touched, session.passed]).toEqual([true, []])
   })
 
+  it('counts only boxes that have their number at the end when the steps say so', () => {
+    const materials: Procedure['materials'] = [
+      ...kit('a', 'b').map((one) => ({ ...one, equipment: 'tray' })),
+      { id: 'dot', name: 'dot', equipment: 'counter', quantity: 2 },
+    ]
+    const passed = (stays: boolean) => {
+      const world = nook({ materials })
+      const one = { check: { type: 'equals', property: 'placed', value: 1 }, stays }
+      const { session } = task(world, materials, [
+        step('in-a', 'place', 'dot', { to: 'a', ...one }),
+        step('in-b', 'place', 'dot', { to: 'b', ...one }),
+      ])
+      put(world, 'dot', 'a')
+      put(world, 'dot-2', 'b')
+      expect(session.passed).toEqual(['in-a', 'in-b'])
+      put(world, 'dot', 'b')
+      return session.passed
+    }
+    expect(passed(true)).toEqual([])
+    // A setting, too, also when other work came after it.
+    const line = [
+      { id: 'line', name: 'line', equipment: 'number-line', values: { from: 0, to: 100, step: 10 } },
+    ]
+    const set: Procedure['materials'] = [...line, ...kit('tray')]
+    const world = nook({ materials: set })
+    const { session } = task(world, set, [
+      step('to-60', 'set', 'line', { check: { type: 'equals', property: 'at', value: 60 }, stays: true }),
+      step('look', 'inspect', 'tray'),
+    ])
+    world.set('line', 'at', 60)
+    world.perform('inspect:tray')
+    expect(session.passed).toEqual(['to-60', 'look'])
+    world.set('line', 'at', 50)
+    world.perform('inspect:tray')
+    expect(session.passed).toEqual(['look'])
+    world.set('line', 'at', 60)
+    expect(session.passed).toEqual(['to-60', 'look'])
+    expect(passed(false)).toEqual(['in-a'])
+  })
+
   it('keeps a step that a later one moves on from', () => {
     const world = science({ bay: 'circuit-bench', materials: CIRCUIT })
     const { session } = task(world, CIRCUIT, [

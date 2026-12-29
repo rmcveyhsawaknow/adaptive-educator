@@ -222,8 +222,14 @@ export class StepChecks {
 
   /** What a step put in place is there now. Other things may have changed what its check looks at. */
   isBack(step: Step): boolean {
-    const { check } = step
+    const { check, stays } = step
+    if (stays) return this.isAsLeft(step)
     return check.type !== 'done' && check.property === 'placed' ? this.holds(step) : this.placed(step) > 0
+  }
+
+  /** All that the step asked for is so now. */
+  isAsLeft(step: Step): boolean {
+    return step.action === 'set' ? this.passes(step) : this.holds(step)
   }
 
   /** More pieces lie there than the step allows. */
@@ -233,8 +239,14 @@ export class StepChecks {
     return this.placed(step) > (check.type === 'range' ? check.max : Number(check.value))
   }
 
-  /** Steps that put something on such a thing, where it no longer lies as it was: something is gone, or too much. */
+  /** Steps whose result has to be there at the end and is not: something is gone, or too much. */
   undone(): Step[] {
+    const gone = this.#goneFromSurfaces()
+    return this.#steps.filter((step) => (step.stays ? !this.isAsLeft(step) : gone.includes(step)))
+  }
+
+  /** The same for the steps that put something where only the right things may lie. */
+  #goneFromSurfaces(): Step[] {
     return [...this.#only].flatMap((surface) => {
       const units = this.units(surface)
       const space = units.reduce((sum, id) => sum + (this.#world.thing(id).holds?.capacity ?? 1), 0)
