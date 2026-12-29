@@ -679,6 +679,50 @@ describe('the lab of Work with large numbers', () => {
   })
 })
 
+describe('the lab of Long division, decimals and shared factors', () => {
+  const lab = () => startLab('long-division-and-factors', 'kits-for-sports-day')
+
+  it('asks for more kits when the number fits but is not the greatest', async () => {
+    const { session, world, upTo, attempt } = await lab()
+    upTo('apple-kits')
+    world.pointAt('apples')
+    world.set('apples', 'rows', 6)
+    world.set('apples', 'columns', 10)
+    session.check()
+    expect(session.isDone('apple-kits')).toBe(false)
+    expect(session.feedback).toMatchObject({ kind: 'miss' })
+    attempt('apple-kits')
+    expect(session.isDone('apple-kits')).toBe(true)
+  })
+
+  it('does not take a card with a smaller common factor in front', async () => {
+    const { session, upTo, act, attempt } = await lab()
+    upTo('put-sum')
+    act('same', 'place', 'six-out')
+    expect(session.isDone('put-sum')).toBe(false)
+    expect(session.feedback).toMatchObject({
+      kind: 'miss',
+      text: expect.stringMatching(/still share a factor/),
+    })
+    act('six-out', 'pick-up')
+    attempt('put-sum')
+    expect(session.isDone('put-sum')).toBe(true)
+  })
+
+  it('takes the first number where the two packs meet, and not a later one', async () => {
+    const { session, world, upTo, attempt } = await lab()
+    upTo('medal-packs')
+    world.pointAt('medals')
+    world.set('medals', 'at', 80)
+    world.set('ribbons', 'at', 80)
+    session.check()
+    expect(session.isDone('medal-packs')).toBe(false)
+    attempt('medal-packs')
+    attempt('ribbon-packs')
+    expect(session.result).toBeTruthy()
+  })
+})
+
 describe('the lab of Read for meaning', () => {
   const lab = () => startLab('read-for-meaning', 'evidence-chart')
 
