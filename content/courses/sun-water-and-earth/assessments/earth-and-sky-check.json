@@ -3,7 +3,7 @@
   "id": "earth-and-sky-check",
   "minutes": 22,
   "title": "Show what you can do",
-  "summary": "Twenty-three questions about plants, food, stars, water and the people who protect it.",
+  "summary": "Twenty-four questions about plants, food, stars, water and the people who protect it.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -43,7 +43,7 @@
       "id": "protect",
       "title": "People who protect a place",
       "domains": ["science.earth.protect-resources"],
-      "floor": 0.25
+      "floor": 0.15
     }
   ],
   "items": [
@@ -83,31 +83,31 @@
       "id": "check-pot",
       "type": "choice",
       "skills": ["science.life.plant-matter"],
-      "prompt": "Kofi weighs the dry soil in a pot. He grows a sunflower in it. At the end, he dries and weighs the soil again. What will he find?",
+      "prompt": "Kofi grows a sunflower in a pot. The dry plant weighs 120 grams more than its seed did. The dry soil weighs 3 grams less than before. What does this show? (These numbers are made up.)",
       "options": [
         {
           "id": "a",
-          "text": "The soil lost very little."
+          "text": "Most of the plant did not come from the soil."
         },
         {
           "id": "b",
-          "text": "The soil lost as much as the plant gained.",
-          "feedback": "Then the plant would be made of soil."
+          "text": "Most of the plant was soil at first.",
+          "feedback": "Then the soil would weigh about 120 grams less."
         },
         {
           "id": "c",
-          "text": "The soil got much heavier.",
-          "feedback": "The plant does not turn into soil in one summer."
+          "text": "The plant made a lot of new soil.",
+          "feedback": "The soil got a little lighter, not heavier."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "Think of the willow in the tub.",
+          "text": "Compare the two numbers.",
           "cost": 0.25
         }
       ],
-      "explanation": "It is like the willow. The plant takes only a few minerals from the soil.",
+      "explanation": "The plant gained 120 grams, but the soil lost only 3. The rest came from air and water.",
       "difficulty": 0,
       "sources": ["csb-helmont"]
     },
@@ -210,7 +210,7 @@
       "id": "check-soup",
       "type": "order",
       "skills": ["science.life.food-energy"],
-      "prompt": "Tao eats chicken soup. Put the way of the energy in order. Start where it comes from.",
+      "prompt": "Tao eats chicken soup. Put the path of the energy in order. Start where it comes from.",
       "entries": [
         {
           "id": "a",
@@ -243,31 +243,35 @@
       "id": "check-owl",
       "type": "choice",
       "skills": ["science.life.food-energy"],
-      "prompt": "An owl hunts mice at night. Where did the energy in its body come from first?",
+      "prompt": "Look at the four boxes. What do the arrows show?",
+      "image": {
+        "src": "media/sun-to-owl.svg",
+        "alt": "Four boxes with arrows: sun, grass, mouse, owl."
+      },
       "options": [
         {
           "id": "a",
-          "text": "from the moon",
-          "feedback": "Plants do not store the light of the moon."
+          "text": "which animal is larger",
+          "feedback": "A mouse is not larger than the sun or the grass."
         },
         {
           "id": "b",
-          "text": "from the sun"
+          "text": "where the energy goes"
         },
         {
           "id": "c",
-          "text": "from the mice",
-          "feedback": "The mice got it from the plants that they ate."
+          "text": "who can move the fastest",
+          "feedback": "Grass does not move from its place."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "What did the mice eat?",
+          "text": "What does the mouse get from the grass?",
           "cost": 0.25
         }
       ],
-      "explanation": "The mice ate seeds. The plants that made them caught the light of the sun.",
+      "explanation": "The grass catches the energy of the sun. The mouse gets it from the grass, and the owl gets it from the mouse.",
       "difficulty": -0.5,
       "sources": ["doe-food"]
     },
@@ -283,8 +287,8 @@
         },
         {
           "id": "b",
-          "text": "It catches light.",
-          "feedback": "Only plants can do this."
+          "text": "It catches light for energy.",
+          "feedback": "Plants can do this. A dog must eat."
         },
         {
           "id": "c",
@@ -305,7 +309,7 @@
       ],
       "explanation": "A body stays warm and heals, even in its sleep.",
       "difficulty": 0,
-      "sources": ["doe-food", "tpwd-warm"]
+      "sources": ["doe-food", "tpwd-warm", "pmc-heal"]
     },
     {
       "id": "check-no-sun",
@@ -378,7 +382,7 @@
       "prompt": "Look at the table. Which star gives off the most light, and which one looks brightest from Earth?",
       "image": {
         "src": "media/four-stars.svg",
-        "alt": "Table of light, as times the sun, and light-years away. Sun: 1, less than 1. Sirius: 26, 9. Vega: 60, 25. Betelgeuse: over 40,000, over 400."
+        "alt": "Table: light (sun = 1), then light-years. Sun: 1, far less than 1. Sirius: 26, 9. Vega: about 60, 25. Betelgeuse: over 40,000, over 400."
       },
       "options": [
         {
@@ -405,43 +409,39 @@
       ],
       "explanation": "Betelgeuse gives off over 40,000 times as much light. The sun looks brightest, because it is so close.",
       "difficulty": 0,
-      "sources": ["unlv-stars"]
+      "sources": ["unlv-stars", "gsu-vega"]
     },
     {
       "id": "check-closer",
       "type": "choice",
       "skills": ["science.earth.star-brightness"],
-      "prompt": "What if Vega came as close to us as the sun is? What would we see?",
-      "image": {
-        "src": "media/four-stars.svg",
-        "alt": "Table of light, as times the sun, and light-years away. Sun: 1, less than 1. Sirius: 26, 9. Vega: 60, 25. Betelgeuse: over 40,000, over 400."
-      },
+      "prompt": "Stars A and B give off the same amount of light. Star A looks much brighter to us. What does this tell you?",
       "options": [
         {
           "id": "a",
-          "text": "It would look just as bright as the sun.",
-          "feedback": "It gives off about 60 times as much light."
+          "text": "Star A is hotter than star B.",
+          "feedback": "The two stars give off the same light. So what else can differ?"
         },
         {
           "id": "b",
-          "text": "It would look much brighter than the sun."
+          "text": "Star A is closer to us than star B."
         },
         {
           "id": "c",
-          "text": "It would still be a tiny dot.",
-          "feedback": "It is a dot only because it is far away."
+          "text": "Star A is farther away than star B.",
+          "feedback": "The light spreads out more on a longer way."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "Then both are equally close. What is left to compare?",
+          "text": "Which two things matter for how bright a star looks?",
           "cost": 0.25
         }
       ],
-      "explanation": "At the same distance, the star that gives off more light looks brighter.",
+      "explanation": "The light is the same. So the distance makes the difference.",
       "difficulty": 0.5,
-      "sources": ["unlv-stars", "nasa-ask"]
+      "sources": ["nasa-ask"]
     },
     {
       "id": "check-planet",
@@ -473,7 +473,7 @@
       ],
       "explanation": "If the light alone counted, those stars would look brighter than the sun.",
       "difficulty": 0,
-      "sources": ["unlv-stars"]
+      "sources": ["unlv-stars", "gsu-vega"]
     },
     {
       "id": "check-match",
@@ -575,33 +575,37 @@
       "id": "check-change",
       "type": "choice",
       "skills": ["science.earth.four-spheres"],
-      "prompt": "A long dry time turns a lake into dust. What can happen next?",
+      "prompt": "Rain washes soil down a hill. Which arrow in the model shows this?",
+      "image": {
+        "src": "media/three-arrows.svg",
+        "alt": "Four boxes: air, water, land, living things. Arrow A goes from water to land, B from air to living things, C from living things to land."
+      },
       "options": [
         {
           "id": "a",
-          "text": "The dust makes new rain fall into the lake.",
-          "feedback": "Dust does not bring the water back."
+          "text": "arrow B",
+          "feedback": "B goes from air to living things. What moves the soil?"
         },
         {
           "id": "b",
-          "text": "The dust can’t leave the lake.",
-          "feedback": "Think of the Sahara."
+          "text": "arrow C",
+          "feedback": "C goes from living things to land. No living thing acts here."
         },
         {
           "id": "c",
-          "text": "Wind carries the dust far away."
+          "text": "arrow A"
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "Think of the trip from the Sahara.",
+          "text": "Which part acts? Which part is changed?",
           "cost": 0.25
         }
       ],
-      "explanation": "The water is gone, so the land is loose. Then the air can move it.",
+      "explanation": "Rain is water, and soil is land. The arrow starts at the part that acts: water. It ends at land.",
       "difficulty": 0,
-      "sources": ["nasa-dust"]
+      "sources": ["nasa-spheres"]
     },
     {
       "id": "check-glass",
@@ -639,20 +643,20 @@
       "id": "check-ground",
       "type": "numeric",
       "skills": ["science.earth.where-water-is"],
-      "prompt": "Look at the table. How many more cups are ice and snow than water in the ground?",
+      "prompt": "Look at the table. A town can’t use the ice and snow. How many of the 1,000 cups are left?",
       "image": {
         "src": "media/thousand-cups.svg",
         "alt": "Table of 1,000 cups of fresh water. Ice and snow: 687. In the ground: 301. All the rest: 12."
       },
-      "answer": 386,
+      "answer": 313,
       "unit": "cups",
       "hints": [
         {
-          "text": "Take away the smaller number.",
+          "text": "Add the rows that are not ice and snow.",
           "cost": 0.25
         }
       ],
-      "explanation": "687 − 301 = 386. There is more than twice as much ice as water in the ground.",
+      "explanation": "301 + 12 = 313. Less than a third of the fresh water is not frozen.",
       "difficulty": 0,
       "sources": ["usgs-where"]
     },
@@ -688,7 +692,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "687 is the highest, 301 is less than half of it, and 12 is hardly to be seen.",
+      "explanation": "687 is the highest, 301 is less than half of it, and you can hardly see 12.",
       "difficulty": 0,
       "sources": ["usgs-where"]
     },
@@ -696,31 +700,31 @@
       "id": "check-save",
       "type": "choice",
       "skills": ["science.earth.where-water-is"],
-      "prompt": "All rivers and lakes together hold a tiny part of the water. Why do they matter so much?",
+      "prompt": "Why do most towns take their water from rivers, lakes and wells, and not from ice?",
       "options": [
         {
           "id": "a",
-          "text": "They hold more water than the ice.",
-          "feedback": "Ice holds far more."
+          "text": "Ice from glaciers is too salty.",
+          "feedback": "Ice is fresh water."
         },
         {
           "id": "b",
-          "text": "They make the oceans salty enough.",
-          "feedback": "This is not why people need them."
+          "text": "There is more water in rivers than in ice.",
+          "feedback": "Ice holds far more."
         },
         {
           "id": "c",
-          "text": "They are fresh and easy to get to."
+          "text": "They are much easier to get to."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "Who can use the ice of Antarctica?",
+          "text": "Where on Earth is most of the ice?",
           "cost": 0.25
         }
       ],
-      "explanation": "Ice is far away, and water in the ground must be pumped up. Rivers and lakes are close to people.",
+      "explanation": "Most of the ice is far away from people, such as in Antarctica. Rivers, lakes and wells are close.",
       "difficulty": 0.5,
       "sources": ["usgs-where"]
     },
@@ -728,7 +732,7 @@
       "id": "check-source",
       "type": "choice",
       "skills": ["science.earth.protect-resources"],
-      "prompt": "A town drinks from a river. A farm upstream lets cows stand in the water. Which plan uses what you learned?",
+      "prompt": "A town drinks from a river. A farm upstream lets cows stand in the water. Which plan keeps the water of the town cleanest?",
       "options": [
         {
           "id": "a",
@@ -741,8 +745,8 @@
         },
         {
           "id": "c",
-          "text": "Move the sign with the name of the river.",
-          "feedback": "This does not change the water."
+          "text": "Clean up the river only next to the town.",
+          "feedback": "The dirt still comes down from the farm."
         }
       ],
       "answer": "b",
@@ -787,6 +791,38 @@
       "explanation": "The forest does not get smaller. So their children can use it, too.",
       "difficulty": -0.5,
       "sources": ["usfs-menominee"]
+    },
+    {
+      "id": "check-two-facts",
+      "type": "choice",
+      "skills": ["science.earth.protect-resources"],
+      "prompt": "Here are two facts about a town. The water in its wells gets lower each year. And rain runs off its streets into the sea. Which plan uses both facts? (This town is made up.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dig one more well next to the old ones.",
+          "feedback": "That takes out even more water. And it does not use the second fact."
+        },
+        {
+          "id": "b",
+          "text": "Make gardens where rain can soak into the ground."
+        },
+        {
+          "id": "c",
+          "text": "Build wider streets, so that rain runs off faster.",
+          "feedback": "Then even less rain gets into the ground."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How could the rain get to the wells?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rain that soaks in fills up the water in the ground. So less is lost to the sea.",
+      "difficulty": 0,
+      "sources": ["usgs-shed"]
     },
     {
       "id": "check-proof",
