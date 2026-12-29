@@ -1,0 +1,205 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "powers-of-ten",
+  "title": "Ten times, again and again",
+  "summary": "Write powers of ten, and see how the digits move.",
+  "skills": ["math.place-value.powers-of-ten"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-add",
+        "type": "numeric",
+        "skills": ["math.place-value.add-sub-large"],
+        "prompt": "What is 5,204 + 1,897?",
+        "answer": 7101,
+        "hints": [
+          {
+            "text": "Line up the ones first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 + 7 = 11. Write 1, and 1 goes to the tens. 0 + 9 + 1 = 10. Write 0. 2 + 8 + 1 = 11. Write 1. 5 + 1 + 1 = 7.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 6091,
+            "feedback": "You left out the small 1s. Ten of one place make one of the next."
+          },
+          {
+            "answer": 3307,
+            "feedback": "You took away. This one asks you to add."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A lot of sand",
+      "body": "How many grains of sand would fill the whole universe? More than 2,000 years ago, Archimedes tried to work it out. He lived in the Greek city of Syracuse. His answer has a 1 and then 63 zeros. Who wants to write that down?",
+      "sources": ["nova-sand"]
+    },
+    {
+      "id": "power",
+      "type": "text",
+      "title": "A short way to write it",
+      "body": "There is a short way. 10 × 10 × 10 is written $10^3$. Say “ten to the third power”. The small 3 is the **exponent**. It tells how many tens you multiply. $10^3$ is a **power of ten**."
+    },
+    {
+      "id": "zeros",
+      "type": "math",
+      "title": "Count the zeros",
+      "tex": "10^3 = 10 \\times 10 \\times 10 = 1{,}000",
+      "spoken": "ten to the third power is ten times ten times ten, which is one thousand",
+      "body": "Three tens, three zeros. So the number of Archimedes is $10^63$.",
+      "sources": ["nova-sand"]
+    },
+    {
+      "id": "move",
+      "type": "image",
+      "title": "The digits move",
+      "image": {
+        "src": "media/digits-move.svg",
+        "alt": "A place chart. In the top row, 3.47. Below it, 347. Lines show that each digit went two places to the left."
+      },
+      "body": "What is 3.47 × $10^2$? Each time you multiply by 10, each digit gets worth ten times as much. So it moves one place to the **left**. $10^2$ is two tens, so the digits move two places. 3.47 turns into 347."
+    },
+    {
+      "id": "divide",
+      "type": "text",
+      "title": "The other way",
+      "body": "When you divide by a power of ten, the digits move to the **right**. 347 ÷ $10^2$ = 3.47. “Just write a zero” does not always work. 3.4 × 10 is not 3.40. It is 34."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is 0.86 × $10^3$?",
+      "work": [
+        "The exponent is 3. So each digit moves 3 places to the left.",
+        "8 tenths turn into 8 hundreds. 6 hundredths turn into 6 tens.",
+        "The ones place is empty. Write a 0 there."
+      ],
+      "answer": "0.86 × $10^3$ = 860."
+    },
+    {
+      "id": "try-shift",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "times-hundred",
+        "type": "numeric",
+        "skills": ["math.place-value.powers-of-ten"],
+        "prompt": "What is 4.05 × $10^2$?",
+        "answer": 405,
+        "hints": [
+          {
+            "text": "How many places does each digit move?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$10^2$ = 100. Each digit moves two places to the left. 4 ones turn into 4 hundreds, and 5 hundredths turn into 5 ones.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 40.5,
+            "feedback": "The digits moved one place. The exponent is 2."
+          },
+          {
+            "answer": 4050,
+            "feedback": "The digits moved three places. The exponent is 2."
+          },
+          {
+            "answer": 4.05,
+            "feedback": "Zeros after the last decimal place change nothing. Move the digits."
+          },
+          {
+            "answer": 81,
+            "feedback": "The 2 is an exponent. It stands for 10 × 10, not for times 2 or 20."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "six-times",
+          "type": "numeric",
+          "skills": ["math.place-value.powers-of-ten"],
+          "prompt": "What is 6 × $10^4$?",
+          "answer": 60000,
+          "hints": [
+            {
+              "text": "Write out the four tens first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$10^4$ = 10 × 10 × 10 × 10 = 10,000. 6 × 10,000 = 60,000.",
+          "difficulty": -0.5,
+          "mistakes": [
+            {
+              "answer": 240,
+              "feedback": "You did 6 × 10 × 4. The 4 tells how many tens you multiply."
+            },
+            {
+              "answer": 6000,
+              "feedback": "That is 6 × $10^3$. Count the zeros again."
+            },
+            {
+              "answer": 600000,
+              "feedback": "That is 6 × $10^5$. Count the zeros again."
+            }
+          ]
+        },
+        {
+          "id": "divide-thousand",
+          "type": "numeric",
+          "skills": ["math.place-value.powers-of-ten"],
+          "prompt": "What is 7,200 ÷ $10^3$?",
+          "answer": 7.2,
+          "hints": [
+            {
+              "text": "Which way do the digits move when you divide?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each digit moves three places to the right. 7 thousands turn into 7 ones, and 2 hundreds turn into 2 tenths.",
+          "difficulty": 0.5,
+          "mistakes": [
+            {
+              "answer": 72,
+              "feedback": "The digits moved two places. The exponent is 3."
+            },
+            {
+              "answer": 0.72,
+              "feedback": "The digits moved four places. The exponent is 3."
+            },
+            {
+              "answer": 7200000,
+              "feedback": "You multiplied. Dividing makes this number smaller."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Max says: “$10^5$ is 10 × 5, so it is 50.” What would you tell him?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What does the 5 count? It counts the tens.", "Write them out: 10 × 10 × 10 × 10 × 10."],
+      "answer": "The 5 is not a number to multiply by. It says that there are five tens to multiply. So $10^5$ is 100,000."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Some numbers have more digits after the point than anyone needs. Next, you round them."
+    }
+  ]
+}

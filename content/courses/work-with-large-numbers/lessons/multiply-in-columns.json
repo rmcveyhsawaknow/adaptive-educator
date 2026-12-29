@@ -1,0 +1,188 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "multiply-in-columns",
+  "title": "Multiply in columns",
+  "summary": "A short way to multiply large numbers.",
+  "skills": ["math.place-value.multiply-columns"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-round",
+        "type": "numeric",
+        "skills": ["math.place-value.round-decimals"],
+        "prompt": "Round 6.347 to the nearest tenth.",
+        "answer": 6.3,
+        "hints": [
+          {
+            "text": "Look at one digit only: the hundredths.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The digit after the tenths is 4. So the 3 stays.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 6.4,
+            "feedback": "You rounded twice. Look only at the hundredths digit, 4."
+          },
+          {
+            "answer": 6.35,
+            "feedback": "That is the nearest hundredth."
+          },
+          {
+            "answer": 6,
+            "feedback": "That is the nearest whole number."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A floor of tiles",
+      "body": "Workers lay a floor. They order 326 boxes with 47 tiles in each. How many tiles is that? You could cut it into parts, as in a box drawing: 300, 20 and 6 on one side, 40 and 7 on the other. That makes six parts. Is there a shorter way?"
+    },
+    {
+      "id": "rows",
+      "type": "image",
+      "title": "Two rows",
+      "image": {
+        "src": "media/multiply-columns.svg",
+        "alt": "326 times 47 in columns. First row: 2,282, which is 326 × 7. Second row: 13,040, which is 326 × 40. Below the line: 15,322."
+      },
+      "body": "Use only two rows. The first row is 326 × 7. The second row is 326 × 40. Then add both rows. It is the same six parts, but each row holds three of them."
+    },
+    {
+      "id": "row-one",
+      "type": "text",
+      "title": "The first row",
+      "body": "Row 1: 326 × 7. Start with the ones. 7 × 6 = 42. Write the 2, and keep 4 tens in mind. 7 × 2 tens = 14 tens. With the 4, that is 18 tens. Write 8, and keep 1 hundred. 7 × 3 hundreds = 21 hundreds. With the 1, that is 22. The row is 2,282."
+    },
+    {
+      "id": "row-two",
+      "type": "text",
+      "title": "The second row",
+      "body": "Row 2: 326 × 40. That is 326 × 4, and then ten times as much. 326 × 4 = 1,304. Each digit moves one place to the left. So write a 0 in the ones place first: 13,040."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is 408 × 35?",
+      "work": [
+        "Row 1: 408 × 5 = 2,040.",
+        "Row 2: 408 × 30. Write a 0 first. 408 × 3 = 1,224. So the row is 12,240.",
+        "Add the rows: 2,040 + 12,240 = 14,280.",
+        "Quick guess: 400 × 40 = 16,000. That is close."
+      ],
+      "answer": "408 × 35 = 14,280."
+    },
+    {
+      "id": "try-columns",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "seeds-in-packs",
+        "type": "numeric",
+        "skills": ["math.place-value.multiply-columns"],
+        "prompt": "A garden center has 253 packs of seeds. Each pack has 64 seeds. How many seeds is that?",
+        "answer": 16192,
+        "hints": [
+          {
+            "text": "The first row is 253 × 4. What is the second row?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "253 × 4 = 1,012. 253 × 60 = 15,180. 1,012 + 15,180 = 16,192.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 2530,
+            "feedback": "Your second row is 253 × 6. But the 6 stands for 60."
+          },
+          {
+            "answer": 15180,
+            "feedback": "That is only 253 × 60. Add 253 × 4."
+          },
+          {
+            "answer": 1012,
+            "feedback": "That is only 253 × 4. Add 253 × 60."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "no-keeping",
+          "type": "numeric",
+          "skills": ["math.place-value.multiply-columns"],
+          "prompt": "What is 312 × 21?",
+          "answer": 6552,
+          "hints": [
+            {
+              "text": "The second row is 312 × 20.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "312 × 1 = 312. 312 × 20 = 6,240. 312 + 6,240 = 6,552.",
+          "difficulty": -0.5,
+          "mistakes": [
+            {
+              "answer": 936,
+              "feedback": "Your second row is 312 × 2. But the 2 stands for 20."
+            },
+            {
+              "answer": 6240,
+              "feedback": "That is only 312 × 20. Add 312 × 1."
+            }
+          ]
+        },
+        {
+          "id": "ship-boxes",
+          "type": "numeric",
+          "skills": ["math.place-value.multiply-columns"],
+          "prompt": "A ship carries 1,206 containers. Each one holds 58 boxes. How many boxes is that?",
+          "answer": 69948,
+          "hints": [
+            {
+              "text": "It works the same way with four digits. What is 1,206 × 8?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,206 × 8 = 9,648. 1,206 × 50 = 60,300. 9,648 + 60,300 = 69,948.",
+          "difficulty": 0.5,
+          "mistakes": [
+            {
+              "answer": 15678,
+              "feedback": "Your second row is 1,206 × 5. But the 5 stands for 50."
+            },
+            {
+              "answer": 60300,
+              "feedback": "That is only 1,206 × 50. Add 1,206 × 8."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Tia works out 326 × 47 and gets 3,586. How can she see that this is wrong, without doing it all again?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Round both numbers: 300 × 50 = 15,000.", "3,586 is far too small."],
+      "answer": "A quick guess says about 15,000. So something is missing. Tia wrote 1,304 for the second row and forgot that the 4 stands for 40."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you share large numbers into groups of 34."
+    }
+  ]
+}
