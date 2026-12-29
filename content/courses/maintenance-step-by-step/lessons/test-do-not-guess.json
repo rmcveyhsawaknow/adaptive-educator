@@ -1,0 +1,325 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "test-do-not-guess",
+  "title": "Test, do not guess",
+  "summary": "Choose the best test, work safely, and prove that the fault is gone.",
+  "skills": ["practical.machine-care.fault-method"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-sign",
+        "type": "choice",
+        "skills": ["practical.machine-care.fault-method"],
+        "prompt": "A gearbox drips oil. What is the oil on the floor?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a sign"
+          },
+          {
+            "id": "b",
+            "text": "a cause",
+            "feedback": "What makes it drip?"
+          },
+          {
+            "id": "c",
+            "text": "a repair",
+            "feedback": "Nothing has been repaired yet."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Do you see it, or do you find it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is what you notice. The cause is still to be found.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Changing parts until it runs",
+      "body": "Every workshop knows someone who changes parts until it runs. A new motor. A new belt. A new gearbox. On Friday it runs, and nobody knows why. On Monday it stops again."
+    },
+    {
+      "id": "list",
+      "type": "image",
+      "title": "Quick and likely first",
+      "image": {
+        "src": "media/causes.svg",
+        "alt": "Three possible causes. Belt slips: 6 of 10, 5 minutes to look. Something is stuck: 3 of 10, 2 minutes. Gearbox worn: 1 of 10, 60 minutes."
+      },
+      "body": "Which cause do you test first? Two things count: how **often** it is the cause, and how **long** the test takes. Begin with tests that are quick and likely to hit.\n\nThis list comes from the records of one plant. Locking out comes on top of each test. Something stuck takes 2 minutes to find and is the cause in 3 of 10 cases. So look for this first, then at the belt. The gearbox comes last."
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "Cut the row in half",
+      "image": {
+        "src": "media/drive.svg",
+        "alt": "The drive of a conveyor in a row: motor, belt, gearbox, roller. Point P is between motor and belt, Q between belt and gearbox, R between gearbox and roller."
+      },
+      "body": "Power goes through a drive in a row. If you test in the middle, you cut the row in half. Does the shaft turn as it should at **Q**? Then motor and belt are good, and the fault lies behind it."
+    },
+    {
+      "id": "one",
+      "type": "text",
+      "title": "One thing at a time",
+      "body": "**Change one thing at a time**, and test after each change. If you change three things and the fault goes away, you do not know which one it was. If a change does not help, put the old state back.",
+      "sources": ["maintainx", "isa"]
+    },
+    {
+      "id": "safe-tests",
+      "type": "text",
+      "title": "While it runs: guards on, hands away",
+      "body": "Some tests need a machine that runs. Then look and listen from outside, with **all guards on**. One worker leaned on a frame to listen to a noisy roller. The roller caught his sleeve and pulled in his arm.\n\nTie back long hair. Wear no loose clothes, rings or gloves near turning parts.",
+      "sources": ["conveyor", "guarding"]
+    },
+    {
+      "id": "lockout",
+      "type": "text",
+      "title": "Lockout/tagout",
+      "body": "For all other tests, the machine has to be **locked out**:\n\n1. Tell the people who use it.\n2. Stop it, and switch off its power.\n3. Put on your own lock and tag.\n4. Make stored force safe: let out air pressure, block raised weights, and hold or relax springs. A jammed belt can jump when it comes free.\n5. Try the start button. Nothing may move. Then put it back to off.\n\nWhere wires could be touched, a qualified person also tests with a meter that they are dead. Work inside electrical boxes is for such people only. Wear safety glasses.",
+      "sources": ["cfr-147", "cfr-147a", "cfr-333"]
+    },
+    {
+      "id": "back",
+      "type": "text",
+      "title": "Back to work, and prove it",
+      "body": "After the repair: take out all tools, and put the guards back on. See that everybody is clear. Each person takes off his or her own lock. Tell the others, and start.\n\nThen **prove the repair**. Run the machine in the state in which it failed. If it failed with full trays, an empty run proves nothing.",
+      "sources": ["cfr-147", "cfr-147a", "maintainx"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Conveyor 4 stops with full trays. The motor and its shaft go on turning at P. The belt wheel at Q stands still. Where is the fault?",
+      "work": [
+        "At P, the shaft turns. So the motor is good.",
+        "At Q, nothing turns. So the power gets lost between P and Q.",
+        "Between P and Q there is only the belt."
+      ],
+      "answer": "The belt slips. Next Inez has to find out why: is it loose, worn or oily, or is something behind it stuck?",
+      "sources": ["belts"]
+    },
+    {
+      "id": "try-half",
+      "type": "check",
+      "title": "Cut it in half",
+      "item": {
+        "id": "half-row",
+        "type": "choice",
+        "skills": ["practical.machine-care.fault-method"],
+        "prompt": "Another conveyor stands still. The shaft at Q turns well. The shaft at R stands still. Which part do you look at next?",
+        "image": {
+          "src": "media/drive.svg",
+          "alt": "The drive of a conveyor in a row: motor, belt, gearbox, roller. Point P is between motor and belt, Q between belt and gearbox, R between gearbox and roller."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "the motor and its shaft",
+            "feedback": "It turns the shaft at Q, so it works."
+          },
+          {
+            "id": "b",
+            "text": "the belt",
+            "feedback": "The power gets past the belt."
+          },
+          {
+            "id": "c",
+            "text": "the gearbox"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where does the power get lost?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The power arrives at Q and does not reach R. The gearbox lies in between.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "one-change",
+          "type": "choice",
+          "skills": ["practical.machine-care.fault-method"],
+          "prompt": "You tighten a belt and also add oil. The noise is gone. What do you know now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One of the two helped, but not which."
+            },
+            {
+              "id": "b",
+              "text": "The belt was loose, and the oil did nothing.",
+              "feedback": "Perhaps it was the oil."
+            },
+            {
+              "id": "c",
+              "text": "Both of them were wrong.",
+              "feedback": "One may have been good before."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many things did you change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With two changes at once, you cannot tell. Change one thing, and test.",
+          "difficulty": 2.4,
+          "sources": ["maintainx"]
+        },
+        {
+          "id": "sixteen-rollers",
+          "type": "numeric",
+          "skills": ["practical.machine-care.fault-method"],
+          "prompt": "16 rollers in a row are driven by one long chain of short shafts. One of these shafts is broken. All behind it stand still. You cannot see them, but you can test at any place. How many tests do you need at most, if you halve each time?",
+          "answer": 4,
+          "unit": "tests",
+          "hints": [
+            {
+              "text": "How often can you halve 16?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "16, 8, 4, 2, 1: four times in half.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 16,
+              "feedback": "Test in the middle, not one after the other."
+            },
+            {
+              "answer": 8,
+              "feedback": "This is what is left after one test."
+            },
+            {
+              "answer": 15,
+              "feedback": "Test in the middle, not one after the other."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-safe",
+      "type": "check",
+      "title": "Safe tests, real proof",
+      "item": {
+        "id": "noisy-roller",
+        "type": "choice",
+        "skills": ["practical.machine-care.fault-method"],
+        "prompt": "A roller squeaks while the conveyor runs. You want to feel if it is loose. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Touch it quickly from the side, with a glove.",
+            "feedback": "The roller can pull in the glove and your hand."
+          },
+          {
+            "id": "b",
+            "text": "Have it locked out, try the start button, then feel."
+          },
+          {
+            "id": "c",
+            "text": "Press the stop button, wait until it stands still, and then feel.",
+            "feedback": "Anybody could start it again."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is a stop button a lock?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A stop button is not a lock. Hands go near it only when it is locked out and proved dead.",
+        "difficulty": 2.9,
+        "sources": ["cfr-147", "cfr-147a", "conveyor"]
+      },
+      "others": [
+        {
+          "id": "whose-lock",
+          "type": "choice",
+          "skills": ["practical.machine-care.fault-method"],
+          "prompt": "The repair is done. A helper’s lock is still on the switch. Who takes it off?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the boss, with a second key",
+              "feedback": "The helper could still be inside."
+            },
+            {
+              "id": "b",
+              "text": "whoever wants to start the machine",
+              "feedback": "The helper could still be inside."
+            },
+            {
+              "id": "c",
+              "text": "the helper"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does each lock stand for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each person takes off only his or her own lock. So nobody is forgotten in the machine. If the helper has gone home, the employer has to follow a strict written procedure first.",
+          "difficulty": 2.4,
+          "sources": ["cfr-147"]
+        },
+        {
+          "id": "prove-it",
+          "type": "choice",
+          "skills": ["practical.machine-care.fault-method"],
+          "prompt": "A drive got hot after about two hours with a full load. You found and changed a worn bearing. Which run proves the repair?",
+          "options": [
+            {
+              "id": "a",
+              "text": "three hours with a full load, and a look at the heat"
+            },
+            {
+              "id": "b",
+              "text": "ten minutes with no load, and a look at the noise",
+              "feedback": "It never failed after ten minutes with no load."
+            },
+            {
+              "id": "c",
+              "text": "ten minutes with a full load",
+              "feedback": "It took two hours to get hot."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When did it fail before?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Run it in the state in which it failed, and longer than it took to fail.",
+          "difficulty": 3.4,
+          "sources": ["maintainx"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The belt slips, and the gearbox behind it is wet with oil. Next, in “Read the gearbox”, you cut one open."
+    }
+  ]
+}

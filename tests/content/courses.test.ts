@@ -1682,6 +1682,28 @@ describe('the lab of line work and substations', () => {
   })
 })
 
+describe('the lab of maintenance step by step', () => {
+  const lab = () => startLab('maintenance-step-by-step', 'conveyor-four')
+
+  it.each(['glasses', 'lock', 'try', 'still', 'dead'])(
+    'keeps hands out of the machine without the step: %s',
+    async (missing) => {
+      const { session, upTo, attempt } = await lab()
+      upTo(missing)
+      attempt('change')
+      expect(session.isDone('change')).toBe(false)
+    },
+  )
+
+  it('runs too slowly at first, and as it should at the end', async () => {
+    const { world, session, upTo } = await lab()
+    expect(world.value('conveyor', 'belt-speed')).toBe(60)
+    upTo('see-again')
+    expect(world.value('conveyor', 'belt-speed')).toBe(100)
+    expect(session.isDone('start')).toBe(true)
+  })
+})
+
 describe('the lab of electrical work after the first circuit', () => {
   const lab = () => startLab('electrical-work-after-the-first-circuit', 'the-breaker-that-will-not-stay-on')
 
