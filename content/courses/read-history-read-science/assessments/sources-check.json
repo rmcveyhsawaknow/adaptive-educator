@@ -1,0 +1,794 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "sources-check",
+  "minutes": 34,
+  "title": "Show what you can do",
+  "summary": "Twenty-four questions about old sources, accounts that clash, science reports, and one answer from many.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "parts": [
+    {
+      "id": "old-sources",
+      "title": "Old sources",
+      "domains": ["ela.informational.question-old-source"],
+      "floor": 0.12
+    },
+    {
+      "id": "clashes",
+      "title": "Accounts that clash",
+      "domains": ["ela.informational.accounts-that-clash"],
+      "floor": 0.12
+    },
+    {
+      "id": "studies",
+      "title": "Science reports",
+      "domains": ["ela.informational.read-a-study"],
+      "floor": 0.12
+    },
+    {
+      "id": "joining",
+      "title": "One answer from many",
+      "domains": ["ela.informational.join-many-sources"],
+      "floor": 0.12
+    }
+  ],
+  "items": [
+    {
+      "id": "check-mill-purpose",
+      "type": "choice",
+      "skills": ["ela.informational.question-old-source"],
+      "prompt": "**A letter by the owner of a mill to his insurance company, April 1889** (made up): “The fire began at night, when nobody was in the building. All lamps were out. I ask you to pay the full sum of \\$9,000.”\n\nWhat does the owner want with this letter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to get money from the company"
+        },
+        {
+          "id": "b",
+          "text": "to thank those who fought the fire",
+          "feedback": "Does the letter mention them?"
+        },
+        {
+          "id": "c",
+          "text": "to warn other mills about lamps",
+          "feedback": "To whom is the letter written?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look at the last sentence.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“I ask you to pay” is the main point. So “all lamps were out” needs other evidence.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-mill-careful",
+      "type": "choice",
+      "skills": ["ela.informational.question-old-source"],
+      "prompt": "**A letter by the owner of a mill to his insurance company, April 1889** (made up): “The fire began at night, when nobody was in the building. All lamps were out. I ask you to pay the full sum of \\$9,000.”\n\nWhich part of the letter should make you *most careful*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that the letter was written in April",
+          "feedback": "Would he gain from a wrong month?"
+        },
+        {
+          "id": "b",
+          "text": "that all of the lamps were out"
+        },
+        {
+          "id": "c",
+          "text": "that there was a fire",
+          "feedback": "The company could easily see that."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which statement could cost him the money if it were false?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If the fire was somebody’s fault, he might not be paid. So he has a reason to say this.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-diary-main",
+      "type": "choice",
+      "skills": ["ela.informational.question-old-source"],
+      "prompt": "**From the diary of a worker in the same mill, the day after the fire** (made up): “We were still at the looms at nine. The lamp by the door smoked again. I told the owner of it on Monday.”\n\nWhich sentence sums up the diary best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Working in a mill at night is hard, and people should not have to do it.",
+          "feedback": "Is this in the text, or is it your view?"
+        },
+        {
+          "id": "b",
+          "text": "The worker sat at the looms and thought about Monday.",
+          "feedback": "What is this detail there for?"
+        },
+        {
+          "id": "c",
+          "text": "People were at work that night near a lamp that was known to smoke."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would you tell the insurance company from this diary?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has the two facts that matter: people were there, and the lamp was a known problem.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-diary-when",
+      "type": "choice",
+      "skills": ["ela.informational.question-old-source"],
+      "prompt": "**From the diary of a worker in the same mill, the day after the fire** (made up): “We were still at the looms at nine. The lamp by the door smoked again. I told the owner of it on Monday.”\n\nWhat speaks *for* this source?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is longer than other sources.",
+          "feedback": "Does length make it true?"
+        },
+        {
+          "id": "b",
+          "text": "It was written the day after."
+        },
+        {
+          "id": "c",
+          "text": "It is about a mill.",
+          "feedback": "So is the owner’s letter."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How much time had passed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The worker was there and wrote it down while it was fresh.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-view-compare",
+      "type": "choice",
+      "skills": ["ela.informational.question-old-source"],
+      "prompt": "**A letter by the owner of a mill to his insurance company, April 1889** (made up): “The fire began at night, when nobody was in the building. All lamps were out. I ask you to pay the full sum of \\$9,000.”\n\n**From the diary of a worker in the same mill, the day after the fire** (made up): “We were still at the looms at nine. The lamp by the door smoked again. I told the owner of it on Monday.”\n\nHow do the two *points of view* differ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One has a payment in mind, and the other one a danger that was ignored for days."
+        },
+        {
+          "id": "b",
+          "text": "Both look at the fire in the same way, since both of them know the mill.",
+          "feedback": "Do they agree about the lamps?"
+        },
+        {
+          "id": "c",
+          "text": "One was written by an eyewitness, and the other by someone from another country.",
+          "feedback": "Does the text say so?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does each one put into so few lines, and why?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The owner stresses that nobody was there. The worker stresses the lamp and the warning. Each choice fits what the writer cares about.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-source-develop",
+      "type": "choice",
+      "skills": ["ela.informational.question-old-source"],
+      "prompt": "A made-up report of 1920: “In 1900, we had one well for ten streets. In 1910, we had five. Today, water runs in each kitchen. And yet the streets by the tannery still carry pails.” How does the last sentence change the main idea?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has no effect, because one sentence is too short to matter.",
+          "feedback": "Read the report without it. What is different?"
+        },
+        {
+          "id": "b",
+          "text": "It shows that the other sentences are false.",
+          "feedback": "Can both be true?"
+        },
+        {
+          "id": "c",
+          "text": "It turns a story of success into one that is not finished."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does “and yet” do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Three steps forward, and then “and yet.” The writer wants you to see who was left out.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-after",
+      "type": "choice",
+      "skills": ["ela.informational.accounts-that-clash"],
+      "prompt": "“The library opened in 1905. In 1906, the river froze.” What can you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One came after the other."
+        },
+        {
+          "id": "b",
+          "text": "The library caused the frost.",
+          "feedback": "How would this work?"
+        },
+        {
+          "id": "c",
+          "text": "The frost caused the library.",
+          "feedback": "Which one came first?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Can you name the steps from one to the other?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are no steps that lead from a library to a frozen river.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-mill-clash",
+      "type": "choice",
+      "skills": ["ela.informational.accounts-that-clash"],
+      "prompt": "**A letter by the owner of a mill to his insurance company, April 1889** (made up): “The fire began at night, when nobody was in the building. All lamps were out. I ask you to pay the full sum of \\$9,000.”\n\n**From the diary of a worker in the same mill, the day after the fire** (made up): “We were still at the looms at nine. The lamp by the door smoked again. I told the owner of it on Monday.”\n\nWhat do the two sources *clash* about?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the day of the week on which the fire broke out",
+          "feedback": "Does the owner name a day?"
+        },
+        {
+          "id": "b",
+          "text": "whether anybody was in the mill that evening, or nobody"
+        },
+        {
+          "id": "c",
+          "text": "how much money the mill was worth to its owner",
+          "feedback": "Does the diary talk about money?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which facts can’t both be true?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Nobody was in the building” and “we were still at the looms at nine” do not go together, if the fire began then.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-mill-corroborate",
+      "type": "choice",
+      "skills": ["ela.informational.accounts-that-clash"],
+      "prompt": "An owner says that his mill was empty when it burned. A worker says that people were at the looms. (Made up.) Which find would help *most*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a second letter by the owner, with more details",
+          "feedback": "Is it a new voice?"
+        },
+        {
+          "id": "b",
+          "text": "a photo of the mill from ten years before",
+          "feedback": "Does it show that night?"
+        },
+        {
+          "id": "c",
+          "text": "the clerk’s book on who left at what hour"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one does not depend on the owner or the worker?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It was kept for another reason, at the time, by somebody else.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-independent",
+      "type": "multi",
+      "skills": ["ela.informational.accounts-that-clash"],
+      "prompt": "A made-up flood of 1931. You have a diary that says: “The water came up to the second step.” Which finds back this up *independently*? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a line that a neighbor scratched into the wall that night"
+        },
+        {
+          "id": "b",
+          "text": "a book of 1990 that quotes the diary",
+          "feedback": "Where does the book have it from?"
+        },
+        {
+          "id": "c",
+          "text": "a photo of the house, taken from a boat on that day"
+        },
+        {
+          "id": "d",
+          "text": "a letter in which the writer of the diary tells the same",
+          "feedback": "Is this another person?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which ones would exist without the diary?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The line and the photo do not depend on the diary. The book and the letter go back to the same person.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-deep-cause",
+      "type": "choice",
+      "skills": ["ela.informational.accounts-that-clash"],
+      "prompt": "A made-up strike: for years, the pay was cut again and again. Then one Friday, no pay came at all, and everybody walked out. What was the *spark*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the many years of pay cuts",
+          "feedback": "That is the deep cause."
+        },
+        {
+          "id": "b",
+          "text": "the Friday without pay"
+        },
+        {
+          "id": "c",
+          "text": "the walk home",
+          "feedback": "Is this before the strike?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happened just before they walked out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The pay cuts explain why people were angry. The Friday explains why it happened then.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-premise",
+      "type": "choice",
+      "skills": ["ela.informational.accounts-that-clash"],
+      "prompt": "“The mill was old. Old mills burn. So nobody is to blame.” (A made-up speech, 1889.) What would *weaken* this argument most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a letter that had warned the owner of a broken lamp"
+        },
+        {
+          "id": "b",
+          "text": "a list of all the old mills in the state",
+          "feedback": "Would this say anything about blame?"
+        },
+        {
+          "id": "c",
+          "text": "a photo that shows how old and worn the mill was",
+          "feedback": "That would support the first sentence."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would show that it could have been prevented?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If somebody knew of the danger and did nothing, age is not the whole story.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-nap-method",
+      "type": "choice",
+      "skills": ["ela.informational.read-a-study"],
+      "prompt": "**From a report** (made up): “Do naps help people to remember? We drew lots among 60 students. After learning 20 words, 30 of them slept for 20 minutes, and 30 read a magazine. Two hours later, the nap group knew 14 words, and the others 11. We did not test them again after a week.”\n\nWhich sentence belongs to the *method*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The nap group knew 14 words.”",
+          "feedback": "That is what came out."
+        },
+        {
+          "id": "b",
+          "text": "“Do naps help people to remember?”",
+          "feedback": "That is what they want to know."
+        },
+        {
+          "id": "c",
+          "text": "“We drew lots among 60 students.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one tells what they *did*?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It tells what they did, and how the groups were made.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-nap-lots",
+      "type": "choice",
+      "skills": ["ela.informational.read-a-study"],
+      "prompt": "**From a report** (made up): “Do naps help people to remember? We drew lots among 60 students. After learning 20 words, 30 of them slept for 20 minutes, and 30 read a magazine. Two hours later, the nap group knew 14 words, and the others 11. We did not test them again after a week.”\n\nWhy did they *draw lots*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "so that the test would be over sooner",
+          "feedback": "Does it take less time?"
+        },
+        {
+          "id": "b",
+          "text": "so that the two groups are alike, except for the nap"
+        },
+        {
+          "id": "c",
+          "text": "so that those who like naps could have one in peace",
+          "feedback": "Then why draw lots?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would happen if everybody could choose?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If people chose for themselves, the tired ones might all be in one group. Then you would not know what made the difference.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-nap-claim",
+      "type": "choice",
+      "skills": ["ela.informational.read-a-study"],
+      "prompt": "**From a report** (made up): “Do naps help people to remember? We drew lots among 60 students. After learning 20 words, 30 of them slept for 20 minutes, and 30 read a magazine. Two hours later, the nap group knew 14 words, and the others 11. We did not test them again after a week.”\n\nWhich claim does the data carry?",
+      "options": [
+        {
+          "id": "a",
+          "text": "After a short nap, these students knew more of the words two hours later."
+        },
+        {
+          "id": "b",
+          "text": "People who take naps get better grades.",
+          "feedback": "Did they look at grades?"
+        },
+        {
+          "id": "c",
+          "text": "A nap helps you to remember words for years.",
+          "feedback": "When was the last test?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which claim says no more than what they tested?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names who, what and when, and it goes no further.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-nap-limit",
+      "type": "choice",
+      "skills": ["ela.informational.read-a-study"],
+      "prompt": "**From a report** (made up): “Do naps help people to remember? We drew lots among 60 students. After learning 20 words, 30 of them slept for 20 minutes, and 30 read a magazine. Two hours later, the nap group knew 14 words, and the others 11. We did not test them again after a week.”\n\nWhich limit does the report itself name?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The words were too hard.",
+          "feedback": "Is this in the report?"
+        },
+        {
+          "id": "b",
+          "text": "They did not test after a week."
+        },
+        {
+          "id": "c",
+          "text": "The magazine was boring to read.",
+          "feedback": "Is this in the report?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at the last sentence.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "So nobody knows if the words were still there later.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-terms",
+      "type": "choice",
+      "skills": ["ela.informational.read-a-study"],
+      "prompt": "“Shade cools the soil. Cool soil loses less water. With more water, roots grow deeper.” Which map of terms is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "deeper roots → shade → cool soil → more water",
+          "feedback": "What does the text start with?"
+        },
+        {
+          "id": "b",
+          "text": "shade → more water → cool soil → deeper roots",
+          "feedback": "What makes the soil keep its water?"
+        },
+        {
+          "id": "c",
+          "text": "shade → cool soil → more water → deeper roots"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does shade do first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each arrow means “leads to.” The text gives the steps one by one.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-rival",
+      "type": "choice",
+      "skills": ["ela.informational.read-a-study"],
+      "prompt": "“Students who eat breakfast have better grades. So breakfast makes you smarter.” (Made up. Nobody drew lots.) What is the best *other* explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Homes with more time and money may help with both."
+        },
+        {
+          "id": "b",
+          "text": "Good grades make people hungry in the morning.",
+          "feedback": "Is this likely to explain it for a whole school?"
+        },
+        {
+          "id": "c",
+          "text": "Breakfast is not healthy, so the data must be wrong.",
+          "feedback": "Is there anything about this in the data?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What could lead to breakfast *and* to better grades?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A third thing can stand behind both. With lots, you could rule this out.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-nap-graph",
+      "type": "choice",
+      "skills": ["ela.informational.join-many-sources"],
+      "prompt": "Look at the graph. (Made up.) It shows how many of 20 words two groups remembered. Which sentence fits?",
+      "image": {
+        "src": "media/nap-bars.svg",
+        "alt": "Bar graph from 0 to 20. Nap: 14. Reading: 11."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The nap group knew 11 words.",
+          "feedback": "Look under the bars."
+        },
+        {
+          "id": "b",
+          "text": "The nap group knew 3 words more."
+        },
+        {
+          "id": "c",
+          "text": "Both groups knew the same number.",
+          "feedback": "Are the bars equally high?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Read the number on each bar.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "14 − 11 = 3.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-second-study",
+      "type": "choice",
+      "skills": ["ela.informational.join-many-sources"],
+      "prompt": "Study 1 (60 students, words tested after two hours): naps help. Study 2 (400 students, words tested after a month): no difference. (Both are made up.) What is the best answer from *both*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Naps never help, because Study 2 had more students.",
+          "feedback": "Did Study 2 look at the first two hours?"
+        },
+        {
+          "id": "b",
+          "text": "Naps always help, because Study 1 came first.",
+          "feedback": "Does the order matter?"
+        },
+        {
+          "id": "c",
+          "text": "Naps seem to help for hours, but not for a month."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "When did each study test the words?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They measured at different times, so they do not clash. Together, they tell you how long it lasts.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-text-table",
+      "type": "choice",
+      "skills": ["ela.informational.join-many-sources"],
+      "prompt": "“In 1950, 30 boats fished here. By 1980, it was 12, and by 2010, only 4.” (Made up.) Which table is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1950: 30, 1980: 12, 2010: 4"
+        },
+        {
+          "id": "b",
+          "text": "1950: 30, 1980: 18, 2010: 14",
+          "feedback": "Those are not the numbers of boats. What did you do?"
+        },
+        {
+          "id": "c",
+          "text": "1950: 4, 1980: 12, 2010: 30",
+          "feedback": "Do the boats become more?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many boats were there in each year?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The table has the same numbers in the same order. Now you see at once how they fall.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-poster",
+      "type": "choice",
+      "skills": ["ela.informational.join-many-sources"],
+      "prompt": "A made-up poster of 1917 shows a smiling farmer: “Food will win the war!” For which question is it a good source?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How much food did farmers grow in 1917?",
+          "feedback": "Does it give any numbers?"
+        },
+        {
+          "id": "b",
+          "text": "What did the poster’s makers want people to feel?"
+        },
+        {
+          "id": "c",
+          "text": "Were most farmers in the country happy in 1917?",
+          "feedback": "Who drew the smile, and why?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Why was the poster made?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It shows what its makers wanted. For the amount of food, you need numbers.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-axis",
+      "type": "choice",
+      "skills": ["ela.informational.join-many-sources"],
+      "prompt": "A shop’s graph has bars for 101 and 104 customers. The axis starts at 100, so that one bar looks four times as high. (Made up.) How should you put this in *words*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The number of customers grew four times.",
+          "feedback": "Divide 104 by 101."
+        },
+        {
+          "id": "b",
+          "text": "The number of customers stayed exactly the same.",
+          "feedback": "Is 101 the same as 104?"
+        },
+        {
+          "id": "c",
+          "text": "The number grew by 3, or about 3 percent."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is the difference between the two numbers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The numbers tell the truth, and the picture blows it up. Always look where the axis starts.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-join-kinds",
+      "type": "choice",
+      "skills": ["ela.informational.join-many-sources"],
+      "prompt": "Question: “Did the new mill change the river?” You have a table of fish caught, a painting made for the mill’s owner, and a diary: “No one swims there now.” (All made up.) Which answer weighs them best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Most likely yes. Table and diary agree, and the painting was made to please."
+        },
+        {
+          "id": "b",
+          "text": "Most likely no. The painting shows blue water, and a picture is clearer than words.",
+          "feedback": "Who paid for the painting?"
+        },
+        {
+          "id": "c",
+          "text": "Nobody can say, because a table, a painting and a diary can’t be compared.",
+          "feedback": "Do two of them point the same way?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which sources have a purpose that gets in the way here?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The table and the diary do not depend on each other, and both show harm. The painting still tells you how the owner wanted the river to look.",
+      "difficulty": 2.45
+    }
+  ]
+}

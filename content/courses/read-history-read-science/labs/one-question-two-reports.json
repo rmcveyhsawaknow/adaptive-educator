@@ -1,0 +1,349 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "one-question-two-reports",
+  "minutes": 20,
+  "title": "One question, two reports",
+  "summary": "Take a report apart, draw the numbers of two reports, compare them, and write one answer.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "ela.informational.read-a-study",
+    "ela.informational.join-many-sources",
+    "ela.informational.accounts-that-clash"
+  ],
+  "difficulty": 2.0,
+  "goal": "Two reports ask if straw on the soil saves water. (Both are made up.) Everything is on your desk.\n\n**Report A:** “Two beds of lettuce in a school garden, one with straw and one without. In one week, the bare bed lost 30 liters of water, and the bed with straw lost 18.”\n\n**Report B:** “Does straw on the soil save water? We used 20 beds and drew lots for which ten got straw. Over eight weeks, a bare bed lost 40 liters a week, and a bed with straw 28. We also found more slugs under the straw. It rained little that summer, so we can’t say what happens in a wet one.”\n\n1. *Take Report B apart.* Four cards begin with “B.” Put one each on the charts “Question,” “Method,” “Data” and “Limit.”\n2. *Draw the numbers.* Set the bars to the liters lost in a week. Bar 1: A, bare. Bar 2: A, straw. Bar 3: B, bare. Bar 4: B, straw.\n3. *Compare.* Three cards begin with “Claim.” Put one each on the charts “Both reports back it,” “Only one report backs it” and “No report backs it.”\n4. *Answer.* Three cards begin with “Answer.” Put the one that uses both reports, and goes no further than they do, on the chart “My answer.” Two stay on the desk.",
+  "materials": [
+    {
+      "id": "question",
+      "name": "Chart “Question”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "method",
+      "name": "Chart “Method”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "data",
+      "name": "Chart “Data”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "limit",
+      "name": "Chart “Limit”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "graph",
+      "name": "Bar graph of the liters",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 50,
+        "step": 1
+      }
+    },
+    {
+      "id": "both",
+      "name": "Chart “Both reports back it”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "one",
+      "name": "Chart “Only one report backs it”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "none",
+      "name": "Chart “No report backs it”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "answer",
+      "name": "Chart “My answer”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "b-lots",
+      "name": "B: They drew lots for which ten beds got straw.",
+      "equipment": "card"
+    },
+    {
+      "id": "b-dry",
+      "name": "B: They can’t say what happens in a wet summer.",
+      "equipment": "card"
+    },
+    {
+      "id": "b-save",
+      "name": "B: Does straw on the soil save water?",
+      "equipment": "card"
+    },
+    {
+      "id": "b-liters",
+      "name": "B: Bare beds lost 40 liters a week, and beds with straw 28.",
+      "equipment": "card"
+    },
+    {
+      "id": "c-slugs",
+      "name": "Claim: There are more slugs under straw.",
+      "equipment": "card"
+    },
+    {
+      "id": "c-taste",
+      "name": "Claim: Lettuce tastes better with straw.",
+      "equipment": "card"
+    },
+    {
+      "id": "c-less",
+      "name": "Claim: Beds with straw lost less water than bare ones.",
+      "equipment": "card"
+    },
+    {
+      "id": "a-all",
+      "name": "Answer: Straw saves 12 liters a week in every garden in the world.",
+      "equipment": "card"
+    },
+    {
+      "id": "a-good",
+      "name": "Answer: Straw saved water in both tests, a dry summer included. For wet summers, it is open.",
+      "equipment": "card"
+    },
+    {
+      "id": "a-not",
+      "name": "Answer: The two reports have different numbers, so nobody can say anything.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "apart",
+      "title": "Take Report B apart",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-question",
+          "instruction": "Which card tells what the writers of Report B *want to know*? Put it on the chart “Question.”",
+          "action": "place",
+          "target": "b-save",
+          "to": "question",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which card has a question mark?",
+          "feedback": "Is it what they want to know, what they did, what they measured, or what they can’t say?",
+          "find": true
+        },
+        {
+          "id": "put-method",
+          "instruction": "Which card tells what they *did*? Put it on the chart “Method.”",
+          "action": "place",
+          "target": "b-lots",
+          "to": "method",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which card tells how the beds were chosen?",
+          "feedback": "Is it what they want to know, what they did, what they measured, or what they can’t say?",
+          "find": true
+        },
+        {
+          "id": "put-data",
+          "instruction": "Which card tells what they *measured*? Put it on the chart “Data.”",
+          "action": "place",
+          "target": "b-liters",
+          "to": "data",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which card has numbers of liters?",
+          "feedback": "Is it what they want to know, what they did, what they measured, or what they can’t say?",
+          "find": true
+        },
+        {
+          "id": "put-limit",
+          "instruction": "Which card tells what the report *can’t* say? Put it on the chart “Limit.”",
+          "action": "place",
+          "target": "b-dry",
+          "to": "limit",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which card has “can’t”?",
+          "feedback": "Is it what they want to know, what they did, what they measured, or what they can’t say?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "draw",
+      "title": "Draw the numbers",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-1-set",
+          "instruction": "Report A: “In one week, the bare bed lost 30 liters of water.” Set bar 1.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 30
+          },
+          "hint": "Bar 1 is A, bare.",
+          "feedback": "Bar 1 is the bare bed of Report A."
+        },
+        {
+          "id": "bar-2-set",
+          "instruction": "Report A: “The bed with straw lost 18.” Set bar 2.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 18
+          },
+          "hint": "Bar 2 is A, straw.",
+          "feedback": "Bar 2 is the bed with straw of Report A."
+        },
+        {
+          "id": "bar-3-set",
+          "instruction": "Report B: “A bare bed lost 40 liters a week.” Set bar 3.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 40
+          },
+          "hint": "Bar 3 is B, bare.",
+          "feedback": "Bar 3 is a bare bed of Report B. How much did it lose in a week?"
+        },
+        {
+          "id": "bar-4-set",
+          "instruction": "Report B: “And a bed with straw 28.” Set bar 4.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 28
+          },
+          "hint": "Bar 4 is B, straw.",
+          "feedback": "Bar 4 is a bed with straw of Report B. How much did it lose in a week?"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Compare the reports",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-both",
+          "instruction": "Which claim do *both* reports back? Compare bars 1 and 2, and then bars 3 and 4. Put the card on the chart “Both reports back it.”",
+          "action": "place",
+          "target": "c-less",
+          "to": "both",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "In both pairs of bars, which one is lower?",
+          "feedback": "Look at both reports. Does each one say it, does only one, or does none?",
+          "find": true
+        },
+        {
+          "id": "put-one",
+          "instruction": "Report B: “We also found more slugs under the straw.” Report A says nothing about it. Which claim is this? Put the card on the chart “Only one report backs it.”",
+          "action": "place",
+          "target": "c-slugs",
+          "to": "one",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which claim is about an animal?",
+          "feedback": "Look at both reports. Does each one say it, does only one, or does none?",
+          "find": true
+        },
+        {
+          "id": "put-none",
+          "instruction": "Which claim is in *none* of the reports? Put the card on the chart “No report backs it.”",
+          "action": "place",
+          "target": "c-taste",
+          "to": "none",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Did anybody eat the lettuce?",
+          "feedback": "Look at both reports. Does each one say it, does only one, or does none?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "conclude",
+      "title": "One answer",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-answer",
+          "instruction": "Which answer uses both reports, and goes no further than they do? Put it on the chart “My answer.”",
+          "action": "place",
+          "target": "a-good",
+          "to": "answer",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Which one says what is still open?",
+          "feedback": "One answer goes too far, and one gives up too early. Look for the third.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  }
+}

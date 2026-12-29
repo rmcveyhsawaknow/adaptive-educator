@@ -1,0 +1,314 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-stories-one-night",
+  "title": "Two stories, one night",
+  "summary": "Weigh accounts that clash, and say what the evidence allows.",
+  "skills": ["ela.informational.accounts-that-clash"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-judgment",
+        "type": "choice",
+        "skills": ["ela.informational.fact-or-judgment"],
+        "prompt": "Which one is a *judgment*, and not a fact?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Five people died.",
+            "feedback": "You can check this."
+          },
+          {
+            "id": "b",
+            "text": "It was the darkest day in the town’s history."
+          },
+          {
+            "id": "c",
+            "text": "The trial began in October.",
+            "feedback": "You can check this."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one can’t you look up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Darkest” can’t be counted. It says how somebody sees it.",
+        "difficulty": 1.0
+      }
+    },
+    {
+      "id": "voices",
+      "type": "image",
+      "title": "Three voices",
+      "image": {
+        "src": "media/three-voices.svg",
+        "alt": "Did he order the shots? Preston: no, never. The town: he “is said to” have. Prince: I heard none."
+      },
+      "body": "Preston says no. The town’s report says that he “is said” to have done it, and more than once. Then there is Newton Prince, a free Black man who lived in Boston. He was in the street that night. In court, he said that Preston stood in front of the soldiers, and that he “heard no orders given to fire.”",
+      "sources": ["dh-preston", "rug-narrative", "nps-trial"]
+    },
+    {
+      "id": "corroborate",
+      "type": "text",
+      "title": "Back it up",
+      "body": "To **corroborate** is to back up one source with another. The two must not depend on each other. If ten people repeat what one man told them, you have *one* source, and not ten.\n\nPrince counts for a lot. He did not serve in the army, and he was no friend of the officer. He had little to gain. And he says where Preston stood. An officer who wants his men to fire does not like to stand in front of their guns.",
+      "sources": ["nps-trial"]
+    },
+    {
+      "id": "clash",
+      "type": "text",
+      "title": "How both can be honest",
+      "body": "But others swore in court that they had heard the order. Can both be honest? Yes. Preston writes that people in the crowd shouted “fire, fire.” It was night, it was loud, and most did not know his voice. So a witness could *hear* the word and be wrong about *who* said it.",
+      "sources": ["nps-trial", "dh-preston"]
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Three kinds of clash",
+      "body": "When accounts clash, ask what *kind* of clash it is:\n\n- **Fact**: Was there an order, or not?\n- **Detail**: What did he wear that night? Here, too, the witnesses did not agree.\n- **Judgment**: Was it a “massacre” or self-defense?\n\nMore witnesses can help with the first two. For the third, you need reasons, too.",
+      "sources": ["nps-trial"]
+    },
+    {
+      "id": "court",
+      "type": "text",
+      "title": "What the court could say",
+      "body": "The jury found Preston not guilty. Nobody could show without doubt that he had given the order. Later, six soldiers were cleared as well. Two had fired into the crowd, and were found guilty of *manslaughter*: they had killed, but had been provoked. Note what the court did *not* say. “Not proven” is not the same as “It did not happen.”",
+      "sources": ["nps-trial"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "As much as you can say",
+      "problem": "Write one sentence on the question “Did Preston give the order to fire?” that says as much as the evidence allows, and no more.",
+      "work": [
+        "For an order: some witnesses, and the town’s report, which passes on what others said.",
+        "Against it: Preston himself, who had a reason. And Prince, who had none.",
+        "A court found him not guilty."
+      ],
+      "answer": "“Most likely, Preston gave no order, since even a witness with nothing to gain heard none. But some people swore that they had heard one, and the shout ‘fire’ from the crowd may explain this.” The sentence says how sure I am, and what I do with the evidence on the other side.",
+      "sources": ["nps-trial", "dh-preston", "rug-narrative"]
+    },
+    {
+      "id": "try-corroborate",
+      "type": "check",
+      "title": "Who backs it up?",
+      "item": {
+        "id": "corroborate-best",
+        "type": "choice",
+        "skills": ["ela.informational.accounts-that-clash"],
+        "prompt": "A made-up case: in her book, a captain writes that her ship saw no storm in May. Which source would back this up best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a second book by the same captain",
+            "feedback": "Would this be a new voice?"
+          },
+          {
+            "id": "b",
+            "text": "the notebook that a lighthouse kept that May"
+          },
+          {
+            "id": "c",
+            "text": "a newspaper that quotes a whole page from her book",
+            "feedback": "Where does the paper have it from?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one does not depend on the captain?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The lighthouse keeper did not depend on her, and wrote it down at the time.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "corroborate-count",
+          "type": "choice",
+          "skills": ["ela.informational.accounts-that-clash"],
+          "prompt": "Five newspapers print the same story. All of them took it from *one* reporter. How many independent sources are there?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one"
+            },
+            {
+              "id": "b",
+              "text": "five",
+              "feedback": "Did five people see it?"
+            },
+            {
+              "id": "c",
+              "text": "six",
+              "feedback": "Who really saw it?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many people were there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Copies do not add weight. Only the reporter was there.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "corroborate-honest",
+          "type": "choice",
+          "skills": ["ela.informational.accounts-that-clash"],
+          "prompt": "In 1770, some witnesses swore that they had heard Captain Preston say “fire.” Others stood close by and heard no order. He says that the *crowd* shouted “fire.” What does his claim do for the puzzle?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It proves that all of those who heard an order were lying.",
+              "feedback": "Could they have heard the word from somebody else?"
+            },
+            {
+              "id": "b",
+              "text": "It changes nothing, because he was the one on trial.",
+              "feedback": "He had a reason to say so. Can it still be true, and be checked?"
+            },
+            {
+              "id": "c",
+              "text": "If true, it shows how honest people could be mistaken."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Could a witness hear the word, but not know whose voice it was?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It would explain both sides without a liar. Others in the street could confirm the shouts, so you can check it.",
+          "difficulty": 2.45,
+          "sources": ["dh-preston", "nps-trial"]
+        }
+      ]
+    },
+    {
+      "id": "try-clash",
+      "type": "check",
+      "title": "When they clash",
+      "item": {
+        "id": "clash-careful",
+        "type": "choice",
+        "skills": ["ela.informational.accounts-that-clash"],
+        "prompt": "Two made-up diaries tell of the same meeting in 1845. A: “All were for the plan.” B: “We voted, 30 to 12.” What is the most careful conclusion?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nobody can know anything about the meeting.",
+            "feedback": "Do both agree on something?"
+          },
+          {
+            "id": "b",
+            "text": "A is right, since A was written first in the list.",
+            "feedback": "Does the letter A tell you when it was written?"
+          },
+          {
+            "id": "c",
+            "text": "Most were for the plan, but probably not all."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "On what do the two agree?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "B gives numbers, and most of them say yes, so both agree on the main thing. “All” may just be A’s way of saying “many.”",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "clash-kind",
+          "type": "choice",
+          "skills": ["ela.informational.accounts-that-clash"],
+          "prompt": "Source 1: “The flood came on May 3.” Source 2: “The flood came on May 5.” What kind of clash is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a judgment",
+              "feedback": "Can you look up a date?"
+            },
+            {
+              "id": "b",
+              "text": "a clash of facts"
+            },
+            {
+              "id": "c",
+              "text": "no clash at all",
+              "feedback": "Can both dates be right for the first day?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Could a third source settle it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A date can be checked, for example in a newspaper of that week.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "clash-premise",
+          "type": "choice",
+          "skills": ["ela.informational.accounts-that-clash"],
+          "prompt": "“Only guilty people run away. He ran away. So he was guilty.” (A made-up speech in court.) How would you best test the speaker’s *starting point*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Look for cases in which innocent people ran away."
+            },
+            {
+              "id": "b",
+              "text": "Ask whether he really ran away that night.",
+              "feedback": "That tests the second sentence. What about the first?"
+            },
+            {
+              "id": "c",
+              "text": "Ask whether the speaker is known as an honest person.",
+              "feedback": "Would the first sentence be true, then?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which sentence do the others stand on?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The first sentence is a claim about all people. One innocent person who ran in fear is enough to break it.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Two friends",
+      "problem": "Two friends tell you different things about the same evening. How can you find out more without calling anyone a liar?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["On what do they agree?", "Is there a source that depends on neither of them?"],
+      "answer": "One answer: “Both say that Sam left early. One says angry, and the other says tired. I looked at the time of Sam’s last message, and it said: ‘My head hurts.’ So tired fits better, but Sam could have been both.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Courts and historians weigh witnesses. How does a scientist do it? We go on board a ship, 23 years before the shots in Boston."
+    }
+  ]
+}

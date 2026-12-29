@@ -1,0 +1,308 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "words-tables-graphs",
+  "title": "Words, tables, graphs",
+  "summary": "Turn numbers in a text into a table or a graph, and a graph into words.",
+  "skills": ["ela.informational.join-many-sources"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-picture",
+        "type": "choice",
+        "skills": ["ela.informational.words-and-pictures"],
+        "prompt": "You want to show how the height of a plant changes from week to week. What fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a photo of the pot",
+            "feedback": "It shows one moment."
+          },
+          {
+            "id": "b",
+            "text": "a line graph"
+          },
+          {
+            "id": "c",
+            "text": "a map",
+            "feedback": "Does the plant travel?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What should the reader see?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A line lets you see at once if it grows fast or slowly.",
+        "difficulty": 1.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What about colds?",
+      "body": "If too little vitamin C makes you ill, does a *lot* of it keep you healthy? Many people take it because they hope to catch fewer colds. Researchers put together dozens of tests, with more than 11,000 people. Some got vitamin C every day, and some got pills with nothing in them.",
+      "sources": ["pmc-colds"]
+    },
+    {
+      "id": "in-words",
+      "type": "text",
+      "title": "In words",
+      "body": "Here is the result in words. In most groups, for each 100 people who caught a cold *without* extra vitamin C, 97 caught one *with* it. In people under hard physical stress, such as marathon runners and soldiers in the snow, it was 48. In adults who took it each day, a cold was about 8 percent shorter, and in children about 14 percent.",
+      "sources": ["pmc-colds"]
+    },
+    {
+      "id": "bars",
+      "type": "image",
+      "title": "As a graph",
+      "image": {
+        "src": "media/colds-bars.svg",
+        "alt": "Bar graph from 0 to 100. Most people: 97. Hard training: 48."
+      },
+      "body": "The same numbers as bars. The left bar is almost at 100, so for most people, nearly nothing changes. The right bar is about half as high. You see it before you have read a word. But the graph hides something: the left bar stands for more than 10,000 people, and the right one for only about 600.",
+      "sources": ["pmc-colds"]
+    },
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "Choose the form",
+      "body": "What to use when:\n\n- **Words** say what things mean, and how sure you are.\n- A **table** holds exact numbers in order.\n- A **graph** shows at a glance what is larger, or how something changes.\n\nCheck three things in each graph: What does each axis show? Does it start at 0? Who was counted?"
+    },
+    {
+      "id": "percent",
+      "type": "text",
+      "title": "Make it real",
+      "body": "Take care with percent. “8 percent shorter” sounds like a lot. A cold that would last 10 days lasts about 9 days and 5 hours. Turn percent into something that you can picture. (And no test tells you what *you* need. Ask a doctor before you take anything in large amounts.)",
+      "sources": ["pmc-colds"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The library in numbers",
+      "problem": "“In May, 40 people used the library on a normal day. After the new hours began, it was 55 in June and 70 in July.” (Made up.) Turn this into a table. What does it show?",
+      "work": ["Rows: May, June, July.", "Second column: 40, 55, 70.", "Differences: 15 and 15."],
+      "answer": "May 40, June 55, July 70. The table shows at once that the number grows by 15 each month. The text has that, too, but you had to work it out. What the table does *not* show is why. The words “after the new hours began” are only in the text."
+    },
+    {
+      "id": "try-translate",
+      "type": "check",
+      "title": "From one form to another",
+      "item": {
+        "id": "translate-table",
+        "type": "choice",
+        "skills": ["ela.informational.join-many-sources"],
+        "prompt": "“Of 50 seeds, 45 came up in the sun, but only 20 in the shade and 5 in the dark.” (Made up.) Which bar graph fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "three bars: 50, 20 and 5",
+            "feedback": "What is 50?"
+          },
+          {
+            "id": "b",
+            "text": "two bars: 45 and 5",
+            "feedback": "Is there a third place?"
+          },
+          {
+            "id": "c",
+            "text": "three bars: 45, 20 and 5"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many places are there, and what was counted in each one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "50 is the number of seeds for each place. It is the highest that a bar can be.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "translate-words",
+          "type": "choice",
+          "skills": ["ela.informational.join-many-sources"],
+          "prompt": "A table: Monday 3 °C, Tuesday 6 °C, Wednesday 9 °C. Which sentence fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It got 3 degrees warmer each day."
+            },
+            {
+              "id": "b",
+              "text": "It got colder from day to day.",
+              "feedback": "Look at the numbers again."
+            },
+            {
+              "id": "c",
+              "text": "It was 9 degrees warmer on Wednesday than on Monday.",
+              "feedback": "9 is the temperature. What is the difference?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the step from one day to the next?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From 3 to 6 and from 6 to 9: each step is 3.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "translate-axis",
+          "type": "choice",
+          "skills": ["ela.informational.join-many-sources"],
+          "prompt": "A graph shows two bars, and one looks three times as high as the other. The axis starts at 90. The bars stand for 92 and 96. (Made up.) What does the graph do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It shows that the second one is three times as large.",
+              "feedback": "Divide 96 by 92."
+            },
+            {
+              "id": "b",
+              "text": "It makes a small difference look big."
+            },
+            {
+              "id": "c",
+              "text": "It hides the difference completely.",
+              "feedback": "Do the bars look alike?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How high would the bars be if the axis started at 0?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From 90, the bars are 2 and 6 high. From 0, they would look almost the same.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-read-both",
+      "type": "check",
+      "title": "Read both",
+      "item": {
+        "id": "both-people",
+        "type": "choice",
+        "skills": ["ela.informational.join-many-sources"],
+        "prompt": "A bar graph on vitamin C and colds shows 97 for “most people” and 48 for “hard training.” The text says that the first bar stands for more than 10,000 people, and the second for about 600. What do you learn from the *text* that the graph does not show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how much weight each bar can carry"
+          },
+          {
+            "id": "b",
+            "text": "which of the two bars is higher",
+            "feedback": "Can you see this in the graph?"
+          },
+          {
+            "id": "c",
+            "text": "that the graph is wrong and should not be used",
+            "feedback": "Do text and graph clash?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which numbers are only in the text?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The graph shows the size of the effect. The text tells you on how many people it rests.",
+        "difficulty": 2.0,
+        "sources": ["pmc-colds"]
+      },
+      "others": [
+        {
+          "id": "both-clash",
+          "type": "choice",
+          "skills": ["ela.informational.join-many-sources"],
+          "prompt": "The text says: “Prices went up slowly.” The graph shows a line that goes down. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "I trust the text, because the text is longer.",
+              "feedback": "Is longer better?"
+            },
+            {
+              "id": "b",
+              "text": "I trust the graph, because it has numbers.",
+              "feedback": "A graph can be wrong, too."
+            },
+            {
+              "id": "c",
+              "text": "I say that they clash, and look for the numbers."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Can both be right?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One of them is wrong, or they show different things. The numbers behind them can tell.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "both-percent",
+          "type": "choice",
+          "skills": ["ela.informational.join-many-sources"],
+          "prompt": "An ad says: “50 percent fewer mistakes!” The small table below says: “Before: 2 mistakes in 1,000 pages. After: 1.” (Made up.) What does the table add?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It shows that the 50 percent is a lie.",
+              "feedback": "What is half of 2?"
+            },
+            {
+              "id": "b",
+              "text": "It shows that the change is really tiny."
+            },
+            {
+              "id": "c",
+              "text": "It says the same as the ad, so you do not need to read it.",
+              "feedback": "How do you feel about 2 in 1,000 pages?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many mistakes less is this in 1,000 pages?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From 2 to 1 is half. But it is one mistake less in 1,000 pages. Percent without the numbers can mislead.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your week",
+      "problem": "Take three numbers from your week, such as hours of sleep on three nights. Say them in one sentence, then as a table. What does each form show best?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which form shows the change?", "Which form says why?"],
+      "answer": "One answer: “I slept 8 hours on Monday, 5 on Tuesday because of the game, and 9 on Wednesday.” Table: Mon 8, Tue 5, Wed 9. In the table, I see the dip at once. The reason is only in the sentence."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "One last step. Real questions are not answered by one source. How do you turn many of them into *one* answer?"
+    }
+  ]
+}

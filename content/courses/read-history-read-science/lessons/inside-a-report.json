@@ -1,0 +1,324 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "inside-a-report",
+  "title": "Inside a report",
+  "summary": "Find the question, the method, the data and the limits of a study.",
+  "skills": ["ela.informational.read-a-study"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-proofs",
+        "type": "choice",
+        "skills": ["ela.informational.several-proofs"],
+        "prompt": "“This tea cures headaches. My aunt says so.” What would make the claim stronger?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a comparison with people who did not drink it"
+          },
+          {
+            "id": "b",
+            "text": "a second aunt who has also heard of this tea",
+            "feedback": "Has she tried it?"
+          },
+          {
+            "id": "c",
+            "text": "a nice picture of the tea",
+            "feedback": "Does it show that the tea works?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What would you have to compare?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With a comparison, you can see if the tea makes a difference.",
+        "difficulty": 1.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A sick crew",
+      "body": "On long trips at sea, sailors grew weak. Their gums swelled and bled, and old wounds opened again. The illness is called **scurvy**. Doctors had many cures, and no idea which one worked. In 1747, James Lind, a surgeon on the ship *Salisbury*, tried them out side by side.",
+      "sources": ["ari-lind", "jll-lind"]
+    },
+    {
+      "id": "lind-words",
+      "type": "text",
+      "title": "Twelve men",
+      "body": "“On the 20th of May 1747, I took twelve patients in the scurvy, on board the Salisbury at sea.” He chose men whose cases were “as similar as I could have them.” They lay in the same place and ate the same basic food. Then he gave each pair something different.",
+      "sources": ["ari-lind", "jll-lind"]
+    },
+    {
+      "id": "parts",
+      "type": "image",
+      "title": "Four parts",
+      "image": {
+        "src": "media/report-parts.svg",
+        "alt": "Table. Question: what they want to know. Method: what they did. Data: what they saw or counted. Limits: what it can’t tell."
+      },
+      "body": "Reports of a study have four parts, in whatever words. The **question**: which of these cures works? The **method**: twelve similar men, six cures, two men each, 14 days. The **data**: what happened to each pair. The **limits**: what this test can’t tell. Look for these four first. The rest will make sense faster.",
+      "sources": ["jll-lind"]
+    },
+    {
+      "id": "data",
+      "type": "image",
+      "title": "What he saw",
+      "image": {
+        "src": "media/lind-table.svg",
+        "alt": "Table. Two oranges and a lemon a day: much better. Cider: a little better. Vinegar: no change. Sea water: no change. Two other cures: no clear help."
+      },
+      "body": "“The most sudden and visible good effects were perceived from the use of the oranges and lemons.” One of the two men went back to work. The other one helped to nurse the rest. Of the others, only the two with cider were a little better.",
+      "sources": ["ari-lind", "pmc-sutton"]
+    },
+    {
+      "id": "fair",
+      "type": "text",
+      "title": "What makes it fair",
+      "body": "Why *similar* men in the *same* place with the *same* food? If the men with the oranges had also had better beds, you could not tell what helped them. A test is **fair** when only one thing is different. That is what makes the report strong. Look for it in the method.",
+      "sources": ["jll-lind"]
+    },
+    {
+      "id": "limits",
+      "type": "text",
+      "title": "What it can’t tell",
+      "body": "Now the limits. Two men for each cure are very few. Lind does not say how he chose who got what. He did not have a pair who got nothing at all. And he judged by eye who looked better. A good reader writes this down even when the result is right.",
+      "sources": ["jll-lind", "pmc-sutton"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Chalk and coughs",
+      "problem": "“Does chalk dust make people cough? For one week, we wiped the board with a wet cloth in Room 1 and a dry one in Room 2. We counted coughs from nine to ten. Room 1: 14. Room 2: 31. The rooms have different classes.” (Made up.) Name the four parts.",
+      "work": [
+        "Question: Does chalk dust make people cough?",
+        "Method: two rooms, a wet and a dry cloth, one week, coughs counted in one hour.",
+        "Data: 14 and 31."
+      ],
+      "answer": "The limit is in the last sentence: the classes are different. Maybe someone in Room 2 had a cold. The writers could trade the cloths for a second week. If the coughs move with the dry cloth, the claim gets stronger."
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Which part is it?",
+      "item": {
+        "id": "parts-method",
+        "type": "choice",
+        "skills": ["ela.informational.read-a-study"],
+        "prompt": "A made-up report: “We grew 40 bean plants. Half of them stood next to a speaker with music, and half in a quiet room. Water and light were the same. After 30 days, we measured the height.” Which sentence is still *missing* for the data?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“We wanted to know if music helps plants.”",
+            "feedback": "That is the question. Is it the data?"
+          },
+          {
+            "id": "b",
+            "text": "“With music: 31 cm. Without music: 30 cm.”"
+          },
+          {
+            "id": "c",
+            "text": "“Next time, we will use tomatoes as well.”",
+            "feedback": "That is a plan. Is it the data?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did they get when they measured?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Data are what was counted or measured. Without them, you know what they did, and not what came out.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "parts-question",
+          "type": "choice",
+          "skills": ["ela.informational.read-a-study"],
+          "prompt": "“Twenty people slept with a light on, and twenty without. Those in the dark slept 40 minutes longer.” (Made up.) What was the *question*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How many people like the dark?",
+              "feedback": "Did anybody ask them what they like?"
+            },
+            {
+              "id": "b",
+              "text": "How much does a lamp cost?",
+              "feedback": "Do you read anything about money?"
+            },
+            {
+              "id": "c",
+              "text": "Does a light change how long people sleep?"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What was different, and what was measured?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The light was different, and sleep was measured. So the question links the two.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "parts-fair",
+          "type": "choice",
+          "skills": ["ela.informational.read-a-study"],
+          "prompt": "“Ten people drank our juice each day *and* walked for an hour. Ten others did neither. The first group felt better.” (Made up.) Why does this not show that the *juice* helps?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Two things were different, so the walk may have done it."
+            },
+            {
+              "id": "b",
+              "text": "Ten people are too many for a test with juice and walks.",
+              "feedback": "Would fewer people make it better?"
+            },
+            {
+              "id": "c",
+              "text": "Nobody can say how they feel.",
+              "feedback": "They can. But what made them feel better?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "In how many ways were the groups different?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The juice and the walk came together. For a fair test, all of them would have to walk, and only half would get the juice.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-limits",
+      "type": "check",
+      "title": "What can’t it tell?",
+      "item": {
+        "id": "limits-lind",
+        "type": "choice",
+        "skills": ["ela.informational.read-a-study"],
+        "prompt": "In 1747, James Lind gave each of six cures to only two sick sailors. What is the main problem with *two*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Two men can’t eat enough oranges to show anything.",
+            "feedback": "Is it about how much they ate?"
+          },
+          {
+            "id": "b",
+            "text": "A test must have exactly one hundred people.",
+            "feedback": "Is there one right number for all tests?"
+          },
+          {
+            "id": "c",
+            "text": "One of them might have gotten better anyway, by chance."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What if one of the two was stronger from the start?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With two men, chance has a lot to say. With two hundred, it would even out.",
+        "difficulty": 2.0,
+        "sources": ["jll-lind"]
+      },
+      "others": [
+        {
+          "id": "limits-few",
+          "type": "choice",
+          "skills": ["ela.informational.read-a-study"],
+          "prompt": "“I flipped a coin three times and got heads each time. So this coin always lands on heads.” What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A coin has no heads.",
+              "feedback": "Look at the number of flips."
+            },
+            {
+              "id": "b",
+              "text": "Three flips are too few."
+            },
+            {
+              "id": "c",
+              "text": "The coin was flipped by hand.",
+              "feedback": "How else would you flip it?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Would you be surprised to see this with your own coin?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Three heads in a row come up quite often by chance, one time in eight.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "limits-eye",
+          "type": "choice",
+          "skills": ["ela.informational.read-a-study"],
+          "prompt": "The maker of a skin cream looks at 100 faces and writes down who “looks better.” The maker knows who used the cream. (Made up.) What is the biggest limit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The maker may see what the maker hopes to see."
+            },
+            {
+              "id": "b",
+              "text": "One hundred faces are too few to say anything.",
+              "feedback": "That is not a small number. Who is judging?"
+            },
+            {
+              "id": "c",
+              "text": "Skin can’t change, so nothing can be seen.",
+              "feedback": "Skin does change."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who decides what “better” is, and what does this person want?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It would be fairer if somebody judged who does not know who used the cream.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your own test",
+      "problem": "Plan a small test for a question from your own life, such as “Do I learn better in the morning?” Write down the question, the method, what you would count, and one limit.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What is the only thing that changes?", "What could still fool you?"],
+      "answer": "One answer: “Question: do I learn more words before breakfast? Method: 20 new words a day, ten days in the morning and ten at night, always for 15 minutes. Data: how many I know the next day. Limit: it is only me, and some words are easier.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Lind had the right cure in his hands. Why did sailors go on getting sick for almost 50 years?"
+    }
+  ]
+}
