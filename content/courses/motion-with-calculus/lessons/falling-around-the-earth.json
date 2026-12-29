@@ -1,0 +1,451 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "falling-around-the-earth",
+  "title": "Falling around the Earth",
+  "summary": "Find how fast a satellite must go, and see why it gets faster when it sinks.",
+  "skills": ["science.physics.momentum-rotation"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-spin",
+        "type": "numeric",
+        "skills": ["science.physics.momentum-rotation"],
+        "prompt": "A diver leaves the board with an *I* of 15 kg·m² and turns with 2 rad/s. Rolled into a ball, *I* is 5 kg·m². How fast is the turn now, in rad/s?",
+        "answer": 6,
+        "unit": "rad/s",
+        "hints": [
+          {
+            "text": "Angular momentum stays the same in the air.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "15 × 2 = 30. 30 ÷ 5 = 6.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "I has changed. What has to change with it?"
+          },
+          {
+            "answer": 0.67,
+            "feedback": "When I gets smaller, the turn gets faster."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-spin-easy",
+          "type": "choice",
+          "skills": ["science.physics.momentum-rotation"],
+          "prompt": "Which wheel is harder to get spinning? Both have the same mass and size.",
+          "options": [
+            {
+              "id": "a",
+              "text": "the one with its mass at the rim"
+            },
+            {
+              "id": "b",
+              "text": "the one with its mass near the axis",
+              "feedback": "Near the axis, the mass moves only slowly."
+            },
+            {
+              "id": "c",
+              "text": "Both are the same, because the mass is the same.",
+              "feedback": "It also counts where the mass sits."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the distance do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The moment of inertia is mass × distance². So a heavy rim counts most.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "recall-spin-hard",
+          "type": "numeric",
+          "skills": ["science.physics.momentum-rotation"],
+          "prompt": "A disk of 10 kg with a radius of 0.2 m turns with 30 rad/s. A brake pad stops it in 6 s. How large is the average torque of the brake, in N·m?",
+          "answer": 1,
+          "unit": "N·m",
+          "hints": [
+            {
+              "text": "How much angular momentum has to go, and in which time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "I = ½ × 10 × 0.04 = 0.2. L = 0.2 × 30 = 6. 6 ÷ 6 = 1.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "This would be a hoop. Take half for a disk."
+            },
+            {
+              "answer": 6,
+              "feedback": "This is L. Divide by the time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Falling, and missing",
+      "body": "Astronauts float through their space station. Is there no gravity up there? There is: at a height of 400 km, it is still nearly 90% as strong as on the ground. The station falls all the time. It just moves so fast sideways that it always misses the Earth."
+    },
+    {
+      "id": "gravity",
+      "type": "math",
+      "title": "The speed for a circle",
+      "tex": "F = \\frac{GMm}{r^2} \\qquad \\frac{GMm}{r^2} = \\frac{mv^2}{r} \\;\\Rightarrow\\; v = \\sqrt{\\frac{GM}{r}}",
+      "spoken": "F is G M m over r squared. Set equal to m v squared over r, this gives v equals the square root of G M over r.",
+      "body": "*r* is measured from the *center* of the Earth. On a circle, the acceleration is $\\frac{v^2}{r}$, and gravity has to give it. The mass of the satellite cancels. For Earth, *GM* is 3.986 × 10¹⁴ m³/s².",
+      "sources": ["celestial", "earth"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "NASA’s satellite Aqua flies about 705 km above the ground. The radius of the Earth is 6,371 km. How fast is it, and how long does one round take?",
+      "work": [
+        "*r* = 6,371 + 705 = 7,076 km = 7.076 × 10⁶ m.",
+        "$v = \\sqrt{\\frac{3.986 \\times 10^{14}}{7.076 \\times 10^6}} = 7505$ m/s, about 7.5 km/s.",
+        "*One round* is 2π × 7,076 = 44,460 km long.",
+        "44,460 ÷ 7.505 = 5,924 s, or 99 minutes."
+      ],
+      "answer": "7.5 km/s, and 99 minutes. This is just what NASA tells.",
+      "sources": ["orbits", "earth"]
+    },
+    {
+      "id": "orbit-check",
+      "type": "check",
+      "item": {
+        "id": "orbit-now",
+        "type": "choice",
+        "skills": ["science.physics.momentum-rotation"],
+        "prompt": "A satellite circles with a radius of 7,000 km. Another one circles with a radius of 28,000 km. How fast is the second one?",
+        "options": [
+          {
+            "id": "a",
+            "text": "twice as fast",
+            "feedback": "Farther out, gravity is weaker."
+          },
+          {
+            "id": "b",
+            "text": "a quarter as fast",
+            "feedback": "The radius stands under a square root."
+          },
+          {
+            "id": "c",
+            "text": "half as fast"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the root do to a factor of 4?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "v = √(GM ÷ r). With 4 times the radius, the speed is 1 ÷ √4 = half.",
+        "difficulty": 2.9,
+        "sources": ["celestial"]
+      },
+      "others": [
+        {
+          "id": "orbit-easy",
+          "type": "choice",
+          "skills": ["science.physics.momentum-rotation"],
+          "prompt": "Astronauts float in their station. *Why*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "There is no gravity at this height.",
+              "feedback": "It is nearly 90% as strong as on the ground."
+            },
+            {
+              "id": "b",
+              "text": "They fall with the station."
+            },
+            {
+              "id": "c",
+              "text": "The station’s air holds them up.",
+              "feedback": "Air holds up a balloon, but no person."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the station do all the time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Everything in the station falls in the same way. So nothing presses on the floor.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "orbit-hard",
+          "type": "numeric",
+          "skills": ["science.physics.momentum-rotation"],
+          "prompt": "A satellite moves on a circle with a radius of 10,000 km. How large is its speed, in km/s? Take 400,000 km³/s² for *GM* here. Round to one decimal.",
+          "answer": 6.3,
+          "unit": "km/s",
+          "hints": [
+            {
+              "text": "Divide first. Then take the root.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "400,000 ÷ 10,000 = 40. √40 = 6.32.",
+          "difficulty": 3.4,
+          "sources": ["celestial"],
+          "mistakes": [
+            {
+              "answer": 40,
+              "feedback": "Take the square root."
+            },
+            {
+              "answer": 8.9,
+              "feedback": "This is the escape speed from there."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "type": "text",
+      "title": "Bound to the Earth",
+      "body": "Put *K* and *U* together. For a circle, *K* is just half as large as *U*, without the sign. So the total energy is $E = -\\frac{GMm}{2r}$. It is *negative*: the satellite is bound to the Earth. At 0 or more, it would leave for good.\n\nThe thin air up there takes energy out, bit by bit. So *E* sinks, and *r* gets smaller. And then *v* gets *larger*. A satellite that is braked by air sinks and gets faster.",
+      "sources": ["celestial", "orbits"]
+    },
+    {
+      "id": "drag-check",
+      "type": "check",
+      "item": {
+        "id": "sink-now",
+        "type": "choice",
+        "skills": ["science.physics.momentum-rotation"],
+        "prompt": "A satellite sinks through drag, and gets faster. Where does the extra kinetic energy come from?",
+        "options": [
+          {
+            "id": "a",
+            "text": "from the air, which pushes it",
+            "feedback": "The air only holds it back."
+          },
+          {
+            "id": "b",
+            "text": "from its potential energy"
+          },
+          {
+            "id": "c",
+            "text": "from nowhere: energy can grow in space",
+            "feedback": "The total energy falls."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which energy gets smaller when it sinks?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "U falls by twice as much as K grows. The rest warms the air and the satellite.",
+        "difficulty": 2.9,
+        "sources": ["celestial", "orbits"]
+      },
+      "others": [
+        {
+          "id": "sink-easy",
+          "type": "choice",
+          "skills": ["science.physics.momentum-rotation"],
+          "prompt": "What does a *negative* total energy tell about a satellite?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It moves backward.",
+              "feedback": "Energy has no direction."
+            },
+            {
+              "id": "b",
+              "text": "It has no kinetic energy.",
+              "feedback": "It moves, so it has some."
+            },
+            {
+              "id": "c",
+              "text": "It is bound to the Earth."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What has the total energy 0?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Zero is the energy of a thing at rest, very far away. It has less than this.",
+          "difficulty": 2.4,
+          "sources": ["celestial"]
+        },
+        {
+          "id": "sink-hard",
+          "type": "numeric",
+          "skills": ["science.physics.momentum-rotation"],
+          "prompt": "A satellite on a circle has 9 GJ of kinetic energy. How much energy does it still need to leave the Earth for good, in GJ?",
+          "answer": 9,
+          "unit": "GJ",
+          "hints": [
+            {
+              "text": "What is U, and what is the total?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "On a circle, U = −18 GJ. The total is 9 − 18 = −9 GJ. So 9 GJ are missing to 0.",
+          "difficulty": 3.4,
+          "sources": ["celestial"],
+          "mistakes": [
+            {
+              "answer": 18,
+              "feedback": "It already has 9 GJ of kinetic energy."
+            },
+            {
+              "answer": 4.5,
+              "feedback": "U is twice as large as K, not half."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ellipse",
+      "type": "image",
+      "title": "Fast when near",
+      "image": {
+        "src": "media/ellipse.svg",
+        "alt": "An ellipse with the Earth near its left end. A satellite close to Earth has a long arrow for its speed. At the far end it has a short one."
+      },
+      "body": "Most orbits are not circles but **ellipses**. The pull always points to the Earth. So it makes no torque about the Earth’s center, and angular momentum stays the same. At the nearest and the farthest point, the speed stands at a right angle to *r*. There, $r_1 v_1 = r_2 v_2$. Near means fast, and far means slow.",
+      "sources": ["celestial", "orbits"]
+    },
+    {
+      "id": "worked-ellipse",
+      "type": "example",
+      "problem": "A weather satellite is 6,900 km from the center of the Earth at its nearest point, and moves with 10 km/s. At its farthest point, it is 46,000 km away. How fast is it there? The numbers are made up.",
+      "work": ["6,900 × 10 = 69,000.", "69,000 ÷ 46,000 = 1.5."],
+      "answer": "1.5 km/s. So it spends most of its time far out, where it is slow.",
+      "sources": ["celestial"]
+    },
+    {
+      "id": "ellipse-check",
+      "type": "check",
+      "item": {
+        "id": "ellipse-now",
+        "type": "numeric",
+        "skills": ["science.physics.momentum-rotation"],
+        "prompt": "A comet is 4 times as far from the Sun at its farthest point as at its nearest. At the nearest point, it moves with 60 km/s. How fast is it at the farthest, in km/s?",
+        "answer": 15,
+        "unit": "km/s",
+        "hints": [
+          {
+            "text": "Which product stays the same?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "r · v is the same: 60 ÷ 4 = 15.",
+        "difficulty": 2.9,
+        "sources": ["celestial"],
+        "mistakes": [
+          {
+            "answer": 240,
+            "feedback": "Far out it is slower."
+          },
+          {
+            "answer": 30,
+            "feedback": "This would be for circles. Here, r · v stays the same."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "ellipse-easy",
+          "type": "choice",
+          "skills": ["science.physics.momentum-rotation"],
+          "prompt": "A satellite moves on a long ellipse. Where is it fastest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at the point nearest to the Earth"
+            },
+            {
+              "id": "b",
+              "text": "at the point farthest from the Earth",
+              "feedback": "There, it has climbed as high as it can."
+            },
+            {
+              "id": "c",
+              "text": "equally fast everywhere",
+              "feedback": "This is true only on a circle."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where is its potential energy smallest?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It has fallen toward the Earth all the way there.",
+          "difficulty": 2.4,
+          "sources": ["celestial", "orbits"]
+        },
+        {
+          "id": "ellipse-hard",
+          "type": "choice",
+          "skills": ["science.physics.momentum-rotation"],
+          "prompt": "An orbit engineer in Norway wants a satellite to stay long over the north. Which orbit fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a long ellipse with its nearest point over the north",
+              "feedback": "There, it rushes by."
+            },
+            {
+              "id": "b",
+              "text": "a long ellipse with its farthest point over the north"
+            },
+            {
+              "id": "c",
+              "text": "a low circle over the equator",
+              "feedback": "From there, it never sees the north well."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where is a satellite slowest?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Far out, it is slow, and so it spends most of its time there.",
+          "difficulty": 3.4,
+          "sources": ["orbits"]
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- On a circle, $v = \\sqrt{\\frac{GM}{r}}$. Lower orbits are faster.\n- The total energy of a bound satellite is negative.\n- On an ellipse, $r_1 v_1 = r_2 v_2$ for the nearest and the farthest point.\n- You have used the same few ideas for elevators, carts, wheels and satellites."
+    }
+  ]
+}

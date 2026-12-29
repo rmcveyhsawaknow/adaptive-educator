@@ -1,0 +1,412 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-spins",
+  "title": "What spins",
+  "summary": "Carry over all you know to things that turn.",
+  "skills": ["science.physics.momentum-rotation"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-carts",
+        "type": "numeric",
+        "skills": ["science.physics.momentum-rotation"],
+        "prompt": "A cart of 0.5 kg at 0.6 m/s runs into one of 1.0 kg at rest. They stick together. How fast are they, in m/s?",
+        "answer": 0.2,
+        "unit": "m/s",
+        "hints": [
+          {
+            "text": "Which mass moves after?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.5 × 0.6 = 0.30 kg·m/s. 0.30 ÷ 1.5 = 0.2.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 0.3,
+            "feedback": "Divide by the mass of both, 1.5 kg."
+          },
+          {
+            "answer": 0.6,
+            "feedback": "They have more mass now, so they are slower."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-carts-easy",
+          "type": "choice",
+          "skills": ["science.physics.momentum-rotation"],
+          "prompt": "What is the area under a graph of force over *time*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "work",
+              "feedback": "That is force over the *way*."
+            },
+            {
+              "id": "b",
+              "text": "the change of momentum"
+            },
+            {
+              "id": "c",
+              "text": "the kinetic energy",
+              "feedback": "That is changed by work."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is force times time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This area is the impulse.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "recall-carts-hard",
+          "type": "choice",
+          "skills": ["science.physics.momentum-rotation"],
+          "prompt": "Two carts meet on an air track. Momentum after is 3% smaller than before. What is the best explanation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Clay between the carts took momentum in.",
+              "feedback": "Forces between the carts cannot change the sum."
+            },
+            {
+              "id": "b",
+              "text": "The carts have different masses.",
+              "feedback": "Momentum holds for any masses."
+            },
+            {
+              "id": "c",
+              "text": "Drag slowed the carts on their way between the gates."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which force comes from outside?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only a push from outside can change the sum. Drag of the air is such a push.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A blur on the ice",
+      "body": "A figure skater spins with arms held wide. Then the arms come in, and the skater turns into a blur. Nobody pushed. Where does the extra speed come from?"
+    },
+    {
+      "id": "angles",
+      "type": "text",
+      "title": "Angles in place of ways",
+      "body": "For a thing that turns, use the angle in place of the way. **Angular velocity** ω is its derivative, in radians for each second. **Angular acceleration** α, the Greek letter alpha, is the derivative of ω. A point at the distance *r* from the axis moves with $v = \\omega r$. So the rim is faster than the middle.",
+      "sources": ["rotation"]
+    },
+    {
+      "id": "hoop",
+      "type": "image",
+      "title": "Where the mass sits",
+      "image": {
+        "src": "media/hoop-disk.svg",
+        "alt": "A thin hoop, with the formula M times R squared. Next to it a full disk of the same size, with the formula one half M times R squared."
+      },
+      "body": "How hard is it to get something spinning? Not only the mass counts, but also *where* it sits. Far from the axis, it has to move faster. The **moment of inertia** adds up mass × distance² for all pieces: $I = \\int r^2\\,dm$. A hoop has all its mass far out. A disk of the same mass has only half of its *I*.",
+      "sources": ["rotation"]
+    },
+    {
+      "id": "torque",
+      "type": "math",
+      "title": "A push that turns",
+      "tex": "\\tau = r F \\sin\\theta \\qquad \\tau = I\\alpha",
+      "spoken": "Tau is r times F times the sine of theta. Tau is also I times alpha.",
+      "body": "**Torque** τ, the Greek letter tau, is the turning force, in N·m. It is large when you push far from the axis, and at a right angle. That is why door handles sit far from the hinges. The second formula is Newton’s law for turning.",
+      "sources": ["rotation"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "The same formulas again",
+      "image": {
+        "src": "media/same-shape.svg",
+        "alt": "A table that pairs mass with moment of inertia, speed with turning speed, force with torque, momentum with angular momentum, and the two kinetic energies."
+      },
+      "body": "You do not have to learn anything twice. Each formula for a straight line has a twin for turning.",
+      "sources": ["rotation", "spin"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A steel disk of 4 kg with a radius of 0.3 m can turn freely. A belt pulls at its rim with 6 N. How fast does it turn after 5 s, and how much energy is in it?",
+      "work": [
+        "*Moment of inertia:* ½ × 4 × 0.3² = 0.18 kg·m².",
+        "*Torque:* 0.3 × 6 = 1.8 N·m.",
+        "*Angular acceleration:* 1.8 ÷ 0.18 = 10 rad/s².",
+        "*After 5 s:* 10 × 5 = 50 rad/s.",
+        "*Energy:* ½ × 0.18 × 50² = 225 J."
+      ],
+      "answer": "50 rad/s, about 8 turns in a second, and 225 J.",
+      "sources": ["rotation"]
+    },
+    {
+      "id": "torque-check",
+      "type": "check",
+      "item": {
+        "id": "torque-now",
+        "type": "numeric",
+        "skills": ["science.physics.momentum-rotation"],
+        "prompt": "A wheel is nearly a hoop: 2 kg, with a radius of 0.4 m. You push at its rim with 8 N, at a right angle to the spoke. How large is its angular acceleration, in rad/s²?",
+        "answer": 10,
+        "unit": "rad/s²",
+        "hints": [
+          {
+            "text": "Find I for a hoop, and the torque. Then divide.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "I = 2 × 0.16 = 0.32. τ = 0.4 × 8 = 3.2. 3.2 ÷ 0.32 = 10.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "This would be a disk. A hoop has no half."
+          },
+          {
+            "answer": 4,
+            "feedback": "8 ÷ 2 is the formula for a straight line."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "torque-easy",
+          "type": "choice",
+          "skills": ["science.physics.momentum-rotation"],
+          "prompt": "A nut will not turn. What helps most, with the same force?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a wrench that is twice as long"
+            },
+            {
+              "id": "b",
+              "text": "pushing along the wrench, toward the nut",
+              "feedback": "Then the sine is 0, and nothing turns."
+            },
+            {
+              "id": "c",
+              "text": "a heavier wrench of the same length",
+              "feedback": "The weight adds little. The distance counts."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does torque depend on?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Torque is distance × force. Twice the distance gives twice the torque.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "torque-hard",
+          "type": "choice",
+          "skills": ["science.physics.momentum-rotation"],
+          "prompt": "A hoop and a disk have the same mass and radius. Both roll down the same ramp from rest, without slipping. Which one is first at the bottom?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the hoop",
+              "feedback": "More of its energy goes into turning."
+            },
+            {
+              "id": "b",
+              "text": "the disk"
+            },
+            {
+              "id": "c",
+              "text": "both at the same time, as in free fall",
+              "feedback": "Here, energy also goes into turning."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one needs more energy for turning?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both have the same energy. The hoop has the larger I, so more of it goes into turning, and less into moving along.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "conserved",
+      "type": "text",
+      "title": "The skater’s secret",
+      "body": "The twin of momentum is **angular momentum**, $L = I\\omega$. A torque from outside changes it. Without such a torque, it stays the same. Now look at the skater. The arms come in, so *I* gets smaller. *L* cannot change, so ω must grow.",
+      "sources": ["spin"]
+    },
+    {
+      "id": "worked-skater",
+      "type": "example",
+      "problem": "With wide arms, a skater has an *I* of 4.0 kg·m² and turns with 3 rad/s. With the arms in, *I* is 1.5 kg·m². How fast is the turn now, and what happens to the energy? The numbers are made up.",
+      "work": [
+        "*Angular momentum:* 4.0 × 3 = 12 kg·m²/s. It stays.",
+        "*New speed:* 12 ÷ 1.5 = 8 rad/s.",
+        "*Energy before:* ½ × 4.0 × 3² = 18 J.",
+        "*Energy after:* ½ × 1.5 × 8² = 48 J."
+      ],
+      "answer": "8 rad/s. The energy *grows*, by 30 J. It comes from the muscles, which pull the arms in."
+    },
+    {
+      "id": "spin-check",
+      "type": "check",
+      "item": {
+        "id": "spin-now",
+        "type": "numeric",
+        "skills": ["science.physics.momentum-rotation"],
+        "prompt": "A disk with an *I* of 0.03 kg·m² turns with 20 rad/s. A ring that does not turn, with 0.01 kg·m², falls flat onto it and sticks. How fast do they turn, in rad/s?",
+        "answer": 15,
+        "unit": "rad/s",
+        "hints": [
+          {
+            "text": "It is like two carts that stick together.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "L = 0.6. The two have 0.04 kg·m² together. 0.6 ÷ 0.04 = 15.",
+        "difficulty": 2.9,
+        "sources": ["spin"],
+        "mistakes": [
+          {
+            "answer": 60,
+            "feedback": "Divide by the *sum* of both."
+          },
+          {
+            "answer": 5,
+            "feedback": "This is what the disk has lost."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "spin-easy",
+          "type": "choice",
+          "skills": ["science.physics.momentum-rotation"],
+          "prompt": "A skater spins with the arms in. How can the skater slow the turn, with no push from outside?",
+          "options": [
+            {
+              "id": "a",
+              "text": "by stretching the arms out"
+            },
+            {
+              "id": "b",
+              "text": "by pulling the arms in still more",
+              "feedback": "Then I gets smaller, and the turn faster."
+            },
+            {
+              "id": "c",
+              "text": "It cannot be done without a push.",
+              "feedback": "Angular momentum stays. But I can change."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which I gives a small ω?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "I gets larger. L stays the same, so ω gets smaller.",
+          "difficulty": 2.4,
+          "sources": ["spin"]
+        },
+        {
+          "id": "spin-hard",
+          "type": "numeric",
+          "skills": ["science.physics.momentum-rotation"],
+          "prompt": "A disk turns with 12 rad/s and has 90 J. A second disk with *twice* its moment of inertia falls onto it and sticks. It was not turning. How much energy is left, in J?",
+          "answer": 30,
+          "unit": "J",
+          "hints": [
+            {
+              "text": "What happens to I, and what to ω?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "I is now 3 times as large, so ω is a third: 4 rad/s. The energy is 3 × (1/3)² = one third of 90 J.",
+          "difficulty": 3.4,
+          "sources": ["spin"],
+          "mistakes": [
+            {
+              "answer": 270,
+              "feedback": "The turn gets slower, too."
+            },
+            {
+              "answer": 10,
+              "feedback": "I has also changed: it is 3 times as large."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-flywheel",
+        "type": "choice",
+        "skills": ["science.physics.momentum-rotation"],
+        "prompt": "A **flywheel** stores energy by spinning. *Why* do builders put most of its mass at the rim?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It makes the wheel lighter.",
+            "feedback": "The mass can be the same."
+          },
+          {
+            "id": "b",
+            "text": "It stores more energy at the same ω."
+          },
+          {
+            "id": "c",
+            "text": "The rim turns with more radians in a second.",
+            "feedback": "All parts turn with the same ω."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the distance from the axis do to I?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The energy is ½ I · ω². Far from the axis, the same mass gives a larger I.",
+        "difficulty": 2.9,
+        "sources": ["rotation"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Moment of inertia is mass × distance², added up.\n- Torque is force × distance × sin θ, and also *I* · α.\n- With no torque from outside, *I* · ω stays the same.\n- Each formula for a line has a twin for turning."
+    }
+  ]
+}

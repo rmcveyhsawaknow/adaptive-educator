@@ -1,0 +1,268 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "slopes-and-areas",
+  "title": "Slopes and areas",
+  "summary": "Get speed and acceleration from a formula for the place, and go back again with areas.",
+  "skills": ["science.physics.motion-calculus"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A ride in one formula",
+      "body": "An elevator starts so gently that your coffee stays in the cup. It rushes up, slows down, and stops exactly at the floor. Somebody wrote one short formula for this ride. What can you read from it?"
+    },
+    {
+      "id": "height",
+      "type": "image",
+      "title": "Steep means fast",
+      "image": {
+        "src": "media/elevator-height.svg",
+        "alt": "A curve of height over 8 s. It starts flat, is steepest at 4 s and 16 m, and is flat again at 32 m. A dashed line touches it at 4 s, slope 6 m/s."
+      },
+      "body": "This ride follows $y = 1.5t^2 - 0.125t^3$, with *y* in meters and *t* in seconds. The numbers are made up. How fast is the elevator at 4 s? Look at how steep the curve is there. The slope of the line that touches the curve is the **velocity**."
+    },
+    {
+      "id": "derivatives",
+      "type": "math",
+      "title": "Two derivatives",
+      "tex": "v = \\frac{dy}{dt} \\qquad a = \\frac{dv}{dt}",
+      "spoken": "v is the derivative of y with respect to t. a is the derivative of v with respect to t.",
+      "body": "Velocity is the derivative of the place. **Acceleration** is the derivative of the velocity. For powers of *t*, the rule is short: $t^n$ turns into $n \\cdot t^{n-1}$.",
+      "sources": ["kinematics"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How fast is the elevator at most, and where is it then?",
+      "work": [
+        "*Velocity:* $v = 3t - 0.375t^2$.",
+        "*Acceleration:* $a = 3 - 0.75t$.",
+        "*The top speed* comes when the speed stops growing, so $a = 0$. That is at $t = 4$ s.",
+        "*Speed then:* 3 × 4 − 0.375 × 16 = 6.",
+        "*Height then:* 1.5 × 16 − 0.125 × 64 = 24 − 8 = 16."
+      ],
+      "answer": "6 m/s, at a height of 16 m. That is halfway up."
+    },
+    {
+      "id": "slope-check",
+      "type": "check",
+      "item": {
+        "id": "slope-now",
+        "type": "numeric",
+        "skills": ["science.physics.motion-calculus"],
+        "prompt": "A cart rolls down a track. Its place is $x = 4t^2 + 3$, in meters. How fast is it at 2 s, in m/s?",
+        "answer": 16,
+        "unit": "m/s",
+        "hints": [
+          {
+            "text": "Take the derivative first. What happens to the 3?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "v = 8t, and 8 × 2 = 16.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 19,
+            "feedback": "This is the place at 2 s. Take the derivative first."
+          },
+          {
+            "answer": 8,
+            "feedback": "This is the acceleration. The speed is 8 times t."
+          },
+          {
+            "answer": 11,
+            "feedback": "The 3 does not change with time. So its derivative is 0."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "slope-easy",
+          "type": "choice",
+          "skills": ["science.physics.motion-calculus"],
+          "prompt": "On a graph of place over time, the curve gets flatter and flatter. What does the cart do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It slows down."
+            },
+            {
+              "id": "b",
+              "text": "It speeds up.",
+              "feedback": "Speed is the slope. The slope gets smaller here."
+            },
+            {
+              "id": "c",
+              "text": "It rolls downhill at a steady speed.",
+              "feedback": "At a steady speed, the slope stays the same."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the slope of this graph?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The slope is the velocity. A flatter curve means a lower speed.",
+          "difficulty": 1.9
+        },
+        {
+          "id": "slope-hard",
+          "type": "numeric",
+          "skills": ["science.physics.motion-calculus"],
+          "prompt": "A drone climbs with $y = 6t^2 - t^3$, in meters. When is its *acceleration* 0, in seconds?",
+          "answer": 2,
+          "unit": "s",
+          "hints": [
+            {
+              "text": "Take the derivative twice.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "v = 12t − 3t², and a = 12 − 6t. This is 0 at 2 s.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "At 4 s, the *speed* is 0. Take the derivative once more."
+            },
+            {
+              "answer": 6,
+              "feedback": "At 6 s, the drone is back at the ground."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "type": "image",
+      "title": "Areas go back",
+      "image": {
+        "src": "media/elevator-speed.svg",
+        "alt": "A curve of speed over 8 s. It rises from 0 to 6 m/s at 4 s, where its slope is 0, and falls to 0 again. The area under it is 32 m."
+      },
+      "body": "Now go back. In a very short time, the elevator moves by speed × time. On this graph, that is a thin strip under the curve. Add all strips, and you have the whole way. So the *area* under the velocity is the change of place. Such a sum of tiny strips is an **integral**.",
+      "sources": ["kinematics"]
+    },
+    {
+      "id": "integrals",
+      "type": "math",
+      "title": "The way back",
+      "tex": "\\Delta x = \\int_{t_1}^{t_2} v\\,dt \\qquad \\Delta v = \\int_{t_1}^{t_2} a\\,dt",
+      "spoken": "The change of place is the integral of v from t 1 to t 2. The change of velocity is the integral of a from t 1 to t 2.",
+      "body": "For powers, go backward: $\\int t^n\\,dt = \\frac{t^{n+1}}{n+1}$. The area gives only the *change*. To know the place itself, you also need the place at the start. An area below the axis counts as negative: there, the thing moves back.",
+      "sources": ["kinematics"]
+    },
+    {
+      "id": "worked-back",
+      "type": "example",
+      "problem": "A bus starts from rest. For 6 s its acceleration is $a = 0.5t$, in m/s². How far does it get?",
+      "work": [
+        "*Velocity:* $v = \\frac{0.5t^2}{2} = 0.25t^2$. At the start it is 0, so nothing is added.",
+        "*Place:* $x = \\frac{0.25t^3}{3}$.",
+        "At 6 s: 0.25 × 216 ÷ 3 = 18."
+      ],
+      "answer": "18 m."
+    },
+    {
+      "id": "area-check",
+      "type": "check",
+      "item": {
+        "id": "area-back",
+        "type": "choice",
+        "skills": ["science.physics.motion-calculus"],
+        "prompt": "A shuttle runs along a rail. On its graph of velocity over time, the area above the axis is 12 m, and the area below is 12 m. What happened?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It moved 24 m away from the start.",
+            "feedback": "An area below the axis is a way *back*."
+          },
+          {
+            "id": "b",
+            "text": "It is back at its start."
+          },
+          {
+            "id": "c",
+            "text": "It never moved.",
+            "feedback": "It did move: first one way, then the other."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does a negative velocity mean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 m forward and 12 m back: the change of place is 0. The path itself was 24 m long.",
+        "difficulty": 2.4
+      },
+      "others": [
+        {
+          "id": "area-easy",
+          "type": "numeric",
+          "skills": ["science.physics.motion-calculus"],
+          "prompt": "A tram speeds up evenly from 0 to 10 m/s in 4 s. How far does it get in this time, in m?",
+          "answer": 20,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "Which shape does the area under the line have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The area is a triangle: 10 × 4 ÷ 2 = 20.",
+          "difficulty": 1.9,
+          "mistakes": [
+            {
+              "answer": 40,
+              "feedback": "It does not go 10 m/s from the start. Take half."
+            },
+            {
+              "answer": 2.5,
+              "feedback": "This is the acceleration, in m/s²."
+            }
+          ]
+        },
+        {
+          "id": "area-hard",
+          "type": "numeric",
+          "skills": ["science.physics.motion-calculus"],
+          "prompt": "A sled starts from rest with $a = 6 - 2t$, in m/s². How far does it get in 3 s, in m?",
+          "answer": 18,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "Find v first. Then find x.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "v = 6t − t², and x = 3t² − t³ ÷ 3. At 3 s: 27 − 9 = 18.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "This is the speed at 3 s. Go back once more."
+            },
+            {
+              "answer": 27,
+              "feedback": "Do not forget the second part, t³ ÷ 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- The derivative of the place is the velocity. The derivative of the velocity is the acceleration.\n- The area under the velocity is the change of place.\n- The area under the acceleration is the change of velocity.\n- An area gives a *change*. Add what was there at the start."
+    }
+  ]
+}

@@ -1,0 +1,498 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "motion-check",
+  "minutes": 40,
+  "title": "Show what you can do",
+  "summary": "Fourteen questions about motion, energy, collisions, turning and orbits, and one task at the model of an air track.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-top",
+      "type": "numeric",
+      "skills": ["science.physics.motion-calculus"],
+      "prompt": "A lift moves with $y = 3t^2 - 0.5t^3$, in meters, for 4 s. What is its highest speed, in m/s?",
+      "answer": 6,
+      "unit": "m/s",
+      "hints": [
+        {
+          "text": "When does the speed stop growing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "v = 6t − 1.5t², and a = 6 − 3t. It is 0 at 2 s. Then v = 12 − 6 = 6.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "This is the time. Put it into v."
+        },
+        {
+          "answer": 8,
+          "feedback": "This is the place at 2 s."
+        },
+        {
+          "answer": 0,
+          "feedback": "At 4 s, the lift stops. When is it fastest?"
+        }
+      ]
+    },
+    {
+      "id": "check-way",
+      "type": "numeric",
+      "skills": ["science.physics.motion-calculus"],
+      "prompt": "A train brakes. Its speed is $v = 24 - 0.5t^2$, in m/s, until 6 s. How far does it get in these 6 s, in m?",
+      "answer": 108,
+      "unit": "m",
+      "hints": [
+        {
+          "text": "Which function has v as its derivative?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The integral is 24t − t³ ÷ 6. At 6 s: 144 − 36 = 108.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "This is the speed at 6 s."
+        },
+        {
+          "answer": 144,
+          "feedback": "It would get this far without braking."
+        },
+        {
+          "answer": 90,
+          "feedback": "The speed does not fall in a straight line. Take the integral."
+        }
+      ]
+    },
+    {
+      "id": "check-curve",
+      "type": "choice",
+      "skills": ["science.physics.motion-calculus"],
+      "prompt": "A plane flies a wide turn at a steady speed. What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has no acceleration, because its speed stays the same.",
+          "feedback": "The direction of the velocity changes."
+        },
+        {
+          "id": "b",
+          "text": "It has an acceleration toward the inside of the turn."
+        },
+        {
+          "id": "c",
+          "text": "It has an acceleration forward, along its path.",
+          "feedback": "Then its speed would grow."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is velocity only a number?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The velocity changes its direction, so there is an acceleration, v² ÷ r, toward the middle.",
+      "difficulty": 1.9
+    },
+    {
+      "id": "check-drag",
+      "type": "numeric",
+      "skills": ["science.physics.work-energy"],
+      "prompt": "A drop of 2 grams falls through oil. The oil holds it back with $F = 0.04v$, in N, with *v* in m/s. What is its terminal speed, in m/s? Take 10 m/s² for gravity here.",
+      "answer": 0.5,
+      "unit": "m/s",
+      "hints": [
+        {
+          "text": "When is the sum of the forces 0?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Weight: 0.002 × 10 = 0.02 N. 0.02 ÷ 0.04 = 0.5.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 500,
+          "feedback": "Turn grams into kilograms."
+        },
+        {
+          "answer": 0.71,
+          "feedback": "Here the force grows with v, not with v². No root is needed."
+        }
+      ]
+    },
+    {
+      "id": "check-work",
+      "type": "numeric",
+      "skills": ["science.physics.work-energy"],
+      "prompt": "A force along the way falls evenly from 90 N to 30 N over 4 m. How much work does it do, in J?",
+      "answer": 240,
+      "unit": "J",
+      "hints": [
+        {
+          "text": "Draw the force over the way. What is the area?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The average is 60 N. 60 × 4 = 240.",
+      "difficulty": 1.9,
+      "mistakes": [
+        {
+          "answer": 360,
+          "feedback": "The force does not stay at 90 N."
+        },
+        {
+          "answer": 120,
+          "feedback": "The force does not start at 30 N."
+        }
+      ]
+    },
+    {
+      "id": "check-store",
+      "type": "choice",
+      "skills": ["science.physics.work-energy"],
+      "prompt": "You push a box around the room and back to where it started. What can you say about the work of friction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is 0, because the box is back at its start.",
+          "feedback": "This is true for gravity. Friction depends on the path."
+        },
+        {
+          "id": "b",
+          "text": "It is negative, and a longer path makes it larger."
+        },
+        {
+          "id": "c",
+          "text": "It is stored, and the box gets it back.",
+          "feedback": "Friction gives nothing back. It makes heat."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is friction a conservative force?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Friction always points against the motion. So it takes energy on each piece of the path.",
+      "difficulty": 2.4,
+      "sources": ["potential"]
+    },
+    {
+      "id": "check-slope",
+      "type": "numeric",
+      "skills": ["science.physics.work-energy"],
+      "prompt": "The potential energy of an atom near a surface is $U = x^4 - 32x$, in some small unit. At which *x* does it rest safely?",
+      "answer": 2,
+      "hints": [
+        {
+          "text": "Where is the slope 0?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The derivative is 4x³ − 32. It is 0 when x³ = 8. The curve has a valley there.",
+      "difficulty": 2.9,
+      "sources": ["potential"],
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "This is x³. Which number has this cube?"
+        },
+        {
+          "answer": 3.17,
+          "feedback": "Here U is 0. Look for the slope."
+        }
+      ]
+    },
+    {
+      "id": "check-impulse",
+      "type": "numeric",
+      "skills": ["science.physics.momentum-rotation"],
+      "prompt": "A car seat belt slows a person of 60 kg from 14 m/s to 0 in 0.12 s. How large is the average force, in N?",
+      "answer": 7000,
+      "unit": "N",
+      "hints": [
+        {
+          "text": "How much momentum has to go, and in which time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60 × 14 = 840 N·s. 840 ÷ 0.12 = 7,000.",
+      "difficulty": 2.9,
+      "sources": ["momentum"],
+      "mistakes": [
+        {
+          "answer": 840,
+          "feedback": "This is the impulse. Divide by the time."
+        },
+        {
+          "answer": 100.8,
+          "feedback": "Divide by the time. Do not multiply."
+        }
+      ]
+    },
+    {
+      "id": "check-stick",
+      "type": "numeric",
+      "skills": ["science.physics.momentum-rotation"],
+      "prompt": "A train car of 20 t rolls at 3 m/s into three cars of the same mass that stand still. All four lock together. How fast do they roll, in m/s?",
+      "answer": 0.75,
+      "unit": "m/s",
+      "hints": [
+        {
+          "text": "Which mass moves after?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 × 3 = 60. 60 ÷ 80 = 0.75.",
+      "difficulty": 2.4,
+      "sources": ["collisions"],
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "The first car moves on as well. So there are four."
+        },
+        {
+          "answer": 3,
+          "feedback": "Now four cars share the momentum."
+        }
+      ]
+    },
+    {
+      "id": "check-kind",
+      "type": "choice",
+      "skills": ["science.physics.momentum-rotation"],
+      "prompt": "A ball of putty hits a hanging block and sticks. Both swing up together. How do you find the speed of the putty from the height of the swing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use energy all the way, from the putty to the highest point.",
+          "feedback": "When the putty sticks, much kinetic energy turns into heat."
+        },
+        {
+          "id": "b",
+          "text": "Use momentum all the way, from the putty to the highest point.",
+          "feedback": "While they swing, gravity and the string push from outside."
+        },
+        {
+          "id": "c",
+          "text": "Use energy for the swing, and momentum for the moment when it sticks."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What stays the same in the hit, and what in the swing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In the hit, momentum stays the same, but energy does not. In the swing, it is the other way around.",
+      "difficulty": 2.9,
+      "sources": ["collisions", "potential"]
+    },
+    {
+      "id": "check-disk",
+      "type": "numeric",
+      "skills": ["science.physics.momentum-rotation"],
+      "prompt": "A grinding wheel is a disk of 2 kg with a radius of 0.1 m. It turns with 100 rad/s. How much energy is in it, in J?",
+      "answer": 50,
+      "unit": "J",
+      "hints": [
+        {
+          "text": "Find I for a disk first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "I = ½ × 2 × 0.01 = 0.01. ½ × 0.01 × 10,000 = 50.",
+      "difficulty": 2.9,
+      "sources": ["rotation"],
+      "mistakes": [
+        {
+          "answer": 100,
+          "feedback": "This would be a hoop. A disk has half."
+        },
+        {
+          "answer": 1,
+          "feedback": "This is its angular momentum. Square ω, and take half."
+        }
+      ]
+    },
+    {
+      "id": "check-star",
+      "type": "choice",
+      "skills": ["science.physics.momentum-rotation"],
+      "prompt": "At the end of its life, a star shrinks to a tenth of its radius, and keeps its mass. It gets no torque from outside. How does its turning speed change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It gets 10 times as fast.",
+          "feedback": "I goes with the *square* of the radius."
+        },
+        {
+          "id": "b",
+          "text": "It stays the same, because nothing pushes it.",
+          "feedback": "The angular momentum stays the same, and I changes."
+        },
+        {
+          "id": "c",
+          "text": "It gets 100 times as fast."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does a tenth of the radius do to I?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "I falls to 1/100. So ω has to grow 100 times.",
+      "difficulty": 3.4,
+      "sources": ["spin"]
+    },
+    {
+      "id": "check-orbit",
+      "type": "numeric",
+      "skills": ["science.physics.momentum-rotation"],
+      "prompt": "A satellite circles 629 km above the ground. The radius of the Earth is 6,371 km, and *GM* is 398,600 km³/s². How fast is it, in km/s? Round to one decimal.",
+      "answer": 7.5,
+      "unit": "km/s",
+      "hints": [
+        {
+          "text": "r is measured from the center of the Earth.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "r = 7,000 km. 398,600 ÷ 7,000 = 56.9. The root is 7.55.",
+      "difficulty": 2.9,
+      "sources": ["celestial", "earth"],
+      "mistakes": [
+        {
+          "answer": 25.2,
+          "feedback": "Add the radius of the Earth to the height."
+        },
+        {
+          "answer": 56.9,
+          "feedback": "Take the square root."
+        },
+        {
+          "answer": 10.7,
+          "feedback": "This is the escape speed."
+        }
+      ],
+      "tolerance": 0.06
+    },
+    {
+      "id": "check-sink",
+      "type": "choice",
+      "skills": ["science.physics.momentum-rotation"],
+      "prompt": "Over a few years, drag from thin air lowers a satellite on a circle. How do its energies change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "K grows, U falls, and their sum falls."
+        },
+        {
+          "id": "b",
+          "text": "K falls, U falls, and their sum falls.",
+          "feedback": "What does a smaller radius do to the speed?"
+        },
+        {
+          "id": "c",
+          "text": "K grows, U falls, and their sum stays the same.",
+          "feedback": "Drag takes energy out."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which orbit is faster, a low or a high one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lower orbits are faster, so K grows. U falls by twice as much. The sum falls.",
+      "difficulty": 3.4,
+      "sources": ["celestial", "orbits"]
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["science.physics.momentum-rotation"],
+      "prompt": "Show what you know about momentum at the model, with no hints.",
+      "explanation": "After the springs have pushed back, the red cart stands still while the blue one passes its gate. 10 cm in 250 ms are 40 cm/s.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "Make the track transparent. Set the step in which the blue cart passes its gate, and has all the momentum. Look closely at the parts that give in and push back when the carts meet. Then work this out: a flag of 10 cm breaks the light for 250 ms. Set the speed of the red cart to this speed.",
+      "materials": [
+        {
+          "id": "test-model",
+          "name": "Carts on an air track",
+          "equipment": "study-model",
+          "model": "carts-on-air"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the track transparent.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which the blue cart passes its gate.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "It comes after the carts have met."
+            },
+            {
+              "id": "t-part",
+              "instruction": "Look closely at the parts that give in and push back.",
+              "action": "inspect",
+              "target": "test-model-springs",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "What sits at both ends of each cart?",
+              "find": true
+            },
+            {
+              "id": "t-speed",
+              "instruction": "Set the speed of the red cart.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "cart-speed",
+                "value": 40
+              },
+              "feedback": "Divide the length of the flag by the time."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
