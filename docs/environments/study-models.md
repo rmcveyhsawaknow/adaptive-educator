@@ -139,6 +139,8 @@ The two models, against the [limits for a study model](../design/art-direction.m
 
 The faces of a cut add up to one draw call for each mesh of the shell.
 
+The whole human body, with skin, muscles and bones, has [its own report](human-body.md): where the shapes come from, what was measured and what is missing.
+
 ## What is not shown yet
 
 - A frame rate on a real phone. The pictures were drawn by a software renderer.
