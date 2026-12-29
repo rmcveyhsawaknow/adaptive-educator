@@ -1,0 +1,272 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-makes-one",
+  "title": "One makes one",
+  "summary": "Follow neutrons from one split to the next, and find what keeps the number steady.",
+  "skills": ["science.energy-systems.chain-reaction"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "For months, the same heat",
+      "body": "When one uranium nucleus splits, two or three neutrons fly off. This split is called **fission**. Each neutron could split another nucleus. If all of them did, the splits would double, and double again, thousands of times each second. In a power plant, nothing of the kind happens. For months, the heat stays the same. How?",
+      "sources": ["wna-physics"]
+    },
+    {
+      "id": "k",
+      "type": "text",
+      "title": "The number k",
+      "body": "Call all splits at one step a **generation**. The number that counts is\n\n*k = splits in one generation ÷ splits in the one before*\n\n- *k* above 1: more and more splits. The reactor is **supercritical**.\n- *k* = 1: always the same number. It is **critical**.\n- *k* below 1: the chain dies out. It is **subcritical**.\n\n“Critical” sounds like danger. Here, it is the normal state of a plant that runs steadily.",
+      "sources": ["mit-control"]
+    },
+    {
+      "id": "curves",
+      "type": "image",
+      "title": "A little more than one",
+      "image": {
+        "src": "media/three.svg",
+        "alt": "Three curves of splits against generations, all from 100. After ten generations, k = 1.1 gives about 260, k = 1 still 100, and k = 0.9 gives 35."
+      },
+      "body": "Small differences grow fast, because each generation multiplies. After *n* generations, the number is *start × kⁿ*. With k = 1.1, 100 splits become about 260 after ten generations. With k = 0.9, only 35 are left. These values are exaggerated, so that you can see the curves. In a running reactor, k stays within a small part of 1% of 1."
+    },
+    {
+      "id": "budget",
+      "type": "image",
+      "title": "A budget of neutrons",
+      "image": {
+        "src": "media/budget.svg",
+        "alt": "250 new neutrons. 100 split the next nuclei, 100 are caught by rods and other material, and 50 leak out."
+      },
+      "body": "So where do the neutrons go? Think of a budget. In this example, 100 splits set 250 neutrons free. If 100 of them split the next nuclei, k is 1. The other 150 must go somewhere else: some leak out, and some are caught by the control rods, the water or the steel. (The numbers are made up.)",
+      "sources": ["wna-physics", "nrc-unit"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In a reactor, 2,000 nuclei split, and each split sets 2.5 neutrons free. 1,300 neutrons leak out, and 1,500 are caught without splitting anything. What is k? (The numbers are made up.)",
+      "work": [
+        "New neutrons: 2,000 × 2.5 = 5,000.",
+        "Left for the next splits: 5,000 − 1,300 − 1,500 = 2,200.",
+        "k = 2,200 ÷ 2,000 = 1.1."
+      ],
+      "answer": "1.1, so the power is rising. To hold it steady, the rods must catch 200 more."
+    },
+    {
+      "id": "try-k",
+      "type": "check",
+      "title": "Count the neutrons",
+      "item": {
+        "id": "find-k",
+        "type": "numeric",
+        "skills": ["science.energy-systems.chain-reaction"],
+        "prompt": "4,000 nuclei split, and each split sets 2.5 neutrons free. 6,400 neutrons are lost. All others split a nucleus. What is k?",
+        "answer": 0.9,
+        "hints": [
+          {
+            "text": "How many neutrons are left for the next splits?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10,000 − 6,400 = 3,600, and 3,600 ÷ 4,000 = 0.9.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 3600,
+            "feedback": "This is the number of new splits. Divide by the old ones."
+          },
+          {
+            "answer": 1.6,
+            "feedback": "These are the lost ones. What about the others?"
+          },
+          {
+            "answer": 0.36,
+            "feedback": "Divide by the 4,000 splits, and not by the 10,000 neutrons."
+          },
+          {
+            "answer": 1.1,
+            "feedback": "It is the other way around: new splits ÷ old splits."
+          },
+          {
+            "answer": 1.11,
+            "feedback": "It is the other way around: new splits ÷ old splits."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "name-state",
+          "type": "choice",
+          "skills": ["science.energy-systems.chain-reaction"],
+          "prompt": "A reactor runs for weeks at the same power. What is its state?",
+          "options": [
+            {
+              "id": "a",
+              "text": "subcritical",
+              "feedback": "Then the chain would die out."
+            },
+            {
+              "id": "b",
+              "text": "critical"
+            },
+            {
+              "id": "c",
+              "text": "supercritical",
+              "feedback": "Then the power would rise."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does the number of splits change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "k is exactly 1. In a reactor, this is the normal state.",
+          "difficulty": 2.4,
+          "sources": ["mit-control"]
+        },
+        {
+          "id": "three-gen",
+          "type": "numeric",
+          "skills": ["science.energy-systems.chain-reaction"],
+          "prompt": "1,000 nuclei split in one generation, and k is 1.2. How many split three generations later?",
+          "answer": 1728,
+          "unit": "splits",
+          "hints": [
+            {
+              "text": "Multiply by k once for each generation.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,000 × 1.2 × 1.2 × 1.2 = 1,728.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 1600,
+              "feedback": "Each generation starts from the new number. Do not add 200 each time."
+            },
+            {
+              "answer": 1200,
+              "feedback": "This is after one generation."
+            },
+            {
+              "answer": 1440,
+              "feedback": "This is after two generations."
+            },
+            {
+              "answer": 3600,
+              "feedback": "Multiply by 1.2 three times, and not by 3.6."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-direction",
+      "type": "check",
+      "title": "Raise it, and hold it",
+      "item": {
+        "id": "what-changes-k",
+        "type": "choice",
+        "skills": ["science.energy-systems.chain-reaction"],
+        "prompt": "The operators want to raise the power a little and then hold it there. What must k do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It goes above 1 and stays there.",
+            "feedback": "Then the power would go on rising."
+          },
+          {
+            "id": "b",
+            "text": "It stays at 1 the whole time.",
+            "feedback": "Then nothing would change."
+          },
+          {
+            "id": "c",
+            "text": "It goes a little above 1, and then back to 1."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does k = 1 mean for the power?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "k decides how the power *changes*, and not how high it is.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "high-power",
+          "type": "choice",
+          "skills": ["science.energy-systems.chain-reaction"],
+          "prompt": "Two reactors both have k = 1. One runs at 30% power and the other at 100%. Is this possible?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, because k = 1 only means that the power does not change."
+            },
+            {
+              "id": "b",
+              "text": "No, because k is 0.3 in the first one.",
+              "feedback": "With k = 0.3, it would go out at once."
+            },
+            {
+              "id": "c",
+              "text": "No, because k = 1 always means that a reactor runs at full power.",
+              "feedback": "It means *steady* power, at any height."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does k tell you, the power or its change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A car can also go at a steady 20 or a steady 60 miles an hour.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "must-lose",
+          "type": "numeric",
+          "skills": ["science.energy-systems.chain-reaction"],
+          "prompt": "Each split sets 2.4 neutrons free. A reactor is to run with 5,000 splits in each generation. How many neutrons must be lost in each one?",
+          "answer": 7000,
+          "unit": "neutrons",
+          "hints": [
+            {
+              "text": "How many are set free, and how many are needed for k = 1?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5,000 × 2.4 = 12,000, and 5,000 of them are needed.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 12000,
+              "feedback": "This is the number that is set free."
+            },
+            {
+              "answer": 5000,
+              "feedback": "This is the number that is needed."
+            },
+            {
+              "answer": 1.4,
+              "feedback": "This is for one split."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Slow enough to catch”. A neutron that is too fast mostly flies past the uranium. Who slows it down?"
+    }
+  ]
+}
