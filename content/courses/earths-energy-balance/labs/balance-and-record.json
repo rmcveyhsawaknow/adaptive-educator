@@ -1,0 +1,410 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "balance-and-record",
+  "minutes": 45,
+  "title": "The balance and the record",
+  "summary": "Change the balance of the Earth, let air rise and rain, and compare a simple model with the record.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.climate.energy-balance",
+    "science.climate.circulation",
+    "science.climate.records-models"
+  ],
+  "difficulty": 2.4,
+  "goal": "You have a model of the Earth, a chamber with air, and what was measured. The model has its own stand. The lines, cards and charts lie on the work table.\n\n1. *The balance.* Cut the model open. Set the step in which heat leaves to space, and look closely at this heat. A huge volcano throws up bright haze, far more than any in the last 100 years, and for some months 32 % of the sunlight go straight back, instead of 29 %. Read both numbers on the model. Set the line “Lost watts” to the difference, rounded to whole watts.\n2. *An ice world.* On another Earth, 45 % go straight back. Set the line “Without greenhouse gases” to the temperature at which it is in balance, in kelvin.\n3. *Rising air.* Give the air chamber 20 °C and 17 grams of water vapor. Then let the air rise: set it to 10 °C, and read how much water falls out of each cubic meter. A cloud has 2 cubic kilometers, which are 2,000 million cubic meters. One million grams are one ton. Set the line “Rain” to the water that falls, in thousand tons. In this simple count, the air does not spread out, and all drops fall.\n4. *The push.* Before industry, there were 280 parts per million of CO₂. Take the year in which 400 were reached. Set the line “Push”.\n5. *Model and record.* By 2019, all pushes together came to 2.7 watts per square meter, and 0.8 still flowed into the sea. Set the line “Warming” to what the simple model gives. Measured were 1.1 °C, as a mean for 2011 to 2020. So expect the model to come out somewhat higher. Put the card “Our model” on the chart that is fair.\n6. *The stand-ins.* Put each of the three records on the chart that says what it is best for.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Earth and its air",
+      "equipment": "study-model",
+      "model": "earth-and-air"
+    },
+    {
+      "id": "air",
+      "name": "Air chamber",
+      "equipment": "weather-model"
+    },
+    {
+      "id": "lost-line",
+      "name": "Line “Lost watts”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 30,
+        "step": 1,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "cold-line",
+      "name": "Line “Without greenhouse gases”",
+      "equipment": "number-line",
+      "values": {
+        "from": 200,
+        "to": 300,
+        "step": 1,
+        "start": 200,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "rain-line",
+      "name": "Line “Rain”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 40,
+        "step": 1,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "push-line",
+      "name": "Line “Push”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 5,
+        "step": 0.1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "warm-line",
+      "name": "Line “Warming”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 4,
+        "step": 0.1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "is-useless",
+      "name": "Chart “Useless: it does not fit exactly”",
+      "equipment": "chart"
+    },
+    {
+      "id": "is-close",
+      "name": "Chart “Useful, but too warm”",
+      "equipment": "chart"
+    },
+    {
+      "id": "is-perfect",
+      "name": "Chart “Perfect: no need to test more”",
+      "equipment": "chart"
+    },
+    {
+      "id": "model-card",
+      "name": "Card “Our model”",
+      "equipment": "card"
+    },
+    {
+      "id": "for-gas",
+      "name": "Chart “How much CO₂ was in the air?”",
+      "equipment": "chart"
+    },
+    {
+      "id": "for-years",
+      "name": "Chart “Which year was good for growth?”",
+      "equipment": "chart"
+    },
+    {
+      "id": "for-now",
+      "name": "Chart “How warm was 1990?”",
+      "equipment": "chart"
+    },
+    {
+      "id": "ice-card",
+      "name": "Card “Bubbles in ice”",
+      "equipment": "card"
+    },
+    {
+      "id": "tree-card",
+      "name": "Card “Tree rings”",
+      "equipment": "card"
+    },
+    {
+      "id": "thermo-card",
+      "name": "Card “Thermometers”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "balance-stage",
+      "title": "The balance",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Cut the model open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cutaway."
+        },
+        {
+          "id": "to-out",
+          "instruction": "Set the step in which heat leaves to space.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "Read the names of the steps.",
+          "feedback": "In this step, dark red arrows go out on the sides."
+        },
+        {
+          "id": "see-heat",
+          "instruction": "Look closely at the heat that leaves to space.",
+          "action": "inspect",
+          "target": "model-heat-out",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The arrows are dark red.",
+          "feedback": "Look for the dark red arrows."
+        },
+        {
+          "id": "volcano",
+          "instruction": "Set the model to 32 % of sunlight sent straight back.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "reflected",
+            "value": 32
+          },
+          "hint": "It is one of its settings. Read the number at 29 % first.",
+          "feedback": "Set it to 32."
+        },
+        {
+          "id": "set-lost",
+          "instruction": "Set the line “Lost watts” to the difference, in whole watts.",
+          "action": "set",
+          "target": "lost-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 10
+          },
+          "hint": "What stayed at 29 %, and what stays now?",
+          "feedback": "Take the new number off the old one, then round."
+        }
+      ]
+    },
+    {
+      "id": "ice-stage",
+      "title": "An ice world",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "set-cold",
+          "instruction": "Set the line “Without greenhouse gases” to the temperature, in kelvin.",
+          "action": "set",
+          "target": "cold-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 239,
+            "max": 241
+          },
+          "hint": "First 340 × the share that stays. Then the law with the fourth root.",
+          "feedback": "Divide the watts by 0.0000000567, and press the square root key twice."
+        }
+      ]
+    },
+    {
+      "id": "air-stage",
+      "title": "Rising air",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "warm-air",
+          "instruction": "Set the air chamber to 20 °C.",
+          "action": "set",
+          "target": "air",
+          "check": {
+            "type": "equals",
+            "property": "temperature",
+            "value": 20
+          },
+          "hint": "Temperature is one of its settings.",
+          "feedback": "Set 20 °C."
+        },
+        {
+          "id": "damp-air",
+          "instruction": "Give it 17 grams of water vapor.",
+          "action": "set",
+          "target": "air",
+          "check": {
+            "type": "equals",
+            "property": "vapor",
+            "value": 17
+          },
+          "hint": "Vapor is one of its settings.",
+          "feedback": "Set the vapor to 17."
+        },
+        {
+          "id": "rise-air",
+          "instruction": "Let the air rise, and cool to 10 °C.",
+          "action": "set",
+          "target": "air",
+          "check": {
+            "type": "equals",
+            "property": "temperature",
+            "value": 10
+          },
+          "hint": "Leave the vapor as it is.",
+          "feedback": "Set the temperature to 10 °C."
+        },
+        {
+          "id": "set-rain",
+          "instruction": "Set the line “Rain” to the water that falls, in thousand tons.",
+          "action": "set",
+          "target": "rain-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 15
+          },
+          "hint": "One gram from each of a million cubic meters is one ton.",
+          "feedback": "Grams from each cubic meter × 2,000 million, then ÷ 1,000,000 for tons."
+        }
+      ]
+    },
+    {
+      "id": "push-stage",
+      "title": "The push",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "set-push",
+          "instruction": "Set the line “Push” for CO₂ from 280 to 400 parts per million.",
+          "action": "set",
+          "target": "push-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 1.95,
+            "max": 2.05
+          },
+          "hint": "How many doublings are 400 ÷ 280?",
+          "feedback": "3.9 × log₂ (400 ÷ 280). Divide log by log 2."
+        }
+      ]
+    },
+    {
+      "id": "test-stage",
+      "title": "Model and record",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "set-warm",
+          "instruction": "Set the line “Warming” to what the simple model gives.",
+          "action": "set",
+          "target": "warm-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 1.35,
+            "max": 1.55
+          },
+          "hint": "Take off what still flows into the sea.",
+          "feedback": "(push − heat into the sea) × 0.77."
+        },
+        {
+          "id": "judge-model",
+          "instruction": "Put the card “Our model” on the chart that is fair.",
+          "action": "place",
+          "target": "model-card",
+          "to": "is-close",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare your number with 1.1 °C.",
+          "feedback": "A model need not fit exactly to be of use. And one fit is not yet a proof."
+        }
+      ]
+    },
+    {
+      "id": "proxy-stage",
+      "title": "The stand-ins",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "use-ice",
+          "instruction": "Put the card “Bubbles in ice” on the right chart.",
+          "action": "place",
+          "target": "ice-card",
+          "to": "for-gas",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is each one best for?",
+          "feedback": "What is each one best for?"
+        },
+        {
+          "id": "use-tree",
+          "instruction": "Put the card “Tree rings” on the right chart.",
+          "action": "place",
+          "target": "tree-card",
+          "to": "for-years",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is each one best for?",
+          "feedback": "What is each one best for?"
+        },
+        {
+          "id": "use-thermo",
+          "instruction": "Put the card “Thermometers” on the right chart.",
+          "action": "place",
+          "target": "thermo-card",
+          "to": "for-now",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is each one best for?",
+          "feedback": "What is each one best for?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 45,
+    "passScore": 0.7
+  },
+  "sources": ["budget", "simple-model", "push", "summary", "proxies", "measure"]
+}

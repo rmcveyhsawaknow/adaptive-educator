@@ -1,0 +1,254 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-warm-would-it-be",
+  "title": "How warm would it be?",
+  "summary": "Work out the temperature of a planet from its light.",
+  "skills": ["science.climate.energy-balance"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-stays",
+        "type": "numeric",
+        "skills": ["science.climate.energy-balance"],
+        "prompt": "A planet gets 200 watts per square meter, as a mean. Its albedo is 0.25. How many watts per square meter does it take up?",
+        "answer": 150,
+        "unit": "watts",
+        "hints": [
+          {
+            "text": "What share stays?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "200 × 0.75 = 150.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 50,
+            "feedback": "This is what it sends back."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-stays-easy",
+          "type": "choice",
+          "skills": ["science.climate.energy-balance"],
+          "prompt": "What does an albedo of 0.9 mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "90 % of the light is taken up",
+              "feedback": "It is the other way round."
+            },
+            {
+              "id": "b",
+              "text": "the surface has 0.9 °C",
+              "feedback": "It is no temperature."
+            },
+            {
+              "id": "c",
+              "text": "90 % of the light is sent back"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is the surface bright or dark?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Such a surface is very bright.",
+          "difficulty": 1.9,
+          "sources": ["albedo"]
+        },
+        {
+          "id": "recall-stays-hard",
+          "type": "numeric",
+          "skills": ["science.climate.energy-balance"],
+          "prompt": "The ice of a planet melts, and its albedo falls from 0.40 to 0.30. It gets 340 watts per square meter. How many *more* watts does it take up?",
+          "answer": 34,
+          "unit": "watts",
+          "hints": [
+            {
+              "text": "Work out both, then compare.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "340 × 0.7 = 238, and 340 × 0.6 = 204. The difference is 34.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 238,
+              "feedback": "This is what it takes up in all."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "An Earth without greenhouse gases",
+      "body": "Take away the air, and keep the Sun and the bright spots. How warm would the Earth be? One line on a calculator gives the answer. It tells you something about the air that no one can see."
+    },
+    {
+      "id": "law",
+      "type": "text",
+      "title": "Warm things glow",
+      "body": "Everything glows. The warmer it is, the more. This rule is the **Stefan-Boltzmann law**: $E=\\sigma T^4$. *E* is the watts per square meter that leave. *T* is the temperature in **kelvin**: °C plus 273. And *σ* is a fixed number, 5.67 × 10⁻⁸, or 0.0000000567.",
+      "sources": ["simple-model"]
+    },
+    {
+      "id": "fourth",
+      "type": "text",
+      "title": "A strong pull back",
+      "body": "The small 4 makes the law strong. A body twice as warm, in kelvin, glows 2 × 2 × 2 × 2 = 16 times as much. So a planet that gets a little too warm sends out much more. This pulls it back into balance. That is why the Earth does not run away.",
+      "sources": ["greenhouse"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The Earth takes up 241 watts per square meter. At which temperature does it send out just as much?",
+      "work": [
+        "*Turn the law around:* divide *E* by *σ*, then take the fourth root.",
+        "*Divide:* 241 ÷ 0.0000000567 = 4,250,000,000.",
+        "*Fourth root:* press the square root key twice: 65,200, then 255.",
+        "*In °C:* 255 − 273."
+      ],
+      "answer": "255 K, or −18 °C.",
+      "sources": ["simple-model"]
+    },
+    {
+      "id": "gap",
+      "type": "text",
+      "title": "More than 30 degrees are missing",
+      "body": "But the mean at the ground is about 15 °C. The Earth is more than 30 degrees warmer than the sunlight alone can make it. Something in the air keeps the ground warm. Seen from space, the Earth still glows like a body of about −18 °C, because most of its infrared leaves from high, cold air. Some pages round this to −20.",
+      "sources": ["energy-all", "simple-model"]
+    },
+    {
+      "id": "temp-check",
+      "type": "check",
+      "item": {
+        "id": "temp-now",
+        "type": "numeric",
+        "skills": ["science.climate.energy-balance"],
+        "prompt": "A planet without air takes up 300 watts per square meter. At which temperature is it in balance, in K? Round to a whole number.",
+        "answer": 270,
+        "unit": "K",
+        "hints": [
+          {
+            "text": "Divide by σ, then press the square root key twice.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "300 ÷ 0.0000000567 = 5,291,000,000. The fourth root is 270.",
+        "difficulty": 2.4,
+        "sources": ["simple-model"],
+        "mistakes": [
+          {
+            "answer": 72739,
+            "feedback": "Press the square root key once more."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "temp-easy",
+          "type": "numeric",
+          "skills": ["science.climate.energy-balance"],
+          "prompt": "How many kelvin are 27 °C?",
+          "answer": 300,
+          "unit": "K",
+          "hints": [
+            {
+              "text": "How far apart are the zero points of the two scales?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "27 + 273 = 300.",
+          "difficulty": 1.9,
+          "mistakes": [
+            {
+              "answer": -246,
+              "feedback": "Add 273, and do not take it away."
+            }
+          ]
+        },
+        {
+          "id": "temp-hard",
+          "type": "numeric",
+          "skills": ["science.climate.energy-balance"],
+          "prompt": "Planet A takes up 81 times as much energy per square meter as planet B. Neither has air. How many times as warm is A, in kelvin?",
+          "answer": 3,
+          "hints": [
+            {
+              "text": "Which number, taken four times, gives 81?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 × 3 × 3 × 3 = 81.",
+          "difficulty": 2.9,
+          "sources": ["simple-model"],
+          "mistakes": [
+            {
+              "answer": 81,
+              "feedback": "The glow grows with the fourth power of the temperature."
+            },
+            {
+              "answer": 9,
+              "feedback": "This is the square root. Take the root once more."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-stable",
+        "type": "choice",
+        "skills": ["science.climate.energy-balance"],
+        "prompt": "*Why* does a planet that is a little too warm cool down again by itself?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It moves away from its sun.",
+            "feedback": "It stays where it is."
+          },
+          {
+            "id": "b",
+            "text": "It sends out more than it takes up."
+          },
+          {
+            "id": "c",
+            "text": "Its sun shines less on warm planets.",
+            "feedback": "The sun does not change."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the law say about warm things?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It glows more, and loses energy until both sides are equal.",
+        "difficulty": 2.4,
+        "sources": ["greenhouse"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- *E* = *σT*⁴, with *T* in kelvin.\n- Without greenhouse gases: 255 K, or −18 °C.\n- Real mean at the ground: about 15 °C.\n- The gap of more than 30 degrees is the work of the air."
+    }
+  ]
+}

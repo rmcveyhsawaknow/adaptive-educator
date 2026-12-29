@@ -7,6 +7,7 @@
   gap: var(--gap-small);
 }
 .example-bar {
+  position: relative;
   height: calc(var(--target) * 0.5);
   overflow: hidden;
   border: 2px solid var(--edge);
@@ -17,10 +18,21 @@
   display: block;
   height: 100%;
   background: var(--primary);
-  transition: inline-size var(--slow) var(--ease);
+  transition:
+    inline-size var(--slow) var(--ease),
+    margin var(--slow) var(--ease);
 }
 .example-bar > .known {
   background: var(--edge);
+}
+/* Where 0 is, when an amount can be below it. */
+.example-bar > .example-zero {
+  position: absolute;
+  inset-block: 0;
+  height: auto;
+  inline-size: 3px;
+  translate: -50%;
+  background: currentcolor;
 }
 .example-better {
   color: var(--good-edge);
@@ -42,5 +54,8 @@
   .example-bar > span {
     forced-color-adjust: none;
     background: Highlight;
+  }
+  .example-bar > .example-zero {
+    background: CanvasText;
   }
 }
