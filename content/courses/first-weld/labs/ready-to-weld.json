@@ -111,7 +111,8 @@
           "check": {
             "type": "done"
           },
-          "hint": "Look at the gear wall."
+          "hint": "Look at the gear wall.",
+          "stays": true
         },
         {
           "id": "brush-plates",
@@ -166,7 +167,7 @@
     {
       "id": "start",
       "title": "Set and start",
-      "ordered": true,
+      "ordered": false,
       "steps": [
         {
           "id": "set-current",
@@ -192,7 +193,14 @@
             "property": "on",
             "value": true
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Switch it on",
+      "ordered": true,
+      "steps": [
         {
           "id": "machine-on",
           "instruction": "Switch on the welder. See that it starts.",
@@ -213,7 +221,8 @@
             "type": "equals",
             "property": "on",
             "value": false
-          }
+          },
+          "stays": true
         }
       ]
     }
@@ -230,6 +239,14 @@
         "before": "machine-on"
       },
       "sources": ["tdi-welding", "cfr-1910-252"]
+    },
+    {
+      "id": "no-glasses-machine-on",
+      "name": "Welding without safety glasses under the helmet",
+      "severity": "danger",
+      "teaching": "Wear your safety glasses under the helmet, too. When you lift it to look at a bead, your eyes are bare without them.",
+      "rule": { "type": "require-before", "step": "wear-glasses", "before": "machine-on" },
+      "sources": ["osu-arc"]
     },
     {
       "id": "no-extraction",

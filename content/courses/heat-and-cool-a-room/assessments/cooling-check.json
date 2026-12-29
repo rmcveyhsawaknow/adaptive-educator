@@ -3,7 +3,7 @@
   "id": "cooling-check",
   "minutes": 40,
   "title": "Show what you can do",
-  "summary": "Eighteen questions about heat, boiling, circuits, diagrams, safety and faults, and two tasks with your hands.",
+  "summary": "Nineteen questions about heat, boiling, circuits, diagrams, safety and faults, and two tasks with your hands.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -43,7 +43,7 @@
       "id": "fault",
       "title": "Finding the fault",
       "domains": ["practical.tools.troubleshoot"],
-      "floor": 0.25
+      "floor": 0.2
     }
   ],
   "items": [
@@ -689,13 +689,13 @@
     {
       "id": "check-cooling-task",
       "type": "task",
-      "skills": ["practical.safety.lockout", "practical.tools.troubleshoot"],
+      "skills": ["practical.tools.troubleshoot"],
       "prompt": "Find out what you can fix on this unit, and leave the rest to the right person. There are no hints.",
       "explanation": "The high side is up, so the fins come first: power off, look, clean, power on. Then both sides are low, at 85 and 260 psi. This fits low refrigerant. It is work for a certified technician. The unit stays off until then.",
       "difficulty": 1.7,
       "points": 10,
       "sources": ["lowes", "epa-cert", "achr-coil", "achr-charge", "hphvac-pressure"],
-      "goal": "The room is at 80 °F, and it stays warm. The air filter is new. The numbers for this bench are:\n\n- *No fault:* 120 and 340 psi, air out at 60 °F.\n- *Dirty outdoor coil:* 135 and 460 psi, 66 °F.\n- *Full filter:* 95 and 300 psi, 52 °F.\n- *Low refrigerant:* 85 and 260 psi, 70 °F.\n\nOn this bench, you may use the gauges. On a real unit, only a certified technician may. There, you would also shut it down at the thermostat, lock the cut-off, and try to start it before you touch it.\n\nProtect yourself, and ask for 70 °F. Measure the air first, and then both pressures. Fix what a helper may fix, and stay safe. Look closely at the unit before you touch it. Then measure the pressures again. If the numbers now fit a fault that is not yours to fix, leave the outdoor unit without power for the technician. Look closely at it once more, to be sure that it stands still.",
+      "goal": "The room is at 80 °F, and it stays warm. The air filter is new. The numbers for this bench are:\n\n- *No fault:* 120 and 340 psi, air out at 60 °F.\n- *Dirty outdoor coil:* 135 and 460 psi, 66 °F.\n- *Full filter:* 95 and 300 psi, 52 °F.\n- *Low refrigerant:* 85 and 260 psi, 70 °F.\n\nOn this bench, you may use the gauges. On a real unit, only a certified technician may. There, you would also shut it down at the thermostat, lock the cut-off, and try to start it before you touch it.\n\nProtect yourself, and ask for 70 °F. Measure the air first, and then both pressures. Fix what a helper may fix, and stay safe. Look closely at the unit before you touch it. Then measure the pressures again. If the numbers now fit a fault that is not yours to fix, leave the outdoor unit without power for the technician. Look closely at it once more, to be sure that it stands still. To pass, do the work that a helper may do. Wear glasses and gloves. Clean the unit only when it has no power and you have seen it stand still. Leave it without power.",
       "materials": [
         {
           "id": "outdoor-unit",
@@ -855,11 +855,12 @@
                   "feedback": "The cut-off is on, and the fan of the outdoor unit can turn. Switch the cut-off off, and look again."
                 }
               ],
-              "feedback": "First the cut-off, then a close look: does the fan stand still?"
+              "feedback": "First the cut-off, then a close look: does the fan stand still?",
+              "until": ["power-box"]
             },
             {
               "id": "t-brush",
-              "instruction": "Do the work that a helper may do.",
+              "instruction": "Do the work on the outdoor unit that a helper may do.",
               "action": "use",
               "target": "outdoor-unit",
               "with": "brush",
@@ -868,7 +869,8 @@
                 "property": "dirty-coil",
                 "value": 0
               },
-              "feedback": "Something still keeps the heat from getting out."
+              "feedback": "Something still keeps the heat from getting out.",
+              "critical": true
             },
             {
               "id": "t-on",
@@ -903,12 +905,14 @@
           "steps": [
             {
               "id": "t-leave-off",
-              "instruction": "Leave the outdoor unit as the numbers ask for.",
+              "instruction": "Leave the outdoor unit without power for the technician.",
               "action": "switch-off",
               "target": "power-box",
               "check": {
                 "type": "done"
-              }
+              },
+              "stays": true,
+              "critical": true
             },
             {
               "id": "t-see-still",
@@ -939,6 +943,7 @@
           "id": "no-glasses",
           "name": "Working at the outdoor unit without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "Dust and refrigerant can get into your eyes. Put on your safety glasses first.",
           "rule": {
             "type": "require-before",
@@ -951,6 +956,7 @@
           "id": "no-gloves",
           "name": "Working at the outdoor unit without gloves",
           "severity": "danger",
+          "critical": true,
           "teaching": "The fins have sharp edges. Put on your work gloves first. They do not protect you from refrigerant that sprays out.",
           "rule": {
             "type": "require-before",
@@ -963,6 +969,7 @@
           "id": "no-glasses-brush",
           "name": "Brushing the fins without safety glasses",
           "severity": "danger",
+          "critical": true,
           "teaching": "Dust and bits of leaves fly out of the fins. Put on your safety glasses first.",
           "rule": {
             "type": "require-before",
@@ -975,6 +982,7 @@
           "id": "no-gloves-brush",
           "name": "Brushing the fins without gloves",
           "severity": "danger",
+          "critical": true,
           "teaching": "The fins have sharp edges. Put on your work gloves first.",
           "rule": {
             "type": "require-before",
@@ -987,6 +995,7 @@
           "id": "power-on",
           "name": "Cleaning the outdoor unit with the power on",
           "severity": "danger",
+          "critical": true,
           "teaching": "The fan can start by itself, and there are 240 volts inside. Switch off the cut-off first.",
           "rule": {
             "type": "require-before",
@@ -999,6 +1008,7 @@
           "id": "not-checked",
           "name": "Cleaning before you know that it stands still",
           "severity": "danger",
+          "critical": true,
           "teaching": "Look first if the fan has stopped. Only then may a hand come near.",
           "rule": {
             "type": "require-before",

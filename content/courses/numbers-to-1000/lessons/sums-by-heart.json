@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "sums-by-heart",
+  "title": "Sums you just know",
+  "summary": "Find a fast way to a sum. Then learn it by heart.",
+  "skills": ["math.operations.sums-by-heart"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-compare-43",
+        "type": "choice",
+        "skills": ["math.place-value.to-120"],
+        "prompt": "Which one is true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$43 < 34$",
+            "feedback": "Look at the tens: 4 tens and 3 tens."
+          },
+          {
+            "id": "b",
+            "text": "$43 > 34$"
+          },
+          {
+            "id": "c",
+            "text": "$43 = 34$",
+            "feedback": "The digits are the same. But look at their places."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look at the tens first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "43 has 4 tens. 34 has 3 tens. So 43 is greater.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "No counting",
+      "transcript": "What is two and two? You just know it! You did not count. Soon you will know many more."
+    },
+    {
+      "id": "small",
+      "type": "text",
+      "title": "A family of facts",
+      "body": "Start with the small ones: $2 + 3 = 5$. Turn it around: $3 + 2 = 5$. So $5 - 3 = 2$. One picture, many facts!",
+      "sources": ["ccss-2oa"]
+    },
+    {
+      "id": "ten",
+      "type": "image",
+      "title": "Make a ten",
+      "image": {
+        "src": "media/eight-and-five.svg",
+        "alt": "Eight dots in a frame for ten, and five loose dots. After the arrow, two dots have filled the frame. Three dots are left."
+      },
+      "body": "Now $8 + 5$. Fill the ten first: 8 and 2 is 10. Then 3 are left. That makes 13.",
+      "sources": ["ccss-2oa"]
+    },
+    {
+      "id": "double",
+      "type": "text",
+      "title": "Use a double",
+      "body": "Use a **double**. You know $6 + 6 = 12$. So $6 + 7$ is one more: 13.",
+      "sources": ["ccss-2oa"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is $13 - 9$?",
+      "work": ["Think plus: 9 and what make 13?", "9 and 1 is 10. Then 3 more is 13.", "1 and 3 is 4."],
+      "answer": "$13 - 9 = 4$"
+    },
+    {
+      "id": "try-sum",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "sum-9-6",
+        "type": "choice",
+        "skills": ["math.operations.sums-by-heart"],
+        "prompt": "What is $9 + 6$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "15"
+          },
+          {
+            "id": "b",
+            "text": "14",
+            "feedback": "Fill the ten: 9 and 1. Then how many are left of the 6?"
+          },
+          {
+            "id": "c",
+            "text": "16",
+            "feedback": "You added 6 to 10. But you start at 9."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Fill the ten first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9 and 1 is 10. Then 5 are left. That makes 15.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "sum-3-2",
+          "type": "choice",
+          "skills": ["math.operations.sums-by-heart"],
+          "prompt": "What is $3 + 2$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "4",
+              "feedback": "That is one too few. Count on two from 3."
+            },
+            {
+              "id": "b",
+              "text": "6",
+              "feedback": "That is one too many. Count on two from 3."
+            },
+            {
+              "id": "c",
+              "text": "5"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Count on from 3: 4, …",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 and 2 make 5.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "sum-minus-16-9",
+          "type": "choice",
+          "skills": ["math.operations.sums-by-heart"],
+          "prompt": "What is $16 - 9$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "8",
+              "feedback": "Check it: $9 + 8 = 17$."
+            },
+            {
+              "id": "b",
+              "text": "7"
+            },
+            {
+              "id": "c",
+              "text": "6",
+              "feedback": "Check it: $9 + 6 = 15$."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "9 and what make 16?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "9 and 7 make 16. So $16 - 9 = 7$.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "try-double",
+      "type": "check",
+      "title": "Use a double",
+      "item": {
+        "id": "double-7-8",
+        "type": "choice",
+        "skills": ["math.operations.sums-by-heart"],
+        "prompt": "You know $7 + 7 = 14$. What is $7 + 8$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "13",
+            "feedback": "8 is one more than 7. So the sum is one more, too."
+          },
+          {
+            "id": "b",
+            "text": "16",
+            "feedback": "That is $8 + 8$."
+          },
+          {
+            "id": "c",
+            "text": "15"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Is it one more or one less?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 is one more than 7. So it is one more than 14: 15.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "double-4-4",
+          "type": "choice",
+          "skills": ["math.operations.sums-by-heart"],
+          "prompt": "What is $4 + 4$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "8"
+            },
+            {
+              "id": "b",
+              "text": "6",
+              "feedback": "Count on four from 4."
+            },
+            {
+              "id": "c",
+              "text": "9",
+              "feedback": "That is one too many."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Hold up four fingers on each hand.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 and 4 make 8.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "double-8-9",
+          "type": "choice",
+          "skills": ["math.operations.sums-by-heart"],
+          "prompt": "You know $9 + 9 = 18$. What is $9 + 8$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "19",
+              "feedback": "8 is less than 9. So the sum gets smaller."
+            },
+            {
+              "id": "b",
+              "text": "17"
+            },
+            {
+              "id": "c",
+              "text": "16",
+              "feedback": "That is two less. 8 is just one less than 9."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is it one more or one less?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8 is one less than 9. So it is one less than 18: 17.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Why is it good to know sums by heart? Say your own answer first. Then read on.",
+      "work": ["Big sums are made of small sums.", "In $48 + 25$ you need $8 + 5$."],
+      "answer": "Then you can think about the big sum. The small ones are just there."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Each day, pick three sums. Say them out loud until you just know them."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you jump by tens."
+    }
+  ]
+}
