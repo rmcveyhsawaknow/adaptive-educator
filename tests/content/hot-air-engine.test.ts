@@ -12,6 +12,7 @@ import {
   pressureAt,
   ROOM,
   volumeAt,
+  wayAt,
 } from '../../art/study/hot-air-engine-motion'
 import model from '../../content/models/hot-air-engine.json'
 
@@ -54,6 +55,9 @@ describe('the Stirling engine', () => {
     expect(pressureAt(at('push'))).toBeGreaterThan(mean)
     expect(pistonPin(at('over'))).toBeCloseTo(Math.max(...phases.map(pistonPin)), 6)
     expect(rises(displacerAt, at('over'))).toBeLessThan(0)
+    // The air streams against the displacer.
+    expect(rises(wayAt, at('over'))).toBeGreaterThan(0)
+    expect(rises(wayAt, at('return'))).toBeLessThan(0)
     expect(displacerAt(at('cool'))).toBeCloseTo(Math.min(...phases.map(displacerAt)), 6)
     expect(pressureAt(at('cool'))).toBeLessThan(mean)
     expect(rises(pistonPin, at('back-in'))).toBeLessThan(0)

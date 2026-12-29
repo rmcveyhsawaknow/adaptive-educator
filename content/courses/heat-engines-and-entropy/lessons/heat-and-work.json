@@ -42,7 +42,7 @@
           "id": "recall-gas-easy",
           "type": "choice",
           "skills": ["science.physics.gas-laws"],
-          "prompt": "Which temperature belongs into the gas law?",
+          "prompt": "Which temperature belongs in the gas law?",
           "options": [
             {
               "id": "a",
@@ -127,7 +127,7 @@
         "src": "media/work-area.svg",
         "alt": "A level line of pressure at 100 kPa, from 10 to 30 L. The area under it, down to zero, is 2,000 J."
       },
-      "body": "A gas that gets larger pushes a piston. For a small step, its work is pressure × change of volume. Add up all steps, and you have an area once more: $W = \\int p\\,dV$. Here it is 100 kPa × 20 L = 2,000 J. It helps to know that 1 kPa × 1 L is just 1 J.",
+      "body": "A gas that **expands** gets larger, and it can push a piston. When you **compress** a gas, you press it together. For a small step, its work is pressure × change of volume. Add up all steps, and you have an area once more: $W = \\int p\\,dV$. Here it is 100 kPa × 20 L = 2,000 J. It helps to know that 1 kPa × 1 L is just 1 J.",
       "sources": ["processes"]
     },
     {
@@ -235,7 +235,7 @@
       "id": "capacities",
       "type": "text",
       "title": "Two heat capacities",
-      "body": "To warm one mole by one kelvin takes a certain heat, the **heat capacity**. For a gas, it depends on how you do it. In a closed can, all heat makes it hotter: $Q = n C_V \\Delta T$. With a piston that is free to move, the gas also does work. So you need more: $Q = n C_p \\Delta T$, with $C_p = C_V + R$. For air, *C*ᵥ is about 20.8 J/(mol·K), and *C*ₚ about 29.1.",
+      "body": "To warm one mole by one kelvin takes a certain heat, the **heat capacity**. For a gas, it depends on how you do it. In a closed can, all heat makes it hotter: $Q = n C_V \\Delta T$. With a piston that is free to move, the gas also does work. So you need more: $Q = n C_p \\Delta T$, with $C_p = C_V + R$. For air, $C_p$ is 1.4 times $C_V$. Both together give $C_V = R \\div 0.4 = 20.8$ J/(mol·K), and $C_p = 29.1$ J/(mol·K).",
       "sources": ["capacity", "processes"]
     },
     {
@@ -340,10 +340,28 @@
       ]
     },
     {
+      "id": "solids",
+      "type": "text",
+      "title": "Mixing hot and cool",
+      "body": "A solid or a liquid hardly expands. So one number is enough: the heat for one gram and one kelvin, *c*. The heat is $Q = m \\cdot c \\cdot \\Delta T$. Water has a large one, 4.18 J/(g·K). Iron has only 0.45. When a hot thing falls into cool water, and no heat gets out, the first law gives the end: what the hot one gives off, the water takes in."
+    },
+    {
+      "id": "worked-mix",
+      "type": "example",
+      "problem": "An iron nail of 100 g is at 90 °C. It falls into 200 g of water at 20 °C. How warm does the water get?",
+      "work": [
+        "*For each kelvin:* iron 100 × 0.45 = 45 J, water 200 × 4.18 = 836 J.",
+        "*Balance:* 45 × (90 − T) = 836 × (T − 20).",
+        "*Solve:* 4,050 + 16,720 = 881 T.",
+        "20,770 ÷ 881 = 23.6."
+      ],
+      "answer": "About 23.6 °C. The water takes so much heat for one kelvin that it hardly warms up."
+    },
+    {
       "id": "recap",
       "type": "text",
       "title": "What to keep",
-      "body": "- Heat and work are two ways to change the internal energy.\n- The first law: $\\Delta U = Q - W$, where *W* is the work that the gas does.\n- The work of a gas is the area under its pressure over the volume.\n- In an ideal gas, *U* depends on the temperature only."
+      "body": "- Heat and work are two ways to change the internal energy.\n- The first law: $\\Delta U = Q - W$, where *W* is the work that the gas does.\n- The work of a gas is the area under its pressure over the volume.\n- In an ideal gas, *U* depends on the temperature only.\n- In a mix, heat out of the hot thing = heat into the cool one."
     }
   ]
 }

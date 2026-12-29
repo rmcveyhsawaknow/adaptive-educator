@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.physics.thermodynamics", "science.physics.heat-engines"],
   "difficulty": 2.4,
-  "goal": "Do parts 1 to 5 in order. The charts, the cards and the number lines are on the work table. All numbers are made up, but for the heat capacities.\n\n1. *Predict.* A copper block of 200 g has 100 °C. It falls into 150 g of water at 21 °C, in a wrapped cup. Copper takes 0.385 J for each gram and kelvin, and water 4.18 J. The cup takes 40 J for each kelvin. What the block gives off, water and cup take in. Set the line “Prediction” to the end temperature, in °C.\n2. *Measure.* The block is as hot as boiling water. So put on the goggles, and let the block go straight into the cup. Take 150 mL of water. The block falls in after half a minute. Try the minutes one by one, and find the time at which the water is hottest. Read it with the data logger.\n3. *Count the entropy.* Use the end temperature that you predicted, and kelvins. The block takes 77 J for each kelvin, and water and cup together 667 J. Set the line “Water and cup” to the entropy that they gain, in J/K. Then set the line “In all” to the change of water, cup and block together.\n4. *Allowed or not?* Put each card on “Allowed” or on “Forbidden by the second law”.\n5. *Judge the engine.* Go to the model of the Stirling engine, and cut it open. Set the step in which most of the air lies under the cool plate and gives off heat. Look closely at the part that sends the air from side to side. The hot plate has 80 °C, and the cool one 20 °C. Set the line “Limit” to the highest efficiency, in percent. In truth, the engine takes in 1.5 W of heat, and turns only 4% of it into work. Each turn gives 15 mJ. Set its speed at the model.",
+  "goal": "Do parts 1 to 5 in order. The charts, the cards and the number lines are on the work table. All numbers are made up, but for the heat capacities.\n\n1. *Predict.* A copper block of 200 g is at 100 °C. It falls into 150 g of water at 21 °C, in a wrapped cup. Copper takes 0.385 J for each gram and kelvin, and water 4.18 J. The cup takes 40 J for each kelvin. What the block gives off, water and cup take in. Set the line “Prediction” to the end temperature, in °C.\n2. *Measure.* The block is as hot as boiling water. It burns the skin at once, and hot water can splash. So put on the goggles first, and never touch the block with your fingers. Let it go straight into the cup. Take 150 mL of water. The block falls in after half a minute. Try the minutes one by one, and find the time at which the water is hottest. Read it with the data logger. It is a little lower than it should be, because the cup loses some heat all the time.\n3. *Count the entropy.* Use the end temperature that you predicted, in kelvins with one decimal. The block takes 77 J for each kelvin, and water and cup together 667 J. Set the line “Water and cup” to the entropy that they gain, in J/K. Then set the line “In all” to the change of water, cup and block together.\n4. *Allowed or not?* Put each card on “Allowed” or on “Forbidden by the second law”.\n5. *Judge the engine.* Go to the model of the Stirling engine, and cut it open. Set the step in which most of the air lies under the cool plate and gives off heat. Look closely at the part that sends the air from side to side. The hot plate is at 80 °C, and the cool one at 20 °C. Set the line “Limit” to the highest efficiency, in percent. In truth, the engine turns only 4% of its heat into work. Set the line “Share of the limit” to the part of the limit that it reaches, in percent. It takes in 1.5 W of heat. Each turn gives 15 mJ. Set its speed at the model.",
   "materials": [
     {
       "id": "prediction-line",
@@ -107,6 +107,16 @@
         "to": 50,
         "step": 0.5,
         "label-every": 5
+      }
+    },
+    {
+      "id": "share-line",
+      "name": "Line “Share of the limit”",
+      "equipment": "number-line",
+      "values": {
+        "to": 100,
+        "step": 1,
+        "label-every": 10
       }
     },
     {
@@ -223,8 +233,8 @@
           "check": {
             "type": "range",
             "property": "at",
-            "min": 17.5,
-            "max": 19
+            "min": 17,
+            "max": 19.2
           },
           "hint": "Use C · ln(T₂ ÷ T₁), with C = 667 J/K. The water starts at 294 K.",
           "feedback": "667 × ln(302.3 ÷ 294.2)."
@@ -237,8 +247,8 @@
           "check": {
             "type": "range",
             "property": "at",
-            "min": 1.8,
-            "max": 2.5
+            "min": 1.3,
+            "max": 2.7
           },
           "hint": "The block cools down from 373 K. So its logarithm is negative.",
           "feedback": "The block loses 77 × ln(373.2 ÷ 302.3). Subtract this."
@@ -366,6 +376,20 @@
           "feedback": "1 − 293 ÷ 353."
         },
         {
+          "id": "set-share",
+          "instruction": "Set the line “Share of the limit” to the part of the limit that the engine reaches, in percent.",
+          "action": "set",
+          "target": "share-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 23,
+            "max": 25
+          },
+          "hint": "It reaches 4%. How much of the limit is this?",
+          "feedback": "Divide 4 by your limit."
+        },
+        {
           "id": "set-speed",
           "instruction": "Set the speed of the engine, in turns a minute.",
           "action": "set",
@@ -381,16 +405,29 @@
       ]
     }
   ],
-  "hazards": [],
+  "hazards": [
+    {
+      "id": "no-goggles",
+      "name": "Hot block without goggles",
+      "severity": "caution",
+      "teaching": "The block is as hot as boiling water. Hot water can splash when it falls in. Put on the goggles first, and hold the block with tongs, never with your fingers.",
+      "sources": ["lab-manual"],
+      "rule": {
+        "type": "require-before",
+        "step": "goggles-on",
+        "before": "drop-block"
+      }
+    }
+  ],
   "rubric": {
     "weights": {
-      "accuracy": 1,
+      "accuracy": 0.9,
       "order": 0,
-      "safety": 0,
+      "safety": 0.1,
       "time": 0
     },
     "targetMinutes": 40,
     "passScore": 0.7
   },
-  "sources": ["entropy", "stirling", "engines", "processes"]
+  "sources": ["entropy", "stirling", "engines", "processes", "lab-manual"]
 }

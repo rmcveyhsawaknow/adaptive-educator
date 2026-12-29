@@ -3,7 +3,7 @@
   "id": "heat-check",
   "minutes": 40,
   "title": "Show what you can do",
-  "summary": "Fourteen questions about gases, heat, entropy and engines, and one task at the model of a Stirling engine.",
+  "summary": "Sixteen questions about gases, heat, entropy and engines, and one task at the model of a Stirling engine.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -57,6 +57,10 @@
         },
         {
           "answer": 53,
+          "feedback": "A colder gas needs *less* room."
+        },
+        {
+          "answer": 53.3,
           "feedback": "A colder gas needs *less* room."
         }
       ]
@@ -119,7 +123,7 @@
       "id": "check-area",
       "type": "numeric",
       "skills": ["science.physics.thermodynamics"],
-      "prompt": "A gas grows at a steady 200 kPa from 3 L to 8 L, and cools down on the way back. How much work does it do while it grows, in J?",
+      "prompt": "A gas expands at a steady 200 kPa from 3 L to 8 L. How much work does it do while it expands, in J?",
       "answer": 1000,
       "unit": "J",
       "hints": [
@@ -208,7 +212,7 @@
       "options": [
         {
           "id": "a",
-          "text": "No, because the Sun and the surroundings gain more entropy than the tree loses."
+          "text": "No, because the surroundings gain more entropy than the tree loses."
         },
         {
           "id": "b",
@@ -228,7 +232,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "The law counts everything that takes part. The tree lives on sunlight, and gives heat off at a low temperature.",
+      "explanation": "The law counts everything that takes part. The tree lives on sunlight and gives off heat to the cool air. So the entropy of everything together grows.",
       "difficulty": 2.9,
       "sources": ["second-law"]
     },
@@ -368,6 +372,59 @@
         {
           "answer": 0.4,
           "feedback": "Divide what you get by what you pay."
+        }
+      ]
+    },
+    {
+      "id": "check-fridge",
+      "type": "numeric",
+      "skills": ["science.physics.heat-engines"],
+      "prompt": "A cold store is at 250 K, and the air outside at 300 K. How high is the highest COP for cooling?",
+      "answer": 5,
+      "hints": [
+        {
+          "text": "Which side does a cold store want?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "250 ÷ (300 − 250) = 5.",
+      "difficulty": 2.9,
+      "sources": ["steam-pump"],
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "This is for heating. Put the *cool* side on top."
+        },
+        {
+          "answer": 0.17,
+          "feedback": "This is one over the COP for heating."
+        }
+      ]
+    },
+    {
+      "id": "check-fast",
+      "type": "numeric",
+      "skills": ["science.physics.thermodynamics"],
+      "prompt": "Air at 280 K is compressed to a tenth of its volume, with no heat getting out. How hot does it get, in K? Take $10^{0.4} = 2.5$.",
+      "answer": 700,
+      "unit": "K",
+      "hints": [
+        {
+          "text": "Does your work make the air hotter or cooler?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "280 × 2.5 = 700.",
+      "difficulty": 2.4,
+      "sources": ["capacity"],
+      "mistakes": [
+        {
+          "answer": 112,
+          "feedback": "Compressed air gets hotter."
+        },
+        {
+          "answer": 2800,
+          "feedback": "Take 10 to the power 0.4."
         }
       ]
     },

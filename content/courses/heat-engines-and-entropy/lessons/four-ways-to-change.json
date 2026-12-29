@@ -74,7 +74,7 @@
           "id": "recall-books-hard",
           "type": "numeric",
           "skills": ["science.physics.thermodynamics"],
-          "prompt": "The pressure of a gas falls evenly from 300 kPa to 100 kPa, while it grows from 2 L to 5 L. It takes in 600 J. By how much does its internal energy change, in J?",
+          "prompt": "The pressure of a gas falls evenly from 300 kPa to 100 kPa, while it expands from 2 L to 5 L. It takes in 600 J. By how much does its internal energy change, in J?",
           "answer": 0,
           "unit": "J",
           "hints": [
@@ -102,7 +102,8 @@
       "id": "hook",
       "type": "text",
       "title": "Fire without a spark",
-      "body": "A diesel engine has no spark plug. It sucks in cool air, and squeezes it. Then it sprays in fuel, and the fuel burns at once. Where does the heat come from that lights it?"
+      "body": "A diesel engine has no spark plug. It sucks in cool air, and squeezes it. Then it sprays in fuel, and the fuel burns at once. Where does the heat come from that lights it?",
+      "sources": ["diesel"]
     },
     {
       "id": "four",
@@ -132,7 +133,7 @@
     {
       "id": "worked",
       "type": "example",
-      "problem": "1.0 mol of gas at 300 K slowly grows to twice its volume. How much work does it do?",
+      "problem": "1.0 mol of gas slowly expands to twice its volume, at a steady 300 K. How much work does it do?",
       "work": ["*nRT* = 1.0 × 8.314 × 300 = 2,494 J.", "ln 2 = 0.693.", "2,494 × 0.693 = 1,729."],
       "answer": "About 1.7 kJ. It takes in just as much heat."
     },
@@ -171,7 +172,7 @@
           "id": "slow-easy",
           "type": "numeric",
           "skills": ["science.physics.thermodynamics"],
-          "prompt": "A gas has 400 kPa and 1 L. It slowly grows to 4 L, at a steady temperature. How high is its pressure then, in kPa?",
+          "prompt": "A gas has 400 kPa and 1 L. It slowly expands to 4 L, at a steady temperature. How high is its pressure then, in kPa?",
           "answer": 100,
           "unit": "kPa",
           "hints": [
@@ -197,7 +198,7 @@
           "id": "slow-hard",
           "type": "numeric",
           "skills": ["science.physics.thermodynamics"],
-          "prompt": "0.20 mol of gas at 400 K slowly grows to 5 times its volume, at a steady temperature. How much work does it do, in J? Round to a whole number.",
+          "prompt": "0.20 mol of gas at 400 K slowly expands to 5 times its volume, at a steady temperature. How much work does it do, in J? Round to a whole number.",
           "answer": 1070,
           "unit": "J",
           "hints": [
@@ -211,6 +212,10 @@
           "mistakes": [
             {
               "answer": 3326,
+              "feedback": "Use the logarithm of 5, and not 5."
+            },
+            {
+              "answer": 3325.6,
               "feedback": "Use the logarithm of 5, and not 5."
             },
             {
@@ -230,7 +235,7 @@
         "src": "media/two-curves.svg",
         "alt": "Two curves of pressure over volume from the same start at 1 L and 400 kPa. The one with no heat falls faster than the one at a steady temperature."
       },
-      "body": "*No heat.* Now do it so fast, or so well wrapped, that no heat gets in or out. This is called **adiabatic**. The gas pays for its work out of its own internal energy, and cools down. So its pressure falls faster. The other way around, a gas that is squeezed fast gets hot.",
+      "body": "*No heat.* Now do it so fast, or so well wrapped, that no heat gets in or out. This is called **adiabatic**. The gas pays for its work out of its own internal energy, and cools down. So its pressure falls faster. The other way around, a gas that is compressed fast gets hot.",
       "sources": ["processes"]
     },
     {
@@ -238,7 +243,7 @@
       "type": "math",
       "tex": "T_1 V_1^{\\,\\gamma-1} = T_2 V_2^{\\,\\gamma-1} \\qquad \\gamma = \\frac{C_p}{C_V}",
       "spoken": "T 1 times V 1 to the power gamma minus 1 equals T 2 times V 2 to the power gamma minus 1. Gamma is C p over C V.",
-      "body": "γ, the Greek letter gamma, is 1.4 for air. So the power is 0.4. Use kelvins. This holds when the gas changes without friction and without whirls.",
+      "body": "γ, the Greek letter gamma, is 1.4 for air. So the power is 0.4. Use kelvins. This holds when the gas changes without friction and without swirls.",
       "sources": ["capacity"]
     },
     {
@@ -246,7 +251,8 @@
       "type": "example",
       "problem": "A diesel engine squeezes air of 300 K to a sixteenth of its volume, too fast for heat to get out. How hot does it get?",
       "work": ["*Ratio of volumes:* 16.", "$16^{0.4} = 3.03$.", "300 × 3.03 = 909."],
-      "answer": "About 910 K, or 640 °C. That is hot enough to light the fuel. In a real engine, it is a bit less, because some heat does get out."
+      "answer": "About 910 K, or 640 °C. That is hot enough to light the fuel. The 16 is only an example. In a real engine, it is a bit less hot, because some heat does get out.",
+      "sources": ["diesel"]
     },
     {
       "id": "fast-check",
@@ -255,7 +261,7 @@
         "id": "fast-now",
         "type": "numeric",
         "skills": ["science.physics.thermodynamics"],
-        "prompt": "Air at 300 K is squeezed to 1/32 of its volume, with no heat getting out. How hot does it get, in K? Note that $32^{0.4} = 4$.",
+        "prompt": "Air at 300 K is compressed to 1/32 of its volume, with no heat getting out. How hot does it get, in K? Note that $32^{0.4} = 4$.",
         "answer": 1200,
         "unit": "K",
         "hints": [
@@ -269,7 +275,7 @@
         "mistakes": [
           {
             "answer": 75,
-            "feedback": "Squeezed air gets hotter."
+            "feedback": "Compressed air gets hotter."
           },
           {
             "answer": 9600,
@@ -291,7 +297,7 @@
             },
             {
               "id": "b",
-              "text": "The air does work while it spreads, and pays with its internal energy."
+              "text": "The air inside pushes the rest out, and pays with its internal energy."
             },
             {
               "id": "c",
@@ -313,7 +319,7 @@
           "id": "fast-hard",
           "type": "choice",
           "skills": ["science.physics.thermodynamics"],
-          "prompt": "The same gas starts twice from the same point, and grows to twice its volume: once at a steady temperature, and once without heat. When does it do *more* work?",
+          "prompt": "The same gas starts twice from the same point, and expands to twice its volume: once at a steady temperature, and once without heat. When does it do *more* work?",
           "options": [
             {
               "id": "a",
@@ -347,7 +353,7 @@
       "id": "recap",
       "type": "text",
       "title": "What to keep",
-      "body": "- Steady volume: no work. Steady pressure: $W = p \\cdot \\Delta V$.\n- Steady temperature: all heat turns into work, for one push.\n- No heat: a gas that grows gets cooler, and a gas that is squeezed gets hotter.\n- Slow and in contact is close to a steady temperature. Fast or wrapped is close to no heat."
+      "body": "- Steady volume: no work. Steady pressure: $W = p \\cdot \\Delta V$.\n- Steady temperature: all heat turns into work, for one push.\n- No heat: a gas that expands gets cooler, and a gas that is compressed gets hotter.\n- Slow and in contact is close to a steady temperature. Fast or wrapped is close to no heat."
     }
   ]
 }

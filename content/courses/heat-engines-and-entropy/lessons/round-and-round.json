@@ -157,7 +157,7 @@
       "model": "hot-air-engine",
       "view": "cutaway",
       "step": "back-in",
-      "body": "Now the piston goes down again. The air is cool and pushes back only a little. So pushing it down costs *less* work than the hot air gave. This difference is what the engine is for.",
+      "body": "Now the piston goes down again. The air inside is cool and presses only weakly. So the air of the room can push the piston down. With *hot* air inside, the way back would cost all the work that the way up gave.",
       "sources": ["engines"]
     },
     {
@@ -168,7 +168,7 @@
         "src": "media/loop.svg",
         "alt": "A closed loop of pressure over volume, between 4 and 8 L. The upper side is hot, the lower side cool, and both fall. The area between them is the work."
       },
-      "body": "Draw one turn of an ideal Stirling engine. On the upper curve, the hot air grows and does work. On the lower one, the cool air is pressed together. The work of one turn is the *area inside the loop*. If both sides were just as hot, the two curves would lie on each other, and the area would be 0.",
+      "body": "Draw one turn of an ideal Stirling engine. On the upper curve, the hot air expands and does work. On the lower one, the cool air is compressed. That costs *less* work than the hot air gave. The room outside takes some work on the way up, and gives it all back on the way down. So the work of one turn is the *area inside the loop*. On the upright sides, the air only warms up or cools down. If both sides were just as hot, the two curves would lie on each other, and the area would be 0.",
       "sources": ["engines"]
     },
     {
@@ -199,8 +199,8 @@
         "id": "loop-now",
         "type": "numeric",
         "skills": ["science.physics.heat-engines"],
-        "prompt": "An engine runs around a loop that is a rectangle: from 100 to 300 kPa, and from 1 to 4 L. In each turn, it takes in 3,000 J of heat. How large is its efficiency, in percent?",
-        "answer": 20,
+        "prompt": "The loop of an engine with air is a rectangle: from 100 to 300 kPa, and from 1 to 4 L. In each turn, it takes in 3,650 J of heat. How large is its efficiency, in percent? Round to a whole number.",
+        "answer": 16,
         "unit": "%",
         "hints": [
           {
@@ -208,18 +208,23 @@
             "cost": 0.25
           }
         ],
-        "explanation": "The area is 200 × 3 = 600 J. 600 ÷ 3,000 = 0.20.",
+        "explanation": "The area is 200 × 3 = 600 J. 600 ÷ 3,650 = 0.164.",
         "difficulty": 2.9,
         "mistakes": [
           {
-            "answer": 40,
+            "answer": 25,
             "feedback": "This is the area down to zero. Take only the inside: 200 kPa × 3 L."
           },
           {
-            "answer": 80,
+            "answer": 33,
+            "feedback": "The volume changes by 3 L. And subtract the lower pressure, too."
+          },
+          {
+            "answer": 84,
             "feedback": "This part goes out on the cool side."
           }
-        ]
+        ],
+        "tolerance": 0.5
       },
       "others": [
         {
@@ -323,7 +328,7 @@
       "id": "recap",
       "type": "text",
       "title": "What to keep",
-      "body": "- An engine brings its gas back to the start in each turn.\n- The work of a turn is the area inside the loop.\n- The efficiency is work ÷ heat that goes in.\n- Without a cool side, there is no work."
+      "body": "- An engine brings its gas back to the start in each turn.\n- The work of a turn is the area inside the loop.\n- The efficiency is work ÷ heat that goes in.\n- Without a cool side, a full turn gives no work."
     }
   ]
 }

@@ -29,6 +29,9 @@ export const hotGap = (phase: number) => displacerAt(phase) - DISPLACER.half - R
 export const coolGap = (phase: number) => ROOM.ceiling - displacerAt(phase) - DISPLACER.half
 export const GAP = { least: 0.004, most: 0.004 + 2 * DISPLACER.crank }
 
+/** Height of the air that streams past the displacer: up while the displacer goes down, and the other way around */
+export const wayAt = (phase: number) => (ROOM.floor + ROOM.ceiling) / 2 - 0.019 * cos(angleAt(phase))
+
 /** An estimate with air at two temperatures and the same pressure everywhere. Volumes in m³, temperatures in K */
 export const [HOT, COOL] = [353, 303]
 const area = PI * ROOM.radius ** 2

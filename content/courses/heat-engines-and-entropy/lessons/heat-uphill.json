@@ -119,7 +119,8 @@
       "id": "how",
       "type": "text",
       "title": "What goes around inside",
-      "body": "Most of these machines use a liquid that boils easily. On the cool side, it boils, and takes in heat from outside. A pump squeezes the vapor, so it gets hot. On the hot side, it turns liquid again and gives off its heat. Then a narrow valve lets the pressure fall, and it is cold once more. You have met most of these steps: work in, heat out, and back to the start."
+      "body": "Most of these machines use a liquid that boils easily. On the cool side, it boils, and takes in heat from outside. A pump squeezes the vapor, so it gets hot. On the hot side, it turns liquid again and gives off its heat. Then a narrow valve lets the pressure fall, and it is cold once more. You have met most of these steps: work in, heat out, and back to the start.",
+      "sources": ["steam-pump"]
     },
     {
       "id": "cop",
@@ -127,13 +128,13 @@
       "title": "How much for how much?",
       "tex": "\\text{COP} = \\frac{Q}{W} \\qquad \\text{COP}_{\\text{heat}} \\le \\frac{T_{\\text{hot}}}{T_{\\text{hot}} - T_{\\text{cool}}}",
       "spoken": "C O P equals Q over W. For heating, it is at most T hot over T hot minus T cool.",
-      "body": "For such a machine, we do not say efficiency. We say **coefficient of performance** (COP): the heat that you want, divided by the work that you pay. It can be larger than 1. The second law sets a limit here, too. For a refrigerator, *T*(cool) stands on top.",
-      "sources": ["ground"]
+      "body": "For such a machine, we do not say efficiency. We say **coefficient of performance** (COP): the heat that you want, divided by the work that you pay. It can be larger than 1. The second law sets a limit here, too. Real machines reach about two thirds of it.",
+      "sources": ["ground", "steam-pump"]
     },
     {
       "id": "worked",
       "type": "example",
-      "problem": "A house shall be at 20 °C, and it is 0 °C outside. What is the highest COP for heating? A real pump has a COP of 3.5. How much heat does it give for 2 kWh from the plug, and where does it come from?",
+      "problem": "A house should be at 20 °C, and it is 0 °C outside. What is the highest COP for heating? A real pump has a COP of 3.5. How much heat does it give for 2 kWh from the plug, and where does it come from?",
       "work": [
         "*Kelvins:* 293 K and 273 K. The difference is 20 K.",
         "*Limit:* 293 ÷ 20 = 14.7.",
@@ -237,11 +238,22 @@
       ]
     },
     {
+      "id": "worked-fridge",
+      "type": "example",
+      "problem": "A refrigerator wants the heat that it takes *out*. So the cool side stands on top: $\\text{COP}_{\\text{cool}} \\le \\frac{T_{\\text{cool}}}{T_{\\text{hot}} - T_{\\text{cool}}}$. It keeps 5 °C in a kitchen of 25 °C. How much work does it need at least to take out 1,000 J?",
+      "work": [
+        "*Kelvins:* 278 K and 298 K. The difference is 20 K.",
+        "*Limit:* 278 ÷ 20 = 13.9.",
+        "1,000 ÷ 13.9 = 72."
+      ],
+      "answer": "At least 72 J. A real one needs more."
+    },
+    {
       "id": "weather",
       "type": "text",
       "title": "When it is hard",
-      "body": "The formula shows what makes life hard for a heat pump: a *large* difference. On a very cold day, the COP falls, just when the house needs the most heat. The U.S. Department of Energy tells that a pump which uses the air typically has a COP above 3, and that it can stay above 1.75 at −15 °C. Deep in the ground, it is milder in winter. So a pump that uses the ground has it easier. Heating with warm floors helps as well, because they need less hot water than small radiators.",
-      "sources": ["air-pump"]
+      "body": "The formula shows what makes life hard for a heat pump: a *large* difference. On a very cold day, the COP falls, just when the house needs the most heat. A pump that uses the air typically has a COP above 3. That is what a guide on a website of the U.S. Department of Energy says. At −15 °C, it can still be above 1.75. Deep in the ground, it is milder in winter. So a pump that uses the ground has it easier. Warm floors help as well. Their water does not have to be as hot as in small radiators.",
+      "sources": ["air-pump", "ground"]
     },
     {
       "id": "weather-check",

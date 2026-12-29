@@ -18,6 +18,7 @@ import {
   ROOM,
   SHAFT,
   STEM,
+  wayAt,
 } from './hot-air-engine-motion.ts'
 
 const { cos, PI, sin, sqrt } = Math
@@ -281,7 +282,7 @@ export function build(tier: Tier): StudySource {
         position: new Vector3(0, displacerAt(phase) + DISPLACER.half + 0.002, 0),
         morphs: [cool, 1 - cool],
       },
-      'air-between': { position: new Vector3(0, displacerAt(phase), 0), morphs: [1 - Math.abs(sin(turn))] },
+      'air-between': { position: new Vector3(0, wayAt(phase), 0), morphs: [1 - Math.abs(sin(turn))] },
     }
     return poses
   }

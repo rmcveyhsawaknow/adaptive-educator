@@ -34,6 +34,10 @@
           {
             "answer": 33,
             "feedback": "Divide by the heat that goes *in*."
+          },
+          {
+            "answer": 33.3,
+            "feedback": "Divide by the heat that goes *in*."
           }
         ]
       },
@@ -108,7 +112,7 @@
       "id": "derive",
       "type": "text",
       "title": "Entropy sets the price",
-      "body": "Follow the entropy. In each turn, the hot side *loses* $\\frac{Q_{\\text{hot}}}{T_{\\text{hot}}}$, and the cool side *gains* $\\frac{Q_{\\text{cool}}}{T_{\\text{cool}}}$. The engine itself is back at its start. By the second law, the gain has to be at least as large as the loss. So *some* heat must go out on the cool side, and we know how much at least.",
+      "body": "Follow the entropy. In each turn, the hot side *loses* $\\frac{Q_{\\text{hot}}}{T_{\\text{hot}}}$, and the cool side *gains* $\\frac{Q_{\\text{cool}}}{T_{\\text{cool}}}$. The engine itself is back at its start. By the second law, the gain has to be at least as large as the loss. So $\\frac{Q_{\\text{cool}}}{Q_{\\text{hot}}}$ is at least $\\frac{T_{\\text{cool}}}{T_{\\text{hot}}}$. *Some* heat must go out, and we know how much at least. The efficiency is 1 minus this ratio of heats.",
       "sources": ["entropy"]
     },
     {
@@ -117,7 +121,7 @@
       "title": "The Carnot limit",
       "tex": "\\eta \\le 1 - \\frac{T_{\\text{cool}}}{T_{\\text{hot}}}",
       "spoken": "Eta is at most 1 minus T cool over T hot.",
-      "body": "This is the **Carnot limit**, named after the French engineer Sadi Carnot. It holds for *every* engine, with any gas and any trick. Only an engine that runs fully reversibly would reach it. An ideal Stirling engine is one. The temperatures must be in kelvins.",
+      "body": "This is the **Carnot limit**, named after the French engineer Sadi Carnot. It holds for *every* engine, with any gas and any trick. Only an engine that runs fully reversibly would reach it. An ideal Stirling engine is one, if it has a perfect **regenerator**. This part stores the heat of the air that cools down, and gives it back when the air warms up again. The temperatures must be in kelvins.",
       "sources": ["entropy", "engines"]
     },
     {
@@ -135,7 +139,8 @@
         "src": "media/limit.svg",
         "alt": "The limit in percent over the temperature of the hot side, with a cool side of 20 °C. It rises fast, then more slowly. At 550 °C, it is 64 percent."
       },
-      "body": "The hotter the hot side, the higher the limit. That is why builders of power stations look for metals that stand more heat. A cooler cool side helps as well. That is one reason why many stations stand by a river or the sea."
+      "body": "The hotter the hot side, the higher the limit. That is why builders of power stations look for metals that stand more heat. A cooler cool side helps as well. Many steam stations take cooling water from a river, a lake or the sea.",
+      "sources": ["turbines", "cooling"]
     },
     {
       "id": "limit-check",
@@ -163,6 +168,10 @@
           },
           {
             "answer": 33,
+            "feedback": "Divide by the *hot* temperature."
+          },
+          {
+            "answer": 33.3,
             "feedback": "Divide by the *hot* temperature."
           }
         ]
@@ -233,8 +242,8 @@
       "id": "real",
       "type": "text",
       "title": "What real engines reach",
-      "body": "No real engine reaches the limit. Heat has to flow into the gas and out of it, and it flows fast only when there is a difference in temperature. That makes entropy. Friction, whirls and leaks make more.\n\nPower stations in the USA tell how many Btu of fuel they need for one kilowatt-hour. This is the **heat rate**. One kilowatt-hour is 3,412 Btu. With a heat rate of 10,500, the efficiency is 3,412 ÷ 10,500 = 32%. Some stations use the hot exhaust of one engine to run a second one. So they come much closer to the limit.",
-      "sources": ["heat-rate", "engines"]
+      "body": "No real engine reaches the limit. Heat has to flow into the gas and out of it, and it flows fast only when there is a difference in temperature. That makes entropy. Friction, swirls and leaks make more.\n\nPower stations in the USA tell how many Btu of fuel they need for one kilowatt-hour. This is the **heat rate**. One kilowatt-hour is 3,412 Btu. With a heat rate of 10,500, the efficiency is 3,412 ÷ 10,500 = 32.5%. Some stations use the hot exhaust of a gas turbine to make steam for a second engine. So they turn more of the fuel into electricity.",
+      "sources": ["heat-rate", "turbines"]
     },
     {
       "id": "real-check",
