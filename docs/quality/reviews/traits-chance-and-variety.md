@@ -1,7 +1,7 @@
 # Review of Traits, chance and variety
 
 - Verdict: passed
-- Fingerprint: aaf8271768f90807
+- Fingerprint: b147b5b6a5d02ff4
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -22,7 +22,9 @@
 
 ## Found and fixed
 
-Nothing had to be corrected. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1095#issuecomment-8194101787).
+Nothing had to be corrected in the first review. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1095#issuecomment-8194101787).
+
+"Strand" stood for two things, and one sentence said "the same genes" where it meant versions of genes ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)). The author corrected both, and the changed lessons and the test [were played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1095#issuecomment-8200965625).
 
 ## Not checked
 

@@ -1,7 +1,7 @@
 # Review of Write for a reader, then revise
 
 - Verdict: passed
-- Fingerprint: 14d3cfaa903079e1
+- Fingerprint: 578e38084b09d3aa
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -22,7 +22,9 @@
 
 ## Found and fixed
 
-Nothing had to be corrected. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1089#issuecomment-8193501741).
+Nothing had to be corrected in the first review. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1089#issuecomment-8193501741).
+
+In the lab, a clock that was changed at the end still passed, and one question went beyond its guide ([#1340](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340)). The author corrected both, and the changed lessons, the lab and the test [were played again](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1089#issuecomment-8200964158).
 
 ## Not checked
 
