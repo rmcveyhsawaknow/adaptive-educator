@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-heart-monitor",
+  "title": "Which gain for the heart?",
+  "industry": "healthcare",
+  "skills": ["engineering.electrical.amplifiers"],
+  "scenario": "A small monitor reads the voltage of a heart through the skin. The beat gives 1 mV. But the pads on the skin add a steady voltage of up to 300 mV. The first amplifier sees both. Its output stops at 3 V.",
+  "input": {
+    "ask": "Which gain do you give to the first amplifier?",
+    "options": [
+      {
+        "label": "Gain 5",
+        "result": 1.5,
+        "familiar": 0.005,
+        "says": "It leaves plenty of room, and a second stage can do the rest."
+      },
+      {
+        "label": "Gain 50",
+        "result": 15,
+        "familiar": 0.05,
+        "says": "The steady voltage alone drives it far beyond its limit."
+      },
+      {
+        "label": "Gain 1,000",
+        "result": 300,
+        "familiar": 1,
+        "says": "The output sticks at its limit, and shows no heart at all."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Output to expect",
+    "unit": "V"
+  },
+  "method": {
+    "name": "Look at the largest voltage",
+    "about": "Multiply the 300 mV of the pads by the gain, and compare it with the limit of 3 V."
+  },
+  "familiar": {
+    "name": "Look at the heart alone",
+    "about": "Multiply the 1 mV of the beat by the gain. Then even the highest gain seems to fit."
+  },
+  "leavesOut": [
+    "After the first stage, a filter takes away the steady voltage. Then a high gain is fine.",
+    "Never connect a circuit of your own to a person. Medical devices keep the body insulated from the power line.",
+    "A very low gain in the first stage lets its own noise count more."
+  ],
+  "numbers": "made-up"
+}

@@ -1,0 +1,295 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-happens-behind",
+  "title": "What happens behind",
+  "summary": "Explain how the shape of a body, and the flow close to its skin, decide on its drag.",
+  "skills": ["engineering.fluids.flow-around-bodies"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 21,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-drag",
+        "type": "numeric",
+        "skills": ["engineering.fluids.flow-around-bodies"],
+        "prompt": "A flag pole is 0.1 m wide and 6 m high. Its $c_D$ is 1, and the wind blows at 20 m/s. The air has 1.2 kg/m³. How large is the drag on the pole, in N?",
+        "answer": 144,
+        "unit": "N",
+        "hints": [
+          {
+            "text": "Which area does the wind see?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$q = 240$ Pa, and the area is 0.6 m².",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 288,
+            "feedback": "Do not forget the one half in $q$."
+          },
+          {
+            "answer": 7.2,
+            "feedback": "Square the speed."
+          },
+          {
+            "answer": 240,
+            "feedback": "This is the pressure. Multiply it by the area."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Old balls fly further",
+      "body": "Early golfers noticed something odd. Old balls, full of scuffs, flew further than new smooth ones. Today, golf balls are covered with small dents. Why should a *rough* ball have less drag than a smooth one?",
+      "sources": ["golf"]
+    },
+    {
+      "id": "wake-pic",
+      "type": "image",
+      "title": "The wake pulls",
+      "image": {
+        "src": "media/two-wakes.svg",
+        "alt": "Air flows from left to right. Behind a flat plate, it leaves a wide wake of whirls. Around a teardrop with a long tail, it closes again, almost without a wake."
+      },
+      "body": "Look at what happens behind. Air cannot follow the sharp edge of the plate. It breaks away and leaves a **wake** full of whirls. There, the pressure is low, and this pulls the plate back. The teardrop has a long, gentle tail. The air stays with it, and the pressure behind it rises again. What is left is mostly the rubbing along the skin.",
+      "sources": ["form", "golf"]
+    },
+    {
+      "id": "shape-list",
+      "type": "text",
+      "title": "One area, many numbers",
+      "body": "NASA lists these drag coefficients, all for the same area seen by the wind:\n\n- *Flat plate:* 1.28\n- *Ball:* 0.07 to 0.5\n- *Bullet:* 0.295\n- *Thin wing, seen from the front:* 0.045\n\nSo the plate has 28 times the drag of the wing. But why does the ball have a range?",
+      "sources": ["shapes"]
+    },
+    {
+      "id": "try-shape",
+      "type": "check",
+      "title": "Front or back?",
+      "item": {
+        "id": "shape-van",
+        "type": "choice",
+        "skills": ["engineering.fluids.flow-around-bodies"],
+        "prompt": "A van has a rounded front and a flat, square back. You may smooth only one end. Which one helps more, and why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the front, because it hits the air first",
+            "feedback": "It is rounded already, so the air follows it. Where does it break away?"
+          },
+          {
+            "id": "b",
+            "text": "the back, because the wake gets narrower"
+          },
+          {
+            "id": "c",
+            "text": "neither, because only the area counts",
+            "feedback": "The area stays the same. But what about $c_D$?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where does the air leave the body?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The air breaks away at the square back. A tapered tail lets it close further, so the pressure behind the van is higher.",
+        "difficulty": 3.2,
+        "sources": ["shapes"]
+      },
+      "others": [
+        {
+          "id": "shape-pull",
+          "type": "choice",
+          "skills": ["engineering.fluids.flow-around-bodies"],
+          "prompt": "Where is the pressure low when wind blows at a flat plate?",
+          "options": [
+            {
+              "id": "a",
+              "text": "behind the plate"
+            },
+            {
+              "id": "b",
+              "text": "in front of the plate",
+              "feedback": "There, the air is stopped, and its pressure rises."
+            },
+            {
+              "id": "c",
+              "text": "nowhere: it is the same all around",
+              "feedback": "Then the wind would not push at all."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where are the whirls?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Air is stopped in front, and breaks away behind. High in front and low behind: both push the plate along.",
+          "difficulty": 2.7,
+          "sources": ["form", "golf"]
+        },
+        {
+          "id": "shape-pod",
+          "type": "numeric",
+          "skills": ["engineering.fluids.flow-around-bodies"],
+          "prompt": "A lamp with a $c_D$ of 1.2 gets a cover with a tail. Now $c_D$ is 0.1, but the area is 3 times as large. How many percent of the drag are left?",
+          "answer": 25,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Compare $c_D$ times area.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.1 \\times 3 = 0.3$, and $0.3 \\div 1.2 = 25\\%$. A larger body can have less drag.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 8.3,
+              "feedback": "The area is 3 times as large as well."
+            },
+            {
+              "answer": 8,
+              "feedback": "The area is 3 times as large as well."
+            },
+            {
+              "answer": 75,
+              "feedback": "This is what you save."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reynolds",
+      "type": "math",
+      "title": "A number for the flow",
+      "tex": "Re = \\frac{v \\cdot d}{\\nu}",
+      "spoken": "R e equals v times d over nu.",
+      "body": "The secret of the ball is the **Reynolds number**. You know it from flow in pipes. Here, $d$ is the width of the body. For air, $\\nu$ (say “new”) is about $1.5 \\times 10^{-5}$ m²/s. A smooth ball has a $c_D$ of 0.4 to 0.5 up to a $Re$ of about 200,000. Then something flips: at 400,000, it is below 0.1.",
+      "sources": ["crisis"]
+    },
+    {
+      "id": "layer",
+      "type": "text",
+      "title": "Whirls that help",
+      "body": "Close to the skin, a thin layer of air is slowed by rubbing. If it is smooth, it tires quickly, and breaks away early. If it is *turbulent*, whirls bring in fast air from outside, and it holds on for longer. So the wake gets narrower. This happens at a high $Re$. Dents do it earlier.",
+      "sources": ["sphere", "crisis"]
+    },
+    {
+      "id": "golf-worked",
+      "type": "example",
+      "problem": "A golf ball is 43 mm wide, and flies at 60 m/s. Would it have low drag if it were smooth?",
+      "work": [
+        "$Re = 60 \\times 0.043 \\div (1.5 \\times 10^{-5}) = 172{,}000$.",
+        "This is below 200,000."
+      ],
+      "answer": "No. It would still be in the range of high drag. The dents flip the flow earlier."
+    },
+    {
+      "id": "try-re",
+      "type": "check",
+      "title": "Smooth or turbulent?",
+      "item": {
+        "id": "re-soccer",
+        "type": "numeric",
+        "skills": ["engineering.fluids.flow-around-bodies"],
+        "prompt": "A soccer ball is 22 cm wide, and flies at 25 m/s. How large is its $Re$, in *thousands*? Take $\\nu = 1.5 \\times 10^{-5}$ m²/s.",
+        "answer": 367,
+        "hints": [
+          {
+            "text": "Use meters for the width.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$25 \\times 0.22 \\div (1.5 \\times 10^{-5}) = 367{,}000$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 36667,
+            "feedback": "Use 0.22 m for the width."
+          },
+          {
+            "answer": 36700,
+            "feedback": "Use 0.22 m for the width."
+          },
+          {
+            "answer": 183,
+            "feedback": "Take the whole width, not half of it."
+          }
+        ],
+        "tolerance": 1
+      },
+      "others": [
+        {
+          "id": "re-double",
+          "type": "numeric",
+          "skills": ["engineering.fluids.flow-around-bodies"],
+          "prompt": "A ball has a $Re$ of 90,000. Now it flies twice as fast. How large is its $Re$, in thousands?",
+          "answer": 180,
+          "hints": [
+            {
+              "text": "Look at the formula: where is $v$?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$Re$ grows in step with the speed.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 360,
+              "feedback": "The *drag* has the square of the speed in it. $Re$ does not."
+            },
+            {
+              "answer": 90,
+              "feedback": "The speed is in the formula."
+            }
+          ]
+        },
+        {
+          "id": "re-crisis",
+          "type": "numeric",
+          "skills": ["engineering.fluids.flow-around-bodies"],
+          "prompt": "A smooth ball flies at a $Re$ of 200,000 with a $c_D$ of 0.45. At twice the speed, $c_D$ is 0.09. How many times as large is the drag now? Give one decimal place.",
+          "answer": 0.8,
+          "hints": [
+            {
+              "text": "Both the speed and the coefficient change.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2^2 \\times 0.09 \\div 0.45 = 0.8$. In this small range, going faster *lowers* the force.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "The coefficient falls as well."
+            },
+            {
+              "answer": 0.2,
+              "feedback": "The speed doubles as well."
+            },
+            {
+              "answer": 0.4,
+              "feedback": "Square the speed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A wing in the wind”. A body that is made to be pushed sideways."
+    }
+  ]
+}

@@ -1,0 +1,422 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "air-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Nine questions about drag, lift and model tests, and one task in the wind tunnel.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-double",
+      "type": "numeric",
+      "skills": ["engineering.fluids.flow-around-bodies"],
+      "prompt": "A sign feels a drag of 500 N. Then the wind gets three times as fast. How large is the drag now, in N?",
+      "answer": 4500,
+      "unit": "N",
+      "hints": [
+        {
+          "text": "How does drag grow with speed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Drag grows with the square of the speed: $500 \\times 9$.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 1500,
+          "feedback": "Drag grows with the *square* of the speed."
+        },
+        {
+          "answer": 13500,
+          "feedback": "This is how the power would grow."
+        }
+      ]
+    },
+    {
+      "id": "check-sign",
+      "type": "numeric",
+      "skills": ["engineering.fluids.flow-around-bodies"],
+      "prompt": "A board, 3 m wide and 2 m high, stands across a wind of 25 m/s. $c_D$ is 1.28, and the air has 1.2 kg/m³. How large is the drag, in N?",
+      "answer": 2880,
+      "unit": "N",
+      "hints": [
+        {
+          "text": "First find the dynamic pressure and the area.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$q = 375$ Pa, and the area is 6 m². $1.28 \\times 375 \\times 6 = 2{,}880$ N.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 5760,
+          "feedback": "Do not forget the one half in $q$."
+        },
+        {
+          "answer": 2250,
+          "feedback": "You left out the drag coefficient."
+        },
+        {
+          "answer": 115,
+          "feedback": "Square the speed."
+        },
+        {
+          "answer": 115.2,
+          "feedback": "Square the speed."
+        }
+      ]
+    },
+    {
+      "id": "check-flip",
+      "type": "choice",
+      "skills": ["engineering.fluids.flow-around-bodies"],
+      "prompt": "The drag on a smooth ball is measured while the wind gets faster. In one small range, the drag *falls*. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The ball starts to spin, and this pushes the air away.",
+          "feedback": "The ball is held still. Look at the layer close to its skin."
+        },
+        {
+          "id": "b",
+          "text": "The layer at its skin becomes turbulent."
+        },
+        {
+          "id": "c",
+          "text": "The air gets thinner when it is fast.",
+          "feedback": "At such speeds, its density hardly changes."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to a ball at a Reynolds number of 200,000 to 400,000?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A turbulent layer holds on for longer, and the wake gets narrower. So $c_D$ falls faster than $q$ grows.",
+      "difficulty": 3.7,
+      "sources": ["crisis", "sphere"]
+    },
+    {
+      "id": "check-words",
+      "type": "match",
+      "skills": ["engineering.fluids.lift-stall"],
+      "prompt": "Which word fits?",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "chord",
+          "right": "line from the front to the back of the wing"
+        },
+        {
+          "id": "p2",
+          "left": "span",
+          "right": "from tip to tip"
+        },
+        {
+          "id": "p3",
+          "left": "critical angle",
+          "right": "beyond it, the wing stalls"
+        },
+        {
+          "id": "p4",
+          "left": "induced drag",
+          "right": "it comes with lift"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Two of them are lengths.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Chord and span measure the wing. The others describe what the air does.",
+      "difficulty": 2.7,
+      "sources": ["faa", "induced"]
+    },
+    {
+      "id": "check-lift",
+      "type": "numeric",
+      "skills": ["engineering.fluids.lift-stall"],
+      "prompt": "A plane has a wing of 20 m², and flies at 60 m/s. Its $c_L$ is 0.35, and the air has 1.2 kg/m³. How large is the lift, in *kilonewtons*? Round to one decimal place.",
+      "answer": 15.1,
+      "unit": "kN",
+      "hints": [
+        {
+          "text": "First find the dynamic pressure.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$q = 2{,}160$ Pa. $0.35 \\times 2{,}160 \\times 20 = 15{,}120$ N.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 30.2,
+          "feedback": "Do not forget the one half in $q$."
+        },
+        {
+          "answer": 15120,
+          "feedback": "This is in newtons."
+        },
+        {
+          "answer": 0.3,
+          "feedback": "Square the speed."
+        }
+      ]
+    },
+    {
+      "id": "check-load",
+      "type": "numeric",
+      "skills": ["engineering.fluids.lift-stall"],
+      "prompt": "A plane stalls at 25 m/s in level flight. Now it takes on freight, and weighs 44% more. At which speed does it stall, in m/s?",
+      "answer": 30,
+      "unit": "m/s",
+      "hints": [
+        {
+          "text": "Where does the weight stand in the formula of the stall speed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The speed grows with the square root of the weight: $25 \\times \\sqrt{1.44} = 30$.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 36,
+          "feedback": "The weight stands below a square root."
+        },
+        {
+          "answer": 25,
+          "feedback": "The *angle* stays the same. The speed does not."
+        }
+      ]
+    },
+    {
+      "id": "check-scale",
+      "type": "numeric",
+      "skills": ["engineering.fluids.model-testing"],
+      "prompt": "A drone will fly at 9 m/s. You test a model at 1:6 in the same air. Which speed gives the same Reynolds number, in m/s?",
+      "answer": 54,
+      "unit": "m/s",
+      "hints": [
+        {
+          "text": "$v$ times $d$ must stay the same.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Six times smaller, so six times as fast.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 1.5,
+          "feedback": "A smaller model needs more speed."
+        },
+        {
+          "answer": 9,
+          "feedback": "Then the Reynolds number would be too small."
+        },
+        {
+          "answer": 324,
+          "feedback": "The size is not squared here."
+        }
+      ]
+    },
+    {
+      "id": "check-model",
+      "type": "numeric",
+      "skills": ["engineering.fluids.model-testing"],
+      "prompt": "A model of a bus at 1:12 has a front area of 0.05 m². At 30 m/s, its drag is 13.5 N. The real bus has a front of 7.2 m². Assume that $c_D$ also holds for it. How large is the drag of the bus at 20 m/s, in N? The air has 1.2 kg/m³.",
+      "answer": 864,
+      "unit": "N",
+      "hints": [
+        {
+          "text": "First find $c_D$ from the model.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$c_D = 13.5 \\div (540 \\times 0.05) = 0.5$. $0.5 \\times 240 \\times 7.2 = 864$ N.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 1728,
+          "feedback": "You left out the drag coefficient."
+        },
+        {
+          "answer": 1944,
+          "feedback": "The bus is slower than the wind in the tunnel."
+        }
+      ]
+    },
+    {
+      "id": "check-trust",
+      "type": "choice",
+      "skills": ["engineering.fluids.model-testing"],
+      "prompt": "A smooth, round float is tested as a model. At a $Re$ of 100,000, its $c_D$ is 0.45. In use, the real one will have a $Re$ of 1 million. What do you write in your report?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$c_D$ is 0.45. The shape is the same, so it holds for the real one.",
+          "feedback": "The shape is not enough. The Reynolds numbers differ."
+        },
+        {
+          "id": "b",
+          "text": "$c_D$ is 4.5, because $Re$ is ten times as large.",
+          "feedback": "$c_D$ does not grow in step with $Re$."
+        },
+        {
+          "id": "c",
+          "text": "$c_D$ is 0.45 at this $Re$ only. Test it higher."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens to a round body between these two numbers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Between these two numbers, the flow around a round body flips. The real $c_D$ may differ a lot, and here it is probably lower.",
+      "difficulty": 3.7,
+      "sources": ["crisis"]
+    },
+    {
+      "id": "check-task",
+      "type": "task",
+      "skills": ["engineering.fluids.lift-stall", "engineering.fluids.flow-around-bodies"],
+      "prompt": "Read the pressure on a wing, and choose its angle, with no hints.",
+      "explanation": "$q$ is 375 Pa, so $c_L = 18 \\div (375 \\times 0.06) = 0.8$. The rule gives $\\alpha = 8 - 2 = 6$°.",
+      "difficulty": 3.2,
+      "points": 3,
+      "goal": "Go to the model of the wing, and cut it open. Stop at the step that shows the pressure on the skin. Look closely at the part of the wing where this pressure is measured. Then go to the tunnel, and put the wing into it. It should lift 18 N in a wind of 25 m/s. The air has 1.2 kg/m³, the wing has 0.06 m², and $c_L = 0.1 \\cdot (\\alpha + 2)$. Work out the angle, and set it. Then read the lift.",
+      "materials": [
+        {
+          "id": "test-model",
+          "name": "Wing model",
+          "equipment": "study-model",
+          "model": "wing-in-the-wind"
+        },
+        {
+          "id": "test-logger",
+          "name": "Data logger",
+          "equipment": "data-logger"
+        },
+        {
+          "id": "test-tunnel",
+          "name": "Wind tunnel",
+          "equipment": "wind-tunnel"
+        },
+        {
+          "id": "test-wing",
+          "name": "Wing",
+          "equipment": "wing-section"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the model open.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of the settings of the model."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Stop at the step that shows the pressure on the skin.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "Look for small blue and orange arrows on the skin."
+            },
+            {
+              "id": "t-holes",
+              "instruction": "Look closely at the part of the wing where the pressure is measured.",
+              "action": "inspect",
+              "target": "test-model-holes",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "They are small, and lie in the skin.",
+              "find": true
+            }
+          ]
+        },
+        {
+          "id": "fly-stage",
+          "title": "Make it lift",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-mount",
+              "instruction": "Put the wing into the tunnel.",
+              "action": "place",
+              "target": "test-wing",
+              "to": "test-tunnel",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The wing belongs into the tunnel."
+            },
+            {
+              "id": "t-speed",
+              "instruction": "Set the wind to 25 m/s.",
+              "action": "set",
+              "target": "test-tunnel",
+              "check": {
+                "type": "range",
+                "property": "speed",
+                "min": 25,
+                "max": 25
+              },
+              "feedback": "The wind must have 25 m/s."
+            },
+            {
+              "id": "t-angle",
+              "instruction": "Set the angle at which the wing lifts 18 N.",
+              "action": "set",
+              "target": "test-wing",
+              "check": {
+                "type": "range",
+                "property": "angle",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "Find the lift coefficient first. Then mind the 2 in the rule."
+            },
+            {
+              "id": "t-read",
+              "instruction": "Read the lift with the data logger.",
+              "action": "measure",
+              "target": "test-tunnel",
+              "with": "test-logger",
+              "check": {
+                "type": "range",
+                "property": "lift",
+                "min": 17.8,
+                "max": 18.2
+              },
+              "feedback": "The lift must be 18 N."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-price-of-lift",
+  "title": "The price of lift",
+  "summary": "Find the drag that comes with lift, and how far a plane glides.",
+  "skills": ["engineering.fluids.lift-stall", "engineering.fluids.flow-around-bodies"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 21,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-slow",
+        "type": "numeric",
+        "skills": ["engineering.fluids.lift-stall"],
+        "prompt": "A plane weighs 7,680 N. Its wing has 20 m², and its largest $c_L$ is 1.6. The air has 1.2 kg/m³. What is its stall speed, in m/s?",
+        "answer": 20,
+        "unit": "m/s",
+        "hints": [
+          {
+            "text": "Lift equals weight, at the largest $c_L$.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$2 \\times 7{,}680 \\div (1.2 \\times 20 \\times 1.6) = 400$, and $\\sqrt{400} = 20$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 400,
+            "feedback": "Take the square root."
+          },
+          {
+            "answer": 14.1,
+            "feedback": "Do not forget the 2 in the formula."
+          },
+          {
+            "answer": 14,
+            "feedback": "Do not forget the 2 in the formula."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Why so long and thin?",
+      "body": "Gliders have very long, very thin wings. Such wings are hard to build, heavy, and in the way on the ground. A short, wide wing of the same area would be far easier. What do long wings give in return?"
+    },
+    {
+      "id": "tips-pic",
+      "type": "image",
+      "title": "The leak at the tips",
+      "image": {
+        "src": "media/tips.svg",
+        "alt": "A plane from behind. At both wing tips, air runs from below, around the tip, to the top, and makes a whirl. Behind the wing, the air sinks."
+      },
+      "body": "Below the wing, the pressure is higher than above it. At the tips, air leaks around from below to above. It leaves a whirl behind each tip, and the air behind the wing sinks. It takes energy to stir up all this air. The plane feels it as **induced drag**. It comes with lift, and even perfectly smooth skin would not avoid it.",
+      "sources": ["induced"]
+    },
+    {
+      "id": "aspect",
+      "type": "math",
+      "title": "Long wings pay less",
+      "tex": "AR = \\frac{b^2}{A}, \\quad c_{D,i} = \\frac{c_L^2}{\\pi \\cdot AR \\cdot e}",
+      "spoken": "A R equals b squared over A. c D i equals c L squared over pi times A R times e.",
+      "body": "$b$ is the **span**, from tip to tip. $AR$ is the **aspect ratio**: large for long, thin wings. $e$ says how well the lift is spread. The best possible value is 1, and real wings have less. So twice the aspect ratio halves the induced drag.",
+      "sources": ["induced"]
+    },
+    {
+      "id": "induced-worked",
+      "type": "example",
+      "problem": "A glider has an $AR$ of 20 and an $e$ of 0.9. How large is its induced drag coefficient at a $c_L$ of 0.8?",
+      "work": ["$0.8^2 = 0.64$.", "$\\pi \\times 20 \\times 0.9 = 56.5$.", "$0.64 \\div 56.5 = 0.011$."],
+      "answer": "0.011. This is about 1/70 of its lift coefficient."
+    },
+    {
+      "id": "try-induced",
+      "type": "check",
+      "title": "What does lift cost?",
+      "item": {
+        "id": "induced-find",
+        "type": "numeric",
+        "skills": ["engineering.fluids.flow-around-bodies"],
+        "prompt": "A plane has an $AR$ of 8 and an $e$ of 0.8. How large is its induced drag coefficient at a $c_L$ of 1.2? Round to three decimal places.",
+        "answer": 0.072,
+        "hints": [
+          {
+            "text": "Put the numbers into the formula.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$1.44 \\div (\\pi \\times 8 \\times 0.8) = 1.44 \\div 20.1 = 0.072$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 0.06,
+            "feedback": "Square the lift coefficient."
+          },
+          {
+            "answer": 0.057,
+            "feedback": "Do not forget $e$."
+          },
+          {
+            "answer": 0.225,
+            "feedback": "Do not forget $\\pi$."
+          },
+          {
+            "answer": 0.18,
+            "feedback": "Do not forget $\\pi$ and $e$."
+          }
+        ],
+        "tolerance": 0.0006
+      },
+      "others": [
+        {
+          "id": "induced-ar",
+          "type": "numeric",
+          "skills": ["engineering.fluids.flow-around-bodies"],
+          "prompt": "A wing has a span of 12 m and an area of 18 m². How large is its aspect ratio?",
+          "answer": 8,
+          "hints": [
+            {
+              "text": "Square the span first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$12^2 \\div 18 = 144 \\div 18 = 8$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 0.67,
+              "feedback": "Square the span."
+            },
+            {
+              "answer": 0.667,
+              "feedback": "Square the span."
+            },
+            {
+              "answer": 1.5,
+              "feedback": "Square the span, and divide it by the area."
+            }
+          ]
+        },
+        {
+          "id": "induced-slow",
+          "type": "numeric",
+          "skills": ["engineering.fluids.flow-around-bodies"],
+          "prompt": "A plane flies half as fast as before, and still carries the same weight. How many times as large is the *force* of its induced drag?",
+          "answer": 4,
+          "hints": [
+            {
+              "text": "How large must $c_L$ be now? And what happens to $q$?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$c_L$ must be 4 times as large, so $c_{D,i}$ is 16 times as large. But $q$ is only a quarter. $16 \\div 4 = 4$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 16,
+              "feedback": "This is the coefficient. The dynamic pressure has fallen as well."
+            },
+            {
+              "answer": 0.25,
+              "feedback": "This drag grows when a plane gets slower."
+            },
+            {
+              "answer": 1,
+              "feedback": "$c_L$ must grow fourfold, and it is *squared* in the formula."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "least-pic",
+      "type": "image",
+      "title": "Not too slow, not too fast",
+      "image": {
+        "src": "media/least-drag.svg",
+        "alt": "Drag of a glider and its speed. The drag from rubbing grows with speed. The drag from lift falls. Together they are least at 30 m/s, where both are equal."
+      },
+      "body": "So a plane has two kinds of drag. One comes from rubbing and from the wake, and it grows with the square of the speed. The other one comes from lift, and it *falls* with the square of the speed. Their sum has a lowest point. There, the plane gets the most lift for its drag. (This glider is made up.)",
+      "sources": ["faa"]
+    },
+    {
+      "id": "glide",
+      "type": "math",
+      "title": "How far does it glide?",
+      "tex": "\\frac{s}{h} = \\frac{F_L}{F_D}",
+      "spoken": "s over h equals F L over F D.",
+      "body": "Without an engine, a plane pays for its drag with height. If it has 40 times as much lift as drag, it glides 40 m for each meter it sinks. The ratio of lift to drag is written $L/D$. It is the best single number for how good a wing is.",
+      "sources": ["glide"]
+    },
+    {
+      "id": "try-glide",
+      "type": "check",
+      "title": "How far does it get?",
+      "item": {
+        "id": "glide-far",
+        "type": "numeric",
+        "skills": ["engineering.fluids.lift-stall"],
+        "prompt": "A plane has a $c_L$ of 0.9 and a $c_D$ of 0.06 in total. Its engine stops at a height of 1,200 m. There is no wind. How many kilometers can it glide?",
+        "answer": 18,
+        "unit": "km",
+        "hints": [
+          {
+            "text": "First find the ratio of lift to drag.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.9 \\div 0.06 = 15$. $15 \\times 1.2 = 18$ km.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 15,
+            "feedback": "This is the ratio. Multiply it by the height."
+          },
+          {
+            "answer": 18000,
+            "feedback": "This is in meters."
+          },
+          {
+            "answer": 80,
+            "feedback": "Multiply the height by the ratio. Do not divide."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "glide-easy",
+          "type": "numeric",
+          "skills": ["engineering.fluids.lift-stall"],
+          "prompt": "A plane glides 12 m for each meter it sinks. How many kilometers does it get from a height of 500 m?",
+          "answer": 6,
+          "unit": "km",
+          "hints": [
+            {
+              "text": "Multiply the height by the ratio.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$12 \\times 500 = 6{,}000$ m.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 6000,
+              "feedback": "This is in meters."
+            },
+            {
+              "answer": 41.7,
+              "feedback": "Multiply. Do not divide."
+            },
+            {
+              "answer": 42,
+              "feedback": "Multiply. Do not divide."
+            }
+          ]
+        },
+        {
+          "id": "glide-angle",
+          "type": "numeric",
+          "skills": ["engineering.fluids.lift-stall"],
+          "prompt": "A glider has an $L/D$ of 38. How many degrees below the horizon does its path point in still air? Give one decimal place.",
+          "answer": 1.5,
+          "unit": "°",
+          "hints": [
+            {
+              "text": "It sinks 1 m on its way of 38 m. Which angle is this?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\tan^{-1}(1 \\div 38) = 1.5$°.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 88.5,
+              "feedback": "This is the angle to the vertical."
+            },
+            {
+              "answer": 0.03,
+              "feedback": "This is the slope, not the angle."
+            },
+            {
+              "answer": 0.026,
+              "feedback": "This is the slope, not the angle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you put a wing into the tunnel, and find the angle where it stalls. Then “Small model, true answer” shows how a model can speak for the real thing."
+    }
+  ]
+}

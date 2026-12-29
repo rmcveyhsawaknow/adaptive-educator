@@ -1,7 +1,7 @@
 # Review of Equal groups
 
 - Verdict: passed
-- Fingerprint: e96bd1024a564125
+- Fingerprint: 222f4f5400b2d27e
 - Reviewed: 2026-12-29
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,3 +33,4 @@ Nothing had to be fixed before release.
 ## Later changes
 
 - 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#883](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/883)): the lab `pack-the-boxes`, and pairs in place of counting by twos. The changed lesson and the lab were played again. With 5, 4 and 3 buttons the lab no longer ends, and it goes on once one button is moved, by keyboard in flat view and in 3D. Facts, answers and pictures of the changed parts were checked again.
+- 2026-12-29: changed in [#977](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/977) for [#971](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/971). The lab `pack-the-boxes` now ends with a look at all three boxes. With 5, 3 and 4 buttons it does not end, and says that box 1 does not have 4. After one button is moved, it ends. The wrong moves were played in flat view, and the right way in 3D. Can wait: when box 1 was wrong, the list "Worth another look" at the end still names box 3.

@@ -1,6 +1,6 @@
 # Review of Weather, water and climate
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: 633a9ac3e846e704
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
@@ -9,7 +9,7 @@
 ## Points
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All 40 pages were read, among them NASA, NOAA, the National Weather Service, the USGS, the EPA, the University Corporation for Atmospheric Research, and Virginia Tech on rain gardens. The bars of the temperature chart were compared with the yearly values of NASA's record. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/274#issuecomment-8171835873)
-- [x] Every answer, wrong option, number and lab range was worked out again
+- [ ] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. MS-ESS2-4, MS-ESS2-5, MS-ESS3-3 and MS-ESS3-5
 - [x] Reading level, text length and new words fit the age band. Grade 1.1 to 3.3 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
@@ -33,4 +33,4 @@
 
 ## Later changes
 
-None.
+- 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#985](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/985) and [#990](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/990). They have to be fixed and checked before the course can pass again.

@@ -16,7 +16,7 @@ import { createWorld as science } from '../../src/env/rooms/science-lab.world'
 import { createWorld as workshop } from '../../src/env/rooms/workshop.world'
 import { studyIn } from '../content/play'
 import { follow } from './follow'
-import type { Lab } from '../../src/schema/content'
+import type { Assessment, Lab } from '../../src/schema/content'
 
 const SAMPLE = sample as unknown as Lab
 
@@ -184,6 +184,38 @@ describe('a lab from a content file', () => {
       const { createWorld } = await room.room.world()
       expect(() => createWorld(request), `${file} in ${room.id}`).not.toThrow()
     }
+  })
+
+  it('starts every lab and task with the values that its file gives', async () => {
+    const tasks = globSync('content/courses/*/assessments/*.json').flatMap((file) => {
+      const { items = [], place }: Assessment = JSON.parse(readFileSync(file, 'utf8'))
+      const course = JSON.parse(readFileSync(join(dirname(file), '../course.json'), 'utf8'))
+      return items.flatMap((item) => {
+        if (item.type !== 'task') return []
+        const { materials } = item
+        const setting = { course, place, materials, study: studyIn(materials) }
+        const { environment, ...request } = placeFor(setting, { space: 'shared' })
+        return [{ file: `${file}#${item.id}`, lab: item, room: roomFor(environment), request }]
+      })
+    })
+    const wrong: string[] = []
+    let compared = 0
+    for (const { file, lab, room, request } of [...LABS, ...tasks]) {
+      const world = await openWorld(room.room, request)
+      for (const { id, values = {} } of lab.materials)
+        for (const piece of world.things.filter(({ material }) => material === id))
+          for (const control of piece.controls ?? []) {
+            // Rooms read other values by themselves, such as the place of a pin or the number of a choice.
+            const asked = values[control.property]
+            if (control.type !== 'number' || asked === undefined) continue
+            const start = world.value(piece.id, control.property)
+            compared++
+            if (start !== asked)
+              wrong.push(`${file} in ${room.id}: ${piece.id}.${control.property} is ${start}, not ${asked}`)
+          }
+    }
+    expect(wrong).toEqual([])
+    expect(compared).toBeGreaterThan(20)
   })
 
   // The sample puts several pieces in one place, and has its own test above. tests/content/courses.test.ts plays

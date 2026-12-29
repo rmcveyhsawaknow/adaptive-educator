@@ -143,6 +143,10 @@ Use the levels of the [content review](content-review.md#how-serious): "stops re
 
 Check a serious mistake a second time, in the code or by playing the lab, before filing it.
 
+## After a correction
+
+A result is out of date as soon as its course changes. When the corrections have passed the content review, each role judges the course again. The reviewer gets the first result of their own role and the full list of changes, reads in full every file that changed, and looks for new mistakes that came with the corrections. A rating goes up only for a reason in the course as it is now. Do this once, after all planned corrections of a group, and then run `node scripts/build-coverage.ts` again.
+
 ## Sources
 
 - Subject experts open the sources of facts that carry safety or that they doubt. The content review has opened all of them.
@@ -153,7 +157,7 @@ Check a serious mistake a second time, in the code or by playing the lab, before
 
 One file for each course in `docs/quality/state-alignment/courses/<course-id>.json`. `npm test` checks its form, that every question has an answer and evidence, that each place named exists, and that every standard of the course has a coverage.
 
-A place is written `<folder>/<file>#<id>`, such as `lessons/same-amount#two-strips`. Leave out `#<id>` for a whole file, and write `course` for `course.json`. A picture is `media/<file name>`.
+A place is written `<folder>/<file>#<id>`, such as `lessons/same-amount#two-strips`. Leave out `#<id>` for a whole file, and write `course` for `course.json`. A picture is `media/<file name>`, and an interactive example `examples/<file name>`.
 
 | Field                   | Meaning                                                                                                                                           |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -173,7 +177,8 @@ A place is written `<folder>/<file>#<id>`, such as `lessons/same-amount#two-stri
 | Group                   | Results                                  | Courses           |
 | ----------------------- | ---------------------------------------- | ----------------- |
 | Kindergarten to grade 2 | [What was found](state-alignment/k-2.md) | 17, December 2026 |
-| Grades 3 to 5           | [What was found](state-alignment/3-5.md) | 23, December 2026 |
+| Grades 3 to 5           | [What was found](state-alignment/3-5.md) | 24, December 2026 |
+| Grades 6 to 8           | [What was found](state-alignment/6-8.md) | 31, December 2026 |
 
 ## What the trial changed
 

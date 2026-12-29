@@ -1,0 +1,182 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "share-by-two-digits",
+  "title": "Divide by a two-digit number",
+  "summary": "Guess, take away large parts, and check.",
+  "skills": ["math.place-value.divide-two-digits"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-times",
+        "type": "numeric",
+        "skills": ["math.place-value.multiply-columns"],
+        "prompt": "What is 215 × 32?",
+        "answer": 6880,
+        "hints": [
+          {
+            "text": "What does the 3 in 32 stand for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "215 × 2 = 430. 215 × 30 = 6,450. 430 + 6,450 = 6,880.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 1075,
+            "feedback": "Your second row is 215 × 3. But the 3 stands for 30."
+          },
+          {
+            "answer": 6450,
+            "feedback": "That is only 215 × 30. Add 215 × 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Rows of 34",
+      "body": "There are 782 chairs for a concert. Each row has 34 chairs. How many rows will there be? Not many people know the 34 times table by heart. You do not need it."
+    },
+    {
+      "id": "guess",
+      "type": "text",
+      "title": "Start with an easy number",
+      "body": "Guess first. Make 34 an easy number: 30. 30 × 20 = 600, and 30 × 30 = 900. 782 lies between them. So there are 20 and some more rows."
+    },
+    {
+      "id": "parts",
+      "type": "image",
+      "title": "Take away large parts",
+      "image": {
+        "src": "media/rows-of-34.svg",
+        "alt": "A box 34 high. The first part is 20 rows wide, with 680. The second is 3 rows wide, with 102. Below: 680 + 102 = 782."
+      },
+      "body": "Take away 20 rows: 34 × 20 = 680. 782 − 680 = 102 chairs are left. 3 more rows take 34 × 3 = 102. Now nothing is left. So there are 20 + 3 = 23 rows. In the picture, each row of 34 chairs goes from top to bottom."
+    },
+    {
+      "id": "helpers",
+      "type": "text",
+      "title": "A list of helpers",
+      "body": "A short list helps. For 34 you can write: 1 row is 34, 2 rows are 68, 5 rows are 170, 10 rows are 340. If your part is too large to take away, use a smaller one. If you could still take away one more row, do it."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "2,000 tickets go into boxes of 48. How many boxes are full, and how many tickets are left?",
+      "work": [
+        "Guess: 50 × 40 = 2,000. So it is about 40 boxes.",
+        "48 × 40 = 1,920. 2,000 − 1,920 = 80 are left.",
+        "One more box: 80 − 48 = 32 are left. 32 is less than 48, so stop.",
+        "Check: 48 × 41 = 1,968, and 1,968 + 32 = 2,000."
+      ],
+      "answer": "41 boxes are full, and 32 tickets are left."
+    },
+    {
+      "id": "try-divide",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "photo-pages",
+        "type": "numeric",
+        "skills": ["math.place-value.divide-two-digits"],
+        "prompt": "A club has 1,152 photos. 36 photos fit into one album. How many albums does the club need?",
+        "answer": 32,
+        "hints": [
+          {
+            "text": "What is 36 × 30? How many photos are left then?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "36 × 30 = 1,080. 1,152 − 1,080 = 72. 36 × 2 = 72. 30 + 2 = 32.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "30 albums take 1,080 photos. 72 are left."
+          },
+          {
+            "answer": 302,
+            "feedback": "36 × 300 is more than 10,000. Add 30 and 2."
+          },
+          {
+            "answer": 31,
+            "feedback": "31 albums take 1,116 photos. 36 are left, just enough for one more."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "by-twenty",
+          "type": "numeric",
+          "skills": ["math.place-value.divide-two-digits"],
+          "prompt": "480 cups go into boxes of 20. How many boxes is that?",
+          "answer": 24,
+          "hints": [
+            {
+              "text": "How many cups are in 20 boxes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "20 × 20 = 400. 80 cups are left. 20 × 4 = 80. 20 + 4 = 24.",
+          "difficulty": -0.5,
+          "mistakes": [
+            {
+              "answer": 240,
+              "feedback": "That is 480 ÷ 2. The boxes hold 20 cups, so there are fewer."
+            },
+            {
+              "answer": 20,
+              "feedback": "20 boxes take 400 cups. 80 cups are left."
+            }
+          ]
+        },
+        {
+          "id": "all-the-rolls",
+          "type": "numeric",
+          "skills": ["math.place-value.divide-two-digits"],
+          "prompt": "A bakery has 1,000 rolls. 24 rolls fit on one tray. How many trays does it need for **all** the rolls?",
+          "answer": 42,
+          "hints": [
+            {
+              "text": "What happens to the rolls that are left?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "24 × 40 = 960. 40 are left. One more tray takes 24, and 16 are left. Those need a tray, too. So 41 + 1 = 42.",
+          "difficulty": 0.5,
+          "mistakes": [
+            {
+              "answer": 41,
+              "feedback": "41 trays are full. Where do the last 16 rolls go?"
+            },
+            {
+              "answer": 40,
+              "feedback": "40 trays take 960 rolls. 40 rolls are left."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You divide by 34, and 40 are left. How do you know that you are not done yet?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you use all of this in stories with liters, meters and pounds."
+    }
+  ]
+}

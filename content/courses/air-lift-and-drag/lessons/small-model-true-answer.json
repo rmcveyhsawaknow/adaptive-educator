@@ -1,0 +1,369 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "small-model-true-answer",
+  "title": "Small model, true answer",
+  "summary": "Choose the test of a model so that it tells the truth about the full size.",
+  "skills": ["engineering.fluids.model-testing"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-glide",
+        "type": "numeric",
+        "skills": ["engineering.fluids.lift-stall"],
+        "prompt": "A glider has 40 times as much lift as drag. It wants to reach an airfield 30 km away in still air, and arrive there 250 m above the ground. How high must it be now, in meters above the ground of the airfield?",
+        "answer": 1000,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "How much height does it need for the way?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$30{,}000 \\div 40 = 750$ m, plus 250 m.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 750,
+            "feedback": "It should still have 250 m when it arrives."
+          },
+          {
+            "answer": 1200,
+            "feedback": "Divide the way by the ratio."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A truck on a table",
+      "body": "You want to know the drag of a truck that does not exist yet. A small model costs little, and fits into a tunnel. So you blow at it with 25 m/s, just as fast as the truck will drive. The numbers look fine. But are they *true*?"
+    },
+    {
+      "id": "scale-pic",
+      "type": "image",
+      "title": "Same shape, same Re",
+      "image": {
+        "src": "media/one-to-ten.svg",
+        "alt": "A truck 4 m high drives at 25 m/s. Beside it, a model at a scale of 1:10 stands in a wind tunnel. Its speed is not known yet."
+      },
+      "body": "You know from the ball that $c_D$ can depend on the Reynolds number. So this is the rule of model tests: if the shape is the same, and the **Reynolds number** is the same, then the flow is the same, and so is $c_D$. The model is a tenth of the size. So in the same air, it needs *ten times* the speed.",
+      "sources": ["crisis", "conflict"]
+    },
+    {
+      "id": "match",
+      "type": "math",
+      "title": "How fast must the wind be?",
+      "tex": "v_m = v \\cdot \\frac{d}{d_m} \\cdot \\frac{\\nu_m}{\\nu}",
+      "spoken": "v m equals v times d over d m times nu m over nu.",
+      "body": "The small m stands for the model. $d/d_m$ says how many times smaller the model is. The last fraction is 1 if both are in the same air."
+    },
+    {
+      "id": "water-worked",
+      "type": "example",
+      "problem": "A car of 4 m drives at 20 m/s. Its model at 1:4 is tested under *water*, which has a $\\nu$ of $1.0 \\times 10^{-6}$ m²/s. Air has $1.5 \\times 10^{-5}$ m²/s. How fast must the water flow?",
+      "work": [
+        "In air, the model would need $20 \\times 4 = 80$ m/s.",
+        "$\\nu_m \\div \\nu = 1.0 \\div 15 = 0.067$.",
+        "$80 \\times 0.067 = 5.3$ m/s."
+      ],
+      "answer": "5.3 m/s. A car in a water channel sounds odd, but the flow is the same."
+    },
+    {
+      "id": "try-match",
+      "type": "check",
+      "title": "Match the flow",
+      "item": {
+        "id": "match-car",
+        "type": "numeric",
+        "skills": ["engineering.fluids.model-testing"],
+        "prompt": "A car will drive at 32 m/s. You test a model at 1:5 in the same kind of air. Which speed gives the same $Re$, in m/s?",
+        "answer": 160,
+        "unit": "m/s",
+        "hints": [
+          {
+            "text": "$v$ times $d$ must stay the same.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The model is 5 times smaller, so it needs 5 times the speed.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 6.4,
+            "feedback": "A smaller model needs *more* speed."
+          },
+          {
+            "answer": 32,
+            "feedback": "Then $Re$ would be 5 times too small."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "match-re",
+          "type": "numeric",
+          "skills": ["engineering.fluids.model-testing"],
+          "prompt": "A model at 1:4 stands in the same air, at the same speed as the real body. The real body has a $Re$ of 6.0 million. How large is that of the model, in millions?",
+          "answer": 1.5,
+          "hints": [
+            {
+              "text": "Which part of the formula has changed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$Re$ grows with the size. $6.0 \\div 4 = 1.5$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 24,
+              "feedback": "The model is smaller, so its $Re$ is smaller."
+            },
+            {
+              "answer": 6,
+              "feedback": "The size has changed."
+            }
+          ]
+        },
+        {
+          "id": "match-pressure",
+          "type": "numeric",
+          "skills": ["engineering.fluids.model-testing"],
+          "prompt": "A tunnel can put its air under 8 times the normal pressure. This makes $\\nu$ 8 times smaller. A model at 1:20 should have the same $Re$ as the real body at 30 m/s in normal air. How fast must the wind be, in m/s?",
+          "answer": 75,
+          "unit": "m/s",
+          "hints": [
+            {
+              "text": "What do the small size and the small $\\nu$ do to the speed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$30 \\times 20 \\div 8 = 75$ m/s.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 600,
+              "feedback": "You left out the pressure."
+            },
+            {
+              "answer": 4800,
+              "feedback": "A smaller $\\nu$ needs *less* speed."
+            },
+            {
+              "answer": 12,
+              "feedback": "The model is smaller, so it needs more speed for that."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sound",
+      "type": "text",
+      "title": "Too fast to be true",
+      "body": "Now there is a trap. Take a plane that flies at 240 m/s, and a model at 1:20. It would need 4,800 m/s, or 14 times the speed of sound. Close to the speed of sound, air is squeezed together, and the flow changes completely. So the **Mach number** must fit as well: speed divided by the speed of sound. In normal air, you cannot have both.",
+      "sources": ["conflict"]
+    },
+    {
+      "id": "cold",
+      "type": "text",
+      "title": "Change the air",
+      "body": "One way out is to change the air. NASA’s National Transonic Facility blows very cold nitrogen under high pressure. This gas is much denser and flows more easily. So a small model gets the Reynolds number *and* the Mach number of a real airliner.",
+      "sources": ["ntf", "conflict"]
+    },
+    {
+      "id": "try-mach",
+      "type": "check",
+      "title": "Both at once",
+      "item": {
+        "id": "mach-choice",
+        "type": "choice",
+        "skills": ["engineering.fluids.model-testing"],
+        "prompt": "A model at 1:12 of an airliner, which flies at 0.8 times the speed of sound, needs the right $Re$ and the right Mach number. What helps?",
+        "options": [
+          {
+            "id": "a",
+            "text": "blow 12 times as fast",
+            "feedback": "Then the flow is far beyond the speed of sound."
+          },
+          {
+            "id": "b",
+            "text": "use cold nitrogen under pressure"
+          },
+          {
+            "id": "c",
+            "text": "make the model even smaller than now",
+            "feedback": "Then its $Re$ falls further."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which quantity can you change, if size and speed are fixed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Cold gas under pressure is denser, so $\\nu$ is small. The speed can stay below that of sound.",
+        "difficulty": 3.2,
+        "sources": ["ntf"]
+      },
+      "others": [
+        {
+          "id": "mach-number",
+          "type": "numeric",
+          "skills": ["engineering.fluids.model-testing"],
+          "prompt": "The speed of sound is 340 m/s. A tunnel blows at 85 m/s. How large is the Mach number?",
+          "answer": 0.25,
+          "hints": [
+            {
+              "text": "Divide the speed by that of sound.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$85 \\div 340 = 0.25$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "Divide the other way around."
+            },
+            {
+              "answer": 255,
+              "feedback": "Divide. Do not subtract."
+            }
+          ]
+        },
+        {
+          "id": "mach-cold",
+          "type": "numeric",
+          "skills": ["engineering.fluids.model-testing"],
+          "prompt": "In a cold tunnel, the gas is 4 times as dense, and its viscosity $\\mu$ is 0.4 times that of normal air. At the same Mach number, it blows at 0.6 times the speed. How many times larger is $Re = \\rho v d / \\mu$ for the same model?",
+          "answer": 6,
+          "hints": [
+            {
+              "text": "Put each change into the formula.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$4 \\times 0.6 \\div 0.4 = 6$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "The speed is lower as well."
+            },
+            {
+              "answer": 0.96,
+              "feedback": "A smaller $\\mu$ makes $Re$ larger. Divide by it."
+            },
+            {
+              "answer": 2.4,
+              "feedback": "The viscosity changes as well."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "handover",
+      "type": "text",
+      "title": "When it does not fit",
+      "body": "Often, no tunnel can reach the full $Re$. Then you measure at several speeds, and watch $c_D$. If it stops changing, that is a good sign, but no proof. The ball showed that $c_D$ can still jump later. So say in your report at which $Re$ you measured. And if someone’s life depends on it, test at full size before you trust it."
+    },
+    {
+      "id": "try-full",
+      "type": "check",
+      "title": "From the balance to the coefficient",
+      "item": {
+        "id": "full-posts",
+        "type": "numeric",
+        "skills": ["engineering.fluids.model-testing"],
+        "prompt": "A model with a front area of 0.04 m² stands on posts. At 50 m/s, the balance shows 24 N. Without the model, the posts alone give 3 N. How large is the $c_D$ of the model, in air of 1.2 kg/m³?",
+        "answer": 0.35,
+        "hints": [
+          {
+            "text": "What does the balance feel, apart from the model?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$24 - 3 = 21$ N. $q = 1{,}500$ Pa. $21 \\div (1{,}500 \\times 0.04) = 0.35$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 0.4,
+            "feedback": "Take away the drag of the posts."
+          },
+          {
+            "answer": 0.45,
+            "feedback": "Take the drag of the posts away. Do not add it."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "full-area",
+          "type": "numeric",
+          "skills": ["engineering.fluids.model-testing"],
+          "prompt": "A model at 1:10 has a front area of 0.08 m². How large is that of the real body, in m²?",
+          "answer": 8,
+          "unit": "m²",
+          "hints": [
+            {
+              "text": "The area grows in two directions.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Ten times as wide *and* ten times as high: $0.08 \\times 100 = 8$ m².",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 0.8,
+              "feedback": "It is ten times as wide *and* ten times as high."
+            },
+            {
+              "answer": 80,
+              "feedback": "This would be for a volume."
+            }
+          ]
+        },
+        {
+          "id": "full-truck",
+          "type": "numeric",
+          "skills": ["engineering.fluids.model-testing"],
+          "prompt": "A truck model at 1:10 has a front area of 0.1 m². At 40 m/s, its drag is 57.6 N. Assume that $c_D$ also holds for the truck. How large is the drag on the real truck at 25 m/s, in N? The air has 1.2 kg/m³.",
+          "answer": 2250,
+          "unit": "N",
+          "hints": [
+            {
+              "text": "First find $c_D$ from the model. Then use the size and the speed of the truck.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$c_D = 57.6 \\div (960 \\times 0.1) = 0.6$. The truck has 10 m², and $q$ is 375 Pa. $0.6 \\times 375 \\times 10 = 2{,}250$ N.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 225,
+              "feedback": "The area grows with the *square* of the scale."
+            },
+            {
+              "answer": 5760,
+              "feedback": "The truck has a lower speed than the wind in the tunnel."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Wind on the wire”. Your work for the power station."
+    }
+  ]
+}

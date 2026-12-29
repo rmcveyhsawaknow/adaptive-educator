@@ -1,7 +1,7 @@
 # Review of How computers follow orders
 
 - Verdict: passed
-- Fingerprint: 41d6e91b6072356d
+- Fingerprint: 27f5fe76b8723587
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -32,4 +32,4 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
+- 2026-12-29: The test now needs at least one right answer in each skill. New: a question with two right programs, which were both followed on the grid. “Think about it” now shows a model answer in several lessons. Every lesson and the test were played to the end in 3D, and in flat view with the keyboard. The labs did not change. Every new number and answer was worked out again. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/258#issuecomment-8174183970).

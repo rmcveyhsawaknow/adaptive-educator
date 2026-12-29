@@ -1,7 +1,7 @@
 # Review of Big numbers
 
 - Verdict: passed
-- Fingerprint: 21323188da37dad2
+- Fingerprint: 69adffb5a16e5e5d
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: The test now needs at least one right answer in each skill. New: a question with two right answers, one on what is left over, and model answers. In the lab “The school store” the flats and rods can now be shared in any order, and a last look sends the learner back when a room lost its share. That was tried, and the lab was played by giving out one rod at a time. Every new number and answer was worked out again. Every lesson, the lab and the test were played to the end in 3D, and in flat view with the keyboard. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/239#issuecomment-8173198999).

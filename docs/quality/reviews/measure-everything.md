@@ -1,7 +1,7 @@
 # Review of Time, mass and units
 
 - Verdict: passed
-- Fingerprint: 40b8a54b66de7a3a
+- Fingerprint: 489351aa256053bf
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -42,3 +42,4 @@
   - The numbers are right: 60 ticks are 1 minute, 30 are half a minute, 15 are a quarter, and the minute hand needs an hour to go around.
   - The whole course was played again in 3D, and in flat view with the keyboard only. All three labs and the task were finished. The clock scene was looked at in 3D.
   - Both new sources back what the course says about the clock. See the [review of the model](models/pendulum-clock.md). The other sources were not opened again, because nothing that cites them changed.
+- 2026-12-29: The test now needs at least one right answer in each skill. New: a question with two right answers on 2 meters. “Think about it” now shows a model answer in several lessons. Every lesson and the test were played to the end in 3D, and in flat view with the keyboard. The labs did not change. Every new number and answer was worked out again. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/216#issuecomment-8174176568).

@@ -1,0 +1,253 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-push-of-the-air",
+  "title": "The push of the air",
+  "summary": "Find the drag on a body, and the power that it takes to push through the air.",
+  "skills": ["engineering.fluids.flow-around-bodies"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Light, but strong",
+      "body": "You walk through air all day, and hardly notice it. But at highway speed, a car spends most of its strength on pushing air aside. And in a storm, the same air can topple a truck. How can something so light push so hard?"
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course can do",
+      "body": "This course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs. It is no flight training, either."
+    },
+    {
+      "id": "dynamic",
+      "type": "math",
+      "title": "The pressure of the wind",
+      "tex": "q = \\tfrac{1}{2} \\rho v^2",
+      "spoken": "q equals one half rho v squared.",
+      "body": "You know this from “Fluids at rest and in motion”. Where moving air is stopped, its pressure rises by $q$, the **dynamic pressure**. Air has a density $\\rho$ (say “rho”) of about 1.2 kg/m³. At 10 m/s, $q$ is only 60 Pa. At 40 m/s, it is 960 Pa.",
+      "sources": ["lift"]
+    },
+    {
+      "id": "drag",
+      "type": "math",
+      "title": "From pressure to force",
+      "tex": "F_D = c_D \\cdot q \\cdot A",
+      "spoken": "F D equals c D times q times A.",
+      "body": "**Drag** is the force of the air along the direction of the wind. $A$ is the area that the wind sees from the front. The **drag coefficient** $c_D$ holds all that depends on the shape. For most shapes, no one can calculate it exactly, so it is measured. A flat plate has about 1.3, and a thin wing less than 0.1.",
+      "sources": ["shapes"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A cyclist rides at 8 m/s in still air. $c_D$ is 1.0, and the area is 0.5 m². How large is the drag?",
+      "work": [
+        "$q = 0.5 \\times 1.2 \\times 8^2 = 38.4$ Pa.",
+        "$F_D = 1.0 \\times 38.4 \\times 0.5 = 19.2$ N."
+      ],
+      "answer": "19 N, like holding up 2 liters of water. (The $c_D$ is a typical value.)"
+    },
+    {
+      "id": "try-drag",
+      "type": "check",
+      "title": "How hard does it push?",
+      "item": {
+        "id": "drag-van",
+        "type": "numeric",
+        "skills": ["engineering.fluids.flow-around-bodies"],
+        "prompt": "A van drives at 25 m/s in still air. Its $c_D$ is 0.4, and its area is 4 m². The air has 1.2 kg/m³. How large is the drag, in N?",
+        "answer": 600,
+        "unit": "N",
+        "hints": [
+          {
+            "text": "First find the dynamic pressure.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$q = 0.6 \\times 625 = 375$ Pa. $0.4 \\times 375 \\times 4 = 600$ N.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 1200,
+            "feedback": "Do not forget the one half in $q$."
+          },
+          {
+            "answer": 24,
+            "feedback": "Square the speed."
+          },
+          {
+            "answer": 1500,
+            "feedback": "You left out the drag coefficient."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "drag-pressure",
+          "type": "numeric",
+          "skills": ["engineering.fluids.flow-around-bodies"],
+          "prompt": "The wind blows at 20 m/s, and the air has 1.2 kg/m³. How large is the dynamic pressure, in Pa?",
+          "answer": 240,
+          "unit": "Pa",
+          "hints": [
+            {
+              "text": "Square the speed first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.5 \\times 1.2 \\times 400 = 240$ Pa.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 480,
+              "feedback": "Do not forget the one half."
+            },
+            {
+              "answer": 12,
+              "feedback": "Square the speed."
+            }
+          ]
+        },
+        {
+          "id": "drag-speed",
+          "type": "numeric",
+          "skills": ["engineering.fluids.flow-around-bodies"],
+          "prompt": "The drag on a van is 400 N at 20 m/s. At which speed is it 900 N, in m/s?",
+          "answer": 30,
+          "unit": "m/s",
+          "hints": [
+            {
+              "text": "How many times larger is the force? What does that say about the speed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$900 \\div 400 = 2.25$. Drag grows with the square of the speed, so the speed grows by $\\sqrt{2.25} = 1.5$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 45,
+              "feedback": "Drag grows with the *square* of the speed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-pic",
+      "type": "image",
+      "title": "The price of speed",
+      "image": {
+        "src": "media/cube.svg",
+        "alt": "The power that a van needs against the air. At 20 m/s it is 7.7 kW. At 39 m/s, almost twice the speed, it is 57 kW, over seven times as much."
+      },
+      "body": "Force times speed is **power**: $P = F_D \\cdot v$. The force already grows with $v^2$, so the power grows with $v^3$. Twice the speed takes eight times the power. The same rule works for wind turbines. Wind that is twice as fast carries eight times the power.",
+      "sources": ["cube"]
+    },
+    {
+      "id": "try-power",
+      "type": "check",
+      "title": "What does speed cost?",
+      "item": {
+        "id": "power-cube",
+        "type": "numeric",
+        "skills": ["engineering.fluids.flow-around-bodies"],
+        "prompt": "At 20 m/s, a van needs 8 kW against the air. How many kilowatts does it need at 30 m/s?",
+        "answer": 27,
+        "unit": "kW",
+        "hints": [
+          {
+            "text": "How does power grow with speed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The speed is 1.5 times as large. $1.5^3 = 3.375$, and $8 \\times 3.375 = 27$ kW.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 18,
+            "feedback": "This is how the *force* grows. Power also has the speed in it."
+          },
+          {
+            "answer": 12,
+            "feedback": "Power grows with the cube of the speed."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "power-force",
+          "type": "numeric",
+          "skills": ["engineering.fluids.flow-around-bodies"],
+          "prompt": "A van pushes against a drag of 500 N at 24 m/s. How many kilowatts does this take?",
+          "answer": 12,
+          "unit": "kW",
+          "hints": [
+            {
+              "text": "Power is force times speed.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$500 \\times 24 = 12{,}000$ W.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 20.8,
+              "feedback": "Multiply. Do not divide."
+            },
+            {
+              "answer": 21,
+              "feedback": "Multiply. Do not divide."
+            },
+            {
+              "answer": 12000,
+              "feedback": "This is in watts."
+            }
+          ]
+        },
+        {
+          "id": "power-trip",
+          "type": "numeric",
+          "skills": ["engineering.fluids.flow-around-bodies"],
+          "prompt": "A truck slows down from 30 to 27 m/s. By how many percent does the energy fall that drag takes *for each kilometer*?",
+          "answer": 19,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Energy is force times distance. How does the force change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Energy is force times distance. The distance is the same, and the force falls to $0.9^2 = 0.81$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "This is by how much the speed falls. The force depends on its square."
+            },
+            {
+              "answer": 27.1,
+              "feedback": "This is for the power. But the truck also takes longer."
+            },
+            {
+              "answer": 27,
+              "feedback": "This is for the power. But the truck also takes longer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "truck-text",
+      "type": "text",
+      "title": "On the highway",
+      "body": "This matters. The Department of Energy counted where the energy of a large truck goes. On an interstate highway, 15 to 22% of the energy in its fuel is lost to the air. In a city, it is only 4 to 10%. And the air counts, not the road: with a headwind of 5 m/s, a car at 25 m/s feels 30 m/s.",
+      "sources": ["truck"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What happens behind”. The front of a body matters less than you think."
+    }
+  ]
+}

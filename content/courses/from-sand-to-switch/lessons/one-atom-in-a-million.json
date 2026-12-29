@@ -1,0 +1,266 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-atom-in-a-million",
+  "title": "One atom in a million",
+  "summary": "Explain how a few foreign atoms turn silicon into a conductor, and count its free electrons.",
+  "skills": ["engineering.electrical.semiconductors"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Neither copper nor glass",
+      "body": "Copper always conducts. Glass never does. Neither of them can make a decision. A chip needs a material that does *both*, and that you can turn from one to the other. It is made from sand. How does a gray crystal learn to obey?"
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course can do",
+      "body": "This course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs."
+    },
+    {
+      "id": "pure",
+      "type": "text",
+      "title": "All electrons are busy",
+      "body": "Silicon has four outer electrons. In a crystal, each atom shares them with its four neighbors. So every electron is held in a bond, and almost none can wander. At room temperature, heat shakes a few loose. Still, there is only one free electron for some 3 million million atoms. Pure silicon hardly conducts.",
+      "sources": ["doping", "silicon"]
+    },
+    {
+      "id": "guests-pic",
+      "type": "image",
+      "title": "Invite a guest",
+      "image": {
+        "src": "media/two-guests.svg",
+        "alt": "Two crystals of silicon. On the left, a phosphorus atom brings an electron too many. In the right one, a bond of a boron atom lacks one."
+      },
+      "body": "Now swap very few atoms. This is called **doping**. *Phosphorus* has five outer electrons. Four go into bonds, and the fifth is free. The silicon is now **n-type**. *Boron* has only three. One bond lacks an electron. This gap is a **hole**. A neighbor can jump into it, and then the gap is where the neighbor was. So holes wander, too, as if they were positive charges. This silicon is **p-type**.",
+      "sources": ["doping"]
+    },
+    {
+      "id": "count",
+      "type": "math",
+      "title": "Count the free electrons",
+      "tex": "n \\approx N_D",
+      "spoken": "n is about N D.",
+      "body": "In n-type silicon, there are about as many free electrons $n$ as guests $N_D$ (the D stands for *donors*). For scale: 1 cm³ of silicon has $5 \\times 10^{22}$ atoms. At room temperature, pure silicon has $1.5 \\times 10^{10}$ free electrons in each cubic centimeter.",
+      "sources": ["silicon"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "One in every 10 million atoms of a crystal is phosphorus. By how much does this raise the number of free electrons?",
+      "work": [
+        "$5 \\times 10^{22} \\div 10^7 = 5 \\times 10^{15}$ phosphorus atoms in 1 cm³. Each one gives a free electron.",
+        "$5 \\times 10^{15} \\div 1.5 \\times 10^{10} = 333{,}000$."
+      ],
+      "answer": "More than 300,000 times as many, from one guest in 10 million."
+    },
+    {
+      "id": "try-count",
+      "type": "check",
+      "title": "How much does it help?",
+      "item": {
+        "id": "count-arsenic",
+        "type": "numeric",
+        "skills": ["engineering.electrical.semiconductors"],
+        "prompt": "One in every 2 million atoms of a crystal is arsenic, which has five outer electrons. How many *million* times as many free electrons as pure silicon does it have? Round to one decimal place.",
+        "answer": 1.7,
+        "hints": [
+          {
+            "text": "First find how many arsenic atoms are in 1 cm³.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$5 \\times 10^{22} \\div 2 \\times 10^6 = 2.5 \\times 10^{16}$. Divided by $1.5 \\times 10^{10}$, this is 1.7 million.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 6.7,
+            "feedback": "One in 2 million: divide by 2 million, do not multiply by 2."
+          },
+          {
+            "answer": 3.3,
+            "feedback": "This is for one guest in a million."
+          }
+        ],
+        "tolerance": 0.05
+      },
+      "others": [
+        {
+          "id": "type-gallium",
+          "type": "choice",
+          "skills": ["engineering.electrical.semiconductors"],
+          "prompt": "Gallium has three outer electrons. What do you get if you put a little of it into silicon?",
+          "options": [
+            {
+              "id": "a",
+              "text": "p-type, with holes"
+            },
+            {
+              "id": "b",
+              "text": "n-type, with free electrons",
+              "feedback": "For this, the guest needs *more* than four outer electrons."
+            },
+            {
+              "id": "c",
+              "text": "pure silicon, as before",
+              "feedback": "Even a few guests change it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is there one electron too many, or one missing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Three electrons fill three bonds. The fourth bond lacks one, and that is a hole.",
+          "difficulty": 2.7,
+          "sources": ["doping"]
+        },
+        {
+          "id": "both-guests",
+          "type": "numeric",
+          "skills": ["engineering.electrical.semiconductors"],
+          "prompt": "A piece of p-type silicon has $1 \\times 10^{16}$ boron atoms in 1 cm³. Now $4 \\times 10^{16}$ phosphorus atoms are added. Free electrons fall into the holes until one kind is used up. How many times $10^{16}$ free electrons remain?",
+          "answer": 3,
+          "hints": [
+            {
+              "text": "How many electrons does it take to fill all holes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$4 - 1 = 3$. The silicon is n-type now. This is how one region of a chip is turned from p-type into n-type.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "Electrons and holes cancel each other. Do not add them."
+            },
+            {
+              "answer": 4,
+              "feedback": "Some of these electrons fill the holes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat",
+      "type": "text",
+      "title": "Warm it up",
+      "body": "Heat does more to silicon than to copper. In a hot wire, atoms shake and get in the way, so copper conducts *worse*. In pure silicon, heat shakes electrons out of their bonds. So it conducts far *better*. A thermometer can use this.",
+      "sources": ["warm", "silicon"]
+    },
+    {
+      "id": "try-heat",
+      "type": "check",
+      "title": "Copper or silicon?",
+      "item": {
+        "id": "heat-choice",
+        "type": "choice",
+        "skills": ["engineering.electrical.semiconductors"],
+        "prompt": "You warm up a copper wire and a piece of pure silicon. What happens to the resistance?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It rises in both, and by the same amount.",
+            "feedback": "In silicon, heat sets many more electrons free."
+          },
+          {
+            "id": "b",
+            "text": "It rises in copper and falls in silicon."
+          },
+          {
+            "id": "c",
+            "text": "It falls in both.",
+            "feedback": "Copper has all of its free electrons already. Heat only makes their way harder."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does heat do to the *number* of free electrons in each?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Copper has plenty of free electrons, and heat gets in their way. Silicon has few, and heat makes more.",
+        "difficulty": 3.2,
+        "sources": ["warm"]
+      },
+      "others": [
+        {
+          "id": "heat-easy",
+          "type": "choice",
+          "skills": ["engineering.electrical.semiconductors"],
+          "prompt": "Why does pure silicon conduct so badly at room temperature?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Its atoms have no electrons.",
+              "feedback": "Each atom has plenty. But are they free?"
+            },
+            {
+              "id": "b",
+              "text": "Its electrons are too heavy.",
+              "feedback": "They are the same electrons as in copper."
+            },
+            {
+              "id": "c",
+              "text": "Its electrons are bound."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where are the four outer electrons?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Four electrons of each atom sit in bonds with the neighbors.",
+          "difficulty": 2.7,
+          "sources": ["doping"]
+        },
+        {
+          "id": "heat-doped",
+          "type": "choice",
+          "skills": ["engineering.electrical.semiconductors"],
+          "prompt": "A crystal has 1 phosphorus atom in 5 million. You warm it from 20 to 40 °C, and heat sets a few times more electrons free in the silicon itself. How does the total of free electrons change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "hardly at all"
+            },
+            {
+              "id": "b",
+              "text": "It is a few times larger.",
+              "feedback": "That is true for pure silicon. Here the guests give far more than the heat does."
+            },
+            {
+              "id": "c",
+              "text": "It falls to zero.",
+              "feedback": "Heat sets electrons free. It does not bind them."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which gives more free electrons here: the guests, or the heat?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The guests give $10^{16}$ in each cubic centimeter. Heat gives some $10^{10}$ or $10^{11}$. So doping makes silicon reliable.",
+          "difficulty": 3.7,
+          "sources": ["silicon"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A one-way street”. What happens where n-type and p-type silicon meet?"
+    }
+  ]
+}
