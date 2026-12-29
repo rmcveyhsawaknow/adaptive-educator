@@ -1,6 +1,6 @@
 # Review of Start to code
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: 1f89f6d7bccf710a
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
@@ -9,7 +9,7 @@
 ## Points
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All nine pages were read: five of the Python documentation, two of Harper College on flowcharts and pseudocode, NASA on the Mars Climate Orbiter, and the U.S. Naval Observatory on leap years. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/280#issuecomment-8170517082)
-- [x] Every answer, wrong option, number and lab range was worked out again
+- [ ] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. MS-ALG-PS-01 to MS-ALG-PS-03, MS-PRO-PD-12, MS-PRO-VD-16, MS-PRO-RD-17 and MS-PRO-TR-19
 - [x] Reading level, text length and new words fit the age band. Grade 0.5 to 2.2 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
@@ -32,4 +32,4 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
+- 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#986](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/986). They have to be fixed and checked before the course can pass again.

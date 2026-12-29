@@ -1,0 +1,198 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "round-decimals",
+  "title": "Round after the point",
+  "summary": "Round decimals to the nearest whole, tenth or hundredth.",
+  "skills": ["math.place-value.round-decimals"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-shift",
+        "type": "numeric",
+        "skills": ["math.place-value.powers-of-ten"],
+        "prompt": "What is 0.3 × $10^{2}$?",
+        "answer": 30,
+        "hints": [
+          {
+            "text": "Which place is the 3 in? Move it two places to the left.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The 3 moves two places to the left: from tenths to tens.",
+        "difficulty": -0.5,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "The 3 moved one place. The exponent is 2."
+          },
+          {
+            "answer": 300,
+            "feedback": "The 3 moved three places. The exponent is 2."
+          },
+          {
+            "answer": 6,
+            "feedback": "The 2 is an exponent. It stands for 10 × 10."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A short label",
+      "body": "Some mangoes are on a scale. It shows 2.368 kilograms. The label has room for only two digits after the point. What should it say?"
+    },
+    {
+      "id": "line",
+      "type": "image",
+      "title": "Which one is nearer?",
+      "image": {
+        "src": "media/between-hundredths.svg",
+        "alt": "A number line from 2.36 to 2.37 with ten steps. The middle is 2.365. A dot at 2.368 is past the middle, near 2.37."
+      },
+      "body": "Two digits after the point are hundredths. So 2.368 lies between 2.36 and 2.37. The middle is 2.365. 2.368 is past the middle. It is nearer to 2.37."
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "title": "Look one place to the right",
+      "body": "You do not need to draw the line each time. Find the place you round to. Then look at **one digit** only: the next one to the right.\n\n- 0, 1, 2, 3 or 4: the digit stays.\n\n- 5, 6, 7, 8 or 9: the digit goes up by 1.\n\nA number exactly in the middle goes up, too. People have agreed on that."
+    },
+    {
+      "id": "once",
+      "type": "text",
+      "title": "Round only once",
+      "body": "Always start from the first number. Take 6.348 and round it to the nearest tenth. The next digit is 4, so it is 6.3. If you make it 6.35 first, you end at 6.4. That is wrong."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Round 14.953 to the nearest tenth.",
+      "work": [
+        "The tenths digit is 9. The next digit is 5. So the 9 goes up by 1.",
+        "10 tenths make one whole. So 14 turns into 15, and there are 0 tenths."
+      ],
+      "answer": "14.953 rounds to 15.0. The 0 shows that you rounded to a tenth."
+    },
+    {
+      "id": "try-round",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "round-to-46",
+        "type": "multi",
+        "skills": ["math.place-value.round-decimals"],
+        "prompt": "Which numbers round to 4.6, to the nearest tenth? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "4.55"
+          },
+          {
+            "id": "b",
+            "text": "4.65",
+            "feedback": "The next digit is 5. So the 6 goes up, to 4.7."
+          },
+          {
+            "id": "c",
+            "text": "4.648"
+          },
+          {
+            "id": "d",
+            "text": "4.549",
+            "feedback": "The next digit is 4. So it rounds to 4.5."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Look only at the hundredths digit.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4.55 is in the middle and goes up to 4.6. 4.648 has a 4 after the 6, so the 6 stays.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "nearest-whole",
+          "type": "numeric",
+          "skills": ["math.place-value.round-decimals"],
+          "prompt": "Round 3.62 to the nearest whole number.",
+          "answer": 4,
+          "hints": [
+            {
+              "text": "Look at the tenths digit.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The next digit after the ones is 6. So the 3 goes up to 4.",
+          "difficulty": -0.5,
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "The tenths digit is 6. So the 3 goes up."
+            },
+            {
+              "answer": 3.6,
+              "feedback": "That is the nearest tenth. Which whole number is nearest?"
+            }
+          ]
+        },
+        {
+          "id": "nines",
+          "type": "numeric",
+          "skills": ["math.place-value.round-decimals"],
+          "prompt": "Round 9.996 to the nearest hundredth.",
+          "answer": 10,
+          "hints": [
+            {
+              "text": "9 hundredths and 1 more make 10 hundredths. What do you do with those?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The next digit is 6, so 9 hundredths go up to 10 hundredths. That is 1 tenth. Then there are 10 tenths, which make one whole. It is 10.00.",
+          "difficulty": 0.5,
+          "mistakes": [
+            {
+              "answer": 9.99,
+              "feedback": "The thousandths digit is 6. So it goes up."
+            },
+            {
+              "answer": 9,
+              "feedback": "10 tenths make a whole. Add it to the 9."
+            },
+            {
+              "answer": 9.9,
+              "feedback": "Look at the hundredths. One more makes 10 hundredths. That is a new tenth."
+            },
+            {
+              "answer": 9.1,
+              "feedback": "10 hundredths make 1 more tenth. 9 tenths and 1 tenth make a whole."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A number rounds to 5.0, to the nearest tenth. Could it be less than 5? How do you know?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you multiply numbers with three or more digits, in two short rows."
+    }
+  ]
+}

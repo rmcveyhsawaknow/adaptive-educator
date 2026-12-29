@@ -1,0 +1,170 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "line-it-up",
+  "title": "Line it up",
+  "summary": "Add and take away large numbers in columns.",
+  "skills": ["math.place-value.add-sub-large"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two days of music",
+      "body": "On Saturday, 48,675 people came to a music festival. On Sunday, 27,348 people came. How many came in all? You could add in parts in your head. But with five digits, it is easy to lose one."
+    },
+    {
+      "id": "columns",
+      "type": "image",
+      "title": "Ones under ones",
+      "image": {
+        "src": "media/add-columns.svg",
+        "alt": "48,675 and 27,348 in columns, ones under ones. Small 1s above the tens, hundreds, thousands and ten thousands. Below the line: 76,023."
+      },
+      "body": "Write the numbers in **columns**: ones under ones, tens under tens. Start with the ones. 5 + 8 = 13. Write the 3. The 13 has one ten, so write a small 1 above the tens."
+    },
+    {
+      "id": "plus",
+      "type": "example",
+      "title": "Column by column",
+      "problem": "Go on with 48,675 + 27,348, one column at a time.",
+      "work": [
+        "Tens: 7 + 4 + 1 = 12. Write 2, and 1 goes to the hundreds.",
+        "Hundreds: 6 + 3 + 1 = 10. Write 0, and 1 goes to the thousands.",
+        "Thousands: 8 + 7 + 1 = 16. Write 6, and 1 goes to the ten thousands.",
+        "Ten thousands: 4 + 2 + 1 = 7."
+      ],
+      "answer": "48,675 + 27,348 = 76,023."
+    },
+    {
+      "id": "carry",
+      "type": "text",
+      "title": "Ten of one place",
+      "body": "Why does the small 1 go to the next column? Ten ones make one ten. Ten tens make one hundred. It is the same at each place. So you write only one digit in each place."
+    },
+    {
+      "id": "minus",
+      "type": "example",
+      "title": "Take away across zeros",
+      "problem": "**Subtract** means take away. What is 50,302 − 18,746?",
+      "work": [
+        "Ones: 2 is less than 6, and there are no tens. So trade 1 hundred for 10 tens.",
+        "Leave 9 tens, and trade 1 ten for 10 ones. 12 − 6 = 6.",
+        "Tens: 9 − 4 = 5.",
+        "Hundreds: 2 are left, and there are no thousands. Trade 1 ten thousand for 10 thousands.",
+        "Leave 9 thousands, and trade 1 for 10 hundreds. 12 − 7 = 5.",
+        "Thousands: 9 − 8 = 1. Ten thousands: 4 − 1 = 3."
+      ],
+      "answer": "50,302 − 18,746 = 31,556."
+    },
+    {
+      "id": "check",
+      "type": "text",
+      "title": "Is it right?",
+      "body": "Check it by adding back. 31,556 + 18,746 = 50,302. That fits. A quick guess helps too: 50,000 − 20,000 = 30,000. That is close to 31,556."
+    },
+    {
+      "id": "try-minus",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "books-left",
+        "type": "numeric",
+        "skills": ["math.place-value.add-sub-large"],
+        "prompt": "A library has 36,508 books. It gives 9,274 of them to a new library. How many books are left?",
+        "answer": 27234,
+        "hints": [
+          {
+            "text": "There are no tens in 36,508. Where can you get some?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 − 4 = 4. For the tens, take 1 hundred: 10 − 7 = 3. Then 4 − 2 = 2, 16 − 9 = 7, and 2 ten thousands are left.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 33374,
+            "feedback": "You took the smaller digit from the larger one in each column. Take from the place on the left when the top digit is too small."
+          },
+          {
+            "answer": 37234,
+            "feedback": "You used 1 ten thousand for the thousands. So only 2 ten thousands are left."
+          },
+          {
+            "answer": 27334,
+            "feedback": "You used 1 hundred for the tens. So only 4 hundreds are left."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "two-farms",
+          "type": "numeric",
+          "skills": ["math.place-value.add-sub-large"],
+          "prompt": "One farm picks 24,365 apples. Another farm picks 13,482 apples. How many is that in all?",
+          "answer": 37847,
+          "hints": [
+            {
+              "text": "Write one number under the other. Start with the ones.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 + 2 = 7. 6 + 8 = 14: write 4, and 1 goes to the hundreds. 3 + 4 + 1 = 8. 4 + 3 = 7. 2 + 1 = 3.",
+          "difficulty": -1.1,
+          "mistakes": [
+            {
+              "answer": 37747,
+              "feedback": "6 tens and 8 tens are 14 tens. The 1 goes to the hundreds."
+            },
+            {
+              "answer": 10883,
+              "feedback": "You took away. The story asks for both farms together."
+            }
+          ]
+        },
+        {
+          "id": "from-100000",
+          "type": "numeric",
+          "skills": ["math.place-value.add-sub-large"],
+          "prompt": "What is 100,000 − 4,618?",
+          "answer": 95382,
+          "hints": [
+            {
+              "text": "What can you trade the 1 for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Trade 1 hundred thousand for 9 ten thousands, 9 thousands, 9 hundreds, 9 tens and 10 ones. Then take away in each column. 95,382 + 4,618 = 100,000.",
+          "difficulty": -0.1,
+          "mistakes": [
+            {
+              "answer": 96492,
+              "feedback": "Only the ones get 10. Each other place gave one away, so it has 9."
+            },
+            {
+              "answer": 104618,
+              "feedback": "That is more than 100,000. Take 4,618 away. First trade the 1 for smaller places."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Lin adds 36,817 and 4,250. She writes the 4 under the 3. What goes wrong?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What is the 3 worth? 3 ten thousands.", "What is the 4 worth? 4 thousands."],
+      "answer": "Lin adds thousands to ten thousands. So her answer gets much too large. The 4 belongs under the 6, because both count thousands."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: numbers so large that it takes a long time to write all the zeros."
+    }
+  ]
+}

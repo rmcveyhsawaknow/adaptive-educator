@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "train-a-crew",
+  "title": "How long until training a helper pays back?",
+  "industry": "construction",
+  "skills": ["social-studies.economics.training-returns"],
+  "scenario": "A roofing helper earns \\$36,000 a year. A two-year course in repairing heating and cooling systems costs \\$10,000 a year and later brings \\$16,000 more a year. Some companies pay their trainees.",
+  "input": {
+    "ask": "How much does the company pay the trainee each year?",
+    "options": [
+      {
+        "label": "$36,000",
+        "result": 1.25,
+        "familiar": 1.25,
+        "says": "With full pay during the course, the bills are the whole cost."
+      },
+      {
+        "label": "$24,000",
+        "result": 2.75,
+        "familiar": 1.25,
+        "says": "A third of the old pay is lost, and this already weighs more than the bills."
+      },
+      {
+        "label": "$12,000",
+        "result": 4.25,
+        "familiar": 1.25,
+        "says": "Two thirds of the old pay is lost. This weighs more than twice as much as the bills."
+      },
+      {
+        "label": "nothing",
+        "result": 5.75,
+        "familiar": 1.25,
+        "says": "Without pay, the payback takes more than four times as long as the bills suggest."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Years of work until it has paid back",
+    "unit": "years",
+    "better": "less"
+  },
+  "method": {
+    "name": "Count the bills and the lost pay",
+    "about": "(Bills + lost pay for two years) ÷ 16,000."
+  },
+  "familiar": {
+    "name": "Count only the bills",
+    "about": "20,000 ÷ 16,000."
+  },
+  "leavesOut": [
+    "Not everyone who starts the course finishes it.",
+    "A company that pays may ask the trainee to stay for some years.",
+    "The new job may be safer or more interesting, or not."
+  ],
+  "numbers": "made-up"
+}

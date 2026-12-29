@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "units-in-stories",
+  "title": "Units in a longer story",
+  "summary": "Change units when a story has more than one step.",
+  "skills": ["math.measurement.convert-stories"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-divide",
+        "type": "numeric",
+        "skills": ["math.place-value.divide-two-digits"],
+        "prompt": "What is 900 ÷ 25?",
+        "answer": 36,
+        "hints": [
+          {
+            "text": "What is 25 × 30? How much is left?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "25 × 30 = 750. 900 − 750 = 150. 25 × 6 = 150. 30 + 6 = 36.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "25 × 30 = 750. 150 are left."
+          },
+          {
+            "answer": 35,
+            "feedback": "25 × 35 = 875. 25 are left. That is enough for one more group."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Water for the runners",
+      "body": "18 runners train together. Each one drinks 350 mL of water. The shop sells only 2 L bottles. How many bottles do they need?"
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "A table to keep",
+      "image": {
+        "src": "media/unit-table.svg",
+        "alt": "Four rows. 1 km is 1,000 m. 1 m is 100 cm. 1 kg is 1,000 g. 1 L is 1,000 mL. Arrows from larger to smaller say times 1,000 or times 100."
+      },
+      "body": "Going to a **smaller** unit, you multiply. Going to a **larger** unit, you divide. In metric units you always use a power of ten. So the digits just move.",
+      "sources": ["nist-hb44"]
+    },
+    {
+      "id": "move",
+      "type": "text",
+      "title": "Move the digits",
+      "body": "How many liters are 6,300 mL? A liter is larger, so divide by 1,000. The digits move three places to the right: 6.3 L. How many grams are 2.45 kg? A gram is smaller, so multiply by 1,000: 2,450 g."
+    },
+    {
+      "id": "us",
+      "type": "text",
+      "title": "Feet, pounds and gallons",
+      "body": "Most US units do not use tens. 1 foot is 12 inches, and 1 mile is 5,280 feet. 1 pound is 16 ounces. 1 gallon is 4 quarts, and 1 quart is 2 pints. The idea is the same: multiply for a smaller unit, and divide for a larger one.",
+      "sources": ["nist-hb44"]
+    },
+    {
+      "id": "us-worked",
+      "type": "example",
+      "title": "From inches to feet",
+      "problem": "A fence is 84 inches long. How many feet is that?",
+      "work": ["A foot is larger than an inch. So divide.", "1 foot is 12 inches. 84 ÷ 12 = 7."],
+      "answer": "The fence is 7 feet long."
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Make a plan",
+      "body": "A story with several steps needs a plan. Ask three things.\n\n- What do I know, and in which units?\n\n- In which unit do I need the answer?\n\n- Which step comes first?\n\nWrite the unit next to each number. That way you see when two units do not match."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How many 2 L bottles do the 18 runners need?",
+      "work": [
+        "All the water: 18 × 350 mL = 6,300 mL.",
+        "The same unit as the bottles: 6,300 mL = 6.3 L.",
+        "3 bottles hold 6 L. That is not enough."
+      ],
+      "answer": "They need 4 bottles."
+    },
+    {
+      "id": "try-story",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "trail-signs",
+        "type": "numeric",
+        "skills": ["math.measurement.convert-stories"],
+        "prompt": "A trail is 2.4 km long. There is a sign after every 300 m, and the last one is at the end. There is no sign at the start. How many signs are there?",
+        "answer": 8,
+        "hints": [
+          {
+            "text": "Change 2.4 km to meters first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2.4 km = 2,400 m. 2,400 ÷ 300 = 8.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "You counted a sign at the start. The first one comes after 300 m."
+          },
+          {
+            "answer": 80,
+            "feedback": "2.4 km is 2,400 m, not 24,000 m."
+          },
+          {
+            "answer": 2400,
+            "feedback": "That is the length in meters. How many times does 300 m fit?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "jug-rest",
+          "type": "numeric",
+          "skills": ["math.measurement.convert-stories"],
+          "prompt": "A jug holds 1.5 L of juice. Kemal pours out 600 mL. How many milliliters are left?",
+          "answer": 900,
+          "unit": "mL",
+          "hints": [
+            {
+              "text": "How many milliliters are in 1.5 L?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1.5 L = 1,500 mL. 1,500 − 600 = 900.",
+          "difficulty": -0.5,
+          "mistakes": [
+            {
+              "answer": 1500,
+              "feedback": "That is all the juice. Take away what Kemal pours out."
+            },
+            {
+              "answer": 405,
+              "feedback": "1.5 L is not 1,005 mL. Half a liter is 500 mL."
+            },
+            {
+              "answer": 0.9,
+              "feedback": "That is in liters. The question asks for milliliters."
+            }
+          ]
+        },
+        {
+          "id": "cheese-bags",
+          "type": "numeric",
+          "skills": ["math.measurement.convert-stories"],
+          "prompt": "A cook needs 6 pounds of cheese. The shop sells 12-ounce bags. 1 pound is 16 ounces. How many bags does the cook need?",
+          "answer": 8,
+          "hints": [
+            {
+              "text": "How many ounces are in 6 pounds?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 pounds are 6 × 16 = 96 ounces. 96 ÷ 12 = 8.",
+          "difficulty": 0.5,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "You used 10 ounces for a pound. A pound is 16 ounces."
+            },
+            {
+              "answer": 6,
+              "feedback": "A bag has 12 ounces. That is less than a pound."
+            },
+            {
+              "answer": 96,
+              "feedback": "That is how many ounces the cook needs. How many bags is that?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Dana says: “6,300 mL is more than 6.3 L, because 6,300 is the larger number.” What would you say?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Look at the units, too. A milliliter is very small.",
+        "1,000 mL fill 1 L. So 6,300 mL fill 6.3 L."
+      ],
+      "answer": "Both are the same amount of water. A smaller unit needs a larger number."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, you plan a trip for 612 people. You will need all of it: buses, water and money."
+    }
+  ]
+}

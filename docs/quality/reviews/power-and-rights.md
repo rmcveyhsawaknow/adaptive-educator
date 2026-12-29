@@ -1,6 +1,6 @@
 # Review of Power and rights
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: 1dc3fa6ec745d1bd
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
@@ -9,7 +9,7 @@
 ## Points
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All pages but one were read, among them the Constitution on the Senate's site, the National Archives, the Library of Congress, the U.S. Courts, the National Park Service, Monticello, the King Institute and the Institute for Government. The Pew Research page on activism could not be opened (the site gave an error). Its two numbers were found on the page of the Social Science Research Council about the same survey (MediaWell): 36 and 32 percent of the people who use social media. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/278#issuecomment-8172344737)
-- [x] Every answer, wrong option, number and lab range was worked out again
+- [ ] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. D2.Civ.2.6-8, D2.Civ.4.6-8, D2.Civ.5.6-8, D2.Civ.8.6-8 and D2.Civ.14.6-8
 - [x] Reading level, text length and new words fit the age band. Grade 1.8 to 4.8 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
@@ -34,4 +34,4 @@
 
 ## Later changes
 
-None.
+- 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#986](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/986). They have to be fixed and checked before the course can pass again.
