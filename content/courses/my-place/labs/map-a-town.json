@@ -202,6 +202,39 @@
           "feedback": "Is the school next to the park? Look for C."
         },
         {
+          "id": "school-look",
+          "instruction": "Look closely at your map. Is the school right next to the park?",
+          "action": "inspect",
+          "target": "town",
+          "check": {
+            "type": "equals",
+            "property": "school-from-park",
+            "value": "west"
+          },
+          "hint": "Both must be in the same row. The school is in C. The park is in D.",
+          "feedback": "The school must touch the park. Put it in C, in the same row as the park.",
+          "given": [
+            {
+              "target": "park",
+              "check": {
+                "type": "equals",
+                "property": "across",
+                "value": 4
+              },
+              "feedback": "Is the park still next to the river? Put it in D."
+            },
+            {
+              "target": "school",
+              "check": {
+                "type": "equals",
+                "property": "across",
+                "value": 3
+              },
+              "feedback": "The school must touch the park. Put it in C, in the same row as the park."
+            }
+          ]
+        },
+        {
           "id": "look-map",
           "instruction": "Now look closely at your map. Is all of it there?",
           "action": "inspect",
