@@ -141,7 +141,7 @@ The two models, against the [limits for a study model](../design/art-direction.m
 
 The faces of a cut add up to one draw call for each mesh of the shell.
 
-The whole human body, with skin, muscles and bones (`human-body`, grade 6 and up), with bones and organs (`body-and-organs`, grade 6 and up) or with skin and bones only (`body-and-bones`, grades 3 to 5), and one arm that bends (`bending-arm`), have [their own report](human-body.md): where the shapes come from, what was measured and what is missing.
+The whole human body, with skin, muscles and bones (`human-body`, grade 6 and up), with bones and organs (`body-and-organs`, grade 6 and up) or with skin and bones only (`body-and-bones`, grades 3 to 5), a woman with skin and bones (`woman-body-and-bones`, grade 3 and up), and one arm that bends (`bending-arm`), have [their own report](human-body.md): where the shapes come from, what was measured and what is missing.
 
 Why study models are drawn with WebGL and not with WebGPU is in [a report with measurements](webgpu.md).
 

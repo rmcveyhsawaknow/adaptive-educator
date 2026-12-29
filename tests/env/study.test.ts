@@ -463,7 +463,7 @@ describe('the skin of a person', async () => {
     expect(materialOf('skin').color.getHex()).toBe(0xffffff)
   })
 
-  it.each(['human-body', 'body-and-bones', 'body-and-organs', 'bending-arm'])(
+  it.each(['human-body', 'body-and-bones', 'body-and-organs', 'woman-body-and-bones', 'bending-arm'])(
     'of %s hardly changes with the color that it was made with',
     async (id) => {
       const file = gunzipSync(readFileSync(`content/models/media/${id}/low.glbz`))
