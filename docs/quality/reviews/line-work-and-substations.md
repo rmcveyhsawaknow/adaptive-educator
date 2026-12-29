@@ -1,10 +1,10 @@
 # Review of Line work and substations
 
 - Verdict: passed
-- Fingerprint: fd84d67df42d51fe
+- Fingerprint: 6b9992bfbc158aac
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/715#issuecomment-8187034121
+- Owner sign-off: missing for the changes of #1221
 
 ## Points
 
@@ -33,4 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: points of [#1221](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1221) were fixed. In the lab `a-line-to-make-safe` and the task `check-line-task`, taking off the ground, the locks or the tags before all are clear is a new danger, and the line has to be back in service at the end. In the task, both decide that the test is not passed, and so do missing gear, a line without a ground and a wrong card about the crew. The goal says so. It also says that a real detector is tried again after the test, and why that is not possible here. Each wrong move was played. A wrong card that is taken off again costs nothing in the task. The order of clear, ground and tags was compared with the text of 29 CFR 1926.961. The questions `brief-missing` and `check-better` are new, and the home-hours were worked out again. The check has a floor for each of its three skills. The task was played in order, without each of its steps, and with each pair of neighboring steps swapped. The right way costs nothing. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. Safety content changed, so the owner has to sign it.

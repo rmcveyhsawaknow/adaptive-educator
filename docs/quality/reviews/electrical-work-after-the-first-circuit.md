@@ -1,10 +1,10 @@
 # Review of Electrical work after the first circuit
 
 - Verdict: passed
-- Fingerprint: f6ed7e57fb602e0c
+- Fingerprint: 952d4c3aa045ad61
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/710#issuecomment-8187032791
+- Owner sign-off: missing for the changes of #1221
 
 ## Points
 
@@ -33,4 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: points of [#1221](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1221) were fixed. In the lab `the-breaker-that-will-not-stay-on` and the task `check-fault-task`, a test of the dead board counts only until the breaker is switched. Work on a wire without a new test is stopped in every round. The outlet counts at the end only with every wire on its screw and all screws tight. In the task, work without glasses, lock or dead test decides that the test is not passed, and so does the last measurement. The goal says so. Played as well: the white wire moved while the lock was off, the white wire on green, the bare wire put right in the second round, and a measurement with the breaker off. Each is noticed, the words are true, and the lab ends after the repair. The check has a floor for each of its three skills. The task was played in order, without each of its steps, and with each pair of neighboring steps swapped. The right way costs nothing. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. Safety content changed, so the owner has to sign it.
