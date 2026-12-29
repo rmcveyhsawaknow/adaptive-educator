@@ -628,7 +628,7 @@
       "difficulty": 2.5,
       "points": 10,
       "sources": ["cfr-333", "fluke-isolation", "fluke-outlets"],
-      "goal": "Two outlets for a workbench, a left one and a right one. Both always have power, and both have a ground. Work as safely as on a real circuit. Use the meter twice at each outlet: first read hot to neutral, then hot to ground. Leave the board dead, and prove it. To pass, keep your safety glasses on. Work on the board only when you have proved it dead and your lock is on. Cut the power at the end.",
+      "goal": "Two outlets for a workbench, a left one and a right one. Both always have power, and both have a ground. Work as safely as on a real circuit. Use the meter twice at each outlet: first read hot to neutral, then hot to ground. Leave the board dead, and prove it. To pass, keep your safety glasses on. Work on the board only when you have proved it dead and your lock is on. Cut the power at the end, and prove that the board is dead.",
       "materials": [
         {
           "id": "board",
@@ -967,12 +967,11 @@
                 "value": false
               },
               "feedback": "The breaker is still on.",
-              "stays": true,
-              "critical": true
+              "stays": true
             },
             {
               "id": "dead-again",
-              "instruction": "Show that the board is dead.",
+              "instruction": "Show that the board is dead when you leave it.",
               "action": "measure",
               "target": "board",
               "with": "meter",
@@ -985,7 +984,8 @@
               },
               "feedback": "There is still voltage on the board.",
               "until": ["panel"],
-              "stays": true
+              "stays": true,
+              "critical": true
             },
             {
               "id": "meter-last",

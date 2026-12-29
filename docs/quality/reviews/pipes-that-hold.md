@@ -1,10 +1,10 @@
 # Review of Pipes that hold
 
 - Verdict: passed
-- Fingerprint: e489abf726dcefa7
+- Fingerprint: 7f299e12732e35af
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/321#issuecomment-8185781103
+- Owner sign-off: missing for the changes of #1119. For the text before them: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/321#issuecomment-8185781103
 
 ## Points
 
@@ -36,3 +36,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-29: the gaps of [#1069](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1069) and [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. In the lab `a-line-that-holds` and the task `check-line-task`, a new hazard stops smoothing a pipe without safety glasses. The pipes have to stay joined, the fall has to stay right, and the valve has to be closed at the end. The feedback on a leak and on a pipe that is too short was corrected. The check has floors. Both were played with the glasses off, an open valve and a line taken apart. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. Safety sentences and hazards changed. The owner [signed them](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/321#issuecomment-8185781103) on 2026-12-29. The rest of the safety text was [signed before](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/321#issuecomment-8167803599).
+- 2026-12-29: the new safety rules of [#1119](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1119) were added. In `a-line-that-holds`, the safety glasses have to be on and the valve has to be closed at the end, and a test of the joint counts only until a pipe or the coupling is changed. In the task `check-line-task`, smoothing a pipe without glasses, or opening the valve before both pipes are set to go in all the way, now decides that the test is not passed, and so does a valve that is not closed. The goal says so. In the lab, each worn item was taken off before each later step and put on again, and the lab could always be finished. Each critical hazard that the room does not stop first was tried in the task, then put right, and the test is still not passed. Tidying up after good work costs nothing. The room itself refuses the pipe cutter without glasses, so that try costs nothing. A pipe that is cut to a wrong length costs only points. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. The goal and what decides the test are safety text, so the owner has to sign them.

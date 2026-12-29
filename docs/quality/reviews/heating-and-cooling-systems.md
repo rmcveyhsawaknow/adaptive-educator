@@ -1,10 +1,10 @@
 # Review of Heating and cooling systems
 
 - Verdict: passed
-- Fingerprint: 3c9a5b6d5fbc7993
+- Fingerprint: 616d17b49f6ddd58
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/712#issuecomment-8185781573
+- Owner sign-off: missing for the changes of #1119. For the text before them: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/712#issuecomment-8185781573
 
 ## Points
 
@@ -33,3 +33,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-29: the gaps of [#1069](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1069) and [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. The lab `the-air-feels-right` and the task `check-hidden-task` now end with a look that counts only when the cut-off is off. The new step `how-full` says how to work out the limit of a recovery cylinder. It was compared with its new source, HVAC School, and its example was worked out again. Two items now say that the pounds are of this refrigerant, one question counts for another skill, and the check has floors. The lab and the task were played with the power left on, and the task with the last look skipped. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. Safety sentences and hazards changed. The owner [signed them](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/712#issuecomment-8185781573) on 2026-12-29. The rest of the safety text was [signed before](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/712#issuecomment-8168829110).
+- 2026-12-29: the new safety rules of [#1119](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1119) were added. In `the-air-feels-right`, the safety glasses have to be on and the cut-off has to be off at the end. In the task `check-hidden-task`, cleaning the outdoor unit without glasses or gloves, with the power on, or before a look at it now decides that the test is not passed, and so does a unit that is left with power. The look counts only until the power is switched again. The goal says so. In the lab, each worn item was taken off before each later step and put on again, and the lab could always be finished. Each critical hazard that the room does not stop first was tried in the task and then put right, and the test is still not passed. Tidying up after good work costs nothing. The room itself refuses the gauges without glasses and gloves, so that try costs nothing. The filter slot with the fan running costs only points. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. The goal and what decides the test are safety text, so the owner has to sign them.

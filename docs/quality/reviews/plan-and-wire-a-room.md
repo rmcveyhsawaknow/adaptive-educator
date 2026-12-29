@@ -1,10 +1,10 @@
 # Review of Plan and wire a room
 
 - Verdict: passed
-- Fingerprint: de1cb1527014edff
+- Fingerprint: 0c2526b3e1935251
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/318#issuecomment-8185779782
+- Owner sign-off: missing for the changes of #1119. For the text before them: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/318#issuecomment-8185779782
 
 ## Points
 
@@ -35,3 +35,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-29: the gaps of [#1069](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1069) and [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. In the lab `power-for-a-room` and the task `check-outlets-task`, each wire needs the lock and a proven dead board, live measurements need safety glasses, wires have to stay right, and the board has to be dead at the last test. Each outlet is measured to ground, too. The example in `wire-and-test` and the question `check-noground` now give a third reading, so they prove an open ground. The check has floors. The lab was also played with a missing ground that is found, repaired and measured again. The task was played with one reading at each outlet, which leaves two steps open and says why. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. Safety sentences and hazards changed. The owner [signed them](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/318#issuecomment-8185779782) on 2026-12-29. The rest of the safety text was [signed before](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/318#issuecomment-8166439265).
+- 2026-12-29: the new safety rules of [#1119](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1119) were added. In `power-for-a-room`, the safety glasses have to be on and the breaker has to be off at the end. In the task `check-outlets-task`, measuring or switching on without glasses, and work on the board without the lock or the proof that it is dead, now decide that the test is not passed, and so does a board that is not proved dead at the end. The proof counts only until the breaker is switched again. The goal says so. In the lab, each worn item was taken off before each later step and put on again, and the lab could always be finished. Each critical hazard that the room does not stop first was tried in the task, then put right, and the test is still not passed. Tidying up after good work costs nothing. With the hot wire of an outlet on a wrong screw, the breaker trips and is off again. Then a proof that the board is dead is enough, and the wrong wire costs only points. A board that is left with power, or that nobody proved dead at the end, does not pass. Measuring the board before the meter was tested costs only points. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. The goal and what decides the test are safety text, so the owner has to sign them.

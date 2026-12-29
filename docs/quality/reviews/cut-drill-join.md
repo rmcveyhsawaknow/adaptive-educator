@@ -1,10 +1,10 @@
 # Review of Cut, drill and join
 
 - Verdict: passed
-- Fingerprint: 7fdddb6330f0a85a
+- Fingerprint: 263a497ea6e691a9
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/313#issuecomment-8185783895
+- Owner sign-off: missing for the changes of #1119. For the text before them: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/313#issuecomment-8185783895
 
 ## Points
 
@@ -39,3 +39,4 @@
 ## Later changes
 
 - 2026-12-29: gaps of [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. What is left is named there or under “Not checked”. In `build-a-planter-box`, new hazards stop the use of a hammer that nobody checked. The boards go on the base in any order, and the feedback on a board that is too short says to start again. In `frame-for-a-playhouse`, safety glasses come first, a new hazard stops carrying studs without them, and the goal speaks of clamps and pilot holes. The task `check-a-cut` has a hazard for a saw that nobody checked. The new question `check-ready-drill` has several right answers, and the check has floors. Both labs were played in other orders, with the screws in a frame that leans, and with a board cut too short. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. Safety sentences and hazards changed. The owner [signed them](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/313#issuecomment-8185783895) on 2026-12-29. The rest of the safety text was [signed before](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/313#issuecomment-8168809756).
+- 2026-12-29: the new safety rules of [#1119](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1119) were added. In `build-a-planter-box` and `frame-for-a-playhouse`, the safety glasses have to be on until the end. In the task `check-a-cut`, sawing a loose board, or switching on the band saw, the breaker or the welder, now decides that the test is not passed. The goal names them. In both labs, each worn item was taken off before each later step and put on again, and the labs could always be finished. Each critical hazard that the room does not stop first was tried in the task, then put right, and the test is still not passed. Tidying up after good work costs nothing. The goal also asks for safety glasses. Without them the room refuses the saw, so nobody saws with bare eyes, but leaving the board uncut costs only points. A board that is cut to a wrong length costs only points, too. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. The goal and what decides the test are safety text, so the owner has to sign them.

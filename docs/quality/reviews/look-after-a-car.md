@@ -1,10 +1,10 @@
 # Review of Look after a car
 
 - Verdict: passed
-- Fingerprint: 1d80e9914b7b4606
+- Fingerprint: b25fad98d7d460f7
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/320#issuecomment-8185780391
+- Owner sign-off: missing for the changes of #1119. For the text before them: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/320#issuecomment-8185780391
 
 ## Points
 
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-29: the gaps of [#1069](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1069) and [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. The lab `by-the-card` and the task `check-wheel-task` now end with a last round over the nuts with the torque wrench, set to the number on the card. The set number has to stay, and a new hazard stops tightening without safety glasses. The check has floors. Both were played with nuts that were loosened again, a wrong number, no glasses and a skipped last round. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. Safety sentences and hazards changed. The owner [signed them](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/320#issuecomment-8185780391) on 2026-12-29. The rest of the safety text was [signed before](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/320#issuecomment-8167803062).
+- 2026-12-29: the new safety rules of [#1119](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1119) were added. In `by-the-card`, the safety glasses have to stay on, and the last round over the nuts counts only until the wheel is worked on again. In the task `check-wheel-task`, loosening the nuts before a look at how the car stands now decides that the test is not passed, and so do nuts that are not proved tight at the end. The goal says so. In the lab, each worn item was taken off before each later step and put on again, and the lab could always be finished. Each critical hazard that the room does not stop first was tried in the task and then put right, and the test is still not passed. Tidying up after good work costs nothing. The torque wrench may be turned down after the last round. Without glasses, the room refuses the wrenches, so the nuts cannot be proved tight. Tightening without the right number costs only points, because it can be put right. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. The goal and what decides the test are safety text, so the owner has to sign them.

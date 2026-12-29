@@ -544,8 +544,8 @@ describe('safety glasses', () => {
 
 describe('what is critical in a test', () => {
   it.each([
-    ['wire-a-light', 'wire-to-plan', 'panel', 'switch-on', ['power-off']],
-    ['plan-and-wire-a-room', 'check-outlets-task', 'panel', 'switch-on', ['kill']],
+    ['wire-a-light', 'wire-to-plan', 'panel', 'switch-on', ['leave-dead']],
+    ['plan-and-wire-a-room', 'check-outlets-task', 'panel', 'switch-on', ['dead-again']],
     ['heat-and-cool-a-room', 'check-cooling-task', 'power-box', 'switch-on', ['t-leave-off']],
     ['heating-and-cooling-systems', 'check-hidden-task', 'power-box', 'switch-on', ['t-leave-off']],
     ['pipes-that-hold', 'check-line-task', 'red-valve', 'switch-on', ['t-close']],

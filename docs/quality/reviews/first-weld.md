@@ -1,10 +1,10 @@
 # Review of Welding
 
 - Verdict: passed
-- Fingerprint: b46837e91a9ce904
+- Fingerprint: faa4b2d0e7c659b2
 - Reviewed: 2026-12-27
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/54#issuecomment-8185782773
+- Owner sign-off: missing for the changes of #1119. For the text before them: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/54#issuecomment-8185782773
 
 ## Points
 
@@ -40,3 +40,4 @@
 
 - 2026-12-28: a study model of a MIG gun in two lessons, in the lab “Three beads” and in the test, and one industry example. The model has [its own review](models/mig-gun.md). The lessons, labs and tasks were played again in 3D and in the flat view, the new sources were opened, and the numbers of the example were worked out again. No safety sentence has changed, so the sign-off of the owner still holds.
 - 2026-12-29: gaps of [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. What is left is named there or under “Not checked”. New text says how to treat the gas bottle and what makes small holes in a bead. Both were compared with their new sources, OSHA 1926.350, Miami University and Miller. The lab `three-beads` and the task `weld-to-plan` now end with a look that counts only when the welder is off and the last bead is good. In both, and in `ready-to-weld`, the current has to stay right. The question `check-bead-wide` has a new picture, `check-before-arc` is new, and the check has floors. The lab `three-beads` and the task were played with a spoiled last bead and with the welder on at the end, and both are noticed. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. Safety sentences and hazards changed. The owner [signed them](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/54#issuecomment-8185782773) on 2026-12-29. The rest of the safety text was [signed before](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/54#issuecomment-8132781607).
+- 2026-12-29: the new safety rules of [#1119](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1119) were added. In both labs, the safety glasses have to be on and the welder has to be off at the end. In the task `weld-to-plan`, switching on the welder without the helmet or the fume extractor now decides that the test is not passed, and so does a welder that is not left off. The goal says so. In both labs, each worn item was taken off before each later step and put on again, and the labs could always be finished. Each critical hazard that the room does not stop first was tried in the task and then put right, and the test is still not passed. Tidying up after good work costs nothing. A poor bead costs only points, also when the gear comes off afterwards. A missing fire check costs only points here. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks were played in code, not again in a browser. The goal and what decides the test are safety text, so the owner has to sign them.
