@@ -1,5 +1,6 @@
 import type { Catalog, Values } from '../equipment/outfit'
 import type { World } from '../interaction/world'
+import { soundOf } from '../sound/pitch'
 import { choice, number, runModels } from './model-table'
 
 // Magnets, light, waves, collisions and heat at the physics table. docs/environments/science-lab.md says what each
@@ -198,7 +199,8 @@ export const FORCES = {
   },
   'string-box': {
     name: 'string box',
-    about: 'A wooden box with one string over it, like a guitar. A meter shows how fast the string shakes.',
+    about:
+      'A wooden box with one string over it, like a guitar. A meter shows how many times it shakes in a second. After each change, the string is plucked. In the 3D room it moves much slower than in life.',
     controls: [
       number('length', 'length of the string', { min: 20, max: 60, step: 5, value: 40, unit: 'cm' }),
       number('pull', 'pull on the string', {
@@ -236,8 +238,8 @@ export const FORCES = {
     name: 'box to push',
     about: 'A box of 2 kg that can be pushed from the left and from the right.',
     controls: [
-      number('from-left', 'push from the left', { min: 0, max: 10, step: 1, value: 0, unit: 'N' }),
-      number('from-right', 'push from the right', { min: 0, max: 10, step: 1, value: 0, unit: 'N' }),
+      number('from-left', 'push from the left', { min: 0, max: 10, step: 1, value: 0, unit: 'newtons' }),
+      number('from-right', 'push from the right', { min: 0, max: 10, step: 1, value: 0, unit: 'newtons' }),
       choice('ground', 'ground', ['ice', 'rough wood']),
     ],
   },
@@ -253,7 +255,7 @@ export const simulateForces = (world: World): void =>
         const force = tidy(magnetForce(read('gap')))
         show({ force, pulls })
         return say(
-          `the magnets ${pulls ? 'pull each other together' : 'push each other apart'} with ${force} N`,
+          `the magnets ${pulls ? 'pull each other together' : 'push each other apart'} with ${force} ${force === 1 ? 'newton' : 'newtons'}`,
         )
       }
       case 'material-sample': {
@@ -312,9 +314,7 @@ export const simulateForces = (world: World): void =>
       case 'string-box': {
         const now = Math.round(pitch(read('length'), read('pull')))
         show({ pitch: now })
-        return say(
-          `it shakes ${now} times a second, which is a ${now < 180 ? 'low' : now < 320 ? 'middle' : 'high'} sound`,
-        )
+        return say(`it shakes ${now} times a second, which is a ${soundOf(now)} sound`)
       }
       case 'collision-track': {
         const { meet, ...now } = collide(

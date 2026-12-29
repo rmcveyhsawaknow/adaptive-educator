@@ -135,6 +135,7 @@ These work like the models above, on the `physics-table`. All but the `collision
 | `insulated-cup` | `wrap`: `none`, `foam` or `foam-and-a-lid`, and `minutes` from 0 to 60 | `temperature` in °C, from 80 at the start |
 | `push-box` | `from-left` and `from-right`, 0 to 10 N, and `ground`: `ice` or `rough-wood` | `net` force in N, `acceleration` in m/s² and `moves`: `left`, `right` or `no`. To the right is above zero |
 
+- The string of the `string-box` is plucked after each change. It is drawn 60 times slower than it shakes in life, and with reduced motion it stays still. With sound on, the learner hears its pitch. The number of shakes is in the message too, so ask about that number.
 - The learner is not told the momentum, the energy, the net force or the strength of the coil. They work these out, or answer a question about them after the lab.
 - The lens bench has two dots, one focal length away on each side of the lens. The words do not give the focal length, so give it in the instruction when the learner needs it. Use a `focal` of 5, 10, 15 or 20, or one below zero. With others the picture is often too large for the bench. A picture more than 60 cm behind the lens is past the end of the rail, and the learner hears that nothing is sharp.
 - A learner who works out the strength of the coil needs its length, 10 cm, and that iron makes it 20 times as strong. For the net force on rough wood they need the 3 N that it holds back. Give these in the instruction.

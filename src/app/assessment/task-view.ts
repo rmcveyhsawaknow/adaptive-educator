@@ -44,14 +44,34 @@ export function createTaskView({ item, before, openRoom, onChange }: TaskViewOpt
     return goal
   }
 
-  const say = () => {
-    if (alarmed) status.textContent = ''
-    else if (session?.warning)
-      status.textContent = `${session.warning} That was not safe${session.warningCosts ? ', so this part of the task does not count any more' : ''}.`
-    else if (session && ready)
-      status.textContent =
+  /** Which parts of a study model the learner has looked at, as far as they count. */
+  const looked = () => {
+    const { names = [], count = 0 } = session?.looked ?? {}
+    if (!names.length) return undefined
+    const parts = names.map((name) => `“${name}”`).join(' and ')
+    if (count === 1)
+      return `The part you looked at last counts as your answer: ${parts}. You can still look at another one.`
+    if (names.length < count)
+      return `The last ${count} parts you look at count as your answer. So far: ${parts}.`
+    return `The last ${count} parts you looked at count as your answer: ${parts}. To change it, look at ${count === 2 ? 'both' : `all ${count}`} again.`
+  }
+
+  const words = () => {
+    if (alarmed) return ''
+    if (session?.warning)
+      return `${session.warning} That was not safe${session.warningCosts ? ', so this part of the task does not count any more' : ''}.`
+    if (session && ready)
+      return (
+        looked() ??
         'Work in the room. You can correct what you did until you go on. How you did is shown at the end.'
-    else status.textContent = 'Getting the room ready…'
+      )
+    return 'Getting the room ready…'
+  }
+
+  const say = () => {
+    const text = words()
+    // Writing the same words again could make a screen reader say them again.
+    if (status.textContent !== text) status.textContent = text
   }
 
   const drawAlarm = ({ name, teaching }: NonNullable<TaskSession['alarm']>) => {

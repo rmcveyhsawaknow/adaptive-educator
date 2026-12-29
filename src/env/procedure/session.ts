@@ -97,6 +97,10 @@ export class ProcedureSession {
   /** Steps that were tried before their turn, although the order matters. */
   readonly #outOfOrder = new Set<string>()
   readonly #ranInto: Hazard[] = []
+  /** The setting that was changed last, or the thing on which something was put or taken away. A check is about it. */
+  #changedLast: { target: string; property?: string } | undefined
+  /** Where the thing of the deed that is going on lies until then. */
+  #liesOn: string | undefined
   /** Limits that are passed at the moment, so each time counts once. */
   readonly #beyond = new Set<string>()
   #unsafe = 0
@@ -322,9 +326,16 @@ export class ProcedureSession {
     const { step } = this
     if (!this.open || this.#alarm || !step || !isSetting(step)) return
     // In a stage without an order, another setting can be right first.
-    const right = this.#openSteps().find((one) => isSetting(one) && this.#checks!.passes(one))
+    const open = this.#openSteps().filter(isSetting)
+    const right = open.find((one) => this.#checks!.passes(one))
     if (right) this.#complete(right)
-    else this.#miss(step)
+    else {
+      const { target, property } = this.#changedLast ?? {}
+      const about = open.filter((one) => one.target === target && !this.#checks!.passes(one))
+      this.#miss(
+        about.find(({ check }) => 'property' in check && check.property === property) ?? about[0] ?? step,
+      )
+    }
     if (!this.#openSteps().length) this.#finishWhenTidy()
     this.#changed()
   }
@@ -342,6 +353,8 @@ export class ProcedureSession {
   readonly #guard: Guard = (deed) => {
     if (!this.open) return null
     if (this.#alarm) return 'Read why the work stopped first.'
+    const place = this.#world!.placeOf(deed.target)
+    this.#liesOn = place.at === 'on' ? place.id : undefined
     const wasDone = (id: string) => this.#done.has(id) || this.#early.has(id)
     const hazard = this.procedure.hazards.find((one) => this.#checks!.isUnsafe(one, deed, wasDone))
     if (hazard) {
@@ -419,6 +432,12 @@ export class ProcedureSession {
     this.#feedback = undefined
     this.#checkLimits()
     const steps = this.#openSteps()
+    for (const id of [deed.to, deed.target, deed.action === 'pick-up' ? this.#liesOn : undefined]) {
+      const target = id === undefined ? undefined : this.#checks!.material(id)
+      if (!target || !steps.some((step) => isSetting(step) && step.target === target)) continue
+      this.#changedLast = { target, property: deed.property }
+      break
+    }
     const matching = steps.filter((candidate) => this.#checks!.matches(candidate, deed))
     // Two steps can ask for the same thing with different results, in any order.
     const passes = (candidate: Step) =>
@@ -461,20 +480,48 @@ export class ProcedureSession {
           : to && deed.to && to === this.#checks!.material(deed.to)) &&
         // A vise or a shelf of the room is not a wrong place, only a stop on the way.
         (!deed.to || this.procedure.materials.some(({ id }) => id === this.#checks!.material(deed.to!)))
-      const almost =
-        others.length === 0 && !isUndone(deed)
-          ? (steps.find(isNear) ??
-            // The wrong card was marked, for example.
-            steps.find((one) => one.action === 'mark' && this.#checks!.isAttempt(one, deed)))
-          : undefined
-      if (almost) this.#miss(almost)
-      else if (deed.to && !others.length) {
+      if (!others.length && !isUndone(deed) && this.#missNear(steps.filter(isNear), deed)) {
+        // It was told about the thing in question.
+      } else if (deed.to && !others.length) {
         const surface = this.#checks!.strayOn(deed.target)
         if (surface) this.#missPlace(deed.target, surface)
       }
     }
     this.#settle()
     this.#changed()
+  }
+
+  /** A wrong thing, or the right one in a wrong place. `near` are the open steps that are almost what was done. */
+  #missNear(near: Step[], deed: Deed): boolean {
+    const thing = this.#checks!.material(deed.target)
+    // "Where does the cone belong?" is about the cone. "Which card fits here?" is about the place.
+    const isAbout = (step: Step) => step.target === thing && (!step.find || this.#isSorting(step))
+    // Where the order does not matter, a thing that was right can be moved again.
+    const loose = this.stage?.ordered ? [] : (this.stage?.steps ?? [])
+    const own =
+      near.find(isAbout) ??
+      loose.find(
+        (step) => deed.to && step.action === deed.action && isAbout(step) && this.#done.has(step.id),
+      )
+    const here = near.filter(({ to }) => to && deed.to && to === this.#checks!.material(deed.to))
+    const step =
+      here[0] ??
+      near[0] ??
+      // The wrong card was marked, for example.
+      this.#openSteps().find((one) => one.action === 'mark' && this.#checks!.isAttempt(one, deed))
+    if (!step) return false
+    this.#miss(own ?? step)
+    // Several things belong here, and the words of a step are about one of them. That is so when one is left, too.
+    const belong = loose.filter(({ to, find }) => to && !find && to === step.to)
+    const differ = new Set(here.map(({ feedback }) => feedback)).size > 1
+    if (!own && deed.to && (differ || belong.length > 1))
+      this.#feedback = { kind: 'miss', text: this.#doesNotBelong(deed.target, deed.to) }
+    return true
+  }
+
+  #doesNotBelong(id: string, surface: string): string {
+    const { name } = this.#world!.thing(id)
+    return `The ${name} ${isPlural(name) ? 'do' : 'does'} not belong on the ${this.#nameOf(surface)}.`
   }
 
   /** The learner looks for what the open step is about, and this could be it. */
@@ -573,11 +620,7 @@ export class ProcedureSession {
   #missPlace(id: string, surface: string) {
     const step = this.#checks!.stepsOn(surface).findLast((one) => this.#done.has(one.id))
     if (step) this.#miss(step)
-    const { name } = this.#world!.thing(id)
-    this.#feedback = {
-      kind: 'miss',
-      text: `The ${name} ${isPlural(name) ? 'do' : 'does'} not belong on the ${this.#nameOf(surface)}.`,
-    }
+    this.#feedback = { kind: 'miss', text: this.#doesNotBelong(id, surface) }
   }
 
   #complete(step: Step, byLearner = true) {

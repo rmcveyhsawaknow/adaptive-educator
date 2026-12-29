@@ -81,11 +81,11 @@ export class StepChecks {
   }
 
   matches(step: Step, deed: Deed): boolean {
-    const { action, target, with: tool, to, check } = step
+    const { action, target, with: tool, to, check, also = [] } = step
     return (
       action === deed.action &&
       !isUndone(deed) &&
-      target === this.material(deed.target) &&
+      [target, ...also].includes(this.material(deed.target)) &&
       (!tool || (deed.with !== undefined && tool === this.material(deed.with))) &&
       (['place', 'connect'].includes(action)
         ? to === (deed.to === undefined ? undefined : this.material(deed.to))

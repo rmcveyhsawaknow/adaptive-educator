@@ -234,6 +234,14 @@ const procedureStepSchema = z.strictObject({
     .boolean()
     .optional()
     .describe('Finding the right thing is the task, so the room never points at the target'),
+  also: z
+    .array(id)
+    .min(1)
+    .refine(uniqueValues, 'The same thing is listed twice')
+    .optional()
+    .describe(
+      'Other things that are right as well when a look finds the target, such as the trees in a park',
+    ),
 })
 
 const hazardSchema = z.strictObject({

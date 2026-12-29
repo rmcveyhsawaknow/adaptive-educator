@@ -9,6 +9,14 @@ const WORK: ReadonlySet<LabAction> = new Set(['use', 'measure', 'inspect'])
 const SWITCHES: ReadonlySet<LabAction> = new Set(['switch-on', 'switch-off'])
 const PUTS: ReadonlySet<LabAction> = new Set(['place', 'connect', 'disconnect', 'pick-up'])
 
+/** The study model that something is a part of. */
+const modelOf = (world: World, id: string): string | undefined =>
+  world.things.some((thing) => thing.id === id && thing.equipment === 'study-model-part')
+    ? world.things
+        .filter((thing) => thing.equipment === 'study-model' && id.startsWith(`${thing.id}-`))
+        .sort((a, b) => b.id.length - a.id.length)[0]?.id
+    : undefined
+
 export interface TaskOptions {
   procedure: Procedure
   /** Steps that were dangerous in an earlier try. They earn nothing in this one either. */
@@ -28,11 +36,15 @@ export class TaskSession {
   readonly #stages: Procedure['stages']
   readonly #steps: readonly Step[]
   readonly #checks: StepChecks
+  readonly #world: World
   readonly #passed = new Set<string>()
   /** When the deed of a step was last done, right or not, and when a measurement counted. */
   readonly #tried = new Map<string, number>()
   readonly #credited = new Map<string, number>()
   #deeds = 0
+  /** The parts of each study model that were looked at, the last one at the end. */
+  readonly #looks = new Map<string, string[]>()
+  #lookedAt: string | undefined
   readonly #unsafe: Set<string>
   /** A setting counts when the learner goes on, so that sliding through the right value does not. */
   #setting: { steps: Step[]; unit: string; property?: string } | undefined
@@ -44,6 +56,7 @@ export class TaskSession {
   readonly #detach: () => void
 
   constructor(world: World, { procedure, unsafe = [], onChange = () => {} }: TaskOptions) {
+    this.#world = world
     this.#hazards = procedure.hazards
     this.#onChange = onChange
     this.#stages = procedure.stages
@@ -79,6 +92,17 @@ export class TaskSession {
   /** The learner has worked on it. Until then the task is blank. */
   get touched(): boolean {
     return this.#touched
+  }
+
+  /**
+   * The parts that count as the answer, by name, once the learner has looked at a study model that the task asks
+   * about. `count` is how many the task asks for.
+   */
+  get looked(): { names: string[]; count: number } | undefined {
+    const model = this.#lookedAt
+    if (!model) return undefined
+    const names = this.#answerIn(model).map((id) => this.#world.thing(id).name)
+    return { names, count: this.#looksAt(model).length }
   }
 
   /** Ids of the steps that are right now, in the order of the task. */
@@ -218,10 +242,11 @@ export class TaskSession {
       else if (!open.length && deed.action !== 'measure' && !passes(others.at(-1)!))
         this.#passed.delete(others.at(-1)!.id)
     }
+    if (deed.action === 'inspect') this.#look(deed.target)
     this.#deeds++
     for (const { id } of matching) this.#tried.set(id, this.#deeds)
     this.#lookAgain()
-    // Looking around and getting ready is not an answer yet.
+    // Looking around the room and getting ready is not an answer yet. A part of a study model is, see #look.
     if (matching.length || (!PREPARING.has(deed.action) && !(deed.action === 'place' && !deed.to)))
       this.#touched = true
     for (const hazard of this.#hazards) {
@@ -232,6 +257,35 @@ export class TaskSession {
       }
     }
     this.#onChange()
+  }
+
+  /** The parts of a model that the task asks for. */
+  #looksAt(model: string): string[] {
+    const targets = this.#steps
+      .filter(({ action, target }) => action === 'inspect' && modelOf(this.#world, target) === model)
+      .map(({ target }) => target)
+    return [...new Set(targets)]
+  }
+
+  /** Looking at every part is no answer. Those that the learner looked at last are, as many as the task asks for. */
+  #answerIn(model: string): string[] {
+    return (this.#looks.get(model) ?? []).slice(-this.#looksAt(model).length)
+  }
+
+  #look(part: string) {
+    const model = modelOf(this.#world, part)
+    if (!model || !this.#looksAt(model).length) return
+    this.#lookedAt = model
+    this.#looks.set(model, [...(this.#looks.get(model) ?? []).filter((id) => id !== part), part])
+    this.#touched = true
+    const answer = this.#answerIn(model)
+    for (const { id, action, target, also = [] } of this.#steps)
+      if (
+        action === 'inspect' &&
+        modelOf(this.#world, target) === model &&
+        ![target, ...also].some((one) => answer.includes(one))
+      )
+        this.#passed.delete(id)
   }
 
   /** The learner goes on from a setting, which says that it is right. */
