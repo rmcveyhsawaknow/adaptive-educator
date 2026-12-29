@@ -1,7 +1,7 @@
 # Review of Move people safely
 
 - Verdict: passed
-- Fingerprint: 4c04761d737b198e
+- Fingerprint: 589ad598e1a09a92
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: Ryan McVey, 2026-12-28, "reviewed, approved", for the safety list with this fingerprint. See the [sign-off comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/725#issuecomment-8168699822)
@@ -33,4 +33,4 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
+- 2026-12-29: In the task `check-model`, the look at the disc now comes between the two settings. The task was played to the end in 3D and in the flat view with the keyboard. Nothing else changed. Rechecked by the same reviewer, a Claude session and not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/725#issuecomment-8172711551).

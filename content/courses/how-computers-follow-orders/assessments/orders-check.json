@@ -1,13 +1,33 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "orders-check",
-  "minutes": 20,
+  "minutes": 21,
   "title": "Show what you can do",
-  "summary": "Fifteen questions and a task about the parts of a computer, exact steps, loops and choices.",
+  "summary": "Sixteen questions and a task about the parts of a computer, exact steps, loops and choices.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "parts",
+      "title": "Parts of a computer",
+      "domains": ["computing.systems.parts"],
+      "floor": 0.15
+    },
+    {
+      "id": "step-instructions",
+      "title": "Exact steps",
+      "domains": ["computing.algorithms.step-instructions"],
+      "floor": 0.15
+    },
+    {
+      "id": "repeat-decide",
+      "title": "Loops and choices",
+      "domains": ["computing.algorithms.repeat-decide"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-input",
@@ -293,6 +313,41 @@
       ],
       "explanation": "It goes to D1 and C1. When it looks to the left, a right turn makes it look up. So it goes to C2.",
       "difficulty": -0.6
+    },
+    {
+      "id": "check-two-ways",
+      "type": "multi",
+      "skills": ["computing.algorithms.step-instructions"],
+      "prompt": "The robot is on A1 and looks up. It must end on B2. Which programs work? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "forward, right, forward"
+        },
+        {
+          "id": "b",
+          "text": "right, forward, left, forward"
+        },
+        {
+          "id": "c",
+          "text": "forward, forward, right",
+          "feedback": "This one ends on A3."
+        },
+        {
+          "id": "d",
+          "text": "right, forward, forward",
+          "feedback": "This one ends on C1."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Go through each program, one step at a time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first one goes over A2 to B2. The second one goes over B1 to B2. There can be more than one right way.",
+      "difficulty": -0.1
     },
     {
       "id": "check-debug",

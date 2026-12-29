@@ -1,8 +1,8 @@
 # Review of Welcome to the workshop
 
 - Verdict: passed
-- Fingerprint: 3e5994ea45c49593
-- Reviewed: 2026-12-27
+- Fingerprint: 9064e1b66280540f
+- Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/212#issuecomment-8133594330
 
@@ -38,3 +38,4 @@
 ## Later changes
 
 - 2026-12-28: `course.json` now names two people who use what the course teaches. Both fit the course, and nothing else has changed. No safety sentence has changed, so the sign-off of the owner still holds.
+- 2026-12-29: two lesson steps, a first lab stage and a test task with the model of a vise. Everything that changed was read again, the new sources were opened, and the whole course was played again in 3D and in flat view. No safety sentence, hazard or safe setting has changed, so the sign-off of the owner still holds. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/212#issuecomment-8173173170).

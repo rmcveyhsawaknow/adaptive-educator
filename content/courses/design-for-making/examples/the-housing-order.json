@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-housing-order",
+  "title": "Which way for the pump housings?",
+  "industry": "manufacturing",
+  "skills": ["engineering.mechanical.cost-tolerance"],
+  "scenario": "A pump maker needs a new aluminum housing. For the first year, 300 are ordered. Cutting one from a block costs 55 dollars, after 500 dollars of set-up. A sand pattern costs 4,500 dollars, and then 25 dollars for each. A steel mold costs 40,000 dollars, and then 6 dollars for each.",
+  "input": {
+    "ask": "How do you make them?",
+    "options": [
+      {
+        "label": "Cut them from blocks",
+        "result": 56.7,
+        "familiar": 55,
+        "says": "It starts tomorrow, but the machine runs for weeks."
+      },
+      {
+        "label": "Cast them in sand",
+        "result": 40,
+        "familiar": 25,
+        "says": "It is the cheapest for this order, and the pattern can be used again."
+      },
+      {
+        "label": "Cast them in a steel mold",
+        "result": 139,
+        "familiar": 6,
+        "says": "The mold waits for thousands of housings that nobody has ordered."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Cost of one housing",
+    "unit": "dollars",
+    "better": "less"
+  },
+  "method": {
+    "name": "Share the set-up",
+    "about": "Divide what you pay at the start by 300, and add what each housing costs."
+  },
+  "familiar": {
+    "name": "Leave out the set-up",
+    "about": "Compare only what each housing costs once all is set up."
+  },
+  "leavesOut": [
+    "If the order grows to thousands a year, the steel mold wins.",
+    "The cast housings still need a few cuts.",
+    "A pattern takes weeks to make."
+  ],
+  "numbers": "made-up"
+}

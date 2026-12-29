@@ -5,7 +5,7 @@
   "summary": "Find out what people cannot do alone.",
   "skills": ["social-studies.civics.why-government"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 9,
+  "minutes": 10,
   "steps": [
     {
       "id": "recall",
@@ -78,7 +78,7 @@
       "id": "origin",
       "type": "text",
       "title": "How it began",
-      "body": "How did the government of the United States begin? In 1787, leaders from the states met in Philadelphia. They wrote a constitution for the whole country. It set up Congress, the president and the courts. Each state has its own constitution as well.",
+      "body": "How did the government of the United States begin? The country had a first plan, but it was too weak. So in 1787, leaders from the states met in Philadelphia. They wrote a new plan: a constitution for the whole country. Then the states had to say yes to it. It set up Congress, the president and the courts. Each state has its own constitution as well.",
       "sources": ["archives-constitution", "nebraska-constitution"]
     },
     {
@@ -160,43 +160,86 @@
           "difficulty": -0.5
         },
         {
-          "id": "top-rule",
+          "id": "pay-alone",
           "type": "choice",
           "skills": ["social-studies.civics.why-government"],
-          "prompt": "The constitution of the island says: “No leader may close the school.” The new leader wants to close it. What is true?",
+          "prompt": "Someone says: “Each family should pay only for what it uses.” For which thing would this work *worst*?",
           "options": [
             {
               "id": "a",
-              "text": "The leader may do it, as leaders make the rules.",
-              "feedback": "Is this rule above the leader, or below?"
+              "text": "bread from the baker",
+              "feedback": "Each family can buy its own bread."
             },
             {
               "id": "b",
-              "text": "The leader has to obey the rule too."
+              "text": "the lamps along the street"
             },
             {
               "id": "c",
-              "text": "The leader may do it if the school is very old.",
-              "feedback": "Does the rule say anything about old schools?"
+              "text": "a new pair of shoes",
+              "feedback": "Only one person wears them."
             }
           ],
           "answer": "b",
           "hints": [
             {
-              "text": "What does a constitution say to the leaders?",
+              "text": "Who gets something from it, even without paying?",
               "cost": 0.25
             }
           ],
-          "explanation": "A constitution stands above the leaders. They cannot just do what they like.",
+          "explanation": "The light helps all who walk by. You cannot keep it from the ones who do not pay.",
           "difficulty": 0.5
         }
       ]
     },
     {
+      "id": "try-top-rule",
+      "type": "check",
+      "title": "Rules for leaders",
+      "item": {
+        "id": "top-rule",
+        "type": "choice",
+        "skills": ["social-studies.civics.why-government"],
+        "prompt": "The constitution of the island says: “No leader may close the school.” The new leader wants to close it. What is true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The leader may do it, as leaders make the rules.",
+            "feedback": "Is this rule above the leader, or below?"
+          },
+          {
+            "id": "b",
+            "text": "The leader has to obey the rule too."
+          },
+          {
+            "id": "c",
+            "text": "The leader may do it if the school is very old.",
+            "feedback": "Does the rule say anything about old schools?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does a constitution say to the leaders?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A constitution stands above the leaders. They cannot just do what they like.",
+        "difficulty": 0.5
+      }
+    },
+    {
       "id": "think",
-      "type": "text",
+      "type": "example",
       "title": "Think about it",
-      "body": "Would you pay for a bridge that you never use? Why could it still help you?"
+      "problem": "Would you pay for a bridge that you never use? Why could it still help you?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "The truck that brings food to your shop may use it. So may the ambulance.",
+        "Other people pay for things that only you use, such as your school bus.",
+        "You may also say no and give a reason. For example, the money could be needed more for something else.",
+        "Look for this in your answer: what you think, and a reason."
+      ],
+      "answer": "Yes, it could be fair, because the bridge also helps you in other ways."
     },
     {
       "id": "next",

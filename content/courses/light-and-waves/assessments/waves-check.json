@@ -1,13 +1,33 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "waves-check",
-  "minutes": 22,
+  "minutes": 23,
   "title": "Show what you can do",
-  "summary": "Fifteen questions and a task about waves, light and good designs.",
+  "summary": "Sixteen questions and a task about waves, light and good designs.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "wave-patterns",
+      "title": "Waves",
+      "domains": ["science.waves.wave-patterns"],
+      "floor": 0.15
+    },
+    {
+      "id": "light-see",
+      "title": "Light",
+      "domains": ["science.waves.light-see"],
+      "floor": 0.15
+    },
+    {
+      "id": "design-solution",
+      "title": "Good designs",
+      "domains": ["science.practices.design-solution"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-ocean",
@@ -223,6 +243,41 @@
       ],
       "explanation": "The numbers make their own light. The other two need light from somewhere else.",
       "difficulty": -1.1
+    },
+    {
+      "id": "check-own-light",
+      "type": "multi",
+      "skills": ["science.waves.light-see"],
+      "prompt": "Which of these make their *own* light? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "the Sun"
+        },
+        {
+          "id": "b",
+          "text": "a mirror",
+          "feedback": "A mirror only reflects light that falls on it."
+        },
+        {
+          "id": "c",
+          "text": "the flame of a candle"
+        },
+        {
+          "id": "d",
+          "text": "a white wall",
+          "feedback": "A white wall reflects a lot of light, but it makes none."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which ones could you see if there were no other light?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The Sun and a flame make light. A mirror and a wall only reflect it.",
+      "difficulty": -0.9
     },
     {
       "id": "check-curtain",
