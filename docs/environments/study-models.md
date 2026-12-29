@@ -112,7 +112,7 @@ The learner sees the picture of the view and step, drawn from the medium copy. T
 - **Files are packed.** They are GLB files packed with gzip, because GitHub Pages sends this kind of file as it is. Every browser that runs the app can unpack them.
 - **Offline.** The first visit downloads none of it. A model is kept once it was opened. A saved course brings the light copy and the pictures of its models ([offline use](../offline.md)).
 
-`npm run check:assets` runs in CI. It fails when a tier is over its limit, a part has no shape, a shape belongs to no part, a picture is missing, or `art/manifest.json` has no entry with the author and license. `npm run content:check` refuses a course that shows a model without shapes.
+`npm run check:assets` runs in CI. It fails when a tier is over its limit, a part has no shape, a shape belongs to no part, a picture is missing, or the model has no entry with its author and license in `art/manifest/`. `npm run content:check` refuses a course that shows a model without shapes.
 
 ### Detail by tier
 
@@ -156,5 +156,5 @@ Why study models are drawn with WebGL and not with WebGPU is in [a report with m
 4. For something alive, describe solids with `solid.ts` instead of joining meshes. Make the hollow spaces first, and the flesh as what is left around them. `tint` in a piece gives a color for each point.
 5. Choose the cut so that it opens what the steps talk about. A test checks that the part of each close-up can be seen in the cut open model. Make shell parts closed solids, so their cut faces are filled. Two solids that touch need a small gap, or their cut faces flicker.
 6. Run `npm run assets <id>`, look at every picture, and open the reference page with `?model=<id>`.
-7. Add `study/<id>` to `art/manifest.json`, and run `npm run check:assets`.
+7. Add `art/manifest/study/<id>.json` with `author`, `license`, `source`, `changes` and `scenes`, and run `npm run check:assets`.
 8. Add tests for how it moves. A wrong valve timing looks convincing.

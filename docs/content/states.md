@@ -10,7 +10,7 @@ What each US state asks for: its standards, its tests and its rules for graduati
 - **Never guess.** Nothing found is a result, and the file has a place to say so.
 - **Codes and links only.** Write notes in your own words and never copy the text of a standard.
 - **Every fact has a `source` and a `checked` date**, the day the page was read. `moreSources` holds other pages that were needed.
-- A new host goes into `links` in `scripts/outbound-hosts.json`, in the same pull request. The app never contacts it. It only shows a link.
+- A new host goes into a file in `scripts/outbound-hosts/`, such as `<state>.json`, in the same pull request. The app never contacts it. It only shows a link.
 
 ## Three ways to answer
 
