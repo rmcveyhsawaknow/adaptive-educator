@@ -46,4 +46,4 @@ A photo of a Roman lamp. The live movement in the app. No museum expert has look
 
 ## Later changes
 
-None.
+2026-12-29, after the independent review of the course (#238): the hole on top is now smaller than the hole of the wick, as the Metropolitan Museum describes it, and the words say so. The model needs a new look, because its fingerprint changed.

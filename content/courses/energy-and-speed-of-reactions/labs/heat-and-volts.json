@@ -1,0 +1,451 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "heat-and-volts",
+  "minutes": 40,
+  "title": "Heat and volts",
+  "summary": "Measure the heat of a hot pack, predict the voltage of a cell, test it, and choose a metal that protects steel.",
+  "place": {
+    "bay": "chemistry"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.chemistry.reaction-energy", "science.chemistry.electrochemistry"],
+  "difficulty": 2.4,
+  "goal": "*Safety:* calcium chloride harms eyes and skin, and it gets hot when it meets water. So wear goggles and gloves. This is a simulation. Do real experiments only in a lab with a trained teacher.\n\nDo parts 1 to 5 in order. The number lines, the cards and the charts are on the work table.\n\n1. *The hot pack.* Put on goggles and gloves. Set the jar to 10 g of calcium chloride (111 g/mol), and the water to 150 mL. Put the jar into the calorimeter. The water starts at 21 °C. Set the time to the half minute at which the temperature is *highest*, and read it with the data logger.\n2. *Heat for one mole.* The solution has 160 g and takes 4.18 J for each gram and degree. The cup itself takes 40 J for each degree. Set the line “Heat for one mole” to the heat that comes out, in kJ.\n3. *Predict, then test.* You will build a cell of iron (−0.44 V) on the left and copper (+0.34 V) on the right, with 1 mol/L on both sides. First set the line “My prediction”. Then build the cell, lay the bridge over the beakers, and read the voltage with the data logger. Then make the copper solution 100 times weaker, and read again. Does the Nernst equation hold?\n4. *Protect steel.* Put each card on the right chart: does this metal protect iron, or make it rust faster? Lead has −0.13 V, zinc −0.76 V, and magnesium −2.37 V.\n5. *Look inside.* Go to the model, and cut it open. You take 10 mL of a 1 mol/L copper solution and add water up to 1,000 mL. Set the power of ten of the new concentration. Then set the step in which ions keep both sides neutral, and look closely at the part through which they move.",
+  "materials": [
+    {
+      "id": "goggles",
+      "name": "Safety goggles",
+      "equipment": "safety-goggles"
+    },
+    {
+      "id": "gloves",
+      "name": "Lab gloves",
+      "equipment": "lab-gloves"
+    },
+    {
+      "id": "logger",
+      "name": "Data logger",
+      "equipment": "data-logger"
+    },
+    {
+      "id": "jar",
+      "name": "Jar of salt",
+      "equipment": "salt-jar",
+      "values": {
+        "salt": 2
+      }
+    },
+    {
+      "id": "cup",
+      "name": "Calorimeter",
+      "equipment": "calorimeter"
+    },
+    {
+      "id": "cells",
+      "name": "Two half-cells",
+      "equipment": "half-cells"
+    },
+    {
+      "id": "mole-line",
+      "name": "Line “Heat for one mole”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 120,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "guess-line",
+      "name": "Line “My prediction”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 2,
+        "step": 0.01,
+        "start": 0,
+        "label-every": 20
+      }
+    },
+    {
+      "id": "protects",
+      "name": "Chart “Protects iron”",
+      "equipment": "chart"
+    },
+    {
+      "id": "faster",
+      "name": "Chart “Makes iron rust faster”",
+      "equipment": "chart"
+    },
+    {
+      "id": "copper-card",
+      "name": "Card “Copper”",
+      "equipment": "card"
+    },
+    {
+      "id": "zinc-card",
+      "name": "Card “Zinc”",
+      "equipment": "card"
+    },
+    {
+      "id": "lead-card",
+      "name": "Card “Lead”",
+      "equipment": "card"
+    },
+    {
+      "id": "magnesium-card",
+      "name": "Card “Magnesium”",
+      "equipment": "card"
+    },
+    {
+      "id": "model",
+      "name": "Electrochemical cell",
+      "equipment": "study-model",
+      "model": "electrochemical-cell"
+    }
+  ],
+  "stages": [
+    {
+      "id": "heat-stage",
+      "title": "The hot pack",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "goggles-on",
+          "instruction": "Put on the safety goggles.",
+          "action": "wear",
+          "target": "goggles",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The goggles are at the entrance."
+        },
+        {
+          "id": "gloves-on",
+          "instruction": "Put on the lab gloves.",
+          "action": "wear",
+          "target": "gloves",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The gloves are beside the goggles."
+        },
+        {
+          "id": "weigh",
+          "instruction": "Set the jar to 10 g.",
+          "action": "set",
+          "target": "jar",
+          "check": {
+            "type": "equals",
+            "property": "grams",
+            "value": 10
+          },
+          "hint": "The mass is a setting of the jar.",
+          "feedback": "Set the mass to 10 g."
+        },
+        {
+          "id": "pour",
+          "instruction": "Set the water in the calorimeter to 150 mL.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "equals",
+            "property": "water",
+            "value": 150
+          },
+          "hint": "The water is a setting of the calorimeter.",
+          "feedback": "Set the water to 150 mL."
+        },
+        {
+          "id": "drop-in",
+          "instruction": "Put the jar into the calorimeter.",
+          "action": "place",
+          "target": "jar",
+          "to": "cup",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The salt then falls into the water after half a minute.",
+          "feedback": "Put the jar into the calorimeter."
+        },
+        {
+          "id": "wait",
+          "instruction": "Set the time to the half minute with the highest temperature.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "range",
+            "property": "minutes",
+            "min": 2,
+            "max": 2.5
+          },
+          "hint": "Go forward half a minute at a time. When does it stop rising? If two times show the same highest number, take either.",
+          "feedback": "Look at the numbers one step before and one step after."
+        },
+        {
+          "id": "read-heat",
+          "instruction": "Read the highest temperature with the data logger.",
+          "action": "measure",
+          "target": "cup",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "temperature",
+            "min": 31,
+            "max": 31.2
+          },
+          "hint": "Is the time still at the highest temperature?",
+          "feedback": "Check the mass, the water and the time."
+        }
+      ]
+    },
+    {
+      "id": "mole-stage",
+      "title": "Heat for one mole",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-mole",
+          "instruction": "Set the line “Heat for one mole” to the heat that comes out, in kJ.",
+          "action": "set",
+          "target": "mole-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 77,
+            "max": 82
+          },
+          "hint": "How many degrees did it rise? Multiply by what the solution and the cup take for each degree.",
+          "feedback": "Heat in J: 10.1 × (160 × 4.18 + 40). Divide by 1,000, and by the amount, 10 ÷ 111 mol."
+        }
+      ]
+    },
+    {
+      "id": "volt-stage",
+      "title": "Predict, then test",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "predict",
+          "instruction": "Set the line “My prediction” to the voltage of iron and copper.",
+          "action": "set",
+          "target": "guess-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 0.775,
+            "max": 0.785
+          },
+          "hint": "Subtract the lower potential from the higher one.",
+          "feedback": "0.34 − (−0.44)."
+        },
+        {
+          "id": "left-iron",
+          "instruction": "Put iron on the left.",
+          "action": "set",
+          "target": "cells",
+          "check": {
+            "type": "equals",
+            "property": "left",
+            "value": 4
+          },
+          "hint": "Take the next metal, until it says iron.",
+          "feedback": "The left strip must be iron."
+        },
+        {
+          "id": "right-copper",
+          "instruction": "Keep copper on the right, and lay the salt bridge over the beakers.",
+          "action": "set",
+          "target": "cells",
+          "check": {
+            "type": "equals",
+            "property": "bridge",
+            "value": "over-the-beakers"
+          },
+          "hint": "The salt bridge is a setting of the half-cells.",
+          "feedback": "Without the bridge, the circuit is open."
+        },
+        {
+          "id": "read-volts",
+          "instruction": "Read the voltage with the data logger.",
+          "action": "measure",
+          "target": "cells",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "voltage",
+            "min": 0.775,
+            "max": 0.785
+          },
+          "hint": "Iron on the left, copper on the right, both with 1 mol/L.",
+          "feedback": "Check both metals and both solutions."
+        },
+        {
+          "id": "weaker",
+          "instruction": "Make the copper solution 100 times weaker.",
+          "action": "set",
+          "target": "cells",
+          "check": {
+            "type": "equals",
+            "property": "right-strength",
+            "value": -2
+          },
+          "hint": "Copper is on the right. Each step is a factor of ten.",
+          "feedback": "100 is ten times ten. So it takes two steps."
+        },
+        {
+          "id": "read-weak",
+          "instruction": "Read the voltage again.",
+          "action": "measure",
+          "target": "cells",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "voltage",
+            "min": 0.71,
+            "max": 0.73
+          },
+          "hint": "You expect 0.78 − 0.0296 × 2.",
+          "feedback": "Only the copper solution should be weaker."
+        }
+      ]
+    },
+    {
+      "id": "protect-stage",
+      "title": "Protect steel",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-copper",
+          "instruction": "Put the card “Copper” on the chart where it belongs.",
+          "action": "place",
+          "target": "copper-card",
+          "to": "faster",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Iron has −0.44 V. The metal with the lower value is the anode.",
+          "feedback": "Which of the two gives its electrons away: this metal, or the iron?"
+        },
+        {
+          "id": "put-zinc",
+          "instruction": "Put the card “Zinc” on the chart where it belongs.",
+          "action": "place",
+          "target": "zinc-card",
+          "to": "protects",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Iron has −0.44 V. The metal with the lower value is the anode.",
+          "feedback": "Which of the two gives its electrons away: this metal, or the iron?"
+        },
+        {
+          "id": "put-lead",
+          "instruction": "Put the card “Lead” on the chart where it belongs.",
+          "action": "place",
+          "target": "lead-card",
+          "to": "faster",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Iron has −0.44 V. The metal with the lower value is the anode.",
+          "feedback": "Which of the two gives its electrons away: this metal, or the iron?"
+        },
+        {
+          "id": "put-magnesium",
+          "instruction": "Put the card “Magnesium” on the chart where it belongs.",
+          "action": "place",
+          "target": "magnesium-card",
+          "to": "protects",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Iron has −0.44 V. The metal with the lower value is the anode.",
+          "feedback": "Which of the two gives its electrons away: this metal, or the iron?"
+        }
+      ]
+    },
+    {
+      "id": "model-stage",
+      "title": "Look inside",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-model",
+          "instruction": "Go to the model, and cut it open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cutaway."
+        },
+        {
+          "id": "set-power",
+          "instruction": "Set the power of ten of the copper solution after the dilution.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "copper-power",
+            "value": -2
+          },
+          "hint": "10 mL become 1,000 mL. How many times weaker is that?",
+          "feedback": "100 times weaker than 1 mol/L is 0.01 mol/L."
+        },
+        {
+          "id": "ion-step",
+          "instruction": "Set the step in which ions keep both sides neutral.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "Go through the steps one by one. When do the orange and purple balls stand out?",
+          "feedback": "It comes after the electrons."
+        },
+        {
+          "id": "find-gel",
+          "instruction": "Look closely at the part through which these ions move.",
+          "action": "inspect",
+          "target": "model-bridge-gel",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It fills the bent tube.",
+          "feedback": "It joins the two liquids, but does not let them mix.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 40,
+    "passScore": 0.7
+  },
+  "sources": ["cup", "nernst", "nasa", "salt", "series"]
+}

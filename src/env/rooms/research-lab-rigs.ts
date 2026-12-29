@@ -8,6 +8,7 @@ import { induced, swing } from '../rigs/fields'
 import { GEL, LANES, lanesOf } from '../rigs/life'
 import { dyeOf, hueOf, landsAt, LINES_PER_MM, SCREEN, sourceOf, strengthOf } from '../rigs/light'
 import { heightAt, SQUARES, signalOf, TIMES, VOLTS } from '../rigs/motion'
+import { clicks, photonsOf, setupOf } from '../rigs/photons'
 import { graph } from '../rigs/screens'
 
 // What changes on the instruments of the research lab: liquids, lights, carts, colonies and screens.
@@ -40,6 +41,21 @@ export const PENDULUM = {
 export const COIL = { y: 1.12, screen: { at: [0, 1.7, -0.22], size: [0.9, 0.5] } as Panel }
 export const CYCLER = { screen: { at: [0.24, 1.0, 0.252], size: [0.2, 0.12] } as Panel }
 export const GEL_BOX = { y: 0.98, screen: { at: [0, 1.72, -0.22], size: [1.15, 0.72] } as Panel }
+export const PHOTON = {
+  top: 1.0,
+  /** Where things stand on the table, x and z */
+  spots: {
+    source: [-0.66, 0.36],
+    first: [-0.36, 0.36],
+    upper: [-0.36, -0.2],
+    lower: [0.3, 0.36],
+    second: [0.3, -0.2],
+    one: [0.74, -0.2],
+    two: [0.3, -0.3],
+  } satisfies Record<string, readonly [number, number]>,
+  screen: { at: [0, 1.68, -0.28], size: [1.7, 0.62] } as Panel,
+}
+export const KEY_BENCH = { screen: { at: [0, 1.62, -0.2], size: [1.3, 0.72] } as Panel }
 export const PLATE = 0.075
 
 const CLEAR = 0xd6ebf0
@@ -335,6 +351,156 @@ export const BRING: Record<string, Bring> = {
         })
       },
     }
+  },
+
+  // --- Photons ---
+  'photon-bench'(object, rig) {
+    const { top, spots } = PHOTON
+    const y = top + 0.1
+    const parts = remade(object)
+    const write = panel(object, PHOTON.screen, () =>
+      isOn(rig)
+        ? [
+            `detector 1: ${show(rig, 'detector-1')}`,
+            `detector 2: ${show(rig, 'detector-2')}`,
+            `both at once: ${show(rig, 'both')}`,
+          ]
+        : ['source off', `phase ${rig.read('phase')}°, screw ${rig.read('trim')} nm`],
+    )
+    return {
+      draw() {
+        write()
+        const setup = setupOf(rig.read, rig.values)
+        // No line runs into a detector that stays dark.
+        const [one, two] = clicks(setup).map((chance) => chance > 0.002)
+        const key = [isOn(rig), one, two, ...Object.values({ ...setup, extra: rig.read('trim') })].join()
+        parts(key, (kit) => {
+          const beam = (a: readonly [number, number], b: readonly [number, number], color: number) => {
+            const [dx, dz] = [b[0] - a[0], b[1] - a[1]]
+            kit.box([Math.abs(dx) + 0.008, 0.008, Math.abs(dz) + 0.008], color, {
+              at: [(a[0] + b[0]) / 2, y, (a[1] + b[1]) / 2],
+              ...(isOn(rig) ? { finish: 'glow' as const } : {}),
+            })
+          }
+          const splitter = ([x, z]: readonly [number, number], isIn: boolean) =>
+            // A splitter that is out stands beside the beam.
+            kit.box([0.1, 0.1, 0.014], COLOR.sky, {
+              at: isIn ? [x, y, z] : [x + 0.17, top + 0.012, z + 0.06],
+              turn: isIn ? [0, PI / 4, 0] : [PI / 2, 0, 0],
+              finish: 'glass',
+            })
+          const [red, dark] = [COLOR.coral, COLOR.slate]
+          const color = isOn(rig) ? red : dark
+          const [upper, lower] = [setup.first && setup.block !== 'upper', setup.block !== 'lower']
+          beam(spots.source, spots.first, color)
+          if (setup.first) beam(spots.first, [spots.first[0], 0.12], color)
+          if (upper) {
+            beam([spots.first[0], 0.12], spots.upper, color)
+            beam(spots.upper, spots.second, color)
+          }
+          beam(spots.first, [-0.08, spots.first[1]], color)
+          if (lower) {
+            beam([-0.08, spots.first[1]], spots.lower, color)
+            beam(spots.lower, spots.second, color)
+          }
+          // What leaves the second splitter
+          if (one) beam(spots.second, spots.one, color)
+          if (two) beam(spots.second, spots.two, color)
+          splitter(spots.first, setup.first)
+          splitter(spots.second, setup.second)
+          // The arm of the fine screw turns with it.
+          kit.box([0.05, 0.008, 0.008], COLOR.brass, {
+            at: [spots.upper[0] - 0.04, y, spots.upper[1] - 0.095],
+            turn: [0, 0, (rig.number('trim') / 400) * PI],
+          })
+          // The glass plate, which leans more for a larger phase
+          kit.box([0.012, 0.09, 0.08], COLOR.daylight, {
+            at: [-0.12, y, spots.upper[1]],
+            turn: [0, (setup.phase / 360) * 0.8, 0],
+            finish: 'glass',
+          })
+          if (setup.marker)
+            kit.cylinder(0.04, 0.012, COLOR.leaf, {
+              at: [0.06, y, spots.upper[1]],
+              turn: [0, 0, PI / 2],
+            })
+          // The half-wave plate, with a mark that shows its angle
+          kit
+            .cylinder(0.04, 0.012, COLOR.plum, {
+              at: [-0.5, y, spots.source[1]],
+              turn: [0, 0, PI / 2],
+            })
+            .box([0.02, 0.07, 0.008], COLOR.cream, {
+              at: [-0.5, y, spots.source[1]],
+              turn: [(rig.number('half-wave') * PI) / 180, 0, 0],
+            })
+          if (setup.block !== 'none')
+            kit.box(setup.block === 'upper' ? [0.1, 0.1, 0.006] : [0.006, 0.1, 0.1], COLOR.brass, {
+              at: setup.block === 'upper' ? [spots.first[0], y, 0.12] : [-0.08, y, spots.first[1]],
+            })
+          if (setup.polarizer !== 'none')
+            for (const [x, z, isSide] of [
+              [0.52, spots.one[1], true],
+              [spots.second[0], -0.25, false],
+            ] as const) {
+              const angle = (Number(setup.polarizer.replace('at-', '')) * PI) / 180
+              kit
+                .cylinder(0.036, 0.01, COLOR.teal, {
+                  at: [x, y, z],
+                  turn: isSide ? [0, 0, PI / 2] : [PI / 2, 0, 0],
+                })
+                // A line along its angle
+                .box(isSide ? [0.014, 0.066, 0.007] : [0.066, 0.007, 0.014], COLOR.cream, {
+                  at: [x, y, z],
+                  turn: isSide ? [PI / 2 - angle, 0, 0] : [0, 0, angle],
+                })
+            }
+          for (const [x, z] of [spots.one, [spots.two[0], spots.two[1] - 0.03]] as const)
+            kit.box([0.1, 0.1, 0.08], COLOR.brass, { at: [x + (z === spots.one[1] ? 0.05 : 0), y, z] })
+        })
+      },
+    }
+  },
+  'key-bench'(object, rig) {
+    const { at, size } = KEY_BENCH.screen
+    const made = screen(object, size, at, (context, scale) => {
+      const [w, h] = [size[0] * scale, size[1] * scale]
+      context.fillStyle = '#15181c'
+      context.fillRect(-w / 2, -h / 2, w, h)
+      const row = h / 6
+      const say = (words: string, x: number, line: number, color = '#c9d2d8', tall = 0.55) =>
+        text(context, words, x * w, (line - 2.5) * row, row * tall, color)
+      if (!isOn(rig)) return say('link off', 0, 2.5, '#c9d2d8', 0.8)
+      say('sent', -0.4, 0.8)
+      say('read', -0.4, 2)
+      // The first photons: a line in the direction that was used, and the bit under it
+      const turned = { upright: [0, 1], diagonal: [0.7, 0.7] } as const
+      photonsOf(rig.read('first')).forEach(({ bit, sent, read, got, isKept }, i) => {
+        const x = -0.24 + i * 0.13
+        const color = !isKept ? '#69737a' : bit === got ? '#35d456' : '#f0392f'
+        for (const [basis, digit, y] of [
+          [sent, bit, 0.8],
+          [read, got, 2],
+        ] as const) {
+          const [dx, dy] = turned[basis]
+          const [cx, cy, long] = [x * w - row * 0.35, (y - 2.5) * row, row * 0.36]
+          line(
+            context,
+            [
+              [cx - dx * long, cy + dy * long],
+              [cx + dx * long, cy - dy * long],
+            ],
+            color,
+            5,
+          )
+          text(context, `${digit}`, x * w + row * 0.3, cy, row * 0.6, color)
+        }
+      })
+      say(`same direction ${show(rig, 'kept')}, compared ${show(rig, 'compared')}`, 0, 3.3)
+      say(`different ${show(rig, 'errors')}, error rate ${show(rig, 'error-rate', '%')}`, 0, 4.1)
+      say(`left for the key ${show(rig, 'key-length')}`, 0, 4.9)
+    })
+    return () => made.write()
   },
 
   // --- Motion ---

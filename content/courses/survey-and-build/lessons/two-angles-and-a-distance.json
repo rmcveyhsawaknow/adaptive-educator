@@ -1,0 +1,316 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-angles-and-a-distance",
+  "title": "Two angles and a distance",
+  "summary": "Turn what a total station measures into east, north and height.",
+  "skills": ["engineering.civil.levels-angles"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-level",
+        "type": "numeric",
+        "skills": ["engineering.civil.levels-angles"],
+        "prompt": "A bolt in a wall is 55.20 m high. The backsight on it is 1.10 m, and the foresight is 1.75 m. How high is the new point?",
+        "answer": 54.55,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "Up to the line, and down again.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$55.20 + 1.10 - 1.75 = 54.55$ m.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 55.85,
+            "feedback": "You mixed up back and fore."
+          },
+          {
+            "answer": 56.3,
+            "feedback": "This is the line of sight."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Across the river",
+      "body": "You stand on a hill, and a friend stands on another one, across a river. You can see each other. You want to know where your friend stands, to the centimeter, and you can’t get there. What do you have to measure?"
+    },
+    {
+      "id": "meet",
+      "type": "scene",
+      "title": "One instrument",
+      "cue": "show",
+      "target": "survey-instrument",
+      "model": "survey-instrument",
+      "view": "cutaway",
+      "body": "This is a **total station**. It measures two angles and one distance. Surveyors set it up on a known point, and somebody holds a **prism** on the new point. Look inside. One circle lies flat, and one stands upright.\n\n*Safety:* Never look at the sun through the telescope, and never point it there. It can destroy your eye, and it can damage the instrument.",
+      "sources": ["usgs", "caltrans", "sokkia"]
+    },
+    {
+      "id": "set-up",
+      "type": "scene",
+      "title": "First stand right",
+      "cue": "show",
+      "target": "survey-instrument",
+      "model": "survey-instrument",
+      "view": "complete",
+      "step": "center",
+      "body": "Before the first number, there is work for the hands. The instrument must stand exactly above its point. A red beam shows the way down. Then three screws make it level. If you skip this, all later numbers are wrong, and nothing will tell you.",
+      "sources": ["usgs"]
+    },
+    {
+      "id": "bear-pic",
+      "type": "image",
+      "title": "Which way?",
+      "image": {
+        "src": "media/bearing.svg",
+        "alt": "An arrow of length d leads from the instrument to a point. The angle b runs clockwise from north to the arrow. East part and north part make a right angle."
+      },
+      "body": "The flat circle gives the direction. Surveyors count it from north, clockwise, from 0 to 360 degrees. This is the **bearing**, also called azimuth. East is 90 degrees, south is 180, and west is 270.\n\nWith the bearing $b$ and the level distance $d$, a right triangle gives how far east and how far north the point lies.",
+      "sources": ["army"]
+    },
+    {
+      "id": "en",
+      "type": "math",
+      "title": "East and north",
+      "tex": "\\text{east} = d \\, \\sin b \\qquad \\text{north} = d \\, \\cos b",
+      "spoken": "East equals d times the sine of b. North equals d times the cosine of b.",
+      "body": "Careful: in math class, angles start at the *right* and turn the other way. Here they start at *north*. So the sine belongs to east. Beyond 90 degrees, one of the two gets a minus, and this is right: a minus north is south."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The instrument stands at east 500.0 m, north 200.0 m. A prism has the bearing 150 degrees and the level distance 40.0 m. Where is it?",
+      "work": [
+        "East part: $40 \\times \\sin 150° = 40 \\times 0.5 = 20.0$ m.",
+        "North part: $40 \\times \\cos 150° = 40 \\times (-0.866) = -34.6$ m.",
+        "East: $500.0 + 20.0 = 520.0$ m.",
+        "North: $200.0 - 34.6 = 165.4$ m."
+      ],
+      "answer": "East 520.0 m, north 165.4 m. A bearing of 150 degrees points between east and south. So east grows, and north shrinks."
+    },
+    {
+      "id": "try-en",
+      "type": "check",
+      "title": "Which way, how far?",
+      "item": {
+        "id": "north-part",
+        "type": "numeric",
+        "skills": ["engineering.civil.levels-angles"],
+        "prompt": "A tree has the bearing 60 degrees and the level distance 80 m. How far *east* of the instrument is it? Use $\\sin 60° = 0.866$ and $\\cos 60° = 0.5$.",
+        "answer": 69.3,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "East goes with the sine.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$80 \\times 0.866 = 69.3$ m.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 40,
+            "feedback": "This is how far north it is."
+          },
+          {
+            "answer": 92.4,
+            "feedback": "You divided. A part is never longer than the whole."
+          }
+        ],
+        "tolerance": 0.1
+      },
+      "others": [
+        {
+          "id": "which-quarter",
+          "type": "choice",
+          "skills": ["engineering.civil.levels-angles"],
+          "prompt": "A point has the bearing 200 degrees. Where does it lie?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a bit east of north",
+              "feedback": "This would be about 20 degrees."
+            },
+            {
+              "id": "b",
+              "text": "south, and a bit west"
+            },
+            {
+              "id": "c",
+              "text": "south, and a bit east",
+              "feedback": "This would be a bit less than 180 degrees."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Turn clockwise: north, east, south, west.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "180 degrees is south. 20 degrees more, clockwise, leads toward west.",
+          "difficulty": 2.4,
+          "sources": ["army"]
+        },
+        {
+          "id": "back-bearing",
+          "type": "numeric",
+          "skills": ["engineering.civil.levels-angles"],
+          "prompt": "From P, the bearing to Q is 75 degrees. You walk to Q. What is the bearing from Q back to P?",
+          "answer": 255,
+          "unit": "degrees",
+          "hints": [
+            {
+              "text": "How far must you turn to look back?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You look the opposite way: $75 + 180 = 255$ degrees.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 285,
+              "feedback": "You took 75 away from 360. Add half a turn instead."
+            },
+            {
+              "answer": 105,
+              "feedback": "You took 75 away from 180."
+            },
+            {
+              "answer": 75,
+              "feedback": "You look the other way now."
+            }
+          ],
+          "tolerance": 0.01
+        }
+      ]
+    },
+    {
+      "id": "slope-pic",
+      "type": "image",
+      "title": "Down to the level",
+      "image": {
+        "src": "media/slope.svg",
+        "alt": "A right triangle. The long side is the beam s. The angle v lies between the beam and the level. The base is the level distance. The upright side is the rise."
+      },
+      "body": "The beam runs along the slope. But maps and plans use the *level* distance. The upright circle tells how steep the beam is, and a second triangle gives the rest:\n\n- level distance $= s \\times \\cos v$\n- rise $= s \\times \\sin v$\n\nIf the prism stands as high above its point as the telescope above the ground, the rise is also the difference in height between the two points.",
+      "sources": ["usgs"]
+    },
+    {
+      "id": "light",
+      "type": "scene",
+      "title": "A tape made of light",
+      "cue": "show",
+      "target": "survey-instrument",
+      "model": "survey-instrument",
+      "view": "cutaway",
+      "step": "light",
+      "body": "The distance comes from light. The instrument sends it through the telescope, and the prism throws it back. The light that returns is a bit behind the light that leaves. From this small delay, the instrument works out the distance.",
+      "sources": ["usgs"]
+    },
+    {
+      "id": "try-slope",
+      "type": "check",
+      "title": "Along the slope",
+      "item": {
+        "id": "level-distance",
+        "type": "numeric",
+        "skills": ["engineering.civil.levels-angles"],
+        "prompt": "A beam is 120 m long and rises by 20 degrees. How large is the *level* distance? Use $\\sin 20° = 0.342$ and $\\cos 20° = 0.940$.",
+        "answer": 112.8,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "The level distance goes with the cosine.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$120 \\times 0.940 = 112.8$ m.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 41,
+            "feedback": "This is the rise."
+          },
+          {
+            "answer": 127.7,
+            "feedback": "You divided. The level distance is shorter than the beam."
+          },
+          {
+            "answer": 120,
+            "feedback": "This is along the slope."
+          }
+        ],
+        "tolerance": 0.3
+      },
+      "others": [
+        {
+          "id": "rise-find",
+          "type": "numeric",
+          "skills": ["engineering.civil.levels-angles"],
+          "prompt": "A beam is 60 m long and rises by 30 degrees. How much higher is the prism? Use $\\sin 30° = 0.5$ and $\\cos 30° = 0.866$.",
+          "answer": 30,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "The rise goes with the sine.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$60 \\times 0.5 = 30$ m.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 52,
+              "feedback": "This is the level distance."
+            }
+          ],
+          "tolerance": 0.1
+        },
+        {
+          "id": "angle-error",
+          "type": "numeric",
+          "skills": ["engineering.civil.levels-angles"],
+          "prompt": "An instrument reads the upright angle wrong by 0.01 degree. The prism is 500 m away. By how many *millimeters* is the height wrong? Use $\\sin 0.01° = 0.000175$.",
+          "answer": 87.5,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "Treat the small error like a small rise.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$500 \\times 0.000175 = 0.0875$ m, or 87.5 mm.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 0.0875,
+              "feedback": "This is in meters."
+            },
+            {
+              "answer": 5,
+              "feedback": "You multiplied 500 by 0.01. Use the sine."
+            }
+          ],
+          "tolerance": 1
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “From paper to pegs”. Now the other way around: the plan knows where the point is, and you must find the place."
+    }
+  ]
+}
