@@ -1,7 +1,7 @@
 # Review of What computers changed
 
 - Verdict: passed
-- Fingerprint: fd013170fac93d8b
+- Fingerprint: 70ccd6b0235f7e8c
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -38,4 +38,4 @@ These points can wait:
 
 ## Later changes
 
-None yet.
+- 2026-12-29, [#1349](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1349), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd): The [state evaluation](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1340) found points that the first review had missed. Unplanned effects are now those that the makers were not aiming for, because some come from what other people choose to do. The goal of `check-dials-task` no longer says that nobody made a mark on paper, and a wrong plan gets a reply that is true for each plan. The course was played again in 3D and flat.
