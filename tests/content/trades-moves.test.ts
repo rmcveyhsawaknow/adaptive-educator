@@ -546,12 +546,12 @@ describe('a trench and wet concrete', () => {
     ['check-build-task', 't-', 'gloves'],
     ['check-build-task', 't-', 'glasses'],
   ])('pours nothing in %s%s without %s', async (id, p, gear) => {
-    const { session, world, to, act, attempt } = await start('concrete-windows-and-doors', id)
+    const { session, task, world, to, act, attempt } = await start('concrete-windows-and-doors', id)
     to(`${p}pour`)
     act(gear, 'place')
     attempt(`${p}pour`)
     expect(world.value('slab', 'pour')).not.toBe('poured')
     expect(session.isDone(`${p}pour`)).toBe(false)
-    console.log(id, gear, session.alarm?.name)
+    expect((task ?? session).alarm?.name).toMatch(/Pouring concrete without/)
   })
 })
