@@ -1,6 +1,6 @@
 # Review of the study model Roof truss
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: b2c1af0fe7e2f912
 - Reviewed: 2026-12-28
 - Reviewer: a second agent that did not make the model, for the course of #647
@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked. All forces were worked out again
 - [x] Every quote is on its page, word for word. Through a reader that gives extracts of long pages
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. No outside picture could be opened
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown pictures of the model, whole and cut open, with links to the pictures named below, and answered on 2026-12-29 that they match. The agents compared written descriptions only.
 - [x] Each part moves the right way, and in the right order. The arrows were checked for direction and length
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -21,10 +21,12 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Compared with
 
-| Picture or drawing                                                                                                                               | What was compared                                                          |
-| ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| [Design Guide for Timber Trusses](https://www.carolinatimberworks.com/wp-content/uploads/2021/12/Design-Guide-For-Timber-Trusses.pdf), text only | Post in the middle, sloping rafters, tie beam below, what each one carries |
-| [WoodSolutions guide 52](https://www.woodsolutions.com.au/sites/default/files/2025-10/WS%20TDG%2052%20-%20Timber%20Connectors.pdf), text only    | Steel plates in slots, with bolts                                          |
+| Picture or drawing                                                                                                                                         | What was compared                                                          |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| [Drawing of a king post roof](https://etc.usf.edu/clipart/50100/50174/50174_roof_kingp.htm), by the owner                                                  | Shape and place of the parts                                               |
+| [Timber joints, figures 71 and 72](https://www.woodsolutions.com.au/sites/default/files/2025-10/WS%20TDG%2052%20-%20Timber%20Connectors.pdf), by the owner | Shape and place of the parts                                               |
+| [Design Guide for Timber Trusses](https://www.carolinatimberworks.com/wp-content/uploads/2021/12/Design-Guide-For-Timber-Trusses.pdf), text only           | Post in the middle, sloping rafters, tie beam below, what each one carries |
+| [WoodSolutions guide 52](https://www.woodsolutions.com.au/sites/default/files/2025-10/WS%20TDG%2052%20-%20Timber%20Connectors.pdf), text only              | Steel plates in slots, with bolts                                          |
 
 The image files of "King-post Roof" (USF ClipArt ETC 50174), "King Post Truss" (InterNACHI gallery) and Fig. 237 (chestofbooks.com) could not be opened.
 
@@ -42,7 +44,7 @@ The image files of "King-post Roof" (USF ClipArt ETC 50174), "King Post Truss" (
 
 ## Not checked
 
-- To close the open point, someone has to compare post, rafters and tie beam with [this drawing](https://etc.usf.edu/clipart/50100/50174/50174_roof_kingp.htm), and the joints with figures 71 and 72 of the WoodSolutions guide.
+- No agent has opened the pictures. That comparison is the owner's alone.
 - No engineer and no carpenter has looked at it.
 - The reviewer saw still pictures. The motion in the running app, the keyboard and a screen reader were not tried.
 

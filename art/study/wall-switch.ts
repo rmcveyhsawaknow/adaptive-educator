@@ -1,6 +1,6 @@
 // A light switch in its box in the wall, with the lamp that it switches, a little larger than real. The cut takes away the
 // near half of the wall, the cover, the box and the switch, so the contacts can be seen from the side. How it moves is in
-// light-switch-motion.ts.
+// wall-switch-motion.ts.
 import {
   BoxGeometry,
   CylinderGeometry,
@@ -28,7 +28,7 @@ import {
   THICK,
   TIP,
   turnAt,
-} from './light-switch-motion.ts'
+} from './wall-switch-motion.ts'
 import { along, crisp, limb, smooth, type Place } from './shapes.ts'
 
 const { PI } = Math
@@ -457,7 +457,7 @@ export function build(tier: Tier): StudySource {
       true,
     )
 
-  // So far the room was at the left, as in light-switch-motion.ts. A learner first sees the model from the front right, so
+  // So far the room was at the left, as in wall-switch-motion.ts. A learner first sees the model from the front right, so
   // the room goes to the right, where the cover and the handle show.
   const mirror = (geometry: BufferGeometry) => {
     const flat = geometry.index ? geometry.toNonIndexed() : geometry

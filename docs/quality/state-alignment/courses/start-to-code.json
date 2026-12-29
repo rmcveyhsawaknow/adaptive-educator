@@ -1,6 +1,6 @@
 {
   "course": "start-to-code",
-  "fingerprint": "15b69cda2192cf01",
+  "fingerprint": "f354e0d3e5c62526",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -27,8 +27,16 @@
   "ratings": [
     {
       "question": "S1",
-      "rating": 2,
+      "rating": 1,
       "evidence": [
+        {
+          "place": "labs/fix-two-machines#see-gems",
+          "note": "The lab is wrong, not the text. A program with if gem, end, pick up passes, although it picks up on every square and the if holds nothing."
+        },
+        {
+          "place": "labs/fix-two-machines#get-gems",
+          "note": "The old fault is gone: without the if gem block, the look at the end refuses the program with 9 blocks and says what is missing."
+        },
         {
           "place": "assessments/start-to-code-check",
           "note": "I ran every program and number again by hand (26, 13, 56, 40, 2). All keys are right."
@@ -44,13 +52,9 @@
         {
           "place": "lessons/from-problem-to-plan#proc",
           "note": "The text now says that the choice about the prize comes after the picture, so plan and picture agree."
-        },
-        {
-          "place": "labs/fix-two-machines#get-gems",
-          "note": "A program without the if gem block that the goal names is accepted. It still brings all three gems to A1, so the result is not wrong, but the lab checks less than it asks for."
         }
       ],
-      "improve": "Check in get-gems that the program holds if gem, or give pick up on an empty square an effect that makes it needed."
+      "improve": "Look at the order of the blocks, or let pick up on an empty square stop the robot. Then the if is needed."
     },
     {
       "question": "S2",
@@ -93,7 +97,7 @@
         },
         {
           "place": "labs/fix-two-machines#get-gems",
-          "note": "A program with pick up and no if gem also passes, so the choice inside a loop is not really required."
+          "note": "The if gem block has to be there now, but it can stand empty before pick up. So the choice inside a loop is still not really required."
         },
         {
           "place": "lessons/hunt-the-bug",
@@ -207,11 +211,11 @@
           "note": "Parts 1 and 2 sort cards for code lines and ages. That works as well on paper, and the ticket machine is never repaired or run."
         },
         {
-          "place": "labs/fix-two-machines#get-gems",
-          "note": "Played: a program with pick up but without the asked if gem brings 3 gems and ends the lab with full score. An if gem laid after pick up passes, too."
+          "place": "labs/fix-two-machines#see-gems",
+          "note": "The lab is wrong here. A program without if gem is caught now. But played with pick up before if gem, or after its end, the lab still passes with full score, so the condition can be empty."
         }
       ],
-      "improve": "Check in the last step that if gem stands around pick up. Let the learner build or run the changed ticket rule, so that the tests they wrote really fail and then pass."
+      "improve": "Check the order of the blocks in the last step (“program”), so that pick up has to stand between if gem and end. Let the learner build or run the changed ticket rule, so that the tests they wrote really fail and then pass."
     },
     {
       "question": "T5",
@@ -227,7 +231,7 @@
         },
         {
           "place": "labs/fix-two-machines",
-          "note": "13 steps, with 8 blocks to lay and three program runs, fit into 25 minutes."
+          "note": "14 steps, with 11 blocks to lay and three program runs, fit into 25 minutes."
         },
         {
           "place": "assessments/start-to-code-check",
@@ -238,22 +242,22 @@
     },
     {
       "question": "C1",
-      "rating": null,
+      "rating": 2,
       "evidence": [
         {
           "place": "course",
-          "note": "Cannot be judged. C1 follows from the coverage, and the coverage needs the text of the CSTA 2026 standards. Their site is refused by the network settings, so no code was compared with its source. For the same reason C3 is not answered: the empty list under alsoTeaches means not checked, and not that nothing was found."
+          "note": "The text of the CSTA 2026 standards could not be read (csteachers.org is refused by the network settings). This rating rests on general knowledge of the strands and of what middle school standards in computing usually ask, and it is uncertain. No other CSTA code is listed under alsoTeaches for the same reason: not checked, and not that nothing was found."
         },
         {
           "place": "lessons/from-problem-to-plan#why",
-          "note": "What can be said without the standard: a plan of the learner's own is asked for only here and in `draw-the-plan`, with no feedback. A standard that asks for making a plan would not be met by the checked items, which match, order and trace."
+          "note": "A plan of the learner's own is asked for only here and in `draw-the-plan`, with no feedback. The checked items match, order and trace, while standards on planning usually ask for making a plan."
         },
         {
           "place": "labs/fix-two-machines#repair-spiral",
-          "note": "Building and repairing a program is checked only in the lab, with blocks. In the Python lessons the learner reads and orders lines and never writes one that is checked."
+          "note": "Building and repairing a program is checked in the lab, with blocks: loops, a changing number and a condition. In the Python lessons the learner reads and orders lines and never writes one that is checked."
         }
       ],
-      "improve": "Have someone who can open csteachers.org read each named code and rate C1 and the coverage again. Do not use the coverage lines of this file for a state before that."
+      "improve": "Have someone who can open csteachers.org compare each named code before these lines are used for a state. Let the learner complete a flowchart or a plan with feedback, and write one short function that is checked."
     },
     {
       "question": "C2",
@@ -261,7 +265,7 @@
       "evidence": [
         {
           "place": "course",
-          "note": "Judged from the band in the code (MS) and the grades in the skill graph only, because the text of the standards could not be read. All seven codes are middle school codes, and the six skills sit in grades 6 to 8. Variables and plans come first, then choices and loops, then functions and bugs, as the graph asks."
+          "note": "Judged from the band in the code (MS), the grades in the skill graph and general knowledge, because the text of the standards could not be read. All seven codes are middle school codes, and the six skills sit in grades 6 to 8. Variables and plans come first, then choices and loops, then functions and bugs, as the graph asks."
         },
         {
           "place": "lessons/loops-in-python#for-count",
@@ -381,7 +385,7 @@
         "assessments/start-to-code-check#check-pseudo",
         "assessments/start-to-code-check#check-design"
       ],
-      "missing": "The text of this standard was not compared: csteachers.org is refused by the network settings, and no text of it is in the repository or in the reading files. 'part' is a placeholder and the lowest claim the form allows, not a finding that something is absent. The places only show the skill that content/skills links to this code. By skill, reading a flowchart and ordering pseudocode are taught, practiced and tested. No checked task has the learner draw a chart or write a plan: the step `why` in both lessons asks for it without feedback."
+      "missing": "Judged from general knowledge of what this strand asks at this age and from the skill that content/skills links to this code. The text itself could not be read, because csteachers.org is refused here, so 'part' is the highest claim made. By skill, reading a flowchart and ordering pseudocode are taught, practiced and tested. No checked task has the learner draw a chart or write a plan: the step `why` in both lessons asks for it without feedback."
     },
     {
       "framework": "csta",
@@ -408,7 +412,7 @@
         "assessments/start-to-code-check#check-pseudo",
         "assessments/start-to-code-check#check-design"
       ],
-      "missing": "The text of this standard was not compared: csteachers.org is refused by the network settings, and no text of it is in the repository or in the reading files. 'part' is a placeholder and the lowest claim the form allows, not a finding that something is absent. The places only show the skill that content/skills links to this code. By skill, reading a flowchart and ordering pseudocode are taught, practiced and tested. No checked task has the learner draw a chart or write a plan: the step `why` in both lessons asks for it without feedback. The graph links this skill to two codes, so it is open which part belongs to which code."
+      "missing": "Judged from general knowledge of what this strand asks at this age and from the skill that content/skills links to this code. The text itself could not be read, because csteachers.org is refused here, so 'part' is the highest claim made. By skill, reading a flowchart and ordering pseudocode are taught, practiced and tested. No checked task has the learner draw a chart or write a plan: the step `why` in both lessons asks for it without feedback. The graph links this skill to two codes, so it is open which part belongs to which code."
     },
     {
       "framework": "csta",
@@ -435,7 +439,7 @@
         "assessments/start-to-code-check#check-leap",
         "assessments/start-to-code-check#check-expect"
       ],
-      "missing": "The text of this standard was not compared: csteachers.org is refused by the network settings, and no text of it is in the repository or in the reading files. 'part' is a placeholder and the lowest claim the form allows, not a finding that something is absent. The places only show the skill that content/skills links to this code. By skill, choosing test inputs, expected results and edges are all there. Two different algorithms for one problem are never compared."
+      "missing": "Judged from general knowledge of what this strand asks at this age and from the skill that content/skills links to this code. The text itself could not be read, because csteachers.org is refused here, so 'part' is the highest claim made. By skill, choosing test inputs, expected results and edges are all there. Two different algorithms for one problem are never compared."
     },
     {
       "framework": "csta",
@@ -466,7 +470,7 @@
         "assessments/start-to-code-check#check-params",
         "assessments/start-to-code-check#check-decompose"
       ],
-      "missing": "The text of this standard was not compared: csteachers.org is refused by the network settings, and no text of it is in the repository or in the reading files. 'part' is a placeholder and the lowest claim the form allows, not a finding that something is absent. The places only show the skill that content/skills links to this code. By skill, calls, parameters and splitting a program are there. The learner never writes a function that is checked."
+      "missing": "Judged from general knowledge of what this strand asks at this age and from the skill that content/skills links to this code. The text itself could not be read, because csteachers.org is refused here, so 'part' is the highest claim made. By skill, calls, parameters and splitting a program are there. The learner never writes a function that is checked."
     },
     {
       "framework": "csta",
@@ -493,7 +497,7 @@
         "assessments/start-to-code-check#check-text-num",
         "assessments/start-to-code-check#check-update"
       ],
-      "missing": "The text of this standard was not compared: csteachers.org is refused by the network settings, and no text of it is in the repository or in the reading files. 'part' is a placeholder and the lowest claim the form allows, not a finding that something is absent. The places only show the skill that content/skills links to this code. By skill, types, names and changing values are there. Lists appear only as something to loop over."
+      "missing": "Judged from general knowledge of what this strand asks at this age and from the skill that content/skills links to this code. The text itself could not be read, because csteachers.org is refused here, so 'part' is the highest claim made. By skill, types, names and changing values are there. Lists appear only as something to loop over."
     },
     {
       "framework": "csta",
@@ -524,7 +528,7 @@
         "assessments/start-to-code-check#check-parts",
         "assessments/start-to-code-check#check-elif"
       ],
-      "missing": "The text of this standard was not compared: csteachers.org is refused by the network settings, and no text of it is in the repository or in the reading files. 'part' is a placeholder and the lowest claim the form allows, not a finding that something is absent. The places only show the skill that content/skills links to this code. By skill, reading code with choices and loops and naming the job of each part are there. Explaining a program in the learner's own words is never asked with feedback."
+      "missing": "Judged from general knowledge of what this strand asks at this age and from the skill that content/skills links to this code. The text itself could not be read, because csteachers.org is refused here, so 'part' is the highest claim made. By skill, reading code with choices and loops and naming the job of each part are there. Explaining a program in the learner's own words is never asked with feedback."
     },
     {
       "framework": "csta",
@@ -547,7 +551,7 @@
         "assessments/start-to-code-check#check-log",
         "assessments/start-to-code-check#check-after-fix"
       ],
-      "missing": "The text of this standard was not compared: csteachers.org is refused by the network settings, and no text of it is in the repository or in the reading files. 'part' is a placeholder and the lowest claim the form allows, not a finding that something is absent. The places only show the skill that content/skills links to this code. By skill, testing, finding, fixing and noting a bug are there. A new example lets the learner describe a hunt and compare it with a model answer. The learner reads and judges test logs and never fills one in with feedback."
+      "missing": "Judged from general knowledge of what this strand asks at this age and from the skill that content/skills links to this code. The text itself could not be read, because csteachers.org is refused here, so 'part' is the highest claim made. By skill, testing, finding, fixing and noting a bug are there. A new example lets the learner describe a hunt and compare it with a model answer. The learner reads and judges test logs and never fills one in with feedback."
     }
   ],
   "alsoTeaches": [],
@@ -592,9 +596,9 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "labs/fix-two-machines#get-gems",
-      "what": "The step asks for if gem, but the lab also ends when the block is left out.",
-      "evidence": "Played in code: forward, pick up inside the inner loop, without if gem, brings 3 of 3 gems and ends on A1, and the step is done. The result is right, because the pick up block does nothing on an empty square. But the goal names if gem, and the lab does not check it.",
+      "place": "labs/fix-two-machines#see-gems",
+      "what": "The lab accepts a program in which the robot does not decide anything.",
+      "evidence": "Played at independent: set number 1, repeat 4, repeat number, forward, if gem, end, pick up, end, turn right, add 1, end. Pick up stands after the end of the if, so it runs on every square. The program has 11 blocks and brings 3 gems, and the lab ends as passed with full marks. The step asks whether the robot picks up only if there is a gem, and here it does not.",
       "serious": "fix first"
     },
     {
@@ -606,9 +610,9 @@
     },
     {
       "role": "teacher",
-      "place": "labs/fix-two-machines#get-gems",
-      "what": "The lab passes a program in which the asked condition is missing.",
-      "evidence": "Played at hinted and independent: lay only pick up after forward and switch on. The lab ends with full score, although goal and step ask for if gem, pick up and end. The step checks only the number of gems, and pick up does nothing on an empty square, so the learner never needs the condition.",
+      "place": "labs/fix-two-machines#see-gems",
+      "what": "The lab passes a program in which pick up is not inside if gem.",
+      "evidence": "Played at the level independent: forward, pick up, if gem, end, and also forward, if gem, end, pick up. Both bring 3 gems with 11 blocks, and the lab ends with full score. The step asks if the robot picks up only if there is a gem, and here it does not. It looks only at the number of gems and blocks.",
       "serious": "fix first"
     },
     {
@@ -629,10 +633,5 @@
       "ended": "Both played it again and kept their view. The mistake is listed as “fix first”."
     }
   ],
-  "issues": [
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/986",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/987",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/988",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041"
-  ]
+  "issues": ["https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148"]
 }

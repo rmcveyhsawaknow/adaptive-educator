@@ -525,6 +525,7 @@ export class ProcedureSession {
           (!other.until || this.#checks!.passes(other, readings, deed.target)),
       )
       if (!others.some(({ id }) => this.#done.has(id))) for (const { id } of early) this.#early.add(id)
+      const swapped = steps.find((one) => !one.find && this.#checks!.isSwapped(one, deed))
       // The same thing with another tool or in another place, or another thing in its place. Doing any step again or early is no mistake.
       const isNear = ({ action, target, to }: Step) =>
         action === deed.action &&
@@ -535,7 +536,14 @@ export class ProcedureSession {
           : to && deed.to && to === this.#checks!.material(deed.to)) &&
         // A vise or a shelf of the room is not a wrong place, only a stop on the way.
         (!deed.to || this.procedure.materials.some(({ id }) => id === this.#checks!.material(deed.to!)))
-      if (!others.length && !isUndone(deed) && this.#missNear(steps.filter(isNear), deed)) {
+      if (swapped) {
+        // A right comparison, only the other way around, so it is no miss.
+        const [target, tool] = [deed.target, deed.with!].map((id) => this.#world!.thing(id).name)
+        this.#feedback = {
+          kind: 'find',
+          text: `Now do it the other way around. Pick up the ${target}, and compare the ${tool} with it.`,
+        }
+      } else if (!others.length && !isUndone(deed) && this.#missNear(steps.filter(isNear), deed)) {
         // It was told about the thing in question.
       } else if (deed.to && !others.length) {
         const surface = this.#checks!.strayOn(deed.target)

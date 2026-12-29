@@ -1,7 +1,7 @@
 # Review of World literature
 
 - Verdict: passed
-- Fingerprint: d614a22c3963bd8e
+- Fingerprint: b24b3cd79ea788c5
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -14,7 +14,7 @@
 - [x] Reading level, text length and new words fit the age band. Grade 1.4 to 6.7 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
-- [x] Assessment items cover every skill at three difficulties, and none gives away another. Five, six, seven and 11 questions for the four skills
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. Six to eleven questions for each skill
 - [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
 - [x] The whole course was finished in 3D
 - [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
@@ -32,4 +32,4 @@ The line breaks in the quotation from “Macbeth” were lost. They are back ([#
 
 ## Later changes
 
-None.
+- 2026-12-29: corrections after the state evaluation. Every change was read again and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/296#issuecomment-8183680493).

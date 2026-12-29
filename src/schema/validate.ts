@@ -1105,6 +1105,14 @@ function checkItem(item: Item, file: string, path: Path, report: Report) {
 /** Only an assessment with every item in order can be passed or not, so only its tasks have critical steps. */
 function checkCritical(activity: Lab | Item, file: string, path: Path, report: Report) {
   if (!('stages' in activity)) return
+  activity.hazards.forEach(({ critical }, h) => {
+    if (critical)
+      report(
+        file,
+        [...path, 'hazards', h, 'critical'],
+        'Only a practical task in an assessment with fixed delivery has critical dangers',
+      )
+  })
   activity.stages.forEach(({ steps }, s) =>
     steps.forEach(({ critical }, i) => {
       if (critical)

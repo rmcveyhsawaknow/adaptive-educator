@@ -8,6 +8,26 @@
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "make-dead",
+      "title": "Making a circuit dead",
+      "domains": ["practical.safety.lockout"],
+      "floor": 0.33
+    },
+    {
+      "id": "cables",
+      "title": "Wires, cables and breakers",
+      "domains": ["practical.electrical.cables"],
+      "floor": 0.25
+    },
+    {
+      "id": "diagrams",
+      "title": "Reading a wiring diagram",
+      "domains": ["practical.drawings.schematic"],
+      "floor": 0.25
+    }
+  ],
   "place": {
     "bay": "electrical-bench"
   },
@@ -193,35 +213,35 @@
       "id": "check-switch-place",
       "type": "choice",
       "skills": ["practical.drawings.schematic"],
-      "prompt": "Which diagram shows the switch in the right place?",
+      "prompt": "In this diagram, both switches are open and both lamps are dark. Which lamp holder is still live?",
       "image": {
-        "src": "media/two-diagrams.svg",
-        "alt": "Two diagrams with a source, a switch and a lamp. In A the switch is in the wire marked hot. In B it is in the wire marked neutral."
+        "src": "media/t-two-lamps.svg",
+        "alt": "Hot runs along the top, neutral along the bottom. On the left, a switch sits between hot and lamp 1. On the right, a switch sits between lamp 2 and neutral."
       },
       "options": [
         {
           "id": "a",
-          "text": "A"
+          "text": "the holder of lamp 1",
+          "feedback": "Its open switch is between hot and the lamp. Does hot still reach it?"
         },
         {
           "id": "b",
-          "text": "B",
-          "feedback": "Here the switch cuts the neutral, so the lamp holder stays live."
+          "text": "the holder of lamp 2"
         },
         {
           "id": "c",
-          "text": "Both, because the lamp goes out in both",
-          "feedback": "The lamp goes out, but in B the holder is still live."
+          "text": "neither, because both lamps are dark",
+          "feedback": "Dark is not the same as dead. Follow the hot wire to each lamp."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "hints": [
         {
-          "text": "Which wire does each switch cut?",
+          "text": "Put a finger on hot. How far can you go before a switch stops you?",
           "cost": 0.25
         }
       ],
-      "explanation": "In A the switch cuts the hot wire. When it is open, the lamp holder is dead.",
+      "explanation": "The switch of lamp 2 is in the neutral wire. Nothing stops the hot wire before the lamp, so its holder stays live.",
       "difficulty": 1.4
     },
     {
@@ -290,25 +310,21 @@
       "id": "check-hook",
       "type": "choice",
       "skills": ["practical.electrical.devices"],
-      "prompt": "Which hook will the screw pull tight?",
-      "image": {
-        "src": "media/hooks.svg",
-        "alt": "Two screws with a hook of copper wire. In A the wire goes around clockwise, in B counterclockwise."
-      },
+      "prompt": "You look at the front of a screw. The wire comes up on its left. Its hook goes over the top and down on the right. What happens when you tighten the screw?",
       "options": [
         {
           "id": "a",
-          "text": "A"
+          "text": "The screw pulls the hook closed."
         },
         {
           "id": "b",
-          "text": "B",
-          "feedback": "Here the screw pushes the hook open as it turns."
+          "text": "The screw pushes the hook open.",
+          "feedback": "Trace the hook with a finger, from the wire to its end. Which way do you go around?"
         },
         {
           "id": "c",
-          "text": "Both the same",
-          "feedback": "The screw turns clockwise, so the direction matters."
+          "text": "Nothing, because the way around does not matter.",
+          "feedback": "A turning screw drags the wire along with it."
         }
       ],
       "answer": "a",
@@ -318,8 +334,8 @@
           "cost": 0.25
         }
       ],
-      "explanation": "A goes around clockwise. The screw also turns clockwise when you tighten it, so it pulls the hook closed.",
-      "difficulty": 1.5,
+      "explanation": "The hook goes clockwise, and a screw also tightens clockwise. So it pulls the hook closed.",
+      "difficulty": 1.2,
       "sources": ["hawaii-devices"]
     },
     {
@@ -359,7 +375,7 @@
       "skills": ["practical.electrical.devices"],
       "prompt": "Show how a switch works, with no hints.",
       "explanation": "The gap cuts the black wire to the lamp off from the breaker. In step 2 the handle is on its way, and the gap is getting smaller.",
-      "difficulty": 2.0,
+      "difficulty": 1.6,
       "points": 3,
       "sources": ["hometips-switch", "patent-switch"],
       "goal": "Make the switch transparent. Look closely at the wire that the switch cuts off from the breaker when it is off. Then stop at the step in which the handle is on its way from off to on.",
@@ -368,7 +384,7 @@
           "id": "test-switch",
           "name": "Light switch",
           "equipment": "study-model",
-          "model": "light-switch"
+          "model": "wall-switch"
         }
       ],
       "stages": [
@@ -599,7 +615,8 @@
                 "property": "wire",
                 "value": "hot"
               },
-              "feedback": "The switch belongs in the black hot wire. In the white neutral wire, the lamp holder stays live when the lamp is dark. Between black and white, the breaker trips. With no wires, the lamp cannot light."
+              "feedback": "The switch belongs in the black hot wire. In the white neutral wire, the lamp holder stays live when the lamp is dark. Between black and white, the breaker trips. With no wires, the lamp cannot light.",
+              "stays": true
             },
             {
               "id": "tighten",
@@ -745,7 +762,18 @@
                 "max": 130,
                 "unit": "V"
               },
-              "feedback": "The meter should show about 120 volts here."
+              "feedback": "Test the meter last, with the breaker off. It should show about 120 volts at the test outlet.",
+              "given": [
+                {
+                  "target": "panel",
+                  "check": {
+                    "type": "equals",
+                    "property": "on",
+                    "value": false
+                  },
+                  "feedback": "The breaker is on, so the board is live again. Switch it off, and prove the board dead once more."
+                }
+              ]
             }
           ]
         }

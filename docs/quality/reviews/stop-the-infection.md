@@ -4,7 +4,7 @@
 - Fingerprint: 533c305486e7a2f3
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
-- Owner sign-off: **open for rows 22 to 24** of the safety list, which came with the lab `gear-at-the-bed`. The earlier rows: Ryan McVey, 2026-12-28, "reviewed, approved", for the safety list with the fingerprint cafc53294c998ddd. See the [sign-off comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/724#issuecomment-8168699311)
+- Owner sign-off: Ryan McVey, 2026-12-29, "reviewed and approved", for rows 22 to 24 of the safety list, which came with the lab `gear-at-the-bed`, with the fingerprint 533c305486e7a2f3. See the [sign-off comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/724#issuecomment-8183527921). The earlier rows: Ryan McVey, 2026-12-28, "reviewed, approved", for the safety list with the fingerprint cafc53294c998ddd. See the [sign-off comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/724#issuecomment-8168699311)
 
 ## Points
 
@@ -26,7 +26,7 @@ Nothing had to be fixed before release. The point that can wait is in the [comme
 
 ## Not checked
 
-- No nurse or doctor has read the course. Do not call it clinically checked. That is [#729](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/729).
+- No nurse or doctor has read the course. Do not call it clinically checked. That is [#729](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/729). On 2026-12-29 the owner wrote that a US Navy Hospital Corpsman has reviewed the health courses and asked for no changes, and that this review counts. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/729#issuecomment-8184257631).
 - The study model `gloved-hand` has its own review, which is still open. Until it has passed, this course cannot be published.
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No teacher has read the course, and no learner has tried it yet.

@@ -1,0 +1,70 @@
+# Connecticut
+
+How the courses of Adaptive Educator fit the standards, tests and diploma rules of Connecticut. Part of [the report on all states](../report.md), written on 2026-12-29 by a script from the data. **No state has approved or endorsed this app or its courses. The reviewers are AI agents working in a role, not licensed teachers or state officials.**
+
+Department of education: [Connecticut State Department of Education](https://portal.ct.gov/sde), checked 2026-12-28.
+
+## What our courses cover
+
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+
+| Subject        | Grades | Today          | With all courses |
+| -------------- | ------ | -------------- | ---------------- |
+| Math           | K-2    | 0 + 3 of 77    | 19 + 45 of 77    |
+| Math           | 3-5    | 12 + 20 of 114 | 61 + 52 of 114   |
+| Math           | 6-8    | 3 + 8 of 126   | 73 + 53 of 126   |
+| Math           | 9-12   | 1 + 3 of 192   | 23 + 74 of 192   |
+| English        | K-2    | 0 + 0 of 224   | 30 + 62 of 224   |
+| English        | 3-5    | 1 + 8 of 262   | 45 + 118 of 262  |
+| English        | 6-8    | 3 + 5 of 273   | 81 + 87 of 273   |
+| English        | 9-12   | 1 + 2 of 228   | 11 + 43 of 228   |
+| Science        | K-2    | 0 + 1 of 33    | 0 + 9 of 33      |
+| Science        | 3-5    | 4 + 13 of 45   | 22 + 22 of 45    |
+| Science        | 6-8    | 6 + 23 of 59   | 19 + 34 of 59    |
+| Science        | 9-12   | 9 + 21 of 71   | 10 + 37 of 71    |
+| Social studies | K-2    | 0 + 0 of 93    | 9 + 5 of 93      |
+| Social studies | 3-5    | 0 + 0 of 123   | 2 + 26 of 123    |
+| Social studies | 6-8    | 0 + 0 of 126   | 7 + 37 of 126    |
+| Social studies | 9-12   | 2 + 19 of 169  | 2 + 33 of 169    |
+
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 2 of our courses with tests or program standards of Connecticut. What they found stands in the result of each course.
+
+## Standards
+
+| Subject                        | Document                                                                                                                                                                                                                                                                                      | Checked    |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Math                           | [Connecticut Core Standards for Mathematics](https://portal.ct.gov/sde/ct-core-standards). Kindergarten to grade 12. The same as: ccss-math. Adopted in 2010. A code looks like this: 6.G.A.1                                                                                                 | 2026-12-28 |
+| English                        | [Connecticut Core Standards for English Language Arts](https://portal.ct.gov/sde/language-arts/literacy-english-language-arts/standards-frameworks-and-related-resources/ct-core-standards). Kindergarten to grade 12. The same as: ccss-ela. Adopted in 2010. A code looks like this: 5.RL.1 | 2026-12-28 |
+| Science                        | [Next Generation Science Standards](https://portal.ct.gov/sde/science/science-standards-and-resources). Kindergarten to grade 12. The same as: ngss. Adopted in 2015. A code looks like this: 3-PS2-3                                                                                         | 2026-12-28 |
+| Social studies                 | [Connecticut Elementary and Secondary Social Studies Standards](https://portal.ct.gov/sde/social-studies/social-studies-frameworks-and-resources). Kindergarten to grade 12. Based on: c3. The state made changes. Adopted in 2023. A code looks like this: 1.Geo.11.a                        | 2026-12-28 |
+| Arts                           | [Connecticut Arts Standards](https://portal.ct.gov/sde/arts/connecticut-arts-and-standards/documents). Kindergarten to grade 12. The same as: ncas. Adopted in 2016.                                                                                                                          | 2026-12-28 |
+| Computing                      | [CSTA K-12 Computer Science Standards](https://portal.ct.gov/sde/computer-science/computer-science). Kindergarten to grade 12. The same as: csta. Adopted in 2018. A code looks like this: 1A-CS-01                                                                                           | 2026-12-28 |
+| Computing                      | [ISTE Standards for Students](https://portal.ct.gov/sde/computer-science/computer-science). The same as: ISTE Standards for Students. Adopted in 2018.                                                                                                                                        | 2026-12-28 |
+| Career and technical education | [Connecticut Career Pathways and CTE Framework](https://portal.ct.gov/sde/career-and-technical-education/career-and-technical-education/connecticut-cte-framework). Based on: career-clusters. The state made changes.                                                                        | 2026-12-28 |
+
+## Tests
+
+| Test                                                                                                                                                                      | Who takes it                     | School year | Checked    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | ----------- | ---------- |
+| [K-3 Literacy Assessment](https://portal.ct.gov/sde/student-assessment/k-3-literacy-assessment)                                                                           | English: kindergarten to grade 3 | 2026-27     | 2026-12-28 |
+| [Connecticut Smarter Balanced, English Language Arts](https://portal.ct.gov/sde/student-assessment/main-assessment/student-assessment/summative-assessment---end-of-year) | English: grades 3 to 8           | 2026-27     | 2026-12-28 |
+| [Connecticut Smarter Balanced, Mathematics](https://portal.ct.gov/sde/student-assessment/main-assessment/student-assessment/summative-assessment---end-of-year)           | Math: grades 3 to 8              | 2026-27     | 2026-12-28 |
+| [Connecticut SAT School Day](https://portal.ct.gov/sde/student-assessment/sat/connecticut-sat-school-day)                                                                 | English and Math: grade 11       | 2026-27     | 2026-12-28 |
+| [Next Generation Science Standards Assessment](https://portal.ct.gov/sde/student-assessment/main-assessment/student-assessment/summative-assessment---end-of-year)        | Science: grades 5, 8 and 11      | 2026-27     | 2026-12-28 |
+
+## Diploma
+
+### High school diploma
+
+Read on [the state’s page](https://www.cga.ct.gov/current/pub/chap_170.htm), 2026-12-28. First class: 2027. Total: 25 credits. A test is one of several ways. Districts decide which basic skills a student has to show, and how. Results of the state tests in high school are one part of that. By law they cannot be the only reason to refuse a diploma.
+
+| Subject                         | Amount in credits | Note                                                                                                                         |
+| ------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| English, Social studies or Arts | 9                 | Called humanities. Civics and the arts have to be part of it.                                                                |
+| Math, Science or Computing      | 9                 | Science, technology, engineering and mathematics. The state sets no number for each subject.                                 |
+| Health and physical education   | 2                 | One credit in physical education and wellness, one in health and safety.                                                     |
+| Languages                       | 1                 |                                                                                                                              |
+| Personal finance                | 0.5               | The district may count it toward the humanities, toward science, technology, engineering and mathematics, or as an elective. |
+| Courses the student chooses     | 3.5               | What is left of the 25 credits. It is 4 when personal finance counts toward one of the two large groups.                     |
+
+- A student completes the federal application for student aid (FAFSA) or an application for aid from a public college, or hands in a waiver. This begins with the class of 2027.

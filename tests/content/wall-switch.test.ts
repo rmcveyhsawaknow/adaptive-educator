@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import model from '../../content/models/light-switch.json'
+import model from '../../content/models/wall-switch.json'
 import {
   armAt,
   between,
@@ -10,7 +10,7 @@ import {
   THICK,
   TIP,
   tipAt,
-} from '../../art/study/light-switch-motion'
+} from '../../art/study/wall-switch-motion'
 
 const at = (id: string) => model.steps.find((step) => step.id === id)!.at
 const phases = Array.from({ length: 101 }, (_, i) => i / 100)

@@ -222,6 +222,7 @@ export const CORNERS: Record<string, [number, number][]> = {
 /** The setting that brings a reading of a graph to its value, by step. */
 const SETTINGS: Record<string, Record<string, number>> = {
   'trend-start': { start: 3 },
+  'six-clips': { current: 1.5 },
   // The grid board and the relay panel of "A day at the control desk": plants in MW, and the time dial of relay A.
   'hold-60': { hydro: 300, steam: 400, gas: 240 },
   'hold-n1': { hydro: 240, steam: 300, gas: 400 },
@@ -523,6 +524,10 @@ export async function play(
     if (!problems.length && !isOver) {
       putRight()
       session.check()
+      // A look that counts only until the drawing is changed has to be taken again.
+      for (const step of asked)
+        if (step.until && !session.isDone(step.id))
+          doStep(world, session, step, piecesOf(lab.materials, step.target))
       if (!passed()) problems.push('does not end after it was put right')
     }
     return { problems, missing, passed: task.passed, drawn, noticed }

@@ -1,6 +1,6 @@
 # Review of the study model Truss bridge
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: b880a61cab351801
 - Reviewed: 2026-12-29
 - Reviewer: a second agent that did not make the model, for the course of #660
@@ -12,8 +12,8 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The name and description of every part match their source. The shapes are our own design, and `simplifies` says so
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked. One sentence of a fact was changed after the last look, to the wording the reviewer asked for
-- [ ] Every quote is on its page, word for word. The glossary of Texas gave the reviewer only paraphrases that agree. The author read its quotes through a reader that gives extracts
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. No drawing could be opened, only written definitions
+- [x] Every quote is on its page, word for word. Read through a reader that gives extracts, so punctuation is not certain
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown pictures of the model, whole and cut open, with links to the pictures named below, and answered on 2026-12-29 that they match. The agents compared written descriptions only.
 - [x] Each part moves the right way, and in the right order. From the script, its tests and still pictures
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -23,6 +23,8 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 | Picture or drawing                                                                                                                      | What was compared                                                           |
 | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [Photo of a truss bridge, Library of Congress](https://www.loc.gov/resource/hhh.ar0104.photos/?sp=1), by the owner                      | Shape and place of the parts                                                |
+| [Photo of the entrance of such a bridge](https://www.loc.gov/resource/hhh.pa3559.photos/?sp=10), by the owner                           | Shape and place of the parts                                                |
 | [TxDOT, glossary of metal truss bridges](https://ftp.txdot.gov/pub/txdot-info/env/historic-bridges/metal-truss/glossary.pdf), text only | Chords, end posts, verticals, diagonals, floor beams, stringers and portals |
 | [Steel Bridge Design Handbook, volume 4](https://rosap.ntl.bts.gov/view/dot/49743/dot_49743_DS1.pdf), text only                         | Portals, bearings, and members that are pulled or pushed                    |
 
@@ -39,5 +41,9 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Not checked
 
-- Any photo or drawing of a real truss bridge. A person who can open one should compare it.
+- No agent has opened the pictures. That comparison is the owner's alone.
 - A look by a structural engineer.
+
+## Later changes
+
+- 2026-12-29: a new reviewer, who did not make the model, read every quote on its page again and found each word for word, also the four from the glossary of Texas. The model did not change. Only the comparison with a photo or drawing is open.

@@ -1,0 +1,250 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "rotary-press",
+  "name": "Rotary tablet press",
+  "kind": "machine",
+  "summary": "A rotary tablet press. A turret carries a ring of dies past a feed frame and two pairs of rollers, and one tablet is made in every die on every turn. Cut it open and follow one die from the powder to the finished tablet.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front of the housing and the clear door"
+  },
+  "tilt": 0.45,
+  "groups": [
+    {
+      "id": "outside",
+      "name": "Outside"
+    },
+    {
+      "id": "turret",
+      "name": "Turret and dies"
+    },
+    {
+      "id": "filling",
+      "name": "Filling"
+    },
+    {
+      "id": "pressing",
+      "name": "Pressing"
+    },
+    {
+      "id": "take-off",
+      "name": "Taking the tablet away"
+    },
+    {
+      "id": "flows",
+      "name": "What moves"
+    }
+  ],
+  "speed": {
+    "from": 0.06,
+    "to": 0.06
+  },
+  "parts": [
+    {
+      "id": "housing",
+      "name": "housing",
+      "layer": "shell",
+      "group": "outside",
+      "about": "A painted steel cabinet about one meter wide. It carries the turret and the cams, and keeps the drive and the powder apart."
+    },
+    {
+      "id": "guard",
+      "name": "clear door",
+      "layer": "shell",
+      "group": "outside",
+      "about": "A clear door across the front. It is shut while the press runs, and the dust and the moving steel stay behind it."
+    },
+    {
+      "id": "hopper",
+      "name": "hopper",
+      "layer": "outside",
+      "group": "outside",
+      "about": "A funnel on top. Powder for one batch is tipped in here and runs down a short pipe into the feed frame."
+    },
+    {
+      "id": "die-table",
+      "name": "die table",
+      "layer": "inside",
+      "group": "turret",
+      "about": "A thick steel disc that turns, with a bore for each die. One turn of the table carries every die past every station. It is drawn here with a gap at each die, so that the bore can be seen."
+    },
+    {
+      "id": "die",
+      "name": "die",
+      "layer": "inside",
+      "group": "turret",
+      "about": "A hardened steel ring set in the table. Its bore decides how wide the tablet is. Six of them sit in a circle. They are drawn clear here, so that the powder inside can be seen."
+    },
+    {
+      "id": "cams",
+      "name": "cams",
+      "layer": "inside",
+      "group": "turret",
+      "about": "Fixed steel tracks above and below the table. The head of each punch runs along them, so the track decides how high that punch stands at each point of the turn. The fill cam sets how deep the lower punch stands under the feed frame, and the ejection cam lifts it again after the tablet is pressed."
+    },
+    {
+      "id": "feed-frame",
+      "name": "feed frame",
+      "layer": "inside",
+      "group": "filling",
+      "about": "A flat box that sits on the table and holds a bed of powder. A die passing under it comes out full."
+    },
+    {
+      "id": "scraper",
+      "name": "scraper",
+      "layer": "inside",
+      "group": "filling",
+      "about": "A blade that lies on the table at the end of the feed frame. It takes the powder that stands above the die away, so that what is left is one dose."
+    },
+    {
+      "id": "lower-punch",
+      "name": "lower punch",
+      "layer": "inside",
+      "group": "pressing",
+      "about": "A steel rod that runs in the bore from below and makes the floor of the die. How deep it stands decides how much powder the die holds."
+    },
+    {
+      "id": "upper-punch",
+      "name": "upper punch",
+      "layer": "inside",
+      "group": "pressing",
+      "about": "A steel rod above the table. It comes down into the bore only at the rollers, and presses the powder onto the lower punch."
+    },
+    {
+      "id": "rollers",
+      "name": "rollers",
+      "layer": "inside",
+      "group": "pressing",
+      "about": "Two pairs of steel wheels on a fixed frame, one wheel of each pair above the table and one below. The punch heads roll between them, and the small pair squeezes most of the air out before the big pair makes the tablet."
+    },
+    {
+      "id": "chute",
+      "name": "take-off and chute",
+      "layer": "inside",
+      "group": "take-off",
+      "about": "A blade at the table edge and a sloped plate under it. The blade sweeps the tablet off the lower punch, and the plate carries it into the bin."
+    },
+    {
+      "id": "powder",
+      "name": "powder",
+      "layer": "inside",
+      "group": "flows",
+      "about": "The mix of medicine and other dry material, drawn as grains. It falls from the hopper, fills the die, and is pressed into one tablet."
+    },
+    {
+      "id": "tablet",
+      "name": "tablet",
+      "layer": "inside",
+      "group": "flows",
+      "about": "What the two punches leave behind: a pressed disc of the same powder, as wide as the bore and as thick as the gap between the punches when they stop."
+    }
+  ],
+  "steps": [
+    {
+      "id": "fill",
+      "name": "The die fills",
+      "body": "The die comes under the feed frame. Its lower punch has gone down, so there is room in the bore, and powder runs in from the bed above. How long the die stands under the frame depends on how fast the turret turns.",
+      "parts": ["die-table", "feed-frame", "die", "lower-punch", "powder"],
+      "at": 0.14,
+      "closeUp": "feed-frame",
+      "sources": ["die-filling", "ep-press"]
+    },
+    {
+      "id": "dose",
+      "name": "The dose is struck off",
+      "body": "The lower punch rises a little, pushing part of the powder back out, and the scraper takes off what stands above the table. What is left in the bore is one dose. A fill cam sets how deep the punch stands, and so how much powder stays.",
+      "parts": ["die-table", "lower-punch", "scraper", "die", "cams", "powder"],
+      "at": 0.278,
+      "closeUp": "scraper",
+      "sources": ["ep-press", "die-filling"]
+    },
+    {
+      "id": "pre-press",
+      "name": "The air is squeezed out",
+      "body": "The upper punch comes down into the bore, and both punch heads roll through the small pair of rollers. This first squeeze drives most of the air out of the powder. Without it, air left inside can split the tablet open later.",
+      "parts": ["die-table", "upper-punch", "lower-punch", "rollers", "powder"],
+      "at": 0.42,
+      "closeUp": "rollers",
+      "sources": ["precompression", "ep-press"]
+    },
+    {
+      "id": "press",
+      "name": "The tablet is pressed",
+      "body": "Both heads now roll through the big pair of rollers. The punches come as close as the rollers let them, and the powder between them becomes one solid disc. The gap that is left is the thickness of the tablet.",
+      "parts": ["die-table", "rollers", "upper-punch", "lower-punch", "tablet"],
+      "at": 0.556,
+      "closeUp": "rollers",
+      "sources": ["ep-press"]
+    },
+    {
+      "id": "eject",
+      "name": "The tablet is lifted out",
+      "body": "The upper punch goes back up. The ejection cam lifts the lower punch until its face is level with the table, so the tablet stands on top of the die.",
+      "parts": ["cams", "lower-punch", "tablet", "die-table"],
+      "at": 0.73,
+      "closeUp": "cams",
+      "sources": ["ep-press"]
+    },
+    {
+      "id": "take-off",
+      "name": "The tablet leaves",
+      "body": "A blade at the edge of the table meets the tablet and guides it off the punch into the chute, which carries it to the bin. The die turns on and comes under the feed frame again.",
+      "parts": ["die-table", "chute", "tablet", "die"],
+      "at": 0.81,
+      "closeUp": "chute",
+      "sources": ["ep-press"]
+    }
+  ],
+  "simplifies": [
+    "The die table is drawn with a gap at each die, and the dies are drawn clear. In a real press the table is solid steel and nothing of the bore can be seen from outside.",
+    "The punches, the dies and the tablet are drawn many times too large for a cabinet of this size, so that the bore and the tablet can be seen at all. A tablet of this kind is about one centimeter across.",
+    "Six dies are drawn. A press of this size carries twenty or more, and the largest carry over sixty.",
+    "The model follows one die for one whole turn of the turret. In a real press every die is at a different station at the same moment, so one turn makes as many tablets as there are dies.",
+    "The powder is drawn as a few round grains. A real mix is a fine powder of many sizes, and the die is full of it.",
+    "The moments in this model stand for one usual turn. They are not the figures of any maker's machine, and a real turn takes under a second.",
+    "Each cam is drawn as a chain of short blocks under the punch heads. A real cam is one smooth track.",
+    "The take-off blade and the chute are drawn as one simple blade and plate. Makers build this part in many shapes.",
+    "The housing is drawn as a plain cabinet. A real press has a drive, a motor, a dust extraction and a control panel that are not drawn.",
+    "Nothing is drawn of the part that cleans the press between batches, or of the sampling that takes tablets out for checking."
+  ],
+  "sources": [
+    {
+      "id": "ep-press",
+      "title": "EP 4 087 724 B1: Tablet press machine",
+      "publisher": "European Patent Office",
+      "url": "https://patentimages.storage.googleapis.com/3b/f5/9f/e1bab43b79b22a/EP4087724B1.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "After filling, a scraper in contact with the upper surface of the die table removes the excess dosed product from the dies.",
+        "The various tablet manufacturing steps are performed during one rotation revolution of the compression turret."
+      ]
+    },
+    {
+      "id": "die-filling",
+      "title": "The Challenge of Die Filling in Rotary Presses - A Systematic Study of Material Properties and Process Parameters",
+      "publisher": "Pharmaceutics (MDPI), open access under CC BY 4.0, 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7150958",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "With increasing turret speed, the period of time shortens, which affects the results of die filling",
+        "The dosing depth results from the fill depth, which is defined by the fill cam, minus the overfilling height"
+      ]
+    },
+    {
+      "id": "precompression",
+      "title": "A strategy to optimize precompression pressure for tablet manufacturing based on in-die elastic recovery",
+      "publisher": "Gerrit Vreeman and Changquan Calvin Sun, accepted manuscript in the NSF Public Access Repository",
+      "url": "https://par.nsf.gov/servlets/purl/10573163",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "powder deaeration using precompression is a highly convenient and commonly employed technique",
+        "Precompression both reduces the porosity of the powder bed"
+      ]
+    }
+  ]
+}

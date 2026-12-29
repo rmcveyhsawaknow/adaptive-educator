@@ -330,7 +330,8 @@
             "unit": "A"
           },
           "hint": "3/32 inch is 0.094 inch. How many thousandths is that?",
-          "feedback": "1 amp for each thousandth of an inch: about 94."
+          "feedback": "1 amp for each thousandth of an inch: about 94.",
+          "stays": true
         },
         {
           "id": "set-speed",
@@ -345,7 +346,8 @@
             "unit": "in/min"
           },
           "hint": "It is too fast now.",
-          "feedback": "Stay between 10 and 16 inches a minute."
+          "feedback": "Stay between 10 and 16 inches a minute.",
+          "stays": true
         },
         {
           "id": "set-wire",
@@ -360,7 +362,8 @@
             "unit": "in"
           },
           "hint": "It is too long now.",
-          "feedback": "Stay between 3/8 and 1/2 inch."
+          "feedback": "Stay between 3/8 and 1/2 inch.",
+          "stays": true
         },
         {
           "id": "set-lean",
@@ -375,7 +378,8 @@
             "unit": "degrees"
           },
           "hint": "Straight up is 0 degrees.",
-          "feedback": "Aim for 10 or 15 degrees."
+          "feedback": "Aim for 10 or 15 degrees.",
+          "stays": true
         },
         {
           "id": "hood-on",
@@ -504,13 +508,56 @@
         },
         {
           "id": "look-weld",
-          "instruction": "The steel is still hot. Do not touch it. Look at the bead on corner A.",
+          "instruction": "The steel is still hot. Do not touch it. Look closely at the bead on corner A. All four corners must be good now.",
           "action": "inspect",
           "target": "corner-a",
           "check": {
             "type": "done"
           },
-          "hint": "Is it even? Do you see holes or grooves?"
+          "hint": "Is it even? Do you see holes or grooves?",
+          "given": [
+            {
+              "target": "corner-a",
+              "check": {
+                "type": "range",
+                "property": "bead-score",
+                "min": 0.8,
+                "max": 1
+              },
+              "feedback": "The bead on corner A is not good any more. Switch the welder on, and weld that corner once more."
+            },
+            {
+              "target": "corner-b",
+              "check": {
+                "type": "range",
+                "property": "bead-score",
+                "min": 0.8,
+                "max": 1
+              },
+              "feedback": "The bead on corner B is not good any more. Switch the welder on, and weld that corner once more."
+            },
+            {
+              "target": "corner-c",
+              "check": {
+                "type": "range",
+                "property": "bead-score",
+                "min": 0.8,
+                "max": 1
+              },
+              "feedback": "The bead on corner C is not good any more. Switch the welder on, and weld that corner once more."
+            },
+            {
+              "target": "corner-d",
+              "check": {
+                "type": "range",
+                "property": "bead-score",
+                "min": 0.8,
+                "max": 1
+              },
+              "feedback": "The bead on corner D is not good any more. Switch the welder on, and weld that corner once more."
+            }
+          ],
+          "feedback": "One bead is not good any more. Look at all four corners."
         },
         {
           "id": "last-look",
@@ -520,7 +567,19 @@
           "check": {
             "type": "done"
           },
-          "hint": "A spark can glow where nobody sees it."
+          "hint": "A spark can glow where nobody sees it.",
+          "given": [
+            {
+              "target": "mig-welder",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": false
+              },
+              "feedback": "The welder is on. Switch it off, and look around once more."
+            }
+          ],
+          "feedback": "The welder is on. Switch it off, and look around once more."
         }
       ]
     }

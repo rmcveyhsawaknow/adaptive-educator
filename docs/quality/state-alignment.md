@@ -172,13 +172,24 @@ A place is written `<folder>/<file>#<id>`, such as `lessons/same-amount#two-stri
 | `disagreements`         | Both views, and how it ended                                                                                                                      |
 | `issues`                | Links to the issues that were filed                                                                                                               |
 
+## The report
+
+[How our courses fit the standards of each state](state-alignment/report.md) sums up all results and has a page for each state. A script writes it. Run it again after an evaluation, after courses were published, and after a change to the state facts:
+
+```sh
+node scripts/build-coverage.ts
+node scripts/build-state-report.ts
+```
+
+`npm test` fails when the pages do not say what the data says.
+
 ## Results by group
 
 | Group                   | Results                                     | Courses           |
 | ----------------------- | ------------------------------------------- | ----------------- |
 | Kindergarten to grade 2 | [What was found](state-alignment/k-2.md)    | 17, December 2026 |
-| Grades 3 to 5           | [What was found](state-alignment/3-5.md)    | 25, December 2026 |
-| Grades 6 to 8           | [What was found](state-alignment/6-8.md)    | 37, December 2026 |
+| Grades 3 to 5           | [What was found](state-alignment/3-5.md)    | 31, December 2026 |
+| Grades 6 to 8           | [What was found](state-alignment/6-8.md)    | 40, December 2026 |
 | Grades 9 to 12          | [What was found](state-alignment/9-12.md)   | 25, December 2026 |
 | Trades                  | [What was found](state-alignment/trades.md) | 16, December 2026 |
 

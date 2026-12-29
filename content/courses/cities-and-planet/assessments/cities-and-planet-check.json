@@ -1,13 +1,45 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "cities-and-planet-check",
-  "minutes": 46,
+  "minutes": 48,
   "title": "Show what you can do",
-  "summary": "Nineteen questions about maps, places, people and regions, and one task at the street.",
+  "summary": "Twenty questions about maps, places, people and regions, and one task at the street.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "projections",
+      "title": "Maps",
+      "domains": ["geography.maps.projections"],
+      "floor": 0.25
+    },
+    {
+      "id": "spatial-analysis",
+      "title": "Places",
+      "domains": ["geography.maps.spatial-analysis"],
+      "floor": 0.15
+    },
+    {
+      "id": "population",
+      "title": "People",
+      "domains": ["geography.movement.population"],
+      "floor": 0.15
+    },
+    {
+      "id": "sustainability",
+      "title": "Living with the place",
+      "domains": ["geography.environment.sustainability"],
+      "floor": 0.12
+    },
+    {
+      "id": "region-change",
+      "title": "Regions",
+      "domains": ["geography.regions.region-change"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-distort",
@@ -516,6 +548,41 @@
       "sources": ["epa-heat"]
     },
     {
+      "id": "check-soak-two",
+      "type": "multi",
+      "skills": ["geography.environment.sustainability"],
+      "prompt": "Which changes let more rain soak into the ground of a city? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A parking lot becomes a park."
+        },
+        {
+          "id": "b",
+          "text": "A gutter leads into a rain garden, and not into the pipe."
+        },
+        {
+          "id": "c",
+          "text": "A street gets one more lane.",
+          "feedback": "Then more ground is covered."
+        },
+        {
+          "id": "d",
+          "text": "A second storm pipe is laid.",
+          "feedback": "A pipe carries the water away faster. Does it reach the soil?"
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Where can the water get into the soil?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Water soaks in where the ground is open. A park and a rain garden have open soil. A lane covers it, and a pipe carries the water past it.",
+      "difficulty": 2.0
+    },
+    {
       "id": "check-region-nature",
       "type": "choice",
       "skills": ["geography.regions.region-change"],
@@ -615,7 +682,7 @@
       "prompt": "Use the street to decide, with no hints.",
       "explanation": "At 40% covered, 28% of the rain runs off and 36% soaks in. At 60%, it is 37% and 29%. The storm pipe brings the rain from the street to the river.",
       "difficulty": 2.0,
-      "points": 3,
+      "points": 1,
       "goal": "Make the outer parts of the street transparent. Look closely at the pipe that brings rain from the street to the river. Then set the smallest share of covered ground at which more rain runs off than soaks in.",
       "materials": [
         {

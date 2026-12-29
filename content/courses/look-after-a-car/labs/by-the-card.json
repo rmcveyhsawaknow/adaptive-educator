@@ -12,7 +12,7 @@
     "practical.working.quality-check"
   ],
   "difficulty": 0.9,
-  "goal": "*The job card:* tire pressure, cold: 32 psi. Lug nuts: 120 N·m, dry threads, in a star. Old oil filter: into the drain pan, for recycling.\n\nThe car hangs on a workshop lift. On this lift, a teacher has locked the brakes, so the wheel cannot turn. The wheel stays on in this lab: you loosen its nuts and tighten them again. This works only here, because the lift holds the car and the brakes are locked. With a jack, loosen and fully tighten the nuts only while the wheel stands on the ground. The large wheel on its own stand is there to be looked at.\n\n1. *Look.* Cut the large wheel open. Look closely at the part that the fluid pushes. Then set the step in which the nuts go on in a star.\n2. *Get ready.* Glasses on. Check that the car stands firm.\n3. *The wheel.* Measure the tire while it is cold. The gauge gives no number here. In a shop, you write it on the card. Loosen the nuts. Set the torque wrench to the number on the card, and tighten.\n4. *Finish.* Put the old filter into the pan. Then look at the wheel once more.",
+  "goal": "*The job card:* tire pressure, cold: 32 psi. Lug nuts: 120 N·m, dry threads, in a star. Old oil filter: into the drain pan, for recycling.\n\nThe car hangs on a workshop lift. On this lift, a teacher has locked the brakes, so the wheel cannot turn. The wheel stays on in this lab: you loosen its nuts and tighten them again. This works only here, because the lift holds the car and the brakes are locked. With a jack, loosen and fully tighten the nuts only while the wheel stands on the ground. The large wheel on its own stand is there to be looked at.\n\n1. *Look.* Cut the large wheel open. Look closely at the part that the fluid pushes. Then set the step in which the nuts go on in a star.\n2. *Get ready.* Glasses on. Check that the car stands firm.\n3. *The wheel.* Measure the tire while it is cold. The gauge gives no number here. In a shop, you write it on the card. Loosen the nuts. Set the torque wrench to the number on the card, and tighten.\n4. *Finish.* Put the old filter into the pan. Look at the wheel. Then, last of all, go over its nuts once more with the torque wrench. Nobody should have to guess if they are tight.",
   "materials": [
     {
       "id": "model",
@@ -174,7 +174,8 @@
             "unit": "N·m"
           },
           "hint": "The number stands behind “lug nuts”.",
-          "feedback": "The card says 120 N·m."
+          "feedback": "The card says 120 N·m.",
+          "stays": true
         },
         {
           "id": "tighten",
@@ -207,13 +208,38 @@
         },
         {
           "id": "last-look",
-          "instruction": "Compare with the card: look at the wheel once more.",
+          "instruction": "Look closely at the wheel, and compare it with the card.",
           "action": "inspect",
           "target": "wheel",
           "check": {
             "type": "done"
           },
           "hint": "Are all five nuts there, and flat on the wheel?"
+        },
+        {
+          "id": "check-nuts",
+          "instruction": "Go around the star once more with the torque wrench, set to the number on the card. It has to click at each nut.",
+          "action": "use",
+          "target": "wheel",
+          "with": "clicker",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Take the torque wrench again.",
+          "feedback": "The card says 120 N·m. Set the wrench to this number first.",
+          "given": [
+            {
+              "target": "clicker",
+              "check": {
+                "type": "range",
+                "property": "torque",
+                "min": 120,
+                "max": 120,
+                "unit": "N·m"
+              },
+              "feedback": "The card says 120 N·m. Set the wrench to this number first."
+            }
+          ]
         }
       ]
     }
@@ -228,6 +254,18 @@
         "type": "require-before",
         "step": "glasses-on",
         "before": "loosen"
+      },
+      "sources": ["cfr-133"]
+    },
+    {
+      "id": "no-glasses-tighten",
+      "name": "Working on a wheel without safety glasses",
+      "severity": "danger",
+      "teaching": "Rust and grit fall from a car. They can get into your eyes. Put on your safety glasses first.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "tighten"
       },
       "sources": ["cfr-133"]
     },
