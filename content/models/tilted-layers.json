@@ -1,0 +1,305 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "tilted-layers",
+  "name": "Block of tilted layers",
+  "kind": "other",
+  "summary": "A block of ground, half covered by soil and grass. See its layers, its fault and its dike, and watch how they came to be.",
+  "cut": {
+    "axis": "z",
+    "at": -0.0002,
+    "keeps": -1,
+    "removes": "the front half, with the soil that hides the rock"
+  },
+  "groups": [
+    {
+      "id": "old",
+      "name": "Old layers"
+    },
+    {
+      "id": "cuts",
+      "name": "What cuts them"
+    },
+    {
+      "id": "young",
+      "name": "On top"
+    }
+  ],
+  "parts": [
+    {
+      "id": "cover",
+      "name": "Soil and plants",
+      "about": "Soil, grass and trees. In most places they hide the rock, so a geologist looks for spots like the one in the middle.",
+      "layer": "shell",
+      "group": "young"
+    },
+    {
+      "id": "house",
+      "name": "House",
+      "about": "It shows how large the block is.",
+      "layer": "outside",
+      "group": "young"
+    },
+    {
+      "id": "young-sandstone",
+      "name": "Young sandstone",
+      "about": "The youngest layer, light yellow. It still lies flat, so it came after the tilt.",
+      "layer": "shell",
+      "group": "young",
+      "sources": ["time"]
+    },
+    {
+      "id": "conglomerate",
+      "name": "Conglomerate",
+      "about": "Gray-brown rock full of round pebbles. A strong current laid them down on the worn rock.",
+      "layer": "shell",
+      "group": "young",
+      "sources": ["rocks"]
+    },
+    {
+      "id": "mudstone",
+      "name": "Mudstone",
+      "about": "Red-brown rock of very fine mud. Water hardly gets through.",
+      "layer": "shell",
+      "group": "old",
+      "sources": ["water"]
+    },
+    {
+      "id": "sandstone",
+      "name": "Sandstone",
+      "about": "Orange rock of sand grains. Water moves through the gaps between them.",
+      "layer": "shell",
+      "group": "old",
+      "sources": ["rocks", "water"]
+    },
+    {
+      "id": "shale",
+      "name": "Shale",
+      "about": "Dark gray rock of clay, in thin sheets. Water moves through it only very slowly.",
+      "layer": "shell",
+      "group": "old",
+      "sources": ["water"]
+    },
+    {
+      "id": "limestone",
+      "name": "Limestone",
+      "about": "Pale rock, mostly made of shells and other remains of sea life.",
+      "layer": "shell",
+      "group": "old",
+      "sources": ["rocks"]
+    },
+    {
+      "id": "fossils",
+      "name": "Fossils",
+      "about": "Green shapes in the limestone. They are shells of sea animals.",
+      "layer": "shell",
+      "group": "old",
+      "sources": ["rocks"]
+    },
+    {
+      "id": "base-rock",
+      "name": "Base rock",
+      "about": "Pink-gray rock below all layers, so it is older than they are.",
+      "layer": "shell",
+      "group": "old",
+      "sources": ["time"]
+    },
+    {
+      "id": "fault",
+      "name": "Fault",
+      "about": "The red band. Here the rock broke, and the right side slipped down. The band is crushed rock.",
+      "layer": "shell",
+      "group": "cuts",
+      "sources": ["faults"]
+    },
+    {
+      "id": "dike",
+      "name": "Dike",
+      "about": "The black band. Melted rock pushed up through a crack, and turned solid. It cuts the fault, so it is younger.",
+      "layer": "shell",
+      "group": "cuts",
+      "sources": ["time"]
+    },
+    {
+      "id": "baked-rock",
+      "name": "Baked rock",
+      "about": "A pink rim on both sides of the dike. The heat of the melt changed the rock here.",
+      "layer": "shell",
+      "group": "cuts",
+      "sources": ["classes"]
+    },
+    {
+      "id": "well",
+      "name": "Well",
+      "about": "A steel pipe through the mudstone, down into the sandstone.",
+      "layer": "inside",
+      "group": "young",
+      "sources": ["water"]
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "about": "Blue drops in the sandstone. They move down along the layer, toward the well.",
+      "layer": "inside",
+      "group": "old",
+      "sources": ["water"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "laid",
+      "name": "Laid down flat",
+      "body": "One layer after the other settles on the base rock. The lowest one is the oldest.",
+      "parts": ["base-rock", "limestone", "shale", "sandstone", "mudstone", "fossils"],
+      "at": 0.2,
+      "sources": ["time"]
+    },
+    {
+      "id": "tilt",
+      "name": "Tilted",
+      "body": "The crust moves, and the whole pile tilts. Now all layers go down to the left.",
+      "parts": ["limestone", "shale", "sandstone", "mudstone"],
+      "at": 0.33,
+      "sources": ["time"]
+    },
+    {
+      "id": "slip",
+      "name": "Broken and slipped",
+      "body": "The crust is pulled apart, and the rock breaks. The right side slips down, so no layer meets itself any more.",
+      "parts": ["fault", "limestone", "shale", "sandstone", "mudstone"],
+      "at": 0.46,
+      "sources": ["faults"]
+    },
+    {
+      "id": "melt",
+      "name": "Melt from below",
+      "body": "Hot, melted rock pushes up through a crack. It cuts all layers and the fault, and bakes the rock beside it.",
+      "parts": ["dike", "baked-rock", "fault"],
+      "at": 0.58,
+      "sources": ["time", "classes"]
+    },
+    {
+      "id": "worn",
+      "name": "Worn flat, then covered",
+      "body": "Rain and rivers wear the land down. Much later, new layers settle on top. The time between them left no rock.",
+      "parts": ["conglomerate", "young-sandstone", "dike", "fault"],
+      "at": 0.83,
+      "sources": ["gap"]
+    },
+    {
+      "id": "today",
+      "name": "Today: water in the sandstone",
+      "body": "Rain sinks into the sandstone where it comes up. Mudstone and shale keep the water in. A well can reach it.",
+      "parts": ["water", "sandstone", "mudstone", "shale", "well"],
+      "at": 0.93,
+      "sources": ["water"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "meters",
+      "name": "Meters from where the sandstone comes up",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "value": 0
+    }
+  ],
+  "speed": {
+    "from": 0.04,
+    "to": 0.04
+  },
+  "readings": [
+    {
+      "property": "depth",
+      "name": "depth of the sandstone below you",
+      "setting": "meters",
+      "unit": "m",
+      "from": 0,
+      "to": 93.3
+    }
+  ],
+  "facts": [
+    {
+      "text": "In parts of the Grand Canyon, about 1.2 billion years are missing between two layers that touch.",
+      "sources": ["gap"]
+    }
+  ],
+  "simplifies": [
+    "The history took millions of years. Here it takes seconds, and each stage follows the last one at once.",
+    "Real layers are never this even. They get thinner, end, or bend.",
+    "In the picture, each point of a layer only moves up or down as it tilts. Real rock turns, bends and breaks.",
+    "The fault slips once and smoothly. Real faults slip in many jerks, and each one is an earthquake.",
+    "The fault, the dike and the baked rim stand out from the face a little, so that you can see them well.",
+    "Colors are chosen to tell the rocks apart. One kind of rock can have many colors.",
+    "Fossils, pebbles and drops of water are far too large. In a real rock, water fills all the gaps below a certain depth.",
+    "The house, the trees and the well are too large for a block of this size.",
+    "The block ends at its sides. Real layers go on.",
+    "The setting is for the layers in this block, with flat ground. It is not shown in the picture.",
+    "Simpler devices show fewer pebbles and simpler shapes."
+  ],
+  "sources": [
+    {
+      "id": "time",
+      "title": "Geologic Timescale, Geologic Dating Techniques, and Numeric Ages",
+      "publisher": "U.S. National Park Service",
+      "url": "https://www.nps.gov/articles/000/grcatime-timescale.htm",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Relative age dating determines the order in which a sequence of geologic events occurred",
+        "cuts across, and hence, is younger than"
+      ]
+    },
+    {
+      "id": "gap",
+      "title": "Missing Time at Grand Canyon National Park",
+      "publisher": "U.S. National Park Service",
+      "url": "https://home.nps.gov/articles/000/grcatime-missing-time.htm",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["approximately 1.2 billion years"]
+    },
+    {
+      "id": "faults",
+      "title": "Faults and Fractures",
+      "publisher": "U.S. National Park Service",
+      "url": "https://www.nps.gov/articles/faults-and-fractures.htm",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Faults are cracks in the earth's crust along which there is movement",
+        "causing one to slide down relative to the other"
+      ]
+    },
+    {
+      "id": "rocks",
+      "title": "Sedimentary Rocks",
+      "publisher": "U.S. National Park Service",
+      "url": "https://www.nps.gov/subjects/geology/sedimentary.htm",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["pieces (clasts) of pre-existing rocks loosened by weathering"]
+    },
+    {
+      "id": "classes",
+      "title": "How Rocks are Classified",
+      "publisher": "U.S. National Park Service",
+      "url": "https://www.nps.gov/subjects/geology/how-rocks-are-classified.htm",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["molten rock (magma)"]
+    },
+    {
+      "id": "water",
+      "title": "Aquifers and Groundwater",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://usgs.gov/water-science-school/science/aquifers-and-groundwater",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "When a water-bearing rock readily transmits water to wells and springs, it is called an aquifer",
+        "Groundwater moves very slowly through relatively impermeable materials such as clay and shale"
+      ]
+    }
+  ]
+}
