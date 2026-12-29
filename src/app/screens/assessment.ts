@@ -1,4 +1,4 @@
-import { partsResult } from '../assessment/parts-view.ts'
+import { partsResult, partsResultInWords } from '../assessment/parts-view.ts'
 import { AssessmentSession, type AssessmentResult } from '../assessment/session.ts'
 import { createAssessmentView } from '../assessment/view.ts'
 import { createTaskView, type OpenRoom } from '../assessment/task-view.ts'
@@ -50,7 +50,9 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
   )
   // Read now, so the result does not wait for them. Without the names it still helps.
   const skillFiles = Promise.allSettled([...subjects].map(content.skills))
+  const inWords = ['k-2', '3-5'].includes(band ?? course.gradeBand)
   const renderResult = async (result: AssessmentResult) => {
+    if (inWords) return partsResultInWords(result, result.parts ?? [], assessment.passScore)
     const files = await skillFiles
     const names = new Map(
       files.flatMap((file) =>

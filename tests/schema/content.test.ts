@@ -6,7 +6,13 @@ import { describe, expect, it } from 'vitest'
 import { buildIndex, isShipped, shippedPathway } from '../../scripts/content-files'
 import type { CourseKind } from '../../src/engine/environment'
 import { DIMENSIONS } from '../../src/engine/skill-graph'
-import { itemSchema, lessonStepSchema, type Course } from '../../src/schema/content'
+import {
+  itemSchema,
+  lessonStepSchema,
+  type Assessment,
+  type Course,
+  type Lesson,
+} from '../../src/schema/content'
 import { contentJsonSchemas } from '../../src/schema/json-schema'
 import { validateContent } from '../../src/schema/validate'
 
@@ -21,6 +27,19 @@ const part = (domain: string) => ({
   domains: [domain],
   floor: 0.6,
 })
+
+/** A check with 3 points about one skill and the rest about another, each with a floor. */
+const bySkill = (floor: number) => {
+  const skills = ['math.fractions.equal-shares', 'math.fractions.unit-fractions']
+  return {
+    [courseFile]: (course: Course) => (course.skills = skills),
+    [lessonFile]: (lesson: Lesson) => (lesson.skills = skills),
+    [assessmentFile]: (check: Assessment) => {
+      check.items.slice(0, 3).forEach((item) => (item.skills = [skills[0]!]))
+      check.parts = skills.map((id, i) => ({ id: `part-${i}`, title: id, domains: [id], floor }))
+    },
+  }
+}
 
 /** The sample course alone, so other content cannot change these results. */
 function sample(): Map<string, string> {
@@ -347,6 +366,11 @@ describe('rules across files', () => {
       'Only 0 points are about this',
     ],
     [
+      'a skill with 3 points and a floor that asks for two of them',
+      bySkill(0.5),
+      'or set the floor to 0.33 or less',
+    ],
+    [
       'an adaptive assessment by discipline',
       {
         [assessmentFile]: (a) => {
@@ -357,6 +381,9 @@ describe('rules across files', () => {
       'Parts need fixed delivery',
     ],
   ]
+  it('takes a floor for a skill with 3 points', () => {
+    expect(problemsAfter(bySkill(0.25))).toEqual([])
+  })
   it.each(cases)('refuses %s', (_, edits, expected) => {
     const found = problemsAfter(edits)
     expect(found).toHaveLength(1)

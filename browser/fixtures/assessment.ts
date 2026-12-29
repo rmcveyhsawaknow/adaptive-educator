@@ -1,5 +1,5 @@
 import assessment from '../../content/courses/sample-fractions/assessments/unit-check.json'
-import { partsResult } from '../../src/app/assessment/parts-view'
+import { partsResult, partsResultInWords } from '../../src/app/assessment/parts-view'
 import {
   AssessmentSession,
   type AssessmentResult,
@@ -47,7 +47,11 @@ const view = createAssessmentView({
   onProgress: () => sessionStorage.setItem('state', JSON.stringify(session.snapshot())),
   ...(byPart && {
     renderResult: (result: AssessmentResult) =>
-      partsResult(result, result.parts!, (id) => (id === 'math.fluids.pipe' ? 'Size a pipe' : undefined)),
+      params.has('young')
+        ? partsResultInWords(result, result.parts!, 0.7)
+        : partsResult(result, result.parts!, (id) =>
+            id === 'math.fluids.pipe' ? 'Size a pipe' : undefined,
+          ),
   }),
   onExit: () => (document.body.dataset.done = 'true'),
 })

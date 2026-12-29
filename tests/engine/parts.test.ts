@@ -3,6 +3,7 @@ import { logistic } from '../../src/engine/evidence'
 import {
   covers,
   partsSummary,
+  pointsNeeded,
   scoreParts,
   toStrengthen,
   type Part,
@@ -37,6 +38,17 @@ describe('a result for each discipline', () => {
   it('does not take one domain for another that starts the same way', () => {
     expect(covers({ domains: ['engineering.civil'] }, 'engineering.civil.dam')).toBe(true)
     expect(covers({ domains: ['engineering.civil'] }, 'engineering.civil-law.dam')).toBe(false)
+  })
+
+  it('covers a single skill by its whole id', () => {
+    const skill = { domains: ['math.place-value.tens-ones'] }
+    expect(covers(skill, 'math.place-value.tens-ones')).toBe(true)
+    expect(covers(skill, 'math.place-value.tens-ones-more')).toBe(false)
+    expect(covers(skill, 'math.place-value.hundreds')).toBe(false)
+  })
+
+  it('needs fewer points only where one right answer is enough', () => {
+    expect([0.25, 1 / 3, 0.34, 0.6].map(pointsNeeded)).toEqual([3, 3, 4, 4])
   })
 
   it('names what to review, the weakest skill first', () => {

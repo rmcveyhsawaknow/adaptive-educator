@@ -128,6 +128,18 @@ const PLACES: Record<EnvironmentId, { wall: number; shapes: Shape[] }> = {
       ...room(COLOR.concrete, COLOR.iron),
     ],
   },
+  clinic: {
+    wall: COLOR.mint,
+    shapes: [
+      [COLOR.daylight, rect(28, 34, 60, 52)],
+      [COLOR.steel, rect(120, 104, 8, 40) + rect(222, 104, 8, 40) + rect(116, 84, 6, 34)],
+      [COLOR.paper, rect(120, 98, 112, 14) + rect(122, 90, 26, 10)],
+      [COLOR.sky, rect(150, 92, 82, 10)],
+      [COLOR.slate, rect(290, 44, 72, 46)],
+      [COLOR.oak, rect(280, 108, 92, 8)],
+      ...room(COLOR.concrete, COLOR.steel),
+    ],
+  },
   cleanroom: {
     wall: COLOR.paper,
     shapes: [
