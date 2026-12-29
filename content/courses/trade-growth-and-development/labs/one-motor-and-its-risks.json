@@ -8,7 +8,7 @@
   "skills": ["social-studies.economics.exchange-and-supply-chains"],
   "difficulty": 2.9,
   "sources": ["stl-dollar", "stl-trade"],
-  "goal": "A company in New York builds electric bikes. Its motors come from Japan by ship. The numbers are made up. Do parts 1 to 5 in order. Choose “Check my work” after each thing you set, before you change it again. The globe and the ship stand away from the work table.\n\n1. *The price.* A motor costs 18,000 yen. On the chart “Motor in dollars”, set bar 1 to its price at 100 yen for one dollar, and bar 2 to its price at 150 yen.\n2. *The route.* Lay the red thread from Yokohama to New York through the Panama Canal, read how long it is, and check. Then lead it past Cape Town instead, and check again. Set the line “Kilometers” to how many *thousand* kilometers longer this is, rounded to a whole number. (The thread takes the shortest way, even over land. Real trips are longer.)\n3. *The ship.* Cut the ship open, and look closely at the engine, which burns more fuel on a longer trip. Set the ship to the lowest number of containers at which the income covers the cost of the trip, and check. Then set it to 8 thousand containers, and check again. The detour costs \\$1,200,000 more for the whole trip. Set the line “Dollars” to how much this is for each container.\n4. *The chain.* The motor arrives on time in 90% of cases, the battery in 80%, and the frame in 75%. One delay has nothing to do with another. On the chart “All on time”, set bar 1 to the percent of cases in which all three are on time. Then a second supplier raises the frame to 100%. Set bar 2 to the new percent.\n5. *Who cheers?* The dollar gets stronger. Put each card on “Gains” or “Loses”.",
+  "goal": "A company in New York builds electric bikes. Its motors come from Japan by ship. The numbers are made up. Do parts 1 to 5 in order. Choose “Check my work” after each thing you set, before you change it again. The globe and the ship stand away from the work table.\n\n1. *The price.* A motor costs 18,000 yen. On the chart “Motor in dollars”, set bar 1 to its price at 100 yen for one dollar, and bar 2 to its price at 150 yen.\n2. *The route.* Lay the red thread from Yokohama to New York through the Panama Canal, and look closely at it to read how long it is. Then lead it past Cape Town instead, and look closely again. Set the line “Kilometers” to how many *thousand* kilometers longer this is, rounded to a whole number. (The thread takes the shortest way, even over land. Real trips are longer.)\n3. *The ship.* Cut the ship open, and look closely at the engine, which burns more fuel on a longer trip. Set the ship to the lowest number of containers at which the income covers the cost of the trip, and check. Then set it to 8 thousand containers, and check again. The detour costs \\$1,200,000 more for the whole trip. Set the line “Dollars” to how much this is for each container.\n4. *The chain.* The motor arrives on time in 90% of cases, the battery in 80%, and the frame in 75%. One delay has nothing to do with another. On the chart “All on time”, set bar 1 to the percent of cases in which all three are on time. Then a second supplier raises the frame to 100%. Set bar 2 to the new percent.\n5. *Who cheers?* The dollar gets stronger. Put each card on “Gains” or “Loses”.",
   "materials": [
     {
       "id": "globe",
@@ -219,7 +219,7 @@
         },
         {
           "id": "t-panama",
-          "instruction": "Lead the thread through the Panama Canal. Read how long it is, and write the number down.",
+          "instruction": "Lead the thread through the Panama Canal.",
           "action": "set",
           "target": "thread",
           "check": {
@@ -231,8 +231,50 @@
           "feedback": "The stop on the way should be the Panama Canal."
         },
         {
+          "id": "t-read",
+          "instruction": "Look closely at the thread. Read how long it is, and write the number down.",
+          "action": "inspect",
+          "target": "thread",
+          "check": {
+            "type": "equals",
+            "property": "via",
+            "value": "p-panama"
+          },
+          "hint": "Choose the red thread, and look closely at it.",
+          "feedback": "The stop on the way should be the Panama Canal.",
+          "given": [
+            {
+              "target": "thread",
+              "check": {
+                "type": "equals",
+                "property": "from",
+                "value": "p-yokohama"
+              },
+              "feedback": "The thread should start in Yokohama. Set the start again."
+            },
+            {
+              "target": "thread",
+              "check": {
+                "type": "equals",
+                "property": "to",
+                "value": "p-newyork"
+              },
+              "feedback": "The thread should end in New York. Set the end again."
+            },
+            {
+              "target": "thread",
+              "check": {
+                "type": "equals",
+                "property": "via",
+                "value": "p-panama"
+              },
+              "feedback": "The stop on the way should be the Panama Canal. Set it again."
+            }
+          ]
+        },
+        {
           "id": "t-cape",
-          "instruction": "Now lead it past Cape Town instead. Read how long it is.",
+          "instruction": "Now lead it past Cape Town instead.",
           "action": "set",
           "target": "thread",
           "check": {
@@ -242,6 +284,48 @@
           },
           "hint": "Change the stop on the way.",
           "feedback": "The stop on the way should be Cape Town."
+        },
+        {
+          "id": "t-again",
+          "instruction": "Look closely at the thread again. Read how long it is now.",
+          "action": "inspect",
+          "target": "thread",
+          "check": {
+            "type": "equals",
+            "property": "via",
+            "value": "p-cape"
+          },
+          "hint": "Choose the red thread, and look closely at it.",
+          "feedback": "The stop on the way should be Cape Town.",
+          "given": [
+            {
+              "target": "thread",
+              "check": {
+                "type": "equals",
+                "property": "from",
+                "value": "p-yokohama"
+              },
+              "feedback": "The thread should start in Yokohama. Set the start again."
+            },
+            {
+              "target": "thread",
+              "check": {
+                "type": "equals",
+                "property": "to",
+                "value": "p-newyork"
+              },
+              "feedback": "The thread should end in New York. Set the end again."
+            },
+            {
+              "target": "thread",
+              "check": {
+                "type": "equals",
+                "property": "via",
+                "value": "p-cape"
+              },
+              "feedback": "The stop on the way should be Cape Town. Set it again."
+            }
+          ]
         },
         {
           "id": "t-longer",
