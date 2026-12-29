@@ -1101,15 +1101,45 @@ describe('a conduit, and a box that has to be dead', () => {
       expect(session.isDone(`${p}check`), late).toBe(false)
     }
   })
-  it.each(PLACES)('sees one wire too many for the smaller tube in %s', async (id, p) => {
-    const { session, world, to, act, attempt } = await start('conduit-and-the-code', id)
-    to(`${p}size`)
-    act('conduit', 'set', 'size', id.startsWith('check') ? 'one-inch' : 'three-quarter-inch')
-    session.check()
-    expect(session.isDone(`${p}size`)).toBe(false)
-    attempt(`${p}first`)
-    expect(world.value('conduit', 'wires-fit')).toBe(false)
+  it.each(PLACES)('does not accept a tube that is not the smallest that fits in %s', async (id, p) => {
+    for (const size of ['half-inch', 'three-quarter-inch', 'one-inch']) {
+      if (size === (p ? 'three-quarter-inch' : 'one-inch')) continue
+      const { session, world, to, act } = await start('conduit-and-the-code', id)
+      to(`${p}size`)
+      if (world.value('conduit', 'size') !== size) act('conduit', 'set', 'size', size)
+      session.check()
+      expect(session.isDone(`${p}size`), size).toBe(false)
+    }
   })
+  it.each(['t-size', 't-second'])(
+    'fails the last look in the test when only %s is wrong',
+    async (wrong) => {
+      // The task alone. A lab would not let anybody go on.
+      const { course, assessments } = library.courses.get('conduit-and-the-code')!
+      const test = assessments.get('conduit-and-code-check')!
+      const item = test.items.find(({ id }) => id === 'check-conduit-task')!
+      if (item.type !== 'task') throw new Error('no task')
+      const { environment, ...request } = placeFor(
+        { course, place: test.place, materials: item.materials, study: studyIn(item.materials) },
+        { space: 'private' },
+      )
+      const world = await openWorld(roomFor(environment).room, request)
+      const task = new TaskSession(world, { procedure: item })
+      const nobody = { step: undefined, check: () => {}, isDone: () => false } as unknown as ProcedureSession
+      for (const step of item.stages.flatMap(({ steps }) => steps)) {
+        if (step.id !== wrong) doStep(world, nobody, step, piecesOf(item.materials, step.target))
+        else if (wrong === 't-second') {
+          world.pointAt('conduit')
+          world.set('conduit', 'mark-2', 60)
+        }
+      }
+      expect(task.alarm).toBeFalsy()
+      expect(world.value('conduit', 'wires')).toBe(10)
+      expect(world.value('conduit', 'wires-fit')).toBe(wrong !== 't-size')
+      expect(task.passed).toContain('t-meter-again')
+      expect(task.passed).not.toContain('t-final')
+    },
+  )
   it.each(PLACES)('wants the glasses on until the box is dead in %s', async (id, p) => {
     const { session, task, to, act, attempt } = await start('conduit-and-the-code', id)
     to(`${p}dead`)
