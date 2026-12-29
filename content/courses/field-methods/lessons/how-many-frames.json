@@ -1,0 +1,295 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-many-frames",
+  "title": "How many are enough?",
+  "summary": "Work out how far chance can move your mean.",
+  "skills": ["science.fieldwork.fair-sample"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-weigh",
+        "type": "numeric",
+        "skills": ["science.fieldwork.fair-sample"],
+        "prompt": "A park is 90 % lawn and 10 % hedge. Lawn has 2 spiders in each square meter, and hedge has 32. What is the mean for the park?",
+        "answer": 5,
+        "hints": [
+          {
+            "text": "Are the two parts of the same size?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.9 × 2 + 0.1 × 32 = 1.8 + 3.2 = 5.",
+        "difficulty": 2.4,
+        "sources": ["vegetation"],
+        "mistakes": [
+          {
+            "answer": 17,
+            "feedback": "Lawn and hedge are not of the same size."
+          },
+          {
+            "answer": 34,
+            "feedback": "Weigh them. Do not add them."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "recall-weigh-easy",
+          "type": "choice",
+          "skills": ["science.fieldwork.fair-sample"],
+          "prompt": "What do you need before you take fixed steps?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a random start"
+            },
+            {
+              "id": "b",
+              "text": "a place that looks typical",
+              "feedback": "Then you have picked it yourself."
+            },
+            {
+              "id": "c",
+              "text": "at least a hundred frames",
+              "feedback": "There is no such rule."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What brings in chance?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After that, the steps are fixed.",
+          "difficulty": 1.9,
+          "sources": ["vegetation"]
+        },
+        {
+          "id": "recall-weigh-hard",
+          "type": "choice",
+          "skills": ["science.fieldwork.fair-sample"],
+          "prompt": "You split a plot into wet and dry, but then put *all* frames into the wet part. What do you know?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the mean of the whole plot",
+              "feedback": "You never looked at the dry part."
+            },
+            {
+              "id": "b",
+              "text": "the mean of the wet part"
+            },
+            {
+              "id": "c",
+              "text": "nothing at all, as the parts must be equal",
+              "feedback": "You do know one part."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where did the frames lie?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A sample speaks only for the part it came from.",
+          "difficulty": 2.9,
+          "sources": ["vegetation"]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three or four?",
+      "body": "You count five frames and get a mean of 3. Your friend counts five others and gets 4. Has one of you made a mistake? Perhaps not. The question is how much of this is just chance."
+    },
+    {
+      "id": "spread",
+      "type": "text",
+      "title": "The spread of a mean",
+      "body": "Look at how much the single frames differ. The **standard deviation**, *s*, tells the usual distance of a frame from the mean. For the *mean* of all frames, chance is smaller, because high and low ones even out. This is the **standard error**: $SE=\\frac{s}{\\sqrt{n}}$. Here, *n* is the number of frames.",
+      "sources": ["sampling"]
+    },
+    {
+      "id": "root-pic",
+      "type": "image",
+      "title": "Four times the work, half the error",
+      "image": {
+        "src": "media/root-n.svg",
+        "alt": "A curve that falls fast and then flattens: standard error 2.4 with 4 frames, 1.2 with 16, and 0.8 with 36."
+      },
+      "body": "Here, *s* is 4.8. From 4 to 16 frames, the error halves. To halve it again, you need 64. The first frames help the most. Later on, you walk a lot for very little.",
+      "sources": ["sampling"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You counted 25 frames of 1 m². The mean is 6 plants, and *s* is 5. The field has 2,000 m². How many plants grow there?",
+      "work": [
+        "*Standard error:* 5 ÷ √25 = 1.",
+        "*Likely range of the mean:* 6 ± 2 × 1, so 4 to 8.",
+        "*Whole field:* 6 × 2,000 = 12,000."
+      ],
+      "answer": "About 12,000, and most likely between 8,000 and 16,000. Twice the standard error on each side covers about 95 of 100 such surveys. Always give the range, too.",
+      "sources": ["sampling"]
+    },
+    {
+      "id": "error-check",
+      "type": "check",
+      "item": {
+        "id": "error-now",
+        "type": "numeric",
+        "skills": ["science.fieldwork.fair-sample"],
+        "prompt": "The standard deviation is 6, and you counted 36 frames. What is the standard error of the mean?",
+        "answer": 1,
+        "hints": [
+          {
+            "text": "How does chance shrink when you count more frames?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "√36 = 6. 6 ÷ 6 = 1.",
+        "difficulty": 2.4,
+        "sources": ["sampling"],
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "This is the spread of single frames."
+          },
+          {
+            "answer": 0.167,
+            "feedback": "Take the root of 36 first."
+          },
+          {
+            "answer": 0.17,
+            "feedback": "Take the root of 36 first."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "error-easy",
+          "type": "choice",
+          "skills": ["science.fieldwork.fair-sample"],
+          "prompt": "What happens to the standard error if you count more frames?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It gets larger.",
+              "feedback": "More frames even out chance."
+            },
+            {
+              "id": "b",
+              "text": "It stays the same.",
+              "feedback": "More frames even out chance."
+            },
+            {
+              "id": "c",
+              "text": "It gets smaller."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens to high and low values?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The more frames, the closer the mean stays to the truth.",
+          "difficulty": 1.9,
+          "sources": ["sampling"]
+        },
+        {
+          "id": "error-hard",
+          "type": "numeric",
+          "skills": ["science.fieldwork.fair-sample"],
+          "prompt": "Ten frames gave a standard error of 0.9. You want 0.3. How many frames do you need in all?",
+          "answer": 90,
+          "hints": [
+            {
+              "text": "By what factor must the error shrink? Then square it.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The error has to be 3 times smaller. This takes 3² = 9 times as many frames: 90.",
+          "difficulty": 2.9,
+          "sources": ["sampling"],
+          "mistakes": [
+            {
+              "answer": 30,
+              "feedback": "Three times the frames shrink the error only by √3."
+            },
+            {
+              "answer": 80,
+              "feedback": "This is how many you have to *add*. How many are there in all?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trial",
+      "type": "text",
+      "title": "Try it out first",
+      "body": "How do you know *s* before you start? Go out for a day, and count some frames. This is a **pilot survey**. It tells how much the frames differ, how long one takes, and what you forgot at home. Then plan the real one.",
+      "sources": ["sampling", "vegetation"]
+    },
+    {
+      "id": "human",
+      "type": "text",
+      "title": "What no formula sees",
+      "body": "The formula knows only chance. It knows nothing about the tired eye at frame 40, the wrong name for a plant, or the number that was written down wrong. Train together, check each other, and take breaks.",
+      "sources": ["sampling"]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-not-more",
+        "type": "choice",
+        "skills": ["science.fieldwork.fair-sample"],
+        "prompt": "*Why* do most surveys stop at some number of frames, although more would be better?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each new frame helps less than the one before."
+          },
+          {
+            "id": "b",
+            "text": "More frames make the bias larger.",
+            "feedback": "Bias does not depend on the number."
+          },
+          {
+            "id": "c",
+            "text": "The formula stops working above a hundred frames.",
+            "feedback": "It works for any number."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How does the curve look on the right?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "To halve the error, you need four times the work. This time may be better spent elsewhere.",
+        "difficulty": 2.4,
+        "sources": ["sampling"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Standard error = *s* ÷ √*n*.\n- Half the error takes four times the frames.\n- Give a range, not only a number: mean ± 2 standard errors.\n- A pilot survey shows how many you need."
+    }
+  ]
+}
