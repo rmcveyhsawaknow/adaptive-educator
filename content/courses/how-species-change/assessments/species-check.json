@@ -48,18 +48,34 @@
       "id": "check-bite-task",
       "type": "task",
       "skills": ["science.life.four-facts"],
-      "prompt": "Show what lets a finch crack a hard seed.",
+      "prompt": "Show what lets a finch crack a hard seed, and why strong bites can become more common.",
       "explanation": "Half of the pull arrives at the seed: 60 N ÷ 2 = 30 N. A bird that is born with a stronger bite can live on seeds that others can’t open.",
       "difficulty": 1.55,
       "points": 1,
       "sources": ["stress"],
-      "goal": "Cut the model open. Set the pull so that a force of *30 N* arrives at the seed. Only half of the pull gets there. Press Check. Then look closely at the *shell of the seed*, in the step “The seed is held”.",
+      "goal": "Cut the model open. Set the pull so that a force of *30 N* arrives at the seed. Only half of the pull gets there. Press Check. Then look closely at the *shell of the seed*, in the step “The seed is held”. Last, put the card that explains *natural selection* on the chart “Why strong bites can become more common”.",
       "materials": [
         {
           "id": "testhead",
           "name": "Head of a ground finch",
           "equipment": "study-model",
           "model": "finch-head"
+        },
+        {
+          "id": "t-why",
+          "name": "Chart “Why strong bites can become more common”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-train",
+          "name": "Card “Each bird trains its bite, because it needs the seeds”",
+          "equipment": "card"
+        },
+        {
+          "id": "t-born",
+          "name": "Card “Strong biters live longer in a dry year, and their young bite hard, too”",
+          "equipment": "card"
         }
       ],
       "stages": [
@@ -116,6 +132,17 @@
                 "type": "done"
               },
               "feedback": "This is another part. Look for the brown one with spines."
+            },
+            {
+              "id": "t-card",
+              "instruction": "Put the card that explains natural selection on the chart.",
+              "action": "place",
+              "target": "t-born",
+              "to": "t-why",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which card is about who lives, and what is passed on?"
             }
           ]
         }
@@ -193,15 +220,15 @@
         {
           "id": "a",
           "text": "A hare grows white fur in its first winter because it sees the snow.",
-          "feedback": "The hare does not choose its fur."
+          "feedback": "Some hares do change their fur with the season. But that is a change in one animal, and not natural selection."
         },
         {
           "id": "b",
-          "text": "Hares with white fur survived more often, so their share grew."
+          "text": "Hares with white fur survived more often and had white young, so their share grew."
         },
         {
           "id": "c",
-          "text": "All hares became whiter in one hard winter.",
+          "text": "All of the hares in the group became whiter in the course of one hard winter.",
           "feedback": "One animal does not change like this. The group changes over generations."
         }
       ],
@@ -219,21 +246,21 @@
       "id": "check-road-claim",
       "type": "choice",
       "skills": ["science.life.four-facts"],
-      "prompt": "City lizards have longer legs than forest lizards of the same species. Which test tells *best* whether this is passed on?",
+      "prompt": "A grass is short on a windy mountain and tall in the valley. Which test tells *best* whether this is passed on?",
       "options": [
         {
           "id": "a",
-          "text": "Measure the legs of twice as many lizards in the city and in the forest.",
+          "text": "Measure twice as many plants on the mountain and in the valley.",
           "feedback": "This makes the difference surer, but not its cause."
         },
         {
           "id": "b",
-          "text": "Watch whether long legs help on walls.",
+          "text": "Watch whether short plants stand the wind better than tall ones.",
           "feedback": "This tells whether they help."
         },
         {
           "id": "c",
-          "text": "Raise young from eggs of both places in the same room."
+          "text": "Grow seeds from both places side by side in one garden."
         }
       ],
       "answer": "c",
@@ -243,7 +270,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "With the same room and food, a difference that remains must come from the genes.",
+      "explanation": "With the same soil and weather, a difference that remains most likely comes from the genes.",
       "difficulty": 2.45
     },
     {
@@ -253,9 +280,9 @@
       "prompt": "Look at the table. (Made-up numbers.) What percent of the crabs with a *thin* shell survived?",
       "image": {
         "src": "media/test-crabs.svg",
-        "alt": "Made-up table of crabs before and after a new fish came. Thick shell: 50 before, 40 after. Thin shell: 150 before, 60 after."
+        "alt": "Made-up table of crabs before and after a new fish came. Thick shell: 50 before, 30 after. Thin shell: 200 before, 90 after."
       },
-      "answer": 40,
+      "answer": 45,
       "unit": "%",
       "hints": [
         {
@@ -263,8 +290,14 @@
           "cost": 0.25
         }
       ],
-      "explanation": "60 ÷ 150 = 0.4, so 40 percent.",
-      "difficulty": 1.55
+      "explanation": "90 ÷ 200 = 0.45, so 45 percent.",
+      "difficulty": 1.55,
+      "mistakes": [
+        {
+          "answer": 90,
+          "feedback": "This is the number of crabs. Divide it by those before."
+        }
+      ]
     },
     {
       "id": "check-crab-claim",
@@ -273,17 +306,17 @@
       "prompt": "Look at the table. (Made-up numbers.) Which statement is right?",
       "image": {
         "src": "media/test-crabs.svg",
-        "alt": "Made-up table of crabs before and after a new fish came. Thick shell: 50 before, 40 after. Thin shell: 150 before, 60 after."
+        "alt": "Made-up table of crabs before and after a new fish came. Thick shell: 50 before, 30 after. Thin shell: 200 before, 90 after."
       },
       "options": [
         {
           "id": "a",
-          "text": "A thick shell helped: 80 percent of these crabs survived, against 40 percent."
+          "text": "A thick shell helped: a larger share of these crabs survived."
         },
         {
           "id": "b",
-          "text": "A thin shell helped: 60 crabs survived, against 40.",
-          "feedback": "There were three times as many of them before."
+          "text": "A thin shell helped: 90 crabs survived, against only 30.",
+          "feedback": "There were four times as many of them before."
         },
         {
           "id": "c",
@@ -298,7 +331,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "40 ÷ 50 = 80 percent, and 60 ÷ 150 = 40 percent.",
+      "explanation": "30 ÷ 50 = 60 percent, and 90 ÷ 200 = 45 percent.",
       "difficulty": 2.0
     },
     {
@@ -308,9 +341,9 @@
       "prompt": "Look at the table. (Made-up numbers.) What percent of *all* crabs have a thick shell after the fish came?",
       "image": {
         "src": "media/test-crabs.svg",
-        "alt": "Made-up table of crabs before and after a new fish came. Thick shell: 50 before, 40 after. Thin shell: 150 before, 60 after."
+        "alt": "Made-up table of crabs before and after a new fish came. Thick shell: 50 before, 30 after. Thin shell: 200 before, 90 after."
       },
-      "answer": 40,
+      "answer": 25,
       "unit": "%",
       "hints": [
         {
@@ -318,14 +351,20 @@
           "cost": 0.25
         }
       ],
-      "explanation": "40 + 60 = 100 crabs are left, and 40 of them have a thick shell.",
-      "difficulty": 2.0
+      "explanation": "30 + 90 = 120 crabs are left. 30 ÷ 120 = 25 percent.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "This is the number of crabs. Divide it by all that are left."
+        }
+      ]
     },
     {
       "id": "check-flower-shift",
       "type": "choice",
       "skills": ["science.life.trait-advantage"],
-      "prompt": "Look at the bars. (Made-up numbers.) Bees with short tongues die out, and only bees with long tongues are left. They push their heads in and carry pollen well only when the tube is 16 mm or longer. What do you expect after many generations?",
+      "prompt": "Look at the bars. (Made-up numbers.) Bees with short tongues die out, and only bees with long tongues are left. The length of the tube is passed on. The bees push their heads in and carry pollen well only when the tube is 16 mm or longer. What do you expect after many generations?",
       "image": {
         "src": "media/test-flowers.svg",
         "alt": "Made-up bars for 100 flowers by length of the tube in mm. 10: 4 flowers. 12: 12. 14: 30. 16: 34. 18: 16. 20: 4."
@@ -501,7 +540,7 @@
         },
         {
           "id": "d",
-          "text": "It has young soon after birth."
+          "text": "Its members have young of their own at an early age."
         },
         {
           "id": "e",
@@ -686,7 +725,7 @@
       "id": "check-ants",
       "type": "choice",
       "skills": ["science.life.group-living"],
-      "prompt": "Scientists want to know whether *grooming each other* protects ants from a deadly mold. Which test is best?",
+      "prompt": "Scientists want to know whether *living in a group* protects ants from a deadly mold. Which test is best?",
       "options": [
         {
           "id": "a",

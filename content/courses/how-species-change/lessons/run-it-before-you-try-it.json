@@ -1,6 +1,6 @@
 {
   "$schema": "../../../../src/schema/json/lesson.schema.json",
-  "id": "test-it-on-paper-first",
+  "id": "run-it-before-you-try-it",
   "title": "Test it on a computer first",
   "summary": "Use the results of a simulation to test and improve a plan for a species.",
   "skills": ["science.life.help-a-species"],
@@ -80,6 +80,18 @@
       "body": "A simulation is most useful when you *change the plan and run it again*. Find the weak spot. Change one thing. Compare. And keep checking the model itself: which numbers come from real counts, and which ones are guesses? Then, when the plan is carried out, count the real animals. If they do not follow the model, change the model or the plan."
     },
     {
+      "id": "be-computer",
+      "type": "example",
+      "title": "Be the computer",
+      "problem": "Four toads live at a pond beside a road. Be the computer. Toss a coin for each toad. Heads: it lives and has one young. Tails: it is gone. Play three years, and count who is left. Do ten runs. Then *change the model*: a tunnel makes the road safer. Now toss two coins for each toad. It is gone only if both show tails. Do ten runs again. What changes?",
+      "work": [
+        "In how many of ten runs did the toads die out without the tunnel?",
+        "And in how many with the tunnel?",
+        "What would you change next, and what does your model leave out?"
+      ],
+      "answer": "Your numbers will differ from those of others, because of chance. With very many runs, the toads die out in about 23 of 100 without the tunnel, and in about 1 of 100 with it. The model leaves out a lot, such as dry summers, and how many toads the pond can feed."
+    },
+    {
       "id": "worked",
       "type": "example",
       "title": "Frogs in 50 runs",
@@ -99,16 +111,16 @@
         "id": "compare-runs",
         "type": "choice",
         "skills": ["science.life.help-a-species"],
-        "prompt": "A simulation of a rare bird is run 200 times for each plan. (Made-up numbers.) It dies out in 90 runs without a plan, in 80 runs with plan A for \\$10,000, and in 20 runs with plan B for \\$60,000. The limit is \\$70,000. Which plan do you choose?",
+        "prompt": "A simulation of a rare bird is run 200 times for each plan. (Made-up numbers.) It dies out in 90 runs without a plan, in 30 runs with plan A for \\$40,000, and in 20 runs with plan B for \\$90,000. The limit is \\$70,000. Which plan do you choose?",
         "options": [
           {
             "id": "a",
-            "text": "plan A, because it is the cheapest one",
-            "feedback": "It hardly changes the result."
+            "text": "plan A, because it lowers the risk a lot and keeps to the limit"
           },
           {
             "id": "b",
-            "text": "plan B, because it lowers the risk far more and keeps to the limit"
+            "text": "plan B, because it has the lowest risk of all three of them",
+            "feedback": "It costs more than the limit allows."
           },
           {
             "id": "c",
@@ -116,14 +128,14 @@
             "feedback": "A risk of 45 percent is very high."
           }
         ],
-        "answer": "b",
+        "answer": "a",
         "hints": [
           {
             "text": "Turn the runs into percent, and check the limit.",
             "cost": 0.25
           }
         ],
-        "explanation": "Plan A lowers the risk from 45 to 40 percent, and plan B lowers it to 10 percent. Both keep to the limit.",
+        "explanation": "Plan A lowers the risk from 45 to 15 percent within the limit. Plan B reaches 10 percent, but it costs too much.",
         "difficulty": 2.0
       },
       "others": [
@@ -141,7 +153,13 @@
             }
           ],
           "explanation": "12 ÷ 80 = 0.15, so 15 percent.",
-          "difficulty": 1.55
+          "difficulty": 1.55,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "This is the number of runs. Divide it by 80."
+            }
+          ]
         },
         {
           "id": "one-run",

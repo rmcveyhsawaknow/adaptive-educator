@@ -10,13 +10,15 @@ export const JOINT: Flat = [-0.03, 0.1]
 /** The muscle pulls at one place, and the seed lies twice as far from the joint. */
 export const PULLS: Flat = [0.03, 0.004]
 /** How far the muscle lies to the side, at the jaw and at the skull */
-export const ASIDE = { jaw: 0.0195, skull: 0.0315 }
+export const ASIDE = { jaw: 0.017, skull: 0.036 }
 export const SEED: Flat = [0.06, 0.0113]
 export const REACH = 2
 /** Where the muscle holds on to the skull */
-export const HOLDS: Flat = [-0.043, 0.15]
+export const HOLDS: Flat = [-0.058, 0.135]
 /** Half the height of the seed */
 export const SEED_HALF = 0.0125
+/** The size of the soft part inside */
+export const KERNEL = 0.0072
 
 export const TIMES = {
   open: [0.04, 0.14],
@@ -24,8 +26,10 @@ export const TIMES = {
   hold: [0.27, 0.36],
   press: [0.42, 0.54],
   crack: [0.6, 0.625],
-  fall: [0.66, 0.78],
-  close: [0.8, 0.9],
+  aside: [0.66, 0.71],
+  fall: [0.71, 0.8],
+  eaten: [0.76, 0.81],
+  close: [0.82, 0.92],
 } as const
 const during = (phase: number, name: keyof typeof TIMES) => ramp(phase, TIMES[name][0], TIMES[name][1])
 
@@ -37,8 +41,7 @@ export const LIFT = 0.1
 export function jaw(phase: number) {
   const open = during(phase, 'open') * WIDE
   const held = open + (TOUCH - open) * during(phase, 'hold')
-  const cracked = held - 0.1 * during(phase, 'crack')
-  const down = cracked * (1 - during(phase, 'close'))
+  const down = held * (1 - during(phase, 'close'))
   return { down, up: LIFT * during(phase, 'open') * (1 - during(phase, 'close')) }
 }
 /** A place on the lower jaw, after it has turned by `down` */
@@ -72,10 +75,13 @@ export function seed(phase: number) {
   const fall = during(phase, 'fall')
   return {
     at,
-    size: ramp(phase, 0.02, 0.06),
-    apart: 0.004 * apart + 0.02 * fall,
+    /** The halves first part, then go out to both sides of the beak, and only there do they drop. */
+    apart: 0.004 * apart,
+    aside: 0.0024 * apart + 0.042 * during(phase, 'aside'),
     drop: 0.09 * fall ** 2,
     shell: ramp(phase, 0.02, 0.06) * (1 - ramp(phase, 0.86, 0.9)),
-    kernel: apart * (1 - ramp(phase, 0.8, 0.86)),
+    kernel: apart * (1 - during(phase, 'eaten')),
+    /** The soft part sinks down to the lower beak. */
+    sinks: (SEED_HALF - KERNEL) * during(phase, 'aside'),
   }
 }

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
+  ASIDE,
   follows,
+  HOLDS,
   jaw,
   JOINT,
   muscle,
@@ -51,6 +53,29 @@ describe('the head of the finch', () => {
     expect(seed(at('bite')).apart).toBe(0)
     expect(seed(at('crack')).apart).toBeGreaterThan(0)
     expect(seed(at('crack')).kernel).toBe(1)
+  })
+
+  it('takes the halves of the shell out past the beak before they drop, and closes the beak on nothing', () => {
+    for (let phase = 0; phase <= 1; phase += 0.005) {
+      const { aside, drop, shell, kernel } = seed(phase)
+      // The beak is less than 2 cm wide to each side, and a half with its spines reaches 2.2 cm.
+      if (drop > 0) expect(aside).toBeGreaterThan(0.042)
+      if (phase > at('hold') && jaw(phase).down < TOUCH - 0.001) {
+        expect(kernel).toBeCloseTo(0)
+        if (shell > 0) expect(aside).toBeGreaterThan(0.042)
+      }
+    }
+  })
+
+  it('keeps the closing muscle away from the eye', () => {
+    const eye = [-0.022, 0.146, 0.0375]
+    for (const { at: phase } of model.steps) {
+      const { way } = muscle(phase)
+      for (let t = 0; t <= 1; t += 0.05) {
+        const place = [HOLDS[0] + way[0] * t, HOLDS[1] + way[1] * t, ASIDE.skull + way[2] * t]
+        expect(Math.hypot(...place.map((v, i) => v - eye[i]!))).toBeGreaterThan(0.0245)
+      }
+    }
   })
 
   it('moves the skin of the chin, but not of the head and neck', () => {

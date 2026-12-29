@@ -9,6 +9,7 @@ import {
   HOLDS,
   jaw,
   JOINT,
+  KERNEL,
   muscle,
   onJaw,
   PULLS,
@@ -96,10 +97,15 @@ export function build(tier: Tier): StudySource {
     return solidOf(places, index)
   }
   /** The cut face between an outer and an inner outline, or of a full part */
-  const face = (outer: readonly Rib[], inner: readonly Rib[] | undefined, side: 1 | -1): BufferGeometry => {
+  const face = (
+    outer: readonly Rib[],
+    inner: readonly Rib[] | undefined,
+    side: 1 | -1,
+    back = 0.0001,
+  ): BufferGeometry => {
     const places: number[] = []
     const index: number[] = []
-    const z = side * 0.0001
+    const z = side * back
     const edge = (ribs: readonly Rib[], i: number, up: boolean) => {
       const [nx, ny] = across(ribs, i)
       const v = up ? ribs[i]![2] : -ribs[i]![3]
@@ -142,6 +148,7 @@ export function build(tier: Tier): StudySource {
     wall = 0,
     at: Flat = [0, 0],
     name = part,
+    back = 0.0001,
   ) => {
     const inner = wall ? thinner(ribs, wall) : undefined
     for (const side of [-1, 1] as const) {
@@ -149,7 +156,7 @@ export function build(tier: Tier): StudySource {
       const set = (g: BufferGeometry) => g.translate(-at[0], -at[1], 0)
       put(set(half(ribs, side)), surface, colors[0], { smooth: true })
       if (inner) put(insideOut(set(half(inner, side))), surface, colors[0], { smooth: true })
-      put(set(face(ribs, inner, side)), surface, colors[1])
+      put(set(face(ribs, inner, side, back)), surface, colors[1])
     }
   }
 
@@ -160,8 +167,8 @@ export function build(tier: Tier): StudySource {
       [-0.071, 0.07, 0.048, 0.044, 0.053],
       [-0.055, 0.108, 0.053, 0.041, 0.054],
       [-0.03, 0.122, 0.056, 0.041, 0.051],
-      [-0.004, 0.12, 0.039, 0.037, 0.038],
-      [0.012, 0.117, 0.0308, 0.032, 0.029],
+      [-0.004, 0.12, 0.039, 0.037, 0.0385],
+      [0.012, 0.117, 0.0308, 0.032, 0.0255],
     ],
     by(15, 24, 36),
   )
@@ -221,25 +228,37 @@ export function build(tier: Tier): StudySource {
     [0.066, 0.1098, 0, 0, 0],
   ]
   const HINGE: Flat = [-0.008, 0.143]
-  const core = (ribs: readonly Rib[]): Rib[] =>
-    ribs.map(([x, y, up, down, side], i) => {
-      const small = i < 4 ? 0.66 : 0
-      return [-0.004 + (x + 0.004) * 0.86, y, up * small, down * small, side * small]
-    })
+  /** The bone follows the middle of the horn and ends in a point before the tip. */
+  const core = (ribs: readonly Rib[], end: number): Rib[] =>
+    ribs
+      .filter(([x]) => x < end)
+      .map(([x, y, up, down, side]) => {
+        const small = 0.66 * sqrt(min(1, (end - x) / 0.03))
+        return [x, y, up * small, down * small, side * small]
+      })
   const long = by(7, 18, 30)
   for (const [name, ribs, at] of [
     ['upper', upper, HINGE],
     ['lower', lower, JOINT],
   ] as const) {
-    halves('beak-horn', finer(ribs, long), 'plastic', [COLORS.horn, COLORS.hornCut], 0, at, `${name}-horn`)
-    // The bone stands a hair in front of the cut horn, so that it can be seen in it.
+    halves(
+      'beak-horn',
+      finer(ribs, long),
+      'plastic',
+      [COLORS.horn, COLORS.hornCut],
+      0,
+      at,
+      `${name}-horn`,
+      0.0006,
+    )
+    // The cut face of the horn lies a hair behind that of the bone, so that the bone can be seen in it.
     for (const side of [-1, 1] as const) {
       const put = body('beak-bone', side > 0 ? `near-${name}-bone` : `${name}-bone`)
       put(
-        face(finer(core(ribs), long), undefined, side).translate(
+        face(core(finer(ribs, long), name === 'upper' ? 0.062 : 0.056), undefined, side).translate(
           -at[0],
           -at[1],
-          side < 0 ? 0.0004 : -0.0004,
+          0,
         ),
         'ceramic',
         COLORS.bone,
@@ -250,11 +269,11 @@ export function build(tier: Tier): StudySource {
   for (const side of [-1, 1] as const) {
     const z = side * 0.0235
     const put = body('jaw', side > 0 ? 'near-jaw' : 'jaw')
-    const spot = (x: number, y: number): Point => [x, y, z * (x > 0.03 ? 0.58 : x > 0.02 ? 0.83 : 1)]
+    const spot = (x: number, y: number): Point => [x, y, z * (x > 0.03 ? 0.55 : x > 0.02 ? 0.66 : 1)]
     put(
       limb(
         [spot(0, 0), spot(0.014, 0.002), [...PULLS, z], spot(0.04, 0.002)],
-        (t) => 0.0036 + 0.002 * sin(PI * t),
+        (t) => 0.0032 + 0.002 * sin(PI * t),
         by(6, 12, 18),
       ),
       'ceramic',
@@ -269,7 +288,7 @@ export function build(tier: Tier): StudySource {
       limb(
         [
           [JOINT[0], JOINT[1] + 0.005, z],
-          [-0.036, 0.118, z],
+          [-0.036, 0.118, z * 0.7],
           [-0.05, 0.133, side * 0.02],
         ],
         0.0036,
@@ -321,15 +340,15 @@ export function build(tier: Tier): StudySource {
   body('tongue')(
     limb(
       Array.from({ length: by(6, 10, 16) + 1 }, (_, i, all = by(6, 10, 16)): Point => [
-        -0.012 + (0.074 * i) / all,
+        0.004 + (0.041 * i) / all,
         0,
         0,
       ]),
       (t) => 0.0062 * sqrt(max(0, 1 - (2 * t - 1) ** 6)) * (1 - 0.35 * t) + 0.0003,
       by(6, 12, 18),
     )
-      .scale(1, 0.32, 1)
-      .translate(0, 0.0128, 0),
+      .scale(1, 0.24, 1)
+      .translate(0, 0.0122, 0),
     'membrane',
     COLORS.tongue,
     { smooth: true },
@@ -361,7 +380,7 @@ export function build(tier: Tier): StudySource {
       )
     }
   }
-  body('kernel', 'kernel', true)(new IcosahedronGeometry(0.0072, by(1, 2, 3)), 'membrane', COLORS.kernel, {
+  body('kernel', 'kernel', true)(new IcosahedronGeometry(KERNEL, by(1, 2, 3)), 'membrane', COLORS.kernel, {
     smooth: true,
   })
 
@@ -386,7 +405,7 @@ export function build(tier: Tier): StudySource {
       }
     }
     all.tongue = { position: new Vector3(...JOINT, 0), rotation: turned('z', -down) }
-    const { at, apart, drop, shell, kernel } = seed(phase)
+    const { at, apart, aside, drop, shell, kernel, sinks } = seed(phase)
     for (const [name, side] of [
       ['shell-front', 1],
       ['shell-back', -1],
@@ -394,14 +413,14 @@ export function build(tier: Tier): StudySource {
       all[name] =
         shell > 0.02
           ? {
-              position: new Vector3(at[0] + side * apart, at[1] - drop, side * apart * 0.6),
+              position: new Vector3(at[0] + side * apart, at[1] - drop, side * aside),
               rotation: turned('z', -side * drop * 12),
               scale: new Vector3(shell, shell, shell),
             }
           : HIDDEN
     all.kernel =
       kernel > 0.02
-        ? { position: new Vector3(at[0], at[1], 0), scale: new Vector3(kernel, kernel, kernel) }
+        ? { position: new Vector3(at[0], at[1] - sinks, 0), scale: new Vector3(kernel, kernel, kernel) }
         : HIDDEN
     return all
   }

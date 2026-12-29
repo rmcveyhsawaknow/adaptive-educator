@@ -47,7 +47,7 @@
       "id": "hook",
       "type": "text",
       "title": "Sticky toes",
-      "body": "Green lizards called anoles live on small islands off the coast of Florida. When brown anoles from Cuba moved in, the green ones were pushed up into the trees. Within 15 years, their toe pads had become larger, with more of the sticky scales that hold on to smooth twigs. That is a claim about a *group*. So the evidence has to be numbers about a group.",
+      "body": "Green lizards called anoles live on small islands in Florida. When brown anoles from Cuba moved in, the green ones were pushed up into the trees. Within 15 years, their toe pads had become larger, with more of the sticky scales that hold on to smooth twigs. That is a claim about a *group*. So the evidence has to be numbers about a group.",
       "sources": ["anoles"]
     },
     {
@@ -103,8 +103,8 @@
         "id": "survive-share",
         "type": "numeric",
         "skills": ["science.life.trait-advantage"],
-        "prompt": "Of 80 dark beetles, 60 survive the winter. Of 200 light beetles, 90 survive. By how many percentage points is the share of dark ones that survive higher? (Made-up numbers.)",
-        "answer": 30,
+        "prompt": "Of 80 dark beetles, 60 survive the winter. Of 200 light beetles, 80 survive. By how many percentage points is the share of dark ones that survive higher? (Made-up numbers.)",
+        "answer": 35,
         "unit": "percentage points",
         "hints": [
           {
@@ -112,8 +112,14 @@
             "cost": 0.25
           }
         ],
-        "explanation": "Dark: 60 ÷ 80 = 75 percent. Light: 90 ÷ 200 = 45 percent. 75 − 45 = 30.",
-        "difficulty": 2.0
+        "explanation": "Dark: 60 ÷ 80 = 75 percent. Light: 80 ÷ 200 = 40 percent. 75 − 40 = 35.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "You compared the counts. Work out the share of each kind first."
+          }
+        ]
       },
       "others": [
         {
@@ -130,7 +136,13 @@
             }
           ],
           "explanation": "40 ÷ 50 = 0.8, so 80 percent.",
-          "difficulty": 1.55
+          "difficulty": 1.55,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "This is the share that died."
+            }
+          ]
         },
         {
           "id": "new-share",
@@ -147,7 +159,13 @@
             }
           ],
           "explanation": "30 spotted and 40 plain fish are left. 30 ÷ 70 ≈ 43 percent.",
-          "difficulty": 2.45
+          "difficulty": 2.45,
+          "mistakes": [
+            {
+              "answer": 75,
+              "feedback": "This is the share of spotted fish that survived."
+            }
+          ]
         }
       ]
     },
