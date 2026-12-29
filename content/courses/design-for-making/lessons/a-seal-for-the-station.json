@@ -1,0 +1,271 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-seal-for-the-station",
+  "title": "A seal for the power station",
+  "summary": "Choose the gap of a seal, and hand on how much water leaks through it.",
+  "skills": ["engineering.mechanical.cost-tolerance", "engineering.mechanical.quality"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 24,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cpk",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.quality"],
+        "prompt": "A slot may be 8.00 to 8.20 mm wide. The mean is 8.08 mm, and $\\sigma$ is 0.02 mm. How large is $C_{pk}$? Round to two decimal places.",
+        "answer": 1.33,
+        "hints": [
+          {
+            "text": "Which limit is nearer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The nearer limit is 0.08 mm away. $0.08 \\div 0.06 = 1.33$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 1.67,
+            "feedback": "This is $C_p$."
+          },
+          {
+            "answer": 2,
+            "feedback": "Take the limit that is nearer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The water that does no work",
+      "body": "All engineering courses in this app work on one machine: a pumped-storage power station. We made it up. At night it pumps water up to a lake, and in the evening the water comes back and turns a wheel, the **runner**. The runner is 2 m wide at its seal, and it turns 360 times a minute. It must not touch the housing. So there is a gap, and water slips through it without doing any work."
+    },
+    {
+      "id": "gap-pic",
+      "type": "image",
+      "title": "A ring of nothing",
+      "image": {
+        "src": "media/seal-gap.svg",
+        "alt": "Section at the edge of the runner. Between the runner and the fixed ring beside it is a gap of 1.5 mm. Water under high pressure squeezes down through it."
+      },
+      "body": "“Pipes, pumps and turbines” gives you the pressure: the water arrives with a head of 197 m. In our station, 120 m of head push the water through the gap. This is 60% of the full height of 200 m."
+    },
+    {
+      "id": "leak",
+      "type": "math",
+      "title": "How much slips through?",
+      "tex": "Q = \\pi \\cdot d \\cdot s \\cdot \\mu \\cdot \\sqrt{2 g h}",
+      "spoken": "Q equals pi times d times s times mu, times the square root of 2 g h.",
+      "body": "$\\pi d s$ is the area of the gap: once around, times its width $s$. The root is the speed that a head $h$ gives to water. $\\mu$ says that less gets through than this, because the water rubs and squeezes. For our seal, $\\mu$ is 0.6. So twice the gap means twice the leak.",
+      "sources": ["worn"]
+    },
+    {
+      "id": "try-leak",
+      "type": "check",
+      "title": "How much slips through?",
+      "item": {
+        "id": "leak-station",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.cost-tolerance"],
+        "prompt": "The seal is 2.0 m across, and the gap is 1.5 mm. $\\mu$ is 0.6, and the head is 120 m. How many cubic meters slip through in a second? Round to two decimal places.",
+        "answer": 0.27,
+        "unit": "m³/s",
+        "hints": [
+          {
+            "text": "First the area of the gap, in m². Then the speed.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\pi \\times 2 \\times 0.0015 = 0.00942$ m². $\\sqrt{2 \\times 9.81 \\times 120} = 48.5$ m/s. $0.00942 \\times 0.6 \\times 48.5 = 0.27$ m³/s.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 0.46,
+            "feedback": "You left out the 0.6."
+          },
+          {
+            "answer": 274,
+            "feedback": "1.5 mm are 0.0015 m."
+          },
+          {
+            "answer": 0.14,
+            "feedback": "Go around with the full diameter of 2 m."
+          }
+        ],
+        "tolerance": 0.006
+      },
+      "others": [
+        {
+          "id": "leak-area",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.cost-tolerance"],
+          "prompt": "A gap of 2 mm runs around a ring of 1.0 m across. How large is its area, in square *centimeters*? Round to a whole number.",
+          "answer": 63,
+          "unit": "cm²",
+          "hints": [
+            {
+              "text": "Once around the ring, times the gap. Work in centimeters.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\pi \\times 100 \\times 0.2 = 62.8$ cm².",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 628,
+              "feedback": "2 mm are 0.2 cm."
+            },
+            {
+              "answer": 31,
+              "feedback": "Go around with the diameter, not with the radius."
+            }
+          ],
+          "tolerance": 0.6
+        },
+        {
+          "id": "leak-worn",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.cost-tolerance"],
+          "prompt": "The seal of the station wears by 0.15 mm each year. New, it has 1.5 mm and leaks 0.27 m³/s. How many years does it take until it leaks 0.45 m³/s? Round to one decimal place.",
+          "answer": 6.7,
+          "unit": "years",
+          "hints": [
+            {
+              "text": "The leak grows in step with the gap.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The gap must be $1.5 \\times 0.45 \\div 0.27 = 2.5$ mm. That is 1.0 mm more, and $1.0 \\div 0.15 = 6.7$ years.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 16.7,
+              "feedback": "It starts at 1.5 mm, and not at zero."
+            },
+            {
+              "answer": 10,
+              "feedback": "This is when it has worn by as much as the gap was at the start."
+            }
+          ],
+          "tolerance": 0.06
+        }
+      ]
+    },
+    {
+      "id": "worth",
+      "type": "text",
+      "title": "Why not a smaller gap?",
+      "body": "Is this much? 30 m³ come down each second, so it is 0.9% of the water. In an evening of six hours, it could have made almost 3 MWh, enough for 230 of the 25,000 homes. The trade journal *Pumps & Systems* reports on pumps where half the gap brought 2 to 4% more efficiency. Such pumps lose a larger part of their water than our big machine. So why not make the gap 0.5 mm?",
+      "sources": ["rings", "worn"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What eats up the gap of 1.5 mm, in the worst case?",
+      "work": [
+        "The guide bearing lets the shaft swing by 0.15 mm.",
+        "The ring on the runner may be off by 0.25 mm on its radius, and so may the fixed ring.",
+        "$1.5 - 0.15 - 0.25 - 0.25 = 0.85$ mm."
+      ],
+      "answer": "0.85 mm are left for all that we did not count: the housing bends under pressure, and the metal warms up. If the rings touch at 38 m/s, the machine can seize. With a gap of 0.5 mm, nothing would be left: $0.5 - 0.65$ is less than zero.",
+      "sources": ["rings"]
+    },
+    {
+      "id": "try-gap",
+      "type": "check",
+      "title": "A better ring",
+      "item": {
+        "id": "gap-tight",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.cost-tolerance"],
+        "prompt": "An offer: a better machine holds each of the two rings to 0.05 mm in place of 0.25 mm. The shaft still swings by 0.15 mm, and 0.85 mm must be left over. How small can the gap be, in millimeters?",
+        "answer": 1.1,
+        "unit": "mm",
+        "hints": [
+          {
+            "text": "Add up what must fit into the gap.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.85 + 0.15 + 2 \\times 0.05 = 1.10$ mm.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 1.3,
+            "feedback": "Both rings get better, not only one."
+          },
+          {
+            "answer": 0.95,
+            "feedback": "The shaft still swings."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "gap-easy",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.cost-tolerance"],
+          "prompt": "A gap is 0.8 mm. The shaft may swing by 0.2 mm, and each of the two rings may be off by 0.1 mm. How much is left in the worst case, in millimeters?",
+          "answer": 0.4,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "Take away all three.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.8 - 0.2 - 0.1 - 0.1 = 0.4$ mm.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 0.5,
+              "feedback": "There are two rings."
+            }
+          ]
+        },
+        {
+          "id": "gap-pays",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.cost-tolerance"],
+          "prompt": "With a gap of 1.1 mm in place of 1.5 mm, the station gains 0.75 MWh a day, worth 60 dollars each. (The price is made up.) The better rings cost 32,850 dollars more. After how many years do they pay off, if the station runs every day of the year?",
+          "answer": 2,
+          "unit": "years",
+          "hints": [
+            {
+              "text": "How much does it bring in a year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.75 \\times 60 = 45$ dollars a day, and 16,425 dollars a year. $32{,}850 \\div 16{,}425 = 2$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 730,
+              "feedback": "This is in days."
+            },
+            {
+              "answer": 1.5,
+              "feedback": "0.75 MWh bring 45 dollars, not 60."
+            }
+          ],
+          "tolerance": 0.06
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Meets the other disciplines",
+      "body": "Now see who counts on your seal. You *received* the head of 197 m from “Pipes, pumps and turbines”, and the swing of 0.15 mm from “Drawings, tolerances and models”. You *hand on* a gap of *1.5 mm*, and a leak of *0.27 m³/s*. When the gap has worn to 3 mm, it leaks twice as much. So the **fluids** engineers count the lost water, and the **computer** engineers can watch it: if the station needs more water for the same power, the seal may be worn."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Show what you can do”. Nine questions, and one task with the brackets."
+    }
+  ]
+}

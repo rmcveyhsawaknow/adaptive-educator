@@ -1,0 +1,389 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-shape-that-can-be-made",
+  "title": "A shape that can be made",
+  "summary": "Learn a few rules that make a part easy to cut, cast, print or bend.",
+  "skills": ["engineering.mechanical.processes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 24,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ratio",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.processes"],
+        "prompt": "A part of 3 kg is cut from a block. The ratio of bought metal to part is 6. How many kilograms of chips are there?",
+        "answer": 15,
+        "unit": "kg",
+        "hints": [
+          {
+            "text": "How heavy is the block?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You buy $6 \\times 3 = 18$ kg, and keep 3 kg.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 18,
+            "feedback": "This is the block. The part is still in it."
+          },
+          {
+            "answer": 2,
+            "feedback": "Multiply, to get the block."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "You see it on the bill",
+      "body": "Every way of making a part has its own rules. If you break one, the part is not impossible. Someone has to make a special tool, or do by hand what the machine cannot. You see it on the bill."
+    },
+    {
+      "id": "rules-pic",
+      "type": "image",
+      "title": "Three rules",
+      "image": {
+        "src": "media/three-rules.svg",
+        "alt": "Cutting leaves round inside corners. In a sand mold, the sides lean, so the pattern comes out. In printing, supports stand below a roof that hangs over."
+      },
+      "body": "The first rule you know from “Drawings, tolerances and models”: a cutter leaves round inside corners. A small radius needs a small cutter. It cuts slowly and breaks easily. So make the radius as large as you can. And try to have all faces on one or two sides. Each time that someone must turn the part and clamp it again costs time, and it is a chance for a mistake.",
+      "sources": ["corners", "tips"]
+    },
+    {
+      "id": "mold-scene",
+      "type": "scene",
+      "title": "How the hollow got there",
+      "cue": "show",
+      "target": "three-brackets",
+      "model": "three-brackets",
+      "view": "cutaway",
+      "step": "pour-it",
+      "body": "Look at the mold. A wooden **pattern** pressed this hollow into the sand. Then the halves were taken apart, and the pattern was pulled out. So its sides must lean a little. This lean is called **draft**. For sand molds that are made by hand, 1.5° is usual. The brown core was put in afterward, because the pattern cannot make a hole across.",
+      "sources": ["castings"]
+    },
+    {
+      "id": "cast-rules",
+      "type": "text",
+      "title": "Metal shrinks",
+      "body": "Hot metal shrinks while it cools. So the pattern must be larger than the part: by 2.08% for common steels. And thick places cool last. If a thick lump sits between thin walls, it is still liquid when its neighbors are solid. Then it tears, or it gets a hole inside. So make all walls about equally thick, and round off where they meet.",
+      "sources": ["castings", "walls"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A steel casting should be 200 mm long. How long must the pattern be?",
+      "work": ["It shrinks by about 2.08%.", "$200 \\times 1.0208 = 204.2$ mm."],
+      "answer": "About 204.2 mm. Pattern makers had rulers with marks that were a bit too far apart. Then nobody had to calculate.",
+      "sources": ["foundry", "castings"]
+    },
+    {
+      "id": "try-pattern",
+      "type": "check",
+      "title": "Make a pattern",
+      "item": {
+        "id": "pattern-beam",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.processes"],
+        "prompt": "A steel casting should be 500 mm long. The pattern must be 2.08% larger. How long must it be, in millimeters? Round to one decimal place.",
+        "answer": 510.4,
+        "unit": "mm",
+        "hints": [
+          {
+            "text": "Add 2.08% of 500.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$500 \\times 1.0208 = 510.4$ mm.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 489.6,
+            "feedback": "The pattern must be larger than the part, not smaller."
+          },
+          {
+            "answer": 10.4,
+            "feedback": "This is only what you must add."
+          },
+          {
+            "answer": 502.1,
+            "feedback": "2.08% is 0.0208, not 2.08 mm."
+          }
+        ],
+        "tolerance": 0.06
+      },
+      "others": [
+        {
+          "id": "pattern-easy",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.processes"],
+          "prompt": "An iron casting shrinks by 1% while it cools. It should be 300 mm long. How long must the pattern be, in millimeters?",
+          "answer": 303,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "The pattern is larger.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1% of 300 mm are 3 mm.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 297,
+              "feedback": "The pattern must be larger than the part, not smaller."
+            },
+            {
+              "answer": 3,
+              "feedback": "This is only what you must add."
+            }
+          ]
+        },
+        {
+          "id": "pattern-spare",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.processes"],
+          "prompt": "A steel part should be 200 mm high. Its top is cut clean in the end, so the casting needs 6 mm of spare metal there. How high must the pattern be, in millimeters, with 2.08% for shrinking? Round to one decimal place.",
+          "answer": 210.3,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "How high must the *casting* be?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The casting must be 206 mm high. $206 \\times 1.0208 = 210.3$ mm.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 204.2,
+              "feedback": "You left out the spare metal."
+            },
+            {
+              "answer": 210.2,
+              "feedback": "The spare metal shrinks, too. Add it first."
+            }
+          ],
+          "tolerance": 0.04
+        }
+      ]
+    },
+    {
+      "id": "print-scene",
+      "type": "scene",
+      "title": "No roof without supports",
+      "cue": "show",
+      "target": "three-brackets",
+      "model": "three-brackets",
+      "view": "cutaway",
+      "step": "layer-by-layer",
+      "body": "Now look at the printer. Each layer lies on the one below. The laser cannot melt metal onto nothing. A common rule: a face that hangs over needs supports if it lies flatter than 45° to the plate. Here, the legs lean at 45°, so they stand alone. But the roof of the hole gets flatter and flatter. So thin supports grow inside it, and must be broken off later.",
+      "sources": ["supports"]
+    },
+    {
+      "id": "try-print",
+      "type": "check",
+      "title": "Print it without help",
+      "item": {
+        "id": "print-hole",
+        "type": "choice",
+        "skills": ["engineering.mechanical.processes"],
+        "prompt": "You print a flat plate with a large round hole through it. How do you place it in the printer, so that the hole needs no supports?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stand it on its edge, so that the hole runs sideways.",
+            "feedback": "Then the top of the hole is a roof."
+          },
+          {
+            "id": "b",
+            "text": "Lay it flat, so that the hole runs straight up."
+          },
+          {
+            "id": "c",
+            "text": "It makes no difference.",
+            "feedback": "Think about what lies above the hole in each case."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where would the hole have a roof?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the hole runs straight up, its walls are upright. Nothing hangs over.",
+        "difficulty": 3.2,
+        "sources": ["supports"]
+      },
+      "others": [
+        {
+          "id": "print-lean",
+          "type": "choice",
+          "skills": ["engineering.mechanical.processes"],
+          "prompt": "Three walls lean out from the plate. Which one needs supports, by the rule of 45°?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the one at 80° to the plate",
+              "feedback": "It is almost upright."
+            },
+            {
+              "id": "b",
+              "text": "the one at 60° to the plate",
+              "feedback": "It is steeper than 45°."
+            },
+            {
+              "id": "c",
+              "text": "the one at 30° to the plate"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which wall is the flattest?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is flatter than 45°, so it hangs over too far.",
+          "difficulty": 2.7,
+          "sources": ["supports"]
+        },
+        {
+          "id": "print-shape",
+          "type": "choice",
+          "skills": ["engineering.mechanical.processes"],
+          "prompt": "A pipe for cooling water runs sideways through a printed part. Nobody can reach in to break off supports. What do you change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Make the wall of the pipe two times as thick.",
+              "feedback": "The roof would still hang over."
+            },
+            {
+              "id": "b",
+              "text": "Print it more slowly.",
+              "feedback": "The metal at the top still has nothing below it."
+            },
+            {
+              "id": "c",
+              "text": "Give the pipe a pointed roof, like a tent."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which roof stands without help?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both sides of the tent are steeper than 45°, so each layer has something below it. Water does not mind the shape.",
+          "difficulty": 3.7,
+          "sources": ["supports"]
+        }
+      ]
+    },
+    {
+      "id": "bend",
+      "type": "text",
+      "title": "If you bend a sheet",
+      "body": "And if you bend sheet metal? Near the bend, the metal stretches, and a hole there gets pulled out of shape. A rule from the trade: the edge of a hole must be at least *two* thicknesses away from the start of the bend. And the part that is bent up, the **flange**, must be at least *four* thicknesses wide, or the tools leave marks. After the bend, the sheet springs back a bit. That is why workers bend it a bit too far.",
+      "sources": ["sheet", "back"]
+    },
+    {
+      "id": "try-bend",
+      "type": "check",
+      "title": "Where may the hole be?",
+      "item": {
+        "id": "bend-hole",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.processes"],
+        "prompt": "A steel sheet is 4 mm thick. How far must the edge of a hole be from the start of the bend, at least, in millimeters?",
+        "answer": 8,
+        "unit": "mm",
+        "hints": [
+          {
+            "text": "Which of the two rules is about holes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$2 \\times 4 = 8$ mm.",
+        "difficulty": 3.2,
+        "sources": ["sheet"],
+        "mistakes": [
+          {
+            "answer": 16,
+            "feedback": "This is the rule for the width of the flange."
+          },
+          {
+            "answer": 4,
+            "feedback": "This is only one thickness."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "bend-flange",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.processes"],
+          "prompt": "A sheet is 3 mm thick. How wide must the flange be, at least, in millimeters?",
+          "answer": 12,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "Which of the two rules is about the flange?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$4 \\times 3 = 12$ mm.",
+          "difficulty": 2.7,
+          "sources": ["sheet"],
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "This is the rule for holes."
+            }
+          ]
+        },
+        {
+          "id": "bend-center",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.processes"],
+          "prompt": "A sheet is 2 mm thick. A hole of 10 mm for a bolt lies near a bend. How far must the *middle* of the hole be from the start of the bend, at least, in millimeters?",
+          "answer": 9,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "The rule is about the edge of the hole.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The edge needs $2 \\times 2 = 4$ mm. From the edge to the middle are 5 mm more.",
+          "difficulty": 3.7,
+          "sources": ["sheet"],
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "This is for the edge of the hole."
+            },
+            {
+              "answer": 14,
+              "feedback": "From the edge to the middle is only half of 10 mm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What does one part cost?” It depends on how many you want."
+    }
+  ]
+}
