@@ -1,0 +1,581 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "measure-and-report-check",
+  "minutes": 36,
+  "title": "Show what you can do",
+  "summary": "Sixteen questions about monitoring plans, sensors, maps and reports, and one task at the model of the station.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-question",
+      "type": "choice",
+      "skills": ["science.ecology.monitoring"],
+      "prompt": "What comes first in a monitoring plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the question that the numbers are to answer"
+        },
+        {
+          "id": "b",
+          "text": "the choice of the instrument that will be used",
+          "feedback": "It follows from the question."
+        },
+        {
+          "id": "c",
+          "text": "the place of the hut",
+          "feedback": "It follows from the question, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What decides what you measure?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without a question, nobody can tell which data would be enough.",
+      "difficulty": 2.4,
+      "sources": ["nps-plan"]
+    },
+    {
+      "id": "check-baci",
+      "type": "choice",
+      "skills": ["science.ecology.monitoring"],
+      "prompt": "A town measures noise at a new airport before and after it opens, at the airport fence and in a village 30 kilometers away in another valley. What is the village for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It shows what would have changed without the airport."
+        },
+        {
+          "id": "b",
+          "text": "It is the place with the second most noise.",
+          "feedback": "It is far away and in another valley."
+        },
+        {
+          "id": "c",
+          "text": "It is a spare site, in case the instrument at the fence fails.",
+          "feedback": "It has its own job in the plan."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which place feels everything except the airport?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both places feel the weather and the years. Only one feels the airport.",
+      "difficulty": 2.9,
+      "sources": ["au-baci"]
+    },
+    {
+      "id": "check-gradient",
+      "type": "choice",
+      "skills": ["science.ecology.monitoring"],
+      "prompt": "A mine has been running for 20 years, and no control site can be found. What plan still gives evidence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "measure for one year at the mine and compare the result with the mean of the whole country",
+          "feedback": "Another region has another climate and other industry."
+        },
+        {
+          "id": "b",
+          "text": "measure at several distances from the mine and see whether the effect falls off"
+        },
+        {
+          "id": "c",
+          "text": "ask the people who live there how it was before",
+          "feedback": "Memory is not a measurement, though it can point you somewhere."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What changes with distance from the source?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If the effect shrinks with distance, the mine is the likely cause.",
+      "difficulty": 3.4,
+      "sources": ["au-baci"]
+    },
+    {
+      "id": "check-correct",
+      "type": "numeric",
+      "skills": ["science.ecology.monitoring"],
+      "prompt": "A sensor reads 1.25 times as much as the station beside it. After the correction, a report gives 24 micrograms a cubic meter for one hour. What did the sensor read in that hour?",
+      "answer": 30,
+      "unit": "µg/m³",
+      "hints": [
+        {
+          "text": "This time you go the other way: from the corrected value back to the reading.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The corrected value is the sensor value ÷ 1.25, so the sensor read 24 × 1.25 = 30.",
+      "difficulty": 2.9,
+      "sources": ["barkjohn"],
+      "mistakes": [
+        {
+          "answer": 19.2,
+          "feedback": "You divided again. The correction divides, so going back multiplies."
+        },
+        {
+          "answer": 25.25,
+          "feedback": "Use the factor, not an addition."
+        },
+        {
+          "answer": 1.25,
+          "feedback": "This is the factor."
+        }
+      ]
+    },
+    {
+      "id": "check-damp",
+      "type": "choice",
+      "skills": ["science.ecology.monitoring"],
+      "prompt": "Why does a cheap light sensor read too much in damp air?",
+      "options": [
+        {
+          "id": "a",
+          "text": "because water drops are heavier than dust",
+          "feedback": "It does not weigh anything."
+        },
+        {
+          "id": "b",
+          "text": "because damp particles swell, and the sensor sees larger particles"
+        },
+        {
+          "id": "c",
+          "text": "because damp air is heavier and pushes harder on the sensor than dry air does",
+          "feedback": "Pressure is not what it measures."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does water do to a particle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It counts the flashes that particles make, and a wet particle makes a larger one.",
+      "difficulty": 2.4,
+      "sources": ["barkjohn"]
+    },
+    {
+      "id": "check-hour",
+      "type": "choice",
+      "skills": ["science.ecology.monitoring"],
+      "prompt": "In this instrument an hour runs: count 8 minutes, sample 42, count 8, move the tape 2. A reader asks whether a short burst of dust at 10:55 was caught. What is the honest answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because the instrument takes in air for the whole of every hour that it is switched on.",
+          "feedback": "It takes in air for 42 minutes of the hour."
+        },
+        {
+          "id": "b",
+          "text": "No. In that hour the air was sampled from minute 8 to minute 50."
+        },
+        {
+          "id": "c",
+          "text": "Nobody can tell, because the minutes of the sampling are never written down.",
+          "feedback": "They are fixed: 42 minutes after the first count."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Work out which minutes of the hour the air goes through the tape.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Counting and moving the tape take 18 minutes of each hour, and minute 55 falls in them.",
+      "difficulty": 3.4,
+      "sources": ["ncdeq-bam"]
+    },
+    {
+      "id": "check-ndvi",
+      "type": "numeric",
+      "skills": ["science.ecology.remote-sensing"],
+      "prompt": "A pixel of dry pasture has an NDVI of 0.25, and its red band is 0.30. What is its near infrared band?",
+      "answer": 0.5,
+      "hints": [
+        {
+          "text": "Write the formula with the infrared as the unknown, and solve for it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "(x − 0.30) ÷ (x + 0.30) = 0.25 gives x − 0.30 = 0.25x + 0.075, so 0.75x = 0.375 and x = 0.50.",
+      "difficulty": 2.9,
+      "sources": ["usgs-ndvi"],
+      "mistakes": [
+        {
+          "answer": 0.375,
+          "feedback": "This is 0.75x, not x."
+        },
+        {
+          "answer": 0.4,
+          "feedback": "Try it: (0.40 − 0.30) ÷ (0.40 + 0.30) is 0.14, not 0.25."
+        },
+        {
+          "answer": 0.55,
+          "feedback": "Try it: (0.55 − 0.30) ÷ (0.55 + 0.30) is 0.29."
+        }
+      ]
+    },
+    {
+      "id": "check-bands",
+      "type": "choice",
+      "skills": ["science.ecology.remote-sensing"],
+      "prompt": "A healthy forest sends back little red light and much near infrared. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leaves use red light and throw back infrared."
+        },
+        {
+          "id": "b",
+          "text": "Leaves are green, so they throw back green and nothing else.",
+          "feedback": "They also throw back much infrared, which the eye cannot see."
+        },
+        {
+          "id": "c",
+          "text": "The forest is dark, so it sends back no light at all.",
+          "feedback": "It sends back a great deal of infrared."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which light does a leaf work with?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Red light drives photosynthesis, and infrared is reflected by the leaf.",
+      "difficulty": 2.4,
+      "sources": ["usgs-ndvi"]
+    },
+    {
+      "id": "check-area",
+      "type": "numeric",
+      "skills": ["science.ecology.remote-sensing"],
+      "prompt": "A burned patch measures 18 hectares. Each Landsat pixel is 30 by 30 meters. How many pixels does the patch cover?",
+      "answer": 200,
+      "unit": "pixels",
+      "hints": [
+        {
+          "text": "First turn the hectares into square meters.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "18 hectares = 180,000 square meters, and 180,000 ÷ 900 = 200 pixels.",
+      "difficulty": 3.4,
+      "sources": ["usgs-l9"],
+      "mistakes": [
+        {
+          "answer": 600,
+          "feedback": "A pixel has 900 square meters, not 300."
+        },
+        {
+          "answer": 180000,
+          "feedback": "This is the area in square meters."
+        },
+        {
+          "answer": 20,
+          "feedback": "180,000 ÷ 900 is 200, not 20."
+        }
+      ]
+    },
+    {
+      "id": "check-mixed",
+      "type": "choice",
+      "skills": ["science.ecology.remote-sensing"],
+      "prompt": "Why can a satellite picture of 30 meter pixels not show that a single old tree was felled?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The tree is a small part of a square of 900 square meters."
+        },
+        {
+          "id": "b",
+          "text": "Trees are not visible in infrared.",
+          "feedback": "They are, and brightly."
+        },
+        {
+          "id": "c",
+          "text": "The satellite passes over that forest only once in a whole year.",
+          "feedback": "It passes far more often than that."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How large is one pixel compared with one tree?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Everything in the square is averaged into one number.",
+      "difficulty": 2.9,
+      "sources": ["usgs-l9"]
+    },
+    {
+      "id": "check-users",
+      "type": "numeric",
+      "skills": ["science.ecology.remote-sensing"],
+      "prompt": "A map calls 150 check points “flooded”, and its user’s accuracy for that class is 86%. How many of those 150 points are not really flooded?",
+      "answer": 21,
+      "unit": "points",
+      "hints": [
+        {
+          "text": "First find how many of the 150 the map gets right.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "86% of 150 = 129 are right, so 150 − 129 = 21 are not.",
+      "difficulty": 2.9,
+      "sources": ["olofsson"],
+      "mistakes": [
+        {
+          "answer": 129,
+          "feedback": "These are the right ones."
+        },
+        {
+          "answer": 14,
+          "feedback": "14% is a share, not a number of points."
+        },
+        {
+          "answer": 86,
+          "feedback": "This is the percentage."
+        }
+      ]
+    },
+    {
+      "id": "check-producers",
+      "type": "choice",
+      "skills": ["science.ecology.remote-sensing"],
+      "prompt": "A map of a rare marsh has a user’s accuracy of 95% and a producer’s accuracy of 40%. What does that mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The map is almost perfect.",
+          "feedback": "Look at the second number."
+        },
+        {
+          "id": "b",
+          "text": "What the map calls marsh nearly always is marsh, but most of the real marsh is missing"
+        },
+        {
+          "id": "c",
+          "text": "The map calls far too much of the land marsh, and only a little of the real marsh is missing.",
+          "feedback": "Then the first number would be low."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which number is about the ground?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first number is about what the map claims, the second about what is really there.",
+      "difficulty": 3.4,
+      "sources": ["olofsson"]
+    },
+    {
+      "id": "check-level",
+      "type": "choice",
+      "skills": ["science.ecology.impact-report"],
+      "prompt": "Which project most likely needs a full environmental impact statement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "replacing the windows of an office building",
+          "feedback": "This is a usual, small job."
+        },
+        {
+          "id": "b",
+          "text": "painting the lines on a parking lot",
+          "feedback": "No significant effect is expected."
+        },
+        {
+          "id": "c",
+          "text": "a new airport runway through a wetland"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which of the three changes a place for good?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A significant effect on a wetland calls for the full statement.",
+      "difficulty": 2.4,
+      "sources": ["epa-nepa"]
+    },
+    {
+      "id": "check-deadline",
+      "type": "choice",
+      "skills": ["science.ecology.impact-report"],
+      "prompt": "A full statement has run for 23 of its 24 months and is not finished. What does the law allow?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing. The agency must publish the statement as it stands on the last day of the two years.",
+          "feedback": "The deadline can be extended."
+        },
+        {
+          "id": "b",
+          "text": "The lead agency may extend the deadline, together with the project sponsor, by as much time as the work needs and no more."
+        },
+        {
+          "id": "c",
+          "text": "The project counts as approved once the two years are up, because the agency missed its deadline.",
+          "feedback": "A missed deadline does not approve anything. A sponsor can go to court for a new date."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens when a deadline in the law cannot be kept?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The law lets the lead agency extend a deadline in consultation with the applicant, by only as much time as is necessary.",
+      "difficulty": 2.9,
+      "sources": ["usc-4336a"]
+    },
+    {
+      "id": "check-sentence",
+      "type": "choice",
+      "skills": ["science.ecology.impact-report"],
+      "prompt": "A draft report holds these three sentences. Which one must be marked as a forecast?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The mean noise at the nearest house was 48 decibels over the 12 months before the work.",
+          "feedback": "This was measured."
+        },
+        {
+          "id": "b",
+          "text": "Once the bypass opens, the noise at that house falls by about 6 decibels."
+        },
+        {
+          "id": "c",
+          "text": "The road was counted on 14 days in May and June.",
+          "feedback": "This says how the work was done."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which sentence is about a time that has not come yet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says what is expected after a change, so it rests on a model and on assumptions.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-gap",
+      "type": "choice",
+      "skills": ["science.ecology.impact-report"],
+      "prompt": "A report leaves out that the instrument failed in the dustiest weeks. What is the worst of it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The report comes out with fewer pages than the law allows.",
+          "feedback": "That is no fault."
+        },
+        {
+          "id": "b",
+          "text": "The yearly mean is too low, and no reader can see why"
+        },
+        {
+          "id": "c",
+          "text": "The data belong to the company.",
+          "feedback": "Who owns them does not change the gap."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where did the missing weeks sit?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The gap sits where the values were highest, so the mean is pushed down, and the reader is not told.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["science.ecology.monitoring"],
+      "prompt": "Show at the model of the station which part counts the beta particles that get through the tape, and when a clean spot is counted, with no hints.",
+      "explanation": "The counter below the tape counts the beta particles that get through it. Step 1, “A clean spot is counted”, is the one before any air has been sampled.",
+      "difficulty": 2.9,
+      "points": 2,
+      "goal": "Cut the station open. Look closely at the part that counts the beta particles that get through the tape. Then set the step in which a clean spot is counted, before any air has gone through it.",
+      "materials": [
+        {
+          "id": "test-station",
+          "name": "Air quality station",
+          "equipment": "study-model",
+          "model": "air-monitor"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-open",
+              "instruction": "Cut the station open.",
+              "action": "set",
+              "target": "test-station",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-detector",
+              "instruction": "Look closely at the part that counts the beta particles that get through the tape.",
+              "action": "inspect",
+              "target": "test-station-detector",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "One part sends them out, and another counts what arrives.",
+              "find": true
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which a clean spot is counted, before any air has gone through it.",
+              "action": "set",
+              "target": "test-station",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 1
+              },
+              "feedback": "It is the step that begins the hour."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "how-long-before",
+  "title": "How long must we measure before the quarry opens?",
+  "industry": "mining-metals",
+  "skills": ["science.ecology.monitoring"],
+  "scenario": "A quarry is to open beside a village. A station at the school can see a change of 6 micrograms a cubic meter after one month of measuring. The longer it runs, the smaller the change it can see, because chance evens out.",
+  "input": {
+    "ask": "For how many months do we measure first?",
+    "options": [
+      {
+        "label": "1 month",
+        "result": 6,
+        "familiar": 6,
+        "says": "With one month, chance and a real change cannot be told apart."
+      },
+      {
+        "label": "3 months",
+        "result": 3.46,
+        "familiar": 6,
+        "says": "Three months already cut the uncertainty by almost half."
+      },
+      {
+        "label": "12 months",
+        "result": 1.73,
+        "familiar": 6,
+        "says": "A whole year also catches every season at the site."
+      },
+      {
+        "label": "24 months",
+        "result": 1.22,
+        "familiar": 6,
+        "says": "Two years cost twice as much and buy little over one."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Smallest change that can be seen",
+    "unit": "µg/m³",
+    "better": "less"
+  },
+  "method": {
+    "name": "Let chance even out",
+    "about": "Divide the one-month value by the square root of the months."
+  },
+  "familiar": {
+    "name": "Trust the first month",
+    "about": "A month is a month. The instrument sees 6 either way."
+  },
+  "leavesOut": [
+    "A quarry can open sooner than planned.",
+    "The weather of one year can be unusual.",
+    "A second site is needed as well, whatever the time."
+  ],
+  "numbers": "made-up"
+}
