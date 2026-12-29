@@ -11,7 +11,13 @@ export type Inline =
 
 export type Block =
   | { type: 'paragraph' | 'quote' | 'heading'; children: Inline[] }
-  | { type: 'list'; ordered: boolean; items: Inline[][] }
+  | {
+      type: 'list'
+      ordered: boolean
+      /** The number of the first item, when it is not 1. */
+      start?: number
+      items: Inline[][]
+    }
 
 const escapes = /\\([\\$*_`#>.+-])/g
 const token = new RegExp(
@@ -50,17 +56,23 @@ export function parseInline(source: string): Inline[] {
 }
 
 const bullet = /^\s*[-*+]\s+/
-const number = /^\s*\d+[.)]\s+/
+// A sentence can start with a longer number, such as a year: "1970. A man of 19 …"
+const number = /^\s*(\d{1,2})[.)]\s+/
 
 export function parseMarkdown(source: string): Block[] {
   const blocks: Block[] = []
   for (const chunk of source.trim().split(/\n\s*\n/)) {
     // Lines are gathered first, because bold text may run over the end of a line.
-    let open: { type: Block['type']; ordered?: boolean; texts: string[] } | undefined
+    let open: { type: Block['type']; ordered?: boolean; start?: number; texts: string[] } | undefined
     const close = () => {
-      if (open?.type === 'list')
-        blocks.push({ type: 'list', ordered: !!open.ordered, items: open.texts.map(parseInline) })
-      else if (open) blocks.push({ type: open.type, children: parseInline(open.texts[0]) })
+      if (open?.type === 'list') {
+        const { ordered = false, start = 1 } = open
+        const items = open.texts.map(parseInline)
+        const before = blocks.at(-1)
+        // Items with an empty line between them are still one list.
+        if (before?.type === 'list' && before.ordered === ordered) before.items.push(...items)
+        else blocks.push({ type: 'list', ordered, ...(start !== 1 && { start }), items })
+      } else if (open) blocks.push({ type: open.type, children: parseInline(open.texts[0]) })
       open = undefined
     }
     for (const line of chunk.split('\n')) {
@@ -71,7 +83,7 @@ export function parseMarkdown(source: string): Block[] {
         const ordered = !bullet.test(line)
         if (open?.type !== 'list' || open.ordered !== ordered) {
           close()
-          open = { type: 'list', ordered, texts: [] }
+          open = { type: 'list', ordered, start: ordered ? Number(marker[1]) : undefined, texts: [] }
         }
         open.texts.push(line.slice(marker[0].length))
       } else if (heading) {
@@ -114,7 +126,7 @@ export function markdown(source: string): Node[] {
     if (block.type === 'list')
       return el(
         block.ordered ? 'ol' : 'ul',
-        {},
+        { start: block.start },
         ...block.items.map((item) => el('li', {}, ...inlineNodes(item))),
       )
     const tag = { paragraph: 'p', quote: 'blockquote', heading: 'h3' } as const
