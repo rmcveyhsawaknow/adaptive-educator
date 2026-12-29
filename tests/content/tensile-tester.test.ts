@@ -1,5 +1,12 @@
 import { expect, it } from 'vitest'
-import { BREAKS_AT, FRAMES, JUMPS, NECKS_AT, stressAt, test } from '../../art/study/tensile-tester-motion.ts'
+import {
+  BREAKS_AT,
+  FRAMES,
+  JUMPS,
+  NECKS_AT,
+  stressAt,
+  test,
+} from '../../art/study/tensile-tester-motion.ts'
 import model from '../../content/models/tensile-tester.json'
 import { SAMPLES } from '../../src/env/rigs/materials.ts'
 

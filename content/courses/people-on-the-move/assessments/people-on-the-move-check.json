@@ -425,14 +425,13 @@
     },
     {
       "id": "check-gm",
-      "type": "choice",
+      "type": "multi",
       "skills": ["geography.movement.migration"],
-      "prompt": "Why did so many Black Americans leave the South for cities in the North during World War I?",
+      "prompt": "Why did so many Black Americans leave the South for cities in the North during World War I? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "Factories in the North closed, so land was cheap.",
-          "feedback": "The factories needed workers."
+          "text": "Factories in the North needed workers."
         },
         {
           "id": "b",
@@ -441,18 +440,23 @@
         },
         {
           "id": "c",
-          "text": "The North had jobs, and the South had unfair laws."
+          "text": "Laws in the South were unfair to them."
+        },
+        {
+          "id": "d",
+          "text": "Land in the cities of the North was free for them.",
+          "feedback": "No one gave them land. What did they hope to find in the cities?"
         }
       ],
-      "answer": "c",
       "hints": [
         {
-          "text": "Look for one push and one pull.",
+          "text": "Look for one reason that pushed, and one that pulled.",
           "cost": 0.25
         }
       ],
-      "explanation": "Jim Crow laws and violence pushed people away. Factory jobs pulled them north.",
-      "difficulty": 0.95
+      "explanation": "The jobs pulled, and the unfair laws pushed. Often there is more than one reason to move.",
+      "difficulty": 0.95,
+      "answers": ["a", "c"]
     },
     {
       "id": "check-both-places",
@@ -826,6 +830,44 @@
         }
       ],
       "hazards": []
+    }
+  ],
+  "parts": [
+    {
+      "id": "make-maps",
+      "title": "Making maps",
+      "domains": ["geography.maps.make-maps"],
+      "floor": 0.15
+    },
+    {
+      "id": "digital-maps",
+      "title": "Digital maps",
+      "domains": ["geography.maps.digital-maps"],
+      "floor": 0.15
+    },
+    {
+      "id": "culture-environment",
+      "title": "Land and ways of life",
+      "domains": ["geography.environment.culture-environment"],
+      "floor": 0.15
+    },
+    {
+      "id": "migration",
+      "title": "Why people move",
+      "domains": ["geography.movement.migration"],
+      "floor": 0.15
+    },
+    {
+      "id": "global-links",
+      "title": "Trade",
+      "domains": ["geography.regions.global-links"],
+      "floor": 0.15
+    },
+    {
+      "id": "urban-growth",
+      "title": "Cities and technology",
+      "domains": ["geography.movement.urban-growth"],
+      "floor": 0.15
     }
   ]
 }

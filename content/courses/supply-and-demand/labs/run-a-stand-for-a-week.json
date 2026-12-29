@@ -4,7 +4,7 @@
   "minutes": 25,
   "title": "Run a stand for a week",
   "summary": "Find the price for your fruit cups, change it when the news changes, meet your neighbors at the market, and choose a loan for a cooler.",
-  "sources": ["openstax-shift", "sba-structure"],
+  "sources": ["fed-balance", "sba-structure"],
   "guidance": ["guided", "hinted", "independent"],
   "skills": [
     "social-studies.economics.supply-demand",
@@ -12,7 +12,7 @@
     "social-studies.economics.borrowing"
   ],
   "difficulty": 1.1,
-  "goal": "You sell fruit cups at a market for a week. Everything here is made up. Do parts 1 to 4 in order.\n\n1. The graph shows the market for fruit cups. The price in dollars goes across, and the number of cups goes up. Line 1 is demand, and line 2 is supply. Put the point where the lines cross. On Thursday, a heat wave begins: at each price, people want 40 more cups. Move line 1 up by 40, and put the point on the new crossing. On Saturday, fruit gets expensive: at each price, stands offer 40 fewer cups. Move line 2 down by 40, and put the point on the new crossing. Do not change the slopes.\n2. Read six pieces of news. Put each card on the chart “Price goes up” or “Price goes down”.\n3. Four groups work at the market. Put each card on the chart with its kind.\n4. You need a cooler for \\$600. Loan A: \\$55 a month for 12 months. Loan B: \\$33 a month for 24 months. You can pay up to \\$60 a month. Set the total of each loan on the number line, first A and then B. Then put the card of the loan with the lower total on the chart “My loan”.",
+  "goal": "You sell fruit cups at a market for a week. Everything here is made up. Do parts 1 to 4 in order.\n\n1. The graph shows the market for fruit cups. The price in dollars goes across, and the number of cups goes up. Line 1 is demand, and line 2 is supply. On Monday, how many dollars do all stands take in together at the price where the lines cross? Set the number line, and press Check. On Thursday, a heat wave begins: at each price, people want 40 more cups. Decide which line has to move, and which way. Change its height at 0, and press Check. Look closely at the graph. How many dollars do the stands take in now? On Saturday, fruit gets expensive: at each price, stands offer 40 fewer cups. Do the same again: move the right line, press Check, look closely, and set the number line. Do not change the slopes.\n2. Read six pieces of news. Put each card on the chart “Price goes up” or “Price goes down”.\n3. Four groups work at the market. Put each card on the chart with its kind.\n4. You need a cooler for \\$600. Loan A: \\$55 a month for 12 months. Loan B: \\$33 a month for 24 months. You can pay up to \\$60 a month. Set the total of loan A on the number line, and press Check. Then do the same with loan B. Then put the card of the loan with the lower total on the chart “My loan”.",
   "materials": [
     {
       "id": "graph",
@@ -26,7 +26,6 @@
         "y-to": 160,
         "y-step": 20,
         "lines": 2,
-        "points": 1,
         "slope-step": 10,
         "start-slope": -20,
         "start-start": 120,
@@ -156,34 +155,21 @@
       "ordered": true,
       "steps": [
         {
-          "id": "monday-price",
-          "instruction": "Monday: move the point across to the price where the two lines cross.",
+          "id": "monday-money",
+          "instruction": "Monday: find the point where the two lines cross. How many dollars do all stands take in together at this price? Set the number line and press Check.",
           "action": "set",
-          "target": "graph",
+          "target": "line",
           "check": {
             "type": "equals",
-            "property": "x1",
-            "value": 3
+            "property": "at",
+            "value": 180
           },
-          "hint": "Look for the crossing. Then read the number below it.",
-          "feedback": "At this price, demand and supply are not the same. Look for the crossing."
-        },
-        {
-          "id": "monday-cups",
-          "instruction": "Now move the point up to the crossing. How many cups are sold?",
-          "action": "set",
-          "target": "graph",
-          "check": {
-            "type": "equals",
-            "property": "y1",
-            "value": 60
-          },
-          "hint": "Read the number to the left of the crossing.",
-          "feedback": "The point is not on the crossing yet."
+          "hint": "Each cup costs the price at the crossing. Multiply it by the number of cups.",
+          "feedback": "Find the crossing. Read the price below it and the number of cups to its left. How much money is that together?"
         },
         {
           "id": "heat",
-          "instruction": "Thursday: a heat wave. At each price, people want 40 more cups. Move line 1, demand, up by 40. To do this, change its height at 0.",
+          "instruction": "Thursday: a heat wave. At each price, people want 40 more cups. Which line has to move, and which way? Change its height at 0.",
           "action": "set",
           "target": "graph",
           "check": {
@@ -191,38 +177,67 @@
             "property": "start",
             "value": 160
           },
-          "hint": "Its height at 0 was 120. Add 40.",
-          "feedback": "The height at 0 was 120. It has to be 40 more now."
+          "hint": "People want more. Is that demand or supply? Line 1 is demand.",
+          "feedback": "Ask who changes their plans: the people who buy, or the stands? Then move this line by 40."
         },
         {
-          "id": "heat-price",
-          "instruction": "Move the point across to the new price.",
-          "action": "set",
+          "id": "heat-look",
+          "instruction": "Look closely at the graph. Where do the lines cross now?",
+          "action": "inspect",
           "target": "graph",
           "check": {
             "type": "equals",
-            "property": "x1",
-            "value": 4
+            "property": "start",
+            "value": 160
           },
-          "hint": "Look for the new crossing, and read the number below it.",
-          "feedback": "The crossing has moved. Read the number below it."
+          "hint": "Use “Look closely” on the graph. It tells where the lines cross.",
+          "feedback": "The line that has to move is not at the right height any more.",
+          "given": [
+            {
+              "target": "graph",
+              "check": {
+                "type": "equals",
+                "property": "start-2",
+                "value": 0
+              },
+              "feedback": "The stands have not changed their plans. Set the height of line 2 back to 0."
+            },
+            {
+              "target": "graph",
+              "check": {
+                "type": "equals",
+                "property": "slope",
+                "value": -20
+              },
+              "feedback": "The slope of line 1 has changed. Set it back to −20, and look again."
+            },
+            {
+              "target": "graph",
+              "check": {
+                "type": "equals",
+                "property": "slope-2",
+                "value": 20
+              },
+              "feedback": "The slope of line 2 has changed. Set it back to 20, and look again."
+            }
+          ]
         },
         {
-          "id": "heat-cups",
-          "instruction": "Move the point up to the new crossing.",
+          "id": "heat-money",
+          "instruction": "How many dollars do all stands take in on Thursday? Set the number line and press Check.",
           "action": "set",
-          "target": "graph",
+          "target": "line",
           "check": {
             "type": "equals",
-            "property": "y1",
-            "value": 80
+            "property": "at",
+            "value": 320
           },
-          "hint": "Read the number to the left of the crossing.",
-          "feedback": "The point is not on the new crossing yet."
+          "hint": "Multiply the new price by the new number of cups.",
+          "feedback": "Find the crossing. Read the price below it and the number of cups to its left. How much money is that together?"
         },
         {
           "id": "fruit",
-          "instruction": "Saturday: fruit is expensive. At each price, stands offer 40 fewer cups. Move line 2, supply, down by 40. To do this, change its height at 0.",
+          "instruction": "Saturday: fruit is expensive. At each price, stands offer 40 fewer cups. Which line has to move, and which way? Change its height at 0. (It may go below 0. This only means that no stand sells at a very low price.)",
           "action": "set",
           "target": "graph",
           "check": {
@@ -230,34 +245,63 @@
             "property": "start-2",
             "value": -40
           },
-          "hint": "Its height at 0 was 0. Take away 40.",
-          "feedback": "The height at 0 was 0. It has to be 40 less now."
+          "hint": "The stands offer less. Is that demand or supply? Line 2 is supply.",
+          "feedback": "Ask who changes their plans: the people who buy, or the stands? Then move this line by 40."
         },
         {
-          "id": "fruit-price",
-          "instruction": "Move the point across to the new price.",
-          "action": "set",
+          "id": "fruit-look",
+          "instruction": "Look closely at the graph. Where do the lines cross now?",
+          "action": "inspect",
           "target": "graph",
           "check": {
             "type": "equals",
-            "property": "x1",
-            "value": 5
+            "property": "start-2",
+            "value": -40
           },
-          "hint": "Look for the new crossing, and read the number below it.",
-          "feedback": "The crossing has moved. Read the number below it."
+          "hint": "Use “Look closely” on the graph. It tells where the lines cross.",
+          "feedback": "The line that has to move is not at the right height any more.",
+          "given": [
+            {
+              "target": "graph",
+              "check": {
+                "type": "equals",
+                "property": "start",
+                "value": 160
+              },
+              "feedback": "The heat wave goes on. Set the height of line 1 back to 160."
+            },
+            {
+              "target": "graph",
+              "check": {
+                "type": "equals",
+                "property": "slope",
+                "value": -20
+              },
+              "feedback": "The slope of line 1 has changed. Set it back to −20, and look again."
+            },
+            {
+              "target": "graph",
+              "check": {
+                "type": "equals",
+                "property": "slope-2",
+                "value": 20
+              },
+              "feedback": "The slope of line 2 has changed. Set it back to 20, and look again."
+            }
+          ]
         },
         {
-          "id": "fruit-cups",
-          "instruction": "Move the point to the height of the new crossing.",
+          "id": "fruit-money",
+          "instruction": "How many dollars do all stands take in on Saturday? Set the number line and press Check.",
           "action": "set",
-          "target": "graph",
+          "target": "line",
           "check": {
             "type": "equals",
-            "property": "y1",
-            "value": 60
+            "property": "at",
+            "value": 300
           },
-          "hint": "Read the number to the left of the crossing.",
-          "feedback": "The point is not on the new crossing yet."
+          "hint": "Multiply the new price by the new number of cups.",
+          "feedback": "Find the crossing. Read the price below it and the number of cups to its left. How much money is that together?"
         }
       ]
     },

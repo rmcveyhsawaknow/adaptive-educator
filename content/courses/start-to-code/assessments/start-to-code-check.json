@@ -253,34 +253,38 @@
     },
     {
       "id": "check-edge",
-      "type": "choice",
+      "type": "multi",
       "skills": ["computing.algorithms.check-algorithm"],
-      "prompt": "Text messages are free up to and including 50 a month. After that, each one costs 5 cents. Which two inputs test the edge?",
+      "prompt": "Text messages are free up to and including 50 a month. After that, each one costs 5 cents. Which inputs test the edge? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "10 and 100",
-          "feedback": "Both are far from the edge."
+          "text": "10",
+          "feedback": "This is far away from the edge."
         },
         {
           "id": "b",
-          "text": "0 and 1",
-          "feedback": "Both are far from the edge."
+          "text": "50"
         },
         {
           "id": "c",
-          "text": "50 and 51"
+          "text": "100",
+          "feedback": "This is far away from the edge."
+        },
+        {
+          "id": "d",
+          "text": "51"
         }
       ],
-      "answer": "c",
       "hints": [
         {
           "text": "Where does the rule change?",
           "cost": 0.25
         }
       ],
-      "explanation": "50 should cost nothing, and 51 should cost 5 cents.",
-      "difficulty": 0.95
+      "explanation": "50 is the last free number, and 51 is the first one that costs something. Mistakes such as `<` in place of `<=` show only there.",
+      "difficulty": 0.95,
+      "answers": ["b", "d"]
     },
     {
       "id": "check-run",
@@ -748,6 +752,44 @@
       ],
       "explanation": "A fix in one place can break something in another place. That is why you run all tests again.",
       "difficulty": 1.85
+    }
+  ],
+  "parts": [
+    {
+      "id": "variables",
+      "title": "Variables",
+      "domains": ["computing.programming.variables"],
+      "floor": 0.15
+    },
+    {
+      "id": "flowcharts",
+      "title": "Plans",
+      "domains": ["computing.algorithms.flowcharts"],
+      "floor": 0.25
+    },
+    {
+      "id": "check-algorithm",
+      "title": "Checking plans",
+      "domains": ["computing.algorithms.check-algorithm"],
+      "floor": 0.15
+    },
+    {
+      "id": "control-flow",
+      "title": "Choices and loops",
+      "domains": ["computing.programming.control-flow"],
+      "floor": 0.25
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "domains": ["computing.programming.functions"],
+      "floor": 0.15
+    },
+    {
+      "id": "debug",
+      "title": "Debugging",
+      "domains": ["computing.programming.debug"],
+      "floor": 0.15
     }
   ]
 }

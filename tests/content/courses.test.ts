@@ -2094,3 +2094,104 @@ describe('labs that look at the result after a setting', () => {
     expect(session.isDone('look-field')).toBe(true)
   })
 })
+
+describe('the labs that the evaluation of grades 6 to 8 played', () => {
+  it('sends a message only over the right cables and to the right server', async () => {
+    const { session, world, upTo, attempt } = await startLab(
+      'safe-and-connected',
+      'get-the-message-through',
+    )
+    const cable = (name: string, value: string) =>
+      world.perform(
+        world
+          .actionsFor('net')
+          .find(({ deed }) => deed.action === 'set' && deed.property === name && deed.value === value)!.id,
+      )
+    upTo('cut-one')
+    cable('home-south', 'cut')
+    cable('home-north', 'cut')
+    session.check()
+    expect(session.isDone('cut-one')).toBe(false)
+    expect(session.feedback?.text).toMatch(/All other cables should be whole/)
+    cable('home-south', 'whole')
+    session.check()
+    expect(session.isDone('cut-one')).toBe(true)
+    for (const id of ['time-two', 'cut-two', 'time-three', 'lock-it']) attempt(id)
+    cable('to', 'shop')
+    world.set('net', 'hop', 5)
+    session.check()
+    expect(session.isDone('arrive')).toBe(false)
+    cable('to', 'library')
+    world.set('net', 'hop', 5)
+    session.check()
+    expect(session.isDone('arrive')).toBe(true)
+  })
+
+  it('takes the penguin of 208 mm as wrong for the old model and right for the new one', async () => {
+    const { session, upTo, act, attempt } = await startLab('what-data-can-tell', 'teach-a-machine')
+    upTo('test-one')
+    act('right', 'place', 't-five')
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/205 mm/) })
+    act('wrong', 'place', 't-five')
+    expect(session.isDone('test-five')).toBe(true)
+    for (const id of ['test-one', 'test-two', 'test-three', 'test-four', 'second-cut']) attempt(id)
+    act('t-five', 'pick-up')
+    act('right', 'place', 't-five')
+    expect(session.isDone('test-again')).toBe(true)
+  })
+
+  it('does not end while the wrong card says why two events are connected', async () => {
+    const { session, world, upTo, act } = await startLab('when-worlds-meet', 'the-history-workshop')
+    upTo('put-link')
+    act('link-chart', 'place', 'k-year')
+    act('link-chart', 'place', 'k-news')
+    expect(session.result).toBeFalsy()
+    act('k-year', 'pick-up')
+    world.perform('put-back:k-year')
+    expect(session.result).toBeTruthy()
+  })
+
+  it('names the slope that was changed on the market graph', async () => {
+    const { session, world, upTo, act } = await startLab('supply-and-demand', 'run-a-stand-for-a-week')
+    upTo('heat-look')
+    world.pointAt('graph')
+    world.set('graph', 'slope', -10)
+    act('graph', 'inspect')
+    expect(session.isDone('heat-look')).toBe(false)
+    expect(session.feedback?.text).toMatch(/slope of line 1/)
+    world.set('graph', 'slope', -20)
+    act('graph', 'inspect')
+    expect(session.isDone('heat-look')).toBe(true)
+  })
+
+  it('refuses 48 inches for the headphone hole and says why', async () => {
+    const { session, world, upTo } = await startLab('design-for-people', 'a-ticket-machine-for-everyone')
+    upTo('plug-height')
+    session.check()
+    expect(session.isDone('plug-height')).toBe(false)
+    expect(session.feedback?.text).toMatch(/42 inches or lower/)
+    world.set('high', 'at', 18)
+    session.check()
+    expect(session.isDone('plug-height')).toBe(true)
+  })
+
+  it('tells a learner who skipped a Check on the globe to show the climates again', async () => {
+    const { session, world, upTo } = await startLab('people-on-the-move', 'layers-routes-and-letters')
+    upTo('climate-layer')
+    const show = (layer: string) => {
+      world.pointAt('globe')
+      const next = world
+        .actionsFor('globe')
+        .find(({ deed }) => deed.action === 'set' && deed.value === layer)
+      world.perform(next!.id)
+    }
+    show('population')
+    session.check()
+    expect(session.feedback?.text).toMatch(/show them once more/)
+    show('climate')
+    session.check()
+    show('population')
+    session.check()
+    expect(session.isDone('city-layer')).toBe(true)
+  })
+})

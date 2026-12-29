@@ -478,9 +478,9 @@
     },
     {
       "id": "check-winter",
-      "type": "choice",
+      "type": "multi",
       "skills": ["computing.data.machine-learning"],
-      "prompt": "A model names trees by their photos. It works well in summer and badly in winter. All training photos have green leaves. What helps?",
+      "prompt": "A model names trees by their photos. It works well in summer and badly in winter. All training photos have green leaves. What helps? Pick every right answer.",
       "options": [
         {
           "id": "a",
@@ -488,24 +488,28 @@
         },
         {
           "id": "b",
-          "text": "more photos from summer",
-          "feedback": "It knows summer well already."
+          "text": "even more photos from summer",
+          "feedback": "The model knows green leaves already."
         },
         {
           "id": "c",
-          "text": "photos of flowers",
-          "feedback": "It should learn about trees."
+          "text": "photos of trees without leaves"
+        },
+        {
+          "id": "d",
+          "text": "photos of many kinds of flowers",
+          "feedback": "The model should name trees."
         }
       ],
-      "answer": "a",
       "hints": [
         {
-          "text": "What has it never seen?",
+          "text": "What has the model never seen?",
           "cost": 0.25
         }
       ],
-      "explanation": "Bare trees are missing in the examples.",
-      "difficulty": 1.35
+      "explanation": "The model has never seen a tree without leaves. It can learn this only from examples of it.",
+      "difficulty": 1.35,
+      "answers": ["a", "c"]
     },
     {
       "id": "check-group",
@@ -569,6 +573,26 @@
       "explanation": "They show birds and places that the model has never seen. More of the same helps less.",
       "difficulty": 1.85,
       "sources": ["google-ml"]
+    }
+  ],
+  "parts": [
+    {
+      "id": "clean-data",
+      "title": "Clean data",
+      "domains": ["computing.data.clean-data"],
+      "floor": 0.15
+    },
+    {
+      "id": "chart-data",
+      "title": "Charts",
+      "domains": ["computing.data.chart-data"],
+      "floor": 0.15
+    },
+    {
+      "id": "machine-learning",
+      "title": "Machine learning",
+      "domains": ["computing.data.machine-learning"],
+      "floor": 0.15
     }
   ]
 }

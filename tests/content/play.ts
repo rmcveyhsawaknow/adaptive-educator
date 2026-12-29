@@ -243,6 +243,28 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
     if (session.step?.id === step.id) session.check()
     return
   }
+  // Where a message is, or which way it takes, follows from the cables and from how far it is.
+  if (
+    action === 'set' &&
+    world.thing(target).equipment === 'network-board' &&
+    check.type === 'equals' &&
+    ['path', 'at'].includes(check.property)
+  ) {
+    const fits = () => world.value(target, check.property) === check.value
+    const cut = (cable: string) =>
+      world
+        .actionsFor(target)
+        .find(({ deed }) => deed.action === 'set' && deed.property === cable && deed.value === 'cut')
+    // The message takes the quickest way, so the way before the right one is closed first.
+    if (check.property === 'path')
+      for (const cable of ['home-north', 'south-east']) {
+        const next = fits() ? undefined : cut(cable)
+        if (next) world.perform(next.id)
+      }
+    if (check.property === 'at') for (let hop = 0; hop <= 5 && !fits(); hop++) world.set(target, 'hop', hop)
+    if (session.step?.id === step.id) session.check()
+    return
+  }
   if (action === 'set') {
     const value = check.type === 'range' ? (check.min + check.max) / 2 : 'value' in check ? check.value : ''
     if (CORNERS[step.id]) drawCorners(world, target, CORNERS[step.id]!)
