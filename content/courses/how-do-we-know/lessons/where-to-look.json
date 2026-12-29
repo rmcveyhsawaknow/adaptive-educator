@@ -1,0 +1,217 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-to-look",
+  "title": "Where to look",
+  "summary": "Find things that can tell you about long ago.",
+  "skills": ["social-studies.inquiry.find-sources"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "place": {
+    "variant": "long-ago-and-now",
+    "bay": "light-room"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-helps",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.big-questions"],
+        "prompt": "The big question is: “How did people get to work long ago?” Which small question helps?",
+        "options": [
+          {
+            "id": "a",
+            "text": "What do we have for lunch?",
+            "feedback": "That is not about the way to work."
+          },
+          {
+            "id": "b",
+            "text": "Do you like red?",
+            "feedback": "That is not about the way to work."
+          },
+          {
+            "id": "c",
+            "text": "Did they have a bus?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one is about the way to work?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A bus is one way to get to work.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Who can tell us?",
+      "transcript": "No one here was alive 200 years ago. So who can tell us what it was like?"
+    },
+    {
+      "id": "four",
+      "type": "image",
+      "title": "Many sources",
+      "image": {
+        "src": "media/four-sources.svg",
+        "alt": "Five things that can tell you about the past: a letter, a photo, a map, an old thing and a person."
+      },
+      "body": "A **source** is a thing that tells you about something. It can be a letter, a photo, a map or an old thing. It can be a person who was there.",
+      "sources": ["c3"]
+    },
+    {
+      "id": "lamp",
+      "type": "scene",
+      "title": "An old lamp",
+      "cue": "show",
+      "target": "oil-lamp",
+      "model": "oil-lamp",
+      "view": "complete",
+      "body": "This old lamp is a source, too. Look at it. What can it tell you?"
+    },
+    {
+      "id": "tell",
+      "type": "scene",
+      "title": "What it tells",
+      "cue": "show",
+      "target": "oil-lamp",
+      "model": "oil-lamp",
+      "view": "cutaway",
+      "step": "light",
+      "body": "Look at the hole at the end. A small flame was there. So we know how people made light. The lamp cannot tell us who had it.",
+      "sources": ["asm-lamp"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You want to know what games your grandpa played. Where do you look first?",
+      "work": ["A map of a town? It does not show games.", "A person who was there? He can tell you."],
+      "answer": "Ask your grandpa. He was there."
+    },
+    {
+      "id": "try-source",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "best-source",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.find-sources"],
+        "prompt": "You want to know where the old road was. Which source helps most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "an old map"
+          },
+          {
+            "id": "b",
+            "text": "a song about a dog",
+            "feedback": "Does it tell where a road was?"
+          },
+          {
+            "id": "c",
+            "text": "an old shoe",
+            "feedback": "Does it tell where a road was?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one shows places?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A map shows where things are. An old map shows where they were.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "what-is-source",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.find-sources"],
+          "prompt": "You want to see what your street looked like long ago. What do you look at?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a new ball",
+              "feedback": "It is not from long ago."
+            },
+            {
+              "id": "b",
+              "text": "an old photo"
+            },
+            {
+              "id": "c",
+              "text": "the clock on the wall",
+              "feedback": "It tells the time."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What can show you a street?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The photo was made long ago. It shows the street.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "lamp-no-tell",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.find-sources"],
+          "prompt": "You find an old clay cup. What can the cup **not** tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "what it is made of",
+              "feedback": "You can look at it. It is clay."
+            },
+            {
+              "id": "b",
+              "text": "how big it is",
+              "feedback": "You can measure it."
+            },
+            {
+              "id": "c",
+              "text": "what the people said"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can you see on the cup?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A cup has no words. For that you need a letter, or a person who was there.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You have a photo and a letter about one house. Why is it good to have both? Say your own answer first. Then read on.",
+      "work": ["The photo shows how it looked.", "The letter tells what people did there."],
+      "answer": "Each one tells you something new."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Find the oldest thing in your home. What can it tell you?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you read an old letter from a girl."
+    }
+  ]
+}

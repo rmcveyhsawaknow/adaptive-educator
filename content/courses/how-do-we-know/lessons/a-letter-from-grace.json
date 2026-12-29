@@ -1,0 +1,206 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-letter-from-grace",
+  "title": "A letter from Grace",
+  "summary": "Find out who made a source, when and where.",
+  "skills": ["social-studies.inquiry.find-sources"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "place": {
+    "variant": "long-ago-and-now",
+    "bay": "light-room"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-was-there",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.find-sources"],
+        "prompt": "You want to know how it was when your school opened 40 years ago. Who can tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a baby",
+            "feedback": "A baby was not there."
+          },
+          {
+            "id": "b",
+            "text": "a woman who was there"
+          },
+          {
+            "id": "c",
+            "text": "a boy who came last week",
+            "feedback": "He was not there 40 years ago."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who saw it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She saw it. So she is a good source.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "A girl with an idea",
+      "transcript": "It was 1860. Abraham Lincoln wanted to be president. He had no beard. A girl had an idea for him!"
+    },
+    {
+      "id": "letter",
+      "type": "image",
+      "title": "The letter",
+      "image": {
+        "src": "media/grace-letter.svg",
+        "alt": "An old letter. Top: Westfield, New York, October 15, 1860. Below: Dear Sir. At the end: Grace Bedell."
+      },
+      "body": "Grace Bedell was 11 years old. She wrote: Grow a beard! Then more people will vote for you.",
+      "sources": ["loc-grace"]
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Three things",
+      "body": "Look at a source. Ask three things. Who made it? When? Where? In a letter, the place and the day are at the top. The name is at the end.",
+      "sources": ["c3"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Where was Grace when she wrote the letter?",
+      "work": ["Look at the top of the letter.", "It says: Westfield, New York."],
+      "answer": "She was in Westfield. That is a town in New York."
+    },
+    {
+      "id": "try-who",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "who-wrote",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.find-sources"],
+        "prompt": "Look at the picture of an old letter. Who wrote it?",
+        "image": {
+          "src": "media/grace-letter.svg",
+          "alt": "An old letter. Top: Westfield, New York, October 15, 1860. Below: Dear Sir. At the end: Grace Bedell."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Dear Sir",
+            "feedback": "That is who the letter is for."
+          },
+          {
+            "id": "b",
+            "text": "Westfield, New York",
+            "feedback": "That is the place."
+          },
+          {
+            "id": "c",
+            "text": "Grace Bedell"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look at the end of the letter.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The name at the end tells who wrote it.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "photo-back",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.find-sources"],
+          "prompt": "On the back of a photo it says: “Tom, 1950.” What does 1950 tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "when it was made"
+            },
+            {
+              "id": "b",
+              "text": "who is in it",
+              "feedback": "The name tells you that."
+            },
+            {
+              "id": "c",
+              "text": "where it was made",
+              "feedback": "That is a year, not a place."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is 1950 a name, a place or a year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1950 is a year. It tells when the photo was made.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "ask-letter",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.find-sources"],
+          "prompt": "An old letter says: “The water came up to our door!” Which question helps you find out more?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Is the paper white?",
+              "feedback": "That does not tell about the water."
+            },
+            {
+              "id": "b",
+              "text": "Where did they live?"
+            },
+            {
+              "id": "c",
+              "text": "Do you like letters?",
+              "feedback": "That does not tell about the water."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do you want to know about the water?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then you know which place had the high water.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A letter has no name and no day on it. Why is that a problem? Say your own answer first. Then read on.",
+      "work": ["Who wrote it? You do not know.", "Is it old or new? You do not know."],
+      "answer": "You cannot tell what it is about, or if it fits your question."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look at a book. Who made it? In what year? You find it on one of the first pages."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find out what you can check."
+    }
+  ]
+}
