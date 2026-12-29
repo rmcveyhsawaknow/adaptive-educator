@@ -1,0 +1,372 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "making-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Nine questions about processes, cost, tolerance and control charts, and one task with the brackets.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-ratio",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.processes"],
+      "prompt": "You buy 15 kg of steel for a part of 6 kg. How large is the ratio of bought metal to part?",
+      "answer": 2.5,
+      "hints": [
+        {
+          "text": "What you buy, divided by what you keep.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$15 \\div 6 = 2.5$.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 0.4,
+          "feedback": "Divide the other way around."
+        },
+        {
+          "answer": 1.5,
+          "feedback": "This is chips to part."
+        }
+      ]
+    },
+    {
+      "id": "check-way",
+      "type": "choice",
+      "skills": ["engineering.mechanical.processes"],
+      "prompt": "A maker of racing bicycles wants five sets of a light joint, each made to measure for one rider. The joint is hollow, with thin walls inside. Which way is best to look at first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Print them."
+        },
+        {
+          "id": "b",
+          "text": "Forge them.",
+          "feedback": "Tools for five sets, each one different, would cost a fortune."
+        },
+        {
+          "id": "c",
+          "text": "Cast them in a steel mold.",
+          "feedback": "Each rider would need a mold of their own."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many joints are alike?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each joint is different, few are needed, and the inside is out of reach for a cutter. All three point to printing.",
+      "difficulty": 3.2,
+      "sources": ["ways", "printing"]
+    },
+    {
+      "id": "check-pattern",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.processes"],
+      "prompt": "A steel ring should be 400 mm across after casting and cutting. The casting needs 5 mm of spare metal all the way around, so 10 mm across. The pattern must be 2.08% larger than the casting. How wide is the pattern, in millimeters? Round to one decimal place.",
+      "answer": 418.5,
+      "unit": "mm",
+      "hints": [
+        {
+          "text": "How wide is the casting?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$410 \\times 1.0208 = 418.5$ mm.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 408.3,
+          "feedback": "You left out the spare metal."
+        },
+        {
+          "answer": 418.3,
+          "feedback": "The spare metal shrinks, too. Add it first."
+        },
+        {
+          "answer": 413.4,
+          "feedback": "The spare metal lies on both sides."
+        }
+      ],
+      "tolerance": 0.06
+    },
+    {
+      "id": "check-unit",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.cost-tolerance"],
+      "prompt": "A mold costs 2,400 dollars. Each cup then costs 2 dollars. You make 300 cups. What does one cup cost, in dollars?",
+      "answer": 10,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "How much of the mold does each cup carry?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$2{,}400 \\div 300 + 2 = 10$.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "Add the 2 dollars for each cup."
+        },
+        {
+          "answer": 2,
+          "feedback": "The mold must be paid, too."
+        }
+      ]
+    },
+    {
+      "id": "check-break",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.cost-tolerance"],
+      "prompt": "Bending a frame costs 250 dollars to set up and 19 dollars each. Stamping it costs 6,250 dollars and 4 dollars each. At how many frames do both cost the same?",
+      "answer": 400,
+      "unit": "frames",
+      "hints": [
+        {
+          "text": "Difference at the start, divided by the difference for each frame.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$6{,}000 \\div 15 = 400$.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 416.7,
+          "feedback": "Bending has a set-up cost as well."
+        },
+        {
+          "answer": 417,
+          "feedback": "Bending has a set-up cost as well."
+        },
+        {
+          "answer": 315.8,
+          "feedback": "Stamping costs 4 dollars for each frame, too."
+        },
+        {
+          "answer": 316,
+          "feedback": "Stamping costs 4 dollars for each frame, too."
+        }
+      ]
+    },
+    {
+      "id": "check-good",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.cost-tolerance"],
+      "prompt": "With a zone of ±0.02 mm, a cam costs 66 dollars to make, and 12% are scrap. With ±0.05 mm, it costs 49 dollars, and 2% are scrap. How many dollars less does a *good* cam cost with the wider zone?",
+      "answer": 25,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "Divide each cost by its share of good cams.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$66 \\div 0.88 = 75$ and $49 \\div 0.98 = 50$.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 17,
+          "feedback": "You left out the scrap."
+        },
+        {
+          "answer": 23.94,
+          "feedback": "Do not add the percent. Divide by the share that is good."
+        }
+      ]
+    },
+    {
+      "id": "check-limit",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.quality"],
+      "prompt": "The middle of a control chart is 200 g, and the mean range of samples of 5 is 6 g. $A_2$ is 0.577. How many grams is the *lower* limit for the means? Round to one decimal place.",
+      "answer": 196.5,
+      "unit": "g",
+      "hints": [
+        {
+          "text": "Take $A_2$ times the range away.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$200 - 0.577 \\times 6 = 196.5$ g.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 203.5,
+          "feedback": "This is the upper limit."
+        },
+        {
+          "answer": 194,
+          "feedback": "Multiply the range by 0.577."
+        },
+        {
+          "answer": 3.5,
+          "feedback": "This is only the distance from the middle."
+        }
+      ],
+      "tolerance": 0.06
+    },
+    {
+      "id": "check-cpk",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.quality"],
+      "prompt": "A lid may be 80.0 to 80.6 mm wide. The mean is 80.24 mm, and $\\sigma$ is 0.05 mm. How large is $C_{pk}$?",
+      "answer": 1.6,
+      "hints": [
+        {
+          "text": "Which limit is nearer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The nearer limit is 0.24 mm away. $0.24 \\div 0.15 = 1.6$.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "This is $C_p$."
+        },
+        {
+          "answer": 2.4,
+          "feedback": "Take the limit that is nearer."
+        },
+        {
+          "answer": 0.8,
+          "feedback": "Divide by $3\\sigma$, because you look at one side only."
+        }
+      ]
+    },
+    {
+      "id": "check-act",
+      "type": "choice",
+      "skills": ["engineering.mechanical.quality"],
+      "prompt": "All points on both charts of a line lie within their limits, in no pattern. Still, 3% of the parts are outside the drawing. What helps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Look for the one cause, such as a chip that got stuck.",
+          "feedback": "The charts show no sign of a single cause. This is normal for the process."
+        },
+        {
+          "id": "b",
+          "text": "Set the machine anew after each bad part.",
+          "feedback": "This chases the common scatter, and adds to it."
+        },
+        {
+          "id": "c",
+          "text": "Change the process itself, or give the part more room."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is the process in control? Is it able to hold the drawing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The process is in control, but it is too wide, or it stands off to one side. Only a change of the process or of the drawing helps.",
+      "difficulty": 3.7
+    },
+    {
+      "id": "check-task",
+      "type": "task",
+      "skills": ["engineering.mechanical.processes", "engineering.mechanical.cost-tolerance"],
+      "prompt": "Look into the brackets, and work out a cost, with no hints.",
+      "explanation": "The core keeps the hole free while the metal is poured. The set-up of 900 dollars, shared by 30 brackets, is 30 dollars. With 45 dollars for each bracket, this makes 75 dollars.",
+      "difficulty": 3.2,
+      "points": 3,
+      "goal": "Go to the model of the brackets, and make it transparent. Stop at the step in which metal is poured. Look closely at the part that keeps the hole free of metal. Then work out a cost: to set up the machine costs 900 dollars, and each bracket costs 45 dollars more. A customer orders 30. Set the cost of one bracket on the line.",
+      "materials": [
+        {
+          "id": "test-brackets",
+          "name": "Three brackets",
+          "equipment": "study-model",
+          "model": "three-brackets"
+        },
+        {
+          "id": "test-line",
+          "name": "Line for the cost, in dollars",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 120,
+            "step": 1,
+            "start": 0,
+            "label-every": 10
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the model transparent.",
+              "action": "set",
+              "target": "test-brackets",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings of the model."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Stop at the step in which metal is poured.",
+              "action": "set",
+              "target": "test-brackets",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "The sand mold must be there."
+            },
+            {
+              "id": "t-core",
+              "instruction": "Look closely at the part that keeps the hole free of metal.",
+              "action": "inspect",
+              "target": "test-brackets-core",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It lies across the hollow of the mold.",
+              "find": true
+            }
+          ]
+        },
+        {
+          "id": "cost-stage",
+          "title": "What does one cost?",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-cost",
+              "instruction": "To set up the machine costs 900 dollars, and each bracket costs 45 dollars more. A customer orders 30. Set the cost of one bracket.",
+              "action": "set",
+              "target": "test-line",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 75
+              },
+              "feedback": "Share the 900 dollars, then add the 45."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

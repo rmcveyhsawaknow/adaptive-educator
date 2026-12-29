@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "leaf-and-meadow",
-  "minutes": 14,
+  "minutes": 15,
   "title": "A leaf, a body and a meadow",
   "summary": "Look into a leaf and a body, grow a plant in two places, and change a food web.",
   "place": {
@@ -117,7 +117,7 @@
         },
         {
           "id": "cave-days",
-          "instruction": "Let 28 days pass. Read how tall the plant is, and how its leaves look.",
+          "instruction": "Let 28 days pass.",
           "action": "set",
           "target": "bean",
           "check": {
@@ -130,8 +130,53 @@
           "feedback": "The days should be 28."
         },
         {
+          "id": "look-cave",
+          "instruction": "Look closely at the plant. How tall is it? What color are its leaves? Keep both in mind.",
+          "action": "inspect",
+          "target": "bean",
+          "check": {
+            "type": "equals",
+            "property": "color",
+            "value": "yellow"
+          },
+          "hint": "Look closely at the bean plant.",
+          "feedback": "The plant should have had no light for 28 days.",
+          "given": [
+            {
+              "target": "bean",
+              "check": {
+                "type": "range",
+                "property": "light",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "In a cave there is no light. Set it to 0, and look again."
+            },
+            {
+              "target": "bean",
+              "check": {
+                "type": "range",
+                "property": "water",
+                "min": 40,
+                "max": 40
+              },
+              "feedback": "The water should be 40 mL a day in both places. Set it back, and look again."
+            },
+            {
+              "target": "bean",
+              "check": {
+                "type": "range",
+                "property": "days",
+                "min": 28,
+                "max": 28
+              },
+              "feedback": "The days should be 28. Set them back, and look again."
+            }
+          ]
+        },
+        {
           "id": "sun-light",
-          "instruction": "Now a sunny field. Set the light to 12 hours a day, and compare. In which place does it do well? This is a model. A real bean plant would soon die in the dark.",
+          "instruction": "Now a sunny field. Set the light to 12 hours a day. Change nothing else.",
           "action": "set",
           "target": "bean",
           "check": {
@@ -142,6 +187,51 @@
           },
           "hint": "Set the light to 12.",
           "feedback": "The light should be 12 hours a day."
+        },
+        {
+          "id": "look-field",
+          "instruction": "Look closely again, and compare. In which place does the plant do well? This is a model. A real bean plant would soon die in the dark.",
+          "action": "inspect",
+          "target": "bean",
+          "check": {
+            "type": "equals",
+            "property": "color",
+            "value": "green"
+          },
+          "hint": "Look closely at the bean plant.",
+          "feedback": "The plant should have 12 hours of light a day.",
+          "given": [
+            {
+              "target": "bean",
+              "check": {
+                "type": "range",
+                "property": "light",
+                "min": 12,
+                "max": 12
+              },
+              "feedback": "The light should be 12 hours a day. Set it back, and look again."
+            },
+            {
+              "target": "bean",
+              "check": {
+                "type": "range",
+                "property": "water",
+                "min": 40,
+                "max": 40
+              },
+              "feedback": "The water should be 40 mL a day in both places. Set it back, and look again."
+            },
+            {
+              "target": "bean",
+              "check": {
+                "type": "range",
+                "property": "days",
+                "min": 28,
+                "max": 28
+              },
+              "feedback": "The days should be 28. Set them back, and look again."
+            }
+          ]
         }
       ]
     },

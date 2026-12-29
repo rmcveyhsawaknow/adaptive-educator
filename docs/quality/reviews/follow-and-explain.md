@@ -1,8 +1,8 @@
 # Review of Follow and explain
 
 - Verdict: passed
-- Fingerprint: b609080bdef70d06
-- Reviewed: 2026-12-28
+- Fingerprint: f9d9c807cb54c3f9
+- Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -38,3 +38,4 @@
 
 - None. Verdict after the recheck in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/220#issuecomment-8161031524).
 - 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
+- 2026-12-29: the lab "A manual and a model", a lesson step and a test task with the model of a sand filter. Everything that changed was read again, the new sources were opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/220#issuecomment-8173173841).

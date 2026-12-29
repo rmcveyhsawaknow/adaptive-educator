@@ -317,6 +317,30 @@ describe('the Fractions course', () => {
     expect(session.result).toBeTruthy()
   })
 
+  it('takes strip B before strip A, and does not point at the strip that closes the gap', async () => {
+    const { session, upTo, attempt } = await startLab('fractions', 'make-a-border')
+    upTo('place-a')
+    attempt('place-b')
+    expect(session.isDone('place-b')).toBe(true)
+    attempt('place-a')
+    expect(session.isDone('place-a')).toBe(true)
+    const last = content.labs.get('make-a-border')!.stages.flatMap(({ steps }) => steps)
+    expect(last.find(({ id }) => id === 'place-last')?.find).toBe(true)
+    attempt('place-last')
+    attempt('measure-border')
+    expect(session.result).toBeTruthy()
+  })
+
+  it('lets two thirds be covered before one half', async () => {
+    const { session, upTo, attempt } = await startLab('fractions', 'match-the-strips')
+    upTo('cover-one-half')
+    attempt('cover-two-thirds')
+    expect(session.isDone('cover-two-thirds')).toBe(true)
+    attempt('cover-one-half')
+    attempt('measure-gap')
+    expect(session.result).toBeTruthy()
+  })
+
   it('cannot be passed without any question on parts of different sizes', () => {
     const { items, passScore } = content.assessments.get('show-what-you-know')!
     const points = (some: typeof items) => some.reduce((sum, item) => sum + (item.points ?? 1), 0)
@@ -606,6 +630,33 @@ describe('the lab of Inside a story', () => {
   })
 })
 
+describe('the lab of Work with large numbers', () => {
+  const lab = () => startLab('work-with-large-numbers', 'plan-the-trip')
+
+  it('asks for one more bus when some people have no seat', async () => {
+    const { session, world, upTo, attempt } = await lab()
+    world.pointAt('seats')
+    world.set('seats', 'at', 576)
+    session.check()
+    expect(session.isDone('find-seats')).toBe(false)
+    upTo('put-buses')
+    attempt('put-buses')
+    expect(session.isDone('put-buses')).toBe(true)
+  })
+
+  it('sends back the row of a learner who forgot that the 1 stands for 10', async () => {
+    const { session, upTo, act, attempt } = await lab()
+    upTo('row-ones')
+    act('sheet', 'place', 'row-385')
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/1 worth/) })
+    act('row-385', 'pick-up')
+    attempt('row-tens')
+    attempt('row-ones')
+    expect(session.isDone('row-tens')).toBe(true)
+    expect(session.isDone('row-ones')).toBe(true)
+  })
+})
+
 describe('the lab of Multiply and share fractions', () => {
   /** Lays the first strips of one kind on another strip. */
   const lay = (
@@ -635,6 +686,23 @@ describe('the lab of Multiply and share fractions', () => {
     expect(session.isDone('milk-half')).toBe(true)
     lay(act, 3, 'fourths', 'cup')
     expect(session.isDone('oats-three')).toBe(true)
+  })
+
+  it('does not end while a strip too many lies on the cup', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('multiply-fractions', 'change-the-recipe')
+    upTo('look-at-cup')
+    act('cup', 'place', 'sixths')
+    attempt('look-at-cup')
+    expect(session.isDone('look-at-cup')).toBe(false)
+    act('sixths', 'pick-up')
+    world.perform('put-back:sixths')
+    act('five-twelfths-2', 'pick-up')
+    world.perform('put-back:five-twelfths-2')
+    attempt('look-at-cup')
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/milk strip/) })
+    act('milk', 'place', 'five-twelfths-2')
+    attempt('look-at-cup')
+    expect(session.result).toBeTruthy()
   })
 
   it('speaks about the job the strip was laid on, and lets the learner go on', async () => {
@@ -891,6 +959,57 @@ describe('the lab of Factors, patterns and order', () => {
     expect(session.isDone('tower-1')).toBe(false)
     for (const id of ['tower-1', 'tower-2', 'tower-3', 'tower-4']) attempt(id)
     expect(session.isDone('tower-4')).toBe(true)
+  })
+})
+
+describe('the lab of Equal groups', () => {
+  it('sees a button that was moved to another box afterward', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('equal-groups', 'pack-the-boxes')
+    upTo('look-boxes')
+    const button = world.things.find(({ id }) => {
+      const place = world.placeOf(id)
+      return place.at === 'on' && place.id === 'box-2'
+    })!.id
+    act(button, 'pick-up')
+    act('box-3', 'place', button)
+    act('box-3', 'inspect')
+    expect(session.isDone('look-boxes')).toBe(false)
+    expect(session.feedback?.kind).toBe('miss')
+    act(button, 'pick-up')
+    act('box-2', 'place', button)
+    attempt('look-boxes')
+    expect(session.isDone('look-boxes')).toBe(true)
+  })
+})
+
+describe('the lab of Shapes around us', () => {
+  it('takes the cube as a solid shape, and not as a flat one', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('shapes-around-us', 'the-shape-table')
+    upTo('sort-triangle')
+    act('cube', 'pick-up')
+    act('flat-tray', 'place', 'cube')
+    expect(session.feedback).toMatchObject({ kind: 'miss' })
+    expect(session.isDone('sort-cube')).toBe(false)
+    act('cube', 'pick-up')
+    act('solid-tray', 'place', 'cube')
+    expect(session.isDone('sort-cube')).toBe(true)
+    for (const shape of ['triangle', 'cone', 'circle', 'cylinder', 'hexagon', 'sphere'])
+      attempt(`sort-${shape}`)
+    expect(world.placeOf('cube')).toMatchObject({ at: 'on', id: 'solid-tray' })
+    attempt('cover-strip')
+    expect(session.result).toBeTruthy()
+  })
+})
+
+describe('the lab of My place', () => {
+  it('takes the trees and the rain garden in the park as right', async () => {
+    for (const part of ['street-park', 'street-trees', 'street-rain-garden']) {
+      const { session, act } = await startLab('my-place', 'map-a-town')
+      act('street-river', 'inspect')
+      expect(session.isDone('find-park')).toBe(false)
+      act(part, 'inspect')
+      expect(session.isDone('find-park'), part).toBe(true)
+    }
   })
 })
 
@@ -1902,5 +2021,24 @@ describe('labs that look at the result after a setting', () => {
     endAt('p-newyork')
     attempt('t-read')
     expect(session.isDone('t-read')).toBe(true)
+  })
+
+  it('sends a learner back who changed the water between the cave and the field', async () => {
+    const lab = await startLab('living-things-work', 'leaf-and-meadow')
+    const { session, world, upTo, attempt } = lab
+    upTo('look-cave')
+    world.set('bean', 'light', 6)
+    attempt('look-cave')
+    expect(session.isDone('look-cave')).toBe(false)
+    world.set('bean', 'light', 0)
+    attempt('look-cave')
+    expect(session.isDone('look-cave')).toBe(true)
+    attempt('sun-light')
+    world.set('bean', 'water', 60)
+    attempt('look-field')
+    expect(session.isDone('look-field')).toBe(false)
+    world.set('bean', 'water', 40)
+    attempt('look-field')
+    expect(session.isDone('look-field')).toBe(true)
   })
 })

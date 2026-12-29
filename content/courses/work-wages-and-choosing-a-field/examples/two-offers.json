@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "two-offers",
+  "title": "What is a job offer in another city worth?",
+  "industry": "it-software",
+  "skills": ["social-studies.economics.labor-markets"],
+  "scenario": "A software tester earns \\$75,000 at home. A company in another city offers \\$90,000.",
+  "input": {
+    "ask": "How much more does life cost in the other city?",
+    "options": [
+      {
+        "label": "the same",
+        "result": 90000,
+        "familiar": 90000,
+        "says": "With equal prices, the numbers can be compared as they are."
+      },
+      {
+        "label": "10% more",
+        "result": 81818,
+        "familiar": 90000,
+        "says": "The offer still buys more than the pay at home."
+      },
+      {
+        "label": "20% more",
+        "result": 75000,
+        "familiar": 90000,
+        "says": "Now the offer buys just as much as the pay at home."
+      },
+      {
+        "label": "35% more",
+        "result": 66667,
+        "familiar": 90000,
+        "says": "The higher number buys less. A move would be a cut in pay."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Worth at the prices at home",
+    "unit": "$"
+  },
+  "method": {
+    "name": "Divide by the cost of living",
+    "about": "90,000 ÷ the prices compared with home."
+  },
+  "familiar": {
+    "name": "Take the number as it is",
+    "about": "90,000."
+  },
+  "leavesOut": [
+    "People spend their money on different things, so prices hit them differently.",
+    "Taxes differ from place to place.",
+    "Friends, family and the chance to learn have no price here."
+  ],
+  "numbers": "made-up"
+}

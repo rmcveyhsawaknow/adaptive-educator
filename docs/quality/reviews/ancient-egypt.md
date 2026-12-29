@@ -1,8 +1,8 @@
 # Review of Ancient Egypt
 
 - Verdict: passed
-- Fingerprint: 9bdc342f307bc1a7
-- Reviewed: 2026-12-27
+- Fingerprint: 671485d724ebdab9
+- Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -37,3 +37,4 @@
 ## Later changes
 
 - 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
+- 2026-12-29: steps in a lesson, the lab and the test with the model of the Great Pyramid, and new sources in place of OpenStax. Everything that changed was read again, the new sources were opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/51#issuecomment-8173296840).

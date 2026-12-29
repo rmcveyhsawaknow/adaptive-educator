@@ -1,13 +1,51 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "trade-check",
-  "minutes": 20,
+  "minutes": 21,
   "title": "Show what you can do",
-  "summary": "Eighteen questions about choices, money, trade, taxes and interest.",
+  "summary": "Nineteen questions about choices, money, trade, taxes and interest.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "cost-benefit",
+      "title": "Choices",
+      "domains": ["social-studies.economics.cost-benefit"],
+      "floor": 0.15
+    },
+    {
+      "id": "money",
+      "title": "What money does",
+      "domains": ["social-studies.economics.money"],
+      "floor": 0.25
+    },
+    {
+      "id": "perspectives-then",
+      "title": "Two ways to see it",
+      "domains": ["social-studies.history.perspectives-then"],
+      "floor": 0.25
+    },
+    {
+      "id": "specialize-trade",
+      "title": "Work and trade",
+      "domains": ["social-studies.economics.specialize-trade"],
+      "floor": 0.25
+    },
+    {
+      "id": "public-services",
+      "title": "Paid together",
+      "domains": ["social-studies.economics.public-services"],
+      "floor": 0.25
+    },
+    {
+      "id": "interest",
+      "title": "Interest",
+      "domains": ["social-studies.economics.interest"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-oc",
@@ -70,6 +108,41 @@
       ],
       "explanation": "The beans are something good that they get.",
       "difficulty": -1.1
+    },
+    {
+      "id": "check-dog-costs",
+      "type": "multi",
+      "skills": ["social-studies.economics.cost-benefit"],
+      "prompt": "A family thinks about getting a dog. Which ones are *costs*? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The dog needs food each week."
+        },
+        {
+          "id": "b",
+          "text": "The children have a friend to play with.",
+          "feedback": "That is something good. So it is a benefit."
+        },
+        {
+          "id": "c",
+          "text": "Someone has to walk the dog each morning."
+        },
+        {
+          "id": "d",
+          "text": "The family gets out into the fresh air more often.",
+          "feedback": "That is something good. So it is a benefit."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What does the family give? Money is not the only cost.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The food costs money, and the walks cost time. The other two are benefits.",
+      "difficulty": -0.7
     },
     {
       "id": "check-weigh",

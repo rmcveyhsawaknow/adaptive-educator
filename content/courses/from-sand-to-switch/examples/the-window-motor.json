@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-window-motor",
+  "title": "A switch for the window of a car",
+  "industry": "automotive",
+  "skills": ["engineering.electrical.semiconductors"],
+  "scenario": "The motor of a car window needs 12 A. A chip should switch it. The space in the door is tight, and nothing cools the switch but a bit of copper on the board. It can carry away 2 W.",
+  "input": {
+    "ask": "Which switch do you take?",
+    "options": [
+      {
+        "label": "Bipolar transistor, 0.3 V when on",
+        "result": 3.6,
+        "familiar": 3.6,
+        "says": "It gets too hot in the closed door."
+      },
+      {
+        "label": "MOSFET with 0.005 Ω",
+        "result": 0.72,
+        "familiar": 3.6,
+        "says": "It stays cool, and the chip can drive it with almost no current."
+      },
+      {
+        "label": "MOSFET with 0.03 Ω",
+        "result": 4.32,
+        "familiar": 3.6,
+        "says": "It has the lowest price, and gets the hottest."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Heat in the switch",
+    "unit": "W"
+  },
+  "method": {
+    "name": "Work out the heat",
+    "about": "Use voltage times current for the bipolar one, and the current squared times the resistance for the others."
+  },
+  "familiar": {
+    "name": "One rule for all",
+    "about": "Take 0.3 V for every switch that is on. Then all three seem to be the same, and the price decides."
+  },
+  "leavesOut": [
+    "For a small lamp of 0.1 A, all three stay cool, and the cheapest is right.",
+    "When the motor starts, it takes several times as much current for a moment.",
+    "A blocked window needs a limit for the current as well."
+  ],
+  "numbers": "made-up"
+}

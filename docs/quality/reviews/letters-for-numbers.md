@@ -1,6 +1,6 @@
 # Review of Letters for numbers
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: c8c7fe9b9e802f80
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
@@ -9,7 +9,7 @@
 ## Points
 
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. The MacTutor page on al-Khwarizmi was read. The four OpenStax links were not opened, because OpenStax does not allow use with AI. Their facts were checked with Illustrative Mathematics Grade 6 Unit 6 and Grade 7 Unit 6, and Math is Fun (definitions, solving inequalities) instead. Please change the links to those pages when the course is next edited. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/262#issuecomment-8168950080)
-- [x] Every answer, wrong option, number and lab range was worked out again
+- [ ] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. 6.EE.A.1 to 6.EE.C.9, 7.EE.A.1, 7.EE.A.2, 7.EE.B.3 and 7.EE.B.4
 - [x] Reading level, text length and new words fit the age band. Grade 0.1 to 2.6 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
@@ -34,4 +34,4 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
+- 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#983](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/983). They have to be fixed and checked before the course can pass again.

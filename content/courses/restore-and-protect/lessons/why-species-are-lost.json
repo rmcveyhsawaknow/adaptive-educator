@@ -1,0 +1,274 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "why-species-are-lost",
+  "title": "Why species are lost",
+  "summary": "Name the five main causes, and estimate what a loss of land means for species.",
+  "skills": ["science.ecology.species-loss"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "417 pairs",
+      "body": "In 1963, only 417 pairs of bald eagles were known to nest in the United States outside Alaska and Hawaii. By 2018 and 2019, there were more than 71,400. The eagle had been almost gone, and it came back. What had nearly wiped it out? And why do other species not come back?",
+      "sources": ["eagle"]
+    },
+    {
+      "id": "k",
+      "type": "text",
+      "title": "Five causes",
+      "body": "A large United Nations report from 2019 names five direct causes of the loss of nature. They are listed by how much harm they do worldwide:\n\n1. **Changes in the use of land and sea**, such as fields where forest was\n2. **Taking too much**: hunting, fishing, logging\n3. **Climate change**\n4. **Pollution**\n5. **Invasive species**, which people have brought from elsewhere\n\nThe report estimates that about one million species are threatened. At least 680 kinds of animals with a backbone have died out since the year 1500 or so.",
+      "sources": ["ipbes"]
+    },
+    {
+      "id": "eagle-why",
+      "type": "text",
+      "title": "What saved the eagle",
+      "body": "For the eagle, several causes came together: people shot it, places to nest were lost, and a poison against insects, DDT, got into its food. With DDT in the body, the birds could not make strong eggshells. Then DDT was banned, the eagle was protected by law, and many people helped. This is the most important lesson of this course: *find the cause, and stop it*.",
+      "sources": ["eagle", "eagle-species"]
+    },
+    {
+      "id": "area",
+      "type": "image",
+      "title": "Less land, fewer species",
+      "image": {
+        "src": "media/area.svg",
+        "alt": "Curve of species that remain against land that is left, both in percent. From 100% it falls slowly to 80% at 40% of the land, then steeply to 50% at 6%."
+      },
+      "body": "How many species does a place lose when it shrinks? Large areas hold more species than small ones. Ecologists often use this rule:\n\n*share of species that remains = (share of land that is left)^z*\n\nThe number z is often between 0.15 and 0.35. Here it is 0.25. The first losses of land seem to cost little. Then the curve drops.",
+      "sources": ["msu-area"]
+    },
+    {
+      "id": "care",
+      "type": "text",
+      "title": "A rough rule",
+      "body": "Be careful with this rule. It says nothing about *when* the species go, or *which* ones. Some hold on for decades in a place that is too small for them. And one much-discussed study says that the rule predicts too many extinctions. Its authors still call the loss of habitat a real and growing threat. So use the rule for a rough comparison, and never as a count.",
+      "sources": ["he-hubbell"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A region has lost 60% of its forest. How many of its 500 kinds of forest plants may remain in the long run, with z = 0.25?",
+      "work": [
+        "Land that is left: 40%, or 0.4.",
+        "0.4 to the power of 0.25 is 0.795. (Take the square root of 0.4 twice: 0.632, then 0.795.)",
+        "500 × 0.795 = 398."
+      ],
+      "answer": "About 400 kinds may remain. So about 100 may be lost, although 40% of the forest is still there."
+    },
+    {
+      "id": "try-area",
+      "type": "check",
+      "title": "How many remain?",
+      "item": {
+        "id": "area-half",
+        "type": "numeric",
+        "skills": ["science.ecology.species-loss"],
+        "prompt": "Only one sixteenth of a prairie is left. It once had 240 kinds of plants. How many may remain in the long run, with z = 0.25? Take the square root twice.",
+        "answer": 120,
+        "unit": "kinds",
+        "hints": [
+          {
+            "text": "What is the square root of 1/16? And the square root of that?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The square root of 1/16 is 1/4, and the square root of 1/4 is 1/2. 240 ÷ 2 = 120.",
+        "difficulty": 2.9,
+        "sources": ["msu-area"],
+        "mistakes": [
+          {
+            "answer": 15,
+            "feedback": "This would be true if species fell as fast as the land."
+          },
+          {
+            "answer": 60,
+            "feedback": "Take the square root once more."
+          },
+          {
+            "answer": 225,
+            "feedback": "This takes away one sixteenth. What is *left* is one sixteenth."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "first-cause",
+          "type": "choice",
+          "skills": ["science.ecology.species-loss"],
+          "prompt": "Which cause does the most harm to nature worldwide?",
+          "options": [
+            {
+              "id": "a",
+              "text": "invasive species that people have brought in",
+              "feedback": "They come fifth worldwide, although they can be the worst of all on an island."
+            },
+            {
+              "id": "b",
+              "text": "pollution of air and water",
+              "feedback": "It comes fourth."
+            },
+            {
+              "id": "c",
+              "text": "changes in the use of land"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What takes the whole home away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Where forest becomes a field, nearly all of its species lose their home at once.",
+          "difficulty": 2.4,
+          "sources": ["ipbes"]
+        },
+        {
+          "id": "area-why",
+          "type": "choice",
+          "skills": ["science.ecology.species-loss"],
+          "prompt": "Two forests of the same size are left in two regions. In region A this is half of the old forest, in region B a tenth. Where do you expect more losses still to come?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in region B, because it once held more species"
+            },
+            {
+              "id": "b",
+              "text": "in region A, because it lost its forest later",
+              "feedback": "Nothing was said about when."
+            },
+            {
+              "id": "c",
+              "text": "in both the same, because the forests are now equal",
+              "feedback": "They did not start equal."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one had more land, and so more species, before?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "B kept a small part of a large forest. Many of its species may not last in so small a place.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "try-cause",
+      "type": "check",
+      "title": "Find the cause",
+      "item": {
+        "id": "match-cause",
+        "type": "match",
+        "skills": ["science.ecology.species-loss"],
+        "prompt": "Match each case with its cause.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "a port is dredged where seagrass grew",
+            "right": "use of land and sea"
+          },
+          {
+            "id": "p2",
+            "left": "more cod is caught than grows back",
+            "right": "taking too much"
+          },
+          {
+            "id": "p3",
+            "left": "a snake from a cargo ship eats the birds of an island",
+            "right": "invasive species"
+          },
+          {
+            "id": "p4",
+            "left": "fertilizer turns a lake green",
+            "right": "pollution"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What did people do in each case?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In real places, two or more often act together.",
+        "difficulty": 2.4
+      },
+      "others": [
+        {
+          "id": "eagle-cause",
+          "type": "choice",
+          "skills": ["science.ecology.species-loss"],
+          "prompt": "Which step helped the bald eagle directly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "breeding eagles in zoos for show",
+              "feedback": "This alone brings none into the wild."
+            },
+            {
+              "id": "b",
+              "text": "banning the poison that thinned its eggshells"
+            },
+            {
+              "id": "c",
+              "text": "letting its rivals be hunted",
+              "feedback": "Rivals were not the cause."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What had harmed its eggs?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The cause was found and stopped.",
+          "difficulty": 2.4,
+          "sources": ["eagle-species"]
+        },
+        {
+          "id": "many-causes",
+          "type": "choice",
+          "skills": ["science.ecology.species-loss"],
+          "prompt": "A frog declines. Its ponds dry up more often, a new fungus kills adults, and a road crosses its path. A town pays for a tunnel under the road. After five years, the frogs still decline. What is the best next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "build a second tunnel beside the first one",
+              "feedback": "The road may be the smallest of the causes."
+            },
+            {
+              "id": "b",
+              "text": "stop, because the frogs cannot be helped",
+              "feedback": "Two causes have not been touched."
+            },
+            {
+              "id": "c",
+              "text": "find out which cause kills the most frogs"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Was the road really the main cause?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Money helps most where the largest loss is.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Small and cut off”. Two forests can have the same area, and one of them can still be far worse."
+    }
+  ]
+}

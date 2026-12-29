@@ -1,13 +1,39 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "living-check",
-  "minutes": 23,
+  "minutes": 24,
   "title": "Show what you can do",
-  "summary": "Seventeen questions about life cycles, habitats, body parts and food webs.",
+  "summary": "Eighteen questions about life cycles, habitats, body parts and food webs.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "life-cycles",
+      "title": "Life cycles",
+      "domains": ["science.life.life-cycles"],
+      "floor": 0.15
+    },
+    {
+      "id": "habitats",
+      "title": "Places to live",
+      "domains": ["science.life.habitats"],
+      "floor": 0.15
+    },
+    {
+      "id": "body-structures",
+      "title": "Parts of bodies",
+      "domains": ["science.life.body-structures"],
+      "floor": 0.15
+    },
+    {
+      "id": "food-webs",
+      "title": "Food webs",
+      "domains": ["science.life.food-webs"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-mouse",
@@ -394,7 +420,7 @@
       "explanation": "Root hairs are fine, and there are many of them. So the roots touch more soil and can take in more water. After that, the water goes through the roots to the stem.",
       "difficulty": -0.1,
       "points": 3,
-      "sources": ["os-roots", "os-water"],
+      "sources": ["ncsu-botany", "stem-tubes"],
       "goal": "Cut the plant open. Look closely at the part that helps the roots to take in more water. Then set the step in which the water is in the roots, on its way to the stem.",
       "materials": [
         {
@@ -483,6 +509,41 @@
       ],
       "explanation": "Two arrows go to the hawk. They start at the robin and at the mouse.",
       "difficulty": -0.5
+    },
+    {
+      "id": "check-dry-meadow",
+      "type": "multi",
+      "skills": ["science.life.food-webs"],
+      "prompt": "There is no rain for a long time, and the grass in a meadow dies. Which animals will soon have less to eat *because of that*? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "the grasshoppers, which eat the grass"
+        },
+        {
+          "id": "b",
+          "text": "the frogs, which eat the grasshoppers"
+        },
+        {
+          "id": "c",
+          "text": "the fish in a lake far away",
+          "feedback": "They get no food from this meadow."
+        },
+        {
+          "id": "d",
+          "text": "the owls that hunt in another forest",
+          "feedback": "Their food does not come from this meadow."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Follow the food, one step at a time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without grass there are fewer grasshoppers. Then the frogs find less food, too.",
+      "difficulty": -0.3
     },
     {
       "id": "check-path",

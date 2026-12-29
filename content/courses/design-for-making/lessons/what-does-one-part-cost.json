@@ -1,0 +1,377 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-does-one-part-cost",
+  "title": "What does one part cost?",
+  "summary": "Split the cost of a part, and find the number of parts at which another way gets cheaper.",
+  "skills": ["engineering.mechanical.cost-tolerance"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 23,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-shape",
+        "type": "choice",
+        "skills": ["engineering.mechanical.processes"],
+        "prompt": "A drawing for a sand casting shows a thick lump between two thin walls. What will go wrong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The lump cools last, and gets a hole or a crack."
+          },
+          {
+            "id": "b",
+            "text": "The lump cools first, and blocks the way.",
+            "feedback": "Thick metal holds its heat longer."
+          },
+          {
+            "id": "c",
+            "text": "The pattern cannot be pulled out of the sand any more.",
+            "feedback": "This depends on the sides, and not on the lump."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What cools last?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The walls are solid already when the lump shrinks. Nothing can flow in to fill it.",
+        "difficulty": 3.2,
+        "sources": ["walls"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "How many do you want?",
+      "body": "“What does this part cost?” asks your boss. The only right answer is a question: “How many do you want?” The first one may cost 2,000 dollars, and the next one 3. How can that be?"
+    },
+    {
+      "id": "unit-cost",
+      "type": "math",
+      "title": "Share the mold",
+      "tex": "c = \\frac{F}{N} + V",
+      "spoken": "c equals F over N, plus V.",
+      "body": "Some costs come once: the mold, the program for the machine, the day on which all is set up. Together they are the **fixed cost** $F$. Others come again with each part: metal, machine time and work. They are the **variable cost** $V$. If you make $N$ parts, they share the fixed cost.",
+      "sources": ["cost"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A mold costs 6,000 dollars. Each part then needs 3 dollars of metal and work. What does one part cost, if you make 100, and if you make 10,000?",
+      "work": [
+        "100 parts: $6{,}000 \\div 100 + 3 = 63$.",
+        "10,000 parts: $6{,}000 \\div 10{,}000 + 3 = 3.60$."
+      ],
+      "answer": "63 dollars, or 3.60 dollars. It is the same part."
+    },
+    {
+      "id": "try-unit",
+      "type": "check",
+      "title": "What does one cost?",
+      "item": {
+        "id": "unit-gear",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.cost-tolerance"],
+        "prompt": "To set up a machine for a gear costs 1,800 dollars. Each gear then costs 15 dollars. You need 150 gears. What does one gear cost, in dollars?",
+        "answer": 27,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "Share the 1,800 dollars first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$1{,}800 \\div 150 = 12$, and 15 dollars more for each gear.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "This is only the share of the set-up."
+          },
+          {
+            "answer": 15,
+            "feedback": "You left out the set-up."
+          },
+          {
+            "answer": 4050,
+            "feedback": "This is the cost of all 150 gears."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "unit-easy",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.cost-tolerance"],
+          "prompt": "A stamp costs 500 dollars. Each lid costs 3 dollars in metal. You make 100 lids. What does one lid cost, in dollars?",
+          "answer": 8,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "How much of the stamp does each lid carry?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$500 \\div 100 + 3 = 8$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "Add the metal."
+            },
+            {
+              "answer": 3,
+              "feedback": "The stamp must be paid, too."
+            }
+          ]
+        },
+        {
+          "id": "unit-target",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.cost-tolerance"],
+          "prompt": "A customer orders 250 clips and pays 10 dollars for each. The tools cost 1,500 dollars. How much may each clip cost you in metal and work, in dollars, so that you lose nothing?",
+          "answer": 4,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "How much of the 10 dollars pays for the tools?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$1{,}500 \\div 250 = 6$. $10 - 6 = 4$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "This is the share of the tools."
+            },
+            {
+              "answer": 16,
+              "feedback": "Take the share of the tools away. Do not add it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lines-pic",
+      "type": "image",
+      "title": "Where the lines cross",
+      "image": {
+        "src": "media/two-costs.svg",
+        "alt": "Total cost against the number of parts. The jet starts at 0 and climbs steeply. The press starts at 5,000 dollars and climbs slowly. They cross at 2,778 parts."
+      },
+      "body": "Here is an example from a lecture at the Massachusetts Institute of Technology. You can cut a part with a water jet for 2.20 dollars each. Or you buy a tool for 5,000 dollars. A press then pushes hot metal through it, for 0.40 dollars each. This is called *extrusion*. Where the two lines cross is the **break-even** point.",
+      "sources": ["cost"]
+    },
+    {
+      "id": "break-even",
+      "type": "math",
+      "title": "The break-even point",
+      "tex": "N = \\frac{F_2 - F_1}{V_1 - V_2}",
+      "spoken": "N equals F 2 minus F 1, over V 1 minus V 2.",
+      "body": "At this number, both ways cost the same. Below it, take the way with the small fixed cost. Above it, take the way with the small variable cost. For the picture, we get $5{,}000 \\div (2.20 - 0.40) = 2{,}778$ parts.",
+      "sources": ["cost"]
+    },
+    {
+      "id": "try-break",
+      "type": "check",
+      "title": "Find the break-even point",
+      "item": {
+        "id": "break-cast",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.cost-tolerance"],
+        "prompt": "You can cut a lever: 300 dollars to set up, and 35 dollars each. Or you cast it: 3,900 dollars for the pattern and the set-up, and 11 dollars each. At how many levers do both cost the same?",
+        "answer": 150,
+        "unit": "levers",
+        "hints": [
+          {
+            "text": "How much more do you pay at the start? How much do you save with each lever?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$(3{,}900 - 300) \\div (35 - 11) = 3{,}600 \\div 24 = 150$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 162.5,
+            "feedback": "Cutting has a set-up cost as well."
+          },
+          {
+            "answer": 163,
+            "feedback": "Cutting has a set-up cost as well."
+          },
+          {
+            "answer": 102.9,
+            "feedback": "Casting has a cost for each lever as well."
+          },
+          {
+            "answer": 103,
+            "feedback": "Casting has a cost for each lever as well."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "break-easy",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.cost-tolerance"],
+          "prompt": "Printing a cap costs 50 dollars each, with nothing to pay at the start. A mold costs 4,000 dollars, and then each cap costs 10 dollars. At how many caps do both cost the same?",
+          "answer": 100,
+          "unit": "caps",
+          "hints": [
+            {
+              "text": "You save 40 dollars with each cap.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$4{,}000 \\div (50 - 10) = 100$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 80,
+              "feedback": "Each cap from the mold costs 10 dollars, too."
+            },
+            {
+              "answer": 400,
+              "feedback": "You save 40 dollars with each cap, not 10."
+            }
+          ]
+        },
+        {
+          "id": "break-three",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.cost-tolerance"],
+          "prompt": "You need 40 pump covers. Printing costs 90 dollars each. Cutting costs 600 dollars to set up and 70 dollars each. Casting costs 4,000 dollars to set up and 15 dollars each. How much does one cover cost in the cheapest way, in dollars?",
+          "answer": 85,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Work out the cost of one cover for each of the three.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Printing: 90. Cutting: $600 \\div 40 + 70 = 85$. Casting: $4{,}000 \\div 40 + 15 = 115$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 90,
+              "feedback": "Cutting is a bit cheaper for 40."
+            },
+            {
+              "answer": 115,
+              "feedback": "Casting has too few covers to share its cost."
+            },
+            {
+              "answer": 70,
+              "feedback": "Add the share of the set-up."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "print-cost",
+      "type": "text",
+      "title": "And printing?",
+      "body": "And printing? It has hardly any fixed cost, so it wins when you need few parts. In one study, it was cheaper than a mold for casting under high pressure for fewer than 42 parts. The machine is the largest part of the bill, and in the same study the metal for a printed part cost about ten times as much. But a complicated shape costs hardly more than a plain one.",
+      "sources": ["printing"]
+    },
+    {
+      "id": "try-time",
+      "type": "check",
+      "title": "Time is money",
+      "item": {
+        "id": "time-shaft",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.cost-tolerance"],
+        "prompt": "A machine with its worker costs 90 dollars an hour. A shaft needs 20 minutes on it, and 14 dollars of steel. How large is its variable cost, in dollars?",
+        "answer": 44,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "What do 20 minutes cost?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "20 minutes are a third of an hour: 30 dollars. $30 + 14 = 44$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "Add the steel."
+          },
+          {
+            "answer": 104,
+            "feedback": "20 minutes are only a third of an hour."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "time-easy",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.cost-tolerance"],
+          "prompt": "A machine costs 60 dollars an hour. A pin needs 5 minutes. How many dollars of machine time is this?",
+          "answer": 5,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "What does one minute cost?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60 dollars an hour is 1 dollar a minute.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "5 minutes are a twelfth of an hour. Divide 60 by 12."
+            },
+            {
+              "answer": 300,
+              "feedback": "This is for 5 hours."
+            }
+          ]
+        },
+        {
+          "id": "time-turns",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.cost-tolerance"],
+          "prompt": "For a batch of 12 housings, a worker sets up the machine four times, for 45 minutes each time. The machine costs 80 dollars an hour. A new drawing needs only *one* set-up. How many dollars does this save for each housing?",
+          "answer": 15,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "How many set-ups fall away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Three set-ups less are 2.25 hours, or 180 dollars. $180 \\div 12 = 15$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "One set-up is still needed."
+            },
+            {
+              "answer": 180,
+              "feedback": "This is for all 12 housings."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Tight costs more”. The most expensive thing on a drawing may be a tiny number."
+    }
+  ]
+}
