@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { expect, it, vi } from 'vitest'
-import type { TaskStep } from '../../src/app/assessment/score'
+import type { TaskHazard, TaskStep } from '../../src/app/assessment/score'
 
 vi.mock('../../src/ui', () => ({
   el: (_tag: string, _attributes: object, ...children: unknown[]) => children.flat(9).join(' '),
@@ -25,4 +25,15 @@ it('names the critical steps that were missing, on the page and aloud', () => {
     'You need these steps',
   )
   expect(withCritical({}, screen)).toBe(screen)
+})
+
+it('names the dangers that decided', () => {
+  const dangers = [{ name: 'Sawing without safety glasses' }] as TaskHazard[]
+  const lead = 'You did not pass because of this danger:'
+  const both = withCritical({ dangers, critical: [step('A.')] }, screen)
+  expect(both.body).toEqual([
+    `${lead} Sawing without safety glasses`,
+    'You need this step to pass. It was missing or not safe: A.',
+  ])
+  expect(both.words).toContain(`Not there yet. ${lead} Sawing without safety glasses`)
 })

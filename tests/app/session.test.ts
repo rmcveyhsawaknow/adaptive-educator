@@ -98,6 +98,44 @@ it('is not passed without a critical step of a practical task, whatever the poin
   expect(finish(undefined, false).passed).toBe(true)
 })
 
+it('is not passed after a critical danger, also when the learner says that it is not learned yet', () => {
+  const [question] = assessment.items
+  const task = structuredClone(assessment.items.find(({ type }) => type === 'task')!) as Extract<
+    Item,
+    { type: 'task' }
+  >
+  const steps = task.stages.flatMap((stage) => stage.steps).map(({ id }) => id)
+  const rule = { type: 'require-before' as const, step: steps[0]!, before: steps[1]! }
+  const hazard = { id: 'bare', name: 'Bare eyes', severity: 'danger' as const, teaching: 'Glasses.', rule }
+  task.hazards = [
+    { ...hazard, critical: true },
+    { ...hazard, id: 'other' },
+  ]
+  const finish = (dangers: string[], notLearned = false) => {
+    const items = [{ ...question!, points: 9 }, task]
+    const { session, events } = start({ assessment: { ...assessment, passScore: 0.5, items }, tasks: true })
+    session.respond({ type: 'choice', picked: 'b' })
+    session.next()
+    session.respond({ type: 'task', passed: steps, dangers })
+    if (notLearned) session.sayNotLearned()
+    return { ...session.handIn(), completed: events.at(-1) }
+  }
+  expect(finish(['bare'])).toMatchObject({
+    passed: false,
+    dangers: [{ name: 'Bare eyes' }],
+    completed: { floorMissed: true },
+  })
+  expect(finish(['bare'], true)).toMatchObject({ passed: false, dangers: [{ id: 'bare' }] })
+  // What was dangerous in an earlier try is still known when the learner comes back to it.
+  const { session } = start({ tasks: true, assessment: { ...assessment, items: [task] } })
+  session.respond({ type: 'task', passed: steps, unsafe: [steps[1]!] })
+  session.sayNotLearned()
+  expect(session.answer.response).toEqual({ type: 'task', passed: [], unsafe: [steps[1]] })
+  // Only a hazard that is critical decides.
+  expect(finish(['other'])).toMatchObject({ passed: true })
+  expect(finish(['other']).dangers).toBeUndefined()
+})
+
 describe('a fixed assessment', () => {
   it('leaves practical tasks out unless they can be done here', () => {
     expect(start().session.total).toBe(6)
