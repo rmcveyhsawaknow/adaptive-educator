@@ -2031,7 +2031,8 @@ describe('the car of Find the fault', () => {
   it('stops hands on the battery without glasses, gloves or with the key on', async () => {
     const { session, world, upTo, act } = await lab()
     upTo('key-off')
-    world.perform(`put-back:${world.held}`)
+    act('glasses', 'place')
+    if (world.held) world.perform(`put-back:${world.held}`)
     // The brush stays on the board until the glasses are on
     expect(world.perform('pick-up:brush')).toMatchObject({ done: false, unsafe: true })
     act('glasses', 'wear')

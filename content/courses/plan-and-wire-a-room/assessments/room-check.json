@@ -8,6 +8,38 @@
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "plans",
+      "title": "Reading a floor plan",
+      "domains": ["practical.drawings.read-plan"],
+      "floor": 0.25
+    },
+    {
+      "id": "power",
+      "title": "Watts, amps and energy",
+      "domains": ["science.electricity.electric-power"],
+      "floor": 0.25
+    },
+    {
+      "id": "cables",
+      "title": "Cables and breakers",
+      "domains": ["practical.electrical.cables"],
+      "floor": 0.3
+    },
+    {
+      "id": "diagrams",
+      "title": "Reading a wiring diagram",
+      "domains": ["practical.drawings.schematic"],
+      "floor": 0.25
+    },
+    {
+      "id": "make-dead",
+      "title": "Making a circuit dead",
+      "domains": ["practical.safety.lockout"],
+      "floor": 0.2
+    }
+  ],
   "items": [
     {
       "id": "check-dash",
@@ -527,7 +559,7 @@
       "id": "check-noground",
       "type": "choice",
       "skills": ["practical.electrical.devices"],
-      "prompt": "An outlet shows 120 volts from hot to neutral, and 0 volts from hot to ground. A lamp works in it. What do you write in your report?",
+      "prompt": "An outlet shows 120 volts from hot to neutral, 0 volts from hot to ground, and 0 volts from neutral to ground. A lamp works in it. What do you write in your report?",
       "options": [
         {
           "id": "a",
@@ -551,7 +583,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Hot to ground should be about 120 volts as well.",
+      "explanation": "One of the two slots is live. With a good ground, it would show 120 volts to ground. Neither slot does, so the ground is open.",
       "difficulty": 2,
       "sources": ["fluke-outlets"]
     },
@@ -596,7 +628,7 @@
       "difficulty": 2.5,
       "points": 10,
       "sources": ["cfr-333", "fluke-isolation", "fluke-outlets"],
-      "goal": "Two outlets for a workbench, a left one and a right one. Both always have power, and both have a ground. Work as safely as on a real circuit. Measure the left one from hot to neutral, and the right one from hot to ground. Leave the board dead, and prove it.",
+      "goal": "Two outlets for a workbench, a left one and a right one. Both always have power, and both have a ground. Work as safely as on a real circuit. Use the meter twice at each outlet: first read hot to neutral, then hot to ground. Leave the board dead, and prove it.",
       "materials": [
         {
           "id": "board",
@@ -744,7 +776,8 @@
                 "property": "hot-to",
                 "value": "brass"
               },
-              "feedback": "Hot belongs on the brass screw."
+              "feedback": "Hot belongs on the brass screw.",
+              "stays": true
             },
             {
               "id": "left-outlet-neutral",
@@ -756,7 +789,8 @@
                 "property": "neutral-to",
                 "value": "silver"
               },
-              "feedback": "Neutral belongs on the silver screw."
+              "feedback": "Neutral belongs on the silver screw.",
+              "stays": true
             },
             {
               "id": "left-outlet-ground",
@@ -768,7 +802,8 @@
                 "property": "ground-to",
                 "value": "green"
               },
-              "feedback": "Ground belongs on the green screw."
+              "feedback": "Ground belongs on the green screw.",
+              "stays": true
             },
             {
               "id": "connect-right",
@@ -790,7 +825,8 @@
                 "property": "hot-to",
                 "value": "brass"
               },
-              "feedback": "Hot belongs on the brass screw."
+              "feedback": "Hot belongs on the brass screw.",
+              "stays": true
             },
             {
               "id": "right-outlet-neutral",
@@ -802,7 +838,8 @@
                 "property": "neutral-to",
                 "value": "silver"
               },
-              "feedback": "Neutral belongs on the silver screw."
+              "feedback": "Neutral belongs on the silver screw.",
+              "stays": true
             },
             {
               "id": "right-outlet-ground",
@@ -814,7 +851,8 @@
                 "property": "ground-to",
                 "value": "green"
               },
-              "feedback": "Ground belongs on the green screw."
+              "feedback": "Ground belongs on the green screw.",
+              "stays": true
             },
             {
               "id": "tight",
@@ -873,7 +911,37 @@
               "feedback": "It should be about 120 volts."
             },
             {
+              "id": "left-ground",
+              "instruction": "Measure the left outlet from hot to ground.",
+              "action": "measure",
+              "target": "left-outlet",
+              "with": "meter",
+              "check": {
+                "type": "range",
+                "property": "voltage-to-ground",
+                "min": 110,
+                "max": 130,
+                "unit": "V"
+              },
+              "feedback": "Measure this outlet a second time, and read hot to ground. It should be about 120 volts."
+            },
+            {
               "id": "right-volts",
+              "instruction": "Measure the right outlet from hot to neutral.",
+              "action": "measure",
+              "target": "right-outlet",
+              "with": "meter",
+              "check": {
+                "type": "range",
+                "property": "voltage",
+                "min": 110,
+                "max": 130,
+                "unit": "V"
+              },
+              "feedback": "It should be about 120 volts."
+            },
+            {
+              "id": "right-ground",
               "instruction": "Measure the right outlet from hot to ground.",
               "action": "measure",
               "target": "right-outlet",
@@ -885,7 +953,7 @@
                 "max": 130,
                 "unit": "V"
               },
-              "feedback": "It should be about 120 volts."
+              "feedback": "Measure this outlet a second time, and read hot to ground. It should be about 120 volts."
             },
             {
               "id": "kill",
@@ -927,7 +995,18 @@
                 "max": 130,
                 "unit": "V"
               },
-              "feedback": "The meter should show about 120 volts."
+              "feedback": "Test the meter last, with the breaker off. It should show about 120 volts at the test outlet.",
+              "given": [
+                {
+                  "target": "panel",
+                  "check": {
+                    "type": "equals",
+                    "property": "on",
+                    "value": false
+                  },
+                  "feedback": "The breaker is on, so the board is live again. Switch it off, and prove the board dead once more."
+                }
+              ]
             }
           ]
         }
@@ -966,6 +1045,30 @@
             "type": "require-before",
             "step": "glasses-on",
             "before": "left-volts"
+          },
+          "sources": ["cfr-335"]
+        },
+        {
+          "id": "bare-eyes-4",
+          "name": "Near live parts without safety glasses",
+          "severity": "danger",
+          "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before you measure, and keep them on until the board is dead.",
+          "rule": {
+            "type": "require-before",
+            "step": "glasses-on",
+            "before": "right-volts"
+          },
+          "sources": ["cfr-335"]
+        },
+        {
+          "id": "bare-eyes-5",
+          "name": "Near live parts without safety glasses",
+          "severity": "danger",
+          "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before you measure, and keep them on until the board is dead.",
+          "rule": {
+            "type": "require-before",
+            "step": "glasses-on",
+            "before": "prove-dead"
           },
           "sources": ["cfr-335"]
         },
@@ -1098,6 +1201,102 @@
             "type": "require-before",
             "step": "prove-dead",
             "before": "tight"
+          },
+          "sources": ["cfr-333"]
+        },
+        {
+          "id": "no-lock-6",
+          "name": "Working without your lock on the breaker",
+          "severity": "danger",
+          "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+          "rule": {
+            "type": "require-before",
+            "step": "lock-on",
+            "before": "left-outlet-neutral"
+          },
+          "sources": ["cfr-333", "osha-group"]
+        },
+        {
+          "id": "not-dead-6",
+          "name": "Working on a board that nobody tested",
+          "severity": "danger",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "rule": {
+            "type": "require-before",
+            "step": "prove-dead",
+            "before": "left-outlet-neutral"
+          },
+          "sources": ["cfr-333"]
+        },
+        {
+          "id": "no-lock-7",
+          "name": "Working without your lock on the breaker",
+          "severity": "danger",
+          "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+          "rule": {
+            "type": "require-before",
+            "step": "lock-on",
+            "before": "left-outlet-ground"
+          },
+          "sources": ["cfr-333", "osha-group"]
+        },
+        {
+          "id": "not-dead-7",
+          "name": "Working on a board that nobody tested",
+          "severity": "danger",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "rule": {
+            "type": "require-before",
+            "step": "prove-dead",
+            "before": "left-outlet-ground"
+          },
+          "sources": ["cfr-333"]
+        },
+        {
+          "id": "no-lock-8",
+          "name": "Working without your lock on the breaker",
+          "severity": "danger",
+          "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+          "rule": {
+            "type": "require-before",
+            "step": "lock-on",
+            "before": "right-outlet-neutral"
+          },
+          "sources": ["cfr-333", "osha-group"]
+        },
+        {
+          "id": "not-dead-8",
+          "name": "Working on a board that nobody tested",
+          "severity": "danger",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "rule": {
+            "type": "require-before",
+            "step": "prove-dead",
+            "before": "right-outlet-neutral"
+          },
+          "sources": ["cfr-333"]
+        },
+        {
+          "id": "no-lock-9",
+          "name": "Working without your lock on the breaker",
+          "severity": "danger",
+          "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+          "rule": {
+            "type": "require-before",
+            "step": "lock-on",
+            "before": "right-outlet-ground"
+          },
+          "sources": ["cfr-333", "osha-group"]
+        },
+        {
+          "id": "not-dead-9",
+          "name": "Working on a board that nobody tested",
+          "severity": "danger",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "rule": {
+            "type": "require-before",
+            "step": "prove-dead",
+            "before": "right-outlet-ground"
           },
           "sources": ["cfr-333"]
         }

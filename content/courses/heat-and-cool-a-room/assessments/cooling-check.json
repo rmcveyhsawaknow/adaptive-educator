@@ -8,6 +8,44 @@
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "heat",
+      "title": "Heat on its way",
+      "domains": ["science.energy.heat-transfer"],
+      "floor": 0.25
+    },
+    {
+      "id": "states",
+      "title": "Boiling and pressure",
+      "domains": ["science.matter.states"],
+      "floor": 0.25
+    },
+    {
+      "id": "circuits",
+      "title": "Series and parallel",
+      "domains": ["science.electricity.series-parallel"],
+      "floor": 0.25
+    },
+    {
+      "id": "ladder",
+      "title": "Ladder diagrams",
+      "domains": ["practical.drawings.schematic"],
+      "floor": 0.25
+    },
+    {
+      "id": "lockout",
+      "title": "Making a machine safe",
+      "domains": ["practical.safety.lockout"],
+      "floor": 0.33
+    },
+    {
+      "id": "fault",
+      "title": "Finding the fault",
+      "domains": ["practical.tools.troubleshoot"],
+      "floor": 0.25
+    }
+  ],
   "items": [
     {
       "id": "check-block",
@@ -73,6 +111,42 @@
       "explanation": "Fins give a large surface to the air. The other two slow heat down.",
       "difficulty": 0.4,
       "sources": ["pnnl-heat"]
+    },
+    {
+      "id": "check-slow-heat",
+      "type": "multi",
+      "skills": ["science.energy.heat-transfer"],
+      "prompt": "Which changes *slow* the heat on its way through? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "thick foam around a pipe"
+        },
+        {
+          "id": "b",
+          "text": "metal fins on a pipe",
+          "feedback": "Fins give the heat a larger way out."
+        },
+        {
+          "id": "c",
+          "text": "still air between two panes of glass"
+        },
+        {
+          "id": "d",
+          "text": "a fan that blows on the pipe",
+          "feedback": "Moving air takes heat away faster."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Ask about each one: can the air near it move?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Air that cannot move carries heat badly. Foam and double windows both use this.",
+      "difficulty": 0.9,
+      "sources": ["doe-insulation"]
     },
     {
       "id": "check-pipe",
@@ -621,7 +695,7 @@
       "difficulty": 1.7,
       "points": 10,
       "sources": ["lowes", "epa-cert", "achr-coil", "achr-charge", "hphvac-pressure"],
-      "goal": "The room is at 80 °F, and it stays warm. The air filter is new. The numbers for this bench are:\n\n- *No fault:* 120 and 340 psi, air out at 60 °F.\n- *Dirty outdoor coil:* 135 and 460 psi, 66 °F.\n- *Full filter:* 95 and 300 psi, 52 °F.\n- *Low refrigerant:* 85 and 260 psi, 70 °F.\n\nOn this bench, you may use the gauges. On a real unit, only a certified technician may. There, you would also shut it down at the thermostat, lock the cut-off, and try to start it before you touch it.\n\nProtect yourself, and ask for 70 °F. Measure the air first, and then both pressures. Fix what a helper may fix, and stay safe. Look closely at the unit before you touch it. Then measure the pressures again. If the numbers now fit a fault that is not yours to fix, leave the outdoor unit without power for the technician.",
+      "goal": "The room is at 80 °F, and it stays warm. The air filter is new. The numbers for this bench are:\n\n- *No fault:* 120 and 340 psi, air out at 60 °F.\n- *Dirty outdoor coil:* 135 and 460 psi, 66 °F.\n- *Full filter:* 95 and 300 psi, 52 °F.\n- *Low refrigerant:* 85 and 260 psi, 70 °F.\n\nOn this bench, you may use the gauges. On a real unit, only a certified technician may. There, you would also shut it down at the thermostat, lock the cut-off, and try to start it before you touch it.\n\nProtect yourself, and ask for 70 °F. Measure the air first, and then both pressures. Fix what a helper may fix, and stay safe. Look closely at the unit before you touch it. Then measure the pressures again. If the numbers now fit a fault that is not yours to fix, leave the outdoor unit without power for the technician. Look closely at it once more, to be sure that it stands still.",
       "materials": [
         {
           "id": "outdoor-unit",
@@ -769,7 +843,19 @@
               "target": "outdoor-unit",
               "check": {
                 "type": "done"
-              }
+              },
+              "given": [
+                {
+                  "target": "power-box",
+                  "check": {
+                    "type": "equals",
+                    "property": "on",
+                    "value": false
+                  },
+                  "feedback": "The cut-off is on, and the fan of the outdoor unit can turn. Switch the cut-off off, and look again."
+                }
+              ],
+              "feedback": "First the cut-off, then a close look: does the fan stand still?"
             },
             {
               "id": "t-brush",
@@ -823,6 +909,27 @@
               "check": {
                 "type": "done"
               }
+            },
+            {
+              "id": "t-see-still",
+              "instruction": "Make sure that it stands still.",
+              "action": "inspect",
+              "target": "outdoor-unit",
+              "check": {
+                "type": "done"
+              },
+              "given": [
+                {
+                  "target": "power-box",
+                  "check": {
+                    "type": "equals",
+                    "property": "on",
+                    "value": false
+                  },
+                  "feedback": "The cut-off is on, and the fan of the outdoor unit can turn. Switch the cut-off off, and look again."
+                }
+              ],
+              "feedback": "At the end, the cut-off has to be off. Then look closely at the outdoor unit once more."
             }
           ]
         }

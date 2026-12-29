@@ -8,6 +8,32 @@
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "hazards",
+      "title": "Finding hazards",
+      "domains": ["practical.safety.spot-hazards"],
+      "floor": 0.25
+    },
+    {
+      "id": "signs",
+      "title": "Safety signs",
+      "domains": ["practical.safety.warning-labels"],
+      "floor": 0.33
+    },
+    {
+      "id": "machines",
+      "title": "Simple machines",
+      "domains": ["practical.tools.simple-machines"],
+      "floor": 0.25
+    },
+    {
+      "id": "steps",
+      "title": "Steps in order",
+      "domains": ["practical.working.sequence-steps"],
+      "floor": 0.25
+    }
+  ],
   "place": {
     "bay": "gear-wall"
   },
@@ -96,6 +122,41 @@
       ],
       "explanation": "He looks before he touches anything. That is the best time to find a hazard.",
       "difficulty": -1.3
+    },
+    {
+      "id": "two-hazards",
+      "type": "multi",
+      "skills": ["practical.safety.spot-hazards"],
+      "prompt": "You look around the shop before you start. Which **two** things are hazards? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A cord lies across the floor where people walk."
+        },
+        {
+          "id": "b",
+          "text": "Safety glasses hang on a hook.",
+          "feedback": "They help you. Look for what can hurt someone."
+        },
+        {
+          "id": "c",
+          "text": "A saw lies at the edge of a bench, with its teeth out."
+        },
+        {
+          "id": "d",
+          "text": "A closed first aid kit is on the wall.",
+          "feedback": "It is where it should be."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What could make someone trip? What could cut someone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Someone can trip over the cord. The saw can fall, or cut a hand. So tell an adult about both.",
+      "difficulty": -0.8
     },
     {
       "id": "cracked-handle",
@@ -443,8 +504,8 @@
           "text": "Saw the board"
         },
         {
-          "id": "sweep",
-          "text": "Sweep up the dust"
+          "id": "clean",
+          "text": "Clean up the chips and the dust"
         },
         {
           "id": "off",
@@ -457,7 +518,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Look first, then protect your eyes, then cut. Sweeping can throw up dust. So the glasses come off last.",
+      "explanation": "Look first, then protect your eyes, then cut. Dust can fly up again while you clean. So the glasses come off last. In a real shop, do not sweep fine dust. An adult takes it up with a vacuum.",
       "difficulty": -0.6,
       "sources": ["osha-3080"]
     },

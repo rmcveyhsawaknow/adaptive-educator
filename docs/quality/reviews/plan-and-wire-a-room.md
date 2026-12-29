@@ -1,10 +1,10 @@
 # Review of Plan and wire a room
 
 - Verdict: passed
-- Fingerprint: 883349101358ba7d
+- Fingerprint: de1cb1527014edff
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/318#issuecomment-8166439265
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/318#issuecomment-8185779782
 
 ## Points
 
@@ -29,8 +29,9 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No electrician has read the course.
 - Three of the 24 sources were not opened.
+- After a repair in the middle of the lab, the lock is asked for again, but a new test for zero is not. The feedback only tells the learner to do it. A task without the lock can pass, too. Both need a change in the engine.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
 ## Later changes
 
-None.
+- 2026-12-29: the gaps of [#1069](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1069) and [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. In the lab `power-for-a-room` and the task `check-outlets-task`, each wire needs the lock and a proven dead board, live measurements need safety glasses, wires have to stay right, and the board has to be dead at the last test. Each outlet is measured to ground, too. The example in `wire-and-test` and the question `check-noground` now give a third reading, so they prove an open ground. The check has floors. The lab was also played with a missing ground that is found, repaired and measured again. The task was played with one reading at each outlet, which leaves two steps open and says why. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. Safety sentences and hazards changed. The owner [signed them](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/318#issuecomment-8185779782) on 2026-12-29. The rest of the safety text was [signed before](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/318#issuecomment-8166439265).

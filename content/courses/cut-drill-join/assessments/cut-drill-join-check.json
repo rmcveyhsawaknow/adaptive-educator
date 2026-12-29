@@ -8,6 +8,32 @@
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "lengths",
+      "title": "Long lengths",
+      "domains": ["practical.measuring.long-lengths"],
+      "floor": 0.2
+    },
+    {
+      "id": "plan",
+      "title": "Following a plan",
+      "domains": ["practical.working.follow-instructions"],
+      "floor": 0.25
+    },
+    {
+      "id": "tools",
+      "title": "Saw and drill",
+      "domains": ["practical.tools.saw-drill"],
+      "floor": 0.25
+    },
+    {
+      "id": "quality",
+      "title": "Checking the work",
+      "domains": ["practical.working.quality-check"],
+      "floor": 0.25
+    }
+  ],
   "place": {
     "bay": "woodworking-bench"
   },
@@ -393,6 +419,42 @@
       ],
       "explanation": "The vise holds the board, so your hand can stay far from the teeth.",
       "difficulty": 0.49
+    },
+    {
+      "id": "check-ready-drill",
+      "type": "multi",
+      "skills": ["practical.tools.saw-drill"],
+      "prompt": "Four people want to use the drill. Who is ready? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lena: safety glasses on, long hair tied back"
+        },
+        {
+          "id": "b",
+          "text": "Marco: safety glasses and thick work gloves on",
+          "feedback": "What can a turning bit do with a glove?"
+        },
+        {
+          "id": "c",
+          "text": "Aisha: safety glasses on, sleeves pushed up"
+        },
+        {
+          "id": "d",
+          "text": "Tom: safety glasses pushed up on his forehead",
+          "feedback": "What do glasses protect up there?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Nothing loose near the bit, and eyes covered.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The glasses must sit in front of the eyes. A turning bit can catch gloves, loose hair and sleeves.",
+      "difficulty": 0.95,
+      "sources": ["ccohs-drills", "osha-3080"]
     },
     {
       "id": "check-split",
@@ -829,6 +891,18 @@
           "rule": {
             "type": "require-before",
             "step": "t-glasses",
+            "before": "t-saw-it"
+          },
+          "sources": ["osha-3080"]
+        },
+        {
+          "id": "t-saw-not-checked",
+          "name": "Using a saw that you did not check",
+          "severity": "caution",
+          "teaching": "A loose handle can slip off, and a dull blade needs force and can jump. Look at the saw before the first cut. Give a damaged one to your teacher.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-saw",
             "before": "t-saw-it"
           },
           "sources": ["osha-3080"]

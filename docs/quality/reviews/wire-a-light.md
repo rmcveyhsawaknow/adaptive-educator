@@ -1,10 +1,10 @@
 # Review of Wiring
 
 - Verdict: passed
-- Fingerprint: beffc0e62629fef0
+- Fingerprint: a255386ddb11a00b
 - Reviewed: 2026-12-27
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/55#issuecomment-8167734085
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/55#issuecomment-8185778898
 
 ## Points
 
@@ -22,23 +22,24 @@
 
 ## Found and fixed
 
-| Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
-| `lessons/make-it-dead`, `lessons/test-and-find` | No source had the pair neutral to ground | Fix first | [#329](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/329) |
-| `lessons/make-it-dead`, `steps` | A cited British guide advises against the multimeter that the course uses. The course now says so | Fix first | [#333](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/333) |
-| `lessons/switch-and-outlet`, `hook-direction` | The source on loose joints and fire was too weak | Fix first | [#333](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/333) |
-| `holder-dead` in the lab and the task | The test counted with the breaker off | Fix first | [#333](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/333) |
-| The electrical bench | After a mistake it did not mention lock and test | Fix first | [#331](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/331) |
+| Place                                           | What was wrong                                                                                    | Level     | Fixed in                                                              |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------- |
+| `lessons/make-it-dead`, `lessons/test-and-find` | No source had the pair neutral to ground                                                          | Fix first | [#329](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/329) |
+| `lessons/make-it-dead`, `steps`                 | A cited British guide advises against the multimeter that the course uses. The course now says so | Fix first | [#333](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/333) |
+| `lessons/switch-and-outlet`, `hook-direction`   | The source on loose joints and fire was too weak                                                  | Fix first | [#333](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/333) |
+| `holder-dead` in the lab and the task           | The test counted with the breaker off                                                             | Fix first | [#333](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/333) |
+| The electrical bench                            | After a mistake it did not mention lock and test                                                  | Fix first | [#331](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/331) |
 
 The owner signed in three parts: the [first list](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/55#issuecomment-8132781871), [two new sentences](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/55#issuecomment-8167491240) and the last two, which is the link above.
 
 ## Not checked
 
 - No electrician has read the course.
-- A learner can miss all three safety questions in the assessment and still pass, with 12 of 15 points. The practical task cannot be left out.
+- A learner can miss all three safety questions in the assessment and still pass, when the practical task goes well: 17 of 20 points. The floor for making a circuit dead counts the questions and the task together. A task without the lock can pass, too. That needs a change in the engine.
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
 ## Later changes
 
-- 2026-12-28: an industry example and the study model `light-switch` were added. The whole course was played again, and the numbers of the example worked out. The four new safety sentences are signed off. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/55#issuecomment-8166683777).
+- 2026-12-28: an industry example and the study model `light-switch` (now `wall-switch`) were added. The whole course was played again, and the numbers of the example worked out. The four new safety sentences are signed off. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/55#issuecomment-8166683777).
+- 2026-12-29: the gaps of [#1069](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1069) and [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. The lock has to stay on in `prove-it-dead`. In `wire-an-outlet`, `switch-a-light` and the task `wire-to-plan`, wires have to stay right, and the board has to be dead at the last test. `wire-an-outlet` has a new hazard on safety glasses at the test for zero. The new step `whose-lock` says who may take off a lock, and was compared with 29 CFR 1910.333. Two questions are new, one with a new diagram, and the check has floors. The study model has the new id `wall-switch`. All three labs and the task were played. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. Safety sentences and hazards changed. The owner [signed them](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/55#issuecomment-8185778898) on 2026-12-29. The rest of the safety text was [signed before](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/55#issuecomment-8167734085).

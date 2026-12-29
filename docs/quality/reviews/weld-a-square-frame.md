@@ -1,10 +1,10 @@
 # Review of Weld a square frame
 
 - Verdict: passed
-- Fingerprint: b8287430da74cae5
+- Fingerprint: aa91ada3c92d3396
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/319#issuecomment-8167341114
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/319#issuecomment-8185784277
 
 ## Points
 
@@ -34,4 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: gaps of [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. What is left is named there or under “Not checked”. The lab `four-corners` and the task `check-weld-task` now end with a look that counts only when the welder is off and the beads are good, and the settings have to stay right. The step `not-bigger` gives the right number, almost 80%, and shows how to work it out. The explanation of `check-sequence` was made exact. The new question `check-report-faults` has several right answers, and the check has floors. The lab and the task were played with wrong settings, without each piece of gear, and with the welder on at the end. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. Safety sentences and hazards changed. The owner [signed them](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/319#issuecomment-8185784277) on 2026-12-29. The rest of the safety text was [signed before](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/319#issuecomment-8167341114).

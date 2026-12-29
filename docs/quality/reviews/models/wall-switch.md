@@ -1,7 +1,7 @@
 # Review of the study model Light switch
 
 - Verdict: passed
-- Fingerprint: 8815b56660d6be86
+- Fingerprint: a3718b7340d7c80c
 - Reviewed: 2026-12-28
 - Reviewer: a second agent that did not make the model, for the pull request for #55
 
@@ -53,7 +53,6 @@ All three were compared as text.
 ## Not checked
 
 - No electrician has looked at it, and no other person who knows the subject.
-- The owner has not yet signed off the sentences that touch safety: the voltage up to the gap in the step Off again and in the lesson Switch and outlet, and the white wire that can be hot.
 - The pages of the sources were read through a tool that answers from them. The raw pages and the drawings of the patent were not seen.
 - It was not compared with a photo or a drawing of an open toggle switch.
 - The reviewer saw still pictures and worked out the motion from the code. The running model, the close-ups and a screen reader were not tried.
@@ -62,4 +61,5 @@ All three were compared as text.
 
 ## Later changes
 
-None yet.
+- 2026-12-28: the owner signed off the two sentences that touch safety, on the voltage up to the gap and on the white wire that can be hot. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/55#issuecomment-8167734085).
+- 2026-12-29: the id changed from `light-switch` to `wall-switch`, because a tool in the room has the same id and two lessons could not open. The words are the same, and the files of the shapes and pictures are identical. That was compared, and nothing was looked at again. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. No safety sentence of the model has changed.

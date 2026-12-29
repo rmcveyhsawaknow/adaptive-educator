@@ -1,10 +1,10 @@
 # Review of Heating and cooling systems
 
 - Verdict: passed
-- Fingerprint: 0b8a17f52491198e
+- Fingerprint: 3c9a5b6d5fbc7993
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/712#issuecomment-8168829110
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/712#issuecomment-8185781573
 
 ## Points
 
@@ -13,7 +13,7 @@
 - [x] Every standard named is taught and tested, and quoted only where its license allows. O*NET 49-9021.00
 - [x] Reading level, text length and new words fit the age band. Grade 1.5 to 2.8 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
-- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The lessons and the lab match the safety list that the owner signed. Taking the gauges without glasses and gloves, and opening the filter slot while the fan runs, were tried and are stopped
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The lessons and the lab matched the safety list that the owner signed, before the changes of 2026-12-29. Taking the gauges without glasses and gloves, and opening the filter slot while the fan runs, were tried and are stopped
 - [x] Assessment items cover every skill at three difficulties, and none gives away another. Six to eight questions for each skill, with two tasks
 - [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
 - [x] The whole course was finished in 3D
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: the gaps of [#1069](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1069) and [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. The lab `the-air-feels-right` and the task `check-hidden-task` now end with a look that counts only when the cut-off is off. The new step `how-full` says how to work out the limit of a recovery cylinder. It was compared with its new source, HVAC School, and its example was worked out again. Two items now say that the pounds are of this refrigerant, one question counts for another skill, and the check has floors. The lab and the task were played with the power left on, and the task with the last look skipped. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. Safety sentences and hazards changed. The owner [signed them](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/712#issuecomment-8185781573) on 2026-12-29. The rest of the safety text was [signed before](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/712#issuecomment-8168829110).
