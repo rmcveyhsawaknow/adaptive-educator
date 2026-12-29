@@ -1,10 +1,10 @@
 # Review of Find the fault
 
 - Verdict: passed
-- Fingerprint: 5c3ede3d826c6266
+- Fingerprint: f60cc9d3b9bea412
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/316#issuecomment-8167490653
+- Owner sign-off: missing for the safety changes of 2026-12-29. For the text before them: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/316#issuecomment-8167490653
 
 ## Points
 
@@ -34,4 +34,4 @@ The owner signed the [main safety list](https://github.com/rmcveyhsawaknow/adapt
 
 ## Later changes
 
-None.
+- 2026-12-29: the gaps of [#1069](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1069) and [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. In the lab `it-only-clicks` and the task `check-start-task`, safety glasses now come before the first measurement, and new hazards stop each measurement, the key and the repair without them. The task also stops work on the battery with the key on. The goal of the lab no longer names the tool. It says in which order cables come off, and why the battery shows less after the repair. The check has floors for codes and dangers. The last step of the task `check-order` and two texts on what comes next were corrected. The lab and the task were played. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. **Safety sentences and hazards changed, and the owner’s sign-off for them is still missing.** It belongs on [#316](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/316). The sign-off linked above covers only the text before this change.

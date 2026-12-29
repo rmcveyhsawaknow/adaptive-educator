@@ -1,10 +1,10 @@
 # Review of Measurement and hand tools
 
 - Verdict: passed
-- Fingerprint: 6938155afacfd6a6
+- Fingerprint: 3ca90fa2579b6f1d
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8132781334
+- Owner sign-off: missing for the safety changes of 2026-12-29. For the text before them: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8132781334
 
 ## Points
 
@@ -22,19 +22,20 @@
 
 ## Found and fixed
 
-| Place | What was wrong | Level | Fixed in |
-| --- | --- | --- | --- |
-| `labs/build-a-box`, side 2 | The learner hammered on a frame that nothing held | Stops release | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8129581890) |
-| `lessons/join-it`, `hammer-how` | No source said where the fingers go. Now 4-H Alberta | Fix first | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8129581890) |
-| `lessons/join-it`, `three-ways` | The page cited for glue was only a summary | Fix first | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8129581890) |
-| `media/tape-*.svg` | The marks for sixteenths were too small to count | Fix first | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8129581890) |
-| `labs/build-a-box`, side 1 | Hammering on the loose side was accepted | Fix first | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8130342777) |
+| Place                           | What was wrong                                       | Level         | Fixed in                                                                                          |
+| ------------------------------- | ---------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------- |
+| `labs/build-a-box`, side 2      | The learner hammered on a frame that nothing held    | Stops release | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8129581890) |
+| `lessons/join-it`, `hammer-how` | No source said where the fingers go. Now 4-H Alberta | Fix first     | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8129581890) |
+| `lessons/join-it`, `three-ways` | The page cited for glue was only a summary           | Fix first     | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8129581890) |
+| `media/tape-*.svg`              | The marks for sixteenths were too small to count     | Fix first     | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8129581890) |
+| `labs/build-a-box`, side 1      | Hammering on the loose side was accepted             | Fix first     | [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8130342777) |
 
 ## Not checked
 
 - No tradesperson has read the course. Their view on gloves, the jaws of the vise and pilot holes would help most.
-- A learner can miss two of the four safety questions in the first assessment and still pass, with 7 of 9. The course format has no rule for this yet.
-- In the joint to nail in the assessment, hammering on the loose end is not stopped, because the learner is told to nail into that board.
+- A learner can miss two of the three questions on protective gear in the first assessment and still pass, with 7 of 9. A floor now asks for one of them. The second check has no floor for protective gear.
+- In the joint to nail in the assessment, hammering on the loose end board is stopped. Hammering on the side board is not stopped, but it does not count.
+- The square reads 90 degrees on every board, so the check of the corner in `build-a-box` cannot fail. That needs a change in the room.
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
@@ -42,3 +43,4 @@
 
 - 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen. No safety sentence has changed, so the sign-off of the owner still holds.
 - 2026-12-29: two lesson steps, a first lab stage and a test task with the model of a screw joint. Everything that changed was read again, the new sources were opened, and the whole course was played again in 3D and in flat view. No safety sentence, hazard or safe setting has changed, so the sign-off of the owner still holds. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8173173378).
+- 2026-12-29: the gaps of [#1069](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1069) and [#1070](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070) were closed. The boards of `build-a-box` have the sizes of the plan, and the right nail line is measured from the left end. Its steps, and the task `nail-a-joint`, say that the hammer is used on the board in the vise. `sort-the-boards` has new hazards for each measurement without safety glasses, and no longer shows the odd board. The question on diagonals was made exact, and both checks have floors. Both labs and the task were played, also with the hammer on the side board, which leaves the step open and says why. Rechecked by a [separate review agent](https://claude.ai/code/session_012bX6k97DwCAnddAog2hQMH), not the author. Only the edits and what depends on them were read. The labs and tasks named here were played in code, with single unsafe or undone moves before each step. They were not played again in a browser. **Safety sentences and hazards changed, and the owner’s sign-off for them is still missing.** It belongs on [#53](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53). The sign-off linked above covers only the text before this change.
