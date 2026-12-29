@@ -1,0 +1,315 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "choose-for-a-show",
+  "title": "Choose for a show",
+  "summary": "Make criteria for a show, and use them to choose works for a certain audience.",
+  "skills": ["arts.visual.curate"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "variant": "art-gallery",
+    "bay": "message"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-four",
+        "type": "choice",
+        "skills": ["arts.responding.interpret-art"],
+        "prompt": "“It is woven from old fishing nets.” Which question does this answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "subject",
+            "feedback": "Does it say what is shown?"
+          },
+          {
+            "id": "b",
+            "text": "medium"
+          },
+          {
+            "id": "c",
+            "text": "context",
+            "feedback": "Does it say who made it, and when?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is it about what is shown, how it looks, what it is made of, or where it comes from?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what the work is made of.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "poster",
+      "type": "scene",
+      "cue": "focus",
+      "target": "we-can-poster",
+      "title": "In or out?",
+      "body": "This poster hung in the factory of one company for a few weeks in 1943. It was made for the workers there, and hardly anyone else saw it. Around 1980, people began to use it as a sign for strong women. You plan a show. Does the poster belong in it? That depends on the show!",
+      "sources": ["smith-wecando"]
+    },
+    {
+      "id": "depends",
+      "type": "text",
+      "title": "Three shows, one poster",
+      "body": "Show 1: “How factories spoke to workers in 1943.” The poster fits. It is a real example.\n\nShow 2: “Posters that every American knew in 1943.” It does not fit, since hardly anyone knew it then.\n\nShow 3: “Old pictures with a new meaning.” It is perfect.\n\nThe poster has not changed. The *idea* of the show decides. A person who chooses and arranges works for a show is a **curator**.",
+      "sources": ["smith-wecando"]
+    },
+    {
+      "id": "criteria",
+      "type": "text",
+      "title": "Rules that others can check",
+      "body": "So a curator first makes **criteria**: rules for choosing that others can check.\n\n1. *Idea*: Does it fit the main idea of the show?\n2. *New*: Does it add something that the others don’t say?\n3. *Audience*: Can the people who will come understand and reach it?\n4. *Voices*: Whose view is missing so far?\n5. *Safety*: Can it be shown here without harm?",
+      "sources": ["si-write"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "One place left",
+      "image": {
+        "src": "media/score-table.svg",
+        "alt": "A table for the show Our river. Photo: adds nothing new. Clay boat: yes for all four. Star map: does not fit the idea and is not good for all."
+      },
+      "body": "(Made up.) A school plans “Our river,” for families with small children. There is one place left. The photo is the best work of all, but five others like it hang there already. The star map is lovely, but it has no river in it. So the clay boat goes in. Children may even walk around it."
+    },
+    {
+      "id": "hard",
+      "type": "text",
+      "title": "Leaving out good ones",
+      "body": "The hard part is to leave out good works. “I like it” is a reason to look at a work again. It is not a reason that others can check. And “It is by my friend” is no reason at all.\n\nPeople can also disagree about criteria. Talk about them *before* you look at the works. If you change a rule later, say so and use it for all of them."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "(Made up.) A home for people with memory loss asks for ten pictures for its hallway. Your class has 40. Make three criteria that fit this audience, and use them on two pictures: (1) a dark forest with many eyes, (2) a kitchen table from the 1950s with a pie.",
+      "work": [
+        "Audience: People walk by each day. Some get scared or confused easily.",
+        "Criteria: clear to see from two meters; nothing that scares; something that people may remember from their own life.",
+        "Forest: hard to read and scary. Kitchen: clear, friendly and perhaps known."
+      ],
+      "answer": "The kitchen goes in, and the forest stays out, even if it is painted better. For a show about nightmares, it would be the other way round."
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "What fits the idea?",
+      "item": {
+        "id": "which-fits",
+        "type": "choice",
+        "skills": ["arts.visual.curate"],
+        "prompt": "(Made up.) The show “Small things, big stories” is for grade 3. Which work fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a worn button, with a note on the coat it came from"
+          },
+          {
+            "id": "b",
+            "text": "a huge painting of a battle with many kings and horses",
+            "feedback": "Is it a small thing?"
+          },
+          {
+            "id": "c",
+            "text": "a tiny gold ring with no story known",
+            "feedback": "What could the note say?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Check both halves of the title, and then the audience.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is small, and it has a story that a child can follow.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "curator-is",
+          "type": "choice",
+          "skills": ["arts.visual.curate"],
+          "prompt": "What does a *curator* do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "paints and frames the works for a show",
+              "feedback": "Who does this?"
+            },
+            {
+              "id": "b",
+              "text": "sells tickets at the door",
+              "feedback": "Is this about the works?"
+            },
+            {
+              "id": "c",
+              "text": "chooses and arranges works for a show"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who decides what hangs on the wall?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "And explains the choice to others.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "missing-voice",
+          "type": "choice",
+          "skills": ["arts.visual.curate"],
+          "prompt": "(Made up.) A show is called “Our town at work.” It has 20 photos of the bank, the town hall and the owners of three shops. There is room for one more. Which one adds the most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a photo of the bank at sunset, in better light",
+              "feedback": "What does it add to the photos of the bank?"
+            },
+            {
+              "id": "b",
+              "text": "a photo by a night cleaner of the room where she takes her break"
+            },
+            {
+              "id": "c",
+              "text": "a painting of the mayor on a horse, made by a well-known artist of the town",
+              "feedback": "Whose view do the others show already?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which people work in a town and are not on any photo yet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The other 20 show the same kind of people. She works in the town, too, and this time she holds the camera.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-criteria",
+      "type": "check",
+      "title": "A rule to check",
+      "item": {
+        "id": "good-criterion",
+        "type": "choice",
+        "skills": ["arts.visual.curate"],
+        "prompt": "Which one is a *criterion* that others can check?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“The work must be really cool.”",
+            "feedback": "Would two people agree on what is cool?"
+          },
+          {
+            "id": "b",
+            "text": "“A visitor in a wheelchair can see all of it.”"
+          },
+          {
+            "id": "c",
+            "text": "“I must have a good feeling when I stand near it.”",
+            "feedback": "Can someone else check your feeling?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "For which one can someone else find out yes or no?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two people can go there, sit down and look. They will get the same answer.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "leave-out",
+          "type": "choice",
+          "skills": ["arts.visual.curate"],
+          "prompt": "A very good painting does not fit the idea of the show. What should a curator do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "leave it out this time, and say why"
+            },
+            {
+              "id": "b",
+              "text": "hang it anyway, since good works fit everywhere",
+              "feedback": "What will visitors think that the show is about?"
+            },
+            {
+              "id": "c",
+              "text": "change the painting until it fits",
+              "feedback": "May a curator do this?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What holds a show together?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A show is more than a pile of good works.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "change-rule",
+          "type": "choice",
+          "skills": ["arts.visual.curate"],
+          "prompt": "(Made up.) After choosing 15 of 20 works, a class notices that no work can be touched. Three visitors will be blind. What is the fairest next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave it as it is, since the rules of a show must never change once they are made.",
+              "feedback": "Whom would this shut out?"
+            },
+            {
+              "id": "b",
+              "text": "Take any clay work that a friend has made.",
+              "feedback": "Is this a reason that others can check?"
+            },
+            {
+              "id": "c",
+              "text": "Add the rule “some works can be touched,” and look at all works again with it."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the audience need? How do you stay fair to the works?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A good reason can change the criteria. To be fair, the new rule is then used for all works.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You may show five things from your home to a visitor from another planet. Make three criteria. Which five do you choose, and which good thing stays out?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What is your main idea?", "What does the visitor not know?"],
+      "answer": "For example: “My idea is ‘How we live together.’ Criteria: more than one person uses it, it has a story, and it is safe to touch. I take the soup pot, the game with the missing piece, a key, my brother’s old shoes and the calendar. My medal stays out. It is only about me.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The works are chosen. Now they must stay safe, and visitors must find their way through your story."
+    }
+  ]
+}
