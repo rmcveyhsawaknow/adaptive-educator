@@ -14,22 +14,25 @@
     "ela.informational.text-structure"
   ],
   "difficulty": 0.5,
-  "goal": "The main idea is on its chart. Each of the two claims has two sentences that back it up. Two sentences are left over.",
+  "goal": "Read the cards from the text about otters. Put the main idea on its chart. Each of the two claims has two sentences that back it up. Put them on the chart of their claim. Two idea cards and two sentences are left over.",
   "materials": [
     {
       "id": "main-idea-chart",
       "name": "Main idea of the text about otters",
-      "equipment": "chart"
+      "equipment": "chart",
+      "only": true
     },
     {
       "id": "claim-one",
       "name": "Claim 1: By 1911, people had brought sea otters close to dying out.",
-      "equipment": "chart"
+      "equipment": "chart",
+      "only": true
     },
     {
       "id": "claim-two",
       "name": "Claim 2: Kelp forests do better where otters live.",
-      "equipment": "chart"
+      "equipment": "chart",
+      "only": true
     },
     {
       "id": "idea-otters-cute",
@@ -90,16 +93,20 @@
           "target": "idea-chain",
           "to": "main-idea-chart",
           "check": {
-            "type": "done"
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
           },
           "hint": "Think back to the text: what otters eat, the hunting, the kelp, the protection. Which idea covers all of it?",
-          "feedback": "That idea covers only one detail, or the text does not say it. Which idea covers the whole text?"
+          "feedback": "This card is not the main idea. It is only one detail, or it is not about the whole text. Take it off, and look for the idea that covers all of it.",
+          "find": true
         }
       ]
     },
     {
-      "id": "claim-one-evidence",
-      "title": "Back up claim 1",
+      "id": "back-up",
+      "title": "Back up both claims",
       "ordered": false,
       "steps": [
         {
@@ -109,10 +116,14 @@
           "target": "line-hunted",
           "to": "claim-one",
           "check": {
-            "type": "done"
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
           },
           "hint": "Look for something that people did to the otters.",
-          "feedback": "That sentence does not tell what people did to the otters."
+          "feedback": "Does the sentence on this chart back up its claim? If it does not, take it off, and read the claim again. Claim 1 is about what people did in the past.",
+          "find": true
         },
         {
           "id": "place-few",
@@ -121,18 +132,15 @@
           "target": "line-few",
           "to": "claim-one",
           "check": {
-            "type": "done"
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
           },
           "hint": "Look for a number from the time of the hunting.",
-          "feedback": "Look for the number from 1911, when the hunting had done its harm."
-        }
-      ]
-    },
-    {
-      "id": "claim-two-evidence",
-      "title": "Back up claim 2",
-      "ordered": false,
-      "steps": [
+          "feedback": "Does the sentence on this chart back up its claim? If it does not, take it off, and read the claim again. Claim 1 is about how few otters were left.",
+          "find": true
+        },
         {
           "id": "place-missing",
           "instruction": "Find a sentence about places without otters. Put it on claim 2.",
@@ -140,10 +148,14 @@
           "target": "line-missing",
           "to": "claim-two",
           "check": {
-            "type": "done"
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
           },
           "hint": "What happens to the kelp there?",
-          "feedback": "Look for what happens where otters are missing."
+          "feedback": "Does the sentence on this chart back up its claim? If it does not, take it off, and read the claim again. Claim 2 is about the kelp, with otters and without them.",
+          "find": true
         },
         {
           "id": "place-hidden",
@@ -152,10 +164,14 @@
           "target": "line-hidden",
           "to": "claim-two",
           "check": {
-            "type": "done"
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
           },
           "hint": "What do the urchins do there?",
-          "feedback": "Look for what urchins do where otters live."
+          "feedback": "Does the sentence on this chart back up its claim? If it does not, take it off, and read the claim again. Claim 2 is about the kelp, with otters and without them.",
+          "find": true
         }
       ]
     }

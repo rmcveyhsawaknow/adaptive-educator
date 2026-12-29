@@ -52,7 +52,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The load and the battery",
+          "text": "The load and also the battery",
           "feedback": "Then you cannot tell which one made the difference."
         },
         {
@@ -208,7 +208,7 @@
       "explanation": "The head pushes on the foam, and the foam pushes on the head, just as hard. The red arrow shows the push on the head. It points up, so it slows the head down. The head stops once the foam has been crushed.",
       "difficulty": 1.2,
       "points": 3,
-      "sources": ["cfr", "os-impulse"],
+      "sources": ["cfr", "iihs-crash"],
       "goal": "Cut the helmet open. While the foam is crushed, the head pushes down on it. Look closely at the part of the model that shows the *other* force of this pair. Then set the step in which the head has *just* stopped.",
       "materials": [
         {
@@ -306,7 +306,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Snowshoes make you weigh less",
+          "text": "The snowshoes make you weigh a lot less",
           "feedback": "Your weight stays the same, and they add a little."
         },
         {
@@ -362,9 +362,9 @@
     },
     {
       "id": "check-no-touch",
-      "type": "choice",
+      "type": "multi",
       "skills": ["science.forces.fields"],
-      "prompt": "Which of these forces acts **without** touching?",
+      "prompt": "Which of these forces act **without** touching? Pick every right answer.",
       "options": [
         {
           "id": "a",
@@ -373,23 +373,27 @@
         },
         {
           "id": "b",
+          "text": "Earth pulling on an apple in the air"
+        },
+        {
+          "id": "c",
           "text": "Friction that slows a sled",
           "feedback": "The sled touches the snow."
         },
         {
-          "id": "c",
-          "text": "Earth pulling on an apple"
+          "id": "d",
+          "text": "A magnet turning a compass needle"
         }
       ],
-      "answer": "c",
       "hints": [
         {
-          "text": "Which one works across a gap?",
+          "text": "Which ones work across a gap?",
           "cost": 0.25
         }
       ],
-      "explanation": "Earth pulls on the apple through its gravity, even while the apple is in the air.",
-      "difficulty": 0.85
+      "explanation": "Gravity and magnetic force act through a field, across a gap. The hand and the snow have to touch.",
+      "difficulty": 0.85,
+      "answers": ["b", "d"]
     },
     {
       "id": "check-compass",
@@ -452,6 +456,32 @@
       ],
       "explanation": "The wood is solid too, yet the pull goes through it. Iron is drawn to magnets, so it changes the field around it. The key then feels less of it.",
       "difficulty": 1.85
+    }
+  ],
+  "parts": [
+    {
+      "id": "force-mass-motion",
+      "title": "Force and mass",
+      "domains": ["science.forces.force-mass-motion"],
+      "floor": 0.25
+    },
+    {
+      "id": "action-reaction",
+      "title": "Pairs of forces",
+      "domains": ["science.forces.action-reaction"],
+      "floor": 0.15
+    },
+    {
+      "id": "pressure",
+      "title": "Pressure",
+      "domains": ["science.forces.pressure"],
+      "floor": 0.25
+    },
+    {
+      "id": "fields",
+      "title": "Fields",
+      "domains": ["science.forces.fields"],
+      "floor": 0.25
     }
   ]
 }
