@@ -1,0 +1,359 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "cross-and-count",
+  "minutes": 22,
+  "title": "Cross and count",
+  "summary": "Follow pollen from the dividing cell to the seed tray, predict the shares, and judge the counts.",
+  "sources": ["mbc-meiosis", "mendel", "nhgri-somatic"],
+  "guidance": ["guided", "hinted", "independent"],
+  "place": {
+    "bay": "discovery-table"
+  },
+  "skills": [
+    "science.life.sex-cell-variety",
+    "science.life.new-gene-versions",
+    "science.life.trait-shares"
+  ],
+  "difficulty": 2.0,
+  "goal": "You cross pea plants. Purple (P) shows even when there is only one P. White shows only with *pp*. The model of the cell that makes sex cells stands on its own stand. Everything else is on the work table. (The numbers in this lab are made up.)\n\n1. *Where the mix begins.* Cut the model of the cell open. Set the step in which partners trade pieces, and press Check. Then look closely at the *long chromosome from the father*. It should have one end in the other color.\n2. *Enough pollen.* You need *80* sex cells. One cell gives four. Set “cells that divide” to the right number.\n3. *Predict two trays.* Each tray gets 80 seeds. Tray 1: *Pp* crossed with *pp*. Tray 2: *Pp* crossed with *Pp*. Show on the bar chart what you expect. Bar 1 is purple in tray 1, and bar 2 is white in tray 1. Bar 3 is purple in tray 2, and bar 4 is white in tray 2.\n4. *Judge the counts.* The seeds have grown, and four groups have counted. Put each card on “Chance can explain it” or “Look for another cause”.\n5. *What goes into the seeds?* Put each card on “Can be passed on in seeds” or “Not passed on in seeds”.",
+  "materials": [
+    {
+      "id": "cell",
+      "name": "Cell that makes sex cells",
+      "equipment": "study-model",
+      "model": "dividing-cell"
+    },
+    {
+      "id": "bars",
+      "name": "Bar chart of the two trays",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 80,
+        "step": 5
+      }
+    },
+    {
+      "id": "bychance",
+      "name": "Chart “Chance can explain it”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "lookfor",
+      "name": "Chart “Look for another cause”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-none",
+      "name": "Card “0 white of 80, and 20 were expected”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-forty",
+      "name": "Card “43 white of 80, and 40 were expected”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-many",
+      "name": "Card “61 white of 80, and 20 were expected”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-twenty",
+      "name": "Card “22 white of 80, and 20 were expected”",
+      "equipment": "card"
+    },
+    {
+      "id": "inseeds",
+      "name": "Chart “Can be passed on in seeds”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "notseeds",
+      "name": "Chart “Not passed on in seeds”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "s-soil",
+      "name": "Card “Sour soil turns the flowers blue”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-pollen",
+      "name": "Card “A slip in a cell that makes pollen”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-leaf",
+      "name": "Card “A slip in a cell at the tip of a leaf”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-egg",
+      "name": "Card “Rays change an egg cell of the flower”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "mix",
+      "title": "Where the mix begins",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-cell",
+          "instruction": "Cut the model of the cell open.",
+          "action": "set",
+          "target": "cell",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open. Leave it so.",
+          "stays": true
+        },
+        {
+          "id": "trade-step",
+          "instruction": "Set the step in which partners trade pieces, and press Check.",
+          "action": "set",
+          "target": "cell",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "Read the names of the steps.",
+          "feedback": "In which step do partners trade pieces?",
+          "stays": true
+        },
+        {
+          "id": "see-trade",
+          "instruction": "Look closely at the long chromosome from the father.",
+          "action": "inspect",
+          "target": "cell-long-father",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is long, and most of it is blue.",
+          "feedback": "This is another part. Look for the long one that is mostly blue.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "pollen",
+      "title": "Enough pollen",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cells-needed",
+          "instruction": "You need 80 sex cells. Set “cells that divide”.",
+          "action": "set",
+          "target": "cell",
+          "check": {
+            "type": "equals",
+            "property": "cells",
+            "value": 20
+          },
+          "hint": "One cell gives four sex cells.",
+          "feedback": "How many times does 4 fit into 80?",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "predict",
+      "title": "Predict two trays",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "one-purple",
+          "instruction": "Tray 1, Pp crossed with pp, 80 seeds. Set bar 1 to the number of purple plants that you expect.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 40
+          },
+          "hint": "Draw the square: P and p on top, p and p on the side.",
+          "feedback": "Which share of the four boxes has a P?"
+        },
+        {
+          "id": "one-white",
+          "instruction": "Set bar 2 to the number of white plants that you expect in tray 1.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 40
+          },
+          "hint": "All plants that are not purple are white.",
+          "feedback": "Which share of the four boxes is pp?"
+        },
+        {
+          "id": "two-purple",
+          "instruction": "Tray 2, Pp crossed with Pp, 80 seeds. Set bar 3 to the number of purple plants that you expect.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 60
+          },
+          "hint": "Draw the square: P and p on top, P and p on the side.",
+          "feedback": "How many of the four boxes have at least one P?"
+        },
+        {
+          "id": "two-white",
+          "instruction": "Set bar 4 to the number of white plants that you expect in tray 2.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 20
+          },
+          "hint": "Only one kind of box is white.",
+          "feedback": "How many of the four boxes are pp?"
+        }
+      ]
+    },
+    {
+      "id": "judge",
+      "title": "Judge the counts",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-c-forty",
+          "instruction": "Is this count close to what was expected? Put the card on the right chart: “43 white of 80, and 40 were expected.”",
+          "action": "place",
+          "target": "c-forty",
+          "to": "bychance",
+          "check": {
+            "type": "done"
+          },
+          "hint": "How far off is the count? And how many plants are there?",
+          "feedback": "Compare the count with the expected number. Is the difference small or very large?",
+          "find": true
+        },
+        {
+          "id": "put-c-none",
+          "instruction": "Is this count close to what was expected? Put the card on the right chart: “0 white of 80, and 20 were expected.”",
+          "action": "place",
+          "target": "c-none",
+          "to": "lookfor",
+          "check": {
+            "type": "done"
+          },
+          "hint": "How far off is the count? And how many plants are there?",
+          "feedback": "Compare the count with the expected number. Is the difference small or very large?",
+          "find": true
+        },
+        {
+          "id": "put-c-twenty",
+          "instruction": "Is this count close to what was expected? Put the card on the right chart: “22 white of 80, and 20 were expected.”",
+          "action": "place",
+          "target": "c-twenty",
+          "to": "bychance",
+          "check": {
+            "type": "done"
+          },
+          "hint": "How far off is the count? And how many plants are there?",
+          "feedback": "Compare the count with the expected number. Is the difference small or very large?",
+          "find": true
+        },
+        {
+          "id": "put-c-many",
+          "instruction": "Is this count close to what was expected? Put the card on the right chart: “61 white of 80, and 20 were expected.”",
+          "action": "place",
+          "target": "c-many",
+          "to": "lookfor",
+          "check": {
+            "type": "done"
+          },
+          "hint": "How far off is the count? And how many plants are there?",
+          "feedback": "Compare the count with the expected number. Is the difference small or very large?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "seeds",
+      "title": "What goes into the seeds?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-s-pollen",
+          "instruction": "Can this be passed on in seeds? Put the card on the right chart: “A slip in a cell that makes pollen.”",
+          "action": "place",
+          "target": "s-pollen",
+          "to": "inseeds",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the DNA of a sex cell changed?",
+          "feedback": "A seed grows from an egg cell and pollen. Did the change get into their DNA?",
+          "find": true
+        },
+        {
+          "id": "put-s-leaf",
+          "instruction": "Can this be passed on in seeds? Put the card on the right chart: “A slip in a cell at the tip of a leaf.”",
+          "action": "place",
+          "target": "s-leaf",
+          "to": "notseeds",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the DNA of a sex cell changed?",
+          "feedback": "A seed grows from an egg cell and pollen. Did the change get into their DNA?",
+          "find": true
+        },
+        {
+          "id": "put-s-egg",
+          "instruction": "Can this be passed on in seeds? Put the card on the right chart: “Rays change an egg cell of the flower.”",
+          "action": "place",
+          "target": "s-egg",
+          "to": "inseeds",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the DNA of a sex cell changed?",
+          "feedback": "A seed grows from an egg cell and pollen. Did the change get into their DNA?",
+          "find": true
+        },
+        {
+          "id": "put-s-soil",
+          "instruction": "Can this be passed on in seeds? Put the card on the right chart: “Sour soil turns the flowers blue.”",
+          "action": "place",
+          "target": "s-soil",
+          "to": "notseeds",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is the DNA of a sex cell changed?",
+          "feedback": "A seed grows from an egg cell and pollen. Did the change get into their DNA?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.7
+  }
+}

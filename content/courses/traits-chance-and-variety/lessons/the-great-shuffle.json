@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-great-shuffle",
+  "title": "The great shuffle",
+  "summary": "Show with numbers how meiosis makes new combinations of versions.",
+  "skills": ["science.life.sex-cell-variety"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-first-parting",
+        "type": "choice",
+        "skills": ["science.life.sex-cell-variety"],
+        "prompt": "In the first parting of meiosis, what is pulled to different sides?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the strands of one chromosome",
+            "feedback": "This is the second parting."
+          },
+          {
+            "id": "b",
+            "text": "the old and the new cell",
+            "feedback": "Both cells are new."
+          },
+          {
+            "id": "c",
+            "text": "the partners of each pair"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Orange and blue lay side by side.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One partner of each pair goes to each side.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A new hand",
+      "body": "Shuffle a deck of cards, and you hold an order that most likely nobody has ever held before. Your body shuffles, too. Each sex cell is a new hand."
+    },
+    {
+      "id": "ways",
+      "type": "image",
+      "title": "Two pairs, four kinds",
+      "image": {
+        "src": "media/ways.svg",
+        "alt": "Four sex cells. 1: long orange, short orange, with P and r. 2: long orange, short blue, P and R. 3: long blue, short orange, p and r. 4: both blue, p and R."
+      },
+      "body": "Look at the first parting again. The orange long one can go left or right. That is chance. The short pair does the same, and it does not care what the long pair did. So with two pairs there are 2 × 2 = 4 kinds of sex cells. Here they are."
+    },
+    {
+      "id": "powers",
+      "type": "image",
+      "title": "Doubling again and again",
+      "image": {
+        "src": "media/powers.svg",
+        "alt": "Table. Model cell: 2 pairs, 4 ways to part. Pea: 7 pairs, 128 ways. Person: 23 pairs, 8,388,608 ways."
+      },
+      "body": "Each further pair doubles the number. With 3 pairs there are 8 ways, and with 7 pairs there are 128. A person has 23 pairs. Press 2 on a calculator, and multiply it by 2 again and again. With 23 twos, you get more than 8 million kinds of sex cells, from one single person.",
+      "sources": ["mbc-meiosis"]
+    },
+    {
+      "id": "trade",
+      "type": "image",
+      "title": "Trading pieces",
+      "image": {
+        "src": "media/trade.svg",
+        "alt": "Four strands side by side, two orange and two blue. After the trade, the two inner ones have changed their lower ends: orange with blue, and blue with orange."
+      },
+      "body": "And that is not all. Remember that strands trade pieces while the partners lie side by side. This is called **crossing over**. A strand can now hold some versions from the grandmother and some from the grandfather. In people, two or three trades take place in each pair, on average.",
+      "sources": ["mbc-meiosis"]
+    },
+    {
+      "id": "both",
+      "type": "text",
+      "title": "New combinations, not new versions",
+      "body": "Now there is no useful limit any more. Trades can happen in many places. And then an egg with one new mix meets a sperm cell with another new mix. Except for identical twins, no two children of the same parents get the same genes. The shuffle makes no new *versions*. It makes new *combinations* of versions that were there before."
+    },
+    {
+      "id": "needed",
+      "type": "text",
+      "title": "Why trades hold",
+      "body": "The trades have a second job. They hold the partners together until the threads pull. Each pair needs at least one trade to part well. When a pair does not part, a sex cell gets one chromosome too many or too few. Most such cells do not lead to a living child. A child with three copies of chromosome 21 has Down syndrome.",
+      "sources": ["zickler", "mbc-meiosis"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Half of a half",
+      "problem": "A plant has the versions P and p on its long pair, and R and r on its short pair. It makes many sex cells. What share has P *and* R?",
+      "work": [
+        "Half of the sex cells get P.",
+        "The short pair parts by itself. So half of *those* get R.",
+        "Half of a half: 1/2 × 1/2 = 1/4."
+      ],
+      "answer": "About one in four sex cells has P and R. In the picture, this is the second cell of four."
+    },
+    {
+      "id": "try-ways",
+      "type": "check",
+      "title": "How many ways?",
+      "item": {
+        "id": "four-pairs",
+        "type": "numeric",
+        "skills": ["science.life.sex-cell-variety"],
+        "prompt": "A fruit fly has 4 pairs of chromosomes. In how many ways can they part? Leave out all trades.",
+        "answer": 16,
+        "unit": "ways",
+        "hints": [
+          {
+            "text": "Each pair doubles the number of ways.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 × 2 × 2 × 2 = 16.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "three-pairs",
+          "type": "numeric",
+          "skills": ["science.life.sex-cell-variety"],
+          "prompt": "A mosquito has 3 pairs of chromosomes. In how many ways can they part? Leave out all trades.",
+          "answer": 8,
+          "unit": "ways",
+          "hints": [
+            {
+              "text": "Start with 2 and double it for each further pair.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 × 2 × 2 = 8.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "share-three",
+          "type": "choice",
+          "skills": ["science.life.sex-cell-variety"],
+          "prompt": "A plant has two different versions on each of three pairs: A or a, B or b, D or d. What share of its sex cells has A, B *and* D?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one in two",
+              "feedback": "This is the share for just one pair."
+            },
+            {
+              "id": "b",
+              "text": "one in three",
+              "feedback": "The chances are multiplied."
+            },
+            {
+              "id": "c",
+              "text": "one in eight"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Half of a half of a half.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1/2 × 1/2 × 1/2 = 1/8.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-source",
+      "type": "check",
+      "title": "Where does the new mix come from?",
+      "item": {
+        "id": "shuffle-claim",
+        "type": "choice",
+        "skills": ["science.life.sex-cell-variety"],
+        "prompt": "Two brothers have the same parents. One has a mix of versions that nobody in the family had before. No gene has changed. Which claim fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Meiosis put old versions together in a new way."
+          },
+          {
+            "id": "b",
+            "text": "One of the parents must have made a new version of a gene.",
+            "feedback": "No gene has changed."
+          },
+          {
+            "id": "c",
+            "text": "He got more genes from one parent than his brother did.",
+            "feedback": "Each parent gives one full set."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is new: the versions, or the mix?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Chance in the first parting and trades make new combinations out of old versions.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "what-trade-does",
+          "type": "choice",
+          "skills": ["science.life.sex-cell-variety"],
+          "prompt": "Look at the picture. What has changed after the trade?",
+          "image": {
+            "src": "media/trade.svg",
+            "alt": "Four strands side by side, two orange and two blue. After the trade, the two inner ones have changed their lower ends: orange with blue, and blue with orange."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "There are more strands than before.",
+              "feedback": "Count them."
+            },
+            {
+              "id": "b",
+              "text": "Two strands now hold pieces of both colors."
+            },
+            {
+              "id": "c",
+              "text": "All strands have become the same.",
+              "feedback": "The outer ones are still of one color."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compare the lower ends.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The inner strands traded their lower ends.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "no-trade",
+          "type": "choice",
+          "skills": ["science.life.sex-cell-variety"],
+          "prompt": "P and R lie on the *same* chromosome, and p and r on its partner. A scientist finds a few sex cells with P and r. What is the best evidence that this shows?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The two pairs parted by chance, as they do in each cell.",
+              "feedback": "Both genes lie on one pair here."
+            },
+            {
+              "id": "b",
+              "text": "The plant has a third version of the gene.",
+              "feedback": "P and r were both there before."
+            },
+            {
+              "id": "c",
+              "text": "A trade took place between the two genes."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How can versions from two partners get onto one strand?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "P and r started on different partners. They can get onto one strand only by a trade.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Defend the claim",
+      "problem": "Make a claim: “Children of the same parents differ because of meiosis.” Defend it with two pieces of evidence from this lesson. Think first. Then open the answer and compare.",
+      "work": ["Use a number.", "Use something that can be seen on the strands."],
+      "answer": "One answer: “Meiosis makes new combinations. First, 23 pairs can part in more than 8 million ways, so two equal sex cells are very unlikely. Second, strands trade pieces two or three times in each pair, so a strand holds versions from both grandparents. That is why each child gets another mix.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The shuffle only mixes what is there. So where did the first white flower come from?"
+    }
+  ]
+}

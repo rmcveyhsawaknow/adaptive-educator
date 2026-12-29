@@ -1,0 +1,324 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-place-has-a-say",
+  "title": "The place has a say",
+  "summary": "Explain with evidence how the surroundings change the traits that genes make possible.",
+  "skills": ["science.life.genes-and-place"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-expect",
+        "type": "choice",
+        "skills": ["science.life.trait-shares"],
+        "prompt": "What does “a chance of 1/4” tell you about a large group of offspring?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Every fourth one that is born has the trait.",
+            "feedback": "Chance keeps no such order."
+          },
+          {
+            "id": "b",
+            "text": "About a quarter of them will have the trait."
+          },
+          {
+            "id": "c",
+            "text": "Exactly a quarter of them must have the trait.",
+            "feedback": "Counts jump around the expected share."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Did Mendel find exactly a quarter?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In a large group, the counted share comes close to the chance.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Pink, then blue",
+      "body": "A gardener plants a hydrangea with pink flowers. Years later, the same bush has blue flowers. Nobody has touched its genes. What has changed?"
+    },
+    {
+      "id": "hydrangea",
+      "type": "text",
+      "title": "It is the soil",
+      "body": "It is the soil. The blue comes from *aluminum* in the flower. In sour soil, with a pH below 5.5, the roots can take aluminum up, and the flowers turn blue. In soil with a pH above 6.5, they can’t, and the flowers are pink. In between, a bush can have both. The genes make a color that *can* turn blue. The soil decides whether it does.",
+      "sources": ["hydrangea"]
+    },
+    {
+      "id": "cat",
+      "type": "text",
+      "title": "A thermometer in the fur",
+      "body": "Siamese cats carry their own thermometer. They have a version of a gene whose protein makes dark color, but it works well only where it is cool. The middle of the body is warm, so the fur there is light. The ears, paws, face and tail are cooler, so they are dark. It is the same gene in every hair.",
+      "sources": ["siamese"]
+    },
+    {
+      "id": "gardens",
+      "type": "text",
+      "title": "Three gardens",
+      "body": "How do you find out what comes from the genes and what comes from the place? In the last century, a team in California had a clever plan. They cut plants into pieces, and each piece grew into a new plant with the *same genes*. Then they planted the pieces in three gardens: near the sea, at 4,500 feet, and at 10,000 feet.",
+      "sources": ["three-gardens"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Tall where?",
+      "image": {
+        "src": "media/gardens.svg",
+        "alt": "Made-up table of heights. Low garden: plant A 50 cm, plant B 40 cm. Middle garden: A 20 cm, B 45 cm. High garden: A 25 cm, B 15 cm."
+      },
+      "body": "The table shows how such a test can turn out. The numbers are made up, but real yarrow plants did this, too. Plant A is taller than B in the low garden. In the middle garden, B is much taller. So you can’t say “A has the genes for being tall.” You have to ask: “Tall *where*?”",
+      "sources": ["yarrow"]
+    },
+    {
+      "id": "range",
+      "type": "text",
+      "title": "Not a stamp",
+      "body": "So genes do not fix a trait like a stamp. They set what is possible, and how a living thing answers its surroundings. Some traits hardly answer at all: your blood type stays the same wherever you live. Others answer a lot, such as weight, height or the color of a hydrangea."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Keep one thing the same",
+      "problem": "Two pieces of one plant grow in two gardens. One gets 30 cm tall, and the other one 55 cm. Two *different* plants grow side by side in one garden. They get 30 cm and 42 cm tall. Which difference comes from the genes?",
+      "work": [
+        "Same plant, two places: the genes are the same. So the place made the difference of 25 cm.",
+        "Two plants, same place: the place is the same. So the genes most likely made the difference of 12 cm."
+      ],
+      "answer": "The 12 cm in the shared garden come from the genes, and the 25 cm come from the place. To find one cause, keep the other one the same. With only one plant of each kind, chance could still play a part, so a good test uses many."
+    },
+    {
+      "id": "try-table",
+      "type": "check",
+      "title": "Read the gardens",
+      "item": {
+        "id": "compare-gardens",
+        "type": "choice",
+        "skills": ["science.life.genes-and-place"],
+        "prompt": "Look at the table. What does the row for the *middle* garden show, when you compare it with the low one?",
+        "image": {
+          "src": "media/gardens.svg",
+          "alt": "Made-up table of heights. Low garden: plant A 50 cm, plant B 40 cm. Middle garden: A 20 cm, B 45 cm. High garden: A 25 cm, B 15 cm."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Plant B has better genes than plant A everywhere.",
+            "feedback": "Look at the other two gardens."
+          },
+          {
+            "id": "b",
+            "text": "All plants get shorter when they grow higher up.",
+            "feedback": "Plant B got taller."
+          },
+          {
+            "id": "c",
+            "text": "The same place helps one plant and holds back the other."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Follow each plant from the low to the middle garden.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From low to middle, A gets much shorter, and B gets a little taller. They answer the place in different ways.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "one-plant",
+          "type": "choice",
+          "skills": ["science.life.genes-and-place"],
+          "prompt": "Look at the table. All pieces of plant A have the same genes. Why do they have three different heights?",
+          "image": {
+            "src": "media/gardens.svg",
+            "alt": "Made-up table of heights. Low garden: plant A 50 cm, plant B 40 cm. Middle garden: A 20 cm, B 45 cm. High garden: A 25 cm, B 15 cm."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "They grew in three different places."
+            },
+            {
+              "id": "b",
+              "text": "Their genes changed when they were cut.",
+              "feedback": "Cutting does not change the genes."
+            },
+            {
+              "id": "c",
+              "text": "They came from three different seeds.",
+              "feedback": "They came from one plant."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the same for them, and what is not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The genes are the same, so the place makes the difference.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "design-test",
+          "type": "choice",
+          "skills": ["science.life.genes-and-place"],
+          "prompt": "You want to know whether bean plants from two farms differ in their *genes* for height. What is the best test?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Measure the plants on both farms on the same day.",
+              "feedback": "The farms have different soil and water."
+            },
+            {
+              "id": "b",
+              "text": "Grow seeds from both farms side by side in one field."
+            },
+            {
+              "id": "c",
+              "text": "Ask both farmers how tall their beans usually get.",
+              "feedback": "This mixes genes and place."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which cause has to be the same for all plants?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When the place is the same, differences between the two groups most likely come from the genes.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-cause",
+      "type": "check",
+      "title": "Genes, place, or both?",
+      "item": {
+        "id": "shaved-cat",
+        "type": "choice",
+        "skills": ["science.life.genes-and-place"],
+        "prompt": "A patch of light fur on the back of a Siamese cat is shaved off. The skin there is kept *cool* while the fur grows back. What do you expect?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The new fur in this patch is dark."
+          },
+          {
+            "id": "b",
+            "text": "The new fur is light, because the gene says so.",
+            "feedback": "The protein of this gene works when it is cool."
+          },
+          {
+            "id": "c",
+            "text": "No fur grows, because the gene is gone.",
+            "feedback": "Shaving does not remove a gene."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where on the cat is the fur dark? Why there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In the cool patch, the protein works and makes dark color.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "which-answers",
+          "type": "choice",
+          "skills": ["science.life.genes-and-place"],
+          "prompt": "Which trait depends *most* on the place in which a person grows up?",
+          "options": [
+            {
+              "id": "a",
+              "text": "blood type",
+              "feedback": "It stays the same everywhere."
+            },
+            {
+              "id": "b",
+              "text": "the number of chromosomes",
+              "feedback": "It does not depend on the place."
+            },
+            {
+              "id": "c",
+              "text": "the language they speak"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one would be different if the person had grown up in another country?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You learn a language from the people around you.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "blue-seeds",
+          "type": "choice",
+          "skills": ["science.life.genes-and-place"],
+          "prompt": "A hydrangea has blue flowers, because it stands in sour soil. Its seeds are planted in soil with a pH of 7. What color do you expect, if the soil decides?",
+          "options": [
+            {
+              "id": "a",
+              "text": "blue, because the bush passes its color on",
+              "feedback": "It passes on genes, not the soil."
+            },
+            {
+              "id": "b",
+              "text": "pink, because aluminum is hard to take up there"
+            },
+            {
+              "id": "c",
+              "text": "white, because seeds forget all colors",
+              "feedback": "The genes for color are still there."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do the seeds take along, and what stays behind?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The genes are passed on, but the sour soil is not. In soil with a pH of 7, the flowers get little aluminum.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Twins in the newspaper",
+      "problem": "Twins with the same genes grew up in two homes. As adults, one is 4 cm taller. A newspaper writes: “So height has nothing to do with genes.” What is wrong? Think first. Then open the answer and compare.",
+      "work": ["What do the 4 cm show?", "How large is the difference between two strangers?"],
+      "answer": "One answer: “The 4 cm show that the surroundings have a say, for example food and illness. But two strangers often differ by much more than 4 cm. That twins end up so close speaks *for* the genes. Both play a part.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Many genes, and many places. What does that look like in a whole crowd?"
+    }
+  ]
+}
