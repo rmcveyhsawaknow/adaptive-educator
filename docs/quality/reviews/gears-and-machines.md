@@ -4,7 +4,7 @@
 - Fingerprint: e0259c4887392f63
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
-- Owner sign-off: missing for the changes of #1226
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/314#issuecomment-8193460676
 
 ## Points
 
