@@ -1,6 +1,6 @@
 # Review of the study model Two-stage gearbox
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: 1135c334157c1145
 - Reviewed: 2026-12-29
 - Reviewer: a second agent that did not make the model, for the course of #651
@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked. There are no settings or readings
 - [x] Every quote is on its page, word for word, as far as a reader that gives extracts can show
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. No photo or section drawing could be opened, only text
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown pictures of the model, whole and cut open, with links to the pictures named below, and answered on 2026-12-29 that they match. The agents compared written descriptions only.
 - [x] Each part moves the right way, and in the right order. From the script, its tests and still pictures
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -23,6 +23,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 | Picture or drawing                                                                                                         | What was compared                 |
 | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| [Photos of a gearbox cut open for training](https://tech-labs.com/node/1049), by the owner                                 | Shape and place of the parts      |
 | [Gearing, NASA RP-1152](https://fab.cba.mit.edu/classes/865.18/mechanisms/gears/nasa-gearing.pdf), text only               | The push of the teeth, the losses |
 | [Gear units 5010en, Siemens](https://cache.industry.siemens.com/dl/files/502/45171502/att_866832/v1/5010en.pdf), text only | Bearings, seals and oil           |
 
@@ -44,7 +45,7 @@ After the second look, the drops, the place of the upper arrow and one sentence 
 
 ## Not checked
 
-- A photo or a section drawing of a real gearbox. A person who can open one should compare it.
+- No agent has opened the pictures. That comparison is the owner's alone.
 - The last parts of the long PDF files, and the efficiency of helical gears in the NASA table.
 - The model in motion.
 - A look by a mechanical engineer.

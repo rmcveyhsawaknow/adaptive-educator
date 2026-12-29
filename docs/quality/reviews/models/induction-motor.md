@@ -1,6 +1,6 @@
 # Review of the study model Induction motor
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: a96d2a194fbdf2f6
 - Reviewed: 2026-12-29
 - Reviewer: a second agent that did not make the model, for the course of #655
@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked
 - [x] Every quote is on its page, word for word. Through a reader that gives extracts
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. No drawing could be opened, only the text of the WEG brochure
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown pictures of the model, whole and cut open, with links to the pictures named below, and answered on 2026-12-29 that they match. The agents compared written descriptions only.
 - [x] Each part moves the right way, and in the right order. From the script, its tests and still pictures
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -23,6 +23,8 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 | Picture or drawing                                                                                                                                                                     | What was compared                                                                |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| [Photo of a motor cut open, Technical Museum Vienna](<https://commons.wikimedia.org/wiki/File:TMW_50906_Schnittmodell_einer_Drehstrommaschine_(Asynchronmaschine).jpg>), by the owner  | Shape and place of the parts                                                     |
+| [Photo of stator and rotor](https://en.wikipedia.org/wiki/File:Stator_and_rotor_by_Zureks.JPG), by the owner                                                                           | Shape and place of the parts                                                     |
 | [WEG, Specification of electric motors](https://static.weg.net/medias/downloadcenter/ha0/h5f/WEG-motors-specification-of-electric-motors-50039409-brochure-english-web.pdf), text only | Frame, end shields, bearings, fan, fan cover, terminal box, shaft and both cores |
 | [US Navy, NEETS module 5](https://www.tpub.com/neets/book5/18c.htm), text only                                                                                                         | Cage, air gap and slip                                                           |
 
@@ -40,7 +42,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Not checked
 
-- Any drawing or photo of a motor. A person who can open one, or an electrician, should compare it.
+- No agent has opened the pictures. That comparison is the owner's alone.
 - The running motor, watched on a screen. The reviewer judged it from the script, the code and still pictures.
 
 ## Later changes
