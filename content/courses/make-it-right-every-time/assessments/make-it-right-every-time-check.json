@@ -33,31 +33,31 @@
       "id": "check-why-written",
       "type": "choice",
       "skills": ["practical.pharma-work.good-practice"],
-      "prompt": "Why is each step of a batch written down and signed?",
+      "prompt": "A batch left the plant six months ago, and a question about it comes in. What does the plant have to go on?",
       "options": [
         {
           "id": "a",
-          "text": "because the record is tested in the place of the tablets themselves",
-          "feedback": "The tablets are tested as well."
+          "text": "the batch record, signed step by step as the run went on"
         },
         {
           "id": "b",
-          "text": "because nothing about a finished tablet shows how it was made"
+          "text": "the memory of the technicians who happened to be on that shift",
+          "feedback": "Nobody is asked to remember a run for six months."
         },
         {
           "id": "c",
-          "text": "because the plant has to send a copy of the record to each patient",
-          "feedback": "No rule asks for that."
+          "text": "the settings still showing on the press, if nobody has changed them since",
+          "feedback": "Settings are changed for every batch that follows."
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "hints": [
         {
-          "text": "What can you tell from a finished tablet?",
+          "text": "What is written down while the run happens?",
           "cost": 0.25
         }
       ],
-      "explanation": "The record is the only account of the run that a reviewer can check later.",
+      "explanation": "The record is the only account of the run that anyone can check later.",
       "difficulty": 2.4,
       "sources": ["cfr-211-192"]
     },
@@ -65,25 +65,25 @@
       "id": "check-training",
       "type": "choice",
       "skills": ["practical.pharma-work.good-practice"],
-      "prompt": "What do the rules ask for when a technician moves to a new product?",
+      "prompt": "A plant puts in a press of a kind a technician has never used. What do the rules ask for first?",
       "options": [
         {
           "id": "a",
-          "text": "a note in the personnel file saying that they have read the procedure for the new product",
+          "text": "a signature on a page saying that the technician has read the manual of the new machine",
           "feedback": "Reading is not training."
         },
         {
           "id": "b",
-          "text": "training in the particular operations they will do, and in good manufacturing practice"
+          "text": "nothing, as long as the batch record lists every setting the new machine needs",
+          "feedback": "The rules tie training to the operations a person performs."
         },
         {
           "id": "c",
-          "text": "nothing at all, as long as they have already run a press of the same kind at another plant",
-          "feedback": "Training is tied to the operations."
+          "text": "training in that operation, given by someone qualified to give it"
         }
       ],
-      "answer": "b",
-      "explanation": "Training is in the particular operations the employee performs.",
+      "answer": "c",
+      "explanation": "Training is in the particular operations the employee performs, and in good manufacturing practice.",
       "difficulty": 2.9,
       "sources": ["cfr-211-25"]
     },
@@ -91,25 +91,25 @@
       "id": "check-apparel",
       "type": "choice",
       "skills": ["practical.pharma-work.good-practice"],
-      "prompt": "What are head, face, hand and arm coverings worn for?",
+      "prompt": "A technician's face mask slips under the nose while they take a sample at the press. What does the rule expect?",
       "options": [
         {
           "id": "a",
-          "text": "to keep the technician warm in a room that is kept cold",
-          "feedback": "The rule is about the product."
+          "text": "nothing, because the air of the room is filtered and the tablets are covered",
+          "feedback": "The apparel is there to hold back what comes off a person."
         },
         {
           "id": "b",
-          "text": "to make the staff of the clean area easy to tell apart",
-          "feedback": "The rule is about the product."
+          "text": "the mask goes back over the nose before the work goes on"
         },
         {
           "id": "c",
-          "text": "to keep what comes off a person out of the medicine"
+          "text": "the sample is finished first, and the mask is changed at the end of the shift",
+          "feedback": "What comes off a person reaches the product in the meantime."
         }
       ],
-      "answer": "c",
-      "explanation": "The rule asks for apparel as necessary to protect drug products.",
+      "answer": "b",
+      "explanation": "Protective apparel is worn as necessary to protect drug products from contamination.",
       "difficulty": 2.9,
       "sources": ["cfr-211-28"]
     },
@@ -176,25 +176,25 @@
       "id": "check-fill",
       "type": "numeric",
       "skills": ["practical.pharma-work.powder-to-tablet"],
-      "prompt": "A powder holds 50 mg for each millimeter of fill depth. The batch asks for 450 mg. What fill depth is needed?",
-      "answer": 9,
-      "unit": "mm",
+      "prompt": "A press is set to a fill depth of 11 mm. The powder holds 50 mg for each millimeter. What should one tablet weigh?",
+      "answer": 550,
+      "unit": "mg",
       "hints": [
         {
-          "text": "How many times does 50 go into 450?",
+          "text": "How much powder does each millimeter hold?",
           "cost": 0.25
         }
       ],
-      "explanation": "450 ÷ 50 = 9 millimeters.",
+      "explanation": "11 × 50 = 550 milligrams.",
       "difficulty": 2.4,
       "mistakes": [
         {
           "answer": 50,
-          "feedback": "This is the powder, not the depth."
+          "feedback": "This is the powder for one millimeter."
         },
         {
-          "answer": 22500,
-          "feedback": "Divide, do not multiply."
+          "answer": 4.55,
+          "feedback": "Multiply, do not divide."
         }
       ]
     },
@@ -253,114 +253,110 @@
       "id": "check-band",
       "type": "numeric",
       "skills": ["practical.pharma-work.powder-to-tablet"],
-      "prompt": "Twenty tablets have an average weight of 520 mg. Each one must be within 5% of the average. What is the lightest tablet allowed?",
-      "answer": 494,
+      "prompt": "Each tablet must be within 5% of a 480 mg average. How many milligrams wide is the band from the lightest allowed to the heaviest allowed?",
+      "answer": 48,
       "unit": "mg",
       "hints": [
         {
-          "text": "First find 5% of 520.",
+          "text": "First find 5% of 480.",
           "cost": 0.25
         }
       ],
-      "explanation": "5% of 520 is 26 mg, and 520 − 26 = 494 mg.",
+      "explanation": "5% of 480 is 24 mg. The band runs 24 below and 24 above, so it is 48 mg wide.",
       "difficulty": 2.9,
       "mistakes": [
         {
-          "answer": 546,
-          "feedback": "This is the heaviest allowed."
+          "answer": 24,
+          "feedback": "This is only one side of the band."
         },
         {
-          "answer": 26,
-          "feedback": "This is the allowed difference itself."
-        },
-        {
-          "answer": 515,
-          "feedback": "Work out 5% of 520 exactly."
+          "answer": 504,
+          "feedback": "This is the heaviest allowed, not the width."
         }
       ]
     },
     {
       "id": "check-speed",
-      "type": "choice",
+      "type": "numeric",
       "skills": ["practical.pharma-work.powder-to-tablet"],
-      "prompt": "A press that was running at 40 turns a minute is set to 80. Nothing else is changed. What follows?",
-      "options": [
-        {
-          "id": "a",
-          "text": "The tablets come out harder, because the punches now come down twice as fast.",
-          "feedback": "The force sets the hardness."
-        },
-        {
-          "id": "b",
-          "text": "Every tablet comes out lighter by exactly the same amount as all of the others.",
-          "feedback": "They do not all change the same way."
-        },
-        {
-          "id": "c",
-          "text": "The weights spread further apart, because each die has less time to fill."
-        }
-      ],
-      "answer": "c",
+      "prompt": "At 40 turns a minute a die stands under the feed frame for 0.30 seconds. The press is set to 80 turns a minute. How long does it stand there now?",
+      "answer": 0.15,
       "hints": [
         {
-          "text": "What does a die get less of at speed?",
+          "text": "What happens to a time when the speed doubles?",
           "cost": 0.25
         }
       ],
-      "explanation": "Less time under the feed frame means that some dies take less powder than others.",
+      "explanation": "Twice the speed gives half the time: 0.30 ÷ 2 = 0.15 seconds.",
       "difficulty": 3.4,
-      "sources": ["die-filling"]
+      "sources": ["die-filling"],
+      "unit": "s",
+      "mistakes": [
+        {
+          "answer": 0.6,
+          "feedback": "Twice as fast means less time, not more."
+        },
+        {
+          "answer": 0.3,
+          "feedback": "The time changes with the speed."
+        }
+      ]
     },
     {
       "id": "check-dust",
       "type": "choice",
       "skills": ["practical.pharma-work.powder-to-tablet"],
-      "prompt": "Which habit does the health hazard report ask a tablet plant to stop?",
+      "prompt": "Which task did the health hazard report measure the highest dust levels for?",
       "options": [
         {
           "id": "a",
-          "text": "weighing tablets by hand at set times all through a long run",
-          "feedback": "That is in-process control, which the rules ask for."
+          "text": "reading the display of the press while a batch runs",
+          "feedback": "Nothing is opened for that."
         },
         {
           "id": "b",
-          "text": "wearing hearing protection while working anywhere near the press",
-          "feedback": "The report asks for it to continue."
+          "text": "scooping powder by hand"
         },
         {
           "id": "c",
-          "text": "blowing dust off clothing and equipment with compressed air"
+          "text": "carrying a sealed drum of powder across the room",
+          "feedback": "A sealed drum does not let powder out."
         }
       ],
-      "answer": "c",
-      "explanation": "The report asks plants to stop using compressed air to blow dust and powder off clothing.",
+      "answer": "b",
+      "explanation": "The report found that hand-scooping powder gave the highest dust levels of the tasks measured, and asks for less of it.",
       "difficulty": 3.4,
       "sources": ["niosh-tablets"]
     },
     {
       "id": "check-dissolve",
-      "type": "numeric",
+      "type": "choice",
       "skills": ["practical.pharma-work.batch-release"],
-      "prompt": "A batch asks for 80% dissolved in 30 minutes. The slowest tablet reaches 73%. By how many points does it miss?",
-      "answer": 7,
-      "unit": "points",
+      "prompt": "A batch is right on weight and right on breaking force. Why is it tested for dissolution as well?",
+      "answer": "a",
       "hints": [
         {
-          "text": "Take the result from the limit.",
+          "text": "What does a patient need from the tablet?",
           "cost": 0.25
         }
       ],
-      "explanation": "80 − 73 = 7 points.",
-      "difficulty": 2.4,
+      "explanation": "Weight and breaking force say nothing about how fast the medicine leaves the tablet. Dissolution is the test that does.",
+      "difficulty": 2.7,
       "sources": ["fda-dissolution"],
-      "mistakes": [
+      "options": [
         {
-          "answer": 73,
-          "feedback": "This is the result itself."
+          "id": "a",
+          "text": "because neither of those says how fast the medicine leaves the tablet"
         },
         {
-          "answer": 153,
-          "feedback": "Subtract, do not add."
+          "id": "b",
+          "text": "because dissolution is a second and more careful way of weighing the tablets",
+          "feedback": "It measures what dissolves, not what the tablet weighs."
+        },
+        {
+          "id": "c",
+          "text": "because the agency asks every batch to pass three tests of any kind at all",
+          "feedback": "The three tests each answer a different question."
         }
       ]
     },
@@ -368,83 +364,89 @@
       "id": "check-spread",
       "type": "choice",
       "skills": ["practical.pharma-work.batch-release"],
-      "prompt": "A sample has the right average weight, but its tablets run from 430 to 570 mg. What does the quality unit do?",
+      "prompt": "Why are the tablets of a weight check weighed one by one, and not all together?",
       "options": [
         {
           "id": "a",
-          "text": "release the batch, because the average weight is exactly on its target",
-          "feedback": "The spread is part of the limits too."
+          "text": "because a scale of that kind cannot hold twenty tablets at the same time",
+          "feedback": "Scales of that size are common."
         },
         {
           "id": "b",
-          "text": "look into the run, because the spread is far outside the band"
+          "text": "because weighing them together hides the ones that are far out"
         },
         {
           "id": "c",
-          "text": "reject the batch at once, without any investigation into what happened",
-          "feedback": "An unexplained result is investigated first."
+          "text": "because the rules ask for twenty separate records of the very same number",
+          "feedback": "The twenty numbers are not the same."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "Does the average show the spread?",
+          "text": "What can an average hide?",
           "cost": 0.25
         }
       ],
-      "explanation": "Each tablet has to be within 5% of the average, and these are not.",
-      "difficulty": 2.9
+      "explanation": "The average of a sample can be right while single tablets are far too light or too heavy.",
+      "difficulty": 3.2
     },
     {
       "id": "check-who",
       "type": "choice",
       "skills": ["practical.pharma-work.batch-release"],
-      "prompt": "Who reviews and approves the batch record?",
+      "prompt": "Why is the batch record approved by the quality control unit and not by the production line?",
       "options": [
         {
           "id": "a",
-          "text": "the quality control unit"
+          "text": "because the unit is independent of the people who made the batch"
         },
         {
           "id": "b",
-          "text": "the technician who ran the press",
-          "feedback": "The maker does not approve their own batch."
+          "text": "because the technicians who ran the press are not trained to read a record",
+          "feedback": "They write most of it."
         },
         {
           "id": "c",
-          "text": "the shift supervisor of the packing line",
-          "feedback": "Packing is not the quality unit."
+          "text": "because the line is busy with the next batch by the time the record is done",
+          "feedback": "The rule is about who may approve, not about who has time."
         }
       ],
       "answer": "a",
-      "explanation": "The rules give the review and approval of production records to the quality control unit.",
-      "difficulty": 2.9,
-      "sources": ["cfr-211-192"]
+      "explanation": "The rules give the review and approval of production records to a quality control unit that is independent of production.",
+      "difficulty": 3.2,
+      "sources": ["cfr-211-192"],
+      "hints": [
+        {
+          "text": "Who should not check their own work?",
+          "cost": 0.25
+        }
+      ]
     },
     {
       "id": "check-distributed",
       "type": "choice",
       "skills": ["practical.pharma-work.batch-release"],
-      "prompt": "A failure is found in a batch that is already in pharmacies. What has to happen?",
+      "prompt": "An investigation into a failed batch ends without finding a cause. What do the rules ask for?",
       "options": [
         {
           "id": "a",
-          "text": "a thorough investigation, which also covers other batches that may be affected"
+          "text": "nothing more, once the batch has been rejected and thrown away",
+          "feedback": "The record is asked for whatever the outcome is."
         },
         {
           "id": "b",
-          "text": "a recall of the batch from the pharmacies, which needs no investigation of its own",
-          "feedback": "The investigation comes with it, and the rule names it."
+          "text": "the release of the batch, because no cause for the failure was ever proved",
+          "feedback": "A failed batch is not released because the cause is unknown."
         },
         {
           "id": "c",
-          "text": "nothing at all, because the batch left the plant some time ago and has been sold",
-          "feedback": "The rule says the investigation happens whether or not the batch was distributed."
+          "text": "a written record of it, with the conclusions and the follow-up"
         }
       ],
-      "answer": "a",
-      "explanation": "The investigation happens whether or not the batch was distributed, and extends to other batches that may be associated.",
-      "difficulty": 3.4,
+      "answer": "c",
+      "explanation": "A written record of the investigation is made, and it includes the conclusions and follow-up.",
+      "difficulty": 3.7,
       "sources": ["cfr-211-192"]
     },
     {
@@ -470,15 +472,15 @@
       ],
       "answer": "b",
       "explanation": "An unexplained part of a run is investigated, and the written conclusion comes before any release.",
-      "difficulty": 3.4,
+      "difficulty": 3.7,
       "sources": ["cfr-211-192"]
     },
     {
       "id": "check-model",
       "type": "task",
       "skills": ["practical.pharma-work.powder-to-tablet"],
-      "prompt": "Show in the model of the press the two wheels that squeeze the punches together, and the step in which the powder first runs into the bore, with no hints.",
-      "explanation": "The rollers are the pairs of wheels on the fixed frame. Step 1, “The die fills”, is the one in which the powder runs into the bore.",
+      "prompt": "Show in the model the pairs of wheels that squeeze the punches together. Then set the step in which the powder first runs into the bore. No hints.",
+      "explanation": "The rollers are the two pairs of wheels on the fixed frame. Step 1, “The die fills”, is the one in which the powder runs into the bore.",
       "difficulty": 2.9,
       "points": 2,
       "goal": "Make the press see-through. Look closely at the wheels that the punch heads roll between. Then set the step whose text tells how the powder first runs into the bore.",

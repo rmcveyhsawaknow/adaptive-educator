@@ -45,8 +45,27 @@ describe('the tablet press', () => {
     const [before, after] = [lowerAt(300), lowerAt(turn(dieAt(at('dose'))))]
     expect(after, 'the punch has come up again').toBeGreaterThan(before)
     expect(after, 'and stands below the table top').toBeLessThan(TOP)
-    expect(turn(dieAt(at('dose'))), 'the die has passed the scraper').toBeGreaterThan(0)
-    expect(turn(dieAt(at('dose')))).toBeLessThan(STATION.pre)
+    expect(turn(dieAt(at('dose'))), 'the die is at the scraper').toBeGreaterThanOrEqual(STATION.scraper)
+  })
+
+  it('shows each step at the station its words name', () => {
+    const where = (id: string) => turn(dieAt(at(id)))
+    expect(where('fill'), 'the fill step is under the feed frame').toBeGreaterThan(STATION.feed[0])
+    expect(where('fill')).toBeLessThan(STATION.feed[1])
+    expect(Math.abs(where('dose') - STATION.scraper), 'the dose step is at the scraper').toBeLessThan(3)
+    expect(
+      Math.abs(where('pre-press') - STATION.pre),
+      'the first squeeze is at the small pair',
+    ).toBeLessThan(3)
+    expect(Math.abs(where('press') - STATION.main), 'the press step is at the big pair').toBeLessThan(3)
+    expect(where('eject'), 'the eject step is at the top of the ejection cam').toBeGreaterThanOrEqual(
+      STATION.eject[1] - 1,
+    )
+    expect(lowerAt(where('eject')), 'and the punch face is level with the table').toBeCloseTo(TOP, 6)
+    expect(
+      Math.abs(where('take-off') - (STATION.take + 2)),
+      'the take-off step is at the blade',
+    ).toBeLessThan(4)
   })
 
   it('squeezes the air out before it presses', () => {
@@ -61,6 +80,11 @@ describe('the tablet press', () => {
 
   it('makes the tablet where the big pair of rollers is, and not before', () => {
     expect(tabletAt(at('pre-press')).size).toBe(0)
+    for (let phase = 0; phase < 1; phase += 0.002) {
+      const short = (((STATION.main - turn(dieAt(phase))) % 360) + 360) % 360
+      if (short > 8 && short < 180)
+        expect(tabletAt(phase).size, `before the big pair at ${phase.toFixed(3)}`).toBe(0)
+    }
     expect(tabletAt(at('press') + 0.05).size).toBeGreaterThan(0.5)
     expect(grains(at('press') + 0.05).length, 'the powder is gone').toBe(0)
   })
@@ -72,7 +96,10 @@ describe('the tablet press', () => {
     expect(lowerAt(STATION.take), 'and stands level with the table at the blade').toBeCloseTo(TOP, 6)
     const taken = tabletAt(at('take-off'))
     expect(taken.size, 'the tablet is still there').toBeGreaterThan(0.5)
-    expect(taken.at[0], 'and has left the ring of dies').toBeLessThan(-TURRET.ring)
+    expect(outOf(taken.at), 'and is still on its punch at the blade').toBeCloseTo(TURRET.ring, 0)
+    expect(outOf(tabletAt(0.86).at), 'and has left the ring of dies soon after').toBeGreaterThan(
+      TURRET.ring + 4,
+    )
     expect(tabletAt(0.99).size, 'it has reached the bin').toBe(0)
   })
 

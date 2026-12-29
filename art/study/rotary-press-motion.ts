@@ -1,13 +1,13 @@
 // One tablet in a rotary tablet press: where the turret, the punches and the powder stand through one turn.
 // No three.js. Lengths are in millimeters of the model, with y up, the floor of the press at y = 0 and the cut at
-// z = 0. One millimeter of the model stands for about two centimeters. Parts, steps and texts are in
+// z = 0. One unit of the model stands for about one centimeter. Parts, steps and texts are in
 // content/models/rotary-press.json.
 const { max, min, cos, sin, PI, hypot } = Math
 
 export type Place = readonly [number, number, number]
 
 /** The turret: where its axis stands, how far the dies are from it, and how wide and thick the table is. */
-export const TURRET = { at: [0, 58, -46] as Place, ring: 30, table: 38, thick: 14 } as const
+export const TURRET = { at: [0, 58, -48] as Place, ring: 30, table: 38, thick: 14 } as const
 /** The top and the bottom face of the die table. A die bore is as deep as the table is thick. */
 export const TOP = TURRET.at[1] + TURRET.thick / 2
 export const BOT = TURRET.at[1] - TURRET.thick / 2
@@ -15,8 +15,8 @@ export const BOT = TURRET.at[1] - TURRET.thick / 2
 export const DIES = 6
 export const START = 250
 /** The radius of a die bore, and of the punch that runs in it. */
-export const BORE = 7
-export const PUNCH = 6.6
+export const BORE = 4
+export const PUNCH = 3.7
 
 /** Where the fixed parts stand, in degrees around the turret. The die meets them in this order. */
 export const STATION = {
@@ -99,18 +99,18 @@ export const dieAt = (phase: number) => START + 360 * phase
 export const turretAt = (phase: number) => 360 * phase
 
 /** How far the pipe from the hopper stands from the turret axis: inside the ring of dies, clear of the hub. */
-export const FEED_PIPE = 18
+export const FEED_PIPE = 21
 
 /** The powder in our die: it is there from the feed frame until the main rollers have pressed it. */
-export const POWDER = { from: 0.1, to: 0.56 } as const
+export const POWDER = { from: 0.1, to: 0.5556 } as const
 /** The tablet: pressed, lifted out, and swept off the lower punch into the chute. */
-export const TABLET = { made: 0.56, off: 0.81, gone: 0.95 } as const
+export const TABLET = { made: 0.5356, off: 0.811, gone: 0.95 } as const
 /** Where the chute carries the tablet, from the take-off blade down into the bin. */
 export const CHUTE: readonly Place[] = [
   ringAt(STATION.take, TOP + 1.2),
-  [-38, TOP, TURRET.at[2]],
-  [-40.5, 56, TURRET.at[2]],
-  [-37, 46, TURRET.at[2]],
+  [-40, TOP + 1.2, TURRET.at[2]],
+  [-43, 52, TURRET.at[2]],
+  [-43, 40, TURRET.at[2]],
 ]
 
 /** A place along a line of points, by its length: 0 at its start, 1 at its end. */
@@ -138,7 +138,7 @@ export function powderAt(nth: number, phase: number): { at: Place; size: number 
   const size = min(
     1,
     between(phase, POWDER.from, POWDER.from + 0.04),
-    between(phase, POWDER.to, POWDER.to - 0.05),
+    between(phase, POWDER.to, POWDER.to - 0.03),
   )
   return { at: [at[0] + out[0]!, at[1], at[2] + out[1]!], size }
 }
@@ -147,7 +147,7 @@ export function powderAt(nth: number, phase: number): { at: Place; size: number 
 export function feedAt(nth: number, phase: number): { at: Place; size: number } {
   const start = 0.12 + nth * 0.26
   const share = between(phase, start, start + 0.2)
-  const mouth = ringAt(305, 94, FEED_PIPE)
+  const mouth = ringAt(305, 78, FEED_PIPE)
   const floor = ringAt(305, TOP + 5, FEED_PIPE)
   return {
     at: [
@@ -164,7 +164,7 @@ export function tabletAt(phase: number): { at: Place; size: number } {
   const deg = dieAt(phase)
   const size = min(
     1,
-    between(phase, TABLET.made, TABLET.made + 0.04),
+    between(phase, TABLET.made, TABLET.made + 0.02),
     between(phase, TABLET.gone, TABLET.gone - 0.04),
   )
   if (phase <= TABLET.off) return { at: ringAt(deg, lowerAt(deg) + 1.2), size }

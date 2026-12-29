@@ -63,6 +63,18 @@ export function build(tier: Tier): StudySource {
   const wedge = (at: readonly number[], r: number, h: number, from: number, wide: number) =>
     new CylinderGeometry(r * MM, r * MM, h * MM, by(6, 10, 16), 1, false, ((90 - from - wide) * PI) / 180, (wide * PI) / 180) // prettier-ignore
       .translate(...m(at))
+  /** A block laid on the ring of dies at this angle: `along` runs with the path, `across` runs out from the axis. */
+  const onRing = (
+    deg: number,
+    y: number,
+    along: number,
+    high: number,
+    across: number,
+    radius: number = TURRET.ring,
+  ) =>
+    new BoxGeometry(along * MM, high * MM, across * MM)
+      .rotateY(((90 - deg) * PI) / 180)
+      .translate(...m(ringAt(deg, y, radius)))
   const ball = (at: readonly number[], r: number) =>
     new SphereGeometry(r * MM, by(7, 11, 18), by(5, 8, 13)).translate(...m(at))
   /** A disc that stands on its edge, turned so that it rolls along the ring of dies at this angle. */
@@ -75,15 +87,15 @@ export function build(tier: Tier): StudySource {
   }
 
   // --- The housing: a base cabinet, panels round the chamber and a top plate. The cut takes its front away ---
-  const back = -90
+  const back = -94
   const front = 4
   const deep = front - back
-  const wide = 96
+  const wide = 104
   const housing = body('housing', 'housing')
-  housing(block([0, 11, (back + front) / 2], wide, 22, deep), 'paint', COLORS.housing) // the base cabinet
+  housing(block([0, 9, (back + front) / 2], wide, 18, deep), 'paint', COLORS.housing) // the base cabinet
   housing(block([0, 98, (back + front) / 2], wide, 4, deep), 'paint', COLORS.panel) // the top plate
   housing(block([0, 59, back + 1.5], wide, 74, 3), 'paint', COLORS.panel) // the back panel
-  for (const x of [-46.5, 46.5])
+  for (const x of [-50.5, 50.5])
     housing(block([x, 59, (back + front) / 2], 3, 74, deep), 'paint', COLORS.housing) // the sides
   for (const x of [-38, 38])
     for (const z of [back + 8, -8]) housing(block([x, 1.5, z], 12, 3, 12), 'dark-steel', COLORS.dark) // the feet
@@ -92,18 +104,18 @@ export function build(tier: Tier): StudySource {
   const guard = body('guard', 'guard')
   guard(block([0, 59, front - 1.5], wide - 6, 74, 1.5), 'glass', COLORS.glass, { smooth: true })
 
-  // --- The turret: the die table, drawn as six wedges with a gap at each die ---
+  // --- The turret: the die table, drawn with a wide notch at each die so that the bore can be seen ---
   const spokes = body('die-table', 'die-table')
   for (let i = 0; i < DIES; i++)
-    spokes(wedge(TURRET.at, TURRET.table, TURRET.thick, START + 60 * i + 8, 44), 'machined', COLORS.steel)
+    spokes(wedge(TURRET.at, TURRET.table, TURRET.thick, START + 60 * i + 14, 32), 'machined', COLORS.steel)
   spokes(pipe([TURRET.at[0], 58, TURRET.at[2]], 11, TURRET.thick + 12), 'machined', COLORS.steel) // the hub
   spokes(pipe([TURRET.at[0], 36, TURRET.at[2]], 7, 32), 'dark-steel', COLORS.dark) // the shaft down into the base
 
-  // --- The dies: steel rings, drawn clear so that the powder and the tablet in the bore can be seen ---
+  // --- The dies: rings set in the table, drawn clear so that the powder and the tablet in the bore can be seen ---
   const dies = body('die', 'dies')
   for (let i = 0; i < DIES; i++) {
     const at = ringAt(START + 60 * i, TURRET.at[1])
-    dies(ring(at, 9, 3), 'dark-steel', COLORS.dark, { smooth: true })
+    dies(ring(at, 5.5, 1.5), 'glass', COLORS.glass, { smooth: true })
   }
 
   // --- The punches: one body for each, because each rides its own height on the cams ---
@@ -112,19 +124,23 @@ export function build(tier: Tier): StudySource {
     const low = ringAt(deg, 0)
     const lower = body('lower-punch', `lower-${i}`)
     lower(pipe([low[0], lowerAt(deg) - 12, low[2]], PUNCH, 24), 'machined', COLORS.bright)
-    lower(pipe([low[0], lowerAt(deg) - 25.5, low[2]], 9, 3), 'machined', COLORS.bright) // the head on the cam
+    lower(pipe([low[0], lowerAt(deg) - 25.5, low[2]], 5.5, 3), 'machined', COLORS.bright) // the head on the cam
     const upper = body('upper-punch', `upper-${i}`)
     upper(pipe([low[0], upperAt(deg) + 7, low[2]], PUNCH, 14), 'machined', COLORS.bright)
-    upper(pipe([low[0], upperAt(deg) + 15.5, low[2]], 9, 3), 'machined', COLORS.bright) // the head on the cam
+    upper(pipe([low[0], upperAt(deg) + 15.5, low[2]], 5.5, 3), 'machined', COLORS.bright) // the head on the cam
   }
 
-  // --- The cam tracks that the punch heads ride, above and below the turret ---
+  // --- The cam tracks: a chain of short pieces that follows the head of each punch, with a gap at each roller ---
   const cams = body('cams', 'cams')
-  cams(ring([TURRET.at[0], 29, TURRET.at[2]], TURRET.ring, 1.8), 'dark-steel', COLORS.dark)
-  cams(ring([TURRET.at[0], 93, TURRET.at[2]], TURRET.ring, 1.8), 'dark-steel', COLORS.dark)
-  // The two cams that do the work: the fill cam under the feed frame, and the ejection cam after the rollers
-  cams(wedge([TURRET.at[0], 30, TURRET.at[2]], TURRET.ring + 6, 4, 272, 66), 'dark-steel', 0x6d747b)
-  cams(wedge([TURRET.at[0], 34, TURRET.at[2]], TURRET.ring + 6, 5, 126, 34), 'dark-steel', 0x6d747b)
+  const atRoller = (deg: number) =>
+    [STATION.pre, STATION.main].some(
+      (station) => Math.abs(((((deg - station) % 360) + 540) % 360) - 180) < 14,
+    )
+  for (let deg = 0; deg < 360; deg += by(20, 15, 12)) {
+    if (atRoller(deg)) continue
+    cams(onRing(deg, lowerAt(deg) - 28.9, by(13, 9.5, 7.5), 3, 15), 'machined', COLORS.dark)
+    cams(onRing(deg, upperAt(deg) + 18.9, by(13, 9.5, 7.5), 3, 15), 'machined', COLORS.dark)
+  }
 
   // --- The rollers: a small pair before the big pair ---
   const rollers = body('rollers', 'rollers')
@@ -134,42 +150,41 @@ export function build(tier: Tier): StudySource {
   ] as const) {
     rollers(roller(deg, up, r, 6), 'machined', COLORS.steel)
     rollers(roller(deg, down, r, 6), 'machined', COLORS.steel)
+    for (const y of [up, down]) rollers(onRing(deg, y, 4, 4, 10, TURRET.ring + 13), 'machined', COLORS.dark) // the arm that holds it
   }
 
   // --- The feed frame, and the hopper that fills it through a pipe ---
   const feed = body('feed-frame', 'feed-frame')
-  feed(wedge([TURRET.at[0], TOP + 3.5, TURRET.at[2]], TURRET.table - 2, 7, STATION.feed[0], STATION.feed[1] - STATION.feed[0]), 'paint', COLORS.frame) // prettier-ignore
+  for (const deg of [287, 305, 323]) feed(onRing(deg, TOP + 3.5, 12, 7, 20), 'paint', COLORS.frame)
   const hopper = body('hopper', 'hopper')
   const pipeAt = ringAt(305, 0, FEED_PIPE)
   hopper(pipe([pipeAt[0], 110, pipeAt[2]], 16, 20, by(10, 16, 26), 5), 'machined', COLORS.hopper)
-  hopper(pipe([pipeAt[0], 85, pipeAt[2]], 2.6, 32), 'machined', COLORS.hopper)
+  hopper(pipe([pipeAt[0], 90, pipeAt[2]], 2.6, 22), 'machined', COLORS.hopper)
 
   // --- The scraper that strikes the dose off, and the blade and chute that take the tablet away ---
   const scraper = body('scraper', 'scraper')
-  const edge = ringAt(STATION.scraper, TOP + 2.5)
-  scraper(block([edge[0], edge[1], edge[2]], 4, 5, 24), 'machined', COLORS.dark)
+  scraper(onRing(STATION.scraper, TOP + 2.5, 3, 5, 17), 'machined', COLORS.dark)
   const chute = body('chute', 'chute')
-  const blade = ringAt(STATION.take, TOP + 2.5)
-  chute(block([blade[0] + 2, blade[1], blade[2]], 3, 5, 22), 'machined', COLORS.dark)
+  chute(onRing(STATION.take + 2, TOP + 2.5, 3, 5, 19), 'machined', COLORS.dark)
   chute(
-    block([0, 0, 0], 15, 1.6, 22)
+    block([0, 0, 0], 16, 1.6, 22)
       .rotateZ(1.2)
-      .translate(...m([-40, 57, TURRET.at[2]])),
+      .translate(...m([-42, 52, TURRET.at[2]])),
     'machined',
     COLORS.steel,
   )
-  chute(block([-37, 42, TURRET.at[2]], 11, 12, 22), 'plastic', COLORS.frame)
+  chute(block([-43, 30, TURRET.at[2]], 10, 24, 22), 'plastic', COLORS.frame)
 
   // --- What moves: the powder, and the tablet ---
   for (let n = 0; n < 3; n++) {
-    body('powder', `grain-${n}`, { unshaded: true })(ball([0, 0, 0], 1.7), 'ceramic', COLORS.powder, {
+    body('powder', `grain-${n}`, { unshaded: true })(ball([0, 0, 0], 0.9), 'ceramic', COLORS.powder, {
       smooth: true,
     })
-    body('powder', `feed-${n}`, { unshaded: true })(ball([0, 0, 0], 1.5), 'ceramic', COLORS.powder, {
+    body('powder', `feed-${n}`, { unshaded: true })(ball([0, 0, 0], 0.9), 'ceramic', COLORS.powder, {
       smooth: true,
     })
   }
-  body('tablet', 'tablet')(pipe([0, 0, 0], 6.4, 2.2, by(10, 16, 26)), 'ceramic', COLORS.tablet, {
+  body('tablet', 'tablet')(pipe([0, 0, 0], 3.6, 3, by(10, 16, 26)), 'ceramic', COLORS.tablet, {
     smooth: true,
   })
 
