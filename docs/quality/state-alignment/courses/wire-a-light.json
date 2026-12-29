@@ -1,6 +1,6 @@
 {
   "course": "wire-a-light",
-  "fingerprint": "beffc0e62629fef0",
+  "fingerprint": "a255386ddb11a00b",
   "guide": "2026-12-28",
   "reviewers": [
     {
@@ -30,27 +30,31 @@
       "rating": 1,
       "evidence": [
         {
+          "place": "labs/switch-a-light#connect-lamp",
+          "note": "The lab is wrong. The goal asks for a lamp wired through its switch with every joint tight. With the cable to the lamp pulled out after the last test for zero, it passes with a score of 1."
+        },
+        {
+          "place": "labs/prove-it-dead#see-dead",
+          "note": "The lab is wrong. After the zero, the breaker can go on and off again. The old zero still counts as proof."
+        },
+        {
           "place": "labs/prove-it-dead#lock-off",
-          "note": "The lab is wrong. The goal asks for a breaker that is off and locked. With the lock taken off right after its step, the test for zero and the last look still count, and the lab passes with a score of 1."
+          "note": "Corrected: with the lock gone the lab no longer ends, whenever it was taken off."
         },
         {
-          "place": "labs/wire-an-outlet#leave-dead",
-          "note": "The lab is wrong. The goal asks for a dead board. With the breaker on again before the last meter test, it passes. The lab switch-a-light does the same."
+          "place": "media/t-two-lamps.svg",
+          "note": "The new picture is right: the switch of lamp 1 is in the hot wire, that of lamp 2 in the neutral. The key and the feedback fit it."
         },
         {
-          "place": "lessons/test-and-find#worked",
-          "note": "The text is right: 0 volts to neutral and 120 to ground means an open neutral, and it warns that the white side is live too."
+          "place": "assessments/wiring-check#check-hook",
+          "note": "Up on the left, over the top and down on the right is clockwise, so the key is right."
         },
         {
-          "place": "media/outlet.svg",
-          "note": "Brass on the right at the short slots, silver on the left, green at the bottom: right for a US outlet seen from the front. Hooks and both diagrams are right as well."
-        },
-        {
-          "place": "lessons/wire-cable-breaker#size",
-          "note": "Wire sizes, breakers and the 80 percent margin are right, and all loads were worked out again."
+          "place": "lessons/make-it-dead#whose-lock",
+          "note": "Right by what I know of OSHA 1910.333: only the owner takes off the lock, and the exception has written steps. The page could not be opened here."
         }
       ],
-      "improve": "Make the last look check the lock as well as the breaker, and check in all three labs that the breaker is off at the end."
+      "improve": "Let the cable to the lamp stay, and make each last zero end when the breaker is switched again."
     },
     {
       "question": "S2",
@@ -78,6 +82,10 @@
         {
           "place": "lessons/make-it-dead#steps",
           "note": "Off, lock and tag, test the tester, test three ways, test the tester again. It says which parts US rules ask for and which are good practice."
+        },
+        {
+          "place": "lessons/make-it-dead#whose-lock",
+          "note": "New: what happens when the owner of a lock has gone home. The test question on it is now taught."
         },
         {
           "place": "lessons/test-and-find#faults",
@@ -141,11 +149,11 @@
           "note": "Each wire is one step of its own. The harder lab with the switch comes after it."
         },
         {
-          "place": "assessments/wiring-check#check-key",
-          "note": "The test asks what to do with the lock of a coworker who has gone home. The lessons never say who may take a lock off. The nearest item, two-locks, is one that only some learners get."
+          "place": "lessons/make-it-dead#whose-lock",
+          "note": "The rule about the lock of an absent coworker is now taught to everybody before the test asks for it. The only practice on locks, two-locks, is an item that some learners get."
         }
       ],
-      "improve": "Add the rule about the lock of another person to the six steps, with an item for everybody."
+      "improve": "Add one item for everybody on the lock of another person."
     },
     {
       "question": "T3",
@@ -164,30 +172,34 @@
           "note": "Typed answers have no feedback for a likely mistake, such as multiplying watts and volts."
         },
         {
-          "place": "labs/prove-it-dead#last-look",
-          "note": "When the lock is gone at the last look, the lab says “Done.”"
+          "place": "labs/prove-it-dead#lock-off",
+          "note": "Played again. With the lock off, the lab does not end and says that something is missing on the breaker."
         }
       ],
-      "improve": "Add `mistakes` to the two typed answers, and tell the learner when the lock is missing."
+      "improve": "Add `mistakes` to the two typed answers, for watts times volts and for a wrong decimal point."
     },
     {
       "question": "T4",
-      "rating": 1,
+      "rating": 2,
       "evidence": [
         {
           "place": "labs/prove-it-dead#last-look",
-          "note": "The lab accepts a wrong end result. The goal is a breaker that is off and locked. The lock was taken off again after its step, and the lab ended as passed with full score, guided and independent. The lab is wrong, not the text."
+          "note": "Played again, guided and independent. The lab no longer passes with the lock off or the breaker on."
         },
         {
           "place": "labs/switch-a-light#holder-dead",
-          "note": "Measuring a dark but correctly switched holder, with the breaker on, teaches what reading alone cannot."
+          "note": "Measuring a dark but correctly switched holder, with the breaker on, teaches what reading alone cannot. With the breaker off, the reading is refused with a reason."
         },
         {
-          "place": "labs/wire-an-outlet#place-neutral",
-          "note": "Wiring without the lock, and measuring live parts without glasses, are stopped with a reason."
+          "place": "labs/wire-an-outlet#test-ground",
+          "note": "A ground wire that is off or on silver is found with the meter. Work without the lock and measuring without glasses are stopped."
+        },
+        {
+          "place": "labs/wire-an-outlet#prove-dead",
+          "note": "The first proof counts for good. After power was on, a wire can be moved again with the lock on and no new measurement."
         }
       ],
-      "improve": "Let the last look count only while the lock is on the breaker."
+      "improve": "Let the proof end when the breaker is switched on again (`until`), so that every repair needs a new one."
     },
     {
       "question": "T5",
@@ -195,7 +207,7 @@
       "evidence": [
         {
           "place": "lessons/make-it-dead",
-          "note": "About 750 words and 2 items: 9 to 11 minutes, and 16 are given."
+          "note": "About 800 words with the new rule on locks, and 2 items: 10 to 12 minutes. 16 are given."
         },
         {
           "place": "labs/switch-a-light",
@@ -278,11 +290,11 @@
     },
     {
       "question": "X2",
-      "rating": 2,
+      "rating": 1,
       "evidence": [
         {
           "place": "assessments/wiring-check#check-amps",
-          "note": "Typed numbers and choices are mixed."
+          "note": "One typed number. The other ten questions are choices with one right answer."
         },
         {
           "place": "assessments/wiring-check#wire-to-plan",
@@ -290,33 +302,37 @@
         },
         {
           "place": "course",
-          "note": "Choices have three options, where the Oklahoma test has four, and no task uses a table or code reference as that test allows. No question has several right answers and none asks for written reasons, but the compared career tests that show their form use neither."
+          "note": "No question has several right answers and none asks for a written reason, so two kinds are missing, which the guide rates 1. The course did not change here. The first rating was 2, because the compared tests that show their form use neither kind."
         }
       ],
-      "improve": "Use four options in the final, and add one question that is solved with a small wire size table."
+      "improve": "Add one question with several right answers, such as what must be done before a hand goes into the box, and one short written reason. A small wire size table would suit the Oklahoma test."
     },
     {
       "question": "X3",
       "rating": 1,
       "evidence": [
         {
-          "place": "assessments/wiring-check#check-colors",
-          "note": "All cable questions, or all diagram questions, can be wrong and 17 of 20 points, 85%, still passes at 75%."
+          "place": "assessments/wiring-check",
+          "note": "Lockout, cables and diagrams now have a floor. All cable or all diagram questions wrong is 85%, but no longer a pass."
         },
         {
           "place": "assessments/wiring-check#check-switch-place",
-          "note": "It uses the same picture and answer as the worked example of the lesson."
+          "note": "A new diagram with two lamps has to be read. It shows the skill well."
         },
         {
-          "place": "assessments/wiring-check#check-parallel",
-          "note": "This and the tracing question count as diagram reading but show no diagram."
+          "place": "assessments/wiring-check#wire-to-plan",
+          "note": "Without the lock the learner still gets 11 of 19 steps, and passes with 87%. The part \"Making a circuit dead\" counts as reached."
+        },
+        {
+          "place": "assessments/wiring-check#check-open-neutral",
+          "note": "Switches and outlets have no floor: both questions and the model task wrong is exactly 75%, a pass, when the wiring task is right."
         },
         {
           "place": "lessons/switch-and-outlet#gfci",
           "note": "GFCI and the outlet screws are taught, but the final does not test them."
         }
       ],
-      "improve": "Add floors with `parts`, a new diagram to read, and one question each on outlet screws and GFCI."
+      "improve": "Mark the lock and the dead test with `\"critical\": true`, give switches and outlets a floor, and ask one question each on outlet screws and GFCI."
     }
   ],
   "coverage": [
@@ -443,66 +459,87 @@
   "mistakes": [
     {
       "role": "subject",
-      "place": "labs/prove-it-dead#lock-off",
-      "what": "The lab passes with no lock on the breaker, although locking it is what the lab is about.",
-      "evidence": "Played in code, guided and independent: lock on, lock taken away at once, board measured, meter tested, last look. No word about the lock. Result: passed, score 1, safety 1, lock back at its place. It also passes when the lock comes off after the zero. The step last-look says that the lock has to be on, but checks only that the breaker is off. A US workplace asks for the lock to stay until the work is done (29 CFR 1910.333, from what I know of it: the page could not be opened here).",
-      "serious": "stops release"
+      "place": "labs/prove-it-dead#see-dead",
+      "what": "The lab about proving a board dead passes with a proof that is out of date.",
+      "evidence": "Played in code, guided and independent: after the zero and the meter test, the lock comes off and the breaker goes on. At the last look the lab says to switch off, lock and test again. Switching off, locking and looking is enough: it passes with a score of 0.98 and no new test. With the breaker on and off right after the zero the score is 1.",
+      "serious": "fix first"
     },
     {
       "role": "subject",
-      "place": "labs/wire-an-outlet#leave-dead",
-      "what": "The lab can end with a live board, although its goal says that the board is dead when you leave.",
-      "evidence": "Played in code, guided and independent: breaker switched on after the test for zero, then the last test of the meter. Result: passed, score 1, breaker on, no lock.",
+      "place": "labs/switch-a-light#connect-lamp",
+      "what": "The lab passes although the cable to the lamp is no longer in the box and the screws are loose. It was pulled out with no lock on the breaker, and nothing says so.",
+      "evidence": "Played in code, guided and independent: cable disconnected after power-off or after leave-dead. Result: passed, score 1, cable back at its place, board not tight. The test task wire-to-plan gives all 19 steps in the same case.",
       "serious": "fix first"
     },
     {
       "role": "subject",
       "place": "labs/switch-a-light#leave-dead",
-      "what": "The lab can end with a live board, although its goal says that the board is dead when you leave it.",
-      "evidence": "Played in code, guided and independent, in the same way as wire-an-outlet. Result: passed, score 1, breaker on, no lock.",
+      "what": "The last proof that the board is dead counts although the breaker was switched on after it.",
+      "evidence": "Played in code, guided and independent: leave-dead done, then the breaker is switched on. The lab says to switch it off and prove the board dead once more. Switching off and testing only the meter is enough, and it passes.",
+      "serious": "fix first"
+    },
+    {
+      "role": "subject",
+      "place": "labs/wire-an-outlet#leave-dead",
+      "what": "The last proof that the board is dead counts although the breaker was switched on after it.",
+      "evidence": "Played in code, guided and independent, in the same way as switch-a-light. Passed with a score of 0.99 and no new test of the board.",
+      "serious": "fix first"
+    },
+    {
+      "role": "subject",
+      "place": "assessments/wiring-check#wire-to-plan",
+      "what": "The task gives full points with a live board at the end, although the goal says that the board is dead when you leave it.",
+      "evidence": "Played in code: breaker switched on after the last test of the meter. Result: 19 of 19 steps, breaker on, no lock. The step power-off has no “stays”.",
+      "serious": "fix first"
+    },
+    {
+      "role": "teacher",
+      "place": "labs/wire-an-outlet#prove-dead",
+      "what": "After the power was on, a wire can be moved again without a new proof that the board is dead.",
+      "evidence": "Played in code, guided and independent. The ground was left off, test-ground found it, then breaker off, lock on, and the wire was moved at once. The lab passed with safety 1, although its own feedback asks for the proof before the repair. 29 CFR 1910.333 asks for a test before a circuit counts as dead.",
+      "serious": "fix first"
+    },
+    {
+      "role": "teacher",
+      "place": "assessments/wiring-check#wire-to-plan",
+      "what": "The practical test gives full marks for wiring after the power was on again, without a new proof.",
+      "evidence": "Played in code. After meter-again: lock off, breaker on, breaker off, lock on, then all the wiring. 19 of 19 steps passed and nothing counted as unsafe. 29 CFR 1910.333 asks for a test before a circuit counts as dead.",
       "serious": "fix first"
     },
     {
       "role": "teacher",
       "place": "labs/prove-it-dead#last-look",
-      "what": "The lab says that the board is safe and passes while the lock is off the breaker. This is the lab that teaches off, locked, tested.",
-      "evidence": "Played in code, guided and independent. The lock was picked up right after the step lock-off, and in another run just before the last look. Both ended as passed with score 1 and safety 1. The step says “with your lock on it” but checks only that the breaker is off. The course itself teaches, after 29 CFR 1910.333, that the lock stays on.",
-      "serious": "stops release"
+      "what": "The lab passes without a new test when the breaker was on and off again before the last look.",
+      "evidence": "Played in code: lock off, breaker on, breaker off, lock on, last look. It passed with score 1. The board is dead and locked, but the feedback of this very step says to test again.",
+      "serious": "can wait"
     },
     {
       "role": "teacher",
-      "place": "assessments/wiring-check#check-key",
-      "what": "The final check asks for a rule about the lock of an absent coworker that no lesson teaches.",
-      "evidence": "Read all five lessons. They say to use your own lock, and never who may remove it or what happens when the owner is away.",
+      "place": "labs/switch-a-light#connect-lamp",
+      "what": "The lab passes when the lamp cable is taken off again after the last measurement of the board.",
+      "evidence": "Played in code, guided and independent, with the lock on. The switch is checked at the end and the lamp cable is not. The cable was only taken away.",
       "serious": "fix first"
     },
     {
-      "role": "standards",
-      "place": "labs/prove-it-dead#last-look",
-      "what": "The lab ends as passed after the lock has been taken off the breaker.",
-      "evidence": "Played in code: after the last meter test I took the lock off and hung it up, then did the last look. The lab ended as passed with full safety. The step says that the lock has to be on the breaker, but only checks that the breaker is off. A lab about locking out should ask for the lock.",
-      "serious": "stops release"
+      "role": "teacher",
+      "place": "labs/switch-a-light#leave-dead",
+      "what": "The last proof still counts when the breaker was on and off again after it.",
+      "evidence": "Played in code, guided and independent: breaker on, breaker off, meter-last, passed with score 1. The board is dead at the end, and a breaker left on is refused.",
+      "serious": "fix first"
     },
     {
       "role": "tests",
       "place": "assessments/wiring-check#wire-to-plan",
-      "what": "The final can be passed without locking the breaker or proving the circuit dead, and with one whole skill wrong.",
-      "evidence": "Without the lock the task gives 11 of 19 steps; with the questions right that is about 17.5 of 20 points, 87%. All cable or all diagram questions wrong leaves 17 of 20. The pass line is 15 and there are no floors.",
+      "what": "The final can still be passed without locking the breaker or proving the circuit dead.",
+      "evidence": "Played in code: without the lock, or without the dead test, 11 of 19 steps count, so 17.5 of 20 points, 87%. The lockout part then has 6.5 of 9 points, far above its floor of 33%, and no step is marked `critical`.",
       "serious": "fix first"
     },
     {
       "role": "tests",
-      "place": "assessments/wiring-check#check-switch-place",
-      "what": "The question repeats the lesson, so it does not show that the learner can read a diagram.",
-      "evidence": "It shows media/two-diagrams.svg, and lessons/read-the-diagram#worked explains the answer for that same picture. The other two diagram questions show no diagram.",
+      "place": "assessments/wiring-check#wire-to-plan",
+      "what": "The task gives full points although the breaker is switched on again at the end.",
+      "evidence": "Played in code: after the last step it was switched on again, and the task still counts 19 of 19 steps. The goal says that the board is dead when the learner leaves it. The learner can go on working until they leave the task. With `stays` on the last switch-off step the same play loses that step.",
       "serious": "fix first"
-    },
-    {
-      "role": "tests",
-      "place": "assessments/wiring-check#check-hook",
-      "what": "The hook picture and its answer are already given in the lesson.",
-      "evidence": "It uses media/hooks.svg from lessons/switch-and-outlet#hook-direction.",
-      "serious": "can wait"
     }
   ],
   "disagreements": [
@@ -510,11 +547,15 @@
       "about": "labs/prove-it-dead#last-look: how serious is the missing lock?",
       "views": ["subject and teacher: it stops a release", "standards: fix first"],
       "ended": "The guide says that an unsafe or missing safety step stops a release. The lead went by that rule."
+    },
+    {
+      "about": "labs/switch-a-light#leave-dead, second evaluation: is an old proof a wrong end result?",
+      "views": ["subject: yes, S1 is 1", "teacher: the board ends dead, as the goal asks, T4 is 2"],
+      "ended": "Both kept their view. The mistake is listed as “fix first”."
     }
   ],
   "issues": [
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1069",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1070",
-    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1071"
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1071",
+    "https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1165"
   ]
 }
