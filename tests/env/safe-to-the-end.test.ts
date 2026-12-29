@@ -95,7 +95,7 @@ describe('a switch that has to stay', () => {
     world.perform('inspect:cable')
     expect(session.result).toBeUndefined()
     expect(session.step?.id).toBe('off')
-    expect(session.feedback?.text).toBe('The breaker is not right any more. Look at it again.')
+    expect(session.feedback?.text).toBe('The breaker is on. Switch it off again.')
     flip(world, 'off')
     expect(session.result?.passed).toBe(true)
   })
@@ -173,6 +173,40 @@ describe('a proof that counts until something is changed', () => {
     expect(world.perform('disconnect:cable').done).toBe(true)
   })
 
+  it('ends when something is taken off with the meter still in hand', () => {
+    const steps = [
+      step('locked', 'place', 'lock', { to: 'breaker' }),
+      dead('dead', { until: ['breaker', 'lock'] }),
+      step('feed', 'connect', 'cable', { to: 'board' }),
+    ]
+    const { world, session } = lab(steps, [hazard])
+    const { world: room, session: test } = task(steps, [hazard])
+    for (const each of [world, room]) {
+      each.perform('pick-up:lock')
+      each.perform('receive:breaker')
+      measure(each)
+      each.perform('pick-up:lock')
+      expect(connect(each).done).toBe(false)
+    }
+    expect(session.alarm?.id).toBe('untested')
+    expect(test.unsafe).toEqual(['feed'])
+  })
+
+  it('needs the right reading, also when it comes early', () => {
+    const { world, session } = lab(
+      [
+        step('look', 'inspect', 'board'),
+        step('on', 'switch-on', 'breaker', { check: isOn(true) }),
+        dead('dead', { check: { type: 'equals', property: 'voltage-at-feed', value: 120 } }),
+        step('tidy', 'inspect', 'meter'),
+      ],
+      [{ ...hazard, rule: { type: 'require-before', step: 'dead', before: 'tidy' } }],
+    )
+    measure(world)
+    world.perform('inspect:meter')
+    expect(session.alarm?.id).toBe('untested')
+  })
+
   it('does not end when the thing is only looked at, or measured', () => {
     const { world, session } = lab(work, [hazard])
     measure(world)
@@ -227,4 +261,20 @@ describe('a proof that counts until something is changed', () => {
     world.perform('inspect:breaker')
     expect(session.result?.passed).toBe(true)
   })
+})
+
+it('a danger that belongs to no step does not cost a critical one', () => {
+  const limit: Procedure['hazards'][number] = {
+    ...hazard,
+    rule: { type: 'forbid', action: 'inspect', target: 'meter' },
+  }
+  const { world, session } = task(
+    [step('feed', 'connect', 'cable', { to: 'board', critical: true }), step('look', 'inspect', 'board')],
+    [limit],
+  )
+  world.perform('inspect:meter')
+  session.goOn()
+  connect(world)
+  expect(session.unsafe).toEqual(['look'])
+  expect(session.passed).toEqual(['feed'])
 })

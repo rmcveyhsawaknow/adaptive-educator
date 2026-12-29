@@ -6,7 +6,10 @@ vi.mock('../../src/ui', () => ({
   el: (_tag: string, _attributes: object, ...children: unknown[]) => children.flat(9).join(' '),
   note: (_kind: string, ...children: unknown[]) => children.flat(9).join(' '),
 }))
-vi.mock('../../src/app/text/markdown', () => ({ inlineMarkdown: (text: string) => [text] }))
+vi.mock('../../src/app/text/markdown', async (original) => ({
+  ...(await original<object>()),
+  inlineMarkdown: (text: string) => [text],
+}))
 vi.mock('../../src/app/assessment/item-view', () => ({}))
 const { withCritical } = await import('../../src/app/assessment/view')
 

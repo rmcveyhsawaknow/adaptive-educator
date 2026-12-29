@@ -33,6 +33,7 @@ Some steps are too important to make up for with other points, such as the lock 
 
 - A learner can put a critical step right until the assessment is handed in. Only a danger is final.
 - A hazard marks the step in its `before` as dangerous. To say "whoever does this without a lock does not pass", make that step critical as well as the lock.
+- A danger that belongs to no step, such as a setting above its limit, costs the first step that is still open and not critical. When there is none, it costs nothing.
 - The step also has to be right at the end, which needs [`"stays": true`](labs.md#what-has-to-stay-as-it-is) for a lock or a switch, and [`until`](labs.md#a-proof-that-ends) for a zero test.
 - Say in the `goal` that it is needed, and teach it before. Mark only what can hurt somebody.
 - It works in assessments with `fixed` delivery. In a lab every step is needed anyway.

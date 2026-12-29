@@ -309,6 +309,35 @@ describe('rules across files', () => {
       'The step "on" changes it again',
     ],
     [
+      'something that has to stay in place and is taken away later',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const lock = { ...step, target: 'whole', to: 'fourths', check: { type: 'done' } }
+          l.stages[0].steps = [
+            { ...lock, id: 'locked', action: 'place', stays: true },
+            { ...lock, id: 'unlocked', action: 'pick-up', to: undefined },
+          ]
+        },
+      },
+      'The step "unlocked" changes it again',
+    ],
+    [
+      'a proof that has to stay, about something that is taken off later',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          const one = { ...step, target: 'whole', to: undefined, check: { type: 'done' } }
+          l.stages[0].steps = [
+            { ...one, id: 'joined', action: 'connect', to: 'fourths' },
+            { ...one, id: 'tested', action: 'inspect', target: 'fourths', until: ['fourths'], stays: true },
+            { ...one, id: 'apart', action: 'disconnect' },
+          ]
+        },
+      },
+      'The step "apart" changes it again',
+    ],
+    [
       'a proof that nothing asks for',
       {
         [labFile]: (l) => {

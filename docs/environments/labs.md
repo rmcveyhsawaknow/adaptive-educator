@@ -457,7 +457,7 @@ It is for `measure`, `inspect` and `use` steps, and it needs at least one of the
 
 What ends a proof is a deed on one of the things: it is set, switched, used on, marked, put on something or taken off it. Connecting something to it counts, and so does taking that off. Looking at it, measuring it, or laying a lock on it does not. Switching off, on and off again ends it, although all looks the same.
 
-A step of the lab may end the proof, such as switching on to test the lamp. Nothing opens then, as long as the proof has no `stays`. When work that needs the proof comes after such a step, add another proof before it, and name that one in the hazard. `npm run content:check` tells you.
+A step of the lab may end the proof, such as switching on to test the lamp. Nothing opens then, as long as the proof has no `stays`. When work that needs the proof comes after such a step, let the learner show it again before that work, with a step that has the same check. `npm run content:check` tells you.
 
 ## What must be true first
 

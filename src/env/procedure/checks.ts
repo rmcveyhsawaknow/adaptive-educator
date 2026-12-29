@@ -138,18 +138,24 @@ export class StepChecks {
     return this.#world.things.filter(({ id }) => this.material(id) === material).map(({ id }) => id)
   }
 
+  /** The switch that the step is about is on. */
+  isOn({ target, check }: Step): boolean {
+    return this.units(target).some((id) => {
+      const switches = this.#world.thing(id).controls?.filter(({ type }) => type === 'switch') ?? []
+      // A machine can have several switches, and the check can name one.
+      const named = switches.filter(({ property }) => check.type !== 'done' && check.property === property)
+      return (named.length ? named : switches).some(
+        ({ property }) => this.#world.value(id, property) === true,
+      )
+    })
+  }
+
   /** What the step leads to is the case now. */
   holds(step: Step): boolean {
     const world = this.#world
-    const { action, target, to, check } = step
+    const { action, target, to } = step
     const units = this.units(target)
     const some = (test: (id: string) => boolean) => units.some(test)
-    const isOn = (id: string) => {
-      const switches = world.thing(id).controls?.filter(({ type }) => type === 'switch') ?? []
-      // A machine can have several switches, and the check can name one.
-      const named = switches.filter(({ property }) => check.type !== 'done' && check.property === property)
-      return (named.length ? named : switches).some(({ property }) => world.value(id, property) === true)
-    }
     const state = () => {
       switch (action) {
         case 'wear':
@@ -157,9 +163,9 @@ export class StepChecks {
         case 'pick-up':
           return some((id) => world.placeOf(id).at === 'hand')
         case 'switch-on':
-          return some(isOn)
+          return this.isOn(step)
         case 'switch-off':
-          return units.length > 0 && !some(isOn)
+          return units.length > 0 && !this.isOn(step)
         case 'disconnect':
           return units.length > 0 && !some((id) => world.placeOf(id).at === 'on')
         case 'place':
