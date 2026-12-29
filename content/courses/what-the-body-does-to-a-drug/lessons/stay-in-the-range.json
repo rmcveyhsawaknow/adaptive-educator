@@ -1,0 +1,321 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "stay-in-the-range",
+  "title": "Stay in the range",
+  "summary": "Find the safe range, and see how the time between doses keeps the level in it.",
+  "skills": ["science.pharma.dose-response", "science.pharma.drug-journey"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A little too much",
+      "body": "Warfarin keeps blood from clotting. With a little too little, a clot can form. With a little too much, a person can bleed. With other drugs, the gap between a dose that helps and one that harms is much wider. How can you tell the two kinds apart?",
+      "sources": ["rn-pk", "fda-nti"]
+    },
+    {
+      "id": "two-curves",
+      "type": "image",
+      "title": "Two curves, one gap",
+      "image": {
+        "src": "media/two-curves.svg",
+        "alt": "Two curves over the dose. The curve “helps” reaches 50% at 20 mg. The curve “harms” reaches 50% at 400 mg."
+      },
+      "body": "Draw two curves: how many people are helped at each dose, and how many are harmed. The further apart they are, the safer the drug.\n\nThe **therapeutic index** is the dose that harms half of the people, divided by the dose that helps half. Here, it is 400 ÷ 20 = 20.\n\nNobody would harm half of a group of people to find such a dose. In the exercises, the numbers are from made-up animal tests.",
+      "sources": ["edin"]
+    },
+    {
+      "id": "window",
+      "type": "text",
+      "title": "The safe range",
+      "body": "For a single patient, it is the *level* that counts. Below a certain level the drug does too little, and above another one it harms. Between them lies the **therapeutic window**, or safe range.\n\nThe US drug agency calls drugs with a very small gap *narrow therapeutic index drugs*. Small differences in dose or level can then do serious harm. Warfarin and the thyroid hormone levothyroxine are among them. Doctors check their effect with blood tests.",
+      "sources": ["rn-pk", "fda-nti"]
+    },
+    {
+      "id": "try-index",
+      "type": "check",
+      "title": "How wide is the gap?",
+      "item": {
+        "id": "index",
+        "type": "numeric",
+        "skills": ["science.pharma.dose-response"],
+        "prompt": "Half of the test animals are helped at 15 mg, and half are harmed at 90 mg. What is the therapeutic index?",
+        "answer": 6,
+        "hints": [
+          {
+            "text": "The dose that harms, divided by the dose that helps.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "90 ÷ 15 = 6.",
+        "difficulty": 2.9,
+        "sources": ["edin"],
+        "mistakes": [
+          {
+            "answer": 75,
+            "feedback": "Divide, and do not take away."
+          },
+          {
+            "answer": 0.17,
+            "feedback": "It is the other way around."
+          },
+          {
+            "answer": 1350,
+            "feedback": "Divide, and do not multiply."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "index-safer",
+          "type": "choice",
+          "skills": ["science.pharma.dose-response"],
+          "prompt": "Drug P has a therapeutic index of 3, and drug R one of 80. For which one does a small mistake with the dose matter more?",
+          "options": [
+            {
+              "id": "a",
+              "text": "drug P"
+            },
+            {
+              "id": "b",
+              "text": "drug R",
+              "feedback": "Its two curves are far apart."
+            },
+            {
+              "id": "c",
+              "text": "both the same",
+              "feedback": "The gaps are very different."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one has the curves close together?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A small index means a small gap between help and harm.",
+          "difficulty": 2.4,
+          "sources": ["edin"]
+        },
+        {
+          "id": "index-potent",
+          "type": "choice",
+          "skills": ["science.pharma.dose-response"],
+          "prompt": "Drug J helps half of the people at 1 mg and harms half at 4 mg. Drug L helps half at 100 mg and harms half at 5,000 mg. Which one leaves more room for error?",
+          "options": [
+            {
+              "id": "a",
+              "text": "J, because it takes only 1 mg",
+              "feedback": "A small number of milligrams says nothing about the gap."
+            },
+            {
+              "id": "b",
+              "text": "both the same, because each has a gap",
+              "feedback": "4 and 50 are not the same."
+            },
+            {
+              "id": "c",
+              "text": "L, because its index is 50"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Work out both indexes.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "J has an index of 4, and L one of 50. Potency and safety are two different things.",
+          "difficulty": 3.4,
+          "sources": ["edin"]
+        }
+      ]
+    },
+    {
+      "id": "steady",
+      "type": "image",
+      "title": "Dose upon dose",
+      "image": {
+        "src": "media/steady.svg",
+        "alt": "A zigzag over 48 hours with a dose every 8 hours. The peaks climb from 16 to almost 32, the lows from 8 to almost 16. The safe range is 10 to 40."
+      },
+      "body": "Now to the time between doses. Each dose of this made-up drug raises the level by 16 mg/L. The half-life is 8 hours, and there is a dose every 8 hours.\n\nEach new dose comes on top of what is left. So the peaks climb. But the more there is, the more leaves between two doses. In the end, as much leaves as comes in. This is the **steady state**. It takes about 5 half-lives, whatever the dose is.",
+      "sources": ["steady"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Follow the picture for the first three doses. Each raises the level by 16 mg/L, and between two doses it falls to half.",
+      "work": [
+        "Dose 1: 16. Just before dose 2: 8.",
+        "Dose 2: 8 + 16 = 24. Just before dose 3: 12.",
+        "Dose 3: 12 + 16 = 28. Then 14, and so on.",
+        "It settles where half of the peak is just what a dose adds: peak 32, low 16."
+      ],
+      "answer": "The peaks are 16, 24, 28, and later almost 32. The lows are 8, 12, 14, and later almost 16.",
+      "sources": ["steady"]
+    },
+    {
+      "id": "settled",
+      "type": "image",
+      "title": "A table for the settled level",
+      "image": {
+        "src": "media/settled.svg",
+        "alt": "A table of settled levels, in rises of one dose. Every half a half-life: low 2.4, peak 3.4. Every half-life: 1 and 2. Every two half-lives: ⅓ and 1⅓."
+      },
+      "body": "This table works for every drug that follows the rule of half-lives. “Rise” is what one dose adds to the level. Multiply it by these numbers and you get the settled low and peak.\n\nWith a rise of 16 and a dose every *two* half-lives: low 16 × ⅓, about 5, and peak 16 × 1⅓, about 21."
+    },
+    {
+      "id": "try-settle",
+      "type": "check",
+      "title": "Where does it settle?",
+      "item": {
+        "id": "settle-peak",
+        "type": "numeric",
+        "skills": ["science.pharma.dose-response"],
+        "prompt": "Each dose raises the level by 6 mg/L. There is a dose every half-life. At which peak does the level settle, in milligrams per liter?",
+        "answer": 12,
+        "unit": "mg/L",
+        "hints": [
+          {
+            "text": "Use the table, or go on until it no longer climbs.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With one dose every half-life, the peak settles at 2 rises: 2 × 6 = 12.",
+        "difficulty": 2.9,
+        "sources": ["steady"],
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "This is the first peak, and also the settled low."
+          },
+          {
+            "answer": 9,
+            "feedback": "This is the second peak. It still climbs."
+          },
+          {
+            "answer": 20.4,
+            "feedback": "This is for a dose every half a half-life."
+          },
+          {
+            "answer": 8,
+            "feedback": "This is for a dose every two half-lives."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "settle-second",
+          "type": "numeric",
+          "skills": ["science.pharma.dose-response"],
+          "prompt": "The first dose raises the level to 10 mg/L. After one half-life, the second dose raises it by 10 again. What is the level then, in milligrams per liter?",
+          "answer": 15,
+          "unit": "mg/L",
+          "hints": [
+            {
+              "text": "How much is left of the first dose?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 are left, and 5 + 10 = 15.",
+          "difficulty": 2.4,
+          "sources": ["kinetics"],
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "Half of the first dose is gone by then."
+            },
+            {
+              "answer": 10,
+              "feedback": "A part of the first dose is still there."
+            }
+          ]
+        },
+        {
+          "id": "settle-range",
+          "type": "choice",
+          "skills": ["science.pharma.dose-response"],
+          "prompt": "The safe range is 6 to 20 mg/L. Each dose raises the level by 9, and the half-life is 12 hours. Which time between doses keeps the settled level in the range?",
+          "options": [
+            {
+              "id": "a",
+              "text": "every 6 hours",
+              "feedback": "Low 9 × 2.4 ≈ 22, peak 9 × 3.4 ≈ 31. Both are too high."
+            },
+            {
+              "id": "b",
+              "text": "every 12 hours"
+            },
+            {
+              "id": "c",
+              "text": "every 24 hours",
+              "feedback": "Low 9 × ⅓ = 3. That is too low."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Find the low and the peak for each one.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Every 12 hours is one half-life: low 9, peak 18. Both are between 6 and 20.",
+          "difficulty": 3.4,
+          "sources": ["steady"]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "type": "check",
+      "item": {
+        "id": "back-effic",
+        "type": "choice",
+        "skills": ["science.pharma.dose-response"],
+        "prompt": "From the last lesson: what does D₅₀ tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how long half of the drug stays in the body",
+            "feedback": "This is the half-life."
+          },
+          {
+            "id": "b",
+            "text": "how many people out of 50 are helped",
+            "feedback": "The 50 stands for percent."
+          },
+          {
+            "id": "c",
+            "text": "the dose that gives half of the full effect"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "It is a dose. Which one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "D₅₀ is a dose. The half-life is a time.",
+        "difficulty": 2.4,
+        "sources": ["edin"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "When the first dose is not enough to reach the range, doctors sometimes give a larger first dose, a *loading dose*. Why not just give larger doses all the time?",
+      "sources": ["steady"]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "All this was for one typical body. But no two bodies are the same."
+    }
+  ]
+}

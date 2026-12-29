@@ -1,0 +1,257 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "shape-and-length-shop",
+  "minutes": 10,
+  "title": "The shape and length shop",
+  "summary": "Sort shapes, solve a rope story, and show lengths.",
+  "skills": [
+    "math.geometry.where-and-why",
+    "math.measurement.compare-and-sort",
+    "math.measurement.length-stories",
+    "math.data.first-line-plots"
+  ],
+  "goal": "The four shapes lie on the trays that fit their sides. The number line shows how long the rope is at the end. The bars show how many sticks there are of each length.",
+  "difficulty": -2.1,
+  "materials": [
+    {
+      "id": "four-tray",
+      "name": "Tray “Four sides”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "more-tray",
+      "name": "Tray “More than four sides”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "shape-a",
+      "name": "Shape A",
+      "equipment": "shape-piece",
+      "values": {
+        "sides": 5
+      }
+    },
+    {
+      "id": "shape-b",
+      "name": "Shape B",
+      "equipment": "shape-piece",
+      "values": {
+        "sides": 4
+      }
+    },
+    {
+      "id": "shape-c",
+      "name": "Shape C",
+      "equipment": "shape-piece",
+      "values": {
+        "sides": 6
+      }
+    },
+    {
+      "id": "shape-d",
+      "name": "Shape D",
+      "equipment": "shape-piece",
+      "values": {
+        "sides": 4,
+        "width": 2
+      }
+    },
+    {
+      "id": "rope-line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 5,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "stick-bars",
+      "name": "Bars for the sticks",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 6,
+        "step": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "sort",
+      "title": "Sort by sides",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-shape-a",
+          "instruction": "Pick up shape A. Count its sides. Put it on the right tray.",
+          "action": "place",
+          "target": "shape-a",
+          "to": "more-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Go around the edge with your finger. How many straight sides are there?",
+          "feedback": "Count the straight sides one more time. Turning a shape does not change it.",
+          "stays": true
+        },
+        {
+          "id": "put-shape-b",
+          "instruction": "Pick up shape B. Count its sides. Put it on the right tray.",
+          "action": "place",
+          "target": "shape-b",
+          "to": "four-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Go around the edge with your finger. How many straight sides are there?",
+          "feedback": "Count the straight sides one more time. Turning a shape does not change it.",
+          "stays": true
+        },
+        {
+          "id": "put-shape-c",
+          "instruction": "Pick up shape C. Count its sides. Put it on the right tray.",
+          "action": "place",
+          "target": "shape-c",
+          "to": "more-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Go around the edge with your finger. How many straight sides are there?",
+          "feedback": "Count the straight sides one more time. Turning a shape does not change it.",
+          "stays": true
+        },
+        {
+          "id": "put-shape-d",
+          "instruction": "Pick up shape D. Count its sides. Put it on the right tray.",
+          "action": "place",
+          "target": "shape-d",
+          "to": "four-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Go around the edge with your finger. How many straight sides are there?",
+          "feedback": "Count the straight sides one more time. Turning a shape does not change it.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "rope",
+      "title": "The rope",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "rope-longer",
+          "instruction": "A rope is 45 feet long. You tie 30 more feet to it. Set the marker to show how long it is now. Then press Check.",
+          "action": "set",
+          "target": "rope-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 75
+          },
+          "hint": "Start at 45. Jump on 30.",
+          "feedback": "The rope gets longer. Start at 45, and jump three tens."
+        },
+        {
+          "id": "rope-shorter",
+          "instruction": "Now you cut off 40 feet. Set the marker to show how long the rope is at the end. Then press Check.",
+          "action": "set",
+          "target": "rope-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 35
+          },
+          "hint": "Start where the marker is. Jump back 40.",
+          "feedback": "The rope gets shorter. Start at 75, and jump back four tens."
+        }
+      ]
+    },
+    {
+      "id": "sticks",
+      "title": "The sticks",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-1-inches",
+          "instruction": "These sticks are in a box: 2, 3, 2, 4, 2, 3, 2 and 1 inches long. Bar 1 is for the sticks that are 1 inch long. Set how many there are. Then press Check.",
+          "action": "set",
+          "target": "stick-bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 1
+          },
+          "hint": "Listen to the numbers one more time. Count each 1.",
+          "feedback": "Go through the list. Each time you hear 1, put up a finger."
+        },
+        {
+          "id": "bar-2-inches",
+          "instruction": "These sticks are in a box: 2, 3, 2, 4, 2, 3, 2 and 1 inches long. Bar 2 is for the sticks that are 2 inches long. Set how many there are. Then press Check.",
+          "action": "set",
+          "target": "stick-bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 4
+          },
+          "hint": "Listen to the numbers one more time. Count each 2.",
+          "feedback": "Go through the list. Each time you hear 2, put up a finger."
+        },
+        {
+          "id": "bar-3-inches",
+          "instruction": "These sticks are in a box: 2, 3, 2, 4, 2, 3, 2 and 1 inches long. Bar 3 is for the sticks that are 3 inches long. Set how many there are. Then press Check.",
+          "action": "set",
+          "target": "stick-bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 2
+          },
+          "hint": "Listen to the numbers one more time. Count each 3.",
+          "feedback": "Go through the list. Each time you hear 3, put up a finger."
+        },
+        {
+          "id": "bar-4-inches",
+          "instruction": "These sticks are in a box: 2, 3, 2, 4, 2, 3, 2 and 1 inches long. Bar 4 is for the sticks that are 4 inches long. Set how many there are. Then press Check.",
+          "action": "set",
+          "target": "stick-bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 1
+          },
+          "hint": "Listen to the numbers one more time. Count each 4.",
+          "feedback": "Go through the list. Each time you hear 4, put up a finger."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 10,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-kmd", "ccss-2md"]
+}

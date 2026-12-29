@@ -8,7 +8,7 @@ How to write lessons, labs and assessments so that many authors sound like one g
 
 ## Start a course
 
-1. Pick the skills from `content/skills/`. A course teaches a few skills well. Two to six is usual. `npm run content:coverage` shows what has no course yet. Add `-- --subject math --band 3-5` or `-- --pathway welding` for a list.
+1. Pick the skills from `content/skills/`. A course teaches a few skills well. Two to six is usual. `npm run content:coverage` shows what has no course yet. Add `-- --subject math --band 3-5` or `-- --pathway welding` for a list. `-- --table` prints every subject and domain.
 2. Make the course from the [templates](templates/):
 
    ```sh
@@ -27,6 +27,15 @@ How to write lessons, labs and assessments so that many authors sound like one g
    - `npm test` passes once all template text is replaced
 7. See it: run `npm run dev` and open `http://localhost:5173/#course=<course-id>`. Drafts are listed there. The page reloads when you save a file, so keep one activity open while you write it: `#course=<course-id>&lesson=<id>`, `&lab=<id>` or `&assessment=<id>`. When a file has a mistake, the page shows which file, where and why. Fix it and the page comes back. Take the whole course yourself, in 3D and in the flat view. In a lab, also do a step wrong on purpose and break each safety rule once, to see what the learner is told.
 8. Keep `status` at `draft` until the course has been reviewed (see [Review](#review)).
+
+### Files of your own
+
+Several teams merge at the same time. Put what is new into a file of its own, so that two pull requests never change the same lines:
+
+- Hosts of your sources: `scripts/outbound-hosts/<course-id>.json` ([how](../privacy.md#adding-a-host)).
+- The fields of study it belongs to: `content/fields/courses/<course-id>.json` ([how](fields.md#how-they-are-joined)).
+- The license of a study model: `art/manifest/study/<id>.json`.
+- Tests that play one course: `tests/content/<course-id>.test.ts`, with the helpers of `tests/content/play.ts`. `courses.test.ts` is for rules that hold for every course.
 
 ## Voice
 

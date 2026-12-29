@@ -1,0 +1,199 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "graphs-with-gaps",
+  "title": "Graphs with gaps",
+  "summary": "Read what a fraction with x at the bottom does near its gaps and far out.",
+  "skills": ["math.algebra.root-fraction-equations"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-not-allowed",
+        "type": "choice",
+        "skills": ["math.algebra.root-fraction-equations"],
+        "prompt": "Which x is not allowed in $\\frac{x + 3}{x - 8}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "−3",
+            "feedback": "For x = −3, the top is 0. That is allowed."
+          },
+          {
+            "id": "b",
+            "text": "8"
+          },
+          {
+            "id": "c",
+            "text": "0",
+            "feedback": "The bottom is −8 then."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "When is the bottom 0?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "For x = 8, the bottom is 0.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The price of one poster",
+      "body": "A print shop asks \\$300 to set up the machine, and then \\$2 for each poster. If you order one, it costs \\$302. If you order 1,000, how much is **one** poster? Can it ever cost less than \\$2?"
+    },
+    {
+      "id": "poster",
+      "type": "example",
+      "title": "Closer and closer to 2",
+      "problem": "Find the price of one poster when you order x of them.",
+      "work": [
+        "All together: 300 + 2x dollars. Shared by x: $\\frac{300 + 2x}{x} = \\frac{300}{x} + 2$.",
+        "For 1,000: 0.30 + 2. For 100,000: 0.003 + 2."
+      ],
+      "answer": "\\$2.30 for 1,000. It gets as close to \\$2 as you like, but it is always a little more."
+    },
+    {
+      "id": "branches",
+      "type": "image",
+      "title": "Two dashed lines",
+      "image": {
+        "src": "media/two-branches.svg",
+        "alt": "A curve in two parts beside a dashed upright line at 2. It falls steeply on the left and comes from high up on the right. Far out, it nears a level line at 1."
+      },
+      "body": "This is $y = \\frac{1}{x - 2} + 1$. The dashed lines are its **asymptotes**: lines that the curve comes closer and closer to."
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "How to find them",
+      "body": "- **Upright asymptote:** where the bottom is 0 and the top is not. Here x = 2.\n\n- **Level asymptote:** what is left far out, when the fraction with x at the bottom gets close to 0. Here y = 1.",
+      "sources": ["im-a2-2-18"]
+    },
+    {
+      "id": "tops",
+      "type": "text",
+      "title": "Zeros, and a missing point",
+      "body": "A fraction is 0 only when its **top** is 0. So the zeros are where the top is 0 and the bottom is not. If both are 0, look closer. Sometimes only one point is missing. For $\\frac{x^2 - x}{x - 1}$, that is the point at x = 1."
+    },
+    {
+      "id": "far",
+      "type": "example",
+      "title": "Only the largest terms count",
+      "problem": "What happens to $\\frac{6x + 1}{2x - 3}$ far out?",
+      "work": [
+        "For x = 1,000, it is $\\frac{6001}{1997}$. The 1 and the −3 hardly count.",
+        "What counts is 6x ÷ 2x."
+      ],
+      "answer": "It gets close to 3. The upright asymptote is at 1.5."
+    },
+    {
+      "id": "try-gaps",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "upright-line",
+        "type": "numeric",
+        "skills": ["math.algebra.root-fraction-equations"],
+        "prompt": "The graph of $y = \\frac{x + 5}{x - 9}$ has a level asymptote. How high is it?",
+        "answer": 1,
+        "hints": [
+          {
+            "text": "Put in a very large x.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Far out, only x ÷ x counts.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "That is the upright asymptote."
+          },
+          {
+            "answer": -5,
+            "feedback": "That is the zero."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "gap-easy",
+          "type": "numeric",
+          "skills": ["math.algebra.root-fraction-equations"],
+          "prompt": "At which x does the graph of $y = \\frac{5}{x + 7}$ have its gap?",
+          "answer": -7,
+          "hints": [
+            {
+              "text": "When is the bottom 0?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "x + 7 is 0 for x = −7.",
+          "difficulty": 1.8,
+          "mistakes": [
+            {
+              "answer": 7,
+              "feedback": "7 + 7 is 14, not 0."
+            }
+          ]
+        },
+        {
+          "id": "hole",
+          "type": "choice",
+          "skills": ["math.algebra.root-fraction-equations"],
+          "prompt": "What does the graph of $y = \\frac{x^2 - 4}{x - 2}$ look like?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A straight line with one point missing"
+            },
+            {
+              "id": "b",
+              "text": "A curve with an upright asymptote at 2",
+              "feedback": "The top is 0 there, too."
+            },
+            {
+              "id": "c",
+              "text": "A full straight line",
+              "feedback": "x = 2 is still not allowed."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Take the top apart. What can you cancel?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The top is (x − 2)(x + 2). For all x but 2, y = x + 2.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "In a mix, 5 liters of juice get x liters of water. The share of juice is $\\frac{5}{5 + x}$. What do its asymptotes tell you, and which one matters here?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What happens for a very large x?", "Can x be −5?"],
+      "answer": "For a very large x, the share gets close to 0, but it never is 0: there is always some juice left. This level asymptote matters. The upright one is at x = −5. You can’t add −5 liters of water, so it has no meaning here."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you ask which numbers can be written as a fraction at all."
+    }
+  ]
+}

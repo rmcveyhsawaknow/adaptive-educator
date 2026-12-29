@@ -1,0 +1,206 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "slide-turn-flip",
+  "title": "Slide, turn, flip",
+  "summary": "Write moves as rules for points, and see which ones keep every length.",
+  "skills": ["math.geometry.rigid-motions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-words",
+        "type": "choice",
+        "skills": ["math.geometry.rigid-motions"],
+        "prompt": "What is the same for all points on a circle?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Their distance from each other",
+            "feedback": "Two points on it can be close or far apart."
+          },
+          {
+            "id": "b",
+            "text": "Their distance from the center"
+          },
+          {
+            "id": "c",
+            "text": "Their height",
+            "feedback": "Some are higher than others."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of a string fixed at one end.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A circle is all the points with one distance from the center.",
+        "difficulty": 1.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Tell a computer",
+      "body": "A tile maker needs the same shape in many places: some slid, some turned, some flipped. A computer cuts the tiles. It does not know “over there” or “turned a bit”. What do you tell it?"
+    },
+    {
+      "id": "moves",
+      "type": "image",
+      "title": "Moves are functions",
+      "image": {
+        "src": "media/three-moves.svg",
+        "alt": "A grid with a triangle at (1, 1), (4, 1), (1, 3). A copy slid 3 right and 4 down, and a mirror copy on the other side of the up axis."
+      },
+      "body": "A move is a **function for points**. Each point goes in, and one point comes out.\n\n- Slide: $(x, y) → (x + 3, y - 4)$\n\n- Flip across the y-axis: $(x, y) → (-x, y)$",
+      "sources": ["im-g-6"]
+    },
+    {
+      "id": "exact",
+      "type": "text",
+      "title": "Slide, turn and flip in words",
+      "body": "Now without a grid, in exact words.\n\n- **Slide** (translation): each point moves the same distance in the same direction.\n\n- **Turn** (rotation) around M: each point stays on its circle around M, and all turn by the same angle.\n\n- **Flip** (reflection) across a line: the line cuts the segment from each point to its partner in half, at a right angle.",
+      "sources": ["im-g-1-11", "im-g-1-12", "im-g-1-14"]
+    },
+    {
+      "id": "turn",
+      "type": "example",
+      "title": "A quarter turn",
+      "problem": "Turn (3, 1) by 90° around (0, 0), against the clock.",
+      "work": [
+        "The rule is $(x, y) → (-y, x)$.",
+        "So (3, 1) goes to (−1, 3).",
+        "Check the distance from (0, 0): $\\sqrt{9 + 1}$ and $\\sqrt{1 + 9}$. They are the same."
+      ],
+      "answer": "(−1, 3). A turn the other way uses $(y, -x)$, and a half turn uses $(-x, -y)$."
+    },
+    {
+      "id": "keep",
+      "type": "text",
+      "title": "What stays, and what does not",
+      "body": "Slides, turns and flips keep all lengths and all angles. They are called **rigid motions**. Other rules do not. $(x, y) → (2x, y)$ makes everything twice as wide and leaves the height. A circle becomes an ellipse."
+    },
+    {
+      "id": "try-move",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "quarter-turn",
+        "type": "choice",
+        "skills": ["math.geometry.rigid-motions"],
+        "prompt": "Turn (−2, 5) by 90° against the clock around (0, 0). Where does it land?",
+        "options": [
+          {
+            "id": "a",
+            "text": "(−5, −2)"
+          },
+          {
+            "id": "b",
+            "text": "(5, 2)",
+            "feedback": "That is a turn with the clock."
+          },
+          {
+            "id": "c",
+            "text": "(2, −5)",
+            "feedback": "That is a half turn."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Use $(-y, x)$.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$(x, y) → (-y, x)$ gives (−5, −2).",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "slide-back",
+          "type": "choice",
+          "skills": ["math.geometry.rigid-motions"],
+          "prompt": "A slide takes (1, 6) to (4, 2). Where does the same slide take (0, 0)?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(4, 2)",
+              "feedback": "That is where (1, 6) lands."
+            },
+            {
+              "id": "b",
+              "text": "(−3, 4)",
+              "feedback": "That is the way back."
+            },
+            {
+              "id": "c",
+              "text": "(3, −4)"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How far does it go across, and how far down?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The slide goes 3 to the right and 4 down.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "mirror-line",
+          "type": "choice",
+          "skills": ["math.geometry.rigid-motions"],
+          "prompt": "A flip takes (1, 4) to (4, 1). Which line is the mirror?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The x-axis",
+              "feedback": "That would take (1, 4) to (1, −4)."
+            },
+            {
+              "id": "b",
+              "text": "The line $y = x$"
+            },
+            {
+              "id": "c",
+              "text": "The line $y = -x$",
+              "feedback": "That would take (1, 4) to (−4, −1)."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where is the middle between the two points?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The middle of the segment is (2.5, 2.5), and it lies on $y = x$. The segment has slope −1, so it meets this line at a right angle.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Does $(x, y) → (x + 2, 3y)$ keep all lengths? Test it with two points.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Take (0, 0) and (0, 1).", "How far apart are their partners?"],
+      "answer": "(0, 0) goes to (2, 0), and (0, 1) goes to (2, 3). They were 1 apart, and now they are 3 apart. So it does not keep lengths. One pair is enough to show it. To show that a rule **does** keep them, you need a reason for all pairs."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you do several moves in a row, and find moves that change nothing."
+    }
+  ]
+}

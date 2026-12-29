@@ -1,0 +1,442 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-clunk-a-disc-and-a-code",
+  "minutes": 26,
+  "title": "A clunk, a disc and a code",
+  "summary": "Find a loose joint, measure three brake discs, and track down a fault with a code reader.",
+  "sources": [
+    "front-end",
+    "ball-check",
+    "brembo",
+    "measure-disc",
+    "brake-dust",
+    "codes",
+    "p0118",
+    "hse-under"
+  ],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["practical.auto.steering", "practical.auto.brake-disc", "practical.auto.trouble-codes"],
+  "difficulty": 1.8,
+  "goal": "A customer has three complaints. The large model on its own stand is there to be looked at.\n\n1. *“It clunks at the front.”* Rock the hub at the two sides first. Then rock it at the top and the bottom. Choose the part that has to be changed. The model and the pictures in the lesson help you.\n2. *“The brakes feel weak.”* Measure both old discs, and decide about each. Then measure the new one. The hub is the *left* side of the car. Put on it the one disc that may go on the car now, and look closely.\n3. *“The engine light is on.”* The car stands in the next bay. Read its code and find the cause. The ignition has to be off before you put it right. Then make sure that the code stays away.\n\nThis workshop leaves some things out. In a real one:\n\n- A trained person lifts the car, and stands or a lift hold it.\n- You rock the whole wheel, not the bare hub. A loose wheel bearing can give play, too.\n- The wheel and the brake caliper come off first. Later, each nut is tightened as the book says.\n- You wear safety glasses. Brake dust is kept wet, and nobody blows it off.\n- The book of the car says how much play is allowed, and how to test the sensor.\n- You clean the micrometer, and check that it shows zero.\n- A repair of a joint and of brakes is checked by a trained person before anybody drives.\n- Only one side of the car is shown here.\n- You let the engine cool before you reach in, and keep away from the fan.\n- You switch the ignition on to read a code, and drive a while before you read it again.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Large model",
+      "equipment": "study-model",
+      "model": "front-wheel"
+    },
+    {
+      "id": "axle",
+      "name": "Front axle",
+      "equipment": "front-axle",
+      "values": {
+        "worn": 1
+      }
+    },
+    {
+      "id": "left-disc",
+      "name": "Old disc, left side",
+      "equipment": "brake-disc",
+      "values": {
+        "thickness": 22.91,
+        "limit": 23
+      }
+    },
+    {
+      "id": "right-disc",
+      "name": "Old disc, right side",
+      "equipment": "brake-disc",
+      "values": {
+        "thickness": 23.34,
+        "limit": 23
+      }
+    },
+    {
+      "id": "new-disc",
+      "name": "New disc",
+      "equipment": "brake-disc",
+      "values": {
+        "thickness": 25,
+        "limit": 23
+      }
+    },
+    {
+      "id": "micrometer",
+      "name": "Micrometer",
+      "equipment": "micrometer"
+    },
+    {
+      "id": "car",
+      "name": "Car on the lift",
+      "equipment": "car",
+      "values": {
+        "code": 118
+      }
+    },
+    {
+      "id": "reader",
+      "name": "Code reader",
+      "equipment": "code-reader"
+    },
+    {
+      "id": "plug",
+      "name": "Plug of the coolant sensor",
+      "equipment": "sensor-plug"
+    },
+    {
+      "id": "key",
+      "name": "Ignition key",
+      "equipment": "ignition-key"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "The large model",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "see-inside",
+          "instruction": "Set the view of the large model to cutaway.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Choose the view in which the front half is gone."
+        },
+        {
+          "id": "find-ball",
+          "instruction": "Look closely at the joint at the outer end of the lower arm.",
+          "action": "inspect",
+          "target": "model-ball-joint",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is a small golden ball.",
+          "feedback": "Follow the green arm outward.",
+          "find": true
+        },
+        {
+          "id": "see-steer",
+          "instruction": "Set the step in which the wheel turns to the side.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "The rack slides in this step.",
+          "feedback": "It is the step in which the small gear turns."
+        }
+      ]
+    },
+    {
+      "id": "clunk",
+      "title": "The clunk",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "sides",
+          "instruction": "Rock the hub at the two sides.",
+          "action": "set",
+          "target": "axle",
+          "check": {
+            "type": "equals",
+            "property": "rock",
+            "value": "side-to-side"
+          },
+          "hint": "The place where you rock is a setting of the axle.",
+          "feedback": "The hub was not rocked at the two sides."
+        },
+        {
+          "id": "sides-look",
+          "instruction": "Look closely at what moves.",
+          "action": "inspect",
+          "target": "axle",
+          "check": {
+            "type": "equals",
+            "property": "play",
+            "value": "none"
+          },
+          "hint": "Look closely at the axle.",
+          "feedback": "Rock it at the two sides, and then look closely."
+        },
+        {
+          "id": "top",
+          "instruction": "Now rock it at the top and the bottom.",
+          "action": "set",
+          "target": "axle",
+          "check": {
+            "type": "equals",
+            "property": "rock",
+            "value": "top-and-bottom"
+          },
+          "hint": "Use the same setting.",
+          "feedback": "The hub was not rocked at the top and the bottom."
+        },
+        {
+          "id": "top-look",
+          "instruction": "Look closely once more.",
+          "action": "inspect",
+          "target": "axle",
+          "check": {
+            "type": "equals",
+            "property": "play",
+            "value": "some"
+          },
+          "hint": "Compare it with what you saw at the sides.",
+          "feedback": "Rock it at the top and the bottom, and then look closely."
+        },
+        {
+          "id": "joint",
+          "instruction": "Choose the part that has to be changed.",
+          "action": "set",
+          "target": "axle",
+          "check": {
+            "type": "equals",
+            "property": "verdict",
+            "value": "ball-joint"
+          },
+          "hint": "At which place did the hub move? Which joint does this point to?",
+          "feedback": "Think of the place where the hub moved, and of the part that you saw slide.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "discs",
+      "title": "The discs",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "left-size",
+          "instruction": "Measure the old disc of the left side.",
+          "action": "measure",
+          "target": "left-disc",
+          "with": "micrometer",
+          "check": {
+            "type": "range",
+            "property": "thickness",
+            "min": 22.905,
+            "max": 22.915,
+            "unit": "mm"
+          },
+          "hint": "Take the micrometer, and use it on the disc.",
+          "feedback": "The left disc was not measured."
+        },
+        {
+          "id": "right-size",
+          "instruction": "Measure the old disc of the right side.",
+          "action": "measure",
+          "target": "right-disc",
+          "with": "micrometer",
+          "check": {
+            "type": "range",
+            "property": "thickness",
+            "min": 23.335,
+            "max": 23.345,
+            "unit": "mm"
+          },
+          "hint": "Take the micrometer, and use it on the disc.",
+          "feedback": "The right disc was not measured."
+        },
+        {
+          "id": "left-verdict",
+          "instruction": "Decide about the old disc of the left side.",
+          "action": "set",
+          "target": "left-disc",
+          "check": {
+            "type": "equals",
+            "property": "verdict",
+            "value": "replace"
+          },
+          "hint": "Its limit stands on the edge. Look closely at the disc.",
+          "feedback": "Compare both old discs with the limit on the edge. Then think of the rule for the two sides.",
+          "stays": true
+        },
+        {
+          "id": "right-verdict",
+          "instruction": "Decide about the old disc of the right side.",
+          "action": "set",
+          "target": "right-disc",
+          "check": {
+            "type": "equals",
+            "property": "verdict",
+            "value": "replace"
+          },
+          "hint": "What is the rule for the two sides of a car?",
+          "feedback": "Compare both old discs with the limit on the edge. Then think of the rule for the two sides.",
+          "stays": true
+        },
+        {
+          "id": "new-size",
+          "instruction": "Measure the new disc before it goes on.",
+          "action": "measure",
+          "target": "new-disc",
+          "with": "micrometer",
+          "check": {
+            "type": "range",
+            "property": "thickness",
+            "min": 24.995,
+            "max": 25.005,
+            "unit": "mm"
+          },
+          "hint": "A new disc gets the same test.",
+          "feedback": "The new disc was not measured."
+        },
+        {
+          "id": "hang",
+          "instruction": "Put on the hub the one disc that may go on the car now.",
+          "action": "place",
+          "target": "new-disc",
+          "to": "axle",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Only one of the three may go on the car.",
+          "feedback": "Another disc may go on this hub. Compare all three with the limit, and think of both sides.",
+          "stays": true
+        },
+        {
+          "id": "hub-look",
+          "instruction": "Look closely at the hub before you go on.",
+          "action": "inspect",
+          "target": "axle",
+          "check": {
+            "type": "equals",
+            "property": "disc",
+            "value": "good"
+          },
+          "hint": "Look closely at the axle.",
+          "feedback": "Nobody has checked the hub, it is empty, or its disc is below the limit. Such a disc can crack or overheat."
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "title": "The code",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "read",
+          "instruction": "Read the code of the car.",
+          "action": "use",
+          "target": "car",
+          "with": "reader",
+          "check": {
+            "type": "equals",
+            "property": "code",
+            "value": 118
+          },
+          "hint": "Go to the bay with the car. Plug the reader into the car.",
+          "feedback": "The code was not read before the repair."
+        },
+        {
+          "id": "cause",
+          "instruction": "Find the cause. Look before you change a part.",
+          "action": "inspect",
+          "target": "plug",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What sits between the sensor and the computer?",
+          "feedback": "The cause can be seen without any tool."
+        },
+        {
+          "id": "fix",
+          "instruction": "Put it right.",
+          "action": "set",
+          "target": "plug",
+          "check": {
+            "type": "equals",
+            "property": "state",
+            "value": "plugged-in"
+          },
+          "hint": "The ignition has to be off.",
+          "feedback": "The plug still hangs loose.",
+          "stays": true
+        },
+        {
+          "id": "clear",
+          "instruction": "Clear the code.",
+          "action": "set",
+          "target": "reader",
+          "check": {
+            "type": "equals",
+            "property": "clear",
+            "value": "yes"
+          },
+          "hint": "This is a setting of the reader.",
+          "feedback": "The old code is still stored."
+        },
+        {
+          "id": "again",
+          "instruction": "Find out if the code stays away.",
+          "action": "use",
+          "target": "car",
+          "with": "reader",
+          "check": {
+            "type": "equals",
+            "property": "code",
+            "value": 0
+          },
+          "hint": "Do the first step once more.",
+          "feedback": "Nobody has checked if the repair worked."
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "guess-joint",
+      "name": "Choosing a part before both tests are done",
+      "severity": "caution",
+      "teaching": "One test alone does not show which joint is good. Rock the hub at both places first.",
+      "rule": {
+        "type": "require-before",
+        "step": "top-look",
+        "before": "joint"
+      },
+      "sources": ["front-end", "ball-check"]
+    },
+    {
+      "id": "not-measured",
+      "name": "Putting on a disc that nobody has measured",
+      "severity": "danger",
+      "teaching": "A disc below its limit can crack or overheat. Measure it before it goes on the car.",
+      "rule": {
+        "type": "require-before",
+        "step": "new-size",
+        "before": "hang"
+      },
+      "sources": ["brembo", "measure-disc"]
+    },
+    {
+      "id": "clue-lost",
+      "name": "Clearing the code before anybody has read it",
+      "severity": "caution",
+      "teaching": "Now the clue is gone. Read the code first, and write it down.",
+      "rule": {
+        "type": "require-before",
+        "step": "read",
+        "before": "clear"
+      },
+      "sources": ["p0118"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.5,
+      "order": 0.2,
+      "safety": 0.3,
+      "time": 0
+    },
+    "targetMinutes": 24,
+    "passScore": 0.75
+  }
+}

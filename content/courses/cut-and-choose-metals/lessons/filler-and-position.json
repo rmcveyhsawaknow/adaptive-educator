@@ -1,0 +1,326 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "filler-and-position",
+  "title": "Filler and position",
+  "summary": "Read the number on a rod, match it to the metal, and tell the four positions.",
+  "skills": ["practical.welding.filler"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-clamp",
+        "type": "choice",
+        "skills": ["practical.welding.plasma"],
+        "prompt": "Where does the work clamp of a plasma cutter go?",
+        "options": [
+          {
+            "id": "a",
+            "text": "on a painted corner",
+            "feedback": "Paint stops the current."
+          },
+          {
+            "id": "b",
+            "text": "on clean, bright metal"
+          },
+          {
+            "id": "c",
+            "text": "on the air hose",
+            "feedback": "It carries no current."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What stops the current?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The current goes back through it.",
+        "difficulty": 1.5,
+        "sources": ["plasma-tips"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Four digits",
+      "body": "A box of rods says E7018. The next one says E6010. They look the same. One of them needs an oven. Which one, and what do the numbers want to tell you?"
+    },
+    {
+      "id": "match",
+      "type": "text",
+      "title": "It has to match",
+      "body": "A weld often needs extra metal. This is the **filler**. It melts into the joint, so it has to *suit* the metal on both sides. For two steels of different strength, choose by the weaker one. Some pairs of metals need a filler of their own.\n\nThe wrong filler can crack, or it can rust in a joint that should stay bright.",
+      "sources": ["match", "stain-fill"]
+    },
+    {
+      "id": "read-number",
+      "type": "text",
+      "title": "Read a rod",
+      "body": "A rod for stick welding has a number such as **E6010**. Read it from the left:\n\n- *E* means electrode. It carries the current.\n- *60* is the strength: 60,000 pounds on each square inch, at least.\n- *1* is for the position. 1 means all of them. 2 means flat, and level corner welds.\n- *0* tells the kind of coating and current.",
+      "sources": ["rods"]
+    },
+    {
+      "id": "oven",
+      "type": "text",
+      "title": "The rod with an oven",
+      "body": "**E7018** ends with an 8. Its coating must stay dry. Water in it brings hydrogen into the weld, and then the weld can crack. So an open box goes into a *warm oven for rods*, not on a shelf.",
+      "sources": ["rods"]
+    },
+    {
+      "id": "wires",
+      "type": "text",
+      "title": "Which one for which metal?",
+      "body": "Wires and bare rods have other names:\n\n- **ER70S-6** for mild steel. The 70 is 70,000 psi. The S means solid.\n- **308L** for the common stainless steel 304. The L means low carbon.\n- **309L** joins stainless steel to mild steel.\n- **4043** for many kinds of aluminum.\n\nThe plan of the job names the filler. If it does not, ask. Do not guess.",
+      "sources": ["wires", "stain-fill", "alu-fill"]
+    },
+    {
+      "id": "positions",
+      "type": "image",
+      "title": "Four positions",
+      "image": {
+        "src": "media/positions.svg",
+        "alt": "Four pictures. 1: a plate lies flat, the gun is above it. 2: two upright plates, the seam runs level. 3: the seam runs upward. 4: the gun points up from below."
+      },
+      "body": "Melted metal runs *down*. So it matters how the joint lies:\n\n- *1, flat:* the easiest one. The puddle lies still.\n- *2, horizontal:* the seam runs level on a wall. The puddle sags a little.\n- *3, vertical:* the seam runs up and down.\n- *4, overhead:* the seam is above you. Hot drops can fall on you.\n\nA letter comes after it: *G* for a weld in a groove, *F* for a weld in a corner. So 3G is a groove that runs up.",
+      "sources": ["positions"]
+    },
+    {
+      "id": "cooler",
+      "type": "text",
+      "title": "Against gravity",
+      "body": "In positions 2, 3 and 4, work *cooler* than in the flat one. A smaller puddle gets solid sooner, and does not run away. And when you can, turn the part, so that the joint lies flat.",
+      "sources": ["positions"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A rod is called E7024. How strong is the weld at least? In which positions may you use it?",
+      "work": ["70 means 70,000 psi.", "The next digit is a 2. It means flat, and level corner welds."],
+      "answer": "At least 70,000 psi. Only flat, and for level corner welds.",
+      "sources": ["rods"]
+    },
+    {
+      "id": "way-in",
+      "type": "text",
+      "title": "Who does it, and how to start",
+      "body": "Who does this work? Welders and metal cutters. Some learn it in a trade school. One US school takes about 7 months. Others start as an **apprentice**: they earn money while they learn.\n\nDo you need a license? *It depends on the place.* The state of Illinois asks for none. The city of Los Angeles has a test and a license of its own. Many jobs ask you to weld a *test piece*, and somebody checks it. The American Welding Society gives such a test, and you need no school for it. In Canada, Alberta asks for a certificate for the trade. In the other provinces and territories, you can choose. An apprentice in Canada usually learns for three years.\n\nRules differ from place to place. Look up those of the place where you live. You find the jobs, and how many people they need, on the page “Fields and industries” of this app.",
+      "sources": ["mti", "licenses", "aws", "canada", "apprentice"]
+    },
+    {
+      "id": "try-number",
+      "type": "check",
+      "title": "Read and match",
+      "item": {
+        "id": "read-e8018",
+        "type": "choice",
+        "skills": ["practical.welding.filler"],
+        "prompt": "A rod is called E8018. Which sentence is true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It may only be used in the flat position, on thick plates.",
+            "feedback": "The 1 stands for all positions."
+          },
+          {
+            "id": "b",
+            "text": "The weld holds at least 80,000 psi, in each position."
+          },
+          {
+            "id": "c",
+            "text": "It is made for aluminum, and holds 80 pounds.",
+            "feedback": "This number is for steel rods."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Split the number: 80, 1, 8.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "80 is the strength in thousands of psi. The 1 means all positions.",
+        "difficulty": 2.0,
+        "sources": ["rods"]
+      },
+      "others": [
+        {
+          "id": "strength",
+          "type": "choice",
+          "skills": ["practical.welding.filler"],
+          "prompt": "Which of these rods makes the strongest weld?",
+          "options": [
+            {
+              "id": "a",
+              "text": "E6010",
+              "feedback": "60,000 psi"
+            },
+            {
+              "id": "b",
+              "text": "E7018",
+              "feedback": "70,000 psi"
+            },
+            {
+              "id": "c",
+              "text": "E9018"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which two digits do you compare?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The first two digits tell the strength.",
+          "difficulty": 1.5,
+          "sources": ["rods"]
+        },
+        {
+          "id": "sink-frame",
+          "type": "choice",
+          "skills": ["practical.welding.filler"],
+          "prompt": "A stainless steel sink (304) gets a frame of mild steel. Which filler does the weld between them need?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ER70S-6",
+              "feedback": "It is for mild steel on both sides."
+            },
+            {
+              "id": "b",
+              "text": "308L",
+              "feedback": "It is for stainless steel on both sides."
+            },
+            {
+              "id": "c",
+              "text": "309L"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look for the one that joins two different metals.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "309L is made for joining stainless steel to mild steel.",
+          "difficulty": 2.5,
+          "sources": ["stain-fill"]
+        }
+      ]
+    },
+    {
+      "id": "try-position",
+      "type": "check",
+      "title": "Where is the seam?",
+      "item": {
+        "id": "ceiling",
+        "type": "choice",
+        "skills": ["practical.welding.filler"],
+        "prompt": "A pipe holder has to be welded under a steel beam, in a corner. The gun points up. What is this position called?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1F",
+            "feedback": "This would lie flat."
+          },
+          {
+            "id": "b",
+            "text": "4G",
+            "feedback": "G is for a groove."
+          },
+          {
+            "id": "c",
+            "text": "4F"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Two questions: where is the seam, and is it a groove?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 is overhead, and F is a weld in a corner.",
+        "difficulty": 2.0,
+        "sources": ["positions"]
+      },
+      "others": [
+        {
+          "id": "easy",
+          "type": "choice",
+          "skills": ["practical.welding.filler"],
+          "prompt": "Why is the flat position the easiest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The puddle does not run away."
+            },
+            {
+              "id": "b",
+              "text": "The metal gets colder there by itself.",
+              "feedback": "The heat is the same."
+            },
+            {
+              "id": "c",
+              "text": "You need no helmet.",
+              "feedback": "You always need one."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does melted metal go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Gravity holds the puddle in the joint.",
+          "difficulty": 1.5,
+          "sources": ["positions"]
+        },
+        {
+          "id": "sag",
+          "type": "choice",
+          "skills": ["practical.welding.filler"],
+          "prompt": "You weld a seam that runs up a wall, with the setting of the flat position. The metal runs down in drops. What do you change first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Set it cooler."
+            },
+            {
+              "id": "b",
+              "text": "Set it hotter.",
+              "feedback": "Then the puddle gets even more runny."
+            },
+            {
+              "id": "c",
+              "text": "Take a stronger rod.",
+              "feedback": "Strength does not hold the puddle."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How do you keep the puddle small?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A smaller, cooler puddle gets solid before it can run.",
+          "difficulty": 2.5,
+          "sources": ["positions"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now do it. In the lab “One cut with gas, one with air”, you check the bottles and cut two metals."
+    }
+  ]
+}

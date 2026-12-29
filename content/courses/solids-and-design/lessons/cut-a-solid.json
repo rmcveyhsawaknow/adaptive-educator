@@ -1,0 +1,204 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "cut-a-solid",
+  "title": "Cut a solid open",
+  "summary": "Say which flat shape a cut makes.",
+  "skills": ["math.geometry.cuts-and-spins"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ball",
+        "type": "numeric",
+        "skills": ["math.geometry.why-volumes"],
+        "prompt": "Half of a ball has the radius 6. Its volume is n · π. What is n?",
+        "answer": 144,
+        "hints": [
+          {
+            "text": "Half of a ball has $\\frac{2}{3}\\pi r^3$.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{2}{3} \\cdot  216 = 144$.",
+        "difficulty": 1.5,
+        "mistakes": [
+          {
+            "answer": 288,
+            "feedback": "That is the whole ball."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One carrot, two shapes",
+      "body": "Cut through a carrot, straight across. You see a circle. Cut it at a slant, and you see an oval. The carrot is the same. So what decides which shape you see?"
+    },
+    {
+      "id": "cuts",
+      "type": "image",
+      "title": "Three cuts of a cylinder",
+      "image": {
+        "src": "media/three-cuts.svg",
+        "alt": "Three cylinders. A level cut gives a circle, an upright cut gives a rectangle, and a tilted cut gives an ellipse."
+      },
+      "body": "The flat shape that you see is called a **cross section**. It depends on the solid **and** on the direction of the cut.",
+      "sources": ["im-g-5", "im-g-5-2"]
+    },
+    {
+      "id": "tank",
+      "type": "scene",
+      "title": "A tank cut from top to bottom",
+      "cue": "focus",
+      "target": "hopper-tank",
+      "model": "hopper-tank",
+      "view": "cutaway",
+      "step": "empty",
+      "body": "This water tank is cut from top to bottom, through the middle. Go along the cut edge from below. The cone shows a triangle. The straight wall shows a rectangle. The round top shows half of a circle."
+    },
+    {
+      "id": "surface",
+      "type": "scene",
+      "title": "The water makes level cuts",
+      "cue": "focus",
+      "target": "hopper-tank",
+      "model": "hopper-tank",
+      "view": "transparent",
+      "step": "low",
+      "body": "Now look at the yellow disk. It marks the surface of the water. A water surface is always level, so it shows a **level** cut. In the cone, it is a small circle. The higher the water rises there, the larger the circle gets. From the straight wall on, it stays the same."
+    },
+    {
+      "id": "list",
+      "type": "text",
+      "title": "A short list",
+      "body": "What you can get:\n\n- **Ball:** always a circle. It is largest through the middle.\n\n- **Cone:** a circle for a level cut. A triangle for a cut from the tip straight down.\n\n- **Box or cube:** a rectangle for cuts along the edges. If you cut off a corner, it is a triangle."
+    },
+    {
+      "id": "size",
+      "type": "example",
+      "title": "How large is the cut?",
+      "problem": "A cone is 12 high, and its base has the radius 8. It is cut level, 3 below the tip. How large is the circle?",
+      "work": [
+        "The small cone at the tip is similar to the whole one.",
+        "3 of 12 is one fourth. So the radius is one fourth of 8."
+      ],
+      "answer": "Its radius is 2, and its area is 4π."
+    },
+    {
+      "id": "try-cut",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "cut-radius",
+        "type": "numeric",
+        "skills": ["math.geometry.cuts-and-spins"],
+        "prompt": "A cone is 10 high, and its base has the radius 5. It is cut level, 4 below the tip. What is the radius of the cut?",
+        "answer": 2,
+        "hints": [
+          {
+            "text": "The small cone at the tip is similar to the whole one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 of 10 is two fifths, and two fifths of 5 is 2.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "That belongs to 6 below the tip. Count from the tip."
+          },
+          {
+            "answer": 4,
+            "feedback": "4 is the distance from the tip. Take the same part of the radius."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "cut-cylinder",
+          "type": "choice",
+          "skills": ["math.geometry.cuts-and-spins"],
+          "prompt": "A can stands on the table. You cut it from top to bottom, through the middle. Which shape do you see?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A rectangle"
+            },
+            {
+              "id": "b",
+              "text": "A circle",
+              "feedback": "That is a level cut."
+            },
+            {
+              "id": "c",
+              "text": "A triangle",
+              "feedback": "That fits a cone."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Trace the edge of the cut: top, side, bottom, side.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Its sides are the height and the width of the can.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "cut-cube",
+          "type": "choice",
+          "skills": ["math.geometry.cuts-and-spins"],
+          "prompt": "You cut one corner off a cube, so that the cut meets three edges. Which shape is the cut?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A square",
+              "feedback": "A square needs four edges."
+            },
+            {
+              "id": "b",
+              "text": "A rectangle",
+              "feedback": "The cut meets only three faces."
+            },
+            {
+              "id": "c",
+              "text": "A triangle"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Each face that is cut gives one side of the shape.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The cut goes through three faces, and each gives one side.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Can you cut a cube so that the cut has **six** sides? What decides how many sides are possible?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["How many faces does a cube have?", "What does each face add to the cut?"],
+      "answer": "Yes. Each face that is cut gives one side. A cube has six faces, and a tilted cut through the middle can meet all six. More than six sides are not possible."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you go the other way: from a flat shape to a solid."
+    }
+  ]
+}

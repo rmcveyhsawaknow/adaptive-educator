@@ -1,0 +1,287 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-is-not-in-the-table",
+  "title": "Who is not in the table?",
+  "summary": "Find out who is missing from the data, and how much that could change the answer.",
+  "skills": ["computing.data-work.question-data"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-log",
+        "type": "choice",
+        "skills": ["computing.data-work.repair-record"],
+        "prompt": "What does a log need so that a change can be undone?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the value that was there before"
+          },
+          {
+            "id": "b",
+            "text": "the name of the program that was used",
+            "feedback": "This helps, but it doesn’t bring the value back."
+          },
+          {
+            "id": "c",
+            "text": "the average of the column",
+            "feedback": "You can’t find one value from it."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do you put back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With the old value and its place, every change can be taken back.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A perfect table",
+      "body": "Linden Lines asks its riders with a pop-up in its app: “Are you happy with us?” 75% say yes. The table is perfect. No codes, no doubles, no typing mistakes. Can the company print “3 out of 4 riders are happy” on its buses?"
+    },
+    {
+      "id": "census",
+      "type": "text",
+      "title": "Even a census misses people",
+      "body": "Even the largest counts miss people. For the 2020 Census, the US Census Bureau did a second survey to see who was missed. For the whole country, the error was small. But not for each group:\n\n- children under 5: about 2.8% too few\n- people who rent their home: about 1.5% too few\n- people who own it: about 0.4% too *many*\n\nSo the total can be nearly right while a group is wrong.",
+      "sources": ["census", "census-how"]
+    },
+    {
+      "id": "two",
+      "type": "text",
+      "title": "Two ways to be missing",
+      "body": "People can be missing in two ways:\n\n- **They were never asked.** The app does not reach riders without a smartphone.\n- **They were asked and did not answer.** Someone who is in a hurry, or who has given up on the company, taps the pop-up away.\n\nNeither shows up in the profile. The table can’t tell you who is not in it. You have to compare it with something from outside, such as a count at the bus stops."
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Why are they missing?",
+      "body": "Why somebody is missing decides how bad it is:\n\n- **By pure chance**, such as a lost sheet: you know less, but the answer does not lean to one side.\n- **For a reason that is in the table**, such as fewer answers from older riders: you can compare within each age group.\n- **Because of the answer itself**, such as unhappy riders who don’t answer: the result leans, and *no calculation with this table can show by how much*.",
+      "sources": ["missing"]
+    },
+    {
+      "id": "silent",
+      "type": "image",
+      "title": "From worst to best",
+      "image": {
+        "src": "media/silent.svg",
+        "alt": "200 people asked. 90 say yes, 30 say no, 80 are silent. If all silent ones say no: 90 yes. If all say yes: 170 yes."
+      },
+      "body": "You can still say what is *possible*. Suppose first that all the silent ones say no, and then that all say yes. The truth lies in between.\n\nHere, 90 of 120 answers are a yes. This is 75%. But of all 200 who were asked, it can be anything from 45% to 85%.",
+      "sources": ["missing"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "80 riders were asked, and 50 answered. 40 of them are happy. What share is happy, at least and at most?",
+      "work": [
+        "Of the answers: 40 ÷ 50 = 80%.",
+        "30 are silent. If none of them is happy: 40 ÷ 80 = 50%.",
+        "If all of them are happy: 70 ÷ 80 = 87.5%."
+      ],
+      "answer": "At least 50%, and at most 87.5% of those who were asked. For riders who were never asked, it says nothing."
+    },
+    {
+      "id": "try-bounds",
+      "type": "check",
+      "title": "How far can it move?",
+      "item": {
+        "id": "worst-case",
+        "type": "numeric",
+        "skills": ["computing.data-work.question-data"],
+        "prompt": "400 riders were asked, and 250 answered. 200 of them say yes. Suppose that all silent ones would say no. How many percent of the 400 say yes then?",
+        "answer": 50,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "How many say yes for sure, out of how many who were asked?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "200 ÷ 400 = 0.5.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 80,
+            "feedback": "This is the share of the answers."
+          },
+          {
+            "answer": 87.5,
+            "feedback": "This is if all silent ones say yes."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "silent-count",
+          "type": "numeric",
+          "skills": ["computing.data-work.question-data"],
+          "prompt": "A clinic writes to 640 patients, and 400 answer. How many percent are silent?",
+          "answer": 37.5,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How many did not answer?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "240 ÷ 640 = 0.375.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 62.5,
+              "feedback": "This is the share that answered."
+            },
+            {
+              "answer": 240,
+              "feedback": "This is the number, not the percent."
+            }
+          ]
+        },
+        {
+          "id": "bound-gap",
+          "type": "numeric",
+          "skills": ["computing.data-work.question-data"],
+          "prompt": "1,000 people were asked, and 900 answered. How many percentage points lie between the lowest and the highest possible share of yes?",
+          "answer": 10,
+          "unit": "points",
+          "hints": [
+            {
+              "text": "Only the silent ones can move the share.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "100 silent people can all say no or all say yes. This is 100 ÷ 1,000 = 10 points, whatever the others said.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 90,
+              "feedback": "This is the share that answered."
+            },
+            {
+              "answer": 100,
+              "feedback": "This is the number of silent people."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-missing",
+      "type": "check",
+      "title": "Who is missing, and why?",
+      "item": {
+        "id": "app-riders",
+        "type": "choice",
+        "skills": ["computing.data-work.question-data"],
+        "prompt": "The company compares: at the bus stops, 30% of the riders are over 65. In the answers from the app, it is 6%. What does this show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Older riders are missing from the answers."
+          },
+          {
+            "id": "b",
+            "text": "Older riders are less happy than younger ones.",
+            "feedback": "Nothing here says how they feel."
+          },
+          {
+            "id": "c",
+            "text": "The count at the bus stops is wrong.",
+            "feedback": "It may be, but the app reaches fewer older riders."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is compared here: opinions, or groups?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A count from outside shows who is missing. It doesn’t show yet what they would have said.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "chance-or-reason",
+          "type": "choice",
+          "skills": ["computing.data-work.question-data"],
+          "prompt": "Which of these is missing by pure chance?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The most crowded buses, because nobody could get in to count.",
+              "feedback": "They are missing because of the number itself."
+            },
+            {
+              "id": "b",
+              "text": "Ten sheets that got wet in the office."
+            },
+            {
+              "id": "c",
+              "text": "Night trips, because the counter works until 8 p.m.",
+              "feedback": "They are missing for a reason."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "In which case has the reason nothing to do with the riders?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Water does not choose its sheets. The other two are missing for a reason, so the average leans.",
+          "difficulty": 2.4,
+          "sources": ["missing"]
+        },
+        {
+          "id": "lean-which-way",
+          "type": "choice",
+          "skills": ["computing.data-work.question-data"],
+          "prompt": "Riders are counted by hand. When a bus is too full, the counter can’t get in and leaves the cell empty. What does this do to the average of the filled cells?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is too high.",
+              "feedback": "Which trips are left out?"
+            },
+            {
+              "id": "b",
+              "text": "It is right, because empty cells do not count.",
+              "feedback": "They are not empty by chance."
+            },
+            {
+              "id": "c",
+              "text": "It is too low."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which trips are missing: full or empty ones?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The fullest trips are missing. So the average of the others is lower than the true one, and more trips of the same kind do not help.",
+          "difficulty": 3.4,
+          "sources": ["missing"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "One question is left. Even when everyone is in the table: was the right thing counted? Next is “What was counted?”"
+    }
+  ]
+}

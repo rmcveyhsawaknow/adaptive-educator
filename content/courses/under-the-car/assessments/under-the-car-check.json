@@ -1,0 +1,963 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "under-the-car-check",
+  "minutes": 45,
+  "title": "Show what you can do",
+  "summary": "Sixteen questions about springs, steering, gears, brake discs and codes, a car to check, and a look at the model.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "springs",
+      "title": "Springs and shock absorbers",
+      "domains": ["practical.auto.suspension"],
+      "floor": 0.25
+    },
+    {
+      "id": "steering",
+      "title": "Steering and joints",
+      "domains": ["practical.auto.steering"],
+      "floor": 0.25
+    },
+    {
+      "id": "power",
+      "title": "From the engine to the wheels",
+      "domains": ["practical.auto.power-path"],
+      "floor": 0.25
+    },
+    {
+      "id": "discs",
+      "title": "Brake discs",
+      "domains": ["practical.auto.brake-disc"],
+      "floor": 0.25
+    },
+    {
+      "id": "codes",
+      "title": "Trouble codes",
+      "domains": ["practical.auto.trouble-codes"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-tall-load",
+      "type": "choice",
+      "skills": ["practical.auto.suspension"],
+      "prompt": "Two cars are the same, but one has worn shock absorbers. Both brake hard on a bumpy road. What do you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The worn one needs a longer way to stop."
+        },
+        {
+          "id": "b",
+          "text": "The worn one stops sooner, because it is softer.",
+          "feedback": "Its tires press less firmly on the road."
+        },
+        {
+          "id": "c",
+          "text": "Both stop in the same way, because the brakes are the same.",
+          "feedback": "The tires have to hold the road, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What has to press on the road?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Its tires press less firmly on the road, so they can’t hold it as well.",
+      "difficulty": 1.7,
+      "sources": ["kyb-worn"]
+    },
+    {
+      "id": "check-spring",
+      "type": "numeric",
+      "skills": ["practical.auto.suspension"],
+      "prompt": "In this example, a spring gets 1 centimeter shorter for each 40 kilograms. This corner of the car carries 300 kilograms. Then a load of 60 kilograms goes on top. How many centimeters shorter is the spring now than with no weight?",
+      "answer": 9,
+      "unit": "cm",
+      "hints": [
+        {
+          "text": "Add the loads first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "300 + 60 = 360, and 360 ÷ 40 = 9.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 7.5,
+          "feedback": "You left out the added load."
+        },
+        {
+          "answer": 1.5,
+          "feedback": "This is only the added load."
+        }
+      ]
+    },
+    {
+      "id": "check-nut",
+      "type": "choice",
+      "skills": ["practical.auto.suspension"],
+      "prompt": "An old spring has a crack. The car hangs on a lift, and the wheel hangs free. Is the spring safe to take out by hand?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, the car does not press on it now.",
+          "feedback": "The strut still holds it squeezed."
+        },
+        {
+          "id": "b",
+          "text": "No, it is still squeezed between its two ends."
+        },
+        {
+          "id": "c",
+          "text": "Yes, a spring with a crack in it has no force left.",
+          "feedback": "It still pushes."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the spring do when it comes free?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A squeezed spring can kill. Only trained people take it out, with a tool that holds it.",
+      "difficulty": 1.2,
+      "sources": ["squeeze"]
+    },
+    {
+      "id": "check-ratio",
+      "type": "numeric",
+      "skills": ["practical.auto.steering"],
+      "prompt": "You turn the steering wheel by a quarter turn. The front wheels turn by 7.5 degrees. What is the steering ratio, as a number to 1?",
+      "answer": 12,
+      "hints": [
+        {
+          "text": "How many degrees is a quarter turn?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A quarter turn is 90 degrees, and 90 ÷ 7.5 = 12.",
+      "difficulty": 2.2,
+      "sources": ["rack-ratio"],
+      "mistakes": [
+        {
+          "answer": 48,
+          "feedback": "This is for a full turn."
+        },
+        {
+          "answer": 30,
+          "feedback": "This is how far the wheels turn for a full turn of your hands."
+        }
+      ]
+    },
+    {
+      "id": "check-play",
+      "type": "choice",
+      "skills": ["practical.auto.steering"],
+      "prompt": "At the top and the bottom, a wheel moves in and out by some millimeters. At the sides, it stands still. What do you write in the report?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“End of the tie rod is worn.”",
+          "feedback": "This would show at the sides."
+        },
+        {
+          "id": "b",
+          "text": "“Points to the ball joint. Look at it while the wheel is rocked.”"
+        },
+        {
+          "id": "c",
+          "text": "“All is fine. A wheel may move a little at the top and bottom.”",
+          "feedback": "A good joint has no play, or hardly any."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which joint holds the lower end of the wheel?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The place points to the ball joint. A look confirms it.",
+      "difficulty": 1.7,
+      "sources": ["ball-check", "front-end"]
+    },
+    {
+      "id": "check-drive-home",
+      "type": "choice",
+      "skills": ["practical.auto.steering"],
+      "prompt": "A ball joint is so loose that it knocks at each bump. The customer wants to drive on for a month. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, but only in the city.",
+          "feedback": "It can come apart in the city, too."
+        },
+        {
+          "id": "b",
+          "text": "Yes, if the tires are new.",
+          "feedback": "Tires do not hold the joint."
+        },
+        {
+          "id": "c",
+          "text": "No. If it comes apart, you can lose control of the car."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does this joint hold?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If the joint fails completely, the wheel can move in any direction.",
+      "difficulty": 1.2,
+      "sources": ["ball-fail", "ball-turn"]
+    },
+    {
+      "id": "check-engine",
+      "type": "numeric",
+      "skills": ["practical.auto.power-path"],
+      "prompt": "First gear has 3.5 to 1, and the final drive 4 to 1. The engine turns 2,100 times a minute. How often do the wheels turn in a minute?",
+      "answer": 150,
+      "hints": [
+        {
+          "text": "First find the whole ratio.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3.5 × 4 = 14, and 2,100 ÷ 14 = 150.",
+      "difficulty": 2.2,
+      "sources": ["overall"],
+      "mistakes": [
+        {
+          "answer": 600,
+          "feedback": "You left out the final drive."
+        },
+        {
+          "answer": 525,
+          "feedback": "You left out first gear."
+        }
+      ]
+    },
+    {
+      "id": "check-click",
+      "type": "choice",
+      "skills": ["practical.auto.power-path"],
+      "prompt": "A car clicks when it drives a tight curve. Straight on, it is quiet. What is most likely worn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the clutch",
+          "feedback": "A worn clutch does not click in curves."
+        },
+        {
+          "id": "b",
+          "text": "the outer joint of a shaft"
+        },
+        {
+          "id": "c",
+          "text": "the coil spring above the wheel",
+          "feedback": "It works on bumps, and not in curves only."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which part has to bend the most in a curve?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In a curve, the outer joint works at its greatest angle.",
+      "difficulty": 1.7,
+      "sources": ["cv-tech", "napa"]
+    },
+    {
+      "id": "check-curve",
+      "type": "choice",
+      "skills": ["practical.auto.power-path"],
+      "prompt": "A car turns left. Which front wheel turns more often on the way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the left one",
+          "feedback": "It is on the inside, and has the shorter way."
+        },
+        {
+          "id": "b",
+          "text": "the right one"
+        },
+        {
+          "id": "c",
+          "text": "both the same",
+          "feedback": "Their ways are not the same."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which wheel has the longer way?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The right wheel is on the outside of the curve, so its way is longer.",
+      "difficulty": 1.2,
+      "sources": ["differential"]
+    },
+    {
+      "id": "check-lowest",
+      "type": "choice",
+      "skills": ["practical.auto.brake-disc"],
+      "prompt": "A disc says MIN TH 26.0. You read 26.4, 26.3, 26.1, 26.4, 26.2 and 26.3. What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has to go, because the readings differ.",
+          "feedback": "Small differences are normal."
+        },
+        {
+          "id": "b",
+          "text": "It may stay, but it has little left."
+        },
+        {
+          "id": "c",
+          "text": "It has 0.4 millimeters left.",
+          "feedback": "The highest reading does not count."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare the lowest one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The lowest reading is 26.1. So 0.1 millimeters are left.",
+      "difficulty": 2.0,
+      "sources": ["brembo", "measure-disc"]
+    },
+    {
+      "id": "check-wear",
+      "type": "numeric",
+      "skills": ["practical.auto.brake-disc"],
+      "prompt": "A new disc is 28 millimeters thick. Its limit is 26. After 45,000 kilometers, it is 27.1 millimeters. In this example, it goes on wearing like this. After how many kilometers from now does it reach the limit?",
+      "answer": 55000,
+      "unit": "km",
+      "hints": [
+        {
+          "text": "How many kilometers does a tenth of a millimeter take?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It lost 0.9 millimeters in 45,000 kilometers, so 0.1 in 5,000. Now 1.1 are left: 11 × 5,000 = 55,000.",
+      "difficulty": 2.5,
+      "mistakes": [
+        {
+          "answer": 100000,
+          "feedback": "This counts from the new disc."
+        },
+        {
+          "answer": 45000,
+          "feedback": "It has more than 0.9 millimeters left."
+        }
+      ]
+    },
+    {
+      "id": "check-dust",
+      "type": "choice",
+      "skills": ["practical.auto.brake-disc"],
+      "prompt": "You take off a wheel, and gray dust lies on the brake. How does a shop get rid of it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "With a gentle wet method that catches the water."
+        },
+        {
+          "id": "b",
+          "text": "With a brush that is a little wet, very slowly.",
+          "feedback": "No brush, wet or dry. It throws dust into the air."
+        },
+        {
+          "id": "c",
+          "text": "With a strong jet from a garden hose, out in the yard.",
+          "feedback": "A hard jet spreads the dust."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How do you keep dust from flying?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A gentle mist keeps the dust out of the air, and the water is caught. The dust could hold asbestos.",
+      "difficulty": 1.5,
+      "sources": ["brake-dust"]
+    },
+    {
+      "id": "check-code-b",
+      "type": "choice",
+      "skills": ["practical.auto.trouble-codes"],
+      "prompt": "What does the code B0012 have to do with?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the brakes",
+          "feedback": "Brakes have the letter C."
+        },
+        {
+          "id": "b",
+          "text": "the body of the car"
+        },
+        {
+          "id": "c",
+          "text": "the battery and nothing else",
+          "feedback": "No letter stands for the battery."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "The letter is short for one word.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "B stands for body. It covers things inside the car.",
+      "difficulty": 1.5,
+      "sources": ["letters"]
+    },
+    {
+      "id": "check-parts",
+      "type": "choice",
+      "skills": ["practical.auto.trouble-codes"],
+      "prompt": "A shop reads “sensor for the wheel speed, no signal”. It writes a bill for a new sensor, before anybody looked. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing. The code names the sensor, so the sensor is bad.",
+          "feedback": "It names the signal, and not the bad part."
+        },
+        {
+          "id": "b",
+          "text": "They should have cleared the code first.",
+          "feedback": "Then the clue is gone."
+        },
+        {
+          "id": "c",
+          "text": "They did not test. It could be the wire or the plug."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What could give the same code?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A code says what the computer noticed. A test says which part is bad.",
+      "difficulty": 2.0,
+      "sources": ["not-part", "common"]
+    },
+    {
+      "id": "check-steady",
+      "type": "choice",
+      "skills": ["practical.auto.trouble-codes"],
+      "prompt": "The engine light comes on and stays on. The car drives as always. What is the best plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pull over, and never start it again.",
+          "feedback": "A steady light is no reason for panic."
+        },
+        {
+          "id": "b",
+          "text": "Have it checked soon."
+        },
+        {
+          "id": "c",
+          "text": "Wait until it blinks.",
+          "feedback": "Then damage may be under way."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Steady or blinking?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A steady light means: have it checked soon.",
+      "difficulty": 1.5,
+      "sources": ["light"]
+    },
+    {
+      "id": "check-order-code",
+      "type": "choice",
+      "skills": ["practical.auto.trouble-codes"],
+      "prompt": "A technician repairs a broken wire and clears the code. The customer wants to leave at once. What is still missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a new sensor, just to be on the safe side",
+          "feedback": "The test showed the wire."
+        },
+        {
+          "id": "b",
+          "text": "reading once more, after a short drive"
+        },
+        {
+          "id": "c",
+          "text": "nothing",
+          "feedback": "Nobody knows yet if the repair worked."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How do you know that it worked?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The car needs a drive to notice a fault again. If the code stays away, the repair most likely worked. Some faults need several drives to show.",
+      "difficulty": 2.5,
+      "sources": ["p0118", "ready"]
+    },
+    {
+      "id": "check-car-task",
+      "type": "task",
+      "skills": ["practical.auto.steering", "practical.auto.brake-disc", "practical.auto.trouble-codes"],
+      "prompt": "Check another car, with no hints.",
+      "explanation": "The hub moves at the two sides, and stands still at the top and the bottom. This points to the end of the tie rod. Both old discs are above their limit, so they stay. The one from the shelf is below it. So the old left disc goes back on the left hub. The weak brakes have another cause, and a trained person has to look for it. The code is read first. The plug hangs loose, so it is plugged in. Then the code is cleared, and it stays away.",
+      "difficulty": 2.0,
+      "points": 10,
+      "sources": [
+        "front-end",
+        "ball-check",
+        "brembo",
+        "measure-disc",
+        "brake-dust",
+        "codes",
+        "p0118",
+        "hse-under"
+      ],
+      "goal": "The next car has a clunk, weak brakes and an engine light, too. Some of its faults are different. Work in this order:\n\n1. *The clunk.* Rock the hub at the two sides, and look closely. Then rock it at the top and the bottom, and look closely again. Choose the part.\n2. *The discs.* Both old discs are off the car. Measure each, and decide about each. A third disc lies on the shelf, and nobody knows where it is from. Measure it, too. The hub is the *left* side of the car. Put on it the one disc that belongs there, and look closely. If the old discs are good, a trained person checks the pads and the brake fluid next.\n3. *The code.* Read it, and look for the cause. With the ignition off, put it right. Then clear the code. Then show that the repair worked.\n\n*If you put the old disc of the left side on before you measure it, you do not pass. The same is true if the disc on the hub is below its limit when you look at it. If you do not show at the end that the code stays away, you do not pass either.*\n\nThis workshop leaves some things out. In a real one:\n\n- A trained person lifts the car, and stands or a lift hold it.\n- You rock the whole wheel, not the bare hub. A loose wheel bearing can give play, too.\n- The wheel and the brake caliper come off first. Later, each nut is tightened as the book says.\n- You wear safety glasses. Brake dust is kept wet, and nobody blows it off.\n- The book of the car says how much play is allowed, and how to test the sensor.\n- You clean the micrometer, and check that it shows zero.\n- A repair of a joint and of brakes is checked by a trained person before anybody drives.\n- Only one side of the car is shown here.\n- You let the engine cool before you reach in, and keep away from the fan.\n- You switch the ignition on to read a code, and drive a while before you read it again.",
+      "materials": [
+        {
+          "id": "axle",
+          "name": "Front axle",
+          "equipment": "front-axle",
+          "values": {
+            "worn": 2
+          }
+        },
+        {
+          "id": "left-disc",
+          "name": "Old disc, left side",
+          "equipment": "brake-disc",
+          "values": {
+            "thickness": 20.42,
+            "limit": 20
+          }
+        },
+        {
+          "id": "right-disc",
+          "name": "Old disc, right side",
+          "equipment": "brake-disc",
+          "values": {
+            "thickness": 20.31,
+            "limit": 20
+          }
+        },
+        {
+          "id": "new-disc",
+          "name": "Disc from the shelf",
+          "equipment": "brake-disc",
+          "values": {
+            "thickness": 19.94,
+            "limit": 20
+          }
+        },
+        {
+          "id": "micrometer",
+          "name": "Micrometer",
+          "equipment": "micrometer"
+        },
+        {
+          "id": "car",
+          "name": "Car on the lift",
+          "equipment": "car",
+          "values": {
+            "code": 118
+          }
+        },
+        {
+          "id": "reader",
+          "name": "Code reader",
+          "equipment": "code-reader"
+        },
+        {
+          "id": "plug",
+          "name": "Plug of the coolant sensor",
+          "equipment": "sensor-plug"
+        },
+        {
+          "id": "key",
+          "name": "Ignition key",
+          "equipment": "ignition-key"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-clunk",
+          "title": "The clunk",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-sides",
+              "instruction": "Rock the hub at the two sides.",
+              "action": "set",
+              "target": "axle",
+              "check": {
+                "type": "equals",
+                "property": "rock",
+                "value": "side-to-side"
+              },
+              "feedback": "The hub was not rocked at the two sides."
+            },
+            {
+              "id": "t-sides-look",
+              "instruction": "Look closely at what moves.",
+              "action": "inspect",
+              "target": "axle",
+              "check": {
+                "type": "equals",
+                "property": "play",
+                "value": "some"
+              },
+              "feedback": "Rock it at the two sides, and then look closely."
+            },
+            {
+              "id": "t-top",
+              "instruction": "Now rock it at the top and the bottom.",
+              "action": "set",
+              "target": "axle",
+              "check": {
+                "type": "equals",
+                "property": "rock",
+                "value": "top-and-bottom"
+              },
+              "feedback": "The hub was not rocked at the top and the bottom."
+            },
+            {
+              "id": "t-top-look",
+              "instruction": "Look closely once more.",
+              "action": "inspect",
+              "target": "axle",
+              "check": {
+                "type": "equals",
+                "property": "play",
+                "value": "none"
+              },
+              "feedback": "Rock it at the top and the bottom, and then look closely."
+            },
+            {
+              "id": "t-joint",
+              "instruction": "Choose the part that has to be changed.",
+              "action": "set",
+              "target": "axle",
+              "check": {
+                "type": "equals",
+                "property": "verdict",
+                "value": "tie-rod-end"
+              },
+              "feedback": "Think of the place where the hub moved, and of the part that you saw slide.",
+              "stays": true
+            }
+          ]
+        },
+        {
+          "id": "t-discs",
+          "title": "The discs",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-left-size",
+              "instruction": "Measure the old disc of the left side.",
+              "action": "measure",
+              "target": "left-disc",
+              "with": "micrometer",
+              "check": {
+                "type": "range",
+                "property": "thickness",
+                "min": 20.415,
+                "max": 20.425,
+                "unit": "mm"
+              },
+              "feedback": "The left disc was not measured."
+            },
+            {
+              "id": "t-right-size",
+              "instruction": "Measure the old disc of the right side.",
+              "action": "measure",
+              "target": "right-disc",
+              "with": "micrometer",
+              "check": {
+                "type": "range",
+                "property": "thickness",
+                "min": 20.305,
+                "max": 20.315,
+                "unit": "mm"
+              },
+              "feedback": "The right disc was not measured."
+            },
+            {
+              "id": "t-left-verdict",
+              "instruction": "Decide about the old disc of the left side.",
+              "action": "set",
+              "target": "left-disc",
+              "check": {
+                "type": "equals",
+                "property": "verdict",
+                "value": "keep"
+              },
+              "feedback": "Compare each old disc with the limit on its edge. If both are above it, both may stay.",
+              "stays": true
+            },
+            {
+              "id": "t-right-verdict",
+              "instruction": "Decide about the old disc of the right side.",
+              "action": "set",
+              "target": "right-disc",
+              "check": {
+                "type": "equals",
+                "property": "verdict",
+                "value": "keep"
+              },
+              "feedback": "Compare each old disc with the limit on its edge. If both are above it, both may stay.",
+              "stays": true
+            },
+            {
+              "id": "t-new-size",
+              "instruction": "Measure the third disc, too.",
+              "action": "measure",
+              "target": "new-disc",
+              "with": "micrometer",
+              "check": {
+                "type": "range",
+                "property": "thickness",
+                "min": 19.935,
+                "max": 19.945,
+                "unit": "mm"
+              },
+              "feedback": "The third disc was not measured."
+            },
+            {
+              "id": "t-hang",
+              "instruction": "Put on the hub the one disc that belongs there.",
+              "action": "place",
+              "target": "left-disc",
+              "to": "axle",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Another disc belongs on this hub. Compare all three with the limit.",
+              "stays": true
+            },
+            {
+              "id": "t-hub-look",
+              "instruction": "Look closely at the hub before you go on.",
+              "action": "inspect",
+              "target": "axle",
+              "check": {
+                "type": "equals",
+                "property": "disc",
+                "value": "good"
+              },
+              "feedback": "Nobody has checked the hub, it is empty, or its disc is below the limit. Such a disc can crack or overheat.",
+              "critical": true
+            }
+          ]
+        },
+        {
+          "id": "t-code",
+          "title": "The code",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-read",
+              "instruction": "Read the code of the car.",
+              "action": "use",
+              "target": "car",
+              "with": "reader",
+              "check": {
+                "type": "equals",
+                "property": "code",
+                "value": 118
+              },
+              "feedback": "The code was not read before the repair."
+            },
+            {
+              "id": "t-cause",
+              "instruction": "Find the cause. Look before you change a part.",
+              "action": "inspect",
+              "target": "plug",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The cause can be seen without any tool."
+            },
+            {
+              "id": "t-fix",
+              "instruction": "Put it right.",
+              "action": "set",
+              "target": "plug",
+              "check": {
+                "type": "equals",
+                "property": "state",
+                "value": "plugged-in"
+              },
+              "feedback": "The plug still hangs loose.",
+              "stays": true
+            },
+            {
+              "id": "t-clear",
+              "instruction": "Clear the code.",
+              "action": "set",
+              "target": "reader",
+              "check": {
+                "type": "equals",
+                "property": "clear",
+                "value": "yes"
+              },
+              "feedback": "The old code is still stored."
+            },
+            {
+              "id": "t-again",
+              "instruction": "Find out if the code stays away.",
+              "action": "use",
+              "target": "car",
+              "with": "reader",
+              "check": {
+                "type": "equals",
+                "property": "code",
+                "value": 0
+              },
+              "feedback": "Nobody has checked if the repair worked.",
+              "critical": true
+            }
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "id": "t-guess-joint",
+          "name": "Choosing a part before both tests are done",
+          "severity": "caution",
+          "teaching": "One test alone does not show which joint is good. Rock the hub at both places first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-top-look",
+            "before": "t-joint"
+          },
+          "sources": ["front-end", "ball-check"]
+        },
+        {
+          "id": "t-not-measured",
+          "name": "Putting on a disc that nobody has measured",
+          "severity": "danger",
+          "teaching": "A disc below its limit can crack or overheat. Measure it before it goes on the car.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-left-size",
+            "before": "t-hang"
+          },
+          "sources": ["brembo", "measure-disc"],
+          "critical": true
+        },
+        {
+          "id": "t-clue-lost",
+          "name": "Clearing the code before anybody has read it",
+          "severity": "caution",
+          "teaching": "Now the clue is gone. Read the code first, and write it down.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-read",
+            "before": "t-clear"
+          },
+          "sources": ["p0118"]
+        }
+      ]
+    },
+    {
+      "id": "check-model-task",
+      "type": "task",
+      "skills": ["practical.auto.suspension"],
+      "prompt": "Show how the wheel is carried, with no hints.",
+      "explanation": "The road lifts the wheel, and the spring gets shorter. Then the oil slows the spring down.",
+      "difficulty": 1.7,
+      "points": 3,
+      "sources": ["haynes-suspension", "edmunds"],
+      "goal": "Set the step in which the road lifts the wheel. Then look closely at the part whose oil stops the bouncing. Last, set the step in which this part slows the spring down.",
+      "materials": [
+        {
+          "id": "show",
+          "name": "Study model",
+          "equipment": "study-model",
+          "model": "front-wheel"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-show",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-lift",
+              "instruction": "Set the step in which the road lifts the wheel.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 1
+              },
+              "feedback": "In this step, the gray plate goes up."
+            },
+            {
+              "id": "t-shock",
+              "instruction": "Look closely at the part whose oil stops the bouncing.",
+              "action": "inspect",
+              "target": "show-damper",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is the tube inside the spring.",
+              "find": true
+            },
+            {
+              "id": "t-still",
+              "instruction": "Set the step in which this part slows the spring down.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "It comes right after the bump."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

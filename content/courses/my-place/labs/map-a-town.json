@@ -124,7 +124,7 @@
         },
         {
           "id": "house-place",
-          "instruction": "Move the house down to the last row. Keep it on the left side.",
+          "instruction": "Move the house down to the last row. Keep it in A, on the left side.",
           "action": "set",
           "target": "house",
           "check": {
@@ -133,7 +133,7 @@
             "value": 4
           },
           "hint": "Row 1 is at the top. Row 4 is at the bottom.",
-          "feedback": "It is not at the bottom yet. Go down to row 4."
+          "feedback": "The house goes in A, in the last row. Go down to row 4."
         },
         {
           "id": "put-shop",
@@ -173,7 +173,36 @@
             "value": "north"
           },
           "hint": "Both are in A. The shop is in row 3. The house is in row 4.",
-          "feedback": "The shop is not right above the house. Move them both to A."
+          "feedback": "The shop is not right above the house. Move them both to A.",
+          "given": [
+            {
+              "target": "house",
+              "check": {
+                "type": "equals",
+                "property": "across",
+                "value": 1
+              },
+              "feedback": "The house should be on the left side. Put it in A, in the last row."
+            },
+            {
+              "target": "house",
+              "check": {
+                "type": "equals",
+                "property": "down",
+                "value": 4
+              },
+              "feedback": "The house should be in the last row. Put it in A, in row 4."
+            },
+            {
+              "target": "shop",
+              "check": {
+                "type": "equals",
+                "property": "across",
+                "value": 1
+              },
+              "feedback": "The shop should be right above the house. Put it in A, too."
+            }
+          ]
         },
         {
           "id": "put-school",
@@ -248,6 +277,15 @@
           "hint": "Count: a park, a house, a shop, a school.",
           "feedback": "One thing is not on the map. Put it back.",
           "given": [
+            {
+              "target": "house",
+              "check": {
+                "type": "equals",
+                "property": "across",
+                "value": 1
+              },
+              "feedback": "The house should be on the left side. Put it in A4, and the shop in A3."
+            },
             {
               "target": "town",
               "check": {

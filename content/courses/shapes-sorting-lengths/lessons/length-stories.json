@@ -1,0 +1,245 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "length-stories",
+  "title": "Stories about length",
+  "summary": "Add and take away lengths, and show it on a line.",
+  "skills": ["math.measurement.length-stories"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-heavier",
+        "type": "choice",
+        "skills": ["math.measurement.compare-and-sort"],
+        "prompt": "On a scale, the side with the apple goes up. The side with the book goes down. Which one is heavier?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the book"
+          },
+          {
+            "id": "b",
+            "text": "the apple",
+            "feedback": "The light side goes up."
+          },
+          {
+            "id": "c",
+            "text": "the scale",
+            "feedback": "The question is about the apple and the book."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which side goes down?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The heavier side goes down. So the book is heavier.",
+        "difficulty": -4.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "A long road",
+      "transcript": "You build a road for your toy cars. One part is 30 inches long. The next part is 20 inches. How long is the road?"
+    },
+    {
+      "id": "add",
+      "type": "image",
+      "title": "Jump on the line",
+      "image": {
+        "src": "media/jump-add.svg",
+        "alt": "A number line from 0 to 60. A jump goes from 0 to 30. One more goes from 30 to 50."
+      },
+      "body": "Go 30 along the line. Then go 20 more. You land on 50. So the road is 50 inches long.",
+      "sources": ["ccss-2md"]
+    },
+    {
+      "id": "sub",
+      "type": "image",
+      "title": "Jump back",
+      "image": {
+        "src": "media/jump-sub.svg",
+        "alt": "A number line from 0 to 60. A jump goes back from 50 to 20."
+      },
+      "body": "Now you take off a part that is 30 inches long. Go back 30. You land on 20.",
+      "sources": ["ccss-2md"]
+    },
+    {
+      "id": "unit",
+      "type": "text",
+      "title": "Same unit",
+      "body": "Look at the unit. You can add inches to inches. But 3 feet and 5 inches do not make 8 of one thing!",
+      "sources": ["ccss-2md"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A ribbon is 64 inches long. You cut off some. Now it is 40 inches long. How much did you cut off?",
+      "work": ["Write it down: $64 - \\square = 40$.", "Go from 40 up to 64: that is 24."],
+      "answer": "You cut off 24 inches."
+    },
+    {
+      "id": "try-story",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "two-snakes",
+        "type": "choice",
+        "skills": ["math.measurement.length-stories"],
+        "prompt": "One toy snake is 35 inches long. You sew 28 more inches to it. How long is it now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "53 inches",
+            "feedback": "You forgot the new ten. 5 and 8 is 13."
+          },
+          {
+            "id": "b",
+            "text": "63 inches"
+          },
+          {
+            "id": "c",
+            "text": "7 inches",
+            "feedback": "That is $35 - 28$. It gets longer, not shorter."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Does it get longer or shorter?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$30 + 20 = 50$ and $5 + 8 = 13$. That makes 63 inches.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "path-two-parts",
+          "type": "choice",
+          "skills": ["math.measurement.length-stories"],
+          "prompt": "A path is 20 feet long. Then you add 6 feet. How long is it now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "26 feet"
+            },
+            {
+              "id": "b",
+              "text": "14 feet",
+              "feedback": "That is $20 - 6$. The path gets longer."
+            },
+            {
+              "id": "c",
+              "text": "80 feet",
+              "feedback": "6 is just ones. You added 6 tens."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Does it get longer or shorter?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "20 and 6 more is 26.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "missing-length",
+          "type": "choice",
+          "skills": ["math.measurement.length-stories"],
+          "prompt": "A plant was 18 inches tall. Now it is 45 inches tall. How much did it grow?",
+          "options": [
+            {
+              "id": "a",
+              "text": "63 inches",
+              "feedback": "That is $18 + 45$. Go from 18 up to 45."
+            },
+            {
+              "id": "b",
+              "text": "37 inches",
+              "feedback": "Check it: $18 + 37 = 55$."
+            },
+            {
+              "id": "c",
+              "text": "27 inches"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "18 and what make 45?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From 18 to 45 is 27. Check it: $18 + 27 = 45$.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-line",
+      "type": "check",
+      "title": "On the line",
+      "item": {
+        "id": "line-where-land",
+        "type": "choice",
+        "skills": ["math.measurement.length-stories"],
+        "prompt": "You start at 70 on a number line. You jump back 40. Where do you land?",
+        "options": [
+          {
+            "id": "a",
+            "text": "on 30"
+          },
+          {
+            "id": "b",
+            "text": "on 110",
+            "feedback": "You jumped on, not back."
+          },
+          {
+            "id": "c",
+            "text": "on 40",
+            "feedback": "That is how far you jump."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Back means the numbers get smaller.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "70 take away 40 is 30.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A number line is like a ruler. In what way? Say your own answer first. Then read on.",
+      "work": ["Both start at 0.", "The space from one number to the next is always the same."],
+      "answer": "So a jump on the line shows a length."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Measure your shoe. Then measure one more shoe. How much longer is one than the other?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you show many lengths at once."
+    }
+  ]
+}

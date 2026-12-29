@@ -1,0 +1,596 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "database-check",
+  "minutes": 38,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about tables, queries and safe changes. Paper is welcome.",
+  "passScore": 0.75,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "design",
+      "title": "Tables and keys",
+      "domains": ["computing.data-work.table-design"],
+      "floor": 0.33
+    },
+    {
+      "id": "query",
+      "title": "Queries",
+      "domains": ["computing.data-work.query"],
+      "floor": 0.33
+    },
+    {
+      "id": "change",
+      "title": "Safe changes",
+      "domains": ["computing.data-work.safe-changes"],
+      "floor": 0.33
+    }
+  ],
+  "items": [
+    {
+      "id": "check-place",
+      "type": "choice",
+      "skills": ["computing.data-work.table-design"],
+      "prompt": "A hotel has the tables *guests*, *rooms* and *bookings*. Where does the number of beds in a room belong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "guests",
+          "feedback": "A guest can stay in many rooms."
+        },
+        {
+          "id": "b",
+          "text": "rooms"
+        },
+        {
+          "id": "c",
+          "text": "bookings",
+          "feedback": "It would be repeated in each booking."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which thing has the beds?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The beds are a fact about the room.",
+      "difficulty": 2.4,
+      "sources": ["normal"]
+    },
+    {
+      "id": "check-tables",
+      "type": "numeric",
+      "skills": ["computing.data-work.table-design"],
+      "prompt": "Actors play in many films, and a film has many actors. How many tables do you need at least for actors, films and who plays where?",
+      "answer": 3,
+      "unit": "tables",
+      "hints": [
+        {
+          "text": "Where do you store the pairs?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Many-to-many needs a table in between.",
+      "difficulty": 2.4,
+      "sources": ["pg-constraints"],
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "There is no place for the pairs yet."
+        }
+      ]
+    },
+    {
+      "id": "check-side",
+      "type": "choice",
+      "skills": ["computing.data-work.table-design"],
+      "prompt": "A landlord has many apartments, and each apartment has one landlord. What is the best way to connect them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a column apartment_id in the table of landlords",
+          "feedback": "One landlord would need many values in one cell."
+        },
+        {
+          "id": "b",
+          "text": "columns apartment1 to apartment9 with each landlord",
+          "feedback": "What about the tenth one?"
+        },
+        {
+          "id": "c",
+          "text": "a column landlord_id in the table of apartments"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which side needs only one value?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The key goes to the side of the many.",
+      "difficulty": 2.9,
+      "sources": ["pg-constraints"]
+    },
+    {
+      "id": "check-rules",
+      "type": "match",
+      "skills": ["computing.data-work.table-design"],
+      "prompt": "Match each mistake with the rule that keeps it out.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "an order for a customer who does not exist",
+          "right": "foreign key"
+        },
+        {
+          "id": "p2",
+          "left": "two products with the same number",
+          "right": "primary key"
+        },
+        {
+          "id": "p3",
+          "left": "a price below zero",
+          "right": "CHECK"
+        },
+        {
+          "id": "p4",
+          "left": "an order without a date",
+          "right": "NOT NULL"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which rule looks into another table?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A foreign key must exist in the other table. A primary key is unique. A check tests the value. NOT NULL forbids an empty cell.",
+      "difficulty": 2.9,
+      "sources": ["pg-constraints"]
+    },
+    {
+      "id": "check-email",
+      "type": "choice",
+      "skills": ["computing.data-work.table-design"],
+      "prompt": "A company uses the email address as the primary key of its customers. Four other tables hold it as a foreign key. A customer gets a new address. What is the trouble?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The key has to change in all five tables."
+        },
+        {
+          "id": "b",
+          "text": "The database can’t store the new address.",
+          "feedback": "It can, but what about the other tables?"
+        },
+        {
+          "id": "c",
+          "text": "The customer has to be entered twice.",
+          "feedback": "This would make a second customer."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where else does the old address stand?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A key should have no reason to change. A plain number has none.",
+      "difficulty": 3.4,
+      "sources": ["pg-constraints", "normal"]
+    },
+    {
+      "id": "check-pairs",
+      "type": "numeric",
+      "skills": ["computing.data-work.table-design"],
+      "prompt": "A table in between connects 60 recipes with their ingredients. 20 recipes have 5 ingredients each, and the other 40 have 8 each. How many rows does it have?",
+      "answer": 420,
+      "unit": "rows",
+      "hints": [
+        {
+          "text": "One row is one ingredient in one recipe.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 × 5 + 40 × 8 = 100 + 320 = 420.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 780,
+          "feedback": "This is 60 × 13."
+        },
+        {
+          "answer": 73,
+          "feedback": "This adds up all the numbers but one."
+        },
+        {
+          "answer": 390,
+          "feedback": "Half and half would give this. But there are 20 and 40."
+        }
+      ]
+    },
+    {
+      "id": "check-where",
+      "type": "numeric",
+      "skills": ["computing.data-work.query"],
+      "prompt": "How many rows does `SELECT * FROM visits WHERE doctor_id = 2` give?",
+      "image": {
+        "src": "media/visits.svg",
+        "alt": "Table visits. 1: patient 7, doctor 2, bill 40. 2: 8, 2, NULL. 3: 7, 3, 90. 4: 9, 2, 60. 5: 7, 2, NULL. 6: 8, 3, 50."
+      },
+      "answer": 4,
+      "unit": "rows",
+      "hints": [
+        {
+          "text": "Go through the column doctor_id.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Visits 1, 2, 4 and 5.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "This is doctor 3."
+        },
+        {
+          "answer": 6,
+          "feedback": "These are all rows."
+        }
+      ]
+    },
+    {
+      "id": "check-columns",
+      "type": "choice",
+      "skills": ["computing.data-work.query"],
+      "prompt": "What does `SELECT name, city FROM customers` leave out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the other columns"
+        },
+        {
+          "id": "b",
+          "text": "the customers without a city",
+          "feedback": "They are shown, with NULL."
+        },
+        {
+          "id": "c",
+          "text": "all customers but the first",
+          "feedback": "No test limits the rows."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What stands after SELECT: rows, or columns?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "SELECT picks columns. Without a WHERE, all rows are shown.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-null",
+      "type": "numeric",
+      "skills": ["computing.data-work.query"],
+      "prompt": "How many rows does `SELECT * FROM visits WHERE bill > 45` give?",
+      "image": {
+        "src": "media/visits.svg",
+        "alt": "Table visits. 1: patient 7, doctor 2, bill 40. 2: 8, 2, NULL. 3: 7, 3, 90. 4: 9, 2, 60. 5: 7, 2, NULL. 6: 8, 3, 50."
+      },
+      "answer": 3,
+      "unit": "rows",
+      "hints": [
+        {
+          "text": "Is “not known” larger than 45?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "90, 60 and 50. A bill that is NULL passes no test.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "NULL is not larger than 45. It is not known."
+        },
+        {
+          "answer": 4,
+          "feedback": "40 is not above 45."
+        }
+      ]
+    },
+    {
+      "id": "check-group",
+      "type": "numeric",
+      "skills": ["computing.data-work.query"],
+      "prompt": "How many rows does `SELECT patient_id, COUNT(*) FROM visits GROUP BY patient_id HAVING COUNT(*) >= 2` give?",
+      "image": {
+        "src": "media/visits.svg",
+        "alt": "Table visits. 1: patient 7, doctor 2, bill 40. 2: 8, 2, NULL. 3: 7, 3, 90. 4: 9, 2, 60. 5: 7, 2, NULL. 6: 8, 3, 50."
+      },
+      "answer": 2,
+      "unit": "rows",
+      "hints": [
+        {
+          "text": "Count the visits of each patient first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Patient 7 has 3 visits, patient 8 has 2, and patient 9 has 1. Two of the groups have 2 or more.",
+      "difficulty": 2.9,
+      "sources": ["pg-agg"],
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "This is without the HAVING."
+        },
+        {
+          "answer": 5,
+          "feedback": "These are the visits in the two groups."
+        }
+      ]
+    },
+    {
+      "id": "check-left",
+      "type": "numeric",
+      "skills": ["computing.data-work.query"],
+      "prompt": "A gym has 300 members. In March, 240 of them came, 1,900 visits in all. How many rows does members LEFT JOIN visits give, with only the visits of March in the table?",
+      "answer": 1960,
+      "unit": "rows",
+      "hints": [
+        {
+          "text": "Who has no partner?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,900 visits, and 60 members without one.",
+      "difficulty": 3.4,
+      "sources": ["pg-join"],
+      "mistakes": [
+        {
+          "answer": 1900,
+          "feedback": "The 60 members without a visit get a row as well."
+        },
+        {
+          "answer": 2200,
+          "feedback": "Only members without a visit are added."
+        },
+        {
+          "answer": 300,
+          "feedback": "A member with many visits comes up many times."
+        }
+      ]
+    },
+    {
+      "id": "check-never",
+      "type": "choice",
+      "skills": ["computing.data-work.query"],
+      "prompt": "You are looking for products that were *never* sold. Which way works?",
+      "options": [
+        {
+          "id": "a",
+          "text": "products JOIN sales, and then sales.id IS NULL",
+          "feedback": "JOIN has already thrown them out."
+        },
+        {
+          "id": "b",
+          "text": "products LEFT JOIN sales, and then sales.id IS NULL"
+        },
+        {
+          "id": "c",
+          "text": "sales GROUP BY product, and then COUNT(*) = 0",
+          "feedback": "A product without a sale forms no group here."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which way keeps the products without a partner?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "LEFT JOIN keeps each product. Those without a sale have NULL on the right.",
+      "difficulty": 3.4,
+      "sources": ["pg-join", "pg-agg"]
+    },
+    {
+      "id": "check-crash",
+      "type": "choice",
+      "skills": ["computing.data-work.safe-changes"],
+      "prompt": "A transaction books a flight and a hotel. The flight is written. Then the hotel turns out to be full. What should happen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The flight stays, and the hotel is tried again later.",
+          "feedback": "The customer wanted both."
+        },
+        {
+          "id": "b",
+          "text": "COMMIT, so that at least the flight is safe.",
+          "feedback": "Then half of the change counts."
+        },
+        {
+          "id": "c",
+          "text": "ROLLBACK, so that neither is booked."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Should half of it count?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All or nothing. After the rollback, it is as if nothing had been written.",
+      "difficulty": 2.7,
+      "sources": ["pg-tx"]
+    },
+    {
+      "id": "check-select",
+      "type": "choice",
+      "skills": ["computing.data-work.safe-changes"],
+      "prompt": "What does `DELETE FROM visits;` do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It deletes all rows of the table."
+        },
+        {
+          "id": "b",
+          "text": "It asks which rows you mean.",
+          "feedback": "It does not ask."
+        },
+        {
+          "id": "c",
+          "text": "It gives an error, because WHERE is missing.",
+          "feedback": "It is a valid command."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which rows does it hit if there is no test?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without a WHERE, each row passes. The database doesn’t ask if you are sure.",
+      "difficulty": 2.7,
+      "sources": ["pg-delete"]
+    },
+    {
+      "id": "check-lost",
+      "type": "numeric",
+      "skills": ["computing.data-work.safe-changes"],
+      "prompt": "An account has 300 dollars. Two programs read 300 at the same moment. One adds 80 and writes 380. After that, the other takes away 50 and writes 250. How much *should* be in the account, in dollars?",
+      "answer": 330,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "What if one had come after the other?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "300 + 80 − 50 = 330. The table says 250, so the 80 dollars were lost.",
+      "difficulty": 3.2,
+      "sources": ["pg-iso"],
+      "mistakes": [
+        {
+          "answer": 250,
+          "feedback": "This is what the table says. The 80 dollars are lost."
+        },
+        {
+          "answer": 380,
+          "feedback": "The 50 were taken away, too."
+        }
+      ]
+    },
+    {
+      "id": "check-changed",
+      "type": "choice",
+      "skills": ["computing.data-work.safe-changes"],
+      "prompt": "In a transaction, you want to correct the address of *one* customer. The database reports “2 rows changed”. What now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "COMMIT, because the one customer is among them",
+          "feedback": "And who is the other one?"
+        },
+        {
+          "id": "b",
+          "text": "ROLLBACK, and use the customer number in the WHERE"
+        },
+        {
+          "id": "c",
+          "text": "COMMIT, and correct the other one afterwards",
+          "feedback": "You don’t know the old address any more."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did you expect, and what do you see?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You expected 1. Perhaps two people have the same name. The key hits exactly one.",
+      "difficulty": 3.2,
+      "sources": ["pg-tx"]
+    },
+    {
+      "id": "check-steps",
+      "type": "order",
+      "skills": ["computing.data-work.safe-changes"],
+      "prompt": "Put the steps of a careful change in order.",
+      "entries": [
+        {
+          "id": "look",
+          "text": "SELECT with the same WHERE, and count the rows."
+        },
+        {
+          "id": "begin",
+          "text": "BEGIN"
+        },
+        {
+          "id": "change",
+          "text": "UPDATE with this WHERE."
+        },
+        {
+          "id": "compare",
+          "text": "Compare the changed rows with your count."
+        },
+        {
+          "id": "commit",
+          "text": "COMMIT"
+        }
+      ],
+      "hints": [
+        {
+          "text": "When can you still go back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You need a number to compare with, so look first. After the commit, it is too late to compare.",
+      "difficulty": 3.7,
+      "sources": ["pg-tx", "pg-delete"]
+    },
+    {
+      "id": "check-plan",
+      "type": "choice",
+      "skills": ["computing.data-work.safe-changes"],
+      "prompt": "A company has a twin server that copies each change at once, and a backup from each night. On Monday at 3 p.m., a program sets all prices to 0. What helps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the twin server, because it is newer",
+          "feedback": "It has the same zeros."
+        },
+        {
+          "id": "b",
+          "text": "neither, because the change was committed",
+          "feedback": "A backup from before the mistake still has the prices."
+        },
+        {
+          "id": "c",
+          "text": "the backup of last night, for the prices"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which copy is from *before* the mistake?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The twin has copied the mistake. The backup of the night still has the old prices. Take only the prices, so that the orders of the day stay.",
+      "difficulty": 3.7,
+      "sources": ["gitlab", "cisa"]
+    }
+  ]
+}

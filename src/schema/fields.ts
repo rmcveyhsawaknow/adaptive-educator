@@ -88,10 +88,21 @@ export const fieldSchema = z
     pathways: ids.optional().describe('Ids of the pathways that belong to it'),
     courses: ids
       .optional()
-      .describe('Ids of the courses that belong to it. Listed here, so that a link never resets a review'),
+      .describe(
+        'Ids of older courses that belong to it. A new course names its fields in fields/courses/<course>.json, so that two courses never change the same file',
+      ),
   })
   .refine(levelsAgree, levels)
   .describe('A field of study, with its courses and pathways, and the industries it leads to')
+
+/** Outside the folder of the course, so that a link never resets a review. */
+export const courseFieldsSchema = z
+  .strictObject({
+    ...editorSchema,
+    id: id.describe('Id of the course'),
+    fields: ids.describe('Ids of the fields it belongs to'),
+  })
+  .describe('The fields of study of one course')
 
 export const industrySchema = z
   .strictObject({
