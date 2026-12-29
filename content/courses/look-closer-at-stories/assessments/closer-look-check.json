@@ -1,0 +1,721 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "closer-look-check",
+  "minutes": 26,
+  "title": "Show what you can do",
+  "summary": "Twenty-one questions about new stories, poems and pictures.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "evidence",
+      "title": "Prove it with the words",
+      "domains": ["ela.literature.quote-evidence"],
+      "floor": 0.25
+    },
+    {
+      "id": "characters",
+      "title": "Compare characters",
+      "domains": ["ela.literature.compare-characters"],
+      "floor": 0.25
+    },
+    {
+      "id": "trouble",
+      "title": "What trouble teaches",
+      "domains": ["ela.literature.theme-from-challenge"],
+      "floor": 0.25
+    },
+    {
+      "id": "words",
+      "title": "Words in stories",
+      "domains": ["ela.literature.story-words"],
+      "floor": 0.25
+    },
+    {
+      "id": "forms",
+      "title": "Poem, play or story",
+      "domains": ["ela.literature.forms-and-tellers"],
+      "floor": 0.25
+    },
+    {
+      "id": "pictures",
+      "title": "Pictures and voices",
+      "domains": ["ela.literature.story-pictures"],
+      "floor": 0.25
+    },
+    {
+      "id": "compare",
+      "title": "Compare stories",
+      "domains": ["ela.literature.compare-stories"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-angry",
+      "type": "choice",
+      "skills": ["ela.literature.quote-evidence"],
+      "prompt": "“Ruben and Ines had one day to paint the sign for their father’s café. ‘Let’s start,’ said Ruben, and he dipped his brush. ‘Let’s measure first,’ said Ines. But Ruben had already painted a large, red C. By noon, he had no room left. CAFÉ LU, said the sign, and there it stopped. Ruben kicked the empty can. Ines said nothing. She turned the board over and held out the ruler. Ruben looked at it for a while. Then he took it. ‘You hold that end,’ he said.”\n\nWhich words prove that Ruben is angry?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Ruben looked at it for a while.”",
+          "feedback": "That shows that he thinks. When does he get angry?"
+        },
+        {
+          "id": "b",
+          "text": "“Let’s start,” said Ruben",
+          "feedback": "That is at the start. Nothing has gone wrong yet."
+        },
+        {
+          "id": "c",
+          "text": "“Ruben kicked the empty can.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does he do when the sign goes wrong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Someone who kicks a can is angry. He has just seen that the sign is too short.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-no-plan",
+      "type": "multi",
+      "skills": ["ela.literature.quote-evidence"],
+      "prompt": "“Ruben and Ines had one day to paint the sign for their father’s café. ‘Let’s start,’ said Ruben, and he dipped his brush. ‘Let’s measure first,’ said Ines. But Ruben had already painted a large, red C. By noon, he had no room left. CAFÉ LU, said the sign, and there it stopped. Ruben kicked the empty can. Ines said nothing. She turned the board over and held out the ruler. Ruben looked at it for a while. Then he took it. ‘You hold that end,’ he said.”\n\nRuben starts without a plan. Which words prove it? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "“But Ruben had already painted a large, red C.”"
+        },
+        {
+          "id": "b",
+          "text": "“Ines said nothing.”",
+          "feedback": "That is about Ines. What does Ruben do?"
+        },
+        {
+          "id": "c",
+          "text": "“By noon, he had no room left.”"
+        },
+        {
+          "id": "d",
+          "text": "“You hold that end,” he said.",
+          "feedback": "By now he measures. That is the opposite."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which lines are about the first sign and Ruben?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He paints before anyone has measured, and later there is no room left. Both lines show that he had no plan.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-exact",
+      "type": "choice",
+      "skills": ["ela.literature.quote-evidence"],
+      "prompt": "“Ruben and Ines had one day to paint the sign for their father’s café. ‘Let’s start,’ said Ruben, and he dipped his brush. ‘Let’s measure first,’ said Ines. But Ruben had already painted a large, red C. By noon, he had no room left. CAFÉ LU, said the sign, and there it stopped. Ruben kicked the empty can. Ines said nothing. She turned the board over and held out the ruler. Ruben looked at it for a while. Then he took it. ‘You hold that end,’ he said.”\n\nWho gives a right answer **and** quotes the story exactly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bea: Ines wants to try again. She “held out the ruler.”"
+        },
+        {
+          "id": "b",
+          "text": "Carl: Ines wants to try again. She “gave him a ruler.”",
+          "feedback": "The answer fits. But compare the words with the story."
+        },
+        {
+          "id": "c",
+          "text": "Dina: Ines wants to go home. She “turned the board over.”",
+          "feedback": "The words are exact. But do they show that she wants to go home?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Check two things: the answer, and each word of the quotation.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Bea’s answer fits the story, and her words are just the same as in the text.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-siblings",
+      "type": "choice",
+      "skills": ["ela.literature.compare-characters"],
+      "prompt": "“Ruben and Ines had one day to paint the sign for their father’s café. ‘Let’s start,’ said Ruben, and he dipped his brush. ‘Let’s measure first,’ said Ines. But Ruben had already painted a large, red C. By noon, he had no room left. CAFÉ LU, said the sign, and there it stopped. Ruben kicked the empty can. Ines said nothing. She turned the board over and held out the ruler. Ruben looked at it for a while. Then he took it. ‘You hold that end,’ he said.”\n\nHow are Ruben and Ines different at the start?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ruben can paint signs very well, but Ines still has to learn it",
+          "feedback": "Does the story say how well they paint?"
+        },
+        {
+          "id": "b",
+          "text": "Ruben wants to begin at once, but Ines wants to plan"
+        },
+        {
+          "id": "c",
+          "text": "Ruben wants to help, but Ines does not",
+          "feedback": "What does Ines want to do first?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does each of them say first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He says “Let’s start”, and she says “Let’s measure first”.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-ruben-changes",
+      "type": "choice",
+      "skills": ["ela.literature.compare-characters"],
+      "prompt": "“Ruben and Ines had one day to paint the sign for their father’s café. ‘Let’s start,’ said Ruben, and he dipped his brush. ‘Let’s measure first,’ said Ines. But Ruben had already painted a large, red C. By noon, he had no room left. CAFÉ LU, said the sign, and there it stopped. Ruben kicked the empty can. Ines said nothing. She turned the board over and held out the ruler. Ruben looked at it for a while. Then he took it. ‘You hold that end,’ he said.”\n\nHow has Ruben changed at the end?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He lets Ines do all the work",
+          "feedback": "Who takes the ruler?"
+        },
+        {
+          "id": "b",
+          "text": "He does not care about the sign any more",
+          "feedback": "Why does he take the ruler?"
+        },
+        {
+          "id": "c",
+          "text": "He is ready to measure first"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does he do with the ruler?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At the start, he will not wait. At the end, he takes the ruler, and they measure together.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-two-bakers",
+      "type": "choice",
+      "skills": ["ela.literature.compare-characters"],
+      "prompt": "Text 1: “In the old kitchen, Pavel knew each spoon with his eyes shut. The bread was in the oven by six.”\n\nText 2: “In the new kitchen, nothing was where it should be. Pavel opened ten drawers. At seven, there was still no bread.”\n\nWhy does Pavel take longer in text 2?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He is in a strange new place"
+        },
+        {
+          "id": "b",
+          "text": "He has forgotten how to bake good bread",
+          "feedback": "Does he look for the recipe, or for his tools?"
+        },
+        {
+          "id": "c",
+          "text": "He gets up too late",
+          "feedback": "Does the text say when he gets up? What is he looking for?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who is the same? What is different?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is the same Pavel, but another setting. He has to look for all his things.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-sign-theme",
+      "type": "choice",
+      "skills": ["ela.literature.theme-from-challenge"],
+      "prompt": "“Ruben and Ines had one day to paint the sign for their father’s café. ‘Let’s start,’ said Ruben, and he dipped his brush. ‘Let’s measure first,’ said Ines. But Ruben had already painted a large, red C. By noon, he had no room left. CAFÉ LU, said the sign, and there it stopped. Ruben kicked the empty can. Ines said nothing. She turned the board over and held out the ruler. Ruben looked at it for a while. Then he took it. ‘You hold that end,’ he said.”\n\nWhat does this story teach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Plan before you begin"
+        },
+        {
+          "id": "b",
+          "text": "Red paint is hard to use",
+          "feedback": "That is only about paint. What goes wrong, and why?"
+        },
+        {
+          "id": "c",
+          "text": "It is better to work alone",
+          "feedback": "How do they work at the end?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What fails? What do they do differently after that?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first try fails, because nobody measured. The second one starts with a ruler.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-sign-retell",
+      "type": "choice",
+      "skills": ["ela.literature.theme-from-challenge"],
+      "prompt": "“Ruben and Ines had one day to paint the sign for their father’s café. ‘Let’s start,’ said Ruben, and he dipped his brush. ‘Let’s measure first,’ said Ines. But Ruben had already painted a large, red C. By noon, he had no room left. CAFÉ LU, said the sign, and there it stopped. Ruben kicked the empty can. Ines said nothing. She turned the board over and held out the ruler. Ruben looked at it for a while. Then he took it. ‘You hold that end,’ he said.”\n\nWhich one tells the story best in short?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ruben paints a large, red C. He has a brush and a can, and Ines has a ruler and a board.",
+          "feedback": "These are details. What goes wrong, and how does it end?"
+        },
+        {
+          "id": "b",
+          "text": "Ruben rushes and runs out of room. Then he and Ines measure and start again."
+        },
+        {
+          "id": "c",
+          "text": "Ruben and Ines should have asked their father for help.",
+          "feedback": "That is what you think of it. What happens in the story?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for the trouble and the end.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has the trouble, the reason and the end, and no small details.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-speaker-snow",
+      "type": "choice",
+      "skills": ["ela.literature.theme-from-challenge"],
+      "prompt": "I built a wall of snow so high,  \nso none of them could come inside.  \nI sat in there and wondered why  \nit was so quiet. Then I sighed  \nand cut a door.\n\nWhat does the speaker learn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "High walls are good for games",
+          "feedback": "Is the speaker happy behind the wall?"
+        },
+        {
+          "id": "b",
+          "text": "Snow melts too fast",
+          "feedback": "Does any line say that? Why does the speaker cut a door?"
+        },
+        {
+          "id": "c",
+          "text": "It is lonely all alone"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Why does the speaker cut a door?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Behind the wall it is quiet, and the speaker sighs. The door shows that the speaker wants the others back.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-cold-water",
+      "type": "choice",
+      "skills": ["ela.literature.story-words"],
+      "prompt": "“The news hit Omar like cold water.” What does it mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Omar got wet",
+          "feedback": "Is there real water? Look for “like”."
+        },
+        {
+          "id": "b",
+          "text": "Omar was thirsty",
+          "feedback": "How do you feel when cold water hits you?"
+        },
+        {
+          "id": "c",
+          "text": "Omar was shocked"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How does it feel when cold water hits you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Cold water makes you jump. The news did the same to Omar.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-kite-wind",
+      "type": "choice",
+      "skills": ["ela.literature.story-words"],
+      "prompt": "My kite is a dog, and I hold on tight.  \nHe pulls me up hills with all of his might.\n\nWhen the wind lies down, then so does he.  \nI wind up the string. He comes home with me.\n\nWhat does “When the wind lies down” mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The wind stops"
+        },
+        {
+          "id": "b",
+          "text": "The wind gets stronger",
+          "feedback": "What does the kite do then?"
+        },
+        {
+          "id": "c",
+          "text": "Someone lies on the grass",
+          "feedback": "Who lies down in this line?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does a kite do without wind?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Wind cannot lie down. When it stops, the kite comes down, too.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-herculean",
+      "type": "choice",
+      "skills": ["ela.literature.story-words"],
+      "prompt": "“Getting all 60 children to stand still for one photo was **Herculean**.” What does the writer want to say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The photo shows a real hero",
+          "feedback": "The word has a name in it. What kind of jobs did he have to do?"
+        },
+        {
+          "id": "b",
+          "text": "It was very hard to do"
+        },
+        {
+          "id": "c",
+          "text": "The children were strong",
+          "feedback": "The word is about the job, and not about the children."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Whose name is in the word?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Hercules had to do jobs that were almost too hard for anyone. So the word means “very hard”.",
+      "difficulty": -0.1,
+      "sources": ["mw-herculean"]
+    },
+    {
+      "id": "check-which-play",
+      "type": "choice",
+      "skills": ["ela.literature.forms-and-tellers"],
+      "prompt": "Which text is from a **play**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The door creaked. Ben held his breath.",
+          "feedback": "Here a storyteller tells what happens."
+        },
+        {
+          "id": "b",
+          "text": "BEN (at the door): Who is there?"
+        },
+        {
+          "id": "c",
+          "text": "Creak, says the door,  \nand I sleep no more.",
+          "feedback": "This has short lines and a rhyme."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What stands before a speech in a play?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A name stands before the speech, and the words in parentheses tell the actor where to stand.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-kite-poem",
+      "type": "choice",
+      "skills": ["ela.literature.forms-and-tellers"],
+      "prompt": "My kite is a dog, and I hold on tight.  \nHe pulls me up hills with all of his might.\n\nWhen the wind lies down, then so does he.  \nI wind up the string. He comes home with me.\n\nWhat shows that this is a poem, and not a story?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has a kite in it",
+          "feedback": "A story could have a kite, too. Look at how it is built."
+        },
+        {
+          "id": "b",
+          "text": "It has stanzas and rhymes"
+        },
+        {
+          "id": "c",
+          "text": "It uses the word “I” for the teller",
+          "feedback": "A story in the first person does that, too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at how the lines end.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are two stanzas, and the lines end in rhymes: tight and might, he and me.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-change-person",
+      "type": "choice",
+      "skills": ["ela.literature.forms-and-tellers"],
+      "prompt": "“Zara hid the letter. She hoped that her brother had not seen it.” Which one tells the same in the **first person**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Zara hid my letter. She hoped that I had not seen it.”",
+          "feedback": "Now the brother tells it. But he does not know what she hopes."
+        },
+        {
+          "id": "b",
+          "text": "“You hid the letter. You hoped that he had not seen it.”",
+          "feedback": "The first person says “I”."
+        },
+        {
+          "id": "c",
+          "text": "“I hid the letter. I hoped that my brother had not seen it.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who is the teller now? Which word does she use for herself?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Zara tells it herself. So “Zara” and “she” turn into “I”, and “her” turns into “my”.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-sign-picture",
+      "type": "choice",
+      "skills": ["ela.literature.story-pictures"],
+      "prompt": "The story says: “CAFÉ LU, said the sign, and there it stopped.” What does the picture show that these words do **not** say?",
+      "image": {
+        "src": "media/cafe-sign.svg",
+        "alt": "A sign with red letters: CAFÉ LU. The C is very large. Each letter is smaller than the one before."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The letters shrink"
+        },
+        {
+          "id": "b",
+          "text": "The sign says CAFÉ LU",
+          "feedback": "The words say that, too."
+        },
+        {
+          "id": "c",
+          "text": "The sign is not finished",
+          "feedback": "“There it stopped.” The words say that, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do the words say? What else can you see?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can see how the painter tried to save room. The words do not tell you that.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-chair",
+      "type": "choice",
+      "skills": ["ela.literature.story-pictures"],
+      "prompt": "The story says: “Everyone sat down to eat.” What does the picture add?",
+      "image": {
+        "src": "media/empty-chair.svg",
+        "alt": "A table with four chairs. Three people sit there with cups. One chair is empty. In front of it is a card with the name Theo."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "They are all happy",
+          "feedback": "You cannot see that in the picture. Look at the chairs."
+        },
+        {
+          "id": "b",
+          "text": "Someone is missing"
+        },
+        {
+          "id": "c",
+          "text": "There is no food",
+          "feedback": "That is not what stands out. Look at the card on the table."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Count the people and the chairs.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One chair is empty, and a card with the name Theo stands in front of it. The words do not say that he is not there.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-music",
+      "type": "choice",
+      "skills": ["ela.literature.story-pictures"],
+      "prompt": "In a film, two friends say goodbye at a bus. They laugh. But the music is slow and sad. What does the music tell us?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bus is late",
+          "feedback": "Music gives a mood. Which one is it here?"
+        },
+        {
+          "id": "b",
+          "text": "They will miss each other"
+        },
+        {
+          "id": "c",
+          "text": "The friends are bad singers",
+          "feedback": "Nobody sings here. Where does the music come from?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you see? What do you hear? Do they fit?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Their faces laugh, but the music shows the mood below that. So we feel that the goodbye is hard.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-pots-same",
+      "type": "choice",
+      "skills": ["ela.literature.compare-stories"],
+      "prompt": "Story 1: “Each fall, Mika’s grandmother gave seeds to her neighbors. One spring, a flood took her garden. In the morning, a row of small green pots stood at her door.”\n\nStory 2: “The king’s cook always fed the birds. One night, she got lost in the woods. The birds flew ahead of her, from tree to tree, until she saw the lights of the castle.”\n\nWhat do both stories teach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Floods and woods are dangerous",
+          "feedback": "That is where the trouble is. How does it end?"
+        },
+        {
+          "id": "b",
+          "text": "Kindness comes back to you"
+        },
+        {
+          "id": "c",
+          "text": "Always stay close to home",
+          "feedback": "Who helps in each story? Why?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who helps at the end? What happened before that?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both people were kind to others. When they are in trouble, those others help them.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-pots-different",
+      "type": "choice",
+      "skills": ["ela.literature.compare-stories"],
+      "prompt": "Story 1: “Each fall, Mika’s grandmother gave seeds to her neighbors. One spring, a flood took her garden. In the morning, a row of small green pots stood at her door.”\n\nStory 2: “The king’s cook always fed the birds. One night, she got lost in the woods. The birds flew ahead of her, from tree to tree, until she saw the lights of the castle.”\n\nWhat is **different** in story 2?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Someone is in trouble",
+          "feedback": "That is so in both stories."
+        },
+        {
+          "id": "b",
+          "text": "Someone gets help",
+          "feedback": "That is so in both stories."
+        },
+        {
+          "id": "c",
+          "text": "Birds are the helpers"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who helps in story 1? Who helps in story 2?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In story 1, neighbors help. In story 2, it is the birds.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-pots-proof",
+      "type": "choice",
+      "skills": ["ela.literature.compare-stories"],
+      "prompt": "Story 1: “Each fall, Mika’s grandmother gave seeds to her neighbors. One spring, a flood took her garden. In the morning, a row of small green pots stood at her door.”\n\nStory 2: “The king’s cook always fed the birds. One night, she got lost in the woods. The birds flew ahead of her, from tree to tree, until she saw the lights of the castle.”\n\nWhich two lines, one from each story, show best that help comes back?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Each fall, Mika’s grandmother gave seeds” and “The king’s cook always fed the birds”",
+          "feedback": "These show the kindness at the start. Where does it come back?"
+        },
+        {
+          "id": "b",
+          "text": "“a flood took her garden” and “she got lost in the woods”",
+          "feedback": "These show the trouble. Where does the help come?"
+        },
+        {
+          "id": "c",
+          "text": "“a row of small green pots stood at her door” and “The birds flew ahead of her”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look at the end of each story.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The pots and the birds are the help that comes back.",
+      "difficulty": 0.5
+    }
+  ]
+}
