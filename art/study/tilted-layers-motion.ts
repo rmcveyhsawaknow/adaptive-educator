@@ -47,14 +47,25 @@ const placeOf = (share: number, side: Side, height: (x: number) => number): Spot
   }
   return [x, y]
 }
-/** Where a place in a layer ends up: tilted, then slipped by a share, then worn down to a height. */
-export function moved(
-  flat: Spot,
-  { slip = 1, worn = Infinity }: { slip?: number; worn?: number } = {},
-): Spot {
-  const side = sideOf(flat)
+interface Stage {
+  slip?: number
+  worn?: number
+}
+const heightOf = (flat: number, side: Side, { slip = 1, worn = Infinity }: Stage) => {
   const down = side > 0 ? slip * SLIP * (1 + LEAN * tan(TILT)) : 0
-  return placeOf(shareAt(flat, side), side, (x) => min(flat[1] + x * tan(TILT) - down, worn))
+  return (x: number) => min(flat + x * tan(TILT) - down, worn)
+}
+/** Where a place in a layer ends up: tilted, then slipped by a share, then worn down to a height. */
+export function moved(flat: Spot, stage: Stage = {}): Spot {
+  const side = sideOf(flat)
+  return placeOf(shareAt(flat, side), side, heightOf(flat[1], side, stage))
+}
+/** The same for the base rock. Its floor stays flat, and what lies between moves along by its share of the height. */
+export function movedBase(flat: Spot, stage: Stage = {}): Spot {
+  const side = sideOf(flat)
+  const top = heightOf(BEDS[0].from, side, stage)
+  const share = (flat[1] - FLOOR) / (BEDS[0].from - FLOOR)
+  return placeOf(shareAt(flat, side), side, (x) => FLOOR + share * (top(x) - FLOOR))
 }
 /** The heights to which the block is worn, one after the other */
 export const WEAR = [30, 18, 7, WORN] as const

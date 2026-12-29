@@ -32,6 +32,7 @@ import {
   JUMPS,
   laidAt,
   moved,
+  movedBase,
   slipAt,
   type Side,
   type Spot,
@@ -53,7 +54,7 @@ const [BACK, FRONT, OVER] = [-0.5, -0.15, 0.1]
 /** The same for what has nothing on its cut face, with hardly a gap */
 const SEAM: [number, number] = [-0.22, -0.18]
 const COLORS = {
-  base: 0xb98a86,
+  base: 0x8e8b99,
   limestone: 0xdad6c4,
   shale: 0x59626e,
   sandstone: 0xd9984f,
@@ -143,10 +144,7 @@ export function build(tier: Tier): StudySource {
   }
   const old = shapes((spot, worn, slip) => moved(spot, { worn, slip }))
   bed(body('base-rock', 'base-rock', true), FLOOR, BEDS[0].from, COLORS.base)
-  // The floor stays where it is
-  last().morphs = shapes((spot, worn, slip) =>
-    spot[1] < FLOOR + 0.01 ? [spot[0], FLOOR] : moved(spot, { worn, slip }),
-  )
+  last().morphs = shapes((spot, worn, slip) => movedBase(spot, { worn, slip }))
   for (const { part, from, to } of BEDS) {
     bed(body(part, part, true), from, to, COLORS[part])
     last().morphs = old
@@ -199,9 +197,9 @@ export function build(tier: Tier): StudySource {
     })
   band(body('fault', 'fault', true), faultAt, 0.7, 6, COLORS.fault, OVER)
   last().morphs = cutOff(faultAt)
-  band(body('baked-rock', 'baked-rock', true), dikeAt, DIKE.half + 1.2, 12, COLORS.baked, OVER * 1.3)
+  band(body('baked-rock', 'baked-rock', true), dikeAt, DIKE.half + 1.2, 8, COLORS.baked, OVER * 1.3)
   last().morphs = cutOff(dikeAt)
-  band(body('dike', 'dike', true), dikeAt, DIKE.half, 14, COLORS.dike, OVER * 1.8)
+  band(body('dike', 'dike', true), dikeAt, DIKE.half, 9, COLORS.dike, OVER * 1.8)
   last().morphs = cutOff(dikeAt)
 
   // --- The young layers ---
