@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "which-plant-tonight",
+  "title": "Which plant do we run tonight?",
+  "industry": "energy-utilities",
+  "skills": ["social-studies.economics.climate-policy-tools"],
+  "scenario": "A utility can run a coal unit or a gas unit tonight. Coal burns \\$30 of fuel for each megawatt-hour and gives off 1.05 tons of carbon dioxide. Gas burns \\$45 of fuel and gives off 0.4 tons. A charge on each ton is coming.",
+  "input": {
+    "ask": "How high is the charge on a ton?",
+    "options": [
+      {
+        "label": "$0",
+        "result": 30,
+        "familiar": 30,
+        "says": "With no charge, coal is much the cheaper fuel, and both ways name it."
+      },
+      {
+        "label": "$20",
+        "result": 51,
+        "familiar": 30,
+        "says": "Coal is still ahead, but the two units are now within $2 of each other."
+      },
+      {
+        "label": "$50",
+        "result": 65,
+        "familiar": 30,
+        "says": "Gas has gone in front. Running coal would cost $17 more for each megawatt-hour."
+      },
+      {
+        "label": "$80",
+        "result": 77,
+        "familiar": 30,
+        "says": "Gas wins by a wide margin, and the price of power has risen for everyone."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Cost of a megawatt-hour from the unit we run",
+    "unit": "$",
+    "better": "less"
+  },
+  "method": {
+    "name": "Add the charge to the fuel",
+    "about": "Cost = fuel + the charge times the tons. Run whichever unit is cheaper."
+  },
+  "familiar": {
+    "name": "Go by the fuel bill",
+    "about": "Run coal, because its fuel is cheaper, and plan with that fuel bill."
+  },
+  "leavesOut": [
+    "Starting and stopping a coal unit costs money of its own.",
+    "The gas unit may not be free when it is wanted.",
+    "Long contracts can tie the utility to one fuel for years."
+  ],
+  "numbers": "made-up"
+}

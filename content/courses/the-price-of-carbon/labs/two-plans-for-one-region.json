@@ -1,0 +1,325 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "two-plans-for-one-region",
+  "minutes": 30,
+  "title": "Two plans for one region",
+  "summary": "Run one region under no policy, a carbon price and a limit, build sun and wind, and compare the tons, the bills and the harm.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.climate-policy-tools"],
+  "difficulty": 3.2,
+  "sources": ["epa-scghg"],
+  "place": {
+    "room": "grid-control",
+    "bay": "planning-desk"
+  },
+  "goal": "All numbers are made up, and the region is a model, not a real one. Each ton of carbon dioxide is taken to do \\$190 of harm, which is the agency estimate at a rate of 2 percent.\n\n1. *See the region as it is.* With no policy, read how many thousand tons it puts out in a year, and what those who use the power pay for each megawatt-hour.\n2. *Put a price on a ton.* Choose the carbon price and set it to \\$50 a ton. Read the emissions again, and what the state takes in.\n3. *Try a limit instead.* Choose the emission limit and set it to 2,750 thousand tons. Read the bill, and check that the limit is kept.\n4. *Build something.* Build 600 MW of sun and 600 MW of wind, put the \\$50 price back, and read what is left of the emissions and the harm. Then set the harm line to the harm, in millions of dollars.",
+  "materials": [
+    {
+      "id": "planner",
+      "name": "Region planner",
+      "equipment": "region-planner",
+      "values": {
+        "harm-per-ton": 190
+      }
+    },
+    {
+      "id": "logger",
+      "name": "Data logger",
+      "equipment": "data-logger"
+    },
+    {
+      "id": "harm-line",
+      "name": "Harm line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 1000,
+        "step": 10,
+        "start": 0,
+        "label-every": 200
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "as-it-is",
+      "title": "See the region as it is",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "read-tons",
+          "instruction": "Read how many thousand tons the region puts out in a year.",
+          "action": "measure",
+          "target": "planner",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "emissions",
+            "min": 5000,
+            "max": 5200
+          },
+          "hint": "The logger writes what the planner shows into the notebook.",
+          "feedback": "Nothing has been changed yet, so this is the region as it stands."
+        },
+        {
+          "id": "read-bill",
+          "instruction": "Look closely at what those who use the power pay for each megawatt-hour.",
+          "action": "inspect",
+          "target": "planner",
+          "check": {
+            "type": "range",
+            "property": "bill",
+            "min": 28,
+            "max": 29
+          },
+          "feedback": "The bill is one of the numbers the planner shows."
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "title": "Put a price on a ton",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "choose-price",
+          "instruction": "Choose the carbon price as the policy.",
+          "action": "set",
+          "target": "planner",
+          "check": {
+            "type": "equals",
+            "property": "policy",
+            "value": "carbon-price"
+          },
+          "hint": "The policy is one of the settings.",
+          "feedback": "Four policies are offered; this is the one that charges for a ton."
+        },
+        {
+          "id": "set-price",
+          "instruction": "Set the carbon price to \\$50 a ton.",
+          "action": "set",
+          "target": "planner",
+          "check": {
+            "type": "equals",
+            "property": "carbon-price",
+            "value": 50
+          },
+          "hint": "The price goes up in steps of \\$5.",
+          "feedback": "From about \\$18 a ton, gas is cheaper to run than coal."
+        },
+        {
+          "id": "priced-tons",
+          "instruction": "Read the emissions again.",
+          "action": "measure",
+          "target": "planner",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "emissions",
+            "min": 2400,
+            "max": 2600
+          },
+          "feedback": "The price did not shut the coal plant. It sent the gas plant in front of it."
+        },
+        {
+          "id": "state-money",
+          "instruction": "Look closely at what the state takes in.",
+          "action": "inspect",
+          "target": "planner",
+          "check": {
+            "type": "range",
+            "property": "state",
+            "min": 120,
+            "max": 130
+          },
+          "feedback": "The money is the price of a ton times the tons that are still put out."
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "title": "Try a limit instead",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "choose-limit",
+          "instruction": "Choose the emission limit as the policy.",
+          "action": "set",
+          "target": "planner",
+          "check": {
+            "type": "equals",
+            "property": "policy",
+            "value": "emission-limit"
+          },
+          "feedback": "This one names the tons instead of the price."
+        },
+        {
+          "id": "set-limit",
+          "instruction": "Set the limit to 2,750 thousand tons.",
+          "action": "set",
+          "target": "planner",
+          "check": {
+            "type": "equals",
+            "property": "limit",
+            "value": 2750
+          },
+          "hint": "The limit goes up in steps of 250 thousand tons.",
+          "feedback": "The gas plant takes the place of the coal plant until the limit is kept."
+        },
+        {
+          "id": "limit-bill",
+          "instruction": "Read what those who use the power now pay for each megawatt-hour.",
+          "action": "measure",
+          "target": "planner",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "bill",
+            "min": 34,
+            "max": 36
+          },
+          "feedback": "They pay for the dearer fuel, and this time nobody takes the money in."
+        },
+        {
+          "id": "is-kept",
+          "instruction": "Look closely at whether the limit is kept.",
+          "action": "inspect",
+          "target": "planner",
+          "check": {
+            "type": "equals",
+            "property": "limit-met",
+            "value": true
+          },
+          "feedback": "With this limit the plants can keep it."
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Build something",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "build-sun",
+          "instruction": "Build 600 MW of sun farms.",
+          "action": "set",
+          "target": "planner",
+          "check": {
+            "type": "equals",
+            "property": "sun",
+            "value": 600
+          },
+          "hint": "Sun goes up in steps of 100 MW.",
+          "feedback": "Built plants are paid off over about twenty years.",
+          "stays": true
+        },
+        {
+          "id": "build-wind",
+          "instruction": "Build 600 MW of wind farms.",
+          "action": "set",
+          "target": "planner",
+          "check": {
+            "type": "equals",
+            "property": "wind",
+            "value": 600
+          },
+          "feedback": "Wind gives power at night, when the sun does not.",
+          "stays": true
+        },
+        {
+          "id": "price-again",
+          "instruction": "Choose the carbon price again.",
+          "action": "set",
+          "target": "planner",
+          "check": {
+            "type": "equals",
+            "property": "policy",
+            "value": "carbon-price"
+          },
+          "feedback": "The policy decides which plant runs; what is built is your choice.",
+          "stays": true
+        },
+        {
+          "id": "price-50",
+          "instruction": "Set the carbon price to \\$50 a ton again.",
+          "action": "set",
+          "target": "planner",
+          "check": {
+            "type": "equals",
+            "property": "carbon-price",
+            "value": 50
+          },
+          "feedback": "The same price as before, so the two runs can be compared.",
+          "stays": true
+        },
+        {
+          "id": "left-tons",
+          "instruction": "Read how many thousand tons are left.",
+          "action": "measure",
+          "target": "planner",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "emissions",
+            "min": 950,
+            "max": 1100
+          },
+          "feedback": "Building and pricing together cut far more than either did alone."
+        },
+        {
+          "id": "clean",
+          "instruction": "Look closely at the share of the power that comes without carbon dioxide.",
+          "action": "inspect",
+          "target": "planner",
+          "check": {
+            "type": "range",
+            "property": "clean-share",
+            "min": 60,
+            "max": 70
+          },
+          "feedback": "Hydro, sun and wind together make that share."
+        },
+        {
+          "id": "read-harm",
+          "instruction": "Read the harm to others, in millions of dollars.",
+          "action": "measure",
+          "target": "planner",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "harm",
+            "min": 185,
+            "max": 200
+          },
+          "feedback": "The harm is the tons times \\$190."
+        },
+        {
+          "id": "set-harm",
+          "instruction": "Set the harm line to the harm, in millions of dollars.",
+          "action": "set",
+          "target": "harm-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 185,
+            "max": 200
+          },
+          "hint": "The line goes up in steps of 10.",
+          "feedback": "It began near \\$968 million, so most of the harm is gone.",
+          "stays": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 30,
+    "passScore": 0.7
+  }
+}
