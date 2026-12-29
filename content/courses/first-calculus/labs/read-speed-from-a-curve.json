@@ -139,7 +139,8 @@
             "value": 4
           },
           "hint": "Which number do the averages come close to?",
-          "feedback": "The averages still grow a little each time. Where do they go?"
+          "feedback": "The averages still grow a little each time. Where do they go?",
+          "stays": true
         }
       ]
     },
@@ -150,7 +151,7 @@
       "steps": [
         {
           "id": "rocket-top",
-          "instruction": "On the graph “Rocket”, set how far across the touching line is, so that the velocity is 0.",
+          "instruction": "On the graph “Rocket”, the curve is finished: its turning point is (3, 9), and its stretch is −1. Move only the line. Set how far across the touching line is, so that the velocity is 0.",
           "action": "set",
           "target": "rocket",
           "check": {
@@ -159,7 +160,49 @@
             "value": 3
           },
           "hint": "What does a line with the slope 0 look like?",
-          "feedback": "The touching line must be level. Where does the rocket stop for a moment?"
+          "feedback": "Did the curve move? Then set its turning point back to (3, 9) and its stretch to −1. The touching line must be level. Where does the rocket stop for a moment?"
+        },
+        {
+          "id": "rocket-top-look",
+          "instruction": "Look closely at the graph “Rocket”. Which slope does the touching line have now?",
+          "action": "inspect",
+          "target": "rocket",
+          "check": {
+            "type": "equals",
+            "property": "steepness",
+            "value": 0
+          },
+          "hint": "The page tells you the slope of the touching line.",
+          "feedback": "Move the line, and not the curve. The slope should be 0.",
+          "given": [
+            {
+              "target": "rocket",
+              "check": {
+                "type": "equals",
+                "property": "vertex-x",
+                "value": 3
+              },
+              "feedback": "The curve has changed. Its turning point belongs at (3, 9), and its stretch is −1. Put it back, and look again."
+            },
+            {
+              "target": "rocket",
+              "check": {
+                "type": "equals",
+                "property": "vertex-y",
+                "value": 9
+              },
+              "feedback": "The curve has changed. Its turning point belongs at (3, 9), and its stretch is −1. Put it back, and look again."
+            },
+            {
+              "target": "rocket",
+              "check": {
+                "type": "equals",
+                "property": "stretch",
+                "value": -1
+              },
+              "feedback": "The curve has changed. Its turning point belongs at (3, 9), and its stretch is −1. Put it back, and look again."
+            }
+          ]
         },
         {
           "id": "rocket-down",
@@ -172,7 +215,49 @@
             "value": 5
           },
           "hint": "Does the rocket go up or down? At 1 second, the velocity is 4.",
-          "feedback": "The line must fall by 4 for each second. The curve is symmetric."
+          "feedback": "Is the turning point still (3, 9), and the stretch −1? The line must fall by 4 for each second. The curve is symmetric."
+        },
+        {
+          "id": "rocket-down-look",
+          "instruction": "Look closely at the graph “Rocket”. Which slope does the touching line have now?",
+          "action": "inspect",
+          "target": "rocket",
+          "check": {
+            "type": "equals",
+            "property": "steepness",
+            "value": -4
+          },
+          "hint": "The page tells you the slope of the touching line.",
+          "feedback": "Move the line, and not the curve. The slope should be −4.",
+          "given": [
+            {
+              "target": "rocket",
+              "check": {
+                "type": "equals",
+                "property": "vertex-x",
+                "value": 3
+              },
+              "feedback": "The curve has changed. Its turning point belongs at (3, 9), and its stretch is −1. Put it back, and look again."
+            },
+            {
+              "target": "rocket",
+              "check": {
+                "type": "equals",
+                "property": "vertex-y",
+                "value": 9
+              },
+              "feedback": "The curve has changed. Its turning point belongs at (3, 9), and its stretch is −1. Put it back, and look again."
+            },
+            {
+              "target": "rocket",
+              "check": {
+                "type": "equals",
+                "property": "stretch",
+                "value": -1
+              },
+              "feedback": "The curve has changed. Its turning point belongs at (3, 9), and its stretch is −1. Put it back, and look again."
+            }
+          ]
         }
       ]
     },

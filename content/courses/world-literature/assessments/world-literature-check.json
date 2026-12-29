@@ -1,13 +1,39 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "world-literature-check",
-  "minutes": 44,
+  "minutes": 46,
   "title": "Show what you can do",
-  "summary": "Twenty-nine questions about characters, points of view, versions of a play and your own writing. Only your own story shows how well you write.",
+  "summary": "Thirty questions about characters, points of view, versions of a play and your own writing. Only your own story shows how well you write.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "complex-characters",
+      "title": "Characters",
+      "domains": ["ela.literature.complex-characters"],
+      "floor": 0.15
+    },
+    {
+      "id": "world-literature",
+      "title": "Points of view",
+      "domains": ["ela.literature.world-literature"],
+      "floor": 0.12
+    },
+    {
+      "id": "interpret-drama",
+      "title": "Plays",
+      "domains": ["ela.literature.interpret-drama"],
+      "floor": 0.12
+    },
+    {
+      "id": "creative-voice",
+      "title": "Your own writing",
+      "domains": ["ela.writing.creative-voice"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-want",
@@ -163,6 +189,41 @@
       ],
       "explanation": "A complex character can do a wrong thing for a kind reason.",
       "difficulty": 2.2
+    },
+    {
+      "id": "check-worried-two",
+      "type": "multi",
+      "skills": ["ela.literature.complex-characters"],
+      "prompt": "“‘I’m not worried,’ said Tomas. He looked at the clock for the third time, and moved the phone closer. Outside, a bus went by.” Which details show that he *is* worried? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "He looks at the clock for the third time."
+        },
+        {
+          "id": "b",
+          "text": "He moves the phone closer."
+        },
+        {
+          "id": "c",
+          "text": "He says, “I’m not worried.”",
+          "feedback": "His words say the opposite. What does he do?"
+        },
+        {
+          "id": "d",
+          "text": "A bus goes by outside.",
+          "feedback": "This happens outside. It is not about him."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Look at what he does, and not at what he says.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He keeps looking at the time, and he does not want to miss a call. What he does speaks against what he says.",
+      "difficulty": 1.7
     },
     {
       "id": "check-knows",

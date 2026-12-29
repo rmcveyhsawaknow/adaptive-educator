@@ -276,7 +276,14 @@
           },
           "hint": "What must happen before the dead plants can rot?",
           "feedback": "Read it aloud: does each card lead to the next, and the last one to the first?"
-        },
+        }
+      ]
+    },
+    {
+      "id": "kind-stage",
+      "title": "Two kinds of loops",
+      "ordered": false,
+      "steps": [
         {
           "id": "put-soil",
           "instruction": "“Bare soil washes away. Then fewer plants can grow, and more soil lies bare.” Does this loop make the first change larger, or does it work against it? Put its card on the right chart.",
@@ -398,7 +405,7 @@
       "steps": [
         {
           "id": "set-turbines",
-          "instruction": "How many turbines cover what the river plant does not give? Set the line “Wind turbines”.",
+          "instruction": "The town uses 120 MWh a day. The river plant gives 48, and each turbine 24. How many turbines cover what the river plant does not give? Set the line “Wind turbines”.",
           "action": "set",
           "target": "turbines",
           "check": {
@@ -407,11 +414,12 @@
             "value": 3
           },
           "hint": "The town uses 120 MWh a day, and the river plant gives 48.",
-          "feedback": "First 120 − 48. How often does 24 fit into this?"
+          "feedback": "First 120 − 48. How often does 24 fit into this?",
+          "stays": true
         },
         {
           "id": "set-blocks",
-          "instruction": "How many blocks cover the longest calm time? Set the line “Battery blocks”.",
+          "instruction": "In the longest calm time, the town needs 50 MWh. The river plant gives 20, and each battery block 6. How many blocks cover the longest calm time? Set the line “Battery blocks”.",
           "action": "set",
           "target": "blocks",
           "check": {
@@ -420,11 +428,12 @@
             "value": 5
           },
           "hint": "The town needs 50 MWh in this time, and the river plant gives 20.",
-          "feedback": "First 50 − 20. How often does 6 fit into this?"
+          "feedback": "First 50 − 20. How often does 6 fit into this?",
+          "stays": true
         },
         {
           "id": "set-cost",
-          "instruction": "What do your turbines and blocks cost together, in millions of dollars? Set the line “Cost”.",
+          "instruction": "A turbine costs 4 million dollars, and a block 1 million. What do your turbines and blocks cost together, in millions of dollars? Set the line “Cost”.",
           "action": "set",
           "target": "cost",
           "check": {
@@ -433,7 +442,8 @@
             "value": 17
           },
           "hint": "4 for each turbine, and 1 for each block.",
-          "feedback": "Multiply each number by its price. Then add."
+          "feedback": "Multiply each number by its price. Then add.",
+          "stays": true
         },
         {
           "id": "set-ratio",
@@ -446,7 +456,8 @@
             "value": 3
           },
           "hint": "Benefit divided by cost.",
-          "feedback": "Divide 51 by your cost."
+          "feedback": "Divide 51 by your cost.",
+          "stays": true
         }
       ]
     },
@@ -457,7 +468,7 @@
       "steps": [
         {
           "id": "score-a",
-          "instruction": "Set bar 1 to the weighted points of plan A.",
+          "instruction": "Plan A has these points: 3 for low cost, 4 for any weather, and 4 for people and nature. The weights are 2, 3 and 3. Set bar 1 to the weighted points of plan A.",
           "action": "set",
           "target": "bars",
           "check": {
@@ -465,12 +476,12 @@
             "property": "bar-1",
             "value": 30
           },
-          "hint": "Multiply each number of points by its weight. The weights are 2, 3 and 3.",
+          "hint": "Multiply each number of points by its weight. Then add.",
           "feedback": "Points times weight, and then add all three."
         },
         {
           "id": "score-b",
-          "instruction": "Set bar 2 to the weighted points of plan B.",
+          "instruction": "Plan B has these points: 2 for low cost, 5 for any weather, and 1 for people and nature. The weights are 2, 3 and 3. Set bar 2 to the weighted points of plan B.",
           "action": "set",
           "target": "bars",
           "check": {
@@ -478,12 +489,12 @@
             "property": "bar-2",
             "value": 22
           },
-          "hint": "Multiply each number of points by its weight. The weights are 2, 3 and 3.",
+          "hint": "Multiply each number of points by its weight. Then add.",
           "feedback": "Points times weight, and then add all three."
         },
         {
           "id": "score-c",
-          "instruction": "Set bar 3 to the weighted points of plan C.",
+          "instruction": "Plan C has these points: 4 for low cost, 5 for any weather, and 1 for people and nature. The weights are 2, 3 and 3. Set bar 3 to the weighted points of plan C.",
           "action": "set",
           "target": "bars",
           "check": {
@@ -491,12 +502,12 @@
             "property": "bar-3",
             "value": 26
           },
-          "hint": "Multiply each number of points by its weight. The weights are 2, 3 and 3.",
+          "hint": "Multiply each number of points by its weight. Then add.",
           "feedback": "Points times weight, and then add all three."
         },
         {
           "id": "score-d",
-          "instruction": "Set bar 4 to the weighted points of plan D.",
+          "instruction": "Plan D has these points: 5 for low cost, 5 for any weather, and 2 for people and nature. The weights are 2, 3 and 3. Set bar 4 to the weighted points of plan D.",
           "action": "set",
           "target": "bars",
           "check": {
@@ -504,12 +515,12 @@
             "property": "bar-4",
             "value": 31
           },
-          "hint": "Multiply each number of points by its weight. The weights are 2, 3 and 3.",
+          "hint": "Multiply each number of points by its weight. Then add.",
           "feedback": "Points times weight, and then add all three."
         },
         {
           "id": "choose-plan",
-          "instruction": "Which plan should be built? Put its card on “Build this one”.",
+          "instruction": "A, B and C have passed their safety test. D has not, and this test is a must-have. Which plan should be built? Put its card on “Build this one”.",
           "action": "place",
           "target": "plan-a",
           "to": "build",

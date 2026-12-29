@@ -1,13 +1,27 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "bodies-and-carbon-check",
-  "minutes": 45,
+  "minutes": 47,
   "title": "Show what you can do",
-  "summary": "Twenty-six questions about feedback in the body and carbon on Earth, and one task with a block of skin.",
+  "summary": "Twenty-seven questions about feedback in the body and carbon on Earth, and one task with a block of skin.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "homeostasis",
+      "title": "Balance in the body",
+      "domains": ["science.life.homeostasis"],
+      "floor": 0.15
+    },
+    {
+      "id": "carbon-cycle",
+      "title": "Carbon on Earth",
+      "domains": ["science.life.carbon-cycle"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-meaning",
@@ -418,13 +432,48 @@
       "difficulty": 2.2
     },
     {
+      "id": "check-balancing-two",
+      "type": "multi",
+      "skills": ["science.life.homeostasis"],
+      "prompt": "Which of these work as *negative* feedback? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "You get too warm. You sweat, and this cools you."
+        },
+        {
+          "id": "b",
+          "text": "A room gets warm enough. The thermostat turns the heater off."
+        },
+        {
+          "id": "c",
+          "text": "A microphone picks up its own loudspeaker, and the sound gets louder and louder.",
+          "feedback": "Here, the change leads to more of itself."
+        },
+        {
+          "id": "d",
+          "text": "Snow melts. The dark ground gets warm, and more snow melts.",
+          "feedback": "Here, the change leads to more of itself."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Does the answer to the change work against it, or does it add to it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Negative feedback works against a change. Sweat brings the temperature down, and so does a heater that goes off.",
+      "difficulty": 1.7
+    },
+    {
       "id": "check-skin",
       "type": "task",
       "skills": ["science.life.homeostasis"],
       "prompt": "Show how the skin works as part of a loop, with no hints.",
       "explanation": "In step 3, sweat turns into vapor and takes heat with it. The fine vessels bring warm blood closest to the air. No vessels run through the epidermis above them.",
       "difficulty": 1.7,
-      "points": 3,
+      "points": 1,
       "sources": ["sp-homeostasis", "sp-heat", "sp-skin"],
       "goal": "Make the skin transparent. Look closely at the vessels that bring warm blood closest to the air. Then stop at the step in which water takes heat away from the skin.",
       "materials": [

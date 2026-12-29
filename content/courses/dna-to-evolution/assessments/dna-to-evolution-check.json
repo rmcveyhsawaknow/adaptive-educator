@@ -1,13 +1,33 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "dna-to-evolution-check",
-  "minutes": 45,
+  "minutes": 47,
   "title": "Show what you can do",
-  "summary": "Twenty-seven questions about DNA, common ancestry and biodiversity, and one task with a cell.",
+  "summary": "Twenty-eight questions about DNA, common ancestry and biodiversity, and one task with a cell.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "dna",
+      "title": "DNA and proteins",
+      "domains": ["science.life.dna"],
+      "floor": 0.15
+    },
+    {
+      "id": "evolution-evidence",
+      "title": "Common ancestry",
+      "domains": ["science.life.evolution-evidence"],
+      "floor": 0.12
+    },
+    {
+      "id": "biodiversity",
+      "title": "Biodiversity",
+      "domains": ["science.life.biodiversity"],
+      "floor": 0.12
+    }
+  ],
   "items": [
     {
       "id": "check-strand",
@@ -209,7 +229,7 @@
       "prompt": "Show how a cell builds a protein, with no hints.",
       "explanation": "The ribosome links the amino acids. In step 6 it comes to the codon that means stop. No amino acid is added there, and the chain comes free.",
       "difficulty": 1.7,
-      "points": 3,
+      "points": 1,
       "sources": ["ml-making"],
       "goal": "Make the cell transparent. Look closely at the part that links the amino acids into a chain. Then stop at the step in which the codon for “stop” is read.",
       "materials": [
@@ -669,6 +689,41 @@
         }
       ],
       "explanation": "Different lines of evidence that agree are more convincing than many of one kind.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-two-findings",
+      "type": "multi",
+      "skills": ["science.life.evolution-evidence"],
+      "prompt": "Two made-up birds, the tumi and the reka, live on one island. A team claims that they share a recent ancestor. Which findings support this claim? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Their DNA differs less from each other than from that of any other bird."
+        },
+        {
+          "id": "b",
+          "text": "Both have a small extra bone in the wing that no other bird has."
+        },
+        {
+          "id": "c",
+          "text": "Both eat small fish from the same bay.",
+          "feedback": "Many animals eat fish. Does this tell you about ancestors?"
+        },
+        {
+          "id": "d",
+          "text": "Both live on the same island.",
+          "feedback": "Birds of very different families can share an island."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "What is passed on from parents to young?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "DNA and the plan of the bones are passed on. If two species share something there that no others have, they likely got it from one ancestor.",
       "difficulty": 2.0
     },
     {

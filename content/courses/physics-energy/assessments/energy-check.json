@@ -1,13 +1,39 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "energy-check",
-  "minutes": 46,
+  "minutes": 48,
   "title": "Show what you can do",
-  "summary": "Twenty questions about circuits, power, magnets and efficiency, and one task at the generator.",
+  "summary": "Twenty-one questions about circuits, power, magnets and efficiency, and one task at the generator.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "ohms-law",
+      "title": "Ohm’s law",
+      "domains": ["science.electricity.ohms-law"],
+      "floor": 0.15
+    },
+    {
+      "id": "electric-power",
+      "title": "Power",
+      "domains": ["science.electricity.electric-power"],
+      "floor": 0.15
+    },
+    {
+      "id": "generate-electricity",
+      "title": "Magnets and current",
+      "domains": ["science.electricity.generate-electricity"],
+      "floor": 0.12
+    },
+    {
+      "id": "energy-conversion",
+      "title": "Efficiency",
+      "domains": ["science.energy.energy-conversion"],
+      "floor": 0.12
+    }
+  ],
   "items": [
     {
       "id": "check-resistance",
@@ -426,6 +452,41 @@
       "sources": ["os-induction", "os-generators"]
     },
     {
+      "id": "check-more-volts",
+      "type": "multi",
+      "skills": ["science.electricity.generate-electricity"],
+      "prompt": "A magnet turns between coils. Which changes raise the highest voltage? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn the magnet faster."
+        },
+        {
+          "id": "b",
+          "text": "Use a stronger magnet."
+        },
+        {
+          "id": "c",
+          "text": "Take turns of wire off the coils.",
+          "feedback": "Each turn adds to the voltage."
+        },
+        {
+          "id": "d",
+          "text": "Hold the magnet still, very close to a coil.",
+          "feedback": "Then the field in the coil does not change."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "What makes the field in the coils change more, or faster?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The voltage grows when the field changes faster or more strongly, and with more turns of wire. A magnet at rest gives none.",
+      "difficulty": 2.3
+    },
+    {
       "id": "check-efficiency",
       "type": "numeric",
       "skills": ["science.energy.energy-conversion"],
@@ -612,7 +673,7 @@
       "prompt": "Show what you know about the generator, with no hints.",
       "explanation": "The small gear has 12 teeth, and the large one has 36. So it turns three times as fast. In step 4, the north end points to the left, and the field does not change for a moment. Two turns a second give 6 cycles a second.",
       "difficulty": 2.3,
-      "points": 3,
+      "points": 1,
       "goal": "Make the case transparent. Look closely at the *gear* that turns three times for each turn of the crank. Set the step in which the red north end points to the *left*, and the lamp is dark. Last, set the turns of the crank so that the current goes through 6 cycles each second.",
       "materials": [
         {

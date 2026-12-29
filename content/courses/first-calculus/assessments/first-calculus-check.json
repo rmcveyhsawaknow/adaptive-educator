@@ -1,13 +1,27 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "first-calculus-check",
-  "minutes": 38,
+  "minutes": 40,
   "title": "Show what you can do",
-  "summary": "Twenty questions about limits and derivatives.",
+  "summary": "Twenty-one questions about limits and derivatives.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "limits",
+      "title": "Limits",
+      "domains": ["math.functions.limits"],
+      "floor": 0.12
+    },
+    {
+      "id": "derivatives",
+      "title": "Derivatives",
+      "domains": ["math.functions.derivatives"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-table",
@@ -563,6 +577,41 @@
           "feedback": "Do not forget the 4."
         }
       ]
+    },
+    {
+      "id": "check-car-table",
+      "type": "multi",
+      "skills": ["math.functions.derivatives"],
+      "prompt": "A car is 0 meters away at 0 seconds, 10 at 2, 30 at 4 and 36 at 6 seconds. Which statements follow from these numbers? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "From 0 to 2 seconds, its average speed is 5 meters per second."
+        },
+        {
+          "id": "b",
+          "text": "From 2 to 4 seconds, it is faster on average than from 4 to 6."
+        },
+        {
+          "id": "c",
+          "text": "At exactly 3 seconds, its speed is 10 meters per second.",
+          "feedback": "That is the average from 2 to 4 seconds. Nobody measured the speed at 3."
+        },
+        {
+          "id": "d",
+          "text": "At 6 seconds, the car stands still.",
+          "feedback": "The numbers end there. They do not show what the car does at that moment."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "What can you work out from two points? What would you need for one moment?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two points give an average. From 2 to 4 seconds it is 10 meters per second, and from 4 to 6 it is 3. For one moment, you would need times that lie closer and closer together.",
+      "difficulty": 2.6
     }
   ]
 }

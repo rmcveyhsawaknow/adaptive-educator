@@ -1,13 +1,33 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "chemistry-check",
-  "minutes": 44,
+  "minutes": 46,
   "title": "Show what you can do",
-  "summary": "Twenty-two questions about the elements, bonds and reaction rates, and one task at the converter.",
+  "summary": "Twenty-three questions about the elements, bonds and reaction rates, and one task at the converter.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "periodic-table",
+      "title": "The elements",
+      "domains": ["science.matter.periodic-table"],
+      "floor": 0.12
+    },
+    {
+      "id": "bonding",
+      "title": "Bonds",
+      "domains": ["science.matter.bonding"],
+      "floor": 0.12
+    },
+    {
+      "id": "reaction-rates",
+      "title": "Reaction rates",
+      "domains": ["science.matter.reaction-rates"],
+      "floor": 0.12
+    }
+  ],
   "items": [
     {
       "id": "check-valence",
@@ -711,13 +731,48 @@
       "difficulty": 2.45
     },
     {
+      "id": "check-faster-two",
+      "type": "multi",
+      "skills": ["science.matter.reaction-rates"],
+      "prompt": "A powder fizzes in an acid. Which changes make this reaction *faster*? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use warmer acid."
+        },
+        {
+          "id": "b",
+          "text": "Use a more concentrated acid."
+        },
+        {
+          "id": "c",
+          "text": "Press the powder into one hard lump first.",
+          "feedback": "Then fewer particles are at the surface."
+        },
+        {
+          "id": "d",
+          "text": "Use a wider bowl for the same amounts.",
+          "feedback": "Does this change how often or how hard particles hit each other?"
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "What makes particles hit each other more often, or harder?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In warmer acid, the hits are harder and more frequent. In a more concentrated acid, there are more particles that can hit the powder.",
+      "difficulty": 2.0
+    },
+    {
       "id": "check-converter",
       "type": "task",
       "skills": ["science.matter.reaction-rates"],
       "prompt": "Show what you know about the converter, with no hints.",
       "explanation": "In the cut-open view, you can reach the rear honeycomb. In this model, fuel and oxygen react there, in step 4, “Add oxygen”. At 325 °C, the model changes 80% of the gas.",
       "difficulty": 2.0,
-      "points": 3,
+      "points": 1,
       "goal": "Cut the converter open. Look closely at the block in which fuel and oxygen react. Set the temperature at which the model changes 80% of the gas. Last, set the step in which unburnt fuel reacts with oxygen.",
       "materials": [
         {

@@ -1,13 +1,33 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "motion-check",
-  "minutes": 46,
+  "minutes": 48,
   "title": "Show what you can do",
-  "summary": "Twenty-one questions about force, momentum and waves, and one task at the helmet.",
+  "summary": "Twenty-two questions about force, momentum and waves, and one task at the helmet.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "newtons-second",
+      "title": "Force",
+      "domains": ["science.forces.newtons-second"],
+      "floor": 0.12
+    },
+    {
+      "id": "momentum",
+      "title": "Momentum",
+      "domains": ["science.forces.momentum"],
+      "floor": 0.15
+    },
+    {
+      "id": "wave-equation",
+      "title": "Waves",
+      "domains": ["science.waves.wave-equation"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-force",
@@ -127,7 +147,7 @@
       "id": "check-weight",
       "type": "numeric",
       "skills": ["science.forces.newtons-second"],
-      "prompt": "What does a 5 kg cat weigh on Earth, in newtons?",
+      "prompt": "What does a 5 kg cat weigh on Earth, in newtons? Use 9.8 for gravity.",
       "answer": 49,
       "unit": "N",
       "hints": [
@@ -146,6 +166,10 @@
         {
           "answer": 0.51,
           "feedback": "Multiply by 9.8."
+        },
+        {
+          "answer": 50,
+          "feedback": "That is with 10. Use 9.8."
         }
       ]
     },
@@ -153,7 +177,7 @@
       "id": "check-rope",
       "type": "numeric",
       "skills": ["science.forces.newtons-second"],
-      "prompt": "A rope lifts a 10 kg bucket straight up. The bucket speeds up by 0.5 m/s². With how many newtons does the rope pull?",
+      "prompt": "A rope lifts a 10 kg bucket straight up. The bucket speeds up by 0.5 m/s². With how many newtons does the rope pull? Use 9.8 for gravity.",
       "answer": 103,
       "unit": "N",
       "hints": [
@@ -176,8 +200,47 @@
         {
           "answer": 98,
           "feedback": "Then the bucket would not speed up."
+        },
+        {
+          "answer": 105,
+          "feedback": "That is with 10. Use 9.8."
         }
       ]
+    },
+    {
+      "id": "check-balanced-two",
+      "type": "multi",
+      "skills": ["science.forces.newtons-second"],
+      "prompt": "A box is pushed to the right with 12 N, and to the left with 12 N. No other force acts along the ground. What *can* be true? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It stands still."
+        },
+        {
+          "id": "b",
+          "text": "It slides to the right at a steady speed."
+        },
+        {
+          "id": "c",
+          "text": "It slides to the right, faster and faster.",
+          "feedback": "What is the net force? So what is the acceleration?"
+        },
+        {
+          "id": "d",
+          "text": "No force acts on it.",
+          "feedback": "Two pushes act on it. They cancel."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "What does a net force of 0 say about the speed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The net force is 0, so the acceleration is 0. The speed does not change: a box that stands still stays there, and one that slides goes on at the same speed.",
+      "difficulty": 2.3
     },
     {
       "id": "check-momentum",
@@ -621,7 +684,7 @@
       "prompt": "Show what you know about the helmet, with no hints.",
       "explanation": "The sensor sits in the middle of the metal head. In step 4, the head has come to a stop. With 5 kg, a momentum of 10 kg m/s means 2 m/s.",
       "difficulty": 2.3,
-      "points": 3,
+      "points": 1,
       "goal": "Cut the helmet open. Look closely at the part that measures how quickly the head slows down. Set the step in which the head has *just* lost all of its momentum. Last, set the speed at which the head of 5 kg has 10 kg m/s to lose.",
       "materials": [
         {

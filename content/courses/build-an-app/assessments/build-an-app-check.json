@@ -1,13 +1,33 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "build-an-app-check",
-  "minutes": 44,
+  "minutes": 46,
   "title": "Show what you can do",
-  "summary": "Nineteen questions about data structures, two solutions compared, and teamwork on an app. Then one program for the robot.",
+  "summary": "Twenty questions about data structures, two solutions compared, and teamwork on an app. Then one program for the robot.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "data-structures",
+      "title": "Data",
+      "domains": ["computing.programming.data-structures"],
+      "floor": 0.15
+    },
+    {
+      "id": "compare-algorithms",
+      "title": "Comparing solutions",
+      "domains": ["computing.algorithms.compare-algorithms"],
+      "floor": 0.15
+    },
+    {
+      "id": "build-app",
+      "title": "Building an app",
+      "domains": ["computing.programming.build-app"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-recipe",
@@ -347,6 +367,41 @@
       "sources": ["os-search"]
     },
     {
+      "id": "check-largest-two",
+      "type": "multi",
+      "skills": ["computing.algorithms.compare-algorithms"],
+      "prompt": "A function should give back the *largest* number in a list. It starts with `best = 0`. Then it looks at each number, and keeps it if it is larger than `best`. Which test cases show the mistake? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "[−5, −2]"
+        },
+        {
+          "id": "b",
+          "text": "[−8]"
+        },
+        {
+          "id": "c",
+          "text": "[3, 9, 4]",
+          "feedback": "It gives 9, and this is right."
+        },
+        {
+          "id": "d",
+          "text": "[0, 2]",
+          "feedback": "It gives 2, and this is right."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Follow the function by hand. What does it give when all numbers are below 0?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For lists with only negative numbers, nothing is larger than 0. So it gives back 0, which is not even in the list. The other two cases hide the mistake.",
+      "difficulty": 2.0
+    },
+    {
       "id": "check-story",
       "type": "choice",
       "skills": ["computing.programming.build-app"],
@@ -647,7 +702,7 @@
       "prompt": "Turn acceptance criteria into a program, with no hints.",
       "explanation": "One way: repeat until goal, forward, if gem, pick up, end, end. The robot walks up to A5 and looks for a tool on each square.",
       "difficulty": 2.45,
-      "points": 3,
+      "points": 1,
       "goal": "The robot starts on A1 and looks up. The desk is on A5. Two gems on the board stand for two tools. Write a program that meets all three criteria: it uses at most 8 blocks, it picks up both tools, and it ends on the desk.",
       "materials": [
         {
@@ -720,7 +775,7 @@
             },
             {
               "id": "task-gems",
-              "instruction": "Look at the board: the robot must have picked up both tools.",
+              "instruction": "Look at the board: the same program must have picked up both tools and ended on the desk.",
               "action": "inspect",
               "target": "test-board",
               "check": {
@@ -728,7 +783,19 @@
                 "property": "gems",
                 "value": 2
               },
-              "feedback": "The robot has to look for a tool on each square. Change the program and run it again."
+              "feedback": "A tool is still on the board. Where does the robot have to pick something up? Change the program, and run it again.",
+              "given": [
+                {
+                  "target": "test-board",
+                  "check": {
+                    "type": "range",
+                    "property": "goal-blocks",
+                    "min": 1,
+                    "max": 8
+                  },
+                  "feedback": "The last program must meet all three criteria. It must end on A5, with at most 8 blocks."
+                }
+              ]
             }
           ]
         }

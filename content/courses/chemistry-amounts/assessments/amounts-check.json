@@ -1,13 +1,27 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "amounts-check",
-  "minutes": 45,
+  "minutes": 47,
   "title": "Show what you can do",
-  "summary": "Twenty-two questions about amounts and nuclei, and one task at the reactor vessel.",
+  "summary": "Twenty-three questions about amounts and nuclei, and one task at the reactor vessel.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "stoichiometry",
+      "title": "Amounts",
+      "domains": ["science.matter.stoichiometry"],
+      "floor": 0.15
+    },
+    {
+      "id": "nuclear",
+      "title": "Nuclei",
+      "domains": ["science.matter.nuclear"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-moles",
@@ -277,7 +291,7 @@
       "id": "check-economy",
       "type": "choice",
       "skills": ["science.matter.stoichiometry"],
-      "prompt": "Way A: 90% yield, but only 30% of the mass that goes in can end up in the product. Way B: 80% yield, and 85% of the mass can end up in it. Which one makes less waste?",
+      "prompt": "Way A: 90% yield, but only 30% of the mass that goes in can end up in the product. Way B: 80% yield, and 85% of the mass can end up in it. For each way, multiply the two parts. Which one makes less waste?",
       "options": [
         {
           "id": "a",
@@ -297,7 +311,7 @@
       "answer": "c",
       "hints": [
         {
-          "text": "For each way, multiply the two parts.",
+          "text": "90% of 30% is 0.9 × 0.3. Do the same for way B.",
           "cost": 0.25
         }
       ],
@@ -335,6 +349,41 @@
       ],
       "explanation": "The missing 1.1 grams were gas that got away. No atom was lost.",
       "difficulty": 2.8
+    },
+    {
+      "id": "check-same-two",
+      "type": "multi",
+      "skills": ["science.matter.stoichiometry"],
+      "prompt": "2 CO + O₂ → 2 CO₂. What is the *same* before and after this reaction? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "the number of oxygen atoms"
+        },
+        {
+          "id": "b",
+          "text": "the total mass"
+        },
+        {
+          "id": "c",
+          "text": "the number of molecules",
+          "feedback": "There are 3 before. How many are there after?"
+        },
+        {
+          "id": "d",
+          "text": "the number of moles of gas",
+          "feedback": "2 + 1 moles become 2 moles."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Count each side.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are 4 oxygen atoms on each side, and no atom is lost, so the mass stays. But 3 molecules become 2.",
+      "difficulty": 2.3
     },
     {
       "id": "check-neutrons",
@@ -682,7 +731,7 @@
       "prompt": "Show what you know about the reactor, with no hints.",
       "explanation": "Uranium is in the pellets of the yellow fuel rods. In step 2, a neutron flies to a uranium nucleus. At 50% power, the water goes out at 310 °C.",
       "difficulty": 2.3,
-      "points": 3,
+      "points": 1,
       "goal": "Cut the reactor vessel open. Look closely at the part that holds the uranium pellets. Set the step in which the first neutron reaches a uranium nucleus, *before* it splits. Last, set the power at which the water goes out at 310 °C.",
       "materials": [
         {

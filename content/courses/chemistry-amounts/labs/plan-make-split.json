@@ -137,7 +137,8 @@
             "max": 0.151
           },
           "hint": "Divide the grams by the mass of one mole.",
-          "feedback": "How many times does 44 go into 6.6? It is less than one."
+          "feedback": "How many times does 44 go into 6.6? It is less than one.",
+          "stays": true
         },
         {
           "id": "plan-spoons",
@@ -150,7 +151,8 @@
             "value": 3
           },
           "hint": "First find how many moles are in one spoon: 4.2 ÷ 84.",
-          "feedback": "Turn one spoon into moles. How many of these make up your moles of gas?"
+          "feedback": "Turn one spoon into moles. How many of these make up your moles of gas?",
+          "stays": true
         },
         {
           "id": "plan-pours",
@@ -163,7 +165,8 @@
             "value": 4
           },
           "hint": "You need at least as many moles of acid as of soda.",
-          "feedback": "Compare the moles of acid in your pours with the moles of soda. Is there enough? Would one pour less be enough, too?"
+          "feedback": "Compare the moles of acid in your pours with the moles of soda. Is there enough? Would one pour less be enough, too?",
+          "stays": true
         }
       ]
     },
@@ -244,14 +247,27 @@
         },
         {
           "id": "look-back",
-          "instruction": "You added 12.6 g, but the scale went up by only 6.0 g. So 6.6 g went away as gas, as planned. Look closely at the beaker.",
+          "instruction": "Three spoons of soda are 12.6 g, but the scale should go up by only 6.0 g, to 306.0 g. So 6.6 g went away as gas, as planned. Look closely at the beaker.",
           "action": "inspect",
           "target": "beaker",
           "check": {
             "type": "done"
           },
           "hint": "Look closely at the beaker.",
-          "feedback": "Look closely at the beaker on the scale."
+          "feedback": "Look closely at the beaker on the scale. It should show 306.0 g.",
+          "given": [
+            {
+              "target": "beaker",
+              "check": {
+                "type": "range",
+                "property": "mass",
+                "min": 305.9,
+                "max": 306.1,
+                "unit": "g"
+              },
+              "feedback": "The scale should show 306.0 g. That is 200 mL of vinegar and exactly 3 spoons of soda. Empty the beaker into the sink, and start again: 4 pours, then 3 spoons."
+            }
+          ]
         }
       ]
     },

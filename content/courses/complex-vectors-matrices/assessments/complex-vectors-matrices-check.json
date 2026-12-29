@@ -1,13 +1,33 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "complex-vectors-matrices-check",
-  "minutes": 42,
+  "minutes": 44,
   "title": "Show what you can do",
-  "summary": "Twenty-four questions about complex numbers, vectors and matrices.",
+  "summary": "Twenty-five questions about complex numbers, vectors and matrices.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "complex-numbers",
+      "title": "Complex numbers",
+      "domains": ["math.numbers.complex-numbers"],
+      "floor": 0.15
+    },
+    {
+      "id": "vectors",
+      "title": "Vectors",
+      "domains": ["math.numbers.vectors"],
+      "floor": 0.15
+    },
+    {
+      "id": "matrices",
+      "title": "Matrices",
+      "domains": ["math.numbers.matrices"],
+      "floor": 0.12
+    }
+  ],
   "items": [
     {
       "id": "check-root",
@@ -157,6 +177,41 @@
       ],
       "explanation": "64 − 164 = −100. So x = (−8 ± 10i) ÷ 2.",
       "difficulty": 2.8
+    },
+    {
+      "id": "check-minus-nine",
+      "type": "multi",
+      "skills": ["math.numbers.complex-numbers"],
+      "prompt": "Which numbers solve $x^2 + 9 = 0$? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "3i"
+        },
+        {
+          "id": "b",
+          "text": "−3i"
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "feedback": "3 × 3 is 9, and 9 + 9 is not 0."
+        },
+        {
+          "id": "d",
+          "text": "−3",
+          "feedback": "(−3) × (−3) is 9, too."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "What is the square of each number?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The square must be −9. (3i)² = 9 × i² = −9, and (−3i)² is −9 as well.",
+      "difficulty": 2.3
     },
     {
       "id": "check-same",

@@ -314,7 +314,8 @@
             "max": 0.61
           },
           "hint": "Add the 100 ohms and the 150 ohms. Find the current, and multiply it by 12 V.",
-          "feedback": "The current is 12 ÷ 250 A. Multiply it by 12 V, and round."
+          "feedback": "The current is 12 ÷ 250 A. Multiply it by 12 V, and round.",
+          "stays": true
         },
         {
           "id": "second-test-off",
@@ -347,7 +348,8 @@
             "value": "iron"
           },
           "hint": "The core is one of the settings of the coil.",
-          "feedback": "Set the core to iron."
+          "feedback": "Set the core to iron.",
+          "stays": true
         },
         {
           "id": "eighty-turns",
@@ -360,7 +362,8 @@
             "value": 80
           },
           "hint": "The turns are one of the settings of the coil.",
-          "feedback": "The coil should have 80 turns."
+          "feedback": "The coil should have 80 turns.",
+          "stays": true
         },
         {
           "id": "no-current",
@@ -382,11 +385,12 @@
           "target": "coil",
           "check": {
             "type": "equals",
-            "property": "current",
-            "value": 1.5
+            "property": "clips",
+            "value": 6
           },
           "hint": "Raise the current step by step, and count.",
-          "feedback": "Count the clips. Are there still 80 turns, and iron inside?"
+          "feedback": "Count the clips. Is there still iron inside, and are there still 80 turns? Then you need more current, or less.",
+          "stays": true
         }
       ]
     },
@@ -464,7 +468,8 @@
             "value": 65
           },
           "hint": "Useful energy out, divided by energy in.",
-          "feedback": "Divide 52 by 80. Then write it in percent."
+          "feedback": "Divide 52 by 80. Then write it in percent.",
+          "stays": true
         }
       ]
     }

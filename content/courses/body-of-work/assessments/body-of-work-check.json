@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "body-of-work-check",
-  "minutes": 42,
+  "minutes": 44,
   "title": "Show what you can do",
-  "summary": "Nineteen questions about sets of works, shows and concerts, and one task at the painting.",
+  "summary": "Twenty questions about sets of works, shows and concerts, and one task at the painting.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -12,6 +12,20 @@
     "variant": "one-idea-many-works",
     "bay": "again"
   },
+  "parts": [
+    {
+      "id": "body-of-work",
+      "title": "Works and shows",
+      "domains": ["arts.visual.body-of-work"],
+      "floor": 0.15
+    },
+    {
+      "id": "program",
+      "title": "Concerts",
+      "domains": ["arts.music.program"],
+      "floor": 0.12
+    }
+  ],
   "items": [
     {
       "id": "check-set",
@@ -397,6 +411,41 @@
       "difficulty": 2.0
     },
     {
+      "id": "check-hands-two",
+      "type": "multi",
+      "skills": ["arts.visual.body-of-work"],
+      "prompt": "A photo show is called “Hands at work.” So far, it has one photo: a baker’s hands in dough. Which photos fit the theme *and* add something new? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The hands of a surgeon tie a thread, sharp."
+        },
+        {
+          "id": "b",
+          "text": "A child’s hands learn to mend a net, sharp."
+        },
+        {
+          "id": "c",
+          "text": "The same baker’s hands in dough, a little blurred.",
+          "feedback": "It fits the theme. Does it add anything?"
+        },
+        {
+          "id": "d",
+          "text": "A factory from the street, very sharp.",
+          "feedback": "Where are the hands?"
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Ask two things about each photo: does it fit, and is it new?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The surgeon and the child show new kinds of work with hands. The baker is there already, and the factory shows no hands.",
+      "difficulty": 2.0
+    },
+    {
       "id": "check-thread",
       "type": "choice",
       "skills": ["arts.music.program"],
@@ -632,7 +681,7 @@
       "prompt": "Show what you know about a painting, with no hints.",
       "explanation": "The ground is the pale layer that carries the paint. The board on the back guards the canvas from bumps. It comes on in the last step, together with the frame.",
       "difficulty": 2.0,
-      "points": 3,
+      "points": 1,
       "goal": "Make the outer parts transparent. Look closely at the pale layer that gives the paint a good surface. Then look closely at the part that guards the canvas from bumps from behind. Last, set the step in which this part is put on.",
       "materials": [
         {

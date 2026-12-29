@@ -220,7 +220,10 @@ export const CORNERS: Record<string, [number, number][]> = {
 }
 
 /** The setting that brings a reading of a graph to its value, by step. */
-const SETTINGS: Record<string, Record<string, number>> = { 'trend-start': { start: 3 } }
+const SETTINGS: Record<string, Record<string, number>> = {
+  'trend-start': { start: 3 },
+  'six-clips': { current: 1.5 },
+}
 
 /** Moves the points of a graph board, one after the other. */
 export function drawCorners(world: World, board: string, corners: [number, number][]) {
