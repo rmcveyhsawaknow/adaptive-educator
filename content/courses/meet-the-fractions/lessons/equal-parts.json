@@ -5,7 +5,7 @@
   "summary": "Cut a whole into equal parts and name what you have.",
   "skills": ["math.fractions.unit-fractions"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 9,
+  "minutes": 11,
   "steps": [
     {
       "id": "hook",
@@ -54,6 +54,16 @@
         "alt": "Two strips of the same length. A has 1 of 3 parts colored. B has 1 of 6 parts colored. The part in A is longer."
       },
       "body": "Both strips are the same length. A shows $\\frac{1}{3}$. B shows $\\frac{1}{6}$. Which part is bigger? More parts means that each part is smaller. So $\\frac{1}{6}$ is less than $\\frac{1}{3}$."
+    },
+    {
+      "id": "shapes-too",
+      "type": "image",
+      "title": "Shapes have equal parts, too",
+      "image": {
+        "src": "media/three-squares.svg",
+        "alt": "Three squares of the same size, each in 4 equal parts. The first has 4 strips, the second 4 small squares, the third 4 triangles. In each, 1 part is colored."
+      },
+      "body": "The space inside a flat shape is its **area**. Here are three squares of the same size. Each one is cut into 4 parts with the same area. So each colored part is $\\frac{1}{4}$ of the area of its square, even though the parts look different.\n\nTry it with a square sheet of paper. Can you fold it into 4 equal parts in two ways?"
     },
     {
       "id": "egypt",
@@ -272,6 +282,109 @@
             }
           ],
           "explanation": "If you cut a whole into 8 parts, each part is smaller than with 4 parts. So $\\frac{1}{8}$ is less than $\\frac{1}{4}$.",
+          "difficulty": -0.8
+        }
+      ]
+    },
+    {
+      "id": "try-area",
+      "type": "check",
+      "item": {
+        "id": "equal-area",
+        "type": "choice",
+        "skills": ["math.fractions.unit-fractions"],
+        "prompt": "Which square is cut into 4 parts with **equal area**?",
+        "image": {
+          "src": "media/equal-area.svg",
+          "alt": "Three squares. A: one part is half, and the other half is cut in three. B: four small squares. C: four strips, the outer two narrow, the inner two wide."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "A",
+            "feedback": "One part is much larger than the other three."
+          },
+          {
+            "id": "b",
+            "text": "B"
+          },
+          {
+            "id": "c",
+            "text": "C",
+            "feedback": "The parts in the middle are wider than the ones at the sides."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Could you lay each part on top of any other part?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In B, all four parts are the same size. So each one is $\\frac{1}{4}$ of the area.",
+        "difficulty": -1.3
+      },
+      "others": [
+        {
+          "id": "one-of-six",
+          "type": "choice",
+          "skills": ["math.fractions.unit-fractions"],
+          "prompt": "A tabletop with six sides is cut into 6 triangles of the same size. What part of the area is one triangle?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{1}{5}$",
+              "feedback": "You left out one triangle. Count all 6."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{1}{6}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{5}{6}$",
+              "feedback": "That is all the area *without* the triangle."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many equal parts make the whole?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There are 6 equal parts. One of them is $\\frac{1}{6}$.",
+          "difficulty": -1.8
+        },
+        {
+          "id": "strip-or-triangle",
+          "type": "choice",
+          "skills": ["math.fractions.unit-fractions"],
+          "prompt": "Two sheets of paper are squares of the same size. Kim cuts one into 4 equal strips. Raj cuts the other one into 4 equal triangles. Whose piece has more area?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Kim’s piece, because a strip is longer",
+              "feedback": "The strip is longer, but it is also narrow."
+            },
+            {
+              "id": "b",
+              "text": "Raj’s piece, because a triangle has a wide side",
+              "feedback": "One side is wide, but it ends in a point."
+            },
+            {
+              "id": "c",
+              "text": "Both pieces have the same area"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What fraction of its sheet is each piece?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each piece is $\\frac{1}{4}$ of a sheet, and the sheets are the same size.",
           "difficulty": -0.8
         }
       ]
