@@ -378,8 +378,9 @@ describe('the Fractions course', () => {
 async function startLab(courseId: string, labId: string) {
   const { course, labs } = library.courses.get(courseId)!
   const lab = labs.get(labId)!
+  const journey = library.journeys.get(lab.place?.journey ?? course.environment.journey ?? '')
   const { environment, ...request } = placeFor(
-    { course, place: lab.place, materials: lab.materials, study: studyIn(lab.materials) },
+    { course, place: lab.place, journey, materials: lab.materials, study: studyIn(lab.materials) },
     { space: 'private' },
   )
   const world = await openWorld(roomFor(environment).room, request)
@@ -830,7 +831,7 @@ describe('the lab of A closer look at facts', () => {
     expect(session.isDone('put-view')).toBe(false)
     expect(session.feedback).toMatchObject({
       kind: 'miss',
-      text: expect.stringMatching(/^Look only at the cards that begin with “Line”/),
+      text: expect.stringMatching(/^Look only at the cards that begin with “Line\.”/),
     })
     attempt('put-view')
     attempt('put-cause')
@@ -978,12 +979,17 @@ describe('the labs that the second evaluation of grades 3 to 8 played', () => {
     const { session, world, upTo, attempt, act } = await startLab('start-to-code', 'fix-two-machines')
     upTo('see-gems')
     expect(session.isDone('get-gems')).toBe(true)
-    // The program without "if gem" and its end brings the gems, too.
-    world.setValue('robot-board', 'blocks', 9)
+    // The robot picks up on every square, as "pick up" stands after the end of "if gem". It brings the gems, too.
+    const program = world.value('robot-board', 'program')!
+    world.setValue(
+      'robot-board',
+      'program',
+      String(program).replace('if-gem-pick-up-end', 'if-gem-end-pick-up'),
+    )
     act('robot-board', 'inspect')
     expect(session.isDone('see-gems')).toBe(false)
-    expect(session.feedback?.text).toMatch(/if gem, pick up and end/)
-    world.setValue('robot-board', 'blocks', 11)
+    expect(session.feedback?.text).toMatch(/between if gem and end/)
+    world.setValue('robot-board', 'program', program)
     attempt('see-gems')
     expect(session.isDone('see-gems')).toBe(true)
   })
@@ -1511,6 +1517,12 @@ describe('the lab of How living things work', () => {
     attempt('no-hunter')
     session.check()
     expect(world.value('meadow', 'frogs-level')).toBeGreaterThan(50)
+    // Another animal is missing, too.
+    choose('hawks', 'gone')
+    act('meadow', 'inspect')
+    expect(session.isDone('look-meadow')).toBe(false)
+    choose('hawks', 'there')
+    act('meadow', 'inspect')
     expect(session.result).toBeTruthy()
   })
 })
@@ -2626,5 +2638,124 @@ describe('the labs that the evaluation of grades 6 to 8 played', () => {
     show('population')
     session.check()
     expect(session.isDone('city-layer')).toBe(true)
+  })
+})
+
+describe('the labs that were left after the state evaluation (#1148)', () => {
+  /** What a learner sets wrong by mistake after its step, just before the last step. */
+  const SLIPS: [string, string, string, string, string | number][] = [
+    ['angles-and-grids', 'plan-a-garden', 'clock-1', 'hour', 5],
+    ['big-numbers', 'school-store', 'tens-grid', 'rows', 3],
+    ['patterns-and-order', 'tiles-and-towers', 'tray-a', 'rows', 2],
+    ['weather-water-and-climate', 'air-sand-and-evidence', 'bank', 'slope', 8],
+    ['weather-water-and-climate', 'air-sand-and-evidence', 'bank', 'cover', 'bare-sand'],
+    ['how-long-what-time', 'measure-and-pay', 'clock', 'minute', 40],
+    ['how-long-what-time', 'measure-and-pay', 'line', 'at', 7],
+    ['rocks-maps-and-energy', 'test-the-pattern', 'model', 'view', 'complete'],
+  ]
+  it.each(SLIPS)('%s, %s: %s has to be right at the end', async (course, lab, target, property, wrong) => {
+    const { session, world, upTo, attempt } = await startLab(course, lab)
+    const last = library.courses.get(course)!.labs.get(lab)!.stages.at(-1)!.steps.at(-1)!.id
+    upTo(last)
+    const right = world.value(target, property) as string | number
+    expect(right).not.toBe(wrong)
+    const choose = (value: string | number) => {
+      world.pointAt(target)
+      if (typeof value === 'number') return world.set(target, property, value)
+      const next = world
+        .actionsFor(target)
+        .find(({ deed }) => deed.property === property && deed.value === value)
+      world.perform(next!.id)
+    }
+    choose(wrong)
+    attempt(last)
+    expect(session.result).toBeFalsy()
+    choose(right)
+    session.check()
+    // A part that was out of sight could not be looked at.
+    if (!session.isDone(last)) attempt(last)
+    expect(session.result).toBeTruthy()
+  })
+
+  it('does not end while the wrong strip lies on the three fourths', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('meet-the-fractions', 'build-with-strips')
+    upTo('hold-together')
+    act('fourths', 'pick-up')
+    world.perform('put-back:fourths')
+    attempt('hold-together')
+    expect(session.result).toBeFalsy()
+  })
+
+  it('wants just enough water in beaker 1', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('matter-in-pieces', 'weigh-and-mix')
+    upTo('take-off')
+    expect(session.isDone('reach-number')).toBe(true)
+    act('beaker-1', 'use', 'water')
+    world.perform('put-back:water')
+    act('beaker-1', 'pick-up')
+    expect(session.isDone('take-off')).toBe(false)
+    expect(session.feedback?.text).toMatch(/204\.2 g before you take it off/)
+    expect(session.isDone('weigh-two')).toBe(false)
+    attempt('weigh-two')
+    expect(session.result).toBeFalsy()
+  })
+
+  it('says which home was moved', async () => {
+    const { session, world, upTo, act } = await startLab(
+      'cities-and-planet',
+      'from-the-street-to-the-globe',
+    )
+    upTo('three-blocks')
+    world.set('home-1', 'down', 1)
+    act('town', 'inspect')
+    expect(session.isDone('three-blocks')).toBe(false)
+    expect(session.feedback?.text).toMatch(/^Home 1 is not at A4/)
+  })
+
+  it('does not end with the supply on', async () => {
+    const { session, upTo, attempt, act } = await startLab('physics-energy', 'from-volts-to-light')
+    const last = library.courses
+      .get('physics-energy')!
+      .labs.get('from-volts-to-light')!
+      .stages.at(-1)!
+      .steps.at(-1)!.id
+    upTo(last)
+    act('supply', 'switch-on')
+    attempt(last)
+    expect(session.result).toBeFalsy()
+    act('supply', 'switch-off')
+    expect(session.result).toBeTruthy()
+  })
+
+  it('takes the resistors in any order, and the ending before the rest', async () => {
+    const circuit = await startLab('electric-circuits', 'one-path-or-two')
+    circuit.attempt('add-large')
+    expect(circuit.session.isDone('add-large')).toBe(true)
+    const argument = await startLab('argue-and-research', 'build-the-case')
+    argument.attempt('put-end')
+    expect(argument.session.isDone('put-end')).toBe(true)
+  })
+
+  it('does not say Done to a wrong corner of the sail', async () => {
+    const { session, world } = await startLab('complex-vectors-matrices', 'move-a-figure-with-a-matrix')
+    world.set('sail', 'x1', 2)
+    session.check()
+    expect(session.feedback?.kind).toBe('miss')
+  })
+
+  it('wants a new look when the curve was moved after the last one', async () => {
+    const { session, world, upTo, attempt, act } = await startLab(
+      'first-calculus',
+      'read-speed-from-a-curve',
+    )
+    upTo('put-swing-top')
+    world.set('rocket', 'vertex-x', 4)
+    attempt('put-swing-top')
+    expect(session.result).toBeFalsy()
+    act('rocket', 'inspect')
+    expect(session.feedback?.text).toMatch(/The curve has changed/)
+    world.set('rocket', 'vertex-x', 3)
+    act('rocket', 'inspect')
+    expect(session.result).toBeTruthy()
   })
 })

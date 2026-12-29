@@ -524,6 +524,10 @@ export async function play(
     if (!problems.length && !isOver) {
       putRight()
       session.check()
+      // A look that counts only until the drawing is changed has to be taken again.
+      for (const step of asked)
+        if (step.until && !session.isDone(step.id))
+          doStep(world, session, step, piecesOf(lab.materials, step.target))
       if (!passed()) problems.push('does not end after it was put right')
     }
     return { problems, missing, passed: task.passed, drawn, noticed }

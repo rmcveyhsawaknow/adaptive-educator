@@ -14,7 +14,7 @@
   ],
   "difficulty": 2.0,
   "sources": ["fhwa", "usgs-maps", "nasa-aral"],
-  "goal": "Do parts 1 to 4 in order. The street is on its own stand, the globe is in the room, and all else is on the work table.\n\n1. *The street.* Cut it open. Set the step in which water soaks into the ground. Then set the largest share of covered ground at which no more than 30% of the rain runs off.\n2. *The hospital.* Three homes are at A4, E2 and F4 on the town map. Put them there. Then find a place for the hospital so that each home has at most 3 blocks to go. Distances count along the streets. (The town is made up.)\n3. *The map that stretches.* On a Mercator map, two ways look equally long: from pin A to pin B, and from pin C to pin D. Measure both with the thread on the globe. The thread shows the shortest way over the ground. Then set both number lines, in thousand kilometers, rounded.\n4. *A region changes.* A river moves away from a harbor town. (This town is made up.) Put each card on the chart of the kind of change that it shows.",
+  "goal": "Do parts 1 to 4 in order. The street is on its own stand, the globe is in the room, and all else is on the work table.\n\n1. *The street.* Cut it open. Set the step in which water soaks into the ground. Then set the largest share of covered ground at which no more than 30% of the rain runs off.\n2. *The hospital.* Three homes belong on the town map: home 1 at A4, home 2 at E2 and home 3 at F4. Take them in this order. Put a home on the map, and move it to its square before you go on. Then find a place for the hospital so that each home has at most 3 blocks to go. Distances count along the streets. (The town is made up.)\n3. *The map that stretches.* On a Mercator map, two ways look equally long: from pin A to pin B, and from pin C to pin D. Measure both with the thread on the globe. The thread shows the shortest way over the ground. Then set both number lines, in thousand kilometers, rounded.\n4. *A region changes.* A river moves away from a harbor town. (This town is made up.) Put each card on the chart of the kind of change that it shows.",
   "materials": [
     {
       "id": "street",
@@ -401,7 +401,63 @@
             "max": 3
           },
           "hint": "Count the columns and the rows between the hospital and a home. Then add them.",
-          "feedback": "One home is still more than 3 blocks away. Move the hospital."
+          "feedback": "One home is still more than 3 blocks away. Move the hospital.",
+          "given": [
+            {
+              "target": "home-1",
+              "check": {
+                "type": "equals",
+                "property": "across",
+                "value": 1
+              },
+              "feedback": "Home 1 is not at A4 any more. Move it back there. Then look at the map again."
+            },
+            {
+              "target": "home-1",
+              "check": {
+                "type": "equals",
+                "property": "down",
+                "value": 4
+              },
+              "feedback": "Home 1 is not at A4 any more. Move it back there. Then look at the map again."
+            },
+            {
+              "target": "home-2",
+              "check": {
+                "type": "equals",
+                "property": "across",
+                "value": 5
+              },
+              "feedback": "Home 2 is not at E2 any more. Move it back there. Then look at the map again."
+            },
+            {
+              "target": "home-2",
+              "check": {
+                "type": "equals",
+                "property": "down",
+                "value": 2
+              },
+              "feedback": "Home 2 is not at E2 any more. Move it back there. Then look at the map again."
+            },
+            {
+              "target": "home-3",
+              "check": {
+                "type": "equals",
+                "property": "across",
+                "value": 6
+              },
+              "feedback": "Home 3 is not at F4 any more. Move it back there. Then look at the map again."
+            },
+            {
+              "target": "home-3",
+              "check": {
+                "type": "equals",
+                "property": "down",
+                "value": 4
+              },
+              "feedback": "Home 3 is not at F4 any more. Move it back there. Then look at the map again."
+            }
+          ]
         }
       ]
     },
