@@ -742,17 +742,20 @@ describe('the lab of A closer look at stories', () => {
     expect(session.isDone('put-friends')).toBe(true)
   })
 
-  it('asks for the line that proves it when another line is marked', async () => {
-    const { session, upTo, act, attempt } = await lab()
-    upTo('mark-proud')
-    act('highlighter', 'pick-up')
-    act('line-word', 'mark', 'highlighter')
-    expect(session.isDone('mark-proud')).toBe(false)
-    expect(session.feedback?.kind).toBe('miss')
+  it('does not end while a line that proves nothing lies on a chart', async () => {
+    const { session, world, upTo, act, attempt } = await lab()
+    upTo('prove-proud')
+    act('proud', 'place', 'line-word')
+    expect(session.isDone('prove-proud')).toBe(false)
+    expect(session.feedback).toMatchObject({
+      kind: 'miss',
+      text: expect.stringMatching(/^Look only at the cards that begin with “Line”/),
+    })
+    attempt('prove-proud')
+    attempt('prove-like')
     expect(session.result).toBeFalsy()
-    act('line-word', 'mark', 'highlighter')
-    attempt('mark-proud')
-    attempt('mark-friends')
+    act('line-word', 'pick-up')
+    world.perform('put-back:line-word')
     expect(session.result).toBeTruthy()
   })
 })
@@ -786,17 +789,63 @@ describe('the lab of A closer look at facts', () => {
     expect(session.feedback?.kind).toBe('miss')
   })
 
-  it('asks again when a plain fact is marked as a view', async () => {
-    const { session, upTo, act, attempt } = await lab()
-    upTo('mark-view')
-    act('highlighter', 'pick-up')
-    act('line-males', 'mark', 'highlighter')
-    expect(session.isDone('mark-view')).toBe(false)
-    expect(session.feedback?.kind).toBe('miss')
-    act('line-males', 'mark', 'highlighter')
-    attempt('mark-view')
-    attempt('mark-cause')
+  it('does not end while a plain fact lies on the chart for the view', async () => {
+    const { session, world, upTo, act, attempt } = await lab()
+    upTo('put-view')
+    act('view', 'place', 'line-males')
+    expect(session.isDone('put-view')).toBe(false)
+    expect(session.feedback).toMatchObject({
+      kind: 'miss',
+      text: expect.stringMatching(/^Look only at the cards that begin with “Line”/),
+    })
+    attempt('put-view')
+    attempt('put-cause')
+    expect(session.result).toBeFalsy()
+    act('line-males', 'pick-up')
+    world.perform('put-back:line-males')
     expect(session.result).toBeTruthy()
+  })
+})
+
+describe('the lab of Find out and write about it', () => {
+  const lab = () => startLab('find-out-and-write', 'a-report-about-hail')
+
+  it('does not take a true note that leaves the question open', async () => {
+    const { session, world, act, attempt } = await lab()
+    act('notes', 'place', 'note-largest')
+    expect(session.feedback).toMatchObject({
+      kind: 'miss',
+      text: expect.stringMatching(/how a piece of hail grows/),
+    })
+    act('note-largest', 'pick-up')
+    world.perform('put-back:note-largest')
+    attempt('put-up')
+    attempt('put-drops')
+    expect(session.isDone('put-drops')).toBe(true)
+  })
+
+  it('sends a report back whose cards do not lie in order', async () => {
+    const { session, upTo, act } = await lab()
+    upTo('lay-report')
+    const lay = (cards: string[]) => {
+      for (const card of cards) act('report', 'place', card)
+      session.check()
+    }
+    lay(['start', 'then', 'first', 'end'])
+    expect(session.isDone('lay-report')).toBe(false)
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/“First,”/) })
+    for (const card of ['start', 'then', 'first', 'end']) act(card, 'pick-up')
+    lay(['start', 'first', 'then', 'end'])
+    expect(session.isDone('lay-report')).toBe(true)
+  })
+
+  it('asks for the comma between the call and the name', async () => {
+    const { session, upTo, act } = await lab()
+    upTo('lay-sentence')
+    for (const card of ['come', 'omar', 'comma', 'bang']) act('sentence', 'place', card)
+    session.check()
+    expect(session.isDone('lay-sentence')).toBe(false)
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/comma/) })
   })
 })
 
