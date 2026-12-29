@@ -3,7 +3,7 @@
   "id": "catch-the-false-answer",
   "minutes": 24,
   "title": "Catch the false answer",
-  "summary": "Solve formulas for a pendulum and a boat, and sort out the answers that do not work.",
+  "summary": "Solve formulas for a fence and a boat, and sort out the answers that do not work.",
   "guidance": ["guided", "hinted", "independent"],
   "skills": [
     "math.algebra.root-fraction-equations",
@@ -12,7 +12,7 @@
     "math.functions.unit-circle"
   ],
   "difficulty": 2.3,
-  "goal": "You test the answers of a computer that never checks them. Do parts 1 to 5 in order. Press Check each time you have set something.\n\n1. **Pendulum.** A pendulum with the length L in meters needs about T = 2√L seconds to swing forth and back. Put the card with the formula that gives L from T on the chart “Undo”. Then: one swing should take 3 seconds. Show the length in meters on the number line “Small”.\n2. **Root.** Solve √(x + 6) = x. Squaring gives x² − x − 6 = 0. On the graph “Zeros”, set point A to the smaller zero and point B to the larger one. Then put the card with the answer that is **false** in the first equation on the chart “False”.\n3. **Boat.** A boat does 5 kilometers in an hour in still water. The river runs at c kilometers in an hour. The boat goes 12 kilometers up the river and 12 back, and needs 5 hours: 12 ÷ (5 − c) + 12 ÷ (5 + c) = 5. Show c on the number line “Small”. Then look at the equation x ÷ (x − 4) = 4 ÷ (x − 4) + 3. Put the card that is true on the chart “Fraction”.\n4. **Swings.** The first swing of a pendulum is 80 centimeters wide. Each next one is half as wide. How many centimeters are the first five together? Show it on the number line “Large”.\n5. **Circle.** A point on the unit circle is 0.8 up, and its angle is between 90° and 180°. On the graph “Circle”, set how far across it is.",
+  "goal": "You test the answers of a computer that never checks them. Do parts 1 to 5 in order. Press Check each time you have set something.\n\n1. **Fence.** A square field has the area A in square kilometers. The fence around it is F = 4√A kilometers long. Put the card with the formula that gives A from F on the chart “Undo”. Then: a farmer in Argentina has a fence that is 6 kilometers long. Show the area of the square field on the number line “Small”.\n2. **Root.** Solve √(x + 6) = x. Squaring gives x² − x − 6 = 0. On the graph “Zeros”, set point A to the smaller zero and point B to the larger one. Then put the card with the answer that is **false** in the first equation on the chart “False”.\n3. **Boat.** A boat on the Mekong does 5 kilometers in an hour in still water. The river runs at c kilometers in an hour. The boat goes 12 kilometers up the river and 12 back, and needs 5 hours: 12 ÷ (5 − c) + 12 ÷ (5 + c) = 5. Show c on the number line “Small”. Then look at the equation x ÷ (x − 4) = 4 ÷ (x − 4) + 3. Put the card that is true on the chart “Fraction”.\n4. **Swings.** The first swing of a long pendulum is 80 centimeters wide. Each next one is half as wide. How many centimeters are the first five together? Show it on the number line “Large”.\n5. **Circle.** A point on the unit circle is 0.8 up, and its angle is between 90° and 180°. On the graph “Circle”, set how far across it is.",
   "materials": [
     {
       "id": "undo",
@@ -21,18 +21,18 @@
       "only": true
     },
     {
-      "id": "square-quarter",
-      "name": "Card: L = T² ÷ 4",
+      "id": "square-sixteenth",
+      "name": "Card: A = F² ÷ 16",
       "equipment": "card"
     },
     {
-      "id": "square-half",
-      "name": "Card: L = T² ÷ 2",
+      "id": "square-quarter",
+      "name": "Card: A = F² ÷ 4",
       "equipment": "card"
     },
     {
       "id": "double-root",
-      "name": "Card: L = 2√T",
+      "name": "Card: A = 4√F",
       "equipment": "card"
     },
     {
@@ -131,28 +131,28 @@
   ],
   "stages": [
     {
-      "id": "pendulum",
-      "title": "A pendulum",
+      "id": "field",
+      "title": "A fence around a field",
       "ordered": true,
       "steps": [
         {
           "id": "turn-formula",
-          "instruction": "A pendulum with the length L in meters needs about T = 2√L seconds to swing forth and back. Which formula gives L from T? Put its card on the chart “Undo”.",
+          "instruction": "A square field has the area A in square kilometers. The fence around it is F = 4√A kilometers long. Which formula gives A from F? Put its card on the chart “Undo”.",
           "action": "place",
-          "target": "square-quarter",
+          "target": "square-sixteenth",
           "to": "undo",
           "check": {
             "type": "equals",
             "property": "placed",
             "value": 1
           },
-          "hint": "Undo the last step first. The root came first, then “times 2”.",
-          "feedback": "First divide T by 2. Then square the result. Watch what happens to the 2.",
+          "hint": "Undo the last step first. The root came first, then “times 4”.",
+          "feedback": "First divide F by 4. Then square the result. Watch what happens to the 4.",
           "find": true
         },
         {
-          "id": "three-seconds",
-          "instruction": "One swing forth and back should take 3 seconds. How long must the pendulum be, in meters? Show it on the number line “Small”.",
+          "id": "six-kilometers",
+          "instruction": "A fence is 6 kilometers long. How large is the square field inside it, in square kilometers? Show it on the number line “Small”.",
           "action": "set",
           "target": "small",
           "check": {
@@ -160,8 +160,8 @@
             "property": "at",
             "value": 2.25
           },
-          "hint": "Put 3 in for T.",
-          "feedback": "Half of 3, and then squared."
+          "hint": "Put 6 in for F.",
+          "feedback": "A quarter of 6, and then squared."
         }
       ]
     },
@@ -255,7 +255,7 @@
       "steps": [
         {
           "id": "five-swings",
-          "instruction": "The first swing of a pendulum is 80 centimeters wide. Each next one is half as wide. How many centimeters are the first five together? Show it on the number line “Large”.",
+          "instruction": "The first swing of a long pendulum is 80 centimeters wide. Each next one is half as wide. How many centimeters are the first five together? Show it on the number line “Large”.",
           "action": "set",
           "target": "large",
           "check": {
@@ -300,7 +300,7 @@
     "targetMinutes": 24,
     "passScore": 0.7
   },
-  "sources": ["wiki-pendulum", "im-a2-3"],
+  "sources": ["im-a2-3"],
   "place": {
     "bay": "desk"
   }

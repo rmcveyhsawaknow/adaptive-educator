@@ -149,27 +149,27 @@
       "id": "check-ball",
       "type": "numeric",
       "skills": ["math.geometry.why-volumes"],
-      "prompt": "A ball has the radius 3. Its volume is n · π. What is n?",
-      "answer": 36,
+      "prompt": "A ball has the radius 9. Its volume is n · π. What is n?",
+      "answer": 972,
       "hints": [
         {
-          "text": "r³ is 27.",
+          "text": "r³ is 729.",
           "cost": 0.25
         }
       ],
-      "explanation": "$\\frac{4}{3} \\cdot  27 = 36$.",
+      "explanation": "$\\frac{4}{3} \\cdot  729 = 972$.",
       "difficulty": 2.0,
       "mistakes": [
         {
-          "answer": 27,
+          "answer": 729,
           "feedback": "Do not forget the $\\frac{4}{3}$."
         },
         {
-          "answer": 12,
+          "answer": 108,
           "feedback": "Use r³, not r²."
         },
         {
-          "answer": 18,
+          "answer": 486,
           "feedback": "That is half of the ball."
         }
       ]
@@ -380,7 +380,7 @@
       "id": "check-ring-cut",
       "type": "choice",
       "skills": ["math.geometry.cuts-and-spins"],
-      "prompt": "A flat shape turns around a line that it does **not** touch. Which shape does a level cut through the solid show?",
+      "prompt": "A flat shape turns around an upright line that it does **not** touch. Which shape does a level cut through the solid show?",
       "options": [
         {
           "id": "a",
@@ -497,7 +497,7 @@
       "mistakes": [
         {
           "answer": 2.4,
-          "feedback": "Those are tons. The question is about kilograms."
+          "feedback": "Those are metric tons. The question is about kilograms."
         }
       ]
     },
@@ -531,7 +531,7 @@
       "id": "check-choose",
       "type": "choice",
       "skills": ["math.geometry.density-design"],
-      "prompt": "A box for grain must hold at least 5 cubic meters and fit through a gate that is 2 meters wide. Which one fits?",
+      "prompt": "A box for grain must hold at least 5 cubic meters. It must also fit through a gate that is 2 meters wide, standing upright. Which one fits?",
       "options": [
         {
           "id": "a",
@@ -566,8 +566,8 @@
       "explanation": "The round top is half of a ball with the radius 1, so its volume is about 2.1 cubic meters. A cut from top to bottom shows half of a circle there. Halfway up the straight wall, the water stands 2.5 meters high, and its surface no longer grows.",
       "difficulty": 2.0,
       "points": 2,
-      "sources": ["wiki-cone"],
-      "goal": "The model shows a tank for water. Set the view to transparent. Look closely at the part of the tank that would show **half of a circle** if you cut it from top to bottom. Then set the step in which water runs in, but the level cut through the water no longer grows.",
+      "sources": ["im-g-5"],
+      "goal": "The model shows a tank for water. Set the view to transparent. Look closely at the part of the tank that would show **half of a circle** if you cut it from top to bottom. Then set the step in which water still runs in, and already stands **above** the cone.",
       "materials": [
         {
           "id": "farm-tank",
@@ -606,7 +606,7 @@
             },
             {
               "id": "t-step",
-              "instruction": "Set the step in which water runs in, but the level cut through the water no longer grows.",
+              "instruction": "Set the step in which water still runs in, and already stands above the cone.",
               "action": "set",
               "target": "farm-tank",
               "check": {
@@ -614,7 +614,7 @@
                 "property": "step",
                 "value": 4
               },
-              "feedback": "Where does the tank stop getting wider? The water must be above that and still run in."
+              "feedback": "Where does the cone end? The water must be above that and still run in."
             }
           ]
         }

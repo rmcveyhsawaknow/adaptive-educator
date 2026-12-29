@@ -3,7 +3,7 @@
   "id": "functions-and-sequences-check",
   "minutes": 36,
   "title": "Show what you can do",
-  "summary": "Twenty-three questions about functions, sequences and their graphs.",
+  "summary": "Twenty-five questions about functions, sequences and their graphs.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -136,31 +136,31 @@
       "id": "check-domain",
       "type": "choice",
       "skills": ["math.functions.notation"],
-      "prompt": "A gardener ties 15 feet of string into a rectangle with one side of x feet. The area is $x(7.5 - x)$. Which inputs make sense?",
+      "prompt": "You cut a square with the side x out of each corner of a sheet, and fold up the sides to a box. The sheet is 12 inches wide and 12 long. The volume is $x(12 - 2x)^2$. Which inputs make sense?",
       "options": [
         {
           "id": "a",
           "text": "All numbers from 0 up",
-          "feedback": "For x = 10, the area would be negative."
+          "feedback": "For x = 7, two cuts would need 14 of the 12 inches."
         },
         {
           "id": "b",
-          "text": "All numbers between 0 and 15",
-          "feedback": "Two sides together can use only half the string."
+          "text": "All numbers between 0 and 12",
+          "feedback": "Two squares must fit along each side."
         },
         {
           "id": "c",
-          "text": "All numbers between 0 and 7.5"
+          "text": "All numbers between 0 and 6"
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "When does the other side become 0?",
+          "text": "How much of a side is left after two cuts?",
           "cost": 0.25
         }
       ],
-      "explanation": "Both sides must be longer than 0: $x > 0$ and $7.5 - x > 0$.",
+      "explanation": "Both the height x and the width $12 - 2x$ must be greater than 0.",
       "difficulty": 2.2
     },
     {
@@ -289,6 +289,37 @@
       "difficulty": 1.7
     },
     {
+      "id": "check-translate",
+      "type": "choice",
+      "skills": ["math.functions.sequences"],
+      "prompt": "A sequence has the rule $a(n) = 9 + 7(n - 1)$. Which step-by-step rule gives the same numbers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a(1) = 7, and $a(n) = a(n - 1) + 9$",
+          "feedback": "Put 1 in for n. What is the first number?"
+        },
+        {
+          "id": "b",
+          "text": "a(1) = 9, and $a(n) = a(n - 1) + 7$"
+        },
+        {
+          "id": "c",
+          "text": "a(1) = 9, and $a(n) = 7 \\cdot  a(n - 1)$",
+          "feedback": "Here 7 is added each time. Nothing is multiplied."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What are the first three numbers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first number is 9, and each step adds 7.",
+      "difficulty": 1.7
+    },
+    {
       "id": "check-geo-term",
       "type": "numeric",
       "skills": ["math.functions.sequences"],
@@ -405,6 +436,37 @@
       ],
       "explanation": "$7(x + 1) + 2 - (7x + 2) = 7$. The x drops out, so it is the same everywhere.",
       "difficulty": 1.7
+    },
+    {
+      "id": "check-prove-factor",
+      "type": "choice",
+      "skills": ["math.functions.equal-steps"],
+      "prompt": "Why does $g(x) = 5 \\cdot  3^x$ change by the same factor over each step of 1?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because $g(x + 1) \\div  g(x)$ is 3 for every x"
+        },
+        {
+          "id": "b",
+          "text": "Because $g(x + 1) - g(x)$ is 3 for every x",
+          "feedback": "From g(0) = 5 to g(1) = 15 the difference is 10."
+        },
+        {
+          "id": "c",
+          "text": "Because g(0) is 5",
+          "feedback": "That tells where it starts, not how it grows."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do you get when you divide?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$5 \\cdot  3^{x + 1}$ divided by $5 \\cdot  3^x$ is 3. The 5 and the x drop out.",
+      "difficulty": 2.2
     },
     {
       "id": "check-equal-intervals",
@@ -528,7 +590,7 @@
       "id": "check-which-rule",
       "type": "choice",
       "skills": ["math.functions.pieces"],
-      "prompt": "A bike costs \\$12 for up to 3 hours. After that, each more hour costs \\$2. Which rule fits t hours, when t is greater than 3?",
+      "prompt": "A bike costs \\$12 for up to 3 hours. After that, it costs \\$2 for each hour, and parts of an hour count as parts. Which rule fits t hours, when t is greater than 3?",
       "options": [
         {
           "id": "a",
@@ -572,8 +634,8 @@
         },
         {
           "id": "c",
-          "text": "Both rise faster and faster.",
-          "feedback": "Both rise more and more slowly."
+          "text": "To the right of 0, both rise faster and faster.",
+          "feedback": "There, both rise more and more slowly."
         }
       ],
       "answer": "a",

@@ -7,7 +7,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["math.data.fit-lines", "math.data.bell-curve", "math.data.two-way-tables", "math.data.events"],
   "difficulty": 1.8,
-  "goal": "A workshop tests its candles. All numbers in this lab are made up. Do parts 1 to 5 in order. Press Check each time you have set something.\n\n1. **Line.** The graph “Candle” shows how high a candle is after 1 to 8 hours. The hours go across, and the height in centimeters goes up. Lay a line through the middle of the dots: set its slope, then its start.\n2. **Meaning.** The computer gives the best-fit line y = 24 − 2.5x. Put the card that says what 2.5 means on the chart “Slope”.\n3. **Left over.** What height does y = 24 − 2.5x predict after 6 hours? Show it on the number line. The real candle was 10 centimeters high then. The graph “Left over” shows the residuals. Two are missing. Set how far up point A is, for 6 hours. Then set how far up point B is, for 7 hours: the real candle was 6 centimeters high. Put the card with the right verdict on the chart “Verdict”.\n4. **Weight.** The weight of the candles is normal. The mean is 200 grams, and the standard deviation is 4 grams. What percent weigh between 192 and 208 grams? Show it on the number line.\n5. **Wicks.** 80 candles got a thin wick, and 60 of them burned evenly. 120 got a thick wick, and 90 of them burned evenly. What percent burned evenly, given a **thick** wick? Show it on the number line. Then put the card that fits on the chart “Wicks”.",
+  "goal": "A workshop tests its candles. All numbers in this lab are made up. Do parts 1 to 5 in order. Press Check each time you have set something.\n\n1. **Line.** The graph “Candle” shows how high a candle is after 1 to 8 hours. The hours go across, and the height in centimeters goes up. Lay a line through the middle of the dots: set its slope, then its start.\n2. **Meaning.** The computer gives the best-fit line y = 24 − 2.5x. Put the card that says what 2.5 means on the chart “Slope”.\n3. **Left over.** What height does y = 24 − 2.5x predict after 6 hours? Show it on the number line. The real candle was 10 centimeters high then. The graph “Left over” shows the residuals. Two are missing. Set how far up point A is, for 6 hours. Then set how far up point B is, for 7 hours: the real candle was 6 centimeters high. Put the card with the right verdict on the chart “Verdict”.\n4. **Weight.** Ten candles from one day weigh 196, 198, 199, 200, 201, 202, 203, 204, 206 and 207 grams. Make a histogram on the bar chart “Weights”. Bar 1 is for 195 to 199 grams, bar 2 for 200 to 204, and bar 3 for 205 to 209. Then look at all candles that the workshop makes. The weight of the candles is normal. The mean is 200 grams, and the standard deviation is 4 grams. What percent weigh between 192 and 208 grams? Show it on the number line.\n5. **Wicks.** 80 candles got a thin wick, and 60 of them burned evenly. 120 got a thick wick, and 90 of them burned evenly. What percent burned evenly, given a **thick** wick? Show it on the number line. Then put the card that fits on the chart “Wicks”.",
   "materials": [
     {
       "id": "candle",
@@ -124,6 +124,16 @@
       "equipment": "card"
     },
     {
+      "id": "weights",
+      "name": "Bar chart “Weights”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 10,
+        "step": 1
+      }
+    },
+    {
       "id": "wicks",
       "name": "Chart “Wicks”",
       "equipment": "chart",
@@ -178,6 +188,20 @@
           },
           "hint": "How high was the candle before it burned? Go one hour back from the first dot.",
           "feedback": "The line should have about as many dots above it as below."
+        },
+        {
+          "id": "close-enough",
+          "instruction": "Look closely at the graph “Candle”. On average, the dots should be at most 1 centimeter from your line. If they are farther away, change the slope or the start first.",
+          "action": "inspect",
+          "target": "candle",
+          "check": {
+            "type": "range",
+            "property": "miss",
+            "min": 0,
+            "max": 1
+          },
+          "hint": "Are there dots on both sides of the line, at both ends?",
+          "feedback": "The dots are too far from your line. Change its slope or its start, and look again."
         }
       ]
     },
@@ -270,8 +294,47 @@
       "ordered": true,
       "steps": [
         {
+          "id": "bar-1",
+          "instruction": "Ten candles weigh 196, 198, 199, 200, 201, 202, 203, 204, 206 and 207 grams. Make a histogram on the bar chart “Weights”. Set bar 1, for 195 to 199 grams.",
+          "action": "set",
+          "target": "weights",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 3
+          },
+          "hint": "Count the weights in this range. Both ends belong to it.",
+          "feedback": "Go through the ten weights once more, and count those in this range."
+        },
+        {
+          "id": "bar-2",
+          "instruction": "Set bar 2, for 200 to 204 grams.",
+          "action": "set",
+          "target": "weights",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 5
+          },
+          "hint": "Count the weights in this range. Both ends belong to it.",
+          "feedback": "Go through the ten weights once more, and count those in this range."
+        },
+        {
+          "id": "bar-3",
+          "instruction": "Set bar 3, for 205 to 209 grams.",
+          "action": "set",
+          "target": "weights",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 2
+          },
+          "hint": "Count the weights in this range. Both ends belong to it.",
+          "feedback": "Go through the ten weights once more, and count those in this range."
+        },
+        {
           "id": "within-two",
-          "instruction": "The weight is normal, with the mean 200 grams and the standard deviation 4 grams. What percent of the candles weigh between 192 and 208 grams? Show it on the number line.",
+          "instruction": "The weight of all candles is normal, with the mean 200 grams and the standard deviation 4 grams. What percent of the candles weigh between 192 and 208 grams? Show it on the number line.",
           "action": "set",
           "target": "line",
           "check": {

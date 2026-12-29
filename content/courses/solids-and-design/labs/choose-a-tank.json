@@ -7,7 +7,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["math.geometry.why-volumes", "math.geometry.cuts-and-spins", "math.geometry.density-design"],
   "difficulty": 2,
-  "goal": "On its own stand, there is a model of a steel tank for water. The cone at the bottom is 2 meters wide and 1.5 meters high. The straight wall is 2 meters high, and the round top is half of a ball. On the table are a number line, two charts and cards. Use 3.14 for π, and do the parts in order.\n\n1. **Cuts.** Set the view of the tank to cut open. Put the card with the shape that the **cone** shows in this cut on the chart “Cut”. Then find the part that shows a **level** cut through the tank, and look closely at it.\n2. **Volume.** Set the step in which the surface of the water has just reached the full width of the tank. How many cubic meters of water are in it? Show it on the number line, to one decimal place. Then set the step in which no more water runs in. How many cubic meters are in the tank now? Show it, to one decimal place.\n3. **Load.** A tank with straight walls is 4 meters high and full of water. How many tons of water stand on each square meter of its floor? Show it on the number line.\n4. **Choice.** A farm needs a tank for at least 12 cubic meters of water. The floor carries at most 2.5 tons on each square meter. Put the card of the tank that fits on the chart “Choice”.",
+  "goal": "On its own stand, there is a model of a steel tank for water. The cone at the bottom is 2 meters wide and 1.5 meters high. The straight wall is 2 meters high, and the round top is half of a ball. On the table are a number line, two charts and cards. Use 3.14 for π, and do the parts in order.\n\n1. **Cuts.** Set the view of the tank to cut open. Put the card with the shape that the **cone** shows in this cut on the chart “Cut”.\n2. **Volume.** Set the step in which the surface of the water has just reached the full width of the tank. Find the part that shows a **level** cut through the tank at this height, and look closely at it. How many cubic meters of water are in it? Show it on the number line, to one decimal place. Then set the step in which no more water runs in. How many cubic meters are in the tank now? Show it, to one decimal place.\n3. **Load.** A tank with straight walls is 4 meters high and full of water. How many metric tons of water (1 metric ton is 1,000 kilograms) stand on each square meter of its floor? Show it on the number line.\n4. **Choice.** A farm in Ghana needs a tank for at least 12 cubic meters of water. The floor carries at most 2.5 metric tons on each square meter. Put the card of the tank that fits on the chart “Choice”.",
   "materials": [
     {
       "id": "water-tank",
@@ -103,18 +103,6 @@
           "hint": "Follow the red edge from the point up to the wall. Then go straight across.",
           "feedback": "This cut goes from top to bottom, not level. Follow its edge.",
           "find": true
-        },
-        {
-          "id": "find-water-line",
-          "instruction": "Which part shows a level cut through the tank? Look closely at it.",
-          "action": "inspect",
-          "target": "water-tank-surface",
-          "check": {
-            "type": "done"
-          },
-          "hint": "What is always level by itself?",
-          "feedback": "Look for something inside the tank that lies level.",
-          "find": true
         }
       ]
     },
@@ -135,6 +123,18 @@
           },
           "hint": "Where does the tank stop getting wider?",
           "feedback": "Not this step. The water must stand exactly where the cone ends."
+        },
+        {
+          "id": "find-water-line",
+          "instruction": "Which part shows the shape of a level cut through the tank at this height? Look closely at it.",
+          "action": "inspect",
+          "target": "water-tank-surface",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What is always level by itself?",
+          "feedback": "Look for something inside the tank that lies level.",
+          "find": true
         },
         {
           "id": "cone-holds",
@@ -168,12 +168,11 @@
           "action": "set",
           "target": "line",
           "check": {
-            "type": "range",
+            "type": "equals",
             "property": "at",
-            "min": 7.8,
-            "max": 7.9
+            "value": 7.9
           },
-          "hint": "Add the cone and a cylinder that is 2 meters high. Round only at the end.",
+          "hint": "Add the cone, 1.57, and a cylinder that is 2 meters high. Round only at the end.",
           "feedback": "The cylinder has 3.14 × 1 × 1 × 2. Add the cone to it. The round top holds only air."
         }
       ]
@@ -185,7 +184,7 @@
       "steps": [
         {
           "id": "load-four",
-          "instruction": "Another tank with straight walls is 4 meters high and full of water. How many tons of water stand on each square meter of its floor? Show it on the number line.",
+          "instruction": "Another tank with straight walls is 4 meters high and full of water. How many metric tons of water stand on each square meter of its floor? Show it on the number line.",
           "action": "set",
           "target": "line",
           "check": {
@@ -193,7 +192,7 @@
             "property": "at",
             "value": 4
           },
-          "hint": "How many cubic meters stand on one square meter? Each has about one ton.",
+          "hint": "How many cubic meters stand on one square meter? Each has about one metric ton.",
           "feedback": "The width does not matter. Think of a column with a base of one square meter."
         }
       ]
@@ -205,7 +204,7 @@
       "steps": [
         {
           "id": "put-choice",
-          "instruction": "The farm needs at least 12 cubic meters. The floor carries at most 2.5 tons on each square meter. Put the card of the tank that fits on the chart “Choice”.",
+          "instruction": "The farm in Ghana needs at least 12 cubic meters. The floor carries at most 2.5 metric tons on each square meter. Put the card of the tank that fits on the chart “Choice”.",
           "action": "place",
           "target": "wide",
           "to": "choice",
@@ -232,7 +231,7 @@
     "targetMinutes": 22,
     "passScore": 0.7
   },
-  "sources": ["im-g-5", "wiki-cone"],
+  "sources": ["im-g-5"],
   "place": {
     "bay": "desk"
   }

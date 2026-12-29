@@ -30,6 +30,6 @@ export const levelAt = (phase: number) => levelOf(waterAt(phase))
 export const radiusAt = (level: number) => TANK.r * min(level / TANK.cone, 1)
 
 /** Water falls in while the tank fills. The tap at the bottom is open while it runs out. */
-export const runsIn = (phase: number) => phase > FILL.from - 0.004 && phase < FILL.to + 0.004
+export const runsIn = (phase: number) => phase > FILL.from + 0.0005 && phase < FILL.to + 0.004
 export const openAt = (phase: number) =>
   min(max((phase - 0.885) / 0.02, 0), 1) * (1 - min(max((phase - 0.985) / 0.01, 0), 1))

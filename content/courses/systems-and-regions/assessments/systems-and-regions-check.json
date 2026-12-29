@@ -274,21 +274,21 @@
       "id": "check-solve-letter",
       "type": "choice",
       "skills": ["math.algebra.linear-inequalities"],
-      "prompt": "Solve $mx + n = p$ for x. Here m is not 0.",
+      "prompt": "Solve $\\frac{x - n}{m} = p$ for x. Here m is not 0.",
       "options": [
         {
           "id": "a",
-          "text": "$x = \\frac{p}{m} - n$",
-          "feedback": "Take n away first. Then divide all of $p - n$ by m."
+          "text": "$x = m(p + n)$",
+          "feedback": "Multiply by m first. Then add n once."
         },
         {
           "id": "b",
-          "text": "$x = \\frac{p - n}{m}$"
+          "text": "$x = mp + n$"
         },
         {
           "id": "c",
-          "text": "$x = \\frac{p + n}{m}$",
-          "feedback": "n was added. Take it away from both sides."
+          "text": "$x = \\frac{p}{m} + n$",
+          "feedback": "x − n was divided by m. So multiply by m."
         }
       ],
       "answer": "b",
@@ -298,7 +298,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Take n from both sides: $mx = p - n$. Then divide by m.",
+      "explanation": "Multiply both sides by m: $x - n = mp$. Then add n.",
       "difficulty": 1.7
     },
     {
@@ -642,7 +642,7 @@
       "id": "check-table",
       "type": "choice",
       "skills": ["math.algebra.where-graphs-meet"],
-      "prompt": "The table shows the values of f and g. Where is $f(x) = g(x)$?",
+      "prompt": "The table shows the values of f and g. Both graphs have no gaps. Where is $f(x) = g(x)$?",
       "image": {
         "src": "media/t-table.svg",
         "alt": "x, f, g. 1.6: 3.03 and 3.20. 1.7: 3.25 and 3.30. 1.8: 3.48 and 3.40. 1.9: 3.73 and 3.50."

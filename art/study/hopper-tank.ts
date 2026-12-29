@@ -1,6 +1,6 @@
 // A water tank with a cone at the bottom, a straight wall and a round top. How the water moves is in
 // hopper-tank-motion.ts.
-import { ConeGeometry, Shape, TorusGeometry, Vector3 } from 'three'
+import { BufferAttribute, BufferGeometry, Shape, TorusGeometry, Vector3 } from 'three'
 import { numberBars } from './digits.ts'
 import { levelAt, openAt, radiusAt, runsIn, SCALE, TANK } from './hopper-tank-motion.ts'
 import type { Pose, StudySource, Tier } from './kit.ts'
@@ -43,6 +43,30 @@ export function build(tier: Tier): StudySource {
         .rotateX(-PI / 2)
         .translate(0, 0.5, -0.0002)
         .rotateY(turn)
+    })
+
+  /** Leaves out the level faces at one height, so that no disk shows inside the water. */
+  const without = (solid: BufferGeometry, y: number) => {
+    const flat = solid.index ? solid.toNonIndexed() : solid
+    const from = flat.getAttribute('position')
+    const kept: number[] = []
+    for (let i = 0; i < from.count; i += 3)
+      if (![0, 1, 2].every((k) => Math.abs(from.getY(i + k) - y) < 1e-6))
+        for (let k = 0; k < 3; k++) kept.push(from.getX(i + k), from.getY(i + k), from.getZ(i + k))
+    const out = new BufferGeometry()
+    out.setAttribute('position', new BufferAttribute(new Float32Array(kept), 3))
+    out.computeVertexNormals()
+    return out
+  }
+  /** The two halves of a cone, 1 high, with the point down. */
+  const points = (outer: number) =>
+    halves(outer).map((half) => {
+      const cone = without(half, 0)
+      const at = cone.getAttribute('position')
+      for (let i = 0; i < at.count; i++)
+        at.setXYZ(i, at.getX(i) * at.getY(i), at.getY(i), at.getZ(i) * at.getY(i))
+      cone.computeVertexNormals()
+      return without(cone, 1)
     })
 
   body('base')(block(0.25, 0.01, 0.17, 0.002).translate(0.012, 0.005, 0), 'ceramic', COLORS.base)
@@ -208,13 +232,10 @@ export function build(tier: Tier): StudySource {
 
   // --- The water: one body for the cone and one for the straight part ---
   const height = JOINT - TIP
-  body('water', 'cone-water', true)(
-    new ConeGeometry(R - 0.0004, height, round, 1).rotateX(PI).translate(0, height / 2, 0),
-    'glass',
-    COLORS.water,
-  )
+  const pointed = body('water', 'cone-water', true)
+  for (const half of points(R - 0.0004)) pointed(half.scale(1, height, 1), 'glass', COLORS.water)
   const straight = body('water', 'wall-water', true)
-  for (const half of halves(R - 0.0004)) straight(half, 'glass', COLORS.water)
+  for (const half of halves(R - 0.0004)) straight(without(half, 0), 'glass', COLORS.water)
   const surface = body('surface', 'surface', true)
   for (const half of halves(1)) surface(half, 'paint', COLORS.surface)
   const stream = body('stream', 'stream', true)

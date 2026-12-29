@@ -317,28 +317,34 @@
     },
     {
       "id": "check-extraneous",
-      "type": "numeric",
+      "type": "choice",
       "skills": ["math.algebra.root-fraction-equations"],
-      "prompt": "Solve $\\frac{x^2}{x + 3} = \\frac{9}{x + 3}$.",
-      "answer": 3,
+      "prompt": "What are the solutions of $\\frac{x^2 - x}{x - 1} = 1$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "x = 1",
+          "feedback": "1 makes the bottom 0."
+        },
+        {
+          "id": "b",
+          "text": "x = 0 and x = 1",
+          "feedback": "For x = 0, the left side is 0. And 1 makes the bottom 0."
+        },
+        {
+          "id": "c",
+          "text": "There is no solution."
+        }
+      ],
+      "answer": "c",
       "hints": [
         {
           "text": "Which x is not allowed?",
           "cost": 0.25
         }
       ],
-      "explanation": "x² = 9 gives 3 and −3. But −3 makes the bottom 0.",
-      "difficulty": 2.8,
-      "mistakes": [
-        {
-          "answer": -3,
-          "feedback": "−3 makes the bottom 0."
-        },
-        {
-          "answer": 9,
-          "feedback": "That is x²."
-        }
-      ]
+      "explanation": "Times x − 1: $x^2 - x = x - 1$, so $(x - 1)^2 = 0$ and x = 1. But 1 is not allowed.",
+      "difficulty": 2.8
     },
     {
       "id": "check-why-test",
@@ -451,8 +457,12 @@
           "feedback": "That is f(50)."
         },
         {
-          "answer": 24.67,
+          "answer": 8.67,
           "feedback": "Take 8 away before you divide."
+        },
+        {
+          "answer": 19.33,
+          "feedback": "Take 8 away. Do not add it."
         }
       ]
     },

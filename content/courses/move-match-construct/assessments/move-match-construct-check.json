@@ -3,7 +3,7 @@
   "id": "move-match-construct-check",
   "minutes": 38,
   "title": "Show what you can do",
-  "summary": "Twenty-five questions about moves, congruent and similar figures, parallelograms and constructions.",
+  "summary": "Twenty-seven questions about moves, congruent and similar figures, parallelograms and constructions.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -194,6 +194,37 @@
       ]
     },
     {
+      "id": "check-trapezoid",
+      "type": "choice",
+      "skills": ["math.geometry.rigid-motions"],
+      "prompt": "A trapezoid has two equal slanted sides, and it is no rectangle. Which move puts it on itself?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A half turn around the point in its middle",
+          "feedback": "Then the longer side would be on top."
+        },
+        {
+          "id": "b",
+          "text": "A flip across the upright line through its middle"
+        },
+        {
+          "id": "c",
+          "text": "A flip across one of its two long diagonals",
+          "feedback": "The two halves do not match there."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where could you fold it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Left and right match. Top and bottom do not, so no turn but a full one works.",
+      "difficulty": 2.0
+    },
+    {
       "id": "check-definition",
       "type": "choice",
       "skills": ["math.geometry.rigid-motions"],
@@ -237,12 +268,12 @@
         },
         {
           "id": "b",
-          "text": "They have the same angles at all corners.",
+          "text": "They have the same angles at all of their corners.",
           "feedback": "A small and a large square have the same angles."
         },
         {
           "id": "c",
-          "text": "Some moves carry one onto the other."
+          "text": "Slides, turns and flips can carry one onto the other."
         }
       ],
       "answer": "c",
@@ -443,24 +474,28 @@
       "id": "check-diagonal",
       "type": "numeric",
       "skills": ["math.geometry.parallelograms"],
-      "prompt": "ABCD is a parallelogram, and its diagonals cross at E. BE is $2x + 3$, and DE is $4x - 7$. How long is BD?",
-      "answer": 26,
+      "prompt": "ABCD is a parallelogram, and its diagonals cross at E. BE is $5x - 4$, and BD is $6x + 12$. How long is DE?",
+      "answer": 21,
       "hints": [
         {
-          "text": "What do the diagonals do to each other?",
+          "text": "What do the diagonals do to each other? BD is the whole one.",
           "cost": 0.25
         }
       ],
-      "explanation": "$2x + 3 = 4x - 7$, so x = 5. BE is 13, and BD is twice that.",
+      "explanation": "DE = BE, and BD is twice that: $2(5x - 4) = 6x + 12$, so x = 5. DE is 21.",
       "difficulty": 2.5,
       "mistakes": [
         {
-          "answer": 13,
-          "feedback": "That is BE. BD is the whole diagonal."
+          "answer": 42,
+          "feedback": "That is BD, the whole diagonal."
         },
         {
           "answer": 5,
-          "feedback": "That is x. How long is BD?"
+          "feedback": "That is x. How long is DE?"
+        },
+        {
+          "answer": 76,
+          "feedback": "You set BE equal to BD. BE is only half of it."
         }
       ]
     },
@@ -527,6 +562,37 @@
       "difficulty": 1.5
     },
     {
+      "id": "check-copy-angle",
+      "type": "choice",
+      "skills": ["math.geometry.constructions"],
+      "prompt": "You copy an angle. You have drawn the same arc around the old corner and the new one. What do you take over next, with the compass?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The length of one of the sides of the angle",
+          "feedback": "The sides can have any length. What tells how wide the angle is open?"
+        },
+        {
+          "id": "b",
+          "text": "The radius of the arc, once more",
+          "feedback": "Both arcs have it already."
+        },
+        {
+          "id": "c",
+          "text": "The distance between the two crossings"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What tells how wide the angle is open?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Then both triangles have the same three sides, so the angles are equal by SSS.",
+      "difficulty": 2.0
+    },
+    {
       "id": "check-halve-order",
       "type": "order",
       "skills": ["math.geometry.constructions"],
@@ -558,31 +624,31 @@
       "id": "check-why-hexagon",
       "type": "choice",
       "skills": ["math.geometry.constructions"],
-      "prompt": "You mark the radius around a circle and get a hexagon. Why are its corners **exactly** even?",
+      "prompt": "You mark the radius six times around a circle. Then you join every **second** mark. Why are the three sides equal?",
       "options": [
         {
           "id": "a",
-          "text": "Because you measured each side with a ruler",
-          "feedback": "You did not use a ruler."
+          "text": "Because each side is as long as the radius",
+          "feedback": "The radius joins neighbor marks. These are farther apart."
         },
         {
           "id": "b",
-          "text": "Because a circle has 360°",
-          "feedback": "A circle has 360° for each shape. Why six equal parts?"
+          "text": "Because you measured them with a ruler",
+          "feedback": "You did not use a ruler."
         },
         {
           "id": "c",
-          "text": "Because each side and two radii make 60° angles"
+          "text": "Because each side spans 120° at the center"
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "Join two neighbor corners to the center.",
+          "text": "Join the three marks to the center.",
           "cost": 0.25
         }
       ],
-      "explanation": "All three sides are the radius. So each angle at the center is 60°, and six of them make 360°.",
+      "explanation": "Two steps of 60° make 120°. So the three triangles at the center are congruent by SAS.",
       "difficulty": 2.5
     },
     {

@@ -3,7 +3,7 @@
   "id": "lines-and-chance-check",
   "minutes": 36,
   "title": "Show what you can do",
-  "summary": "Twenty-one questions about lines through data, the bell curve, tables and chance.",
+  "summary": "Twenty-four questions about lines through data, the bell curve, tables and chance.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -124,7 +124,7 @@
       "options": [
         {
           "id": "a",
-          "text": "4, 1, −2, −3, −2, 1, 3"
+          "text": "4, 0, −2, −4, −2, 0, 4"
         },
         {
           "id": "b",
@@ -151,7 +151,7 @@
       "id": "check-factor",
       "type": "choice",
       "skills": ["math.data.fit-lines"],
-      "prompt": "A sound gets weaker with the distance: 80, 40, 21, 10 and 5 units, meter after meter. Which model fits best?",
+      "prompt": "In a muddy lake, the light gets weaker with the depth: 80, 40, 21, 10 and 5 units, meter after meter. The numbers are made up. Which model fits best?",
       "options": [
         {
           "id": "a",
@@ -305,6 +305,69 @@
       ]
     },
     {
+      "id": "check-dot-plot",
+      "type": "numeric",
+      "skills": ["math.data.bell-curve"],
+      "prompt": "The dot plot shows 12 numbers. You make a histogram from it, with bars for 5 to 9, 10 to 14 and 15 to 19. How high is the **middle** bar?",
+      "image": {
+        "src": "media/t-dots.svg",
+        "alt": "A dot plot. One dot each at 6, 9, 13, 14, 17 and 18. Two dots each at 8, 11 and 12."
+      },
+      "answer": 6,
+      "hints": [
+        {
+          "text": "Which dots lie from 10 to 14?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "11, 11, 12, 12, 13 and 14 fall into it.",
+      "difficulty": 1.8,
+      "mistakes": [
+        {
+          "answer": 4,
+          "feedback": "That is the bar for 5 to 9."
+        },
+        {
+          "answer": 12,
+          "feedback": "Those are all the dots."
+        },
+        {
+          "answer": 5,
+          "feedback": "Count two dots at 11 and two at 12."
+        }
+      ]
+    },
+    {
+      "id": "check-area-table",
+      "type": "numeric",
+      "skills": ["math.data.bell-curve"],
+      "prompt": "The speed of cars on a road is normal, with the mean 50. A spreadsheet says that 84% drive slower than 56. What percent drive between 50 and 56?",
+      "answer": 34,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "What percent drive slower than 50?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Half of them are below 50. 84% − 50% = 34%.",
+      "difficulty": 1.8,
+      "mistakes": [
+        {
+          "answer": 84,
+          "feedback": "That includes all cars below 50."
+        },
+        {
+          "answer": 16,
+          "feedback": "Those drive faster than 56."
+        },
+        {
+          "answer": 68,
+          "feedback": "That is on both sides of the mean."
+        }
+      ]
+    },
+    {
       "id": "check-within",
       "type": "numeric",
       "skills": ["math.data.bell-curve"],
@@ -368,21 +431,21 @@
       "options": [
         {
           "id": "a",
-          "text": "Incomes, with a few very high ones"
+          "text": "The prices of all homes in a city, with some very expensive ones"
         },
         {
           "id": "b",
-          "text": "The fill of 5,000 bottles from one machine",
+          "text": "The weights of 3,000 loaves from one bakery",
           "feedback": "Many small chances add up there. The two sides are alike."
         },
         {
           "id": "c",
-          "text": "The heights of a group of adults and small children"
+          "text": "The ages of children and grandparents at a family party"
         },
         {
           "id": "d",
-          "text": "The length of 2,000 screws from one machine",
-          "feedback": "Many small chances add up there. The two sides are alike."
+          "text": "Many careful measurements of the same length",
+          "feedback": "Small errors go both ways. The two sides are alike."
         }
       ],
       "answers": ["a", "c"],
@@ -392,7 +455,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Incomes have a long tail. The group of adults and children has two hills.",
+      "explanation": "The prices have a long tail. The ages have two hills.",
       "difficulty": 2.3
     },
     {
@@ -421,8 +484,8 @@
       "id": "check-conditional",
       "type": "numeric",
       "skills": ["math.data.two-way-tables"],
-      "prompt": "Of 250 voters, 100 are under 30. 40 of these want a new park. In all, 160 of the 250 want it. What percent of the voters **under 30** want the park?",
-      "answer": 40,
+      "prompt": "Of 250 voters, 80 are under 30. 40 of these want a new park. In all, 160 of the 250 want it. What percent of the voters **under 30** want the park?",
+      "answer": 50,
       "unit": "%",
       "hints": [
         {
@@ -430,7 +493,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "40 of 100.",
+      "explanation": "40 of 80.",
       "difficulty": 1.8,
       "mistakes": [
         {
@@ -444,6 +507,10 @@
         {
           "answer": 64,
           "feedback": "That is the share of all voters who want it."
+        },
+        {
+          "answer": 40,
+          "feedback": "40 is the count, not the percent."
         }
       ]
     },
@@ -451,24 +518,24 @@
       "id": "check-fill-in",
       "type": "numeric",
       "skills": ["math.data.two-way-tables"],
-      "prompt": "120 plants were tested. 70 got light, and the rest stood in the dark. 90 plants grew well. 65 of them got light. How many plants in the **dark** did **not** grow well?",
-      "answer": 25,
+      "prompt": "120 plants were tested. 70 got light, and the rest stood in the dark. 90 plants grew well. 60 of them got light. How many plants in the **dark** did **not** grow well?",
+      "answer": 20,
       "hints": [
         {
           "text": "Draw the table, and fill in the totals first.",
           "cost": 0.25
         }
       ],
-      "explanation": "Dark: 50. In the dark and grew well: 90 − 65 = 25. 50 − 25 = 25.",
+      "explanation": "Dark: 50. In the dark and grew well: 90 − 60 = 30. 50 − 30 = 20.",
       "difficulty": 1.8,
       "mistakes": [
         {
-          "answer": 5,
+          "answer": 10,
           "feedback": "Those got light and did not grow well."
         },
         {
           "answer": 30,
-          "feedback": "Those are all that did not grow well."
+          "feedback": "Look at the row and the column again. You need “dark” and “not well”."
         },
         {
           "answer": 50,
@@ -534,6 +601,32 @@
         {
           "answer": 85,
           "feedback": "Take the 15% away. Do not add them."
+        }
+      ]
+    },
+    {
+      "id": "check-not",
+      "type": "numeric",
+      "skills": ["math.data.events"],
+      "prompt": "A bag holds the numbers 1 to 20. You draw one. What is the chance that it is **not** a multiple of 5, in percent?",
+      "answer": 80,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Which results are in the sample space? Which ones are out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5, 10, 15 and 20 are out. 16 of 20 numbers are left.",
+      "difficulty": 1.8,
+      "mistakes": [
+        {
+          "answer": 20,
+          "feedback": "That is the chance of a multiple of 5."
+        },
+        {
+          "answer": 16,
+          "feedback": "16 is the count, not the percent."
         }
       ]
     },
