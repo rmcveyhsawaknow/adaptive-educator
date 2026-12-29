@@ -345,6 +345,28 @@ describe('a practical task', () => {
     expect([session.touched, session.passed]).toEqual([true, []])
   })
 
+  it('counts only boxes that have their number at the end when the steps say so', () => {
+    const materials: Procedure['materials'] = [
+      ...kit('a', 'b').map((one) => ({ ...one, equipment: 'tray' })),
+      { id: 'dot', name: 'dot', equipment: 'counter', quantity: 2 },
+    ]
+    const passed = (stays: boolean) => {
+      const world = nook({ materials })
+      const one = { check: { type: 'equals', property: 'placed', value: 1 }, stays }
+      const { session } = task(world, materials, [
+        step('in-a', 'place', 'dot', { to: 'a', ...one }),
+        step('in-b', 'place', 'dot', { to: 'b', ...one }),
+      ])
+      put(world, 'dot', 'a')
+      put(world, 'dot-2', 'b')
+      expect(session.passed).toEqual(['in-a', 'in-b'])
+      put(world, 'dot', 'b')
+      return session.passed
+    }
+    expect(passed(true)).toEqual([])
+    expect(passed(false)).toEqual(['in-a'])
+  })
+
   it('keeps a step that a later one moves on from', () => {
     const world = science({ bay: 'circuit-bench', materials: CIRCUIT })
     const { session } = task(world, CIRCUIT, [

@@ -1146,6 +1146,30 @@ function checkProcedure(
           [...path, 'stages', s, 'steps', i, 'given'],
           'Only use, mark, measure and inspect steps can have it. Ask for the state in a step of its own',
         )
+      if (!entry.stays) return
+      const at = [...path, 'stages', s, 'steps', i, 'stays']
+      const { action, target, to, check } = entry
+      const canStay =
+        action === 'set' ? check.type !== 'done' : (action === 'place' && to) || action === 'connect'
+      if (!canStay)
+        report(
+          file,
+          at,
+          'Only a step that puts something on another thing, or a setting with a check, can stay',
+        )
+      const later = procedure.stages.flatMap(({ steps }, l) =>
+        l < s ? [] : l > s ? steps : steps.slice(i + 1),
+      )
+      const next = later.find(
+        (one) =>
+          one.target === target &&
+          one.action === action &&
+          one.to === to &&
+          one.check.type !== 'done' &&
+          check.type !== 'done' &&
+          one.check.property === check.property,
+      )
+      if (next) report(file, at, `The step "${next.id}" changes it again. Only the last one can stay`)
     }),
   )
   procedure.materials.forEach(({ id, only }, i) => {

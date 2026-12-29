@@ -2,7 +2,7 @@ import type { EventPlace } from '../../engine/events'
 import type { NewEvent } from '../../app/storage/event-log'
 import { speakable } from '../../app/text/speakable'
 import type { Lab, LabAction } from '../../schema/content'
-import { isPlural } from '../interaction/words'
+import { isOrAre, isPlural } from '../interaction/words'
 import type { Deed, Guard, Outcome, World } from '../interaction/world'
 import {
   isSetting,
@@ -487,6 +487,19 @@ export class ProcedureSession {
         if (surface) this.#missPlace(deed.target, surface)
       }
     }
+    // One counter too many in a box that was right. A box that has too few is told at the end, since the learner may
+    // be on the way with one.
+    const spoiled =
+      deed.to &&
+      !this.#feedback &&
+      this.#steps.find(
+        (one) =>
+          one.stays &&
+          this.#done.has(one.id) &&
+          [one.to, one.target].includes(this.#checks!.material(deed.to!)) &&
+          !this.#checks!.isAsLeft(one),
+      )
+    if (spoiled) this.#feedback = { kind: 'miss', text: this.#whatIsWrong(spoiled) }
     this.#settle()
     this.#changed()
   }
@@ -606,7 +619,10 @@ export class ProcedureSession {
 
   /** What is no longer as it was where this step put something. */
   #whatIsWrong(step: Step): string {
-    const surface = this.#nameOf(step.to!)
+    const surface = this.#nameOf(step.to ?? step.target)
+    const isCounted = step.check.type !== 'done' && step.check.property === 'placed'
+    if (step.stays && !isCounted && (!step.to || this.#checks!.placed(step) > 0))
+      return `The ${surface} ${isOrAre(surface)} not right any more. Look at ${isPlural(surface) ? 'them' : 'it'} again.`
     return this.#checks!.hasTooMany(step)
       ? `There is too much on the ${surface}. Count again.`
       : `Something that belongs on the ${surface} is gone.`

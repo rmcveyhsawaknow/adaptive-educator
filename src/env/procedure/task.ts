@@ -330,7 +330,7 @@ export class TaskSession {
               ((isPut && PUTS.has(action)) || (SWITCHES.has(step.action) && SWITCHES.has(action)))) ||
             (isPut && to === step.to && (check.type !== 'done' || step.check.type !== 'done')),
         ) || this.#isUsed(step)
-      if (!goesOn) this.#passed.delete(step.id)
+      if (step.stays || !goesOn) this.#passed.delete(step.id)
     }
   }
 
