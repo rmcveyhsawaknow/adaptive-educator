@@ -50,11 +50,11 @@
       "type": "task",
       "skills": ["social-studies.history.questions-that-grow"],
       "prompt": "Let the machine answer one question, and find out which question it can’t answer.",
-      "explanation": "The model shows how the two threads lock. What a worker earned is a new question, and it needs another source, such as a pay list.",
+      "explanation": "The model shows how the stitch gets tight. What a worker earned is a new question, and it needs another source, such as a pay list.",
       "difficulty": 1.84,
       "points": 1,
       "sources": ["sewing"],
-      "goal": "Cut the machine open, and set the step “The hook catches the loop.” Press Check. Then look closely at the part that brings the *upper thread* down through the cloth. Last, put the card with the question that the machine *can’t* answer on the chart “Needs another source.”",
+      "goal": "Cut the machine open, and set the step “The stitch gets tight.” Press Check. Then look closely at the part that goes up and *pulls the upper thread tight*. Last, put the card with the question that the machine *can’t* answer on the chart “Needs another source.”",
       "materials": [
         {
           "id": "testsewer",
@@ -75,7 +75,7 @@
         },
         {
           "id": "t-loop",
-          "name": "Card “What catches the loop of the upper thread?”",
+          "name": "Card “What pulls the upper thread tight?”",
           "equipment": "card"
         }
       ],
@@ -100,26 +100,26 @@
             },
             {
               "id": "t-step",
-              "instruction": "Set the step “The hook catches the loop.”",
+              "instruction": "Set the step “The stitch gets tight.”",
               "action": "set",
               "target": "testsewer",
               "check": {
                 "type": "equals",
                 "property": "step",
-                "value": 2
+                "value": 4
               },
               "feedback": "Read the names of the steps.",
               "stays": true
             },
             {
               "id": "t-part",
-              "instruction": "Look closely at the part that brings the upper thread down through the cloth.",
+              "instruction": "Look closely at the part that pulls the upper thread tight.",
               "action": "inspect",
-              "target": "testsewer-needle",
+              "target": "testsewer-lever",
               "check": {
                 "type": "done"
               },
-              "feedback": "This is another part. What goes through the cloth?",
+              "feedback": "This is another part. Follow the upper thread. What pulls it up?",
               "find": true
             },
             {
@@ -178,13 +178,13 @@
       "options": [
         {
           "id": "a",
-          "text": "What is a diary?",
-          "feedback": "This is not about the source."
+          "text": "Did the writer like to keep a diary?",
+          "feedback": "This has little to do with the torn pages."
         },
         {
           "id": "b",
-          "text": "Did the writer own a pen?",
-          "feedback": "The writer clearly did."
+          "text": "Was the diary written in 1944 or in 1945?",
+          "feedback": "You know the year already."
         },
         {
           "id": "c",
@@ -276,8 +276,8 @@
       "options": [
         {
           "id": "a",
-          "text": "Is the book heavy?",
-          "feedback": "This does not matter."
+          "text": "Is every date in it right?",
+          "feedback": "This is worth a check, but it does not tell you what the company wanted."
         },
         {
           "id": "b",
@@ -285,8 +285,8 @@
         },
         {
           "id": "c",
-          "text": "Did the trains run on rails?",
-          "feedback": "They did."
+          "text": "Was it written by one person or by two?",
+          "feedback": "This matters less than who paid for it."
         }
       ],
       "answer": "b",
@@ -404,8 +404,8 @@
         },
         {
           "id": "b",
-          "text": "There was no weather before 1950.",
-          "feedback": "There was."
+          "text": "The weather of the past was only written down after 1950.",
+          "feedback": "Old ship logs and lists are much older."
         },
         {
           "id": "c",
@@ -590,16 +590,16 @@
       "id": "check-drought-march",
       "type": "choice",
       "skills": ["social-studies.history.roots-and-sparks"],
-      "prompt": "In a made-up city, the price of bread had doubled in five years. On Monday, a baker was shot in a line, and on Tuesday, people marched. What was the *spark*?",
+      "prompt": "In a made-up city, the streetcars had been unsafe for five years. On Monday, one ran off its rails, and on Tuesday, people marched. What was the *spark*?",
       "options": [
         {
           "id": "a",
-          "text": "the price of bread",
-          "feedback": "It had been rising for years."
+          "text": "the unsafe streetcars",
+          "feedback": "They had been unsafe for years."
         },
         {
           "id": "b",
-          "text": "the shot on Monday"
+          "text": "the accident on Monday"
         },
         {
           "id": "c",
@@ -614,7 +614,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "It came right before the march and set it off. The price was the root.",
+      "explanation": "It came right before the march and set it off. The unsafe streetcars were the root.",
       "difficulty": 1.84
     },
     {
@@ -652,7 +652,7 @@
       "id": "check-two-lunch",
       "type": "choice",
       "skills": ["social-studies.history.roots-and-sparks"],
-      "prompt": "In a made-up state in 1960, students sat down at “whites only” lunch counters in two towns. In one, it led to a large movement. There, church groups had trained people for two years. What does the comparison show?",
+      "prompt": "In a made-up state in 1960, students sat down at “whites only” lunch counters in two towns. In one, it led to a large movement. There, church groups had trained people for two years. In the other town, no one had been trained. What does the comparison show?",
       "options": [
         {
           "id": "a",
