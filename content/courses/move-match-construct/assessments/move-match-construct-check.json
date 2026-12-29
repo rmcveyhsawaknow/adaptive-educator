@@ -1,0 +1,798 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "move-match-construct-check",
+  "minutes": 38,
+  "title": "Show what you can do",
+  "summary": "Twenty-five questions about moves, congruent and similar figures, parallelograms and constructions.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "motions",
+      "title": "Slides, turns and flips",
+      "domains": ["math.geometry.rigid-motions"],
+      "floor": 0.12
+    },
+    {
+      "id": "congruent",
+      "title": "Congruent figures",
+      "domains": ["math.geometry.congruence"],
+      "floor": 0.12
+    },
+    {
+      "id": "parallelograms",
+      "title": "Parallelograms",
+      "domains": ["math.geometry.parallelograms"],
+      "floor": 0.12
+    },
+    {
+      "id": "constructions",
+      "title": "Constructions",
+      "domains": ["math.geometry.constructions"],
+      "floor": 0.12
+    },
+    {
+      "id": "similar",
+      "title": "Similar figures",
+      "domains": ["math.geometry.similar-figures"],
+      "floor": 0.12
+    }
+  ],
+  "items": [
+    {
+      "id": "check-slide",
+      "type": "choice",
+      "skills": ["math.geometry.rigid-motions"],
+      "prompt": "The rule is $(x, y) → (x - 3, y + 5)$. Where does (4, −1) go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1, 4)"
+        },
+        {
+          "id": "b",
+          "text": "(7, −6)",
+          "feedback": "That is the way back."
+        },
+        {
+          "id": "c",
+          "text": "(1, −6)",
+          "feedback": "−1 + 5 is 4."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Put both numbers into the rule.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 − 3 = 1, and −1 + 5 = 4.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "check-quarter",
+      "type": "choice",
+      "skills": ["math.geometry.rigid-motions"],
+      "prompt": "Turn (6, 2) by 90° against the clock around (0, 0). Where does it land?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(2, −6)",
+          "feedback": "That is a turn with the clock."
+        },
+        {
+          "id": "b",
+          "text": "(−6, −2)",
+          "feedback": "That is a half turn."
+        },
+        {
+          "id": "c",
+          "text": "(−2, 6)"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "The distance from (0, 0) stays, and the point goes up on the left side.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$(x, y) → (-y, x)$ gives (−2, 6).",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-rigid",
+      "type": "multi",
+      "skills": ["math.geometry.rigid-motions"],
+      "prompt": "Which rules keep all lengths? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$(x, y) → (y, x)$"
+        },
+        {
+          "id": "b",
+          "text": "$(x, y) → (x, 3y)$",
+          "feedback": "Heights become 3 times as large."
+        },
+        {
+          "id": "c",
+          "text": "$(x, y) → (x - 7, -y)$"
+        },
+        {
+          "id": "d",
+          "text": "$(x, y) → (0.5x, 0.5y)$",
+          "feedback": "Lengths become half as long."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Test each rule with (0, 0) and (1, 1), and with (0, 0) and (0, 1).",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first is a flip across $y = x$. The third is a flip and a slide.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-mirror",
+      "type": "numeric",
+      "skills": ["math.geometry.rigid-motions"],
+      "prompt": "A flip takes P(2, 7) to (8, 7). The mirror is the upright line $x = m$. What is m?",
+      "answer": 5,
+      "hints": [
+        {
+          "text": "Where is the middle of the segment?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The mirror cuts the segment in half. The middle between 2 and 8 is 5.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "That is how far apart the points are."
+        },
+        {
+          "answer": 3,
+          "feedback": "That is how far P is from the mirror."
+        },
+        {
+          "answer": 7,
+          "feedback": "That is the height of both points."
+        }
+      ]
+    },
+    {
+      "id": "check-octagon",
+      "type": "numeric",
+      "skills": ["math.geometry.rigid-motions"],
+      "prompt": "What is the smallest turn, in degrees, that puts a regular shape with 8 corners on itself?",
+      "answer": 45,
+      "unit": "°",
+      "hints": [
+        {
+          "text": "A full turn is shared by 8 corners.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "360° ÷ 8 = 45°.",
+      "difficulty": 2.5,
+      "mistakes": [
+        {
+          "answer": 135,
+          "feedback": "That is the angle in each corner."
+        },
+        {
+          "answer": 90,
+          "feedback": "It fits after 90°, too. Is there a smaller turn?"
+        }
+      ]
+    },
+    {
+      "id": "check-definition",
+      "type": "choice",
+      "skills": ["math.geometry.rigid-motions"],
+      "prompt": "Which sentence says exactly what a circle is?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A round line without a start and an end",
+          "feedback": "An egg shape fits these words, too."
+        },
+        {
+          "id": "b",
+          "text": "All points of a plane with one distance from a center"
+        },
+        {
+          "id": "c",
+          "text": "All points that lie around a center",
+          "feedback": "A square lies around its center as well."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which words let in no other shape?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same distance from the center is what makes it a circle.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "check-meaning",
+      "type": "choice",
+      "skills": ["math.geometry.congruence"],
+      "prompt": "What does it mean that two figures are congruent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They have the same area.",
+          "feedback": "4 by 6 and 3 by 8 have the same area, but different sides."
+        },
+        {
+          "id": "b",
+          "text": "They have the same angles at all corners.",
+          "feedback": "A small and a large square have the same angles."
+        },
+        {
+          "id": "c",
+          "text": "Some moves carry one onto the other."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What can you do with one of them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "These moves keep all lengths and angles. So the figures have the same shape and size.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "check-second-triangle",
+      "type": "choice",
+      "skills": ["math.geometry.congruence"],
+      "prompt": "A triangle has sides of 7 cm and 9 cm, with an angle of 40° between them. Which triangle **must** be congruent to it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sides of 9 cm and 7 cm, with 40° between them"
+        },
+        {
+          "id": "b",
+          "text": "Sides of 7 cm and 9 cm, with 40° across from the 7",
+          "feedback": "The angle is not between the sides. Two triangles can fit."
+        },
+        {
+          "id": "c",
+          "text": "Angles of 40°, 60° and 80°",
+          "feedback": "Angles alone do not fix the size."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which facts are enough?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two sides and the angle between them agree. That is SAS.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-angle",
+      "type": "numeric",
+      "skills": ["math.geometry.congruence"],
+      "prompt": "$\\triangle ABC \\cong  \\triangle DEF$. The angle at A is 50°, and the angle at E is 60°. How large is the angle at C, in degrees?",
+      "answer": 70,
+      "unit": "°",
+      "hints": [
+        {
+          "text": "Which corner of ABC matches E?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "E matches B, so the angle at B is 60°. 180° − 50° − 60° = 70°.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 60,
+          "feedback": "E matches B, not C."
+        },
+        {
+          "answer": 50,
+          "feedback": "That is the angle at A."
+        },
+        {
+          "answer": 110,
+          "feedback": "That is 50° + 60°. Take it away from 180°."
+        }
+      ]
+    },
+    {
+      "id": "check-carry",
+      "type": "choice",
+      "skills": ["math.geometry.congruence"],
+      "prompt": "Triangle S has the corners (0, 0), (4, 0), (0, 2). Triangle T has (1, 1), (1, 5), (3, 1), in the same order. Which moves carry S onto T?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A slide 1 right and 1 up",
+          "feedback": "Then (4, 0) would land on (5, 1)."
+        },
+        {
+          "id": "b",
+          "text": "A flip across $y = x$, then a slide 1 right and 1 up"
+        },
+        {
+          "id": "c",
+          "text": "A quarter turn against the clock, then a slide 1 right and 1 up",
+          "feedback": "Then (0, 2) would land on (−1, 1)."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Follow all three corners.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The flip gives (0, 0), (0, 4), (2, 0). The slide gives (1, 1), (1, 5), (3, 1).",
+      "difficulty": 2.5
+    },
+    {
+      "id": "check-sas-step",
+      "type": "choice",
+      "skills": ["math.geometry.congruence"],
+      "prompt": "In a proof, A already lies on D, and AB lies along DE. Why does B land exactly on E?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because AB and DE are equally long"
+        },
+        {
+          "id": "b",
+          "text": "Because the angles at A and D are equal",
+          "feedback": "That fixes the direction of the other side."
+        },
+        {
+          "id": "c",
+          "text": "Because the triangles are congruent",
+          "feedback": "That is what you want to prove. You can’t use it yet."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do you need to know about AB and DE?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both start at the same point and go the same way. With the same length, they end at the same point.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "check-neighbor",
+      "type": "numeric",
+      "skills": ["math.geometry.parallelograms"],
+      "prompt": "One angle of a parallelogram is 70°. How large is the angle **next** to it, in degrees?",
+      "answer": 110,
+      "unit": "°",
+      "hints": [
+        {
+          "text": "Two neighbor angles lie between parallel lines.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Neighbor angles add up to 180°.",
+      "difficulty": 1.5,
+      "mistakes": [
+        {
+          "answer": 70,
+          "feedback": "That is the angle across from it."
+        },
+        {
+          "answer": 290,
+          "feedback": "All four add up to 360°. Two neighbors add up to 180°."
+        }
+      ]
+    },
+    {
+      "id": "check-always",
+      "type": "multi",
+      "skills": ["math.geometry.parallelograms"],
+      "prompt": "What is true for **every** parallelogram? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its diagonals are equally long.",
+          "feedback": "That is true only for rectangles."
+        },
+        {
+          "id": "b",
+          "text": "Opposite sides are equally long."
+        },
+        {
+          "id": "c",
+          "text": "Its diagonals cut each other in half."
+        },
+        {
+          "id": "d",
+          "text": "All four sides are equally long.",
+          "feedback": "That is true only for some of them."
+        }
+      ],
+      "answers": ["b", "c"],
+      "hints": [
+        {
+          "text": "Think of a long, leaning parallelogram.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both follow from congruent triangles. The other two hold only for special ones.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-diagonal",
+      "type": "numeric",
+      "skills": ["math.geometry.parallelograms"],
+      "prompt": "ABCD is a parallelogram, and its diagonals cross at E. BE is $2x + 3$, and DE is $4x - 7$. How long is BD?",
+      "answer": 26,
+      "hints": [
+        {
+          "text": "What do the diagonals do to each other?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$2x + 3 = 4x - 7$, so x = 5. BE is 13, and BD is twice that.",
+      "difficulty": 2.5,
+      "mistakes": [
+        {
+          "answer": 13,
+          "feedback": "That is BE. BD is the whole diagonal."
+        },
+        {
+          "answer": 5,
+          "feedback": "That is x. How long is BD?"
+        }
+      ]
+    },
+    {
+      "id": "check-proof-reason",
+      "type": "choice",
+      "skills": ["math.geometry.parallelograms"],
+      "prompt": "In the parallelogram ABCD, you draw the diagonal AC. Why are the angles BAC and DCA equal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because the diagonals cut each other in half",
+          "feedback": "Only one diagonal is drawn. And this fact is proved later."
+        },
+        {
+          "id": "b",
+          "text": "Because AB and BC are equally long",
+          "feedback": "That need not be true."
+        },
+        {
+          "id": "c",
+          "text": "Because AB and DC are parallel, and AC crosses both"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the word parallelogram give you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Where a line crosses two parallel lines, these two angles are equal.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-opening",
+      "type": "choice",
+      "skills": ["math.geometry.constructions"],
+      "prompt": "You want the perpendicular bisector of AB. How wide must the compass be open?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exactly half of AB",
+          "feedback": "Then the arcs only touch in the middle. You get one point, not two."
+        },
+        {
+          "id": "b",
+          "text": "More than half of AB"
+        },
+        {
+          "id": "c",
+          "text": "Less than half of AB",
+          "feedback": "Then the arcs never meet."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "When do two circles cross at two points?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only then the arcs cross at two points, and you can draw a line through them.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "check-halve-order",
+      "type": "order",
+      "skills": ["math.geometry.constructions"],
+      "prompt": "You halve an angle with a compass and a straightedge. Put the steps in order.",
+      "entries": [
+        {
+          "id": "one",
+          "text": "Draw an arc around the corner, across both sides"
+        },
+        {
+          "id": "two",
+          "text": "Draw equal arcs around the two points on the sides"
+        },
+        {
+          "id": "three",
+          "text": "Draw a line from the corner through their crossing"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which step gives you points to start the next one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You need the two points on the sides before you can draw arcs around them. The line comes last.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-why-hexagon",
+      "type": "choice",
+      "skills": ["math.geometry.constructions"],
+      "prompt": "You mark the radius around a circle and get a hexagon. Why are its corners **exactly** even?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because you measured each side with a ruler",
+          "feedback": "You did not use a ruler."
+        },
+        {
+          "id": "b",
+          "text": "Because a circle has 360°",
+          "feedback": "A circle has 360° for each shape. Why six equal parts?"
+        },
+        {
+          "id": "c",
+          "text": "Because each side and two radii make 60° angles"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Join two neighbor corners to the center.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All three sides are the radius. So each angle at the center is 60°, and six of them make 360°.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "check-equal-distance",
+      "type": "choice",
+      "skills": ["math.geometry.constructions"],
+      "prompt": "Three houses stand at the corners of a triangle. A well should be equally far from all three. How do you find the place?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cross the perpendicular bisectors of two sides"
+        },
+        {
+          "id": "b",
+          "text": "Halve all three sides, and take the longest",
+          "feedback": "The middle of one side is equally far from only two houses."
+        },
+        {
+          "id": "c",
+          "text": "Halve two of the angles, and cross the lines",
+          "feedback": "That point is equally far from the **sides**, not from the corners."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where are all points that are equally far from two houses?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "On the first line, a point is equally far from A and B. On the second one, from B and C. Where they cross, it is equally far from all three.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-triple",
+      "type": "choice",
+      "skills": ["math.geometry.similar-figures"],
+      "prompt": "A dilation from (0, 0) has the factor 3. Where does (−2, 4) go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1, 7)",
+          "feedback": "Multiply by 3. Do not add it."
+        },
+        {
+          "id": "b",
+          "text": "(−6, 12)"
+        },
+        {
+          "id": "c",
+          "text": "(6, 12)",
+          "feedback": "−2 times 3 is −6."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Multiply both numbers by the factor.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "−2 × 3 = −6, and 4 × 3 = 12.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "check-line-image",
+      "type": "choice",
+      "skills": ["math.geometry.similar-figures"],
+      "prompt": "A line does **not** go through the center of a dilation with the factor 2. What becomes of it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A parallel line"
+        },
+        {
+          "id": "b",
+          "text": "The same line",
+          "feedback": "That happens only to lines through the center."
+        },
+        {
+          "id": "c",
+          "text": "A line that is twice as steep",
+          "feedback": "A dilation keeps all angles."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Test it with the line $y = 1$ and the center (0, 0).",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each point moves away from the center to twice its distance. The direction of the line stays the same.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-center",
+      "type": "numeric",
+      "skills": ["math.geometry.similar-figures"],
+      "prompt": "The center of a dilation is (2, 1), and the factor is 4. The point (5, 3) moves. What is the **first** number of its new place?",
+      "answer": 14,
+      "hints": [
+        {
+          "text": "How far across is the point from the center?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From the center it is 3 across. Times 4 is 12. 2 + 12 = 14.",
+      "difficulty": 2.5,
+      "mistakes": [
+        {
+          "answer": 20,
+          "feedback": "That is 4 × 5. Count from the center, not from (0, 0)."
+        },
+        {
+          "answer": 12,
+          "feedback": "That is how far it is from the center. Start at 2."
+        },
+        {
+          "answer": 9,
+          "feedback": "That is the second number."
+        }
+      ]
+    },
+    {
+      "id": "check-aa",
+      "type": "choice",
+      "skills": ["math.geometry.similar-figures"],
+      "prompt": "Triangle 1 has angles of 50° and 60°. Which triangle is similar to it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One with angles of 50° and 80°",
+          "feedback": "Its third angle is 50°. Triangle 1 has 70° there."
+        },
+        {
+          "id": "b",
+          "text": "One with angles of 60° and 60°",
+          "feedback": "Its third angle is 60°, too."
+        },
+        {
+          "id": "c",
+          "text": "One with angles of 60° and 70°"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is the third angle of triangle 1?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "180° − 50° − 60° = 70°. So both have 50°, 60° and 70°.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-longest",
+      "type": "numeric",
+      "skills": ["math.geometry.similar-figures"],
+      "prompt": "Two triangles are similar. One has the sides 6, 8 and 12. The shortest side of the other one is 9. How long is its longest side?",
+      "answer": 18,
+      "hints": [
+        {
+          "text": "Find the factor first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The factor is 9 ÷ 6 = 1.5. 12 × 1.5 = 18.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 15,
+          "feedback": "You added 3. All sides are multiplied by the same factor."
+        },
+        {
+          "answer": 12,
+          "feedback": "That is the middle side of the other one."
+        }
+      ]
+    },
+    {
+      "id": "check-pair",
+      "type": "choice",
+      "skills": ["math.geometry.similar-figures"],
+      "prompt": "Which two rectangles are similar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 by 10 and 6 by 15"
+        },
+        {
+          "id": "b",
+          "text": "4 by 10 and 6 by 12",
+          "feedback": "6 ÷ 4 is 1.5, but 12 ÷ 10 is 1.2."
+        },
+        {
+          "id": "c",
+          "text": "4 by 10 and 5 by 11",
+          "feedback": "Adding 1 to both sides changes the shape."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Divide matching sides.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 ÷ 4 = 1.5, and 15 ÷ 10 = 1.5. Both sides have the same factor.",
+      "difficulty": 2.5
+    }
+  ]
+}
