@@ -38,7 +38,7 @@ export const SHEET: readonly (readonly [name: string, text: string])[] = [
 const feet = (value: number) => `${value} ft`
 const LENGTH = 16
 /** The first one is how people left it. */
-const pick = (property: string, name: string, options: Record<string, string>): Control => ({
+export const pick = (property: string, name: string, options: Record<string, string>): Control => ({
   type: 'choice',
   property,
   name,
@@ -51,6 +51,7 @@ export const BUILDING = {
     name: 'hard hat',
     about: 'A hard yellow shell with straps inside. It takes the blow when something falls on your head.',
     wearable: true,
+    kept: 'building site',
   },
   'extension-ladder': {
     name: 'extension ladder',

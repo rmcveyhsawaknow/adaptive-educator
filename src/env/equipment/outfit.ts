@@ -25,6 +25,8 @@ export interface Equipment extends Pick<Thing, 'name' | 'movable' | 'wearable'> 
   holds?: Thing['holds']
   /** Safety gear the learner must have on to pick this up, use it or switch it on. */
   needs?: { gear: string[]; why: string }
+  /** For gear that hangs where it is used, and not with the rest: the name of that station. */
+  kept?: string
   /** Gear that must be off first, such as gloves near a spinning blade. */
   bars?: { gear: string[]; why: string }
   /** A switch that must be off before anyone works on this. Measuring is allowed. */
@@ -214,7 +216,8 @@ function safetyRules(world: World, catalog: Catalog, gearStation: string) {
         const missing = (needs?.gear ?? []).flatMap((gear) => (worn(gear) ? [] : named(gear).slice(0, 1)))
         if (missing.length) {
           const names = list(missing.map(({ name }) => name))
-          return unsafe(`Put on ${names} first. ${needs!.why} Safety gear is at the ${gearStation}.`)
+          const places = [...new Set(missing.map(({ id }) => kindOf(id)?.kept ?? gearStation))]
+          return unsafe(`Put on ${names} first. ${needs!.why} Safety gear is at ${list(places)}.`)
         }
       }
     }

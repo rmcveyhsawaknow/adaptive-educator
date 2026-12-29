@@ -6,26 +6,26 @@ Department of education: [South Carolina Department of Education](https://ed.sc.
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today         | With all courses |
-| -------------- | ------ | ------------- | ---------------- |
-| Math           | K-2    | 0 + 2 of 90   | 5 + 36 of 90     |
-| Math           | 3-5    | 4 + 20 of 104 | 13 + 53 of 104   |
-| Math           | 6-8    | 0 + 7 of 131  | 7 + 72 of 131    |
-| Math           | 9-12   | 0 + 4 of 279  | 5 + 58 of 279    |
-| English        | K-2    | 0 + 0 of 358  | 2 + 27 of 358    |
-| English        | 3-5    | 0 + 7 of 366  | 9 + 97 of 366    |
-| English        | 6-8    | 1 + 7 of 287  | 17 + 102 of 287  |
-| English        | 9-12   | 0 + 0 of 371  | 1 + 78 of 371    |
-| Science        | K-2    | 0 + 1 of 115  | 0 + 9 of 115     |
-| Science        | 3-5    | 3 + 14 of 157 | 15 + 34 of 157   |
-| Science        | 6-8    | 3 + 26 of 201 | 14 + 38 of 201   |
-| Science        | 9-12   | 8 + 21 of 335 | 9 + 37 of 335    |
-| Social studies | K-2    | 0 + 0 of 44   | 0 + 12 of 44     |
-| Social studies | 3-5    | 0 + 0 of 76   | 0 + 21 of 76     |
-| Social studies | 6-8    | 0 + 0 of 96   | 0 + 30 of 96     |
-| Social studies | 9-12   | 1 + 19 of 151 | 1 + 29 of 151    |
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 5 + 36 of 90    | 5 + 36 of 90     |
+| Math           | 3-5    | 13 + 53 of 104  | 13 + 53 of 104   |
+| Math           | 6-8    | 7 + 72 of 131   | 7 + 72 of 131    |
+| Math           | 9-12   | 5 + 58 of 279   | 5 + 58 of 279    |
+| English        | K-2    | 2 + 30 of 358   | 2 + 30 of 358    |
+| English        | 3-5    | 9 + 97 of 366   | 9 + 97 of 366    |
+| English        | 6-8    | 17 + 102 of 287 | 17 + 102 of 287  |
+| English        | 9-12   | 1 + 82 of 371   | 1 + 82 of 371    |
+| Science        | K-2    | 0 + 9 of 115    | 0 + 9 of 115     |
+| Science        | 3-5    | 17 + 33 of 157  | 17 + 33 of 157   |
+| Science        | 6-8    | 16 + 38 of 201  | 18 + 36 of 201   |
+| Science        | 9-12   | 9 + 37 of 335   | 9 + 38 of 335    |
+| Social studies | K-2    | 0 + 18 of 44    | 0 + 18 of 44     |
+| Social studies | 3-5    | 0 + 22 of 76    | 0 + 22 of 76     |
+| Social studies | 6-8    | 0 + 30 of 96    | 0 + 30 of 96     |
+| Social studies | 9-12   | 1 + 29 of 151   | 1 + 29 of 151    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 23 of our courses with tests or program standards of South Carolina. What they found stands in the result of each course.
 

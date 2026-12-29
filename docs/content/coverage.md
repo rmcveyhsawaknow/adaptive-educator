@@ -16,7 +16,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Health and care | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 21 | 0 of 21 |
 | Math | 26 of 26 | 43 of 43 | 38 of 38 | 47 of 57 | 0 of 3 | 154 of 167 |
 | Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 9 | 0 of 30 | 8 of 70 |
-| Science | 10 of 10 | 37 of 37 | 47 of 50 | 16 of 22 | 0 of 144 | 110 of 263 |
+| Science | 10 of 10 | 37 of 37 | 51 of 54 | 16 of 22 | 0 of 144 | 114 of 267 |
 | Social studies | 8 of 8 | 21 of 21 | 24 of 24 | 10 of 12 | 0 of 18 | 63 of 83 |
 
 ## By domain
@@ -85,14 +85,14 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Practical skills | machine-care | 0 of 3 | 13 to 14 |
 | Practical skills | line-work | 0 of 3 | 13 to 14 |
 | Practical skills | running-jobs | 0 of 3 | 13 to 14 |
-| Science | matter | 12 of 14 | 2 to 11 |
+| Science | matter | 14 of 16 | 2 to 11 |
 | Science | forces | 9 of 11 | K to 11 |
 | Science | electricity | 3 of 7 | 4 to 11 |
-| Science | energy | 5 of 5 | 4 to 11 |
+| Science | energy | 6 of 6 | 4 to 11 |
 | Science | waves | 7 of 7 | 1 to 11 |
 | Science | life | 36 of 36 | K to 10 |
 | Science | earth | 31 of 32 | K to 11 |
-| Science | practices | 7 of 7 | 2 to 10 |
+| Science | practices | 8 of 8 | 2 to 10 |
 | Science | chemistry | 0 of 15 | 13 to 14 |
 | Science | physics | 0 of 15 | 13 to 13 |
 | Science | biology | 0 of 12 | 13 to 13 |
