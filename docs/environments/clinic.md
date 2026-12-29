@@ -6,12 +6,12 @@ A place to wash, two beds with training manikins, and a desk with a chart. A cou
 "environment": { "kind": "science", "room": "clinic", "bay": "wash-station" }
 ```
 
-| `bay`          | What is there                                                                                                                         |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `wash-station` | `hand-sink`, `hand-rub`, `isolation-gown`, `surgical-mask`, `eye-shield`, `exam-gloves`, `waste-bin`, `glow-lamp` and `first-aid-kit` |
-| `bed-one`      | `care-bed` and `training-manikin`, and a cabinet for what a lab brings                                                                |
-| `bed-two`      | `second-bed` and `second-manikin`, and a cabinet as well                                                                              |
-| `chart-desk`   | `patient-chart`                                                                                                                       |
+| `bay`          | What is there                                                                                                                                                                                |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `wash-station` | `hand-sink`, `hand-rub`, `isolation-gown`, `surgical-mask`, `eye-shield`, `exam-gloves`, `waste-bin`, `glow-lamp` and `first-aid-kit`                                                        |
+| `bed-one`      | `care-bed`, `training-manikin` and `bedside-record`, and a cabinet for what a lab brings. Without a lab, `digital-thermometer`, `pulse-watch`, `pressure-cuff` and `finger-sensor` lie on it |
+| `bed-two`      | `second-bed`, `second-manikin` and `second-record`, and a cabinet as well                                                                                                                    |
+| `chart-desk`   | `patient-chart`                                                                                                                                                                              |
 
 The patients are manikins of plastic with seams, because the app shows no real person. A lesson can call one "the patient", as in a training center. Everything here is practice. It is no medical advice, and it does not replace training with a qualified person.
 
@@ -59,6 +59,45 @@ Gloves go on only over clean hands. Taking them off is work of its own:
 | `rails`  | `up` or `down`                                 |
 
 The `arm` of a manikin is `hanging-down` or `on-a-pillow`.
+
+## Vital signs
+
+A lab brings the tools as materials. The learner holds one and measures the manikin with it. Apart from counting breaths, this is touching the patient, so it needs clean hands.
+
+| Tool                  | `measure` gives                                                                           | Good to know                                                                                                               |
+| --------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `digital-thermometer` | `temperature` in °F                                                                       |                                                                                                                            |
+| `pulse-watch`         | `pulse` or `breathing` a minute, and `pulse-count` or `breathing-count`, what was counted | The learner sets `counting` to `pulse` or `breathing`, and `count-for` to `quarter-minute`, `half-minute` or `full-minute` |
+| `pressure-cuff`       | `systolic` and `diastolic` in mmHg                                                        | With the `arm` of the manikin `hanging-down` both come out too high, by 7 and 4                                            |
+| `finger-sensor`       | `oxygen` in %                                                                             |                                                                                                                            |
+
+The arm hangs down until the learner lays it on the pillow. Ask for that before the cuff.
+
+| `values` of the manikin                        | Means                                                                         | Unless set     | Kept within          |
+| ---------------------------------------------- | ----------------------------------------------------------------------------- | -------------- | -------------------- |
+| `temperature`                                  | °F, never °C                                                                  | 98.4           | 94 to 106            |
+| `pulse`                                        | beats a minute                                                                | 72             | 30 to 180            |
+| `breathing`                                    | breaths a minute                                                              | 14             | 4 to 50              |
+| `systolic`, `diastolic`                        | mmHg. Set both. If only one is set, the other follows in the usual proportion | 116, 74        | 60 to 220, 30 to 130 |
+| `oxygen`                                       | %                                                                             | 98             | 70 to 100            |
+| `odd-temperature` and so on, one for each sign | what the tool shows instead, until the learner doubts it                      | no odd reading | as above             |
+| `seed`                                         | another number gives other small differences                                  | 1              |                      |
+
+Two readings of the same person differ a little. For the watch, counting whole beats adds to that. Give a check at least this much room on both sides:
+
+| Sign                    | Room                                                  |
+| ----------------------- | ----------------------------------------------------- |
+| `temperature`           | 0.2 °F                                                |
+| `pulse`                 | 4 at 15 seconds, 3 at 30 seconds, 2 for a full minute |
+| `breathing`             | 3 at 15 seconds, 2 at 30 seconds, 1 for a full minute |
+| `systolic`, `diastolic` | 4 and 3 mmHg                                          |
+| `oxygen`                | 1 %                                                   |
+
+- An odd reading stands for a cuff or a sensor that sat badly. The page never says that it is odd, and the tool shows it each time. The learner compares it with the other signs and sets `repeat` of the `bedside-record` to `temperature`, `pulse`, `breathing`, `pressure` or `oxygen`. From then on the tool sits well and shows what the patient has. The record keeps the last reading of each sign. Use `second-record` at the second bed.
+- Counting breaths is only watching, so it needs no clean hands. The records hang at the beds and count as part of them.
+- The cuff waits a minute before it measures again, as the [CDC asks for](https://www.cdc.gov/high-blood-pressure/measure/index.html).
+- How much a hanging arm adds is rounded from a [study at Johns Hopkins](https://www.hopkinsmedicine.org/news/newsroom/news-releases/2024/10/johns-hopkins-medicine-study-finds-commonly-used-arm-positions-can-substantially-overestimate-blood-pressure-readings). It differs from person to person.
+- Left out: cleaning the tools between two patients, and what makes a real oxygen sensor wrong, such as cold fingers, nail polish and darker skin. A lesson should name them.
 
 ## The chart
 

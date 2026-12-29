@@ -305,7 +305,12 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
   }
   // How much water ends at the right temperature is found by trying, always for two minutes on the plate.
   // One pour alone gets so hot that the beaker needs gloves.
-  if (action === 'measure' && check.type === 'range' && check.property === 'temperature')
+  if (
+    action === 'measure' &&
+    check.type === 'range' &&
+    check.property === 'temperature' &&
+    world.things.some(({ equipment }) => equipment === 'hot-plate')
+  )
     for (let pours = 2; pours <= 5 && !inRange(world.value(target, 'temperature')); pours++) {
       const find = (equipment: string) => world.things.find((thing) => thing.equipment === equipment)!.id
       const work = (thing: string, act: string, held: string) => {
