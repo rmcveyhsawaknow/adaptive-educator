@@ -1,0 +1,396 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "walls-inside-the-house",
+  "title": "Walls inside the house",
+  "summary": "Divide a network into zones, and read the rules of a firewall.",
+  "skills": ["engineering.computer.plant-security"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 21,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-risk",
+        "type": "numeric",
+        "skills": ["engineering.computer.plant-security"],
+        "prompt": "The chance of a break-in is 6% a year, and the loss would be 300,000 dollars. A fix brings it down to 1%. By how many dollars a year does the expected loss fall?",
+        "answer": 15000,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "Before, and after.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$18{,}000 - 3{,}000 = 15{,}000$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 18000,
+            "feedback": "This is the loss before. Some of it is left."
+          },
+          {
+            "answer": 3000,
+            "feedback": "This is what is left."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "From a letter to the boiler",
+      "body": "Someone in the office opens a letter that is not what it seems. Now a stranger’s program runs on this one computer. It looks around, and finds the printer, 40 other computers, and the controller of the boiler. Why could it see the boiler at all?"
+    },
+    {
+      "id": "zones-pic",
+      "type": "image",
+      "title": "Three zones",
+      "image": {
+        "src": "media/zones.svg",
+        "alt": "Three zones: office, half-way zone, control. One arrow goes from the office to the half-way zone, one from control to it. No arrow crosses it."
+      },
+      "body": "If all is one network, one open window is enough. So you divide it into **zones**. Between the office and the control network lies a half-way zone, called a **DMZ**. The control side puts a copy of its data there. The office reads the copy. No message goes straight across.",
+      "sources": ["depth", "ot"]
+    },
+    {
+      "id": "zone-worked",
+      "type": "example",
+      "problem": "A mill has 12 office computers, 6 controllers and 4 cameras in one network. One camera is taken over. How many other machines can it reach? And if each kind has a zone of its own?",
+      "work": ["In one network: $12 + 6 + 4 - 1 = 21$.", "In its own zone: $4 - 1 = 3$."],
+      "answer": "21 before, and only 3 after the split."
+    },
+    {
+      "id": "try-zone",
+      "type": "check",
+      "title": "How far do they get?",
+      "item": {
+        "id": "zone-reach",
+        "type": "numeric",
+        "skills": ["engineering.computer.plant-security"],
+        "prompt": "A plant has 40 office computers and 20 controllers in one network. You split it into an office zone and a control zone, with nothing in between that lets messages through. Then one office computer is taken over. How many other machines can it reach now?",
+        "answer": 39,
+        "hints": [
+          {
+            "text": "Who is still in the same zone?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the other office computers. Before, it was 59.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 59,
+            "feedback": "This was before the split."
+          },
+          {
+            "answer": 40,
+            "feedback": "Do not count the computer itself."
+          },
+          {
+            "answer": 20,
+            "feedback": "The controllers are now out of reach."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "zone-copy",
+          "type": "choice",
+          "skills": ["engineering.computer.plant-security"],
+          "prompt": "The office wants to know how much water was pumped yesterday. Where does it get the number?",
+          "options": [
+            {
+              "id": "a",
+              "text": "straight from the controller of the pump",
+              "feedback": "Then a message would go straight across."
+            },
+            {
+              "id": "b",
+              "text": "from the copy in the half-way zone"
+            },
+            {
+              "id": "c",
+              "text": "It gets no number, because the zones are apart.",
+              "feedback": "What is the half-way zone for?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What lies in the half-way zone?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The control side puts a copy there. The office reads only this copy.",
+          "difficulty": 2.7,
+          "sources": ["depth"]
+        },
+        {
+          "id": "zone-inside",
+          "type": "choice",
+          "skills": ["engineering.computer.plant-security"],
+          "prompt": "The control side *sends* its data to the half-way zone. It accepts no connection that starts there. Now a stranger takes over the server in the half-way zone. What can the stranger do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "read and spoil the copy of the data"
+            },
+            {
+              "id": "b",
+              "text": "stop the pumps through the open connection",
+              "feedback": "The connection only hands over data, and no new one gets in."
+            },
+            {
+              "id": "c",
+              "text": "see all that the controllers do from now on, and steer them",
+              "feedback": "They see what is sent to them. But the way back is shut for orders."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who may open a connection, and to whom?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The copy is lost, but the plant still runs. The stranger can read what arrives, but has no direct way to give orders. A link that works in only one direction is safer still.",
+          "difficulty": 3.7,
+          "sources": ["depth"]
+        }
+      ]
+    },
+    {
+      "id": "rules-pic",
+      "type": "image",
+      "title": "The guard with a list",
+      "image": {
+        "src": "media/rules.svg",
+        "alt": "Rules. 1: from data server to history copy, allow. 2: from office to history copy, allow. 3: from anyone to anywhere, block."
+      },
+      "body": "Between the zones stands a **firewall**. It checks each message against a list, from the top to the bottom. In many firewalls, and in this course, the *first* rule that fits decides. The rest is no longer read. The last rule should block all that is left. So you list what is allowed, not what is forbidden.",
+      "sources": ["order", "wall"]
+    },
+    {
+      "id": "try-rules",
+      "type": "check",
+      "title": "Read the rules",
+      "item": {
+        "id": "rules-which",
+        "type": "choice",
+        "skills": ["engineering.computer.plant-security"],
+        "prompt": "A firewall has these rules. 1: data server to history copy, allow. 2: office to history copy, allow. 3: anyone to anywhere, block. The first one that fits decides. An office computer calls a *controller*. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rule 1 lets it through.",
+            "feedback": "The office computer is not the data server."
+          },
+          {
+            "id": "b",
+            "text": "Rule 2 lets it through.",
+            "feedback": "Rule 2 is only for calls to the history copy."
+          },
+          {
+            "id": "c",
+            "text": "Rule 3 blocks it."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Go from the top to the bottom. Which one fits first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Neither rule 1 nor rule 2 fits. So the last one decides.",
+        "difficulty": 3.2,
+        "sources": ["order"]
+      },
+      "others": [
+        {
+          "id": "rules-last",
+          "type": "choice",
+          "skills": ["engineering.computer.plant-security"],
+          "prompt": "What should the last rule of a firewall for a plant do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Block all that is left."
+            },
+            {
+              "id": "b",
+              "text": "Allow all that is left.",
+              "feedback": "Then a message that nobody thought of gets in."
+            },
+            {
+              "id": "c",
+              "text": "Ask the operator each time.",
+              "feedback": "There are thousands of messages an hour."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What about a message that nobody has thought of?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then only what you have thought of gets through.",
+          "difficulty": 2.7,
+          "sources": ["wall"]
+        },
+        {
+          "id": "rules-top",
+          "type": "choice",
+          "skills": ["engineering.computer.plant-security"],
+          "prompt": "A firewall has rule 1: office to history copy, allow. Rule 2: anyone to anywhere, block. For a test, someone puts a new rule at the *top*: office to anywhere, allow. After the test, it is forgotten. What is the result?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing changes, because rule 2 still blocks.",
+              "feedback": "The first rule that fits decides."
+            },
+            {
+              "id": "b",
+              "text": "The office can reach the controllers."
+            },
+            {
+              "id": "c",
+              "text": "The office can reach only the history copy.",
+              "feedback": "That was so before the new rule."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which rule fits first for a call to a controller?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The new rule fits first, so rule 2 is never read. This is why lists must be checked from time to time.",
+          "difficulty": 3.7,
+          "sources": ["order"]
+        }
+      ]
+    },
+    {
+      "id": "remote",
+      "type": "text",
+      "title": "A guest with a badge",
+      "body": "Sometimes the maker must look at a machine from far away. A phone line straight into the controller would be a hole in the wall. So the way goes through one guarded computer in the half-way zone. It asks for two proofs: something that you *know*, such as a password, and something that you *have*, such as a phone. The staff open the way only for the agreed hour.",
+      "sources": ["depth", "water"]
+    },
+    {
+      "id": "try-remote",
+      "type": "check",
+      "title": "Let a guest in",
+      "item": {
+        "id": "remote-way",
+        "type": "choice",
+        "skills": ["engineering.computer.plant-security"],
+        "prompt": "The maker of a turbine needs to look at its data for one afternoon. Which way in is best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A modem on the controller, switched on all year.",
+            "feedback": "This is a door that nobody watches."
+          },
+          {
+            "id": "b",
+            "text": "The password of the operator, sent by email.",
+            "feedback": "Then nobody can tell who did what. And emails get read."
+          },
+          {
+            "id": "c",
+            "text": "The guarded computer in the half-way zone, opened for that afternoon."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one is open only when it is needed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is one door, with a guard, and it shuts again.",
+        "difficulty": 3.2,
+        "sources": ["depth"]
+      },
+      "others": [
+        {
+          "id": "remote-proof",
+          "type": "choice",
+          "skills": ["engineering.computer.plant-security"],
+          "prompt": "Which pair gives two *different* kinds of proof?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a password and a PIN",
+              "feedback": "Both are things that you know."
+            },
+            {
+              "id": "b",
+              "text": "a password and a code from your own phone"
+            },
+            {
+              "id": "c",
+              "text": "two long passwords",
+              "feedback": "Both are things that you know."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Something that you know, and something that you have.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One thing that you know, and one that you have. A thief must get both.",
+          "difficulty": 2.7,
+          "sources": ["water"]
+        },
+        {
+          "id": "remote-stick",
+          "type": "choice",
+          "skills": ["engineering.computer.plant-security"],
+          "prompt": "A plant has perfect firewalls. A technician brings a new program on a USB stick from home, and plugs it into a controller. Why do the walls not help?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The stick goes around them."
+            },
+            {
+              "id": "b",
+              "text": "The stick is faster than the firewall.",
+              "feedback": "Does it even pass the firewall?"
+            },
+            {
+              "id": "c",
+              "text": "The firewall trusts the technician.",
+              "feedback": "It never sees the stick at all."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which way does the program take?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A wall checks only what passes it. So sticks are checked at one place first, and the ports are locked.",
+          "difficulty": 3.7,
+          "sources": ["depth"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you sort a plant into its levels, close its doors, and hold a grid when a link is down. Then “When the network is down” brings you to the power station."
+    }
+  ]
+}

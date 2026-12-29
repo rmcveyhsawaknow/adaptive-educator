@@ -1,0 +1,289 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-sensor-to-screen",
+  "title": "From sensor to screen",
+  "summary": "Read the levels of a plant, and find how old a number on a screen can be.",
+  "skills": ["engineering.computer.plant-supervision"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-street",
+        "type": "choice",
+        "skills": ["engineering.computer.machine-networks"],
+        "prompt": "A valve controller has the address 10.8.1.140 and the mask 255.255.255.192. To which address does it send directly?",
+        "options": [
+          {
+            "id": "a",
+            "text": "10.8.1.120",
+            "feedback": "120 lies in the block from 64 to 127."
+          },
+          {
+            "id": "b",
+            "text": "10.8.1.200",
+            "feedback": "200 lies in the block from 192 to 255."
+          },
+          {
+            "id": "c",
+            "text": "10.8.1.180"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which block of 64 does 140 lie in?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The block goes from 128 to 191.",
+        "difficulty": 3.2,
+        "sources": ["mask"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Between the click and the gates",
+      "body": "Four large screens hang in the control room of our power station. The operator clicks on “more power”, and 200 m below, gates as heavy as a truck begin to move. What lies between the click and the gates?"
+    },
+    {
+      "id": "levels-pic",
+      "type": "image",
+      "title": "Four levels",
+      "image": {
+        "src": "media/levels.svg",
+        "alt": "Four levels. Top: office, with plans, email and bills. Then the control room, with screens and history. Then controllers. Bottom: sensors, valves and motors."
+      },
+      "body": "A plant is built in levels. At the bottom are the things that touch the real world. Above them, small, tough computers decide, many times a second. They are called **PLCs**, short for programmable logic controllers. The control room watches and sets goals. The office plans, and needs the numbers of yesterday. The higher you go, the slower it may be.",
+      "sources": ["depth", "ot"]
+    },
+    {
+      "id": "goal",
+      "type": "text",
+      "title": "A goal, not a hand on the valve",
+      "body": "The screen with its buttons is the **HMI**, the human-machine interface. The whole system that gathers data from far away and sends orders is called **SCADA**. Note who does what. The operator does not turn the valve. The operator sends a *goal*, such as “hold the level at 18 m”. The controller on site does the rest, all by itself.",
+      "sources": ["ot"]
+    },
+    {
+      "id": "try-level",
+      "type": "check",
+      "title": "Who should decide?",
+      "item": {
+        "id": "level-fast",
+        "type": "choice",
+        "skills": ["engineering.computer.plant-supervision"],
+        "prompt": "A pump must stop within 0.1 s if its bearing gets too hot. Where should this be decided?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in the control room, because a person should decide",
+            "feedback": "No person reacts in a tenth of a second."
+          },
+          {
+            "id": "b",
+            "text": "in the controller beside the pump"
+          },
+          {
+            "id": "c",
+            "text": "in the server, because it knows all pumps",
+            "feedback": "It may ask this pump only every few seconds."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who looks at the bearing often enough?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is the only one that looks often enough, and it works even without the network.",
+        "difficulty": 3.2,
+        "sources": ["ot", "depth"]
+      },
+      "others": [
+        {
+          "id": "level-match",
+          "type": "match",
+          "skills": ["engineering.computer.plant-supervision"],
+          "prompt": "Which level does each one belong to?",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "a thermometer in a pipe",
+              "right": "field"
+            },
+            {
+              "id": "p2",
+              "left": "a PLC that holds a level",
+              "right": "controllers"
+            },
+            {
+              "id": "p3",
+              "left": "a screen with all pumps",
+              "right": "control room"
+            },
+            {
+              "id": "p4",
+              "left": "the bill for a customer",
+              "right": "office"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which one touches the real world?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From the bottom to the top: touch, decide, watch, plan.",
+          "difficulty": 2.7,
+          "sources": ["depth"]
+        },
+        {
+          "id": "level-dead",
+          "type": "choice",
+          "skills": ["engineering.computer.plant-supervision"],
+          "prompt": "The operator has set the goal “18 m” for a tank. Then the server in the control room dies. What should a well-planned controller do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It goes on holding 18 m."
+            },
+            {
+              "id": "b",
+              "text": "It shuts the valve at once.",
+              "feedback": "It has its sensor, its valve and its goal. What is missing?"
+            },
+            {
+              "id": "c",
+              "text": "It waits until the server is back.",
+              "feedback": "Water still runs in and out. Someone must hold the level."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the controller need for its job, and where is it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It has all that it needs on site. Only the view from the control room is gone.",
+          "difficulty": 3.7,
+          "sources": ["ot"]
+        }
+      ]
+    },
+    {
+      "id": "age",
+      "type": "text",
+      "title": "How old is this number?",
+      "body": "A number on a screen is always a little old. The sensor measures from time to time. The controller works in rounds. The server asks in turn, perhaps every 5 seconds. The screen draws itself again every second or two. In the *worst* case, each step has just been missed. Then you add up all these times.",
+      "sources": ["ot"]
+    },
+    {
+      "id": "age-worked",
+      "type": "example",
+      "problem": "A sensor measures every 0.1 s. The controller needs 0.02 s for a round. The server asks every 2 s, and the screen draws every 1 s. How old can a number on the screen get?",
+      "work": ["In the worst case, each step has just been missed.", "$0.1 + 0.02 + 2 + 1 = 3.12$ s."],
+      "answer": "About 3.1 s. The server takes the largest part."
+    },
+    {
+      "id": "try-age",
+      "type": "check",
+      "title": "Too old?",
+      "item": {
+        "id": "age-worst",
+        "type": "numeric",
+        "skills": ["engineering.computer.plant-supervision"],
+        "prompt": "A sensor measures every 0.5 s. The controller needs 0.1 s for a round. The server asks every 5 s, and the screen draws every 2 s. How many seconds old can a number on the screen get at most?",
+        "answer": 7.6,
+        "unit": "s",
+        "hints": [
+          {
+            "text": "In the worst case, each step has just been missed.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.5 + 0.1 + 5 + 2 = 7.6$ s.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "The others add to it."
+          },
+          {
+            "answer": 3.8,
+            "feedback": "This is the average. What is the worst case?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "age-two",
+          "type": "numeric",
+          "skills": ["engineering.computer.plant-supervision"],
+          "prompt": "The controller always has a fresh number. The server asks it every 4 s, and the screen draws every 1 s. How many seconds old can the number on the screen get at most?",
+          "answer": 5,
+          "unit": "s",
+          "hints": [
+            {
+              "text": "Both may just have been missed.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$4 + 1 = 5$ s.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "The screen adds to it."
+            },
+            {
+              "answer": 3,
+              "feedback": "Add them."
+            }
+          ]
+        },
+        {
+          "id": "age-limit",
+          "type": "numeric",
+          "skills": ["engineering.computer.plant-supervision"],
+          "prompt": "An operator must see a leak within 10 s. The sensor measures every 1 s, the controller needs 0.2 s, and the screen draws every 2 s. How many seconds may lie between two questions of the server at most?",
+          "answer": 6.8,
+          "unit": "s",
+          "hints": [
+            {
+              "text": "What is left for the server?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$10 - 1 - 0.2 - 2 = 6.8$ s.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "The others need some of this time."
+            },
+            {
+              "answer": 13.2,
+              "feedback": "Take the others away. Do not add them."
+            },
+            {
+              "answer": 3.2,
+              "feedback": "This is what the others need."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “An alarm that means something”. The number is on the screen. But who looks at it, at three in the morning?"
+    }
+  ]
+}
