@@ -5,7 +5,7 @@
 - Reviewed: 2026-12-29
 - Reviewer: a second agent, not the maker, in three rounds, for issue #275
 
-The last open point, the comparison with a photo, was closed by the owner. See "Later changes".
+The owner made the comparison with a photo on 2026-12-29, because the agents could not open one. Asked whether the layers match, the owner answered at 11:10 UTC: “reviewed and approved”.
 
 ## Points
 
@@ -15,7 +15,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked. The model has no settings or readings
 - [x] Every quote is on its page, word for word. Through a reader that works from copies of the pages
-- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner compared the layers with a photo. The reviewers could open no picture and compared the order of the layers with written descriptions
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown a picture of the model, complete and cut open, and the photo named below, and confirmed that the layers match. The agents compared the order of the layers with written descriptions
 - [x] Each part moves the right way, and in the right order. From still pictures, not by watching it run
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -25,6 +25,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 | Picture or drawing                                                                                                                                 | What was compared                                         |
 | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| [FOA: cable with two fibers](https://thefoa.org/tech/ref/basic/Zipcord.jpg), photo, by the owner                                                   | Layers of the cable                                       |
 | [FOA: Optical Fiber](https://www.foa.org/tech/ref/basic/fiber.html), text                                                                          | Width of core and fiber, coating                          |
 | [FOA: Fiber Optic Cable](https://thefoa.org/tech/ref/basic/cable.html), text                                                                       | Order of buffer, yarn and jacket, and what takes the pull |
 | [Fiber Optics, Florida State University](https://osa.magnet.fsu.edu/teachersparents/outreach/pdfs/fiberoptics%20-%20new.pdf), text                 | Core, cladding, trapped light, flashes                    |
@@ -33,7 +34,6 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 | [The surprising way that fiber optics connects us](https://www.rochester.edu/newscenter/what-is-fiber-optics-how-fiber-optics-works-658492/), text | Flashes, bits                                             |
 | [NASA Workmanship Standards 10.01](https://workmanship.nasa.gov/lib/insp/2%20books/links/sections/files/10-01.pdf), text                           | Strength members                                          |
 | [Wikipedia: Optical fiber](https://en.wikipedia.org/wiki/Optical_fiber), text                                                                      | Order and widths of the layers                            |
-| [FOA: photo of a cable with two fibers](https://thefoa.org/tech/ref/basic/Zipcord.jpg), by the owner                                               | The layers                                                |
 
 ## Found and fixed
 
@@ -54,6 +54,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Not checked
 
+- No agent has seen the photo. That comparison is the owner's alone.
 - No source was found for the lens or the small gap that `simplifies` names, or for light that people cannot see.
 - The sources were read through a tool that summarizes and works from copies of the pages.
 - The last changes to the shapes were not looked at in the 3D lab, or turned round during the steps.
@@ -61,5 +62,3 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - It was not tried on a real phone or with a screen reader. Frame rates were not measured.
 
 ## Later changes
-
-- 2026-12-29: the owner was asked in the project's review thread to compare a picture of our model with the photo above and to say whether the layers match. The owner's answer at 11:10 UTC, word for word: “reviewed and approved”. The model has not changed since its review.

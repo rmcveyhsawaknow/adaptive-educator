@@ -1,13 +1,27 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "amounts-check",
-  "minutes": 45,
+  "minutes": 47,
   "title": "Show what you can do",
-  "summary": "Twenty-two questions about amounts and nuclei, and one task at the reactor vessel.",
+  "summary": "Twenty-three questions about amounts and nuclei, and one task at the reactor vessel.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "stoichiometry",
+      "title": "Amounts",
+      "domains": ["science.matter.stoichiometry"],
+      "floor": 0.15
+    },
+    {
+      "id": "nuclear",
+      "title": "Nuclei",
+      "domains": ["science.matter.nuclear"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-moles",
@@ -122,7 +136,7 @@
       ],
       "explanation": "2 × 34 = 68. On the right, 2 × 18 = 36, and O₂ is 32.",
       "difficulty": 2.3,
-      "sources": ["os-stoich"]
+      "sources": ["mit-yield"]
     },
     {
       "id": "check-grams",
@@ -210,7 +224,7 @@
       ],
       "explanation": "3 moles of I₂ use only 2 moles of Al.",
       "difficulty": 2.3,
-      "sources": ["os-stoich"]
+      "sources": ["mit-yield"]
     },
     {
       "id": "check-limit-graph",
@@ -277,7 +291,7 @@
       "id": "check-economy",
       "type": "choice",
       "skills": ["science.matter.stoichiometry"],
-      "prompt": "Way A: 90% yield, but only 30% of the mass that goes in can end up in the product. Way B: 80% yield, and 85% of the mass can end up in it. Which one makes less waste?",
+      "prompt": "Way A: 90% yield, but only 30% of the mass that goes in can end up in the product. Way B: 80% yield, and 85% of the mass can end up in it. For each way, multiply the two parts. Which one makes less waste?",
       "options": [
         {
           "id": "a",
@@ -297,13 +311,13 @@
       "answer": "c",
       "hints": [
         {
-          "text": "For each way, multiply the two parts.",
+          "text": "90% of 30% is 0.9 × 0.3. Do the same for way B.",
           "cost": 0.25
         }
       ],
       "explanation": "A turns at most 27% of the mass into product (0.9 × 0.3). B reaches 68%.",
       "difficulty": 2.8,
-      "sources": ["os-yield"]
+      "sources": ["epa-ibuprofen"]
     },
     {
       "id": "check-scale",
@@ -337,6 +351,41 @@
       "difficulty": 2.8
     },
     {
+      "id": "check-same-two",
+      "type": "multi",
+      "skills": ["science.matter.stoichiometry"],
+      "prompt": "2 CO + O₂ → 2 CO₂. What is the *same* before and after this reaction? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "the number of oxygen atoms"
+        },
+        {
+          "id": "b",
+          "text": "the total mass"
+        },
+        {
+          "id": "c",
+          "text": "the number of molecules",
+          "feedback": "There are 3 before. How many are there after?"
+        },
+        {
+          "id": "d",
+          "text": "the number of moles of gas",
+          "feedback": "2 + 1 moles become 2 moles."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "Count each side.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are 4 oxygen atoms on each side, and no atom is lost, so the mass stays. But 3 molecules become 2.",
+      "difficulty": 2.3
+    },
+    {
       "id": "check-neutrons",
       "type": "numeric",
       "skills": ["science.matter.nuclear"],
@@ -351,7 +400,7 @@
       ],
       "explanation": "60 − 27 = 33.",
       "difficulty": 1.85,
-      "sources": ["os-uses"],
+      "sources": ["doe-isotopes"],
       "mistakes": [
         {
           "answer": 60,
@@ -397,7 +446,7 @@
       ],
       "explanation": "241 − 4 = 237, and 95 − 2 = 93.",
       "difficulty": 2.3,
-      "sources": ["os-uses"]
+      "sources": ["nrc-isotopes", "doe-nuclear"]
     },
     {
       "id": "check-beta",
@@ -429,7 +478,7 @@
       ],
       "explanation": "A neutron turns into a proton. The mass number stays 14.",
       "difficulty": 2.3,
-      "sources": ["os-decay"]
+      "sources": ["doe-nuclear"]
     },
     {
       "id": "check-half-life",
@@ -446,7 +495,7 @@
       ],
       "explanation": "20 years are four half-lives: 96, 48, 24, 12, 6.",
       "difficulty": 2.3,
-      "sources": ["os-decay"],
+      "sources": ["doe-nuclear"],
       "mistakes": [
         {
           "answer": 24,
@@ -578,7 +627,7 @@
       ],
       "explanation": "The others are caught by control rods, by water, or by other nuclei.",
       "difficulty": 2.3,
-      "sources": ["nrc", "os-energy"]
+      "sources": ["nrc", "doe-nuclear"]
     },
     {
       "id": "check-fusion-model",
@@ -610,7 +659,7 @@
       ],
       "explanation": "2 + 2 = 3 + 1. The products have a little less mass, and this leaves as energy.",
       "difficulty": 2.8,
-      "sources": ["os-energy"]
+      "sources": ["doe-nuclear"]
     },
     {
       "id": "check-compare",
@@ -673,7 +722,7 @@
       ],
       "explanation": "The new nuclei are held together more tightly, and weigh a little less in all.",
       "difficulty": 2.3,
-      "sources": ["os-energy"]
+      "sources": ["doe-nuclear"]
     },
     {
       "id": "check-reactor",
@@ -682,7 +731,7 @@
       "prompt": "Show what you know about the reactor, with no hints.",
       "explanation": "Uranium is in the pellets of the yellow fuel rods. In step 2, a neutron flies to a uranium nucleus. At 50% power, the water goes out at 310 °C.",
       "difficulty": 2.3,
-      "points": 3,
+      "points": 1,
       "goal": "Cut the reactor vessel open. Look closely at the part that holds the uranium pellets. Set the step in which the first neutron reaches a uranium nucleus, *before* it splits. Last, set the power at which the water goes out at 310 °C.",
       "materials": [
         {
