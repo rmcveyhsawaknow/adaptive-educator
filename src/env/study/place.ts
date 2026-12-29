@@ -11,6 +11,7 @@ import { Finishes } from './finish'
 import { StudyLamp } from './lamp'
 import { advance, speed } from './model'
 import { StudyOrbit } from './orbit'
+import { skin } from './skin'
 import { StudyModelView } from './view'
 import type { StudyRequest } from './world'
 
@@ -227,6 +228,7 @@ export async function addStudyModel(
       const subject = picked === 'none' ? undefined : (picked as string)
       const pointed = partOf(world.focus)
       view.pick(subject)
+      view.color(skin().made ? undefined : skin().color)
       view.focus(world.focus === id ? 'whole' : pointed)
       orbit.update(delta, reducedMotion)
       const { zoom } = orbit.now
