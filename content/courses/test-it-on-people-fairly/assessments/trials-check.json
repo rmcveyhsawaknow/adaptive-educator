@@ -1,0 +1,588 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "trials-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about phases, fair groups and consent.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-phase-one",
+      "type": "choice",
+      "skills": ["science.pharma.trial-phases"],
+      "prompt": "25 healthy volunteers take a new medicine for the first time. The team raises the dose step by step. Which phase is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "phase 1"
+        },
+        {
+          "id": "b",
+          "text": "phase 2",
+          "feedback": "Then patients would take it, to see whether it works."
+        },
+        {
+          "id": "c",
+          "text": "phase 3",
+          "feedback": "Then there would be hundreds or thousands of patients."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many people are there, and are they ill?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Few people, a first dose, and a look at safety.",
+      "difficulty": 2.4,
+      "sources": ["fda-phases"]
+    },
+    {
+      "id": "check-phase-order",
+      "type": "choice",
+      "skills": ["science.pharma.trial-phases"],
+      "prompt": "Why does a trial with 3,000 patients not come first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It would show nothing about whether it works.",
+          "feedback": "It would show a lot."
+        },
+        {
+          "id": "b",
+          "text": "An unknown harm would hit far more people."
+        },
+        {
+          "id": "c",
+          "text": "So many patients can never be found at the start.",
+          "feedback": "This is not the main reason."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What if something goes wrong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First a few, watched closely. Then more.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-funnel",
+      "type": "numeric",
+      "skills": ["science.pharma.trial-phases"],
+      "prompt": "80 medicines enter phase 1. 75% get past it, 30% of these past phase 2, and 50% of those past phase 3. How many are left? (The numbers are made up.)",
+      "answer": 9,
+      "unit": "medicines",
+      "hints": [
+        {
+          "text": "Work out each phase from the number that is left.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "80 × 0.75 = 60, 60 × 0.3 = 18, and 18 × 0.5 = 9.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 18,
+          "feedback": "This is after phase 2."
+        },
+        {
+          "answer": 155,
+          "feedback": "Do not add the parts."
+        },
+        {
+          "answer": 40,
+          "feedback": "This takes 50% of 80. Take it from what is left."
+        },
+        {
+          "answer": 60,
+          "feedback": "This is after phase 1."
+        }
+      ]
+    },
+    {
+      "id": "check-expected",
+      "type": "numeric",
+      "skills": ["science.pharma.trial-phases"],
+      "prompt": "A side effect hits 1 in 800 people. How many cases do you expect among 4,000?",
+      "answer": 5,
+      "unit": "cases",
+      "hints": [
+        {
+          "text": "How many groups of 800 are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4,000 ÷ 800 = 5.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 3200000,
+          "feedback": "Divide, and do not multiply."
+        },
+        {
+          "answer": 0.2,
+          "feedback": "It is the other way around: 4,000 ÷ 800."
+        },
+        {
+          "answer": 1,
+          "feedback": "This is for 800 people."
+        }
+      ]
+    },
+    {
+      "id": "check-surrogate",
+      "type": "choice",
+      "skills": ["science.pharma.trial-phases"],
+      "prompt": "A cancer medicine makes tumors smaller, but patients live no longer and feel worse. What went wrong in the reasoning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The tumors were measured by the wrong doctors.",
+          "feedback": "Nothing suggests this."
+        },
+        {
+          "id": "b",
+          "text": "A smaller tumor is always a cure.",
+          "feedback": "The patients lived no longer."
+        },
+        {
+          "id": "c",
+          "text": "A stand-in was taken for the real goal."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did the team measure, and what do patients want?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What counts is how long and how well patients live.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-four",
+      "type": "choice",
+      "skills": ["science.pharma.trial-phases"],
+      "prompt": "Which question can *only* phase 4 answer well?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How does it do in daily life, over many years?"
+        },
+        {
+          "id": "b",
+          "text": "At which dose do the first volunteers feel sick?",
+          "feedback": "This is for phase 1."
+        },
+        {
+          "id": "c",
+          "text": "Does it do more than a placebo in 1,000 patients?",
+          "feedback": "This is for phase 3."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can’t be seen in a trial that ends after two years?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only after approval do very many people take it for a long time.",
+      "difficulty": 2.9,
+      "sources": ["fda-phases"]
+    },
+    {
+      "id": "check-draw",
+      "type": "choice",
+      "skills": ["science.pharma.trial-bias"],
+      "prompt": "A doctor puts the healthier patients into the group with the new medicine. The new medicine then “wins”. Why does this prove little?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Healthy patients never need medicine.",
+          "feedback": "They were patients, too."
+        },
+        {
+          "id": "b",
+          "text": "The groups were different before it began."
+        },
+        {
+          "id": "c",
+          "text": "The doctor should have used three groups, and not only two.",
+          "feedback": "More groups would not make them alike."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What differed apart from the medicine?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They might have done better without any medicine.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-hidden",
+      "type": "choice",
+      "skills": ["science.pharma.trial-bias"],
+      "prompt": "The groups come from a random list, but it hangs open on the wall. What can go wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because the list is random.",
+          "feedback": "Someone can read it and act on it."
+        },
+        {
+          "id": "b",
+          "text": "The list may fall down one day and get lost.",
+          "feedback": "This is not about fairness."
+        },
+        {
+          "id": "c",
+          "text": "Staff can choose whom to sign up next."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who can see what comes next?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The order must be random *and* hidden until a patient is in.",
+      "difficulty": 3.4,
+      "sources": ["strep-hill"]
+    },
+    {
+      "id": "check-reduction",
+      "type": "numeric",
+      "skills": ["science.pharma.trial-bias"],
+      "prompt": "In a fair trial, 12 of 400 fall ill with a vaccine, and 60 of 400 with a placebo. By what percentage does the vaccine lower the risk?",
+      "answer": 80,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "What part of the 60 cases did not happen?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "(60 − 12) ÷ 60 = 80%.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 20,
+          "feedback": "This part of the cases is still there."
+        },
+        {
+          "answer": 12,
+          "feedback": "This is the difference in points: 15% minus 3%."
+        },
+        {
+          "answer": 48,
+          "feedback": "This is the number of people who were spared."
+        },
+        {
+          "answer": 0.8,
+          "feedback": "Write it in percent."
+        }
+      ]
+    },
+    {
+      "id": "check-itt",
+      "type": "numeric",
+      "skills": ["science.pharma.trial-bias"],
+      "prompt": "300 people are drawn into the medicine group. 50 stop, and 25 of these get worse. Of the 250 others, 20 get worse. What percentage is it, by intention to treat?",
+      "answer": 15,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Count everyone who was drawn.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "(25 + 20) ÷ 300 = 15%.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "This counts only those who went on."
+        },
+        {
+          "answer": 6.7,
+          "feedback": "Count the 25 who stopped and got worse, too."
+        },
+        {
+          "answer": 18,
+          "feedback": "All 300 who were drawn go below the line."
+        },
+        {
+          "answer": 45,
+          "feedback": "This is the number of people. Divide by 300."
+        }
+      ]
+    },
+    {
+      "id": "check-placebo",
+      "type": "choice",
+      "skills": ["science.pharma.trial-bias"],
+      "prompt": "60% of patients feel better after a new pill. What else do you need to know first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how many feel better after a placebo"
+        },
+        {
+          "id": "b",
+          "text": "how much the pill costs in other countries",
+          "feedback": "This says nothing about whether it works."
+        },
+        {
+          "id": "c",
+          "text": "how long the company has existed",
+          "feedback": "This says nothing about the pill."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Compared with what?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If it is 60% there as well, the pill does nothing.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-surgery",
+      "type": "choice",
+      "skills": ["science.pharma.trial-bias"],
+      "prompt": "Surgery is compared with exercise for a bad knee. Patients know what they got. What helps most to keep the result fair?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell the patients which one is expected to win.",
+          "feedback": "This would make it worse."
+        },
+        {
+          "id": "b",
+          "text": "Let someone judge the knees who does not know the group."
+        },
+        {
+          "id": "c",
+          "text": "Leave out all patients who are unhappy.",
+          "feedback": "Then those who did badly would go missing."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who could still be kept in the dark?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If patients can’t be blind, those who judge can.",
+      "difficulty": 2.9,
+      "sources": ["strep"]
+    },
+    {
+      "id": "check-free",
+      "type": "choice",
+      "skills": ["science.pharma.trial-ethics"],
+      "prompt": "Which of these makes a yes *not* free?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The form is explained in a quiet room.",
+          "feedback": "This helps."
+        },
+        {
+          "id": "b",
+          "text": "A friend may come along to the talk.",
+          "feedback": "This helps, too."
+        },
+        {
+          "id": "c",
+          "text": "The boss of the volunteers runs the trial and wants them in."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who would find it hard to say no?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People may fear for their jobs if they say no.",
+      "difficulty": 2.4,
+      "sources": ["belmont"]
+    },
+    {
+      "id": "check-syphilis",
+      "type": "choice",
+      "skills": ["science.pharma.trial-ethics"],
+      "prompt": "In the study at Tuskegee, the men were watched for 40 years. Which wrong was done to them most clearly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They were lied to, and a treatment was kept from them."
+        },
+        {
+          "id": "b",
+          "text": "Too few men took part for a good result.",
+          "feedback": "The wrong was not in the numbers."
+        },
+        {
+          "id": "c",
+          "text": "They were paid too much for taking part.",
+          "feedback": "This was not the problem."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What were they told, and what were they not offered?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They could not decide, because they were not told the truth. And they were harmed.",
+      "difficulty": 2.9,
+      "sources": ["tuskegee"]
+    },
+    {
+      "id": "check-child",
+      "type": "choice",
+      "skills": ["science.pharma.trial-ethics"],
+      "prompt": "The parents of a girl aged 12 sign up for a study that has no direct good for her. She says no. What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She takes part, because her parents have signed.",
+          "feedback": "She is old enough to be asked as well."
+        },
+        {
+          "id": "b",
+          "text": "She does not take part."
+        },
+        {
+          "id": "c",
+          "text": "She takes part, but gets a gift.",
+          "feedback": "A gift does not turn a no into a yes."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Whose yes is needed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The parents give permission, and the child is asked for her own yes.",
+      "difficulty": 2.9,
+      "sources": ["cfr46", "belmont"]
+    },
+    {
+      "id": "check-board",
+      "type": "choice",
+      "skills": ["science.pharma.trial-ethics"],
+      "prompt": "Why may a monitoring board look at the results early, when the doctors may not?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The board needs the numbers for advertising.",
+          "feedback": "It is independent of the company."
+        },
+        {
+          "id": "b",
+          "text": "The doctors would not understand the numbers.",
+          "feedback": "They would, and that is the trouble."
+        },
+        {
+          "id": "c",
+          "text": "So someone can stop the trial, while the doctors stay blind."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would happen to the blinding, and who protects the patients?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both goals are met: safety and fairness.",
+      "difficulty": 3.4,
+      "sources": ["dsmb"]
+    },
+    {
+      "id": "check-compare",
+      "type": "choice",
+      "skills": ["science.pharma.trial-ethics"],
+      "prompt": "There is a good medicine for an illness that can kill. How should a new one normally be tested?",
+      "options": [
+        {
+          "id": "a",
+          "text": "against the good one that is in use"
+        },
+        {
+          "id": "b",
+          "text": "against a placebo, because the effect is then easier to see",
+          "feedback": "Patients would go without a treatment that works."
+        },
+        {
+          "id": "c",
+          "text": "without any comparison, so that everyone gets the new one",
+          "feedback": "Then nobody would learn whether it is better."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would the patients in the other group lose?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "No one should lose a treatment that works just for the sake of the trial.",
+      "difficulty": 2.9,
+      "sources": ["helsinki"]
+    },
+    {
+      "id": "check-register",
+      "type": "choice",
+      "skills": ["science.pharma.trial-ethics"],
+      "prompt": "Of 12 trials of a pill, 5 are printed, and all 5 are good. The register shows that the other 7 found nothing. What do you conclude?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The pill works, because 5 good trials are many.",
+          "feedback": "The seven others count, too."
+        },
+        {
+          "id": "b",
+          "text": "The printed ones give too rosy a picture."
+        },
+        {
+          "id": "c",
+          "text": "The 7 trials must have been done badly.",
+          "feedback": "Nothing suggests this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do all 12 say together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without the register, nobody would know about the seven.",
+      "difficulty": 3.4
+    }
+  ]
+}
