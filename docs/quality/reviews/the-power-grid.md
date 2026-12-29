@@ -1,9 +1,9 @@
 # Review of The power grid
 
-- Verdict: needs changes
-- Fingerprint: c88fc2b1712da532
+- Verdict: passed
+- Fingerprint: 9e5341b9f84fdeb4
 - Reviewed: 2026-12-29
-- Reviewer: [Reviewer for college and career](https://claude.ai/code/session_012bX6k7XJjBQSG5DzTUeEDM), a Claude session and not a person. Not the author
+- Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author. The points and the table below come from a first review, whose link opens the [session that wrote the course](https://claude.ai/code/session_012bX6k7XJjBQSG5DzTUeEDM). The [second review](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/615#issuecomment-8182038963) checked the course again from the start
 - Owner sign-off: not needed. This is not a trades course, the lab has no hazards, and it uses the grid board, the relay panel and the study model only, not the yard or the line bay
 
 ## Points
@@ -63,3 +63,4 @@ Two points can wait and do not hold up the course. They are on the issue:
 
 - 2026-12-29, after the review: `stays` was set on the lab's steps `line-out` and `late-hour`, and `stays: false` on `set-hour`, `set-hydro`, `hold-60` and `hold-n1`, which the board changes again later. This follows the rule in #1040 that a lab must not end while a drawing was changed after its step. Nothing else changed.
 - 2026-12-29: A second review by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which did not write the course and is not a person. It found two numbers that stop a release (how long the power was out in 2003, and how long a new transformer takes) and six points to fix first. The verdict is back to “needs changes” until they are fixed. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/615#issuecomment-8182038963).
+- 2026-12-29: Rechecked after [#1125](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1125) by the same session as the second review. All eight points are fixed. The lab, the lessons and the test were played again in 3D and in flat view, and the wrong moves that the lab let through are now caught. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/615#issuecomment-8183251458).
