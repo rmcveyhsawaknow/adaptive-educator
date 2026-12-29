@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync 
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { checkMerged, mergeSafely, refusal, type Check, type Pull } from '../scripts/merge'
+import { checkMerged, mergeSafely, readArguments, refusal, type Check, type Pull } from '../scripts/merge'
 import { REPOSITORY } from '../scripts/wiki-status'
 
 const pull: Pull = {
@@ -13,10 +13,10 @@ const pull: Pull = {
   head: { sha: 'abc', repo: { full_name: REPOSITORY } },
 }
 const passed: Check[] = ['Check, test and build', 'Browser tests, part 1 of 4', 'Browser tests'].map(
-  (name) => ({ name, conclusion: 'success' }),
+  (name, id) => ({ id, name, conclusion: 'success' }),
 )
 const but = (name: string, conclusion: string | null) =>
-  passed.map((check) => (check.name === name ? { name, conclusion } : check))
+  passed.map((check) => (check.name === name ? { ...check, conclusion } : check))
 
 describe('which pull requests may merge', () => {
   it('lets a green one through', () => expect(refusal(pull, passed)).toBeUndefined())
@@ -38,9 +38,29 @@ describe('which pull requests may merge', () => {
   })
 })
 
+describe('older runs of a check', () => {
+  const old = (conclusion: string) => ({ id: -1, name: 'Browser tests', conclusion })
+  it('do not count, whatever their result', () => {
+    expect(refusal(pull, [...passed, old('cancelled')])).toBeUndefined()
+    expect(refusal(pull, [old('success'), ...but('Browser tests', 'failure')])).toMatch('Browser')
+  })
+})
+
+describe('the arguments', () => {
+  it('know a try, also when npm took the word away', () => {
+    expect(readArguments(['12'], {})).toEqual({ number: '12', only: false })
+    expect(readArguments(['12', '--try'], {})).toEqual({ number: '12', only: true })
+    expect(readArguments(['12'], { npm_config_try: 'true' })).toEqual({ number: '12', only: true })
+  })
+  it('refuse anything else', () => {
+    for (const args of [[], ['x'], ['12', '--dry-run'], ['12', '13']])
+      expect(() => readArguments(args, {})).toThrow('Give the number')
+  })
+})
+
 describe('the order of a merge', () => {
   /** Plays a merge. `develop` gives what develop is at each look, `base` what GitHub merged onto. */
-  function play(develop: string[], base: string, broken?: string) {
+  function play(develop: string[], base: string, broken?: string, refused = 0) {
     const log: string[] = []
     const go = () =>
       mergeSafely({
@@ -49,7 +69,10 @@ describe('the order of a merge', () => {
           log.push(`try ${commit}`)
           if (commit === broken) throw new Error('duplicate')
         },
-        merge: () => (log.push('merge'), { commit: 'new', base }),
+        merge: () => {
+          log.push('merge')
+          return refused-- > 0 ? undefined : { commit: 'new', base }
+        },
         recheck: (commit) => void log.push(`recheck ${commit}`),
         say: () => {},
       })
@@ -75,6 +98,11 @@ describe('the order of a merge', () => {
     const { log, go } = play(['a', 'a'], 'b')
     go()
     expect(log).toEqual(['try a', 'merge', 'recheck new'])
+  })
+  it('looks at develop anew when GitHub says to try again', () => {
+    const { log, go } = play(['a', 'a', 'b', 'b'], 'b', undefined, 1)
+    go()
+    expect(log).toEqual(['try a', 'merge', 'try b', 'merge'])
   })
   it('gives up when develop never rests', () => {
     const { log, go } = play(

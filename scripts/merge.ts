@@ -31,12 +31,15 @@ export interface Pull {
   head: { sha: string; repo: { full_name: string } | null }
 }
 export interface Check {
+  id: number
   name: string
   conclusion: string | null
 }
 
 /** Why this pull request must not merge, or nothing. */
-export function refusal(pull: Pull, checks: readonly Check[]): string | undefined {
+export function refusal(pull: Pull, all: readonly Check[]): string | undefined {
+  // A pull request that was closed and opened again keeps its old runs. Only the newest of each name counts.
+  const checks = all.filter(({ name, id }) => !all.some((other) => other.name === name && other.id > id))
   if (pull.state !== 'open') return 'It is not open.'
   if (pull.draft) return 'It is a draft.'
   if (pull.base.ref !== 'develop') return `It goes into ${pull.base.ref}. This command is for develop only.`
@@ -60,8 +63,8 @@ export interface Steps {
   develop(): string
   /** Merges the branch with that commit in a folder of its own and checks the result. Throws what is wrong. */
   attempt(base: string): void
-  /** Merges on GitHub and gives the commit of develop that the merge was made on. */
-  merge(): { commit: string; base: string }
+  /** Merges on GitHub. Gives the commit that develop had before, if known, or nothing when GitHub says to try again. */
+  merge(): { commit: string; base?: string } | undefined
   /** Checks a commit of develop as it is. Throws what is wrong. */
   recheck(commit: string): void
   say(text: string): void
@@ -78,15 +81,19 @@ export function mergeSafely(steps: Steps): void {
       continue
     }
     const merged = steps.merge()
+    if (!merged) continue
     steps.say(`Merged as ${merged.commit.slice(0, 8)}.`)
     if (merged.base !== base) {
-      steps.say('Another pull request merged in the last second. Checking develop again.')
+      steps.say('Another pull request may have merged in the last second. Checking develop again.')
       steps.recheck(merged.commit)
     }
     return
   }
-  throw new Error(`Develop moved ${TRIES} times. Nothing was merged. Try again in a few minutes.`)
+  throw new Error(`Nothing was merged after ${TRIES} tries. Try again in a few minutes.`)
 }
+
+/** Something about this machine, not about the branch. */
+export class SetupError extends Error {}
 
 const run = (command: string, args: readonly string[], cwd?: string) =>
   execFileSync(command, args, { cwd, encoding: 'utf8', stdio: 'pipe', maxBuffer: 1 << 28 }).trim()
@@ -102,6 +109,11 @@ export function checkMerged(
   head?: string,
   checks: readonly (readonly string[])[] = QUICK,
 ): void {
+  const modules = join(root, 'node_modules')
+  if (checks === QUICK && !existsSync(modules))
+    throw new SetupError('The packages are not installed here. Run npm ci.')
+  if (run('git', ['rev-parse', '--is-shallow-repository'], root) === 'true')
+    throw new SetupError('This copy lacks the history. Run git fetch --unshallow.')
   const parent = mkdtempSync(join(tmpdir(), 'merge-'))
   const folder = join(parent, 'develop')
   const git = (...args: string[]) => run('git', args, folder)
@@ -110,7 +122,7 @@ export function checkMerged(
     if (head)
       try {
         git(
-          ...['-c', 'user.name=merge', '-c', 'user.email=merge@localhost'],
+          ...['-c', 'user.name=merge', '-c', 'user.email=merge@localhost', '-c', 'commit.gpgsign=false'],
           ...['merge', '--quiet', '--no-edit', head],
         )
       } catch (error) {
@@ -121,9 +133,10 @@ export function checkMerged(
       existsSync(join(folder, lock)) &&
       readFileSync(join(folder, lock), 'utf8') !== readFileSync(join(root, lock), 'utf8')
     )
-      throw new Error('The packages differ from those here. Merge develop here and run npm ci.')
-    if (existsSync(join(root, 'node_modules')))
-      symlinkSync(realpathSync(join(root, 'node_modules')), join(folder, 'node_modules'))
+      throw new SetupError(
+        'The merged branch needs other packages than those installed here. Check out the branch, merge develop, run npm ci and start this command there.',
+      )
+    if (existsSync(modules)) symlinkSync(realpathSync(modules), join(folder, 'node_modules'))
     for (const [command, ...args] of checks)
       try {
         run(command, args, folder)
@@ -136,10 +149,19 @@ export function checkMerged(
   }
 }
 
+/** Without the two dashes npm keeps --try for itself and hands it over in the environment. */
+export function readArguments(
+  args: readonly string[],
+  env: Record<string, string | undefined>,
+): { number: string; only: boolean } {
+  const [number, ...more] = args.filter((arg) => arg !== '--try')
+  if (!number || !/^\d+$/.test(number) || more.length)
+    throw new Error('Give the number of one pull request: npm run merge -- 123, or 123 --try')
+  return { number, only: args.includes('--try') || env['npm_config_try'] !== undefined }
+}
+
 function main(): void {
-  const args = process.argv.slice(2)
-  const number = args.find((arg) => /^\d+$/.test(arg))
-  if (!number) throw new Error('Give the number of the pull request: npm run merge -- 123')
+  const { number, only } = readArguments(process.argv.slice(2), process.env)
   const root = run('git', ['rev-parse', '--show-toplevel'])
   const api = (...rest: string[]) => JSON.parse(run('gh', ['api', ...rest]))
   const path = `repos/${REPOSITORY}`
@@ -150,7 +172,8 @@ function main(): void {
   if (reason) throw new Error(`Pull request ${number} was not merged. ${reason}`)
 
   const fetch = (ref: string) => {
-    run('git', ['fetch', '--quiet', 'origin', ref], root)
+    // Without --refmap, worktrees of one copy that fetch at the same time lock each other out.
+    run('git', ['fetch', '--quiet', '--refmap=', 'origin', ref], root)
     return run('git', ['rev-parse', 'FETCH_HEAD'], root)
   }
   if (fetch(`refs/pull/${number}/head`) !== head)
@@ -162,6 +185,7 @@ function main(): void {
       try {
         checkMerged(root, base, head)
       } catch (error) {
+        if (error instanceof SetupError) throw error
         const { message } = error as Error
         throw new Error(
           `Pull request ${number} was not merged, because it does not work with the newest develop. Merge develop into the branch, repair it there and push. If develop itself is broken, wait for its repair.\n\n${message}`,
@@ -169,21 +193,41 @@ function main(): void {
       }
     },
     merge: () => {
-      if (args.includes('--try')) {
+      if (only) {
         console.log('This was a try, so nothing was merged.')
         process.exit(0)
       }
-      const { sha } = api(
-        ...['-X', 'PUT', `${path}/pulls/${number}/merge`],
-        ...['-f', 'merge_method=merge', '-f', `sha=${head}`],
-      )
-      return { commit: sha, base: api(`${path}/commits/${sha}`).parents[0].sha }
+      let commit: string
+      try {
+        commit = api(
+          ...['-X', 'PUT', `${path}/pulls/${number}/merge`],
+          ...['-f', 'merge_method=merge', '-f', `sha=${head}`],
+        ).sha
+      } catch (error) {
+        // GitHub answers 405 while another merge is under way.
+        if (!output(error).includes('HTTP 405')) throw error
+        console.log(`GitHub did not merge: ${output(error)}\nTrying again.`)
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000)
+        return
+      }
+      try {
+        fetch('refs/heads/develop')
+        return { commit, base: run('git', ['rev-parse', `${commit}^1`], root) }
+      } catch {
+        return { commit }
+      }
     },
     recheck: (commit) => {
-      fetch('refs/heads/develop')
+      const unknown = `Pull request ${number} is merged, but develop could not be checked. Look at its checks on GitHub.`
+      try {
+        fetch('refs/heads/develop')
+      } catch (error) {
+        throw new Error(`${unknown}\n\n${output(error)}`)
+      }
       try {
         checkMerged(root, commit)
       } catch (error) {
+        if (error instanceof SetupError) throw new Error(`${unknown}\n\n${error.message}`)
         throw new Error(
           `Pull request ${number} is merged, but develop is broken now. Tell the other teams and repair it.\n\n${(error as Error).message}`,
         )
