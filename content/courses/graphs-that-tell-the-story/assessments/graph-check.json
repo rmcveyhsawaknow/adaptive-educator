@@ -1,0 +1,485 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "graph-check",
+  "minutes": 22,
+  "title": "Show what you can do",
+  "summary": "Seventeen questions about picture graphs, bar graphs, how many more, and line plots.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "pictures",
+      "title": "Picture graphs",
+      "domains": ["math.data.scaled-picture-graphs"],
+      "floor": 0.15
+    },
+    {
+      "id": "bars",
+      "title": "Bar graphs",
+      "domains": ["math.data.scaled-bar-graphs"],
+      "floor": 0.15
+    },
+    {
+      "id": "stories",
+      "title": "Questions to a graph",
+      "domains": ["math.data.graph-stories"],
+      "floor": 0.15
+    },
+    {
+      "id": "plots",
+      "title": "Measure and plot",
+      "domains": ["math.data.quarter-inch-plots"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "check-beans",
+      "type": "numeric",
+      "skills": ["math.data.scaled-picture-graphs"],
+      "prompt": "One circle stands for 8 plants. How many **bean** plants are there?",
+      "image": {
+        "src": "media/seeds.svg",
+        "alt": "Picture graph of plants. One circle is 8 plants. Beans: 4 circles. Corn: 2 and a half circles. Squash: 1 and a half circles."
+      },
+      "answer": 32,
+      "unit": "plants",
+      "hints": [
+        {
+          "text": "Read the key. Then count the circles.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 × 8 = 32.",
+      "difficulty": -1.8
+    },
+    {
+      "id": "check-corn",
+      "type": "numeric",
+      "skills": ["math.data.scaled-picture-graphs"],
+      "prompt": "One circle stands for 8 plants. How many **corn** plants are there?",
+      "image": {
+        "src": "media/seeds.svg",
+        "alt": "Picture graph of plants. One circle is 8 plants. Beans: 4 circles. Corn: 2 and a half circles. Squash: 1 and a half circles."
+      },
+      "answer": 20,
+      "unit": "plants",
+      "hints": [
+        {
+          "text": "What is half of 8?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 × 8 = 16, and half of 8 is 4. 16 + 4 = 20.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-key",
+      "type": "choice",
+      "skills": ["math.data.scaled-picture-graphs"],
+      "prompt": "You want to show 40, 60, and 90 cards in a picture graph. Which key gives short rows with only whole and half pictures?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One picture for 1 card",
+          "feedback": "How many pictures would 90 take?"
+        },
+        {
+          "id": "b",
+          "text": "One picture for 7 cards",
+          "feedback": "Does 40 give only whole and half pictures?"
+        },
+        {
+          "id": "c",
+          "text": "One picture for 200 cards",
+          "feedback": "Would there be even one whole picture?"
+        },
+        {
+          "id": "d",
+          "text": "One picture for 20 cards"
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Divide each number by the key.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40 is 2 pictures, 60 is 3, and 90 is 4 and a half.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-parts",
+      "type": "multi",
+      "skills": ["math.data.scaled-picture-graphs"],
+      "prompt": "Which of these does a picture graph need, so that a reader can find the numbers? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a key"
+        },
+        {
+          "id": "b",
+          "text": "a photo",
+          "feedback": "Can you read a number from it?"
+        },
+        {
+          "id": "c",
+          "text": "a name for each row"
+        },
+        {
+          "id": "d",
+          "text": "many colors",
+          "feedback": "Would the graph be wrong in one color?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What do you look at when you read such a graph?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The key tells how much one picture is. The names tell what each row is about.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-tuesday",
+      "type": "numeric",
+      "skills": ["math.data.scaled-bar-graphs"],
+      "prompt": "How many visitors came on **Tuesday**?",
+      "image": {
+        "src": "media/visitors.svg",
+        "alt": "Bar graph of visitors. Lines from 0 to 100 in twenties. Monday at 20, Tuesday between 40 and 60, Friday between 60 and 80, Sunday at 100."
+      },
+      "answer": 50,
+      "unit": "visitors",
+      "hints": [
+        {
+          "text": "Between which two lines does the bar end? What is halfway?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bar ends exactly halfway between 40 and 60. That is 50.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-monday",
+      "type": "numeric",
+      "skills": ["math.data.scaled-bar-graphs"],
+      "prompt": "How many visitors came on **Monday**?",
+      "image": {
+        "src": "media/visitors.svg",
+        "alt": "Bar graph of visitors. Lines from 0 to 100 in twenties. Monday at 20, Tuesday between 40 and 60, Friday between 60 and 80, Sunday at 100."
+      },
+      "answer": 20,
+      "unit": "visitors",
+      "hints": [
+        {
+          "text": "Go from the top of the bar over to the numbers.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bar ends on the line for 20.",
+      "difficulty": -1.8
+    },
+    {
+      "id": "check-scale",
+      "type": "choice",
+      "skills": ["math.data.scaled-bar-graphs"],
+      "prompt": "You want to draw bars for 12, 30, and 45. There is room for 10 lines above 0. Which scale fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lines that jump by 2",
+          "feedback": "How far do 10 lines get you?"
+        },
+        {
+          "id": "b",
+          "text": "Lines that jump by 5"
+        },
+        {
+          "id": "c",
+          "text": "Lines that jump by 50",
+          "feedback": "Could you tell 12 from 30?"
+        },
+        {
+          "id": "d",
+          "text": "Lines that jump by 1",
+          "feedback": "How far do 10 lines get you?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "The largest number has to fit.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10 lines reach 50, so 45 fits, and the bars are easy to tell apart.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-zero",
+      "type": "choice",
+      "skills": ["math.data.scaled-bar-graphs"],
+      "prompt": "A scale starts at 30. The bar for cats shows 40, and the bar for dogs shows 50. What is **wrong** with the picture?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The dog bar looks twice as long, but 50 is not twice 40."
+        },
+        {
+          "id": "b",
+          "text": "The dog bar should be shorter than the cat bar, since dogs are larger.",
+          "feedback": "Which number is larger, 40 or 50?"
+        },
+        {
+          "id": "c",
+          "text": "Bars may not show any numbers above 30.",
+          "feedback": "Is there such a rule?"
+        },
+        {
+          "id": "d",
+          "text": "The two bars have the same length, but they should not.",
+          "feedback": "How far is each number from 30?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How long is each bar if it starts at 30?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If the scale does not start at 0, a small difference can look very large.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-more",
+      "type": "numeric",
+      "skills": ["math.data.graph-stories"],
+      "prompt": "How many **more** striped fish than yellow fish did we see?",
+      "image": {
+        "src": "media/fish.svg",
+        "alt": "Bar graph of fish. Lines from 0 to 50 in tens. Blue between 30 and 40, yellow at 20, striped between 40 and 50."
+      },
+      "answer": 25,
+      "unit": "fish",
+      "hints": [
+        {
+          "text": "Read both bars. Then subtract.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Striped: 45. Yellow: 20. 45 − 20 = 25.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-together",
+      "type": "numeric",
+      "skills": ["math.data.graph-stories"],
+      "prompt": "How many **fewer** striped fish did we see than blue and yellow fish together?",
+      "image": {
+        "src": "media/fish.svg",
+        "alt": "Bar graph of fish. Lines from 0 to 50 in tens. Blue between 30 and 40, yellow at 20, striped between 40 and 50."
+      },
+      "answer": 10,
+      "unit": "fish",
+      "hints": [
+        {
+          "text": "First add blue and yellow.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Blue and yellow: 35 + 20 = 55. 55 − 45 = 10.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-fewer",
+      "type": "numeric",
+      "skills": ["math.data.graph-stories"],
+      "prompt": "A graph shows 50 cats and 35 rabbits. How many **fewer** rabbits are there?",
+      "answer": 15,
+      "unit": "rabbits",
+      "hints": [
+        {
+          "text": "What do you do to compare two numbers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "50 − 35 = 15.",
+      "difficulty": -1.8
+    },
+    {
+      "id": "check-plan",
+      "type": "choice",
+      "skills": ["math.data.graph-stories"],
+      "prompt": "“How many more visitors came on Sunday than on Monday and Tuesday together?” What do you do **first**?",
+      "image": {
+        "src": "media/visitors.svg",
+        "alt": "Bar graph of visitors. Lines from 0 to 100 in twenties. Monday at 20, Tuesday between 40 and 60, Friday between 60 and 80, Sunday at 100."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Take Monday away from Sunday",
+          "feedback": "What does the word “together” belong to?"
+        },
+        {
+          "id": "b",
+          "text": "Add all four days",
+          "feedback": "Does the question ask about Friday?"
+        },
+        {
+          "id": "c",
+          "text": "Add Monday and Tuesday"
+        },
+        {
+          "id": "d",
+          "text": "Find the longest bar",
+          "feedback": "Does that alone tell you how many more?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you have to know before you can compare?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You need Monday and Tuesday together before you can compare them with Sunday.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-ribbons",
+      "type": "numeric",
+      "skills": ["math.data.quarter-inch-plots"],
+      "prompt": "You make a line plot of five ribbons. They are 4, $4\\frac{1}{4}$, $4\\frac{1}{4}$, $4\\frac{3}{4}$, and $4\\frac{1}{4}$ inches long. How many X marks go above $4\\frac{1}{4}$?",
+      "answer": 3,
+      "hints": [
+        {
+          "text": "Make one mark for each ribbon of this length.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Three ribbons have this length, so there are three marks.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-ruler",
+      "type": "choice",
+      "skills": ["math.data.quarter-inch-plots"],
+      "prompt": "How long is the green strip?",
+      "image": {
+        "src": "media/ruler-check.svg",
+        "alt": "A green strip above a ruler. Each inch has four parts. The strip ends at the first mark after 1."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "$1\\frac{1}{4}$ inches"
+        },
+        {
+          "id": "b",
+          "text": "$1\\frac{1}{2}$ inches",
+          "feedback": "Is it the first or the second mark after 1?"
+        },
+        {
+          "id": "c",
+          "text": "$1\\frac{3}{4}$ inches",
+          "feedback": "Count the marks after 1."
+        },
+        {
+          "id": "d",
+          "text": "$2\\frac{1}{4}$ inches",
+          "feedback": "Did it pass the 2?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which number did it pass? How many small parts come after that?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It ends at the first of four parts after 1.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-plot",
+      "type": "numeric",
+      "skills": ["math.data.quarter-inch-plots"],
+      "prompt": "How many noodles are $1\\frac{3}{4}$ inches long?",
+      "image": {
+        "src": "media/worm-plot.svg",
+        "alt": "Line plot of noodles in inches. None at 1, 2 at 1 and one fourth, 1 at 1 and a half, 3 at 1 and three fourths, 2 at 2."
+      },
+      "answer": 3,
+      "unit": "noodles",
+      "hints": [
+        {
+          "text": "Find the length on the line. Count the X marks above it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are 3 X marks above $1\\frac{3}{4}$.",
+      "difficulty": -1.8
+    },
+    {
+      "id": "check-longer",
+      "type": "numeric",
+      "skills": ["math.data.quarter-inch-plots"],
+      "prompt": "How many noodles are **longer** than $1\\frac{1}{2}$ inches?",
+      "image": {
+        "src": "media/worm-plot.svg",
+        "alt": "Line plot of noodles in inches. None at 1, 2 at 1 and one fourth, 1 at 1 and a half, 3 at 1 and three fourths, 2 at 2."
+      },
+      "answer": 5,
+      "unit": "noodles",
+      "hints": [
+        {
+          "text": "Which lengths are on the right of $1\\frac{1}{2}$?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 noodles at $1\\frac{3}{4}$ inches and 2 at 2 inches. 3 + 2 = 5.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-lengths",
+      "type": "order",
+      "skills": ["math.data.quarter-inch-plots"],
+      "prompt": "Put these lengths in order, from the **shortest** to the **longest**.",
+      "entries": [
+        {
+          "id": "one",
+          "text": "$2\\frac{1}{4}$ inches"
+        },
+        {
+          "id": "two",
+          "text": "$2\\frac{1}{2}$ inches"
+        },
+        {
+          "id": "three",
+          "text": "$2\\frac{3}{4}$ inches"
+        },
+        {
+          "id": "four",
+          "text": "$3\\frac{1}{4}$ inches"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Look at the whole number first. Then think of the marks on a ruler.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One quarter is less than one half, and one half is less than three quarters. All three come before 3.",
+      "difficulty": -1.3
+    }
+  ]
+}

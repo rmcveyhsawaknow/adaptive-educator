@@ -1,0 +1,163 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-steps",
+  "title": "Two steps",
+  "summary": "Answer graph questions that take two steps.",
+  "skills": ["math.data.graph-stories"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-more",
+        "type": "numeric",
+        "skills": ["math.data.graph-stories"],
+        "prompt": "A graph shows 45 sunny days and 30 rainy days. How many more sunny days were there?",
+        "answer": 15,
+        "unit": "days",
+        "hints": [
+          {
+            "text": "Which two numbers do you compare?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "45 − 30 = 15.",
+        "difficulty": -1.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One bar is not enough",
+      "body": "“Did more skates and scooters **together** come by than bikes?” asks Luz. One bar is not enough for this."
+    },
+    {
+      "id": "graph",
+      "type": "image",
+      "title": "First, then",
+      "image": {
+        "src": "media/street-bars.svg",
+        "alt": "Bar graph with lines from 0 to 60 in tens. Bikes 60, skates 25, strollers 10, scooters 40."
+      },
+      "body": "Some questions take **two steps**. First: skates and scooters together. 25 + 40 = 65. Then compare with the bikes: 65 − 60 = 5. So 5 more of them came by. We made up the numbers.",
+      "sources": ["ccss-3md"]
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Make a plan",
+      "body": "Before you count, ask: What do I have to know first? Write it down. Then take the second step. In the end, look back: did I answer what was asked?",
+      "sources": ["ccss-3md"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How many fewer strollers than skates and scooters together came by?",
+      "work": ["First: 25 + 40 = 65.", "Then: 65 − 10 = 55."],
+      "answer": "55 fewer strollers"
+    },
+    {
+      "id": "try-two",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "books-two",
+        "type": "numeric",
+        "skills": ["math.data.graph-stories"],
+        "prompt": "How many more books did Luz and Mateo read **together** than Ana?",
+        "image": {
+          "src": "media/books.svg",
+          "alt": "Bar graph of books. Lines from 0 to 50 in tens. Luz ends at 40, Mateo between 20 and 30, Ana between 30 and 40, Sam between 10 and 20."
+        },
+        "answer": 30,
+        "unit": "books",
+        "hints": [
+          {
+            "text": "First find out how many Luz and Mateo read together.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Luz and Mateo: 40 + 25 = 65. Ana: 35. 65 − 35 = 30.",
+        "difficulty": -1.3
+      },
+      "others": [
+        {
+          "id": "books-sum",
+          "type": "numeric",
+          "skills": ["math.data.graph-stories"],
+          "prompt": "Luz read 40 books, and Sam read 15. How many did they read together?",
+          "answer": 55,
+          "unit": "books",
+          "hints": [
+            {
+              "text": "“Together” tells you what to do.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "40 + 15 = 55.",
+          "difficulty": -1.8
+        },
+        {
+          "id": "goal-books",
+          "type": "choice",
+          "skills": ["math.data.graph-stories"],
+          "prompt": "The four children want to read **150** books in all. The graph shows what they have read. How many are still missing?",
+          "image": {
+            "src": "media/books.svg",
+            "alt": "Bar graph of books. Lines from 0 to 50 in tens. Luz ends at 40, Mateo between 20 and 30, Ana between 30 and 40, Sam between 10 and 20."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "35"
+            },
+            {
+              "id": "b",
+              "text": "115",
+              "feedback": "That is how many they have read. How many are missing?"
+            },
+            {
+              "id": "c",
+              "text": "110",
+              "feedback": "Did you take away only Luz’s 40 books? Add all four children first."
+            },
+            {
+              "id": "d",
+              "text": "40",
+              "feedback": "Add the four numbers once more: 40, 25, 35, 15."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "First add all four. Then see how many are missing.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "40 + 25 + 35 + 15 = 115. 150 − 115 = 35.",
+          "difficulty": -0.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Your own question",
+      "problem": "Write a question about the books that takes two steps. Then solve it.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Use *together*, *in all*, or *more than*.", "What do you have to know first?"],
+      "answer": "“How many fewer books did Sam read than Mateo and Ana together? First 25 + 35 = 60. Then 60 − 15 = 45.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Last, you measure things and put them on a line."
+    }
+  ]
+}

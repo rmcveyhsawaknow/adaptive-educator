@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "one-order-too-many",
+  "title": "How many bicycles pile up?",
+  "industry": "retail",
+  "skills": ["practical.logistics.trace-flow"],
+  "scenario": "A shop wants 60 bicycles on the shelf and on the way together. It has 20. Some more are on the way, but they are easy to forget, because nobody can see them. The shop now fills up to 60.",
+  "input": {
+    "ask": "How many are on the way?",
+    "options": [
+      {
+        "label": "0",
+        "result": 40,
+        "familiar": 40,
+        "says": "Nothing is on the way, so both ways order the same."
+      },
+      {
+        "label": "10",
+        "result": 30,
+        "familiar": 40,
+        "says": "Ten too many. The shop can live with that."
+      },
+      {
+        "label": "30",
+        "result": 10,
+        "familiar": 40,
+        "says": "Now the shop orders four times what it needs."
+      },
+      {
+        "label": "40",
+        "result": 0,
+        "familiar": 40,
+        "says": "Nothing has to be ordered. The one that forgets fills the cellar."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Bicycles ordered today",
+    "unit": "bicycles"
+  },
+  "method": {
+    "name": "Count what is coming",
+    "about": "60 − shelf − on the way."
+  },
+  "familiar": {
+    "name": "Look at the shelf",
+    "about": "60 − shelf."
+  },
+  "leavesOut": [
+    "Sales may change in the next weeks.",
+    "A delivery can get lost.",
+    "Some makers deliver only full boxes."
+  ],
+  "numbers": "made-up"
+}
