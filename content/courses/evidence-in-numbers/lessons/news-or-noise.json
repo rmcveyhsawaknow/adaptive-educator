@@ -1,0 +1,345 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "news-or-noise",
+  "title": "News or noise?",
+  "summary": "Use the margin of error, and check a claim from start to end.",
+  "skills": ["social-studies.economics.official-statistics"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-season",
+        "type": "choice",
+        "skills": ["social-studies.economics.official-statistics"],
+        "prompt": "Toy shops hire 30,000 people in November, as in every year. What does the seasonally adjusted number show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a rise of 30,000",
+            "feedback": "The usual pattern is taken out."
+          },
+          {
+            "id": "b",
+            "text": "about no change"
+          },
+          {
+            "id": "c",
+            "text": "a fall of 30,000",
+            "feedback": "The fall comes in January, and it is taken out as well."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is taken out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Hiring was just as usual, so nothing is left as news.",
+        "difficulty": 2.9,
+        "sources": ["bls-note"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A tenth of a point",
+      "body": "“Unemployment climbs from 4.3% to 4.4%!” Someone loses sleep over this, and someone else sells a hundred thousand shares. Did anything happen at all?"
+    },
+    {
+      "id": "margin",
+      "type": "image",
+      "title": "Give or take",
+      "image": {
+        "src": "media/range.svg",
+        "alt": "A number line of thousand jobs. The estimate is +50. The range around it goes from −72 to +172, so it includes 0."
+      },
+      "body": "A survey asks a sample and not everyone. Another sample would give a slightly different answer. The **margin of error** says how much. For the monthly change in US jobs, it is about 122,000 up or down, at a confidence of 90%.\n\nSo for “+50,000”, the likely range is −72,000 to +172,000. Zero is inside. We can’t even be sure that there are more jobs.\n\n*90%* means: if the survey were done many times, about 9 in 10 of such ranges would hold the true number. About 1 in 10 would miss it. And the margin covers only the luck of the sample, not wrong or missing answers.",
+      "sources": ["bls-note"]
+    },
+    {
+      "id": "sept",
+      "type": "text",
+      "title": "Changed little",
+      "body": "And the headline? It is real, from September 2025. For this step from one month to the next, the rate had to move by about 0.21 points to count as a real change. It had moved by 0.12. The office itself wrote that the rate “changed little”. Small steps can still add up: several in the same direction are worth more than one.",
+      "sources": ["bls-sig"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Last year, 12.0% of homes in a county had no car, give or take 0.8. This year, it is 13.5%, give or take 0.6. Is the rise real? (The numbers are made up.)",
+      "work": [
+        "The difference: 13.5 − 12.0 = 1.5.",
+        "The margin for a *difference* is larger than each one: √(0.8² + 0.6²) = √1.00 = 1.0.",
+        "1.5 is larger than 1.0."
+      ],
+      "answer": "Yes, it is more than noise, at the same confidence as the margins. With a rise of only 0.9, you could not have told. The rule holds for two separate samples whose margins have the same confidence.",
+      "sources": ["census-compare"]
+    },
+    {
+      "id": "try-margin",
+      "type": "check",
+      "title": "Is it real?",
+      "item": {
+        "id": "margin-diff",
+        "type": "numeric",
+        "skills": ["social-studies.economics.official-statistics"],
+        "prompt": "City A: 40% ride the bus, give or take 3. City B: 47%, give or take 4. What is the margin of error for the *difference*, in points?",
+        "answer": 5,
+        "unit": "points",
+        "hints": [
+          {
+            "text": "Square both, add them, and take the root.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "√(3² + 4²) = √25 = 5. The difference is 7, so it is more than noise.",
+        "difficulty": 2.9,
+        "sources": ["census-compare"],
+        "mistakes": [
+          {
+            "answer": 7,
+            "feedback": "Do not add the two margins. (7 is also the difference between the cities.)"
+          },
+          {
+            "answer": 1,
+            "feedback": "Do not subtract the margins."
+          },
+          {
+            "answer": 25,
+            "feedback": "Now take the root."
+          },
+          {
+            "answer": 3.5,
+            "feedback": "The margin for a difference is larger than each of the two."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "margin-zero",
+          "type": "choice",
+          "skills": ["social-studies.economics.official-statistics"],
+          "prompt": "A survey says: +20,000 jobs, give or take 60,000. What can you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Jobs grew by 20,000 this month.",
+              "feedback": "This is the best guess, and not a fact."
+            },
+            {
+              "id": "b",
+              "text": "Jobs fell this month.",
+              "feedback": "They may have. But more is possible than that."
+            },
+            {
+              "id": "c",
+              "text": "Jobs may have grown or fallen."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is zero inside the range?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The range goes from −40,000 to +80,000, and zero is inside.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "margin-overlap",
+          "type": "choice",
+          "skills": ["social-studies.economics.official-statistics"],
+          "prompt": "Group A: 50%, give or take 3. Group B: 55%, give or take 3. The ranges, 47 to 53 and 52 to 58, overlap. Is the difference real, by the rule from the example?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes. 5 is more than its margin of about 4.2."
+            },
+            {
+              "id": "b",
+              "text": "No. Ranges that overlap can never be different.",
+              "feedback": "Work out the margin of the difference: √(9 + 9)."
+            },
+            {
+              "id": "c",
+              "text": "No. Both margins add up to 6, and 5 is less.",
+              "feedback": "Margins are not simply added."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Work out √(3² + 3²).",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Overlapping ranges are a quick look, and not a test.",
+          "difficulty": 3.4,
+          "sources": ["census-compare"]
+        }
+      ]
+    },
+    {
+      "id": "try-ninety",
+      "type": "check",
+      "title": "What does 90% promise?",
+      "item": {
+        "id": "ninety-percent",
+        "type": "choice",
+        "skills": ["social-studies.economics.official-statistics"],
+        "prompt": "An office publishes 100 changes a year, each with a range at 90% confidence. The samples are good. About how many of the ranges miss the true number?",
+        "options": [
+          {
+            "id": "a",
+            "text": "none, because the office is careful",
+            "feedback": "Even a perfect survey has the luck of the draw."
+          },
+          {
+            "id": "b",
+            "text": "about 10"
+          },
+          {
+            "id": "c",
+            "text": "about 90",
+            "feedback": "90 of 100 *hold* the true number."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many of 100 hold it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9 in 10 hold it, and 1 in 10 misses it. You don’t know which ones.",
+        "difficulty": 2.9,
+        "sources": ["bls-note"]
+      }
+    },
+    {
+      "id": "large",
+      "type": "text",
+      "title": "Real is not the same as large",
+      "body": "A real difference can still be small. With a very large sample, even 0.1% can be “statistically significant”. That only means that chance alone would seldom give a change this large. Whether it *matters* is another question: ask how large it is, and for whom."
+    },
+    {
+      "id": "routine",
+      "type": "text",
+      "title": "A routine for any claim",
+      "body": "Now you have all the tools to check a claim:\n\n1. Find the official table, and the exact words of what it counts.\n2. Same units? Dollars of which year? Percent or points? Season taken out?\n3. Is the change larger than the noise?\n4. If the claim says “because”: compared with what?\n5. Say what holds, what does not, and what you can’t tell."
+    },
+    {
+      "id": "try-verdict",
+      "type": "check",
+      "title": "Give a fair verdict",
+      "item": {
+        "id": "claim-verdict",
+        "type": "choice",
+        "skills": ["social-studies.economics.official-statistics"],
+        "prompt": "A post says: “Income is at a record, so everyone is better off.” The official table says: the median household income, after inflation, rose by 2.6% in 2025. For a household near the bottom, with only a tenth of households below it, no significant change was found. What is a fair answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The middle rose. That everyone did is not supported."
+          },
+          {
+            "id": "b",
+            "text": "The post is right, because the median went up.",
+            "feedback": "The median tells you about the middle only."
+          },
+          {
+            "id": "c",
+            "text": "The post is made up, because official numbers show no rise.",
+            "feedback": "They do show one, for the middle."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Whom does a median tell you about?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Part of the claim holds, and part does not. Say both.",
+        "difficulty": 2.9,
+        "sources": ["census-income"]
+      },
+      "others": [
+        {
+          "id": "points-claim",
+          "type": "choice",
+          "skills": ["social-studies.economics.official-statistics"],
+          "prompt": "A tax goes from 4% to 6%. One paper writes “up by 2%”, another “up by 50%”. Who is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the first one, since 6 − 4 = 2",
+              "feedback": "4% plus 2% of 4% is 4.08%."
+            },
+            {
+              "id": "b",
+              "text": "neither of them, since both numbers are wrong",
+              "feedback": "One of them has it right."
+            },
+            {
+              "id": "c",
+              "text": "the second one: 2 is half of 4"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is 2% of 4%?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The rise is 2 *points*, and that is 50% of the old rate.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "significant-small",
+          "type": "choice",
+          "skills": ["social-studies.economics.official-statistics"],
+          "prompt": "A study of two million people finds: an app raises savings by \\$0.40 a month. The result is statistically significant. The app costs \\$3 a month. What follows?",
+          "options": [
+            {
+              "id": "a",
+              "text": "People should buy the app, because the effect is proven.",
+              "feedback": "The evidence is strong. But how large is the effect?"
+            },
+            {
+              "id": "b",
+              "text": "The effect is real, but smaller than the price."
+            },
+            {
+              "id": "c",
+              "text": "The study must be wrong, because \\$0.40 is too little.",
+              "feedback": "With two million people, such a small effect can be found."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compare the effect with the cost.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Significant means that chance alone would seldom give this result. It does not mean “worth it”.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next is the lab. Six headlines are waiting for you, and the official numbers are beside them."
+    }
+  ]
+}

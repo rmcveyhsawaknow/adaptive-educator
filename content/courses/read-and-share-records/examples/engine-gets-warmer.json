@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "engine-gets-warmer",
+  "title": "When should someone look at this engine?",
+  "industry": "aerospace",
+  "skills": ["health.records.see-trends"],
+  "scenario": "After each flight, a mechanic writes down how warm an engine got. It gets warmer each time. At 40 degrees more than usual, a red light comes on.",
+  "input": {
+    "ask": "By how much does it rise with each flight?",
+    "options": [
+      {
+        "label": "2 degrees",
+        "result": 3,
+        "familiar": 20,
+        "says": "The rise is slow. There is plenty of time to plan the repair."
+      },
+      {
+        "label": "5 degrees",
+        "result": 3,
+        "familiar": 8,
+        "says": "The light would come on in the middle of a busy week."
+      },
+      {
+        "label": "10 degrees",
+        "result": 3,
+        "familiar": 4,
+        "says": "The pattern shows only a little earlier than the light."
+      },
+      {
+        "label": "20 degrees",
+        "result": 3,
+        "familiar": 2,
+        "says": "This time, the light comes on before three readings are in. Alarms are needed, too."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Flights until someone looks",
+    "unit": "flights",
+    "better": "less"
+  },
+  "method": {
+    "name": "Watch the row of numbers",
+    "about": "Tell someone when three readings in a row have gone up."
+  },
+  "familiar": {
+    "name": "Wait for the red light",
+    "about": "Act when the limit is reached."
+  },
+  "leavesOut": ["Hot weather can also make the numbers rise.", "Three in a row can happen by chance."],
+  "numbers": "made-up"
+}

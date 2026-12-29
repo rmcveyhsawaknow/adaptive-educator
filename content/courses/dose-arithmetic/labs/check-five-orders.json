@@ -1,0 +1,416 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "check-five-orders",
+  "minutes": 28,
+  "title": "Check five orders",
+  "summary": "Work out what five made-up orders should say. Stop the ones that cannot be right, and say why.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["health.dosage.care-units", "health.dosage.by-weight-and-time", "health.dosage.catch-errors"],
+  "difficulty": 2.9,
+  "sources": ["openrn", "rights", "ismp-tenfold"],
+  "goal": "All orders, people and medicines are made up. In this lab, every order gets a second check. Do parts 1 to 3 in order.\n\n- *Order 1.* A child of 16 kg gets 200 mg of Medicine G. Range: 10 to 15 mg/kg for one dose. The liquid has 50 mg in 1 mL.\n- *Order 2.* An adult gets 0.5 mg of Medicine H. Each tablet holds 250 mcg.\n- *Order 3.* A baby of 7 kg gets 14 mg of Medicine J. Range: 0.1 to 0.2 mg/kg for one dose.\n- *Order 4.* 540 mL of fluid run in over 3 hours. The pump is set to 180 mL each hour.\n- *Order 5.* A child gets 165 mg of Medicine K. The order was worked out with 5 mg/kg for one dose and a weight of 33 kg. The slip from the scale says 33 lb.\n\n1. *Work it out.* Set each line to the right number.\n2. *Go or stop.* Put each order on “Ready for the second check” or on “Stop and ask”.\n3. *Say why.* Put one reason on the chart of each order that you stopped. Then put the right next step on its chart.",
+  "materials": [
+    {
+      "id": "l1",
+      "name": "Line “Order 1: highest dose in mg”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 400,
+        "step": 20,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "l1b",
+      "name": "Line “Order 1: amount in mL”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "l2",
+      "name": "Line “Order 2: tablets”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "l3",
+      "name": "Line “Order 3: highest dose in mg”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 3,
+        "step": 0.1,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "l4",
+      "name": "Line “Order 4: mL each hour”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 300,
+        "step": 10,
+        "start": 0,
+        "label-every": 3
+      }
+    },
+    {
+      "id": "l5",
+      "name": "Line “Order 5: weight in kg”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 40,
+        "step": 1,
+        "start": 0,
+        "label-every": 4
+      }
+    },
+    {
+      "id": "l5b",
+      "name": "Line “Order 5: dose in mg”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 200,
+        "step": 5,
+        "start": 0,
+        "label-every": 4
+      }
+    },
+    {
+      "id": "go",
+      "name": "Chart “Ready for the second check”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "halt",
+      "name": "Chart “Stop and ask”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "why3",
+      "name": "Chart “Why stop order 3”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "why5",
+      "name": "Chart “Why stop order 5”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "next",
+      "name": "Chart “What to do with a stopped order”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "o1",
+      "name": "Card “Order 1”",
+      "equipment": "card"
+    },
+    {
+      "id": "o2",
+      "name": "Card “Order 2”",
+      "equipment": "card"
+    },
+    {
+      "id": "o3",
+      "name": "Card “Order 3”",
+      "equipment": "card"
+    },
+    {
+      "id": "o4",
+      "name": "Card “Order 4”",
+      "equipment": "card"
+    },
+    {
+      "id": "o5",
+      "name": "Card “Order 5”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-point",
+      "name": "Card “A decimal place slipped”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-pound",
+      "name": "Card “Pounds were taken for kilograms”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-day",
+      "name": "Card “The dose for a day was given at once”",
+      "equipment": "card"
+    },
+    {
+      "id": "n-call",
+      "name": "Card “Hold it, and call the person who wrote it”",
+      "equipment": "card"
+    },
+    {
+      "id": "n-fix",
+      "name": "Card “Write the right number and go on”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "work",
+      "title": "Work it out",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "s1",
+          "instruction": "Order 1: set the line to the highest dose in the range, in mg.",
+          "action": "set",
+          "target": "l1",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 240
+          },
+          "hint": "Which end of the range is the highest? Multiply it by the weight.",
+          "feedback": "Multiply 15 mg by the weight of 16 kg."
+        },
+        {
+          "id": "s1b",
+          "instruction": "Order 1: set the line to how many mL hold the 200 mg that were ordered.",
+          "action": "set",
+          "target": "l1b",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 4
+          },
+          "hint": "Each mL holds 50 mg.",
+          "feedback": "How many times does 50 mg fit into 200 mg?"
+        },
+        {
+          "id": "s2",
+          "instruction": "Order 2: set the line to the number of tablets.",
+          "action": "set",
+          "target": "l2",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 2
+          },
+          "hint": "The order is in mg and the tablet in mcg. Use one unit for both.",
+          "feedback": "0.5 mg are 500 mcg. How many tablets of 250 mcg is that?"
+        },
+        {
+          "id": "s3",
+          "instruction": "Order 3: set the line to the highest dose in the range, in mg.",
+          "action": "set",
+          "target": "l3",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 1.35,
+            "max": 1.45
+          },
+          "hint": "Multiply the upper end of the range by the weight.",
+          "feedback": "Multiply 0.2 mg by the weight of 7 kg."
+        },
+        {
+          "id": "s4",
+          "instruction": "Order 4: set the line to the mL that have to run in each hour.",
+          "action": "set",
+          "target": "l4",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 180
+          },
+          "hint": "Share the volume among the hours.",
+          "feedback": "Divide 540 mL by 3 hours."
+        },
+        {
+          "id": "s5",
+          "instruction": "Order 5: the scale shows 33 lb. Set the line to the weight in kg.",
+          "action": "set",
+          "target": "l5",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 15
+          },
+          "hint": "One kilogram is 2.2 pounds.",
+          "feedback": "Divide 33 by 2.2."
+        },
+        {
+          "id": "s5b",
+          "instruction": "Order 5: set the line to the dose that fits this child, in mg.",
+          "action": "set",
+          "target": "l5b",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 75
+          },
+          "hint": "Use the weight in kilograms.",
+          "feedback": "Multiply 5 mg by the weight in *kilograms*."
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "title": "Go or stop",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-o1",
+          "instruction": "Is order 1 ready for the second check, or does it have to stop? Put its card on the chart.",
+          "action": "place",
+          "target": "o1",
+          "to": "go",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare what was ordered with what you set on its line.",
+          "feedback": "Look at its line again. Does the order agree with it, or lie in the range?"
+        },
+        {
+          "id": "put-o2",
+          "instruction": "Is order 2 ready for the second check, or does it have to stop? Put its card on the chart.",
+          "action": "place",
+          "target": "o2",
+          "to": "go",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare what was ordered with what you set on its line.",
+          "feedback": "Look at its line again. Does the order agree with it, or lie in the range?"
+        },
+        {
+          "id": "put-o3",
+          "instruction": "Is order 3 ready for the second check, or does it have to stop? Put its card on the chart.",
+          "action": "place",
+          "target": "o3",
+          "to": "halt",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare what was ordered with what you set on its line.",
+          "feedback": "Look at its line again. Does the order agree with it, or lie in the range?"
+        },
+        {
+          "id": "put-o4",
+          "instruction": "Is order 4 ready for the second check, or does it have to stop? Put its card on the chart.",
+          "action": "place",
+          "target": "o4",
+          "to": "go",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare what was ordered with what you set on its line.",
+          "feedback": "Look at its line again. Does the order agree with it, or lie in the range?"
+        },
+        {
+          "id": "put-o5",
+          "instruction": "Is order 5 ready for the second check, or does it have to stop? Put its card on the chart.",
+          "action": "place",
+          "target": "o5",
+          "to": "halt",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare what was ordered with what you set on its line.",
+          "feedback": "Look at its line again. Does the order agree with it, or lie in the range?"
+        }
+      ]
+    },
+    {
+      "id": "reason",
+      "title": "Say why",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "why-3",
+          "instruction": "Why does order 3 have to stop? Put the reason on its chart.",
+          "action": "place",
+          "target": "r-point",
+          "to": "why3",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Divide the 14 mg by the highest dose that you found.",
+          "feedback": "14 mg is exactly ten times the highest dose. What makes a number ten times larger?"
+        },
+        {
+          "id": "why-5",
+          "instruction": "Why does order 5 have to stop? Put the reason on its chart.",
+          "action": "place",
+          "target": "r-pound",
+          "to": "why5",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the unit on the slip with the unit in the order.",
+          "feedback": "The number 33 is the same in both places. What differs?"
+        },
+        {
+          "id": "do-next",
+          "instruction": "What do you do with a stopped order? Put the right step on the chart.",
+          "action": "place",
+          "target": "n-call",
+          "to": "next",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who can say what was meant?",
+          "feedback": "Nobody ordered the number that you would write. Who has to change it?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 28,
+    "passScore": 0.8
+  }
+}

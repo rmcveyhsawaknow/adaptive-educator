@@ -1,0 +1,247 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-ph-that-stands-still",
+  "title": "The pH that stands still",
+  "summary": "Explain how a buffer works, and read a titration curve.",
+  "skills": ["science.chemistry.acids-buffers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-weak",
+        "type": "choice",
+        "skills": ["science.chemistry.acids-buffers"],
+        "prompt": "Acid P has a pKₐ of 3.2, and acid Q has a pKₐ of 7.1. Both have 0.1 mol/L. Which solution has the lower pH?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Q, because 7.1 is the larger number",
+            "feedback": "A large pKₐ means that the acid holds on to its H⁺."
+          },
+          {
+            "id": "b",
+            "text": "Both the same, because both have 0.1 mol/L.",
+            "feedback": "That would be true for two strong acids."
+          },
+          {
+            "id": "c",
+            "text": "P"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which acid gives its H⁺ away more easily?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A small pKₐ means a stronger acid. P gives away more H⁺, so its pH is lower.",
+        "difficulty": 2.9,
+        "sources": ["acids"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "Five steps, or none",
+      "image": {
+        "src": "media/water-or-buffer.svg",
+        "alt": "Two pairs of beakers. Water goes from pH 7.0 to 2.0 with acid. A buffer goes from pH 4.75 to 4.66 with the same acid."
+      },
+      "body": "The same 10 mmol of a strong acid go into one liter of water, and into one liter of another liquid. The water jumps by five steps. The other liquid hardly notices. It is a **buffer**."
+    },
+    {
+      "id": "buffer",
+      "type": "text",
+      "title": "A partner for each attack",
+      "body": "A buffer has *much of both*: a weak acid HA and its conjugate base A⁻. Does H⁺ come in? A⁻ takes it. Does a base come in? HA gives up its H⁺ and stops it. As long as there is enough of both, the pH moves only a little. Here it was 0.10 mol/L of acetic acid and 0.10 mol/L of acetate.",
+      "sources": ["buffers"]
+    },
+    {
+      "id": "hh",
+      "type": "math",
+      "title": "The buffer equation",
+      "tex": "\\text{pH} = \\text{p}K_a + \\log_{10}\\frac{[\\text{A}^-]}{[\\text{HA}]}",
+      "spoken": "pH is p K a plus the logarithm, to the base ten, of the base divided by the acid.",
+      "body": "This is the formula for Kₐ, only written with logarithms. If there is as much A⁻ as HA, the logarithm is 0, and *pH = pKₐ*. A buffer works well within about one step of its pKₐ. The *ratio* sets the pH. The *amounts* set how much it can take.",
+      "sources": ["buffers", "blood"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The buffer has 0.10 mol/L each of acetic acid and acetate (pKₐ 4.75). Now 0.010 mol/L of H⁺ from a strong acid comes in. What is the pH?",
+      "work": [
+        "The acetate takes the H⁺: [A⁻] = 0.10 − 0.010 = 0.090.",
+        "This makes more acid: [HA] = 0.10 + 0.010 = 0.110.",
+        "pH = 4.75 + log(0.090 ÷ 0.110) = 4.75 − 0.09."
+      ],
+      "answer": "pH 4.66.",
+      "sources": ["buffers"]
+    },
+    {
+      "id": "blood",
+      "type": "text",
+      "title": "The buffer in your blood",
+      "body": "Your blood has such a pair: carbon dioxide (with water, it is an acid) and hydrogen carbonate. There are about 24 mmol/L of hydrogen carbonate and 1.2 mmol/L of dissolved carbon dioxide. That is 20 to 1, and the logarithm of 20 is 1.3. The pKₐ is 6.1, so the pH is 6.1 + 1.3 = 7.4. That is more than one step away from the pKₐ. It works because the lungs breathe out the carbon dioxide all the time.",
+      "sources": ["blood"]
+    },
+    {
+      "id": "see-near",
+      "type": "scene",
+      "title": "A titration",
+      "cue": "show",
+      "target": "titration-setup",
+      "model": "titration-setup",
+      "view": "cutaway",
+      "step": "near",
+      "body": "In a **titration**, you add a base of known concentration to an acid until the acid is used up. The base comes from a **burette**, a glass tube with marks. A **pH electrode** measures all the time. Here we are close to the end. The spot under the tip is pink from an **indicator**, a dye that changes its color with the pH. The stirring clears it again.",
+      "sources": ["titration"]
+    },
+    {
+      "id": "curves",
+      "type": "image",
+      "title": "Two curves",
+      "image": {
+        "src": "media/two-curves.svg",
+        "alt": "pH against base added. The strong acid starts at 1 and jumps at 25 mL. The weak acid starts at 2.9, is nearly flat around 4.75 at 12.5 mL, and jumps at 25 mL."
+      },
+      "body": "Both flasks hold 25 mL of an acid with 0.10 mol/L. The lower line is a strong acid. The upper one is acetic acid. Both jump at 25 mL, the **equivalence point**, where the acid is just used up. *Half-way*, at 12.5 mL, half of the acetic acid has become acetate. So pH = pKₐ. Around this point the curve is flat: it is a buffer. At the end only acetate is left, and it is a weak base. So the jump of a weak acid is centered *above* 7.",
+      "sources": ["curves", "indicators"]
+    },
+    {
+      "id": "see-read",
+      "type": "scene",
+      "title": "Read the volume",
+      "cue": "show",
+      "target": "titration-setup",
+      "model": "titration-setup",
+      "view": "transparent",
+      "step": "read",
+      "body": "The tap is shut. Now read the volume of base at the marks. Volume times concentration is the amount of base. If each acid molecule gives one H⁺, there was just as much acid. Choose an indicator that changes *within the jump*. For acetic acid, phenolphthalein fits. It turns pink between about pH 8 and 10.",
+      "sources": ["titration", "indicators"]
+    },
+    {
+      "id": "try-buffer",
+      "type": "check",
+      "title": "Mix a buffer",
+      "item": {
+        "id": "make-buffer",
+        "type": "numeric",
+        "skills": ["science.chemistry.acids-buffers"],
+        "prompt": "You want a buffer from an acid with pKₐ 7.2. It has 0.050 mol/L of HA and 0.10 mol/L of A⁻. What is the pH? (log 2 = 0.30)",
+        "answer": 7.5,
+        "hints": [
+          {
+            "text": "Find the ratio first. The base stands on top.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.10 ÷ 0.050 = 2. pH = 7.2 + 0.30 = 7.5.",
+        "difficulty": 3.4,
+        "sources": ["buffers"],
+        "mistakes": [
+          {
+            "answer": 6.9,
+            "feedback": "The base A⁻ stands on top of the fraction. There is more of it."
+          }
+        ],
+        "tolerance": 0.03
+      },
+      "others": [
+        {
+          "id": "is-it-buffer",
+          "type": "choice",
+          "skills": ["science.chemistry.acids-buffers"],
+          "prompt": "Which mixture is a good buffer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "acetic acid and sodium acetate"
+            },
+            {
+              "id": "b",
+              "text": "hydrochloric acid and sodium chloride",
+              "feedback": "Chloride does not take H⁺ back. Its acid is strong."
+            },
+            {
+              "id": "c",
+              "text": "sodium hydroxide and water",
+              "feedback": "Which part could give H⁺ away when more base comes in?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "You need a *weak* acid and its partner.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It has a weak acid and its conjugate base, and much of both.",
+          "difficulty": 2.9,
+          "sources": ["buffers"]
+        },
+        {
+          "id": "wrong-indicator",
+          "type": "choice",
+          "skills": ["science.chemistry.acids-buffers"],
+          "prompt": "You titrate 25 mL of acetic acid with sodium hydroxide, both with 0.10 mol/L. By mistake, you use methyl orange, which changes from red to yellow between pH 3.1 and 4.4. What goes wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing, as each indicator shows the end.",
+              "feedback": "Look at the curve. Where is the pH between 3.1 and 4.4?"
+            },
+            {
+              "id": "b",
+              "text": "The color changes far too late.",
+              "feedback": "Is pH 4 before or after the jump?"
+            },
+            {
+              "id": "c",
+              "text": "The color changes far too early."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "At which volume does the curve pass pH 4?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The curve passes from pH 3.1 to 4.4 within the first 8 mL. The end is at 25 mL. You would stop much too soon, and find too little acid.",
+          "difficulty": 3.9,
+          "sources": ["curves", "indicators"]
+        }
+      ]
+    },
+    {
+      "id": "safe",
+      "type": "text",
+      "title": "Stay safe",
+      "body": "Acids and bases can burn skin, and above all the eyes. Wear goggles. If something splashes, rinse it at once with plenty of water, and get help. Never mix bleach with an acid, not even with vinegar: this makes chlorine, a poisonous gas.",
+      "sources": ["lye", "chlorine"]
+    },
+    {
+      "id": "used",
+      "type": "text",
+      "title": "Where this is used",
+      "body": "**Water works** add bases so that pipes do not corrode. **Drug makers** buffer many medicines, because some break down at the wrong pH. **Food labs** titrate milk, juice and vinegar every day. *What our simple picture leaves out:* in strong solutions, charged particles hold each other back. Then the real pH differs a little from the calculated one."
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A buffer has 1 mmol of HA and 1 mmol of A⁻. What happens when 5 mmol of a strong acid come in?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab “How sour is the vinegar?”. You find out how much acid is in a bottle."
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-a-chart-holds",
+  "title": "What a chart holds",
+  "summary": "Find a fact in a chart, and tell what was seen from what somebody thinks.",
+  "skills": ["health.records.read-chart"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Ten minutes",
+      "body": "It is 7 in the morning. You take over from the night shift and have 8 people to care for. In front of you are 8 charts, some of them with hundreds of pages. You have ten minutes. Where do you look first?"
+    },
+    {
+      "id": "parts",
+      "type": "image",
+      "title": "The memory of the team",
+      "image": {
+        "src": "media/chart.svg",
+        "alt": "Parts of a chart. Who: name, birthday, allergies. Orders. Medicines: what was given, and when. Readings: temperature, pulse. Notes: what somebody saw or did."
+      },
+      "body": "A chart, on paper or on a screen, is the memory of the team. Each part answers a different question, so ask first *what* you want to know, and then open the part. Check the name and the birthday before you read anything. Two people on a ward can have the same name.",
+      "sources": ["nf-documenting", "first-meeting"]
+    },
+    {
+      "id": "try-where",
+      "type": "check",
+      "title": "Where do you look?",
+      "item": {
+        "id": "which-part",
+        "type": "choice",
+        "skills": ["health.records.read-chart"],
+        "prompt": "You want to know if Mrs. Ong already got her tablet at noon. Where do you look?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in the orders that the doctor has written",
+            "feedback": "They say what she *should* get."
+          },
+          {
+            "id": "b",
+            "text": "in the readings",
+            "feedback": "They show numbers such as the pulse."
+          },
+          {
+            "id": "c",
+            "text": "in the list of medicines given"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Planned or done?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An order says what is planned. Only the list of medicines given shows that it was done.",
+        "difficulty": 2.9,
+        "sources": ["nf-documenting"]
+      },
+      "others": [
+        {
+          "id": "first-look",
+          "type": "choice",
+          "skills": ["health.records.read-chart"],
+          "prompt": "What do you check before you read anything in a chart?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the name and the birthday"
+            },
+            {
+              "id": "b",
+              "text": "the newest reading",
+              "feedback": "Whose reading is it?"
+            },
+            {
+              "id": "c",
+              "text": "the name of the doctor in charge",
+              "feedback": "That does not tell you whose chart it is."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How can two charts be mixed up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The best fact is worth nothing if it belongs to somebody else.",
+          "difficulty": 2.4,
+          "sources": ["first-meeting"]
+        },
+        {
+          "id": "order-not-done",
+          "type": "choice",
+          "skills": ["health.records.read-chart"],
+          "prompt": "The order says: “Weigh every morning.” For today, there is no weight. What do you know now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She was weighed, and her weight has not changed.",
+              "feedback": "Then it would say so."
+            },
+            {
+              "id": "b",
+              "text": "Only that no weight was written down."
+            },
+            {
+              "id": "c",
+              "text": "She has refused to be weighed.",
+              "feedback": "That may be so, but then it should be in the notes."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What can be the reason for an empty field?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A gap is not a fact. Ask the person or the night shift, and then weigh her if nobody did.",
+          "difficulty": 3.4,
+          "sources": ["na-documenting"]
+        }
+      ]
+    },
+    {
+      "id": "facts",
+      "type": "text",
+      "title": "Seen, said, or only thought",
+      "body": "There are two kinds of facts in a chart:\n\n- **Objective**: what anybody can see or measure. “Temperature 38.4 °C.” “Holds the left arm close to the body.”\n- **Subjective**: what the person says about themselves. Write it in their own words, in quotation marks: “My arm feels like it is on fire.” What the family tells you belongs here, too. Then write who said it.\n\nBoth are valuable. Nobody can measure pain, so the person’s words are the best thing you have. What does not belong there is your own judgment: “is just looking for attention.”",
+      "sources": ["na-data", "na-documenting"]
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "Which kind is it?",
+      "item": {
+        "id": "three-kinds",
+        "type": "match",
+        "skills": ["health.records.read-chart"],
+        "prompt": "Which kind of sentence is it? Match them.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "objective",
+            "right": "“Ate half of the breakfast.”"
+          },
+          {
+            "id": "p2",
+            "left": "subjective",
+            "right": "“She says: ‘I am dizzy.’”"
+          },
+          {
+            "id": "p3",
+            "left": "a judgment that does not belong there",
+            "right": "“Is a difficult person.”"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Could a camera record it? Did the person say it? Or is it an opinion?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first can be seen by anyone. The second is what the person says. The third is an opinion about the person.",
+        "difficulty": 2.9,
+        "sources": ["na-data"]
+      },
+      "others": [
+        {
+          "id": "objective-one",
+          "type": "choice",
+          "skills": ["health.records.read-chart"],
+          "prompt": "Which of these is objective?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“I slept badly.”",
+              "feedback": "This is what the person says. Nobody else can check it."
+            },
+            {
+              "id": "b",
+              "text": "“Pulse 84 a minute.”"
+            },
+            {
+              "id": "c",
+              "text": "“She seems to be lazy today.”",
+              "feedback": "This is an opinion."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What could a second person check?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Anyone who counts gets the same number.",
+          "difficulty": 2.4,
+          "sources": ["na-data"]
+        },
+        {
+          "id": "better-note",
+          "type": "choice",
+          "skills": ["health.records.read-chart"],
+          "prompt": "Somebody wrote: “Mr. Fox was aggressive.” Which note helps the team more?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Mr. Fox was very aggressive and rude to everybody.”",
+              "feedback": "That is the same judgment, only louder."
+            },
+            {
+              "id": "b",
+              "text": "“Mr. Fox was in a bad mood.”",
+              "feedback": "This also says what somebody thinks, and not what happened."
+            },
+            {
+              "id": "c",
+              "text": "“Mr. Fox pushed the cup away and said: ‘Not again!’”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What would a camera have shown?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Now everyone can see what happened, and can ask: *what* did he not want again?",
+          "difficulty": 3.4,
+          "sources": ["na-documenting", "na-data"]
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "type": "text",
+      "title": "A clock without a doubt",
+      "body": "Charts often use a clock with 24 hours, without a colon, so that nobody mixes up morning and afternoon. From 1 in the afternoon on, add 12 to the hour:\n\n- 9:24 a.m. is 0924.\n- 1:46 p.m. is 1346.\n- 8:05 p.m. is 2005.\n\nSo *0800* and *2000* are half a day apart, and “8:00” could be either.",
+      "sources": ["na-documenting"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A tablet was given at 2130. The next one may be given 6 hours later at the earliest. It is 2:45 a.m. Is it time?",
+      "work": [
+        "2130 plus 2 hours 30 minutes is midnight.",
+        "6 hours minus 2 hours 30 minutes leaves 3 hours 30 minutes after midnight: 0330.",
+        "2:45 a.m. is 0245."
+      ],
+      "answer": "Not yet. The 6 hours are over at 0330, 45 minutes later. Whether it is given is for the nurse to decide.",
+      "sources": ["na-documenting"]
+    },
+    {
+      "id": "try-clock",
+      "type": "check",
+      "title": "Work with the clock",
+      "item": {
+        "id": "hours-between",
+        "type": "numeric",
+        "skills": ["health.records.read-chart"],
+        "prompt": "The first reading was at 2245, the second at 0415 on the next day. How many hours lie between them?",
+        "answer": 5.5,
+        "unit": "hours",
+        "hints": [
+          {
+            "text": "Go to midnight first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From 2245 to midnight it is 1 hour 15 minutes. Then 4 hours 15 minutes. Together 5 hours 30 minutes, or 5.5 hours.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 18.5,
+            "feedback": "You went from 0415 to 2245 of the same day."
+          },
+          {
+            "answer": 5.3,
+            "feedback": "30 minutes are half an hour, so 0.5."
+          },
+          {
+            "answer": 6.5,
+            "feedback": "From 2245 to midnight it is only 1 hour and 15 minutes."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "pm-to-24",
+          "type": "choice",
+          "skills": ["health.records.read-chart"],
+          "prompt": "A visitor says: “She fell at twenty past four in the afternoon.” What do you write?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0420",
+              "feedback": "That is before sunrise."
+            },
+            {
+              "id": "b",
+              "text": "4:20",
+              "feedback": "Morning or afternoon? The reader can’t tell."
+            },
+            {
+              "id": "c",
+              "text": "1620"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do you add after noon?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 + 12 = 16, so 1620.",
+          "difficulty": 2.4,
+          "sources": ["na-documenting"]
+        },
+        {
+          "id": "eight-hours-later",
+          "type": "numeric",
+          "skills": ["health.records.read-chart"],
+          "prompt": "A bandage has to be changed every 8 hours. The last time was at 1920. When is the next time? Write it as a number, such as 1130.",
+          "answer": 320,
+          "hints": [
+            {
+              "text": "How long is it until midnight?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1920 plus 8 hours is 2720. Take away 2400: 0320.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 2720,
+              "feedback": "The day ends at 2400. Take that away."
+            },
+            {
+              "answer": 1120,
+              "feedback": "You went back by 8 hours."
+            },
+            {
+              "answer": 420,
+              "feedback": "From 1920 to midnight it is 4 hours and 40 minutes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "You can now find a fact. Next, you add one that others can rely on."
+    }
+  ]
+}
