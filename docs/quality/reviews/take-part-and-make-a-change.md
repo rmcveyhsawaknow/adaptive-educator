@@ -1,0 +1,38 @@
+# Review of Take part and make a change
+
+- Verdict: passed
+- Fingerprint: 22dd889b0533e4b5
+- Reviewed: 2026-12-29
+- Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
+- Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages
+- [x] Every answer, wrong option, number and lab range was worked out again
+- [x] Every standard named is taught and tested, and quoted only where its license allows. D2.Civ.3.3-5, D2.Civ.4.3-5, D2.Civ.6.3-5, D2.Civ.13.3-5, D2.Civ.14.3-5, D4.6.3-5, D4.7.3-5, D4.8.3-5
+- [x] Reading level, text length and new words fit the age band. Grade 0.6 to 2.8 by Flesch-Kincaid
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. 3 questions for each skill
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+
+## Found and fixed
+
+| Place                                                          | What was wrong                                                                                                            | Level     | Fixed in                                                                |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------- |
+| Item `check-montgomery` and lesson `how-people-changed-things` | the boycott in Montgomery ended in November 1956. It ended on December 20, 1956, as the cited National Archives page says | Fix first | [#1308](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1308) |
+
+## Not checked
+
+- A script pressed the keys, not a person. In the labs, it went straight to each control instead of tabbing to it.
+- In 3D, the script used the list of things and keys, not a mouse or a finger.
+- No teacher has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+None.

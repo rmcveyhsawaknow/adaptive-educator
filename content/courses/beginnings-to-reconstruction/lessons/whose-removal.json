@@ -1,0 +1,327 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "whose-removal",
+  "title": "“Removal”",
+  "summary": "Weigh two voices on the same event, and tell which one can answer which question.",
+  "skills": ["social-studies.history.weigh-old-sources"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "variant": "we-the-people",
+    "bay": "cotton"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-purpose",
+        "type": "choice",
+        "skills": ["social-studies.history.use-a-source"],
+        "prompt": "Why should you ask for *whom* a text was written?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The writer chooses the words for these readers."
+          },
+          {
+            "id": "b",
+            "text": "Only texts for famous readers are true.",
+            "feedback": "Truth does not depend on this."
+          },
+          {
+            "id": "c",
+            "text": "So that you know how long it is.",
+            "feedback": "This has nothing to do with the readers."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Would you tell a friend and a judge the same story in the same words?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The same person writes to a friend in a different way than to a court.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A quiet word",
+      "body": "In 1830, the law called it “Indian Removal.” It is a quiet word, as if someone moved a chair. Listen to two men who wrote about it. One had the power to do it. The other spoke for people to whom it was done."
+    },
+    {
+      "id": "jackson",
+      "type": "text",
+      "title": "The president",
+      "body": "In December 1830, President **Andrew Jackson** told Congress that his plan “is approaching to a happy consummation” (a happy end). Who, he asked, would prefer “a country covered with forests and ranged by a few thousand savages” to a republic “studded with cities, towns, and prosperous farms”?",
+      "sources": ["jackson"]
+    },
+    {
+      "id": "ross",
+      "type": "scene",
+      "title": "The chief",
+      "cue": "focus",
+      "target": "ross-page",
+      "body": "In September 1836, **John Ross**, the chief of the Cherokee Nation, wrote to Congress: “We are denationalized; we are disfranchised.” (We have lost our nation and our rights.) About the treaty that gave away the land, he wrote: “The instrument in question is not the act of our Nation.”",
+      "sources": ["ross"]
+    },
+    {
+      "id": "weigh",
+      "type": "text",
+      "title": "What can be checked?",
+      "body": "Weigh them. *Both* men wanted something from Congress, so both chose strong words. That two voices disagree does not mean that the truth lies in the middle. Look for facts that others can check.\n\n- Only 300 to 500 Cherokee were at the meeting for the treaty. None of them was an elected leader of the nation. Twenty signed.\n- More than 15,000 Cherokee protested.\n- The Senate agreed to it by a single vote.\n\nThese facts back up Ross. And the Cherokee were not “savages” of the forest: many lived from farming, and their nation had a written constitution. They were not the only ones, either. From 1830 to 1850, the government made about 100,000 Native Americans of many nations go west, through forced treaties or with the army.",
+      "sources": ["trail"]
+    },
+    {
+      "id": "camps",
+      "type": "text",
+      "title": "Those who had to go",
+      "body": "In 1838, soldiers drove the people from their homes into camps, and then west. **Ooloo-Cha**, a widow, said: “The soldiers came and took us from our home.” They could not take along “even a second change of clothes.” Leaders in a camp begged a general not to send them off in the hot months: “If you do we shall die, our wives will die and our children will die.”",
+      "sources": ["removal"]
+    },
+    {
+      "id": "number",
+      "type": "text",
+      "title": "A number with a range",
+      "body": "Nearly 16,000 Cherokee were forced west. How many died? “No one knows,” writes the National Park Service. A doctor who went with them thought of more than 4,000. Other estimates begin at 2,000. When the sources do not agree, give the range and say who counted.\n\nThe Cherokee Nation did not vanish. Today it has more than 355,000 citizens, by the count of a national museum.",
+      "sources": ["trail", "removal"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Whose voice is it?",
+      "problem": "You ask: “What did the Cherokee Nation think of the treaty?” Is the text of the treaty a good source for this?",
+      "work": [
+        "Who made it? Officials of the United States and twenty Cherokee.",
+        "Could the twenty speak for the nation? None of them had been elected to do so.",
+        "What else is there? The letter by Ross and the protest of more than 15,000 people."
+      ],
+      "answer": "No. The treaty shows what these few agreed to. The protest shows much better what the nation thought.",
+      "sources": ["trail"]
+    },
+    {
+      "id": "try-weigh",
+      "type": "check",
+      "title": "What does each source show?",
+      "item": {
+        "id": "weigh-jackson",
+        "type": "choice",
+        "skills": ["social-studies.history.weigh-old-sources"],
+        "prompt": "A student wants to know how Cherokee families lived in 1830. Why is Jackson’s message a weak source for this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It was written in 1830, so it is too old.",
+            "feedback": "It comes from just the right time."
+          },
+          {
+            "id": "b",
+            "text": "Presidents never write any of their own words.",
+            "feedback": "This is not the main problem."
+          },
+          {
+            "id": "c",
+            "text": "He wanted their land and had to defend his plan."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What did Jackson want from Congress?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The word “savages” made removal sound good. In truth, many Cherokee were farmers, and their nation had a written constitution.",
+        "difficulty": 2.0,
+        "sources": ["jackson"]
+      },
+      "others": [
+        {
+          "id": "weigh-back",
+          "type": "choice",
+          "skills": ["social-studies.history.weigh-old-sources"],
+          "prompt": "Which fact backs up what Ross wrote about the treaty?",
+          "options": [
+            {
+              "id": "a",
+              "text": "More than 15,000 Cherokee protested against it."
+            },
+            {
+              "id": "b",
+              "text": "Jackson had spoken about the plan in 1830.",
+              "feedback": "This was years before the treaty."
+            },
+            {
+              "id": "c",
+              "text": "The treaty was written on paper, and it was signed by both sides.",
+              "feedback": "He did not deny this."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which fact tells what many people in the nation thought?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "So many voices show that the few who signed did not speak for the nation.",
+          "difficulty": 1.55,
+          "sources": ["trail"]
+        },
+        {
+          "id": "weigh-both",
+          "type": "choice",
+          "skills": ["social-studies.history.weigh-old-sources"],
+          "prompt": "Someone says: “Ross wanted something from Congress, too. So his letter is worth no more than Jackson’s message.” What is the best answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "That is right. Whoever wants something can’t be trusted at all.",
+              "feedback": "Then hardly any source would be left."
+            },
+            {
+              "id": "b",
+              "text": "Check what each one says against other sources."
+            },
+            {
+              "id": "c",
+              "text": "No. The side that lost is always right.",
+              "feedback": "Losing does not make someone right."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do you do after you have found out what someone wants?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A purpose makes us careful, but it does not settle what is true. Here, the facts that we can check back up Ross.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-fit",
+      "type": "check",
+      "title": "Which source, which number?",
+      "item": {
+        "id": "fit-camp",
+        "type": "choice",
+        "skills": ["social-studies.history.weigh-old-sources"],
+        "prompt": "You ask: “What did people in the camps fear?” Which source fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Jackson’s message to Congress from 1830",
+            "feedback": "It was written years before the camps."
+          },
+          {
+            "id": "b",
+            "text": "a letter from leaders in a camp, June 1838"
+          },
+          {
+            "id": "c",
+            "text": "a painting of the long march west, made in 1942",
+            "feedback": "It was made more than 100 years later."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who was in the camps in 1838?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They were there, and they wrote down what they feared.",
+        "difficulty": 2.0,
+        "sources": ["removal"]
+      },
+      "others": [
+        {
+          "id": "fit-reader",
+          "type": "choice",
+          "skills": ["social-studies.history.weigh-old-sources"],
+          "prompt": "For whom did John Ross write his letter of 1836?",
+          "options": [
+            {
+              "id": "a",
+              "text": "for his own family and his friends at home",
+              "feedback": "He speaks to those who decide."
+            },
+            {
+              "id": "b",
+              "text": "for the readers of a history book",
+              "feedback": "He wanted to stop something at that time."
+            },
+            {
+              "id": "c",
+              "text": "for Congress, which could still stop the treaty"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who had the power to change something?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This explains his tone. He had to move lawmakers who were far away.",
+          "difficulty": 1.55,
+          "sources": ["ross"]
+        },
+        {
+          "id": "fit-deaths",
+          "type": "choice",
+          "skills": ["social-studies.history.weigh-old-sources"],
+          "prompt": "One source says that 2,000 people died, another one says more than 4,000. What is the best way to write about it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Between 2,000 and more than 4,000 people died, by different estimates.”"
+            },
+            {
+              "id": "b",
+              "text": "“Exactly 3,000 people died,” the middle of the two",
+              "feedback": "No source says this. It only looks exact."
+            },
+            {
+              "id": "c",
+              "text": "“Nobody died, because the sources do not agree.”",
+              "feedback": "All of the sources say that many died."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you know for sure, and what not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An honest range tells the reader what is known and how well.",
+          "difficulty": 2.45,
+          "sources": ["trail", "removal"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your answer",
+      "problem": "Which of the two, Jackson or Ross, is the better source for the question “Was the treaty just?” Say why, and what you would still look for. Think first. Then open the answer and compare.",
+      "work": ["What did each man want?", "Which facts can be checked?"],
+      "answer": "One answer: “Neither of them is enough alone, because both wanted to win over Congress. But the facts back up Ross: twenty people signed, none of them had been elected, and more than 15,000 protested. I would still look for words of the twenty who signed. Why did they do it?”",
+      "sources": ["ross", "trail"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the fourth room, one and the same man gives two answers."
+    }
+  ]
+}

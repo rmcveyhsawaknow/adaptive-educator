@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "builders-and-breakers",
+  "title": "Builders and breakers",
+  "summary": "Explain how forces from inside and from outside shape the land and the sea floor.",
+  "skills": ["science.earth.inside-engine"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-convection",
+        "type": "choice",
+        "skills": ["science.earth.inside-engine"],
+        "prompt": "What drives the turning of the mantle?",
+        "options": [
+          {
+            "id": "a",
+            "text": "heat from inside the Earth"
+          },
+          {
+            "id": "b",
+            "text": "the tides that the Moon makes in the sea",
+            "feedback": "They move water, and hardly any rock."
+          },
+          {
+            "id": "c",
+            "text": "the wind",
+            "feedback": "It does not reach the mantle."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What makes some rock less dense than other rock?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Hot rock rises, and cold rock sinks.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A mountain that should be higher",
+      "body": "The Himalayas rise by more than 1 cm a year. If this went on for a million years, they would grow by 10 km. And they began to form 40 to 50 million years ago! But the highest peak is only about 9 km above the sea. Something holds the mountains back. One reason may be that such a high range spreads out under its own weight. Another is that rain, rivers and ice carry rock away.",
+      "sources": ["himalaya", "erosion"]
+    },
+    {
+      "id": "builders",
+      "type": "text",
+      "title": "The builders",
+      "body": "**Builders** get their energy from *inside*, from the heat of the Earth.\n\n- Two continents push together: a *mountain range*.\n- A plate sinks: a *deep trench*, and a row of *volcanoes* above it.\n- Plates move apart, and hot rock from below fills the gap: a *ridge* in the sea, or a long *valley* on land.",
+      "sources": ["plate-motions", "collision", "sinking"]
+    },
+    {
+      "id": "breakers",
+      "type": "text",
+      "title": "The breakers",
+      "body": "**Breakers** get their energy from *outside*, from the Sun, and gravity helps them. The Sun lifts water into the air. Rain, rivers, ice and wind wear rock down and carry it away. The bits settle in valleys and in the sea. There, they build up something new: flat plains, river deltas, and thick layers on the sea floor.",
+      "sources": ["erosion", "sun-water", "deltas"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Up and down",
+      "problem": "A mountain range rises by 5 mm a year. Rain and ice take off 3 mm a year. How much does its height change in one million years?",
+      "work": ["Each year: 5 − 3 = 2 mm.", "In 1,000,000 years: 2,000,000 mm.", "2,000,000 mm = 2,000 m"],
+      "answer": "It gets 2,000 m higher. (These numbers are made up.) If the pushing stops, only the 3 mm are left, and the range shrinks."
+    },
+    {
+      "id": "appalachians",
+      "type": "text",
+      "title": "Old mountains",
+      "body": "This is what happened to the Appalachians in the east of the United States. About 300 million years ago, continents met there. The mountains were probably as high as the Himalayas are now. Then the pushing ended, and the breakers went on. As much as 25 km of rock is gone! Why is anything left? When rock is taken off the top, the light root below floats up a little, like a boat that is being unloaded. So wearing down gets slower and slower.",
+      "sources": ["collision", "smokies"]
+    },
+    {
+      "id": "scales",
+      "type": "image",
+      "title": "Seconds and ages",
+      "image": {
+        "src": "media/speeds.svg",
+        "alt": "Table. Earthquake: seconds to minutes. Landslide: minutes. Ice sheet melts: thousands of years. A mountain range rises: millions. An ocean opens: 100 million."
+      },
+      "body": "The builders and breakers work at very different speeds. An earthquake is over in minutes, but it can shift the ground by meters. Thousands of earthquakes, one after the other, lift a mountain range. *Slow* does not mean *weak*.",
+      "sources": ["himalaya", "plate-motions", "ice-age"]
+    },
+    {
+      "id": "try-height",
+      "type": "check",
+      "title": "Who is faster?",
+      "item": {
+        "id": "net-height",
+        "type": "numeric",
+        "skills": ["science.earth.inside-engine"],
+        "prompt": "A range rises by 7 mm a year, and 4 mm a year are worn off. By how many *meters* does it get higher in one million years? (Made-up numbers.)",
+        "answer": 3000,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "What is the change in one year? 1 mm a year is 1,000 m in a million years.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7 − 4 = 3 mm a year. In a million years, that is 3,000,000 mm, or 3,000 m.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "sort-energy",
+          "type": "choice",
+          "skills": ["science.earth.inside-engine"],
+          "prompt": "Which of these gets its energy from *inside* the Earth?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a river that cuts a valley",
+              "feedback": "The Sun lifted its water, and gravity pulls it down."
+            },
+            {
+              "id": "b",
+              "text": "a glacier that grinds down a mountain",
+              "feedback": "Snow comes from water that the Sun lifted."
+            },
+            {
+              "id": "c",
+              "text": "a volcano that grows out of the sea"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one would go on without the Sun?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Melted rock rises because of the heat inside.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "years-to-flat",
+          "type": "numeric",
+          "skills": ["science.earth.inside-engine"],
+          "prompt": "The pushing has stopped. A range that is 2,400 m high now loses 0.2 mm a year, and floats up by 0.1 mm a year. In how many *million years* is it flat, if nothing changes? (Made-up numbers.)",
+          "answer": 24,
+          "unit": "million years",
+          "hints": [
+            {
+              "text": "How much does the height change in a million years? 1 mm a year is 1,000 m.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It loses 0.2 − 0.1 = 0.1 mm a year, which is 100 m in a million years. 2,400 ÷ 100 = 24.",
+          "difficulty": 2.45,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "It also floats up. Take this away first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-feature",
+      "type": "check",
+      "title": "Read the land",
+      "item": {
+        "id": "row-of-islands",
+        "type": "choice",
+        "skills": ["science.earth.inside-engine"],
+        "prompt": "A map shows a curved row of volcanic islands. Right beside it lies a very deep trench. What happens there?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A plate sinks, and melted rock rises above it."
+          },
+          {
+            "id": "b",
+            "text": "Two plates move apart, and new floor fills the gap.",
+            "feedback": "That makes a ridge."
+          },
+          {
+            "id": "c",
+            "text": "A river carries sand into the sea.",
+            "feedback": "That makes a delta."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which place has both a trench and volcanoes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The trench is where the plate bends down. The volcanoes grow above the sinking part.",
+        "difficulty": 2.0,
+        "sources": ["plate-motions", "sinking"]
+      },
+      "others": [
+        {
+          "id": "fast-to-slow",
+          "type": "order",
+          "skills": ["science.earth.inside-engine"],
+          "prompt": "Put these changes in order, from the *fastest* to the *slowest*.",
+          "entries": [
+            {
+              "id": "slide",
+              "text": "A slope slides down after heavy rain."
+            },
+            {
+              "id": "icesheet",
+              "text": "A large ice sheet melts away."
+            },
+            {
+              "id": "range",
+              "text": "Two continents meet, and a mountain range rises."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which one could you watch in a day? Which one needs plates to move far?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A landslide takes minutes, an ice sheet thousands of years, and a mountain range millions of years.",
+          "difficulty": 1.55,
+          "sources": ["ice-age", "himalaya"]
+        },
+        {
+          "id": "delta-link",
+          "type": "choice",
+          "skills": ["science.earth.inside-engine"],
+          "prompt": "After a mountain range starts to rise quickly, the layers of sand in the sea nearby get much thicker. How are the two connected?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The sea pushes the sand up the mountains.",
+              "feedback": "The sand comes down, and not up."
+            },
+            {
+              "id": "b",
+              "text": "They have nothing to do with each other, because the range is on land and the sand is not.",
+              "feedback": "Rivers connect them."
+            },
+            {
+              "id": "c",
+              "text": "Steeper land wears down faster, and rivers carry more sand to the sea."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where does the sand come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Builders and breakers work together: when land rises, there is more to wear down.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "A place that you know",
+      "problem": "Choose a place that you know: a hill, a valley, a coast or a plain. Who built it, and who is breaking it down? Which one is faster now? Think first. Then open the answer and compare.",
+      "work": ["Where did its rock come from?", "What moves water, ice, sand or soil there?"],
+      "answer": "One answer: “The hill behind our school is old lava, so heat from inside the Earth built it. The volcano has been dead for a long time. Rain and frost break the rock, and the creek carries the bits away. So now, only the breakers are at work, and the hill gets lower very slowly.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "One great builder and breaker is still missing. It is green, it is alive, and it has changed the whole Earth."
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-the-waves-saw",
+  "title": "What the waves saw",
+  "summary": "Use waves and heat to explain what is inside the Earth, and how it moves.",
+  "skills": ["science.earth.inside-engine"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-plates",
+        "type": "choice",
+        "skills": ["science.earth.plate-tectonics"],
+        "prompt": "Which of these is evidence that plates move?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The sea is salty.",
+            "feedback": "This has another cause."
+          },
+          {
+            "id": "b",
+            "text": "The sea floor gets older with its distance from a ridge."
+          },
+          {
+            "id": "c",
+            "text": "Mountains are higher than the sea.",
+            "feedback": "By itself, this does not show any movement."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one shows that something has traveled?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "New floor forms at the ridge and moves away.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A scratch on the skin",
+      "body": "The deepest hole that people have ever drilled is about 12 km deep. The center of the Earth is more than 6,000 km below your feet. So all that we know about the deep Earth comes from signs that reach the surface. The best ones are the waves of earthquakes.",
+      "sources": ["interior"]
+    },
+    {
+      "id": "push",
+      "type": "scene",
+      "title": "Two kinds of waves",
+      "cue": "focus",
+      "target": "inside-the-earth",
+      "model": "inside-the-earth",
+      "view": "cutaway",
+      "step": "push",
+      "body": "This is the Earth, cut open. An earthquake on the left sends out two kinds of waves. **P waves** push and pull. They go through solids *and* liquids. **S waves** shake the rock across their path. They go only through solids. Stations all around the Earth record what arrives.",
+      "sources": ["seismology", "interior"]
+    },
+    {
+      "id": "stop",
+      "type": "scene",
+      "title": "What stops the S waves?",
+      "cue": "focus",
+      "target": "inside-the-earth",
+      "model": "inside-the-earth",
+      "view": "cutaway",
+      "step": "stop",
+      "body": "Now look at the S waves. On the far side of the Earth, no station receives them straight through the core. Something in the middle stops them. So the outer core must be *liquid*. P waves do get through, but they bend at the edge of the core. That leaves a ring where none arrive directly. A larger core would throw a larger shadow. So the shadow tells about the size of the core.",
+      "sources": ["seismology", "shadow"]
+    },
+    {
+      "id": "more-signs",
+      "type": "text",
+      "title": "More signs",
+      "body": "Other signs fit. The Earth is heavier than a ball of surface rock would be, so there must be something much denser inside: iron. The Earth has a magnetic field, and moving liquid metal can make one. And in laboratories, scientists press and heat iron and rock as strongly as deep down. In the innermost part, the pressure is so high that the metal is solid again.",
+      "sources": ["interior", "inner-model"]
+    },
+    {
+      "id": "rise",
+      "type": "scene",
+      "title": "A slow turning",
+      "cue": "focus",
+      "target": "inside-the-earth",
+      "model": "inside-the-earth",
+      "view": "cutaway",
+      "step": "rise",
+      "body": "The deep Earth is hot. About half of the heat comes from radioactive atoms. Much of the rest is probably left over from the time when the Earth formed. Hot rock expands and gets less dense, so it slowly rises. At the top it cools, gets denser, and sinks. This turning is called **convection**. The mantle is almost all solid, and it still flows, very slowly.",
+      "sources": ["forces", "earth-heat"]
+    },
+    {
+      "id": "sink",
+      "type": "scene",
+      "title": "The plate that pulls",
+      "cue": "focus",
+      "target": "inside-the-earth",
+      "model": "inside-the-earth",
+      "view": "cutaway",
+      "step": "sink",
+      "body": "Look at the plate on the left. It is old, cold sea floor. It sinks and *pulls* the rest of the plate along. Many scientists think that this pull is the strongest force on the plates. So matter goes around: rock rises, melts in part at a ridge, becomes sea floor, travels, and sinks again.",
+      "sources": ["forces"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Read one record",
+      "problem": "A station lies on the far side of the Earth, just opposite an earthquake. It records P waves but no direct S waves. What does this tell about the way through?",
+      "work": [
+        "Both kinds of waves started together.",
+        "P waves pass through solids and liquids. S waves pass only through solids.",
+        "Something on the way let P waves through and stopped S waves."
+      ],
+      "answer": "There must be a liquid on the way. This one record does not say how deep the liquid lies or how thick it is. For that, you need many stations at different distances.",
+      "sources": ["seismology"]
+    },
+    {
+      "id": "try-waves",
+      "type": "check",
+      "title": "Look inside a planet",
+      "item": {
+        "id": "no-s",
+        "type": "choice",
+        "skills": ["science.earth.inside-engine"],
+        "prompt": "Imagine a planet that is solid all the way through. What would stations on its far side record after a quake?",
+        "options": [
+          {
+            "id": "a",
+            "text": "no waves of any kind at all",
+            "feedback": "Waves pass through solid rock."
+          },
+          {
+            "id": "b",
+            "text": "P waves only",
+            "feedback": "S waves would get through, too."
+          },
+          {
+            "id": "c",
+            "text": "both P waves and S waves"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which waves can pass through a solid?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Nothing on the way is liquid, so nothing stops the S waves.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "which-stops",
+          "type": "choice",
+          "skills": ["science.earth.inside-engine"],
+          "prompt": "Which waves can’t go through a liquid?",
+          "options": [
+            {
+              "id": "a",
+              "text": "S waves"
+            },
+            {
+              "id": "b",
+              "text": "P waves",
+              "feedback": "They go through solids and liquids."
+            },
+            {
+              "id": "c",
+              "text": "both",
+              "feedback": "P waves reach the far side of the Earth."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which ones are missing behind the core?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A liquid does not pass on a shaking across the path.",
+          "difficulty": 1.55,
+          "sources": ["seismology"]
+        },
+        {
+          "id": "small-core",
+          "type": "choice",
+          "skills": ["science.earth.inside-engine"],
+          "prompt": "Two planets have the same size. On planet 1, S waves reach stations up to 150 degrees away from a quake. On planet 2, they reach only up to 70 degrees. Which planet has the larger liquid core?",
+          "options": [
+            {
+              "id": "a",
+              "text": "planet 1",
+              "feedback": "Its S waves get far, so little stands in their way."
+            },
+            {
+              "id": "b",
+              "text": "planet 2"
+            },
+            {
+              "id": "c",
+              "text": "Both cores have the same size, because the planets do.",
+              "feedback": "The waves tell a different story."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does a larger obstacle do to the shadow behind it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A large core stops more of the paths, so S waves get to fewer places.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-turning",
+      "type": "check",
+      "title": "What keeps it moving?",
+      "item": {
+        "id": "why-rises",
+        "type": "choice",
+        "skills": ["science.earth.inside-engine"],
+        "prompt": "Why does hot rock rise in the mantle?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It expands when it is heated, so it is less dense than the rock around it."
+          },
+          {
+            "id": "b",
+            "text": "It melts completely and runs up through cracks like water.",
+            "feedback": "Most of it stays solid."
+          },
+          {
+            "id": "c",
+            "text": "The magnetic field of the core pulls it up.",
+            "feedback": "Density is the cause."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does heat do to the size of a thing, and so to its density?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Less dense rock rises, and cold, dense rock sinks.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "heat-from",
+          "type": "choice",
+          "skills": ["science.earth.inside-engine"],
+          "prompt": "What keeps the inside of the Earth hot?",
+          "options": [
+            {
+              "id": "a",
+              "text": "sunlight that sinks into the ground",
+              "feedback": "It warms only the top few meters."
+            },
+            {
+              "id": "b",
+              "text": "the lava of volcanoes, which heats the rock from above",
+              "feedback": "Lava carries heat *out*."
+            },
+            {
+              "id": "c",
+              "text": "radioactive atoms, and heat from the time when the Earth formed"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which sources are inside?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Radioactive atoms give about half of the heat. Much of the rest is probably left over from the beginning.",
+          "difficulty": 1.55,
+          "sources": ["earth-heat"]
+        },
+        {
+          "id": "cool-earth",
+          "type": "choice",
+          "skills": ["science.earth.inside-engine"],
+          "prompt": "In a very distant future, the Earth will have lost most of its inner heat. What will probably happen to the plates?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They will move faster, because cold rock is dense.",
+              "feedback": "What sinks must be colder than what is around it. If all is cold, nothing drives the flow."
+            },
+            {
+              "id": "b",
+              "text": "They will slow down and stop."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because the Sun drives the plates.",
+              "feedback": "The heat inside drives them."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What drives the turning of the mantle?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Convection needs a hot inside and a cold outside. Without this difference, the turning ends.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "A pot of soup",
+      "problem": "A pot of thick soup on a stove turns over slowly. Which parts of the Earth fit the stove, the soup and the skin on top? Name one thing that does *not* fit. Think first. Then open the answer and compare.",
+      "work": ["Where is the heat?", "Is the mantle liquid?"],
+      "answer": "One answer: “The hot core is like the stove, the mantle is like the soup, and the plates are like the skin. But soup is liquid, and the mantle is nearly all solid rock that flows very slowly. Also, a part of the Earth’s heat is made inside the mantle itself, by radioactive atoms.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The mantle pushes up mountains. Why, then, are the mountains not 100 km high?"
+    }
+  ]
+}
