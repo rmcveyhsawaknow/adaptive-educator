@@ -595,8 +595,8 @@ describe('steps', () => {
       { id: 'brush', name: 'Wire brush', equipment: 'wire-brush' },
       { id: 'charger', name: 'Battery charger', equipment: 'battery-charger' },
     ]
-    const show = (instruction: string) => {
-      const world = workshop({ bay: 'automotive-bay', materials })
+    const show = (instruction: string, others: typeof materials = []) => {
+      const world = workshop({ bay: 'automotive-bay', materials: [...materials, ...others] })
       const mend: Step = {
         id: 'mend',
         instruction,
@@ -607,7 +607,8 @@ describe('steps', () => {
         find: true,
       }
       const stages = [{ id: 'a', title: 'A', ordered: true, steps: [mend] }]
-      const { session } = start({ ...WELD, materials, hazards: [], stages }, world)
+      const all = [...materials, ...others]
+      const { session } = start({ ...WELD, materials: all, hazards: [], stages }, world)
       const first = world.focus
       session.showMe()
       return { first, focus: world.focus, text: session.feedback?.text }
@@ -619,6 +620,9 @@ describe('steps', () => {
     })
     // A tool that the step names is no secret.
     expect(show('Take the wire brush. Find out what to use it on.').focus).toBe('brush')
+    // With two of a kind, the right one stays a secret.
+    const second = { id: 'old', name: 'Old battery', equipment: 'car-battery' }
+    expect(show('Choose the tool that mends the battery.', [second]).focus).toBe('brush')
   })
 
   describe('with two cards to mark', () => {

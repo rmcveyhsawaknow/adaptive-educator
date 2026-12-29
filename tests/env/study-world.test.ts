@@ -240,4 +240,7 @@ it('takes the place of a tool with the same id, so that the room still opens', a
   const model = { ...study.model, id: 'pencil' }
   const world = await openWorld(ROOMS.workshop!, { study: { ...study, id: 'pencil', model } })
   expect(world.things.filter(({ id }) => id === 'pencil')).toMatchObject([{ equipment: 'study-model' }])
+  // What a lab brings is never lost without a word.
+  const wrench = { id: 'engine-piston', name: 'Wrench', equipment: 'lug-wrench' }
+  await expect(open('workshop', [wrench])).rejects.toThrow('used twice')
 })

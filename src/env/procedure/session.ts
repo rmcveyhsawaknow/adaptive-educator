@@ -316,8 +316,15 @@ export class ProcedureSession {
    */
   #isToolSought({ action, find, with: tool, target, instruction }: Step): boolean {
     if (!find || !tool || action === 'mark' || this.#names(instruction, tool)) return false
+    // With two batteries, saying which one would give that away.
+    const { equipment } = this.#world!.thing(this.#checks!.units(target)[0] ?? target)
+    if (this.procedure.materials.some((one) => one.id !== target && one.equipment === equipment))
+      return false
     const kind = this.#nameOf(target).split(' ').at(-1)!.toLowerCase()
-    return instruction.toLowerCase().includes(kind)
+    return instruction
+      .toLowerCase()
+      .split(/[^\p{L}\p{N}-]+/u)
+      .includes(kind)
   }
 
   /** What the learner needs for the open step. Nothing when they have to find it themselves. */
