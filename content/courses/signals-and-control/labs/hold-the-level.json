@@ -1,0 +1,423 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "hold-the-level",
+  "minutes": 35,
+  "title": "Hold the level",
+  "summary": "Hold the level of a tank with two cards, then with a gain, and then with a controller that you tune.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["engineering.electrical.feedback", "engineering.electrical.tune-controller"],
+  "difficulty": 3.3,
+  "sources": ["fbs", "pid"],
+  "goal": "You hold the level of the tank in the control bay at 50 cm. Its outlet is always open, and halfway through each trial someone opens a second tap. The offset is what is left *before* that. Do parts 1 to 4 in order. Leave the derivative setting at 0.\n\n1. *On and off.* Set the target to 50 cm. Card 1 runs the pump at 100% below 45 cm. Card 2 stops it above 55 cm. Put both on the tank, let the rules control it, and start the trial. Read the swing with the data logger.\n2. *Only a gain.* Let the settings control the tank. Set the gain to 4, and read the offset. Before you double the gain, set on the number line how many centimeters below the target the level will settle then. Set the gain to 8, and read the offset again.\n3. *Add memory.* Set the integral setting to 0.5, and read the offset. Then try 1, and read the overshoot.\n4. *Your own tuning.* Go back to an integral setting of 0.5. Find a gain between 5 and 15 at which the level settles within 40 s, and goes no more than 1 cm past the target. Read both with the data logger.",
+  "materials": [
+    {
+      "id": "logger",
+      "name": "Data logger",
+      "equipment": "data-logger"
+    },
+    {
+      "id": "tank",
+      "name": "Tank with a controller",
+      "equipment": "tank-rig"
+    },
+    {
+      "id": "card-low",
+      "name": "Rule card 1",
+      "equipment": "rule-card"
+    },
+    {
+      "id": "card-high",
+      "name": "Rule card 2",
+      "equipment": "rule-card"
+    },
+    {
+      "id": "offset-line",
+      "name": "Line for the offset that you expect, in cm",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 20,
+        "step": 0.5,
+        "start": 0,
+        "label-every": 4
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "switching",
+      "title": "On and off",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "target-50",
+          "instruction": "Set the target level of the tank to 50 cm.",
+          "action": "set",
+          "target": "tank",
+          "check": {
+            "type": "range",
+            "property": "setpoint",
+            "min": 50,
+            "max": 50
+          },
+          "hint": "It is a setting of the tank.",
+          "feedback": "The target must be 50 cm."
+        },
+        {
+          "id": "low-level",
+          "instruction": "Card 1 starts the pump when the level is low. Set its level to 45 cm.",
+          "action": "set",
+          "target": "card-low",
+          "check": {
+            "type": "range",
+            "property": "level",
+            "min": 45,
+            "max": 45
+          },
+          "hint": "The level is a setting of the card.",
+          "feedback": "Card 1 must act below 45 cm."
+        },
+        {
+          "id": "low-pump",
+          "instruction": "Let card 1 set the pump to 100%.",
+          "action": "set",
+          "target": "card-low",
+          "check": {
+            "type": "range",
+            "property": "pump",
+            "min": 100,
+            "max": 100
+          },
+          "hint": "The pump is a setting of the card.",
+          "feedback": "Card 1 must give 100%."
+        },
+        {
+          "id": "put-low",
+          "instruction": "Put card 1 on the tank.",
+          "action": "place",
+          "target": "card-low",
+          "to": "tank",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The tank holds the cards for its controller.",
+          "feedback": "The card belongs on the tank."
+        },
+        {
+          "id": "high-side",
+          "instruction": "Card 2 stops the pump when the level is high. Let it act when the level is *above* its number.",
+          "action": "set",
+          "target": "card-high",
+          "check": {
+            "type": "equals",
+            "property": "when",
+            "value": "above"
+          },
+          "hint": "The side is a setting of the card.",
+          "feedback": "Choose “above”."
+        },
+        {
+          "id": "high-level",
+          "instruction": "Set the level of card 2 to 55 cm. Its pump setting is 0% already.",
+          "action": "set",
+          "target": "card-high",
+          "check": {
+            "type": "range",
+            "property": "level",
+            "min": 55,
+            "max": 55
+          },
+          "hint": "The level is a setting of the card.",
+          "feedback": "Card 2 must act above 55 cm."
+        },
+        {
+          "id": "put-high",
+          "instruction": "Put card 2 on the tank.",
+          "action": "place",
+          "target": "card-high",
+          "to": "tank",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The tank holds the cards for its controller.",
+          "feedback": "The card belongs on the tank."
+        },
+        {
+          "id": "use-rules",
+          "instruction": "Let the rules control the tank.",
+          "action": "set",
+          "target": "tank",
+          "check": {
+            "type": "equals",
+            "property": "controlled-by",
+            "value": "rules"
+          },
+          "hint": "The control is a setting of the tank.",
+          "feedback": "Choose “rules”."
+        },
+        {
+          "id": "start-trial",
+          "instruction": "Start the trial, and watch the level.",
+          "action": "switch-on",
+          "target": "tank",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The trial is a switch of the tank."
+        },
+        {
+          "id": "read-swing",
+          "instruction": "Read the tank with the data logger. Note how far the level swings.",
+          "action": "measure",
+          "target": "tank",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "swing",
+            "min": 14,
+            "max": 18
+          },
+          "hint": "Take the data logger to it.",
+          "feedback": "It must swing by about 16 cm. Check both cards: below 45 cm 100%, above 55 cm 0%."
+        }
+      ]
+    },
+    {
+      "id": "gain-stage",
+      "title": "Only a gain",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "use-settings",
+          "instruction": "Let the settings control the tank, instead of the cards.",
+          "action": "set",
+          "target": "tank",
+          "check": {
+            "type": "equals",
+            "property": "controlled-by",
+            "value": "settings"
+          },
+          "hint": "The control is a setting of the tank.",
+          "feedback": "Choose “settings”."
+        },
+        {
+          "id": "gain-4",
+          "instruction": "Set the gain to 4% for each centimeter.",
+          "action": "set",
+          "target": "tank",
+          "check": {
+            "type": "range",
+            "property": "gain",
+            "min": 4,
+            "max": 4
+          },
+          "hint": "It is a setting of the tank.",
+          "feedback": "The gain must be 4."
+        },
+        {
+          "id": "read-4",
+          "instruction": "Read the tank. Note the offset: how far below the target the level settles before the second tap opens.",
+          "action": "measure",
+          "target": "tank",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "offset",
+            "min": -9,
+            "max": -8
+          },
+          "hint": "Take the data logger to it.",
+          "feedback": "It must settle 8.5 cm below. Check: gain 4, integral 0, derivative 0."
+        },
+        {
+          "id": "say-8",
+          "instruction": "You will double the gain. How many centimeters below the target will the level settle then? Set it on the number line.",
+          "action": "set",
+          "target": "offset-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 4.0,
+            "max": 5.0
+          },
+          "hint": "Twice the gain leaves about half the offset.",
+          "feedback": "Half of 8.5 is about 4.3. Anything from 4 to 5 is a good guess."
+        },
+        {
+          "id": "gain-8",
+          "instruction": "Now set the gain to 8.",
+          "action": "set",
+          "target": "tank",
+          "check": {
+            "type": "range",
+            "property": "gain",
+            "min": 8,
+            "max": 8
+          },
+          "hint": "It is a setting of the tank.",
+          "feedback": "The gain must be 8."
+        },
+        {
+          "id": "read-8",
+          "instruction": "Read the tank again. Was your guess close?",
+          "action": "measure",
+          "target": "tank",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "offset",
+            "min": -5,
+            "max": -4
+          },
+          "hint": "Take the data logger to it.",
+          "feedback": "It must settle 4.5 cm below. Check: gain 8, integral 0, derivative 0."
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "Add memory",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "integral-half",
+          "instruction": "Set the integral setting to 0.5.",
+          "action": "set",
+          "target": "tank",
+          "check": {
+            "type": "range",
+            "property": "integral",
+            "min": 0.5,
+            "max": 0.5
+          },
+          "hint": "It is a setting of the tank.",
+          "feedback": "The integral setting must be 0.5."
+        },
+        {
+          "id": "read-memory",
+          "instruction": "Read the tank. What is left of the offset?",
+          "action": "measure",
+          "target": "tank",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "offset",
+            "min": -0.2,
+            "max": 0.2
+          },
+          "hint": "Take the data logger to it.",
+          "feedback": "The offset must be gone. Check: gain 8, integral 0.5, derivative 0."
+        },
+        {
+          "id": "integral-one",
+          "instruction": "Would more be better? Set the integral setting to 1.",
+          "action": "set",
+          "target": "tank",
+          "check": {
+            "type": "range",
+            "property": "integral",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "It is a setting of the tank.",
+          "feedback": "The integral setting must be 1."
+        },
+        {
+          "id": "read-too-much",
+          "instruction": "Read the tank. Note how far the level goes past the target.",
+          "action": "measure",
+          "target": "tank",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "overshoot",
+            "min": 4.5,
+            "max": 5.5
+          },
+          "hint": "Take the data logger to it.",
+          "feedback": "It must go 4.9 cm past. Check: gain 8, integral 1, derivative 0."
+        }
+      ]
+    },
+    {
+      "id": "tune",
+      "title": "Your own tuning",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "back-half",
+          "instruction": "Go back to an integral setting of 0.5.",
+          "action": "set",
+          "target": "tank",
+          "check": {
+            "type": "range",
+            "property": "integral",
+            "min": 0.5,
+            "max": 0.5
+          },
+          "hint": "It is a setting of the tank.",
+          "feedback": "The integral setting must be 0.5."
+        },
+        {
+          "id": "own-gain",
+          "instruction": "Find a gain between 5 and 15 at which the level settles within 40 s, and goes no more than 1 cm past the target.",
+          "action": "set",
+          "target": "tank",
+          "check": {
+            "type": "range",
+            "property": "gain",
+            "min": 9,
+            "max": 11
+          },
+          "hint": "The page of the tank tells both. Try 6 and 14 and compare them. Then try between them.",
+          "feedback": "With a lower gain it goes too far past. With a higher one it sinks back below the target once more, and settles later."
+        },
+        {
+          "id": "read-settle",
+          "instruction": "Read the tank. Note the time to settle.",
+          "action": "measure",
+          "target": "tank",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "settling-time",
+            "min": 20,
+            "max": 40
+          },
+          "hint": "Take the data logger to it.",
+          "feedback": "It must settle within 40 s. Check: integral 0.5, derivative 0, and your gain."
+        },
+        {
+          "id": "read-shoot",
+          "instruction": "Read the tank once more. Note how far it goes past the target.",
+          "action": "measure",
+          "target": "tank",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "overshoot",
+            "min": 0,
+            "max": 1.04
+          },
+          "hint": "Take the data logger to it.",
+          "feedback": "It may go 1 cm past at most. Raise the gain a little: next to an integral setting, a bit more gain calms the level, up to a point."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 35,
+    "passScore": 0.7
+  }
+}

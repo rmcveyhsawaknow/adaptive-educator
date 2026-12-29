@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-paint-oven",
+  "title": "How strongly should the oven answer?",
+  "industry": "manufacturing",
+  "skills": ["engineering.electrical.feedback"],
+  "scenario": "An oven dries the paint on car doors. It must run at 40% of its power to hold the temperature. The controller has only a gain. The paint gets dull if the oven is more than 5 °C too cold.",
+  "input": {
+    "ask": "Which gain do you set?",
+    "options": [
+      {
+        "label": "4% for each degree",
+        "result": 10,
+        "familiar": 0,
+        "says": "The oven settles far too low, and the paint gets dull."
+      },
+      {
+        "label": "10% for each degree",
+        "result": 4,
+        "familiar": 0,
+        "says": "The paint is fine, though the oven never reaches its target."
+      },
+      {
+        "label": "20% for each degree",
+        "result": 2,
+        "familiar": 0,
+        "says": "It comes closest, but a late sensor could now make it swing."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "How far below the target to expect the oven",
+    "unit": "°C"
+  },
+  "method": {
+    "name": "Ask what holds it there",
+    "about": "At rest, the error alone must give the power that the oven needs."
+  },
+  "familiar": {
+    "name": "Trust the target",
+    "about": "A controller holds what you set."
+  },
+  "leavesOut": [
+    "An integral part would remove what is left.",
+    "Cold doors that come in are a disturbance.",
+    "A higher gain is safe only if the sensor is quick."
+  ],
+  "numbers": "made-up"
+}
