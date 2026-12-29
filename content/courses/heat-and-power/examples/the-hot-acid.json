@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-hot-acid",
+  "title": "Which cooler do you order?",
+  "industry": "chemicals-materials",
+  "skills": ["engineering.mechanical.heat-exchangers"],
+  "scenario": "A chemical plant must take 900 kW out of hot acid. Clean, the cooler has a U of 1,000 W for each square meter and kelvin. The mean difference is 30 K. Within a year, crusts lower U to 750.",
+  "input": {
+    "ask": "Which area do you order?",
+    "options": [
+      {
+        "label": "30 m²",
+        "result": 675,
+        "familiar": 900,
+        "says": "It works well at first. Before the cleaning, the acid stays too hot."
+      },
+      {
+        "label": "40 m²",
+        "result": 900,
+        "familiar": 1200,
+        "says": "It does the job, even just before the cleaning."
+      },
+      {
+        "label": "60 m²",
+        "result": 1350,
+        "familiar": 1800,
+        "says": "It does the job, but costs far more than it has to."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Heat to expect after a year",
+    "unit": "kW"
+  },
+  "method": {
+    "name": "Size it for the dirty state",
+    "about": "U falls as crusts grow, so the area must make up for it."
+  },
+  "familiar": {
+    "name": "Size it for the new state",
+    "about": "The data sheet of the clean cooler says that it is enough."
+  },
+  "leavesOut": [
+    "Acid also eats metal, so the tubes need a material that stands up to it.",
+    "Too large a cooler makes the flow slow, and crusts grow faster.",
+    "Cleaning more often is another way.",
+    "If more heat gets through, the acid cools further, and the mean difference falls."
+  ],
+  "numbers": "made-up"
+}
