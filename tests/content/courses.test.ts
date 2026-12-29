@@ -1368,6 +1368,53 @@ describe('the lab of My place', () => {
   })
 })
 
+describe('the clues of the town map', () => {
+  it.each([
+    ['shop', 'down', 1, 3],
+    ['shop', 'down', 2, 3],
+    ['school', 'across', 1, 3],
+    ['school', 'across', 2, 3],
+    ['park', 'down', 2, 1],
+    ['house', 'across', 2, 1],
+  ] as const)('does not end with the %s at %s %i', async (piece, setting, wrong, right) => {
+    const { session, world, upTo, act } = await startLab('my-place', 'map-a-town')
+    upTo('look-map')
+    expect(world.value(piece, setting)).toBe(right)
+    world.set(piece, setting, wrong)
+    act('town', 'inspect')
+    expect(session.result).toBeFalsy()
+    world.set(piece, setting, right)
+    act('town', 'inspect')
+    expect(session.result).toBeTruthy()
+  })
+})
+
+describe('the lab of How long, what time, how much', () => {
+  it.each([
+    ['clock', 'minute', 40, 25, 'set-minutes'],
+    ['clock', 'hour', 3, 8, 'set-hour'],
+    ['line', 'at', 7, 5, 'how-much-longer'],
+  ] as const)('does not end with the %s at %s %i', async (thing, setting, wrong, right, step) => {
+    const { session, world, upTo, attempt } = await startLab('how-long-what-time', 'measure-and-pay')
+    upTo('pay-penny')
+    world.set(thing, setting, wrong)
+    attempt('pay-penny')
+    expect(session.result).toBeFalsy()
+    expect(session.isDone(step)).toBe(false)
+    world.set(thing, setting, right)
+    session.check()
+    expect(session.result).toBeTruthy()
+  })
+
+  it('looks at the minutes again when they are moved before the hour is set', async () => {
+    const { session, world, upTo, attempt } = await startLab('how-long-what-time', 'measure-and-pay')
+    upTo('set-hour')
+    world.set('clock', 'minute', 40)
+    for (const id of ['set-hour', 'pay-quarter', 'pay-dime', 'pay-nickel', 'pay-penny']) attempt(id)
+    expect(session.result).toBeFalsy()
+  })
+})
+
 describe('the lab of Tens and ones', () => {
   it('does not end with a block too many on the first mat', async () => {
     const { session, world, upTo, attempt, act } = await startLab('tens-and-ones', 'build-numbers')
