@@ -1369,6 +1369,18 @@ describe('the lab of Proportions at work', () => {
     drawCorners(world, 'graph', CORNERS['draw-area']!)
     session.check()
     expect(session.isDone('draw-walls')).toBe(true)
+    // Both numbers must fit at the same time: a square of 6 by 6 has the right distance around, too.
+    drawCorners(world, 'graph', [
+      [0, 0],
+      [6, 0],
+      [6, 6],
+      [0, 6],
+    ])
+    act('graph', 'inspect')
+    expect(session.isDone('draw-ready')).toBe(false)
+    drawCorners(world, 'graph', CORNERS['draw-area']!)
+    act('graph', 'inspect')
+    expect(session.isDone('draw-ready')).toBe(true)
     for (const id of ['floor-area', 'floor-full', 'floor-price']) attempt(id)
     act('buy', 'place', 'paint-b')
     expect(session.feedback).toMatchObject({ kind: 'miss' })
@@ -2096,6 +2108,65 @@ describe('labs that look at the result after a setting', () => {
 })
 
 describe('the labs that the evaluation of grades 6 to 8 played', () => {
+  it('lets a learner solve the balances in another order', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('letters-for-numbers', 'garden-shop')
+    const set = (pan: string, property: string, value: number) => {
+      world.set(pan, property, value)
+      session.check()
+    }
+    upTo('left-ones')
+    // Halves the right side before the left, and stops at 6 ones on the way.
+    set('first', 'left-ones', 0)
+    set('first', 'right-ones', 6)
+    expect(session.isDone('right-ones')).toBe(false)
+    expect(session.feedback?.text).toMatch(/kept only half/)
+    set('first', 'right-ones', 3)
+    expect(session.isDone('right-ones')).toBe(true)
+    set('first', 'left-bags', 1)
+    act('first', 'inspect')
+    expect(session.isDone('see-one')).toBe(true)
+    attempt('bag-one')
+    // Takes the ones away first, and divides after that.
+    world.set('second', 'left-ones', 0)
+    world.set('second', 'right-ones', 6)
+    session.check()
+    set('second', 'right-ones', 2)
+    set('second', 'left-bags', 1)
+    act('second', 'inspect')
+    expect(session.isDone('see-two')).toBe(true)
+  })
+
+  it('does not confirm a trend line that all dots lie below', async () => {
+    const { session, world, upTo } = await startLab('data-and-chance', 'the-fish-count')
+    upTo('trend-slope')
+    world.set('graph', 'slope', 2.5)
+    session.check()
+    expect(session.isDone('trend-slope')).toBe(false)
+    world.set('graph', 'slope', 2)
+    session.check()
+    world.set('graph', 'start', 5)
+    session.check()
+    expect(session.isDone('trend-start')).toBe(false)
+    world.set('graph', 'start', 3)
+    session.check()
+    expect(session.isDone('trend-start')).toBe(true)
+  })
+
+  it('knows a frame with other sides from the right one', async () => {
+    const { session, world, upTo } = await startLab('move-turn-measure', 'survey-the-lake')
+    upTo('frame-draw')
+    drawCorners(world, 'frame', [
+      [0, 0],
+      [6, 0],
+      [2, 4],
+    ])
+    session.check()
+    expect(session.isDone('frame-draw')).toBe(false)
+    drawCorners(world, 'frame', CORNERS['frame-draw']!)
+    session.check()
+    expect(session.isDone('frame-draw')).toBe(true)
+  })
+
   it('sends a message only over the right cables and to the right server', async () => {
     const { session, world, upTo, attempt } = await startLab(
       'safe-and-connected',

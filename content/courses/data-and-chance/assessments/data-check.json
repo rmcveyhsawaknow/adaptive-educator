@@ -398,34 +398,38 @@
     },
     {
       "id": "check-scale",
-      "type": "choice",
+      "type": "multi",
       "skills": ["math.data.probability"],
-      "prompt": "Which number **cannot** be a probability?",
+      "prompt": "Which of these numbers can be a probability? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "0",
-          "feedback": "That is the probability of something impossible."
+          "text": "0"
         },
         {
           "id": "b",
-          "text": "0.03",
-          "feedback": "That is the probability of something very unlikely."
+          "text": "0.03"
         },
         {
           "id": "c",
-          "text": "1.2"
+          "text": "1.2",
+          "feedback": "That is more than 1. Nothing is more than sure."
+        },
+        {
+          "id": "d",
+          "text": "−0.5",
+          "feedback": "A probability is never below 0."
         }
       ],
-      "answer": "c",
       "hints": [
         {
-          "text": "What is the probability of something certain?",
+          "text": "What are the smallest and the largest probability?",
           "cost": 0.25
         }
       ],
-      "explanation": "A probability lies between 0 and 1.",
-      "difficulty": 0.45
+      "explanation": "A probability lies between 0 and 1. 0 means impossible, and 1 means sure.",
+      "difficulty": 0.45,
+      "answers": ["a", "b"]
     },
     {
       "id": "check-wheel",
@@ -1144,6 +1148,92 @@
       ],
       "explanation": "The long tail pulls the mean, but hardly the median.",
       "difficulty": 0.85
+    },
+    {
+      "id": "check-make-histogram",
+      "type": "numeric",
+      "skills": ["math.data.summarize-data"],
+      "prompt": "You make a histogram of these numbers: 3, 12, 7, 14, 18, 9, 11, 15, 6, 13. The groups are 0 to 4, 5 to 9, 10 to 14 and 15 to 19. How high is the bar for 10 to 14?",
+      "answer": 4,
+      "hints": [
+        {
+          "text": "Which numbers of the list belong into this group?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12, 14, 11 and 13 are in this group, so the bar goes up to 4.",
+      "difficulty": 0.55,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "Go through the list once more. That is the bar for 5 to 9."
+        },
+        {
+          "answer": 2,
+          "feedback": "That is the bar for 15 to 19."
+        },
+        {
+          "answer": 50,
+          "feedback": "You added the numbers. The bar shows how *many* there are."
+        }
+      ]
+    },
+    {
+      "id": "check-plot-dot",
+      "type": "choice",
+      "skills": ["math.data.scatter-plots"],
+      "prompt": "You make a scatter plot of trees. The age in years goes across, and the height in meters goes up. A tree is 9 years old and 4 meters high. Where is its dot?",
+      "options": [
+        {
+          "id": "a",
+          "text": "at (4, 9)",
+          "feedback": "That is a tree of 4 years, 9 meters high."
+        },
+        {
+          "id": "b",
+          "text": "at (9, 4)"
+        },
+        {
+          "id": "c",
+          "text": "at (13, 0)",
+          "feedback": "Do not add. A dot has two numbers."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What goes across?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Go 9 across for the age, and 4 up for the height.",
+      "difficulty": 0.8
+    }
+  ],
+  "parts": [
+    {
+      "id": "summarize-data",
+      "title": "Describe data",
+      "domains": ["math.data.summarize-data"],
+      "floor": 0.15
+    },
+    {
+      "id": "sampling",
+      "title": "Samples",
+      "domains": ["math.data.sampling"],
+      "floor": 0.15
+    },
+    {
+      "id": "probability",
+      "title": "Chance",
+      "domains": ["math.data.probability"],
+      "floor": 0.15
+    },
+    {
+      "id": "scatter-plots",
+      "title": "What goes together",
+      "domains": ["math.data.scatter-plots"],
+      "floor": 0.15
     }
   ]
 }

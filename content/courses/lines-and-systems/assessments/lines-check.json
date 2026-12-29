@@ -253,7 +253,7 @@
       "id": "check-function",
       "type": "choice",
       "skills": ["math.functions.define-functions"],
-      "prompt": "The table shows pairs (x, y). Which one is **not** a function of x?",
+      "prompt": "Here are three lists of pairs (x, y). In which list is y **not** a function of x?",
       "options": [
         {
           "id": "a",
@@ -448,7 +448,7 @@
       "prompt": "The graph shows how far a dog is from its house. When does it move the fastest?",
       "image": {
         "src": "media/test-trip.svg",
-        "alt": "A graph with seconds across and meters up. It goes up from P to Q, is level from Q to R, and goes down more slowly from R to S at 0."
+        "alt": "A graph with seconds across and meters up. P is at 0 and 0, Q at 10 and 6, R at 30 and 6, and S at 50 and 0. Straight lines join them."
       },
       "options": [
         {
@@ -571,34 +571,38 @@
     },
     {
       "id": "check-lines",
-      "type": "choice",
+      "type": "multi",
       "skills": ["math.algebra.systems"],
-      "prompt": "Look at $2x + y = 3$ and $2x + y = 8$. What do you know about this system?",
+      "prompt": "Which of these systems have **no** solution? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "It has no solution."
+          "text": "$2x + y = 3$ and $2x + y = 8$"
         },
         {
           "id": "b",
-          "text": "It has exactly one solution.",
-          "feedback": "Then the lines would have to cross."
+          "text": "$y = x + 1$ and $y = 2x + 1$",
+          "feedback": "The slopes are different, so the lines cross."
         },
         {
           "id": "c",
-          "text": "It has infinitely many solutions.",
-          "feedback": "Then it would have to be the same line."
+          "text": "$y = 3x - 2$ and $y = 3x + 5$"
+        },
+        {
+          "id": "d",
+          "text": "$x + y = 4$ and $2x + 2y = 8$",
+          "feedback": "The second one is twice the first one. It is the same line."
         }
       ],
-      "answer": "a",
       "hints": [
         {
-          "text": "Compare the left sides.",
+          "text": "Which lines are parallel?",
           "cost": 0.25
         }
       ],
-      "explanation": "The same expression cannot be 3 and 8 at once. The lines are parallel.",
-      "difficulty": 1.3
+      "explanation": "The lines have the same slope and different y-intercepts. So they never meet.",
+      "difficulty": 1.3,
+      "answers": ["a", "c"]
     },
     {
       "id": "check-substitute",
@@ -672,6 +676,38 @@
           "feedback": "24 − 13 = 11 is the price of 2 pens and 2 notebooks. Half of that is one of each."
         }
       ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "linear-equations",
+      "title": "Linear equations",
+      "domains": ["math.algebra.linear-equations"],
+      "floor": 0.15
+    },
+    {
+      "id": "slope",
+      "title": "Slope",
+      "domains": ["math.algebra.slope"],
+      "floor": 0.15
+    },
+    {
+      "id": "define-functions",
+      "title": "What a function is",
+      "domains": ["math.functions.define-functions"],
+      "floor": 0.25
+    },
+    {
+      "id": "linear-functions",
+      "title": "Linear functions",
+      "domains": ["math.functions.linear-functions"],
+      "floor": 0.15
+    },
+    {
+      "id": "systems",
+      "title": "Systems of equations",
+      "domains": ["math.algebra.systems"],
+      "floor": 0.15
     }
   ]
 }

@@ -207,7 +207,15 @@ const ROOM_7_BY_5: [number, number][] = [
 export const CORNERS: Record<string, [number, number][]> = {
   'draw-area': ROOM_7_BY_5,
   'draw-walls': ROOM_7_BY_5,
+  'frame-draw': [
+    [0, 0],
+    [6, 0],
+    [3, 4],
+  ],
 }
+
+/** The setting that brings a reading of a graph to its value, by step. */
+const SETTINGS: Record<string, Record<string, number>> = { 'trend-start': { start: 3 } }
 
 /** Moves the points of a graph board, one after the other. */
 export function drawCorners(world: World, board: string, corners: [number, number][]) {
@@ -268,6 +276,8 @@ export function doStep(world: World, session: ProcedureSession, step: ProcedureS
   if (action === 'set') {
     const value = check.type === 'range' ? (check.min + check.max) / 2 : 'value' in check ? check.value : ''
     if (CORNERS[step.id]) drawCorners(world, target, CORNERS[step.id]!)
+    else if (SETTINGS[step.id])
+      for (const [property, at] of Object.entries(SETTINGS[step.id]!)) world.set(target, property, at)
     else if (typeof value === 'number' && 'property' in check) {
       const { controls = [] } = world.thing(target)
       if (controls.some(({ property }) => property === check.property))

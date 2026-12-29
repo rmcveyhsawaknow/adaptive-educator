@@ -318,34 +318,38 @@
     },
     {
       "id": "check-meaning",
-      "type": "choice",
+      "type": "multi",
       "skills": ["math.ratios.unit-rates"],
-      "prompt": "A machine folds 90 boxes in 15 minutes. Which pair is right?",
+      "prompt": "A machine folds 90 boxes in 15 minutes. Which sentences are right? Pick every right answer.",
       "options": [
         {
           "id": "a",
-          "text": "6 minutes per box, $\\frac{1}{6}$ box per minute",
-          "feedback": "Does one box really take 6 minutes?"
+          "text": "It folds 6 boxes per minute."
         },
         {
           "id": "b",
-          "text": "15 boxes per minute, 90 minutes in all",
-          "feedback": "Those are the numbers from the text, but with the wrong units."
+          "text": "It needs 6 minutes per box.",
+          "feedback": "90 ÷ 15 = 6. But which one is the “per”?"
         },
         {
           "id": "c",
-          "text": "6 boxes per minute, $\\frac{1}{6}$ minute per box"
+          "text": "It folds 15 boxes per minute.",
+          "feedback": "15 is the number of minutes."
+        },
+        {
+          "id": "d",
+          "text": "It needs $\\frac{1}{6}$ minute per box."
         }
       ],
-      "answer": "c",
       "hints": [
         {
-          "text": "How many boxes are folded in one minute?",
+          "text": "Divide both ways, and think about what each number means.",
           "cost": 0.25
         }
       ],
-      "explanation": "90 ÷ 15 = 6 boxes in each minute. So one box takes $\\frac{1}{6}$ of a minute.",
-      "difficulty": 0.8
+      "explanation": "90 ÷ 15 = 6 boxes for each minute. And 15 ÷ 90 = $\\frac{1}{6}$ minute for each box.",
+      "difficulty": 0.8,
+      "answers": ["a", "d"]
     },
     {
       "id": "check-convert",
@@ -512,6 +516,26 @@
       ],
       "explanation": "30% of 250 is 75. 250 + 75 = 325.",
       "difficulty": 1
+    }
+  ],
+  "parts": [
+    {
+      "id": "ratio-language",
+      "title": "Ratios",
+      "domains": ["math.ratios.ratio-language"],
+      "floor": 0.15
+    },
+    {
+      "id": "unit-rates",
+      "title": "Unit rates",
+      "domains": ["math.ratios.unit-rates"],
+      "floor": 0.15
+    },
+    {
+      "id": "percent",
+      "title": "Percent",
+      "domains": ["math.ratios.percent"],
+      "floor": 0.15
     }
   ]
 }
