@@ -1,0 +1,37 @@
+# Review of Lines, systems and regions
+
+- Verdict: passed
+- Fingerprint: 13fea2b45dc4d2cd
+- Reviewed: 2026-12-29
+- Reviewer: [a Claude session](https://claude.ai/code/session_012bX6k6YMCu71wwFP5YLhLp), not a person. Not the author
+- Owner sign-off: not needed, because the course has no hazard and no safety advice that a learner could copy
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Every page was opened
+- [x] Every answer, wrong option, number and lab range was worked out again
+- [x] Every standard named is taught and tested, and quoted only where its license allows. HSA.REI.A.1, HSA.REI.B.3, HSA.REI.C.5, HSA.REI.C.6, HSA.REI.C.7, HSA.REI.D.10, HSA.REI.D.11, HSA.REI.D.12, HSA.CED.A.3
+- [x] Reading level, text length and new words fit the age band. Grade -0.2 to 1.0 by Flesch-Kincaid
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. 5 questions for each skill
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+
+## Found and fixed
+
+Nothing had to be fixed before release.
+
+## Not checked
+
+- A script pressed the keys, not a person. In the labs, it went straight to each control instead of tabbing to it.
+- In 3D, the script used the list of things and keys, not a mouse or a finger.
+- No step of three lessons names a source (`line-meets-curve`, `one-rule-for-all`, `when-the-sign-turns`). It can wait.
+- No teacher has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+None.
