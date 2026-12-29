@@ -34,8 +34,8 @@ const courses = [...library.courses].filter(([id]) => id !== 'sample-fractions')
  */
 function wordsInFormulas(value: unknown): string[] {
   if (typeof value === 'string')
-    return [...value.matchAll(/(?<!\\)\$((?:[^$\\]|\\.)*)\$/gs)]
-      .map(([, tex = '']) => tex)
+    return [...value.matchAll(/(?<!\\)(\$\$?)((?:[^$\\]|\\.)*)\1/gs)]
+      .map(([, , tex = '']) => tex)
       .filter((tex) =>
         /(?<![A-Za-z])[a-z]{3,}/.test(tex.replaceAll(/\\(?:text|begin|end)\{[^}]*\}|\\[A-Za-z]+/g, '')),
       )
