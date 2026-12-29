@@ -1,0 +1,206 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "build-exact-shapes",
+  "title": "Build exact shapes",
+  "summary": "Construct a hexagon, a triangle and a square in a circle, and a parallel line.",
+  "skills": ["math.geometry.constructions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-bisector",
+        "type": "choice",
+        "skills": ["math.geometry.constructions"],
+        "prompt": "What is true for each point on the perpendicular bisector of AB?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is as far from A as A is from B.",
+            "feedback": "That is true for only two of its points."
+          },
+          {
+            "id": "b",
+            "text": "It lies between A and B.",
+            "feedback": "Only one of its points does."
+          },
+          {
+            "id": "c",
+            "text": "It is equally far from A and from B."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What did all points of this line have in common?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A flip across this line puts A on B, and the point stays where it is.",
+        "difficulty": 1.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "From round to six sides",
+      "body": "You want to cut a hexagon table top from a round board. You have a compass that is still set to the radius of the circle. That is all you need. Do you see how?"
+    },
+    {
+      "id": "six",
+      "type": "image",
+      "title": "Walk around the circle",
+      "image": {
+        "src": "media/six-steps.svg",
+        "alt": "Left: a circle with six marks joined to a hexagon, and dashed lines to the center. Right: every second mark is joined to a triangle."
+      },
+      "body": "Put the point of the compass on the circle, and mark the radius on the circle. Go to the mark, and do it again. After **six** steps, you are back. Join all six marks for a hexagon. Join every second one for a triangle with equal sides.",
+      "sources": ["im-g-1-4"]
+    },
+    {
+      "id": "why-six",
+      "type": "example",
+      "title": "The reason",
+      "problem": "Why exactly six steps?",
+      "work": [
+        "Join two neighbor marks to the center. All three sides are the radius.",
+        "So each angle of this triangle is 60°.",
+        "360° ÷ 60° = 6."
+      ],
+      "answer": "Six such triangles fill the whole circle, with no gap."
+    },
+    {
+      "id": "square",
+      "type": "example",
+      "title": "A square",
+      "problem": "How do you construct a square in a circle?",
+      "work": [
+        "Draw a line through the center. It cuts the circle at P and Q.",
+        "Construct the perpendicular bisector of PQ. It cuts the circle at R and S.",
+        "Join P, R, Q and S."
+      ],
+      "answer": "The diagonals PQ and RS are equal, halve each other, and cross at a right angle. So it is a square."
+    },
+    {
+      "id": "parallel",
+      "type": "text",
+      "title": "A parallel line",
+      "body": "**A parallel line through a point P.** Draw a line through P that crosses the first line. Now copy the angle at the crossing to P. Equal angles at the same places mean that the two lines are parallel.\n\n**Copy an angle.** Draw an arc around its corner. It cuts the sides at A and B. Draw the same arc around the new corner. It cuts the line there at C. Set the compass to the distance AB, and draw an arc around C. The two arcs cross at D. Join the new corner to D. The angles are equal by SSS."
+    },
+    {
+      "id": "try-shapes",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "square-next",
+        "type": "choice",
+        "skills": ["math.geometry.constructions"],
+        "prompt": "To construct a square in a circle, you have drawn a line through the center. What comes next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The perpendicular bisector of this diameter"
+          },
+          {
+            "id": "b",
+            "text": "A mark at the radius, around the circle",
+            "feedback": "That leads to a hexagon."
+          },
+          {
+            "id": "c",
+            "text": "Half of this diameter as a side",
+            "feedback": "The sides of the square are longer than the radius."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How do the diagonals of a square lie?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The second diagonal must cut the first one in half, at a right angle.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "marks-angle",
+          "type": "numeric",
+          "skills": ["math.geometry.constructions"],
+          "prompt": "You walk around a circle with the radius and get 6 marks. How large is the angle at the center between two neighbor marks, in degrees?",
+          "answer": 60,
+          "unit": "°",
+          "hints": [
+            {
+              "text": "A full turn is shared by 6 steps.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "360° ÷ 6 = 60°.",
+          "difficulty": 1.5,
+          "mistakes": [
+            {
+              "answer": 120,
+              "feedback": "That is between every second mark."
+            },
+            {
+              "answer": 90,
+              "feedback": "That would be for a square."
+            }
+          ]
+        },
+        {
+          "id": "twelve",
+          "type": "choice",
+          "skills": ["math.geometry.constructions"],
+          "prompt": "You have the 6 marks of a hexagon. How do you get a regular shape with **12** corners?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Walk around with half the radius",
+              "feedback": "That does not come back to the start after 12 steps."
+            },
+            {
+              "id": "b",
+              "text": "Halve each angle at the center"
+            },
+            {
+              "id": "c",
+              "text": "Join every second mark",
+              "feedback": "That gives a triangle."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which angle do you need at the center?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Half of 60° is 30°, and 360° ÷ 30° = 12. Each new line cuts the circle at a new corner.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A drawing program can draw a hexagon with one click. What does the construction tell you that the click does not?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What if you have only a rope and a field?", "Do you know why it is exact?"],
+      "answer": "It tells you **why** the shape is exact. And it works at any size, with a rope and two sticks on a field, where no program helps. Many layout tricks in workshops are constructions."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "So far, all sizes stayed the same. Next, shapes grow and shrink."
+    }
+  ]
+}

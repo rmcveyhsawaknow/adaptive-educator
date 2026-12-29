@@ -1,0 +1,199 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "pictures-of-data",
+  "title": "Three pictures of one list",
+  "summary": "Choose and read dot plots, histograms and box plots.",
+  "skills": ["math.data.bell-curve"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-r",
+        "type": "choice",
+        "skills": ["math.data.fit-lines"],
+        "prompt": "Which value of r fits dots that lie very close to a falling line?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.1",
+            "feedback": "That is close to 0."
+          },
+          {
+            "id": "b",
+            "text": "0.95",
+            "feedback": "That line would rise."
+          },
+          {
+            "id": "c",
+            "text": "−0.95"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Direction first, then how close.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The minus is for falling. Close to −1 means close to the line.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The number that hides",
+      "body": "A clinic says: “You wait 9 minutes on average.” You waited 28. Is the clinic wrong? One number hides what a picture would show at once."
+    },
+    {
+      "id": "hist",
+      "type": "image",
+      "title": "Waiting times",
+      "image": {
+        "src": "media/waiting-times.svg",
+        "alt": "A histogram of waiting times in steps of 5 minutes, from 0 to 30. The bars show 9, 7, 4, 2, 1 and 1 people."
+      },
+      "body": "A **histogram** groups the numbers. Each bar counts how many fall into its range. Here most people wait less than 10 minutes, and a few wait very long. The picture has a long tail to the right. The data are made up.",
+      "sources": ["im-a2-7-5"]
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Three pictures",
+      "body": "- A **dot plot** shows each value. It is good for short lists.\n\n- A histogram shows the shape. It is good for long lists.\n\n- A **box plot** shows five numbers: the smallest, the largest, the median, and the two quartiles. It is good for comparing groups."
+    },
+    {
+      "id": "boxes",
+      "type": "image",
+      "title": "Two bus lines",
+      "image": {
+        "src": "media/two-boxes.svg",
+        "alt": "Two box plots. A: 4, 10, 14, 20, 30. B: 8, 12, 14, 16, 20. The numbers are smallest value, quartile, median, quartile, largest value."
+      },
+      "body": "The red line is the median. The box holds the middle half of the data. Both bus lines are late by 14 minutes in the middle. But line A is less reliable: its box is twice as long as the box of B, and more."
+    },
+    {
+      "id": "read",
+      "type": "example",
+      "title": "Read a box plot",
+      "problem": "For line A, how many of the rides are more than 20 minutes late?",
+      "work": ["20 is the right end of the box.", "One fourth of the data lies beyond it."],
+      "answer": "About one fourth. Each of the four parts of a box plot holds one fourth of the data, however long it is."
+    },
+    {
+      "id": "try-picture",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "hist-share",
+        "type": "numeric",
+        "skills": ["math.data.bell-curve"],
+        "prompt": "The histogram groups the waiting times of 24 people in steps of 5 minutes, from 0 on: 9, 7, 4, 2, 1 and 1. How many waited 10 minutes **or longer**?",
+        "answer": 8,
+        "hints": [
+          {
+            "text": "Which bars start at 10 or more?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 + 2 + 1 + 1.",
+        "difficulty": 1.8,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "That is only the bar from 10 to 15."
+          },
+          {
+            "answer": 16,
+            "feedback": "Those waited less than 10 minutes."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-picture",
+          "type": "choice",
+          "skills": ["math.data.bell-curve"],
+          "prompt": "You want to compare the heights of 200 players in four teams, side by side. Which picture is best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Four box plots"
+            },
+            {
+              "id": "b",
+              "text": "A list of all numbers",
+              "feedback": "Nobody can compare 200 numbers by eye."
+            },
+            {
+              "id": "c",
+              "text": "One dot plot for all teams together",
+              "feedback": "Then you can’t see the teams."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which picture shows a whole group in a small space?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Box plots show middle and spread for each team in little space.",
+          "difficulty": 1.3
+        },
+        {
+          "id": "long-tail",
+          "type": "choice",
+          "skills": ["math.data.bell-curve"],
+          "prompt": "A histogram has a long tail to the right. What is true for the mean and the median?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They are equal.",
+              "feedback": "That holds when both sides are alike."
+            },
+            {
+              "id": "b",
+              "text": "The mean is larger."
+            },
+            {
+              "id": "c",
+              "text": "The median is larger.",
+              "feedback": "Large values pull the mean, but not the median."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one do a few very large values change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A few very large values pull the mean up. The median only counts places.",
+          "difficulty": 2.3
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "In a box plot, the left part of the box is short and the right part is long. A friend says: “So more people are in the right part.” What do you say?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What does each part hold?", "What does a long part mean?"],
+      "answer": "Both parts hold one fourth of the people. The short part means that these values are close together. The long part means that they are spread out."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you meet a shape that turns up again and again."
+    }
+  ]
+}

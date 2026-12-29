@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "does-the-data-carry-it",
+  "title": "Does the data carry it?",
+  "summary": "Judge if the data in a report supports what the report claims.",
+  "skills": ["ela.informational.read-a-study"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-four-parts",
+        "type": "choice",
+        "skills": ["ela.informational.read-a-study"],
+        "prompt": "Which part of a report tells you what the test *can’t* show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the question",
+            "feedback": "That is what they want to know."
+          },
+          {
+            "id": "b",
+            "text": "the data",
+            "feedback": "That is what they found."
+          },
+          {
+            "id": "c",
+            "text": "the limits"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which word means “up to here, and no further”?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A good report names its own limits. If it does not, you look for them.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "48 years",
+      "body": "You would think that after 1747, every ship took lemons on board. But the British navy gave out lemon juice only from 1795 on. That is 48 years later. How can this be, when the data was so clear?",
+      "sources": ["jll-lind", "pmc-sutton"]
+    },
+    {
+      "id": "claim",
+      "type": "text",
+      "title": "What he made of it",
+      "body": "Look at what Lind himself *claimed*. He saw that the oranges worked best. But he “nowhere states clearly that citrus juice is a cure for scurvy,” as a historian of medicine writes. He believed that bad air and too little exercise caused the illness, too. And fresh fruit did not last at sea. So he made a thick juice that would keep. We now know that it had almost no vitamin C left.",
+      "sources": ["jll-lind"]
+    },
+    {
+      "id": "data-claim",
+      "type": "text",
+      "title": "Data and claim",
+      "body": "So keep two things apart. **Data**: what was seen. **Claim**: what somebody concludes from it. Then ask: does the data *carry* the claim?\n\n- “The two men with oranges got better first.” That is data.\n- “Oranges help against scurvy.” The data supports this, though with few men.\n- *A made-up claim:* “Thick juice from a bottle works just as well.” The test on the ship did not try it. The data does not carry it.",
+      "sources": ["jll-lind"]
+    },
+    {
+      "id": "terms",
+      "type": "image",
+      "title": "A map of the terms",
+      "image": {
+        "src": "media/term-map.svg",
+        "alt": "Map of terms. Too little vitamin C causes scurvy. Scurvy leads to weak gums and to wounds that heal badly."
+      },
+      "body": "Reports use terms that hang together. It helps to draw them as a map. Boxes are the terms, and arrows say how one acts on the other: too little **vitamin C** *causes* scurvy, and scurvy *leads to* weak gums and wounds that heal badly. Lind could not draw the top box. Nobody knew of vitamins until the 20th century.",
+      "sources": ["jll-lind", "msd-scurvy"]
+    },
+    {
+      "id": "muster",
+      "type": "text",
+      "title": "A hole in the report",
+      "body": "There is one more puzzle. The navy kept a list of each ship’s crew, with a note on who was sick. For the *Salisbury*, it shows one or two sick men at most, and often none. Lind writes of twelve. Did the list count only the very sick? Did Lind make it up, as some say? We can’t be sure. Today, vitamin C is the treatment for scurvy. So the *claim* stands, even if this one *report* has a hole in it.",
+      "sources": ["pmc-sutton", "jll-lind", "msd-scurvy"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "In the library",
+      "problem": "“In our survey, 9 of 10 students said that they read each day. So reading is popular in this country.” (Made up. The survey was held in one school library.) Does the data carry the claim?",
+      "work": [
+        "Data: 9 of 10 students in one library.",
+        "Claim: the whole country.",
+        "Who is in a library? People who like to read."
+      ],
+      "answer": "No. The claim is much larger than the data. What the data can carry is: “Among students in this library, most say that they read each day.” Even “say” matters, because nobody watched them."
+    },
+    {
+      "id": "try-carry",
+      "type": "check",
+      "title": "How far does it go?",
+      "item": {
+        "id": "carry-claim",
+        "type": "choice",
+        "skills": ["ela.informational.read-a-study"],
+        "prompt": "“We tested our rain jacket for one hour in light rain. All 20 people stayed dry.” (Made up.) Which claim does this data carry?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The jacket kept people dry for an hour in light rain."
+          },
+          {
+            "id": "b",
+            "text": "The jacket keeps you dry in any storm, however long it lasts.",
+            "feedback": "Did they test it in a storm?"
+          },
+          {
+            "id": "c",
+            "text": "The jacket is better than all the others.",
+            "feedback": "Did they test any others?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which claim says no more than what they did?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The other two go beyond what was tested.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "carry-data",
+          "type": "choice",
+          "skills": ["ela.informational.read-a-study"],
+          "prompt": "A made-up report on bikes says: “We hope for more bike lanes. We counted for one day. On Monday, 212 bikes crossed the bridge. We liked the work.” You write: “Many people cross the bridge by bike.” Which line is the best *evidence*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“We hope for more bike lanes.”",
+              "feedback": "That is what they want."
+            },
+            {
+              "id": "b",
+              "text": "“On Monday, 212 bikes crossed the bridge.”"
+            },
+            {
+              "id": "c",
+              "text": "“We counted for one day.”",
+              "feedback": "That is the method. What did they find?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which line says how many?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It gives the number, the place and the day. The claim rests on it.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "carry-rival",
+          "type": "choice",
+          "skills": ["ela.informational.read-a-study"],
+          "prompt": "“Towns with more storks have more babies. So storks bring babies.” Suppose that the numbers are right. What is the best *other* explanation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Babies bring the storks.",
+              "feedback": "How would that work?"
+            },
+            {
+              "id": "b",
+              "text": "Somebody must have counted the storks or the babies wrong.",
+              "feedback": "The numbers can be right. What do they mean?"
+            },
+            {
+              "id": "c",
+              "text": "Larger places have more roofs and more families."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What could make both numbers larger at once?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A third thing, size, makes both numbers go up. Two things that rise together need not cause each other.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-terms",
+      "type": "check",
+      "title": "Terms and other records",
+      "item": {
+        "id": "terms-map",
+        "type": "choice",
+        "skills": ["ela.informational.read-a-study"],
+        "prompt": "“Heat makes water evaporate. The vapor rises, cools, and turns into drops. The drops form clouds.” Which map of terms fits this text?",
+        "options": [
+          {
+            "id": "a",
+            "text": "clouds → heat → drops → vapor",
+            "feedback": "What does the text begin with?"
+          },
+          {
+            "id": "b",
+            "text": "heat → vapor → drops → clouds"
+          },
+          {
+            "id": "c",
+            "text": "vapor → clouds → heat → drops",
+            "feedback": "What makes the vapor?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What comes from what?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each arrow means “leads to,” in the order that the text gives.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "terms-link",
+          "type": "choice",
+          "skills": ["ela.informational.read-a-study"],
+          "prompt": "“Too little iron leads to tired blood, and tired blood makes you weak.” (A made-up ad.) Which word names the link between iron and blood?",
+          "options": [
+            {
+              "id": "a",
+              "text": "leads to"
+            },
+            {
+              "id": "b",
+              "text": "too little",
+              "feedback": "That tells how much iron there is."
+            },
+            {
+              "id": "c",
+              "text": "tired",
+              "feedback": "That tells how the blood is said to be."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which words would you write on an arrow?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "On a map of terms, these words go on the arrow. “Tired blood” is no medical term, so ask what it means.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "terms-check-other",
+          "type": "choice",
+          "skills": ["ela.informational.read-a-study"],
+          "prompt": "In a book of 1753, Lind writes of twelve sick men on the *Salisbury* in May 1747. The ship’s own list shows hardly anybody sick that month. What does a careful reader conclude?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Vitamin C does not help against scurvy.",
+              "feedback": "Does this one ship decide it? There were many later tests."
+            },
+            {
+              "id": "b",
+              "text": "The ship’s list must be right, because a list like this is never wrong.",
+              "feedback": "Could a clerk leave something out?"
+            },
+            {
+              "id": "c",
+              "text": "One of the two has a gap, so do not lean on this report alone."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can and what can’t you say when two records clash?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The two clash, and we can’t ask anyone. That is why results need to be repeated by others.",
+          "difficulty": 2.45,
+          "sources": ["pmc-sutton", "jll-lind"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "A claim with a number",
+      "problem": "Find a claim with a number in it, such as “9 out of 10 dentists.” What is the data? What is the claim? Does the one carry the other?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Who was asked, and how many?", "What does the claim add?"],
+      "answer": "One answer: “‘8 out of 10 users see softer skin.’ The data is what 10, or maybe 100, users *said*. It does not say how many there were. The claim is that the cream works. That goes too far, because nobody compared it with another cream.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A sentence, a table and a graph can hold the same data. Each one lets you see something else."
+    }
+  ]
+}

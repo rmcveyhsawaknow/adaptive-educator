@@ -1,0 +1,195 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "around-and-inside",
+  "title": "A circle around, a circle inside",
+  "summary": "Find the circle through three points, and use the rule for four.",
+  "skills": ["math.geometry.circle-angles"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-tangent",
+        "type": "numeric",
+        "skills": ["math.geometry.circle-angles"],
+        "prompt": "A circle has the radius 7. Point P is 25 from the center. How long is the tangent from P?",
+        "answer": 24,
+        "hints": [
+          {
+            "text": "The right angle is at the touching point.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$625 - 49 = 576$, and the root is 24.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 18,
+            "feedback": "That is 25 − 7. Use the theorem of Pythagoras."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A piece of a plate",
+      "body": "You find a piece of an old plate. The edge is round, but more than half is missing. How large was the whole plate?"
+    },
+    {
+      "id": "both",
+      "type": "image",
+      "title": "Two circles for each triangle",
+      "image": {
+        "src": "media/around-and-inside.svg",
+        "alt": "Left: a circle through the three corners of a triangle. Right: a circle inside a triangle that touches all three sides."
+      },
+      "body": "Left, the center is equally far from all three **corners**. Right, it is equally far from all three **sides**."
+    },
+    {
+      "id": "construct",
+      "type": "text",
+      "title": "How to find the centers",
+      "body": "**Around the triangle.** All points equally far from A and B lie on the perpendicular bisector of AB. Draw this line for two sides. Where they cross, the point is equally far from all three corners. That is the center.\n\n**Inside the triangle.** All points equally far from two sides lie on the line that halves their angle. Halve two of the angles. Where these lines cross is the center.",
+      "sources": ["im-g-7-5", "im-g-7-7"]
+    },
+    {
+      "id": "plate",
+      "type": "example",
+      "title": "Back to the plate",
+      "problem": "How do you find the size of the plate?",
+      "work": [
+        "Mark any three points on the round edge.",
+        "Draw the perpendicular bisectors of two of the segments between them.",
+        "They cross in the center. Measure from there to the edge."
+      ],
+      "answer": "Three points on a circle are enough to find all of it."
+    },
+    {
+      "id": "four",
+      "type": "example",
+      "title": "Four corners on a circle",
+      "problem": "Four corners A, B, C and D lie on one circle, in this order. What do the angles at A and C have to do with each other?",
+      "work": [
+        "The angle at A is inscribed. It sees the part of the circle from B over C to D.",
+        "The angle at C sees the rest, from D over A to B.",
+        "Both parts together are 360°. The angles are half of them."
+      ],
+      "answer": "The angles at A and C add up to **180°**. So do those at B and D."
+    },
+    {
+      "id": "try-around",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "quad-angle",
+        "type": "numeric",
+        "skills": ["math.geometry.circle-angles"],
+        "prompt": "The corners A, B, C and D lie on one circle, in this order. The angle at A is 85°. How large is the angle at C?",
+        "answer": 95,
+        "unit": "°",
+        "hints": [
+          {
+            "text": "A and C are opposite corners.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Opposite angles add up to 180°.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 85,
+            "feedback": "Opposite angles are equal in a parallelogram. Here they add up to 180°."
+          },
+          {
+            "answer": 275,
+            "feedback": "All four add up to 360°. Two opposite ones add up to 180°."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-lines",
+          "type": "choice",
+          "skills": ["math.geometry.circle-angles"],
+          "prompt": "Which lines cross in the center of the circle **around** a triangle?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The lines that halve the angles",
+              "feedback": "They cross in the center of the circle inside."
+            },
+            {
+              "id": "b",
+              "text": "The perpendicular bisectors of the sides"
+            },
+            {
+              "id": "c",
+              "text": "The three sides themselves",
+              "feedback": "They cross in the corners."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "The center must be equally far from the corners.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each point of these lines is equally far from two corners.",
+          "difficulty": 1.5
+        },
+        {
+          "id": "quad-letters",
+          "type": "numeric",
+          "skills": ["math.geometry.circle-angles"],
+          "prompt": "Four corners lie on one circle. Two opposite angles are $2x + 10$ and $3x - 5$ degrees. How large is the **first** one?",
+          "answer": 80,
+          "unit": "°",
+          "hints": [
+            {
+              "text": "The two angles add up to 180°.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$5x + 5 = 180$, so x = 35. 2 × 35 + 10 = 80.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 35,
+              "feedback": "That is x. How large is the angle?"
+            },
+            {
+              "answer": 100,
+              "feedback": "That is the second angle."
+            },
+            {
+              "answer": 40,
+              "feedback": "They add up to 180°. They are not equal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "The corners of a triangle lie on a circle, and the center lies exactly **on** one side. What do you know about the triangle?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What is this side for the circle?", "How large is the angle across from it?"],
+      "answer": "A side through the center is a diameter. The angle across from it is inscribed over half a circle, so it is 90°. The triangle has a right angle. It works the other way, too: for a right triangle, the center is the middle of the longest side."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you measure along the edge, and you cut slices."
+    }
+  ]
+}

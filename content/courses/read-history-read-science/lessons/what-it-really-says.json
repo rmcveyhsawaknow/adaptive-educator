@@ -1,0 +1,308 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-it-really-says",
+  "title": "What it really says",
+  "summary": "Find the main point of an old source, with exact evidence, and sum it up.",
+  "skills": ["ela.informational.question-old-source"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-summary",
+        "type": "choice",
+        "skills": ["ela.informational.central-ideas"],
+        "prompt": "What belongs in a good summary?",
+        "options": [
+          {
+            "id": "a",
+            "text": "your opinion of the writer",
+            "feedback": "A summary tells what the *text* says."
+          },
+          {
+            "id": "b",
+            "text": "every detail, in the same order",
+            "feedback": "Then it would not be short."
+          },
+          {
+            "id": "c",
+            "text": "the main point and what holds it up"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What would a friend need to know who has not read it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Short, fair, and with the main point first.",
+        "difficulty": 1.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Where to start",
+      "body": "Old texts can wear you out. Long sentences, strange spelling, and names that you have never heard. Good readers do not start with every word. They first ask: what does this person want me to believe?"
+    },
+    {
+      "id": "preston-text",
+      "type": "text",
+      "title": "A hard sentence",
+      "body": "Here is Preston again: “On this a general attack was made on the men by a great number of heavy clubs and snowballs being thrown at them, by which all our lives were in imminent danger.” *Imminent* means that it can happen at any moment. A moment later, he writes, the soldiers fired.",
+      "sources": ["dh-preston"]
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "Three steps",
+      "body": "Take it in three steps.\n\n1. **Who does what?** People throw clubs and snowballs at the soldiers.\n2. **What does the writer add?** “All our lives” were in danger.\n3. **What for?** If their lives were in danger, they had a reason to fire.\n\nSo the main point of his whole account is: the soldiers fired because they were attacked, and not because he told them to.",
+      "sources": ["dh-preston"]
+    },
+    {
+      "id": "develop",
+      "type": "text",
+      "title": "Where a story starts",
+      "body": "Watch how his account *develops*. First he tells of threats on the days before. Then a crowd goes for one lonely guard. Then he comes to help him. Then the clubs. Only then come the shots. By the time you hear them, you have seen the danger grow for many lines. The town’s report starts years earlier, with new taxes and the soldiers sent to Boston. On the night itself, it shows soldiers who push people with their bayonets. (A *bayonet* is a blade on a gun.) Only then come the snowballs. Where a story starts is part of what it says.",
+      "sources": ["dh-preston", "rug-narrative"]
+    },
+    {
+      "id": "cite",
+      "type": "text",
+      "title": "Quote the words that matter",
+      "body": "When you use a source, be **exact**. Name who, when and where, and quote the few words that matter:\n\n- Weak: “Preston says that it was dangerous.”\n- Strong: “In his account of March 1770, Preston writes that ‘all our lives were in imminent danger.’”\n\nNow others can look it up. They can also see that it is *his* judgment, and not yours.",
+      "sources": ["dh-preston"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "A letter from the creek",
+      "problem": "Sum up this made-up letter of 1852 in one sentence: “Dear brother, the gold is gone, or it was never here. Flour costs a dollar a pound. Half of the men on our creek have left. I beg you, keep the farm.”",
+      "work": [
+        "What does the writer want? The brother should keep the farm.",
+        "What holds it up? No gold, high prices, men leaving.",
+        "No opinion of mine."
+      ],
+      "answer": "“In a letter of 1852, a gold seeker asks a brother not to give up the farm, because there is no gold left and life is too costly.” The request comes last in the letter, but it is the main point."
+    },
+    {
+      "id": "try-main-point",
+      "type": "check",
+      "title": "What is the point?",
+      "item": {
+        "id": "main-point",
+        "type": "choice",
+        "skills": ["ela.informational.question-old-source"],
+        "prompt": "A made-up petition of 1905: “We sort coal from six to six. Last year, eleven boys lost fingers. Our teachers say that we sleep in class. We ask for a day of eight hours.” What is the main point?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The boys want shorter days, because the long ones do harm."
+          },
+          {
+            "id": "b",
+            "text": "Eleven boys lost their fingers in one year.",
+            "feedback": "What is this fact there for?"
+          },
+          {
+            "id": "c",
+            "text": "Teachers complain about boys who sleep in class after work.",
+            "feedback": "That is one of the reasons. For what?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which sentence do the others hold up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The last sentence asks for something. The others are reasons for it.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "main-who",
+          "type": "choice",
+          "skills": ["ela.informational.question-old-source"],
+          "prompt": "A made-up note of 1860: “The bridge is out. Take the north road. Tell the doctor.” What does the writer want?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to describe a nice walk",
+              "feedback": "Does it sound like a walk?"
+            },
+            {
+              "id": "b",
+              "text": "to get help past a broken bridge"
+            },
+            {
+              "id": "c",
+              "text": "to sell the bridge",
+              "feedback": "What is wrong with the bridge?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who should come, and how?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bridge is the reason, and the north road is the way. The doctor is why it matters.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "main-develop",
+          "type": "choice",
+          "skills": ["ela.informational.question-old-source"],
+          "prompt": "A made-up speech of 1912 starts with a child who fell from a wagon. Then it lists ten such falls. Then it asks for a law. How does the idea *develop*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "from a law to one child, and then to nothing",
+              "feedback": "What comes first, and what comes last?"
+            },
+            {
+              "id": "b",
+              "text": "The idea stays the same, since every part is about wagons.",
+              "feedback": "Does one child show the same as ten?"
+            },
+            {
+              "id": "c",
+              "text": "from one case to a pattern, and then to a demand"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does each part add to the one before it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One case touches you. Ten cases show that it was no accident. Then the demand seems fair.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-exact",
+      "type": "check",
+      "title": "Exact and fair",
+      "item": {
+        "id": "exact-evidence",
+        "type": "choice",
+        "skills": ["ela.informational.question-old-source"],
+        "prompt": "You want to show that Captain Preston, in 1770, blamed the crowd. Which sentence is the *best* evidence, and names its source?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Everybody knows that the crowd in Boston was wild.",
+            "feedback": "Who is everybody?"
+          },
+          {
+            "id": "b",
+            "text": "In 1770, Preston wrote of “a general attack” on his men."
+          },
+          {
+            "id": "c",
+            "text": "Preston was a captain, and captains do not like crowds.",
+            "feedback": "Is that something that he said?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one could another reader look up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It names the man and the year, and it quotes his own words.",
+        "difficulty": 2.0,
+        "sources": ["dh-preston"]
+      },
+      "others": [
+        {
+          "id": "exact-quote",
+          "type": "choice",
+          "skills": ["ela.informational.question-old-source"],
+          "prompt": "What makes a quote useful to other readers?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They can find it and check it."
+            },
+            {
+              "id": "b",
+              "text": "It is as long as possible.",
+              "feedback": "Would you copy a whole page?"
+            },
+            {
+              "id": "c",
+              "text": "It is written in old spelling.",
+              "feedback": "Is that a reason to believe it?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What would you want to do if you had doubts?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Say who wrote it, when, and where it can be found. Then keep it short.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "exact-fair",
+          "type": "choice",
+          "skills": ["ela.informational.question-old-source"],
+          "prompt": "A made-up report of 1870 says: “The school is good, though the roof leaks and there are no books.” Someone quotes: “The school is good.” What is wrong with this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing, because these words are in the text.",
+              "feedback": "They are. But do they give its point?"
+            },
+            {
+              "id": "b",
+              "text": "The quote is too short, since a quote needs a whole sentence.",
+              "feedback": "A short quote can be fair. Is this one?"
+            },
+            {
+              "id": "c",
+              "text": "It cuts off the part that changes the meaning."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What comes after the comma?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The words are right, and the picture is wrong. A fair quote keeps what the writer meant.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "A story from before your time",
+      "problem": "Ask an older person for a story from before you were born. Write down its main point in one sentence, and one quote that shows it.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Where does the story start?", "Which few words carry it?"],
+      "answer": "One answer: “My grandmother’s main point is that the flood of 1972 brought the street together. She said: ‘Before that, I did not know one name.’”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Preston tells of threats, and the town tells of taxes and bayonets. Which of these things *caused* the shots, and which only came first?"
+    }
+  ]
+}

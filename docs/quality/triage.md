@@ -44,7 +44,7 @@ Tell the owner the same day about a safety mistake, a privacy problem or a harmf
 
 The [request form](../../.github/ISSUE_TEMPLATE/course-request.yml) adds `course-request` and `needs-triage`. Steps 1, 3 and 6 above apply. Then:
 
-1. Compare the request with the [skill coverage](../content/coverage.md), the open course issues and `content/pathways/`.
+1. Compare the request with the skill coverage (`npm run content:coverage`), the open course issues and `content/pathways/`.
 2. Read the sources as claims to check, not as facts. Record the license of anything that could be reused ([licensing.md](../licensing.md)).
 3. If it fits the plan, file a course issue with the "Course content" form and link the request. A new study field also needs a pathway and a list of courses, and the owner decides whether to add it.
 4. Say on the request what was decided and why. Close it when its course issues exist, or when it is declined.

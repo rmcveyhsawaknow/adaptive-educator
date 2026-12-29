@@ -1,0 +1,328 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "tablet-and-capsule",
+  "name": "Tablet and capsule",
+  "kind": "other",
+  "summary": "A tablet and a capsule lie in the stomach, above a piece of the small intestine. Cut them open and follow the drug from its grains into the blood.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front of the film coat and of the capsule shell"
+  },
+  "tilt": 0.25,
+  "groups": [
+    {
+      "id": "tablet",
+      "name": "Tablet"
+    },
+    {
+      "id": "capsule",
+      "name": "Capsule"
+    },
+    {
+      "id": "drug",
+      "name": "What moves"
+    },
+    {
+      "id": "body",
+      "name": "Body"
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "parts": [
+    {
+      "id": "film-coat",
+      "name": "Film coat",
+      "about": "Pale blue. A thin skin all round the tablet. It protects the drug until the tablet is taken. Water needs a little time to get through it.",
+      "layer": "shell",
+      "group": "tablet",
+      "sources": ["coat"]
+    },
+    {
+      "id": "tablet-core",
+      "name": "Tablet core",
+      "about": "Cream. Powder that a machine pressed hard. Most of it is filler that holds the tablet together. The drug is only a part of it.",
+      "layer": "inside",
+      "group": "tablet",
+      "sources": ["tablet"]
+    },
+    {
+      "id": "swelling-grains",
+      "name": "Swelling grains",
+      "about": "Green. Makers mix them into the core. They take up water, grow and push the core apart. Their name in the trade is disintegrant.",
+      "layer": "inside",
+      "group": "tablet",
+      "sources": ["tablet", "coat"]
+    },
+    {
+      "id": "drug-grains",
+      "name": "Drug grains",
+      "about": "Orange. The drug itself, still solid. A solid grain can’t pass through the wall of the intestine.",
+      "layer": "inside",
+      "group": "tablet",
+      "sources": ["dissolve"]
+    },
+    {
+      "id": "capsule-body",
+      "name": "Capsule body",
+      "about": "White. The longer half of the shell. It holds the filling.",
+      "layer": "shell",
+      "group": "capsule",
+      "sources": ["capsule"]
+    },
+    {
+      "id": "capsule-cap",
+      "name": "Capsule cap",
+      "about": "Dark blue. The shorter half of the shell. It is a little wider and fits firmly over the body.",
+      "layer": "shell",
+      "group": "capsule",
+      "sources": ["capsule"]
+    },
+    {
+      "id": "pellets",
+      "name": "Pellets",
+      "about": "Orange balls inside the capsule. They hold the same kind of drug as the tablet.",
+      "layer": "inside",
+      "group": "capsule",
+      "sources": ["pellets"]
+    },
+    {
+      "id": "pellet-coat",
+      "name": "Pellet coat",
+      "about": "Dark green. A skin round each pellet that acid cannot dissolve. It dissolves later, where the fluid is less acid.",
+      "layer": "inside",
+      "group": "capsule",
+      "sources": ["pellets"]
+    },
+    {
+      "id": "dissolved-drug",
+      "name": "Dissolved drug",
+      "about": "Small orange dots. The drug is now spread in the fluid as single molecules. Only in this form can it pass into the blood.",
+      "layer": "inside",
+      "group": "drug",
+      "sources": ["dissolve", "rn-absorb"]
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "about": "Blue drops. Water comes from the fluid in the stomach and soaks into the tablet.",
+      "layer": "inside",
+      "group": "drug",
+      "sources": ["coat"]
+    },
+    {
+      "id": "stomach",
+      "name": "Stomach floor",
+      "about": "A pink floor with an opening. The fluid in the stomach is acid. Through the opening, everything moves on to the small intestine.",
+      "layer": "outside",
+      "group": "body",
+      "sources": ["pellets", "seer"]
+    },
+    {
+      "id": "gut-wall",
+      "name": "Wall of the small intestine",
+      "about": "Rose, with a dark red edge. Its many small folds stand up side by side. They give the wall a very large surface, so much can pass through it.",
+      "layer": "outside",
+      "group": "body",
+      "sources": ["seer"]
+    },
+    {
+      "id": "blood-vessel",
+      "name": "Blood vessel",
+      "about": "A red channel under the wall. The blood in it goes to the liver first, and only then to the rest of the body.",
+      "layer": "outside",
+      "group": "body",
+      "sources": ["rn-absorb"]
+    },
+    {
+      "id": "stand",
+      "name": "Stand",
+      "about": "A gray base with two posts. It holds the floor and the wall.",
+      "layer": "outside",
+      "group": "body"
+    }
+  ],
+  "steps": [
+    {
+      "id": "whole",
+      "name": "Just swallowed",
+      "body": "Both have reached the stomach. The film coat is still closed, and so is the shell of the capsule. The drug is inside, and none of it works yet.",
+      "parts": [
+        "film-coat",
+        "tablet-core",
+        "swelling-grains",
+        "drug-grains",
+        "capsule-body",
+        "capsule-cap",
+        "pellets",
+        "pellet-coat",
+        "stomach"
+      ],
+      "at": 0.04,
+      "sources": ["tablet", "capsule"]
+    },
+    {
+      "id": "wet",
+      "name": "Water gets in",
+      "body": "Water soaks through the film coat into the core. The green grains take it up and begin to swell. Soon the coat dissolves, and more water gets in.",
+      "parts": ["water", "film-coat", "tablet-core", "swelling-grains"],
+      "at": 0.17,
+      "closeUp": "swelling-grains",
+      "sources": ["coat"]
+    },
+    {
+      "id": "open",
+      "name": "Both come open",
+      "body": "The film coat is gone. The swelling grains have pushed the core apart into lumps. Water is dissolving the shell of the capsule, and its cap has come off.",
+      "parts": [
+        "swelling-grains",
+        "tablet-core",
+        "drug-grains",
+        "capsule-cap",
+        "capsule-body",
+        "pellets",
+        "pellet-coat"
+      ],
+      "at": 0.335,
+      "sources": ["tablet", "capsule"]
+    },
+    {
+      "id": "dissolve",
+      "name": "The first drug dissolves",
+      "body": "The lumps get smaller, and drug from the tablet goes into the fluid. The pellets stay closed, because acid does not dissolve their coats.",
+      "parts": ["tablet-core", "drug-grains", "dissolved-drug", "pellets", "pellet-coat", "stomach"],
+      "at": 0.45,
+      "closeUp": "tablet-core",
+      "sources": ["tablet", "pellets"]
+    },
+    {
+      "id": "intestine",
+      "name": "The pellets open later",
+      "body": "The pellets have reached the small intestine. The fluid here is less acid. Their coats have dissolved, and now their drug comes out too.",
+      "parts": ["pellets", "dissolved-drug", "gut-wall"],
+      "at": 0.775,
+      "closeUp": "pellets",
+      "sources": ["pellets"]
+    },
+    {
+      "id": "blood",
+      "name": "Into the blood",
+      "body": "Dissolved drug passes through the wall of the small intestine into the blood vessel. The blood carries it away to the liver.",
+      "parts": ["dissolved-drug", "gut-wall", "blood-vessel"],
+      "at": 0.8,
+      "closeUp": "blood-vessel",
+      "sources": ["seer", "rn-absorb"]
+    }
+  ],
+  "simplifies": [
+    "The tablet and the capsule are drawn far too large for this piece of the body. A real tablet is about one centimeter wide.",
+    "The front half of the tablet core and of each pellet is left out in every view, so that the inside can be seen.",
+    "The stomach is a floor with an opening here, and the intestine a flat piece of wall. In the body, both are closed tubes of muscle that squeeze and mix.",
+    "The fluid is not drawn. In the stomach and the intestine, it surrounds everything.",
+    "Five pellets are drawn. A real capsule can hold hundreds, and many capsules hold plain powder that dissolves at once.",
+    "The folds are drawn as straight ridges. Real ones are tiny fingers, and each has fine blood vessels inside. Here, one large vessel runs under the wall.",
+    "The film coat is drawn far too thick, and the core breaks along straight lines. A real core breaks into uneven crumbs.",
+    "The drug grains and the swelling grains are drawn far too large. In a real tablet they are a fine powder.",
+    "A dot stands for a huge number of molecules. The dots are orange only so that they can be followed.",
+    "The cap comes off in one piece here. A real shell gets soft, tears and dissolves.",
+    "The model shows one kind of tablet and one kind of capsule. Others dissolve in the mouth, or let the drug out slowly over a day.",
+    "One cycle takes under half a minute here. In the body, it takes from minutes to hours, and it differs from drug to drug and from person to person."
+  ],
+  "facts": [
+    {
+      "text": "Makers can choose a coat for a pellet that stays closed in acid and dissolves where the fluid is less acid. It is called an enteric coat.",
+      "sources": ["pellets"]
+    },
+    {
+      "text": "The film coat on a usual tablet is only 30 to 40 thousandths of a millimeter thick.",
+      "sources": ["coat"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "tablet",
+      "title": "A Review of Disintegration Mechanisms and Measurement Techniques",
+      "publisher": "Pharmaceutical Research, open access under CC BY 4.0, 2017",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5382187",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Disintegration refers to the mechanical break up of a compressed tablet into small granules upon ingestion",
+        "The swelling is the omni-directional enlargement of particles, which build up pressure"
+      ]
+    },
+    {
+      "id": "coat",
+      "title": "Impact of immediate release film coating on the disintegration process of tablets",
+      "publisher": "Journal of Controlled Release, open access under CC BY, 2024",
+      "url": "https://strathprints.strath.ac.uk/90115/7/Ma-etal-JCR-2024-Impact-of-immediate-release-film-coating-on-the-disintegration-process.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The film coating, therefore, acts as a water transport barrier.",
+        "Water then hydrates and activates the disintegrant particles, which swell to initiate the tablet core disintegration."
+      ]
+    },
+    {
+      "id": "capsule",
+      "title": "Capsules",
+      "publisher": "UNC Eshelman School of Pharmacy, The Pharmaceutics and Compounding Laboratory",
+      "url": "https://pharmlabs.unc.edu/labexercises/compounding/capsules/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The hard gelatin capsule consists of a base or body and a shorter cap, which fits firmly over the base of the capsule.",
+        "Ultimately, water will dissolve the capsule shell and continue to penetrate into the drug core."
+      ]
+    },
+    {
+      "id": "pellets",
+      "title": "In Vitro Evaluation of Enteric-Coated HPMC Capsules: Effect of Formulation Factors on Product Performance",
+      "publisher": "Pharmaceutics (MDPI), open access under CC BY 4.0, 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7465055",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "In the acidic gastric media, an enteric polymer is protonated and therefore insoluble.",
+        "EC pellets or granules filled into uncoated capsule shells"
+      ]
+    },
+    {
+      "id": "seer",
+      "title": "Small and Large Intestine",
+      "publisher": "National Cancer Institute, SEER Training Modules",
+      "url": "https://www.training.seer.cancer.gov/anatomy/digestive/regions/intestine.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The absorptive surface area of the small intestine is increased by plicae circulares, villi, and microvilli."
+      ]
+    },
+    {
+      "id": "rn-absorb",
+      "title": "Nursing Pharmacology 2e, 1.3 Absorption",
+      "publisher": "Open RN, WisTech Open, CC BY 4.0",
+      "url": "https://wtcs.pressbooks.pub/pharmacology2e/chapter/1-3-absorption/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "some of the drug is absorbed from the intestine into the bloodstream",
+        "reduced concentration of active drug available in an individual's circulation",
+        "Blood containing the absorbed drug passes through the liver"
+      ]
+    },
+    {
+      "id": "dissolve",
+      "title": "Physiological Parameters for Oral Delivery and In Vitro Testing",
+      "publisher": "Mudie, Amidon and Amidon, author manuscript at the US National Library of Medicine, 2010",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3025274",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["the drug must dissolve before absorption can occur"]
+    }
+  ]
+}

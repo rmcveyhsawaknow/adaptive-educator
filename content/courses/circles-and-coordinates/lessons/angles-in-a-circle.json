@@ -1,0 +1,160 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "angles-in-a-circle",
+  "title": "Angles in a circle",
+  "summary": "Compare the angle at the center with the angle on the circle.",
+  "skills": ["math.geometry.circle-angles"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two seats, one stage",
+      "body": "In a round theater, the stage takes up a part of the circle. You sit on the circle, and your friend sits on it, too, but in another place. Who sees the stage under the larger angle?"
+    },
+    {
+      "id": "similar",
+      "type": "text",
+      "title": "All circles have one shape",
+      "body": "First, one fact about all circles. Slide one circle until its center lies on the center of another one. Then enlarge it from there. It fits exactly. So **all circles are similar**, like all squares. What we find out about angles in one circle holds for each of them."
+    },
+    {
+      "id": "half",
+      "type": "image",
+      "title": "Half as large",
+      "image": {
+        "src": "media/half-the-angle.svg",
+        "alt": "A circle with center M. A and B are on the circle. The angle at M is 110°. From P on the other side of the circle, the angle to A and B is 55°."
+      },
+      "body": "The angle at M is a **central angle**. The part of the circle between A and B has the same size: 110°. The angle at P is an **inscribed angle**. It has its corner on the circle, and it sees the same part. It is **half** as large.",
+      "sources": ["im-g-7-2"]
+    },
+    {
+      "id": "reason",
+      "type": "example",
+      "title": "The reason",
+      "problem": "Why half? Look at the easy case: one side of the angle at P goes through M.",
+      "work": [
+        "MP and MA are both radii. So the triangle PMA has two equal angles, both a.",
+        "The angle on the other side of M is 180° minus the third angle, so it is a + a."
+      ],
+      "answer": "The central angle is 2a, and the angle at P is a. The other cases are two easy ones, added or taken away."
+    },
+    {
+      "id": "two-facts",
+      "type": "text",
+      "title": "What follows",
+      "body": "Two things follow.\n\n- All inscribed angles over the same part of the circle are **equal**. So you and your friend see the stage under the same angle.\n\n- Over half a circle, the central angle is 180°. So an inscribed angle over a **diameter** is always 90°."
+    },
+    {
+      "id": "try-inscribed",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "central-from-inscribed",
+        "type": "numeric",
+        "skills": ["math.geometry.circle-angles"],
+        "prompt": "An inscribed angle is 38°. How large is the central angle over the same part of the circle?",
+        "answer": 76,
+        "unit": "°",
+        "hints": [
+          {
+            "text": "Which of the two is larger?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The central angle is twice the inscribed angle.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 19,
+            "feedback": "The central angle is the larger one."
+          },
+          {
+            "answer": 38,
+            "feedback": "Only two inscribed angles would be equal."
+          },
+          {
+            "answer": 142,
+            "feedback": "They do not add up to 180°. One is twice the other."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "inscribed-from-central",
+          "type": "numeric",
+          "skills": ["math.geometry.circle-angles"],
+          "prompt": "A central angle is 84°. How large is an inscribed angle over the same part of the circle?",
+          "answer": 42,
+          "unit": "°",
+          "hints": [
+            {
+              "text": "The inscribed angle is half as large.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is half of 84°.",
+          "difficulty": 1.5,
+          "mistakes": [
+            {
+              "answer": 168,
+              "feedback": "The inscribed angle is the smaller one."
+            },
+            {
+              "answer": 84,
+              "feedback": "It is half as large as the central angle."
+            }
+          ]
+        },
+        {
+          "id": "diameter-triangle",
+          "type": "numeric",
+          "skills": ["math.geometry.circle-angles"],
+          "prompt": "The corners of a triangle lie on a circle. One side is a diameter. One angle of the triangle is 27°. How large is the third angle?",
+          "answer": 63,
+          "unit": "°",
+          "hints": [
+            {
+              "text": "How large is the angle across from a diameter?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The angle across from the diameter is 90°. 180° − 90° − 27° = 63°.",
+          "difficulty": 2.5,
+          "mistakes": [
+            {
+              "answer": 90,
+              "feedback": "That is the angle across from the diameter. There is one more."
+            },
+            {
+              "answer": 153,
+              "feedback": "That is 180° − 27°. The other two angles share it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "You have a round lid and a sheet of paper with a square corner. How can you find the center of the lid with only these and a pencil?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Put the corner of the paper on the edge of the lid.",
+        "What lies between the two places where the paper crosses the edge?"
+      ],
+      "answer": "The square corner is an inscribed angle of 90°. So the two crossing points are the ends of a diameter. Draw it. Do it again from another place. The two diameters cross in the center."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you look at lines that only touch a circle."
+    }
+  ]
+}
