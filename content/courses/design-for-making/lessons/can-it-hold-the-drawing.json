@@ -1,0 +1,286 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "can-it-hold-the-drawing",
+  "title": "Can it hold the drawing?",
+  "summary": "Compare the scatter of a process with the room on the drawing, and predict the scrap.",
+  "skills": ["engineering.mechanical.quality"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-limit",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.quality"],
+        "prompt": "The middle of a control chart for samples of 5 is 50 μm, and the mean range is 12 μm. How large is the upper limit for the means, in μm? Round to one decimal place.",
+        "answer": 56.9,
+        "unit": "μm",
+        "hints": [
+          {
+            "text": "Add $A_2$ times the mean range.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$50 + 0.577 \\times 12 = 56.9$ μm.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 62,
+            "feedback": "Multiply the range by 0.577."
+          },
+          {
+            "answer": 43.1,
+            "feedback": "This is the lower limit."
+          }
+        ],
+        "tolerance": 0.06
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Ask for one number",
+      "body": "Two shops make the same pin, and all pins that you got were good. One shop wants 1 dollar for each, the other one 1.10. You need two million. Is the cheap one the better deal? Ask both for one number."
+    },
+    {
+      "id": "bells-pic",
+      "type": "image",
+      "title": "How much room does the bell need?",
+      "image": {
+        "src": "media/three-bells.svg",
+        "alt": "Three bells between the same two limits. The first is narrow and in the middle. The second is too wide on both sides. The third is narrow, but off to the right."
+      },
+      "body": "Measure many parts, and count how often each size comes up. You often get a bell. Its width is given by the **standard deviation** $\\sigma$. Almost all parts, 99.73%, lie within $3\\sigma$ on both sides of the middle. So the bell needs $6\\sigma$ of room. The red lines are the limits of the drawing.",
+      "sources": ["capable"]
+    },
+    {
+      "id": "cp",
+      "type": "math",
+      "title": "Two numbers for a process",
+      "tex": "C_p = \\frac{U - L}{6 \\sigma}, \\quad C_{pk} = \\frac{\\text{distance to the nearer limit}}{3 \\sigma}",
+      "spoken": "C p equals U minus L, over 6 sigma. C p k equals the distance to the nearer limit, over 3 sigma.",
+      "body": "$U$ and $L$ are the upper and the lower limit of the drawing. $C_p$ says if the bell is narrow enough. $C_{pk}$ also asks where it stands. Measure from the *mean* to the limit that is nearer. If the bell stands in the middle, both numbers are the same.",
+      "sources": ["capable"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A hole may be 30.000 to 30.060 mm wide. The process has $\\sigma = 8$ μm, and its mean is 30.024 mm. How large are $C_p$ and $C_{pk}$?",
+      "work": [
+        "$C_p = 60 \\div (6 \\times 8) = 1.25$.",
+        "The nearer limit is the lower one, 24 μm away.",
+        "$C_{pk} = 24 \\div (3 \\times 8) = 1.00$."
+      ],
+      "answer": "$C_p$ is 1.25, and $C_{pk}$ is only 1.00. Move the mean up by 6 μm, and you get the full 1.25 for free."
+    },
+    {
+      "id": "try-cpk",
+      "type": "check",
+      "title": "Work it out",
+      "item": {
+        "id": "cpk-shaft",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.quality"],
+        "prompt": "A shaft may be 49.90 to 50.10 mm thick. The process has a mean of 50.04 mm, and $\\sigma$ is 0.02 mm. How large is $C_{pk}$?",
+        "answer": 1,
+        "hints": [
+          {
+            "text": "Which limit is nearer to the mean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The nearer limit is 0.06 mm away. $0.06 \\div 0.06 = 1$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 1.67,
+            "feedback": "This is $C_p$. It does not ask where the bell stands."
+          },
+          {
+            "answer": 2.33,
+            "feedback": "Take the limit that is *nearer*."
+          },
+          {
+            "answer": 0.5,
+            "feedback": "Divide by $3\\sigma$, because you look at one side only."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "cp-easy",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.quality"],
+          "prompt": "A plate may be 12.00 to 12.12 mm thick. The process has $\\sigma = 0.01$ mm. How large is $C_p$?",
+          "answer": 2,
+          "hints": [
+            {
+              "text": "The room, divided by $6\\sigma$.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.12 \\div 0.06 = 2$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "Divide by $6\\sigma$, not by $\\sigma$."
+            },
+            {
+              "answer": 4,
+              "feedback": "Divide by $6\\sigma$, not by $3\\sigma$."
+            }
+          ]
+        },
+        {
+          "id": "cp-sigma",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.quality"],
+          "prompt": "A customer asks for a $C_{pk}$ of at least 1.6. The size may be off by ±0.12 mm, and your process stands exactly in the middle. How large may $\\sigma$ be at most, in millimeters?",
+          "answer": 0.025,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "How many $\\sigma$ must fit between the middle and one limit?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.12 \\div (3 \\times 1.6) = 0.025$ mm.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 0.05,
+              "feedback": "From the middle to one limit are 0.12 mm, not 0.24."
+            },
+            {
+              "answer": 0.0125,
+              "feedback": "One side needs only $3\\sigma$."
+            },
+            {
+              "answer": 0.04,
+              "feedback": "This gives a $C_{pk}$ of 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ppm",
+      "type": "text",
+      "title": "From the number to the scrap",
+      "body": "What do these numbers mean for scrap? If the bell is in the middle:\n\n- $C_p = 1.00$: 0.27% are outside, or 2,700 of a million.\n- $C_p = 1.33$: 64 of a million.\n- $C_p = 1.66$: 0.6 of a million.\n\nSo a bell that is a bit narrower makes a huge difference. This is true only if the scatter looks like a bell, and if the process stays in control. So draw the control chart *first*.",
+      "sources": ["capable"]
+    },
+    {
+      "id": "try-fix",
+      "type": "check",
+      "title": "What do you do?",
+      "item": {
+        "id": "fix-shift",
+        "type": "choice",
+        "skills": ["engineering.mechanical.quality"],
+        "prompt": "A process has a $C_p$ of 2.0, but its $C_{pk}$ is only 0.6. What is the best thing to do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Buy a new machine that scatters only half as much.",
+            "feedback": "The bell is narrow enough already."
+          },
+          {
+            "id": "b",
+            "text": "Ask for a wider zone on the drawing.",
+            "feedback": "There is plenty of room. The bell only stands in the wrong place."
+          },
+          {
+            "id": "c",
+            "text": "Move the mean to the middle of the zone."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does $C_p$ say about the bell? What does $C_{pk}$ add?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bell needs only half of the room. It stands near one limit. To move it, often a small change of a setting is enough.",
+        "difficulty": 3.2
+      },
+      "others": [
+        {
+          "id": "ppm-easy",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.quality"],
+          "prompt": "A process stands in the middle and has a $C_p$ of 1.00. It makes 10,000 clips. How many of them lie outside the limits?",
+          "answer": 27,
+          "unit": "clips",
+          "hints": [
+            {
+              "text": "Look at the first line of the list.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.27% of 10,000 are 27.",
+          "difficulty": 2.7,
+          "sources": ["capable"],
+          "mistakes": [
+            {
+              "answer": 270,
+              "feedback": "0.27% is 0.0027."
+            },
+            {
+              "answer": 2700,
+              "feedback": "This is for a million clips."
+            }
+          ]
+        },
+        {
+          "id": "ppm-pins",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.quality"],
+          "prompt": "You buy 2 million pins. Shop A has a $C_p$ of 1.00, and shop B has 1.33. Both stand in the middle. Each bad pin costs you 50 dollars later. How many dollars does shop B save you, by this reckoning?",
+          "answer": 263600,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "How many bad pins does each shop send?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A: $2 \\times 2{,}700 = 5{,}400$ bad pins. B: $2 \\times 64 = 128$. $5{,}272 \\times 50 = 263{,}600$ dollars. So 10 cents more for each pin, or 200,000 dollars, would still pay off.",
+          "difficulty": 3.7,
+          "sources": ["capable"],
+          "mistakes": [
+            {
+              "answer": 270000,
+              "feedback": "Shop B sends some bad pins as well."
+            },
+            {
+              "answer": 131800,
+              "feedback": "This is for 1 million pins."
+            },
+            {
+              "answer": 5272,
+              "feedback": "This is the number of pins."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "type": "text",
+      "title": "In this order",
+      "body": "So work in this order.\n\n1. Can you *measure* it well enough? If the gauge scatters as much as the parts, you see only the gauge.\n2. Is the process *in control*? If not, find the cause.\n3. Is it *centered*? Moving it is cheap.\n4. Is it *narrow* enough? If not, you need a better process, or more room on the drawing."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you look at the brackets, choose a process, and cut the cost of a part in half."
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "tight-costs-more",
+  "title": "Tight costs more",
+  "summary": "See what a tolerance costs, and ask for a tight one only where the part needs it.",
+  "skills": ["engineering.mechanical.cost-tolerance"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-break",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.cost-tolerance"],
+        "prompt": "Way A costs 200 dollars to set up and 25 dollars for each part. Way B costs 2,000 dollars and 16 dollars each. At how many parts do both cost the same?",
+        "answer": 200,
+        "unit": "parts",
+        "hints": [
+          {
+            "text": "Difference at the start, divided by the difference for each part.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$1{,}800 \\div 9 = 200$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 222,
+            "feedback": "Way A has a set-up cost as well."
+          },
+          {
+            "answer": 222.2,
+            "feedback": "Way A has a set-up cost as well."
+          },
+          {
+            "answer": 72,
+            "feedback": "Way B costs 16 dollars for each part, too."
+          },
+          {
+            "answer": 80,
+            "feedback": "Way A has a set-up cost, and way B costs 16 dollars for each part, too."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "On the safe side?",
+      "body": "A young engineer wants to be on the safe side. They write ±0.01 mm on every size of a cover. The cover only keeps out dust. The price goes from 30 to 210 dollars. Nobody had to do anything wrong for that!"
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Where the money goes",
+      "body": "Why is tight expensive? The tool must cut slowly, and in more passes. The part must be measured more often. Below some limit you need another machine, and maybe a cooler room. And more parts end up as scrap. A course at the University of Florida puts it like this: *use the loosest tolerances possible and always investigate why they can’t be made larger.*",
+      "sources": ["tips"]
+    },
+    {
+      "id": "ranges-pic",
+      "type": "image",
+      "title": "What each way can hold",
+      "image": {
+        "src": "media/ranges.svg",
+        "alt": "A table of the usual zone for a size of 100 to 160 mm. Sand casting: 2.5 to 10 mm. Investment casting: 0.62 to 1.2 mm. Die casting: 0.44 to 0.88 mm."
+      },
+      "body": "Each way of making a part has a zone that it can hold without much effort. Here are the usual total zones for a size of 100 to 160 mm. Larger parts need larger zones. For cutting, the Florida course often writes ±0.005 inches. That is a zone of 0.25 mm. So if a cast face must be exact, plan to cut it.",
+      "sources": ["castings", "grades", "finish"]
+    },
+    {
+      "id": "try-hold",
+      "type": "check",
+      "title": "Can it be held?",
+      "item": {
+        "id": "hold-face",
+        "type": "choice",
+        "skills": ["engineering.mechanical.cost-tolerance"],
+        "prompt": "A sand casting is 150 mm wide. Two faces must hold a zone of 0.3 mm. The rest is free. What do you write on the drawing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.3 mm for the whole casting",
+            "feedback": "Then all faces must be cut, also those that nobody needs."
+          },
+          {
+            "id": "b",
+            "text": "0.3 mm for the two faces, with spare metal to cut away there"
+          },
+          {
+            "id": "c",
+            "text": "0.3 mm for the two faces, and nothing else on the whole drawing",
+            "feedback": "Sand cannot hold this. Without spare metal, there is nothing to cut away."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look at the row for sand. How do you get from there to 0.3 mm?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Sand holds a few millimeters at best. So these two faces get cut, and for that they need some spare metal.",
+        "difficulty": 3.2,
+        "sources": ["castings"]
+      },
+      "others": [
+        {
+          "id": "hold-easy",
+          "type": "choice",
+          "skills": ["engineering.mechanical.cost-tolerance"],
+          "prompt": "A part is 120 mm long, and its zone may be 1 mm wide. Which way can hold this, straight out of the mold?",
+          "options": [
+            {
+              "id": "a",
+              "text": "only sand casting",
+              "feedback": "It needs at least 2.5 mm."
+            },
+            {
+              "id": "b",
+              "text": "die casting"
+            },
+            {
+              "id": "c",
+              "text": "no way of casting",
+              "feedback": "Look at the last two rows."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look for a row with less than 1 mm.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Die casting holds 0.88 mm or better for this size.",
+          "difficulty": 2.7,
+          "sources": ["grades"]
+        },
+        {
+          "id": "hold-hole",
+          "type": "choice",
+          "skills": ["engineering.mechanical.cost-tolerance"],
+          "prompt": "You get castings from a sand foundry, 130 mm long. Their length varies by 4 mm. The foundry says: “This is normal.” Is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes. For this size, 2.5 to 10 mm are usual."
+            },
+            {
+              "id": "b",
+              "text": "No. A foundry should hold 0.5 mm.",
+              "feedback": "This is the range of a steel mold, not of sand."
+            },
+            {
+              "id": "c",
+              "text": "No. The pattern must be broken.",
+              "feedback": "A broken pattern gives the same fault each time. Here the length *varies*."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Compare it with the first row.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is on the good side of the usual range. If you need less, choose another way, or cut the ends.",
+          "difficulty": 3.7,
+          "sources": ["castings"]
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "type": "text",
+      "title": "Smooth costs, too",
+      "body": "The same is true for smooth faces. According to the Florida course, *doubling the surface finish requirements translates to more than twice the part cost*. So write down the roughest face that still does its job.",
+      "sources": ["finish"]
+    },
+    {
+      "id": "scrap-cost",
+      "type": "math",
+      "title": "Good parts pay for bad ones",
+      "tex": "c_{\\text{good}} = \\frac{c}{y}",
+      "spoken": "c good equals c over y.",
+      "body": "You pay for bad parts as well. The **yield** $y$ is the share of the parts that are good. If 1 of 10 is bad, $y = 0.9$, and the nine good ones must pay for all ten."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A part costs 56 dollars to make, and 20% of them are scrap. What does one good part cost?",
+      "work": ["$y = 1 - 0.2 = 0.8$.", "$56 \\div 0.8 = 70$."],
+      "answer": "70 dollars. Do not simply add 20%. That would give 67.20 dollars, which is too little."
+    },
+    {
+      "id": "try-scrap",
+      "type": "check",
+      "title": "What does a good one cost?",
+      "item": {
+        "id": "scrap-seat",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.cost-tolerance"],
+        "prompt": "It costs 48 dollars to make a valve seat. With the tight zone, 4% of them are scrap. What does one good seat cost, in dollars?",
+        "answer": 50,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "Which share is good?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$48 \\div 0.96 = 50$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 49.92,
+            "feedback": "Do not add 4%. Divide by the share that is good."
+          },
+          {
+            "answer": 46.08,
+            "feedback": "Bad parts make it more expensive, not cheaper."
+          },
+          {
+            "answer": 1200,
+            "feedback": "Divide by the share that is *good*."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "scrap-easy",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.cost-tolerance"],
+          "prompt": "It costs 18 dollars to make a ring. 1 of 10 is scrap. What does one good ring cost, in dollars?",
+          "answer": 20,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "What do 10 rings cost? How many are good?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10 rings cost 180 dollars, and 9 are good. $180 \\div 9 = 20$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 19.8,
+              "feedback": "Do not add 10%. Nine rings must pay for ten."
+            },
+            {
+              "answer": 16.2,
+              "feedback": "Bad parts make it more expensive, not cheaper."
+            }
+          ]
+        },
+        {
+          "id": "scrap-clamp",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.cost-tolerance"],
+          "prompt": "It costs 48 dollars to make a blade, and 20% are scrap. A better clamp for 900 dollars lowers this to 4%. After how many good blades has the clamp paid for itself?",
+          "answer": 90,
+          "unit": "blades",
+          "hints": [
+            {
+              "text": "What does one good blade cost before and after?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Before: $48 \\div 0.8 = 60$. After: $48 \\div 0.96 = 50$. $900 \\div 10 = 90$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 117,
+              "feedback": "You took 16% of 48. Work out the cost of a *good* blade each time."
+            },
+            {
+              "answer": 117.2,
+              "feedback": "You took 16% of 48. Work out the cost of a *good* blade each time."
+            },
+            {
+              "answer": 15,
+              "feedback": "You save 10 dollars with each blade, not 60."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "type": "text",
+      "title": "What if it is a bit off?",
+      "body": "So how do you choose a tolerance? Ask for each size: *what happens if it is a bit off?* A bearing would get loose. A seal would leak. The edge of a cover? Nothing happens. Then give it all the room it can have."
+    },
+    {
+      "id": "try-loosen",
+      "type": "check",
+      "title": "Loosen one",
+      "item": {
+        "id": "loosen-which",
+        "type": "choice",
+        "skills": ["engineering.mechanical.cost-tolerance"],
+        "prompt": "A lever has three tight tolerances. Which one can you loosen, with no harm?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the hole that a bearing is pressed into",
+            "feedback": "Too loose, and the bearing slips. Too tight, and it breaks."
+          },
+          {
+            "id": "b",
+            "text": "the outer width of the arm, which touches nothing"
+          },
+          {
+            "id": "c",
+            "text": "the distance from one bearing hole to the other one",
+            "feedback": "It sets the ratio of the lever."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens if each one is a bit off?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Nothing touches the outside of the arm, so nothing happens if it is a bit wider.",
+        "difficulty": 3.2
+      },
+      "others": [
+        {
+          "id": "loosen-paint",
+          "type": "choice",
+          "skills": ["engineering.mechanical.cost-tolerance"],
+          "prompt": "Which face of a cast pump housing can stay rough?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the outside, which gets painted"
+            },
+            {
+              "id": "b",
+              "text": "the flat face on which the lid seals",
+              "feedback": "Water would get through the rough places."
+            },
+            {
+              "id": "c",
+              "text": "the seat of the bearing",
+              "feedback": "A bearing needs an exact seat."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does another part touch it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The paint covers it, and nothing touches it.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "loosen-gauge",
+          "type": "choice",
+          "skills": ["engineering.mechanical.cost-tolerance"],
+          "prompt": "A bolt of 10 mm goes through a hole of 11 mm. The place of the hole may be off by 0.02 mm. The bolt only clamps, and nothing must be lined up. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Keep it. A tight zone never does harm.",
+              "feedback": "It makes the part more expensive."
+            },
+            {
+              "id": "b",
+              "text": "Make it 0.01 mm, so that the bolt sits in the middle.",
+              "feedback": "The bolt has half a millimeter of room on each side."
+            },
+            {
+              "id": "c",
+              "text": "Loosen it to a few tenths of a millimeter."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How much room does the bolt have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There is 0.5 mm of room on each side of the bolt. A few tenths still let it go in.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Is it in control?” How do you know that part number 5,000 is as good as the first one?"
+    }
+  ]
+}
