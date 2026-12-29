@@ -100,26 +100,28 @@
       "id": "check-before-hands",
       "type": "multi",
       "skills": ["practical.safety.lockout"],
-      "prompt": "What must be done before a hand goes into the box? Pick every right answer.",
+      "prompt": "Your lock is on the breaker, and your meter shows 0 volts in the box. Which two checks let you believe this zero? Pick every right answer.",
       "options": [
-        { "id": "a", "text": "The breaker is off, and your own lock is on it." },
+        { "id": "a", "text": "Before it, the meter showed about 120 volts at a live outlet." },
         {
           "id": "b",
-          "text": "The switch on the wall is off.",
-          "feedback": "The box can still be live when the switch is off."
+          "text": "The lamp on this circuit is dark.",
+          "feedback": "The bulb can be out, or the switch can be off."
         },
-        { "id": "c", "text": "A meter that you tested shows that the box is dead." },
+        { "id": "c", "text": "After it, the meter showed about 120 volts at the live outlet again." },
         {
           "id": "d",
-          "text": "The label on the breaker names the right room.",
-          "feedback": "A label can be wrong. What proves that the box is dead?"
+          "text": "The meter is new.",
+          "feedback": "A new meter can be broken, too. What proves that it works?"
         }
       ],
       "answers": ["a", "c"],
-      "hints": [{ "text": "What keeps the power off? And what proves that it is off?", "cost": 0.25 }],
-      "explanation": "The lock keeps the power off. The tested meter proves that it is off. You need both.",
+      "hints": [
+        { "text": "A broken meter also shows 0. When do you have to know that it works?", "cost": 0.25 }
+      ],
+      "explanation": "The meter has to work before the zero and after it. Then it also worked in between.",
       "difficulty": 1.7,
-      "sources": ["cfr-333", "fluke-isolation"]
+      "sources": ["fluke-isolation"]
     },
     {
       "id": "check-key",
@@ -465,7 +467,7 @@
       "explanation": "The breaker is locked. The meter is checked on a live outlet before and after the board is proved dead. Only then do wires go in. The switch cuts the hot wire. Before the power comes on, all screws are tight, the tools are away, and everyone knows. The lock comes off last. With the light off and the breaker on, the lamp holder shows 0 volts to ground. At the end the board is dead again, and the meter shows it.",
       "difficulty": 2.4,
       "points": 6,
-      "goal": "A tested light circuit with the switch in the right wire. The lamp holder is dead when the light is off, and the board is dead when you leave it. To pass, keep your safety glasses on. Work on the board only when you have proved it dead and your lock is on. Cut the power at the end, and prove that the board is dead.",
+      "goal": "A tested light circuit with the switch in the right wire. The lamp holder is dead when the light is off, and the board is dead when you leave it. To pass, keep your safety glasses on. Work on the board only when you have proved it dead and your lock is on. Tighten every screw. Cut the power at the end, and prove that the board is dead.",
       "materials": [
         {
           "id": "board",
@@ -778,11 +780,18 @@
                 "max": 1,
                 "unit": "V"
               },
-              "feedback": "There is still voltage. Is the breaker off?",
+              "feedback": "The board has to be dead and every screw tight at the end. Measure it after your last change.",
               "hint": "Use the meter.",
               "until": ["panel"],
               "stays": true,
-              "critical": true
+              "critical": true,
+              "given": [
+                {
+                  "target": "board",
+                  "check": { "type": "equals", "property": "tight", "value": true },
+                  "feedback": "Something on the board is loose. With the breaker off, your lock on it and the board proved dead, put every part back and tighten every screw. Then test again."
+                }
+              ]
             },
             {
               "id": "meter-last",

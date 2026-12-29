@@ -274,9 +274,9 @@
         },
         {
           "id": "nail-end-one",
-          "instruction": "Lay side 1 on end 1 and line up the edges. Drive the nails through side 1 into end 1. Use the hammer on side 1. The vise holds end 1 below it.",
+          "instruction": "Lay side 1 on end 1 and line up the edges. Drive the nails through side 1 into end 1. Use the hammer on end 1, which the vise holds.",
           "action": "use",
-          "target": "side-one",
+          "target": "end-one",
           "with": "hammer-tool",
           "check": {
             "type": "done"
@@ -305,9 +305,9 @@
         },
         {
           "id": "nail-end-two",
-          "instruction": "Lay the other end of side 1 on end 2. Drive the nails into end 2. Use the hammer on side 1. The vise holds end 2 below it.",
+          "instruction": "Lay the other end of side 1 on end 2. Drive the nails into end 2. Use the hammer on end 2, which the vise holds.",
           "action": "use",
-          "target": "side-one",
+          "target": "end-two",
           "with": "hammer-tool",
           "check": {
             "type": "done"
@@ -413,6 +413,18 @@
         "type": "require-before",
         "step": "stand-end-one",
         "before": "nail-end-one"
+      },
+      "sources": ["4h-wood", "ccohs-hammers", "osu-vise", "sh-hammer"]
+    },
+    {
+      "id": "loose-second-end",
+      "name": "Hammering on a board that can move",
+      "severity": "caution",
+      "teaching": "If you hold the board with your hand, the hammer can hit your fingers, or the board can slip. Let the vise hold the work. Hold only the nail, only for the first light taps, and make sure nobody stands within your swing.",
+      "rule": {
+        "type": "require-before",
+        "step": "stand-end-two",
+        "before": "nail-end-two"
       },
       "sources": ["4h-wood", "ccohs-hammers", "osu-vise", "sh-hammer"]
     },

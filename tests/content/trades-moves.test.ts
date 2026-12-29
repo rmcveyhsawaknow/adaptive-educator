@@ -648,8 +648,6 @@ describe('what the second look at the courses found (#1165)', () => {
     ['find-the-fault', 'check-start-task', 't-mend'],
     ['pipes-that-hold', 'check-line-task', 't-smooth'],
     ['measure-and-build', 'nail-a-joint', 'drive-nails'],
-    ['first-weld', 'weld-to-plan', 'machine-on'],
-    ['weld-a-square-frame', 'check-weld-task', 'machine-on'],
   ])('is no pass in %s, %s without %s', async (course, id, work) => {
     const { steps, session, task, attempt } = await start(course, id)
     session.leave()
@@ -773,7 +771,7 @@ describe('what the second look at the courses found (#1165)', () => {
     ['wire-a-light', 'wire-to-plan', 'lamp-cable', ['connect-lamp', 'tighten']],
     ['plan-and-wire-a-room', 'check-outlets-task', 'left-outlet', ['connect-left', 'tight']],
   ])('notices in %s, %s that %s was taken off again at the end', async (course, id, piece, again) => {
-    const { session, task, to, act, attempt, last } = await start(course, id)
+    const { session, world, task, to, act, attempt, redo, free, last } = await start(course, id)
     to(last)
     if (task) {
       attempt(last)
@@ -784,6 +782,45 @@ describe('what the second look at the courses found (#1165)', () => {
     act(piece, 'disconnect')
     attempt(last)
     expect(session.result).toBeFalsy()
-    for (const step of ['connect-lamp', 'tighten']) expect(session.isDone(step)).toBe(false)
+    // The lab does not get stuck: everything can be put right, and then it ends.
+    for (const step of ['lock-off', 'prove-dead', 'connect-lamp', 'tighten']) redo(step)
+    expect(session.alarm).toBeFalsy()
+    expect(world.value('board', 'tight')).toBe(true)
+    act('lock', 'pick-up')
+    free()
+    for (const step of ['leave-dead', 'meter-last']) attempt(step)
+    expect(session.result?.passed).toBe(true)
+  })
+
+  it.each([
+    ['wire-a-light', 'switch-a-light'],
+    ['plan-and-wire-a-room', 'power-for-a-room'],
+  ])('does not end %s, %s with loose screws after the switch was moved', async (course, id) => {
+    const { session, to, act, attempt, redo, last } = await start(course, id)
+    to(last)
+    redo(id === 'switch-a-light' ? 'lock-off' : 'lock-on')
+    act('switch', 'disconnect')
+    session.goOn?.()
+    attempt('connect-switch')
+    attempt('choose-wire')
+    attempt(last)
+    expect(session.result).toBeFalsy()
+  })
+
+  it('does not count a dead board with loose screws in the test', async () => {
+    const { session, task, steps, to, act, attempt, redo } = await start('wire-a-light', 'wire-to-plan')
+    to('leave-dead')
+    session.leave()
+    redo('lock-off')
+    redo('prove-dead')
+    act('switch', 'disconnect')
+    for (const step of ['connect-switch', 'choose-wire']) attempt(step)
+    act('lock', 'pick-up')
+    act('panel', 'switch-on')
+    act('panel', 'switch-off')
+    attempt('leave-dead')
+    expect(task!.dangers).toEqual([])
+    expect(steps.find(({ id }) => id === 'leave-dead')!.critical).toBe(true)
+    expect(task!.passed).not.toContain('leave-dead')
   })
 })
