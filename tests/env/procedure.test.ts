@@ -589,6 +589,42 @@ describe('steps', () => {
     expect(session.result).toMatchObject({ accuracy: 0.5, missed: [{ misses: 1 }] })
   })
 
+  it('does not give away the tool that the learner has to choose', () => {
+    const materials = [
+      { id: 'battery', name: 'Car battery', equipment: 'car-battery' },
+      { id: 'brush', name: 'Wire brush', equipment: 'wire-brush' },
+      { id: 'charger', name: 'Battery charger', equipment: 'battery-charger' },
+    ]
+    const show = (instruction: string, others: typeof materials = []) => {
+      const world = workshop({ bay: 'automotive-bay', materials: [...materials, ...others] })
+      const mend: Step = {
+        id: 'mend',
+        instruction,
+        action: 'use',
+        target: 'battery',
+        with: 'brush',
+        check: { type: 'done' },
+        find: true,
+      }
+      const stages = [{ id: 'a', title: 'A', ordered: true, steps: [mend] }]
+      const all = [...materials, ...others]
+      const { session } = start({ ...WELD, materials: all, hazards: [], stages }, world)
+      const first = world.focus
+      session.showMe()
+      return { first, focus: world.focus, text: session.feedback?.text }
+    }
+    expect(show('Choose the tool that mends the battery.')).toEqual({
+      first: null,
+      focus: 'battery',
+      text: 'Finding the right tool is your task. You need it for the car battery.',
+    })
+    // A tool that the step names is no secret.
+    expect(show('Take the wire brush. Find out what to use it on.').focus).toBe('brush')
+    // With two of a kind, the right one stays a secret.
+    const second = { id: 'old', name: 'Old battery', equipment: 'car-battery' }
+    expect(show('Choose the tool that mends the battery.', [second]).focus).toBe('brush')
+  })
+
   describe('with two cards to mark', () => {
     const materials = [
       { id: 'fact', name: 'Fact', equipment: 'card' },

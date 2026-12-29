@@ -33,7 +33,7 @@ The state evaluation found these after the first review.
 ## Not checked
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
-- The study model `fiber-cable` has [a review of its own](models/fiber-cable.md). One point is open there: its layers have to be compared with a picture. The course cannot be published before that.
+- The study model `fiber-cable` has [a review of its own](models/fiber-cable.md). It passed on 2026-12-29, after the owner compared its layers with a photo.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 

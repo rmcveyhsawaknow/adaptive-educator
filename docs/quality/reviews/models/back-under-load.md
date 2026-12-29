@@ -1,6 +1,6 @@
 # Review of the study model Lower back under a load
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: 62742b6b41fbf051
 - Reviewed: 2026-12-28
 - Reviewer: a second agent that did not make the model, for the pull request with the health courses (#718)
@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked. The model has no settings and no readings
 - [x] Every quote is on its page, word for word. Read through a reader that answers from stored copies of the pages, so the raw pages were not seen
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. **Still open.** The reviewer could not open a drawing, and compared it with written descriptions only. A person can put it beside the [section of the lower spine in Cunningham, Textbook of Anatomy, 1903](https://etc.usf.edu/clipart/55200/55219/55219_spine.htm)
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown pictures of the model, whole and cut open, with links to the pictures named below, and answered on 2026-12-29 that they match. The agents compared written descriptions only.
 - [x] Each part moves the right way, and in the right order. From still pictures and the motion code, not by watching it run
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -23,6 +23,8 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 | Picture or drawing                                                                                                                                                                                                             | What was compared                                                       |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| [Drawing of the lower spine from the side, Wellcome Collection](https://commons.wikimedia.org/wiki/File:Anatomical_illustrtaion;_lumbar_and_pelvic_bones,_side_view_Wellcome_L0037968.jpg), by the owner                       | Shape and place of the parts                                            |
+| [Drawing of the lumbar bones](https://commons.wikimedia.org/wiki/File:Lumbar_vertebrae_lateral.png), by the owner                                                                                                              | Shape and place of the parts                                            |
 | [Introduction to Ergonomics for Healthcare Workers, NIOSH](https://stacks.cdc.gov/view/cdc/188600/cdc_188600_DS1.pdf), written description                                                                                     | The lever: 6.5 cm to the muscles, up to 63.5 cm to the load             |
 | [Lumbar vertebrae](https://en.wikipedia.org/wiki/Lumbar_vertebrae), [Sacrum](https://en.wikipedia.org/wiki/Sacrum) and [Cauda equina](https://en.wikipedia.org/wiki/Cauda_equina), Wikipedia, written descriptions             | Order and shape of the bones, spikes as plates, where the cord ends     |
 | [Safe Patient Handling, OSHA](https://www.osha.gov/sites/default/files/publications/OSHA3708.pdf) and [Heavy Lifting, OSHA](https://www.osha.gov/etools/electrical-contractors/materials-handling/heavy), written descriptions | The limit of 35 pounds, lifting by hand, bending                        |
@@ -44,6 +46,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Not checked
 
+- No agent has opened the pictures. That comparison is the owner's alone.
 - No nurse, doctor or therapist has looked at it.
 - Not seen in the app, in a room or while it runs. The reviewer did not run the tests.
 - Safety texts, such as the limit of 35 pounds, wait for the sign-off of the owner together with the course Move people safely.

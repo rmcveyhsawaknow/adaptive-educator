@@ -1,6 +1,6 @@
 # Review of the study model Pumped-storage station
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: 810d631a2af64ddb
 - Reviewed: 2026-12-29
 - Reviewer: a second agent that did not make the model, for the course of #672
@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked. There are no settings or readings
 - [x] Every quote is on its page, word for word, as far as a reader that gives extracts can show
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. No photo or section drawing could be opened, only text
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown pictures of the model, whole and cut open, with links to the pictures named below, and answered on 2026-12-29 that they match. The agents compared written descriptions only.
 - [x] Each part moves the right way, and in the right order. From the script, its tests and still pictures
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -21,10 +21,12 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Compared with
 
-| Picture or drawing                                                                                                 | What was compared                                  |
-| ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
-| [EM 1110-2-3001, Army Corps of Engineers](https://apps.dtic.mil/sti/pdfs/ADA402934.pdf), text only                 | Spiral case, draft tube, push when the gates close |
-| [Welded Steel Penstocks, Bureau of Reclamation](https://luk.staff.ugm.ac.id/USBR/EM3-SteelPenstock.pdf), text only | The pipe is held at its bends                      |
+| Picture or drawing                                                                                                                   | What was compared                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
+| [Drawing of Raccoon Mountain, Tennessee](https://en.wikipedia.org/wiki/File:Raccoon_Mountain_Pumped-Storage_Plant.svg), by the owner | Shape and place of the parts                       |
+| [Drawing of a Francis turbine](https://commons.wikimedia.org/wiki/File:FrancisSketch.svg), by the owner                              | Shape and place of the parts                       |
+| [EM 1110-2-3001, Army Corps of Engineers](https://apps.dtic.mil/sti/pdfs/ADA402934.pdf), text only                                   | Spiral case, draft tube, push when the gates close |
+| [Welded Steel Penstocks, Bureau of Reclamation](https://luk.staff.ugm.ac.id/USBR/EM3-SteelPenstock.pdf), text only                   | The pipe is held at its bends                      |
 
 ## Found and fixed
 
@@ -41,7 +43,7 @@ After the second look, the walls behind the cut and the words for what the cut r
 
 ## Not checked
 
-- A section drawing of a real powerhouse. A person who can open one should compare it.
+- No agent has opened the pictures. That comparison is the owner's alone.
 - The thin red lines that are left at some edges. The same lines show at edges far from the cut, so they come from how the app fills cut parts, and not from this model.
 - The model in motion.
 - A look by an engineer.

@@ -1,0 +1,320 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "make-a-claim",
+  "title": "Make a claim that holds",
+  "summary": "Back up a claim about the past with evidence from more than one source.",
+  "skills": ["social-studies.inquiry.claims-from-sources"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "place": {
+    "variant": "how-we-know",
+    "bay": "coast"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cause",
+        "type": "choice",
+        "skills": ["social-studies.history.order-and-causes"],
+        "prompt": "A fire burned, and then people had to live in tents. What is the *effect*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The fire burned.",
+            "feedback": "This came first. It is the cause."
+          },
+          {
+            "id": "b",
+            "text": "The people were in tents before the fire.",
+            "feedback": "The tents came after it."
+          },
+          {
+            "id": "c",
+            "text": "People had to live in tents."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What came second?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The effect comes after the cause.",
+        "difficulty": -0.5
+      }
+    },
+    {
+      "id": "claim",
+      "type": "text",
+      "title": "What is a claim?",
+      "body": "A **claim** is what you say is true. “The wave came from North America” is a claim. Anyone can say something. How do you show that it is true? You need **evidence**: facts from sources that back it up."
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Three kinds of evidence",
+      "body": "For the wave of 1700, there are three kinds of evidence. *Writings* in Japan tell of a flood, but no one there had felt an earthquake. *Dead trees* in North America tell that the land sank. And there are *told stories*.",
+      "sources": ["usgs-orphan", "noaa-cascadia"]
+    },
+    {
+      "id": "story",
+      "type": "text",
+      "title": "A story that was passed on",
+      "body": "In 1964, Chief Louis Nookmis told a story that was passed down to him. His people are the Huu-ay-aht. They live on Vancouver Island in Canada.",
+      "sources": ["ludwin", "ravens-eye"]
+    },
+    {
+      "id": "story-says",
+      "type": "text",
+      "title": "What the story tells",
+      "body": "“I think it was at nighttime that the land shook,” he said. Then a big wave came. The people at Pachena Bay were lost. But people whose homes stood on high ground lived.",
+      "sources": ["ludwin"]
+    },
+    {
+      "id": "fit",
+      "type": "text",
+      "title": "Together, they are strong",
+      "body": "Now see how well it fits. The trees tell the year. The writings in Japan tell when the wave came. From that, scientists worked out the day and the hour of the earthquake. The story tells of a night, of shaking and of a wave. No source knows it all. *Together*, they make a strong case.",
+      "sources": ["usgs-orphan", "ludwin", "noaa-cascadia"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Claim: “The Great Fire was an accident.” Is there evidence for it?",
+      "work": [
+        "It began in the house of a baker, with an oven.",
+        "A spark from the oven could have started it.",
+        "A group from Parliament looked into it and found that it was an accident.",
+        "No one could show that someone did it on purpose."
+      ],
+      "answer": "There is good evidence for an accident. We can’t be fully sure. So a careful claim is: “The fire was *most likely* an accident.”",
+      "sources": ["tna-fire"]
+    },
+    {
+      "id": "careful",
+      "type": "text",
+      "title": "Careful words",
+      "body": "Good historians are careful. They use words such as *most likely* and *we do not know*. And they change a claim when a new source shows something else."
+    },
+    {
+      "id": "try-evidence",
+      "type": "check",
+      "title": "Which evidence fits?",
+      "item": {
+        "id": "best-evidence",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.claims-from-sources"],
+        "prompt": "Claim: “Kilwa traded with places far away.” Which evidence backs it up best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Kilwa lies on an island near the coast.",
+            "feedback": "You can live on an island without trade."
+          },
+          {
+            "id": "b",
+            "text": "Fine bowls from China were traded there."
+          },
+          {
+            "id": "c",
+            "text": "Ibn Battuta liked the town.",
+            "feedback": "This does not tell about trade."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one shows a link to a far place?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bowls were made in China. They had to come to Kilwa somehow.",
+        "difficulty": 0,
+        "sources": ["unesco-kilwa"]
+      },
+      "others": [
+        {
+          "id": "evidence-is",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.claims-from-sources"],
+          "prompt": "What is evidence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a fact that backs up a claim"
+            },
+            {
+              "id": "b",
+              "text": "a guess that sounds good",
+              "feedback": "A guess needs something to back it up."
+            },
+            {
+              "id": "c",
+              "text": "a claim that is very long and hard to read",
+              "feedback": "How long it is does not matter."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you show when someone asks how you know?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Evidence is what you can point to when someone asks: “How do you know?”",
+          "difficulty": -0.5
+        },
+        {
+          "id": "coin-found",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.claims-from-sources"],
+          "prompt": "A coin from Kilwa was found at Great Zimbabwe, far inland. Which claim goes *too far*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "There was some link between the two places.",
+              "feedback": "The coin had to get there somehow."
+            },
+            {
+              "id": "b",
+              "text": "Someone may have carried it there.",
+              "feedback": "This is a careful claim."
+            },
+            {
+              "id": "c",
+              "text": "The people of both places met each day."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How much can one coin tell?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One coin shows a link. It does not show how often people met.",
+          "difficulty": 0.5,
+          "sources": ["unesco-zimbabwe"]
+        }
+      ]
+    },
+    {
+      "id": "try-claim",
+      "type": "check",
+      "title": "Is it strong?",
+      "item": {
+        "id": "strong-case",
+        "type": "choice",
+        "skills": ["social-studies.inquiry.claims-from-sources"],
+        "prompt": "Which claim has the strongest evidence?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Our street is old. My uncle says so.”",
+            "feedback": "This is only one source."
+          },
+          {
+            "id": "b",
+            "text": "“Our street is old. It just feels very old to me when I walk there at night.”",
+            "feedback": "A feeling is not evidence."
+          },
+          {
+            "id": "c",
+            "text": "“Our street is old. It is on a map of 1850 and in old letters from two people.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Count the sources that back up each claim.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Three sources say the same, and each one was made by someone else.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "not-evidence",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.claims-from-sources"],
+          "prompt": "Claim: “A school stood here long ago.” What backs it up?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The place is nice and quiet, as a school should be.",
+              "feedback": "Many places are quiet."
+            },
+            {
+              "id": "b",
+              "text": "An old photo of this place shows a class at a school door."
+            },
+            {
+              "id": "c",
+              "text": "I would like it to be true.",
+              "feedback": "A wish is not evidence."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one can others look at and check?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The photo shows the school and the children.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "new-source",
+          "type": "choice",
+          "skills": ["social-studies.inquiry.claims-from-sources"],
+          "prompt": "You claim: “The bridge was built in 1900.” Then you find a photo of the bridge from 1890. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "I change my claim: it was built in 1890 or before."
+            },
+            {
+              "id": "b",
+              "text": "I hide the photo, because it does not fit.",
+              "feedback": "A good historian never hides a source."
+            },
+            {
+              "id": "c",
+              "text": "I keep my claim, because I said it first.",
+              "feedback": "The photo shows that it can’t be right."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Can a photo show a bridge that is not there yet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "New evidence can show that a claim is wrong. Then you make a better one.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your own claim",
+      "problem": "Make a claim about the past of your own family, school or town. Name two sources that could back it up.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What do you think is true?", "Whom could you ask? What could you look at?"],
+      "answer": "One answer: “My claim is that my grandmother came here by train. I could ask her brother. I could look for her old ticket or a photo at the station.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now go to the lab. You build a case for the museum, with your own hands."
+    }
+  ]
+}

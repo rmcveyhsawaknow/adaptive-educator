@@ -106,7 +106,7 @@ The bench has room for about six boards of 24 inches. With several longer ones, 
 | Mark | The learner sets the place of the pencil line, in sixteenths of an inch from the left end. Then `mark` with the `pencil` | `mark-at` in inches, and `marked`. It starts at 12, so ask for another place |
 | Cut | `use` the `hand-saw`. The board must be in the `vise` and have a line | `length` of the board, which is now where the line was |
 | Assemble | `place` four boards on the `box-base`. The two longest become the front and the back | `placed` |
-| Check | `measure` a board or the `box-base` with the `combination-square` | `angle` in degrees. A box is at 90 when sides across from each other are the same length |
+| Check | `measure` a board or the `box-base` with the `combination-square` | `angle` in degrees. A board is at 90 unless its `values` say another `angle`, such as 88 for one to sort out. A box is at 90 when sides across from each other are the same length |
 | Nail | `use` the `hammer` on the `box-base` | `nailed` |
 
 ## Welds
@@ -143,7 +143,7 @@ When the learner looks closely at something or works on it, the view steps up to
 | Set a drain | `set` `fall` on the `drain-pipe`, 0 to 1 inch on each foot. `measure` it with the `spirit-level` | `fall`, and `flow`: `too-slow`, `clears` or `too-fast` |
 
 - A joint holds when both pipes go in 1 inch and have no sharp edge. A pipe that is not in all the way sprays. A sharp edge cuts the rubber ring, and the joint drips: 60 psi falls to 45. The order of work follows the [Copper Development Association](https://archive.copper.org/applications/plumbing/cth/push-connect/cth_12push_install.php): cut straight, take off the edge, mark the depth, push to the stop. The 1 inch is ours. Real fittings give their own depth.
-- A drain clears from 1/4 to 1/2 inch on each foot. The International Code Council calls [1/4 inch the most common slope](https://iccsafe.org/building-safety-journal/bsj-technical/plumbing-code-essentials-installation/). That a steep drain leaves scraps behind is what many plumbers teach, and the limit of 1/2 inch is our own choice. The drain is drawn four times as steep as it is.
+- A drain clears from 1/4 to 1/2 inch on each foot. The International Code Council calls [1/4 inch the most common slope](https://iccsafe.org/building-safety-journal/bsj-technical/plumbing-code-essentials-installation/). A steeper drain carries scraps too. That the water runs away from them is a common belief, and [an expert on plumbing codes calls it a myth](https://www.pmmag.com/articles/87363-it-s-the-solids-that-run-away-br-julius-ballanco). `too-fast` says that the pipe falls more than it needs to, and its limit of 1/2 inch is our own choice. The drain is drawn four times as steep as it is.
 
 ## The lathe
 

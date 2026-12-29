@@ -1,0 +1,277 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-the-water-is",
+  "title": "Where the water is",
+  "summary": "Find out how much of the water on Earth is fresh, and read it from a graph.",
+  "skills": ["science.earth.where-water-is"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-rain",
+        "type": "choice",
+        "skills": ["science.earth.four-spheres"],
+        "prompt": "Rain washes sand from a hill into a river. Which part of the Earth changes the land here?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the water"
+          },
+          {
+            "id": "b",
+            "text": "the living things",
+            "feedback": "No plant or animal does this."
+          },
+          {
+            "id": "c",
+            "text": "the land itself",
+            "feedback": "The sand is the land. Who moves it?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What moves the sand?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Rain is part of the hydrosphere. It moves sand, which is part of the geosphere.",
+        "difficulty": -0.5,
+        "sources": ["nasa-spheres"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A blue planet",
+      "body": "From space, the Earth looks blue. Most of it is covered with water. So why do people say that we should save water?"
+    },
+    {
+      "id": "graph",
+      "type": "image",
+      "title": "If all the water were 100 cups",
+      "image": {
+        "src": "media/salty-and-fresh.svg",
+        "alt": "Bar graph of 100 cups of water. Salty: 97. Fresh: 3."
+      },
+      "body": "Think of all the water on Earth as 100 cups. About 97 cups are *salty*. Most of that is in the oceans. Only about 3 cups are **fresh water**. That is water without much salt. We drink it, and we grow food with it. 97 of 100 is also called 97 percent.",
+      "sources": ["usgs-where"]
+    },
+    {
+      "id": "salt",
+      "type": "text",
+      "title": "Why not the sea?",
+      "body": "Can we drink sea water? No. It has so much salt that it would make us sick. To get rid of the salt, our bodies need more water than we drank.",
+      "sources": ["noaa-drink"]
+    },
+    {
+      "id": "fresh",
+      "type": "text",
+      "title": "Where is the fresh water?",
+      "body": "And most of the fresh water is hard to get, too. More than two thirds is frozen. It is in **glaciers**, large sheets and rivers of ice.",
+      "sources": ["usgs-where"]
+    },
+    {
+      "id": "ground",
+      "type": "text",
+      "title": "Under your feet",
+      "body": "Almost all the rest is under the ground. This is **groundwater**. Some water in the ground is salty, too. Lakes and rivers hold only a tiny part of the fresh water.",
+      "sources": ["usgs-where"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The graph has 100 cups. How many times as much salty water as fresh water is there?",
+      "work": ["Salty: 97 cups. Fresh: 3 cups.", "How many times does 3 go into 97? 3 × 32 = 96."],
+      "answer": "In this graph, there is about 32 times as much salty water. To read a graph, find the numbers first. Then compare them.",
+      "sources": ["usgs-where"]
+    },
+    {
+      "id": "try-graph",
+      "type": "check",
+      "title": "Where is it?",
+      "item": {
+        "id": "where-most-fresh",
+        "type": "choice",
+        "skills": ["science.earth.where-water-is"],
+        "prompt": "Where is most of the *fresh* water?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in rivers and lakes",
+            "feedback": "These hold only a tiny part of it."
+          },
+          {
+            "id": "b",
+            "text": "in the oceans",
+            "feedback": "Oceans are salty."
+          },
+          {
+            "id": "c",
+            "text": "in ice and snow"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "It is far from most people, and very cold.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "More than two thirds of the fresh water is frozen.",
+        "difficulty": 0,
+        "sources": ["usgs-where"]
+      },
+      "others": [
+        {
+          "id": "cups-left",
+          "type": "numeric",
+          "skills": ["science.earth.where-water-is"],
+          "prompt": "You pour out all the salty water from the 100 cups. How many cups are left?",
+          "image": {
+            "src": "media/salty-and-fresh.svg",
+            "alt": "Bar graph of 100 cups of water. Salty: 97. Fresh: 3."
+          },
+          "answer": 3,
+          "unit": "cups",
+          "hints": [
+            {
+              "text": "Look at the shorter bar.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "100 − 97 = 3. This is all the fresh water, and most of it is ice.",
+          "difficulty": -0.5,
+          "sources": ["usgs-where"]
+        },
+        {
+          "id": "graph-wrong",
+          "type": "choice",
+          "skills": ["science.earth.where-water-is"],
+          "prompt": "Max draws a graph of all water on Earth. The bar for fresh water is half as high as the bar for salty water. What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The fresh bar is much too high."
+            },
+            {
+              "id": "b",
+              "text": "The fresh bar is much too low.",
+              "feedback": "Half of 97 is about 48. How much is really fresh?"
+            },
+            {
+              "id": "c",
+              "text": "Nothing is wrong with it.",
+              "feedback": "Compare it with the graph of the 100 cups."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is half of 97?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The salty bar is at 97. Half of it is about 48. But the fresh bar should be only at 3.",
+          "difficulty": 0.5,
+          "sources": ["usgs-where"]
+        }
+      ]
+    },
+    {
+      "id": "try-sort",
+      "type": "check",
+      "title": "Salty or fresh?",
+      "item": {
+        "id": "salt-or-ice",
+        "type": "match",
+        "skills": ["science.earth.where-water-is"],
+        "prompt": "Match each water with the words that fit it.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "the Pacific Ocean",
+            "right": "salty"
+          },
+          {
+            "id": "p2",
+            "left": "a glacier in Greenland",
+            "right": "fresh and frozen"
+          },
+          {
+            "id": "p3",
+            "left": "water from the well of a village",
+            "right": "fresh and from the ground"
+          },
+          {
+            "id": "p4",
+            "left": "the Amazon River",
+            "right": "fresh and flowing"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one tastes of salt?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the ocean is salty here. The three others are fresh, but in different places.",
+        "difficulty": 0,
+        "sources": ["usgs-where"]
+      },
+      "others": [
+        {
+          "id": "small-part",
+          "type": "choice",
+          "skills": ["science.earth.where-water-is"],
+          "prompt": "Many towns take their water from rivers. What does this mean, if you think of the 100 cups?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They use up almost all of the water on Earth.",
+              "feedback": "Rivers are a tiny part of the fresh water."
+            },
+            {
+              "id": "b",
+              "text": "They share a very small part of the water."
+            },
+            {
+              "id": "c",
+              "text": "They use mostly salty water.",
+              "feedback": "River water is fresh."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How much of the fresh water is in rivers?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Rivers hold far less than one of the 100 cups. That is why it is so important to keep them clean.",
+          "difficulty": 0.5,
+          "sources": ["usgs-where"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your own words",
+      "problem": "Someone says: “We can’t run out of water. The Earth is full of it.” What do you say?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Use numbers: about 3 of 100 cups are fresh.", "Say where most of this water is."],
+      "answer": "The Earth has a lot of water, but only about 3 of 100 cups are fresh. Most of that is ice. So people share a small part, and they must take care of it.",
+      "sources": ["usgs-where"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You know now why clean fresh water is precious. Next, you meet people who take care of it."
+    }
+  ]
+}

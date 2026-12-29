@@ -548,7 +548,7 @@ const VIEWS: Partial<Record<EquipmentId, View>> = {
       const deep = flow === 'too-slow' ? 0.045 : flow === 'clears' ? 0.022 : 0.01
       water.scale.y = deep
       water.position.y = -0.045 + deep / 2
-      scraps.visible = flow !== 'clears'
+      scraps.visible = flow === 'too-slow'
     }
   },
   'round-bar'({ object, read }) {

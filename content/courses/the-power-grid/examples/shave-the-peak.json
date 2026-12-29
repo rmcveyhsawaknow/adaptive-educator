@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "shave-the-peak",
+  "title": "What will our power bill be next month?",
+  "industry": "it-software",
+  "skills": ["science.energy-systems.grid-balance"],
+  "scenario": "A data center draws up to 1,200 kilowatts. Its utility charges \\$18 for each kilowatt of the highest quarter hour of the month, on top of \\$42,000 for the energy. The cooling can be run harder at night and softer at the peak.",
+  "input": {
+    "ask": "How many kilowatts do we take off the peak?",
+    "options": [
+      {
+        "label": "0 kW",
+        "result": 63600,
+        "familiar": 63600,
+        "says": "Nothing is shifted, so both ways give the same bill."
+      },
+      {
+        "label": "200 kW",
+        "result": 60000,
+        "familiar": 63600,
+        "says": "A little shifting already pays for itself."
+      },
+      {
+        "label": "500 kW",
+        "result": 54600,
+        "familiar": 63600,
+        "says": "The charge for the peak is now about two fifths smaller than it was."
+      },
+      {
+        "label": "800 kW",
+        "result": 49200,
+        "familiar": 63600,
+        "says": "The racks still need their power, so the saving stops somewhere."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Bill for the month",
+    "unit": "$",
+    "better": "less"
+  },
+  "method": {
+    "name": "Count the charge for the peak",
+    "about": "Bill = 18 $ × the highest kilowatts + the energy."
+  },
+  "familiar": {
+    "name": "Expect last month's bill again",
+    "about": "Take the bill that the old peak made, month after month."
+  },
+  "leavesOut": [
+    "Running the cooling harder at night uses a little more energy.",
+    "One hot afternoon can set the peak for the whole month.",
+    "A battery would cost money of its own."
+  ],
+  "numbers": "made-up"
+}

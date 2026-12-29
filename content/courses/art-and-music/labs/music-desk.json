@@ -1,17 +1,49 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "music-desk",
-  "minutes": 15,
+  "minutes": 17,
   "title": "The music desk",
-  "summary": "Lay rhythms with cards and tunes with letters, and make a tune of your own.",
+  "summary": "Choose how music should sound, lay rhythms and tunes, and make a tune of your own.",
   "place": {
     "bay": "desk"
   },
   "guidance": ["guided", "hinted", "independent"],
-  "skills": ["arts.music.read-rhythm", "arts.music.melody"],
+  "skills": ["arts.music.read-rhythm", "arts.music.melody", "arts.responding.expression-in-music"],
   "difficulty": 0,
-  "goal": "You write music with cards and letters. The rhythm row takes word cards. *Ta* is one beat. *Ti-ti* is two quick sounds in one beat. *Too* is two beats, and *shh* is one beat of silence. The tune row takes letters.\n\nDo the tasks in order. After each one, press **Check my work**. Then go on.\n\n1. Lay this rhythm on the rhythm row: first a sound of two beats, then two quick sounds, then a sound of one beat.\n2. Change it. The new measure has four beats. It starts with one beat of silence and ends with a sound of two beats. One beat is left in the middle. Fill it with two sounds of the same length.\n3. Lay this tune on the tune row. It starts on E and goes down by steps to C. Then it climbs back to E by steps. At the end, E comes two more times.\n4. Make your own tune with exactly five letters. End at home, on C. The lab only counts the letters. So look yourself: is the last letter C? Then sing your tune.",
+  "goal": "You write music with cards and letters. The rhythm row takes word cards. *Ta* is one beat. *Ti-ti* is two quick sounds in one beat. *Too* is two beats, and *shh* is one beat of silence. The tune row takes letters.\n\nDo the tasks in order. In tasks 2 to 5, press **Check my work** after each one. Then go on.\n\n1. Two groups ask how to play their music. One sings a baby to sleep. The other marches in a parade. Put each of the four cards on the chart **“For a sleepy baby”** or on the chart **“For a cheerful parade”**.\n2. Lay this rhythm on the rhythm row: first a sound of two beats, then two quick sounds, then a sound of one beat.\n3. Change it. The new measure has four beats. It starts with one beat of silence and ends with a sound of two beats. One beat is left in the middle. Fill it with two sounds of the same length.\n4. Lay this tune on the tune row. It starts on E and goes down by steps to C. Then it climbs back to E by steps. At the end, E comes two more times.\n5. Make your own tune with exactly five letters. End at home, on C. The lab only counts the letters. So look yourself: is the last letter C? Then sing your tune.",
   "materials": [
+    {
+      "id": "night",
+      "name": "Chart “For a sleepy baby”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "parade",
+      "name": "Chart “For a cheerful parade”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "walk-loud",
+      "name": "Card “Play it loudly, so that the whole street hears it.”",
+      "equipment": "card"
+    },
+    {
+      "id": "night-soft",
+      "name": "Card “Sing it softly.”",
+      "equipment": "card"
+    },
+    {
+      "id": "walk-beat",
+      "name": "Card “Keep a strong, steady beat for the feet.”",
+      "equipment": "card"
+    },
+    {
+      "id": "night-slow",
+      "name": "Card “Take a slow tempo.”",
+      "equipment": "card"
+    },
     {
       "id": "rhythm-row",
       "name": "Rhythm row",
@@ -99,6 +131,65 @@
   ],
   "stages": [
     {
+      "id": "mood",
+      "title": "Choose how it should sound",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-night-soft",
+          "instruction": "Who is this card for? Put it on the right chart: “Sing it softly.”",
+          "action": "place",
+          "target": "night-soft",
+          "to": "night",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What does a sleepy baby need? What do people who march together need?",
+          "feedback": "Think of the people who listen. Would this help them?",
+          "find": true
+        },
+        {
+          "id": "put-walk-loud",
+          "instruction": "Who is this card for? Put it on the right chart: “Play it loudly, so that the whole street hears it.”",
+          "action": "place",
+          "target": "walk-loud",
+          "to": "parade",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What does a sleepy baby need? What do people who march together need?",
+          "feedback": "Think of the people who listen. Would this help them?",
+          "find": true
+        },
+        {
+          "id": "put-night-slow",
+          "instruction": "Who is this card for? Put it on the right chart: “Take a slow tempo.”",
+          "action": "place",
+          "target": "night-slow",
+          "to": "night",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What does a sleepy baby need? What do people who march together need?",
+          "feedback": "Think of the people who listen. Would this help them?",
+          "find": true
+        },
+        {
+          "id": "put-walk-beat",
+          "instruction": "Who is this card for? Put it on the right chart: “Keep a strong, steady beat for the feet.”",
+          "action": "place",
+          "target": "walk-beat",
+          "to": "parade",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What does a sleepy baby need? What do people who march together need?",
+          "feedback": "Think of the people who listen. Would this help them?",
+          "find": true
+        }
+      ]
+    },
+    {
       "id": "rhythm",
       "title": "Lay a rhythm",
       "ordered": true,
@@ -173,7 +264,7 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 15,
+    "targetMinutes": 17,
     "passScore": 0.7
   }
 }

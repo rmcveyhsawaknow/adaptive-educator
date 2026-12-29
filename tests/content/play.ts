@@ -220,7 +220,16 @@ export const CORNERS: Record<string, [number, number][]> = {
 }
 
 /** The setting that brings a reading of a graph to its value, by step. */
-const SETTINGS: Record<string, Record<string, number>> = { 'trend-start': { start: 3 } }
+const SETTINGS: Record<string, Record<string, number>> = {
+  'trend-start': { start: 3 },
+  'six-clips': { current: 1.5 },
+  // The grid board and the relay panel of "A day at the control desk": plants in MW, and the time dial of relay A.
+  'hold-60': { hydro: 300, steam: 400, gas: 240 },
+  'hold-n1': { hydro: 240, steam: 300, gas: 400 },
+  'no-overload': { hydro: 200 },
+  'freq-again': { hydro: 200, steam: 250, gas: 400 },
+  'a-margin': { 'dial-a': 0.2 },
+}
 
 /** Moves the points of a graph board, one after the other. */
 export function drawCorners(world: World, board: string, corners: [number, number][]) {

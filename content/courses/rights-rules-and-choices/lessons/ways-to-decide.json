@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "ways-to-decide",
+  "title": "Ways to decide",
+  "summary": "Compare ways to decide as a group, and use a fair one.",
+  "skills": ["social-studies.civics.ways-to-decide"],
+  "modalities": ["read", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-pov",
+        "type": "choice",
+        "skills": ["social-studies.civics.points-of-view"],
+        "prompt": "What can you ask to find out about someone’s point of view?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Are you done now, so that I can talk?”",
+            "feedback": "This does not tell you what they think."
+          },
+          {
+            "id": "b",
+            "text": "“Why is this important to you?”"
+          },
+          {
+            "id": "c",
+            "text": "“Why are you wrong?”",
+            "feedback": "This is not a real question. It pushes."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which question asks for a reason?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Why” leads you to the reasons.",
+        "difficulty": -0.5
+      }
+    },
+    {
+      "id": "ways",
+      "type": "image",
+      "title": "Four ways",
+      "image": {
+        "src": "media/ways-table.svg",
+        "alt": "Table of ways to decide. One person: quick, may miss a view. Vote: all count, some lose. All agree: all accept it, slow. Draw lots: no favorites, no reasons."
+      },
+      "body": "There is more than one way to decide, and none is always the best. To **draw lots** means to leave it to chance, such as pulling a name from a hat. What would you use to pick a snack? And what, if the house is on fire?"
+    },
+    {
+      "id": "majority",
+      "type": "text",
+      "title": "More than half",
+      "body": "In a vote, the side with more than half has a **majority**. If 24 people vote, then 13 are a majority. Twelve are only half. A vote is quick. But the others may feel left out. So it helps to talk *before* you vote."
+    },
+    {
+      "id": "town",
+      "type": "text",
+      "title": "A whole town in one room",
+      "body": "In some towns in Massachusetts, all the voters may come to one big *town meeting*. A **moderator** runs it and says who may speak. People talk about each point first, such as the money for the town. Then they vote. For some very big steps, two out of three must say yes.",
+      "sources": ["ma-town"]
+    },
+    {
+      "id": "agree",
+      "type": "text",
+      "title": "Until all can live with it",
+      "body": "Some groups talk until all can live with the plan. This is called **consensus**. It does not mean that everyone gets their first wish. It takes longer. But then more people help to make it work."
+    },
+    {
+      "id": "steps",
+      "type": "image",
+      "title": "Five steps to a fair choice",
+      "image": {
+        "src": "media/deliberate.svg",
+        "alt": "Five steps. 1: say the question. 2: hear all sides. 3: compare plans. 4: decide. 5: look again later."
+      },
+      "body": "Good groups follow steps like these. They do not start with the vote! In step 5, they look again: does the plan work? If not, they change it."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Your class of 25 wants to pick a name for the class fish. Should the teacher choose, should you vote, or should you talk until all agree?",
+      "work": [
+        "Is it urgent? No.",
+        "Will it hurt anyone if their name loses? No. So not everyone has to agree.",
+        "Should each child count? Yes. It is everyone’s fish."
+      ],
+      "answer": "A vote fits. First, each child can say a name and a reason. Then you vote."
+    },
+    {
+      "id": "try-majority",
+      "type": "check",
+      "title": "Count the votes",
+      "item": {
+        "id": "majority-24",
+        "type": "numeric",
+        "skills": ["social-studies.civics.ways-to-decide"],
+        "prompt": "In a club, 30 children vote. What is the *smallest* number of votes that is a majority?",
+        "answer": 16,
+        "hints": [
+          {
+            "text": "What is half of 30? Is this enough?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Half of 30 is 15. A majority is more than half. So it takes 16.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "majority-easy",
+          "type": "choice",
+          "skills": ["social-studies.civics.ways-to-decide"],
+          "prompt": "Ten children vote. Six want soccer, and four want tag. Which one has the majority?",
+          "options": [
+            {
+              "id": "a",
+              "text": "soccer"
+            },
+            {
+              "id": "b",
+              "text": "tag",
+              "feedback": "Four is less than half of ten."
+            },
+            {
+              "id": "c",
+              "text": "no one",
+              "feedback": "More than half want the same."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Half of ten is five. Who has more?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Six is more than half of ten.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "no-majority",
+          "type": "choice",
+          "skills": ["social-studies.civics.ways-to-decide"],
+          "prompt": "Twenty people vote. Plan A gets 8, plan B gets 7, and plan C gets 5. Who has a majority?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Plan A, because 8 is the most",
+              "feedback": "It has the most, but is 8 more than half of 20?"
+            },
+            {
+              "id": "b",
+              "text": "Plans A and B, because they have 15 together",
+              "feedback": "They are two different plans."
+            },
+            {
+              "id": "c",
+              "text": "No plan, because none has more than 10"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is half of 20?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Half of 20 is 10. No plan has more. The group could vote again on A and B.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-way",
+      "type": "check",
+      "title": "Which way fits?",
+      "item": {
+        "id": "which-way",
+        "type": "choice",
+        "skills": ["social-studies.civics.ways-to-decide"],
+        "prompt": "Four friends share one tent for a week. They want rules that *each one* will keep. Which way fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The oldest one makes the rules.",
+            "feedback": "The others may not keep them."
+          },
+          {
+            "id": "b",
+            "text": "They talk until all can live with the rules."
+          },
+          {
+            "id": "c",
+            "text": "They write rules on paper and draw one from a hat.",
+            "feedback": "Then no one knows the reason for it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "They need all four. Which way asks all four?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There are only four of them, and they have time. Rules that all agree to are kept more easily.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "quick",
+          "type": "choice",
+          "skills": ["social-studies.civics.ways-to-decide"],
+          "prompt": "There is smoke in the hall! Who should decide what to do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one trained grown-up, at once"
+            },
+            {
+              "id": "b",
+              "text": "all children, with a long talk",
+              "feedback": "There is no time for a long talk."
+            },
+            {
+              "id": "c",
+              "text": "all children, with a vote",
+              "feedback": "A vote takes too long now."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How much time is there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When there is danger, someone who knows what to do has to act at once.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "vote-fair",
+          "type": "multi",
+          "skills": ["social-studies.civics.ways-to-decide"],
+          "prompt": "What makes a vote *more fair*? Pick every right answer.",
+          "options": [
+            {
+              "id": "a",
+              "text": "All sides can speak before it."
+            },
+            {
+              "id": "b",
+              "text": "The winner can vote twice.",
+              "feedback": "Then people do not count the same."
+            },
+            {
+              "id": "c",
+              "text": "Each person has one vote."
+            },
+            {
+              "id": "d",
+              "text": "Only friends of the leader may come.",
+              "feedback": "Then the others are left out."
+            }
+          ],
+          "answers": ["a", "c"],
+          "hints": [
+            {
+              "text": "Which ones treat all people the same?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Hearing all sides and one vote for each person make it fair.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Two ways",
+      "problem": "Compare two ways to decide who feeds the class pet. Which one would you choose, and why?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Name two ways, such as a vote, a list or drawing lots.",
+        "What is good about each? What is not?"
+      ],
+      "answer": "One answer: “We could vote or make a list. In a vote, the same child could win each time. With a list, each child has a turn. So I choose the list.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now it is your turn. In the lab, you run the meeting about Elm Park. You hear all sides, compare rules and count the votes."
+    }
+  ]
+}

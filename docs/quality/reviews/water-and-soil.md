@@ -1,7 +1,7 @@
 # Review of Water and soil
 
 - Verdict: passed
-- Fingerprint: 172e38c5912d4ec4
+- Fingerprint: 0e1d253d746930a7
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), a Claude session and not a person. Not the author
 - Owner sign-off: **open** for the [safety sentences](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/631#issuecomment-8172415313). The course must not be published before it
@@ -31,4 +31,4 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
+- 2026-12-29: Rechecked after [#1121](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1121) by the same Claude session. Only `"stays": true` was added to steps in the two labs. No text changed, and the safety sentences are the same. Tried in the flat view: the stream set back to the first place, the kit set to oxygen, the soil auger at 20 centimeters and the soil block closed again. Each is named, and the labs end once it is put right. Both labs were played to the end in 3D, and in the flat view with the keyboard. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/631#issuecomment-8181979040).

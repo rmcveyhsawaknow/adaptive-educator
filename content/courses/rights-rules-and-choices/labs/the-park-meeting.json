@@ -1,0 +1,312 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-park-meeting",
+  "minutes": 15,
+  "title": "The park meeting",
+  "summary": "Hear all sides, compare rules, count the votes and hang up the plan.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "social-studies.civics.points-of-view",
+    "social-studies.civics.ways-to-decide",
+    "social-studies.civics.rights-and-duties"
+  ],
+  "difficulty": 0,
+  "goal": "You run the meeting about Elm Park.\n\n1. *Hear all sides.* Each letter tells *why* someone asks for something. Put it on the chart **“Wants to be safe”** or on the chart **“Wants room to move”**.\n2. *Compare rules.* Put each rule on the chart **“Everyone gets a turn or a place”** or on the chart **“Shuts some people out”**.\n3. *Vote.* 28 people vote. Plan A gets 6 votes, and plan B gets 9. All the others vote for plan C. Set bar 1 for A, bar 2 for B and bar 3 for C. Press Check after each one.\n4. *Decide.* Does one plan have a **majority**? Put the right sign on the chart **“Park gate”**.",
+  "materials": [
+    {
+      "id": "safe",
+      "name": "Chart “Wants to be safe”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "move",
+      "name": "Chart “Wants room to move”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "kai",
+      "name": "Letter: “I sit all day in a small home. I need to run and skate!”",
+      "equipment": "card"
+    },
+    {
+      "id": "ortiz",
+      "name": "Letter: “A skater once ran into me, and I fell.”",
+      "equipment": "card"
+    },
+    {
+      "id": "joon",
+      "name": "Letter: “My big dog has to run each day.”",
+      "equipment": "card"
+    },
+    {
+      "id": "ama",
+      "name": "Letter: “My little brother runs into the street.”",
+      "equipment": "card"
+    },
+    {
+      "id": "all",
+      "name": "Chart “Everyone gets a turn or a place”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "out",
+      "name": "Chart “Shuts some people out”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "r-tall",
+      "name": "Rule: “Only people taller than 5 feet may come in.”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-hours",
+      "name": "Rule: “Quiet time from 1 to 3. Skates from 3 to 5. Dogs from 5 to 7. The path is open all day.”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-first",
+      "name": "Rule: “Those who come first may keep the field all day.”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-corner",
+      "name": "Rule: “Four corners: one to skate, one to rest, one for dogs, and one with a fence for small children.”",
+      "equipment": "card"
+    },
+    {
+      "id": "votes",
+      "name": "Chart of the votes",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 20,
+        "step": 1
+      }
+    },
+    {
+      "id": "gate",
+      "name": "Chart “Park gate”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "sign-b",
+      "name": "Sign: “Plan B wins. It beat plan A.”",
+      "equipment": "card"
+    },
+    {
+      "id": "sign-none",
+      "name": "Sign: “No majority. We vote again on B and C.”",
+      "equipment": "card"
+    },
+    {
+      "id": "sign-c",
+      "name": "Sign: “Plan C wins with a majority.”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "sides",
+      "title": "Hear all sides",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-ortiz",
+          "instruction": "Why does this person write? Put the letter on the right chart: “A skater once ran into me, and I fell.”",
+          "action": "place",
+          "target": "ortiz",
+          "to": "safe",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is this about not getting hurt, or about running and playing?",
+          "feedback": "Read the letter again. Is the person afraid of something, or in need of space?",
+          "find": true
+        },
+        {
+          "id": "put-ama",
+          "instruction": "Why does this person write? Put the letter on the right chart: “My little brother runs into the street.”",
+          "action": "place",
+          "target": "ama",
+          "to": "safe",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is this about not getting hurt, or about running and playing?",
+          "feedback": "Read the letter again. Is the person afraid of something, or in need of space?",
+          "find": true
+        },
+        {
+          "id": "put-kai",
+          "instruction": "Why does this person write? Put the letter on the right chart: “I sit all day in a small home. I need to run and skate!”",
+          "action": "place",
+          "target": "kai",
+          "to": "move",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is this about not getting hurt, or about running and playing?",
+          "feedback": "Read the letter again. Is the person afraid of something, or in need of space?",
+          "find": true
+        },
+        {
+          "id": "put-joon",
+          "instruction": "Why does this person write? Put the letter on the right chart: “My big dog has to run each day.”",
+          "action": "place",
+          "target": "joon",
+          "to": "move",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is this about not getting hurt, or about running and playing?",
+          "feedback": "Read the letter again. Is the person afraid of something, or in need of space?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "Compare the rules",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-r-hours",
+          "instruction": "Does this rule shut anyone out? Put it on the right chart: “Quiet time from 1 to 3. Skates from 3 to 5. Dogs from 5 to 7. The path is open all day.”",
+          "action": "place",
+          "target": "r-hours",
+          "to": "all",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Think of Kai, Mr. Ortiz, Ama and Joon.",
+          "feedback": "Look again. Each group has its own time.",
+          "find": true
+        },
+        {
+          "id": "put-r-corner",
+          "instruction": "Does this rule shut anyone out? Put it on the right chart: “Four corners: one to skate, one to rest, one for dogs, and one with a fence for small children.”",
+          "action": "place",
+          "target": "r-corner",
+          "to": "all",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Think of Kai, Mr. Ortiz, Ama and Joon.",
+          "feedback": "Look again. Each group has its own corner.",
+          "find": true
+        },
+        {
+          "id": "put-r-tall",
+          "instruction": "Does this rule shut anyone out? Put it on the right chart: “Only people taller than 5 feet may come in.”",
+          "action": "place",
+          "target": "r-tall",
+          "to": "out",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Think of Kai, Mr. Ortiz, Ama and Joon.",
+          "feedback": "Children could not come in at all.",
+          "find": true
+        },
+        {
+          "id": "put-r-first",
+          "instruction": "Does this rule shut anyone out? Put it on the right chart: “Those who come first may keep the field all day.”",
+          "action": "place",
+          "target": "r-first",
+          "to": "out",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Think of Kai, Mr. Ortiz, Ama and Joon.",
+          "feedback": "All who come later could not use the field.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "title": "Count the votes",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-a",
+          "instruction": "Bar 1 is plan A. Set it to its number of votes and press Check.",
+          "action": "set",
+          "target": "votes",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 6
+          },
+          "hint": "The number is in the goal.",
+          "feedback": "First set bar 1 to the votes for plan A. Then press Check."
+        },
+        {
+          "id": "bar-b",
+          "instruction": "Bar 2 is plan B. Set it to its number of votes and press Check.",
+          "action": "set",
+          "target": "votes",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 9
+          },
+          "hint": "The number is in the goal.",
+          "feedback": "Set bar 2 to the votes for plan B. Then press Check."
+        },
+        {
+          "id": "bar-c",
+          "instruction": "Bar 3 is plan C. All the others voted for it. How many of the 28 people are left?",
+          "action": "set",
+          "target": "votes",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 13
+          },
+          "hint": "Add the votes for A and B. Take them away from 28.",
+          "feedback": "Set bar 3. The three bars must make 28 together."
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "title": "Decide",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "hang-sign",
+          "instruction": "Does one plan have more than half of the 28 votes? Put the right sign on the chart “Park gate”.",
+          "action": "place",
+          "target": "sign-none",
+          "to": "gate",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What is half of 28? Is the highest bar above it?",
+          "feedback": "A majority is *more* than half of all the votes. Compare each bar with half of 28.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  }
+}
