@@ -1,0 +1,309 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "after-is-not-because",
+  "title": "After is not because",
+  "summary": "Tell what caused an event from what only came before it.",
+  "skills": ["ela.informational.accounts-that-clash"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-chain",
+        "type": "choice",
+        "skills": ["ela.informational.how-ideas-connect"],
+        "prompt": "“The rain washed out the road. So the mail came late.” Which word shows the cause?",
+        "options": [
+          {
+            "id": "a",
+            "text": "So"
+          },
+          {
+            "id": "b",
+            "text": "The",
+            "feedback": "Does it link the two sentences?"
+          },
+          {
+            "id": "c",
+            "text": "late",
+            "feedback": "That is the effect."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which word links the two sentences?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“So” says that the second thing follows from the first.",
+        "difficulty": 1.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The rooster",
+      "body": "The rooster crows, and then the sun comes up. Does the rooster make the sun rise? Nobody thinks so. But with history, people make this mistake all the time."
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "Before the shots",
+      "image": {
+        "src": "media/before-the-shots.svg",
+        "alt": "Four boxes with arrows. 1767, new taxes. 1768, soldiers. February 1770, a boy dies. March 5, 1770, shots."
+      },
+      "body": "From 1767 on, Britain put new taxes on goods such as tea. Many people in Boston protested. In 1768, soldiers came to keep order. On February 22, 1770, a customs informer shot into a crowd, and a boy of eleven, Christopher Seider, died. Eleven days later came the shots in King Street.",
+      "sources": ["mhs-massacre", "nps-massacre"]
+    },
+    {
+      "id": "test",
+      "type": "text",
+      "title": "Three questions",
+      "body": "Is each one a **cause** of the next? Ask three questions:\n\n1. **How?** Can you name the steps that lead from one to the other?\n2. **What if?** Would it have happened without the first one?\n3. **Who says so?** Does a source from that time make the link?\n\nIf all you have is “first this, then that,” you have an order, and not yet a cause."
+    },
+    {
+      "id": "apply",
+      "type": "text",
+      "title": "Strong links and weak links",
+      "body": "Try it. *Soldiers in the city* → *shots.* How? Without soldiers in King Street, no soldier could shoot there. That link is strong. *The death of the boy* → *shots.* How? It made people angry, and thousands went to the funeral. But the man who killed him was not a soldier. The anger may have made the crowd larger. That is likely, but it needs a source.",
+      "sources": ["nps-massacre"]
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Deep and near",
+      "body": "Causes can lie at different depths. The *deep* cause: a quarrel about taxes, and who may make the laws. The *near* cause: a guard, a crowd, thrown clubs and ice. And the *last* step: a gun goes off. People who argue about “the” cause of an event often talk about different depths."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The new computers",
+      "problem": "“The school got new computers in 2015. In 2016, its test results went up. So the computers did it.” (Made up.) Check the link.",
+      "work": [
+        "How? Computers could help students to practice. Possible.",
+        "What if? Did schools without new computers go up, too?",
+        "Who says so? Nobody has asked the students or teachers."
+      ],
+      "answer": "So far, this is only an order in time. Maybe the test had become easier. If schools without new computers went up just as much, the computers were not the cause. I would write: “Results rose *after* the computers came,” and not “*because* of” them."
+    },
+    {
+      "id": "try-cause",
+      "type": "check",
+      "title": "After or because?",
+      "item": {
+        "id": "cause-link",
+        "type": "choice",
+        "skills": ["ela.informational.accounts-that-clash"],
+        "prompt": "A made-up town: in March, the baker raises the price of bread. In April, a crowd breaks the windows of the town hall. Which find would best show that the first *caused* the second?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a list that shows the price of bread in the town for each month",
+            "feedback": "It shows the price. Does it link it with the crowd?"
+          },
+          {
+            "id": "b",
+            "text": "a painting of the town hall with broken windows, made in May",
+            "feedback": "It shows the damage. Does it show the reason?"
+          },
+          {
+            "id": "c",
+            "text": "a letter by one of the crowd: “We went there about the bread.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one links the two events?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It comes from somebody who was in the crowd, and it names the reason.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "cause-order",
+          "type": "choice",
+          "skills": ["ela.informational.accounts-that-clash"],
+          "prompt": "“After” or “because”? “The new mayor came into office in May. In June, it rained for three weeks.”",
+          "options": [
+            {
+              "id": "a",
+              "text": "only *after*"
+            },
+            {
+              "id": "b",
+              "text": "*because*, since the mayor came first",
+              "feedback": "Can a mayor make it rain?"
+            },
+            {
+              "id": "c",
+              "text": "*because*, since both happened in one summer",
+              "feedback": "Is this enough for a cause?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How would one lead to the other?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can’t name any steps from the mayor to the rain.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "cause-whatif",
+          "type": "choice",
+          "skills": ["ela.informational.accounts-that-clash"],
+          "prompt": "“The railroad came in 1880, and by 1890 the town had doubled. So the railroad made it grow.” (Made up.) Which fact would *weaken* this most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The railroad had been far more expensive than anybody had planned.",
+              "feedback": "Does the cost change how the town grew?"
+            },
+            {
+              "id": "b",
+              "text": "Towns nearby without a railroad doubled in the same years."
+            },
+            {
+              "id": "c",
+              "text": "The town had a second train station from 1885 on.",
+              "feedback": "That would rather support it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would have happened without the railroad?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If the others grew as much without one, something else was at work in the whole area.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-depth",
+      "type": "check",
+      "title": "How deep is it?",
+      "item": {
+        "id": "depth-near",
+        "type": "choice",
+        "skills": ["ela.informational.accounts-that-clash"],
+        "prompt": "A made-up strike of 1902. (1) For ten years, wages fall. (2) On Monday, a worker is sent home for talking. (3) On Tuesday, all the machines stand still. What are (1) and (2) for the strike?",
+        "options": [
+          {
+            "id": "a",
+            "text": "(1) is a deep cause, and (2) is the spark."
+          },
+          {
+            "id": "b",
+            "text": "(1) has nothing to do with it, since it began ten years before.",
+            "feedback": "Can something that began long ago still work?"
+          },
+          {
+            "id": "c",
+            "text": "(2) is the only cause, since it came just before.",
+            "feedback": "Would all of them strike if they were content?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one explains “why at all,” and which one “why now”?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The falling wages explain why so many were ready. The Monday explains why it was *that* week.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "depth-spark",
+          "type": "choice",
+          "skills": ["ela.informational.accounts-that-clash"],
+          "prompt": "Dry woods burn down after a lightning strike. What is the *near* cause of the fire?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the dry summer",
+              "feedback": "That is why it spread. What started it?"
+            },
+            {
+              "id": "b",
+              "text": "the lightning"
+            },
+            {
+              "id": "c",
+              "text": "the ash on the ground",
+              "feedback": "Is this before or after the fire?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happened just before the fire?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The dry summer is the deeper cause. Lightning in wet woods starts few large fires.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "depth-argue",
+          "type": "choice",
+          "skills": ["ela.informational.accounts-that-clash"],
+          "prompt": "Two historians argue about a made-up war. One says: “It began because a prince was shot.” The other says: “It began because both countries had wanted the same harbor for years.” How can *both* be right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They can’t, because an event has only one cause.",
+              "feedback": "Does a fire need only a match?"
+            },
+            {
+              "id": "b",
+              "text": "Both are right, because in history, every opinion counts the same.",
+              "feedback": "Would “It began because of the moon” count, too?"
+            },
+            {
+              "id": "c",
+              "text": "One names the spark, and the other the reason why it could spread."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which question does each one answer?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They answer different questions: why just then, and why at all. Both still need evidence.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "The milk carton",
+      "problem": "Think of a quarrel that you have seen. What was the near cause? What was the deep one? How would you test it?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What happened just before?", "Would it have happened without it?"],
+      "answer": "One answer: “The near cause was an empty milk carton in the fridge. The deep one was that my brother felt that he did all the work at home. Test: the week after, he found a full carton, and there was still a quarrel.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Back to the one question that nobody could agree on. Did Preston give the order? In October 1770, a court had to decide."
+    }
+  ]
+}
