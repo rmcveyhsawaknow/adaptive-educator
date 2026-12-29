@@ -1064,6 +1064,28 @@ describe('the lab of My place', () => {
   })
 })
 
+describe('the lab of Count with me', () => {
+  it('does not end while a counter that was taken away is missing', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('count-with-me', 'fill-the-cards')
+    upTo('six-tens')
+    const onCard = (card: string) =>
+      world.things.filter(({ id }) => {
+        const place = world.placeOf(id)
+        return place.at === 'on' && place.id === card
+      })
+    expect(['card-a', 'card-b', 'card-c'].map((card) => onCard(card).length)).toEqual([4, 6, 11])
+    const counter = onCard('card-c')[0]!.id
+    act(counter, 'pick-up')
+    attempt('six-tens')
+    session.check()
+    expect(session.result).toBeFalsy()
+    expect(session.isDone('fill-eleven')).toBe(false)
+    act('card-c', 'place', counter)
+    session.check()
+    expect(session.result).toBeTruthy()
+  })
+})
+
 describe('the lab of Decimals', () => {
   it('is not fooled by more digits, and takes the exact price only', async () => {
     const { session, upTo, attempt, act } = await startLab('decimals', 'market-stall')
