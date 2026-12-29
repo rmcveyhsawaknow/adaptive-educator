@@ -197,6 +197,14 @@ it('does not call a model closed when the learner made it transparent and has to
             hints: [],
             feedback: 'The engine is still closed.',
           },
+          {
+            id: 'run',
+            instruction: 'Let the engine run.',
+            action: 'switch-on',
+            target: 'engine',
+            check: { type: 'equals', property: 'running', value: true },
+            hints: [],
+          },
         ],
       },
     ],
@@ -212,6 +220,8 @@ it('does not call a model closed when the learner made it transparent and has to
   })
   session.attach(world)
   session.begin()
+  // Watching it move is a way of looking, also when a later step asks for it.
+  expect(world.perform('switch.running:engine').done).toBe(true)
   session.check()
   expect(session.feedback!.text).toBe('The engine is still closed.')
   world.perform('choose.view.transparent:engine')
@@ -222,4 +232,6 @@ it('does not call a model closed when the learner made it transparent and has to
   world.perform('choose.view.cutaway:engine')
   session.check()
   expect(session.isDone('open')).toBe(true)
+  expect(session.isDone('run')).toBe(true)
+  expect(session.result).toMatchObject({ order: 1 })
 })
