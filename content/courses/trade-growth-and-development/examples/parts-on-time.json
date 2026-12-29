@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "parts-on-time",
+  "title": "How often can we build the washing machine on time?",
+  "industry": "manufacturing",
+  "skills": ["social-studies.economics.exchange-and-supply-chains"],
+  "scenario": "A factory builds washing machines. Each part comes from one supplier, and each supplier is on time in 98% of cases. The planner promises a date to the shops.",
+  "input": {
+    "ask": "How many different parts does one machine need?",
+    "options": [
+      {
+        "label": "1",
+        "result": 98,
+        "familiar": 98,
+        "says": "With a single part, both ways agree."
+      },
+      {
+        "label": "5",
+        "result": 90.39,
+        "familiar": 98,
+        "says": "Nine of ten is still quite good."
+      },
+      {
+        "label": "20",
+        "result": 66.76,
+        "familiar": 98,
+        "says": "One date in three is missed, although each supplier looks excellent."
+      },
+      {
+        "label": "50",
+        "result": 36.42,
+        "familiar": 98,
+        "says": "Now it is on time in only about one of three cases."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Machines built on time",
+    "unit": "%"
+  },
+  "method": {
+    "name": "Multiply the chances",
+    "about": "0.98 for each part, multiplied."
+  },
+  "familiar": {
+    "name": "Look at one supplier",
+    "about": "Each one is on time in 98% of cases."
+  },
+  "leavesOut": [
+    "Parts in stock can cover a short delay.",
+    "Delays often come together, for example after a storm.",
+    "Some parts can be added later."
+  ],
+  "numbers": "made-up"
+}
