@@ -225,6 +225,14 @@ describe('need', () => {
         'us',
       )!.later
     expect(until(2035)).toMatchObject({ direction: 'unknown', drivers: [], early: [{ until: 2035 }] })
+    // A longer projection for the world says nothing about the US.
+    const world = { ...allWork, place: 'world' as const, when: { from: 2025, to: 2050 } }
+    const both = {
+      ...list,
+      need: [...list.need, world],
+      drivers: [{ ...driver('rising', ['civil']), until: 2045 }],
+    }
+    expect(new NeedModel(both, 2026).field('civil', 'us')!.later.direction).toBe('rising')
     expect(until(2036)).toMatchObject({ direction: 'rising', drivers: [{ until: 2036 }], early: [] })
   })
 
@@ -268,7 +276,8 @@ describe('need', () => {
       expect(need.now).toMatchObject({ value: 30_000 })
       expect(need.growth).toBeUndefined()
       expect(need.more.map(({ value }) => value)).toEqual([90_000, 40])
-      expect(need.confidence).toBe('scenario')
+      expect(need.confidence).toBe('estimate')
+      expect(quantum(about({ ...ahead, value: 40, kind: 'scenario' })).confidence).toBe('scenario')
       expect(quantum(about({ value: 30_000, when: { year: 2024 }, kind: 'estimate' })).confidence).toBe(
         'estimate',
       )

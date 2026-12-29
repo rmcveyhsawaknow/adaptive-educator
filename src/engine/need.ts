@@ -147,8 +147,6 @@ export class NeedModel {
   readonly #drivers: readonly NeedDriver[]
   readonly #records = new Map<string, NeedRecord[]>()
   readonly #year: number
-  /** The last year of the official projection of all jobs. After it comes later. */
-  readonly #projectedTo: number
 
   /** @param year The present one. Numbers for later years are not shown as now, and older growth not as ahead. */
   constructor({ fields, industries, need, drivers }: FieldList, year: number) {
@@ -164,12 +162,6 @@ export class NeedModel {
       if (list) list.push(record)
       else this.#records.set(key, [record])
     }
-    const all = this.#records.get(`group ${NEED.allWork}`) ?? []
-    this.#projectedTo = Math.max(
-      ...all
-        .filter(({ kind, measure }) => kind === 'projection' && measure === 'change-percent')
-        .map(({ when }) => endOf(when)),
-    )
   }
 
   /** Undefined when there is no such field. */
@@ -218,7 +210,8 @@ export class NeedModel {
     const allWork = percent && this.#allWork(percent)
     const pace = percent && allWork && paceOf(percent.value, allWork.value)
     const reasons = drivers.filter((driver) => driver.place === place)
-    const isEarly = ({ until }: NeedDriver) => until !== undefined && until <= this.#projectedTo
+    const projectedTo = this.#projectedTo(place)
+    const isEarly = ({ until }: NeedDriver) => until !== undefined && until <= projectedTo
     const lasting = reasons.filter((driver) => !isEarly(driver))
     const later = { direction: directionOf(lasting), drivers: lasting, early: reasons.filter(isEarly) }
     const isElsewhere = (record: NumberRecord) => {
@@ -278,12 +271,24 @@ export class NeedModel {
   readonly #isNow = ({ kind, when }: NumberRecord) => kind !== 'projection' && endOf(when) <= this.#year
   readonly #isAhead = ({ kind, when }: NumberRecord) => kind !== 'count' && endOf(when) > this.#year
 
+  /** The last year of the official projection of all jobs. For a place without one, that of the others. */
+  #projectedTo(place: Place): number {
+    const all = (this.#records.get(`group ${NEED.allWork}`) ?? []).filter(
+      ({ kind, measure }) => kind === 'projection' && measure === 'change-percent',
+    )
+    const here = all.filter((record) => record.place === place)
+    return Math.max(...(here.length ? here : all).map(({ when }) => endOf(when)))
+  }
+
   /** The growth of all jobs in the same place over the same years. */
   #allWork({ place, when }: Figure): Figure | undefined {
     const records = (this.#records.get(`group ${NEED.allWork}`) ?? []).filter(
       (record) => record.place === place && same(record.when, when),
     )
-    const found = records.filter(isNumber).find(({ measure }) => measure === 'change-percent')
+    const found = records
+      .filter(isNumber)
+      .filter(isExpected)
+      .find(({ measure }) => measure === 'change-percent')
     return found && figure(found)
   }
 }
@@ -436,6 +441,8 @@ const weakest = (kinds: readonly NeedRecord['kind'][]) =>
 
 function confidenceOf(figures: readonly Figure[], direction: Direction): Confidence {
   if (!figures.length) return direction === 'unknown' ? 'none' : 'direction-only'
-  const kind = weakest(figures.map((entry) => entry.kind))
+  // One number about what could happen says nothing about the others.
+  const expected = figures.filter(({ kind }) => kind !== 'scenario')
+  const kind = weakest((expected.length ? expected : figures).map((entry) => entry.kind))
   return kind === 'count' || kind === 'projection' ? 'official' : kind
 }

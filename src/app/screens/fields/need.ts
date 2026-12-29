@@ -329,14 +329,17 @@ const howSure = () => {
             'dl',
             {},
             ...[
-              ['Official count', 'A statistics office counted it.'],
+              [
+                'Official count',
+                'A statistics office counted it, or asked many workplaces and worked it out.',
+              ],
               ['Official projection', 'A statistics office worked it out for about ten years.'],
               [
                 'Estimate by an agency',
                 'A large agency, such as the World Health Organization, worked it out. Nobody counted everyone.',
               ],
               ['Survey', 'What employers say they expect. An opinion.'],
-              ['Industry study', 'Made or paid for by the industry itself.'],
+              ['Industry study', 'A study of one industry, often made or paid for by that industry.'],
               ['What could happen', 'Only if countries take extra steps. Not what is expected.'],
               ['Direction only', 'A cause we know, such as more older people. No count.'],
             ].flatMap(([label, text]) => [el('dt', {}, el('b', {}, label)), el('dd', {}, text)]),

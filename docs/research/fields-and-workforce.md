@@ -8,7 +8,7 @@ Every number here was read from the linked source on 2026-12-28. The data set bu
 
 1. **Only named public sources.** A statistical office, an international agency, or a named industry study with its method. No number without a link and a year.
 2. **A projection is not a promise.** The US Bureau of Labor Statistics (BLS) projects ten years and says that the effect of AI is very uncertain. The app shows the source, the year and the period beside every number.
-3. **Nobody publishes job counts for 2060.** For a learner who is ten today, working life runs to about 2080. Beyond the ten-year projection the app shows long-range drivers (an aging population, electrification, infrastructure that must be renewed) with their sources, as direction and not as counts.
+3. **Nobody publishes job counts for 2060.** For a learner who is ten today, working life runs to about 2080. Beyond the ten-year projection the app shows long-range drivers (such as an aging population or electrification) with their sources, as direction and not as counts.
 4. **Growth rate and openings are different things.** Solar installers grow fastest in percent but add few jobs. Most openings come from people who retire or change jobs. The app shows both.
 5. **A field is never closed to a learner.** Need is one input beside strengths and interest. The page informs a choice and never ranks people.
 

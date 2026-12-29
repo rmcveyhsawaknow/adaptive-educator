@@ -14,11 +14,11 @@ No single office counts jobs for the whole world the way BLS does for the United
 
 ## Six kinds of numbers
 
-- **Count:** people or jobs that a statistics office counted for a past year.
+- **Count:** people or jobs in a past year, from a statistics office that counted them or asked many workplaces.
 - **Projection:** what an official office expects, if its assumptions hold.
 - **Estimate by an agency:** what an agency such as the World Health Organization worked out. Nobody counted everyone.
 - **Survey:** what people or companies answered. It is an opinion, not a count.
-- **Industry study:** a study by companies or their associations. They often want more people to join their field, so read it with care.
+- **Industry study:** a study of one industry, often by its companies or their associations. They often want more people to join their field, so read it with care.
 - **What could happen:** a number that holds only if countries take extra steps. It is not what is expected.
 
 ## What to keep in mind
