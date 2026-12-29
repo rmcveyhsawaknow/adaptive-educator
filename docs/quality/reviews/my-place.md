@@ -1,7 +1,7 @@
 # Review of My place and how it changes
 
 - Verdict: passed
-- Fingerprint: 13728295de69bc7f
+- Fingerprint: 1b24c3b268707c29
 - Reviewed: 2026-12-29
 - Reviewer: [Kindergarten to grade 2 review](https://claude.ai/code/session_012bX6k4rubvXbxfEUTfE23z). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-29: changed in [#899](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/899) after the state evaluation ([#886](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/886)): the lab `map-a-town`, water on the Earth, two worked examples, and the question on the pot. The changed lessons, the test and the lab were played again. A school that does not touch the park is now caught, by keyboard in flat view and in 3D. Facts, answers and pictures of the changed parts were checked again.
+- 2026-12-29: changed in [#934](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/934). The test now has a floor for each skill, so nobody passes with every question on one skill wrong. Every question counts for exactly one skill, and one right answer reaches each floor. The test was played with none, one and all questions of one skill right, in flat view on a phone screen. The result and the titles fit each time.
