@@ -5,8 +5,8 @@ Written on 2026-12-29 for the 50 states and Washington, D.C. ([#356](https://git
 ## In short
 
 - **Evaluated:** 145 courses, each by four separate reviewers: a subject expert, a teacher, a reviewer of standards and a test specialist. 137 of them are published.
-- **Mistakes:** One course has a mistake that stops a release, and must not be published before it is fixed. In 15 at least one statement, answer or lab is still wrong. Most of these are labs that do not notice a late change.
-- **Checks:** In 142 courses nobody can pass the final check with every question on one skill wrong. In 3 it is still possible.
+- **Mistakes:** No course has a mistake that stops a release. In 12 at least one statement, answer or lab is still wrong. Most of these are labs that do not notice a late change.
+- **Checks:** In 143 courses nobody can pass the final check with every question on one skill wrong. In 2 it is still possible.
 - **Standards:** Of 1104 standards and parts that the courses name, 466 are taught, practiced and tested in full. Most others lack one of the three, mostly the practice or the test of making something, such as a text, a drawing or a graph.
 - **States:** In the middle state the published courses cover 25 percent of the codes for Math in full and 44 percent in part, 12 percent of the codes for English in full and 31 percent in part, 20 percent of the codes for Science in full and 49 percent in part, 2 percent of the codes for Social studies in full and 21 percent in part. A code that is covered in part still needs other teaching.
 - **No course teaches everything.** A school or a family should use the app next to a full curriculum and not in place of it.
@@ -25,7 +25,7 @@ Washington, D.C. counts as a state here.
 | --------------------------------- | ------- | --------- | ----------------------- | ------------------ | ---------------- | ------------- |
 | [Kindergarten to grade 2](k-2.md) | 17      | 15        | 0                       | 2                  | 2                | 46 of 129     |
 | [Grades 3 to 5](3-5.md)           | 34      | 34        | 0                       | 2                  | 0                | 139 of 349    |
-| [Grades 6 to 8](6-8.md)           | 45      | 41        | 1                       | 3                  | 1                | 194 of 417    |
+| [Grades 6 to 8](6-8.md)           | 45      | 41        | 0                       | 0                  | 0                | 194 of 417    |
 | [Grades 9 to 12](9-12.md)         | 27      | 25        | 0                       | 1                  | 0                | 77 of 177     |
 | [Trades](trades.md)               | 22      | 22        | 0                       | 7                  | 0                | 10 of 32      |
 
