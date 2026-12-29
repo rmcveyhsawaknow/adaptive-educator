@@ -1,5 +1,5 @@
 // An electric tank water heater with its relief valve, cut through the middle. One inch is 0.0112 m here. The valve is
-// drawn about twice as large as it is, and square, so that the disc and the spring can be seen. The water fills only
+// drawn three to four times as large as it is, and square, so that the disc and the spring can be seen. The water fills only
 // the back half. What happens when is in relief-valve-motion.ts.
 import {
   BoxGeometry,

@@ -1189,6 +1189,28 @@ describe('a bathroom and its water heater', () => {
     expect(session.isDone(`${p}safe`)).toBe(false)
     if (task) expect(task.passed).not.toContain('t-safe')
   })
+  it('opens the last look of the test again when the heater is changed after it', async () => {
+    for (const change of ['too-hot', 'capped']) {
+      const { task, world, to, act, attempt } = await start(COURSE, 'check-bath-task')
+      to('t-safe')
+      attempt('t-safe')
+      expect(task!.passed).toContain('t-safe')
+      act('heater', 'set', 'power', 'off')
+      world.pointAt('heater')
+      if (change === 'too-hot') world.set('heater', 'temperature', 140)
+      else act('heater', 'set', 'relief-pipe', 'capped')
+      expect(task!.passed, change).not.toContain('t-safe')
+    }
+  })
+  it.each(PLACES)('does not accept lukewarm water in %s', async (id, p) => {
+    const { session, task, world, to } = await start(COURSE, id)
+    to(`${p}cooler`)
+    world.pointAt('heater')
+    world.set('heater', 'temperature', 100)
+    session.check()
+    expect(session.isDone(`${p}cooler`)).toBe(false)
+    if (task) expect(task.passed).not.toContain('t-cooler')
+  })
   it.each(PLACES)('does not accept a sink without water in its trap in %s', async (id, p) => {
     const { session, world, to, act, attempt } = await start(COURSE, id)
     to(`${p}trap`)

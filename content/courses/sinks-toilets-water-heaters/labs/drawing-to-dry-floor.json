@@ -8,17 +8,17 @@
     "drawings",
     "cement",
     "p-trap",
+    "sink-test",
     "traps",
     "wax",
     "valve",
     "relief-pipe",
-    "scalds"
+    "scalds",
+    "germs",
+    "valve-change",
+    "cfr-333"
   ],
-  "guidance": [
-    "guided",
-    "hinted",
-    "independent"
-  ],
+  "guidance": ["guided", "hinted", "independent"],
   "skills": [
     "practical.plumbing.drawing",
     "practical.plumbing.plastic-pipe",
@@ -26,7 +26,7 @@
     "practical.plumbing.water-heater"
   ],
   "difficulty": 1.6,
-  "goal": "A small bathroom has to be finished. The large model on its own stand is there to be looked at.\n\n1. *Look.* Cut the large model open. Set the step in which the valve opens. Then look closely at the part that comes off its opening.\n2. *The pipe.* Join a new piece of plastic pipe. You get only one try with each piece. If a joint goes wrong, take a new one.\n3. *The sink.* Open the sheet with the heights. Set the trap, and test the sink with much water.\n4. *The toilet.* It was lifted for the new floor. Now it has to stand firm and dry.\n5. *The water heater.* It stands in the next room, and it is not safe. A family with small children lives here, and there is no mixing valve. Find *both* things that are wrong, put them right, and leave the heater on.\n\nThis workshop leaves some things out. In a real one:\n\n- You wear gloves for primer and cement, and work in fresh air.\n- A joint has to cure before water may run. The label says how long.\n- Before a toilet is lifted, its valve is closed, and the tank and bowl are emptied. Two people lift it.\n- The breaker of an electric heater is switched off and locked, and somebody proves that it is dead.\n- A trained person works on the heater, and finds out why somebody put a cap on.\n- The code of your state says which heights, traps and vents are right. In many places, an inspector looks at the work.\n- Germs can grow in water that is only warm. A plumber can fit a valve that mixes, so that the tank may be hotter.",
+  "goal": "A small bathroom has to be finished. The large model on its own stand is there to be looked at.\n\n1. *Look.* Cut the large model open. Set the step in which the valve opens. Then look closely at the part that makes the valve open when the water is too hot, even if the pressure is normal.\n2. *The pipe.* Join a new piece of plastic pipe. You get only one try with each piece. If a joint goes wrong, take a new one.\n3. *The sink.* Open the sheet with the heights. Set the trap, and test the sink with much water.\n4. *The toilet.* It was lifted for the new floor. Now it has to stand firm and dry.\n5. *The water heater.* It stands in the next room, and it is not safe. A family with small children lives here, and there is no mixing valve. Find *both* things that are wrong, put them right, and leave the heater on.\n\nThis workshop leaves some things out. In a real one:\n\n- You wear gloves for primer and cement, and work in fresh air.\n- A joint has to cure before water may run. The label says how long.\n- One control stands for the valves and the faucet of the sink. You may leave it on after the test.\n- Before a toilet is lifted, its valve is closed, and the tank and bowl are emptied. Two people lift it.\n- The breaker of an electric heater is switched off and locked, and somebody proves that it is dead.\n- Very hot water can shoot out when a cap comes off. So a trained person does this work. Before it, the power is off, and the pressure is let out of the tank.\n- That person also finds out why the valve dripped, and gives the pipe an end without a thread.\n- The code of your state says which heights, traps and vents are right. In many places, an inspector looks at the work.\n- Germs can grow in water that is only warm. A plumber can fit a valve that mixes, so that the tank may be hotter.",
   "materials": [
     {
       "id": "model",
@@ -113,15 +113,15 @@
           "feedback": "It is the step in which hot water runs to the floor."
         },
         {
-          "id": "find-disc",
-          "instruction": "Look closely at the part that comes off its opening.",
+          "id": "find-feeler",
+          "instruction": "Look closely at the part that makes the valve open when the water is too hot, even if the pressure is normal.",
           "action": "inspect",
-          "target": "model-disc",
+          "target": "model-feeler",
           "check": {
             "type": "done"
           },
-          "hint": "A spring pushes against it.",
-          "feedback": "Look into the brass box, at the left end of the spring.",
+          "hint": "It has to be where the hot water is.",
+          "feedback": "Which part of the valve reaches into the tank?",
           "find": true
         }
       ]
@@ -408,12 +408,12 @@
           "check": {
             "type": "range",
             "property": "temperature",
-            "min": 100,
+            "min": 115,
             "max": 120,
             "unit": "°F"
           },
           "hint": "Think of the table with the seconds.",
-          "feedback": "This home has no mixing valve. For such a home, a US safety agency names 120 °F.",
+          "feedback": "This home has no mixing valve, and a US safety agency names 120 °F. Hotter water burns fast, and in cooler water germs can grow.",
           "stays": true
         },
         {
@@ -455,7 +455,9 @@
             "value": true
           },
           "hint": "Look closely at the heater.",
-          "feedback": "Nobody has looked, the water is too hot, or the relief pipe is closed."
+          "feedback": "Nobody has looked, the water is too hot, or the relief pipe is closed.",
+          "stays": true,
+          "until": ["heater"]
         }
       ]
     }
@@ -471,9 +473,7 @@
         "step": "prime",
         "before": "glue"
       },
-      "sources": [
-        "cement"
-      ]
+      "sources": ["cement"]
     },
     {
       "id": "loose-water",
@@ -486,9 +486,7 @@
         "before": "fill",
         "exact": true
       },
-      "sources": [
-        "p-trap"
-      ]
+      "sources": ["p-trap"]
     },
     {
       "id": "heat-closed",
@@ -501,10 +499,7 @@
         "before": "on",
         "exact": true
       },
-      "sources": [
-        "valve",
-        "relief-pipe"
-      ]
+      "sources": ["valve", "relief-pipe"]
     }
   ],
   "rubric": {
