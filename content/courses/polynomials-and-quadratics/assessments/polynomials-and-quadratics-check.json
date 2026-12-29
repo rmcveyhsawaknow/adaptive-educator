@@ -1,13 +1,33 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "polynomials-and-quadratics-check",
-  "minutes": 35,
+  "minutes": 37,
   "title": "Show what you can do",
-  "summary": "Twenty questions about polynomials, quadratic equations and parabolas.",
+  "summary": "Twenty-one questions about polynomials, quadratic equations and parabolas.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "polynomials",
+      "title": "Polynomials",
+      "domains": ["math.algebra.polynomials"],
+      "floor": 0.15
+    },
+    {
+      "id": "quadratics",
+      "title": "Quadratic equations",
+      "domains": ["math.algebra.quadratics"],
+      "floor": 0.12
+    },
+    {
+      "id": "quadratic-graphs",
+      "title": "Parabolas",
+      "domains": ["math.functions.quadratic-graphs"],
+      "floor": 0.12
+    }
+  ],
   "items": [
     {
       "id": "check-add",
@@ -611,6 +631,40 @@
           "feedback": "The two numbers must have the sum 30."
         }
       ]
+    },
+    {
+      "id": "check-true-parabola",
+      "type": "multi",
+      "skills": ["math.functions.quadratic-graphs"],
+      "prompt": "Look at $y = (x - 2)^2 - 9$. Which statements about its graph are true? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It opens upward."
+        },
+        {
+          "id": "b",
+          "text": "Its vertex is (2, −9)."
+        },
+        {
+          "id": "c",
+          "text": "It crosses the y-axis at −9.",
+          "feedback": "Put in x = 0. What is y?"
+        },
+        {
+          "id": "d",
+          "text": "It crosses the x-axis at −1 and at 5."
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "Read the vertex first. Then put in 0 for x, and 0 for y.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The square has no minus in front, so it opens upward. The vertex is (2, −9). For y = 0, x − 2 is 3 or −3. For x = 0, y = 4 − 9 = −5.",
+      "difficulty": 1.75
     }
   ]
 }

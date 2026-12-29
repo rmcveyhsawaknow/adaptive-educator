@@ -32,6 +32,4 @@ Nothing had to be fixed before release.
 
 ## Later changes
 
-None.
-
-- 2026-12-29, [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1041](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041) and [#1042](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1042). What changed: in the lab, both pack lines now have to stay at the same number, and the last look asks for 12 rows on both sheets. With 7 rows of bars and 10 rows of apples it now says what is wrong. The lab was played in code with undone settings and in 3D and flat.
+- 2026-12-29: Rechecked after [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. Only the lab “Kits for sports day” changed. The look at the sheets now also asks for 12 rows, and the lines for medals and ribbons are looked at again at the end. Tried in the flat view: 10 rows of 6 for the apples, 7 rows of 12 for the bars, and a medal line that is moved to 24 after its step. Each is named, and the look goes through when it is put right. Each changed lab was played to the end in 3D, and in flat view with the keyboard. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1006#issuecomment-8180503165).

@@ -1,13 +1,39 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "proof-and-triangles-check",
-  "minutes": 35,
+  "minutes": 37,
   "title": "Show what you can do",
-  "summary": "Nineteen questions about proofs, similar triangles, trigonometry and geometric models.",
+  "summary": "Twenty questions about proofs, similar triangles, trigonometry and geometric models.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
+  "parts": [
+    {
+      "id": "proofs",
+      "title": "Proofs",
+      "domains": ["math.geometry.proofs"],
+      "floor": 0.12
+    },
+    {
+      "id": "similarity",
+      "title": "Similar triangles",
+      "domains": ["math.geometry.similarity"],
+      "floor": 0.15
+    },
+    {
+      "id": "right-triangle-trig",
+      "title": "Sine, cosine, tangent",
+      "domains": ["math.geometry.right-triangle-trig"],
+      "floor": 0.15
+    },
+    {
+      "id": "model-shapes",
+      "title": "Models",
+      "domains": ["math.geometry.model-shapes"],
+      "floor": 0.15
+    }
+  ],
   "items": [
     {
       "id": "check-x",
@@ -285,6 +311,41 @@
       ],
       "explanation": "Each side times 1.5.",
       "difficulty": 2.05
+    },
+    {
+      "id": "check-scale-facts",
+      "type": "multi",
+      "skills": ["math.geometry.similarity"],
+      "prompt": "The triangles ABC and DEF are similar. Each side of DEF is 3 times as long as its partner in ABC. What must be true? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each angle of DEF is equal to its partner in ABC."
+        },
+        {
+          "id": "b",
+          "text": "The way around DEF is 3 times as long as the way around ABC."
+        },
+        {
+          "id": "c",
+          "text": "The area of DEF is 3 times the area of ABC.",
+          "feedback": "Both the base and the height are 3 times as long."
+        },
+        {
+          "id": "d",
+          "text": "The two triangles are congruent.",
+          "feedback": "Congruent triangles have the same size, too."
+        }
+      ],
+      "answers": ["a", "b"],
+      "hints": [
+        {
+          "text": "What does a scale factor change, and what does it leave?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The shape stays, so the angles are equal. All lengths are 3 times as long. The area is 3 × 3 = 9 times as large.",
+      "difficulty": 2.02
     },
     {
       "id": "check-sine",
