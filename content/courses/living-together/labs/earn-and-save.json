@@ -52,13 +52,14 @@
     {
       "id": "jar-mat",
       "name": "Savings mat",
-      "equipment": "mat"
+      "equipment": "mat",
+      "only": true
     },
     {
       "id": "dime",
       "name": "Dime",
       "equipment": "coin",
-      "quantity": 3,
+      "quantity": 2,
       "values": {
         "cents": 10
       }
@@ -70,6 +71,22 @@
       "quantity": 2,
       "values": {
         "cents": 5
+      }
+    },
+    {
+      "id": "quarter",
+      "name": "Quarter",
+      "equipment": "coin",
+      "values": {
+        "cents": 25
+      }
+    },
+    {
+      "id": "penny",
+      "name": "Penny",
+      "equipment": "coin",
+      "values": {
+        "cents": 1
       }
     },
     {
@@ -97,7 +114,7 @@
       "steps": [
         {
           "id": "put-bakes-bread",
-          "instruction": "Bakes bread. Does this person make a thing or help people?",
+          "instruction": "Bakes bread. Does this person make or grow a thing, or do a thing for people?",
           "action": "place",
           "target": "bakes-bread",
           "to": "thing-tray",
@@ -111,7 +128,7 @@
         },
         {
           "id": "put-drives-bus",
-          "instruction": "Drives a bus. Does this person make a thing or help people?",
+          "instruction": "Drives a bus. Does this person make or grow a thing, or do a thing for people?",
           "action": "place",
           "target": "drives-bus",
           "to": "help-tray",
@@ -125,7 +142,7 @@
         },
         {
           "id": "put-grows-corn",
-          "instruction": "Grows corn. Does this person make a thing or help people?",
+          "instruction": "Grows corn. Does this person make or grow a thing, or do a thing for people?",
           "action": "place",
           "target": "grows-corn",
           "to": "thing-tray",
@@ -139,7 +156,7 @@
         },
         {
           "id": "put-cuts-hair",
-          "instruction": "Cuts hair. Does this person make a thing or help people?",
+          "instruction": "Cuts hair. Does this person make or grow a thing, or do a thing for people?",
           "action": "place",
           "target": "cuts-hair",
           "to": "help-tray",
@@ -153,7 +170,7 @@
         },
         {
           "id": "put-sews-shirts",
-          "instruction": "Sews shirts. Does this person make a thing or help people?",
+          "instruction": "Sews shirts. Does this person make or grow a thing, or do a thing for people?",
           "action": "place",
           "target": "sews-shirts",
           "to": "thing-tray",
@@ -174,18 +191,17 @@
       "steps": [
         {
           "id": "week-one",
-          "instruction": "A kite costs 30 cents. In week 1, you earn one dime. Save it on the mat.",
+          "instruction": "A kite costs 30 cents. In week 1, you earn one dime. That is 10 cents. Save it on the mat.",
           "action": "place",
           "target": "dime",
           "to": "jar-mat",
           "check": {
-            "type": "range",
-            "property": "cents",
-            "min": 10,
-            "max": 10
+            "type": "equals",
+            "property": "placed",
+            "value": 1
           },
           "hint": "A dime is 10 cents.",
-          "feedback": "Put just one dime on the mat."
+          "feedback": "That is not a dime. A dime is the small silver coin. Take the other coin off the mat."
         },
         {
           "id": "week-two",
@@ -194,28 +210,26 @@
           "target": "dime",
           "to": "jar-mat",
           "check": {
-            "type": "range",
-            "property": "cents",
-            "min": 20,
-            "max": 20
+            "type": "equals",
+            "property": "placed",
+            "value": 2
           },
           "hint": "10, and 10 more.",
-          "feedback": "You need two dimes on the mat now."
+          "feedback": "That is not a dime. You need two dimes on the mat now. Take the other coin off."
         },
         {
           "id": "week-three",
-          "instruction": "In week 3, you earn one nickel. Save it, too.",
+          "instruction": "In week 3, you earn one nickel. That is 5 cents. Save it, too.",
           "action": "place",
           "target": "nickel",
           "to": "jar-mat",
           "check": {
-            "type": "range",
-            "property": "cents",
-            "min": 25,
-            "max": 25
+            "type": "equals",
+            "property": "placed",
+            "value": 1
           },
           "hint": "20, and 5 more.",
-          "feedback": "You need two dimes and one nickel now."
+          "feedback": "That is not a nickel. A nickel is 5 cents. Take the other coin off the mat."
         },
         {
           "id": "week-four",
@@ -224,13 +238,12 @@
           "target": "nickel",
           "to": "jar-mat",
           "check": {
-            "type": "range",
-            "property": "cents",
-            "min": 30,
-            "max": 30
+            "type": "equals",
+            "property": "placed",
+            "value": 2
           },
-          "hint": "You need 5 more cents.",
-          "feedback": "25, and 5 more. Take off what is too much."
+          "hint": "You need 5 more cents. Which coin is 5 cents?",
+          "feedback": "You need just 5 more cents. Take that coin off, and find the one that is 5 cents."
         },
         {
           "id": "what-now",
