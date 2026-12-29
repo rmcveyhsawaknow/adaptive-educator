@@ -120,6 +120,8 @@ export interface Reading {
 
 /** What a deed leads to in a room that simulates something. */
 export interface Consequence {
+  /** The message stands in place of the usual one, for a deed that did not lead to what it says. */
+  isInstead?: boolean
   /** Full sentences, read after the message of the deed. */
   message?: string
   readings?: Reading[]
@@ -606,6 +608,7 @@ export class World {
     const readings: Reading[] = []
     for (const effect of this.#effects) {
       const consequence = effect(deed)
+      if (consequence?.isInstead) messages[0] = swapped.trim()
       if (consequence?.message) messages.push(consequence.message)
       readings.push(...(consequence?.readings ?? []))
     }

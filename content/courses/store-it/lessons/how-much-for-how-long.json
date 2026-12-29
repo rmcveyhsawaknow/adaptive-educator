@@ -1,0 +1,306 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-much-for-how-long",
+  "title": "How much, for how long",
+  "summary": "Tell power from energy, and choose a store for a town.",
+  "skills": ["science.energy-systems.large-storage"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-in",
+        "type": "numeric",
+        "skills": ["science.energy-systems.large-storage"],
+        "prompt": "A battery must give out 160 megawatt-hours, and it gives back 80% of what goes in. How many must go in?",
+        "answer": 200,
+        "unit": "MWh",
+        "hints": [
+          {
+            "text": "160 is 80% of what number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "160 ÷ 0.8 = 200.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 128,
+            "feedback": "More must go in than comes out."
+          },
+          {
+            "answer": 192,
+            "feedback": "Take 80% of what goes *in*. Do not add 20%."
+          },
+          {
+            "answer": 40,
+            "feedback": "This is what is lost."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A tap and a tank",
+      "body": "“The new battery has 100 megawatts.” Is this a lot? You cannot know. A megawatt says how *fast* energy flows. It is like the width of a tap. How *much* is in the tank is another number: the megawatt-hours. A store of 100 megawatts can be empty after ten minutes or after ten hours."
+    },
+    {
+      "id": "k",
+      "type": "text",
+      "title": "Two sizes",
+      "body": "So a store has two sizes, and its **duration** joins them:\n\n*hours = energy ÷ power*\n\nIn April 2026, large stores in the US could give 69.5 gigawatts. Batteries made up 46.5 of them, and pumped water 22.2. But this compares only the *taps*. Pumped stores can often run much longer than batteries. So in energy, the picture looks different.",
+      "sources": ["um-store"]
+    },
+    {
+      "id": "evening",
+      "type": "image",
+      "title": "An evening in town",
+      "image": {
+        "src": "media/evening.svg",
+        "alt": "Bars of the megawatts that are missing in a town each hour: 4 pm 0, 5 pm 20, 6 pm 50, 7 pm 60, 8 pm 40, 9 pm 10."
+      },
+      "body": "How large must a store be? Look at the hours in which power is missing. (The numbers are made up.)\n\n- The *power* must cover the worst hour: 60 megawatts.\n- The *energy* must cover all hours together: 20 + 50 + 60 + 40 + 10 = 180 megawatt-hours.\n\nSo this store runs for 180 ÷ 60 = 3 hours at full power."
+    },
+    {
+      "id": "stores",
+      "type": "image",
+      "title": "Which store for what",
+      "image": {
+        "src": "media/stores.svg",
+        "alt": "Table: what comes back, and best use. Battery 82%, up to hours. Pumped water 79%, hours. Compressed air 42–55%, many hours. Flywheel 85–87%, minutes."
+      },
+      "body": "There are other stores as well. *Compressed air* can be kept in caverns in salt rock. A *flywheel* is a heavy wheel that spins very fast. Batteries need no hill and no cavern. Pumped water and air need the right place. The numbers for batteries and water are US averages for 2019, and the others come from a fact sheet of 2026.",
+      "sources": ["um-store", "eia-round", "eia-store"]
+    },
+    {
+      "id": "seconds",
+      "type": "text",
+      "title": "Seconds count, too",
+      "body": "Stores do not only fill evenings. When a power station fails, the grid needs help within seconds. Batteries and flywheels can answer at once, because they need no time to start. In the US, holding the grid steady was long the most common job of large batteries. By 2021, more than half of the battery power was also used to buy cheap power and to sell it later.",
+      "sources": ["eia-store", "eia-use"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A town is short of 30 megawatts at 6 pm, 40 at 7 pm and 20 at 8 pm, each for one hour. Its store gives back 90% of what goes in. What does it need? (The numbers are made up.)",
+      "work": [
+        "Power: the worst hour needs 40 megawatts.",
+        "Energy that comes out: 30 + 40 + 20 = 90 megawatt-hours.",
+        "Energy that goes in: 90 ÷ 0.9 = 100 megawatt-hours."
+      ],
+      "answer": "40 megawatts and 90 megawatt-hours. During the day, it must take in 100 megawatt-hours."
+    },
+    {
+      "id": "try-size",
+      "type": "check",
+      "title": "The two sizes",
+      "item": {
+        "id": "store-energy",
+        "type": "numeric",
+        "skills": ["science.energy-systems.large-storage"],
+        "prompt": "An island is short of 5 megawatts for 2 hours, then 8 megawatts for 3 hours, and then 4 megawatts for 1 hour. How many megawatt-hours must the store give?",
+        "answer": 38,
+        "unit": "MWh",
+        "hints": [
+          {
+            "text": "Megawatts × hours for each part.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 × 2 + 8 × 3 + 4 × 1 = 10 + 24 + 4 = 38.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 17,
+            "feedback": "These are megawatts. Multiply each by its hours."
+          },
+          {
+            "answer": 48,
+            "feedback": "The power is not 8 all the time."
+          },
+          {
+            "answer": 8,
+            "feedback": "This is the power that it needs."
+          },
+          {
+            "answer": 102,
+            "feedback": "Multiply each part by its own hours."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "duration",
+          "type": "numeric",
+          "skills": ["science.energy-systems.large-storage"],
+          "prompt": "A battery has 50 megawatts and 200 megawatt-hours. For how many hours can it run at full power?",
+          "answer": 4,
+          "unit": "hours",
+          "hints": [
+            {
+              "text": "Energy ÷ power.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "200 ÷ 50 = 4.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 0.25,
+              "feedback": "It is the other way around: energy ÷ power."
+            },
+            {
+              "answer": 150,
+              "feedback": "Divide, and do not subtract."
+            },
+            {
+              "answer": 10000,
+              "feedback": "Divide, and do not multiply."
+            }
+          ]
+        },
+        {
+          "id": "half-power",
+          "type": "numeric",
+          "skills": ["science.energy-systems.large-storage"],
+          "prompt": "A battery has 60 megawatts and lasts 4 hours at full power. Today, it runs at 40 megawatts. It started only 75% full. For how many hours does it last?",
+          "answer": 4.5,
+          "unit": "hours",
+          "hints": [
+            {
+              "text": "How many megawatt-hours are in it at the start?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60 × 4 = 240, and 75% of it is 180. Then 180 ÷ 40 = 4.5.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "It was only 75% full."
+            },
+            {
+              "answer": 3,
+              "feedback": "It runs at 40 megawatts, not at 60."
+            },
+            {
+              "answer": 180,
+              "feedback": "These are megawatt-hours."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Which one would you build?",
+      "item": {
+        "id": "choose-store",
+        "type": "choice",
+        "skills": ["science.energy-systems.large-storage"],
+        "prompt": "A flat, dry region gets a lot of sun. It needs 80 megawatts for 3 hours every evening. Which store fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a battery next to the solar park"
+          },
+          {
+            "id": "b",
+            "text": "two lakes with a pipe between them",
+            "feedback": "Where would the height and the water come from?"
+          },
+          {
+            "id": "c",
+            "text": "a flywheel in the middle of the town",
+            "feedback": "It is good for seconds and minutes."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does the place *not* have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It needs no hill and no water, and 3 hours are right for it.",
+        "difficulty": 2.9,
+        "sources": ["um-store"]
+      },
+      "others": [
+        {
+          "id": "mw-news",
+          "type": "choice",
+          "skills": ["science.energy-systems.large-storage"],
+          "prompt": "News: “This battery stores 300 megawatts.” What is wrong with the sentence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "300 megawatts are far too much for one battery in one place.",
+              "feedback": "Some are larger than that."
+            },
+            {
+              "id": "b",
+              "text": "Megawatts say how fast it gives energy, not how much is in it."
+            },
+            {
+              "id": "c",
+              "text": "A battery stores volts, and neither megawatts nor watts.",
+              "feedback": "It stores energy."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is the unit of energy?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It should name the megawatt-hours, too.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "compare-stores",
+          "type": "choice",
+          "skills": ["science.energy-systems.large-storage"],
+          "prompt": "Store A: 100 megawatts, 200 megawatt-hours. Store B: 40 megawatts, 400 megawatt-hours. A town is short of 60 megawatts for 3 hours. Which one can do it alone?",
+          "options": [
+            {
+              "id": "a",
+              "text": "store B, because it holds twice as much energy as A",
+              "feedback": "It can give only 40 megawatts."
+            },
+            {
+              "id": "b",
+              "text": "neither of the two, because 3 hours are too long",
+              "feedback": "Check both sizes of A."
+            },
+            {
+              "id": "c",
+              "text": "store A, because both of its sizes are large enough"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Check power *and* energy for each.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60 is less than 100, and 60 × 3 = 180 is less than 200. B fails on power.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Split the water”. What if the store must last from summer to winter?"
+    }
+  ]
+}

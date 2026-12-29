@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "car-in-the-cold",
+  "title": "How far does the car go in winter?",
+  "industry": "automotive",
+  "skills": ["science.energy-systems.battery-cells"],
+  "scenario": "A car maker writes a guide for drivers. The battery holds 60 kilowatt-hours. In mild weather, the car needs 15 kilowatt-hours for 100 kilometers, so the label in the window says 400 kilometers. In the cold, heating the cabin adds to this.",
+  "input": {
+    "ask": "How much more does the car use because of the cold?",
+    "options": [
+      {
+        "label": "no more",
+        "result": 400,
+        "familiar": 400,
+        "says": "In mild weather, the label is right."
+      },
+      {
+        "label": "20% more",
+        "result": 333.33,
+        "familiar": 400,
+        "says": "A cool day already costs more than 60 kilometers."
+      },
+      {
+        "label": "40% more",
+        "result": 285.71,
+        "familiar": 400,
+        "says": "More than a quarter of the way is gone."
+      },
+      {
+        "label": "60% more",
+        "result": 250,
+        "familiar": 400,
+        "says": "On a very cold day with short trips, the car goes much less far. The guide should say so."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Distance with a full battery",
+    "unit": "km",
+    "better": "more"
+  },
+  "method": {
+    "name": "Count the heating",
+    "about": "60 ÷ use in the cold × 100."
+  },
+  "familiar": {
+    "name": "Trust the label",
+    "about": "60 ÷ 15 × 100."
+  },
+  "leavesOut": [
+    "Warming the car while it is plugged in saves energy.",
+    "Fast driving also takes more.",
+    "An old battery holds less."
+  ],
+  "numbers": "made-up"
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-stage-poles",
+  "title": "Which pole holds the stage roof?",
+  "industry": "media-entertainment",
+  "skills": ["engineering.civil.beams-columns"],
+  "scenario": "For a concert, a crew sets up a roof on four slim aluminum poles, each 6 m high. Each pole must carry 20 kN. The foot of a pole is clamped. Once cables are tight, they keep the roof from moving sideways. Before that, the top of a pole is free. Then it is held, in a joint that turns or in a stiff frame.",
+  "input": {
+    "ask": "How is the top of the pole held?",
+    "options": [
+      {
+        "label": "free, before the cables are tight",
+        "result": 12,
+        "familiar": 48,
+        "says": "The roof sways, and the poles jump aside before it is up."
+      },
+      {
+        "label": "held, but it can turn",
+        "result": 98,
+        "familiar": 48,
+        "says": "The poles stand, with a good reserve."
+      },
+      {
+        "label": "clamped to a stiff frame",
+        "result": 192,
+        "familiar": 48,
+        "says": "They hold the most, but the frame takes hours to build."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Load to plan for, at which a pole buckles",
+    "unit": "kN"
+  },
+  "method": {
+    "name": "Look at the ends",
+    "about": "The ends decide how much of the pole can bend. This counts twice."
+  },
+  "familiar": {
+    "name": "Look only at the pole",
+    "about": "Same pole, same length, same load."
+  },
+  "leavesOut": [
+    "Without the cables, the whole roof can sway, and all poles carry far less.",
+    "Real joints are never perfectly stiff.",
+    "A crew needs a plan for storms: when to stop, and when to leave."
+  ],
+  "numbers": "made-up"
+}

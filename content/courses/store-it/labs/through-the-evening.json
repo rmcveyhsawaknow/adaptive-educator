@@ -1,0 +1,325 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "through-the-evening",
+  "minutes": 35,
+  "title": "Through the evening",
+  "summary": "Size a store for a town, compare it with a lake, look into a cell, and choose the right store for six jobs.",
+  "place": {
+    "bay": "measuring-bench"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.energy-systems.battery-cells",
+    "science.energy-systems.large-storage",
+    "science.energy-systems.hydrogen"
+  ],
+  "difficulty": 2.9,
+  "sources": ["eia-round", "anl-bat", "um-store", "iea-h2"],
+  "goal": "The numbers are made up. Do parts 1 to 4 in order. The cell is on its own stand. The charts, the line and the cards are on the work table.\n\n1. *The town.* After sunset, the town is short of 30 megawatts for one hour, then 45, then 35, and then 10, each for one hour. On the chart “Store”, set bar 1 to the megawatts that the store must be able to give. Set bar 2 to the megawatt-hours that must come out. The store gives back 80% of what goes in: set bar 3 to the megawatt-hours that must go in. Check after each one.\n2. *A lake instead.* From a lake on the hill, each cubic meter of water gives 0.75 kilowatt-hours. Set the line “Water” to the thousands of cubic meters that give the energy of bar 2.\n3. *The cell.* Go to the stand, and cut the cell open. Look closely at the part that lets ions through but no electrons. Set the current so that the cell gives 14.4 watts. Last, set the step in which all the lithium has moved to the metal oxide.\n4. *Six jobs.* Put each card on the chart that fits best: “Battery”, “Pumped water” or “Hydrogen”.",
+  "materials": [
+    {
+      "id": "cell",
+      "name": "Lithium-ion cell",
+      "equipment": "study-model",
+      "model": "lithium-cell"
+    },
+    {
+      "id": "store",
+      "name": "Chart “Store”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 200,
+        "step": 5
+      }
+    },
+    {
+      "id": "water",
+      "name": "Line “Water”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 400,
+        "step": 20,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "bat",
+      "name": "Chart “Battery”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "lake",
+      "name": "Chart “Pumped water”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "hyd",
+      "name": "Chart “Hydrogen”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "w-second",
+      "name": "Card “Help the grid within one second”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-roof",
+      "name": "Card “Keep the power of a solar roof for the same night, in a flat city”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-valley",
+      "name": "Card “Run for eight hours a day, between two lakes on a steep hill”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-old",
+      "name": "Card “Use a dam and a lower lake that are already there”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-ammonia",
+      "name": "Card “Make ammonia for fertilizer without natural gas”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-iron",
+      "name": "Card “Pull the oxygen out of iron ore without coal”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "town",
+      "title": "The town",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "s-power",
+          "instruction": "After sunset, the town is short of 30 megawatts for one hour, then 45, then 35, and then 10. On “Store”, set bar 1 to the megawatts that the store must be able to give.",
+          "action": "set",
+          "target": "store",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 45
+          },
+          "hint": "Which hour is the worst?",
+          "feedback": "The power must cover the largest gap."
+        },
+        {
+          "id": "s-out",
+          "instruction": "The town is short of 30, 45, 35 and 10 megawatts, each for one hour. Set bar 2 to the megawatt-hours that must come out of the store.",
+          "action": "set",
+          "target": "store",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 120
+          },
+          "hint": "Add up all four hours.",
+          "feedback": "Add the megawatt-hours of all four hours."
+        },
+        {
+          "id": "s-in",
+          "instruction": "The store gives back 80% of what goes in. Set bar 3 to the megawatt-hours that must go in, so that bar 2 comes out.",
+          "action": "set",
+          "target": "store",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 150
+          },
+          "hint": "Bar 2 is 80% of what number?",
+          "feedback": "What comes out is only 80% of what goes in."
+        }
+      ]
+    },
+    {
+      "id": "lake-stage",
+      "title": "A lake instead",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "l-water",
+          "instruction": "From a lake on the hill, each cubic meter of water gives 0.75 kilowatt-hours. Set the line “Water” to the thousands of cubic meters that give the energy of bar 2, 120 megawatt-hours.",
+          "action": "set",
+          "target": "water",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 160
+          },
+          "hint": "A thousand cubic meters give 0.75 megawatt-hours.",
+          "feedback": "120 ÷ 0.75."
+        }
+      ]
+    },
+    {
+      "id": "cell-stage",
+      "title": "The cell",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Go to the stand, and cut the lithium-ion cell open.",
+          "action": "set",
+          "target": "cell",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "find-sheet",
+          "instruction": "Which part lets ions through but no electrons? Look closely at it.",
+          "action": "inspect",
+          "target": "cell-separator",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lies between the black layer and the gray one.",
+          "feedback": "It keeps the two sides apart.",
+          "find": true
+        },
+        {
+          "id": "set-current",
+          "instruction": "Set the current so that the cell gives 14.4 watts.",
+          "action": "set",
+          "target": "cell",
+          "check": {
+            "type": "equals",
+            "property": "current",
+            "value": 4
+          },
+          "hint": "Change the current, and read the power.",
+          "feedback": "Power = volts × amperes. The cell has 3.6 volts."
+        },
+        {
+          "id": "see-empty",
+          "instruction": "Set the step in which all the lithium has moved to the metal oxide.",
+          "action": "set",
+          "target": "cell",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "Go through the steps, and read what each one says.",
+          "feedback": "Is the cell full or empty then?"
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "title": "Six jobs",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-w-second",
+          "instruction": "“Help the grid within one second” Which of the three fits this job best? Put the card on its chart.",
+          "action": "place",
+          "target": "w-second",
+          "to": "bat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the job need speed, height or the gas itself?",
+          "feedback": "A battery is fast and needs no hill."
+        },
+        {
+          "id": "put-w-roof",
+          "instruction": "“Keep the power of a solar roof for the same night, in a flat city” Which of the three fits this job best? Put the card on its chart.",
+          "action": "place",
+          "target": "w-roof",
+          "to": "bat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the job need speed, height or the gas itself?",
+          "feedback": "A battery is fast and needs no hill."
+        },
+        {
+          "id": "put-w-valley",
+          "instruction": "“Run for eight hours a day, between two lakes on a steep hill” Which of the three fits this job best? Put the card on its chart.",
+          "action": "place",
+          "target": "w-valley",
+          "to": "lake",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the job need speed, height or the gas itself?",
+          "feedback": "Pumped water needs two lakes at different heights."
+        },
+        {
+          "id": "put-w-old",
+          "instruction": "“Use a dam and a lower lake that are already there” Which of the three fits this job best? Put the card on its chart.",
+          "action": "place",
+          "target": "w-old",
+          "to": "lake",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the job need speed, height or the gas itself?",
+          "feedback": "Pumped water needs two lakes at different heights."
+        },
+        {
+          "id": "put-w-ammonia",
+          "instruction": "“Make ammonia for fertilizer without natural gas” Which of the three fits this job best? Put the card on its chart.",
+          "action": "place",
+          "target": "w-ammonia",
+          "to": "hyd",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the job need speed, height or the gas itself?",
+          "feedback": "Some jobs need the hydrogen itself."
+        },
+        {
+          "id": "put-w-iron",
+          "instruction": "“Pull the oxygen out of iron ore without coal” Which of the three fits this job best? Put the card on its chart.",
+          "action": "place",
+          "target": "w-iron",
+          "to": "hyd",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the job need speed, height or the gas itself?",
+          "feedback": "Some jobs need the hydrogen itself."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 35,
+    "passScore": 0.7
+  }
+}
