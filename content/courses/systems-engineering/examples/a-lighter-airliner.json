@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "a-lighter-airliner",
+  "title": "Where to save weight",
+  "industry": "aerospace",
+  "skills": ["engineering.systems.flow-down"],
+  "scenario": "A new airliner is 600 kg too heavy. The team must hand down new limits. Each kilogram in a wing also needs half a kilogram more in the parts that hold it. In a seat, it needs a fifth. In a screen, it needs a tenth.",
+  "input": {
+    "ask": "Which team gets the new limit of 400 kg less?",
+    "options": [
+      {
+        "label": "The wing team",
+        "result": 600,
+        "familiar": 400,
+        "says": "Lighter wings also make the parts around them lighter. This closes the gap."
+      },
+      {
+        "label": "The seat team",
+        "result": 480,
+        "familiar": 400,
+        "says": "The floor below the seats can get a bit lighter as well."
+      },
+      {
+        "label": "The screen team",
+        "result": 440,
+        "familiar": 400,
+        "says": "Little else hangs on the screens, so little else gets lighter."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Weight saved in the whole plane",
+    "unit": "kg",
+    "better": "more"
+  },
+  "method": {
+    "name": "Follow it through the plane",
+    "about": "Add what the parts around it can save, too."
+  },
+  "familiar": {
+    "name": "A kilogram is a kilogram",
+    "about": "Count only the 400 kg of the team itself."
+  },
+  "leavesOut": [
+    "If the wing is finished and tested, a change there costs years.",
+    "Some savings make a part harder to repair.",
+    "A plane that carries fewer seats may not need the change at all."
+  ],
+  "numbers": "made-up"
+}

@@ -1,0 +1,309 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "two-good-parts-one-bad-start",
+  "minutes": 35,
+  "title": "Two good parts, one bad start",
+  "summary": "Find the interface fault that keeps a tested pump and a tested motor from starting. Then check the time, the reliability and the risk of the station.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "engineering.systems.flow-down",
+    "engineering.systems.interfaces",
+    "engineering.systems.reliability-risk"
+  ],
+  "difficulty": 3.8,
+  "sources": ["start", "voltage", "faa", "interface"],
+  "goal": "A pumping station has a tested motor and a tested pump. Together, they do not start. Everything is on the table. Do parts 1 to 4 in order.\n\n1. *What crosses where?* Place each card on its interface: cable and motor, motor and pump, or pump and pipe.\n2. *The fault.* At full voltage, the motor starts with 125% of its rated torque. Only 80% of the voltage arrives. The torque falls with the square of the voltage. Set the torque that is left. The pump needs 105% with the valve fully open, 70% with the valve half open, and 50% with the valve closed. Set the largest opening with which it still starts, from 0, 50 and 100%.\n3. *Time and trust.* The station must deliver water within 60 s. The controller takes 5 s, the motor 20 s, and the pipe 15 s to fill. Keep 6 s as a margin. Set the time that is left for the valve. The station has two pumps, and one is enough. Each works with a chance of 0.90. Both need the same power line, which works with 0.98. Set the chance that water comes, in percent, to a whole number.\n4. *Money.* If no water comes, it costs 20,000 dollars. A second power line would lower the chance of this from 3% to 1% a year. Set the most that it may cost per year, in dollars.",
+  "materials": [
+    {
+      "id": "cable",
+      "name": "Chart “Cable and motor”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "drive",
+      "name": "Chart “Motor and pump”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "pipe",
+      "name": "Chart “Pump and pipe”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "card-voltage",
+      "name": "Card “the voltage that arrives when the motor starts”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-current",
+      "name": "Card “the large current that the motor draws at the start”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-torque",
+      "name": "Card “the torque at the shaft while both speed up”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-speed",
+      "name": "Card “the speed at which both turn”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-back",
+      "name": "Card “the pressure that the pump must work against”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-opening",
+      "name": "Card “how far the valve is open when the pump starts”",
+      "equipment": "card"
+    },
+    {
+      "id": "torque-line",
+      "name": "Line for the torque, in percent",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 140,
+        "step": 5,
+        "start": 0,
+        "label-every": 20
+      }
+    },
+    {
+      "id": "valve-line",
+      "name": "Line for the opening of the valve, in percent",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 50,
+        "start": 0,
+        "label-every": 50
+      }
+    },
+    {
+      "id": "time-line",
+      "name": "Line for the time, in seconds",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 60,
+        "step": 2,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "trust-line",
+      "name": "Line for the chance, in percent",
+      "equipment": "number-line",
+      "values": {
+        "from": 80,
+        "to": 100,
+        "step": 1,
+        "start": 80,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "money-line",
+      "name": "Line for the cost per year, in dollars",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 1000,
+        "step": 50,
+        "start": 0,
+        "label-every": 200
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "sort-stage",
+      "title": "What crosses where?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "sort-voltage",
+          "instruction": "Place the card “the voltage that arrives when the motor starts” on the interface that it crosses.",
+          "action": "place",
+          "target": "card-voltage",
+          "to": "cable",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What does a long wire change?",
+          "feedback": "A long cable takes some of it away."
+        },
+        {
+          "id": "sort-current",
+          "instruction": "Place the card “the large current that the motor draws at the start” on the interface that it crosses.",
+          "action": "place",
+          "target": "card-current",
+          "to": "cable",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Through what does it reach the motor?",
+          "feedback": "It has to come through the cable."
+        },
+        {
+          "id": "sort-torque",
+          "instruction": "Place the card “the torque at the shaft while both speed up” on the interface that it crosses.",
+          "action": "place",
+          "target": "card-torque",
+          "to": "drive",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Which two parts share a shaft?",
+          "feedback": "The motor gives it, and the pump takes it."
+        },
+        {
+          "id": "sort-speed",
+          "instruction": "Place the card “the speed at which both turn” on the interface that it crosses.",
+          "action": "place",
+          "target": "card-speed",
+          "to": "drive",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Which two parts are joined, so that they must agree?",
+          "feedback": "They sit on the same shaft."
+        },
+        {
+          "id": "sort-back",
+          "instruction": "Place the card “the pressure that the pump must work against” on the interface that it crosses.",
+          "action": "place",
+          "target": "card-back",
+          "to": "pipe",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What stands behind the pump?",
+          "feedback": "It is what the water behind the pump pushes back with."
+        },
+        {
+          "id": "sort-opening",
+          "instruction": "Place the card “how far the valve is open when the pump starts” on the interface that it crosses.",
+          "action": "place",
+          "target": "card-opening",
+          "to": "pipe",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Where does the valve sit?",
+          "feedback": "The valve sits behind the pump."
+        }
+      ]
+    },
+    {
+      "id": "fault-stage",
+      "title": "The fault",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "say-torque",
+          "instruction": "At full voltage, the motor starts with 125% of its rated torque. Only 80% of the voltage arrives, and the torque falls with the square of the voltage. Set the torque that is left, in percent.",
+          "action": "set",
+          "target": "torque-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 80,
+            "max": 80
+          },
+          "hint": "Which share of the torque is left at 80% of the voltage?",
+          "feedback": "0.8 squared is 0.64. Take this share of 125."
+        },
+        {
+          "id": "say-valve",
+          "instruction": "The pump needs 105% with the valve fully open, 70% with the valve half open, and 50% with the valve closed. Set the largest opening with which it still starts: 0, 50 or 100%.",
+          "action": "set",
+          "target": "valve-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 50,
+            "max": 50
+          },
+          "hint": "Compare each need with the torque that is left.",
+          "feedback": "80% is less than 105%, but more than 70%."
+        }
+      ]
+    },
+    {
+      "id": "trust-stage",
+      "title": "Time and trust",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "say-time",
+          "instruction": "The station must deliver water within 60 s. The controller takes 5 s, the motor 20 s, and the pipe 15 s to fill. Keep 6 s as a margin. Set the time that is left for the valve, in seconds.",
+          "action": "set",
+          "target": "time-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 14,
+            "max": 14
+          },
+          "hint": "How much of the 60 s is already given away?",
+          "feedback": "5, 20, 15 and 6 make 46."
+        },
+        {
+          "id": "say-trust",
+          "instruction": "There are two pumps, and one is enough. Each works with a chance of 0.90. Both need the same power line, which works with 0.98. Set the chance that water comes, in percent, to a whole number.",
+          "action": "set",
+          "target": "trust-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 97,
+            "max": 97
+          },
+          "hint": "What is in a row here, and what is side by side?",
+          "feedback": "The pumps together reach 0.99. They are in a row with the power line."
+        }
+      ]
+    },
+    {
+      "id": "money-stage",
+      "title": "Money",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "say-money",
+          "instruction": "If no water comes, it costs 20,000 dollars. A second power line would lower the chance of this from 3% to 1% a year. Set the most that it may cost per year, in dollars.",
+          "action": "set",
+          "target": "money-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 400,
+            "max": 400
+          },
+          "hint": "How much does the risk cost on average, before and after?",
+          "feedback": "It takes away 2% of 20,000 dollars a year."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 35,
+    "passScore": 0.7
+  }
+}

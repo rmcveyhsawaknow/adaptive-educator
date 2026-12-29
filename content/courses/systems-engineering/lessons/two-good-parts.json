@@ -1,0 +1,376 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-good-parts",
+  "title": "Two good parts",
+  "summary": "Find the fault when each part is right, and the whole is wrong.",
+  "skills": ["engineering.systems.interfaces"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-pairs",
+        "type": "numeric",
+        "skills": ["engineering.systems.interfaces"],
+        "prompt": "A satellite is planned by 12 teams. How many pairs of teams must you look at?",
+        "answer": 66,
+        "hints": [
+          {
+            "text": "How many partners does one team have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$12 \\times 11 \\div 2 = 66$.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 132,
+            "feedback": "You have counted each pair twice."
+          },
+          {
+            "answer": 144,
+            "feedback": "A team does not meet itself."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Both have a report",
+      "body": "A farm gets a new pump and a new motor. The pump was tested in its factory: perfect. The motor was tested in its factory: perfect. On the farm, the motor hums and gets hot. It never gets up to speed. The maker of the pump blames the motor. The maker of the motor blames the pump. Both have a test report. Who is right?"
+    },
+    {
+      "id": "cable",
+      "type": "text",
+      "title": "The third part",
+      "body": "Both are. No one had looked at the *cable*. It is long and thin, and at the start the motor draws a very large current. So much voltage is lost on the way that only 70% arrives. In the factory, the motor stood right next to the supply. Its report is true, but only for the full voltage.",
+      "sources": ["voltage"]
+    },
+    {
+      "id": "voltage-eq",
+      "type": "math",
+      "title": "Less voltage, much less torque",
+      "tex": "T = T_{full} \\cdot u^2",
+      "spoken": "T equals T full times u squared.",
+      "body": "The torque of such a motor (an induction motor) falls with the *square* of the voltage. $u$ is the share of the voltage that arrives. At 90%, the motor has only 81% of its torque. This is close, but not exact for every motor.",
+      "sources": ["start", "voltage"]
+    },
+    {
+      "id": "voltage-worked",
+      "type": "example",
+      "problem": "A motor has 180% of its rated torque at full voltage. Only 60% of the voltage arrives. How much torque is left?",
+      "work": ["$0.6^2 = 0.36$.", "$180 \\times 0.36 = 64.8$."],
+      "answer": "About 65% of its rated torque. A little more than a third of what the report promises."
+    },
+    {
+      "id": "curve-pic",
+      "type": "image",
+      "title": "Where the lines cross",
+      "image": {
+        "src": "media/start-curve.svg",
+        "alt": "Torque by speed. The motor at full voltage stays above the pump until about 94% speed. At 70% voltage it is half as strong, and meets the pump at about 86%."
+      },
+      "body": "Look at the two lines of the motor. (The curves are made up.) To speed up, its torque must be above that of the pump, all the way. At full voltage, it is, until almost full speed. There, the lines meet, and there it runs. At 70% voltage, they meet too early. The motor has no torque left to speed up. It stays at this speed, and gets hot."
+    },
+    {
+      "id": "try-torque",
+      "type": "check",
+      "title": "At the end of the cable",
+      "item": {
+        "id": "torque-start",
+        "type": "numeric",
+        "skills": ["engineering.systems.interfaces"],
+        "prompt": "At full voltage, a motor starts with 192% of its rated torque. At the end of a long cable, only 75% of the voltage arrives. What percentage of its rated torque does it start with there?",
+        "answer": 108,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Which share of the torque is left?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.75^2 = 0.5625$. $192 \\times 0.5625 = 108$%.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 144,
+            "feedback": "The torque falls with the *square* of the voltage."
+          },
+          {
+            "answer": 56.3,
+            "feedback": "It had 192% at full voltage, not 100%."
+          },
+          {
+            "answer": 56.25,
+            "feedback": "It had 192% at full voltage, not 100%."
+          },
+          {
+            "answer": 56,
+            "feedback": "It had 192% at full voltage, not 100%."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "torque-half",
+          "type": "numeric",
+          "skills": ["engineering.systems.interfaces"],
+          "prompt": "Only half of the voltage arrives at a motor. What percentage of its full torque is left?",
+          "answer": 25,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How does the torque follow the voltage?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.5^2 = 0.25$.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 50,
+              "feedback": "The torque falls with the square."
+            }
+          ]
+        },
+        {
+          "id": "torque-least",
+          "type": "numeric",
+          "skills": ["engineering.systems.interfaces"],
+          "prompt": "A pump needs 54% of the rated torque to start. At full voltage, the motor gives 150%. What percentage of the voltage must arrive at least?",
+          "answer": 60,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Which share of its full torque does the motor need? Then undo the square.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$54 \\div 150 = 0.36$. The root of 0.36 is 0.6.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 36,
+              "feedback": "This is the share of the *torque*. Take the root."
+            },
+            {
+              "answer": 54,
+              "feedback": "The motor gives 150% at full voltage."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ways",
+      "type": "text",
+      "title": "A cure without a new part",
+      "body": "There are several ways out. A thicker cable loses less voltage. Or you ask less of the motor. Many pumps with a spinning wheel need only 50 to 60% of the torque if the valve behind them is *closed*. So you start against the closed valve, and then open it. This must go quickly, because the water in the pump gets hot. Notice: the cure is a new line on the interface sheet, not a better pump.",
+      "sources": ["start"]
+    },
+    {
+      "id": "try-cure",
+      "type": "check",
+      "title": "Write the cure down",
+      "item": {
+        "id": "cure-valve",
+        "type": "choice",
+        "skills": ["engineering.systems.interfaces"],
+        "prompt": "From now on, the farm starts the pump with the valve closed. This works. What must be added to the interface sheets?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing, because all parts are the same as before.",
+            "feedback": "What if someone starts it with the valve open?"
+          },
+          {
+            "id": "b",
+            "text": "When the valve opens, and who opens it."
+          },
+          {
+            "id": "c",
+            "text": "A larger motor.",
+            "feedback": "The motor was never too weak for this start."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the start depend on now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The start now depends on the valve. So motor, pump and valve have a new agreement: first closed, then open soon.",
+        "difficulty": 3.5,
+        "sources": ["start", "interface"]
+      },
+      "others": [
+        {
+          "id": "cure-blame",
+          "type": "choice",
+          "skills": ["engineering.systems.interfaces"],
+          "prompt": "A pump and a motor pass their own tests, but fail together. Where do you look first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "At the part that costs more",
+              "feedback": "The price says nothing about the fault."
+            },
+            {
+              "id": "b",
+              "text": "At what each test assumed"
+            },
+            {
+              "id": "c",
+              "text": "At the part that was made last",
+              "feedback": "Both passed their tests."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Under which conditions is each report true?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each report is true under its own conditions. On the farm, one of them does not hold.",
+          "difficulty": 3.0,
+          "sources": ["interface"]
+        },
+        {
+          "id": "cure-order",
+          "type": "choice",
+          "skills": ["engineering.systems.interfaces"],
+          "prompt": "Three cures are on the table: a thicker cable, a start with the valve closed, and a motor that is twice as large. Someone says: “The larger motor is the safe choice.” Why might it make things *worse*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A larger motor always turns faster.",
+              "feedback": "The grid sets the speed, more or less."
+            },
+            {
+              "id": "b",
+              "text": "A larger motor cannot drive a small pump.",
+              "feedback": "It can."
+            },
+            {
+              "id": "c",
+              "text": "It draws more current, so more voltage is lost in the cable."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens in the cable at the start?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The cable is the weak spot. A larger motor loads it even more at the start.",
+          "difficulty": 4.0,
+          "sources": ["voltage"]
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "type": "text",
+      "title": "A lie that no one tells",
+      "body": "Here is another pair. A sensor sends 4 to 20 mA for 0 to 10 bar. The screen was set up for 0 to 16 bar. Both work without a fault. But at 5 bar, the sensor sends 12 mA, the middle of its range. The screen shows the middle of *its* range: 8 bar. No alarm goes off, because no part is broken."
+    },
+    {
+      "id": "try-scale",
+      "type": "check",
+      "title": "What the screen says",
+      "item": {
+        "id": "scale-real",
+        "type": "numeric",
+        "skills": ["engineering.systems.interfaces"],
+        "prompt": "The sensor sends 4 to 20 mA for 0 to 10 bar. The screen reads it as 0 to 16 bar. An alarm is set to go off when the *screen* shows 12 bar. At which real pressure does it go off, in bar?",
+        "answer": 7.5,
+        "unit": "bar",
+        "hints": [
+          {
+            "text": "Which share of the range is 12 on the screen?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 is three quarters of 16. Three quarters of 10 bar are 7.5 bar.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "This is what the screen shows."
+          },
+          {
+            "answer": 19.2,
+            "feedback": "The screen shows *more* than the real pressure."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "scale-middle",
+          "type": "numeric",
+          "skills": ["engineering.systems.interfaces"],
+          "prompt": "A sensor sends 4 to 20 mA for 0 to 40 °C. It sends 12 mA. How warm is it, in °C?",
+          "answer": 20,
+          "unit": "°C",
+          "hints": [
+            {
+              "text": "Where does 12 lie between 4 and 20?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 is right in the middle between 4 and 20. So it is 20 °C.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 24,
+              "feedback": "The range starts at 4 mA, not at 0."
+            },
+            {
+              "answer": 30,
+              "feedback": "Start at 4 mA: 12 is 8 above it."
+            }
+          ]
+        },
+        {
+          "id": "scale-shown",
+          "type": "numeric",
+          "skills": ["engineering.systems.interfaces"],
+          "prompt": "A tank is 6 m high. Its sensor sends 4 to 20 mA for 0 to 8 m. The screen reads this as 0 to 5 m. The pump stops when the screen shows 4 m. At which real level would that be, in meters?",
+          "answer": 6.4,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "Which share of the range is 4 m on the screen?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 is 80% of 5. 80% of 8 m are 6.4 m. But the tank is only 6 m high. So it runs over, and the pump never stops.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 2.5,
+              "feedback": "The screen shows *less* than the real level."
+            },
+            {
+              "answer": 4,
+              "feedback": "This is what the screen shows."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you find such a fault in a pumping station. After that comes “How often will it work?”."
+    }
+  ]
+}

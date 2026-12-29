@@ -48,6 +48,9 @@ export const chosen = {
 
   ratedPower: 60e6, // VA
   overspeedLimit: 1.7, // times the normal speed
+  rotorStress: 80e6, // Pa, the highest one at normal speed
+  rotorYield: 350e6, // Pa
+  shaftStressAllowed: 35e6, // Pa
   tooFast: 1.2, // times the normal speed, where a sensor asks for a trip
   relayTrip: 1.5, // times the current in normal work
   inertiaConstant: 4, // s, stored energy over rated power

@@ -1,0 +1,457 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-often-will-it-work",
+  "title": "How often will it work?",
+  "summary": "Work out the reliability of a system from that of its parts.",
+  "skills": ["engineering.systems.reliability-risk"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-torque",
+        "type": "numeric",
+        "skills": ["engineering.systems.interfaces"],
+        "prompt": "At full voltage, a motor starts with 200% of its rated torque. Only 70% of the voltage arrives. What percentage of its rated torque does it start with?",
+        "answer": 98,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "The torque falls with the square of the voltage.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.7^2 = 0.49$. $200 \\times 0.49 = 98$%.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 140,
+            "feedback": "Square the share of the voltage."
+          },
+          {
+            "answer": 49,
+            "feedback": "At full voltage, it gives 200%."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One lamp, fifty lamps",
+      "body": "A string of 50 old Christmas lights is dark. One lamp is broken, and all are out. In a new string, one lamp breaks, and 49 shine on. Each lamp is as good as before. What has changed is how they are *joined*."
+    },
+    {
+      "id": "row-pic",
+      "type": "image",
+      "title": "In a row, or side by side",
+      "image": {
+        "src": "media/row-side.svg",
+        "alt": "Above, three boxes in a row: 0.99, 0.98 and 0.95. Below, two boxes side by side with 0.90 each. The way splits before them and joins again after them."
+      },
+      "body": "The **reliability** $R$ is the chance that a part does its job for the planned time. In a *row*, all parts must work, so you multiply: $0.99 \\times 0.98 \\times 0.95 = 0.92$. The row is weaker than its weakest part. *Side by side*, one of them is enough.",
+      "sources": ["faa", "army"]
+    },
+    {
+      "id": "try-row",
+      "type": "check",
+      "title": "All must work",
+      "item": {
+        "id": "row-three",
+        "type": "numeric",
+        "skills": ["engineering.systems.reliability-risk"],
+        "prompt": "A fire pump needs its battery, its starter and its engine. They work with a chance of 0.99, 0.97 and 0.90. What is the chance that the pump starts, in percent? Give one decimal place.",
+        "answer": 86.4,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "All three must work.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.99 \\times 0.97 \\times 0.90 = 0.864$.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 90,
+            "feedback": "The row is weaker than its weakest part."
+          },
+          {
+            "answer": 86,
+            "feedback": "Do not just add up the faults. Multiply."
+          },
+          {
+            "answer": 95.3,
+            "feedback": "Do not take the average. All three must work."
+          }
+        ],
+        "tolerance": 0.06
+      },
+      "others": [
+        {
+          "id": "row-two",
+          "type": "numeric",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "Two parts are in a row. One works with a chance of 0.9, and the other with 0.8. What is the chance that both work, in percent?",
+          "answer": 72,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Both must work.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.9 \\times 0.8 = 0.72$.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 85,
+              "feedback": "Do not take the average."
+            },
+            {
+              "answer": 98,
+              "feedback": "This would be right if one of them were enough."
+            }
+          ]
+        },
+        {
+          "id": "row-twenty",
+          "type": "numeric",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "A robot has 20 equal parts in a row. It must work with a chance of at least 90%. What reliability does each part need, in percent? Give two decimal places.",
+          "answer": 99.47,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Which number, taken 20 times as a factor, gives 0.9?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.9^{1/20} = 0.9947$. So each part needs 99.47%.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 90,
+              "feedback": "Then the robot would work with a chance of only 12%."
+            },
+            {
+              "answer": 99.5,
+              "feedback": "Do not share out the 10%. The parts multiply."
+            },
+            {
+              "answer": 4.5,
+              "feedback": "Take the 20th root. Do not divide."
+            }
+          ],
+          "tolerance": 0.006
+        }
+      ]
+    },
+    {
+      "id": "side-eq",
+      "type": "math",
+      "title": "One is enough",
+      "tex": "R = 1 - (1 - R_1) \\cdot (1 - R_2)",
+      "spoken": "R equals 1 minus, 1 minus R 1, times 1 minus R 2.",
+      "body": "Side by side, the system fails only if *both* fail. So you multiply the chances of failure. Two parts of 0.90 fail together with a chance of $0.1 \\times 0.1 = 0.01$. So together they reach 0.99. A second part like this is called **redundancy**.",
+      "sources": ["faa", "army"]
+    },
+    {
+      "id": "side-worked",
+      "type": "example",
+      "problem": "A hospital has two generators. One starts with a chance of 0.95, and the old one with 0.70. What is the chance that at least one starts?",
+      "work": [
+        "The chances of failure are 0.05 and 0.30.",
+        "$0.05 \\times 0.30 = 0.015$, and $1 - 0.015 = 0.985$."
+      ],
+      "answer": "98.5%. Even an old generator helps a lot."
+    },
+    {
+      "id": "try-side",
+      "type": "check",
+      "title": "Two fans",
+      "item": {
+        "id": "side-two",
+        "type": "numeric",
+        "skills": ["engineering.systems.reliability-risk"],
+        "prompt": "A tunnel has two fans, and one is enough. They work with a chance of 0.92 and 0.75. What is the chance that the tunnel gets air, in percent?",
+        "answer": 98,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "What is the chance that both fail?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.08 \\times 0.25 = 0.02$. $1 - 0.02 = 0.98$.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 69,
+            "feedback": "This is the chance that *both* work."
+          },
+          {
+            "answer": 2,
+            "feedback": "This is the chance that both fail."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "side-fail",
+          "type": "numeric",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "Two locks are side by side, and each one fails with a chance of 1 in 20. They do not depend on each other. In how many of 400 cases do you expect both to fail?",
+          "answer": 1,
+          "hints": [
+            {
+              "text": "First one fails, and then the other as well.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$1/20 \\times 1/20 = 1/400$.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "This is how often *one* of them fails."
+            },
+            {
+              "answer": 40,
+              "feedback": "Multiply the chances. Do not add them."
+            }
+          ]
+        },
+        {
+          "id": "side-how-many",
+          "type": "numeric",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "A pump works with a chance of 80%. You put several side by side, and one is enough. How many do you need to reach at least 99%?",
+          "answer": 3,
+          "hints": [
+            {
+              "text": "How small must the chance be that all fail?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.2^2 = 0.04$ is still too much. $0.2^3 = 0.008$. So three pumps reach 99.2%.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "Two reach 96%."
+            },
+            {
+              "answer": 5,
+              "feedback": "Try smaller numbers. How often do three fail together?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "common",
+      "type": "text",
+      "title": "Both in one cellar",
+      "body": "Now the catch. This works only if the parts fail *for different reasons*. Two pumps stand in one cellar. A pipe bursts, and both are under water. This is a **common cause**. So the second pump was worth much less than it seemed. A rough way to count it: of all failures of one part, take a share, and say that these hit both at once.",
+      "sources": ["nrc", "tree"]
+    },
+    {
+      "id": "try-common",
+      "type": "check",
+      "title": "Not so rare after all",
+      "item": {
+        "id": "common-pumps",
+        "type": "numeric",
+        "skills": ["engineering.systems.reliability-risk"],
+        "prompt": "Each of two pumps fails in 200 of 10,000 starts. In 20 of these cases, the cause hits both. The other 180 are pure chance, so both fail together from chance in only about 3 of 10,000 starts. In how many of 10,000 starts do both fail in all?",
+        "answer": 23,
+        "hints": [
+          {
+            "text": "Add the two ways in which both can fail.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$20 + 3 = 23$. The common cause makes up almost all of it.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "This leaves out the common cause."
+          },
+          {
+            "answer": 4,
+            "feedback": "This is for two pumps without a common cause."
+          },
+          {
+            "answer": 200,
+            "feedback": "This is how often *one* pump fails."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "common-which",
+          "type": "choice",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "Two computers check each other. What can make both fail at once?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both run the same program with the same mistake."
+            },
+            {
+              "id": "b",
+              "text": "A screw of the first one is loose.",
+              "feedback": "This hits only one of them."
+            },
+            {
+              "id": "c",
+              "text": "The second one is older.",
+              "feedback": "This makes it a bit weaker, but it does not hit both."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do both of them share?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A copy has the same mistakes. This is a common cause.",
+          "difficulty": 3.0,
+          "sources": ["nrc"]
+        },
+        {
+          "id": "common-money",
+          "type": "choice",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "Two pumps in one cellar fail together in 23 of 10,000 starts. In 20 of these, water in the cellar is the cause. You have money for one step. Which one helps most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A third pump of the same kind in the cellar",
+              "feedback": "It would stand in the same water."
+            },
+            {
+              "id": "b",
+              "text": "Better bearings for both pumps",
+              "feedback": "They help only against the 3 cases from chance."
+            },
+            {
+              "id": "c",
+              "text": "Moving one of the pumps upstairs"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which part of the 23 can each step take away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It takes away most of the 20 cases. More of the same does not help against a common cause.",
+          "difficulty": 4.0,
+          "sources": ["nrc"]
+        }
+      ]
+    },
+    {
+      "id": "available",
+      "type": "text",
+      "title": "Ready when you need it",
+      "body": "Things that break can be repaired. MTBF is the mean time between two failures, and MTTR is the mean time to repair. The **availability** is the share of the time in which the system is ready: $A = MTBF \\div (MTBF + MTTR)$. If it runs for 950 hours and is then in repair for 50, it is ready 95% of the time. So a spare part on the shelf can help as much as a better machine.",
+      "sources": ["army"]
+    },
+    {
+      "id": "try-available",
+      "type": "check",
+      "title": "How often is it ready?",
+      "item": {
+        "id": "available-lift",
+        "type": "numeric",
+        "skills": ["engineering.systems.reliability-risk"],
+        "prompt": "An elevator runs for 1,470 hours on average. Then it is in repair for 30 hours. What percentage of the time is it ready?",
+        "answer": 98,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "How long is one round of running and repair?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$1{,}470 \\div 1{,}500 = 0.98$.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "This is the share in which it stands still."
+          },
+          {
+            "answer": 97.96,
+            "feedback": "Divide by the whole round: 1,500 hours."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "available-days",
+          "type": "numeric",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "A machine runs for 9 days, and then it is in repair for 1 day, again and again. What percentage of the time is it ready?",
+          "answer": 90,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How many days make one round?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "9 of 10 days.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 89,
+              "feedback": "One round has 10 days, not 9."
+            },
+            {
+              "answer": 10,
+              "feedback": "This is the share of the repair."
+            }
+          ]
+        },
+        {
+          "id": "available-repair",
+          "type": "numeric",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "A pump runs for 1,980 hours on average. It must be ready 99% of the time. How many hours may a repair take at most?",
+          "answer": 20,
+          "unit": "hours",
+          "hints": [
+            {
+              "text": "1,980 hours are 99% of one round. How long is the round?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If 1,980 hours are 99%, one round has 2,000 hours. So 20 are left.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 19.8,
+              "feedback": "1% belongs to the *whole* round."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What is it worth?”. You cannot make everything perfect. So where do you begin?"
+    }
+  ]
+}

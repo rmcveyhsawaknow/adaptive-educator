@@ -1,7 +1,7 @@
 # Review of Multiply and share fractions
 
 - Verdict: passed
-- Fingerprint: 9f64f16db2736843
+- Fingerprint: ad2b3b7b40c8e7d9
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - 2026-12-29: The test now needs at least one right answer in each skill. New: the lesson “Areas and mixed numbers”, and more questions on area, on a part of a number and on how many fit. In the lab the answer to a wrong strip no longer says that it is right. That was tried with two wrong strips. One wrong number, 4/35 for 24/35, was found and is fixed in #957. This pass is for the course as it stands there. Every new number and answer was worked out again. Every lesson, the lab and the test were played to the end in 3D, and in flat view with the keyboard. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/242#issuecomment-8173199848).
 - 2026-12-29: Rechecked after the fixes for [#971](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/971) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: the lab “Change the recipe” has a last look at the cup strip. It was played to the end in 3D, and in flat view with the keyboard. A fourth strip of oats and a missing strip of honey were tried after their steps. The last look finds both, says what to put right, and lets the lab end after that.
+- 2026-12-29: Rechecked after [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: only the lab “Change the recipe” changed. Played to the end in 3D, and in flat view with the keyboard. After all three jobs were done, these were tried in the flat view: a strip of honey taken away, a strip of milk taken away, a fourth strip of oats, one half in place of two fourths, and one more strip on the milk and on the honey. A missing or wrong strip opens its job again at the last look, a fourth strip of oats is named at once, and the full milk and honey strips take no more. Where the fault was put right, the lab ended. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/242#issuecomment-8175935844).

@@ -1,0 +1,375 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "machine-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Ten questions about gears, shafts, bearings, joints and fatigue, and one task at the gearbox.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-ratio",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.shafts-bearings-gears"],
+      "prompt": "A gear with 18 teeth drives one with 90. The small one turns at 1,250 rpm. How fast does the large one turn, in rpm?",
+      "answer": 250,
+      "unit": "rpm",
+      "hints": [
+        {
+          "text": "How many times does the small one turn while the large one turns once?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$90 \\div 18 = 5$. $1{,}250 \\div 5 = 250$ rpm.",
+      "difficulty": 3.0,
+      "mistakes": [
+        {
+          "answer": 6250,
+          "feedback": "The larger gear is the slower one."
+        }
+      ]
+    },
+    {
+      "id": "check-push",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.shafts-bearings-gears"],
+      "prompt": "A gear has 30 teeth of module 4. It carries 150 N·m. How large is the push on its teeth, in newtons?",
+      "answer": 2500,
+      "unit": "N",
+      "hints": [
+        {
+          "text": "Find the diameter first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$D = 120$ mm. $2 \\times 150 \\div 0.120 = 2{,}500$ N.",
+      "difficulty": 3.5,
+      "mistakes": [
+        {
+          "answer": 1250,
+          "feedback": "The lever is the radius, not the diameter."
+        },
+        {
+          "answer": 2.5,
+          "feedback": "Turn the millimeters into meters."
+        }
+      ]
+    },
+    {
+      "id": "check-size",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.shafts-bearings-gears"],
+      "prompt": "A gear in the middle of a shaft is pushed with 6,000 N. The bearings are 0.28 m apart. The shaft also carries a torque of 560 N·m. 50 MPa are allowed. How thick must it be at least, in millimeters? Give one decimal place.",
+      "answer": 41.5,
+      "unit": "mm",
+      "hints": [
+        {
+          "text": "Find the bending moment. Then turn both loads into one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$M = 6{,}000 \\times 0.28 \\div 4 = 420$ N·m. $T_e = 700$ N·m. $16 \\times 700 \\div (\\pi \\times 50 \\cdot 10^6) = 0.0000713$, and the cube root is 0.0415 m.",
+      "difficulty": 4.0,
+      "mistakes": [
+        {
+          "answer": 38.5,
+          "feedback": "The shaft is bent as well."
+        }
+      ],
+      "tolerance": 0.1
+    },
+    {
+      "id": "check-bearing",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.shafts-bearings-gears"],
+      "prompt": "A ball bearing has a rating of 28 kN, and it carries 7 kN. Its shaft turns at 800 rpm. After how many hours is its life $L_{10}$ over? Round to a whole number.",
+      "answer": 1333,
+      "unit": "hours",
+      "hints": [
+        {
+          "text": "First find the life in millions of turns.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$4^3 = 64$ million turns. $800 \\times 60 = 48{,}000$ turns an hour. $64{,}000{,}000 \\div 48{,}000 = 1{,}333$ hours.",
+      "difficulty": 3.5,
+      "mistakes": [
+        {
+          "answer": 83,
+          "feedback": "Take $C/P$ to the third power."
+        },
+        {
+          "answer": 80000,
+          "feedback": "These are minutes."
+        }
+      ],
+      "tolerance": 1
+    },
+    {
+      "id": "check-wrench",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.joints-fasteners"],
+      "prompt": "A bolt of 8 mm should pull with 15 kN. $K$ is 0.2. How much torque does it need, in N·m?",
+      "answer": 24,
+      "unit": "N·m",
+      "hints": [
+        {
+          "text": "Use newtons and meters.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$0.2 \\times 15{,}000 \\times 0.008 = 24$ N·m.",
+      "difficulty": 3.0,
+      "mistakes": [
+        {
+          "answer": 120,
+          "feedback": "Do not forget $K$."
+        },
+        {
+          "answer": 24000,
+          "feedback": "Turn the millimeters into meters."
+        }
+      ]
+    },
+    {
+      "id": "check-tight",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.joints-fasteners"],
+      "prompt": "A bolt has a preload of 50 kN, and it feels 1/5 of any load on the joint. The load rises to 30 kN. With how many kN does the bolt pull now?",
+      "answer": 56,
+      "unit": "kN",
+      "hints": [
+        {
+          "text": "How much of the load gets to the bolt?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$50 + 30 \\div 5 = 56$ kN.",
+      "difficulty": 3.5,
+      "mistakes": [
+        {
+          "answer": 80,
+          "feedback": "Most of the load goes into the squeeze."
+        },
+        {
+          "answer": 44,
+          "feedback": "The bolt gets a little more, not less."
+        }
+      ]
+    },
+    {
+      "id": "check-bolts",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.joints-fasteners"],
+      "prompt": "Two flanges hand on 9,000 N·m. Their bolts sit on a circle with a radius of 150 mm. Each bolt has 113 mm², and 80 MPa are allowed across it. How many bolts do you need at least?",
+      "answer": 7,
+      "hints": [
+        {
+          "text": "Torque is force times radius. How much does one bolt hold?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$9{,}000 \\div 0.150 = 60{,}000$ N. One bolt holds $113 \\times 80 = 9{,}040$ N. $60{,}000 \\div 9{,}040 = 6.6$. So you need 7.",
+      "difficulty": 4.0,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "Six hold only 54 kN."
+        },
+        {
+          "answer": 6.6,
+          "feedback": "Go up to a whole bolt."
+        },
+        {
+          "answer": 14,
+          "feedback": "150 mm is the radius already."
+        }
+      ]
+    },
+    {
+      "id": "check-crack",
+      "type": "choice",
+      "skills": ["engineering.mechanical.fatigue-life"],
+      "prompt": "A shaft has run for five years under a load that it carries with ease. Then it breaks. No one has loaded it more than usual. What is the most likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The steel has become soft with age.",
+          "feedback": "Steel at room temperature does not get soft."
+        },
+        {
+          "id": "b",
+          "text": "A crack that grew a bit with each turn"
+        },
+        {
+          "id": "c",
+          "text": "The torque was too large on the last day.",
+          "feedback": "No one has loaded it more than usual."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to a bent shaft in each turn?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Small loads that change can start a crack and let it grow, until too little steel is left.",
+      "difficulty": 3.0,
+      "sources": ["fatigue"]
+    },
+    {
+      "id": "check-goodman",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.fatigue-life"],
+      "prompt": "The stress in a part swings between 60 and 200 MPa. $S_e$ is 200 MPa, and $S_u$ is 650 MPa. How large is the factor of safety? Give two decimal places.",
+      "answer": 1.82,
+      "hints": [
+        {
+          "text": "What are the two parts of this load?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The amplitude is 70, and the mean is 130. $0.35 + 0.2 = 0.55$. $1 \\div 0.55 = 1.82$.",
+      "difficulty": 3.5,
+      "mistakes": [
+        {
+          "answer": 0.55,
+          "feedback": "Now take 1 over this."
+        },
+        {
+          "answer": 1.11,
+          "feedback": "The amplitude is only half of the way from 60 to 200."
+        },
+        {
+          "answer": 2.86,
+          "feedback": "The mean counts as well."
+        }
+      ],
+      "tolerance": 0.006
+    },
+    {
+      "id": "check-years",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.fatigue-life"],
+      "prompt": "In a year, a gear carries 30,000 cycles of heavy load and 100,000 of light load. With heavy load only, it lasts 150,000 cycles. With light load only, it lasts 2,000,000. How many years does it last?",
+      "answer": 4,
+      "unit": "years",
+      "hints": [
+        {
+          "text": "Which share does one year use?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each year uses $0.2 + 0.05 = 0.25$. So it lasts 4 years.",
+      "difficulty": 4.0,
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "The light load uses up life, too."
+        },
+        {
+          "answer": 20,
+          "feedback": "The heavy load uses up life, too."
+        }
+      ]
+    },
+    {
+      "id": "check-task",
+      "type": "task",
+      "skills": ["engineering.mechanical.shafts-bearings-gears"],
+      "prompt": "Find a part of the gearbox, and work out a load rating, with no hints.",
+      "explanation": "The balls roll between the rings. The cube root of 125 is 5, and $5 \\times 4 = 20$ kN.",
+      "difficulty": 3.5,
+      "points": 3,
+      "goal": "Go to the model of the gearbox, and cut it open. Stop at the step that shows who holds the shafts. Look closely at the part that rolls. Then choose a ball bearing. It carries 4 kN and must last 125 million turns. Set its load rating on the line, with $L_{10} = (C/P)^3$.",
+      "materials": [
+        {
+          "id": "test-box",
+          "name": "Two-stage gearbox",
+          "equipment": "study-model",
+          "model": "two-stage-gearbox"
+        },
+        {
+          "id": "test-line",
+          "name": "Line for the load rating, in kN",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 30,
+            "step": 1,
+            "start": 0,
+            "label-every": 5
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the model open.",
+              "action": "set",
+              "target": "test-box",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of the settings of the model."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Stop at the step that shows who holds the shafts.",
+              "action": "set",
+              "target": "test-box",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "It comes after the step about the push of the teeth."
+            },
+            {
+              "id": "t-balls",
+              "instruction": "Look closely at the part that rolls.",
+              "action": "inspect",
+              "target": "test-box-balls",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "They are between the two rings of each bearing.",
+              "find": true
+            }
+          ]
+        },
+        {
+          "id": "rating-stage",
+          "title": "How strong?",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-rating",
+              "instruction": "A ball bearing carries 4 kN and must last 125 million turns. Set its load rating, in kN, with $L_{10} = (C/P)^3$.",
+              "action": "set",
+              "target": "test-line",
+              "check": {
+                "type": "range",
+                "property": "at",
+                "min": 20,
+                "max": 20
+              },
+              "feedback": "Which number, to the third power, gives 125?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
