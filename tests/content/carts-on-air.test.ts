@@ -3,6 +3,7 @@ import { build } from '../../art/study/carts-on-air'
 import {
   backSpringAt,
   blueAt,
+  CART,
   END,
   GATES,
   isBroken,
@@ -67,7 +68,14 @@ describe('the carts on air', () => {
     expect(Math.abs(count(GATES.red) - count(GATES.blue))).toBeLessThanOrEqual(2)
   })
 
-  it('never lets a cart touch the other one, a gate or a stop', () => {
+  it('keeps the loose spring of the blue cart clear of the stop', () => {
+    const stop = -START.red + CART.half + CART.spring - LAUNCH
+    for (let i = 0; i <= 1000; i++) expect(blueAt(i / 1000) + CART.half + CART.spring).toBeLessThan(stop)
+    expect(speed(blueAt, at('compare'))).toBeCloseTo(SPEED, 5)
+    expect(isBroken(at('compare'), GATES.blue)).toBe(false)
+  })
+
+  it('never lets the carts touch each other', () => {
     const { pose } = build('low')
     for (let i = 0; i <= 200; i++) {
       const poses = pose!(i / 200)

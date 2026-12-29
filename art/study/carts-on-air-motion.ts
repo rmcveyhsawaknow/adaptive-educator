@@ -8,7 +8,7 @@ const between = (phase: number, from: number, to: number) => min(max((phase - fr
 /** The middles of the red cart at the start and of the blue cart before they meet */
 export const START = { red: -0.128, blue: 0.03 }
 /** The blue cart is caught here. */
-export const END = 0.128
+export const END = 0.122
 /** Half of a cart, and how far a loose spring stands out from it */
 export const CART = { half: 0.025, spring: 0.008 }
 export const FLAG = 0.02

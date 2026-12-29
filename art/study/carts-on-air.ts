@@ -15,6 +15,7 @@ import {
   SQUEEZE,
   squeezeAt,
   START,
+  TIMES,
 } from './carts-on-air-motion.ts'
 
 const { PI } = Math
@@ -37,7 +38,7 @@ const COLORS = {
 
 /** The beam is a hollow roof: its lower edge, its ridge, half its width, half its length and its wall */
 const BOARD = 0
-const [BASE, RIDGE, WIDE, LONG, WALL] = [0.036, 0.074, 0.034, 0.17, 0.0024]
+const [BASE, RIDGE, WIDE, LONG, WALL] = [0.052, 0.074, 0.02, 0.17, 0.0016]
 const SLOPE = new Vector3(0, WIDE, RIDGE - BASE).normalize()
 /** The air cushion between the beam and a cart, and how much higher that sets the cart */
 const GAP = 0.0042
@@ -94,16 +95,22 @@ export function build(tier: Tier): StudySource {
         COLORS.beam,
       )
   }
+  // One screw at one end and two at the other, each end with a bar under the beam
   const feet = body('feet')
-  for (const x of [-0.13, 0.13])
-    for (const z of [-0.022, 0.022]) {
-      feet(bar([x, BOARD, z], [x, BASE, z], 0.0035), 'machined', COLORS.gate)
+  for (const [x, places] of [
+    [-0.13, [-0.02, 0.02]],
+    [0.13, [0]],
+  ] as const) {
+    feet(block(0.01, 0.005, 0.052, 0.001).translate(x, BASE - 0.0026, 0), 'machined', COLORS.gate)
+    for (const z of places) {
+      feet(bar([x, BOARD, z], [x, BASE - 0.004, z], 0.003), 'machined', COLORS.gate)
       feet(
         new CylinderGeometry(0.008, 0.008, 0.004, by(10, 20, 32)).translate(x, BOARD + 0.002, z),
         'machined',
         COLORS.gate,
       )
     }
+  }
   // Stops at both ends of the beam
   const stops = body('stops')
   for (const end of [-1, 1]) {
@@ -126,7 +133,8 @@ export function build(tier: Tier): StudySource {
   const dark = body('holes')
   for (const { at, out } of holes)
     dark(
-      new CylinderGeometry(0.0011, 0.0011, 0.0004, by(5, 8, 12))
+      new CylinderGeometry(0.0011, 0.0011, WALL + 0.0006, by(5, 8, 12))
+        .translate(0, -WALL / 2, 0)
         .applyQuaternion(new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), out))
         .translate(...at.toArray()),
       'paint',
@@ -140,11 +148,11 @@ export function build(tier: Tier): StudySource {
     tube(
       smoothPath([
         [-0.216, BOARD + 0.04, 0],
-        [-0.214, BASE + 0.012, 0],
-        [-0.198, BASE + 0.0145, 0],
-        [-LONG + 0.0005, BASE + 0.0125, 0],
+        [-0.214, BASE + 0.004, 0],
+        [-0.198, BASE + 0.0085, 0],
+        [-LONG + 0.0005, BASE + 0.007, 0],
       ]),
-      0.0072,
+      0.005,
     ),
     'rubber',
     COLORS.hose,
@@ -171,9 +179,9 @@ export function build(tier: Tier): StudySource {
     'air-inside',
     18,
     Array.from({ length: 15 }, (_, i) => ({
-      at: new Vector3(-0.158 + i * EVERY, BASE + 0.0125 + (i % 3) * 0.0035, i % 2 ? -0.004 : -0.0085),
+      at: new Vector3(-0.158 + i * EVERY, BASE + 0.005 + (i % 3) * 0.0015, i % 2 ? -0.003 : -0.0055),
       go: new Vector3(EVERY, 0, 0),
-      r: 0.003,
+      r: 0.0022,
       end: 1,
     })),
   )
@@ -312,7 +320,7 @@ export function build(tier: Tier): StudySource {
       poses[`${name}-light`] = { position: new Vector3(x, FLAG_Y, 0), scale: size(!broken) }
       poses[`${name}-lamp`] = {
         position: lampAt(x).add(new Vector3(0, 0, 0.001)),
-        scale: size(broken),
+        scale: size(broken && phase < TIMES.back),
       }
     }
     return poses

@@ -39,7 +39,8 @@
       "about": "Rows of small, dark holes in both sides of the beam. Air comes out of them.",
       "layer": "outside",
       "group": "track",
-      "sources": ["track"]
+      "sources": ["track"],
+      "cut": true
     },
     {
       "id": "air-inside",
@@ -55,7 +56,8 @@
       "about": "Small blue balls that come out of the holes. This air carries the carts.",
       "layer": "outside",
       "group": "track",
-      "sources": ["track"]
+      "sources": ["track"],
+      "cut": true
     },
     {
       "id": "blower",
@@ -68,7 +70,7 @@
     {
       "id": "feet",
       "name": "Feet",
-      "about": "Four round feet under the beam. They have to be set so that the beam is level.",
+      "about": "Two round feet at one end and one at the other. They have to be set so that the beam is level.",
       "layer": "outside",
       "group": "track",
       "sources": ["track"]
@@ -84,7 +86,7 @@
     {
       "id": "red-cart",
       "name": "Red cart",
-      "about": "A bent plate that sits over the ridge like a saddle. It has a mass of 200 g.",
+      "about": "A bent plate that sits over the ridge like a saddle. In this model, it has 200 g.",
       "layer": "outside",
       "group": "carts",
       "sources": ["track"]
@@ -108,7 +110,7 @@
     {
       "id": "flags",
       "name": "Flags",
-      "about": "A dark plate on top of each cart. It is 10 cm long.",
+      "about": "A dark plate on top of each cart. In this model, it stands for 10 cm.",
       "layer": "outside",
       "group": "carts",
       "sources": ["bumpers"]
@@ -157,8 +159,18 @@
     {
       "id": "first-gate",
       "name": "Red passes its gate",
-      "body": "A spring has pushed the red cart. Its flag breaks the light, and the timer runs. The length of the flag divided by this time is the speed.",
-      "parts": ["red-cart", "blue-cart", "flags", "gates", "light-beams", "lamps", "timer", "springs"],
+      "body": "The spring at its back has pushed the red cart away from the stop. Its flag breaks the light, and the timer runs. The length of the flag divided by this time is the speed.",
+      "parts": [
+        "red-cart",
+        "blue-cart",
+        "flags",
+        "gates",
+        "light-beams",
+        "lamps",
+        "timer",
+        "springs",
+        "stops"
+      ],
       "at": 0.315,
       "sources": ["gates"]
     },
@@ -181,9 +193,9 @@
     {
       "id": "compare",
       "name": "Compare",
-      "body": "The two lights were broken for the same time. The momentum before is the same as after.",
+      "body": "Each light was broken for the same time. So the blue cart now moves as fast as the red one did before. The momentum is the same as before.",
       "parts": ["red-cart", "blue-cart", "flags", "springs", "timer", "lamps", "gates", "light-beams"],
-      "at": 0.85,
+      "at": 0.712,
       "sources": ["gates", "collisions"]
     }
   ],
@@ -213,7 +225,7 @@
   ],
   "facts": [
     {
-      "text": "Momentum is mass times speed. For a cart with 200 g and 50 cm/s, it is 200 g × 0.5 m/s = 100 g·m/s.",
+      "text": "Momentum is mass times velocity. For a cart with 200 g and 50 cm/s, it is 200 g × 0.5 m/s = 100 g·m/s.",
       "sources": ["collisions"]
     },
     {
@@ -221,19 +233,20 @@
       "sources": ["gates"]
     },
     {
-      "text": "Two carts of the same mass swap their speeds when the springs give back all the energy.",
+      "text": "Two carts of the same mass swap their velocities when the springs give back all the energy.",
       "sources": ["collisions"]
     }
   ],
   "simplifies": [
     "The model is five times smaller than a real track with a beam about 1.7 m long.",
     "Air cannot be seen. The blue balls only show which way it goes. There is far more of it.",
-    "The gap between cart and beam is more than ten times too large here, so that you can see the air in it.",
+    "The gap between cart and beam is about 200 times too large here, so that you can see the air in it.",
     "Light in a real gate may be infrared, which you cannot see. The red line stands for it.",
     "Real springs lose a little of the energy. Here they give it all back.",
     "A real cart gets slower little by little, because air drags at it. Here it does not.",
     "A hand would hold the red cart at the start, catch the blue one at the end, and put both back. The hands are left out.",
-    "The picture always runs at the same speed. It does not change with the setting.",
+    "The picture runs about six times slower than a real cart at 50 cm/s. It does not change with the setting.",
+    "Beam and carts are about twice as wide here as real ones would be for their length.",
     "The timer has only lamps here. A real one shows the time in numbers.",
     "The screws that level the feet, and the plug for power, are left out."
   ],
