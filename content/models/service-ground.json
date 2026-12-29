@@ -1,0 +1,305 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "service-ground",
+  "name": "From the pole to a machine",
+  "kind": "machine",
+  "summary": "One circuit from the transformer on a pole, through the panel of a house, to a machine with a steel case. See which way the current goes back, and what the green wire, the strap and the rods in the earth do.",
+  "tilt": 0.22,
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front of the boxes, the conduit and the earth"
+  },
+  "groups": [
+    {
+      "id": "pole",
+      "name": "On the pole"
+    },
+    {
+      "id": "wires",
+      "name": "Wires"
+    },
+    {
+      "id": "panel",
+      "name": "In the panel"
+    },
+    {
+      "id": "machine",
+      "name": "The machine"
+    },
+    {
+      "id": "earth",
+      "name": "In the earth"
+    },
+    {
+      "id": "rest",
+      "name": "Current and warnings"
+    }
+  ],
+  "parts": [
+    {
+      "id": "pole",
+      "name": "Pole",
+      "about": "A wooden pole. It carries the transformer.",
+      "layer": "outside",
+      "group": "pole"
+    },
+    {
+      "id": "transformer",
+      "name": "Transformer",
+      "about": "The gray can on the pole. The current of the house starts in it, and has to come back to it.",
+      "layer": "shell",
+      "group": "pole",
+      "sources": ["ecm"]
+    },
+    {
+      "id": "coil",
+      "name": "Coil",
+      "about": "Copper wire around an iron core. One end feeds the black wire. The other end is the neutral.",
+      "layer": "inside",
+      "group": "pole"
+    },
+    {
+      "id": "hot-wire",
+      "name": "Hot wire",
+      "about": "Black. It brings the current to the machine. Inside the case, its end can come loose.",
+      "layer": "inside",
+      "group": "wires"
+    },
+    {
+      "id": "neutral-wire",
+      "name": "Neutral wire",
+      "about": "White. It takes the current back when all is well.",
+      "layer": "inside",
+      "group": "wires"
+    },
+    {
+      "id": "green-wire",
+      "name": "Green wire",
+      "about": "It joins the steel case to the ground bar. When all is well, it carries no current.",
+      "layer": "inside",
+      "group": "wires",
+      "sources": ["fhb"]
+    },
+    {
+      "id": "panel",
+      "name": "Panel",
+      "about": "A steel box at the wall of the house.",
+      "layer": "shell",
+      "group": "panel"
+    },
+    {
+      "id": "breaker",
+      "name": "Breaker",
+      "about": "A dark switch with a white handle. It opens by itself when the current is much too large.",
+      "layer": "inside",
+      "group": "panel",
+      "sources": ["fhb"]
+    },
+    {
+      "id": "neutral-bar",
+      "name": "Neutral bar",
+      "about": "The silver bar. The white wires end here.",
+      "layer": "inside",
+      "group": "panel"
+    },
+    {
+      "id": "ground-bar",
+      "name": "Ground bar",
+      "about": "The golden bar below. The green wire and the copper wire to the rods end here. It is screwed to the steel box.",
+      "layer": "inside",
+      "group": "panel",
+      "sources": ["fhb"]
+    },
+    {
+      "id": "strap",
+      "name": "Strap",
+      "about": "A short green strip of metal between the two bars. Its name in the code is main bonding jumper. It is the only place in the house where neutral and ground are joined.",
+      "layer": "inside",
+      "group": "panel",
+      "sources": ["fhb", "jlc", "iaei"]
+    },
+    {
+      "id": "conduit",
+      "name": "Conduit",
+      "about": "A steel tube around the three wires.",
+      "layer": "shell",
+      "group": "machine"
+    },
+    {
+      "id": "case",
+      "name": "Steel case",
+      "about": "The blue box around the machine. A person can touch it.",
+      "layer": "shell",
+      "group": "machine"
+    },
+    {
+      "id": "motor",
+      "name": "Motor",
+      "about": "The dark drum in the case. It does the work.",
+      "layer": "inside",
+      "group": "machine"
+    },
+    {
+      "id": "earth-wire",
+      "name": "Wire to the earth",
+      "about": "Bare copper. It joins the ground bar to the rods. At the pole, another one does the same for the neutral.",
+      "layer": "inside",
+      "group": "earth",
+      "sources": ["fhb"]
+    },
+    {
+      "id": "rods",
+      "name": "Ground rods",
+      "about": "Long rods of steel with a copper skin. At the house, they are at least 8 feet long, and stand at least 6 feet apart.",
+      "layer": "inside",
+      "group": "earth",
+      "sources": ["fhb", "jlc"]
+    },
+    {
+      "id": "earth",
+      "name": "Earth",
+      "about": "Brown soil. Compared with copper, it is a poor way for current.",
+      "layer": "shell",
+      "group": "earth",
+      "sources": ["ecm"]
+    },
+    {
+      "id": "house",
+      "name": "Wall of the house",
+      "about": "A light wall behind the panel and the machine.",
+      "layer": "outside",
+      "group": "rest"
+    },
+    {
+      "id": "current",
+      "name": "Current",
+      "about": "Yellow dots. They show which way the current goes. Close together and fast means a large current. In the last step, they show lightning.",
+      "layer": "outside",
+      "group": "rest"
+    },
+    {
+      "id": "live-marks",
+      "name": "Live marks",
+      "about": "Red marks. The case is live now, and nobody may touch it.",
+      "layer": "outside",
+      "group": "rest"
+    }
+  ],
+  "steps": [
+    {
+      "id": "normal",
+      "name": "All is well",
+      "body": "The current goes through the black wire to the motor, and through the white wire back to the transformer. The green wire carries nothing.",
+      "parts": ["current", "hot-wire", "motor", "neutral-wire", "coil"],
+      "at": 0.14,
+      "sources": ["ecm"]
+    },
+    {
+      "id": "fault",
+      "name": "A wire comes loose",
+      "body": "The black wire touches the case. A very large current runs back through the green wire, the strap and the neutral.",
+      "parts": ["current", "hot-wire", "case", "green-wire", "strap", "live-marks"],
+      "at": 0.31,
+      "sources": ["fhb", "ecm"]
+    },
+    {
+      "id": "trip",
+      "name": "The breaker trips",
+      "body": "The large current makes the breaker open. The case is dead, although the wire still touches it.",
+      "parts": ["breaker", "case", "hot-wire"],
+      "at": 0.41,
+      "sources": ["fhb", "ecm"]
+    },
+    {
+      "id": "no-strap",
+      "name": "The strap is missing",
+      "body": "Now the current can only go back through the earth. That is a poor way, so little current flows. The breaker stays closed, and the case stays live. This can kill.",
+      "parts": ["current", "hot-wire", "live-marks", "ground-bar", "neutral-bar", "rods"],
+      "at": 0.62,
+      "sources": ["ecm", "iaei"]
+    },
+    {
+      "id": "lightning",
+      "name": "Lightning",
+      "body": "Lightning strikes the line. This is what the rods are for: they lead much of it into the earth.",
+      "parts": ["current", "neutral-wire", "strap", "earth-wire", "rods"],
+      "at": 0.88,
+      "sources": ["fhb"]
+    }
+  ],
+  "speed": {
+    "from": 0.14,
+    "to": 0.14
+  },
+  "facts": [
+    {
+      "text": "The strap between neutral and ground is one of the most important connections in the whole house.",
+      "sources": ["fhb"]
+    },
+    {
+      "text": "Current from a fault goes back to the transformer. It does not disappear in the earth.",
+      "sources": ["ecm"]
+    },
+    {
+      "text": "The rods have almost nothing to do with faults in the wires of the house.",
+      "sources": ["fhb"]
+    }
+  ],
+  "simplifies": [
+    "The distances are not real. The pole stands much farther away, and the rods are longer.",
+    "A home in the US has two hot wires. Only one is shown, so this is a circuit of 120 volts.",
+    "The meter, the main breaker and all other circuits are left out.",
+    "The transformer has a second coil on the side of the power line. It is not shown.",
+    "Real panels often have one bar for white and green wires, and the breaker sits on a hot bar.",
+    "The steel conduit can carry the current of a fault, too. Here only the green wire does.",
+    "The case also gives some current to the floor. This is not shown.",
+    "The dots only show the way. In a real wire, the current turns around 100 or 120 times a second.",
+    "The current of a fault is hundreds of times larger than the one through the earth. The dots only hint at this.",
+    "Other countries use other colors, and some join neutral and ground in another place."
+  ],
+  "sources": [
+    {
+      "id": "fhb",
+      "title": "Grounding basics",
+      "publisher": "Fine Homebuilding",
+      "url": "https://www.finehomebuilding.com/project-guides/wiring/grounding-basics",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "probably the single most important connection in the entire electrical system",
+        "has virtually nothing to do with reducing hazards from problems in the wiring inside the house"
+      ]
+    },
+    {
+      "id": "jlc",
+      "title": "JLC Field Guide: Grounding",
+      "publisher": "JLC",
+      "url": "https://www.jlconline.com/how-to/electrical/grounding/grounding-field-guide/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["a pair of driven 8-ft. ground rods spaced at least 6 ft. apart"]
+    },
+    {
+      "id": "ecm",
+      "title": "Bringing grounding down to earth",
+      "publisher": "EC&M",
+      "url": "https://ecmweb.com/content/bringing-grounding-down-earth",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["ground-fault current"]
+    },
+    {
+      "id": "iaei",
+      "title": "Service main bonding jumpers",
+      "publisher": "IAEI Magazine",
+      "url": "https://iaeimagazine.org/electrical-fundamentals/service-main-bonding-jumpers/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "the low-impedance path for the return of ground-fault currents to the grounded service conductor"
+      ]
+    }
+  ]
+}
