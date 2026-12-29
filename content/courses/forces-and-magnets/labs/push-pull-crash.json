@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.forces.balanced-forces", "science.forces.magnets", "science.energy.moving-energy"],
   "difficulty": -1,
-  "goal": "First, use the box on ice. Push it from the right with 6 newtons. Leave that push as it is. Choose a push from the left, so that the box stays still. Look closely at the box to check. Then change the push from the left again, so that the box moves to the right. Look again. Next, use the sample tester. A magnet hangs beside it. Put in the aluminum plate, and see if the magnet pulls it. Take it out. Put in a plate that the magnet does pull. Then go to the two magnets. Make them push each other apart. Bring them closer, to 2 cm. Last, use the two carts. Leave their masses at 1 kg. Let the red cart go at 0.5 m/s. Then change only its speed, so that the blue cart rolls away at 2 m/s. Look closely at the carts to check. At the end, use clay instead of springs.",
+  "goal": "First, use the box on ice. Push it from the right with 6 newtons. Look closely at the box to see which way it goes. Leave that push as it is. Choose a push from the left, so that the box stays still. Look again. Then change the push from the left again, so that the box moves to the right. Look again. Next, use the sample tester. A magnet hangs beside it. Put in the aluminum plate, and see if the magnet pulls it. Take it out. Put in a plate that the magnet does pull. Then go to the two magnets. Make them push each other apart. Bring them closer, to 2 cm. Last, use the two carts. Leave their masses at 1 kg. Let the red cart go at 0.5 m/s. Look closely at the carts to see how fast the blue one is after the hit. Then change only its speed, so that the blue cart rolls away at 2 m/s. Look again. At the end, use clay instead of springs.",
   "materials": [
     {
       "id": "box",
@@ -73,7 +73,7 @@
       "steps": [
         {
           "id": "push-right",
-          "instruction": "Push the box from the right with 6 newtons. Which way does it go?",
+          "instruction": "Push the box from the right with 6 newtons. Leave the push from the left at 0.",
           "action": "set",
           "target": "box",
           "check": {
@@ -84,6 +84,50 @@
           },
           "hint": "Set the push from the right to 6.",
           "feedback": "The push from the right should be 6 newtons."
+        },
+        {
+          "id": "see-left",
+          "instruction": "Look closely at the box. Which way does it go?",
+          "action": "inspect",
+          "target": "box",
+          "check": {
+            "type": "equals",
+            "property": "moves",
+            "value": "left"
+          },
+          "hint": "Look closely at the box.",
+          "feedback": "Only the push from the right should act for now.",
+          "given": [
+            {
+              "target": "box",
+              "check": {
+                "type": "equals",
+                "property": "ground",
+                "value": "ice"
+              },
+              "feedback": "The box should be on ice. Set the ground back to ice, and look again."
+            },
+            {
+              "target": "box",
+              "check": {
+                "type": "range",
+                "property": "from-left",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "There should be no push from the left yet. Set it to 0, and look again."
+            },
+            {
+              "target": "box",
+              "check": {
+                "type": "range",
+                "property": "from-right",
+                "min": 6,
+                "max": 6
+              },
+              "feedback": "The push from the right should be 6 newtons. Set it back to 6, and look again."
+            }
+          ]
         },
         {
           "id": "balance",
@@ -102,7 +146,7 @@
         },
         {
           "id": "see-still",
-          "instruction": "Look closely at the box. Does it stay still?",
+          "instruction": "Look closely at the box again. Does it stay still?",
           "action": "inspect",
           "target": "box",
           "check": {
@@ -113,6 +157,15 @@
           "hint": "Look closely at the box.",
           "feedback": "The box still moves. Are the two pushes equally strong?",
           "given": [
+            {
+              "target": "box",
+              "check": {
+                "type": "equals",
+                "property": "ground",
+                "value": "ice"
+              },
+              "feedback": "The box should be on ice. Set the ground back to ice, and look again."
+            },
             {
               "target": "box",
               "check": {
@@ -153,6 +206,15 @@
           "hint": "Look closely at the box.",
           "feedback": "The box does not move to the right. Which push must be stronger?",
           "given": [
+            {
+              "target": "box",
+              "check": {
+                "type": "equals",
+                "property": "ground",
+                "value": "ice"
+              },
+              "feedback": "The box should be on ice. Set the ground back to ice, and look again."
+            },
             {
               "target": "box",
               "check": {
@@ -252,7 +314,7 @@
       "steps": [
         {
           "id": "slow-cart",
-          "instruction": "Closer magnets push harder. Now go to the carts. The blue cart stands still. Let the red cart go at 0.5 m/s. How fast is the blue cart after the hit?",
+          "instruction": "Closer magnets push harder. Now go to the carts. The blue cart stands still. Leave the masses at 1 kg. Let the red cart go at 0.5 m/s.",
           "action": "set",
           "target": "carts",
           "check": {
@@ -263,6 +325,61 @@
           },
           "hint": "Set the speed of the red cart to 0.5.",
           "feedback": "The red cart should go at 0.5 m/s."
+        },
+        {
+          "id": "see-slow",
+          "instruction": "Look closely at the carts. How fast is the blue cart after the hit?",
+          "action": "inspect",
+          "target": "carts",
+          "check": {
+            "type": "range",
+            "property": "after-2",
+            "min": 0.5,
+            "max": 0.5
+          },
+          "hint": "Look closely at the carts.",
+          "feedback": "The red cart should go at 0.5 m/s. Set its speed again, and look.",
+          "given": [
+            {
+              "target": "carts",
+              "check": {
+                "type": "range",
+                "property": "mass-1",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "The red cart should have a mass of 1 kg. Set it back to 1, and look again."
+            },
+            {
+              "target": "carts",
+              "check": {
+                "type": "range",
+                "property": "mass-2",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "The blue cart should have a mass of 1 kg. Set it back to 1, and look again."
+            },
+            {
+              "target": "carts",
+              "check": {
+                "type": "range",
+                "property": "speed-2",
+                "min": 0,
+                "max": 0
+              },
+              "feedback": "The blue cart should stand still before the hit. Set its speed to 0, and look again."
+            },
+            {
+              "target": "carts",
+              "check": {
+                "type": "equals",
+                "property": "bumpers",
+                "value": "springs"
+              },
+              "feedback": "The carts should have springs for now. Set the bumpers to springs, and look again."
+            }
+          ]
         },
         {
           "id": "fast-cart",
@@ -281,7 +398,7 @@
         },
         {
           "id": "see-fast",
-          "instruction": "Look closely at the carts. Does the blue cart roll away at 2 m/s?",
+          "instruction": "Look closely at the carts again. Does the blue cart roll away at 2 m/s?",
           "action": "inspect",
           "target": "carts",
           "check": {

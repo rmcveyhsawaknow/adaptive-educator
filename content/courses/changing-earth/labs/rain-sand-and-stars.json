@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.earth.climates", "science.earth.erosion", "science.earth.earth-orbit"],
   "difficulty": -0.5,
-  "goal": "First, use the box of air. Set it to 35 °C, with 5 g of water vapor. That is like a usual day in a hot desert. Then set it to 28 °C, with 30 g of water vapor. That is like a rainy day near the equator. Next, use the stream table. Keep its slope at 4 degrees and its water at 2 liters a minute. Let the water run over bare sand for 10 minutes. Look closely at the table to see how much sand is lost. Then change only the ground, so that less sand is lost, and look again. After that, let more water run, 5 liters a minute, as in a storm. Look once more. Last, use the model of the Sun and Earth. Start on December 21, and go 185 days on, to the end of June. Then go on to day 365, one full year.",
+  "goal": "First, use the box of air. Set it to 35 °C, with 5 g of water vapor. That is like a usual day in a hot desert. Then set it to 28 °C, with 30 g of water vapor. That is like a rainy day near the equator. Look closely at the box to see what falls. Next, use the stream table. Keep its slope at 4 degrees and its water at 2 liters a minute. Let the water run over bare sand for 10 minutes. Look closely at the table to see how much sand is lost. Then change only the ground, so that less sand is lost, and look again. After that, let more water run, 5 liters a minute, as in a storm. Look once more. Last, use the model of the Sun and Earth. Start on December 21, and go 185 days on, to the end of June. Then go on to day 365, one full year.",
   "materials": [
     {
       "id": "air",
@@ -78,7 +78,7 @@
         },
         {
           "id": "wet-air",
-          "instruction": "Raise the water vapor to 30 g. Is that more than the air can hold? See what falls.",
+          "instruction": "Raise the water vapor to 30 g. Is that more than the air can hold?",
           "action": "set",
           "target": "air",
           "check": {
@@ -89,6 +89,41 @@
           },
           "hint": "Set the water vapor to 30.",
           "feedback": "The water vapor should be 30 g."
+        },
+        {
+          "id": "see-rain",
+          "instruction": "Look closely at the box of air. What falls?",
+          "action": "inspect",
+          "target": "air",
+          "check": {
+            "type": "equals",
+            "property": "sky",
+            "value": "rain"
+          },
+          "hint": "Look closely at the box of air.",
+          "feedback": "The air should be at 28 °C, with 30 g of water vapor.",
+          "given": [
+            {
+              "target": "air",
+              "check": {
+                "type": "range",
+                "property": "temperature",
+                "min": 28,
+                "max": 28
+              },
+              "feedback": "The temperature should be 28 °C. Set it back, and look again."
+            },
+            {
+              "target": "air",
+              "check": {
+                "type": "range",
+                "property": "vapor",
+                "min": 30,
+                "max": 30
+              },
+              "feedback": "The water vapor should be 30 g. Set it back, and look again."
+            }
+          ]
         }
       ]
     },
