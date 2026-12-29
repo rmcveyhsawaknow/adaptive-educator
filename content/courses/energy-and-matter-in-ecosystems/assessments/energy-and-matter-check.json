@@ -1,0 +1,564 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "energy-and-matter-check",
+  "minutes": 38,
+  "title": "Show what you can do",
+  "summary": "Sixteen questions about production, cycles and biomes, and one task at the model of the forest.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-npp",
+      "type": "numeric",
+      "skills": ["science.ecology.food-webs-productivity"],
+      "prompt": "A forest catches 1,600 grams of carbon on each square meter in a year. Its plants breathe out 880. How many grams are left as NPP?",
+      "answer": 720,
+      "unit": "grams",
+      "hints": [
+        {
+          "text": "NPP is what is left after the plants have breathed.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,600 − 880 = 720.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 2480,
+          "feedback": "Subtract. Do not add."
+        }
+      ]
+    },
+    {
+      "id": "check-share",
+      "type": "numeric",
+      "skills": ["science.ecology.food-webs-productivity"],
+      "prompt": "A plantation catches 25 tons of carbon on a hectare in a year. Its plants breathe out 14. What percentage of the GPP is left as NPP?",
+      "answer": 44,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "First find how many tons are left.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "25 − 14 = 11, and 11 ÷ 25 = 44%.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 56,
+          "feedback": "This part is breathed out."
+        },
+        {
+          "answer": 11,
+          "feedback": "This is in tons. What part of 25 is it?"
+        },
+        {
+          "answer": 0.44,
+          "feedback": "Write it in percent."
+        }
+      ]
+    },
+    {
+      "id": "check-steps",
+      "type": "numeric",
+      "skills": ["science.ecology.food-webs-productivity"],
+      "prompt": "Seaweed makes 30,000 units of energy a year. Sea urchins eat it, and otters eat the urchins. At each step, 10% gets through. How many units reach the otters?",
+      "answer": 300,
+      "unit": "units",
+      "hints": [
+        {
+          "text": "How many steps are there from seaweed to otters?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "30,000 × 0.1 = 3,000, and 3,000 × 0.1 = 300.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 3000,
+          "feedback": "This reaches the urchins."
+        },
+        {
+          "answer": 30,
+          "feedback": "You took one step too many."
+        },
+        {
+          "answer": 6000,
+          "feedback": "Percentages of steps multiply. Do not add them."
+        }
+      ]
+    },
+    {
+      "id": "check-back",
+      "type": "numeric",
+      "skills": ["science.ecology.food-webs-productivity"],
+      "prompt": "A pair of eagles needs 40 units of energy a year. Eagles eat fish, fish eat tiny animals, and tiny animals eat algae. 20% gets through at each step. How many units of algae does this take?",
+      "answer": 5000,
+      "unit": "units",
+      "hints": [
+        {
+          "text": "Who needs more energy: the eagles or the algae?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40 ÷ 0.2 = 200, 200 ÷ 0.2 = 1,000, and 1,000 ÷ 0.2 = 5,000.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 1000,
+          "feedback": "This is two steps down."
+        },
+        {
+          "answer": 200,
+          "feedback": "This is one step down."
+        },
+        {
+          "answer": 0.32,
+          "feedback": "You went up. The algae need *more* energy than the eagles."
+        },
+        {
+          "answer": 25000,
+          "feedback": "You took one step too many."
+        }
+      ]
+    },
+    {
+      "id": "check-lost",
+      "type": "choice",
+      "skills": ["science.ecology.food-webs-productivity"],
+      "prompt": "What happens to most of the energy that a mouse takes in?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is stored in the body of the mouse for the owl.",
+          "feedback": "Only a small part is."
+        },
+        {
+          "id": "b",
+          "text": "The mouse burns it, and it becomes heat."
+        },
+        {
+          "id": "c",
+          "text": "It goes back to the plants as light.",
+          "feedback": "Energy does not go back this way."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a mouse need energy for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only what turns into more mouse can feed the owl.",
+      "difficulty": 2.4,
+      "sources": ["leeds-te"]
+    },
+    {
+      "id": "check-brown",
+      "type": "choice",
+      "skills": ["science.ecology.food-webs-productivity"],
+      "prompt": "A poison kills most fungi and small animals in the ground of a forest. What do you expect first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dead leaves pile up."
+        },
+        {
+          "id": "b",
+          "text": "The deer starve within days.",
+          "feedback": "They live on fresh leaves."
+        },
+        {
+          "id": "c",
+          "text": "The trees catch more light.",
+          "feedback": "The poison is in the ground."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who lives on fallen leaves?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Most of what a forest makes falls to the ground. Nobody is left to rot it.",
+      "difficulty": 2.9,
+      "sources": ["hb-soil-life"]
+    },
+    {
+      "id": "check-gain",
+      "type": "numeric",
+      "skills": ["science.ecology.nutrient-cycles"],
+      "prompt": "On a hectare, plants catch 16 tons of carbon a year. They breathe out 9, and rot sets 5.2 free. How many tons does the plot gain in a year?",
+      "answer": 1.8,
+      "unit": "tons",
+      "hints": [
+        {
+          "text": "One line in, and two lines out.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "16 − 9 − 5.2 = 1.8.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 7,
+          "feedback": "You left out the rot."
+        },
+        {
+          "answer": 10.8,
+          "feedback": "You left out what the plants breathe out."
+        }
+      ]
+    },
+    {
+      "id": "check-co2",
+      "type": "numeric",
+      "skills": ["science.ecology.nutrient-cycles"],
+      "prompt": "A plot has an NPP of 7 tons of carbon a year. Rot sets 4 free. How many tons of carbon *dioxide* does it take out of the air in 5 years? 1 ton of carbon makes 3.67 tons of carbon dioxide.",
+      "answer": 55.05,
+      "unit": "tons",
+      "hints": [
+        {
+          "text": "First find the gain of carbon in 5 years.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7 − 4 = 3 tons a year, or 15 in 5 years. 15 × 3.67 = 55.05.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 15,
+          "feedback": "This is carbon, and not carbon dioxide."
+        },
+        {
+          "answer": 11.01,
+          "feedback": "This is for one year."
+        },
+        {
+          "answer": 4.09,
+          "feedback": "Multiply by 3.67. Do not divide."
+        },
+        {
+          "answer": 128.45,
+          "feedback": "You left out the rot."
+        },
+        {
+          "answer": 55,
+          "feedback": "Give it exactly: 15 × 3.67."
+        }
+      ]
+    },
+    {
+      "id": "check-soil",
+      "type": "choice",
+      "skills": ["science.ecology.nutrient-cycles"],
+      "prompt": "Which of these brings carbon into the air that has been out of the circle for millions of years?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A deer breathes out after eating leaves.",
+          "feedback": "The leaves took this carbon out of the air not long ago."
+        },
+        {
+          "id": "b",
+          "text": "Dead leaves rot on the ground.",
+          "feedback": "They took this carbon out of the air not long ago."
+        },
+        {
+          "id": "c",
+          "text": "A power plant burns coal."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How old is the carbon in each case?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Coal holds very old carbon. Breath and rot give back what plants took in not long ago.",
+      "difficulty": 2.4,
+      "sources": ["nasa-carbon"]
+    },
+    {
+      "id": "check-old",
+      "type": "choice",
+      "skills": ["science.ecology.nutrient-cycles"],
+      "prompt": "An old forest gains almost no carbon any more. Somebody says: “Then we can cut it. It does nothing for the climate.” What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That is right, because only the gain counts.",
+          "feedback": "What happens to the wood and the soil?"
+        },
+        {
+          "id": "b",
+          "text": "It holds a large stock, and cutting would set much of it free."
+        },
+        {
+          "id": "c",
+          "text": "That is wrong, because old forests always gain more carbon than young ones.",
+          "feedback": "Here it is the other way round."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the stock and the flow.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A forest can be no sink and still be a large store.",
+      "difficulty": 2.9,
+      "sources": ["hb-carbon"]
+    },
+    {
+      "id": "check-stream",
+      "type": "numeric",
+      "skills": ["science.ecology.nutrient-cycles"],
+      "prompt": "1,000 millimeters of rain fall on a valley in a year. 380 go back into the air, and the rest leaves with the stream. How many millimeters is this?",
+      "answer": 620,
+      "unit": "millimeters",
+      "hints": [
+        {
+          "text": "What does not go up must run down.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,000 − 380 = 620.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 1380,
+          "feedback": "Subtract. Do not add."
+        }
+      ]
+    },
+    {
+      "id": "check-nitrogen",
+      "type": "choice",
+      "skills": ["science.ecology.nutrient-cycles"],
+      "prompt": "Where does a forest like Hubbard Brook get most of the nitrogen that its plants take up in a year?",
+      "options": [
+        {
+          "id": "a",
+          "text": "from rot inside the forest"
+        },
+        {
+          "id": "b",
+          "text": "from the rain",
+          "feedback": "It brings about 6 of 75 kilograms."
+        },
+        {
+          "id": "c",
+          "text": "straight from the gas in the air",
+          "feedback": "Plants can’t use it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Think of what happens to nitrogen when leaves rot.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same nitrogen goes round again and again.",
+      "difficulty": 2.9,
+      "sources": ["hb-nitrogen"]
+    },
+    {
+      "id": "check-leak",
+      "type": "choice",
+      "skills": ["science.ecology.nutrient-cycles"],
+      "prompt": "A farmer spreads nitrate on a sandy field. Then it rains for three days. No plants grow there yet. What happens to most of the nitrate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It sticks to the grains of sand until the first plants grow there.",
+          "feedback": "Nitrate does not stick well."
+        },
+        {
+          "id": "b",
+          "text": "Bacteria in the air use it up.",
+          "feedback": "They live in the soil."
+        },
+        {
+          "id": "c",
+          "text": "Water carries it down, out of reach of later roots."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Does nitrate stick to the soil?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "This is leaching. No roots are there to take it in.",
+      "difficulty": 3.4,
+      "sources": ["sdsu-n"]
+    },
+    {
+      "id": "check-place",
+      "type": "choice",
+      "skills": ["science.ecology.biomes"],
+      "prompt": "Summers are hot, winters fall to −20 °C, and 1,000 millimeters of rain are spread over the year. In fall, the trees lose their leaves. Which biome is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "broadleaf forest"
+        },
+        {
+          "id": "b",
+          "text": "rainforest",
+          "feedback": "It is warm there all year."
+        },
+        {
+          "id": "c",
+          "text": "tundra",
+          "feedback": "No tall trees grow there, and much less rain falls."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "In which biome do trees rest in winter?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Hot summers, cold winters and enough rain fit the broadleaf forest.",
+      "difficulty": 2.4,
+      "sources": ["nasa-broadleaf"]
+    },
+    {
+      "id": "check-balance",
+      "type": "choice",
+      "skills": ["science.ecology.biomes"],
+      "prompt": "Two regions get 500 millimeters of rain a year. In one, conifers grow. In the other, there is dry grass. What explains this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The conifers have made their own rain over a very long time.",
+          "feedback": "The rain is the same in both."
+        },
+        {
+          "id": "b",
+          "text": "The region with grass is warmer, so more water evaporates."
+        },
+        {
+          "id": "c",
+          "text": "Conifers need no water.",
+          "feedback": "All trees do."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where does the water go when it is hot?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What counts is the rain that is left.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-savanna",
+      "type": "choice",
+      "skills": ["science.ecology.biomes"],
+      "prompt": "In a savanna with 1,000 millimeters of rain, fire has been kept out for 50 years. Closed forest has grown. Now fires are lit again at its edge. They go out. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Trees can’t burn at all.",
+          "feedback": "In a drought, forests burn, too."
+        },
+        {
+          "id": "b",
+          "text": "The climate has become too cold.",
+          "feedback": "Nothing speaks for this."
+        },
+        {
+          "id": "c",
+          "text": "It is damp and shady there, and hardly any grass is left."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What burned in the savanna?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Grass carries the fire. The forest now keeps fire out by itself.",
+      "difficulty": 3.4,
+      "sources": ["princeton"]
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["science.ecology.nutrient-cycles"],
+      "prompt": "Show in the model of the forest what helps roots take in water and nutrients, and when most of what a forest makes gets to the ground, with no hints.",
+      "explanation": "The fine white threads belong to fungi. Some of them are joined to roots. Step 4, “Leaves fall”, tells that most of what a forest makes is never eaten alive.",
+      "difficulty": 2.9,
+      "points": 2,
+      "goal": "Cut the forest open. Look closely at the fine threads in the ground that help roots take in water and nutrients. Then set the step whose text tells how most of what a forest makes gets to the ground.",
+      "materials": [
+        {
+          "id": "test-forest",
+          "name": "Forest plot",
+          "equipment": "study-model",
+          "model": "forest-plot"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-open",
+              "instruction": "Cut the forest open.",
+              "action": "set",
+              "target": "test-forest",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-fungi",
+              "instruction": "Look closely at the fine threads in the ground that help roots take in water and nutrients.",
+              "action": "inspect",
+              "target": "test-forest-fungi",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "They are not plants. Look between the dead leaves and the dark soil."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step whose text tells how most of what a forest makes gets to the ground.",
+              "action": "set",
+              "target": "test-forest",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "When does the forest give the most to the ground?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
