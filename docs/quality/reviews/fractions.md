@@ -1,7 +1,7 @@
 # Review of Fractions
 
 - Verdict: passed
-- Fingerprint: 5fcf5f2f30538eea
+- Fingerprint: afaafd651180ee1f
 - Reviewed: 2026-12-27
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -48,3 +48,4 @@
   - In the lab the ruler still says the length. That is fine now, because the lesson before it has the learner read rulers.
   - Still open, and can wait: three lessons take 11 minutes, and the aim is at most 10.
 - 2026-12-29: Rechecked by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: the test now needs at least one right answer in each skill, and two “Think about it” questions show a model answer. Their numbers were worked out again. Nothing else changed. The whole course was played again in 3D, and in flat view with the keyboard.
+- 2026-12-29: Rechecked after the fixes for [#971](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/971) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person: both labs have a new order of steps, and nothing else changed. They were played to the end in 3D, and in flat view with the keyboard. In “Make a border that fits” strip B was laid before strip A, strip D was tried as the last strip, and the border was measured with a strip too many and with one missing. The lab takes A and B in any order, refuses D with a reason, and does not end until the border is 5 inches. In “Match the strips” the two-thirds strip was covered first. The two-thirds strip was also measured against the one-half strip. This reads right and does not end the lab, and the step now says which strip to take in the hand.

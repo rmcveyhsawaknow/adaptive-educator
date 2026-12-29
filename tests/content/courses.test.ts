@@ -317,6 +317,30 @@ describe('the Fractions course', () => {
     expect(session.result).toBeTruthy()
   })
 
+  it('takes strip B before strip A, and does not point at the strip that closes the gap', async () => {
+    const { session, upTo, attempt } = await startLab('fractions', 'make-a-border')
+    upTo('place-a')
+    attempt('place-b')
+    expect(session.isDone('place-b')).toBe(true)
+    attempt('place-a')
+    expect(session.isDone('place-a')).toBe(true)
+    const last = content.labs.get('make-a-border')!.stages.flatMap(({ steps }) => steps)
+    expect(last.find(({ id }) => id === 'place-last')?.find).toBe(true)
+    attempt('place-last')
+    attempt('measure-border')
+    expect(session.result).toBeTruthy()
+  })
+
+  it('lets two thirds be covered before one half', async () => {
+    const { session, upTo, attempt } = await startLab('fractions', 'match-the-strips')
+    upTo('cover-one-half')
+    attempt('cover-two-thirds')
+    expect(session.isDone('cover-two-thirds')).toBe(true)
+    attempt('cover-one-half')
+    attempt('measure-gap')
+    expect(session.result).toBeTruthy()
+  })
+
   it('cannot be passed without any question on parts of different sizes', () => {
     const { items, passScore } = content.assessments.get('show-what-you-know')!
     const points = (some: typeof items) => some.reduce((sum, item) => sum + (item.points ?? 1), 0)
@@ -635,6 +659,23 @@ describe('the lab of Multiply and share fractions', () => {
     expect(session.isDone('milk-half')).toBe(true)
     lay(act, 3, 'fourths', 'cup')
     expect(session.isDone('oats-three')).toBe(true)
+  })
+
+  it('does not end while a strip too many lies on the cup', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('multiply-fractions', 'change-the-recipe')
+    upTo('look-at-cup')
+    act('cup', 'place', 'sixths')
+    attempt('look-at-cup')
+    expect(session.isDone('look-at-cup')).toBe(false)
+    act('sixths', 'pick-up')
+    world.perform('put-back:sixths')
+    act('five-twelfths-2', 'pick-up')
+    world.perform('put-back:five-twelfths-2')
+    attempt('look-at-cup')
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/milk strip/) })
+    act('milk', 'place', 'five-twelfths-2')
+    attempt('look-at-cup')
+    expect(session.result).toBeTruthy()
   })
 
   it('speaks about the job the strip was laid on, and lets the learner go on', async () => {
