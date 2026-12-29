@@ -1,0 +1,217 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-waves-meet",
+  "title": "When waves meet",
+  "summary": "Find a wavelength from the stripes behind two slits.",
+  "skills": ["science.physics.interference"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Light plus light",
+      "body": "You shine a laser through two very thin gaps. You would expect two bright lines on the wall. In fact, there is a whole row of them, with dark gaps between. In the dark gaps, light from *both* slits arrives. How can light and light make dark?"
+    },
+    {
+      "id": "together",
+      "type": "image",
+      "title": "They add up",
+      "image": {
+        "src": "media/in-step.svg",
+        "alt": "Left: two waves in step add up to a larger wave, bright. Right: two waves that are opposite add up to a flat line, dark."
+      },
+      "body": "Light is a wave. Where two waves meet, they add up. This is **interference**. *In step*, crest meets crest, and the light is bright. When crest meets trough, they cancel, and it is dark. No energy is lost. It goes to the bright places.",
+      "sources": ["two-slits"]
+    },
+    {
+      "id": "ways",
+      "type": "image",
+      "title": "One way is longer",
+      "image": {
+        "src": "media/two-ways.svg",
+        "alt": "Two slits on the left and a screen on the right. Two lines run to the same point. The one from the lower slit is longer by a small piece at its start."
+      },
+      "body": "Both slits start in step. But the way to a point on the screen is not the same from both. If one way is longer by a whole number of wavelengths, the waves are in step again. If it is longer by half a wavelength more, they cancel.",
+      "sources": ["two-slits"]
+    },
+    {
+      "id": "condition",
+      "type": "math",
+      "title": "Bright places",
+      "tex": "d\\,\\sin\\theta = m\\,\\lambda \\qquad m = 0, 1, 2, \\ldots",
+      "spoken": "d sine theta equals m lambda, with m equal to 0, 1, 2 and so on.",
+      "body": "This gives the *bright* places. *d* is the distance between the slits. θ is the angle from the middle. λ, the Greek letter lambda, is the wavelength. The number *m* is the **order**. *d* sin θ is just the extra way.",
+      "sources": ["two-slits"]
+    },
+    {
+      "id": "fringe",
+      "type": "math",
+      "title": "The spacing of the stripes",
+      "tex": "s = \\frac{\\lambda L}{d}",
+      "spoken": "s equals lambda times L over d.",
+      "body": "Close to the middle, the angles are tiny. Then the stripes are evenly spaced. *s* is the distance from one bright stripe to the next, and *L* the distance to the screen. The closer the slits, the *wider* the stripes.",
+      "sources": ["two-slits"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Two slits are 0.20 mm apart. On a wall at 3.0 m, bright stripes are 9.0 mm apart. What is the wavelength?",
+      "work": [
+        "Solve for λ: $\\lambda = \\frac{s\\,d}{L}$.",
+        "*In meters:* 0.0090 × 0.00020 ÷ 3.0 = 0.00000060 m.",
+        "1 nm is a billionth of a meter. So this is 600 nm."
+      ],
+      "answer": "600 nm. This light is orange."
+    },
+    {
+      "id": "stripe-check",
+      "type": "check",
+      "item": {
+        "id": "stripe-now",
+        "type": "numeric",
+        "skills": ["science.physics.interference"],
+        "prompt": "Two slits are 0.10 mm apart. On a screen at 2.0 m, bright stripes are 13 mm apart. What is the wavelength, in nm?",
+        "answer": 650,
+        "unit": "nm",
+        "hints": [
+          {
+            "text": "Turn everything into meters. Then solve for λ.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.013 × 0.00010 ÷ 2.0 = 0.00000065 m = 650 nm.",
+        "difficulty": 2.4,
+        "sources": ["two-slits"],
+        "mistakes": [
+          {
+            "answer": 6500,
+            "feedback": "Check the powers of ten: 0.10 mm is 0.00010 m."
+          },
+          {
+            "answer": 65,
+            "feedback": "Check the powers of ten: 13 mm is 0.013 m."
+          },
+          {
+            "answer": 2600,
+            "feedback": "Divide by the distance to the screen. Do not multiply."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "stripe-easy",
+          "type": "choice",
+          "skills": ["science.physics.interference"],
+          "prompt": "You move the two slits closer together. What do the stripes do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They move farther apart."
+            },
+            {
+              "id": "b",
+              "text": "They move closer together.",
+              "feedback": "In the formula, *d* stands below the line."
+            },
+            {
+              "id": "c",
+              "text": "They stay as they were.",
+              "feedback": "The extra way depends on the distance between the slits."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does *d* stand in the formula?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "*s* = λL ÷ *d*. A smaller *d* gives a larger *s*.",
+          "difficulty": 1.9,
+          "sources": ["two-slits"]
+        },
+        {
+          "id": "stripe-hard",
+          "type": "numeric",
+          "skills": ["science.physics.interference"],
+          "prompt": "Red light of 640 nm gives stripes 8.0 mm apart. You change only the light, and the stripes are now 6.0 mm apart. What is the new wavelength, in nm?",
+          "answer": 480,
+          "unit": "nm",
+          "hints": [
+            {
+              "text": "Which ratio stays the same?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The spacing goes with the wavelength: 640 × 6 ÷ 8 = 480.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 853,
+              "feedback": "Closer stripes mean a shorter wave."
+            },
+            {
+              "answer": 853.3,
+              "feedback": "Closer stripes mean a shorter wave."
+            },
+            {
+              "answer": 638,
+              "feedback": "Take the ratio, not the difference."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laser-care",
+      "type": "text",
+      "title": "Care with lasers",
+      "body": "A **laser** is handy for this, because its light has one wavelength and stays in step. But its beam can hurt the eye, also when a shiny thing sends it back. Never look into it, never point it at anyone, and keep it below the height of your eyes.",
+      "sources": ["laser"]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-dark",
+        "type": "choice",
+        "skills": ["science.physics.interference"],
+        "prompt": "At a dark place, light arrives from both slits. You cover *one* slit. What happens there?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It stays dark, because less light comes in.",
+            "feedback": "Now nothing cancels the light from the other slit."
+          },
+          {
+            "id": "b",
+            "text": "It gets twice as dark.",
+            "feedback": "Dark is where two waves cancel. Now there is only one."
+          },
+          {
+            "id": "c",
+            "text": "It gets brighter."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What made it dark before?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Before, the two waves canceled. Now only one arrives, and it lights up the place a little.",
+        "difficulty": 2.4,
+        "sources": ["two-slits"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- Waves that meet add up. In step they are bright, and against each other they are dark.\n- Bright: the extra way *d* sin θ is a whole number of wavelengths.\n- Close to the middle, $s = \\frac{\\lambda L}{d}$.\n- Never look into a laser beam."
+    }
+  ]
+}

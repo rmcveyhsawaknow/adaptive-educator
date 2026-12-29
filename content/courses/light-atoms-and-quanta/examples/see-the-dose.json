@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "see-the-dose",
+  "title": "Which light sensor for the scan?",
+  "industry": "healthcare",
+  "skills": ["science.physics.photons"],
+  "scenario": "A hospital in Kenya buys a detector for X-ray pictures. In each spot of the picture, only a limited number of photons arrives. A lower dose is better for the patient, but the picture gets more grain.",
+  "input": {
+    "ask": "How many photons reach a spot?",
+    "options": [
+      {
+        "label": "10,000 photons",
+        "result": 1.1,
+        "familiar": 1.0,
+        "says": "There are so many photons that both pictures look clean. The simple sensor is even a little better."
+      },
+      {
+        "label": "400 photons",
+        "result": 5,
+        "familiar": 7,
+        "says": "The grain begins to show with the simple sensor."
+      },
+      {
+        "label": "100 photons",
+        "result": 10,
+        "familiar": 18,
+        "says": "A fine crack in a bone is hard to see on the right."
+      },
+      {
+        "label": "25 photons",
+        "result": 20,
+        "familiar": 49,
+        "says": "With the simple sensor, the noise is half as strong as the signal."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Grain compared with the signal",
+    "unit": "%",
+    "better": "less"
+  },
+  "method": {
+    "name": "Count single photons",
+    "about": "The sensor counts each photon that arrives. What is left is only the grain by chance."
+  },
+  "familiar": {
+    "name": "Add up the charge",
+    "about": "The sensor collects the charge of all photons and reads the sum. Its own noise comes on top."
+  },
+  "leavesOut": [
+    "The price of the sensor.",
+    "What the picture is for.",
+    "How the software smooths the grain."
+  ],
+  "numbers": "made-up"
+}

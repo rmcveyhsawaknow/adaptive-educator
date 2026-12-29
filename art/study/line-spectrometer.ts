@@ -1,6 +1,13 @@
 // A grating spectrometer on a stand, with a hydrogen lamp in front of its slit. The cut takes away the upper half of both
 // tubes, at the height of the light. Where the telescope is, and what it sees, is in line-spectrometer-motion.ts.
-import { CylinderGeometry, SphereGeometry, TorusGeometry, Vector3, type BufferGeometry } from 'three'
+import {
+  BoxGeometry,
+  CylinderGeometry,
+  SphereGeometry,
+  TorusGeometry,
+  Vector3,
+  type BufferGeometry,
+} from 'three'
 import type { Pose, StudySource, Tier } from './kit.ts'
 import { HIDDEN, turned, workshop, type Point } from './parts.ts'
 import {
@@ -81,7 +88,7 @@ export function build(tier: Tier): StudySource {
   stand(block(0.075, 0.01, 0.022, 0.002).translate(-0.08, 0.007, 0), 'paint', COLORS.base)
   stand(bar([-0.108, 0.01, 0], [-0.108, HIGH - 0.0118, 0], 0.0055), 'machined', COLORS.metal)
 
-  // --- Scale of angles: a disc with a mark for every degree on the finer copies, and long marks every ten
+  // --- Scale of angles: a disc with a mark every five degrees on the finer copies, and long marks every ten
   const TOP = 0.0885
   const scale = body('scale')
   scale(
@@ -98,11 +105,24 @@ export function build(tier: Tier): StudySource {
     'plastic',
     COLORS.scale,
   )
-  const step = by(10, 2, 1)
-  for (let angle = -10; angle <= 90; angle += step) {
-    const long = angle % 10 === 0 ? 0.01 : 0.0055
+  // Its collar sits on the rod of the table.
+  scale(
+    lathe([
+      [0.0056, 0.0785],
+      [0.0095, 0.0785],
+      [0.0095, 0.0868],
+      [0.0056, 0.0868],
+      [0.0056, 0.0785],
+    ]),
+    'machined',
+    COLORS.metal,
+  )
+  const step = by(10, 5, 5)
+  for (let angle = 0; angle < 360; angle += step) {
+    const isTen = angle % 10 === 0
+    const long = isTen ? 0.014 : 0.006
     scale(
-      block(long, 0.0004, 0.0004, 0.0001)
+      new BoxGeometry(long, 0.0004, isTen ? 0.0008 : 0.0004)
         .translate(0.0542 - long / 2, TOP + 0.0002, 0)
         .rotateY((-angle * PI) / 180),
       'plastic',
@@ -135,7 +155,7 @@ export function build(tier: Tier): StudySource {
   const lines = by(5, 9, 13)
   for (let i = 0; i < lines; i++)
     grating(
-      block(0.0003, 0.029, 0.0003, 0.0001).translate(0.0009, 0.1321, (i / (lines - 1) - 0.5) * 0.02),
+      new BoxGeometry(0.0003, 0.029, 0.0003).translate(0.0009, 0.1321, (i / (lines - 1) - 0.5) * 0.02),
       'machined',
       0x8fa9ba,
     )
@@ -172,7 +192,7 @@ export function build(tier: Tier): StudySource {
   arm(block(0.115, 0.007, 0.012, 0.001).translate(0.073, 0.071, 0), 'machined', COLORS.metal)
   arm(bar([0.125, 0.0735, 0], [0.125, HIGH - 0.0118, 0], 0.0055), 'machined', COLORS.metal)
   arm(block(0.003, 0.018, 0.005, 0.0004).translate(0.0578, 0.0815, 0), 'machined', COLORS.metal)
-  arm(block(0.0045, 0.0014, 0.0012, 0.0002).translate(0.0575, 0.0912, 0), 'paint', 0xc8382c)
+  arm(block(0.013, 0.0016, 0.0022, 0.0004).translate(0.0527, 0.0912, 0), 'paint', 0xc8382c)
   tele('telescope-lens')(lens(OBJECTIVE, 0.0096, 0.0026), 'glass', COLORS.glass, { smooth: true })
   const cross = tele('cross-hairs')
   cross(
@@ -213,6 +233,12 @@ export function build(tier: Tier): StudySource {
     [0, high],
   ]
   lamp(lathe(outline(0.0028, 0.0062, 0.0612, 0.2022)).translate(LAMP, 0, 0), 'glass', COLORS.glass)
+  for (const y of [0.0632, 0.2002])
+    lamp(
+      new CylinderGeometry(0.0066, 0.0066, 0.0046, by(12, 24, 40)).translate(LAMP, y, 0),
+      'machined',
+      COLORS.metal,
+    )
   const glow = body('gas', 'gas', true)
   glow(lathe(outline(0.0018, 0.0046, 0.066, 0.197)).translate(LAMP, 0, 0), 'spark', COLORS.lamp)
 
@@ -221,7 +247,7 @@ export function build(tier: Tier): StudySource {
   const ray = (from: Point, to: Point, r = 0.0007) => bar(from, to, r, r, thin)
   const mixed = body('mixed-light', 'mixed-light', true)
   mixed(ray([LAMP + 0.003, HIGH, 0], [SLIT, HIGH, 0]), 'spark', COLORS.mixed)
-  for (const z of [-0.006, 0, 0.006]) {
+  for (const z of [-0.0078, 0, 0.0078]) {
     mixed(ray([SLIT, HIGH, 0], [COLLIMATOR, HIGH, z]), 'spark', COLORS.mixed)
     mixed(ray([COLLIMATOR, HIGH, z], [-0.0008, HIGH, z]), 'spark', COLORS.mixed)
     mixed(ray([0.0012, HIGH, z], [OBJECTIVE - 0.006, HIGH, z]), 'spark', COLORS.mixed)
@@ -238,7 +264,7 @@ export function build(tier: Tier): StudySource {
   }
   const inside = (name: string, color: number) => {
     const add = body('seen-light', name, true)
-    for (const z of [-0.006, 0, 0.006]) {
+    for (const z of [-0.0078, 0, 0.0078]) {
       add(ray([OBJECTIVE, HIGH, z], [CROSS, HIGH, 0]), 'spark', color)
       add(ray([CROSS, HIGH, 0], [EYEPIECE, HIGH, -z * 0.3]), 'spark', color)
     }

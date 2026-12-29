@@ -1,0 +1,336 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "reading-a-spectrum",
+  "title": "Reading a spectrum",
+  "summary": "Use a spectrometer, and name a gas from its lines.",
+  "skills": ["science.physics.atomic-spectra", "science.physics.interference"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "From the last lesson",
+      "item": {
+        "id": "recall-levels",
+        "type": "numeric",
+        "skills": ["science.physics.atomic-spectra"],
+        "prompt": "In some atom, an electron falls from a level at −2.1 eV to one at −4.6 eV. Which wavelength comes out, in nm?",
+        "answer": 496,
+        "unit": "nm",
+        "hints": [
+          {
+            "text": "The photon carries the difference.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4.6 − 2.1 = 2.5 eV. 1,240 ÷ 2.5 = 496.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 185,
+            "feedback": "Subtract the levels. Do not add them."
+          },
+          {
+            "answer": 270,
+            "feedback": "Use the difference of both levels."
+          }
+        ],
+        "tolerance": 1
+      },
+      "others": [
+        {
+          "id": "recall-levels-easy",
+          "type": "choice",
+          "skills": ["science.physics.atomic-spectra"],
+          "prompt": "An electron falls a *larger* step. What is different about the light?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Its wave is shorter."
+            },
+            {
+              "id": "b",
+              "text": "Its wave is longer.",
+              "feedback": "More energy means a shorter wave."
+            },
+            {
+              "id": "c",
+              "text": "It is brighter, with the same color.",
+              "feedback": "The step decides the color."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "E = hc ÷ λ.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A larger step gives a photon with more energy, and this has a shorter wave.",
+          "difficulty": 2.4,
+          "sources": ["hydrogen"]
+        },
+        {
+          "id": "recall-levels-hard",
+          "type": "numeric",
+          "skills": ["science.physics.atomic-spectra"],
+          "prompt": "Hydrogen gives a line at 434 nm when an electron falls to *n* = 2, at −3.40 eV. From which *n* did it come?",
+          "answer": 5,
+          "hints": [
+            {
+              "text": "Find the upper level first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,240 ÷ 434 = 2.86 eV. −3.40 + 2.86 = −0.54 eV. 13.6 ÷ 0.54 = 25, and this is 5 squared.",
+          "difficulty": 3.4,
+          "sources": ["hydrogen", "nist-lines"],
+          "mistakes": [
+            {
+              "answer": 25,
+              "feedback": "This is *n* squared."
+            },
+            {
+              "answer": 4,
+              "feedback": "From there, the light has 486 nm."
+            }
+          ],
+          "tolerance": 0.05
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "An element from the Sun",
+      "body": "In 1868, scientists found a yellow line in the light of the Sun that belonged to no known element. They named it after the Greek word for the Sun. Only years later was it found on Earth. How can you find an element on a star that nobody can visit?"
+    },
+    {
+      "id": "lamp-on",
+      "type": "scene",
+      "title": "A thin line of light",
+      "cue": "show",
+      "target": "line-spectrometer",
+      "model": "line-spectrometer",
+      "view": "cutaway",
+      "step": "glow",
+      "body": "This is a grating **spectrometer**. The lamp holds a little hydrogen. A current makes it glow. Its light falls on a narrow slit, so that each line in the end is a thin picture of this slit.",
+      "sources": ["siena"]
+    },
+    {
+      "id": "straighten",
+      "type": "scene",
+      "title": "Rays in parallel",
+      "cue": "show",
+      "target": "line-spectrometer",
+      "model": "line-spectrometer",
+      "view": "cutaway",
+      "step": "parallel",
+      "body": "The first tube is the **collimator**. Its lens makes the rays parallel, so that they all hit the grating at the same angle.",
+      "sources": ["siena"]
+    },
+    {
+      "id": "split-it",
+      "type": "scene",
+      "title": "Sorted by angle",
+      "cue": "show",
+      "target": "line-spectrometer",
+      "model": "line-spectrometer",
+      "view": "cutaway",
+      "step": "split",
+      "body": "Behind the grating, each color has its own direction. This grating has 1,200 lines in each millimeter. So *d* is 833.3 nm.",
+      "sources": ["siena"]
+    },
+    {
+      "id": "read-it",
+      "type": "scene",
+      "title": "Read the angle",
+      "cue": "show",
+      "target": "line-spectrometer",
+      "model": "line-spectrometer",
+      "view": "cutaway",
+      "step": "red-line",
+      "body": "The telescope turns until a line lies on the cross hairs. Then you read the angle. For the red line, it is about 52°. 833.3 × sin 52° = 657 nm. The table says 656.3.",
+      "sources": ["siena", "nist-lines"]
+    },
+    {
+      "id": "fingers",
+      "type": "image",
+      "title": "Fingerprints",
+      "image": {
+        "src": "media/fingerprints.svg",
+        "alt": "Lines in nm. Hydrogen: 410, 434, 486, 656. Helium: 447, 492, 502, 588, 668. Mercury: 405, 436, 546, 577, 579. Neon: 585, 614, 633, 640, 703."
+      },
+      "body": "Each element has its own set of lines, like a fingerprint. To name a gas, compare *several* lines. One line alone can fool you. Both helium and neon have one near 587. And a weak line may be too dim to see.",
+      "sources": ["webb"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "An unknown lamp has lines at 436, 546 and 578 nm. Your angles are good to about 2 nm. Which gas is it?",
+      "work": [
+        "*Hydrogen:* 434 would fit, but nothing near 546. Out.",
+        "*Helium:* nothing near 546. Out.",
+        "*Neon:* nothing below 585. Out.",
+        "*Mercury:* 435.8 and 546.1 fit. The third is a pair, 577 and 579, that looks like one."
+      ],
+      "answer": "Mercury."
+    },
+    {
+      "id": "name-check",
+      "type": "check",
+      "item": {
+        "id": "name-now",
+        "type": "choice",
+        "skills": ["science.physics.atomic-spectra"],
+        "prompt": "A lamp shows lines at 447, 502, 588 and 668 nm. Which gas is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "neon, because of 588",
+            "feedback": "Neon has nothing below 585."
+          },
+          {
+            "id": "b",
+            "text": "hydrogen, because of the red line",
+            "feedback": "Its red line is at 656. And it has none near 588."
+          },
+          {
+            "id": "c",
+            "text": "helium"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Compare all lines, not only one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All four are in the row of helium.",
+        "difficulty": 2.9,
+        "sources": ["webb"]
+      },
+      "others": [
+        {
+          "id": "name-easy",
+          "type": "choice",
+          "skills": ["science.physics.atomic-spectra"],
+          "prompt": "What do you need to name a gas with some certainty?",
+          "options": [
+            {
+              "id": "a",
+              "text": "several lines that fit, and none that is missing without a reason"
+            },
+            {
+              "id": "b",
+              "text": "its brightest line",
+              "feedback": "Two gases can have a line at nearly the same place."
+            },
+            {
+              "id": "c",
+              "text": "the color that the lamp has to the eye",
+              "feedback": "Different mixtures can look the same."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What makes a fingerprint sure?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One line can fit by chance. A whole set hardly can.",
+          "difficulty": 2.4,
+          "sources": ["webb"]
+        },
+        {
+          "id": "name-hard",
+          "type": "choice",
+          "skills": ["science.physics.atomic-spectra"],
+          "prompt": "A lamp shows 434, 486, 546 and 656 nm. All lines are sharp. What is in it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "only hydrogen",
+              "feedback": "Hydrogen has no line at 546."
+            },
+            {
+              "id": "b",
+              "text": "only mercury",
+              "feedback": "It has nothing at 486 or 656."
+            },
+            {
+              "id": "c",
+              "text": "hydrogen, and probably a little mercury"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which lines are left after the first gas?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Three lines fit hydrogen. The one at 546 fits mercury. To be sure, look for its line at 436 or 405, too.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "dark-lines",
+      "type": "image",
+      "title": "Reading the stars",
+      "image": {
+        "src": "media/bright-and-dark.svg",
+        "alt": "Above: four bright lines on black, hot gas. Below: a rainbow with four dark lines at the same places, light through cool gas."
+      },
+      "body": "The Sun’s light has thousands of dark lines. Cooler gas in its outer layers takes these colors out. So we know what stars are made of, without going there. In the same way, telescopes look at the light that shines through the air of far planets.",
+      "sources": ["webb"]
+    },
+    {
+      "id": "why",
+      "type": "check",
+      "title": "Ask why",
+      "item": {
+        "id": "why-dark-lines",
+        "type": "choice",
+        "skills": ["science.physics.atomic-spectra"],
+        "prompt": "*Why* are the dark lines of cool hydrogen at the same places as the bright ones of hot hydrogen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The steps between its levels are the same up and down."
+          },
+          {
+            "id": "b",
+            "text": "Cool gas reflects the light of hot gas.",
+            "feedback": "It takes light in. It is not a mirror."
+          },
+          {
+            "id": "c",
+            "text": "It is chance.",
+            "feedback": "It holds for every element."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which steps does the electron take each time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "To go up, an electron needs just the energy that it gives off when it comes down.",
+        "difficulty": 2.9,
+        "sources": ["webb"]
+      }
+    },
+    {
+      "id": "recap",
+      "type": "text",
+      "title": "What to keep",
+      "body": "- A spectrometer has a slit, a collimator, a grating and a telescope.\n- Wavelength = *d* × sine of the angle, in the first order.\n- Each element has its own lines. Compare several of them.\n- Dark lines in a rainbow tell which gas the light went through."
+    }
+  ]
+}

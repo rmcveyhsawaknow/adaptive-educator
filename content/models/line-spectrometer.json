@@ -32,25 +32,25 @@
     {
       "id": "power-supply",
       "name": "Power supply",
-      "about": "A gray box with a holder for the lamp. It drives a current through the gas.",
+      "about": "A gray box with a holder for the lamp. It drives an electric current through the gas.",
       "layer": "outside",
       "group": "source",
-      "sources": ["siena"]
+      "sources": ["fiu"]
     },
     {
       "id": "lamp",
       "name": "Glass tube",
-      "about": "A closed glass tube, thin in the middle. It holds a little hydrogen.",
+      "about": "A closed glass tube with metal ends, thin in the middle. It holds a little hydrogen.",
       "layer": "outside",
       "group": "source"
     },
     {
       "id": "gas",
       "name": "Glowing gas",
-      "about": "Hydrogen that glows pink. Its atoms give off light of a few wavelengths only.",
+      "about": "Hydrogen that glows. Its atoms give off light of a few wavelengths only.",
       "layer": "inside",
       "group": "source",
-      "sources": ["nist", "nasa"]
+      "sources": ["fiu", "nasa"]
     },
     {
       "id": "slit",
@@ -74,7 +74,7 @@
       "about": "A glass lens. The slit is at its focus, so the light leaves it in parallel rays.",
       "layer": "inside",
       "group": "instrument",
-      "sources": ["siena"]
+      "sources": ["siena", "ubc"]
     },
     {
       "id": "table",
@@ -89,7 +89,7 @@
       "about": "A clear sheet with fine, parallel lines, 1,200 in each millimeter. Only a few are drawn.",
       "layer": "outside",
       "group": "instrument",
-      "sources": ["siena"]
+      "sources": ["fiu"]
     },
     {
       "id": "scale",
@@ -127,7 +127,7 @@
       "about": "A glass lens. It gathers the parallel rays to a sharp picture of the slit.",
       "layer": "inside",
       "group": "telescope-group",
-      "sources": ["ubc"]
+      "sources": ["fiu"]
     },
     {
       "id": "cross-hairs",
@@ -165,17 +165,17 @@
       "about": "The rays that enter the telescope. They meet at the cross hairs.",
       "layer": "inside",
       "group": "light",
-      "sources": ["siena"]
+      "sources": ["siena", "fiu"]
     }
   ],
   "steps": [
     {
       "id": "glow",
       "name": "The gas glows",
-      "body": "A current flows through the hydrogen, and it glows. Some of its light falls on the slit.",
+      "body": "An electric current flows through the hydrogen, and it glows. Some of its light falls on the slit.",
       "parts": ["power-supply", "lamp", "gas", "slit", "mixed-light"],
       "at": 0,
-      "sources": ["siena"]
+      "sources": ["fiu", "siena"]
     },
     {
       "id": "parallel",
@@ -188,7 +188,7 @@
     {
       "id": "split",
       "name": "The grating splits the light",
-      "body": "Some light goes straight on, still mixed. The rest leaves the grating in four rays, each color at its own angle. Red turns away the most.",
+      "body": "Some light goes straight on, still mixed. The rest leaves the grating in four rays, each color at its own angle. Here, red leaves at the largest one.",
       "parts": ["grating", "table", "mixed-light", "colors"],
       "at": 0.12,
       "sources": ["siena", "nasa"]
@@ -208,7 +208,7 @@
         "arm"
       ],
       "at": 0.48,
-      "sources": ["siena"]
+      "sources": ["siena", "fiu"]
     },
     {
       "id": "red-line",
@@ -254,8 +254,8 @@
   ],
   "facts": [
     {
-      "text": "Hydrogen has four lines that people can see easily: 410, 434, 486 and 656 nanometers.",
-      "sources": ["nasa", "nist"]
+      "text": "Hydrogen has four lines in visible light: 410, 434, 486 and 656 nanometers. The violet one at 410 is hard to see.",
+      "sources": ["nasa", "nist", "fiu"]
     },
     {
       "text": "Each element has its own lines. So a spectrum works like a fingerprint.",
@@ -269,13 +269,16 @@
     "The telescope shows a line only when it points right at it. In a real one, two close lines can be seen side by side.",
     "Only one ray is drawn for each color. In truth, each color leaves the whole grating as a wide beam.",
     "The setting is the sine of an angle, so that the wavelength grows evenly with it. A real scale shows degrees.",
+    "All four rays look equally bright here. In truth, the red line is the strongest, and the violet one is faint.",
+    "The three rays in the tubes lie close together. They can be told apart best from above.",
+    "The disc has a mark at least every 10 degrees, but no numbers. The instrument is smaller and shorter than many real ones.",
     "The telescope always moves in the same way. It does not follow the setting.",
     "Screws for fine turning, and the second scale for parts of a degree, are left out."
   ],
   "sources": [
     {
       "id": "siena",
-      "title": "Spectra and Spectrometers, Vernier Spectrometer, and Balmer Spectrum of Hydrogen",
+      "title": "Lab: Spectra and Spectrometers, Vernier Spectrometer, & Balmer Spectrum of Hydrogen",
       "publisher": "Siena University, Physics 220",
       "url": "https://facultyweb.siena.edu/~jcummings/teaching/modernlab/instr/spectroscopy.pdf",
       "accessed": "2026-12-29",
@@ -284,6 +287,20 @@
         "Light from the source enters the collimator through a narrow vertically-oriented slit",
         "Under these conditions light will emerge from this lens in a collimated beam (parallel rays).",
         "moving the telescope so that the line is centered on the telescope cross hair"
+      ]
+    },
+    {
+      "id": "fiu",
+      "title": "13. Hydrogen Spectrum",
+      "publisher": "Florida International University, Modern Lab Manual",
+      "url": "https://wanda.fiu.edu/boeglinw/courses/Modern_lab_manual3/hydrogen_spectrum.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The telescope lens produces an image of the entrance slit which is magnified by the eyepiece containing a cross hair.",
+        "the current grating has 1200 grooves per mm",
+        "excited by an electric discharge",
+        "The dark violet line is difficult to observe."
       ]
     },
     {
