@@ -1,0 +1,281 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "tune-the-pack",
+  "title": "Tune the pack",
+  "summary": "Test a device that uses a reaction, and change it until it meets its goal.",
+  "skills": ["science.matter.heat-from-reactions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-endo",
+        "type": "choice",
+        "skills": ["science.matter.heat-from-reactions"],
+        "prompt": "Water gets *colder* when a powder dissolves in it. What kind of change is this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "exothermic",
+            "feedback": "Exo means out. Then it would get warmer."
+          },
+          {
+            "id": "b",
+            "text": "endothermic"
+          },
+          {
+            "id": "c",
+            "text": "no change at all",
+            "feedback": "The temperature has changed."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Does heat go in or out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The change takes in heat, so the water gets colder.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Too hot, too cool",
+      "body": "A student builds a hand warmer. The first one gets to 70 °C, and nobody can hold it. The second one gets to 25 °C, and nobody notices it. Is the project a failure?"
+    },
+    {
+      "id": "test",
+      "type": "text",
+      "title": "Tests tell you",
+      "body": "No. Now the student knows two things. To build a device that reaches a certain temperature, you have to *test*. A test shows what to change. The first try is almost never the last one.",
+      "sources": ["acs-device"]
+    },
+    {
+      "id": "knobs",
+      "type": "text",
+      "title": "Three things to change",
+      "body": "What can you change? The **amount** of powder: more of it gives off more heat. The amount of **water**: the same heat makes a lot of water less warm than a little. How fast the parts **meet**: a bag with more holes lets in more oxygen, so the reaction is faster. It gets hotter, but it is over sooner.",
+      "sources": ["cen-warmer", "acs-device"]
+    },
+    {
+      "id": "tune",
+      "type": "image",
+      "title": "One thing at a time",
+      "image": {
+        "src": "media/tune.svg",
+        "alt": "Table with made-up tests. 5 g of powder: 31 °C, warm for 2 hours. 10 g: 40 °C, 3 hours. 15 g: 49 °C, 4 hours."
+      },
+      "body": "Look at a set of tests. (The numbers are made up.) The bags are the same, only the amount of powder is different. This is a *fair test*, because just one thing changes. Do you see the pattern? Each 5 g more make the bag 9 degrees hotter."
+    },
+    {
+      "id": "limits",
+      "type": "text",
+      "title": "Not only warm",
+      "body": "There is always more than one goal. The bag should be warm, but not burn. Something that is only a bit too hot can still burn if it stays on the skin for a long time. So the highest temperature is a goal, and so are the hours, the weight and the price.",
+      "sources": ["low-burns"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The next try",
+      "problem": "The goal: the bag should get to between 34 and 37 °C. In the made-up tests, 5 g gave 31 °C, and 10 g gave 40 °C. How much powder would you try next?",
+      "work": [
+        "5 g is too cool, and 10 g is too hot. So it is between them.",
+        "From 5 g to 10 g, it rises by 9 degrees. This is 1.8 degrees for each gram.",
+        "31 + 1.8 × 2.5 = 35.5."
+      ],
+      "answer": "I would try 7.5 g. It should give about 35 or 36 °C. Then I would test it, because a pattern is a good guess and not a measurement."
+    },
+    {
+      "id": "try-tune",
+      "type": "check",
+      "title": "Which change helps?",
+      "item": {
+        "id": "cooler-pack",
+        "type": "choice",
+        "skills": ["science.matter.heat-from-reactions"],
+        "prompt": "A hand warmer gets too hot. Which change should make it *less* hot?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use more iron powder in the same bag.",
+            "feedback": "More powder gives off more heat."
+          },
+          {
+            "id": "b",
+            "text": "Cut more holes into the bag.",
+            "feedback": "More oxygen makes the reaction faster."
+          },
+          {
+            "id": "c",
+            "text": "Use a bag that lets in less air."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What makes the reaction slower?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With less oxygen, the reaction is slower. It gives off its heat over a longer time.",
+        "difficulty": 0.95,
+        "sources": ["cen-warmer"]
+      },
+      "others": [
+        {
+          "id": "more-water",
+          "type": "choice",
+          "skills": ["science.matter.heat-from-reactions"],
+          "prompt": "You stir the same powder into 50 mL and into 200 mL of water. It gives off heat. Which water gets *warmer*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the 50 mL"
+            },
+            {
+              "id": "b",
+              "text": "the 200 mL",
+              "feedback": "The same heat is spread over more water."
+            },
+            {
+              "id": "c",
+              "text": "both the same",
+              "feedback": "The heat is the same, but the water is not."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where is the heat spread more?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The same heat warms a little water more than a lot of water.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "hot-short",
+          "type": "choice",
+          "skills": ["science.matter.heat-from-reactions"],
+          "prompt": "Bag 1 gets very hot for one hour. Bag 2 has the same iron and gets a little warm for eight hours. What is the most likely difference?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Bag 1 holds much more heat, because it gets hotter.",
+              "feedback": "The iron is the same. What about the time?"
+            },
+            {
+              "id": "b",
+              "text": "Bag 1 lets in more air, so its iron reacts faster."
+            },
+            {
+              "id": "c",
+              "text": "Bag 2 has no iron left when you open it.",
+              "feedback": "Then it would not get warm at all."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "The same iron, but another speed. What sets the speed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "About the same heat comes out, but in a shorter time.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-numbers",
+      "type": "check",
+      "title": "Work with the tests",
+      "item": {
+        "id": "grams-next",
+        "type": "numeric",
+        "skills": ["science.matter.heat-from-reactions"],
+        "prompt": "In made-up tests, 10 g of salt cool the water by 6 degrees, and 20 g by 12 degrees. The water starts at 24 °C and should get to 9 °C. How many grams should you try?",
+        "answer": 25,
+        "unit": "g",
+        "hints": [
+          {
+            "text": "How many degrees colder should it get? How many degrees does 1 g give?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "24 − 9 = 15 degrees. 10 g give 6 degrees, so 1 g gives 0.6. 15 ÷ 0.6 = 25.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "degrees-up",
+          "type": "numeric",
+          "skills": ["science.matter.heat-from-reactions"],
+          "prompt": "Water goes from 19 °C to 43 °C. By how many degrees did it get warmer?",
+          "answer": 24,
+          "unit": "degrees",
+          "hints": [
+            {
+              "text": "Take the start away from the end.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "43 − 19 = 24.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "two-things",
+          "type": "choice",
+          "skills": ["science.matter.heat-from-reactions"],
+          "prompt": "In test 1, a pack has 5 g of powder and a thin bag. In test 2, it has 10 g and a thick bag. Pack 2 stays warm longer. What can you say about the bag?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The thick bag is better, because pack 2 won.",
+              "feedback": "It also had more powder."
+            },
+            {
+              "id": "b",
+              "text": "The thin bag is better, because it is lighter.",
+              "feedback": "The test was about time and not about weight."
+            },
+            {
+              "id": "c",
+              "text": "Nothing yet, because two things were changed."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many things are different?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It could be the bag, the powder, or both. Change one thing at a time.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Longer, not colder",
+      "problem": "You want a cold pack that stays cold for longer, but does not get any colder. Name one change that you would test, and say how you would make the test fair.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What could keep heat out?", "What must stay the same?"],
+      "answer": "One answer: “I would wrap the same pack in a layer of cloth, so that heat gets in more slowly. I would use the same salt, water and room for both. Only the cloth is different. Then I measure each pack every five minutes.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you now build a warm pack, test it, and change it until it is right. After that comes a second idea: you can slow heat down. The best device for that is in many school bags."
+    }
+  ]
+}

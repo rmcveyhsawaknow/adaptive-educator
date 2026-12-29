@@ -1,0 +1,758 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "lines-and-chance-check",
+  "minutes": 36,
+  "title": "Show what you can do",
+  "summary": "Twenty-four questions about lines through data, the bell curve, tables and chance.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "lines",
+      "title": "Lines through data",
+      "domains": ["math.data.fit-lines"],
+      "floor": 0.12
+    },
+    {
+      "id": "shapes",
+      "title": "Shape and the bell curve",
+      "domains": ["math.data.bell-curve"],
+      "floor": 0.12
+    },
+    {
+      "id": "tables",
+      "title": "Two-way tables",
+      "domains": ["math.data.two-way-tables"],
+      "floor": 0.12
+    },
+    {
+      "id": "chance",
+      "title": "And, or, given that",
+      "domains": ["math.data.events"],
+      "floor": 0.12
+    }
+  ],
+  "items": [
+    {
+      "id": "check-predict",
+      "type": "numeric",
+      "skills": ["math.data.fit-lines"],
+      "prompt": "A best-fit line is $y = 6x + 40$. What does it predict for x = 5?",
+      "answer": 70,
+      "hints": [
+        {
+          "text": "Put 5 in for x.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 × 5 + 40.",
+      "difficulty": 1.3,
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "Do not forget the 40."
+        },
+        {
+          "answer": 230,
+          "feedback": "Multiply first. Then add 40."
+        }
+      ]
+    },
+    {
+      "id": "check-slope",
+      "type": "choice",
+      "skills": ["math.data.fit-lines"],
+      "prompt": "x is the weight of a parcel in kilograms, and y is the price in dollars. The best-fit line is $y = 1.8x + 5$. What does 1.8 mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A parcel costs at least \\$1.80.",
+          "feedback": "For x = 0, the line gives \\$5."
+        },
+        {
+          "id": "b",
+          "text": "Each dollar buys 1.8 kilograms.",
+          "feedback": "It is dollars for each kilogram, not the other way around."
+        },
+        {
+          "id": "c",
+          "text": "One more kilogram costs \\$1.80."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What are the units of the slope?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The slope says how much y grows when x grows by 1.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "check-residual",
+      "type": "numeric",
+      "skills": ["math.data.fit-lines"],
+      "prompt": "The line $y = 3x + 12$ predicts a value for x = 8. The real value is 31. What is the residual?",
+      "answer": -5,
+      "hints": [
+        {
+          "text": "Real minus predicted.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Predicted: 36. 31 − 36 = −5.",
+      "difficulty": 1.8,
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "Take real minus predicted. The dot is below the line."
+        },
+        {
+          "answer": 36,
+          "feedback": "That is the predicted value."
+        }
+      ]
+    },
+    {
+      "id": "check-pattern",
+      "type": "choice",
+      "skills": ["math.data.fit-lines"],
+      "prompt": "Which residuals, from left to right, show that a line is the **wrong** kind of model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4, 0, −2, −4, −2, 0, 4"
+        },
+        {
+          "id": "b",
+          "text": "1, −2, 3, −1, −2, 2, −1",
+          "feedback": "They jump around without a pattern."
+        },
+        {
+          "id": "c",
+          "text": "0, 1, −1, 0, −1, 1, 0",
+          "feedback": "They are small, and they jump around."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which list follows a path?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "High, low, high again: the data bend.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-factor",
+      "type": "choice",
+      "skills": ["math.data.fit-lines"],
+      "prompt": "In a muddy lake, the light gets weaker with the depth: 80, 40, 21, 10 and 5 units, meter after meter. The numbers are made up. Which model fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Linear",
+          "feedback": "The steps are 40, 19, 11 and 5. They get smaller."
+        },
+        {
+          "id": "b",
+          "text": "Exponential"
+        },
+        {
+          "id": "c",
+          "text": "Quadratic",
+          "feedback": "It does not turn around."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare the differences, then the factors.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each value is about half of the one before.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "check-cloud",
+      "type": "choice",
+      "skills": ["math.data.fit-lines"],
+      "prompt": "Which value of r fits the dots in the picture?",
+      "image": {
+        "src": "media/t-cloud.svg",
+        "alt": "A cloud of dots without numbers. From left to right, the dots go down. They lie rather close to a straight line."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "0.9",
+          "feedback": "Do the dots rise or fall from left to right?"
+        },
+        {
+          "id": "b",
+          "text": "−0.2",
+          "feedback": "The dots lie rather close to a line."
+        },
+        {
+          "id": "c",
+          "text": "−0.9"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Direction first, then how close.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The dots fall from left to right, and they are close to a line.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "check-cause",
+      "type": "choice",
+      "skills": ["math.data.fit-lines"],
+      "prompt": "For many cities, the number of schools and the number of crimes have r = 0.9. What follows from this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Schools cause crimes.",
+          "feedback": "Something else can make both numbers grow."
+        },
+        {
+          "id": "b",
+          "text": "Both rise together."
+        },
+        {
+          "id": "c",
+          "text": "Crimes cause schools.",
+          "feedback": "Something else can make both numbers grow."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do large cities have more of?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Large cities have more of both. A strong link is no proof of a cause.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-boxes",
+      "type": "choice",
+      "skills": ["math.data.bell-curve"],
+      "prompt": "The picture shows two groups, P and Q. What do both have in common?",
+      "image": {
+        "src": "media/t-boxes.svg",
+        "alt": "Two box plots. P: smallest 20, quartile 30, median 45, quartile 50, largest 60. Q: 25, 40, 45, 55, 70. The median is a red line."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The median"
+        },
+        {
+          "id": "b",
+          "text": "The largest value",
+          "feedback": "P ends at 60, and Q at 70."
+        },
+        {
+          "id": "c",
+          "text": "The length of the box",
+          "feedback": "P: from 30 to 50. Q: from 40 to 55."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Compare the red lines, the ends and the boxes.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both red lines are at 45.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "check-quarter",
+      "type": "numeric",
+      "skills": ["math.data.bell-curve"],
+      "prompt": "A box plot shows 80 test results. How many of them lie **above** the right end of the box?",
+      "answer": 20,
+      "hints": [
+        {
+          "text": "Which part of the data lies beyond the box on one side?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One fourth of 80.",
+      "difficulty": 1.3,
+      "mistakes": [
+        {
+          "answer": 40,
+          "feedback": "That is the box itself, or half."
+        },
+        {
+          "answer": 80,
+          "feedback": "That is all of them."
+        }
+      ]
+    },
+    {
+      "id": "check-dot-plot",
+      "type": "numeric",
+      "skills": ["math.data.bell-curve"],
+      "prompt": "The dot plot shows 12 numbers. You make a histogram from it, with bars for 5 to 9, 10 to 14 and 15 to 19. How high is the **middle** bar?",
+      "image": {
+        "src": "media/t-dots.svg",
+        "alt": "A dot plot. One dot each at 6, 9, 13, 14, 17 and 18. Two dots each at 8, 11 and 12."
+      },
+      "answer": 6,
+      "hints": [
+        {
+          "text": "Which dots lie from 10 to 14?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "11, 11, 12, 12, 13 and 14 fall into it.",
+      "difficulty": 1.8,
+      "mistakes": [
+        {
+          "answer": 4,
+          "feedback": "Count every dot from 10 to 14, also those on top of others."
+        },
+        {
+          "answer": 12,
+          "feedback": "Those are all the dots."
+        },
+        {
+          "answer": 5,
+          "feedback": "Count two dots at 11 and two at 12."
+        }
+      ]
+    },
+    {
+      "id": "check-area-table",
+      "type": "numeric",
+      "skills": ["math.data.bell-curve"],
+      "prompt": "The speed of cars on a road is normal, with a mean of 50 miles per hour. A spreadsheet says that 84% drive slower than 56. What percent drive between 50 and 56?",
+      "answer": 34,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "What percent drive slower than 50?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Half of them are below 50. 84% − 50% = 34%.",
+      "difficulty": 1.8,
+      "mistakes": [
+        {
+          "answer": 84,
+          "feedback": "That includes all cars below 50."
+        },
+        {
+          "answer": 16,
+          "feedback": "Those drive faster than 56."
+        },
+        {
+          "answer": 68,
+          "feedback": "That is on both sides of the mean."
+        }
+      ]
+    },
+    {
+      "id": "check-within",
+      "type": "numeric",
+      "skills": ["math.data.bell-curve"],
+      "prompt": "The weight of apples is normal, with the mean 150 g and the standard deviation 12 g. What percent weigh between 138 and 162 g?",
+      "answer": 68,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "How far are 138 and 162 from the mean?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both are 1 standard deviation from the mean.",
+      "difficulty": 1.8,
+      "mistakes": [
+        {
+          "answer": 95,
+          "feedback": "That is within 2: 126 to 174."
+        },
+        {
+          "answer": 34,
+          "feedback": "That is only one side."
+        }
+      ]
+    },
+    {
+      "id": "check-tail",
+      "type": "numeric",
+      "skills": ["math.data.bell-curve"],
+      "prompt": "The life of a bulb is normal, with the mean 1,000 hours and the standard deviation 50 hours. What percent last **less than 900** hours?",
+      "answer": 2.5,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "How many lie outside 900 to 1,100? How many of those are at the bottom?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "900 is 2 standard deviations below. 5% lie outside, and half of them are below.",
+      "difficulty": 2.3,
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "That is both sides together."
+        },
+        {
+          "answer": 95,
+          "feedback": "That is between 900 and 1,100."
+        },
+        {
+          "answer": 16,
+          "feedback": "That is below 950."
+        }
+      ]
+    },
+    {
+      "id": "check-not-normal",
+      "type": "multi",
+      "skills": ["math.data.bell-curve"],
+      "prompt": "For which data does the normal curve **not** fit? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The prices of all homes in a city, with some very expensive ones"
+        },
+        {
+          "id": "b",
+          "text": "The weights of 3,000 loaves from one bakery",
+          "feedback": "Many small chances add up there. The two sides are alike."
+        },
+        {
+          "id": "c",
+          "text": "The ages of children and grandparents at a family party"
+        },
+        {
+          "id": "d",
+          "text": "Many careful measurements of the same length",
+          "feedback": "Small errors go both ways. The two sides are alike."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What does the histogram of each one look like?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The prices have a long tail. The ages have two hills.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-joint",
+      "type": "numeric",
+      "skills": ["math.data.two-way-tables"],
+      "prompt": "300 visitors were asked. 60 of them are children **and** came by train. What percent of all visitors is that?",
+      "answer": 20,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Compare with all visitors.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60 of 300.",
+      "difficulty": 1.3,
+      "mistakes": [
+        {
+          "answer": 60,
+          "feedback": "60 is the count, not the percent."
+        }
+      ]
+    },
+    {
+      "id": "check-conditional",
+      "type": "numeric",
+      "skills": ["math.data.two-way-tables"],
+      "prompt": "Of 250 voters, 80 are under 30. 40 of these want a new park. In all, 160 of the 250 want it. What percent of the voters **under 30** want the park?",
+      "answer": 50,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Which total belongs to the question?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40 of 80.",
+      "difficulty": 1.8,
+      "mistakes": [
+        {
+          "answer": 16,
+          "feedback": "You took all 250 voters."
+        },
+        {
+          "answer": 25,
+          "feedback": "That is the share of all who want the park."
+        },
+        {
+          "answer": 64,
+          "feedback": "That is the share of all voters who want it."
+        },
+        {
+          "answer": 40,
+          "feedback": "40 is the count, not the percent."
+        }
+      ]
+    },
+    {
+      "id": "check-fill-in",
+      "type": "numeric",
+      "skills": ["math.data.two-way-tables"],
+      "prompt": "120 plants were tested. 70 got light, and the rest stood in the dark. 90 plants grew well. 60 of them got light. How many plants in the **dark** did **not** grow well?",
+      "answer": 20,
+      "hints": [
+        {
+          "text": "Draw the table, and fill in the totals first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Dark: 50. In the dark and grew well: 90 − 60 = 30. 50 − 30 = 20.",
+      "difficulty": 1.8,
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "Those got light and did not grow well."
+        },
+        {
+          "answer": 30,
+          "feedback": "Look at the row and the column again. You need “dark” and “not well”."
+        },
+        {
+          "answer": 50,
+          "feedback": "Those are all in the dark."
+        }
+      ]
+    },
+    {
+      "id": "check-link",
+      "type": "choice",
+      "skills": ["math.data.two-way-tables"],
+      "prompt": "Of 40 small shops, 30 are open on Sunday. Of 200 large shops, 50 are. Is there a link between size and Sunday?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, because 50 is more than 30",
+          "feedback": "The groups are not equally large."
+        },
+        {
+          "id": "b",
+          "text": "No, because most shops are large",
+          "feedback": "That says nothing about Sunday."
+        },
+        {
+          "id": "c",
+          "text": "Yes, because 75% is not 25%"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which share of each group is open?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "30 of 40 is 75%. 50 of 200 is 25%.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-or",
+      "type": "numeric",
+      "skills": ["math.data.events"],
+      "prompt": "25% of the readers of a paper read the sports page. 45% read the weather. 15% read both. What percent read sports **or** weather?",
+      "answer": 55,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Which readers are counted twice?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "25 + 45 − 15.",
+      "difficulty": 1.8,
+      "mistakes": [
+        {
+          "answer": 70,
+          "feedback": "You counted some readers twice."
+        },
+        {
+          "answer": 40,
+          "feedback": "Take the 15% away only once."
+        },
+        {
+          "answer": 85,
+          "feedback": "Take the 15% away. Do not add them."
+        }
+      ]
+    },
+    {
+      "id": "check-not",
+      "type": "numeric",
+      "skills": ["math.data.events"],
+      "prompt": "A bag holds the numbers 1 to 20. You draw one. What is the chance that it is **not** a multiple of 5, in percent?",
+      "answer": 80,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Which results are in the sample space? Which ones are out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5, 10, 15 and 20 are out. 16 of 20 numbers are left.",
+      "difficulty": 1.8,
+      "mistakes": [
+        {
+          "answer": 20,
+          "feedback": "That is the chance of a multiple of 5."
+        },
+        {
+          "answer": 16,
+          "feedback": "16 is the count, not the percent."
+        }
+      ]
+    },
+    {
+      "id": "check-venn",
+      "type": "numeric",
+      "skills": ["math.data.events"],
+      "prompt": "The picture shows 50 families. How many have a dog **or** a cat?",
+      "image": {
+        "src": "media/t-venn.svg",
+        "alt": "Two circles that overlap, in a box. Only dog: 12. Both: 10. Only cat: 8. Outside both: 20."
+      },
+      "answer": 30,
+      "hints": [
+        {
+          "text": "Which three numbers lie inside the circles?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 + 10 + 8.",
+      "difficulty": 1.3,
+      "mistakes": [
+        {
+          "answer": 20,
+          "feedback": "Those have neither."
+        },
+        {
+          "answer": 10,
+          "feedback": "Those have both."
+        },
+        {
+          "answer": 40,
+          "feedback": "The 10 in the middle count only once."
+        }
+      ]
+    },
+    {
+      "id": "check-given",
+      "type": "numeric",
+      "skills": ["math.data.events"],
+      "prompt": "A box holds 30 red pens and 20 blue ones. 6 of the red pens and 8 of the blue ones are empty. You take a **red** one. What is the chance that it is empty, in percent?",
+      "answer": 20,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Only the red pens count.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 of 30.",
+      "difficulty": 1.8,
+      "mistakes": [
+        {
+          "answer": 12,
+          "feedback": "You took all 50 pens."
+        },
+        {
+          "answer": 28,
+          "feedback": "That is the share of all empty pens in the box."
+        },
+        {
+          "answer": 43,
+          "feedback": "That is about the share of red pens among the empty ones."
+        }
+      ]
+    },
+    {
+      "id": "check-independent",
+      "type": "choice",
+      "skills": ["math.data.events"],
+      "prompt": "50% of the customers pay by card. 20% bring their own bag. 14% do both. Are the two independent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because 14% is less than both",
+          "feedback": "That is always so. Test with the product."
+        },
+        {
+          "id": "b",
+          "text": "No, because it would be 10%"
+        },
+        {
+          "id": "c",
+          "text": "No, because 50% and 20% are different",
+          "feedback": "They do not have to be equal."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would the product give?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If they were independent, both together would be 0.50 × 0.20 = 10%.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-both",
+      "type": "numeric",
+      "skills": ["math.data.events"],
+      "prompt": "Two alarms work independently. Each one fails in 5% of the tests. In what percent of the tests do **both** fail?",
+      "answer": 0.25,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Multiply decimals, and then go back to percent.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.05 × 0.05 = 0.0025, and that is 0.25%.",
+      "difficulty": 2.3,
+      "mistakes": [
+        {
+          "answer": 25,
+          "feedback": "5% is 0.05, not 5."
+        },
+        {
+          "answer": 10,
+          "feedback": "Do not add. Both together is rarer than one alone."
+        },
+        {
+          "answer": 0.0025,
+          "feedback": "That is a decimal. How much is it in percent?"
+        }
+      ]
+    }
+  ]
+}

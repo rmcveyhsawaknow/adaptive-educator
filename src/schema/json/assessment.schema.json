@@ -277,7 +277,7 @@
             "materials": { "$ref": "#/definitions/__schema50" },
             "stages": { "$ref": "#/definitions/__schema55" },
             "hazards": { "$ref": "#/definitions/__schema75" },
-            "type": { "$ref": "#/definitions/__schema82" }
+            "type": { "$ref": "#/definitions/__schema84" }
           },
           "required": [
             "id",
@@ -706,7 +706,8 @@
               "properties": {
                 "type": { "$ref": "#/definitions/__schema78" },
                 "step": { "$ref": "#/definitions/__schema1" },
-                "before": { "$ref": "#/definitions/__schema1" }
+                "before": { "$ref": "#/definitions/__schema1" },
+                "exact": { "$ref": "#/definitions/__schema79" }
               },
               "required": ["type", "step", "before"],
               "additionalProperties": false,
@@ -715,7 +716,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema79" },
+                "type": { "$ref": "#/definitions/__schema81" },
                 "action": { "$ref": "#/definitions/__schema58" },
                 "target": { "$ref": "#/definitions/__schema1" }
               },
@@ -726,10 +727,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema80" },
+                "type": { "$ref": "#/definitions/__schema82" },
                 "target": { "$ref": "#/definitions/__schema1" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "max": { "$ref": "#/definitions/__schema81" }
+                "max": { "$ref": "#/definitions/__schema83" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -743,9 +744,14 @@
     },
     "__schema77": { "type": "boolean" },
     "__schema78": { "type": "string", "const": "require-before" },
-    "__schema79": { "type": "string", "const": "forbid" },
-    "__schema80": { "type": "string", "const": "limit" },
-    "__schema81": { "type": "number" },
-    "__schema82": { "type": "string", "const": "task" }
+    "__schema79": {
+      "description": "Only a value that meets the check of the step in before counts, such as opening a switch and not closing it. For a set step with a check",
+      "allOf": [{ "$ref": "#/definitions/__schema80" }]
+    },
+    "__schema80": { "type": "boolean" },
+    "__schema81": { "type": "string", "const": "forbid" },
+    "__schema82": { "type": "string", "const": "limit" },
+    "__schema83": { "type": "number" },
+    "__schema84": { "type": "string", "const": "task" }
   }
 }

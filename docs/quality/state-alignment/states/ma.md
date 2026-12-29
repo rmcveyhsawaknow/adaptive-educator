@@ -6,28 +6,28 @@ Department of education: [Massachusetts Department of Elementary and Secondary E
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today          | With all courses |
-| -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 0 + 3 of 79    | 19 + 45 of 79    |
-| Math           | 3-5    | 12 + 20 of 115 | 61 + 52 of 115   |
-| Math           | 6-8    | 3 + 8 of 135   | 71 + 58 of 135   |
-| Math           | 9-12   | 5 + 10 of 672  | 76 + 244 of 672  |
-| English        | K-2    | 0 + 0 of 235   | 26 + 57 of 235   |
-| English        | 3-5    | 0 + 9 of 275   | 41 + 116 of 275  |
-| English        | 6-8    | 1 + 10 of 282  | 51 + 110 of 282  |
-| English        | 9-12   | 1 + 2 of 252   | 8 + 53 of 252    |
-| Science        | K-2    | 0 + 0 of 32    | 0 + 7 of 32      |
-| Science        | 3-5    | 1 + 15 of 49   | 12 + 25 of 49    |
-| Science        | 6-8    | 5 + 20 of 73   | 12 + 27 of 73    |
-| Science        | 9-12   | 4 + 14 of 84   | 5 + 19 of 84     |
-| Social studies | K-2    | 0 + 0 of 154   | 5 + 8 of 154     |
-| Social studies | 3-5    | 0 + 0 of 234   | 0 + 23 of 234    |
-| Social studies | 6-8    | 0 + 0 of 176   | 0 + 31 of 176    |
-| Social studies | 9-12   | 1 + 13 of 398  | 1 + 18 of 398    |
+| Subject        | Grades | Today           | With all courses |
+| -------------- | ------ | --------------- | ---------------- |
+| Math           | K-2    | 21 + 43 of 79   | 21 + 43 of 79    |
+| Math           | 3-5    | 61 + 52 of 115  | 61 + 52 of 115   |
+| Math           | 6-8    | 71 + 58 of 135  | 71 + 58 of 135   |
+| Math           | 9-12   | 76 + 244 of 672 | 76 + 247 of 672  |
+| English        | K-2    | 26 + 57 of 235  | 26 + 57 of 235   |
+| English        | 3-5    | 41 + 116 of 275 | 41 + 116 of 275  |
+| English        | 6-8    | 51 + 110 of 282 | 51 + 110 of 282  |
+| English        | 9-12   | 8 + 55 of 252   | 8 + 55 of 252    |
+| Science        | K-2    | 0 + 7 of 32     | 0 + 7 of 32      |
+| Science        | 3-5    | 13 + 28 of 49   | 13 + 28 of 49    |
+| Science        | 6-8    | 12 + 29 of 73   | 14 + 27 of 73    |
+| Science        | 9-12   | 5 + 19 of 84    | 5 + 19 of 84     |
+| Social studies | K-2    | 5 + 15 of 154   | 5 + 15 of 154    |
+| Social studies | 3-5    | 0 + 32 of 234   | 0 + 32 of 234    |
+| Social studies | 6-8    | 0 + 33 of 176   | 0 + 33 of 176    |
+| Social studies | 9-12   | 1 + 18 of 398   | 1 + 18 of 398    |
 
-Not compared: Arts, Computing and Career and technical education. The reviewers compared 77 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.
+Not compared: Arts, Computing and Career and technical education. The reviewers compared 83 of our courses with tests or program standards of Massachusetts. What they found stands in the result of each course.
 
 ## Standards
 

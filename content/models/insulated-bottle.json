@@ -1,0 +1,245 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "insulated-bottle",
+  "name": "Insulated bottle",
+  "kind": "other",
+  "summary": "A steel bottle that keeps tea hot. It is about 24 centimeters (9 1/2 inches) high. Cut it open to see that it is really two bottles, one inside the other.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the bottle, the lid and the tea"
+  },
+  "groups": [
+    {
+      "id": "walls",
+      "name": "Walls"
+    },
+    {
+      "id": "top",
+      "name": "Neck and lid"
+    },
+    {
+      "id": "inside",
+      "name": "What is in it, and around it"
+    },
+    {
+      "id": "heat",
+      "name": "Where heat goes"
+    }
+  ],
+  "parts": [
+    {
+      "id": "outer-wall",
+      "name": "Outer wall",
+      "about": "A blue steel wall. It feels cool, even when the tea is hot, because hardly any heat gets to it. On the side of the gap, it is shiny metal.",
+      "layer": "shell",
+      "group": "walls",
+      "sources": ["thermos"]
+    },
+    {
+      "id": "inner-wall",
+      "name": "Inner wall",
+      "about": "A thinner steel bottle inside the outer one. The tea touches only this wall. Its outside has a thin layer of shiny metal, which works like a mirror. Around it is a gap with almost no air.",
+      "layer": "shell",
+      "group": "walls",
+      "sources": ["usyd", "patent"]
+    },
+    {
+      "id": "neck",
+      "name": "Neck",
+      "about": "A steel ring at the top. Only here do the two walls touch each other.",
+      "layer": "shell",
+      "group": "top",
+      "sources": ["usyd", "patent"]
+    },
+    {
+      "id": "lid",
+      "name": "Lid",
+      "about": "A black plastic lid. It closes the bottle, so warm air and steam can’t rise out of it.",
+      "layer": "shell",
+      "group": "top"
+    },
+    {
+      "id": "foam",
+      "name": "Foam in the lid",
+      "about": "Light yellow foam that fills the lid. The air in its tiny bubbles can’t move around, so heat gets through only slowly.",
+      "layer": "inside",
+      "group": "top",
+      "cut": true
+    },
+    {
+      "id": "seal",
+      "name": "Seal",
+      "about": "A soft orange ring under the lid. It presses on the neck and leaves no crack open.",
+      "layer": "inside",
+      "group": "top",
+      "cut": true
+    },
+    {
+      "id": "tea",
+      "name": "Hot tea",
+      "about": "Brown tea, almost up to the neck. It is the warmest thing here, so heat flows away from it.",
+      "layer": "inside",
+      "group": "inside",
+      "cut": true
+    },
+    {
+      "id": "air",
+      "name": "Air in the room",
+      "about": "Pale dots stand for the particles of air in the room. They are all around the bottle. Look for them in the gap: there are none.",
+      "layer": "outside",
+      "group": "inside",
+      "sources": ["thermos"]
+    },
+    {
+      "id": "steam",
+      "name": "Warm air and steam",
+      "about": "Pale gray wavy arrows. They rise from the tea and leave through the open neck.",
+      "layer": "inside",
+      "group": "heat"
+    },
+    {
+      "id": "touch-heat",
+      "name": "Heat by touching",
+      "about": "Orange arrows. They show heat that flows from the tea into the inner wall. They end there.",
+      "layer": "inside",
+      "group": "heat",
+      "sources": ["usyd"]
+    },
+    {
+      "id": "rays",
+      "name": "Heat rays",
+      "about": "Yellow arrows in the gap. They start at the wall, cross the gap, and turn back.",
+      "layer": "inside",
+      "group": "heat",
+      "sources": ["usyd"]
+    },
+    {
+      "id": "way-out",
+      "name": "The way that is left",
+      "about": "Red arrows. Two climb up the inner wall, go over the neck, and leave at the side. One goes straight up through the lid.",
+      "layer": "inside",
+      "group": "heat",
+      "sources": ["usyd", "patent"]
+    },
+    {
+      "id": "foot",
+      "name": "Foot",
+      "about": "A black rubber pad under the bottle. It keeps the bottle from sliding.",
+      "layer": "shell",
+      "group": "walls"
+    }
+  ],
+  "steps": [
+    {
+      "id": "open",
+      "name": "Lid off",
+      "body": "The lid is off. Warm air and steam rise from the tea and leave through the neck. Cooler air takes their place. The tea loses heat fast now.",
+      "parts": ["steam", "lid", "seal", "foam", "tea"],
+      "at": 0.08,
+      "sources": ["thermos"]
+    },
+    {
+      "id": "gap",
+      "name": "Stopped at the gap",
+      "body": "Now the lid is on. The tea touches the inner wall, so heat flows into the steel. But then comes the gap. The air was pumped out of it, so there is almost nothing that could pass the heat on.",
+      "parts": ["touch-heat", "inner-wall", "outer-wall", "tea", "air", "lid", "foam", "seal"],
+      "at": 0.42,
+      "closeUp": "touch-heat",
+      "sources": ["usyd", "thermos"]
+    },
+    {
+      "id": "shine",
+      "name": "Sent back",
+      "body": "Heat can also travel as rays, and rays need no air. They could cross the empty gap. But both walls are shiny on the side of the gap, like mirrors. They send most of the rays back.",
+      "parts": ["rays", "inner-wall", "outer-wall", "tea", "lid", "foam", "seal"],
+      "at": 0.6,
+      "closeUp": "rays",
+      "sources": ["usyd", "patent"]
+    },
+    {
+      "id": "neck",
+      "name": "The way that is left",
+      "body": "At the neck, the two walls touch. Here, heat can creep from the inner wall to the outer one. Some also gets through the lid. So the tea does get cold in the end, but it takes many hours.",
+      "parts": ["way-out", "neck", "lid", "foam", "seal", "inner-wall", "outer-wall", "tea"],
+      "at": 0.78,
+      "closeUp": "neck",
+      "sources": ["usyd", "patent"]
+    }
+  ],
+  "speed": {
+    "from": 0.07,
+    "to": 0.07
+  },
+  "facts": [
+    {
+      "text": "The same bottle keeps a cold drink cold. Then heat wants to get in, and it is stopped in the same ways.",
+      "sources": ["van"]
+    },
+    {
+      "text": "In one patent for such a bottle, the inner steel wall is only 0.5 millimeters thick, and the outer one 0.6.",
+      "sources": ["patent"]
+    }
+  ],
+  "simplifies": [
+    "The gap is drawn much wider than in a real bottle, and the walls are drawn thicker. The shiny layer is far too thin to be seen here.",
+    "Heat can’t be seen. The arrows only show which way it goes. In a real bottle, all of this happens at the same time.",
+    "Real particles of air are far too small to see, and there are far too many to count. A few are left in the gap of a real bottle, too.",
+    "The dots of air are drawn only to the left and right, so that they do not hide the bottle.",
+    "While the lid is off, it floats above the bottle, so that you can see what belongs together.",
+    "The rays are drawn in a few places only. In a real bottle, they leave from the whole wall, and a little of their heat does get across.",
+    "The tea stays just as brown and as high the whole time. A real drink cools a little with each minute.",
+    "Some bottles also have a small support between the walls at the bottom. It is left out here.",
+    "The lid has no screw thread here. The bottle is our own design."
+  ],
+  "sources": [
+    {
+      "id": "usyd",
+      "title": "Thermos Flask, physics workshop tutorial",
+      "publisher": "University of Sydney, School of Physics",
+      "url": "https://www.physics.usyd.edu.au/super/physics_tut/activities/Thermal_Physics/Thermos_Flask.doc",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The vacuum between the two walls prevents heat being transferred from the inside to the outside",
+        "The silvered walls reflect radiated heat back to the inside",
+        "Conduction can only occur at the points where the two walls meet, at the top of the bottle",
+        "through an insulated support at the bottom"
+      ]
+    },
+    {
+      "id": "patent",
+      "title": "Stainless steel thermos bottle, US 4,427,123 A",
+      "publisher": "Google Patents",
+      "url": "https://patents.google.com/patent/US4427123A/en",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "by a suitable joining means such as soldering or welding",
+        "through the joint between them"
+      ]
+    },
+    {
+      "id": "thermos",
+      "title": "How Vacuum Insulation Works",
+      "publisher": "Thermos L.L.C.",
+      "url": "https://thermos.com/blogs/news/how-vacuum-insulation-works-the-science-behind-thermos%C2%AE-products",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Two walls with the air removed.", "how often the lid is opened"]
+    },
+    {
+      "id": "van",
+      "title": "The Effectiveness of a Thermos",
+      "publisher": "University of Illinois Physics Van",
+      "url": "https://van.physics.illinois.edu/ask/listing/1851",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "The thermos just slows down the flow of heat between its contents and the outside world.",
+        "In addition, the surfaces are silvered."
+      ]
+    }
+  ]
+}

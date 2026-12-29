@@ -1,0 +1,400 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "stories-rules-graphs",
+  "minutes": 20,
+  "title": "Stories, rules and graphs",
+  "summary": "Match rules to stories, choose the inputs that make sense, and draw three graphs.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "math.functions.notation",
+    "math.functions.sequences",
+    "math.functions.pieces",
+    "math.functions.equal-steps",
+    "math.functions.compare"
+  ],
+  "difficulty": 1.8,
+  "goal": "Do parts 1 to 4 in order. Press Check each time you have set something. All numbers here are made up.\n\n1. **Rules.** Put the right rule on the chart of each story.\n\n- **Taxi:** \\$3 to start, and \\$2 for each mile.\n\n- **Phone:** it costs \\$600 new and loses 20% of its value each year.\n\n- **Hall:** 12 seats in row 1, and 4 more in each next row. There are 25 rows.\n\n2. **Inputs.** Put a card with the inputs that make sense on the chart “Inputs of the taxi” and one on the chart “Inputs of the hall”.\n3. **Graphs.** On the graph “Phone”, years go across and dollars go up. Draw the value of the phone. After how many whole years is it first worth less than \\$250? Show it on the short number line.\n\nOn the graph “Pay”, hours go across and dollars go up. A driver gets \\$15 an hour for the first 6 hours, and \\$20 for each hour after that. Line 1 is the pay up to 6 hours. Line 2 is the pay after that, and it meets line 1 at 6 hours. Draw both. Then show the pay for 9 hours on the long number line.\n4. **Who wins?** Jar A has \\$100 in week 1 and gets \\$50 more each week. Jar B has \\$5 in week 1 and doubles each week. In which week does jar B first hold more than jar A? Show it on the short number line.",
+  "materials": [
+    {
+      "id": "taxi",
+      "name": "Chart “Taxi”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "phone",
+      "name": "Chart “Phone”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "hall",
+      "name": "Chart “Hall”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "taxi-rule",
+      "name": "Card: 2x + 3",
+      "equipment": "card"
+    },
+    {
+      "id": "taxi-swapped",
+      "name": "Card: 3x + 2",
+      "equipment": "card"
+    },
+    {
+      "id": "phone-rule",
+      "name": "Card: 600 · 0.8^x",
+      "equipment": "card"
+    },
+    {
+      "id": "phone-loss",
+      "name": "Card: 600 · 0.2^x",
+      "equipment": "card"
+    },
+    {
+      "id": "hall-rule",
+      "name": "Card: 12 + 4(n − 1)",
+      "equipment": "card"
+    },
+    {
+      "id": "hall-late",
+      "name": "Card: 12 + 4n",
+      "equipment": "card"
+    },
+    {
+      "id": "taxi-inputs",
+      "name": "Chart “Inputs of the taxi”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "hall-inputs",
+      "name": "Chart “Inputs of the hall”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "from-zero",
+      "name": "Card: any number from 0 up",
+      "equipment": "card"
+    },
+    {
+      "id": "whole-to-25",
+      "name": "Card: whole numbers from 1 to 25",
+      "equipment": "card"
+    },
+    {
+      "id": "every-number",
+      "name": "Card: every number, also negative ones",
+      "equipment": "card"
+    },
+    {
+      "id": "one-to-25",
+      "name": "Card: any number from 1 to 25",
+      "equipment": "card"
+    },
+    {
+      "id": "value",
+      "name": "Graph “Phone”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 10,
+        "y-from": 0,
+        "y-to": 800,
+        "y-step": 50,
+        "curve": 2,
+        "start-first": 100,
+        "start-factor": 1.2
+      }
+    },
+    {
+      "id": "pay",
+      "name": "Graph “Pay”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 12,
+        "y-from": -40,
+        "y-to": 200,
+        "y-step": 10,
+        "lines": 2,
+        "slope-step": 5,
+        "start-slope": 5,
+        "start-start": 30,
+        "start-slope-2": 0,
+        "start-start-2": 50
+      }
+    },
+    {
+      "id": "short",
+      "name": "Short number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 12,
+        "step": 1,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "long",
+      "name": "Long number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 200,
+        "step": 10,
+        "start": 0,
+        "label-every": 50
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "rules",
+      "title": "Which rule tells the story?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "taxi-card",
+          "instruction": "The taxi costs \\$3 to start, and \\$2 for each mile. Put its rule on the chart “Taxi”.",
+          "action": "place",
+          "target": "taxi-rule",
+          "to": "taxi",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do you pay for 0 miles?",
+          "feedback": "Test the card with 0 miles and with 1 mile. A taxi ride of 0 miles costs \\$3.",
+          "find": true
+        },
+        {
+          "id": "phone-card",
+          "instruction": "The phone costs \\$600 new and loses 20% of its value each year. Put its rule on the chart “Phone”.",
+          "action": "place",
+          "target": "phone-rule",
+          "to": "phone",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How much is left when 20% is gone?",
+          "feedback": "Test the card with 1 year. The phone is worth 600 − 120 = 480 dollars then.",
+          "find": true
+        },
+        {
+          "id": "hall-card",
+          "instruction": "The hall has 12 seats in row 1, and 4 more in each next row. Put its rule on the chart “Hall”.",
+          "action": "place",
+          "target": "hall-rule",
+          "to": "hall",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Test each card with n = 1.",
+          "feedback": "Test the card with n = 1. Row 1 must have 12 seats.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "inputs",
+      "title": "Which inputs make sense?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "taxi-domain",
+          "instruction": "Which numbers of miles make sense for the taxi? Put the card on the chart “Inputs of the taxi”.",
+          "action": "place",
+          "target": "from-zero",
+          "to": "taxi-inputs",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can a ride be 2.5 miles long? Can it be −3 miles long?",
+          "feedback": "A ride can be 2.5 miles long, but not less than 0 miles.",
+          "find": true
+        },
+        {
+          "id": "hall-domain",
+          "instruction": "Which row numbers make sense for the hall with 25 rows? Put the card on the chart “Inputs of the hall”.",
+          "action": "place",
+          "target": "whole-to-25",
+          "to": "hall-inputs",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is there a row 2.5?",
+          "feedback": "The hall has 25 rows, and there is no row 2.5.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "phone-graph",
+      "title": "Draw the value of the phone",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "phone-start",
+          "instruction": "On the graph “Phone”, years go across and dollars go up. Set the height at 0.",
+          "action": "set",
+          "target": "value",
+          "check": {
+            "type": "equals",
+            "property": "first",
+            "value": 600
+          },
+          "hint": "What is the phone worth when it is new?",
+          "feedback": "At 0 years, the phone costs \\$600."
+        },
+        {
+          "id": "phone-factor",
+          "instruction": "The phone loses 20% each year. Set the growth factor.",
+          "action": "set",
+          "target": "value",
+          "check": {
+            "type": "equals",
+            "property": "factor",
+            "value": 0.8
+          },
+          "hint": "100% less 20% is left.",
+          "feedback": "The factor tells how much is left, not how much is lost."
+        },
+        {
+          "id": "phone-years",
+          "instruction": "After how many whole years is it first worth less than \\$250? Show it on the short number line.",
+          "action": "set",
+          "target": "short",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 4
+          },
+          "hint": "Multiply 600 by 0.8 again and again, and count.",
+          "feedback": "Work it out: after 1 year \\$480, after 2 years \\$384. Go on until it is under \\$250."
+        }
+      ]
+    },
+    {
+      "id": "pay-graph",
+      "title": "Draw the pay",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "pay-slope",
+          "instruction": "On the graph “Pay”, line 1 is the pay for the first 6 hours: \\$15 an hour. Set its slope.",
+          "action": "set",
+          "target": "pay",
+          "check": {
+            "type": "equals",
+            "property": "slope",
+            "value": 15
+          },
+          "hint": "How much does each hour add?",
+          "feedback": "The slope is the pay for one more hour."
+        },
+        {
+          "id": "pay-begin",
+          "instruction": "Set the height of line 1 at 0.",
+          "action": "set",
+          "target": "pay",
+          "check": {
+            "type": "equals",
+            "property": "start",
+            "value": 0
+          },
+          "hint": "What does the driver get for 0 hours?",
+          "feedback": "For 0 hours, there is no pay."
+        },
+        {
+          "id": "extra-slope",
+          "instruction": "Line 2 is the pay after 6 hours: \\$20 for each hour. Set its slope.",
+          "action": "set",
+          "target": "pay",
+          "check": {
+            "type": "equals",
+            "property": "slope-2",
+            "value": 20
+          },
+          "hint": "How much does each hour after the 6th add?",
+          "feedback": "After 6 hours, each hour adds \\$20."
+        },
+        {
+          "id": "extra-begin",
+          "instruction": "Move line 2 up or down, so that it meets line 1 at 6 hours. Set its height at 0.",
+          "action": "set",
+          "target": "pay",
+          "check": {
+            "type": "equals",
+            "property": "start-2",
+            "value": -30
+          },
+          "hint": "After 6 hours, the pay is \\$90. Go back 6 steps of 20.",
+          "feedback": "Both lines must show the same pay at 6 hours. The height at 0 may be negative."
+        },
+        {
+          "id": "nine-hours",
+          "instruction": "What is the pay for 9 hours? Show it on the long number line.",
+          "action": "set",
+          "target": "long",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 150
+          },
+          "hint": "The first 6 hours, and then 3 more.",
+          "feedback": "Only the hours after the first 6 pay \\$20."
+        }
+      ]
+    },
+    {
+      "id": "jars",
+      "title": "Two jars",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "jar-week",
+          "instruction": "Jar A has \\$100 in week 1 and gets \\$50 more each week. Jar B has \\$5 in week 1 and doubles each week. In which week does jar B first hold more? Show it on the short number line.",
+          "action": "set",
+          "target": "short",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 8
+          },
+          "hint": "Write both amounts for weeks 6, 7 and 8.",
+          "feedback": "Make a table. In week 5, jar A has \\$300, and jar B has \\$80."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "sources": ["im-a1-4-12", "im-a1-5-20"]
+}

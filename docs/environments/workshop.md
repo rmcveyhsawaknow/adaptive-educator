@@ -24,6 +24,11 @@ A course names its bay, and a lesson or lab can name another one:
 | `pump-bay` | Bench, `water-pump` with its tank |
 | `heat-pump-bay` | Bench, `heat-pump` with a door that opens |
 | `site-corner` | The corner of a house with a roof edge, `extension-ladder`, `scaffold`, `hard-hat`, `site-path`, and a pad where deliveries stand |
+| `metal-shop` | Bench, `drill-press`, `bench-grinder`, `mill` |
+| `cutting-bay` | Small bench, `gas-cutting-set`, `plasma-cutter`, `cutting-goggles` |
+| `house-frame` | Small bench, `stair-frame`, `roof-frame`, `floor-frame` |
+| `slab-and-window` | Bench, `slab-form`, `window-unit`, `waterproof-gloves` |
+| `trench-site` | Small bench, up to two of `trench` |
 
 A lab's `materials` are its tool set. They replace the tools that usually lie there:
 
@@ -57,6 +62,8 @@ A lab's `materials` are its tool set. They replace the tools that usually lie th
 | Pump | `pump-seal`, `pump-strainer` |
 | Heat pump | `run-capacitor`, `bleed-resistor` |
 | Building site | `do-not-use-tag`, `data-sheet`, `spray-bottle`, `crate`, `floor-scale`, `hand-truck` |
+| Metal shop | `metal-plate`, `scriber`, `center-punch`, `hand-tap`, `metal-file`. The `caliper` measures the plate too |
+| Cutting | `leak-spray`, `spark-lighter` |
 
 The `multimeter`, the `personal-lock` and the meters work on all three machines. A lab lists the ones it needs.
 
@@ -298,6 +305,124 @@ Where the limits come from:
 
 That the locks have to be closed, and that a load needs a strap, follows from how these things work. The model leaves out soft or sloping ground, wind, power lines, the overlap of the two parts of the ladder, and how to climb. Nobody who works on building sites has checked it yet.
 
+## The metal shop
+
+The `metal-plate` is mild steel, 4 by 3 inches and 1/4 inch thick. `mark-x` (0.5 to 3.5 in) and `mark-y` (0.5 to 2.5 in), in steps of 1/16 inch, choose the place that is worked on. For a second hole, set another place. Going back to an earlier place finds what is there.
+
+| Work | How | What a step can check on the plate |
+| --- | --- | --- |
+| Lay out | `use` the `scriber` on the plate, then the `center-punch` | `marked` and `punched`, both for the place it is set to now |
+| Drill | `place` the plate on the `drill-press`. `set` `held` to `in-vise`, `guard` to `down`, `bit` and `speed` (300 to 3500 turns a minute). `switch-on`, then `set` `lever` to `down` | `holes`, a number. `hole-1-x`, `hole-1-y` and `hole-1-size` in inches, and the same for each next hole in the order of the marks. `burrs`, and `finish`: `smooth`, `torn` or `burned` |
+| Cut a thread | Take the plate off. `set` `turn-back` on the `hand-tap` to `yes`, then `use` it on the plate | `tapped`, the number of holes with a thread |
+| Take off sharp edges | `use` the `metal-file` on the plate, or hold the plate and `use` it on the `bench-grinder` (`target` is the grinder, `with` is the plate) | `burrs` and `sharp-edges` are false. The grinder reaches only the outer edges |
+| Mill | `place` the plate on the `mill`. `set` `clamped` to `yes`, `speed` (200 to 3000), `feed` (1 to 30 in/min) and `depth` (0.01 to 0.2 in). `switch-on`, then `set` `table` to `past-the-cutter` | `thickness` in inches, also with the `caliper`, and `finish`: `smooth`, `torn`, `burned` or `wavy` |
+
+- `bit` is `quarter-inch` at the start, `for-thread` (0.201 in) or `small` (1/8 in). A 1/4-20 tap needs `for-thread`. In a wider hole it does not cut, and in a narrower one it is refused.
+- Without a dent, the bit slides 1/16 inch toward the middle, and `hole-1-x` shows it.
+- A bad hole or a cut too many cannot be undone. The learner can `set` `piece` to `new-one` at any time and start again with a new plate, so say so in the lab. It goes back to `this-one` by itself.
+- `finish` is that of the last cut. `face` is that of the last pass of the mill.
+- To drill again, `set` `lever` to `up` first. Bring the `table` back to `at-the-start` before the next pass.
+- The drill press and the mill need speeds that suit the width of the tool. A bit of 0.201 inch runs well at about 1400 to 2400 turns a minute, one of 1/4 inch at 1100 to 1900, and the cutter of the mill (1/2 inch, four edges) at 600 to 900. The mill also wants 0.001 to 0.003 inch for each edge, which is 4 to 9 in/min at 800 turns, and no more than 1/8 inch deep.
+- On the `bench-grinder`, `rest-gap` starts at 1/4 inch and `tongue-gap` at 1/2 inch, and it does not start before they are 1/8 and 1/4 inch or less. `safe-gaps` shows both at once.
+- `values` of `thickness` give the plate another thickness.
+
+Where the numbers come from:
+
+- Speed: about 100 feet a minute at the edge of the tool for mild steel, as on the [lathe](#the-lathe). The range of 70 to 130 is our own choice. Drilling slowly is less harmful in life than it is here. The feed of the mill, 0.002 inch for each edge of a 1/2 inch cutter, follows [Penn Engineering's guide](https://medesign.seas.upenn.edu/index.php/Guides/FeedsAndSpeeds). Its limits and the depth are ours.
+- Tap: the 0.201 inch bit (number 7) is in [this table of tap drills](https://littlemachineshop.com/reference/tapdrill.php). Turning forward and back half a turn follows [Oregon's manufacturing course](https://openoregon.pressbooks.pub/manufacturingprocesses45/chapter/unit-5-tapping/).
+- Grinder: [29 CFR 1910.215](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.215) (a)(4) and (b)(9).
+- The model leaves out oil, heat in the work, worn tools, the ring test of the wheel, and holding the plate while it is tapped.
+
+## Cutting steel
+
+Both torches cut a strip of steel 1/4 inch thick that lies ready. `"stainless": 1` or `"aluminum": 1` in `values` give another metal. Gas does not cut those two, and plasma cuts all three.
+
+| `gas-cutting-set` | Values, with the start in bold |
+| --- | --- |
+| `cylinders` | **`loose`**, `chained` |
+| `oxygen-valve`, `fuel-valve` | **`closed`**, `open` |
+| `oxygen-pressure`, `fuel-pressure` | 0 to 60 psi (**10**) and 0 to 20 psi (**8**). More than 15 psi of acetylene is refused |
+| `joints` | **`as-found`**, `tightened` |
+| `flame` | **`off`**, `sooty`, `neutral`, `sharp` |
+| `cutting-lever` | **`released`**, `pressed` |
+
+1. `set` the cylinders to `chained`, open both valves and set the pressures. The spray needs gas in both hoses.
+2. `use` the `leak-spray`. `leak` turns from `untested` to `none` or `found`. With `"loose-joint": 1` in `values` one joint leaks: close both valves, `set` `joints` to `tightened`, open them and spray again.
+3. `use` the `spark-lighter`, which needs `cutting-goggles`, `welding-gloves` and `welding-jacket`. The flame is `sooty` then. `set` it to `neutral`.
+4. `set` `cutting-lever` to `pressed`. `cut-quality` is `clean` with a neutral flame, 25 to 40 psi of oxygen and 3 to 5 psi of acetylene. Otherwise it is `ragged`, `wide` or, when it does not cut at all, `no-cut`, and the message says why.
+5. `set` `flame` to `off` and close both valves. Closing a valve while the torch burns puts it out too.
+
+The `plasma-cutter` needs `welding-helmet`, `welding-gloves` and `welding-jacket`. `set` `amperage` (10 to 60 A, **20**), `travel-speed` (10 to 120 in/min, **100**) and `air-pressure` (40 to 120 psi, **50**), `switch-on`, then `set` `trigger` to `pressed`. `cut-quality` is `clean` at 40 to 50 A, 40 to 70 in/min and 80 to 100 psi. Otherwise it is `not-through`, `slag`, `wide` or `ragged`.
+
+`cut-quality` starts as `untried`. The lab goes on after a bad cut: release the lever or the trigger, change one thing and cut again.
+
+Where the numbers come from:
+
+- Acetylene up to 15 psi: [29 CFR 1910.253](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.253) (a)(2). Chains, no matches, and testing hoses and torches before use: [29 CFR 1926.350](https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.350) (a)(7), (g)(3), (f)(3) and (g)(2). Goggles of shade 3 or 4 are the least for this kind of cut, by [29 CFR 1910.252](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.252) (b)(2). Ours are shade 5.
+- 30 psi of oxygen and 3 psi of acetylene for 1/4 inch steel, the look of the flames, the soapy water and what a wrong pressure does: [Fundamentals of gas cutting and welding](https://www.cedengineering.com/userfiles/D06-002%20-%20Fundamentals%20of%20Gas%20Cutting%20and%20Welding%20-%20US.pdf). How far the pressures can be off is our own choice. Every tip has its own table.
+- Plasma: [Hypertherm's cut charts for 45 A](https://xnet.hypertherm.com/Xnet/library/download/?file=HYP189352) give 48 in/min for the best cut in 1/4 inch steel and 72 for a fast one. Its [manual](https://stvcnc.com/wp-content/uploads/2021/02/Powermax45XP_Manual_R.pdf) asks for 80 to 100 psi of air. The limits of the current are ours.
+- The model leaves out heating the edge, which the message tells, the speed of a gas cut, bleeding the hoses, the clamp of the plasma cutter, the smoke, and clearing away what can burn. A course has to say those. Nobody who does this work has checked it yet.
+
+## The house frame
+
+The `drawing-set` has the sizes, and the learner builds what it says. Its `values` and those of the frame are separate. Give the frame only what its row lists, the same as on the drawing. Any other name, such as `run`, `pitch` or `spacing` on the frame, sets where that setting starts, and then the learner finds it done.
+
+| Equipment | Settings, with the start in bold | Values it takes | Results |
+| --- | --- | --- | --- |
+| `drawing-set` | `sheet` **`floor-plan`**, `section`, `stair-detail`, `roof-detail` | `length` 16 and `width` 12 ft, `depth` 4 in, `spacing` 16 in, `total-rise` 105 in, `run` 10 in, `span` 12 ft, `pitch` 6, `joist-span` 12 ft | The learner reads the sizes on the open sheet, in the picture and as text |
+| `stair-frame` | `risers` 3 to 20 (**12**), `rise` 4 to 10 in in steps of 1/16 (**8**), `run` 8 to 14 in in steps of 1/4 (**9**) | `total-rise` | `last-step`, how many inches higher the last step up is than the others. `even`, true up to 3/8 in either way. `within-limits`, true when the steps are `even`, none is higher than 7 3/4 in and the `run` is 10 in or more. `total-run` in inches |
+| `roof-frame` | `pitch` 2 to 12 in on 12 (**3**), `rafter` 36 to 240 in in steps of 1/8 (**72**) | `span` | `fits`, true within 1/8 in. `ridge-height` above the walls, in inches |
+| `floor-frame` | `spacing` 12 to 24 in in steps of 0.8 (**24**). `opening`, the hole for the stairs: **`open`**, `loose-board` or `marked-cover`. `place` the `joist` in it | | `panel-fits`, true with all joists in and one under the end of a 96 in panel: at 12, 16, 19.2 or 24 in. `flat`, true when the crown of the joist is up |
+| `joist` | `crown` **`down`** or `up` | | |
+
+- `measure` with the `tape-measure`: the `stair-frame` gives `total-rise`, and the `roof-frame` gives `span`.
+- The number of steps counts the steps up, with the last one onto the upper floor. So there is one board to step on less, and `total-run` is `risers` less one, times `run`.
+- The last step takes up what is left of the height. In sixteenths, 14 steps can be off by 7/16 in at worst, so choose a `total-rise` that works out, and check it.
+- The length of a rafter goes from the middle of the ridge to the outside of the wall. A rafter that is only as long as half of the span is the usual mistake, and for a `span` of 12 ft that is how it starts. For another one, `values` of `rafter` set the start. The longest rafter, 240 in, is enough for a `span` of 28 ft at any slope.
+- The trial of the roof stands close to the ground, so that nobody has to climb.
+- `panel-fits` and `flat` need the `joist`, so list it with the `floor-frame`.
+- The first distance between joists starts at the outer edge of the frame, and the others go from middle to middle. That is why every mark after the first is a full `spacing` further on, and the panel ends on the middle of a joist.
+
+## The slab, the window and the trench
+
+The first two are in the bay `slab-and-window`, and the trench has a bay of its own, `trench-site`.
+
+| Equipment | Settings, with the start in bold | Values it takes | Results |
+| --- | --- | --- | --- |
+| `slab-form` | `ground` **`loose`** or `packed`, `depth` 2 to 8 in in steps of 1/2 (**2**), `bars-up` 0 to 6 in in steps of 1/2 (**0**), `order` 0 to 12 cubic yards in steps of 1/4 (**0**), `pour` **`not-yet`** or `poured`, `curing` **`bare`** or `damp-sheet` | `length` 16 and `width` 12, in feet | `filled`: `nothing` until it is poured, then `short`, `right` or `too-much`. `bars`: `too-low`, `right` or `too-high`. `ready`, true with packed ground and the bars in a good place |
+| `window-unit` | `shim-left` and `shim-right` 0 to 8 sixteenths of an inch (**0**), `lean` 0 to 8 sixteenths (**0**), a push on the top to the right, `tape` **`none`**, `bottom-up` or `top-down`, `caulk` **`none`**, `sides-and-top` or `all-around` | In sixteenths: `low-left` 3, how much lower the left end of the opening is, and `skew` 4, how far the top is off to the left. In inches: `width` 36 and `height` 48 | `out-of-level`, how much one side is higher, `diagonal-1`, `diagonal-2` and their `difference`, all in inches. `level` and `square`, true or false. `dry`, true with tape `bottom-up` and caulk at `sides-and-top` |
+| `trench` | `barrier` **`open`** or `closed` | `depth` 6 and `soil` 1, how far the soil lies from the edge, in feet. 1 for what is there: `box`, `ladder`, `water` | `inspect` tells all of these. Nothing offers to go in |
+| `waterproof-gloves` | `wear` them | | |
+
+- `filled` is `right` from 4 in 100 more than the form holds, up to the first quarter yard past 10 in 100 more. For 16 by 12 ft at 4 in that is 2.5 or 2.75 cubic yards. An order that only just fills the form is `short`. The learner sees it only after the pour.
+- The room refuses the pour without `waterproof-gloves` and `safety-glasses`. They hang beside the form and at the gear wall, also when the lab does not list them. After the pour, only `curing` can be changed. With `pour` back at `not-yet` the learner starts again.
+- The bars are `right` from the middle of the slab up to 1 1/2 in below its top. At 4 in that is 2 or 2.5 in, at 3 in only 1.5 in, and at less there is no right place.
+- The slider for the order ends at 12 cubic yards, so choose a form that holds no more than 11.
+- No message says whether the window is level or square until someone measures. `measure` it with the `spirit-level`, which tells the higher side, and with the `tape-measure`, which gives both diagonals. Check `out-of-level` or `difference` for 0 in a `measure` step, because such a step needs a number.
+- The window is level when `shim-left` less `shim-right` is `low-left`, and square when `lean` is `skew`. `low-left` can be less than 0, when the right end is lower. `skew` goes from 0 to 8.
+- `square` is true when both diagonals are the same on a tape with sixteenths. In a tall and narrow window, 1/16 in of `lean` too much does not show.
+- While there is tape around the window, nothing else on it can be changed.
+- There is room for two trenches, side by side. A lab that asks for more gets the others on the bench.
+- The picture shows the thickness of the slab and the errors of the window larger than they are.
+
+Where the limits come from:
+
+| Limit | Source |
+| --- | --- |
+| Steps no higher than 7 3/4 in and no more than 3/8 in apart in height, in houses | The residential code, in [South Carolina's rules](https://www.law.cornell.edu/regulations/south-carolina/R-8-1210). States and towns can have others |
+| Steps at least 10 in deep, in houses | The same code, [section R311.7.5.2](https://www.jaspector.com/codes/irc-2021/ch03-building-planning/stairway-tread-riser-handrail-details/). Workplaces and public buildings have other limits |
+| Length of a rafter | A right triangle with half of the span and the rise. [JLC](https://www.jlconline.com/training-the-trades/framing-square-basics-rafter-layout_o) shows the same with a framing square, measured from the inside of the walls |
+| Joists 12, 16, 19.2 or 24 in apart | [JLC's field guide](https://www.jlconline.com/how-to/framing/dimensional-lumber-floors/dimensional-lumber-floors-field-guide) |
+| A cover over a hole that is strong, screwed down and marked | [29 CFR 1926.502](https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.502) (i) |
+| Panels that end on the middle of a joist, all crowns the same way | [Fine Homebuilding](https://www.finehomebuilding.com/project-guides/framing/installing-floor-joists) |
+| 4 to 10 in 100 more concrete than the drawing gives | [NRMCA, Ordering ready mixed concrete](https://www.nrmca.org/wp-content/uploads/2021/01/31pr.pdf) |
+| Bars not below the middle, 1 1/2 in or more of concrete above them, on supports | [How to reinforce a slab on ground](https://www.forconstructionpros.com/concrete/equipment-products/rebar-accessories-equipment/article/10116892/how-to-reinforce-concrete-slab-on-ground-to-control-cracking), for bars that hold small cracks together |
+| Trench: held back from 5 ft of depth, a ladder from 4 ft, soil 2 ft or more from the edge, and nobody in it while water stands there | [29 CFR 1926.652](https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.652) (a)(1) and [29 CFR 1926.651](https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.651) (c)(2), (j)(2) and (h). The room gives no verdict, so the course has to |
+| Waterproof gloves and glasses for wet concrete | [CPWR, wet concrete](https://stacks.cdc.gov/view/cdc/157126) and [Portland Cement Association](https://www.cement.org/basics/concretebasics_working.asp) |
+| Tape at the bottom first, then the sides, then the top. Caulk at the top and the sides, and none across the sill | [Building America Solution Center](https://basc.pnnl.gov/resource-guides/fully-flashed-window-and-door-openings) |
+
+The model leaves out the thickness of the ridge, the notch where a rafter sits on the wall, the overhang of the roof, the boards on the steps, headroom and handrails, nails, how far a joist can reach (the drawing gives `joist-span` for the course to use), the caps on bars that stand up, the pan under the window, how long concrete takes to get hard, and what to do before anyone digs. The course has to say what matters of these. Nobody who builds houses has checked it yet.
+
 ## Starting and gears
 
 Faults come from `values`: `charge` in percent (100 unless set) and `"corroded": 1` on the `car-battery`, and `"worn": 1` on the `starter`.
@@ -335,14 +460,18 @@ The shop refuses an unsafe action, says why, and says what to do instead. Nothin
 | `conveyor-motor`, `water-pump`, `heat-pump` | Needs `safety-glasses` to start or open. Inside only when locked out and proven dead. See [Locking out a machine](#locking-out-a-machine) |
 | `extension-ladder`, `scaffold` | Needs a `hard-hat` to set anything, and to hang a tag on the ladder. It hangs in the bay itself, not at the gear wall |
 | `site-path` | Nothing can be brought along it before it is `cleared`. A crate heavier than 50 lb goes on the `hand-truck` |
+| `center-punch`, `hand-tap`, `bench-grinder` | Needs `safety-glasses`. For the grinder, gloves must be off, and both gaps must be narrow enough |
+| `drill-press`, `mill` | Needs `safety-glasses`, and gloves must be off. They don't start with a loose plate on them, and the drill press not with its guard up. The plate, the bit and the clamps can only be changed when they stand still and the lever is up |
+| `gas-cutting-set` | No flame with loose cylinders, untested joints or a leak. Joints are tightened only with both valves closed. The goggles, gloves and jacket stay on while it burns |
+| `plasma-cutter` | Needs `welding-helmet`, `welding-gloves` and `welding-jacket` |
 | `practice-board` | Work on it, or on anything connected to it, only with the `breaker` off. Measuring is allowed at any time |
 
 Gear cannot come off while a tool that needs it is in hand or running. Switching off always works. The gear wall also has a `first-aid-kit`.
 
-The rules follow the US workplace rules in 29 CFR 1910: 133 (eyes and face), 138 (hands), 95 (hearing), 147 (lockout), 252 (welding), 212 and 213 (machine guards and woodworking machines) and 333 (work on circuits). Those of the building site are listed [there](#the-building-site). The workshop is practice. It does not replace training with a qualified person.
+The rules follow the US workplace rules in 29 CFR 1910: 133 (eyes and face), 138 (hands), 95 (hearing), 147 (lockout), 252 (welding), 212, 213 and 215 (machine guards, woodworking machines and grinders), 253 (gas for cutting) and 333 (work on circuits). Those of the building site are listed [there](#the-building-site). The workshop is practice. It does not replace training with a qualified person.
 
 ## Adding equipment
 
-1. Describe it in `src/env/rooms/workshop.world.ts`, in `src/env/equipment/trades.ts` for the later trades, in `src/env/equipment/building.ts` for the building site, or in `src/env/rigs/service.ts` for the machines that are locked out: name, what a person would see, what it works with, and its safety rules.
-2. Draw it in `src/env/rooms/workshop-tools.ts`, or in `workshop-trades.ts`, `workshop-building.ts` or `workshop-service.ts` beside it. A fixture is drawn in its bay in `src/env/rooms/workshop.ts`.
+1. Describe it in `src/env/rooms/workshop.world.ts`, in `src/env/equipment/trades.ts` for the later trades, in `src/env/equipment/building.ts` or `metal.ts` for the building site and the metal shop, or in `src/env/rigs/service.ts` for the machines that are locked out: name, what a person would see, what it works with, and its safety rules.
+2. Draw it in `src/env/rooms/workshop-tools.ts`, or in `workshop-trades.ts`, `workshop-building.ts`, `workshop-metal.ts` or `workshop-service.ts` beside it. A fixture is drawn in its bay in `src/env/rooms/workshop.ts`.
 3. Add its id to this page. A test checks that all three agree.

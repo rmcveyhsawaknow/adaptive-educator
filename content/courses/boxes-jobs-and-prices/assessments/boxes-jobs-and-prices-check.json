@@ -1,0 +1,953 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "boxes-jobs-and-prices-check",
+  "minutes": 32,
+  "title": "Show what you can do",
+  "summary": "Questions about groups, markets, rivals, spillovers, the state of a country, and trade. Once, you load a ship.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "choices",
+      "title": "Choices and groups",
+      "domains": ["social-studies.economics.choices-for-groups"],
+      "floor": 0.18
+    },
+    {
+      "id": "markets",
+      "title": "Markets and money",
+      "domains": ["social-studies.economics.markets-and-money"],
+      "floor": 0.18
+    },
+    {
+      "id": "rivals",
+      "title": "Rivals and new ideas",
+      "domains": ["social-studies.economics.competition-and-ideas"],
+      "floor": 0.15
+    },
+    {
+      "id": "outside",
+      "title": "Outside the deal",
+      "domains": ["social-studies.economics.spillovers"],
+      "floor": 0.18
+    },
+    {
+      "id": "country",
+      "title": "How the country is doing",
+      "domains": ["social-studies.economics.read-the-economy"],
+      "floor": 0.15
+    },
+    {
+      "id": "borders",
+      "title": "Trade and borders",
+      "domains": ["social-studies.economics.trade-barriers"],
+      "floor": 0.18
+    }
+  ],
+  "items": [
+    {
+      "id": "check-touch",
+      "type": "choice",
+      "skills": ["social-studies.economics.choices-for-groups"],
+      "prompt": "(Made up.) A city closes its main street to cars. Which group most likely *loses* something?",
+      "options": [
+        {
+          "id": "a",
+          "text": "children who play outside after school on that street",
+          "feedback": "Is it safer or more dangerous for them?"
+        },
+        {
+          "id": "b",
+          "text": "a repair shop whose customers come by car"
+        },
+        {
+          "id": "c",
+          "text": "people who live there and hate noise",
+          "feedback": "What gets quieter?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who needs the cars?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same decision is a gain for some and a loss for others.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-farm-groups",
+      "type": "match",
+      "skills": ["social-studies.economics.choices-for-groups"],
+      "prompt": "(Made up.) A large farm buys machines to pick its tomatoes. Match each group with the most likely effect.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "the owner of the farm",
+          "right": "pays less for each box that is picked"
+        },
+        {
+          "id": "p2",
+          "left": "people who picked by hand",
+          "right": "have to look for other work"
+        },
+        {
+          "id": "p3",
+          "left": "people who buy tomatoes",
+          "right": "may pay a lower price"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who paid for the picking? Who did it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One decision touches the well-being of three groups in three ways.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-water-plans",
+      "type": "choice",
+      "skills": ["social-studies.economics.choices-for-groups"],
+      "prompt": "(Made up.) A town is short of water. Plan A: a higher price for all. Plan B: no watering of lawns. Which sentence compares them best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A is hard on families with little money. B is hard on people with gardens."
+        },
+        {
+          "id": "b",
+          "text": "A is better, because a higher price has no cost for anyone at all.",
+          "feedback": "Who feels a higher price most?"
+        },
+        {
+          "id": "c",
+          "text": "B is better, because a rule can never hurt anyone.",
+          "feedback": "Who may no longer do something?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who gives something up in A, and who in B?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both save water. They differ in who carries the cost.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-share-gain",
+      "type": "choice",
+      "skills": ["social-studies.economics.choices-for-groups"],
+      "prompt": "(Made up.) A new road saves drivers \\$9 million. It cuts a village in two, which costs its people \\$2 million. For \\$3 million, the state adds a bridge that makes up for this loss. What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Society loses, since the bridge costs more than the loss of the village.",
+          "feedback": "Compare all costs with the \\$9 million."
+        },
+        {
+          "id": "b",
+          "text": "Society still gains \\$6 million, and the village does not lose."
+        },
+        {
+          "id": "c",
+          "text": "Society gains \\$9 million, because a bridge does not cost anything.",
+          "feedback": "What did the state pay for it?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Take the cost of the bridge from the gain of the drivers.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9 − 3 = 6. The gain is smaller than without the bridge, but no group is left behind.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-market-kind",
+      "type": "choice",
+      "skills": ["social-studies.economics.markets-and-money"],
+      "prompt": "A family takes out a loan to buy a house. In which market is the *loan*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in the labor market",
+          "feedback": "That is about work."
+        },
+        {
+          "id": "b",
+          "text": "in the financial market"
+        },
+        {
+          "id": "c",
+          "text": "in the product market",
+          "feedback": "The house is there. What about the loan?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is being bought and sold: a thing, work or money?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The family borrows, and savers supply the money through a bank.",
+      "difficulty": 0.45,
+      "sources": ["imf-banks"]
+    },
+    {
+      "id": "check-who-buys-work",
+      "type": "choice",
+      "skills": ["social-studies.economics.markets-and-money"],
+      "prompt": "A bus company hires 20 drivers. What is the role of the company in this market?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is the seller, because it sells bus rides to people in the city.",
+          "feedback": "That is another market. What about the drivers?"
+        },
+        {
+          "id": "b",
+          "text": "It has no role, since only people can be buyers.",
+          "feedback": "Who pays the wages?"
+        },
+        {
+          "id": "c",
+          "text": "It is the buyer, because it pays for the drivers’ work."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who pays, and for what?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In the labor market, firms buy and workers sell.",
+      "difficulty": 0.95,
+      "sources": ["fed-flow"]
+    },
+    {
+      "id": "check-barter",
+      "type": "choice",
+      "skills": ["social-studies.economics.markets-and-money"],
+      "prompt": "A painter wants to pay her dentist with a picture. Why would money save them both time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She can sell the picture to anyone and pay the dentist with the money."
+        },
+        {
+          "id": "b",
+          "text": "Pictures are not worth any money, and nobody would ever want to buy one.",
+          "feedback": "Somebody may want one. But does the dentist?"
+        },
+        {
+          "id": "c",
+          "text": "Dentists are not allowed to own a picture that a patient has painted.",
+          "feedback": "They are. What if this one does not like it?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What must fit for a swap to work?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She does not have to find a dentist who wants just this picture.",
+      "difficulty": 0.95,
+      "sources": ["philly-money"]
+    },
+    {
+      "id": "check-money-saves",
+      "type": "multi",
+      "skills": ["social-studies.economics.markets-and-money"],
+      "prompt": "Which costs of trading does money make smaller? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "the time to find someone who has what you want and wants what you have"
+        },
+        {
+          "id": "b",
+          "text": "the cost of growing the tomatoes that you sell",
+          "feedback": "Does money change your garden?"
+        },
+        {
+          "id": "c",
+          "text": "the trouble of working out what each thing is worth in every other thing"
+        },
+        {
+          "id": "d",
+          "text": "the taxes that you pay",
+          "feedback": "These are not a cost of finding and making a deal."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which ones are about making the deal itself?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Money is taken by all, and it gives each thing one price.",
+      "difficulty": 1.45,
+      "sources": ["philly-money"]
+    },
+    {
+      "id": "check-one-store",
+      "type": "choice",
+      "skills": ["social-studies.economics.competition-and-ideas"],
+      "prompt": "(Made up.) Two stores in a village become one. The next store is 40 miles away. What may happen to prices, and to the pay of store workers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prices fall, and pay rises.",
+          "feedback": "Can customers and workers still go to a rival?"
+        },
+        {
+          "id": "b",
+          "text": "Nothing changes, because the goods are the same.",
+          "feedback": "What can customers no longer do?"
+        },
+        {
+          "id": "c",
+          "text": "Prices may rise, and pay may fall."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who had to compete before, and for whom?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without a rival nearby, the store does not have to fear that customers or workers leave.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-welders",
+      "type": "choice",
+      "skills": ["social-studies.economics.competition-and-ideas"],
+      "prompt": "(Made up.) Three shipyards in one city look for welders, and there are few of them. What will most likely happen to the pay of welders?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It goes up, because the shipyards compete for them."
+        },
+        {
+          "id": "b",
+          "text": "It goes down, because three yards are too many for one city.",
+          "feedback": "What can a welder do who is paid badly?"
+        },
+        {
+          "id": "c",
+          "text": "It stays as it is, since only a law can change wages.",
+          "feedback": "What can a yard do to get a welder?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who is the buyer here?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each yard has to offer more than the others.",
+      "difficulty": 0.95,
+      "sources": ["treasury-labor"]
+    },
+    {
+      "id": "check-innovation",
+      "type": "choice",
+      "skills": ["social-studies.economics.competition-and-ideas"],
+      "prompt": "(Made up.) Which story shows an entrepreneur with an innovation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nora has worked in a bank for 20 years and is never late.",
+          "feedback": "What is new? What does she risk?"
+        },
+        {
+          "id": "b",
+          "text": "Raj uses his savings to rent out tools through lockers at bus stops."
+        },
+        {
+          "id": "c",
+          "text": "Lou buys the same sandwich each day in the store that his aunt owns.",
+          "feedback": "Is he starting something?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for a new idea *and* a risk.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Raj tries a new way of doing something, and he may lose his savings.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-ship-price",
+      "type": "task",
+      "skills": ["social-studies.economics.competition-and-ideas"],
+      "prompt": "Find out when a ship can beat its rival, with no hints.",
+      "explanation": "With 7,000 containers, the trip costs \\$4,100,000. 4,100,000 ÷ 7,000 is about \\$586 for each one, less than \\$600. With 6,000, it is still \\$633. Large ships share their costs over many boxes, and so they can win customers with a lower price.",
+      "difficulty": 1.2,
+      "points": 1,
+      "goal": "A rival line carries a container for \\$600. You want to carry one for less. Cut the ship open. Look closely at the engine that all the containers share. Then set the lowest number of containers at which *one* container costs you less than \\$600. You can set only full thousands of containers. The ship shows the cost of the whole trip in thousand dollars. You do not need the income that it shows, too. (The costs are made up.)",
+      "materials": [
+        {
+          "id": "test-ship",
+          "name": "Container ship",
+          "equipment": "study-model",
+          "model": "container-ship"
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-ship-stage",
+          "title": "Beat the rival",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the ship open.",
+              "action": "set",
+              "target": "test-ship",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-engine",
+              "instruction": "Look closely at the engine that all the containers share.",
+              "action": "inspect",
+              "target": "test-ship-engine",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is deep in the back of the ship.",
+              "find": true
+            },
+            {
+              "id": "t-boxes",
+              "instruction": "Set the lowest number of containers at which one costs you less than \\$600.",
+              "action": "set",
+              "target": "test-ship",
+              "check": {
+                "type": "equals",
+                "property": "boxes",
+                "value": 7
+              },
+              "feedback": "Divide the cost of the trip by the number of containers. Is it below \\$600? Would a lower number do, too?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-why-new",
+      "type": "choice",
+      "skills": ["social-studies.economics.competition-and-ideas"],
+      "prompt": "A new kind of lock makes bikes much harder to steal. A year later, all other makers have better locks, too. What role did the first maker play?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It harmed the market, because the others had to work harder than before.",
+          "feedback": "Who has better locks now?"
+        },
+        {
+          "id": "b",
+          "text": "None, since the others would have done the same on the same day.",
+          "feedback": "Why had they not done it before?"
+        },
+        {
+          "id": "c",
+          "text": "Its idea pushed its rivals to get better."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Why did the others change their locks?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One innovation can lift a whole market, because rivals do not want to lose their customers.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-external-kind",
+      "type": "choice",
+      "skills": ["social-studies.economics.spillovers"],
+      "prompt": "A neighbor burns trash in the yard, and the smoke gets into your room. What is this for you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "an external cost"
+        },
+        {
+          "id": "b",
+          "text": "an external benefit",
+          "feedback": "Do you like the smoke?"
+        },
+        {
+          "id": "c",
+          "text": "a wage",
+          "feedback": "Does someone pay you for work?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Are you part of the deal? Is it good or bad for you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You did not burn anything, but you have the trouble.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-too-cheap",
+      "type": "choice",
+      "skills": ["social-studies.economics.spillovers"],
+      "prompt": "A factory pours dirty water into a lake for free. What does this do to the market for its product?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The product is too expensive, so people buy too little of it.",
+          "feedback": "Does the factory pay for the lake?"
+        },
+        {
+          "id": "b",
+          "text": "The product is too cheap, so people buy too much of it."
+        },
+        {
+          "id": "c",
+          "text": "Nothing, because a lake has no price at all.",
+          "feedback": "That is just the point. Who pays for the damage?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is the full cost in the price?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The price leaves out the damage to the lake.",
+      "difficulty": 0.95,
+      "sources": ["imf-external"]
+    },
+    {
+      "id": "check-too-little",
+      "type": "choice",
+      "skills": ["social-studies.economics.spillovers"],
+      "prompt": "(Made up.) A farmer plants a strip of trees. It also keeps dust away from the school next door. The school pays nothing. What does this do to the number of such strips?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There are too many of them, since trees grow by themselves.",
+          "feedback": "Who pays for the trees?"
+        },
+        {
+          "id": "b",
+          "text": "There are just as many as everyone would like.",
+          "feedback": "Does the farmer count the good for the school?"
+        },
+        {
+          "id": "c",
+          "text": "There are fewer of them than would be good for everyone."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who pays? Who gains, too?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The farmer weighs only what the trees bring to the farm. The good for the school is left out.",
+      "difficulty": 0.95,
+      "sources": ["imf-external"]
+    },
+    {
+      "id": "check-tax-effect",
+      "type": "choice",
+      "skills": ["social-studies.economics.spillovers"],
+      "prompt": "A bag of charcoal costs \\$6. Its smoke does \\$1 of harm to neighbors. A tax of \\$1 is added. Why can this make society better off, though the price goes up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buyers now see the full cost, so they burn less, and neighbors breathe easier."
+        },
+        {
+          "id": "b",
+          "text": "Higher prices are always better for everyone.",
+          "feedback": "Are they? What does *this* dollar stand for?"
+        },
+        {
+          "id": "c",
+          "text": "Because the tax makes the smoke of each single bag that is still burned go away.",
+          "feedback": "A burning bag still smokes. What changes?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What did the old price leave out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The price now includes the harm. Some people switch to something cleaner.",
+      "difficulty": 1.45,
+      "sources": ["imf-external", "fed-external"]
+    },
+    {
+      "id": "check-read-table",
+      "type": "choice",
+      "skills": ["social-studies.economics.read-the-economy"],
+      "prompt": "The table shows three years in a made-up country. In which year was it hardest to find a job?",
+      "image": {
+        "src": "media/three-years.svg",
+        "alt": "A table. Year 1: output +3%, jobless 4%, prices +2%, income +4%. Year 2: −3%, 9%, +1%, −2%. Year 3: +2%, 5%, +9%, +4%."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "in year 1",
+          "feedback": "Compare the column “Jobless.”"
+        },
+        {
+          "id": "b",
+          "text": "in year 2"
+        },
+        {
+          "id": "c",
+          "text": "in year 3",
+          "feedback": "Here, prices rose fast. What about jobs?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at the column “Jobless.”",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The unemployment rate was 9%, higher than in the other years. Output also fell.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-judge-year",
+      "type": "choice",
+      "skills": ["social-studies.economics.read-the-economy"],
+      "prompt": "Look at year 3 in the table. What is the best judgment?",
+      "image": {
+        "src": "media/three-years.svg",
+        "alt": "A table. Year 1: output +3%, jobless 4%, prices +2%, income +4%. Year 2: −3%, 9%, +1%, −2%. Year 3: +2%, 5%, +9%, +4%."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The economy grew, jobs came back, and prices were calm.",
+          "feedback": "Look at the column “Prices.”"
+        },
+        {
+          "id": "b",
+          "text": "Everything got worse than in year 2.",
+          "feedback": "Compare output and jobs with year 2."
+        },
+        {
+          "id": "c",
+          "text": "Output and jobs got better, but prices rose fast."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Go through the columns one by one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each number tells a part of the story. You need all three.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-real-income",
+      "type": "choice",
+      "skills": ["social-studies.economics.read-the-economy"],
+      "prompt": "Look at year 3 in the table. “Income” is what a person earns on average. Could people buy more or less than in year 2?",
+      "image": {
+        "src": "media/three-years.svg",
+        "alt": "A table. Year 1: output +3%, jobless 4%, prices +2%, income +4%. Year 2: −3%, 9%, +1%, −2%. Year 3: +2%, 5%, +9%, +4%."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "more, because their income rose by 4%",
+          "feedback": "What happened to prices in the same year?"
+        },
+        {
+          "id": "b",
+          "text": "just as much, because income and prices both went up",
+          "feedback": "Did they go up by the same amount?"
+        },
+        {
+          "id": "c",
+          "text": "less, because prices rose faster than income"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Compare the last two columns.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Income rose by 4%, but things cost 9% more.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-factory-closes",
+      "type": "choice",
+      "skills": ["social-studies.economics.read-the-economy"],
+      "prompt": "(Made up.) The only large factory in a town closes. Who feels it first, and who feels it next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "first the workers who lose their pay, then the stores where they shopped"
+        },
+        {
+          "id": "b",
+          "text": "first the stores, then the workers of the factory a year later",
+          "feedback": "Whose pay stops on the first day?"
+        },
+        {
+          "id": "c",
+          "text": "only the owners of the factory, since the town has nothing to do with it",
+          "feedback": "Where did the workers spend their pay?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Follow the pay of one worker.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Unemployment hits those who lose their job first. Then it spreads, because they spend less.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-falling",
+      "type": "choice",
+      "skills": ["social-studies.economics.read-the-economy"],
+      "prompt": "In the early 1930s, prices and incomes in the US fell. Many people could no longer pay back their loans. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The banks had raised every loan by a quarter.",
+          "feedback": "The number of dollars that they owed did not change."
+        },
+        {
+          "id": "b",
+          "text": "They earned fewer dollars, but owed as many as before."
+        },
+        {
+          "id": "c",
+          "text": "Lower prices made food too expensive for them.",
+          "feedback": "Lower prices make food cheaper. What about their debt?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What fell? What stayed the same?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "When prices and incomes fall, a debt in dollars weighs more.",
+      "difficulty": 1.45,
+      "sources": ["fed-depression"]
+    },
+    {
+      "id": "check-productivity",
+      "type": "choice",
+      "skills": ["social-studies.economics.read-the-economy"],
+      "prompt": "(Made up.) With a new oven, a bakery makes 60 loaves an hour instead of 40. How can this raise the standard of living?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bakery can pay more per hour or ask for less per loaf."
+        },
+        {
+          "id": "b",
+          "text": "The bakers now have to work longer hours each day.",
+          "feedback": "Do they need more time for a loaf, or less?"
+        },
+        {
+          "id": "c",
+          "text": "It can’t, because bread is still just bread.",
+          "feedback": "What does each hour bring in now?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can the bakery do with 20 more loaves an hour?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More from each hour can turn into higher pay, lower prices or more free time.",
+      "difficulty": 0.95,
+      "sources": ["bls-individuals"]
+    },
+    {
+      "id": "check-barrier-kind",
+      "type": "choice",
+      "skills": ["social-studies.economics.trade-barriers"],
+      "prompt": "“Each foreign bike costs 15% more at the border.” Which barrier is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a quota",
+          "feedback": "Is there a limit on the number?"
+        },
+        {
+          "id": "b",
+          "text": "a safety rule",
+          "feedback": "Is anything tested?"
+        },
+        {
+          "id": "c",
+          "text": "a tariff"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is it a tax, a limit or a test?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a tax on an import.",
+      "difficulty": 0.45,
+      "sources": ["fed-winners"]
+    },
+    {
+      "id": "check-trade-moves",
+      "type": "choice",
+      "skills": ["social-studies.economics.trade-barriers"],
+      "prompt": "(Made up.) A new tunnel cuts the trip between two countries from three days to four hours. No tariff changes. What will most likely happen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They trade as much as before, because only governments can build barriers to trade.",
+          "feedback": "What slowed down trade before the tunnel?"
+        },
+        {
+          "id": "b",
+          "text": "They trade more, because a barrier made by nature got lower."
+        },
+        {
+          "id": "c",
+          "text": "They trade less, because trucks do not like tunnels.",
+          "feedback": "What does the shorter trip do to the cost of goods?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What stood between the two countries?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Mountains and distance are barriers, too. When they shrink, goods from the other side get cheaper.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-tariff-groups",
+      "type": "match",
+      "skills": ["social-studies.economics.trade-barriers"],
+      "prompt": "(Made up.) A country puts a tariff on foreign furniture. Match each group with the most likely effect.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "makers of furniture at home",
+          "right": "sell more, at a higher price"
+        },
+        {
+          "id": "p2",
+          "left": "young people who need their first bed",
+          "right": "pay more"
+        },
+        {
+          "id": "p3",
+          "left": "farmers who export wheat",
+          "right": "may lose customers, if others hit back"
+        },
+        {
+          "id": "p4",
+          "left": "the government",
+          "right": "takes in a tax at the border"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Who sells beds? Who buys them? Who sells something else abroad?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A trade policy has benefits and costs, and they land on different groups.",
+      "difficulty": 0.95,
+      "sources": ["fed-winners", "usda-back"]
+    },
+    {
+      "id": "check-weigh-policy",
+      "type": "choice",
+      "skills": ["social-studies.economics.trade-barriers"],
+      "prompt": "(Made up.) A tariff on glass keeps 400 jobs. Buyers pay \\$60 million more a year. What is the fairest judgment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It helps 400 workers, at a cost of about \\$150,000 per job for the buyers."
+        },
+        {
+          "id": "b",
+          "text": "It is good for everyone in the country, since jobs are worth any price at all.",
+          "feedback": "Who pays the \\$60 million?"
+        },
+        {
+          "id": "c",
+          "text": "It has no benefit for anyone, since prices go up.",
+          "feedback": "What about the 400 workers?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Divide the cost by the number of jobs.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60,000,000 ÷ 400 = 150,000. You name the benefit *and* the cost, and then you can ask if there is a cheaper way to help.",
+      "difficulty": 1.45
+    }
+  ]
+}

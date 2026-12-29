@@ -6,25 +6,25 @@ Department of education: [Oklahoma State Department of Education](https://oklaho
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
-| Subject        | Grades | Today         | With all courses |
-| -------------- | ------ | ------------- | ---------------- |
-| Math           | K-2    | 0 + 4 of 123  | 3 + 40 of 123    |
-| Math           | 3-5    | 3 + 25 of 137 | 7 + 66 of 137    |
-| Math           | 6-8    | 1 + 10 of 97  | 4 + 55 of 97     |
-| English        | K-2    | 0 + 0 of 182  | 4 + 19 of 182    |
-| English        | 3-5    | 0 + 7 of 175  | 6 + 73 of 175    |
-| English        | 6-8    | 1 + 7 of 162  | 5 + 60 of 162    |
-| English        | 9-12   | 0 + 0 of 210  | 2 + 43 of 210    |
-| Science        | K-2    | 0 + 1 of 69   | 0 + 9 of 69      |
-| Science        | 3-5    | 4 + 13 of 99  | 17 + 27 of 99    |
-| Science        | 6-8    | 5 + 24 of 133 | 15 + 38 of 133   |
-| Science        | 9-12   | 9 + 42 of 200 | 10 + 60 of 200   |
-| Social studies | K-2    | 0 + 0 of 55   | 2 + 8 of 55      |
-| Social studies | 3-5    | 0 + 0 of 69   | 0 + 20 of 69     |
-| Social studies | 6-8    | 0 + 0 of 127  | 1 + 25 of 127    |
-| Social studies | 9-12   | 0 + 23 of 265 | 0 + 24 of 265    |
+| Subject        | Grades | Today          | With all courses |
+| -------------- | ------ | -------------- | ---------------- |
+| Math           | K-2    | 3 + 40 of 123  | 3 + 40 of 123    |
+| Math           | 3-5    | 7 + 66 of 137  | 7 + 66 of 137    |
+| Math           | 6-8    | 4 + 55 of 97   | 4 + 55 of 97     |
+| English        | K-2    | 5 + 20 of 182  | 5 + 20 of 182    |
+| English        | 3-5    | 6 + 73 of 175  | 6 + 73 of 175    |
+| English        | 6-8    | 5 + 60 of 162  | 5 + 60 of 162    |
+| English        | 9-12   | 2 + 43 of 210  | 2 + 43 of 210    |
+| Science        | K-2    | 0 + 9 of 69    | 0 + 9 of 69      |
+| Science        | 3-5    | 18 + 27 of 99  | 18 + 27 of 99    |
+| Science        | 6-8    | 17 + 38 of 133 | 20 + 35 of 133   |
+| Science        | 9-12   | 10 + 60 of 200 | 10 + 62 of 200   |
+| Social studies | K-2    | 2 + 17 of 55   | 2 + 17 of 55     |
+| Social studies | 3-5    | 1 + 22 of 69   | 1 + 22 of 69     |
+| Social studies | 6-8    | 1 + 25 of 127  | 1 + 25 of 127    |
+| Social studies | 9-12   | 0 + 24 of 265  | 0 + 24 of 265    |
 
 Not compared: Arts, Computing and Career and technical education. The reviewers compared 13 of our courses with tests or program standards of Oklahoma. What they found stands in the result of each course.
 

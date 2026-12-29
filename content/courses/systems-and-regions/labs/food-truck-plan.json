@@ -1,0 +1,464 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "food-truck-plan",
+  "minutes": 20,
+  "title": "Plan a food truck evening",
+  "summary": "Write the limits, draw the region, choose a plan, and check the gas and the price.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "math.algebra.linear-inequalities",
+    "math.algebra.solve-by-adding",
+    "math.algebra.where-graphs-meet",
+    "math.algebra.regions"
+  ],
+  "difficulty": 1.8,
+  "goal": "You plan one evening for a food truck. It sells tacos and noodles, and it cooks them in trays. Do parts 1 to 5 in order. Press Check each time you have set something.\n\nLet x be the trays of tacos and y the trays of noodles.\n\n1. **Limits.** The shelf holds at most 10 trays. A tray of tacos takes 20 minutes to cook, and a tray of noodles takes 10. There are 140 minutes. Put the right card on the chart “Shelf” and the right card on the chart “Time”.\n2. **Region.** On the graph “Trays”, tacos go across and noodles go up. Draw the border of each limit: line 1 is the shelf, and line 2 is the time.\n3. **Plans.** Five cards show plans. Put each one on the chart “Works” or “Breaks a limit”.\n4. **Best plan.** A tray of tacos brings \\$40, and a tray of noodles brings \\$30. Set the point to the plan that brings the most.\n5. **Gas and price.** The gas tank holds 30 pounds, and the stove uses 4 pounds an hour. At least 6 pounds must be left. Put the right card on the chart “Hours”.\n\nThe curve on the graph “Price” shows the income for each price of a plate, in tens of dollars. The costs start at 33 and fall by 2 for each dollar of the price. Draw the costs as a line. At which two prices are income and costs the same? Show the lower price on the number line, and then the higher one.",
+  "materials": [
+    {
+      "id": "shelf",
+      "name": "Chart “Shelf”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "cooking",
+      "name": "Chart “Time”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "at-most-ten",
+      "name": "Card: x + y ≤ 10",
+      "equipment": "card"
+    },
+    {
+      "id": "at-least-ten",
+      "name": "Card: x + y ≥ 10",
+      "equipment": "card"
+    },
+    {
+      "id": "twenty-ten",
+      "name": "Card: 20x + 10y ≤ 140",
+      "equipment": "card"
+    },
+    {
+      "id": "ten-twenty",
+      "name": "Card: 10x + 20y ≤ 140",
+      "equipment": "card"
+    },
+    {
+      "id": "trays",
+      "name": "Graph “Trays”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 16,
+        "y-from": 0,
+        "y-to": 16,
+        "lines": 2,
+        "slope-step": 0.5,
+        "points": 1,
+        "start-slope": 0,
+        "start-start": 2,
+        "start-slope-2": 0,
+        "start-start-2": 4
+      }
+    },
+    {
+      "id": "works",
+      "name": "Chart “Works”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "breaks",
+      "name": "Chart “Breaks a limit”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "plan-a",
+      "name": "Card: 3 trays of tacos, 6 of noodles",
+      "equipment": "card"
+    },
+    {
+      "id": "plan-b",
+      "name": "Card: 6 trays of tacos, 3 of noodles",
+      "equipment": "card"
+    },
+    {
+      "id": "plan-c",
+      "name": "Card: 1 tray of tacos, 9 of noodles",
+      "equipment": "card"
+    },
+    {
+      "id": "plan-d",
+      "name": "Card: 2 trays of tacos, 9 of noodles",
+      "equipment": "card"
+    },
+    {
+      "id": "plan-e",
+      "name": "Card: 5 trays of tacos, 4 of noodles",
+      "equipment": "card"
+    },
+    {
+      "id": "hours",
+      "name": "Chart “Hours”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "six-or-less",
+      "name": "Card: h ≤ 6",
+      "equipment": "card"
+    },
+    {
+      "id": "six-or-more",
+      "name": "Card: h ≥ 6",
+      "equipment": "card"
+    },
+    {
+      "id": "nine-or-less",
+      "name": "Card: h ≤ 9",
+      "equipment": "card"
+    },
+    {
+      "id": "price",
+      "name": "Graph “Price”",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 12,
+        "y-from": 0,
+        "y-to": 42,
+        "y-step": 3,
+        "lines": 1,
+        "slope-step": 1,
+        "given-stretch": -1,
+        "given-vertex-x": 6,
+        "given-vertex-y": 36
+      }
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 12,
+        "step": 1,
+        "start": 0,
+        "label-every": 2
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "limits",
+      "title": "Write the limits",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "shelf-limit",
+          "instruction": "The shelf holds at most 10 trays. Put the card with this limit on the chart “Shelf”.",
+          "action": "place",
+          "target": "at-most-ten",
+          "to": "shelf",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "“At most 10” means 10 or fewer.",
+          "feedback": "The shelf counts trays, and 10 is the most. Which card says that?",
+          "find": true
+        },
+        {
+          "id": "time-limit",
+          "instruction": "A tray of tacos takes 20 minutes, and a tray of noodles takes 10. There are 140 minutes. Put the card with this limit on the chart “Time”.",
+          "action": "place",
+          "target": "twenty-ten",
+          "to": "cooking",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "x stands for tacos. How many minutes do x trays of tacos take?",
+          "feedback": "x stands for tacos, and y stands for noodles. Which one takes 20 minutes?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "region",
+      "title": "Draw the borders",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "shelf-start",
+          "instruction": "Line 1 is the border of the shelf: x + y = 10. Set how high it is at 0.",
+          "action": "set",
+          "target": "trays",
+          "check": {
+            "type": "equals",
+            "property": "start",
+            "value": 10
+          },
+          "hint": "With no tacos, how many trays of noodles fit?",
+          "feedback": "Put 0 in for x. What is y then?"
+        },
+        {
+          "id": "shelf-slope",
+          "instruction": "Set the slope of line 1.",
+          "action": "set",
+          "target": "trays",
+          "check": {
+            "type": "equals",
+            "property": "slope",
+            "value": -1
+          },
+          "hint": "One more tray of tacos means one tray of noodles less.",
+          "feedback": "Write y alone: y = 10 − x. What is the slope?"
+        },
+        {
+          "id": "time-start",
+          "instruction": "Line 2 is the border of the time: 20x + 10y = 140. Set how high it is at 0.",
+          "action": "set",
+          "target": "trays",
+          "check": {
+            "type": "equals",
+            "property": "start-2",
+            "value": 14
+          },
+          "hint": "With no tacos, how many trays of noodles fit into 140 minutes?",
+          "feedback": "Put 0 in for x: 10y = 140."
+        },
+        {
+          "id": "time-slope",
+          "instruction": "Set the slope of line 2.",
+          "action": "set",
+          "target": "trays",
+          "check": {
+            "type": "equals",
+            "property": "slope-2",
+            "value": -2
+          },
+          "hint": "One tray of tacos takes as long as two trays of noodles.",
+          "feedback": "Write y alone: y = 14 − 2x. What is the slope?"
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "title": "Which plans work?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "plan-a",
+          "instruction": "Put the card “3 trays of tacos, 6 of noodles” where it belongs: “Works” or “Breaks a limit”.",
+          "action": "place",
+          "target": "plan-a",
+          "to": "works",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Count the trays. Then count the minutes. Both limits must hold.",
+          "feedback": "Check both limits: at most 10 trays, and at most 140 minutes.",
+          "find": true
+        },
+        {
+          "id": "plan-b",
+          "instruction": "Put the card “6 trays of tacos, 3 of noodles” where it belongs: “Works” or “Breaks a limit”.",
+          "action": "place",
+          "target": "plan-b",
+          "to": "breaks",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Count the trays. Then count the minutes. Both limits must hold.",
+          "feedback": "Check both limits: at most 10 trays, and at most 140 minutes.",
+          "find": true
+        },
+        {
+          "id": "plan-c",
+          "instruction": "Put the card “1 tray of tacos, 9 of noodles” where it belongs: “Works” or “Breaks a limit”.",
+          "action": "place",
+          "target": "plan-c",
+          "to": "works",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Count the trays. Then count the minutes. Both limits must hold.",
+          "feedback": "Check both limits: at most 10 trays, and at most 140 minutes.",
+          "find": true
+        },
+        {
+          "id": "plan-d",
+          "instruction": "Put the card “2 trays of tacos, 9 of noodles” where it belongs: “Works” or “Breaks a limit”.",
+          "action": "place",
+          "target": "plan-d",
+          "to": "breaks",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Count the trays. Then count the minutes. Both limits must hold.",
+          "feedback": "Check both limits: at most 10 trays, and at most 140 minutes.",
+          "find": true
+        },
+        {
+          "id": "plan-e",
+          "instruction": "Put the card “5 trays of tacos, 4 of noodles” where it belongs: “Works” or “Breaks a limit”.",
+          "action": "place",
+          "target": "plan-e",
+          "to": "works",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Count the trays. Then count the minutes. Both limits must hold.",
+          "feedback": "Check both limits: at most 10 trays, and at most 140 minutes.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "best",
+      "title": "The best plan",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "best-tacos",
+          "instruction": "A tray of tacos brings \\$40, and a tray of noodles brings \\$30. Find the plan that brings the most. Set the point across, to its trays of tacos.",
+          "action": "set",
+          "target": "trays",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 4
+          },
+          "hint": "Compare the corners of the region. Where do both lines cross?",
+          "feedback": "Work out the money for each corner. Is your plan allowed, and is it the best one?"
+        },
+        {
+          "id": "best-noodles",
+          "instruction": "Set the point up, to the trays of noodles in the best plan.",
+          "action": "set",
+          "target": "trays",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 6
+          },
+          "hint": "Subtract one equation from the other to find the crossing point.",
+          "feedback": "Work out the money for each corner. Is your plan allowed, and is it the best one?"
+        }
+      ]
+    },
+    {
+      "id": "gas",
+      "title": "Enough gas",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "gas-hours",
+          "instruction": "The tank holds 30 pounds of gas. The stove uses 4 pounds an hour, and at least 6 pounds must be left. So 30 − 4h ≥ 6. Put the card with the solution on the chart “Hours”.",
+          "action": "place",
+          "target": "six-or-less",
+          "to": "hours",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Take 30 from both sides. By what do you divide then?",
+          "feedback": "Test your card with a number, such as 1 hour or 8 hours. How much gas is left?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "title": "Income and costs",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cost-start",
+          "instruction": "On the graph “Price”, the price of a plate goes across, and tens of dollars go up. The costs start at 33. Set how high the line is at 0.",
+          "action": "set",
+          "target": "price",
+          "check": {
+            "type": "equals",
+            "property": "start",
+            "value": 33
+          },
+          "hint": "The line starts at 33 on the left edge.",
+          "feedback": "Set the height at 0 to 33."
+        },
+        {
+          "id": "cost-slope",
+          "instruction": "The costs fall by 2 for each dollar of the price. Set the slope of the line.",
+          "action": "set",
+          "target": "price",
+          "check": {
+            "type": "equals",
+            "property": "slope",
+            "value": -2
+          },
+          "hint": "When something falls, the slope is negative.",
+          "feedback": "The line should go down by 2 for each step across."
+        },
+        {
+          "id": "low-price",
+          "instruction": "At which two prices are income and costs the same? Show the lower price on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 3
+          },
+          "hint": "Where does the line meet the curve? Read across.",
+          "feedback": "Solve 12x − x² = 33 − 2x, or read the graph across, not up."
+        },
+        {
+          "id": "high-price",
+          "instruction": "Now show the higher price on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 11
+          },
+          "hint": "The line meets the curve a second time, farther to the right.",
+          "feedback": "Bring everything to one side: x² − 14x + 33 = 0. Which two numbers have the product 33 and the sum 14?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  },
+  "place": {
+    "bay": "desk"
+  },
+  "sources": ["im-a1-2-14", "im-a1-2-24"]
+}
