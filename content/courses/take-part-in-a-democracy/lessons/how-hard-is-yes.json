@@ -1,0 +1,321 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-hard-is-yes",
+  "title": "How hard is a yes?",
+  "summary": "Judge a rule for decisions by what it is meant to protect.",
+  "skills": ["social-studies.civics.weigh-procedures"],
+  "modalities": ["read", "watch"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-fit",
+        "type": "choice",
+        "skills": ["social-studies.civics.talk-and-decide"],
+        "prompt": "A house is on fire. Why does the fire chief not hold a vote?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Votes are never fair.",
+            "feedback": "They often are."
+          },
+          {
+            "id": "b",
+            "text": "There is no time, and someone must answer for it."
+          },
+          {
+            "id": "c",
+            "text": "The fire chief does not know any of the others well.",
+            "feedback": "This is not the reason."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What would happen during the vote?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The way to decide has to fit the question and the time.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Three high bars",
+      "image": {
+        "src": "media/bars-to-yes.svg",
+        "alt": "Table: what a yes needs. US Senate, to end a debate: 60 of 100. UN Security Council: 9 of 15, and no veto. Jury for a serious crime: all of them."
+      },
+      "body": "More than half is the usual bar. But some groups put the bar much higher. The table shows three of them. A high bar makes a *yes* hard and a *no* easy. When is this good, and when is it bad?",
+      "sources": ["senate", "council", "jury"]
+    },
+    {
+      "id": "jury",
+      "type": "text",
+      "title": "All twelve",
+      "body": "**The jury.** A person may lose freedom for life. In 2016, a jury in Louisiana found Evangelisto Ramos guilty with 10 votes to 2. In 2020, the Supreme Court said: for a serious crime, *all* must agree, in every state. The bar is high, because a mistake here is worse than a delay.",
+      "sources": ["jury"]
+    },
+    {
+      "id": "senate",
+      "type": "text",
+      "title": "Sixty of a hundred",
+      "body": "**The Senate.** A senator can keep a debate going to stop a vote. This is called a **filibuster**. Since 1917, the others can end it, but only with many votes, today 60 of 100. Those in favor say: it protects the smaller side, and it makes both sides talk. Those against point to history: for decades, senators from the South used it to block laws for civil rights, also laws against lynching.",
+      "sources": ["senate"]
+    },
+    {
+      "id": "council",
+      "type": "text",
+      "title": "One can stop fifteen",
+      "body": "**The Security Council** of the United Nations has 15 members. For a decision that matters, nine must say yes. And if one of five countries says no, it fails: China, France, Russia, the United Kingdom and the United States. This is the **veto**. The five had won the Second World War, and the hope was to keep them at one table. The price: when one of them is part of a conflict, the council often can’t act.",
+      "sources": ["council"]
+    },
+    {
+      "id": "purpose",
+      "type": "text",
+      "title": "What for, and at whose cost?",
+      "body": "So do not ask: “Is this rule good?” Ask: *What is it meant to protect, and whom does it cost?* The same high bar can guard a person from prison, and guard a wrong from being ended."
+    },
+    {
+      "id": "setting",
+      "type": "text",
+      "title": "In your own group",
+      "body": "The same goes for your own groups. A band of four can wait until all agree. A school with 900 students can’t. If one “no” is enough to stop everything, the one who likes things *as they are* has the most power."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Nine of fifteen",
+      "problem": "The council of a (made-up) town has 15 members. For its basic rules, it needs two thirds. 9 members want to change one. Is this enough? What does the bar protect here?",
+      "work": [
+        "One third of 15 is 5. Two thirds are 10.",
+        "9 is more than half, but less than 10.",
+        "The bar protects basic rules from quick changes."
+      ],
+      "answer": "No, one vote is missing. The nine have to win over one more member, so they may have to change their text. That is what the bar is for. But if the old rule is unjust, six people can keep it alive."
+    },
+    {
+      "id": "try-bar",
+      "type": "check",
+      "title": "Is it enough?",
+      "item": {
+        "id": "bar-council",
+        "type": "choice",
+        "skills": ["social-studies.civics.weigh-procedures"],
+        "prompt": "In the Security Council, 13 members vote yes, one of the five with a veto votes no, and one does not vote. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It passes, since 13 is more than nine.",
+            "feedback": "Nine is not enough if there is a veto."
+          },
+          {
+            "id": "b",
+            "text": "They vote again until all agree.",
+            "feedback": "There is no such rule."
+          },
+          {
+            "id": "c",
+            "text": "It fails, because of the one veto."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What can one of the five do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two things must be true: at least nine say yes, and none of the five says no.",
+        "difficulty": 2.0,
+        "sources": ["council"]
+      },
+      "others": [
+        {
+          "id": "bar-senate",
+          "type": "numeric",
+          "skills": ["social-studies.civics.weigh-procedures"],
+          "prompt": "All 100 senators are there. How many votes does it take today to end a debate on a law?",
+          "image": {
+            "src": "media/bars-to-yes.svg",
+            "alt": "Table: what a yes needs. US Senate, to end a debate: 60 of 100. UN Security Council: 9 of 15, and no veto. Jury for a serious crime: all of them."
+          },
+          "answer": 60,
+          "unit": "votes",
+          "hints": [
+            {
+              "text": "Look at the table.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It takes three fifths of all senators. Until 1975, it took two thirds of those who voted.",
+          "difficulty": 1.55,
+          "sources": ["senate"],
+          "mistakes": [
+            {
+              "answer": 51,
+              "feedback": "This is more than half. Ending a debate takes more."
+            },
+            {
+              "answer": 67,
+              "feedback": "This would be two thirds, the older rule."
+            }
+          ]
+        },
+        {
+          "id": "bar-who-gains",
+          "type": "choice",
+          "skills": ["social-studies.civics.weigh-procedures"],
+          "prompt": "A (made-up) farm group decides everything only when *all* 20 members agree. The well is run by an old rule that favors three of them. What will most likely happen to this rule?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It stays, since each of the three can say no."
+            },
+            {
+              "id": "b",
+              "text": "It will be changed soon, since 17 are against it.",
+              "feedback": "One “no” is enough to stop them."
+            },
+            {
+              "id": "c",
+              "text": "It will end by itself, because it is old.",
+              "feedback": "Rules do not end by themselves."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who would have to say yes to the change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When all must agree, those who gain from the old rule can keep it.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-purpose",
+      "type": "check",
+      "title": "What is it for?",
+      "item": {
+        "id": "purpose-match",
+        "type": "match",
+        "skills": ["social-studies.civics.weigh-procedures"],
+        "prompt": "Match each question with the way of deciding that fits it best.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Is this person guilty of murder?",
+            "right": "All must agree."
+          },
+          {
+            "id": "p2",
+            "left": "Which song do we play first at the party?",
+            "right": "Most votes win."
+          },
+          {
+            "id": "p3",
+            "left": "Do we change the basic rules of our town?",
+            "right": "Two thirds must agree."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is the worst that can happen with a wrong yes in each case?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The more harm a wrong yes can do, the higher the bar.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "purpose-jury",
+          "type": "choice",
+          "skills": ["social-studies.civics.weigh-procedures"],
+          "prompt": "Why must *all* members of a jury agree on a serious crime?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes the trial shorter.",
+              "feedback": "It often makes it longer."
+            },
+            {
+              "id": "b",
+              "text": "A wrong “guilty” can ruin a life."
+            },
+            {
+              "id": "c",
+              "text": "Juries are smaller than parliaments.",
+              "feedback": "The size is not the reason."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would a wrong “guilty” do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The rule accepts a delay to avoid a terrible mistake.",
+          "difficulty": 1.55,
+          "sources": ["jury"]
+        },
+        {
+          "id": "purpose-filibuster",
+          "type": "choice",
+          "skills": ["social-studies.civics.weigh-procedures"],
+          "prompt": "Someone says: “The filibuster protects the smaller side, so it protects *minorities*.” What does the history of civil rights laws add to this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It backs this up without any exception.",
+              "feedback": "For decades, it was used against Black Americans."
+            },
+            {
+              "id": "b",
+              "text": "It has nothing to do with it.",
+              "feedback": "The Senate itself names these cases."
+            },
+            {
+              "id": "c",
+              "text": "The “smaller side” in the Senate was not always the weak one."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who gained from the delay, and who had to wait?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A small group of senators can be very powerful. They used the rule to keep rights from others.",
+          "difficulty": 2.45,
+          "sources": ["senate"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your answer",
+      "problem": "Should one country be able to stop fourteen others in the Security Council? Name a reason for each side, and then say what you think. Think first. Then open the answer and compare.",
+      "work": ["What was the veto meant to protect?", "Whom does it cost?"],
+      "answer": "One answer: “For it: if a powerful country is outvoted, it could leave, and then there would be no table to talk at. Against it: people in a war have to wait for help while one country says no. I would keep the council, but I would want a country to give its reasons in public when it uses the veto.”",
+      "sources": ["council"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You know how decisions are made. Next: what can people do when a promise is broken?"
+    }
+  ]
+}

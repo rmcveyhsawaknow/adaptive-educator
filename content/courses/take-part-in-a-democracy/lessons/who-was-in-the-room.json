@@ -1,0 +1,332 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-was-in-the-room",
+  "title": "Who was in the room?",
+  "summary": "Compare how people took part in different times and places.",
+  "skills": ["social-studies.civics.citizens-and-systems"],
+  "modalities": ["read", "watch"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-compare",
+        "type": "choice",
+        "skills": ["social-studies.civics.compare-governments"],
+        "prompt": "Two countries both hold elections. What else should you look at before you call both of them democracies?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how large they are",
+            "feedback": "Small and large countries can be democracies."
+          },
+          {
+            "id": "b",
+            "text": "which language they speak",
+            "feedback": "This does not matter here."
+          },
+          {
+            "id": "c",
+            "text": "whether other parties can win, and the press is free"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What makes a choice real?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An election with only one possible winner gives people no real choice.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "chart",
+      "type": "image",
+      "title": "A chart with a trap",
+      "image": {
+        "src": "media/turnout.svg",
+        "alt": "Bar chart: share of people of voting age who voted for president. 1876: 82%. 1924: 49%. 1960: 64%. 1996: 50%. 2020: 63%."
+      },
+      "body": "The chart shows **turnout**: which share of people of voting age voted for president. In 1876, it was very high. So was that the best year of American democracy?",
+      "sources": ["turnout"]
+    },
+    {
+      "id": "trap",
+      "type": "text",
+      "title": "Percent of whom?",
+      "body": "Look at who was *counted*. For the years before 1920, the numbers leave out women, since almost none of them could vote. In many states, Black men were kept from voting by law or by force, above all in the years after 1876. A high share of a *small circle* is not the same as a democracy for all.\n\nWhen women could vote in all states in 1920, the share fell at first. Many were new to it.",
+      "sources": ["turnout"]
+    },
+    {
+      "id": "change",
+      "type": "text",
+      "title": "How people take part",
+      "body": "People have also changed *how* they take part. Around 1900, parties marched through the streets with torches. Later came radio and TV, and today, much of it happens on a phone. In 2020, 63 of 100 people of voting age voted, the most since 1960. Still, more than one in three did not.",
+      "sources": ["turnout"]
+    },
+    {
+      "id": "athens",
+      "type": "text",
+      "title": "Athens",
+      "body": "Now go far back. In **Athens**, about 2,400 years ago, citizens met on a hill at least once a month. Anyone among them could speak, and they voted by raising their hands. A council of 500 was not elected. It was drawn *by lot*, like names from a hat. But only free men who were citizens could take part. Women, enslaved people and people from elsewhere were shut out. They were most of those who lived there.",
+      "sources": ["athens"]
+    },
+    {
+      "id": "swiss",
+      "type": "text",
+      "title": "Switzerland",
+      "body": "And today? In **Switzerland**, people vote on questions about four times a year. If 50,000 voters sign within 100 days, a new law has to go to a vote. For a change to the constitution, it takes 100,000 signatures. On average, a little over 40 percent vote.",
+      "sources": ["swiss"]
+    },
+    {
+      "id": "women",
+      "type": "text",
+      "title": "Who votes on who may vote?",
+      "body": "But a vote by “the people” can also keep people *out*. In 1959, Swiss men were asked if women should have the vote. 67 percent said no. Women got it in the whole nation only in 1971. In one small part of the country, the men still said no after that. In 1990, the highest court ended it.",
+      "sources": ["swiss-women"]
+    },
+    {
+      "id": "systems",
+      "type": "image",
+      "title": "Four questions",
+      "image": {
+        "src": "media/three-systems.svg",
+        "alt": "Table. Athens: those who come decide, most people were shut out, each month. Switzerland: voters decide, women shut out until 1971, 4 times a year."
+      },
+      "body": "So judge a system by more than one question: *Who decides? Who is shut out? How often? And do people really use their say?*",
+      "sources": ["athens", "swiss", "swiss-women"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "The larger percent",
+      "problem": "(Made-up) Country A: 90 percent vote, but only people who own land may do so, and this is one person in ten. Country B: 50 percent vote, and all adults may. Of 1,000 adults, how many vote in each?",
+      "work": [
+        "Country A: 1 in 10 of 1,000 is 100. 90 percent of 100 is 90.",
+        "Country B: 50 percent of 1,000 is 500."
+      ],
+      "answer": "In A, 90 people decide for 1,000. In B, 500 do. The higher percent hides the smaller circle."
+    },
+    {
+      "id": "try-percent",
+      "type": "check",
+      "title": "Percent of whom?",
+      "item": {
+        "id": "percent-count",
+        "type": "numeric",
+        "skills": ["social-studies.civics.citizens-and-systems"],
+        "prompt": "In a made-up town with 2,000 adults, only the 500 taxpayers may vote. 80 percent of *these* vote. How many people vote?",
+        "answer": 400,
+        "unit": "people",
+        "hints": [
+          {
+            "text": "Take 80 percent of those who may vote.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "80 percent of 500 is 400. That is 400 of 2,000 adults, or 1 in 5.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 80,
+            "feedback": "This is the percent. Ask first how many may vote."
+          },
+          {
+            "answer": 1600,
+            "feedback": "You took 80 percent of all adults."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "percent-1876",
+          "type": "choice",
+          "skills": ["social-studies.civics.citizens-and-systems"],
+          "prompt": "Why is the high bar for 1876 no sign that nearly *everyone* had a say?",
+          "image": {
+            "src": "media/turnout.svg",
+            "alt": "Bar chart: share of people of voting age who voted for president. 1876: 82%. 1924: 49%. 1960: 64%. 1996: 50%. 2020: 63%."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Women were not counted, since they could not vote."
+            },
+            {
+              "id": "b",
+              "text": "The chart shows only one state, and not the whole country.",
+              "feedback": "It shows the whole country."
+            },
+            {
+              "id": "c",
+              "text": "There was no election in 1876.",
+              "feedback": "There was one."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who was not allowed to vote in 1876?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is a high share of a small circle.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "percent-1920",
+          "type": "choice",
+          "skills": ["social-studies.civics.citizens-and-systems"],
+          "prompt": "A (made-up) country gives the vote to people from age 16. The next year, turnout falls from 70 to 66 percent. What is the most careful reading?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Fewer people voted than before.",
+              "feedback": "You do not know. More people may vote now."
+            },
+            {
+              "id": "b",
+              "text": "The circle grew, and the new voters may vote less often."
+            },
+            {
+              "id": "c",
+              "text": "The change was a mistake, since the number fell.",
+              "feedback": "Turnout alone does not show this."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happened to the number of people who may vote?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If the circle grows, the percent can fall while *more* people vote.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-system",
+      "type": "check",
+      "title": "Judge a system",
+      "item": {
+        "id": "system-women",
+        "type": "choice",
+        "skills": ["social-studies.civics.citizens-and-systems"],
+        "prompt": "What does the Swiss vote of 1959 show about direct democracy?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It never works.",
+            "feedback": "It works well for many questions."
+          },
+          {
+            "id": "b",
+            "text": "It is the same as a democracy with a parliament.",
+            "feedback": "Here, the voters answer the question themselves."
+          },
+          {
+            "id": "c",
+            "text": "Those who can vote may keep others out."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who was asked in 1959?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only men could vote on whether women could vote. In the end, it took a new vote and a court.",
+        "difficulty": 2.0,
+        "sources": ["swiss-women"]
+      },
+      "others": [
+        {
+          "id": "system-lot",
+          "type": "choice",
+          "skills": ["social-studies.civics.citizens-and-systems"],
+          "prompt": "How did Athens choose its council of 500?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The richest families named it.",
+              "feedback": "It was not done like this."
+            },
+            {
+              "id": "b",
+              "text": "It drew the names by lot."
+            },
+            {
+              "id": "c",
+              "text": "A king picked its members.",
+              "feedback": "Athens had no king at that time."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of names in a hat.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Chance gives everyone in the circle the same odds. But the circle left out most people.",
+          "difficulty": 1.55,
+          "sources": ["athens"]
+        },
+        {
+          "id": "system-fit",
+          "type": "choice",
+          "skills": ["social-studies.civics.citizens-and-systems"],
+          "prompt": "A (made-up) country wants people to have a direct say, but it fears that they get tired of voting. Which Swiss number should it look at first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "turnout of a little over 40 percent"
+            },
+            {
+              "id": "b",
+              "text": "100,000 signatures for a change to the constitution",
+              "feedback": "This shows how a vote gets started."
+            },
+            {
+              "id": "c",
+              "text": "100 days to collect the signatures",
+              "feedback": "This shows how much time people have."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which number shows how many people take part?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With votes four times a year, many people stay at home on a given day. Some choose which questions matter to them.",
+          "difficulty": 2.45,
+          "sources": ["swiss"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your answer",
+      "problem": "Which of the systems in this lesson gave people the best say? Choose *two* questions by which you judge, and use them on two systems. Think first. Then open the answer and compare.",
+      "work": ["Who decides?", "Who is shut out?", "How often can people decide?"],
+      "answer": "One answer: “I judge by who is shut out and by how often people decide. Athens let citizens decide each month, but it shut out women and enslaved people, so most had no say. Switzerland today lets all adult citizens decide about four times a year. It shuts out fewer people, so I find it better. But for most of its history, it left out women.”",
+      "sources": ["athens", "swiss", "swiss-women"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: a meeting where everyone wants something else."
+    }
+  ]
+}

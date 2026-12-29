@@ -1,0 +1,854 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "democracy-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Twenty-four questions about governments, voices, votes, laws and arguments.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "levels",
+      "title": "Who may do what",
+      "domains": ["social-studies.civics.who-may-do-what"],
+      "floor": 0.15
+    },
+    {
+      "id": "systems",
+      "title": "Citizens and systems",
+      "domains": ["social-studies.civics.citizens-and-systems"],
+      "floor": 0.15
+    },
+    {
+      "id": "talk",
+      "title": "Talk across lines",
+      "domains": ["social-studies.civics.talk-across-lines"],
+      "floor": 0.15
+    },
+    {
+      "id": "procedures",
+      "title": "Ways to decide",
+      "domains": ["social-studies.civics.weigh-procedures"],
+      "floor": 0.15
+    },
+    {
+      "id": "laws",
+      "title": "Use and challenge laws",
+      "domains": ["social-studies.civics.use-and-challenge-laws"],
+      "floor": 0.15
+    },
+    {
+      "id": "argue",
+      "title": "Argue in public",
+      "domains": ["social-studies.inquiry.argue-in-public"],
+      "floor": 0.15
+    }
+  ],
+  "items": [
+    {
+      "id": "check-dog-park",
+      "type": "choice",
+      "skills": ["social-studies.civics.who-may-do-what"],
+      "prompt": "A (made-up) family wants a place in town where dogs may run free. Whom should it ask first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Congress",
+          "feedback": "It makes laws for the whole nation."
+        },
+        {
+          "id": "b",
+          "text": "the town council"
+        },
+        {
+          "id": "c",
+          "text": "the United Nations",
+          "feedback": "It has nothing to do with dogs in a park."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who takes care of the parks?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The park belongs to the town.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-tribe-air",
+      "type": "choice",
+      "skills": ["social-studies.civics.who-may-do-what"],
+      "prompt": "A (made-up) factory stands just outside the land of a tribal nation, and its smoke drifts over. The tribe sets limits for the air on its land. Someone says: “A tribe can’t do that. Only states can.” What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tribes govern themselves, and some laws let them set such limits."
+        },
+        {
+          "id": "b",
+          "text": "That is right, because a tribe is only a part of the state around it.",
+          "feedback": "A tribal nation is not a part of a state’s government."
+        },
+        {
+          "id": "c",
+          "text": "That is right, but the tribe can buy the factory.",
+          "feedback": "This does not answer the question."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What did Isleta do with its river?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For water, Congress said in 1987 that tribes can be treated like states. It has done the same for air.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-levels",
+      "type": "match",
+      "skills": ["social-studies.civics.who-may-do-what"],
+      "prompt": "Match each job with the government that does it. (The cases are made up.)",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "sign an agreement with Mexico about a shared river",
+          "right": "the nation"
+        },
+        {
+          "id": "p2",
+          "left": "decide on which days the trash is picked up",
+          "right": "the city"
+        },
+        {
+          "id": "p3",
+          "left": "see that all water works in Ohio keep the limits",
+          "right": "the state"
+        }
+      ],
+      "hints": [
+        {
+          "text": "How many people does each job touch?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The larger the reach of the job, the higher the level.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-sea-treaty",
+      "type": "choice",
+      "skills": ["social-studies.civics.who-may-do-what"],
+      "prompt": "Eight (made-up) countries promise to catch less tuna. The treaty has clear numbers, but no one counts the fish. After five years, there are fewer tuna than before. What was most likely missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a longer list of reasons at the start of it",
+          "feedback": "Reasons do not catch cheaters."
+        },
+        {
+          "id": "b",
+          "text": "a law of the largest country",
+          "feedback": "It would bind only this country."
+        },
+        {
+          "id": "c",
+          "text": "a body that all trust to check the catch"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did the treaty of 1909 set up besides the rule?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If nobody checks, each country fears that the others cheat, and catches more itself.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-lot",
+      "type": "choice",
+      "skills": ["social-studies.civics.citizens-and-systems"],
+      "prompt": "A (made-up) city draws 50 people by lot to give advice on its buses. What is a strength of this way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "People who never run for office get a say, too."
+        },
+        {
+          "id": "b",
+          "text": "The 50 people are all experts on buses.",
+          "feedback": "They are drawn by chance."
+        },
+        {
+          "id": "c",
+          "text": "Everyone who lives in the city takes part in it.",
+          "feedback": "Only 50 people do."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who could be drawn?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Chance does not ask for money or a famous name.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-circle",
+      "type": "numeric",
+      "skills": ["social-studies.civics.citizens-and-systems"],
+      "prompt": "In a made-up country of 1,000 adults, only the 300 who went to school may vote. 60 percent of these vote. How many people vote?",
+      "answer": 180,
+      "unit": "people",
+      "hints": [
+        {
+          "text": "Take 60 percent of those who may vote.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60 percent of 300 is 180. That is fewer than 1 in 5 adults.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 60,
+          "feedback": "This is the percent. How many people is it?"
+        },
+        {
+          "answer": 600,
+          "feedback": "This is 60 percent of all adults. Only some of them may vote."
+        }
+      ]
+    },
+    {
+      "id": "check-turnout-claim",
+      "type": "choice",
+      "skills": ["social-studies.civics.citizens-and-systems"],
+      "prompt": "Someone says: “In 1876, 82 percent voted. So people cared more about democracy than today.” What is the best answer?",
+      "image": {
+        "src": "media/turnout.svg",
+        "alt": "Bar chart: share of people of voting age who voted for president. 1876: 82%. 1924: 49%. 1960: 64%. 1996: 50%. 2020: 63%."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "That is right, since the number is higher.",
+          "feedback": "Look at who was counted."
+        },
+        {
+          "id": "b",
+          "text": "The number must be false, because no one counted in 1876.",
+          "feedback": "It is not false, but it needs to be read with care."
+        },
+        {
+          "id": "c",
+          "text": "82 percent of whom? Women were not even counted."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who could vote in 1876, and who can today?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Before you compare two shares, check that the circles are the same.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-which-idea",
+      "type": "choice",
+      "skills": ["social-studies.civics.citizens-and-systems"],
+      "prompt": "In a (made-up) country, a law on farms comes out of talks among farm unions, stores and nature groups. Parliament only signs it. People who pick fruit for a few weeks each year were not at the table. Which idea of democracy is at work, and what is its weak spot here?",
+      "options": [
+        {
+          "id": "a",
+          "text": "participatory democracy; it takes too long",
+          "feedback": "Not everyone took part, only groups."
+        },
+        {
+          "id": "b",
+          "text": "pluralism; people without a group are left out"
+        },
+        {
+          "id": "c",
+          "text": "rule by lot; chance chose the wrong people",
+          "feedback": "Nobody was drawn by lot."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who made the deal, and who was missing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Groups make the deal. Those who pick fruit have no group that speaks for them.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-coach",
+      "type": "choice",
+      "skills": ["social-studies.civics.talk-across-lines"],
+      "prompt": "A coach chooses players for a team. Her daughter wants to be on it. What should the coach do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take her daughter, and tell no one.",
+          "feedback": "The others would lose their trust."
+        },
+        {
+          "id": "b",
+          "text": "Close the team to all daughters.",
+          "feedback": "This would be unfair to the daughter."
+        },
+        {
+          "id": "c",
+          "text": "Say it openly, and let someone else judge her daughter."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would the other parents want to know?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "This way, everyone can trust the choice.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-say-back",
+      "type": "choice",
+      "skills": ["social-studies.civics.talk-across-lines"],
+      "prompt": "In a (made-up) meeting, Sam says: “Your bike lane will kill my store.” Which answer builds on what Sam has said?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“You fear that customers can’t park. Could we keep ten spaces?”"
+        },
+        {
+          "id": "b",
+          "text": "“Studies from many other cities show that you are wrong about this.”",
+          "feedback": "Even if they do, Sam will not feel heard."
+        },
+        {
+          "id": "c",
+          "text": "“Then your store was not very good.”",
+          "feedback": "This attacks Sam."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which answer shows that someone has listened?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names the need below the words, and it looks for a way that meets both.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-few-rights",
+      "type": "choice",
+      "skills": ["social-studies.civics.talk-across-lines"],
+      "prompt": "A (made-up) town votes 900 to 100 that the 100 people of one faith may not build a place of worship. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The vote counts, since it was not close.",
+          "feedback": "Rights do not depend on numbers."
+        },
+        {
+          "id": "b",
+          "text": "The vote was free, but it may not take away this right."
+        },
+        {
+          "id": "c",
+          "text": "The vote does not count, because too few people came to it.",
+          "feedback": "How many came is not the problem."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What may a majority never vote away?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Freedom of religion belongs to each person. A court could strike this down.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-veil-tax",
+      "type": "choice",
+      "skills": ["social-studies.civics.talk-across-lines"],
+      "prompt": "A (made-up) village splits the cost of a new well. Rule 1: every home pays the same. Rule 2: homes with more income pay more. Someone says: “Decide as if you did not know how rich you are.” What does this test do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It shows that rule 1 is always wrong.",
+          "feedback": "The test does not give one fixed answer."
+        },
+        {
+          "id": "b",
+          "text": "It makes sure that everybody will agree.",
+          "feedback": "People can still disagree behind the “veil.”"
+        },
+        {
+          "id": "c",
+          "text": "It keeps your own wallet from deciding for you."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you *not* know in this test?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You have to look for reasons that hold for any villager, and not only for you.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-rule-task",
+      "type": "task",
+      "skills": ["social-studies.civics.weigh-procedures"],
+      "prompt": "A choir of 24 people wants to change its basic rules. Choose the way to decide, and set the bar.",
+      "explanation": "Basic rules need wide support, so two thirds fits. One third of 24 is 8, and two thirds are 16.",
+      "difficulty": 2.0,
+      "points": 1,
+      "goal": "The choir has 24 members. Its book of rules says: “To change a *basic* rule, two thirds of all members must agree.” The question is: *Who may vote in the choir?* This is a basic rule. Put the card with the way that fits on the chart “Our way.” Then set the number line to the smallest number of votes that is enough, and press Check.",
+      "materials": [
+        {
+          "id": "t-way",
+          "name": "Chart “Our way”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-half",
+          "name": "Card “More than half of those who come tonight”",
+          "equipment": "card"
+        },
+        {
+          "id": "t-thirds",
+          "name": "Card “Two thirds of all members”",
+          "equipment": "card"
+        },
+        {
+          "id": "t-leader",
+          "name": "Card “The leader of the choir decides”",
+          "equipment": "card"
+        },
+        {
+          "id": "t-line",
+          "name": "Number line for the choir",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 24,
+            "step": 1,
+            "label-every": 3
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "decide",
+          "title": "Decide how",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-card",
+              "instruction": "Put the way that fits on the chart.",
+              "action": "place",
+              "target": "t-thirds",
+              "to": "t-way",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Is this a basic rule? What does the book of rules say?",
+              "find": true
+            },
+            {
+              "id": "t-votes",
+              "instruction": "Set the number line to the smallest number of votes that is enough.",
+              "action": "set",
+              "target": "t-line",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 16
+              },
+              "feedback": "One third of 24 is 8.",
+              "stays": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-runoff-names",
+      "type": "numeric",
+      "skills": ["social-studies.civics.weigh-procedures"],
+      "prompt": "60 people in a made-up street vote on its new name. They count by instant runoff. Oak has the fewest first choices, so it is out. How many votes does Pine have then?",
+      "image": {
+        "src": "media/test-ballots.svg",
+        "alt": "Made-up ballots for a new street name. 26 voters: Elm, Oak, Pine. 20 voters: Pine, Oak, Elm. 14 voters: Oak, Pine, Elm."
+      },
+      "answer": 34,
+      "unit": "votes",
+      "hints": [
+        {
+          "text": "What is the second choice of the 14 Oak voters?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "14 ballots move from Oak to Pine: 20 + 14 = 34. This is more than half of 60.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 26,
+          "feedback": "Elm keeps its 26. The question is about Pine."
+        },
+        {
+          "answer": 20,
+          "feedback": "These are only the first choices for Pine."
+        },
+        {
+          "answer": 14,
+          "feedback": "These are the ballots that move. Add them."
+        }
+      ]
+    },
+    {
+      "id": "check-late-rule",
+      "type": "choice",
+      "skills": ["social-studies.civics.weigh-procedures"],
+      "prompt": "After a (made-up) vote, the losing side says: “Let us count it in another way.” Why is this unfair?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Counting twice is against the law.",
+          "feedback": "You may count twice in the same way."
+        },
+        {
+          "id": "b",
+          "text": "There is only one way in which votes can be counted.",
+          "feedback": "There are several."
+        },
+        {
+          "id": "c",
+          "text": "They already know which way helps them."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do they know now that they did not know before?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The way has to be fixed while nobody knows whom it will help.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-all-agree",
+      "type": "choice",
+      "skills": ["social-studies.civics.weigh-procedures"],
+      "prompt": "Twelve (made-up) countries around a sea decide only if *all* agree. Eleven want to stop dumping waste. One earns money with it. Which change would help, and what would it cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Two thirds is enough; then a country can be bound against its will."
+        },
+        {
+          "id": "b",
+          "text": "Let the largest country decide; then no one has to talk.",
+          "feedback": "The others would hardly accept this."
+        },
+        {
+          "id": "c",
+          "text": "Keep the rule; then the waste stops by itself.",
+          "feedback": "The one country can go on saying no."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would let eleven countries act, and what would the last one lose?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A lower bar lets the group act. The price is that each country gives up its power to say no. Some may leave.",
+      "difficulty": 2.45
+    },
+    {
+      "id": "check-old-promise",
+      "type": "choice",
+      "skills": ["social-studies.civics.use-and-challenge-laws"],
+      "prompt": "A (made-up) city promised in a contract of 1950 to keep a beach open for all. Now it sells the beach. What is the best tool for the swimmers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a new swimming club for all ages",
+          "feedback": "A club alone does not open the beach."
+        },
+        {
+          "id": "b",
+          "text": "the old contract, in a court"
+        },
+        {
+          "id": "c",
+          "text": "a poem about the sea",
+          "feedback": "It may move people, but it binds no one."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What binds the city?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They use a promise that binds the city, as the tribes did with their treaty.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-effective",
+      "type": "multi",
+      "skills": ["social-studies.civics.use-and-challenge-laws"],
+      "prompt": "A (made-up) neighborhood fights against bad air from a plant. Which steps make it more likely that officials will act? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Neighbors measure the air each day and print the numbers."
+        },
+        {
+          "id": "b",
+          "text": "They shout at the workers of the plant.",
+          "feedback": "The workers do not set the rules."
+        },
+        {
+          "id": "c",
+          "text": "They find out which office has to enforce the limit."
+        },
+        {
+          "id": "d",
+          "text": "They ask a newspaper to follow the case."
+        },
+        {
+          "id": "e",
+          "text": "They wait until someone else notices.",
+          "feedback": "In Flint, this would have meant more harm."
+        }
+      ],
+      "answers": ["a", "c", "d"],
+      "hints": [
+        {
+          "text": "What helped the people of Flint?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Numbers, the right office and the public eye worked together in Flint, too.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-lens-heat",
+      "type": "choice",
+      "skills": ["social-studies.civics.use-and-challenge-laws"],
+      "prompt": "In a (made-up) city, more people fall ill from heat in one district than in all others. Which *two* lenses together explain most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the names of the streets, and the flag of the city",
+          "feedback": "They do not explain an illness."
+        },
+        {
+          "id": "b",
+          "text": "nature (few trees), and money (no one can pay for cooling)"
+        },
+        {
+          "id": "c",
+          "text": "sports (the local team), and music (the local band)",
+          "feedback": "These have nothing to do with heat."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Why is it hot there, and why does it hurt people?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One lens shows why it is hotter there. The other one shows why people can’t protect themselves.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-court-paper",
+      "type": "choice",
+      "skills": ["social-studies.civics.use-and-challenge-laws"],
+      "prompt": "A court orders a (made-up) state to give schools in poor towns more money. Three years later, little has changed. What does the story of the salmon rivers tell you about this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Courts are of no use, so do not go there.",
+          "feedback": "The ruling on the fish changed much in the end."
+        },
+        {
+          "id": "b",
+          "text": "A ruling is carried out in full on the very day on which it is made.",
+          "feedback": "It took about ten years."
+        },
+        {
+          "id": "c",
+          "text": "A ruling needs people who keep pushing until it is carried out."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How long did it take after 1974?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A ruling gives a right. A plan, people and time have to make it real.",
+      "difficulty": 2.45,
+      "sources": ["boldt"]
+    },
+    {
+      "id": "check-claim-exact",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.argue-in-public"],
+      "prompt": "Which claim could a council vote on *tonight*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Put a light at the corner of Elm and First by June.”"
+        },
+        {
+          "id": "b",
+          "text": "“Our streets should be nicer and safer for all of us here.”",
+          "feedback": "What should be done, and where?"
+        },
+        {
+          "id": "c",
+          "text": "“People drive like crazy.”",
+          "feedback": "This is a complaint, not a claim."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one tells the council exactly what to do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says what, where and by when.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-one-source",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.argue-in-public"],
+      "prompt": "For a (made-up) speech on noise at night, you have a survey by the people who complain. What would make your argument stronger?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the same survey, printed in color",
+          "feedback": "It is still the same source."
+        },
+        {
+          "id": "b",
+          "text": "a second speech by the same people a week later",
+          "feedback": "It adds no new evidence."
+        },
+        {
+          "id": "c",
+          "text": "measurements by the city on the same nights"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one comes from someone else?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A second source that does not depend on the first one makes the evidence stronger.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-honest-gap",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.argue-in-public"],
+      "prompt": "You explain why fish died in a (made-up) lake: “It was hot, and warm water holds less oxygen.” You did *not* test for poison. What should you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "nothing, so that people do not worry",
+          "feedback": "If it comes out later, they will not trust you."
+        },
+        {
+          "id": "b",
+          "text": "“We have not tested for poison yet, so we can’t rule it out.”"
+        },
+        {
+          "id": "c",
+          "text": "“It was surely not poison.”",
+          "feedback": "You do not know this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you not know yet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An honest explanation says what it has not checked.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-counter-best",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.argue-in-public"],
+      "prompt": "You argue for free buses in a (made-up) city. Which counterclaim should you face, because it is the *strongest*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Buses are ugly.”",
+          "feedback": "This is a matter of taste, and easy to answer."
+        },
+        {
+          "id": "b",
+          "text": "“Without fares, there will be less money for more trips.”"
+        },
+        {
+          "id": "c",
+          "text": "“My uncle does not like buses.”",
+          "feedback": "One person’s taste says little."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one could make your own plan fail?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It could be true, and it would hurt the very people you want to help. If you have an answer to it, your case is strong.",
+      "difficulty": 2.45
+    }
+  ]
+}

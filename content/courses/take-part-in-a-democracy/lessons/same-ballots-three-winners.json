@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "same-ballots-three-winners",
+  "title": "Same ballots, three winners",
+  "summary": "Count the same votes in three ways, and choose a way that fits.",
+  "skills": ["social-studies.civics.weigh-procedures"],
+  "modalities": ["read", "watch"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-majority",
+        "type": "choice",
+        "skills": ["social-studies.civics.talk-and-decide"],
+        "prompt": "What does a *majority* mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the largest group, however small it is",
+            "feedback": "This is a *plurality*."
+          },
+          {
+            "id": "b",
+            "text": "everyone",
+            "feedback": "This would be “unanimous.”"
+          },
+          {
+            "id": "c",
+            "text": "more than half"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many is it out of 100?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Of 100 votes, a majority is at least 51.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One hundred ballots",
+      "body": "Alder Falls has saved some money and wants to build *one* thing: a pool, a park or a library. (The town and its numbers are made up.) 100 people vote. Each one writes down a first, a second and a third choice."
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Who wins?",
+      "image": {
+        "src": "media/ballots.svg",
+        "alt": "Made-up ballots. 40 voters: pool, library, park. 35 voters: park, library, pool. 25 voters: library, park, pool."
+      },
+      "body": "Read the first row like this: 40 voters like the pool best, the library second and the park least. Who wins? *It depends on the way you count.*"
+    },
+    {
+      "id": "plurality",
+      "type": "text",
+      "title": "Way one: the most votes",
+      "body": "**First way: most first choices win.** The pool has 40, the park 35, the library 25. The *pool* wins. This is fast and simple. Most elections in the United States work like this. But look again: 60 of 100 voters like the pool *least*."
+    },
+    {
+      "id": "runoff",
+      "type": "text",
+      "title": "Way two: the last one is out",
+      "body": "**Second way: instant runoff.** Nobody has more than half. So the last one, the library, is out. Its 25 ballots go to their second choice, the park. Now the park has 35 + 25 = 60, and the pool has 40. The *park* wins. Voters in Maine and Alaska count this way in some elections. It is also called ranked-choice voting.",
+      "sources": ["runoff"]
+    },
+    {
+      "id": "pairs",
+      "type": "text",
+      "title": "Way three: in pairs",
+      "body": "**Third way: one against one.** Library against pool: 60 voters like the library more. Library against park: the 40 pool voters and the 25 library voters like the library more, so 65 to 35. The *library* beats each of the others!"
+    },
+    {
+      "id": "no-perfect",
+      "type": "text",
+      "title": "Choose the rule first",
+      "body": "Same people, same wishes, three winners. No one has cheated. Mathematicians have shown that *no* way of counting is perfect when there are three or more choices. So choose the way *before* the vote, and not after you have seen the numbers. If you change the rule later, you are choosing the winner."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Count it twice",
+      "problem": "A club has 30 members. First choices: hiking 13, movies 10, chess 7. The chess fans all like movies second. Who wins by the most votes, and who wins by instant runoff?",
+      "work": [
+        "Most votes: hiking, with 13.",
+        "Runoff: chess is out. Its 7 votes go to movies: 10 + 7 = 17.",
+        "17 is more than half of 30."
+      ],
+      "answer": "Hiking wins by the first way, and movies by the second one. In the second way, 17 of 30 prefer the winner to the other finalist."
+    },
+    {
+      "id": "try-count",
+      "type": "check",
+      "title": "Count the ballots",
+      "item": {
+        "id": "count-park",
+        "type": "numeric",
+        "skills": ["social-studies.civics.weigh-procedures"],
+        "prompt": "Look at the ballots. The library is out, and its votes move to the second choice. How many votes does the park have now?",
+        "image": {
+          "src": "media/ballots.svg",
+          "alt": "Made-up ballots. 40 voters: pool, library, park. 35 voters: park, library, pool. 25 voters: library, park, pool."
+        },
+        "answer": 60,
+        "unit": "votes",
+        "hints": [
+          {
+            "text": "Which place is second for the 25 library voters?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "35 + 25 = 60. This is more than half of 100.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 35,
+            "feedback": "These are only the first choices for the park."
+          },
+          {
+            "answer": 25,
+            "feedback": "These are the ballots that move. Add them to the park."
+          },
+          {
+            "answer": 100,
+            "feedback": "The pool keeps its 40."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "count-first",
+          "type": "choice",
+          "skills": ["social-studies.civics.weigh-procedures"],
+          "prompt": "Which way of counting looks *only* at the first choices?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the most votes win"
+            },
+            {
+              "id": "b",
+              "text": "instant runoff",
+              "feedback": "It also uses second choices."
+            },
+            {
+              "id": "c",
+              "text": "one against one, for each pair",
+              "feedback": "It uses the whole order."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one could you do with a show of hands?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is fast, but it does not see that many voters may like the winner least.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "count-why",
+          "type": "choice",
+          "skills": ["social-studies.civics.weigh-procedures"],
+          "prompt": "In a (made-up) vote, plan A gets 45 votes, and plans B and C, which are almost the same, get 30 and 25. Plan A wins. Why would many people feel cheated?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Somebody must have counted the votes wrong.",
+              "feedback": "The count can be right."
+            },
+            {
+              "id": "b",
+              "text": "B and C split the votes of 55 people."
+            },
+            {
+              "id": "c",
+              "text": "A plan with 45 votes can never win.",
+              "feedback": "With “the most votes win,” it can."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many people did *not* choose A?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "55 people wanted something like B or C. With an instant runoff, their votes would have come together.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Choose the way",
+      "item": {
+        "id": "choose-when",
+        "type": "choice",
+        "skills": ["social-studies.civics.weigh-procedures"],
+        "prompt": "When should a group decide *how* it counts?",
+        "options": [
+          {
+            "id": "a",
+            "text": "after the first count, if the result is close",
+            "feedback": "Then the rule decides who wins."
+          },
+          {
+            "id": "b",
+            "text": "before anyone votes"
+          },
+          {
+            "id": "c",
+            "text": "only if someone complains",
+            "feedback": "Then it is too late."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "When does nobody know yet whom the rule helps?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A rule that is fixed first is fair to all sides, since no one knows whom it helps.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "choose-fast",
+          "type": "choice",
+          "skills": ["social-studies.civics.weigh-procedures"],
+          "prompt": "Your team chooses between two colors for its shirts. Which way fits best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "three rounds of talks with a group of experts",
+              "feedback": "This is too much for a color."
+            },
+            {
+              "id": "b",
+              "text": "a new law",
+              "feedback": "A team does not need a law for this."
+            },
+            {
+              "id": "c",
+              "text": "a show of hands, and the most votes win"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many choices are there? How much depends on it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With two choices, one of them always gets at least half of the votes. And not much depends on it.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "choose-goal",
+          "type": "choice",
+          "skills": ["social-studies.civics.weigh-procedures"],
+          "prompt": "A town wants a mayor whom *many* people can live with, and not only one group. There are five candidates. Which way fits this goal best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "instant runoff, since second choices count, too"
+            },
+            {
+              "id": "b",
+              "text": "most first choices win, since it is quick and easy to count",
+              "feedback": "Then someone with 25 percent could win."
+            },
+            {
+              "id": "c",
+              "text": "draw a name from a hat, since chance is fair",
+              "feedback": "Chance does not look at what people can live with."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "In which way does it help to be the second choice of many?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "To win, a candidate also needs second choices from other groups.",
+          "difficulty": 2.45,
+          "sources": ["runoff"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your answer",
+      "problem": "Your class can go on one trip, and there are four ideas. Choose a way to decide, and say what it is good at and where it is weak. Think first. Then open the answer and compare.",
+      "work": ["Is there time?", "Is there an idea that many people would hate?"],
+      "answer": "One answer: “We rank all four ideas and count with an instant runoff. This way, no trip can win that more than half like less than the other finalist. The weak spot is that it takes longer, and some may not understand the count. So we explain it before we vote.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Sometimes, half is not enough, or one “no” stops everything. Who makes such rules, and why?"
+    }
+  ]
+}
