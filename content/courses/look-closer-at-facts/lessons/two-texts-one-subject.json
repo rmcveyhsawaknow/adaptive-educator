@@ -43,7 +43,7 @@
           }
         ],
         "explanation": "It names a problem that a bell could solve.",
-        "difficulty": 0
+        "difficulty": -0.6
       }
     },
     {
@@ -56,7 +56,7 @@
       "id": "letter",
       "type": "text",
       "title": "Abbie’s letter",
-      "body": "Abbie told a friend about the storm in a letter. Here are some of her own words.\n\n“… seizing a basket, I ran out a few yards after the rollers had passed …” So she got to the hens, “with the water knee deep”, and “rescued all but one”. About the lamps, she wrote: “Though at times greatly exhausted by my labors, not once did the lights fail.”\n\n**Rollers** are long, heavy waves. **Exhausted** means very tired. **Labors** are hard work.",
+      "body": "Abbie told a friend about the storm in a letter. Here are some of her own words.\n\n“… seizing a basket, I ran out a few yards after the rollers had passed …” So she got to the hens, “with the water knee deep”, and “rescued all but one”. About the lamps, she wrote: “Though at times greatly exhausted by my labors, not once did the lights fail.”\n\n“Rollers” are long, heavy waves. “Exhausted” means very tired. “Labors” are hard work.",
       "sources": ["lhf-matinicus"]
     },
     {
@@ -88,7 +88,7 @@
       "id": "fast",
       "type": "text",
       "title": "A quick answer",
-      "body": "Sometimes you need just one fact, fast. Do not read all from the start. Which text is likely to have it? Look at the headings, at the pictures and maps, and at the key words. The way from the rock to the mainland? A map tells you faster than a letter."
+      "body": "Sometimes you need just one fact, fast. Do not read all from the start. Which text is likely to have it? Look at the headings, at the pictures and maps, and at the key words. How far is it from the rock to the mainland? A map tells you faster than a letter."
     },
     {
       "id": "try-two",
@@ -123,7 +123,7 @@
           }
         ],
         "explanation": "The letter says “not once did the lights fail”. The other text says that they “had not gone out once”.",
-        "difficulty": 0,
+        "difficulty": -0.6,
         "sources": ["uslhs-burgess", "nehs-burgess", "lhf-matinicus"]
       },
       "others": [
@@ -156,7 +156,7 @@
             }
           ],
           "explanation": "The writer was there and tells what happened: “I carried my cat”.",
-          "difficulty": -0.5
+          "difficulty": -1.1
         },
         {
           "id": "join-facts",
@@ -187,7 +187,38 @@
             }
           ],
           "explanation": "“Owls hunt at night” is from text 1, and “mice come out when it is dark” is from text 2. Together they give a new idea.",
-          "difficulty": 0.5
+          "difficulty": -0.1
+        },
+        {
+          "id": "find-fast",
+          "type": "choice",
+          "skills": ["ela.informational.combine-texts"],
+          "prompt": "You have three pages. Page 1, **Lamps**: “The lamps burn oil.” Page 2, **The island**: “The rock is far from the coast.” Page 3, **Keepers**: “Three keepers live here.” How many keepers are there, and where did you find it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One, on page 1",
+              "feedback": "What is page 1 about?"
+            },
+            {
+              "id": "b",
+              "text": "Two, on page 2",
+              "feedback": "What is page 2 about?"
+            },
+            {
+              "id": "c",
+              "text": "Three, on page 3"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which heading fits the question?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The heading “Keepers” leads you there. You do not have to read the other pages.",
+          "difficulty": -0.6
         }
       ]
     },
