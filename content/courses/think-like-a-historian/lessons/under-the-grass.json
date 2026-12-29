@@ -1,0 +1,337 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "under-the-grass",
+  "title": "Under the grass",
+  "summary": "Cut a piece of prairie open, and see what a plow of the 1920s did to it.",
+  "skills": ["social-studies.history.change-over-time", "social-studies.history.weigh-causes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "place": {
+    "variant": "dust-bowl",
+    "bay": "plains"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-continuity",
+        "type": "choice",
+        "skills": ["social-studies.history.change-over-time"],
+        "prompt": "Which of these went on as before when farmers came to the southern Plains?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the grass on most of the land",
+            "feedback": "What did the plow do?"
+          },
+          {
+            "id": "b",
+            "text": "strong wind and little rain"
+          },
+          {
+            "id": "c",
+            "text": "the work with tractors",
+            "feedback": "Were there tractors in 1870?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does nature do there each year?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Wind and dry years are part of this land.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A thing without words",
+      "body": "A thing can be a source, too. It has no words, but you can ask it questions. Here is a small model of a piece of prairie, with a plow of the 1920s. What does it tell you about dust?"
+    },
+    {
+      "id": "grass",
+      "type": "scene",
+      "title": "A net in the ground",
+      "cue": "focus",
+      "target": "disk-plow",
+      "model": "disk-plow",
+      "view": "cutaway",
+      "step": "prairie",
+      "body": "The front strip is gone. Look under the short grass. Buffalo grass is only four to six inches high, shorter than a pencil. Its thin, tough roots can go down four to six feet. Most of them are near the top. They hold the soil like a net. The soil with its roots is called *sod*.",
+      "sources": ["usda-grass"]
+    },
+    {
+      "id": "plow",
+      "type": "scene",
+      "title": "The plow comes",
+      "cue": "focus",
+      "target": "disk-plow",
+      "model": "disk-plow",
+      "view": "cutaway",
+      "step": "plow",
+      "body": "Now a tractor pulls the plow. Its round blades, the *disks*, roll through the ground. They cut the sod and turn it over. Look at the strip behind the plow. Its net of roots is gone.",
+      "sources": ["ks-plow"]
+    },
+    {
+      "id": "angell",
+      "type": "text",
+      "title": "The one-way",
+      "body": "A farmer and inventor built this kind of plow: **Charles Angell** of Plains, Kansas. All its disks stand at the same angle, so it was called the *one-way*. It worked fast and broke hard ground. Angell built close to 500 of them on his farm. Then he sold the rights to a company. Between 1909 and 1929, farmers broke 32 million acres of grass. That is 50,000 square miles.",
+      "sources": ["ks-plow", "ks-angell"]
+    },
+    {
+      "id": "wind",
+      "type": "scene",
+      "title": "Then the wind",
+      "cue": "focus",
+      "target": "disk-plow",
+      "model": "disk-plow",
+      "view": "complete",
+      "step": "wind",
+      "body": "Many fields were worked again and again, until the top was a fine powder. Then came years with almost no rain. No wheat grew. The wind took the loose soil away. Look at the grass beside the strip. There, the soil stayed.",
+      "sources": ["ks-plow"]
+    },
+    {
+      "id": "careful",
+      "type": "text",
+      "title": "What it can’t tell",
+      "body": "What does the model prove? It shows that bare, powdery soil *can* blow away, and that grass can hold soil. It does **not** show how much of the Dust Bowl came from plows. It is a model of one strip. The Dust Bowl was larger than many countries.\n\nThe same plow could even help. Used with care, it left old stalks on the field. They slowed the wind.",
+      "sources": ["ks-angell", "cunfer"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What can a plow in a museum tell a historian? What can’t it tell?",
+      "work": [
+        "Look: many disks, all at one angle, built to be pulled by a machine.",
+        "It can tell: farmers wanted to work large fields fast.",
+        "It can’t tell: how many farmers had one, or whether their soil blew away.",
+        "So look for lists of sales, letters and maps."
+      ],
+      "answer": "A thing shows how work was done. For “how many” and “what happened next,” you need other sources."
+    },
+    {
+      "id": "try-model",
+      "type": "check",
+      "title": "Look for the difference",
+      "item": {
+        "id": "what-held-soil",
+        "type": "choice",
+        "skills": ["social-studies.history.weigh-causes"],
+        "prompt": "In the model, wind blows, and only the plowed part loses soil. Why does the soil stay in one of them?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The wind blows only over the strip.",
+            "feedback": "Look at where the wind comes from."
+          },
+          {
+            "id": "b",
+            "text": "Grass covers it, and roots hold it."
+          },
+          {
+            "id": "c",
+            "text": "The soil there is made of rock.",
+            "feedback": "Is it a different soil?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is there that the strip has lost?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The same wind arrives at both parts. Grass slows it near the ground and covers the soil, and roots hold it.",
+        "difficulty": 0.95,
+        "sources": ["usda-grass", "ks-plow"]
+      },
+      "others": [
+        {
+          "id": "what-is-sod",
+          "type": "choice",
+          "skills": ["social-studies.history.weigh-causes"],
+          "prompt": "What is *sod*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a kind of plow",
+              "feedback": "What do the disks cut?"
+            },
+            {
+              "id": "b",
+              "text": "fine dust that hangs in the air for days after a storm",
+              "feedback": "That comes later."
+            },
+            {
+              "id": "c",
+              "text": "soil that is held together by the roots of grass"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Think of the net.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can cut it into pieces because roots hold it.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "model-limit",
+          "type": "choice",
+          "skills": ["social-studies.history.weigh-causes"],
+          "prompt": "A student says: “The model proves that plows made the Dust Bowl.” What is the best answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It shows how plowing could play a part, but not how large that part was."
+            },
+            {
+              "id": "b",
+              "text": "That is right, because in the model the plowed strip blew away and the grass did not.",
+              "feedback": "Can one strip stand for the whole region?"
+            },
+            {
+              "id": "c",
+              "text": "Models are toys, so they tell us nothing.",
+              "feedback": "Did you learn nothing about roots?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What would you still have to find out?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Can” is not “did,” and “did” is not “was the only cause.”",
+          "difficulty": 1.45,
+          "sources": ["cunfer"]
+        }
+      ]
+    },
+    {
+      "id": "try-thing",
+      "type": "check",
+      "title": "Ask a thing",
+      "item": {
+        "id": "ask-a-plow",
+        "type": "choice",
+        "skills": ["social-studies.history.change-over-time"],
+        "prompt": "The old plow is a source. Which question can it answer best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Did the farmer who used it feel guilty about the dust?",
+            "feedback": "Can you see a feeling in steel?"
+          },
+          {
+            "id": "b",
+            "text": "How did farmers break the ground at that time?"
+          },
+          {
+            "id": "c",
+            "text": "How much rain fell in 1934?",
+            "feedback": "Where would you find that?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What can you see on the plow itself?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A tool shows how work was done. For feelings and rain, you need letters and weather records.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "why-one-way",
+          "type": "choice",
+          "skills": ["social-studies.history.change-over-time"],
+          "prompt": "Why was this plow called the “one-way”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It could never turn around.",
+              "feedback": "Then how did it plow a second strip?"
+            },
+            {
+              "id": "b",
+              "text": "All its disks stand at the same angle."
+            },
+            {
+              "id": "c",
+              "text": "It was sold in one town only.",
+              "feedback": "Close to 500 left one farm alone."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look at the disks.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Look at the disks from above. They all point the same way.",
+          "difficulty": 0.45,
+          "sources": ["ks-plow"]
+        },
+        {
+          "id": "plow-both",
+          "type": "choice",
+          "skills": ["social-studies.history.change-over-time"],
+          "prompt": "Later, some farmers used the one-way so that stalks stayed on top. Dust storms got rarer. What does this example show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The plow was never used before.",
+              "feedback": "What did farmers do with it in the 1920s?"
+            },
+            {
+              "id": "b",
+              "text": "Tools decide what people do.",
+              "feedback": "Who chose to leave the stalks?"
+            },
+            {
+              "id": "c",
+              "text": "The tool stayed, and the way people used it changed."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What stayed? What changed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Here you see continuity and change at once. People can use one tool in different ways.",
+          "difficulty": 1.45,
+          "sources": ["ks-angell", "drought-center"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Pick one thing in your room. What could it tell a historian in 100 years? What could it not tell?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["How is it made? Is it worn?", "Would they know who used it, and why?"],
+      "answer": "For example: “My headphones show that people listened to things alone. They don’t show whether I liked music or wanted quiet. For that, you’d have to read my messages.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Farmers did not plow in order to make dust. What did they think would happen? You’ll be surprised."
+    }
+  ]
+}
