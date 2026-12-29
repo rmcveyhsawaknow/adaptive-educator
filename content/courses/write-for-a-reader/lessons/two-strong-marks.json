@@ -1,0 +1,316 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-strong-marks",
+  "title": "Two strong marks",
+  "summary": "Use the semicolon and the colon, and mix long and short sentences.",
+  "skills": ["ela.language.shape-sentences"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-marks",
+        "type": "choice",
+        "skills": ["ela.language.marks-that-matter"],
+        "prompt": "Which sentence uses its commas right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "My brother, plays the drums.",
+            "feedback": "What does this comma split?"
+          },
+          {
+            "id": "b",
+            "text": "My brother, who plays the drums, is late."
+          },
+          {
+            "id": "c",
+            "text": "My brother who, plays the drums is late.",
+            "feedback": "What does this comma split?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which part could you take out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The extra part stands between two commas.",
+        "difficulty": 1.0
+      }
+    },
+    {
+      "id": "marks",
+      "type": "image",
+      "title": "Two equals, or “here it is”",
+      "image": {
+        "src": "media/two-marks.svg",
+        "alt": "Two rows. Sentence, semicolon, sentence: two equals. Sentence, colon, what it is: here it is."
+      },
+      "body": "A **semicolon** joins two whole sentences that are close in meaning. A **colon** comes after a whole sentence and says: here it is.",
+      "sources": ["unc-marks", "gpo-marks"]
+    },
+    {
+      "id": "semicolon",
+      "type": "text",
+      "title": "The semicolon",
+      "body": "“The old calendar was simple; the new one is right.” You could use a period. The semicolon says: read these as a pair. Both sides must be able to stand alone.\n\nIf you add *however*, *therefore* or *instead*, the semicolon stands before it, and a comma after it: “The rule is short**; however,** few people know it.” A comma alone is too weak here. “The rule is short, however, few people know it” is a mistake called a *comma splice*.",
+      "sources": ["gpo-marks"]
+    },
+    {
+      "id": "lists",
+      "type": "text",
+      "title": "Big commas",
+      "body": "A semicolon has a second job. If the items of a list have commas of their own, it keeps them apart: “I have cousins in Paris, Texas**;** Rome, New York**;** and Athens, Georgia.” With commas only, you would count six places.",
+      "sources": ["unc-marks"]
+    },
+    {
+      "id": "colon",
+      "type": "text",
+      "title": "The colon",
+      "body": "A **colon** can bring a list, a quotation, or an explanation: “The calendar had one flaw: it ran slow.” Test it: is the part *before* the colon a whole sentence? “The flaws are: slowness and confusion” fails, because “The flaws are” is not finished. Take the colon out, or write “It has two flaws: slowness and confusion.”",
+      "sources": ["unc-marks"]
+    },
+    {
+      "id": "vary",
+      "type": "text",
+      "title": "Rhythm",
+      "body": "Now use all of your tools for **rhythm**. Read this: “The year is too long. We add a day. The day is too much. We skip some.” It sounds like a hammer. And one endless sentence sounds like a drill. Mix them: “The year is a little too long, so every four years we add a day. But a whole day is a bit too much. We skip three in 400 years.” Put the short sentence where you want the reader to stop. If you are not sure of a pattern, look at how a writer whom you like does it, or look it up in a guide.",
+      "sources": ["usno-leap"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Which mark?",
+      "problem": "Put in the marks: “People were upset in 1752 eleven days were gone.” Which one fits better, a semicolon or a colon?",
+      "work": [
+        "Two whole sentences: “People were upset in 1752” and “Eleven days were gone.”",
+        "A comma alone would be a comma splice.",
+        "How do they hang together? The second one says *why*."
+      ],
+      "answer": "A colon: “People were upset in 1752: eleven days were gone.” It says “here is the reason.” A semicolon is not wrong, but it leaves the link to the reader.",
+      "sources": ["rmg-leap"]
+    },
+    {
+      "id": "try-semicolon",
+      "type": "check",
+      "title": "Semicolons",
+      "item": {
+        "id": "semi-however",
+        "type": "choice",
+        "skills": ["ela.language.shape-sentences"],
+        "prompt": "Which sentence is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The road was closed; however, the bus came through."
+          },
+          {
+            "id": "b",
+            "text": "The road was closed, however, the bus came through.",
+            "feedback": "Two whole sentences. Is a comma strong enough?"
+          },
+          {
+            "id": "c",
+            "text": "The road was closed however; the bus came through.",
+            "feedback": "To which side does “however” belong?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where does the second sentence begin?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The semicolon stands between the two sentences, and “however” opens the second one.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "semi-stand",
+          "type": "choice",
+          "skills": ["ela.language.shape-sentences"],
+          "prompt": "Where can a semicolon go? “The lights went out ___ nobody moved.”",
+          "options": [
+            {
+              "id": "a",
+              "text": "nowhere, because semicolons only belong in lists",
+              "feedback": "Can both sides stand alone?"
+            },
+            {
+              "id": "b",
+              "text": "in the gap, as both sides can stand alone"
+            },
+            {
+              "id": "c",
+              "text": "after “nobody”",
+              "feedback": "Would “moved” stand alone?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Try a period in the gap. Does it work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“The lights went out” and “Nobody moved” can both stand alone.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "semi-list",
+          "type": "choice",
+          "skills": ["ela.language.shape-sentences"],
+          "prompt": "You want to name three people and their towns. Which sentence can’t be misread?",
+          "options": [
+            {
+              "id": "a",
+              "text": "We met Ana, Reno, Bo, Elko, and Cy, Ely.",
+              "feedback": "How many people did you meet?"
+            },
+            {
+              "id": "b",
+              "text": "We met Ana; Reno; Bo; Elko; and Cy; Ely.",
+              "feedback": "Which town belongs to whom?"
+            },
+            {
+              "id": "c",
+              "text": "We met Ana, from Reno; Bo, from Elko; and Cy, from Ely."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How do you show which town belongs to which person?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Commas join each person with a town, and semicolons keep the pairs apart.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-colon",
+      "type": "check",
+      "title": "Colons and rhythm",
+      "item": {
+        "id": "colon-right",
+        "type": "choice",
+        "skills": ["ela.language.shape-sentences"],
+        "prompt": "Which sentence uses the colon *right*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "My favorite colors are: green, gray, and blue.",
+            "feedback": "Is “My favorite colors are” a whole sentence?"
+          },
+          {
+            "id": "b",
+            "text": "I have three: favorite colors, green, gray, and blue.",
+            "feedback": "What stands before the colon?"
+          },
+          {
+            "id": "c",
+            "text": "I have three favorite colors: green, gray, and blue."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What stands before the colon? Is it finished?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A whole sentence stands before it, and it makes you wait for the list.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "colon-job",
+          "type": "choice",
+          "skills": ["ela.language.shape-sentences"],
+          "prompt": "“There was only one way out: the window.” What does the colon tell the reader?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Here comes what I meant."
+            },
+            {
+              "id": "b",
+              "text": "Here comes the opposite.",
+              "feedback": "Is the window the opposite of a way out?"
+            },
+            {
+              "id": "c",
+              "text": "Here ends the text.",
+              "feedback": "Does something follow?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you want to know after “one way out”?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The first part makes you ask “Which way?” The colon gives the answer.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "colon-rhythm",
+          "type": "choice",
+          "skills": ["ela.language.shape-sentences"],
+          "prompt": "Which version makes the reader stop at the *silence*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The band played and the people clapped and the lights went on and then it was silent.",
+              "feedback": "Where does your voice stop?"
+            },
+            {
+              "id": "b",
+              "text": "The band played, the people clapped, and the lights went on. Then, silence."
+            },
+            {
+              "id": "c",
+              "text": "The band played. The people clapped. The lights went on. It was silent.",
+              "feedback": "Which sentence is different from the others?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Read them aloud. Where is the big stop?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A long, moving sentence, and then two words. The break is where the silence is.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Weather report",
+      "problem": "Write two sentences about the weather today: one with a semicolon and one with a colon.\n\nWrite your own version first. Then compare.",
+      "work": [
+        "Can both sides of the semicolon stand alone?",
+        "Is the part before the colon a whole sentence?"
+      ],
+      "answer": "One answer: “The morning was warm; the evening will not be.” “The sky tells you one thing: take a coat.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A comma splice is a mistake. But is it a mistake to end a sentence with “with”? The next lesson is about rules that are none."
+    }
+  ]
+}

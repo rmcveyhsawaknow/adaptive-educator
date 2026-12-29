@@ -1,0 +1,314 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "rules-and-choices",
+  "title": "Rules and choices",
+  "summary": "Tell a rule from a custom, follow a style guide, and look things up.",
+  "skills": ["ela.language.rules-and-choices"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-spell",
+        "type": "choice",
+        "skills": ["ela.language.one-voice"],
+        "prompt": "“Their going home.” What is wrong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It should be “They’re.”"
+          },
+          {
+            "id": "b",
+            "text": "Nothing is wrong.",
+            "feedback": "Say “They are going home.” Which word is that?"
+          },
+          {
+            "id": "c",
+            "text": "It should be “There.”",
+            "feedback": "That word points to a place."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which word is short for “they are”?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“They’re” is short for “they are.” A spelling checker may not notice, because “their” is a word, too.",
+        "difficulty": 1.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A famous rule",
+      "body": "“Never end a sentence with a preposition.” Have you heard this one? A preposition is a word like *with*, *for* or *about*. So “Who did you go with?” would be wrong. Millions of people say it every day. Who is right?"
+    },
+    {
+      "id": "dryden",
+      "type": "text",
+      "title": "Where it comes from",
+      "body": "The rule has an age and a father. In 1672, the poet John Dryden complained about such endings in the plays of Ben Jonson. Many teachers took it over. Today, the dictionary Merriam-Webster says that it is fine to end a sentence this way, and that most guides have agreed for about a hundred years. Still, many people believe in the rule.",
+      "sources": ["mw-prep"]
+    },
+    {
+      "id": "usage",
+      "type": "text",
+      "title": "A custom, and not a law",
+      "body": "**Usage** is what the people of a language agree on. It is a custom, a bit like which side of the road we drive on. That means three things:\n\n- It can **change**.\n- People can **disagree** about it.\n- While it holds, it still *matters*: readers expect it.\n\nSo “That’s how language is, everything goes” is wrong, and “A rule is a rule forever” is wrong, too."
+    },
+    {
+      "id": "they",
+      "type": "text",
+      "title": "One person, “they”",
+      "body": "A case that people still argue about: “Somebody left *their* umbrella.” One person, and yet *their*. Some guides forbade this for a long time. But English writers have used it since the 1300s, Shakespeare and Jane Austen among them. The word *you* went the same way: it was once used for several people only. Today, the guide of the American Psychological Association asks writers to use “they” for a person whose gender is not known.",
+      "sources": ["ui-they", "apa-they"]
+    },
+    {
+      "id": "style-guide",
+      "type": "text",
+      "title": "Style guides choose",
+      "body": "Many questions have two good answers: “ten” or “10”? “email” or “e-mail”? A **style guide** makes the choice for everybody who writes for the same newspaper, company or class. For example, the *Style Manual* of the US Government Publishing Office spells out most numbers below 10 in a sentence. Other guides draw the line elsewhere. When you write *for* somebody, use their guide, even where you like the other way better.",
+      "sources": ["gpo-numbers"]
+    },
+    {
+      "id": "look-up",
+      "type": "text",
+      "title": "Where to look",
+      "body": "What if you are not sure? **Look it up.** For spelling and meaning, use a dictionary. For commas, numbers and titles, use a style guide. For disputed points, use a dictionary or a guide with a usage note, and see what it says *today*. A spelling checker helps, but it can’t see that you wrote *form* and meant *from*. So read aloud, too.",
+      "sources": ["unc-proof"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "A letter for a job",
+      "problem": "You write a letter to apply for a job. Your sentence: “This is a team that I would love to work with.” A friend says: “You can’t end with *with*!” What do you do?",
+      "work": [
+        "Is it a mistake? No. Dictionaries accept it.",
+        "Who reads it? A person whom I don’t know. They may believe in the old rule.",
+        "Is the other way still natural? “A team with which I would love to work” is stiff."
+      ],
+      "answer": "I could go around it: “I would love to work with this team.” It is just as clear, and nobody can object. For a message to a friend, I would leave it as it was. I know the rule, I know that it is weak, and I choose for my reader.",
+      "sources": ["mw-prep"]
+    },
+    {
+      "id": "try-usage",
+      "type": "check",
+      "title": "Rule or custom?",
+      "item": {
+        "id": "usage-claim",
+        "type": "choice",
+        "skills": ["ela.language.rules-and-choices"],
+        "prompt": "“This word is wrong, because my teacher learned it another way in 1980.” What is the best answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Right, since good English never changes.",
+            "feedback": "Do we write as people did 400 years ago?"
+          },
+          {
+            "id": "b",
+            "text": "Usage may have changed, so look it up."
+          },
+          {
+            "id": "c",
+            "text": "Wrong, since there are no rules in language.",
+            "feedback": "Would anything be a mistake, then?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What can happen to usage in forty years?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It was right for its time. A current dictionary or guide tells you what readers expect now.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "usage-where",
+          "type": "choice",
+          "skills": ["ela.language.rules-and-choices"],
+          "prompt": "Two students argue if “alright” is a good spelling for a report. What helps most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "asking who of them is older",
+              "feedback": "Does age settle it?"
+            },
+            {
+              "id": "b",
+              "text": "taking a vote in class",
+              "feedback": "Does the class decide for all readers?"
+            },
+            {
+              "id": "c",
+              "text": "reading the usage note in a dictionary"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who collects how words are really used?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It says who uses the word and what careful writers think of it.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "usage-contested",
+          "type": "choice",
+          "skills": ["ela.language.rules-and-choices"],
+          "prompt": "A dictionary says of a word: “Common in speech. Some readers object to it in formal writing.” You need it in a letter to a judge. What is the wise choice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use another word, since this reader may well object."
+            },
+            {
+              "id": "b",
+              "text": "Use it, since a dictionary has it and so it must be right.",
+              "feedback": "Did you read the second sentence of the note?"
+            },
+            {
+              "id": "c",
+              "text": "Use it and add a note on why the dictionary allows it.",
+              "feedback": "Is this what the letter is about?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who reads it, and what does the note say about such texts?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The word is not wrong. But here it could draw the eye away from what you want to say.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-style",
+      "type": "check",
+      "title": "Follow the guide",
+      "item": {
+        "id": "style-apply",
+        "type": "choice",
+        "skills": ["ela.language.rules-and-choices"],
+        "prompt": "The guide of a school paper says: “Spell out numbers below 10. Use figures from 10 on. Write months in full.” Which sentence follows it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "On Oct. 4, nine players and 12 fans came.",
+            "feedback": "Look at the month."
+          },
+          {
+            "id": "b",
+            "text": "On October 4, 9 players and twelve fans came.",
+            "feedback": "Look at the players and the fans."
+          },
+          {
+            "id": "c",
+            "text": "On October 4, nine players and 12 fans came."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Check one rule after the other.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The month is written in full, *nine* is below 10, and 12 is not. (The day in a date stays a figure in this paper.)",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "style-why",
+          "type": "choice",
+          "skills": ["ela.language.rules-and-choices"],
+          "prompt": "Why does a newspaper have a style guide?",
+          "options": [
+            {
+              "id": "a",
+              "text": "so that all its writers make the same choices"
+            },
+            {
+              "id": "b",
+              "text": "so that its writers can spell without a dictionary",
+              "feedback": "Is it a list of all words?"
+            },
+            {
+              "id": "c",
+              "text": "so that every text has the same length",
+              "feedback": "Does style mean length?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What would happen if each writer chose for themselves?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Many hands write one paper. It should still sound like one voice.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "style-checker",
+          "type": "choice",
+          "skills": ["ela.language.rules-and-choices"],
+          "prompt": "The spelling checker finds no mistake in this: “The new manger will lead us form the start.” What do you learn?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The sentence is right, because the checker knows all the words.",
+              "feedback": "Read it aloud, slowly."
+            },
+            {
+              "id": "b",
+              "text": "It checks if a word exists, and not if it fits."
+            },
+            {
+              "id": "c",
+              "text": "Checkers are useless, so it is best to turn them off.",
+              "feedback": "Does it find no mistakes at all?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look at “manger.” What does it mean?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Manger” and “form” are words. The writer meant “manager” and “from.” Your own eyes and ears must find these.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your own guide",
+      "problem": "Make a style guide for your family’s or your team’s messages: three rules that settle questions with two good answers.\n\nWrite your own version first. Then compare.",
+      "work": ["Where do people write the same thing in different ways?"],
+      "answer": "One answer: “1. Times as 17:30, not 5:30, so that nobody mixes up morning and evening. 2. Days in full: Tuesday, not Tu. 3. The first word says what it is about: *Dinner*, *Ride*, *Dog*.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You have all the tools. Now take a whole draft, and make it work. That takes courage, because something will have to go."
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "links-and-exact-words",
+  "title": "Links and exact words",
+  "summary": "Show how ideas hang together, and use the word that says what you mean.",
+  "skills": ["ela.writing.link-and-name"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-link",
+        "type": "choice",
+        "skills": ["ela.writing.explain-with-a-plan"],
+        "prompt": "“It rained all week. ___ the river rose.” Which link fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "So"
+          },
+          {
+            "id": "b",
+            "text": "But",
+            "feedback": "Would you not expect it to rise?"
+          },
+          {
+            "id": "c",
+            "text": "For example,",
+            "feedback": "Is the river an example of rain?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does the rain do to the river?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The rise is the result of the rain.",
+        "difficulty": 1.0
+      }
+    },
+    {
+      "id": "links",
+      "type": "image",
+      "title": "What a link does",
+      "image": {
+        "src": "media/link-table.svg",
+        "alt": "Table. Result: so, therefore. Turn: but, however. More of the same: also, in addition. A case: for example. Order: first, then, finally."
+      },
+      "body": "A link tells readers what to do with the next idea. The *wrong* link is worse than none, because it sends them the wrong way. “The year is too long. *However*, we add a day” makes no sense. We add it *because* of that.",
+      "sources": ["unc-transitions"]
+    },
+    {
+      "id": "big-links",
+      "type": "text",
+      "title": "From part to part",
+      "body": "Links also hold whole *parts* together. The strongest way is to pick up the last idea and carry it into the next paragraph: “**This extra day** solves one problem and makes a new one.” “This extra day” points back. “A new one” points ahead.\n\nBeware of a lonely “this.” In “This is a problem,” *what* is? Write “This *error* is a problem.”"
+    },
+    {
+      "id": "exact",
+      "type": "text",
+      "title": "Say what you mean",
+      "body": "Now the words. “The thing with the calendar is that it is kind of off a bit.” Three soft words: *thing*, *kind of*, *a bit*. Off by how much, and in which direction? “The old calendar ran 11 minutes slow each year” can be checked. *Exact* does not mean long or rare. It means that only one meaning fits.",
+      "sources": ["nasa-calendar"]
+    },
+    {
+      "id": "terms",
+      "type": "text",
+      "title": "One thing, one name",
+      "body": "Every subject has its own words, its **terms**. Use a term when it saves words or stops a mistake, and explain it the first time. Then *keep* it. In school you may have learned not to repeat a word. With a term, that is wrong. If you write “leap day,” then “extra day,” then “bonus date,” the reader wonders if these are three things.",
+      "sources": ["dg-jargon"]
+    },
+    {
+      "id": "analogy",
+      "type": "text",
+      "title": "A bridge to what they know",
+      "body": "For something new, a **comparison** can open the door: “A leap day works like the coins in your pocket. Each year leaves you a quarter of a day. After four years, you change them into a whole one.” Then say where the comparison ends: a quarter is exact, and these “quarters” are a little too small.",
+      "sources": ["usno-leap"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Four links, two right words",
+      "problem": "Repair the links and the words: “A year has almost six hours more than 365 days. In addition, we add a day every four years. However, this is too much. For example, some of the things are skipped.”",
+      "work": [
+        "Adding a day is a *result*. “In addition” is wrong: “So.”",
+        "“However” is right, because it turns.",
+        "“This” is lonely. What is too much? Four times six hours is a little more than we really have.",
+        "Skipping is a result as well, and “things” are leap days."
+      ],
+      "answer": "“A year has almost six hours more than 365 days. *So* we add a day every four years. *However*, this *day* is a few minutes too long. *Therefore*, some *leap days* are skipped.” Only a few words have changed, and now it is an explanation.",
+      "sources": ["usno-leap", "nasa-calendar"]
+    },
+    {
+      "id": "try-links",
+      "type": "check",
+      "title": "The right link",
+      "item": {
+        "id": "link-turn",
+        "type": "choice",
+        "skills": ["ela.writing.link-and-name"],
+        "prompt": "“The new pump moves twice as much water. ___, it uses less power than the old one.” The writer wants to show that this is *surprising*. Which link fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Therefore",
+            "feedback": "Does moving more water lead to less power?"
+          },
+          {
+            "id": "b",
+            "text": "Even so"
+          },
+          {
+            "id": "c",
+            "text": "For example",
+            "feedback": "Is it a case of moving more water?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Would you expect more power or less?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You would expect a stronger pump to need more. “Even so” tells the reader: this goes against it.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "link-case",
+          "type": "choice",
+          "skills": ["ela.writing.link-and-name"],
+          "prompt": "“Some birds don’t fly. ___, a penguin swims.” Which link fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Therefore",
+              "feedback": "Does the penguin swim *because* some birds don’t fly?"
+            },
+            {
+              "id": "b",
+              "text": "However",
+              "feedback": "Does the penguin go against the first sentence?"
+            },
+            {
+              "id": "c",
+              "text": "For example"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is the penguin a result, a turn, or a case?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The penguin is a case of a bird that does not fly.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "link-paragraph",
+          "type": "choice",
+          "skills": ["ela.writing.link-and-name"],
+          "prompt": "One paragraph ends: “So by 1900, the harbor was full of ships.” The next one is about dirty water. Which first sentence links the two best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "All these ships left something behind in the water."
+            },
+            {
+              "id": "b",
+              "text": "Water is a liquid, and it can be clean or dirty in many ways.",
+              "feedback": "What has this to do with the ships?"
+            },
+            {
+              "id": "c",
+              "text": "Next, I will write about something else.",
+              "feedback": "Does this tell the reader how they hang together?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one looks back and ahead?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“All these ships” picks up the last idea, and “left something behind” leads to the new one.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-words",
+      "type": "check",
+      "title": "The right word",
+      "item": {
+        "id": "word-exact",
+        "type": "choice",
+        "skills": ["ela.writing.link-and-name"],
+        "prompt": "“The machine makes a noise when something is wrong.” Which version is most *exact*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The machine is really very loud when it has a problem.",
+            "feedback": "How would you know this noise from others?"
+          },
+          {
+            "id": "b",
+            "text": "The device emits an acoustic signal in the event of an irregularity.",
+            "feedback": "Is it clearer, or only longer?"
+          },
+          {
+            "id": "c",
+            "text": "The machine beeps three times when the paper is stuck."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "After which one would you know what to do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Now you know what you will hear, and what to do.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "word-same",
+          "type": "choice",
+          "skills": ["ela.writing.link-and-name"],
+          "prompt": "A guide calls the same part “the lever,” then “the handle,” and then “the bar.” What is the problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Readers may think that there are three parts."
+            },
+            {
+              "id": "b",
+              "text": "It is boring to read.",
+              "feedback": "It rather has too many names. What could go wrong?"
+            },
+            {
+              "id": "c",
+              "text": "Levers are always red.",
+              "feedback": "Does the guide say anything about color?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What would you look for on the machine?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In a guide, one thing keeps one name.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "word-analogy",
+          "type": "choice",
+          "skills": ["ela.writing.link-and-name"],
+          "prompt": "“The heart is like a pump.” Which sentence should a careful writer *add*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pumps have been built for thousands of years, all over the world.",
+              "feedback": "Does it help with the heart?"
+            },
+            {
+              "id": "b",
+              "text": "But unlike most pumps, it changes its speed to fit what you do."
+            },
+            {
+              "id": "c",
+              "text": "The heart is a very important part of the body.",
+              "feedback": "Did the reader not know this?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "In what way is a heart *not* like a pump?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It shows where the comparison ends, and that is where the interesting part starts.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your bridge",
+      "problem": "Explain with a comparison how a password works. Say where the comparison ends.\n\nWrite your own version first. Then compare.",
+      "work": ["What does the reader know that works in the same way?"],
+      "answer": "One answer: “A password is like a key: whoever has it gets in. But you notice when your key is gone. If somebody copies your password, you still have it, and you may notice nothing.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The text now stands and holds together. Next, look at the sentences, one by one. Good ones have a shape that you can hear."
+    }
+  ]
+}

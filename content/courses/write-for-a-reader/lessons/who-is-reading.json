@@ -1,0 +1,306 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-is-reading",
+  "title": "Who is reading?",
+  "summary": "Plan a text from its task, its reader and its purpose.",
+  "skills": ["ela.writing.revise-for-a-reader"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-fit",
+        "type": "choice",
+        "skills": ["ela.writing.fit-and-revise"],
+        "prompt": "You write a note for a neighbor who feeds your cat. What does the neighbor need most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how you found the cat",
+            "feedback": "Does the cat get food from that?"
+          },
+          {
+            "id": "b",
+            "text": "how much food, and when"
+          },
+          {
+            "id": "c",
+            "text": "why cats are better than dogs",
+            "feedback": "What is the note for?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What should happen after the neighbor has read it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The note has a job: the cat gets the right food. Everything else can go.",
+        "difficulty": 1.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The extra day",
+      "body": "Every four years or so, February gets a day more. Many people know *that*. Few can say *why*. In this course, you turn this hard subject into a text that a reader can follow. You will write drafts, and tear them up again. That is what writers do."
+    },
+    {
+      "id": "readers",
+      "type": "image",
+      "title": "Three readers",
+      "image": {
+        "src": "media/three-readers.svg",
+        "alt": "Table. A child knows days and birthdays, wants one clear picture. A neighbor knows the calendar, wants the reason. A programmer knows math, wants the rule."
+      },
+      "body": "The same subject, three readers. Before you write a word, answer three questions. **Task:** what kind of text is it, and how long? **Reader:** what do they already know, and what do they want to know? **Purpose:** what should they know or be able to do at the end? Put yourself in their shoes.",
+      "sources": ["dg-reader"]
+    },
+    {
+      "id": "three-texts",
+      "type": "text",
+      "title": "Same subject, other words",
+      "body": "For the child: “The Earth takes a bit longer than 365 days to go around the Sun. The bits add up. After four years, we have saved up a whole day.”\n\nFor the programmer: “A year is a leap year if it can be divided by 4, except for years that can be divided by 100 but not by 400.”\n\nBoth are right. If you swap them, both fail.",
+      "sources": ["usno-leap"]
+    },
+    {
+      "id": "know",
+      "type": "text",
+      "title": "What can you take for granted?",
+      "body": "A reader who knows *less* than you think gets lost. A reader who knows *more* gets bored. So list what you will explain, and what you take for granted. For the neighbor: explain why a year is not 365 days. Take for granted what February is."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Twenty seconds",
+      "problem": "A museum asks you for a sign next to an old calendar. Visitors stand there for 20 seconds. Fill in task, reader and purpose.",
+      "work": [
+        "Task: a sign, about 50 words.",
+        "Reader: families and tourists. They know the calendar. Many are tired, and some are not used to English.",
+        "Purpose: they see why the old calendar was changed."
+      ],
+      "answer": "“This calendar counted 365 and a quarter days for each year. That was 11 minutes too much. By 1582, spring came ten days too early. So ten days were cut out.” It has one idea, short sentences, and nothing on the people who printed the calendar.",
+      "sources": ["nasa-calendar", "usno-leap"]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Plan for a reader",
+      "item": {
+        "id": "plan-knows",
+        "type": "choice",
+        "skills": ["ela.writing.revise-for-a-reader"],
+        "prompt": "You explain the rules of chess to a friend who plays checkers. Which plan uses what your friend *already knows*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Start with the history of chess, since that is where it all began.",
+            "feedback": "Does your friend need this to play?"
+          },
+          {
+            "id": "b",
+            "text": "Start with the board, which is the same. Then show the new pieces."
+          },
+          {
+            "id": "c",
+            "text": "Explain first what a board and a turn are, so that nothing is left out.",
+            "feedback": "Does a checkers player not know this?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do the two games have in common?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You build on what is there, and spend your words on what is new.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "plan-purpose",
+          "type": "choice",
+          "skills": ["ela.writing.revise-for-a-reader"],
+          "prompt": "A sign in a park says: “Bridge closed. Use the path by the lake.” What is its *purpose*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to tell how old the bridge is",
+              "feedback": "Does it say anything about age?"
+            },
+            {
+              "id": "b",
+              "text": "to make people like the lake",
+              "feedback": "Is the lake the point?"
+            },
+            {
+              "id": "c",
+              "text": "to get walkers safely to the other side"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What should a walker do after reading it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It names the problem and then what to do.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "plan-two-readers",
+          "type": "choice",
+          "skills": ["ela.writing.revise-for-a-reader"],
+          "prompt": "A letter about a new school bus goes to parents *and* drivers. Parents want to know the stops. Drivers want to know the roads and the keys. What is the best plan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Two parts or two letters, each with a clear heading."
+            },
+            {
+              "id": "b",
+              "text": "One text that mixes both, so that everyone knows everything.",
+              "feedback": "What would a parent have to read through?"
+            },
+            {
+              "id": "c",
+              "text": "Only the part for the parents, since there are more of them.",
+              "feedback": "How would the drivers learn what to do?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How long would each reader have to search?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each reader finds their part at once. Mixing the two would confuse both.",
+          "difficulty": 2.45,
+          "sources": ["dg-reader"]
+        }
+      ]
+    },
+    {
+      "id": "try-fit",
+      "type": "check",
+      "title": "Does it fit?",
+      "item": {
+        "id": "fit-leap",
+        "type": "choice",
+        "skills": ["ela.writing.revise-for-a-reader"],
+        "prompt": "A neighbor asks: “Why is there a February 29?” Which answer fits this reader best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is because of the tropical year, which has a mean length of 365.2422 days.",
+            "feedback": "Would a neighbor know what “tropical” means here?"
+          },
+          {
+            "id": "b",
+            "text": "Because the calendar says so, and it has always been like that.",
+            "feedback": "Does this answer “why”?"
+          },
+          {
+            "id": "c",
+            "text": "A year is almost six hours too long. In four years, that makes a day."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one could the neighbor repeat to somebody else?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It gives the reason in words that the neighbor knows.",
+        "difficulty": 2.0,
+        "sources": ["usno-leap", "nasa-calendar"]
+      },
+      "others": [
+        {
+          "id": "fit-tone",
+          "type": "choice",
+          "skills": ["ela.writing.revise-for-a-reader"],
+          "prompt": "You write to the head of a company to ask for a tour. Which first line fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hey, can we come over sometime?",
+              "feedback": "Do you know this person?"
+            },
+            {
+              "id": "b",
+              "text": "I am writing to ask if our class may visit your plant in May."
+            },
+            {
+              "id": "c",
+              "text": "Your plant is the best place in the world, and everybody knows it!",
+              "feedback": "Would the head of a company believe this?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would you say if this person stood in front of you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is polite and says at once what you want.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "fit-form",
+          "type": "choice",
+          "skills": ["ela.writing.revise-for-a-reader"],
+          "prompt": "You want people in a loud workshop to know what to do if the alarm rings. Which *form* works best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a poster with three short steps, next to the alarm"
+            },
+            {
+              "id": "b",
+              "text": "a two-page letter that explains how the alarm was built",
+              "feedback": "When would they read it?"
+            },
+            {
+              "id": "c",
+              "text": "a talk once a year, with a story about a fire long ago",
+              "feedback": "Would they remember it when it rings?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where are they, and how much time do they have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is there at the right moment, and one look is enough.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Two readers, one phone",
+      "problem": "Explain in two sentences how to charge a phone: once for a grandparent who has never had one, and once for a friend with a new model.\n\nWrite your own version first. Then compare.",
+      "work": ["What does each one know?", "What do they want to do?"],
+      "answer": "For the grandparent: “Push the small end of this cable into the hole at the bottom of the phone, and the plug into the wall. When you see a battery with a flash, it is charging.” For the friend: “It takes the same cable as your old one. It’s full in about an hour.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You know your reader. Now, in what order do you tell it? A hard subject is like a stairway: leave out one step, and people fall."
+    }
+  ]
+}

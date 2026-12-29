@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "parts-that-match",
+  "title": "Parts that match",
+  "summary": "Give parts that do the same job the same shape.",
+  "skills": ["ela.language.shape-sentences"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-clause",
+        "type": "choice",
+        "skills": ["ela.language.build-sentences"],
+        "prompt": "Which one can stand alone as a sentence?",
+        "options": [
+          {
+            "id": "a",
+            "text": "because the clock stopped",
+            "feedback": "What happened because of that?"
+          },
+          {
+            "id": "b",
+            "text": "the clock stopped"
+          },
+          {
+            "id": "c",
+            "text": "when the clock stopped",
+            "feedback": "What happened then?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one does not leave you waiting?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“The clock stopped” is a whole thought.",
+        "difficulty": 1.0
+      }
+    },
+    {
+      "id": "shapes",
+      "type": "image",
+      "title": "Hear the beat",
+      "image": {
+        "src": "media/same-shape.svg",
+        "alt": "Two stacks. Left, matches: We swept, we painted, and we slept. Right, does not match: We swept, painting, and there was sleep."
+      },
+      "body": "Read both stacks aloud. On the left, you hear a beat. On the right, you trip. In a sentence, parts that do the same job should have the same form. This is **parallel structure**.",
+      "sources": ["gmu-parallel"]
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "title": "Words, phrases, clauses",
+      "body": "It works for single words, for phrases, and for whole clauses:\n\n- words: “The rule is *short*, *clear*, and *fair*.”\n- phrases: “We looked *under the bed*, *behind the door*, and *in the oven*.”\n- clauses: “She knew *who had called*, *what he wanted*, and *when he would come*.”\n\nPairs of words need it, too: *either … or*, *not only … but also*, *both … and*. The same form must stand after each half."
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "What it does for a reader",
+      "body": "Why does it matter? The form tells the reader: these belong together, and they weigh the same. That saves work in a hard sentence. In a guide, it helps even more. Every step begins with a verb: “*Open* the lid. *Fill* the tank. *Close* the lid.”"
+    },
+    {
+      "id": "thoreau",
+      "type": "text",
+      "title": "To live, to front",
+      "body": "Writers use it for power. In 1854, Henry David Thoreau told why he lived alone by a pond: “I went to the woods because I wished to live deliberately, to front only the essential facts of life.” *To live* and *to front*: both parts have the same form, so both answer “why.” (*To front* means to face.) He could have written “to live deliberately, and the facts.” Nobody would quote it.",
+      "sources": ["es-walden"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Aims and a reason",
+      "problem": "Repair it: “The calendar was changed to bring back the seasons, fixing the date of Easter, and because the old one ran slow.”",
+      "work": [
+        "Three parts, three forms: “to bring,” “fixing,” “because.”",
+        "The first two are aims. The third one is a reason, so it does another job.",
+        "Aims get the same form. The reason goes elsewhere."
+      ],
+      "answer": "“Because the old calendar ran slow, it was changed **to bring** back the seasons and **to fix** the date of Easter.” Match only parts that do the same job. Do not force a reason to look like an aim.",
+      "sources": ["nasa-calendar"]
+    },
+    {
+      "id": "try-match",
+      "type": "check",
+      "title": "Make it match",
+      "item": {
+        "id": "match-list",
+        "type": "choice",
+        "skills": ["ela.language.shape-sentences"],
+        "prompt": "“At camp we learned to swim, how to cook, and building a fire.” Which repair works?",
+        "options": [
+          {
+            "id": "a",
+            "text": "At camp we learned to swim, to cook, and to build a fire."
+          },
+          {
+            "id": "b",
+            "text": "At camp we learned swimming, to cook, and how a fire is built.",
+            "feedback": "Say the three parts one after another."
+          },
+          {
+            "id": "c",
+            "text": "At camp we learned to swim, cooking, and to build a fire.",
+            "feedback": "Which part stands out?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What comes right after “learned” in each part?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“To swim,” “to cook” and “to build” have the same form.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "match-words",
+          "type": "choice",
+          "skills": ["ela.language.shape-sentences"],
+          "prompt": "“The soup was hot, salty, and ___.” Which ending fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "it had carrots",
+              "feedback": "That is a clause. What are the others?"
+            },
+            {
+              "id": "b",
+              "text": "with much pepper",
+              "feedback": "That is a phrase. What are the others?"
+            },
+            {
+              "id": "c",
+              "text": "thick"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What kind of word are “hot” and “salty”?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Hot,” “salty” and “thick” are all adjectives.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "match-pair",
+          "type": "choice",
+          "skills": ["ela.language.shape-sentences"],
+          "prompt": "Which sentence with “not only … but also” is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She not only repaired the radio but also the clock.",
+              "feedback": "What stands right after “not only”? And after “but also”?"
+            },
+            {
+              "id": "b",
+              "text": "She repaired not only the radio but also the clock."
+            },
+            {
+              "id": "c",
+              "text": "Not only she repaired the radio but also the clock.",
+              "feedback": "What stands right after “not only”? And after “but also”?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look at the word right after each half.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After each half comes a thing: “the radio,” “the clock.”",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-steps",
+      "type": "check",
+      "title": "Steps and lists",
+      "item": {
+        "id": "steps-guide",
+        "type": "choice",
+        "skills": ["ela.language.shape-sentences"],
+        "prompt": "A guide has these steps: “1. Unplug the lamp. 2. The old bulb is taken out. 3. Screwing in the new one.” Which version of steps 2 and 3 *matches* step 1?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2. You should take out the old bulb. 3. The new one goes in.",
+            "feedback": "Does each step begin like the first?"
+          },
+          {
+            "id": "b",
+            "text": "2. Taking out the old bulb. 3. Screwing in the new one.",
+            "feedback": "They match each other. Do they match step 1?"
+          },
+          {
+            "id": "c",
+            "text": "2. Take out the old bulb. 3. Screw in the new one."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What kind of word does step 1 begin with?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All three now begin with a verb that tells the reader what to do.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "steps-headings",
+          "type": "choice",
+          "skills": ["ela.language.shape-sentences"],
+          "prompt": "Two headings are “Choose a pot” and “Fill it with soil.” Which third heading *matches*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Plant the seeds"
+            },
+            {
+              "id": "b",
+              "text": "The seeds",
+              "feedback": "What do the other two begin with?"
+            },
+            {
+              "id": "c",
+              "text": "How are seeds planted?",
+              "feedback": "Are the others questions?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do the first two have in common?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All three are orders that begin with a verb.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "steps-weight",
+          "type": "choice",
+          "skills": ["ela.language.shape-sentences"],
+          "prompt": "“The mayor promised lower rents, cleaner streets, and that the school would be repaired.” Why does the last part feel weak?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Because schools matter less than rents.",
+              "feedback": "Is it about the subject, or the form?"
+            },
+            {
+              "id": "b",
+              "text": "Because it breaks the pattern of the list."
+            },
+            {
+              "id": "c",
+              "text": "Because three parts are too many for one sentence.",
+              "feedback": "Would “and a repaired school” still be too much?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which form do the first two parts have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two things, and then a clause. “Lower rents, cleaner streets, and a repaired school” gives all three the same weight.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Hear the difference",
+      "problem": "Write one sentence on what a good friend does, with three parts that match. Then break it on purpose, and read both aloud.\n\nWrite your own version first. Then compare.",
+      "work": ["Which form do your parts have?"],
+      "answer": "One answer: “A good friend tells you the truth, keeps your secrets, and laughs at your jokes.” Broken: “A good friend tells you the truth, your secrets are kept, and laughing at your jokes.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Matching parts give a sentence its beat. Phrases and clauses give it reach."
+    }
+  ]
+}
