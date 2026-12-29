@@ -6,7 +6,7 @@ Department of education: [New Mexico Public Education Department](https://web.pe
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 141 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today           | With all courses |
 | -------------- | ------ | --------------- | ---------------- |
@@ -20,8 +20,8 @@ The first number counts codes that are fully covered, the second counts codes th
 | English        | 9-12   | 11 + 44 of 236  | 11 + 44 of 236   |
 | Science        | K-2    | 0 + 9 of 34     | 0 + 9 of 34      |
 | Science        | 3-5    | 24 + 21 of 46   | 24 + 21 of 46    |
-| Science        | 6-8    | 21 + 34 of 60   | 24 + 31 of 60    |
-| Science        | 9-12   | 10 + 37 of 73   | 10 + 38 of 73    |
+| Science        | 6-8    | 21 + 34 of 60   | 28 + 31 of 60    |
+| Science        | 9-12   | 10 + 37 of 73   | 10 + 39 of 73    |
 | Social studies | K-2    | 4 + 13 of 81    | 4 + 13 of 81     |
 | Social studies | 3-5    | 2 + 34 of 91    | 2 + 34 of 91     |
 | Social studies | 6-8    | 1 + 44 of 238   | 1 + 44 of 238    |
