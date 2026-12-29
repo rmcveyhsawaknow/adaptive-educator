@@ -1,0 +1,1160 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "writers-check",
+  "minutes": 38,
+  "title": "Show what you can do",
+  "summary": "Thirty-five questions about new texts: plan them, repair them, and choose what works for the reader.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "argue",
+      "title": "Arguments",
+      "domains": ["ela.writing.argue-with-a-plan"],
+      "floor": 0.25
+    },
+    {
+      "id": "explain",
+      "title": "Explanations",
+      "domains": ["ela.writing.explain-with-a-plan"],
+      "floor": 0.15
+    },
+    {
+      "id": "story",
+      "title": "Stories",
+      "domains": ["ela.writing.shape-a-story"],
+      "floor": 0.15
+    },
+    {
+      "id": "revise",
+      "title": "Fit and revise",
+      "domains": ["ela.writing.fit-and-revise"],
+      "floor": 0.25
+    },
+    {
+      "id": "sentences",
+      "title": "Sentences",
+      "domains": ["ela.language.build-sentences"],
+      "floor": 0.15
+    },
+    {
+      "id": "place",
+      "title": "Place and trim",
+      "domains": ["ela.language.place-and-trim"],
+      "floor": 0.25
+    },
+    {
+      "id": "verbs",
+      "title": "Verbs",
+      "domains": ["ela.language.verbs-at-work"],
+      "floor": 0.15
+    },
+    {
+      "id": "marks",
+      "title": "Marks",
+      "domains": ["ela.language.marks-that-matter"],
+      "floor": 0.15
+    },
+    {
+      "id": "voice",
+      "title": "One voice",
+      "domains": ["ela.language.one-voice"],
+      "floor": 0.25
+    }
+  ],
+  "items": [
+    {
+      "id": "check-claim",
+      "type": "choice",
+      "skills": ["ela.writing.argue-with-a-plan"],
+      "prompt": "“The pool should open at seven. Many swimmers have to be at work by nine. In a survey, 85 of 120 asked for it.” Which part is the **evidence**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The pool should open at seven.",
+          "feedback": "That is the claim."
+        },
+        {
+          "id": "b",
+          "text": "Many swimmers have to be at work by nine.",
+          "feedback": "That is the reason."
+        },
+        {
+          "id": "c",
+          "text": "In a survey, 85 of 120 asked for it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which part has a number that you can check?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A reader can check the number. It shows that the wish is real.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-counter",
+      "type": "choice",
+      "skills": ["ela.writing.argue-with-a-plan"],
+      "prompt": "Claim: “Dogs should be allowed in the park in the evening.” Which sentence deals **best** with the other side?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Some people are against it, but they are wrong, as everybody can see.",
+          "feedback": "Does the reader learn why they are wrong?"
+        },
+        {
+          "id": "b",
+          "text": "Some fear for the flower beds, so the dogs would stay on a leash."
+        },
+        {
+          "id": "c",
+          "text": "There is nobody who has anything against dogs in the park in the evening.",
+          "feedback": "Is that true? What if a reader is against it?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one names a worry and solves it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names a real worry and answers it with a rule.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-order-argument",
+      "type": "order",
+      "skills": ["ela.writing.argue-with-a-plan"],
+      "prompt": "Put these sentences in an order that makes a good argument.",
+      "entries": [
+        {
+          "id": "c",
+          "text": "The bus should stop at the hospital."
+        },
+        {
+          "id": "r",
+          "text": "Without this stop, patients have to walk half a mile from the nearest one."
+        },
+        {
+          "id": "o",
+          "text": "It is true that the ride would take three minutes longer."
+        },
+        {
+          "id": "a",
+          "text": "Still, 200 patients a day would be spared the walk."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Look for “It is true that” and “Still.” Which one answers the other?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Claim, reason, the other side, answer. “It is true that” admits a point, and “Still” answers it.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-expl-plan",
+      "type": "choice",
+      "skills": ["ela.writing.explain-with-a-plan"],
+      "prompt": "You want to explain how a caterpillar turns into a butterfly. Which plan fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "step by step, from the egg to the butterfly"
+        },
+        {
+          "id": "b",
+          "text": "compare point by point: butterflies, bees and small birds",
+          "feedback": "That answers another question."
+        },
+        {
+          "id": "c",
+          "text": "reasons for and against butterflies",
+          "feedback": "Is this an argument?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Does it happen in an order?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a process with a clear order.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-expl-gap",
+      "type": "choice",
+      "skills": ["ela.writing.explain-with-a-plan"],
+      "prompt": "“Lay an ice cube on a string and sprinkle salt on it. After a minute, you can lift the cube.” A reader asks “Why?” What should the writer add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that ice cubes come in many shapes and sizes",
+          "feedback": "Does that answer “Why”?"
+        },
+        {
+          "id": "b",
+          "text": "that the trick is a lot of fun at a party with friends",
+          "feedback": "That is an opinion. What does the reader ask?"
+        },
+        {
+          "id": "c",
+          "text": "that salt melts the ice a little, and it freezes again around the string"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one tells how the salt helps to lift it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It explains the link between the salt and the string. Without it, the text only tells what happens.",
+      "difficulty": 0.95,
+      "sources": ["regina-ice"]
+    },
+    {
+      "id": "check-expl-define",
+      "type": "choice",
+      "skills": ["ela.writing.explain-with-a-plan"],
+      "prompt": "“A *lock* lets boats go up and down between two levels of water.” Why does a text about canals need this sentence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because every text must start with a definition.",
+          "feedback": "Must it? What would a reader think of when they read “lock”?"
+        },
+        {
+          "id": "b",
+          "text": "Because most readers think of the lock on a door."
+        },
+        {
+          "id": "c",
+          "text": "Because it makes the text sound as if an expert had written it.",
+          "feedback": "That is no help for the reader. What could go wrong without it?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does “lock” mean to most people?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The word has two meanings. A good writer thinks of what the reader may get wrong.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-expl-heading",
+      "type": "choice",
+      "skills": ["ela.writing.explain-with-a-plan"],
+      "prompt": "A long text explains how a bridge is built. Readers say that they get lost. What helps **most**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a longer title in larger letters",
+          "feedback": "That helps at the start. What about the rest?"
+        },
+        {
+          "id": "b",
+          "text": "a heading for each stage of the work"
+        },
+        {
+          "id": "c",
+          "text": "more facts about famous bridges",
+          "feedback": "Then there is even more to get lost in."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What works like a sign along the way?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each heading tells the reader where they are in the process.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-story-show",
+      "type": "choice",
+      "skills": ["ela.writing.shape-a-story"],
+      "prompt": "Which sentence **shows** that the room is cold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The room was cold.",
+          "feedback": "That tells it."
+        },
+        {
+          "id": "b",
+          "text": "Her breath hung in the air like smoke."
+        },
+        {
+          "id": "c",
+          "text": "It was a small room in a very old house by the sea.",
+          "feedback": "It may be cold there. But do we feel it?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "In which one can you see the cold?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "We see it, and we shiver a little.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-story-detail",
+      "type": "choice",
+      "skills": ["ela.writing.shape-a-story"],
+      "prompt": "In your story, a boy waits for his mother at a station. The last train is late. Which detail does the best job?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The station was built in 1910 by a famous builder.",
+          "feedback": "What does that do for the boy who waits?"
+        },
+        {
+          "id": "b",
+          "text": "The boy had brown shoes and a gray sweater with a pocket.",
+          "feedback": "Does it tell how he feels, or what is at stake?"
+        },
+        {
+          "id": "c",
+          "text": "He had read the timetable so often that he knew it by heart."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one tells you what the waiting is like?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It shows how long he has been waiting, and that he cannot do anything else.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-story-teller",
+      "type": "choice",
+      "skills": ["ela.writing.shape-a-story"],
+      "prompt": "A story begins: “I had never seen my grandmother run.” Which sentence stays with the same **narrator**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She took my hand and pulled me along."
+        },
+        {
+          "id": "b",
+          "text": "She took his hand and pulled him along.",
+          "feedback": "Who is “he”? The story began with “I.”"
+        },
+        {
+          "id": "c",
+          "text": "The girl felt her grandmother take her hand.",
+          "feedback": "Who tells the story now?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who tells the story? Which words would this person use?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“My” and “me” belong to the “I” who tells the story.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-story-end",
+      "type": "choice",
+      "skills": ["ela.writing.shape-a-story"],
+      "prompt": "A story is about Nell, who is afraid of deep water. Which **ending** shows best that she has changed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She let go of the rail. “Race you to the other side,” she said."
+        },
+        {
+          "id": "b",
+          "text": "And then she was not afraid of deep water anymore, and all was well.",
+          "feedback": "That tells it. Could you *see* it?"
+        },
+        {
+          "id": "c",
+          "text": "The lake was 90 feet deep, and in summer many people came to swim in it.",
+          "feedback": "Where is Nell?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "In which one do you see it in what she does?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What she does and says shows that the fear is gone. The writer does not need to say it.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-audience",
+      "type": "choice",
+      "skills": ["ela.writing.fit-and-revise"],
+      "prompt": "You write a sign for a pool that small children can understand. Which one fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Persons are advised to refrain from running.",
+          "feedback": "Would a small child know “refrain”?"
+        },
+        {
+          "id": "b",
+          "text": "Running near the pool has led to many accidents in the past.",
+          "feedback": "What should the child do?"
+        },
+        {
+          "id": "c",
+          "text": "Please walk. The floor is wet."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one would a six-year-old understand?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has short words and says what to do, and why.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-revise-order",
+      "type": "choice",
+      "skills": ["ela.writing.fit-and-revise"],
+      "prompt": "It is one hour before you hand in your report. A classmate says: “Your main point comes only on page 3.” There are also some commas missing. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the main point up first, and then look at the commas."
+        },
+        {
+          "id": "b",
+          "text": "Fix the commas first, and then see if there is time left for the rest.",
+          "feedback": "Which one matters more to the reader?"
+        },
+        {
+          "id": "c",
+          "text": "Leave it as it is, since a report should keep its main point for the end.",
+          "feedback": "Would a reader of a report want to wait?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which is a big change, and which is a small repair?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The order of the ideas matters most. And in the part that you move, commas may change anyway.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-revise-multi",
+      "type": "multi",
+      "skills": ["ela.writing.fit-and-revise"],
+      "prompt": "A text for the school website should tell parents about a trip: when, where and what it costs. Which changes help it do its job? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put the date and the cost at the top."
+        },
+        {
+          "id": "b",
+          "text": "Add a story about a trip that you made two years ago.",
+          "feedback": "Is that what parents look for?"
+        },
+        {
+          "id": "c",
+          "text": "Cut the part on the history of the bus company."
+        },
+        {
+          "id": "d",
+          "text": "Use as many long words as possible, so that it sounds serious.",
+          "feedback": "Do long words help to find the date?"
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What do the parents want to find?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Parents want to know when, where and how much. What helps them goes up, and what does not goes out.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-clause",
+      "type": "choice",
+      "skills": ["ela.language.build-sentences"],
+      "prompt": "Which one is a **dependent** clause, so that it cannot stand alone?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the band played",
+          "feedback": "Say it alone. It is finished."
+        },
+        {
+          "id": "b",
+          "text": "while the band played"
+        },
+        {
+          "id": "c",
+          "text": "they danced",
+          "feedback": "Say it alone. It is finished."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one makes you ask, “And then what?”",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“While” makes you wait for the rest.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-join",
+      "type": "choice",
+      "skills": ["ela.language.build-sentences"],
+      "prompt": "“The path was icy. Grandpa took his stick.” The ice was the reason. Which sentence shows this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Since the path was icy, Grandpa took his stick."
+        },
+        {
+          "id": "b",
+          "text": "The path was icy, but Grandpa took his stick.",
+          "feedback": "“But” would show that you did not expect it."
+        },
+        {
+          "id": "c",
+          "text": "Grandpa took his stick, and the path was icy.",
+          "feedback": "Now they just stand side by side."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which word means “because”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Since” names the reason.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-type",
+      "type": "choice",
+      "skills": ["ela.language.build-sentences"],
+      "prompt": "“When the lights went out, everyone laughed.” What kind of sentence is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "simple",
+          "feedback": "Count the verbs that have a subject."
+        },
+        {
+          "id": "b",
+          "text": "compound",
+          "feedback": "Can both parts stand alone?"
+        },
+        {
+          "id": "c",
+          "text": "complex"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which part can stand alone? Which one cannot?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Everyone laughed” can stand alone. “When the lights went out” cannot.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-phrase",
+      "type": "choice",
+      "skills": ["ela.language.build-sentences"],
+      "prompt": "“*Before the storm*, we took in the chairs.” What does the phrase “before the storm” do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It tells who took in the chairs.",
+          "feedback": "That was “we.”"
+        },
+        {
+          "id": "b",
+          "text": "It tells when we took in the chairs."
+        },
+        {
+          "id": "c",
+          "text": "It tells why the chairs were outside.",
+          "feedback": "Does it say anything about that?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who, when, or why?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a phrase, and its job is to tell the time.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-emphasis",
+      "type": "choice",
+      "skills": ["ela.language.build-sentences"],
+      "prompt": "Two reports on the same game: 1. “Although we lost, we scored three goals.” 2. “Although we scored three goals, we lost.” What is the difference?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The first is about another game than the second.",
+          "feedback": "The facts are the same."
+        },
+        {
+          "id": "b",
+          "text": "The first is right, and the second is wrong, since you must name the loss first.",
+          "feedback": "Both are good sentences. What is the main clause in each?"
+        },
+        {
+          "id": "c",
+          "text": "The first one ends proud, and the second one ends sad."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What stands in the main clause of each one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The main clause carries the weight. So the same facts can leave the reader with a different feeling.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-modifier",
+      "type": "choice",
+      "skills": ["ela.language.place-and-trim"],
+      "prompt": "“Hanging from the ceiling, Rosa saw the lamp.” What is funny about it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It sounds as if Rosa were hanging from the ceiling."
+        },
+        {
+          "id": "b",
+          "text": "It sounds as if the lamp could see Rosa.",
+          "feedback": "Who sees whom?"
+        },
+        {
+          "id": "c",
+          "text": "It sounds as if the ceiling were falling on Rosa’s head.",
+          "feedback": "What stands next to “hanging from the ceiling”?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What comes right after the comma?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Rosa” stands next to the modifier. Better: “Rosa saw the lamp that was hanging from the ceiling.”",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-dangling",
+      "type": "choice",
+      "skills": ["ela.language.place-and-trim"],
+      "prompt": "Which sentence is **right**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "While cooking, the phone rang.",
+          "feedback": "Who was cooking? Not the phone."
+        },
+        {
+          "id": "b",
+          "text": "While I was cooking, the phone rang."
+        },
+        {
+          "id": "c",
+          "text": "Cooking the soup, the phone rang three times in a row.",
+          "feedback": "Who was cooking the soup?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "In which one do you know who was cooking?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Now the person who cooks is in the sentence.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-concise",
+      "type": "choice",
+      "skills": ["ela.language.place-and-trim"],
+      "prompt": "“The reason why the game was moved to a later date is because of the fact that it was snowing.” Which version is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The game was moved.",
+          "feedback": "What did the reader want to know?"
+        },
+        {
+          "id": "b",
+          "text": "The reason for the game’s move to a later date was the fact of the snow.",
+          "feedback": "What could “the fact of the snow” become?"
+        },
+        {
+          "id": "c",
+          "text": "The game was postponed because of snow."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one keeps the reason and drops the rest?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It keeps the event and the reason in seven words. “Postponed” does the work of five.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-voice",
+      "type": "choice",
+      "skills": ["ela.language.verbs-at-work"],
+      "prompt": "Which sentence is in the **passive** voice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The wind broke the branch.",
+          "feedback": "The wind does something here."
+        },
+        {
+          "id": "b",
+          "text": "The branch fell on the roof.",
+          "feedback": "The branch falls. Nothing is done to it here."
+        },
+        {
+          "id": "c",
+          "text": "The branch was broken by the wind."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "In which one is something done to the subject?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Something is done to the branch, and “by the wind” tells who did it.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-gerund",
+      "type": "choice",
+      "skills": ["ela.language.verbs-at-work"],
+      "prompt": "In which sentence does the word with *-ing* work as a **noun**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reading makes me calm."
+        },
+        {
+          "id": "b",
+          "text": "Lina is reading.",
+          "feedback": "Here, it is a part of the main verb."
+        },
+        {
+          "id": "c",
+          "text": "The reading girl did not look up.",
+          "feedback": "Here, it describes the girl."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where could you put a noun such as “music”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Reading” is what makes me calm. You could put “music” in its place.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-mood",
+      "type": "choice",
+      "skills": ["ela.language.verbs-at-work"],
+      "prompt": "You do **not** have a boat. Which sentence is right in formal English?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If I have a boat, I will row to the island.",
+          "feedback": "That sounds as if you might have one."
+        },
+        {
+          "id": "b",
+          "text": "If I had a boat, I would row to the island."
+        },
+        {
+          "id": "c",
+          "text": "If I would have a boat, I row to the island.",
+          "feedback": "“Would” belongs in the other half."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one shows that it is only a dream?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Had” and “would” show that you only imagine it.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-shift",
+      "type": "choice",
+      "skills": ["ela.language.verbs-at-work"],
+      "prompt": "“We swept the floor, and then the windows were washed by us.” Which repair keeps **one voice**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The floor was swept, and then we washed the windows.",
+          "feedback": "It still jumps. Now it goes from passive to active."
+        },
+        {
+          "id": "b",
+          "text": "We swept the floor, and then by us the windows were washed.",
+          "feedback": "Only the order has changed."
+        },
+        {
+          "id": "c",
+          "text": "We swept the floor, and then we washed the windows."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is each half active or passive?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both halves are active, and “we” do the work in both.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-infinitive",
+      "type": "choice",
+      "skills": ["ela.language.verbs-at-work"],
+      "prompt": "In which sentence does an **infinitive** work as a noun?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To win was her only goal."
+        },
+        {
+          "id": "b",
+          "text": "She won by two points.",
+          "feedback": "“Won” is the main verb."
+        },
+        {
+          "id": "c",
+          "text": "The winning team got a cake.",
+          "feedback": "“Winning” describes the team."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where do you see “to” and a verb?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“To win” is the subject. You could say: “*Victory* was her only goal.”",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-hidden",
+      "type": "choice",
+      "skills": ["ela.language.verbs-at-work"],
+      "prompt": "A town writes: “It was decided to cut down the trees on Oak Street.” Which question does the passive let the town avoid?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Which trees are meant?",
+          "feedback": "It says so: the ones on Oak Street."
+        },
+        {
+          "id": "b",
+          "text": "What will happen to the trees?",
+          "feedback": "It says so: they will be cut down."
+        },
+        {
+          "id": "c",
+          "text": "Who made this decision?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would you have to add to make it active?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The active form needs a subject, such as “the mayor.” Then people would know whom to ask.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-nonrestrictive",
+      "type": "choice",
+      "skills": ["ela.language.marks-that-matter"],
+      "prompt": "You have **one** aunt. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "My aunt who is a pilot, called today.",
+          "feedback": "One comma alone cuts the sentence in two."
+        },
+        {
+          "id": "b",
+          "text": "My aunt, who is a pilot, called today."
+        },
+        {
+          "id": "c",
+          "text": "My aunt who is a pilot called today.",
+          "feedback": "Without commas, you pick one aunt out of several."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is the part in the middle extra, or needed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There is only one aunt. So “who is a pilot” is extra and stands between two commas.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-adjective-comma",
+      "type": "choice",
+      "skills": ["ela.language.marks-that-matter"],
+      "prompt": "Which one has the comma in the right place?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a dusty, crooked shelf"
+        },
+        {
+          "id": "b",
+          "text": "a small, wooden spoon",
+          "feedback": "Would you say “small and wooden”? “Wooden” belongs to the spoon."
+        },
+        {
+          "id": "c",
+          "text": "a dusty crooked, shelf",
+          "feedback": "The comma stands between the two adjectives."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Try “and” between the two adjectives.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Dusty and crooked” works, and you can turn the two around.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-dash",
+      "type": "choice",
+      "skills": ["ela.language.marks-that-matter"],
+      "prompt": "You want the reader to stop before the surprise. Which sentence does that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He lifted the lid—nothing."
+        },
+        {
+          "id": "b",
+          "text": "He lifted the lid and he saw nothing.",
+          "feedback": "Where does the reader stop?"
+        },
+        {
+          "id": "c",
+          "text": "He (lifted) the lid, nothing.",
+          "feedback": "What do the parentheses do here?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Read them aloud. Where is the break?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The dash makes a sudden stop, and the short word after it hits hard.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-ellipsis",
+      "type": "choice",
+      "skills": ["ela.language.marks-that-matter"],
+      "prompt": "A review says: “The food is good if you are very hungry and have no other choice.” The restaurant prints: “The food is good …” What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You must never leave anything out of a quote.",
+          "feedback": "You may. When is it not fair?"
+        },
+        {
+          "id": "b",
+          "text": "The three dots should stand at the start.",
+          "feedback": "Would that make it fair?"
+        },
+        {
+          "id": "c",
+          "text": "What was left out turns the meaning around."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would the writer of the review say about it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The dots are honest only when the meaning stays the same.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-tone",
+      "type": "choice",
+      "skills": ["ela.language.one-voice"],
+      "prompt": "Which sentence fits a formal letter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "We’d be super stoked to meet you!",
+          "feedback": "“Super stoked” is how you talk with friends."
+        },
+        {
+          "id": "b",
+          "text": "We would be pleased to meet you."
+        },
+        {
+          "id": "c",
+          "text": "Meet us, or you will be sorry!",
+          "feedback": "That is a threat."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one would you send to a mayor?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is polite and calm, and it has no slang.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-spell-pair",
+      "type": "choice",
+      "skills": ["ela.language.one-voice"],
+      "prompt": "Which sentence has **no** mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Your late, so we ate the desert.",
+          "feedback": "“You are” late. And what did you eat?"
+        },
+        {
+          "id": "b",
+          "text": "You’re late, so we eight the dessert.",
+          "feedback": "“Eight” is a number."
+        },
+        {
+          "id": "c",
+          "text": "You’re late, so we ate the dessert."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Say “you are.” Which spelling is short for that?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“You’re” is short for “you are,” and “dessert” is the sweet one, with two *s*.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-one-voice",
+      "type": "choice",
+      "skills": ["ela.language.one-voice"],
+      "prompt": "A science report reads: “The plants were measured each day. The tallest reached 12 inches. We were blown away, no kidding. The shortest reached 7 inches.” How should the third sentence be changed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "This was more than we had expected."
+        },
+        {
+          "id": "b",
+          "text": "OMG, that was so cool!",
+          "feedback": "Does that sound like the rest?"
+        },
+        {
+          "id": "c",
+          "text": "It must be cut, because a report may not say what surprised you.",
+          "feedback": "It may. But *how* does it say it?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one says the same thing, but calmly?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says the same thing in the voice of the rest of the report.",
+      "difficulty": 1.45
+    }
+  ]
+}

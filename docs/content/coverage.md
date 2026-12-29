@@ -10,14 +10,14 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | --- | --- | --- | --- | --- | --- | --- |
 | Arts | 0 of 2 | 0 of 4 | 0 of 8 | 0 of 2 | 0 of 0 | 0 of 16 |
 | Computing | 0 of 0 | 0 of 3 | 0 of 15 | 0 of 6 | 0 of 0 | 0 of 24 |
-| English | 15 of 15 | 42 of 42 | 22 of 22 | 12 of 14 | 0 of 0 | 91 of 93 |
+| English | 15 of 15 | 42 of 42 | 39 of 39 | 12 of 14 | 0 of 0 | 108 of 110 |
 | Engineering | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 75 | 0 of 75 |
 | Geography | 4 of 4 | 7 of 7 | 7 of 7 | 4 of 5 | 0 of 0 | 22 of 23 |
 | Health and care | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 21 | 0 of 21 |
 | Math | 21 of 21 | 43 of 43 | 38 of 38 | 16 of 26 | 0 of 3 | 118 of 131 |
 | Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 9 | 0 of 30 | 8 of 70 |
 | Science | 10 of 10 | 21 of 21 | 32 of 35 | 16 of 22 | 0 of 144 | 79 of 232 |
-| Social studies | 8 of 8 | 11 of 11 | 16 of 16 | 10 of 12 | 0 of 18 | 45 of 65 |
+| Social studies | 8 of 8 | 11 of 11 | 18 of 18 | 10 of 12 | 0 of 18 | 47 of 67 |
 
 ## By domain
 
@@ -34,9 +34,9 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | English | foundations | 9 of 9 | K to 5 |
 | English | vocabulary | 7 of 7 | K to 9 |
 | English | literature | 25 of 26 | K to 11 |
-| English | informational | 22 of 22 | 1 to 11 |
-| English | writing | 16 of 17 | 1 to 11 |
-| English | language | 7 of 7 | 2 to 9 |
+| English | informational | 30 of 30 | 1 to 11 |
+| English | writing | 20 of 21 | 1 to 11 |
+| English | language | 12 of 12 | 2 to 9 |
 | English | speaking | 5 of 5 | 1 to 9 |
 | Engineering | core | 0 of 12 | 13 to 14 |
 | Engineering | mechanical | 0 of 12 | 14 to 15 |
@@ -108,6 +108,6 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Social studies | civics | 14 of 14 | K to 11 |
 | Social studies | economics | 14 of 33 | 1 to 14 |
 | Social studies | history | 13 of 14 | 2 to 12 |
-| Social studies | inquiry | 4 of 4 | 4 to 10 |
+| Social studies | inquiry | 6 of 6 | 4 to 10 |
 
 `npm run content:coverage` counts the standards that the skills cite. The code lists for computing and the arts are not complete yet, and a skill may cover only part of a standard it cites. [Standards](standards.md) says what is missing.
