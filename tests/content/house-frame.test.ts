@@ -31,7 +31,9 @@ describe('the frame of a small house', () => {
     expect(shown('open')).toEqual([0, 1, 1, 1])
     expect(shown('triangle')).toEqual([0, 1, 1, 1])
     expect(shown('tie')).toEqual([0, 1, 1, 1])
-    for (const id of ['floor', 'opening', 'steps']) expect(shown(id)).toEqual([0, 0, 0, 0])
+    for (const id of ['floor', 'opening']) expect(shown(id)).toEqual([0, 0, 0, 0])
+    // The floor is back, because it is the last step
+    expect(shown('steps')).toEqual([0, 0, 0, 1])
     expect(marksAt(at('triangle'))).toBe(1)
     expect(marksAt(at('tie'))).toBe(0)
     expect(coverAt(at('opening'))).toBeGreaterThan(10)

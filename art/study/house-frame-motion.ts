@@ -25,10 +25,10 @@ export interface Shown {
   up: number
   size: number
 }
-const away = (from: number, far: number) => {
+const away = (from: number, far: number, back = 0.92) => {
   return (phase: number): Shown =>
-    phase > 0.9
-      ? { up: 0, size: ease(0.92, 0.985, phase) }
+    phase > back - 0.02
+      ? { up: 0, size: ease(back, back + 0.05, phase) }
       : {
           up: far * ease(from, from + 0.06, phase),
           size: 1 - ease(from + 0.045, from + 0.075, phase),
@@ -37,7 +37,7 @@ const away = (from: number, far: number) => {
 export const panelsAt = away(0.02, 40)
 export const roofAt = away(0.42, 50)
 export const wallsAt = away(0.48, 30)
-export const deckAt = away(0.54, 30)
+export const deckAt = away(0.54, 30, 0.79)
 /** The marks for rise and run. */
 export const marksAt = (phase: number) => ease(0.14, 0.19, phase) * (1 - ease(0.29, 0.32, phase))
 /** How far the cover of the opening is lifted. */

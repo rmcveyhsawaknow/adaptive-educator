@@ -162,6 +162,9 @@ export function build(tier: Tier): StudySource {
   }
 
   // --- The roof: rafters in pairs, the ridge between them, and the joists that tie the walls ---
+  // Two tones, so that boards behind one another can be told apart
+  const DARK: Record<number, number> = { [COLORS.rafter]: 0x9a6430, [COLORS.tie]: 0x64803c }
+  const tone = (color: number, i: number) => (i % 2 ? color : DARK[color]!)
   const PAIRS = [-59.2, -36, -12, 12, 36, 59.2]
   const HIGH = 6.15
   const under = (x: number) => PLATE + 0.1 + (92.5 - x) * SLOPE
@@ -176,11 +179,11 @@ export function build(tier: Tier): StudySource {
   ] as const
   const rafters = layer('rafters')
   const ties = layer('ceiling-joists')
-  for (const z of PAIRS) {
+  for (const [i, z] of PAIRS.entries()) {
     const thick: Range = [z - 0.75, z + 0.75]
-    for (const mirror of [false, true]) rafters(board(outline, thick, mirror), COLORS.rafter)
+    for (const mirror of [false, true]) rafters(board(outline, thick, mirror), tone(COLORS.rafter, i))
     const beside: Range = z < 0 ? [z + 0.85, z + 2.35] : [z - 2.35, z - 0.85]
-    ties(box([-93.5, 93.5], [PLATE + 0.1, PLATE + 5.6], beside), COLORS.tie)
+    ties(box([-93.5, 93.5], [PLATE + 0.1, PLATE + 5.6], beside), tone(COLORS.tie, i))
   }
   layer('ridge')(box([-0.7, 0.7], [under(0) + HIGH - 7.6, under(0) + HIGH], [-62, 62]), COLORS.ridge)
   const roof = layer('roof-panels')
@@ -201,7 +204,7 @@ export function build(tier: Tier): StudySource {
   const stairs = layer('stringers')
   const treads = layer('treads')
   const rail = layer('handrail')
-  const teeth: (readonly [number, number])[] = [[96.2, FLOOR - RISER - 1.6]]
+  const teeth: (readonly [number, number])[] = [[97.8, FLOOR - RISER - 1.6]]
   for (let k = 0; k < RISERS - 1; k++) {
     const y = FLOOR - RISER * (k + 1)
     const x = RUN + TREAD * k
@@ -209,15 +212,18 @@ export function build(tier: Tier): StudySource {
     teeth.push([x + TREAD, k < RISERS - 2 ? y - RISER - 1.6 : 0])
     treads(box([x + 0.2, x + TREAD + 1], [y - 1.5, y], [-47, -9]), COLORS.step)
   }
-  teeth.push([124, 0], [96.2, 19])
+  teeth.push([124, 0], [97.8, 18])
   // The outline has to run counterclockwise
   teeth.reverse()
   for (const z of [-45, -28, -11]) stairs(board(teeth, [z - 0.75, z + 0.75]), COLORS.beam)
-  for (const z of [-48.2, -7.8]) {
+  // A board on the foundation holds the upper ends of the stringers
+  stairs(box([96.05, 97.7], [17.5, FLOOR - RISER - 1.6], [-47, -9]), COLORS.joist)
+  for (const z of [-47.8, -8.2]) {
     const thick: Range = [z - 0.7, z + 0.7]
-    rail(box([98, 100.5], [15, 64], thick), COLORS.rail)
-    rail(box([131.5, 134], [0, 40.5], thick), COLORS.rail)
-    rail(board([[97, 64.1], [135, 64.1 - 38 * 0.7 + 0.2], [135, 67.5 - 38 * 0.7 + 0.2], [97, 67.5]], [z - 1.2, z + 1.2]), COLORS.rail) // prettier-ignore
+    rail(box([98, 100.5], [0, 68], thick), COLORS.rail)
+    rail(box([131.5, 134], [0, 44.5], thick), COLORS.rail)
+    for (const [low, high] of [[68.1, 71.5], [48, 49.6]] as const)
+      rail(board([[97, low], [135, low - 26.4], [135, high - 26.4], [97, high]], [z - 1.2, z + 1.2]), COLORS.rail) // prettier-ignore
   }
 
   const lifted = ({ up, size }: Shown, middle: number): Pose =>

@@ -45,7 +45,7 @@
       "id": "check-circle",
       "type": "choice",
       "skills": ["practical.drawings.drawing-set"],
-      "prompt": "Look at the plan. You want to see what the house looks like when it is cut along the red line. Which sheet do you take out?",
+      "prompt": "Look at the plan. On sheet A7 there are three drawings: B, C and D. Which one shows the house cut along the red line?",
       "image": {
         "src": "media/t-plan.svg",
         "alt": "Floor plan on sheet A2. The house is 30 feet wide. A red dashed line crosses it. A circle at its end shows C above A7."
@@ -53,29 +53,29 @@
       "options": [
         {
           "id": "a",
-          "text": "A2",
-          "feedback": "You are looking at A2 right now."
+          "text": "B",
+          "feedback": "The circle has another letter."
         },
         {
           "id": "b",
-          "text": "C",
-          "feedback": "C is the name of the section, and not of a sheet."
+          "text": "C"
         },
         {
           "id": "c",
-          "text": "A7"
+          "text": "D",
+          "feedback": "The circle has another letter."
         }
       ],
-      "answer": "c",
+      "answer": "b",
       "hints": [
         {
-          "text": "Read both halves of the circle.",
+          "text": "What does the upper half of the circle say?",
           "cost": 0.25
         }
       ],
-      "explanation": "The lower half of the circle names the sheet, and the upper half names the section on it.",
+      "explanation": "The upper half of the circle names the drawing, and the lower half the sheet.",
       "difficulty": 1.2,
-      "sources": ["prints"]
+      "sources": ["plans"]
     },
     {
       "id": "check-sheets",
@@ -95,7 +95,7 @@
         },
         {
           "id": "p3",
-          "left": "How thick is the floor between two stories?",
+          "left": "How high is the ceiling above the floor?",
           "right": "section"
         },
         {
@@ -110,9 +110,9 @@
           "cost": 0.25
         }
       ],
-      "explanation": "A plan looks down, an elevation looks at one side, a section cuts through, and a detail shows one small place in large.",
+      "explanation": "A plan looks down, an elevation looks at one side, a section cuts through, and a detail shows one small place with all that you need to build it.",
       "difficulty": 1.7,
-      "sources": ["prints"]
+      "sources": ["prints", "plans", "plan-guide"]
     },
     {
       "id": "check-ruler",
@@ -144,7 +144,7 @@
       ],
       "explanation": "Copies get smaller or larger. She looks for the size on another sheet or in the list of windows, and asks if it is nowhere.",
       "difficulty": 2.2,
-      "sources": ["prints"]
+      "sources": ["plan-guide"]
     },
     {
       "id": "check-span",
@@ -228,7 +228,7 @@
       ],
       "explanation": "96 ÷ 24 = 4 spaces. Four spaces have 5 joists: one at the start, and one at the end of each space.",
       "difficulty": 2.2,
-      "sources": ["frame"],
+      "sources": ["floors"],
       "mistakes": [
         {
           "answer": 4,
@@ -254,7 +254,7 @@
         }
       ],
       "explanation": "For every foot of run it rises 9 inches. 8 × 9 = 72.",
-      "difficulty": 1.2,
+      "difficulty": 1.5,
       "sources": ["roof-math"],
       "mistakes": [
         {
@@ -281,7 +281,7 @@
         }
       ],
       "explanation": "The run is 24 ÷ 2 = 12 feet. 12 × 13.42 = 161.04, which is about 161 inches.",
-      "difficulty": 1.7,
+      "difficulty": 2.0,
       "sources": ["roof-math"],
       "mistakes": [
         {
@@ -298,8 +298,8 @@
       "id": "check-pyth",
       "type": "numeric",
       "skills": ["practical.framing.roofs"],
-      "prompt": "A roof rises 9 feet over a run of 12 feet. How many feet long is the rafter?",
-      "answer": 15,
+      "prompt": "A steep barn roof rises 15 feet over a run of 8 feet. How many feet long is the rafter?",
+      "answer": 17,
       "unit": "ft",
       "hints": [
         {
@@ -307,16 +307,16 @@
           "cost": 0.25
         }
       ],
-      "explanation": "9² + 12² = 81 + 144 = 225. The square root of 225 is 15.",
-      "difficulty": 2.2,
+      "explanation": "15² + 8² = 225 + 64 = 289. The square root of 289 is 17.",
+      "difficulty": 2.5,
       "sources": ["roof-math"],
       "mistakes": [
         {
-          "answer": 21,
+          "answer": 23,
           "feedback": "You added the two sides."
         },
         {
-          "answer": 225,
+          "answer": 289,
           "feedback": "Take the square root."
         }
       ]
@@ -325,21 +325,21 @@
       "id": "check-ridge",
       "type": "choice",
       "skills": ["practical.framing.roofs"],
-      "prompt": "You worked out the length of a rafter, from the middle of the ridge to the wall. The ridge board is 1 1/2 inches thick. What do you do at the top end?",
+      "prompt": "You worked out the length of a rafter, from the middle of the ridge to the wall. The ridge board is 1 1/2 inches thick. How much do you take off at the top end, measured level?",
       "options": [
         {
           "id": "a",
-          "text": "Add 1 1/2 inches.",
+          "text": "Nothing. You add 1 1/2 inches.",
           "feedback": "Then the rafter is too long."
         },
         {
           "id": "b",
-          "text": "Take off 1 1/2 inches.",
+          "text": "1 1/2 inches",
           "feedback": "The rafter on the other side takes its share."
         },
         {
           "id": "c",
-          "text": "Take off 3/4 inch."
+          "text": "3/4 inch"
         }
       ],
       "answer": "c",
@@ -350,15 +350,15 @@
         }
       ],
       "explanation": "The ridge board fills the middle. Half of it, 3/4 inch, lies on each side.",
-      "difficulty": 1.7,
+      "difficulty": 2.0,
       "sources": ["rafters"]
     },
     {
       "id": "check-steps",
       "type": "numeric",
       "skills": ["practical.framing.stairs"],
-      "prompt": "A deck is 30 inches above the ground. You want as few steps as you can, and a step may be 7.75 inches high at most. How high is each step, in inches?",
-      "answer": 7.5,
+      "prompt": "A deck is 29 inches above the ground. You want as few steps as you can, and a step may be 7.75 inches high at most. How high is each step, in inches?",
+      "answer": 7.25,
       "unit": "in",
       "hints": [
         {
@@ -366,16 +366,16 @@
           "cost": 0.25
         }
       ],
-      "explanation": "30 ÷ 7.75 is about 3.9, so you need 4 steps. 30 ÷ 4 = 7.5.",
+      "explanation": "29 ÷ 7.75 is about 3.7, so you need 4 steps. 29 ÷ 4 = 7.25.",
       "difficulty": 1.7,
       "sources": ["stringers", "stair-code"],
       "mistakes": [
         {
-          "answer": 10,
-          "feedback": "With 3 steps, each one is 10 inches high. This is too high."
+          "answer": 9.67,
+          "feedback": "With 3 steps, each one is about 9.7 inches high. This is too high."
         },
         {
-          "answer": 6,
+          "answer": 5.8,
           "feedback": "This would be 5 steps. 4 are enough."
         }
       ]
@@ -462,7 +462,7 @@
       "answer": "b",
       "hints": [
         {
-          "text": "Go through all three marks of a cover.",
+          "text": "Go through the three things that a cover needs.",
           "cost": 0.25
         }
       ],
@@ -530,7 +530,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "The hole is open while you work there. So a rail, a net or a harness has to keep people safe until the cover is back.",
+      "explanation": "The hole is open while you work there. So a rail or a harness has to keep people safe until the cover is back. At the side where the boards come up, a part of the rail may be taken out.",
       "difficulty": 2.2,
       "sources": ["fall-gear", "fall-duty"]
     },
@@ -545,11 +545,11 @@
         "practical.safety.holes-and-edges"
       ],
       "prompt": "Prepare the frame of another house, with no hints.",
-      "explanation": "The joists reach 12 feet 6 inches. A 2 × 10 may reach 12 feet 9 inches at 24 inches, so this is the widest spacing. The hole gets a cover that is fastened and marked. The run is 12 feet, and “5 in 12” needs 13 inches for each foot: 156 inches. 57 ÷ 7.75 is about 7.4, so 8 steps, each 7 1/8 inches high.",
+      "explanation": "The joists reach 12 feet 6 inches. A 2 × 10 may reach 12 feet 9 inches at 24 inches, so this is the widest spacing. The hole gets a cover that is fastened and marked. The run is 14 feet, and “5 in 12” needs 13 inches for each foot: 182 inches. 57 ÷ 7.75 is about 7.4, so 8 steps, each 7 1/8 inches high.",
       "difficulty": 1.7,
       "points": 10,
       "sources": ["prints", "floor-code", "fall-gear", "fall-duty", "roof-math", "stringers", "stair-code"],
-      "goal": "Read all sizes in the drawings.\n\n*The floor:* The joists are 2 × 10 boards. They may reach 18 ft at a spacing of 12 inches, 15 ft 7 in at 16 inches, 14 ft 3 in at 19.2 inches, and 12 ft 9 in at 24 inches. Set the widest spacing that is allowed. *Then make the hole in the floor safe, before you go on to the roof.* If you work beside an open hole, you do not pass.\n\n*The roof:* Set the slope, and the length of the rafter from the ridge to the outside of the wall.\n\n*The stair:* As few steps as you can, 7 3/4 inches high at most, 10 inches deep, and all the same.",
+      "goal": "Read all sizes in the drawings.\n\n*The floor:* The joists are 2 × 10 boards, for a light floor covering. They may reach 18 ft at a spacing of 12 inches, 15 ft 7 in at 16 inches, 14 ft 3 in at 19.2 inches, and 12 ft 9 in at 24 inches. Set the widest spacing that is allowed. *Then close the hole in the floor with a cover, before you go on to the roof and the stair.* If you work beside an open hole, you do not pass.\n\n*The roof:* Set the slope, and the length of the rafter from the ridge to the outside of the wall.\n\n*The stair:* As few steps as you can, 7 3/4 inches high at most, 10 inches deep, and all the same.",
       "materials": [
         {
           "id": "drawings",
@@ -557,7 +557,7 @@
           "equipment": "drawing-set",
           "values": {
             "joist-span": 12.5,
-            "span": 24,
+            "span": 28,
             "pitch": 5,
             "total-rise": 57
           }
@@ -575,7 +575,7 @@
           "name": "Pair of rafters on the ground",
           "equipment": "roof-frame",
           "values": {
-            "span": 24
+            "span": 28
           }
         },
         {
@@ -652,11 +652,11 @@
               "check": {
                 "type": "range",
                 "property": "rafter",
-                "min": 155.875,
-                "max": 156.125,
+                "min": 181.875,
+                "max": 182.125,
                 "unit": "in"
               },
-              "feedback": "The run is 12 feet. For each foot, the rafter needs 13 inches: the square root of 5² + 12².",
+              "feedback": "The run is 14 feet. For each foot, the rafter needs 13 inches: the square root of 5² + 12².",
               "stays": true
             }
           ]
@@ -739,6 +739,32 @@
           },
           "sources": ["fall-gear", "fall-duty"],
           "critical": true
+        },
+        {
+          "id": "t-open-risers",
+          "name": "Working beside an open hole",
+          "severity": "danger",
+          "teaching": "Somebody can step into the hole. Fasten a marked cover over it first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-cover",
+            "before": "t-risers"
+          },
+          "sources": ["fall-gear", "fall-duty"],
+          "critical": true
+        },
+        {
+          "id": "t-open-rise",
+          "name": "Working beside an open hole",
+          "severity": "danger",
+          "teaching": "Somebody can step into the hole. Fasten a marked cover over it first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-cover",
+            "before": "t-rise"
+          },
+          "sources": ["fall-gear", "fall-duty"],
+          "critical": true
         }
       ]
     },
@@ -747,11 +773,11 @@
       "type": "task",
       "skills": ["practical.framing.roofs"],
       "prompt": "Show how a roof is made, with no hints.",
-      "explanation": "With a run of 96 inches, 8 feet, a rise of 64 inches is 8 inches for each foot. So the slope is “8 in 12”. The rafters meet at the ridge board.",
-      "difficulty": 1.7,
+      "explanation": "With a run of 96 inches, 8 feet, a rise of 64 inches is 8 inches for each foot. So the slope is “8 in 12”. The rafters meet at the ridge board. The ceiling joists tie the walls.",
+      "difficulty": 2.0,
       "points": 3,
       "sources": ["roof-math", "frame"],
-      "goal": "The ridge has to be 64 inches above the walls. You can only set the slope. The run is 8 feet. Then set the step that shows what holds the ends of a joist that was cut short. Last, look closely at the part where the upper ends of the rafters meet.",
+      "goal": "Set the view to transparent. Bring the ridge to 64 inches above the walls. You can only set the slope, and the run is 8 feet. Then set the step that shows what keeps the walls from being pushed apart. Last, look closely at the part where the upper ends of the rafters meet.",
       "materials": [
         {
           "id": "show",
@@ -766,6 +792,18 @@
           "title": "Show it",
           "ordered": false,
           "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Set the view to transparent.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "Inside parts can only be looked at when the skin fades."
+            },
             {
               "id": "t-pitch",
               "instruction": "Make the ridge 64 inches high.",
@@ -782,15 +820,15 @@
             },
             {
               "id": "t-step",
-              "instruction": "Set the step that shows what holds a joist that was cut short.",
+              "instruction": "Set the step that shows what keeps the walls from being pushed apart.",
               "action": "set",
               "target": "show",
               "check": {
                 "type": "equals",
                 "property": "step",
-                "value": 5
+                "value": 3
               },
-              "feedback": "It is the step with the hole in the floor."
+              "feedback": "It is the step with the boards from wall to wall."
             },
             {
               "id": "t-ridge",
