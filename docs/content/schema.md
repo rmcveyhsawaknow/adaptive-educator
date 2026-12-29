@@ -26,6 +26,7 @@ content/
   models/media/<model>/           its shapes and pictures, made by `npm run assets`
   pathways/<pathway>.json         a route toward a trade, technical field or advanced study
   fields/<field>.json             fields of study (docs/content/fields.md)
+  fields/courses/<course>.json    the fields of one course
   industries/<industry>.json      industries that fields lead to
   need/<id>.json                  numbers about the need for people, with sources
   standards/                      reference lists of standards codes, with their own format (#44)
