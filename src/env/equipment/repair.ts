@@ -264,6 +264,19 @@ export function simulateRepair(world: World): void {
     }
   })
 
+  // Only a lab with a job card has a pressure to compare.
+  world.addEffect(({ target, with: tool }) => {
+    const pressure = world.things.find(({ id }) => id === target)?.values?.pressure
+    if (kindOf(target) !== 'car-wheel' || kindOf(tool) !== 'tire-gauge' || pressure === undefined)
+      return undefined
+    const text = `${pressure} psi`
+    const { name } = world.thing(target)
+    return {
+      message: `The dial shows ${text}.`,
+      readings: [{ property: 'pressure', of: target, name, value: pressure, text }],
+    }
+  })
+
   useTools(world, {
     'code-reader > car': {
       try({ read }, reader) {

@@ -1,3 +1,4 @@
+import { pick } from '../equipment/building'
 import { inches } from '../equipment/inches'
 import { outfit, type Catalog } from '../equipment/outfit'
 import { simulateWork } from '../equipment/shop-work'
@@ -301,6 +302,8 @@ export const FIRST_EQUIPMENT = {
         unit: 'in',
         show: inches,
       },
+      // It goes back to the first by itself, so a learner can start again after a wrong cut.
+      pick('piece', 'wood', { 'this-one': 'the same board', 'new-one': 'a new board' }),
     ],
     accepts: [
       { with: 'tape-measure', action: 'measure' },
@@ -340,7 +343,7 @@ export const FIRST_EQUIPMENT = {
   'car-wheel': {
     name: 'front wheel',
     about:
-      'A black tire on a steel wheel with five brass lug nuts. They are tightened in a star pattern, so the wheel sits flat.',
+      'A black tire on a steel wheel with five brass lug nuts. Whoever tightens them goes in a star pattern, so that the wheel sits flat. A look alone does not tell whether they are tight.',
     accepts: [
       { with: 'lug-wrench', action: 'use', label: 'Loosen the nuts of the {thing} with the {tool}' },
       { with: 'torque-wrench', action: 'use', label: 'Tighten the nuts of the {thing} with the {tool}' },

@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { fileSchemas } from './content.ts'
 import { coverageSchema } from './coverage.ts'
-import { exampleSchema, fieldSchema, industrySchema, needSchema } from './fields.ts'
+import { courseFieldsSchema, exampleSchema, fieldSchema, industrySchema, needSchema } from './fields.ts'
 import { stateSchema } from './states.ts'
 
 /** JSON Schema for each kind of content file, for editors and tools outside this repository. */
@@ -12,6 +12,7 @@ export function contentJsonSchemas(): Record<string, object> {
       state: stateSchema,
       coverage: coverageSchema,
       field: fieldSchema,
+      'course-fields': courseFieldsSchema,
       industry: industrySchema,
       need: needSchema,
       example: exampleSchema,
