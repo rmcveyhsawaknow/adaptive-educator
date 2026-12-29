@@ -30,7 +30,10 @@
       "id": "button",
       "name": "Button",
       "equipment": "counter",
-      "quantity": 12
+      "quantity": 12,
+      "values": {
+        "value": 1
+      }
     },
     {
       "id": "tiles",
@@ -95,6 +98,49 @@
           },
           "hint": "Count: one, two, three, four. No buttons left? Then count what is in each box.",
           "feedback": "Count the buttons in this box. Each box gets 4."
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "title": "Look again",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-boxes",
+          "instruction": "Count each box again. Then look closely at box 3.",
+          "action": "inspect",
+          "target": "box-3",
+          "check": {
+            "type": "range",
+            "property": "total",
+            "min": 4,
+            "max": 4
+          },
+          "hint": "Each box gets 4.",
+          "feedback": "Box 3 does not have 4 now. Put that right. Then look at it again.",
+          "given": [
+            {
+              "target": "box-1",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "Box 1 does not have 4 now. Put that right. Then look at box 3 again."
+            },
+            {
+              "target": "box-2",
+              "check": {
+                "type": "range",
+                "property": "total",
+                "min": 4,
+                "max": 4
+              },
+              "feedback": "Box 2 does not have 4 now. Put that right. Then look at box 3 again."
+            }
+          ]
         }
       ]
     },

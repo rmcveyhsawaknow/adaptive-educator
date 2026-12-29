@@ -3,9 +3,9 @@
   "id": "the-shape-table",
   "minutes": 8,
   "title": "The shape table",
-  "summary": "Sort shapes. Fold a cube. Cover a strip with equal shares.",
+  "summary": "Fold a cube. Sort shapes. Cover a strip with equal shares.",
   "skills": ["math.geometry.name-shapes", "math.geometry.compose-shapes", "math.fractions.equal-shares"],
-  "goal": "Three flat shapes are on one tray. Three solid shapes are on the other. The cube was opened and closed. The long strip is covered with four fourths.",
+  "goal": "The cube was opened and closed. Three flat shapes are on one tray. Four solid shapes are on the other. The long strip is covered with four fourths.",
   "difficulty": -3.1,
   "materials": [
     {
@@ -80,6 +80,39 @@
     }
   ],
   "stages": [
+    {
+      "id": "fold",
+      "title": "Open the cube",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-cube",
+          "instruction": "Open the cube until it lies flat. Which shapes do you see?",
+          "action": "set",
+          "target": "cube",
+          "check": {
+            "type": "equals",
+            "property": "fold",
+            "value": 0
+          },
+          "hint": "Go all the way to flat.",
+          "feedback": "It is not flat yet. Go on."
+        },
+        {
+          "id": "close-cube",
+          "instruction": "Six squares! Now close the cube again.",
+          "action": "set",
+          "target": "cube",
+          "check": {
+            "type": "equals",
+            "property": "fold",
+            "value": 100
+          },
+          "hint": "Go all the way up.",
+          "feedback": "It is not closed yet. Go on."
+        }
+      ]
+    },
     {
       "id": "sort",
       "title": "Flat or solid",
@@ -168,39 +201,20 @@
           },
           "hint": "Could you cut it from paper? Then it is flat.",
           "feedback": "A sphere is solid. It is not thin like paper."
-        }
-      ]
-    },
-    {
-      "id": "fold",
-      "title": "Open the cube",
-      "ordered": true,
-      "steps": [
-        {
-          "id": "open-cube",
-          "instruction": "Open the cube until it lies flat. Which shapes do you see?",
-          "action": "set",
-          "target": "cube",
-          "check": {
-            "type": "equals",
-            "property": "fold",
-            "value": 0
-          },
-          "hint": "Go all the way to flat.",
-          "feedback": "It is not flat yet. Go on."
         },
         {
-          "id": "close-cube",
-          "instruction": "Six squares! Now close the cube again.",
-          "action": "set",
+          "id": "sort-cube",
+          "instruction": "Is the cube flat or solid? Put it on the tray where it belongs.",
+          "action": "place",
           "target": "cube",
+          "to": "solid-tray",
           "check": {
             "type": "equals",
-            "property": "fold",
-            "value": 100
+            "property": "placed",
+            "value": 1
           },
-          "hint": "Go all the way up.",
-          "feedback": "It is not closed yet. Go on."
+          "hint": "Could you cut it from paper? Then it is flat.",
+          "feedback": "A cube is solid. It is not thin like paper."
         }
       ]
     },
