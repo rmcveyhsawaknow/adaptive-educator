@@ -20,6 +20,12 @@ describe('inline text', () => {
     ['12$\\frac{1}{2}$', [{ type: 'math', text: '12\\frac{1}{2}' }]],
     ['take 2 $\\frac{1}{2}$', [text('take 2 '), { type: 'math', text: '\\frac{1}{2}' }]],
     ['2$x$', [text('2'), { type: 'math', text: 'x' }]],
+    ['$$a = b$$', [{ type: 'math', text: 'a = b', display: true }]],
+    [
+      'so $$a$$ and $b$',
+      [text('so '), { type: 'math', text: 'a', display: true }, text(' and '), { type: 'math', text: 'b' }],
+    ],
+    ['from \\$\\$ to $a$', [text('from $$ to '), { type: 'math', text: 'a' }]],
     ['$a*b*c$', [{ type: 'math', text: 'a*b*c' }]],
     ['costs \\$5 or \\$6', [text('costs $5 or $6')]],
     ['\\*not\\*', [text('*not*')]],
@@ -73,6 +79,12 @@ describe('lists with empty lines between their items', () => {
   ])('%j', (source, expected) => {
     expect(parseMarkdown(source)).toEqual(expected)
   })
+})
+
+it('writes and says a formula on a line of its own without dollar signs', () => {
+  const source = 'It is so:\n\n$$a = \\frac{1}{2}$$\n\nHere, $a$ is a half.'
+  expect(boardText(source)).toBe('It is so:\na = 1/2\nHere, a is a half.')
+  expect(speakable(source)).toBe('It is so: a equals 1 over 2. Here, a is a half.')
 })
 
 it('gives each line of a poem a line of its own, on the page, on the board and read aloud', () => {
