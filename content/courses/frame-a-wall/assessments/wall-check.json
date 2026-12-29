@@ -382,7 +382,7 @@
       "answers": ["a", "c"],
       "hints": [
         {
-          "text": "Work out both shares of the real width first.",
+          "text": "Work out both shares first.",
           "cost": 0.25
         }
       ],
@@ -750,7 +750,18 @@
                 "max": 69,
                 "unit": "in"
               },
-              "feedback": "The diagonals are not the same yet."
+              "feedback": "The spacing must be right, and both diagonals the same.",
+              "given": [
+                {
+                  "target": "garage-wall",
+                  "check": {
+                    "type": "equals",
+                    "property": "spacing",
+                    "value": 16
+                  },
+                  "feedback": "The studs have moved to another spacing. Set it again, and measure once more."
+                }
+              ]
             }
           ]
         },
@@ -788,7 +799,7 @@
                 "property": "fastened",
                 "value": true
               },
-              "feedback": "All four studs must be in the frame first.",
+              "feedback": "At the end, all four studs stand at the right spacing, the frame is square, and the screws are in.",
               "given": [
                 {
                   "target": "garage-wall",

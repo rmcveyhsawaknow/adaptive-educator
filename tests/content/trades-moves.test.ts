@@ -452,3 +452,21 @@ describe('work in another good order', () => {
     expect(session.result?.passed).toBe(true)
   })
 })
+
+describe('a board that was cut too short', () => {
+  it.each([3, 7, 9.5])('gets a word in the first workshop lab at %s inches', async (length) => {
+    const { session, world, to, act, free } = await start('workshop-start', 'cut-in-order')
+    to('saw-board')
+    free()
+    const [board] = world.things.filter((thing) => thing.material === 'board').map(({ id }) => id)
+    world.set(board!, 'mark-at', length)
+    world.perform('pick-up:pencil')
+    world.pointAt(board!)
+    world.perform(world.actionsFor(board!).find(({ deed }) => deed.action === 'mark')!.id)
+    world.perform('put-back:pencil')
+    world.perform('pick-up:saw')
+    act(board!, 'use')
+    expect(session.isDone('saw-board')).toBe(false)
+    expect(session.feedback?.text).toMatch(/not 10 inches long/)
+  })
+})
