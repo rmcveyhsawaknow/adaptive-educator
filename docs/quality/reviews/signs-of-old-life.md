@@ -1,0 +1,40 @@
+# Review of Signs of old life
+
+- Verdict: passed
+- Fingerprint: 03c50c5c9da6a76d
+- Reviewed: 2026-12-29
+- Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
+- Owner sign-off: not needed. This is not a trades course
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All 31 pages were read
+- [x] Every answer, wrong option, number and lab range was worked out again
+- [x] Every standard named is taught and tested, and quoted only where its license allows. MS-LS3-1, MS-LS4-1, MS-LS4-2, MS-LS4-3 and MS-LS4-5
+- [x] Reading level, text length and new words fit the age band. Grade 1.6 to 2.6 by Flesch-Kincaid. The limit is 6 to 8
+- [x] People, places, jobs and examples are fair and varied, taken together
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. 6 questions for each of the 4 skills, and a floor for each skill
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+
+## Found and fixed
+
+Nothing had to be fixed. Three points can wait:
+
+- Lesson `people-choose`, step `fox`, and question `fox-ears`: the cited article says that floppy ears came from choosing tame foxes only. A [review from 2019](https://pubmed.ncbi.nlm.nih.gov/31810775/) finds that the conclusions of the fox test are overstated. The lesson could say that this is debated.
+- Lesson `same-bones-other-jobs`, picture `limbs.svg`: the cited page names humans, whales, lizards and birds, but not bats. The bat was checked with [Ask A Biologist](https://askabiologist.asu.edu/human-bird-and-bat-bone-comparison), which could be added as a source.
+- Check, question `check-two-cliffs`: matching two cliffs by a short-lived shell is practiced only in one extra question, which not every learner gets. It can be worked out from the question itself.
+
+## Not checked
+
+- Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
+- The learner writes own texts in the lessons, but the app cannot read or score them.
+- No teacher and no biologist has read the course.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+None.

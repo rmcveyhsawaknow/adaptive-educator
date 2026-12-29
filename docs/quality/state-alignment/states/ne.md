@@ -6,26 +6,26 @@ Department of education: [Nebraska Department of Education](https://www.educatio
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 30 published courses. "With all courses" counts the 124 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 134 published courses. "With all courses" counts the 138 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 0 + 3 of 118   | 9 + 32 of 118    |
-| Math           | 3-5    | 6 + 18 of 115  | 21 + 55 of 115   |
-| Math           | 6-8    | 1 + 11 of 126  | 33 + 49 of 126   |
-| Math           | 9-12   | 0 + 6 of 141   | 3 + 44 of 141    |
-| English        | K-2    | 0 + 0 of 264   | 3 + 38 of 264    |
-| English        | 3-5    | 0 + 8 of 233   | 15 + 95 of 233   |
-| English        | 6-8    | 1 + 9 of 215   | 31 + 89 of 215   |
-| English        | 9-12   | 0 + 1 of 139   | 0 + 35 of 139    |
-| Science        | K-2    | 0 + 1 of 42    | 0 + 9 of 42      |
-| Science        | 3-5    | 4 + 13 of 58   | 19 + 25 of 58    |
-| Science        | 6-8    | 5 + 23 of 77   | 15 + 35 of 77    |
-| Science        | 9-12   | 10 + 33 of 225 | 12 + 60 of 225   |
-| Social studies | K-2    | 0 + 0 of 142   | 7 + 4 of 142     |
-| Social studies | 3-5    | 0 + 0 of 164   | 0 + 34 of 164    |
-| Social studies | 6-8    | 0 + 0 of 145   | 3 + 36 of 145    |
-| Social studies | 9-12   | 2 + 16 of 91   | 2 + 23 of 91     |
+| Math           | K-2    | 10 + 31 of 118 | 10 + 31 of 118   |
+| Math           | 3-5    | 21 + 55 of 115 | 21 + 55 of 115   |
+| Math           | 6-8    | 33 + 49 of 126 | 33 + 49 of 126   |
+| Math           | 9-12   | 3 + 44 of 141  | 3 + 44 of 141    |
+| English        | K-2    | 3 + 39 of 264  | 3 + 39 of 264    |
+| English        | 3-5    | 15 + 95 of 233 | 15 + 95 of 233   |
+| English        | 6-8    | 31 + 89 of 215 | 31 + 89 of 215   |
+| English        | 9-12   | 0 + 35 of 139  | 0 + 35 of 139    |
+| Science        | K-2    | 0 + 9 of 42    | 0 + 9 of 42      |
+| Science        | 3-5    | 21 + 24 of 58  | 21 + 24 of 58    |
+| Science        | 6-8    | 17 + 36 of 77  | 19 + 34 of 77    |
+| Science        | 9-12   | 12 + 60 of 225 | 12 + 61 of 225   |
+| Social studies | K-2    | 7 + 11 of 142  | 7 + 11 of 142    |
+| Social studies | 3-5    | 1 + 42 of 164  | 1 + 42 of 164    |
+| Social studies | 6-8    | 3 + 36 of 145  | 3 + 36 of 145    |
+| Social studies | 9-12   | 2 + 23 of 91   | 2 + 23 of 91     |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Nebraska itself.
 

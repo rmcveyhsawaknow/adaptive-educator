@@ -1,0 +1,316 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "inside-the-bottle",
+  "title": "Inside the bottle",
+  "summary": "Explain how the parts of an insulated bottle stop each way that heat travels.",
+  "skills": ["science.energy.thermal-design"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ways",
+        "type": "choice",
+        "skills": ["science.energy.heat-transfer"],
+        "prompt": "Which way can heat travel through *empty* space?",
+        "options": [
+          {
+            "id": "a",
+            "text": "conduction",
+            "feedback": "It needs things that touch."
+          },
+          {
+            "id": "b",
+            "text": "convection",
+            "feedback": "It needs a gas or a liquid that moves."
+          },
+          {
+            "id": "c",
+            "text": "radiation"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How does the Sun warm you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "This is how the heat of the Sun gets to us.",
+        "difficulty": 0.95,
+        "sources": ["doe-insulation"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Hot inside, cool outside",
+      "body": "In the morning you fill hot tea into a steel bottle. But steel is a metal, and metal lets heat through very well. At noon, the tea is still hot, and the outside of the bottle is cool. How can that be?"
+    },
+    {
+      "id": "three-ways",
+      "type": "text",
+      "title": "Three ways out",
+      "body": "Remember the three ways of heat. **Conduction**: through things that touch. **Convection**: with a gas or a liquid that moves. **Radiation**: as rays. To keep heat in, you have to slow down *all three*. If you forget one, heat takes that way.",
+      "sources": ["doe-insulation"]
+    },
+    {
+      "id": "gap",
+      "type": "scene",
+      "title": "Two bottles in one",
+      "cue": "focus",
+      "target": "insulated-bottle",
+      "model": "insulated-bottle",
+      "view": "cutaway",
+      "step": "gap",
+      "body": "Cut the bottle open. It is really two bottles, one inside the other. Heat gets from the tea into the inner wall by conduction. But between the walls is a gap, and the air was pumped out of it. An empty space is called a **vacuum**. Nothing is there to pass heat on, and nothing can flow. This stops conduction *and* convection.",
+      "sources": ["usyd-flask"]
+    },
+    {
+      "id": "shine",
+      "type": "text",
+      "title": "Mirror and lid",
+      "body": "Rays can still cross the empty gap. So the walls are shiny, like a mirror. They send most of the rays back. And the lid? It stops warm air and steam from rising out. It is filled with foam, because air in tiny bubbles can’t move around.",
+      "sources": ["usyd-flask", "doe-insulation"]
+    },
+    {
+      "id": "weak",
+      "type": "text",
+      "title": "The weak point",
+      "body": "No device is perfect. The two walls have to touch somewhere, or the inner one would fall. They touch at the neck. There, heat creeps from one wall to the other. An engineer looks for such *weak points* and makes them small.",
+      "sources": ["usyd-flask"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Find the weak point",
+      "problem": "A lunch box has thick foam walls, but its lid is a thin sheet of metal. Hot soup in it gets cold fast. Which way does most of the heat take, and what would you change?",
+      "work": [
+        "The walls: foam slows heat well.",
+        "The lid: warm air rises to it, and thin metal passes the heat on.",
+        "So the lid is the weak point."
+      ],
+      "answer": "Most of the heat leaves through the lid. I would add foam to the lid. Even thicker walls would hardly help, as long as the lid stays as it is."
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Which part does what?",
+      "item": {
+        "id": "part-job",
+        "type": "match",
+        "skills": ["science.energy.thermal-design"],
+        "prompt": "Match each part of an insulated bottle with the way of heat that it is there to stop.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "the empty gap between the walls",
+            "right": "heat that is passed on from particle to particle"
+          },
+          {
+            "id": "p2",
+            "left": "the shiny coat on the walls",
+            "right": "rays that cross the gap"
+          },
+          {
+            "id": "p3",
+            "left": "the closed lid",
+            "right": "warm air and steam that rise out"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which part works like a mirror? Which one closes the top?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The gap has almost no particles, a mirror sends rays back, and a lid holds the rising air.",
+        "difficulty": 0.95,
+        "sources": ["usyd-flask"]
+      },
+      "others": [
+        {
+          "id": "vacuum-word",
+          "type": "choice",
+          "skills": ["science.energy.thermal-design"],
+          "prompt": "What is in the gap of an insulated bottle?",
+          "options": [
+            {
+              "id": "a",
+              "text": "thick, warm wool",
+              "feedback": "You would see it in the model."
+            },
+            {
+              "id": "b",
+              "text": "almost nothing"
+            },
+            {
+              "id": "c",
+              "text": "cold water",
+              "feedback": "Water would carry heat away."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What was pumped out?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The air was pumped out. This is called a vacuum.",
+          "difficulty": 0.45,
+          "sources": ["usyd-flask"]
+        },
+        {
+          "id": "air-leaks-in",
+          "type": "choice",
+          "skills": ["science.energy.thermal-design"],
+          "prompt": "A bottle falls on a stone and gets a tiny hole in its outer wall. From then on, tea in it gets cold much faster, and the outside feels warm. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Air got into the gap and carries heat across."
+            },
+            {
+              "id": "b",
+              "text": "The tea runs out through the hole.",
+              "feedback": "The hole is in the outer wall only."
+            },
+            {
+              "id": "c",
+              "text": "The steel on the outside has lost its shine from the fall.",
+              "feedback": "The shine on the outside does not matter much. What about the gap?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What was special about the gap?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With air in the gap, conduction and convection work again.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-cold",
+      "type": "check",
+      "title": "Cold drinks and warm coats",
+      "item": {
+        "id": "cold-too",
+        "type": "choice",
+        "skills": ["science.energy.thermal-design"],
+        "prompt": "Does the same bottle also keep ice water *cold*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No, because it is made only to hold heat in, not cold.",
+            "feedback": "It slows heat in both directions."
+          },
+          {
+            "id": "b",
+            "text": "Yes, because the steel is always cold.",
+            "feedback": "Steel takes the temperature of what is around it."
+          },
+          {
+            "id": "c",
+            "text": "Yes, because heat from outside can hardly get in."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which way does heat flow when it is warm outside?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It does not make heat or cold. It only slows down heat, no matter which way it wants to go.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "why-foam",
+          "type": "choice",
+          "skills": ["science.energy.thermal-design"],
+          "prompt": "Why does *foam* keep heat in so well?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Air sits in tiny bubbles and can’t move."
+            },
+            {
+              "id": "b",
+              "text": "Foam makes its own heat, day and night.",
+              "feedback": "A foam block is as warm as the room."
+            },
+            {
+              "id": "c",
+              "text": "Foam is heavy.",
+              "feedback": "It is very light."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is in the bubbles?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Still air passes heat on badly, and in tiny bubbles it can’t flow.",
+          "difficulty": 0.45,
+          "sources": ["doe-insulation"]
+        },
+        {
+          "id": "snow-coat",
+          "type": "choice",
+          "skills": ["science.energy.thermal-design"],
+          "prompt": "Two coats have the same thickness. One is filled with loose fluff, and one is pressed flat and hard, with more layers. Which one keeps you warmer, and why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the hard one, because there is more material in it",
+              "feedback": "It is not the material that does the work."
+            },
+            {
+              "id": "b",
+              "text": "the fluffy one, because it holds more still air"
+            },
+            {
+              "id": "c",
+              "text": "both the same, because they are equally thick",
+              "feedback": "What is between the threads?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is it in a coat that slows heat?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Still air slows heat better than solid threads do.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "A cup from the kitchen",
+      "problem": "You have two paper cups, foil, a sock, and a book as a lid. Plan a cup that keeps cocoa warm. Which part stops which way of heat? If you build it, test it with warm water, not hot, and ask an adult.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Can one cup stand inside the other?", "What about the top?"],
+      "answer": "One answer: “I put one cup into the other, with the sock between them. It holds still air. Foil around the outside sends rays back. The book on top stops the steam. The weak point is the bottom, so I would put the sock under it, too.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Sometimes you want just the opposite: get the heat out, as fast as you can."
+    }
+  ]
+}
