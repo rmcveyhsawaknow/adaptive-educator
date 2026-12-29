@@ -1,0 +1,173 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-output-each",
+  "title": "One output for each input",
+  "summary": "Say what makes a rule a function, and name its inputs and outputs.",
+  "skills": ["math.functions.notation"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Same question, same answer?",
+      "body": "You type a word into a search box twice. The first time you get 40 results, and the second time 57. A calculator is different: 7 × 8 gives the same answer each time. Which of the two could you use in a formula?"
+    },
+    {
+      "id": "define",
+      "type": "text",
+      "title": "What a function is",
+      "body": "A **function** gives each input **exactly one** output. The set of all inputs is the **domain**. The set of all outputs that appear is the **range**. The rule can be a formula, a table, a graph, or a sentence.\n\nTwo inputs may share an output. What is not allowed is one input with two outputs.",
+      "sources": ["im-a1-4"]
+    },
+    {
+      "id": "birthdays",
+      "type": "image",
+      "title": "The direction matters",
+      "image": {
+        "src": "media/two-ways.svg",
+        "alt": "Arrows. Student to birthday: Ana May 2, Bo May 9, Chi May 9. Birthday to student: May 2 to Ana, and May 9 to both Bo and Chi."
+      },
+      "body": "“Student → birthday” is a function: each student has one birthday. The other way is not. May 9 leads to two students."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Look for one bad input",
+      "problem": "Is y a function of x in $x^2 + y^2 = 25$?",
+      "work": ["Try one input: x = 3. Then $y^2 = 16$.", "Two numbers fit: y = 4 and y = −4."],
+      "answer": "No. One input has two outputs. On the graph, two points lie straight above each other: (3, 4) and (3, −4)."
+    },
+    {
+      "id": "sets",
+      "type": "example",
+      "title": "Name both sets",
+      "problem": "A table shows (1, 6), (2, 9), (3, 6) and (4, 0). Is it a function? What are its domain and range?",
+      "work": [
+        "Each input 1, 2, 3 and 4 appears once. So it is a function, even though 6 appears twice.",
+        "Domain: the inputs. Range: the outputs, each named once."
+      ],
+      "answer": "Yes. Domain: 1, 2, 3, 4. Range: 0, 6, 9."
+    },
+    {
+      "id": "try-function",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "is-it-function",
+        "type": "choice",
+        "skills": ["math.functions.notation"],
+        "prompt": "Which one is **not** a function?",
+        "options": [
+          {
+            "id": "a",
+            "text": "From a city to its height above the sea at the main station",
+            "feedback": "Each city has one such height, so this is a function."
+          },
+          {
+            "id": "b",
+            "text": "From a height above the sea to the city that lies there"
+          },
+          {
+            "id": "c",
+            "text": "From a circle’s radius to its area",
+            "feedback": "Each radius gives one area."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "For which one can an input have two answers?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Many cities can lie at the same height. So one input has several outputs.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "range-of-table",
+          "type": "choice",
+          "skills": ["math.functions.notation"],
+          "prompt": "A function has the points (0, 5), (1, 5), (2, 8). What is its **range**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0, 1 and 2",
+              "feedback": "Those are the inputs. They are the domain."
+            },
+            {
+              "id": "b",
+              "text": "5 and 8"
+            },
+            {
+              "id": "c",
+              "text": "0, 1, 2, 5 and 8",
+              "feedback": "The range has only the outputs."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Range means outputs.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The outputs are 5, 5 and 8. Each one is named once.",
+          "difficulty": 1.2
+        },
+        {
+          "id": "square-side",
+          "type": "choice",
+          "skills": ["math.functions.notation"],
+          "prompt": "In which equation is y **not** a function of x?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y = x^2$",
+              "feedback": "Each x has one square. That −3 and 3 share it is fine."
+            },
+            {
+              "id": "b",
+              "text": "$y = |x|$",
+              "feedback": "Each x has one distance from 0."
+            },
+            {
+              "id": "c",
+              "text": "$x = y^2$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Try x = 9 in each one.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For x = 9, both y = 3 and y = −3 fit. In the other two, each x gives one y.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A sensor writes down the temperature every minute. Is the temperature a function of the time? Is the time a function of the temperature?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Can it be 70 °F at two different times?",
+        "Can one moment have two temperatures at the same sensor?"
+      ],
+      "answer": "The temperature is a function of the time: at each moment, the sensor shows one value. The other way around, it usually is not. It may be 70 °F in the morning and again in the evening. Then one input has two outputs."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you learn the short way to write all this: f(x)."
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-f-of-x",
+  "title": "Read f(x) like a sentence",
+  "summary": "Work out f(3), solve f(x) = 10, and say what each means.",
+  "skills": ["math.functions.notation"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-domain",
+        "type": "choice",
+        "skills": ["math.functions.notation"],
+        "prompt": "A function has the points (2, 7), (4, 1) and (6, 7). What is its **domain**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2, 4 and 6"
+          },
+          {
+            "id": "b",
+            "text": "1 and 7",
+            "feedback": "Those are the outputs. They are the range."
+          },
+          {
+            "id": "c",
+            "text": "Only 4",
+            "feedback": "Each input counts, also when two share an output."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Domain means inputs.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The domain is the set of inputs.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A short note",
+      "body": "A plant grows in a lab. The notes say h(5) = 12. No one wrote more. Can you tell what was measured, and when?"
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "title": "A name, an input, an output",
+      "body": "$f(x)$ is read “f of x”. f is the **name** of the function. x is the input. All of $f(x)$ is the output. It does **not** mean f times x.\n\nIn the lab, h(d) is the height in centimeters after d days. So h(5) = 12 says: after 5 days, the plant is 12 cm tall.",
+      "sources": ["im-a1-4"]
+    },
+    {
+      "id": "put-in",
+      "type": "example",
+      "title": "From input to output",
+      "problem": "Let $f(x) = x^2 - 3x$. Find f(4) and f(−2).",
+      "work": [
+        "Put 4 in for each x: $4^2 - 3 \\cdot  4 = 16 - 12$.",
+        "Put −2 in, with parentheses: $(-2)^2 - 3(-2) = 4 + 6$."
+      ],
+      "answer": "f(4) = 4 and f(−2) = 10."
+    },
+    {
+      "id": "go-back",
+      "type": "example",
+      "title": "From output to input",
+      "problem": "For the same function, solve $f(x) = 10$.",
+      "work": [
+        "Now the **output** is given: $x^2 - 3x = 10$.",
+        "$x^2 - 3x - 10 = 0$, or $(x - 5)(x + 2) = 0$."
+      ],
+      "answer": "x = 5 or x = −2. Two inputs may have the same output."
+    },
+    {
+      "id": "letters",
+      "type": "example",
+      "title": "An input with a letter",
+      "problem": "Let $g(x) = 2x + 1$. What is $g(a + 3)$?",
+      "work": ["The input is all of $a + 3$. Put it in for x.", "$2(a + 3) + 1 = 2a + 7$."],
+      "answer": "$g(a + 3) = 2a + 7$. That is not the same as $g(a) + 3$, which is $2a + 4$."
+    },
+    {
+      "id": "try-f",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "f-at-minus-three",
+        "type": "numeric",
+        "skills": ["math.functions.notation"],
+        "prompt": "Let $f(x) = 2x^2 + x$. What is f(−3)?",
+        "answer": 15,
+        "hints": [
+          {
+            "text": "Put −3 in parentheses for each x.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$2 \\cdot  9 + (-3) = 15$.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": -21,
+            "feedback": "The square of −3 is 9, not −9."
+          },
+          {
+            "answer": 33,
+            "feedback": "2 times comes after the square: 2 × 9, not 6²."
+          },
+          {
+            "answer": 21,
+            "feedback": "2 × 9 is 18. Then add −3."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "say-it",
+          "type": "choice",
+          "skills": ["math.functions.notation"],
+          "prompt": "c(n) is the cost in dollars of n tickets. What does c(6) = 90 say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "90 tickets cost \\$6.",
+              "feedback": "The input comes first, in the parentheses."
+            },
+            {
+              "id": "b",
+              "text": "Each of the 6 tickets costs \\$90.",
+              "feedback": "90 is the cost of all of them."
+            },
+            {
+              "id": "c",
+              "text": "6 tickets cost \\$90."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which number is the input?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 is the input, the number of tickets. 90 is the output, the cost.",
+          "difficulty": 1.2
+        },
+        {
+          "id": "which-input",
+          "type": "numeric",
+          "skills": ["math.functions.notation"],
+          "prompt": "Let $f(x) = 5x - 4$. For which x is $f(x) = 2x + 11$?",
+          "answer": 5,
+          "hints": [
+            {
+              "text": "Put the rule in place of f(x).",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$5x - 4 = 2x + 11$, so $3x = 15$.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 21,
+              "feedback": "That is f(5). Which x gives it?"
+            },
+            {
+              "answer": 15,
+              "feedback": "That is 3x. Divide by 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "w(t) is the water in a tank, in liters, after t minutes. What does w(0) tell you? What does it mean when w(t) = 0?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which number is the input in w(0)?", "Which number is the output in w(t) = 0?"],
+      "answer": "w(0) is the water at the very start, when no time has passed. In w(t) = 0, the output is 0: the tank is empty. The t that solves it tells you when. One 0 is a time, and the other one is an amount."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A rule may accept any number. The real world does not. That is next."
+    }
+  ]
+}

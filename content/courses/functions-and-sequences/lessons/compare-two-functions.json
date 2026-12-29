@@ -1,0 +1,194 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "compare-two-functions",
+  "title": "Compare two functions",
+  "summary": "Compare functions that come as a graph, a table, a rule or words.",
+  "skills": ["math.functions.compare"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-rule",
+        "type": "choice",
+        "skills": ["math.functions.compare"],
+        "prompt": "What does $30 \\cdot  1.5^t$ do in each step?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It grows by 50%."
+          },
+          {
+            "id": "b",
+            "text": "It grows by 1.5%.",
+            "feedback": "That would be the factor 1.015."
+          },
+          {
+            "id": "c",
+            "text": "It grows by 5%.",
+            "feedback": "That would be the factor 1.05."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How much more than 1 is the factor?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1.5 is 1 + 0.5.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A graph and a sentence",
+      "body": "Two companies pump water out of a flooded cellar. One sends a graph. The other one writes: “We start with 900 liters and pump 60 liters a minute.” Which one is faster? They do not speak the same language."
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Ask the same question of both",
+      "body": "First decide **what** you want to compare. It may be the start, the speed, the highest point, or where the function reaches 0. Then find this one thing in each form.\n\n- **Rule:** start is the value at 0, and the slope stands before x.\n\n- **Table:** divide the change of the outputs by the change of the inputs.\n\n- **Graph:** read two clear points.\n\n- **Words:** look for “at first” and “each”.",
+      "sources": ["im-a1-4"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "A rule and a table",
+      "problem": "f(x) = 4x + 10. The table of g has (0, 25), (2, 31) and (6, 43). Which one grows faster? Which one is greater at x = 20?",
+      "work": [
+        "f grows by 4 in each step.",
+        "g: from 25 to 31 is 6 in 2 steps. So it grows by 3.",
+        "At 20: f is 4 × 20 + 10 = 90. g is 25 + 3 × 20 = 85."
+      ],
+      "answer": "f grows faster. g starts higher, but at 20 f is greater."
+    },
+    {
+      "id": "highest",
+      "type": "example",
+      "title": "A rule and a sentence",
+      "problem": "Ball 1 has the height $-5t^2 + 20t$ meters. Ball 2 reaches its highest point, 18 meters, after 1.8 seconds. Which one goes higher?",
+      "work": [
+        "Ball 1 is at 0 for t = 0 and t = 4. Its highest point is in the middle, at t = 2.",
+        "−5 × 4 + 20 × 2 = 20 meters."
+      ],
+      "answer": "Ball 1 goes higher: 20 meters, and not 18."
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "faster",
+        "type": "choice",
+        "skills": ["math.functions.compare"],
+        "prompt": "Tank A holds $800 - 25t$ liters after t minutes. Tank B: after 2 minutes 600 liters, and after 6 minutes 480 liters. Which one empties faster?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tank A",
+            "feedback": "A loses 25 a minute. How many does B lose each minute?"
+          },
+          {
+            "id": "b",
+            "text": "Tank B"
+          },
+          {
+            "id": "c",
+            "text": "Both the same",
+            "feedback": "B loses 120 liters in 4 minutes."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many liters does B lose in one minute?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "B loses 120 ÷ 4 = 30 liters a minute. A loses 25.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "start-value",
+          "type": "choice",
+          "skills": ["math.functions.compare"],
+          "prompt": "f(x) = 6x + 9. The function g has the points (0, 12) and (1, 14). Which one is greater at x = 0?",
+          "options": [
+            {
+              "id": "a",
+              "text": "f",
+              "feedback": "f(0) is 9."
+            },
+            {
+              "id": "b",
+              "text": "Both are the same",
+              "feedback": "f(0) is 9, and g(0) is 12."
+            },
+            {
+              "id": "c",
+              "text": "g"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Put in 0.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "f(0) = 9 and g(0) = 12.",
+          "difficulty": 1.2
+        },
+        {
+          "id": "first-over",
+          "type": "numeric",
+          "skills": ["math.functions.compare"],
+          "prompt": "f(x) = 100 + 20x. The function g has g(0) = 1 and doubles in each step. What is the first whole x for which g is greater than f?",
+          "answer": 9,
+          "hints": [
+            {
+              "text": "Make a table for x = 7, 8 and 9.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At 8: f = 260 and g = 256. At 9: f = 280 and g = 512.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "At 8, f is 260 and g is 256. That is close, but g is still lower."
+            },
+            {
+              "answer": 10,
+              "feedback": "At 9, g is already 512. How much is f there?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Phone plan A is a graph that starts at \\$30 and rises slowly. Plan B is a table that starts at \\$10 and rises fast. A friend asks: “Which one is cheaper?” Why can’t you just answer?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What does your friend need to tell you?", "Where do the two meet?"],
+      "answer": "It depends on how much your friend uses the phone. For a few gigabytes, B is cheaper. After the point where both cost the same, A is cheaper. A good answer names that point and asks on which side your friend is."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, you match stories, rules and graphs, and you find where a rule stops making sense."
+    }
+  ]
+}

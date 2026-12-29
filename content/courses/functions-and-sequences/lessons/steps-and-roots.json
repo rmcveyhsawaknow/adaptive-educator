@@ -1,0 +1,196 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "steps-and-roots",
+  "title": "Graphs that jump, and graphs of roots",
+  "summary": "Read a step graph, and know the graphs of square and cube roots.",
+  "skills": ["math.functions.pieces"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-pieces",
+        "type": "numeric",
+        "skills": ["math.functions.pieces"],
+        "prompt": "Let $f(x) = 3x$ for x up to 4, and $f(x) = 12 + (x - 4)$ for x greater than 4. What is f(9)?",
+        "answer": 17,
+        "hints": [
+          {
+            "text": "Which rule does 9 belong to?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9 is greater than 4: $12 + 5 = 17$.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 27,
+            "feedback": "That is the first rule. 9 is greater than 4."
+          },
+          {
+            "answer": 21,
+            "feedback": "Take 4 away from 9 before you add."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One minute too late",
+      "body": "A garage in Lisbon takes 4 euros for each hour that you **start**. You park for 2 hours and 1 minute. How much do you pay? And how much would you pay if you came back one minute earlier?"
+    },
+    {
+      "id": "garage",
+      "type": "image",
+      "title": "Full dots and open dots",
+      "image": {
+        "src": "media/garage.svg",
+        "alt": "Five level lines like stairs, at 4, 8, 12, 16 and 20 dollars, each one hour long. Each has an open dot on the left and a full dot on the right."
+      },
+      "body": "This is a **step function**. The price stays level, and then it jumps. A full dot belongs to the graph, and an open one does not. At exactly 2 hours, the full dot is at \\$8. Just after it, you pay \\$12.",
+      "sources": ["im-a1-4"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Read a step",
+      "problem": "What do 3 hours and 20 minutes cost? For which times do you pay \\$16?",
+      "work": [
+        "You have started the 4th hour: 4 × 4 = 16.",
+        "You pay \\$16 for any time **after** 3 hours, up to and with 4 hours."
+      ],
+      "answer": "\\$16. In symbols: $3 < t \\le  4$."
+    },
+    {
+      "id": "roots",
+      "type": "text",
+      "title": "From area to side, from volume to edge",
+      "body": "Two more graphs are worth knowing. The area of a square tells you its side: the **square root**. The volume of a cube tells you its edge: the **cube root**.\n\nA square root needs an input of 0 or more. A cube root takes every number, because a negative number times itself three times is negative: $(-2)^3 = -8$. So the cube root of −8 is −2."
+    },
+    {
+      "id": "root-graphs",
+      "type": "image",
+      "title": "Two graphs that slow down",
+      "image": {
+        "src": "media/roots.svg",
+        "alt": "The square root starts at (0, 0) and rises more and more slowly. The cube root also goes on to the left, below the axis."
+      },
+      "body": "Both go through (0, 0) and (1, 1). Both rise, but more and more slowly. Only the cube root goes on to the left of 0."
+    },
+    {
+      "id": "try-steps",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "scooter-jump",
+        "type": "choice",
+        "skills": ["math.functions.pieces"],
+        "prompt": "Renting a scooter costs \\$3 for each 10 minutes that you start. What do 31 minutes cost?",
+        "options": [
+          {
+            "id": "a",
+            "text": "\\$9",
+            "feedback": "30 minutes cost \\$9. You have started the next 10."
+          },
+          {
+            "id": "b",
+            "text": "\\$12"
+          },
+          {
+            "id": "c",
+            "text": "\\$9.30",
+            "feedback": "The price jumps. It has no values in between."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many tens have you started?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "31 minutes are three full tens and one that was started. 4 × 3 = 12.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "cube-root",
+          "type": "numeric",
+          "skills": ["math.functions.pieces"],
+          "prompt": "What is the cube root of −27?",
+          "answer": -3,
+          "hints": [
+            {
+              "text": "Which number, used three times in a product, gives −27?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$(-3)^3 = -27$.",
+          "difficulty": 1.2,
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "3 × 3 × 3 is +27."
+            },
+            {
+              "answer": -9,
+              "feedback": "−27 ÷ 3 is −9. But the cube root of −27 is the number whose cube is −27."
+            }
+          ]
+        },
+        {
+          "id": "root-domain",
+          "type": "choice",
+          "skills": ["math.functions.pieces"],
+          "prompt": "Where does the graph of $y = \\sqrt{x + 4}$ begin?",
+          "options": [
+            {
+              "id": "a",
+              "text": "At (4, 0)",
+              "feedback": "For x = 4, the root of 8 is not 0."
+            },
+            {
+              "id": "b",
+              "text": "At (0, 4)",
+              "feedback": "For x = 0, the root of 4 is 2. And smaller inputs work, too."
+            },
+            {
+              "id": "c",
+              "text": "At (−4, 0)"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is the smallest x that the root can take?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The root needs $x + 4 \\ge  0$. The smallest input is −4, and there the root is 0.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Why does a step graph need open and full dots? What would go wrong if both ends of a step were full?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Look at exactly 2 hours.", "How many prices would there be?"],
+      "answer": "At exactly 2 hours, there would be two prices, \\$8 and \\$12. One input with two outputs is not a function, and the driver would not know what to pay. The open dot says: the price up here does not count for this very moment."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you read more out of the formula of an exponential function."
+    }
+  ]
+}

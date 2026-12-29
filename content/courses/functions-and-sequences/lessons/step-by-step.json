@@ -1,0 +1,198 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "step-by-step",
+  "title": "Step by step, or all at once",
+  "summary": "Write a sequence that adds, in two ways.",
+  "skills": ["math.functions.sequences"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sense",
+        "type": "choice",
+        "skills": ["math.functions.notation"],
+        "prompt": "A hall has 30 rows. s(n) is the number of seats in row n. Which inputs make sense?",
+        "options": [
+          {
+            "id": "a",
+            "text": "All numbers from 1 to 30",
+            "feedback": "There is no row 2.5."
+          },
+          {
+            "id": "b",
+            "text": "All whole numbers",
+            "feedback": "There is no row 31, and no row 0."
+          },
+          {
+            "id": "c",
+            "text": "The whole numbers from 1 to 30"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Can n be 2.5? Can it be 31?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "n counts rows, and there are 30 of them.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The last row",
+      "body": "The first row of a theater has 14 seats. Each row behind it has 3 more. How many seats are in row 20? You could add 3 again and again. Is there a faster way?"
+    },
+    {
+      "id": "dots",
+      "type": "image",
+      "title": "A sequence is a function",
+      "image": {
+        "src": "media/seats-dots.svg",
+        "alt": "Single dots that rise evenly: (1, 14), (2, 17), (3, 20) and so on to (7, 32). Across: row. Up: seats."
+      },
+      "body": "A list of numbers in order is a **sequence**. It is a function, too. The input is the place in the list: 1, 2, 3 and so on. So the graph has only dots.",
+      "sources": ["im-a2-1"]
+    },
+    {
+      "id": "recursive",
+      "type": "text",
+      "title": "The step-by-step rule",
+      "body": "**Step by step.** Say where it starts and how to get the next one:\n\ns(1) = 14, and $s(n) = s(n - 1) + 3$ for n greater than 1.\n\nHere $s(n - 1)$ is the number in the row before. This is a **recursive** rule. It is easy to see from the story, but for row 20 you need all rows before it."
+    },
+    {
+      "id": "explicit",
+      "type": "example",
+      "title": "The all-at-once rule",
+      "problem": "Find a rule that gives row n at once.",
+      "work": [
+        "Row 1: 14. Row 2: 14 + 3. Row 3: 14 + 2 × 3. Row 4: 14 + 3 × 3.",
+        "In row n, the 3 was added $n - 1$ times.",
+        "So $s(n) = 14 + 3(n - 1)$."
+      ],
+      "answer": "Row 20: 14 + 3 × 19 = 71 seats. This is an **explicit** rule."
+    },
+    {
+      "id": "other",
+      "type": "text",
+      "title": "A famous one",
+      "body": "Some sequences use more than one number before. The Fibonacci sequence starts with 1, 1. Then each number is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13. In symbols: $f(n) = f(n - 1) + f(n - 2)$.",
+      "sources": ["im-a2-1"]
+    },
+    {
+      "id": "try-seq",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "chairs",
+        "type": "numeric",
+        "skills": ["math.functions.sequences"],
+        "prompt": "A sequence starts with a(1) = 7, and $a(n) = a(n - 1) + 5$. What is a(30)?",
+        "answer": 152,
+        "hints": [
+          {
+            "text": "How many times is 5 added until you reach the 30th number?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 is added 29 times: 7 + 5 × 29 = 7 + 145.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 157,
+            "feedback": "From the 1st to the 30th number there are 29 steps, not 30."
+          },
+          {
+            "answer": 150,
+            "feedback": "That is 5 × 30. Start at 7, and take 29 steps."
+          },
+          {
+            "answer": 12,
+            "feedback": "That is a(2)."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "next-ones",
+          "type": "numeric",
+          "skills": ["math.functions.sequences"],
+          "prompt": "A sequence starts with b(1) = 40, and $b(n) = b(n - 1) - 6$. What is b(4)?",
+          "answer": 22,
+          "hints": [
+            {
+              "text": "Write the first four numbers.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "40, 34, 28, 22.",
+          "difficulty": 1.2,
+          "mistakes": [
+            {
+              "answer": 16,
+              "feedback": "That is b(5). Count 40 as the first number."
+            },
+            {
+              "answer": 28,
+              "feedback": "That is b(3)."
+            }
+          ]
+        },
+        {
+          "id": "explicit-from-list",
+          "type": "choice",
+          "skills": ["math.functions.sequences"],
+          "prompt": "Which rule gives 11, 15, 19, 23 … for n = 1, 2, 3, 4 …?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$a(n) = 11 + 4n$",
+              "feedback": "For n = 1 this gives 15. The first number has no step yet."
+            },
+            {
+              "id": "b",
+              "text": "$a(n) = 4n + 7$"
+            },
+            {
+              "id": "c",
+              "text": "$a(n) = a(n - 1) + 4$ with a(1) = 7",
+              "feedback": "It must start with 11."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Test n = 1 first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$11 + 4(n - 1) = 4n + 7$. For n = 1 it gives 11, and for n = 4 it gives 23.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "$s(n) = 14 + 3(n - 1)$ looks like the line $y = 3x + 11$. What is the same, and what is different?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Multiply out.", "Which inputs does each one take?"],
+      "answer": "Multiplied out, s(n) is $3n + 11$. So both have the same rule. But the line takes every number, and the sequence takes only 1, 2, 3 and so on. The dots of the sequence lie on the line."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "What if each step multiplies? That is next."
+    }
+  ]
+}
