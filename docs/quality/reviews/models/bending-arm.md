@@ -1,6 +1,6 @@
 # Review of the study model Bending arm
 
-- Verdict: changes needed
+- Verdict: passed
 - Fingerprint: 79308cc8765a4de6
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the maker
@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked. The model has no settings and no readings
 - [x] Every quote is on its page, word for word. Read through a tool that answers from the pages, so the raw pages were not seen
-- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. The shapes come from the atlas BodyParts3D, and their places agree with the written descriptions named below. The bent positions are worked out by a script and must still be compared with a picture
+- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. The owner was shown two pictures of the model, half bent and fully bent, with a link to the picture named below, and answered on 2026-12-29 that they match. The shapes come from the atlas BodyParts3D, and the agents compared their places with written descriptions only
 - [x] Each part moves the right way, and in the right order. From still pictures, the motion code and its tests
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see
@@ -23,21 +23,22 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 | Picture or drawing | What was compared |
 | --- | --- |
+| [Biceps, Wikipedia: “Movement of biceps and triceps when arm is flexing”](https://en.wikipedia.org/wiki/Biceps), picture, by the owner | Place of both muscles, and how the biceps gets short and thick when the elbow bends |
 | [Biceps, Wikipedia](https://en.wikipedia.org/wiki/Biceps), written description | Two heads at the shoulder blade, end at the radius, turns the palm up |
 | [Brachialis muscle, Wikipedia](https://en.wikipedia.org/wiki/Brachialis_muscle), written description | From the lower half of the upper arm bone to the ulna |
 | [Triceps, Wikipedia](https://en.wikipedia.org/wiki/Triceps), written description | Three heads, one of them at the shoulder blade, end at the tip of the elbow |
 
 ## Found and fixed
 
-Nothing had to be corrected. The owner's look at a picture of the bent arm next to a drawing is the only open point.
+Nothing had to be corrected. The last open point was the look at a picture of the bent arm next to a drawing. The owner made it on 2026-12-29.
 
 ## Not checked
 
-- No agent has opened a picture for comparison.
+- No agent has seen the picture. That comparison is the owner's alone.
 - No nurse, doctor or anatomy teacher has looked at it. See [#1141](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1141).
 - Not seen while it runs.
 - Known and left: the front page of the book by WisTech Open names a license that forbids commercial use, and the page that is cited names CC BY 4.0. Only facts and four short quotes are taken from it.
 
 ## Later changes
 
-None.
+- 2026-12-29: the owner answered "Matches" in the photo check of this fingerprint. The model did not change.
