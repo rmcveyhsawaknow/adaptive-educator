@@ -1,0 +1,207 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "linked-places",
+  "title": "Work and faraway places",
+  "summary": "Explain how work in a place changes because of its links to others.",
+  "skills": ["geography.movement.work-and-links"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-event",
+        "type": "choice",
+        "skills": ["geography.movement.events-move-people"],
+        "prompt": "After an accident, a whole town had to move, and a new town was built for its people. What happened to the **map**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "One town became empty, and a new one was added."
+          },
+          {
+            "id": "b",
+            "text": "Nothing, since a map stays the same for ever and ever.",
+            "feedback": "Is a new town on an old map?"
+          },
+          {
+            "id": "c",
+            "text": "All towns got larger.",
+            "feedback": "What about the town that people left?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of the old town, and then of the new one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A disaster can change the map in two places at once.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "From farm to factory",
+      "body": "Around 1820, Lowell, Massachusetts, was farm country with a waterfall. By the 1850s, it was a city of mills. How did that happen?",
+      "sources": ["nps-lowell"]
+    },
+    {
+      "id": "water",
+      "type": "text",
+      "title": "The river gives power",
+      "body": "Merchants from Boston saw the falls. Water that falls can turn machines. In 1821 they began to build **mills**, factories that make cloth. By the 1850s there were 40 mills, and more than 10,000 people worked in them.",
+      "sources": ["nps-lowell"]
+    },
+    {
+      "id": "cotton",
+      "type": "text",
+      "title": "Cotton from far away",
+      "body": "But no cotton grows in Massachusetts. It came from the South. There, enslaved people had to grow and pick it. They were not free, and they were not paid. The more cloth the mills made, the more cotton they wanted, and slavery grew. So the mills were linked to a great wrong, far away.",
+      "sources": ["nps-south"]
+    },
+    {
+      "id": "decline",
+      "type": "text",
+      "title": "The mills move",
+      "body": "Later, the links changed. From the 1890s on, the mills of Lowell were getting old, and the owners did not make them new. The South had plenty of land and energy, and workers there were paid less. So owners built new mills there. In the 1920s and after, one mill after another closed. Today, part of Lowell is a national park about this history.",
+      "sources": ["nps-decline", "nps-before"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Why did people in Lowell lose work, though they had done nothing wrong?",
+      "work": [
+        "They made cloth, and so did the new mills in the South.",
+        "The new mills could make it for less money."
+      ],
+      "answer": "What happened in a faraway place changed the work in their own."
+    },
+    {
+      "id": "try-links",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "lowell-order",
+        "type": "order",
+        "skills": ["geography.movement.work-and-links"],
+        "prompt": "Put the story of Lowell in order, from **first** to **last**.",
+        "entries": [
+          {
+            "id": "farm",
+            "text": "Farms lie beside a waterfall"
+          },
+          {
+            "id": "build",
+            "text": "Merchants build mills that use the power of the water"
+          },
+          {
+            "id": "full",
+            "text": "Forty mills make cloth out of cotton from the South"
+          },
+          {
+            "id": "close",
+            "text": "Mills close, and owners build new ones in the South"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What was there before the mills?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The water brought the mills. Later, lower costs in another place drew them away.",
+        "difficulty": 0,
+        "sources": ["nps-lowell", "nps-decline"]
+      },
+      "others": [
+        {
+          "id": "why-lowell",
+          "type": "choice",
+          "skills": ["geography.movement.work-and-links"],
+          "prompt": "Why did the merchants build their mills in **Lowell**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cotton grew there.",
+              "feedback": "Where did the cotton come from?"
+            },
+            {
+              "id": "b",
+              "text": "The falling water could turn the machines."
+            },
+            {
+              "id": "c",
+              "text": "There were already forty mills in the place.",
+              "feedback": "Were they there before the merchants came?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What was special about this place?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Before there was electric power, a waterfall was worth a lot.",
+          "difficulty": -0.5,
+          "sources": ["nps-lowell"]
+        },
+        {
+          "id": "link-breaks",
+          "type": "choice",
+          "skills": ["geography.movement.work-and-links"],
+          "prompt": "A village sells flowers to a city two hours away. Then the only road is closed for a year. What is most likely to happen to **work** in the village?",
+          "options": [
+            {
+              "id": "a",
+              "text": "More people start to grow flowers.",
+              "feedback": "Where would they sell them?"
+            },
+            {
+              "id": "b",
+              "text": "Nothing, since flowers grow just as well without a road.",
+              "feedback": "How do they get to the buyers?"
+            },
+            {
+              "id": "c",
+              "text": "Some growers stop, or look for other buyers."
+            },
+            {
+              "id": "d",
+              "text": "The city moves to the village.",
+              "feedback": "Can a city move?"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does a grower need besides flowers?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The work in the village depends on its link to the city.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Links from your place",
+      "problem": "What do people make or do where you live? Which faraway places does it need, or sell to?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Where does the material come from?", "Who buys it?"],
+      "answer": "“My uncle builds kitchens. The wood comes from Canada, and the stoves come from Germany. If ships are late, he has to wait.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you make a map, let a town grow, and find out why people live where they do. Then you show what you can do."
+    }
+  ]
+}
