@@ -41,7 +41,7 @@ import {
   needRecords,
 } from './fields.ts'
 import { stateSchema, type StateFacts, type StateSubject } from './states.ts'
-import { partOf, PARTS } from '../engine/parts.ts'
+import { partOf, pointsNeeded } from '../engine/parts.ts'
 import { checkSkills } from '../engine/skill-graph.ts'
 
 export interface ContentProblem {
@@ -666,11 +666,12 @@ function checkCourse(
           .filter(({ skills }) => partOf(parts, skills) === part)
           .map((item) => item.points ?? 1)
         const all = points.reduce((sum, value) => sum + value, 0)
-        if (all < PARTS.minPoints)
+        const needed = pointsNeeded(part.floor)
+        if (all < needed)
           report(
             file,
             ['parts', i],
-            `Only ${all} points are about this alone. Ask for at least ${PARTS.minPoints}`,
+            `Only ${all} points are about this alone. Ask for at least ${needed}${all === 3 ? ', or set the floor to 0.33 or less' : ''}`,
           )
         else if (all - Math.max(...points) < part.floor * all - 1e-9)
           report(file, ['parts', i], 'One miss alone would decide about this. Add items or lower the floor')
