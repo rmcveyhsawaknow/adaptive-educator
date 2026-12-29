@@ -1,15 +1,15 @@
 # Review of Lines and systems
 
-- Verdict: changes needed
-- Fingerprint: 8281e0b6ff12eefc
+- Verdict: passed
+- Fingerprint: 257874f0e9163994
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
 ## Points
 
-- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. The MacTutor page on the Nine Chapters and the Access Board page on ramps were read. The four OpenStax links were not opened, because OpenStax does not allow use with AI. Their facts were checked with Illustrative Mathematics Grade 8 Units 3, 4 and 5, and Math is Fun (systems of linear equations) instead. Please change the links to those pages when the course is next edited. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/263#issuecomment-8168950370)
-- [ ] Every answer, wrong option, number and lab range was worked out again
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. The MacTutor page on the Nine Chapters and the Access Board page on ramps were read. The pages of Illustrative Mathematics for Grade 8 Units 3, 4 and 5 and Algebra 1 Unit 2 were read. They replace the OpenStax links. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/263#issuecomment-8168950370)
+- [x] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. 8.EE.B.5, 8.EE.B.6, 8.EE.C.7, 8.EE.C.8 and 8.F.A.1 to 8.F.B.5
 - [x] Reading level, text length and new words fit the age band. Grade 0 to 1.9 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
@@ -22,12 +22,17 @@
 
 ## Found and fixed
 
-Nothing had to be fixed before release. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/263#issuecomment-8168950370).
+Nothing had to be fixed in the first review. The points that can wait are in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/263#issuecomment-8168950370).
+
+The state evaluation found these after the first review.
+
+| Place                    | What was wrong                                                         | Level     | Fixed in                                                                |
+| ------------------------ | ---------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------- |
+| Lab "Which boat rental?" | The goal did not say which line is which, so a right graph was refused | Fix first | [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005) |
 
 ## Not checked
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
-- The OpenStax links were not opened, because OpenStax does not allow use with AI. Other sources carry the same facts.
 - On the board of the 3D room, a mixed number such as 1½ shows as "11/2", and it is read aloud as "11 over 2". The course is right. The app has to fix it: [#860](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/860).
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
@@ -35,3 +40,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#983](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/983). They have to be fixed and checked before the course can pass again.
+- 2026-12-29, [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). The change was read in full, with the points from [#983](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/983). The check has a floor for each skill, and there are new open questions with a sample answer. Every lab was played in code at all levels of help, with the steps in another order, with wrong cards and with earlier settings undone. The labs that changed, the lessons and the check were played in 3D and flat.
