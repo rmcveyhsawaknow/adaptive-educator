@@ -1,0 +1,299 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "all-or-nothing",
+  "title": "All or nothing",
+  "summary": "Tie steps together so that a crash, or a second person, can’t leave half a change.",
+  "skills": ["computing.data-work.safe-changes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-having",
+        "type": "choice",
+        "skills": ["computing.data-work.query"],
+        "prompt": "Which part of a query keeps only groups with at least 5 rows?",
+        "options": [
+          {
+            "id": "a",
+            "text": "HAVING COUNT(*) >= 5"
+          },
+          {
+            "id": "b",
+            "text": "WHERE COUNT(*) >= 5",
+            "feedback": "WHERE comes before the counting."
+          },
+          {
+            "id": "c",
+            "text": "ORDER BY COUNT(*) >= 5",
+            "feedback": "ORDER BY only sorts."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which test comes after the grouping?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "HAVING tests the groups after they are counted.",
+        "difficulty": 2.4,
+        "sources": ["pg-agg"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Where is the money?",
+      "body": "You send a friend 100 dollars. The bank takes 100 from your account. Then the power fails, before it adds them to your friend’s. Where is the money?"
+    },
+    {
+      "id": "transaction",
+      "type": "image",
+      "title": "Several steps, one change",
+      "image": {
+        "src": "media/transaction.svg",
+        "alt": "BEGIN; UPDATE loans SET day_back = 2026-03-12 WHERE loan_id = 5; INSERT INTO loans a new loan 6 of tool 10 to member 2; COMMIT;"
+      },
+      "body": "A **transaction** ties several steps into one. Between `BEGIN` and `COMMIT`, everything is only prepared. With `COMMIT`, all of it counts at once. If something fails before that, none of it counts.\n\nHere, Ada brings back the drill, and Ben takes it with him. Without the transaction, a crash in between could leave the drill returned, but not lent out.",
+      "sources": ["pg-tx"]
+    },
+    {
+      "id": "promises",
+      "type": "text",
+      "title": "What it promises",
+      "body": "A transaction makes promises:\n\n- **All or nothing.** There is no half change.\n- **Others don’t see the middle.** Until the commit, they see the old state.\n- **What is committed stays,** even if the power fails a second later.\n\nAnd if you notice a mistake before the commit, write `ROLLBACK`. Then it is as if nothing had happened.",
+      "sources": ["pg-tx"]
+    },
+    {
+      "id": "lost",
+      "type": "text",
+      "title": "Two people, one number",
+      "body": "Now two volunteers work at the same time. The table says that there are 5 boxes of screws. Both read 5. One gives out 2, and writes 3. The other gives out 1, and writes 4. Really, there are 2 boxes left. This is a **lost update**.\n\nThe cure: don’t read, calculate and write back. Let the database do it in one step: `SET boxes = boxes - 1`. If two such changes meet, the second waits for the first, and then works with the new number.",
+      "sources": ["pg-iso"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "There is 1 tent left. Two people click “Borrow” at the same moment. The program runs `UPDATE stock SET free = free - 1 WHERE tool = 'tent' AND free > 0`. What happens?",
+      "work": [
+        "The first change finds free = 1. The test is true, and free becomes 0.",
+        "The second waits. Then it tests the row *again*, and finds free = 0.",
+        "The test is false, so the second changes 0 rows. The program sees “0 rows” and says: “Sorry, no tent left.”"
+      ],
+      "answer": "One person gets the tent. The program must look at how many rows were changed.",
+      "sources": ["pg-iso"]
+    },
+    {
+      "id": "try-bundle",
+      "type": "check",
+      "title": "Tie it together",
+      "item": {
+        "id": "what-belongs",
+        "type": "choice",
+        "skills": ["computing.data-work.safe-changes"],
+        "prompt": "An online shop takes an order: write the order, write its 3 products, and take them from the stock. How many transactions should this be?",
+        "options": [
+          {
+            "id": "a",
+            "text": "five, so that each step is saved as early as possible",
+            "feedback": "After a crash, there could be an order without products."
+          },
+          {
+            "id": "b",
+            "text": "one, because all of the steps make sense only together"
+          },
+          {
+            "id": "c",
+            "text": "two, one for the order and one for the stock",
+            "feedback": "A crash between them leaves the stock wrong."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which steps would be wrong without the others?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If any step fails, none of them should count.",
+        "difficulty": 3.2,
+        "sources": ["pg-tx"]
+      },
+      "others": [
+        {
+          "id": "power-cut",
+          "type": "choice",
+          "skills": ["computing.data-work.safe-changes"],
+          "prompt": "A transaction has done two of its four steps. Then the power fails. What does the database hold when it starts again?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the state from before the transaction"
+            },
+            {
+              "id": "b",
+              "text": "the first two of the four steps",
+              "feedback": "There is no half change."
+            },
+            {
+              "id": "c",
+              "text": "all four of the steps",
+              "feedback": "They were never committed."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Was there a commit?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without a commit, nothing counts.",
+          "difficulty": 2.7,
+          "sources": ["pg-tx"]
+        },
+        {
+          "id": "others-see",
+          "type": "choice",
+          "skills": ["computing.data-work.safe-changes"],
+          "prompt": "Account A has 500 dollars, and account B has 200. A transaction moves 100 from A to B. It has changed A, but not B yet. Somebody else adds up both accounts now. What sum do they see?",
+          "options": [
+            {
+              "id": "a",
+              "text": "600 dollars",
+              "feedback": "Then they would see half a change."
+            },
+            {
+              "id": "b",
+              "text": "800 dollars",
+              "feedback": "Nothing was added."
+            },
+            {
+              "id": "c",
+              "text": "700 dollars"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do others see before the commit?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They still see the old state: 500 + 200. After the commit, they see 400 + 300. The sum is right at any time.",
+          "difficulty": 3.7,
+          "sources": ["pg-tx"]
+        }
+      ]
+    },
+    {
+      "id": "try-lost",
+      "type": "check",
+      "title": "Two at the same time",
+      "item": {
+        "id": "lost-count",
+        "type": "numeric",
+        "skills": ["computing.data-work.safe-changes"],
+        "prompt": "A stock says 20. Two programs read 20 at the same moment. One sells 6 and writes 14. The other sells 5 and writes 15 after that. By how many is the stock in the table too high?",
+        "answer": 6,
+        "hints": [
+          {
+            "text": "How many are really left? What does the table say?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Really, 20 − 11 = 9 are left. The table says 15. The sale of 6 was lost.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "This is how many are really left."
+          },
+          {
+            "answer": 5,
+            "feedback": "The last one to write wins. Whose sale was lost?"
+          },
+          {
+            "answer": 11,
+            "feedback": "This is how many were sold."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "one-step",
+          "type": "choice",
+          "skills": ["computing.data-work.safe-changes"],
+          "prompt": "Which way is safe when many people sell at the same time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "read the stock, subtract in the program, write the result",
+              "feedback": "Between reading and writing, someone else can write."
+            },
+            {
+              "id": "b",
+              "text": "let the database subtract, with SET stock = stock - 1"
+            },
+            {
+              "id": "c",
+              "text": "read the stock twice, to be sure that it is right",
+              "feedback": "It can change after the second time as well."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "In which way is there no gap between reading and writing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is one step for the database, and the second change waits for the first.",
+          "difficulty": 2.7,
+          "sources": ["pg-iso"]
+        },
+        {
+          "id": "zero-rows",
+          "type": "choice",
+          "skills": ["computing.data-work.safe-changes"],
+          "prompt": "`UPDATE seats SET free = free - 1 WHERE show = 7 AND free > 0` reports “0 rows changed”. What should the program do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "try again until one row is changed",
+              "feedback": "No seat gets free by trying."
+            },
+            {
+              "id": "b",
+              "text": "confirm the seat, because there was no error",
+              "feedback": "No error does not mean that it worked."
+            },
+            {
+              "id": "c",
+              "text": "tell the customer that there is no seat left"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which test was not true?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The test free > 0 was false. This is no error for the database, so the program has to look.",
+          "difficulty": 3.7,
+          "sources": ["pg-iso"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A transaction protects from half a change. It doesn’t protect from a whole one that was wrong. Next is “The day it all goes wrong”."
+    }
+  ]
+}

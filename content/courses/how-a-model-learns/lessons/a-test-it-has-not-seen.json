@@ -1,0 +1,296 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-test-it-has-not-seen",
+  "title": "A test it has not seen",
+  "summary": "Split the data so that the test is fair, and notice when a model has only memorized.",
+  "skills": ["computing.models.train-test"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-loss",
+        "type": "choice",
+        "skills": ["computing.models.train-test"],
+        "prompt": "What does the loss measure?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how far the predictions are off"
+          },
+          {
+            "id": "b",
+            "text": "how much time the training takes",
+            "feedback": "It has nothing to do with time."
+          },
+          {
+            "id": "c",
+            "text": "how many photos are lost",
+            "feedback": "No photo gets lost."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What did we measure in each round?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Training makes it small.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "100 percent",
+      "body": "“100% right!” says the company that sells the camera. You ask: “On which photos?” They answer: “On all 5,000 that we trained it with.” Why does this say nothing?"
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Three sets",
+      "body": "A model can learn its examples by heart. So you divide the data *before* the training:\n\n- **Training set:** from these, the model learns.\n- **Validation set:** with these, you compare versions, and decide when to stop.\n- **Test set:** this comes once, at the very end. Its result is the one that counts.\n\nEach time you choose something by looking at the test set, it loses worth. It “wears out”. Then you need new data.",
+      "sources": ["g-divide"]
+    },
+    {
+      "id": "curves",
+      "type": "image",
+      "title": "When it learns by heart",
+      "image": {
+        "src": "media/curves.svg",
+        "alt": "Two curves of the error. On the training photos, it keeps falling. On new photos, it falls at first and then rises again. A line at the lowest point: stop here."
+      },
+      "body": "At first, both errors fall: the model learns something that holds for all mugs. Then the curves part. The model begins to learn the training photos themselves, down to the scratches on the table. This is **overfitting**. The gap between the two curves gives it away.",
+      "sources": ["g-over"]
+    },
+    {
+      "id": "leak",
+      "type": "text",
+      "title": "Leaks",
+      "body": "A test is only fair if nothing leaks from the training. Two photos of the *same* mug, one in training and one in the test, are nearly the same question twice. So divide by mug, not by photo. With patients, divide by patient. And look for exact copies first.",
+      "sources": ["g-divide"]
+    },
+    {
+      "id": "xray",
+      "type": "text",
+      "title": "At another hospital",
+      "body": "And will it work *elsewhere*? In 2018, researchers trained models to find pneumonia in chest X-rays from three hospital systems. In 3 of 5 comparisons, the models did worse on X-rays from outside.\n\nOne reason: the models could tell very well which hospital an X-ray came from. If one hospital has many more sick people, “from this hospital” is a useful hint, and has nothing to do with the lungs.",
+      "sources": ["xray"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A bank has 10,000 loans from 2015 to 2024. It wants to know if its model will work next year. Should it take 2,000 loans for the test by lot, or the loans of 2024?",
+      "work": [
+        "By lot, the model sees loans from each year, also from 2024. The test is then easier than reality.",
+        "In reality, it will meet a year that it has never seen.",
+        "So train with 2015 to 2023, and test with 2024."
+      ],
+      "answer": "The loans of 2024. A test should be as hard as the real task, in the same way.",
+      "sources": ["g-over"]
+    },
+    {
+      "id": "try-split",
+      "type": "check",
+      "title": "Which set, which model?",
+      "item": {
+        "id": "which-set",
+        "type": "choice",
+        "skills": ["computing.models.train-test"],
+        "prompt": "You have trained six versions of a model. With which set do you choose the best one?",
+        "options": [
+          {
+            "id": "a",
+            "text": "with the training set",
+            "feedback": "There, the one that learns by heart wins."
+          },
+          {
+            "id": "b",
+            "text": "with the test set",
+            "feedback": "Then you have no fresh set left for the end."
+          },
+          {
+            "id": "c",
+            "text": "with the validation set"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which set is there for comparing?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is there for choices. The test set comes only once, at the end.",
+        "difficulty": 2.4,
+        "sources": ["g-divide"]
+      },
+      "others": [
+        {
+          "id": "see-overfit",
+          "type": "choice",
+          "skills": ["computing.models.train-test"],
+          "prompt": "Four models have these errors on training photos and on new photos: A 9% and 10%, B 1% and 14%, C 6% and 7%, D 20% and 21%. Which one do you take?",
+          "options": [
+            {
+              "id": "a",
+              "text": "B, because it has the smallest error",
+              "feedback": "Only on photos that it knows."
+            },
+            {
+              "id": "b",
+              "text": "C, because it is best on new photos"
+            },
+            {
+              "id": "c",
+              "text": "A, because it is close to its training error",
+              "feedback": "C is just as close, and better."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which number tells you about tomorrow’s mugs?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What counts is the error on new photos: 7%. B has learned by heart.",
+          "difficulty": 2.9,
+          "sources": ["g-over"]
+        },
+        {
+          "id": "time-leak",
+          "type": "choice",
+          "skills": ["computing.models.train-test"],
+          "prompt": "A model predicts from data of the first day in the hospital if a patient will be ill for a long time. It is right in 99% of the cases. One column is “total days in hospital”. What is going on?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The answer has leaked into the data."
+            },
+            {
+              "id": "b",
+              "text": "The model is excellent.",
+              "feedback": "On the first day, nobody knows this number."
+            },
+            {
+              "id": "c",
+              "text": "The model is overfitted.",
+              "feedback": "It would be just as good on new rows of this table."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which columns are known on the first day?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The column is known only after the patient has gone home. On the first day, it doesn’t exist, and then the model fails.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "try-numbers",
+      "type": "check",
+      "title": "How large is the gap?",
+      "item": {
+        "id": "gap",
+        "type": "numeric",
+        "skills": ["computing.models.train-test"],
+        "prompt": "A model is right for 1,960 of 2,000 training photos, and for 420 of 500 new ones. How many percentage points lie between the two?",
+        "answer": 14,
+        "unit": "points",
+        "hints": [
+          {
+            "text": "Work out both shares first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "98% and 84%.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 1540,
+            "feedback": "Compare shares, not counts."
+          },
+          {
+            "answer": 98,
+            "feedback": "This is the share in training."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "split-count",
+          "type": "numeric",
+          "skills": ["computing.models.train-test"],
+          "prompt": "You have 8,000 photos. 70% are for training, 15% for validation and 15% for the test. How many are for the test?",
+          "answer": 1200,
+          "unit": "photos",
+          "hints": [
+            {
+              "text": "15% of 8,000.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.15 × 8,000 = 1,200.",
+          "difficulty": 2.4,
+          "sources": ["g-divide"],
+          "mistakes": [
+            {
+              "answer": 5600,
+              "feedback": "These are for training."
+            },
+            {
+              "answer": 2400,
+              "feedback": "This is validation and test together."
+            }
+          ]
+        },
+        {
+          "id": "same-mug",
+          "type": "choice",
+          "skills": ["computing.models.train-test"],
+          "prompt": "There are 5 photos of each of 400 mugs. All 2,000 photos are divided by lot. The test gives 97%. New mugs give 81%. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The new mugs are of poorer quality.",
+              "feedback": "Then more would be cracked, but the model could still see it."
+            },
+            {
+              "id": "b",
+              "text": "Most mugs in the test were also in training."
+            },
+            {
+              "id": "c",
+              "text": "The test set was too small.",
+              "feedback": "400 photos are enough to see a gap like this."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Had the model seen the mugs of the test before?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It knew the mugs already, from another side. Divide by mug: all 5 photos go to the same set.",
+          "difficulty": 3.4,
+          "sources": ["g-divide"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you have an honest number: 95% right. Is this good? Here is a surprise: a model that *always* says “whole” gets 95% as well. Next is “Two ways to be wrong”."
+    }
+  ]
+}

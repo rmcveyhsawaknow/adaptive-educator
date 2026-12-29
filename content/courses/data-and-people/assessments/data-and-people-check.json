@@ -1,0 +1,557 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "data-and-people-check",
+  "minutes": 38,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about fair outcomes, protected data and decisions that someone answers for. Paper and a calculator are welcome.",
+  "passScore": 0.75,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "fair",
+      "title": "Fair outcomes",
+      "domains": ["computing.data-ethics.fair-outcomes"],
+      "floor": 0.33
+    },
+    {
+      "id": "protect",
+      "title": "Protected people",
+      "domains": ["computing.data-ethics.protect-people"],
+      "floor": 0.33
+    },
+    {
+      "id": "answer",
+      "title": "Someone answers",
+      "domains": ["computing.data-ethics.accountable-use"],
+      "floor": 0.33
+    }
+  ],
+  "items": [
+    {
+      "id": "check-rate",
+      "type": "numeric",
+      "skills": ["computing.data-ethics.fair-outcomes"],
+      "prompt": "63 of 180 applicants from a group get a place. What is their selection rate, in percent?",
+      "answer": 35,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Divide by all applicants of the group.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "63 ÷ 180 = 0.35.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 63,
+          "feedback": "This is the count."
+        }
+      ]
+    },
+    {
+      "id": "check-average",
+      "type": "choice",
+      "skills": ["computing.data-ethics.fair-outcomes"],
+      "prompt": "A speech program understands 93% of all sentences. For people with an accent, it is 71%. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Those people speak too unclearly.",
+          "feedback": "The program was made to understand people."
+        },
+        {
+          "id": "b",
+          "text": "The average hides a gap between groups."
+        },
+        {
+          "id": "c",
+          "text": "The program is good enough for all.",
+          "feedback": "For one group, it fails nearly every third time."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare the two numbers.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If the group is small, the average hardly notices it.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-ratio",
+      "type": "numeric",
+      "skills": ["computing.data-ethics.fair-outcomes"],
+      "prompt": "In group A, 120 of 200 get a yes. In group B, 63 of 150. What is the ratio of the smaller share to the larger one?",
+      "answer": 0.7,
+      "hints": [
+        {
+          "text": "Work out the shares first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60% and 42%. 42 ÷ 60 = 0.7.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 0.525,
+          "feedback": "This is 63 ÷ 120. Compare the shares."
+        },
+        {
+          "answer": 0.42,
+          "feedback": "This is the share of group B."
+        }
+      ]
+    },
+    {
+      "id": "check-stand-in",
+      "type": "choice",
+      "skills": ["computing.data-ethics.fair-outcomes"],
+      "prompt": "A school wants to find students who need help. Its program predicts who will be absent often. What is the risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Absent students don’t need any help.",
+          "feedback": "Some of them need a lot."
+        },
+        {
+          "id": "b",
+          "text": "It can’t count the days exactly, and so it finds the wrong students.",
+          "feedback": "It can."
+        },
+        {
+          "id": "c",
+          "text": "It misses those who come each day and still struggle."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is meant, and what is measured?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Being absent stands in for needing help. Who comes each day is not seen.",
+      "difficulty": 2.9,
+      "sources": ["health-cost"]
+    },
+    {
+      "id": "check-error-gap",
+      "type": "numeric",
+      "skills": ["computing.data-ethics.fair-outcomes"],
+      "prompt": "Of the people who are really sick, a test finds 171 of 190 in group A and 84 of 120 in group B. By how many percentage points does it find fewer in B?",
+      "answer": 20,
+      "unit": "points",
+      "hints": [
+        {
+          "text": "Of the sick, how many are found in each group?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "90% and 70%.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 87,
+          "feedback": "Compare shares, not counts."
+        },
+        {
+          "answer": 70,
+          "feedback": "This is the share in B."
+        }
+      ]
+    },
+    {
+      "id": "check-clash",
+      "type": "choice",
+      "skills": ["computing.data-ethics.fair-outcomes"],
+      "prompt": "In group A, 60% would pass a course, and in group B 40%. A perfect test lets in exactly those who would pass. Someone asks for equal selection rates *and* no mistakes. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both together are not possible here."
+        },
+        {
+          "id": "b",
+          "text": "Both are possible with a better program.",
+          "feedback": "It is perfect already."
+        },
+        {
+          "id": "c",
+          "text": "Both are possible with more data.",
+          "feedback": "The two shares stay 60 and 40."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which rates does the perfect test have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without mistakes, the rates are 60% and 40%. To make them equal, some people have to be judged wrongly. So people have to choose what matters more.",
+      "difficulty": 3.4,
+      "sources": ["nist-trust"]
+    },
+    {
+      "id": "check-purpose",
+      "type": "choice",
+      "skills": ["computing.data-ethics.protect-people"],
+      "prompt": "A bakery wants to let customers know when their cake is ready. What does it need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a phone number, until the cake has been picked up"
+        },
+        {
+          "id": "b",
+          "text": "the name, the address and the date of birth, for its records",
+          "feedback": "None of this rings a phone."
+        },
+        {
+          "id": "c",
+          "text": "the phone number, for all times to come",
+          "feedback": "What for, after the cake is gone?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is it for, and for how long?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only what the purpose needs, and only as long as it needs it.",
+      "difficulty": 2.4,
+      "sources": ["ftc-guide"]
+    },
+    {
+      "id": "check-delete",
+      "type": "choice",
+      "skills": ["computing.data-ethics.protect-people"],
+      "prompt": "An office gives away an old computer. The files have been moved to the trash and “deleted”. What is still missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a new and longer password for the computer",
+          "feedback": "The files may still be on the disk."
+        },
+        {
+          "id": "b",
+          "text": "overwriting the disk with a special program"
+        },
+        {
+          "id": "c",
+          "text": "nothing, because the trash is empty",
+          "feedback": "The data are often still there."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is the data really gone from the disk?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The usual “delete” often only removes the entry. The data can be brought back.",
+      "difficulty": 2.4,
+      "sources": ["ftc-guide"]
+    },
+    {
+      "id": "check-k",
+      "type": "numeric",
+      "skills": ["computing.data-ethics.protect-people"],
+      "prompt": "A table must hold for k = 5. Its groups of rows that look alike have 14, 4, 8, 2 and 30 rows. How many *rows* are not protected enough?",
+      "answer": 6,
+      "unit": "rows",
+      "hints": [
+        {
+          "text": "Which groups have fewer than 5 rows?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The groups with 4 and 2 rows are too small. 4 + 2 = 6.",
+      "difficulty": 2.9,
+      "sources": ["hhs-deid"],
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "These are the groups. How many rows are in them?"
+        },
+        {
+          "answer": 14,
+          "feedback": "This group is large enough."
+        }
+      ]
+    },
+    {
+      "id": "check-coarser",
+      "type": "choice",
+      "skills": ["computing.data-ethics.protect-people"],
+      "prompt": "A researcher needs to know how old patients are, but only roughly. The table holds the date of birth. What do you give?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the date of birth without the year",
+          "feedback": "The day and the month point to a person, and the age is lost."
+        },
+        {
+          "id": "b",
+          "text": "the exact date, in an encrypted column",
+          "feedback": "If they can read it, it is exact. If not, it is useless."
+        },
+        {
+          "id": "c",
+          "text": "the age in steps of ten years"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which form answers the question, and says no more?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It answers the question, and fits many people.",
+      "difficulty": 2.9,
+      "sources": ["hhs-deid"]
+    },
+    {
+      "id": "check-join",
+      "type": "choice",
+      "skills": ["computing.data-ethics.protect-people"],
+      "prompt": "A town publishes the start and end point and the time of each taxi ride, without names. Why can this still be a problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Taxi rides are always private.",
+          "feedback": "Why can one find out who it was?"
+        },
+        {
+          "id": "b",
+          "text": "Whoever saw someone get in can find out where they went."
+        },
+        {
+          "id": "c",
+          "text": "The times in the table could be wrong by a few minutes for some rides.",
+          "feedback": "This would rather help."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does someone know who stood beside the taxi?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One known fact is enough to find the row, and the row gives away the rest.",
+      "difficulty": 3.4,
+      "sources": ["hhs-deid"]
+    },
+    {
+      "id": "check-two-means",
+      "type": "numeric",
+      "skills": ["computing.data-ethics.protect-people"],
+      "prompt": "A club reports: “20 members, mean age 30.” Then one person joins: “21 members, mean age 31.” How old is the new member?",
+      "answer": 51,
+      "unit": "years",
+      "hints": [
+        {
+          "text": "Work out the sum of the ages, before and after.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "21 × 31 − 20 × 30 = 651 − 600 = 51.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 31,
+          "feedback": "This is the new mean."
+        },
+        {
+          "answer": 50,
+          "feedback": "Work out both sums exactly."
+        }
+      ]
+    },
+    {
+      "id": "check-answer",
+      "type": "choice",
+      "skills": ["computing.data-ethics.accountable-use"],
+      "prompt": "Who answers for a wrong decision by a program of the city?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the program itself",
+          "feedback": "It can’t answer for anything."
+        },
+        {
+          "id": "b",
+          "text": "nobody, if it was an accident and not on purpose",
+          "feedback": "Someone chose it, and someone used it."
+        },
+        {
+          "id": "c",
+          "text": "the people who introduced and use it"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who could have done it differently?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A program is a tool. People decide to use it.",
+      "difficulty": 2.7,
+      "sources": ["nist-trust"]
+    },
+    {
+      "id": "check-time",
+      "type": "numeric",
+      "skills": ["computing.data-ethics.accountable-use"],
+      "prompt": "Someone checks 96 decisions of a program in 8 hours. How many minutes are there for each?",
+      "answer": 5,
+      "unit": "min",
+      "hints": [
+        {
+          "text": "Turn the hours into minutes.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "480 ÷ 96 = 5.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 12,
+          "feedback": "This is how many they check in an hour."
+        }
+      ]
+    },
+    {
+      "id": "check-letter",
+      "type": "choice",
+      "skills": ["computing.data-ethics.accountable-use"],
+      "prompt": "Which sentence belongs into a letter that turns down a loan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“You have had this job for 2 months. We ask for 6.”"
+        },
+        {
+          "id": "b",
+          "text": "“Unfortunately, our internal rules did not allow us to give you a loan.”",
+          "feedback": "Which rule? What can the person do?"
+        },
+        {
+          "id": "c",
+          "text": "“The program gave you 412 points.”",
+          "feedback": "What do the points stand for?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one can the person check?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is specific, and the person can check it and act on it.",
+      "difficulty": 3.2,
+      "sources": ["reg-b"]
+    },
+    {
+      "id": "check-objections",
+      "type": "numeric",
+      "skills": ["computing.data-ethics.accountable-use"],
+      "prompt": "A program turns down 2,500 people. 8% of them object, and 45% of the objections are right. How many wrong decisions came to light?",
+      "answer": 90,
+      "unit": "decisions",
+      "hints": [
+        {
+          "text": "First the objections, and then those that are right.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8% of 2,500 = 200. 45% of 200 = 90.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 200,
+          "feedback": "These are all the objections."
+        },
+        {
+          "answer": 1125,
+          "feedback": "This is 45% of all 2,500."
+        }
+      ]
+    },
+    {
+      "id": "check-nod",
+      "type": "choice",
+      "skills": ["computing.data-ethics.accountable-use"],
+      "prompt": "“A person checks each case,” says an agency. Which number would make you doubt it most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The program is used by 14 people.",
+          "feedback": "This says nothing about the check."
+        },
+        {
+          "id": "b",
+          "text": "Each case has 6 pages, and some of them are hard to read.",
+          "feedback": "This is not much."
+        },
+        {
+          "id": "c",
+          "text": "In a year, not a single suggestion was changed."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would you expect from a real check?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "No program is right each time. If nobody ever says no, it is probably only a nod.",
+      "difficulty": 3.7
+    },
+    {
+      "id": "check-before",
+      "type": "choice",
+      "skills": ["computing.data-ethics.accountable-use"],
+      "prompt": "An office wants to use a program that is right in 90% of the cases, to decide who loses their housing aid. What is the most important question before it starts?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how fast it decides",
+          "feedback": "Speed helps nobody who loses their home by mistake."
+        },
+        {
+          "id": "b",
+          "text": "what happens to those for whom it is wrong"
+        },
+        {
+          "id": "c",
+          "text": "whether 91% would be possible as well",
+          "feedback": "And the other 9%?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does an error do here?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One in ten decisions is wrong. If someone loses their home by it, this can hardly be undone. Perhaps the program may only *suggest* whom to look at.",
+      "difficulty": 3.7,
+      "sources": ["nist-trust", "midas"]
+    }
+  ]
+}
