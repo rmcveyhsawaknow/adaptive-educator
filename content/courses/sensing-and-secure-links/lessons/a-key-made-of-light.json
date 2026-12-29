@@ -1,0 +1,322 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-key-made-of-light",
+  "title": "A key made of light",
+  "summary": "Follow how two people share a secret key with single photons.",
+  "skills": ["science.quantum.share-a-key"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-disturb",
+        "type": "choice",
+        "skills": ["science.quantum.share-a-key"],
+        "prompt": "A qubit at phase 0 is measured in Z, and then in X. How often does X give 0?",
+        "options": [
+          {
+            "id": "a",
+            "text": "always",
+            "feedback": "It would without the measurement in Z."
+          },
+          {
+            "id": "b",
+            "text": "never",
+            "feedback": "The state after Z is not at phase 180."
+          },
+          {
+            "id": "c",
+            "text": "in half of the cases"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is left of the phase after a measurement in Z?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Z leaves the qubit at 0 or 1. The old phase is gone.",
+        "difficulty": 2.7,
+        "sources": ["pauli"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The key problem",
+      "body": "You want to send a friend a secret. You lock it in a box. But how does the *key* get to your friend, if someone may open every letter on the way?"
+    },
+    {
+      "id": "pad",
+      "type": "text",
+      "title": "A row of digits",
+      "body": "For digital messages, the key is a row of random digits. Add one key digit to each digit of the message, and change the digit if the key says 1. Your friend does the same again, and the message is back. If the key is random, secret, as long as the message, and *used only once*, nobody can break this. So all that is missing is a safe way to share a key.",
+      "sources": ["quantum-keys"]
+    },
+    {
+      "id": "directions",
+      "type": "image",
+      "title": "Two ways to write",
+      "image": {
+        "src": "media/two-directions.svg",
+        "alt": "Upright: a flat line means 0, a standing line means 1. Diagonal: a line at 45 degrees means 0, a line at 135 degrees means 1."
+      },
+      "body": "In 1984, Charles Bennett and Gilles Brassard had an idea, now called **BB84**. Send each digit as one photon. The direction in which its light swings, its **polarization**, carries the digit. There are two ways to write it: *upright* and *diagonal*. If you read a photon in the same way, you get the digit. If you read it in the other way, you get 0 or 1 by chance.",
+      "sources": ["quantum-keys"]
+    },
+    {
+      "id": "same",
+      "type": "text",
+      "title": "Z and X again",
+      "body": "This is nothing new. Upright and diagonal are to a photon what *Z* and *X* are to any qubit. Reading in the wrong direction gives a random result, and it changes the state.",
+      "sources": ["pauli"]
+    },
+    {
+      "id": "run",
+      "type": "image",
+      "title": "The whole run",
+      "image": {
+        "src": "media/four-photons.svg",
+        "alt": "Four photons with the digits 1, 0, 1, 1. The ways agree for the first and the third. The results are 1 and 1 there. These are kept, the others dropped."
+      },
+      "body": "Now the whole run:\n\n1. The sender picks a random digit and a random way for each photon.\n2. The receiver picks a random way to read each one.\n3. Then they talk in public, but only about the *ways*, never about the digits.\n4. They drop all photons for which the ways differ. The rest is the **raw key**.",
+      "sources": ["quantum-keys"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The sender sends 2,000 photons, and all of them arrive. How long is the raw key?",
+      "work": ["The receiver picks the same way in half of the cases.", "2,000 ÷ 2 = 1,000."],
+      "answer": "About 1,000 digits. By chance, it can be a few more or fewer.",
+      "sources": ["quantum-keys"]
+    },
+    {
+      "id": "open",
+      "type": "text",
+      "title": "Talk in public?",
+      "body": "Why is it safe to talk about the ways in public? Because by then, all photons have arrived. A listener who hears “photon 1 was upright” can’t go back and read it again.",
+      "sources": ["quantum-keys"]
+    },
+    {
+      "id": "try-keep",
+      "type": "check",
+      "title": "What is kept?",
+      "item": {
+        "id": "keep-length",
+        "type": "numeric",
+        "skills": ["science.quantum.share-a-key"],
+        "prompt": "A sender sends 6,000 photons. 40% of them get lost on the way. Both sides pick the two ways by chance. How many digits does the raw key have on average?",
+        "answer": 1800,
+        "tolerance": 1,
+        "unit": "digits",
+        "hints": [
+          {
+            "text": "How many arrive? How many of these are kept?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "60% of 6,000 arrive, or 3,600. Half of them are kept.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 3600,
+            "feedback": "These are the photons that arrive. In half of them, the ways differ."
+          },
+          {
+            "answer": 1200,
+            "feedback": "40% get lost, so 60% arrive."
+          },
+          {
+            "answer": 3000,
+            "feedback": "Some photons get lost first."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "keep-easy",
+          "type": "choice",
+          "skills": ["science.quantum.share-a-key"],
+          "prompt": "What do the two sides tell each other in public?",
+          "options": [
+            {
+              "id": "a",
+              "text": "all the digits that they have read or written so far",
+              "feedback": "Then everyone would know the key."
+            },
+            {
+              "id": "b",
+              "text": "the way in which they wrote or read each photon"
+            },
+            {
+              "id": "c",
+              "text": "nothing at all",
+              "feedback": "Then they would not know which photons to keep."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What can be said without giving the key away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The way alone does not give the digit away.",
+          "difficulty": 2.7,
+          "sources": ["quantum-keys"]
+        },
+        {
+          "id": "keep-hard",
+          "type": "choice",
+          "skills": ["science.quantum.share-a-key"],
+          "prompt": "To save photons, both sides agree to write and read *always* upright. What goes wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A listener can read upright, too."
+            },
+            {
+              "id": "b",
+              "text": "The receiver now reads random digits.",
+              "feedback": "Both use the same way, so all digits fit."
+            },
+            {
+              "id": "c",
+              "text": "Half of the photons are still lost.",
+              "feedback": "No photon has to be dropped now."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does a listener know now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A listener who knows the way reads each photon without changing it. The random choice is what protects the key.",
+          "difficulty": 3.7,
+          "sources": ["quantum-keys"]
+        }
+      ]
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Read a photon",
+      "item": {
+        "id": "read-diagonal",
+        "type": "choice",
+        "skills": ["science.quantum.share-a-key"],
+        "prompt": "The sender writes a 1 *diagonally*. The receiver reads it *upright*. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The receiver gets a 1, as it was sent.",
+            "feedback": "This is certain only if both use the same way."
+          },
+          {
+            "id": "b",
+            "text": "The receiver gets nothing.",
+            "feedback": "The photon arrives, and it gives a digit."
+          },
+          {
+            "id": "c",
+            "text": "The receiver gets 0 or 1 by chance."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Do the two ways agree?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The two ways differ, so the result is pure chance. Later, they drop this photon.",
+        "difficulty": 3.2,
+        "sources": ["quantum-keys"]
+      },
+      "others": [
+        {
+          "id": "read-easy",
+          "type": "choice",
+          "skills": ["science.quantum.share-a-key"],
+          "prompt": "Sender and receiver both use the diagonal way. The sender writes a 0. What does the receiver get?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0"
+            },
+            {
+              "id": "b",
+              "text": "1",
+              "feedback": "With the same way, the digit arrives as it was sent."
+            },
+            {
+              "id": "c",
+              "text": "0 or 1 by chance",
+              "feedback": "This happens if the ways differ."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Do the two ways agree?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With the same way, the digit arrives.",
+          "difficulty": 2.7,
+          "sources": ["quantum-keys"]
+        },
+        {
+          "id": "read-hard",
+          "type": "choice",
+          "skills": ["science.quantum.share-a-key"],
+          "prompt": "You have used your key for one message. A second message is just as long. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use the same key again.",
+              "feedback": "Then a listener can compare the two messages and learn about both."
+            },
+            {
+              "id": "b",
+              "text": "Make a new key first."
+            },
+            {
+              "id": "c",
+              "text": "Use the key backwards.",
+              "feedback": "It is still the same key, and a listener can guess this."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How often may a key digit be used?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The proof holds only if each key digit is used once.",
+          "difficulty": 3.7,
+          "sources": ["quantum-keys"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Keys around you",
+      "body": "You hand over a key in many places: for a home, a bike, an account. Where could someone copy it on the way without anyone noticing?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Find the listener”. A photon can’t be read in secret."
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-paths-at-once",
+  "title": "Two paths at once",
+  "summary": "Predict the counts of an interferometer from its phase.",
+  "skills": ["science.quantum.two-path-interference"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 19,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-splitter",
+        "type": "choice",
+        "skills": ["science.quantum.two-path-interference"],
+        "prompt": "A single photon reaches a splitter. How do you know that it has not split into two?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The two detectors never click together."
+          },
+          {
+            "id": "b",
+            "text": "It gets half as bright.",
+            "feedback": "A click has no half."
+          },
+          {
+            "id": "c",
+            "text": "The first detector always clicks before the second.",
+            "feedback": "It clicks in half of the cases."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What would two photons do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two photons could give two clicks. One never does.",
+        "difficulty": 2.7,
+        "sources": ["tutorial"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Halves of halves",
+      "body": "Half of the photons go one way, and half go the other. Now you bring both ways together on a second splitter. It halves again. So each detector gets half, right?"
+    },
+    {
+      "id": "plan",
+      "type": "image",
+      "title": "The surprise",
+      "image": {
+        "src": "media/two-paths.svg",
+        "alt": "Seen from above: a splitter, an upper path with a phase plate, a lower path, and a second splitter with detector 1 at the right and 2 above."
+      },
+      "body": "No! If the light needs the same time on both paths, *all* photons go to detector 1. Detector 2 stays dark. This device is an **interferometer**. With balls, nothing like this could happen.",
+      "sources": ["tutorial"]
+    },
+    {
+      "id": "scene-both",
+      "type": "scene",
+      "title": "On both paths",
+      "cue": "focus",
+      "target": "paths",
+      "model": "photon-interferometer",
+      "view": "transparent",
+      "step": "both",
+      "body": "The photon has passed the first splitter. Its wave runs along both paths. This does *not* mean that there are two photons: a detector in one path would find the whole photon or nothing. The two pale balls together stand for one photon.",
+      "sources": ["tutorial"]
+    },
+    {
+      "id": "waves",
+      "type": "text",
+      "title": "In step, out of step",
+      "body": "At the second splitter, the two parts of the wave meet. In the direction of detector 1, they are in step and add up. In the direction of detector 2, they are out of step and cancel. This is **interference**, as with sound or water. But here, it happens with one photon at a time.",
+      "sources": ["tutorial", "wheeler"]
+    },
+    {
+      "id": "stripes",
+      "type": "image",
+      "title": "Turn the phase",
+      "image": {
+        "src": "media/stripes.svg",
+        "alt": "A wave: the share at detector 1 is 100% at phase 0, 75% at 60 degrees, 50% at 90, 25% at 120, 0% at 180, and 100% again at 360."
+      },
+      "body": "Now put a glass plate in the upper path. It delays the light a little and so shifts the **phase**. The share at detector 1 follows this wave:\n\n$$\\text{share at 1} = \\frac{1 + \\cos(\\text{phase})}{2}$$\n\nAt a phase of 180 degrees, all photons go to detector 2.",
+      "sources": ["tutorial"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The phase is 60 degrees, and 1,000 photons are sent. How many go to detector 1?",
+      "work": ["cos(60°) = 0.5.", "(1 + 0.5) ÷ 2 = 0.75.", "0.75 · 1,000 = 750."],
+      "answer": "About 750. The other 250 go to detector 2.",
+      "sources": ["tutorial"]
+    },
+    {
+      "id": "h-gate",
+      "type": "text",
+      "title": "An old friend",
+      "body": "Do you know this pattern? It is a qubit. The two paths are 0 and 1. Each splitter works like an H gate, and the plate is a phase gate. H, phase, H: this is the circuit in which a phase becomes a chance.",
+      "sources": ["pauli"]
+    },
+    {
+      "id": "try-phase",
+      "type": "check",
+      "title": "Predict the counts",
+      "item": {
+        "id": "phase-share",
+        "type": "numeric",
+        "skills": ["science.quantum.two-path-interference"],
+        "prompt": "The phase is 120 degrees. 800 photons are sent. How many click at detector 1, on average?",
+        "answer": 200,
+        "unit": "photons",
+        "hints": [
+          {
+            "text": "What is the cosine of 120 degrees?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "cos(120°) = −0.5. (1 − 0.5) ÷ 2 = 0.25. And 0.25 · 800 = 200.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 600,
+            "feedback": "These go to detector 2."
+          },
+          {
+            "answer": 400,
+            "feedback": "This would be 90 degrees."
+          },
+          {
+            "answer": 267,
+            "feedback": "The share does not fall in a straight line."
+          },
+          {
+            "answer": 266.7,
+            "feedback": "The share does not fall in a straight line."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "phase-easy",
+          "type": "choice",
+          "skills": ["science.quantum.two-path-interference"],
+          "prompt": "Both paths are equally long, and there is no plate. Where do the photons go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "half to each detector",
+              "feedback": "This would be true for balls."
+            },
+            {
+              "id": "b",
+              "text": "all to detector 1"
+            },
+            {
+              "id": "c",
+              "text": "all to detector 2",
+              "feedback": "In this direction, the waves cancel."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "In which direction do they add up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Toward detector 1, the two parts of the wave are in step.",
+          "difficulty": 2.7,
+          "sources": ["tutorial"]
+        },
+        {
+          "id": "phase-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.two-path-interference"],
+          "prompt": "Of 1,000 photons, 933 click at detector 1. How large is the phase, in degrees, if it is between 0 and 90?",
+          "answer": 30,
+          "tolerance": 1,
+          "unit": "°",
+          "hints": [
+            {
+              "text": "Turn the rule around: cos(phase) = 2 · share − 1.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 · 0.933 − 1 = 0.866. This is the cosine of 30 degrees.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 21,
+              "feedback": "You looked for the angle whose cosine is 0.933. First work out 2 · share − 1."
+            },
+            {
+              "answer": 12,
+              "feedback": "The share does not fall in a straight line."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-balls",
+      "type": "check",
+      "title": "Not like balls",
+      "item": {
+        "id": "balls-why",
+        "type": "choice",
+        "skills": ["science.quantum.two-path-interference"],
+        "prompt": "Why can’t you explain the dark detector 2 by saying “each photon takes one of the two paths”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Then all photons would get lost.",
+            "feedback": "A photon on one path still reaches the second splitter."
+          },
+          {
+            "id": "b",
+            "text": "Then the photons would arrive later than they do.",
+            "feedback": "Both paths are equally long."
+          },
+          {
+            "id": "c",
+            "text": "Then half of them would reach detector 2."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Follow a photon that takes only the upper path.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From each path alone, the second splitter sends half of the photons to detector 2. So detector 2 is dark only if both paths work together.",
+        "difficulty": 3.2,
+        "sources": ["tutorial"]
+      },
+      "others": [
+        {
+          "id": "balls-easy",
+          "type": "choice",
+          "skills": ["science.quantum.two-path-interference"],
+          "prompt": "What does the glass plate change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the phase of the wave in the upper path"
+            },
+            {
+              "id": "b",
+              "text": "the number of photons",
+              "feedback": "They all pass through it."
+            },
+            {
+              "id": "c",
+              "text": "the direction of the light in the upper path",
+              "feedback": "It goes straight on."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happens to light in glass?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The light goes slower in glass, so this part of the wave arrives a little later.",
+          "difficulty": 2.7,
+          "sources": ["tutorial"]
+        },
+        {
+          "id": "balls-hard",
+          "type": "choice",
+          "skills": ["science.quantum.two-path-interference"],
+          "prompt": "You send photons so slowly that there is never more than one in the interferometer. What do you see after many of them?",
+          "options": [
+            {
+              "id": "a",
+              "text": "no interference, because a photon is alone",
+              "feedback": "Its wave runs on both paths, so it is enough by itself."
+            },
+            {
+              "id": "b",
+              "text": "the same shares as with many at once"
+            },
+            {
+              "id": "c",
+              "text": "all photons at detector 2",
+              "feedback": "The number of photons does not change the phase."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many photons does it take for two paths?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each photon interferes with itself. With single photons, a test found 94% of the full contrast.",
+          "difficulty": 3.7,
+          "sources": ["wheeler"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Quiet from two sounds",
+      "body": "Noise-canceling headphones make quiet out of two sounds. What is the same here, and what is different?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Which way did it go?”. You try to catch the photon on its way."
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-qubit-feels",
+  "title": "A qubit feels its surroundings",
+  "summary": "Explain how a phase measures a field, and choose how long to wait.",
+  "skills": ["science.quantum.quantum-sensors"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-off",
+        "type": "choice",
+        "skills": ["science.quantum.quantum-sensors"],
+        "prompt": "How does an atomic clock notice that its source is off?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A second clock next to it tells it.",
+            "feedback": "Then who would check the second clock?"
+          },
+          {
+            "id": "b",
+            "text": "Fewer atoms change their state."
+          },
+          {
+            "id": "c",
+            "text": "The atoms get warmer.",
+            "feedback": "This is not what is counted."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is counted?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Atoms change their state best at just the right frequency.",
+        "difficulty": 2.7,
+        "sources": ["atomic-clocks"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The rattling window",
+      "body": "A loose window rattles at each passing truck. For the person who wants to sleep, this is bad. For whom could it be useful?"
+    },
+    {
+      "id": "flip",
+      "type": "text",
+      "title": "A fault turned round",
+      "body": "Qubits are easily disturbed. For a computer, this is the biggest problem. For a **quantum sensor**, it is the whole idea: let the surroundings disturb the qubit, and measure *how much*."
+    },
+    {
+      "id": "turn",
+      "type": "image",
+      "title": "Turn, wait, read",
+      "image": {
+        "src": "media/phase-turns.svg",
+        "alt": "Three circles, seen from above. The arrow points right with no field. It has turned 40 degrees in a weak field and 120 degrees in a strong one."
+      },
+      "body": "Here is how it is done:\n\n1. Bring the arrow to the equator, at phase 0.\n2. Wait. A magnetic field turns the phase, and a stronger field turns it faster.\n3. Turn the phase into a chance, and measure.\n\nOne result says little. So you repeat this many times, or you use many atoms at once.",
+      "sources": ["diamond", "pauli"]
+    },
+    {
+      "id": "diamond",
+      "type": "text",
+      "title": "A flaw in a diamond",
+      "body": "One such sensor is a tiny flaw in a diamond: a nitrogen atom next to an empty place. It works at room temperature, so it can come close to living cells. A field of one microtesla turns its phase by about 10 degrees in each microsecond. The field of the Earth is about 50 times as strong.",
+      "sources": ["diamond"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The sensor waits for 3 microseconds. Its phase has turned by 60 degrees. How strong is the field?",
+      "work": [
+        "In 1 microsecond, it turned by 60 ÷ 3 = 20 degrees.",
+        "1 microtesla gives about 10 degrees in this time.",
+        "20 ÷ 10 = 2."
+      ],
+      "answer": "About 2 microtesla.",
+      "sources": ["diamond"]
+    },
+    {
+      "id": "steep",
+      "type": "image",
+      "title": "Look where it is steep",
+      "image": {
+        "src": "media/steep-place.svg",
+        "alt": "A wave: 100% at 0 degrees, 50% at 90, 0% at 180, 50% at 270 and 100% at 360. At 90 degrees it is marked as steep, at 180 as flat."
+      },
+      "body": "The picture shows the share of 0 in X for each phase. A small extra turn hardly shows at 0 or 180 degrees, because the wave is *flat* there. At 90 degrees, it is steep. So a good sensor starts there: the same small turn changes the counts the most.",
+      "sources": ["pauli", "diamond"]
+    },
+    {
+      "id": "wait",
+      "type": "text",
+      "title": "How long?",
+      "body": "How long should you wait? The longer, the more the phase turns. But there are two limits:\n\n- The arrow gets shorter, until nothing is left to see.\n- After a full turn, the phase starts again at 0. So 10 degrees and 370 degrees look the same. With X alone, it is even less: 90 and 270 degrees both give 50%. So keep the turn below half a turn, or measure in Y as well.\n\nFor weak fields, wait about as long as the qubit keeps its phase. For strong fields, start with short waits.",
+      "sources": ["diamond"]
+    },
+    {
+      "id": "try-field",
+      "type": "check",
+      "title": "Read the field",
+      "item": {
+        "id": "field-one",
+        "type": "numeric",
+        "skills": ["science.quantum.quantum-sensors"],
+        "prompt": "A field of 1 microtesla turns the phase by 10 degrees in each microsecond. The sensor waits for 4 microseconds, and the phase turns by 100 degrees. How strong is the field?",
+        "answer": 2.5,
+        "tolerance": 0.02,
+        "unit": "μT",
+        "hints": [
+          {
+            "text": "How far does it turn in one microsecond?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In 1 microsecond, it turns by 100 ÷ 4 = 25 degrees. And 25 ÷ 10 = 2.5.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 10,
+            "feedback": "Divide by the waiting time as well."
+          },
+          {
+            "answer": 25,
+            "feedback": "This is the turn in one microsecond, in degrees."
+          },
+          {
+            "answer": 40,
+            "feedback": "This is the turn that 1 microtesla gives in 4 microseconds."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "field-easy",
+          "type": "choice",
+          "skills": ["science.quantum.quantum-sensors"],
+          "prompt": "You double the waiting time. The field stays the same. What happens to the phase?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It turns twice as far."
+            },
+            {
+              "id": "b",
+              "text": "It turns only half as far.",
+              "feedback": "It has more time to turn, not less."
+            },
+            {
+              "id": "c",
+              "text": "It stays the same.",
+              "feedback": "The field turns it all the time."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Does the field stop turning it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The field turns the phase at a steady rate. Twice the time gives twice the turn.",
+          "difficulty": 2.7,
+          "sources": ["diamond"]
+        },
+        {
+          "id": "field-hard",
+          "type": "choice",
+          "skills": ["science.quantum.quantum-sensors"],
+          "prompt": "A sensor waits for 10 microseconds and finds a phase of 30 degrees. 1 microtesla gives 10 degrees in each microsecond. Which fields fit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "only 0.3 microtesla, and nothing else",
+              "feedback": "What does the phase look like after a full turn?"
+            },
+            {
+              "id": "b",
+              "text": "0.3 or 3.9 microtesla, among others"
+            },
+            {
+              "id": "c",
+              "text": "only 3 microtesla",
+              "feedback": "Divide by the waiting time."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which other turns end at the same place?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.3 microtesla gives 30 degrees. 3.9 microtesla gives 390 degrees, which is a full turn and 30 more. A second, shorter wait tells them apart.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "try-steep",
+      "type": "check",
+      "title": "Set the sensor",
+      "item": {
+        "id": "steep-set",
+        "type": "choice",
+        "skills": ["science.quantum.quantum-sensors"],
+        "prompt": "You look for a *tiny* change of a phase. At which phase should the sensor work, if you measure in X?",
+        "options": [
+          {
+            "id": "a",
+            "text": "near 0, where nearly all results are 0",
+            "feedback": "The wave is flat there, so a small turn hardly shows."
+          },
+          {
+            "id": "b",
+            "text": "near 180, where all results are 1",
+            "feedback": "The wave is flat there, too."
+          },
+          {
+            "id": "c",
+            "text": "near 90, where half the results are 0"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where does the wave change fastest?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The wave is steepest there. So the counts change the most.",
+        "difficulty": 3.2,
+        "sources": ["pauli"]
+      },
+      "others": [
+        {
+          "id": "steep-easy",
+          "type": "choice",
+          "skills": ["science.quantum.quantum-sensors"],
+          "prompt": "What is a *problem* for a quantum computer, but useful for a sensor?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Small fields turn the phase."
+            },
+            {
+              "id": "b",
+              "text": "Many shots take a lot of time.",
+              "feedback": "This is a cost for both."
+            },
+            {
+              "id": "c",
+              "text": "Its atoms are all alike.",
+              "feedback": "This is good for both."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What spoils the state of a qubit?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The computer wants to keep its phase. The sensor wants to see how much it turns.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "steep-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.quantum-sensors"],
+          "prompt": "With 100 atoms, a sensor has a margin of 10%. You want a margin of 2%. How many atoms do you need?",
+          "answer": 2500,
+          "tolerance": 1,
+          "unit": "atoms",
+          "hints": [
+            {
+              "text": "How many times as small should the margin be?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The margin is 1 ÷ √n. A margin that is 5 times as small takes 5 · 5 = 25 times as many atoms.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 500,
+              "feedback": "5 times as many atoms shrink the margin only by √5."
+            },
+            {
+              "answer": 50,
+              "feedback": "This is 1 ÷ 2%. The number has to be squared."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "What would you sense?",
+      "body": "Which things around you change a magnetic field? Think of a car, a phone, a heart, an ore in the ground. Which of them would you like to sense, and what would get in the way?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A key made of light”. Now a disturbance gives away a listener."
+    }
+  ]
+}
