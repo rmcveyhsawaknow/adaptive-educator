@@ -1,0 +1,343 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "motion-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Nine questions about linkages, forces and balance, and one task at the engine.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-slider",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.linkages-cams"],
+      "prompt": "A pump has a crank of 30 mm and a rod of 110 mm. How close to the shaft does the pin of the piston come, in mm?",
+      "answer": 80,
+      "unit": "mm",
+      "hints": [
+        {
+          "text": "Where does the crank point when the piston is closest?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At the innermost point, the crank points away from the piston: $110 - 30 = 80$ mm.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 140,
+          "feedback": "This is the outermost point."
+        },
+        {
+          "answer": 110,
+          "feedback": "The crank points away from the piston, so take it off."
+        },
+        {
+          "answer": 50,
+          "feedback": "Take the crank off only once."
+        }
+      ]
+    },
+    {
+      "id": "check-four",
+      "type": "choice",
+      "skills": ["engineering.mechanical.linkages-cams"],
+      "prompt": "Four bars are 50, 70, 80 and 110 long. The 50 is joined to the frame and to a motor. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It turns fully.",
+          "feedback": "50 + 110 = 160 is *more* than 70 + 80 = 150."
+        },
+        {
+          "id": "b",
+          "text": "It can only swing, and gets stuck before a full turn."
+        },
+        {
+          "id": "c",
+          "text": "It turns fully if the motor is strong enough.",
+          "feedback": "The lengths set the limit, not the strength."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Add the shortest and the longest.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$50 + 110 = 160$, and $70 + 80 = 150$. The rule is not met.",
+      "difficulty": 3.2,
+      "sources": ["ohio"]
+    },
+    {
+      "id": "check-cam",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.linkages-cams"],
+      "prompt": "A cam moves a pusher up by the same amount in each turn. At 100 turns a minute, the pusher needs 15 N to be sped up in time. How many turns a minute are possible if at most 60 N are allowed? Leave out the weight.",
+      "answer": 200,
+      "unit": "turns a minute",
+      "hints": [
+        {
+          "text": "How does the force grow with the speed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60 N is 4 times as much. The force grows with the square of the speed. So the speed may be 2 times as large.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 400,
+          "feedback": "The force grows with the square of the speed."
+        },
+        {
+          "answer": 150,
+          "feedback": "Look at the ratio of the forces."
+        }
+      ]
+    },
+    {
+      "id": "check-force",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.machine-forces"],
+      "prompt": "A robot arm speeds up a box of 5 kg along a level track by 4 m/s². Friction is 10 N. With how many newtons does the arm push?",
+      "answer": 30,
+      "unit": "N",
+      "hints": [
+        {
+          "text": "Two things need a push.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$5 \\times 4 = 20$ N to speed it up, and 10 N against friction.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 20,
+          "feedback": "You left out the friction."
+        },
+        {
+          "answer": 10,
+          "feedback": "Friction and speeding up add up."
+        }
+      ]
+    },
+    {
+      "id": "check-rod",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.machine-forces"],
+      "prompt": "A compressor piston of 1.5 kg is driven by a crank of 0.08 m and a rod of 0.40 m, at $\\omega = 100$ rad/s. Which force turns it around at the *innermost* point, in newtons?",
+      "answer": 960,
+      "unit": "N",
+      "hints": [
+        {
+          "text": "At the innermost point, the second part works against the first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$r\\omega^2 = 800$ m/s². At the innermost point: $1 - 0.2 = 0.8$, so 640 m/s². Times 1.5 kg is 960 N.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 1440,
+          "feedback": "This is the outermost point."
+        },
+        {
+          "answer": 1200,
+          "feedback": "You left out the part of the leaning rod."
+        },
+        {
+          "answer": 640,
+          "feedback": "This is the acceleration."
+        }
+      ]
+    },
+    {
+      "id": "check-wheel",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.machine-forces"],
+      "prompt": "A shear needs 2,000 J for each cut. Its flywheel turns at 50 rad/s, and may slow down to 30 rad/s. How large must $I$ be, in kg·m²?",
+      "answer": 2.5,
+      "unit": "kg·m²",
+      "hints": [
+        {
+          "text": "Square each speed first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$2 \\times 2000 \\div (2500 - 900) = 4000 \\div 1600 = 2.5$ kg·m².",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "You squared the difference."
+        },
+        {
+          "answer": 1.25,
+          "feedback": "You left out the 2."
+        }
+      ]
+    },
+    {
+      "id": "check-heavy",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.vibration-balance"],
+      "prompt": "A fan has 6 g too much at 8 cm from the shaft. You have only a clip of 4 g. How many centimeters from the shaft do you fix it, across from the heavy spot?",
+      "answer": 12,
+      "unit": "cm",
+      "hints": [
+        {
+          "text": "Mass times radius must be the same on both sides.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$6 \\times 8 = 48$ g·cm. $48 \\div 4 = 12$ cm.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "The clip is lighter. So it must sit farther out."
+        },
+        {
+          "answer": 5.3,
+          "feedback": "You turned the ratio around."
+        }
+      ]
+    },
+    {
+      "id": "check-resonance",
+      "type": "choice",
+      "skills": ["engineering.mechanical.vibration-balance"],
+      "prompt": "A fan shakes badly at 900 turns a minute. At 700 and at 1,200, it is calm. Why does it shake *only near 900*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has a heavy spot that must be removed.",
+          "feedback": "The heavy spot is there at every speed. It would shake more at 1,200 than at 900."
+        },
+        {
+          "id": "b",
+          "text": "900 lies near its critical speed."
+        },
+        {
+          "id": "c",
+          "text": "Its bearings are worn out.",
+          "feedback": "Then it would not be calm at 1,200."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would a simple imbalance do at 1,200?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Strong only around one speed, and calm above and below: this is resonance.",
+      "difficulty": 3.2,
+      "sources": ["nptel"]
+    },
+    {
+      "id": "check-trial",
+      "type": "numeric",
+      "skills": ["engineering.mechanical.vibration-balance"],
+      "prompt": "Without a weight, a rotor shakes with 6.0 mm/s at 0 degrees. With 8 g fixed to it, it shakes with 10.0 mm/s, and the arrow that the 8 g added stands at a right angle to the first. How many grams cancel the first arrow?",
+      "answer": 6,
+      "unit": "g",
+      "hints": [
+        {
+          "text": "The three arrows make a right triangle. The 10.0 is the long side.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The added arrow is $\\sqrt{10^2 - 6^2} = 8.0$ mm/s for 8 g, so 1 mm/s for each gram. 6.0 mm/s take 6 g.",
+      "difficulty": 3.7,
+      "mistakes": [
+        {
+          "answer": 4.8,
+          "feedback": "The 10.0 is both arrows together. First find what the 8 g did."
+        },
+        {
+          "answer": 12,
+          "feedback": "You took the difference of 10 and 6. The arrows do not lie in one line."
+        }
+      ],
+      "tolerance": 0.05
+    },
+    {
+      "id": "check-engine",
+      "type": "task",
+      "skills": ["engineering.mechanical.linkages-cams"],
+      "prompt": "Show what you know about the engine, with no hints.",
+      "explanation": "The flywheel carries the engine through the strokes that do not push. While the gas is squeezed, both valves are shut, and the piston rises. One turn of a cam in 0.02 s is 50 turns a second, or 3,000 a minute. The crankshaft turns twice as fast: 6,000.",
+      "difficulty": 3.2,
+      "points": 3,
+      "goal": "Cut the model open. Look closely at the part that carries the engine through the strokes that do not push. Stop at the step in which both valves are shut and the piston rises. Set the throttle so that one turn of a cam takes 0.02 seconds.",
+      "materials": [
+        {
+          "id": "test-engine",
+          "name": "Engine model",
+          "equipment": "study-model",
+          "model": "petrol-engine"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the model open.",
+              "action": "set",
+              "target": "test-engine",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of the settings of the model."
+            },
+            {
+              "id": "t-wheel",
+              "instruction": "Look closely at the part that carries the engine through the strokes that do not push.",
+              "action": "inspect",
+              "target": "test-engine-flywheel",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is heavy, and it keeps on turning.",
+              "find": true
+            },
+            {
+              "id": "t-squeeze",
+              "instruction": "Stop at the step in which both valves are shut and the piston rises.",
+              "action": "set",
+              "target": "test-engine",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "Watch the valves and the piston."
+            },
+            {
+              "id": "t-throttle",
+              "instruction": "Set the throttle so that one turn of a cam takes 0.02 seconds.",
+              "action": "set",
+              "target": "test-engine",
+              "check": {
+                "type": "equals",
+                "property": "throttle",
+                "value": 100
+              },
+              "feedback": "In one turn of a cam, the crankshaft turns twice."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

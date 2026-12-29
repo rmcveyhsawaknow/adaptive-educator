@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "print-farm",
+  "title": "Which printer takes which part?",
+  "industry": "manufacturing",
+  "skills": ["science.quantum.plan-schedules"],
+  "scenario": "A shop has two 3D printers and five parts for one customer. The box ships when the last part is done. On the list, the housing comes last. The other four take 5, 3, 4 and 2 hours, in this order.",
+  "input": {
+    "ask": "How long does the housing take?",
+    "options": [
+      {
+        "label": "1 hour",
+        "result": 8,
+        "familiar": 8,
+        "says": "The housing fits into a gap, so the order costs nothing."
+      },
+      {
+        "label": "4 hours",
+        "result": 9,
+        "familiar": 11,
+        "says": "In order, the housing starts last and runs on while the rest stands still."
+      },
+      {
+        "label": "8 hours",
+        "result": 11,
+        "familiar": 15,
+        "says": "The longer the housing takes, the more it pays to start it early."
+      },
+      {
+        "label": "12 hours",
+        "result": 14,
+        "familiar": 19,
+        "says": "In a best plan, the housing starts right away and has a printer of its own."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Time until all is done",
+    "unit": "hours",
+    "better": "less"
+  },
+  "method": {
+    "name": "Compare all plans",
+    "about": "Try every way to share out the jobs, and keep the one that ends first. For a quantum method, this end time takes the place of the clashes."
+  },
+  "familiar": {
+    "name": "Follow the list",
+    "about": "Each job goes to whoever is free first."
+  },
+  "leavesOut": [
+    "A laptop compares all plans of this size at once. Taking the longest job first comes close, too.",
+    "A print can fail near the end.",
+    "Changing the material takes time."
+  ],
+  "numbers": "made-up"
+}

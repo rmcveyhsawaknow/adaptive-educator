@@ -1,0 +1,202 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "bench-vise",
+  "name": "Vise",
+  "kind": "machine",
+  "summary": "A vise holds a board still. Cut it open. See how a small push on the handle makes a strong push on the board.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the bench and the vise"
+  },
+  "groups": [
+    {
+      "id": "moves",
+      "name": "Moves when you turn the handle"
+    },
+    {
+      "id": "stays",
+      "name": "Stays in its place"
+    }
+  ],
+  "parts": [
+    {
+      "id": "bench",
+      "name": "Bench",
+      "about": "The thick wood table. The vise hangs on its front edge.",
+      "layer": "shell",
+      "group": "stays"
+    },
+    {
+      "id": "fixed-jaw",
+      "name": "Fixed jaw",
+      "about": "The blue plate at the edge of the bench. It never moves. A piece of wood covers it.",
+      "layer": "shell",
+      "group": "stays",
+      "sources": ["wiki-vise"]
+    },
+    {
+      "id": "moving-jaw",
+      "name": "Moving jaw",
+      "about": "It slides in and out. A piece of wood covers this one, too.",
+      "layer": "shell",
+      "group": "moves",
+      "sources": ["wiki-vise"]
+    },
+    {
+      "id": "screw",
+      "name": "Screw",
+      "about": "A long metal bar. A ridge winds around it, like a ramp around a tower.",
+      "layer": "inside",
+      "group": "moves",
+      "sources": ["wiki-vise", "ets-machines"]
+    },
+    {
+      "id": "nut",
+      "name": "Nut",
+      "about": "A small block with a hole. The screw turns in it. The nut stays still.",
+      "layer": "inside",
+      "group": "stays",
+      "cut": true
+    },
+    {
+      "id": "handle",
+      "name": "Handle",
+      "about": "A long bar. You hold it at its end and turn it. It works like a lever.",
+      "layer": "outside",
+      "group": "moves",
+      "sources": ["wiki-vise", "ets-machines"]
+    },
+    {
+      "id": "rods",
+      "name": "Guide rods",
+      "about": "Two smooth bars. They keep the moving jaw straight.",
+      "layer": "inside",
+      "group": "moves"
+    },
+    {
+      "id": "board",
+      "name": "Board",
+      "about": "A piece of pine. It stands on the screw, between the jaws.",
+      "layer": "inside",
+      "cut": true
+    },
+    {
+      "id": "hand-path",
+      "name": "Path of the hand",
+      "about": "A big blue circle. Your hand goes this far in one turn.",
+      "layer": "outside"
+    },
+    {
+      "id": "push",
+      "name": "Push of the jaws",
+      "about": "Two red arrows. They show that both jaws press on the board.",
+      "layer": "outside"
+    }
+  ],
+  "steps": [
+    {
+      "id": "open",
+      "name": "The jaws are open",
+      "body": "There is a wide space between the two jaws. A board can fit in here.",
+      "parts": ["fixed-jaw", "moving-jaw"],
+      "at": 0.03,
+      "sources": ["wiki-vise"]
+    },
+    {
+      "id": "board-in",
+      "name": "A board goes in",
+      "body": "The board stands between the jaws. It is still loose. It could slide.",
+      "parts": ["board", "fixed-jaw", "moving-jaw"],
+      "at": 0.22,
+      "sources": ["wiki-vise"]
+    },
+    {
+      "id": "turn",
+      "name": "Turn the handle",
+      "body": "The handle turns the screw. The screw turns in the nut, and it moves in. It takes the moving jaw with it.",
+      "parts": ["handle", "screw", "nut", "moving-jaw", "hand-path", "board", "fixed-jaw"],
+      "at": 0.41,
+      "sources": ["wiki-vise"]
+    },
+    {
+      "id": "hold",
+      "name": "The board is held",
+      "body": "Now both jaws press on the board. Your hand went a long way around. The jaw moved only a little. But it pushes very hard.",
+      "parts": ["board", "moving-jaw", "fixed-jaw", "screw", "nut", "handle", "push"],
+      "at": 0.65,
+      "sources": ["te-machines", "ets-machines"]
+    },
+    {
+      "id": "let-go",
+      "name": "Let go again",
+      "body": "Turn the handle the other way. The screw moves out, and the jaw lets go.",
+      "parts": ["handle", "screw", "nut", "moving-jaw", "board"],
+      "at": 0.86,
+      "sources": ["wiki-vise"]
+    }
+  ],
+  "speed": {
+    "from": 0.06,
+    "to": 0.06
+  },
+  "facts": [
+    {
+      "text": "A screw is a simple machine. It is like a ramp that winds around a bar.",
+      "sources": ["ets-machines"]
+    },
+    {
+      "text": "In this vise, one turn moves the jaw about 1/3 inch (9 millimeters). Your hand goes about 28 inches (72 centimeters).",
+      "sources": ["te-machines"]
+    }
+  ],
+  "simplifies": [
+    "The handle turns by itself here. In a shop, a person turns it.",
+    "The board hangs in the air and moves by itself. In a shop, a person puts it in.",
+    "In a real vise, the screw rubs in the nut. That takes away a part of your push.",
+    "A small ring on the screw pulls the jaw out again. It is not shown.",
+    "The blue circle and the red arrows are only there to explain. A real vise has none.",
+    "The bench is only a small piece. A real bench is much longer.",
+    "The bolts that hold the vise on the bench are not shown.",
+    "There are many kinds of vises. Some stand on top of the bench and are all metal.",
+    "The ridge of a real screw has another shape. The hole in a real nut has grooves. Here it is smooth."
+  ],
+  "sources": [
+    {
+      "id": "wiki-vise",
+      "title": "Vise",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vise",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Vises have two parallel jaws, one fixed and the other movable, threaded in and out by a screw and lever.",
+        "Its jaws are made of wood or metal, the latter usually faced with wood, called cheeks, to avoid marring the work."
+      ]
+    },
+    {
+      "id": "ets-machines",
+      "title": "Simple machines",
+      "publisher": "Explain that Stuff",
+      "url": "https://www.explainthatstuff.com/toolsmachines.html",
+      "accessed": "2026-12-27",
+      "use": "reference",
+      "quotes": [
+        "like a ramp wrapped around in a circle",
+        "The longer the handle, the more leverage you get."
+      ]
+    },
+    {
+      "id": "te-machines",
+      "title": "Engineering: Simple Machines",
+      "publisher": "TeachEngineering, University of Colorado Boulder",
+      "url": "https://www.teachengineering.org/lessons/view/cub_simple_lesson01",
+      "accessed": "2026-12-27",
+      "use": "reference",
+      "quotes": [
+        "applying a smaller force over a longer distance to achieve the same effect as applying a large force over a small distance"
+      ]
+    }
+  ]
+}

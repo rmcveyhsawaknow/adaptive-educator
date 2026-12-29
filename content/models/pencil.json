@@ -1,0 +1,171 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "pencil",
+  "name": "Pencil",
+  "kind": "machine",
+  "summary": "A pencil is made of many materials: wood, a gray core, paint, metal and rubber.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the pencil"
+  },
+  "groups": [
+    {
+      "id": "write",
+      "name": "What writes"
+    },
+    {
+      "id": "hold",
+      "name": "What you hold"
+    },
+    {
+      "id": "fix",
+      "name": "What rubs out"
+    }
+  ],
+  "parts": [
+    {
+      "id": "lead",
+      "name": "Gray core",
+      "about": "It is made of graphite and clay. It is soft, so it rubs off on paper. We call it the lead.",
+      "layer": "inside",
+      "group": "write",
+      "sources": ["madehow-pencil"],
+      "cut": true
+    },
+    {
+      "id": "lower-wood",
+      "name": "Lower wood",
+      "about": "One half of the wood. It has a groove for the core.",
+      "layer": "shell",
+      "group": "hold",
+      "sources": ["madehow-pencil"]
+    },
+    {
+      "id": "upper-wood",
+      "name": "Upper wood",
+      "about": "The other half. It is glued on top. Now you can not see that there are two.",
+      "layer": "shell",
+      "group": "hold",
+      "sources": ["madehow-pencil"]
+    },
+    {
+      "id": "paint",
+      "name": "Paint",
+      "about": "A thin, smooth coat. It has a nice color.",
+      "layer": "shell",
+      "group": "hold",
+      "sources": ["madehow-pencil", "smithsonian-pencil"]
+    },
+    {
+      "id": "band",
+      "name": "Metal band",
+      "about": "It is thin and shiny. It bends around the wood and holds the eraser.",
+      "layer": "shell",
+      "group": "fix",
+      "sources": ["madehow-pencil"]
+    },
+    {
+      "id": "eraser",
+      "name": "Eraser",
+      "about": "It is soft and it bends. It rubs the gray marks off the paper.",
+      "layer": "inside",
+      "group": "fix",
+      "sources": ["madehow-pencil"],
+      "cut": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "parts",
+      "name": "All the parts",
+      "body": "Here are two pieces of wood, a gray core, a metal band and an eraser.",
+      "parts": ["lower-wood", "upper-wood", "lead", "band", "eraser"],
+      "at": 0.21,
+      "sources": ["madehow-pencil"]
+    },
+    {
+      "id": "core",
+      "name": "The core goes in",
+      "body": "The wood has a groove. The gray core goes into it.",
+      "parts": ["lead", "lower-wood", "eraser"],
+      "at": 0.36,
+      "sources": ["madehow-pencil"]
+    },
+    {
+      "id": "glue",
+      "name": "Wood on top",
+      "body": "The other piece of wood goes on top, with glue. Now the core is safe inside.",
+      "parts": ["upper-wood", "lower-wood", "lead", "eraser"],
+      "at": 0.5,
+      "sources": ["madehow-pencil"]
+    },
+    {
+      "id": "coat",
+      "name": "Paint",
+      "body": "Now it gets paint. It goes on in thin coats, again and again.",
+      "parts": ["paint", "lead", "eraser"],
+      "at": 0.585,
+      "sources": ["madehow-pencil", "smithsonian-pencil"]
+    },
+    {
+      "id": "end",
+      "name": "Band and eraser",
+      "body": "The metal band goes on the end. It holds the eraser.",
+      "parts": ["band", "eraser", "lead"],
+      "at": 0.78,
+      "sources": ["madehow-pencil"]
+    },
+    {
+      "id": "point",
+      "name": "A point",
+      "body": "At last, a sharpener cuts the end to a point. Now you can see the wood and the core.",
+      "parts": ["lead", "lower-wood", "upper-wood", "paint", "eraser"],
+      "at": 0.95,
+      "sources": ["smithsonian-pencil"]
+    }
+  ],
+  "speed": {
+    "from": 0.045,
+    "to": 0.045
+  },
+  "facts": [
+    {
+      "text": "In a real factory, two big pieces of wood with many cores make six to nine pencils at one time.",
+      "sources": ["madehow-pencil"]
+    }
+  ],
+  "simplifies": [
+    "This pencil is much bigger than a real one, so that you can see the parts.",
+    "In a real factory, many pencils are made side by side in one big sandwich of wood. Then they are cut apart. Here you see just one.",
+    "You do not see the glue. It is a very thin coat between the two pieces of wood.",
+    "Here the paint goes on one time. A real pencil gets many coats.",
+    "The parts fly here. In a real factory, machines move them.",
+    "Some pencils are made in other ways. Not all have an eraser."
+  ],
+  "sources": [
+    {
+      "id": "madehow-pencil",
+      "title": "How pencil is made",
+      "publisher": "How Products Are Made",
+      "url": "https://www.madehow.com/Volume-1/Pencil.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "a second slat with empty grooves is glued on top of the graphite-filled slot",
+        "the eraser is inserted and the ferrule clamped around it",
+        "a single sandwich yields six to nine hexagonal pencils."
+      ]
+    },
+    {
+      "id": "smithsonian-pencil",
+      "title": "See Inside One of America’s Last Pencil Factories",
+      "publisher": "Smithsonian Magazine",
+      "url": "https://www.smithsonianmag.com/innovation/see-inside-one-americas-last-pencil-factories-180982344/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Each one gets four to seven coats."]
+    }
+  ]
+}

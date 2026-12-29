@@ -7,6 +7,7 @@ describe('names in sentences', () => {
     'heat gloves',
     'wire strippers',
     'ear defenders',
+    'feet',
     'plates for the angle bead',
   ])('says that the %s are somewhere', (name) => expect(isOrAre(name)).toBe('are'))
 
@@ -20,6 +21,7 @@ describe('names in sentences', () => {
     'label: Two languages',
     '“Where otters live, the urchins stay hidden.”',
     'counters 2',
+    'oil that climbs',
     'signs of life 1: Grass taller than a person',
   ])('says that the %s is somewhere', (name) => expect(isPlural(name)).toBe(false))
 })

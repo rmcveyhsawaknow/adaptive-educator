@@ -1,0 +1,393 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-hard-can-it-pull",
+  "title": "How hard can it pull?",
+  "summary": "Relate torque, speed and power of a motor, and read its torque curve.",
+  "skills": ["engineering.electrical.motors-generators"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 24,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-slip",
+        "type": "numeric",
+        "skills": ["engineering.electrical.motors-generators"],
+        "prompt": "A motor with 4 poles runs on 60 Hz, and turns 1,728 times a minute. How large is its slip, in percent?",
+        "answer": 4,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "How fast is the field?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The field makes 1,800. $72 \\div 1800 = 0.04$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 96,
+            "feedback": "This is how fast the rotor is. The slip is what is missing."
+          },
+          {
+            "answer": 72,
+            "feedback": "These are turns a minute. Divide by the speed of the field."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Until it gives up",
+      "body": "A saw bites into a thick log. The motor growls and slows down a little, but it keeps on cutting. The log gets thicker. The growl gets deeper, and then, all at once, the blade stands still and the fuse blows. Why does it hold out so long, and then stop so suddenly?"
+    },
+    {
+      "id": "shaft-power",
+      "type": "math",
+      "title": "From torque to power",
+      "tex": "P = T \\, \\omega = T \\times \\frac{2 \\pi \\, n}{60}",
+      "spoken": "The power P equals the torque T times omega, which is T times two pi n over 60.",
+      "body": "$T$ is the **torque** in newton-meters, and $n$ the turns a minute. This is the mechanical power on the shaft. It is always less than the electric power that goes in. What is missing is heat: in the coils, in the bars, in the iron, in the bearings, and in the air that the fan moves.",
+      "sources": ["guide"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A motor gives 1.5 kW at 1,740 turns a minute. How large is its torque? It takes 1.7 kW from the line. How efficient is it?",
+      "work": [
+        "$\\omega = 2\\pi \\times 1740 \\div 60 = 182$ rad/s.",
+        "$T = 1500 \\div 182 = 8.2$ N·m.",
+        "$1.5 \\div 1.7 = 0.88$."
+      ],
+      "answer": "8.2 N·m and 88%. The missing 200 W are heat, and the fan must carry it away."
+    },
+    {
+      "id": "cool-scene",
+      "type": "scene",
+      "title": "Heat has to leave",
+      "cue": "show",
+      "target": "induction-motor",
+      "model": "induction-motor",
+      "view": "cutaway",
+      "step": "stays-cool",
+      "body": "See how the motor gets rid of this heat. The fan sits on the same shaft as the rotor. If the motor is overloaded for long, its coils get too hot. Then the insulation of the wires ages, and one day it fails.",
+      "sources": ["book", "weg"]
+    },
+    {
+      "id": "try-torque",
+      "type": "check",
+      "title": "Torque and power",
+      "item": {
+        "id": "torque-power",
+        "type": "numeric",
+        "skills": ["engineering.electrical.motors-generators"],
+        "prompt": "A motor gives a torque of 40 N·m at 1,750 turns a minute. How many kilowatts does the shaft deliver? Round to one decimal place.",
+        "answer": 7.3,
+        "unit": "kW",
+        "hints": [
+          {
+            "text": "Turn the speed into radians a second first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\omega = 183.3$ rad/s. $40 \\times 183.3 = 7{,}330$ W.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 70,
+            "feedback": "You left out the step to radians a second."
+          },
+          {
+            "answer": 1.2,
+            "feedback": "You left out the $2\\pi$."
+          },
+          {
+            "answer": 7330,
+            "feedback": "This is in watts."
+          }
+        ],
+        "tolerance": 0.05
+      },
+      "others": [
+        {
+          "id": "torque-half",
+          "type": "numeric",
+          "skills": ["engineering.electrical.motors-generators"],
+          "prompt": "Two motors give the same power. One turns 3,500 times a minute with 20 N·m. The other turns 1,750 times a minute. How many newton-meters does it give?",
+          "answer": 40,
+          "unit": "N·m",
+          "hints": [
+            {
+              "text": "Power is torque times speed.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Half the speed needs twice the torque for the same power.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "At a lower speed, the torque must be *larger*."
+            },
+            {
+              "answer": 20,
+              "feedback": "The same torque at half the speed gives only half the power."
+            }
+          ]
+        },
+        {
+          "id": "torque-efficiency",
+          "type": "numeric",
+          "skills": ["engineering.electrical.motors-generators"],
+          "prompt": "A motor on a 480 V three-phase line takes 10 A, with a power factor of 0.80. It gives 30 N·m at 1,740 turns a minute. How many percent is its efficiency? Round to whole percent.",
+          "answer": 82,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Find the electric power that goes in, and the power on the shaft.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In: $1.732 \\times 480 \\times 10 \\times 0.80 = 6{,}651$ W. Out: $30 \\times 182.2 = 5{,}466$ W. $5466 \\div 6651 = 0.82$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 66,
+              "feedback": "You left out the power factor."
+            },
+            {
+              "answer": 142,
+              "feedback": "You left out the $\\sqrt{3}$. No motor gives more than it takes."
+            }
+          ],
+          "tolerance": 1
+        }
+      ]
+    },
+    {
+      "id": "torque-pic",
+      "type": "image",
+      "title": "The torque curve",
+      "image": {
+        "src": "media/torque.svg",
+        "alt": "Torque of a motor over its speed. It starts with about 14 N·m, rises to a peak of 25 near 1,300 turns a minute, and drops to 0 at 1,800. A load line lies at 10."
+      },
+      "body": "This is the **torque curve** of a small motor on 60 Hz. Read it from the right. With no load, the motor runs just below 1,800. When the load asks for 10 N·m, the motor slows down until its curve meets the line. This is where it runs. If the load asks for more, the motor slips a bit more and gives it. So the load finds its own speed.\n\nBut the curve has a peak, the **breakdown torque**. If the load asks for more than that, the motor slows down, gives *less*, and slows down even more. In a moment, it stands still. Then it draws many times its normal current. A protection switch must turn it off before the coils burn.",
+      "sources": ["guide", "nrcmotor"]
+    },
+    {
+      "id": "try-curve",
+      "type": "check",
+      "title": "Read the curve",
+      "item": {
+        "id": "curve-over",
+        "type": "choice",
+        "skills": ["engineering.electrical.motors-generators"],
+        "prompt": "Look at the curve. The motor runs with a load of 10 N·m. Now the load asks for 28 N·m, and stays there. What happens?",
+        "image": {
+          "src": "media/torque.svg",
+          "alt": "Torque of a motor over its speed. It starts with about 14 N·m, rises to a peak of 25 near 1,300 turns a minute, and drops to 0 at 1,800. A load line lies at 10."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "It runs on, at about 1,300 turns a minute.",
+            "feedback": "There, it gives only 25 N·m, which is not enough."
+          },
+          {
+            "id": "b",
+            "text": "It turns faster, to give more power.",
+            "feedback": "More load always makes it slower."
+          },
+          {
+            "id": "c",
+            "text": "It slows down, and stops."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is the highest torque on the curve?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "28 N·m is more than the peak of 25. At no speed can the motor give this much.",
+        "difficulty": 3.2
+      },
+      "others": [
+        {
+          "id": "curve-read",
+          "type": "choice",
+          "skills": ["engineering.electrical.motors-generators"],
+          "prompt": "Look at the curve. What happens when the load rises from 5 to 10 N·m?",
+          "image": {
+            "src": "media/torque.svg",
+            "alt": "Torque of a motor over its speed. It starts with about 14 N·m, rises to a peak of 25 near 1,300 turns a minute, and drops to 0 at 1,800. A load line lies at 10."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "The motor turns a little more slowly."
+            },
+            {
+              "id": "b",
+              "text": "The motor stops.",
+              "feedback": "10 N·m is far below the peak."
+            },
+            {
+              "id": "c",
+              "text": "Its speed falls to one half.",
+              "feedback": "The curve is steep on the right, so the speed hardly changes."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Go along the steep part at the right.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "On the steep part at the right, a small change in speed gives a large change in torque.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "curve-large",
+          "type": "choice",
+          "skills": ["engineering.electrical.motors-generators"],
+          "prompt": "A factory has a fan that needs 2 kW. Its motor could give 15 kW. “It is only half asleep, so it costs nothing extra”, says the owner. What is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The owner is right: the motor takes only what it gives.",
+              "feedback": "Its own losses do not shrink in step with the load."
+            },
+            {
+              "id": "b",
+              "text": "The motor works with a poor efficiency and a poor power factor."
+            },
+            {
+              "id": "c",
+              "text": "The motor will burn out, because it is not loaded enough.",
+              "feedback": "A small load does not heat it more."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which losses are there even without a load?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Far below half of its load, the efficiency of a motor falls steeply. And its coils need nearly the same current for the field, so the power factor is poor, too.",
+          "difficulty": 3.7,
+          "sources": ["load"]
+        }
+      ]
+    },
+    {
+      "id": "drive",
+      "type": "text",
+      "title": "Change the speed",
+      "body": "How do you change the speed of such a motor? You change the *frequency*. A **drive** makes its own three phases, from 0 Hz up, and lowers the voltage together with the frequency. Then the field has the same strength, and the whole curve moves to the left. For the same torque, the rotor falls behind by the same number of *turns a minute*. At low speed, the fan on the shaft blows less, so a motor under full torque may need a fan of its own.",
+      "sources": ["guide", "slip"]
+    },
+    {
+      "id": "try-drive",
+      "type": "check",
+      "title": "With a drive",
+      "item": {
+        "id": "drive-speed",
+        "type": "numeric",
+        "skills": ["engineering.electrical.motors-generators"],
+        "prompt": "A motor with 4 poles makes 1,740 turns a minute at 60 Hz. A drive now gives it 45 Hz, with the voltage in step. The torque stays the same. How many turns a minute does it make?",
+        "answer": 1290,
+        "unit": "turns a minute",
+        "hints": [
+          {
+            "text": "How many turns a minute does it fall behind?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At 60 Hz, it is 60 behind the field. At 45 Hz, the field makes 1,350. $1350 - 60 = 1290$.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 1305,
+            "feedback": "You scaled the speed of the rotor. But it still falls behind by the same number of turns."
+          },
+          {
+            "answer": 1350,
+            "feedback": "This is the field."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "drive-field",
+          "type": "numeric",
+          "skills": ["engineering.electrical.motors-generators"],
+          "prompt": "A drive feeds a motor with 4 poles with 30 Hz. How many turns a minute does the *field* make?",
+          "answer": 900,
+          "unit": "turns a minute",
+          "hints": [
+            {
+              "text": "Use the formula for the field, with the new frequency.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$120 \\times 30 \\div 4 = 900$.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 1800,
+              "feedback": "This is at 60 Hz."
+            },
+            {
+              "answer": 3600,
+              "feedback": "The frequency is 30, and there are 4 poles."
+            }
+          ]
+        },
+        {
+          "id": "drive-lift",
+          "type": "numeric",
+          "skills": ["engineering.electrical.motors-generators"],
+          "prompt": "A crane lifts a load with 100 N·m on the shaft of its motor. A drive lowers the speed from 1,500 to 600 turns a minute. The load stays the same. Which part of the shaft power is needed now, in percent?",
+          "answer": 40,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Does a crane need less torque when it lifts more slowly?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The torque holds the load, and stays the same. So the power goes in step with the speed: $600 \\div 1500 = 0.4$.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 6.4,
+              "feedback": "This is the cube, which holds for fans and pumps with friction only."
+            },
+            {
+              "answer": 16,
+              "feedback": "This is the square."
+            },
+            {
+              "answer": 100,
+              "feedback": "The torque stays the same, but the speed does not."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “In step with the grid”. A machine as heavy as a train, and the grid tells it how fast to turn."
+    }
+  ]
+}

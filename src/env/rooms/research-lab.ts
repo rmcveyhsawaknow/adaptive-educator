@@ -11,7 +11,9 @@ import {
   CYCLER,
   GEL_BOX,
   HALF,
+  KEY_BENCH,
   PENDULUM,
+  PHOTON,
   PHOTO,
   PLATE,
   RAIL,
@@ -70,7 +72,8 @@ function entrance(): Bay {
   return {
     wall: COLOR.paper,
     build(kit) {
-      for (const x of [-0.95, -0.4]) kit.box([0.4, 0.05, 0.05], COLOR.oak, { at: [x, 1.76, WALL + 0.03] })
+      for (const x of [-1.5, -0.95, -0.4])
+        kit.box([0.4, 0.05, 0.05], COLOR.oak, { at: [x, 1.76, WALL + 0.03] })
       // A poster of the instruments in this room
       kit.box([0.9, 0.7, 0.03], COLOR.mint, { at: [0.4, 1.7, WALL + 0.02] })
       ;[COLOR.coral, COLOR.brass, COLOR.leaf, COLOR.denim, COLOR.plum].forEach((color, i) =>
@@ -83,6 +86,7 @@ function entrance(): Bay {
     fixed: {
       'safety-goggles': hang('safety-goggles', -0.95),
       'lab-gloves': hang('lab-gloves', -0.4),
+      'laser-goggles': hang('laser-goggles', -1.5),
       'first-aid-kit': aid,
     },
     bench: { at: [0, 0.85, -2.1], width: 2.2, depth: 0.6 },
@@ -340,6 +344,72 @@ function dna(): Bay {
   }
 }
 
+function photons(): Bay {
+  const { top, spots } = PHOTON
+  const bench = new Kit()
+    // A metal table on the bench, with rows of holes
+    .box([1.9, 0.1, 0.9], COLOR.iron, { at: [0, top - 0.05, 0.06] })
+    .box([1.86, 0.004, 0.86], COLOR.steel, { at: [0, top + 0.002, 0.06] })
+  for (let i = 0; i < 12; i++)
+    for (let j = 0; j < 5; j++)
+      bench.cylinder(
+        0.006,
+        0.002,
+        COLOR.rubber,
+        { at: [-0.85 + i * 0.154, top + 0.005, -0.28 + j * 0.17] },
+        6,
+      )
+  const post = ([x, z]: readonly [number, number], color: number) =>
+    bench
+      .cylinder(0.022, 0.012, COLOR.iron, { at: [x, top + 0.01, z] })
+      .cylinder(0.009, 0.08, color, { at: [x, top + 0.05, z], finish: 'metal' })
+  bench
+    .box([0.26, 0.12, 0.13], COLOR.denim, { at: [spots.source[0] - 0.12, top + 0.08, spots.source[1]] })
+    .cylinder(0.014, 0.05, COLOR.steel, {
+      at: [spots.source[0] + 0.03, top + 0.09, spots.source[1]],
+      turn: [0, 0, PI / 2],
+    })
+  for (const at of [spots.upper, spots.lower]) post(at, COLOR.steel)
+  for (const [x, z] of [spots.upper, spots.lower])
+    bench.box([0.1, 0.09, 0.012], COLOR.daylight, {
+      at: [x, top + 0.1, z],
+      turn: [0, PI / 4, 0],
+      finish: 'metal',
+    })
+  // The fine screw behind the upper mirror
+  bench.cylinder(0.012, 0.08, COLOR.brass, {
+    at: [spots.upper[0] - 0.04, top + 0.1, spots.upper[1] - 0.05],
+    turn: [PI / 2, 0, 0],
+  })
+  casing(bench, PHOTON.screen.at, PHOTON.screen.size)
+
+  const link = new Kit()
+  for (const [x, color] of [
+    [-0.42, COLOR.teal],
+    [0.42, COLOR.plum],
+  ] as const)
+    link
+      .box([0.3, 0.2, 0.3], color, { at: [x, TOP + 0.1, 0] })
+      .box([0.2, 0.05, 0.01], COLOR.slate, { at: [x, TOP + 0.12, 0.152] })
+  for (let i = 0; i < 3; i++)
+    link.ring(0.12, 0.008, COLOR.brass, { at: [0, TOP + 0.03 + i * 0.018, 0.02], turn: [PI / 2, 0, 0] })
+  link
+    .cylinder(0.008, 0.2, COLOR.brass, { at: [-0.19, TOP + 0.05, 0.02], turn: [0, 0, PI / 2] })
+    .cylinder(0.008, 0.2, COLOR.brass, { at: [0.19, TOP + 0.05, 0.02], turn: [0, 0, PI / 2] })
+  casing(link, KEY_BENCH.screen.at, KEY_BENCH.screen.size)
+  return {
+    wall: COLOR.slate,
+    build(kit) {
+      benches(kit, { x: 0.1, width: 1.2 })
+    },
+    fixed: { 'photon-bench': placed(bench, [-0.8, 0, Z]), 'key-bench': placed(link, [1.2, 0, Z]) },
+    bench: benchOf(0.1, 1.2),
+    shadows: [SHADOW],
+    lamp: [0, 2.3, -1],
+    view: { eye: [0, 2.05, 2], target: [0, 1.2, -2] },
+  }
+}
+
 function microbes(): Bay {
   const incubator = new Kit()
     .box([1, 0.05, 0.6], COLOR.steel, { at: [0, TOP + 0.03, 0] })
@@ -400,6 +470,12 @@ const MODELS: Partial<Record<keyof typeof RESEARCH_EQUIPMENT, Model>> = {
       .box([0.2, 0.09, 0.05], COLOR.teal)
       .box([0.175, 0.066, 0.02], COLOR.daylight, { at: [0, 0, 0.022] })
       .ring(0.1, 0.008, COLOR.rubber, { at: [0, 0, -0.05], turn: [PI / 2, 0, 0] }),
+  ),
+  'laser-goggles': standing((kit) =>
+    kit
+      .box([0.2, 0.08, 0.05], COLOR.rubber)
+      .box([0.175, 0.056, 0.02], COLOR.leaf, { at: [0, 0, 0.022] })
+      .ring(0.1, 0.008, COLOR.coral, { at: [0, 0, -0.05], turn: [PI / 2, 0, 0] }),
   ),
   'lab-gloves': standing((kit) => gloves(kit, 0x5b8fc9, 0.03)),
   'data-logger': standing((kit) => {
@@ -462,7 +538,7 @@ const MODELS: Partial<Record<keyof typeof RESEARCH_EQUIPMENT, Model>> = {
 const MODEL_SET = new ModelSet(MODELS)
 
 export const create = siteScene({
-  bays: { chemistry, light, entrance, motion, fields, dna, microbes },
+  bays: { chemistry, light, photons, entrance, motion, fields, dna, microbes },
   models: MODEL_SET,
   bring: BRING,
   indicators: {
@@ -470,7 +546,7 @@ export const create = siteScene({
     'thermal-cycler': [-0.3, TOP + 0.1, 0.255],
     'gas-burner': [0, 0.035, 0.062],
   },
-  closeUps: ['light', 'motion', 'fields', 'dna', 'microbes'],
+  closeUps: ['light', 'photons', 'motion', 'fields', 'dna', 'microbes'],
   ends: COLOR.paper,
   floor: 0xc9ccc8,
   post: COLOR.paper,

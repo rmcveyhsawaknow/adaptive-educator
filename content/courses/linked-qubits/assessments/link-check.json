@@ -1,0 +1,463 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "link-check",
+  "minutes": 32,
+  "title": "Show what you can do",
+  "summary": "Eleven questions about pairs, proofs and sending a state, and one pair to build.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-other",
+      "type": "choice",
+      "skills": ["science.quantum.entangled-pairs"],
+      "prompt": "Two spacecraft share Bell pairs. One of them is in danger. Can its crew use the pairs *alone* to tell the other crew at once?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, the other crew only sees chance results."
+        },
+        {
+          "id": "b",
+          "text": "Yes, because the link works over any distance.",
+          "feedback": "The link does, but nobody can choose a result."
+        },
+        {
+          "id": "c",
+          "text": "Yes, but only if both measure in Z.",
+          "feedback": "The direction does not help. Nobody can choose a result."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does one list alone tell?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each list by itself looks like coin flips. To see the link, the crews must compare their lists, and this takes an ordinary signal.",
+      "difficulty": 2.7,
+      "sources": ["nist-qc"]
+    },
+    {
+      "id": "check-unlinked",
+      "type": "choice",
+      "skills": ["science.quantum.entangled-pairs"],
+      "prompt": "Both qubits start in 0. Which circuit leaves them *without* a link?",
+      "options": [
+        {
+          "id": "a",
+          "text": "H on 2, then a CNOT from 2 to 1",
+          "feedback": "The control is in an even mix. This makes a Bell pair."
+        },
+        {
+          "id": "b",
+          "text": "X on 1, then a CNOT from 1 to 2"
+        },
+        {
+          "id": "c",
+          "text": "H on 1, X on 2, then a CNOT from 1 to 2",
+          "feedback": "This gives 01 and 10. They are linked."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "In which circuit is the control not in a mix?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "X makes qubit 1 a plain 1. The result is 11 for certain, and each qubit has a state of its own.",
+      "difficulty": 3.2,
+      "sources": ["ibm-circuits"]
+    },
+    {
+      "id": "check-twice",
+      "type": "choice",
+      "skills": ["science.quantum.entangled-pairs"],
+      "prompt": "H on qubit 1 and a CNOT from 1 to 2 make a Bell pair. Now the same CNOT comes a second time. What do you have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a pair with a link that is twice as strong",
+          "feedback": "A Bell pair is already linked as strongly as possible."
+        },
+        {
+          "id": "b",
+          "text": "still a Bell pair, since the control has not changed",
+          "feedback": "Follow the part 11 through the second CNOT."
+        },
+        {
+          "id": "c",
+          "text": "no link: only qubit 1 is in a mix"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Follow both parts, 00 and 11.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The second CNOT turns 11 back into 10. The parts are 00 and 10. So qubit 2 is 0 again, and qubit 1 is in an even mix.",
+      "difficulty": 3.7,
+      "sources": ["ibm-circuits"]
+    },
+    {
+      "id": "check-equal",
+      "type": "numeric",
+      "skills": ["science.quantum.test-entanglement"],
+      "prompt": "Made-up counts in Z: 00 came up 480 times, 01 came up 15 times, 10 came up 20 times, and 11 came up 485 times. What is the share of equal results, in percent?",
+      "answer": 96.5,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Which two results have equal digits?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "480 + 485 = 965 of 1,000.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 48,
+          "feedback": "Count 11 as well."
+        },
+        {
+          "answer": 48.5,
+          "feedback": "Count 00 as well."
+        },
+        {
+          "answer": 0.965,
+          "feedback": "This is the share as a part of 1. The question asks for percent."
+        },
+        {
+          "answer": 3.5,
+          "feedback": "This is the share of different results."
+        }
+      ]
+    },
+    {
+      "id": "check-need",
+      "type": "numeric",
+      "skills": ["science.quantum.test-entanglement"],
+      "prompt": "In Z, the share of equal results is 0.92. Which share in X must a source beat to prove its link? Leave the margins aside.",
+      "answer": 0.58,
+      "hints": [
+        {
+          "text": "How much is missing to the limit?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sum has to be above 1.5, and 1.5 − 0.92 = 0.58.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 58,
+          "feedback": "Write it as a share, such as 0.92."
+        },
+        {
+          "answer": 0.08,
+          "feedback": "This is what is missing to 1. The limit of the sum is 1.5."
+        },
+        {
+          "answer": 0.5,
+          "feedback": "This would be right for 1.00 in Z."
+        }
+      ]
+    },
+    {
+      "id": "check-margins",
+      "type": "choice",
+      "skills": ["science.quantum.test-entanglement"],
+      "prompt": "A lab measures 10,000 pairs in each direction. The shares are 0.83 in Z and 0.71 in X. What may it report?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“The pairs are entangled.”"
+        },
+        {
+          "id": "b",
+          "text": "“We can’t say, because the sum is too close to the limit.”",
+          "feedback": "Work out the margins for 10,000 pairs."
+        },
+        {
+          "id": "c",
+          "text": "“The pairs are perfect Bell pairs.”",
+          "feedback": "Perfect pairs would reach 2.0."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How large are both margins together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sum is 1.54. Each margin is 0.01, together 0.02. So the sum is above 1.5 by more than chance can explain.",
+      "difficulty": 3.7,
+      "sources": ["witness", "proportion"]
+    },
+    {
+      "id": "check-notes",
+      "type": "choice",
+      "skills": ["science.quantum.test-entanglement"],
+      "prompt": "Two machines print answers from the same secret list. They play the CHSH game, with a new line of the list for each round. How often can they win at most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in half of the rounds",
+          "feedback": "Even “always say 0” does better."
+        },
+        {
+          "id": "b",
+          "text": "in 85% of the rounds",
+          "feedback": "This takes entangled pairs."
+        },
+        {
+          "id": "c",
+          "text": "in three of four rounds"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is a list more than a plan?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each line of the list is a plan, and no plan wins more than three of the four cases.",
+      "difficulty": 3.2,
+      "sources": ["chsh"]
+    },
+    {
+      "id": "check-game",
+      "type": "choice",
+      "skills": ["science.quantum.test-entanglement"],
+      "prompt": "Team P wins 81% of 100 rounds of the CHSH game. Team Q wins 77% of 40,000. Which team has ruled out a plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "team P, because 81% is more",
+          "feedback": "Its margin is 10 points."
+        },
+        {
+          "id": "b",
+          "text": "team Q"
+        },
+        {
+          "id": "c",
+          "text": "both teams",
+          "feedback": "For team P, 75% is still within the margin."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Work out both margins, and compare with the best plan.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The margin of team Q is half a point, so 77% is clearly above 75%. The margin of team P is 10 points.",
+      "difficulty": 3.7,
+      "sources": ["chsh", "proportion"]
+    },
+    {
+      "id": "check-repair",
+      "type": "choice",
+      "skills": ["science.quantum.teleport-state"],
+      "prompt": "After a teleportation step, qubit 1 gave 0 and qubit 2 gave 1. Which repair does Ben need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "X"
+        },
+        {
+          "id": "b",
+          "text": "Z",
+          "feedback": "Z belongs to the bit of qubit 1."
+        },
+        {
+          "id": "c",
+          "text": "X and then Z",
+          "feedback": "Only one of the bits is 1."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which bit decides about X?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bit of qubit 2 is 1, so he applies X. The bit of qubit 1 is 0, so no Z.",
+      "difficulty": 2.7,
+      "sources": ["teleport"]
+    },
+    {
+      "id": "check-pairs",
+      "type": "numeric",
+      "skills": ["science.quantum.teleport-state"],
+      "prompt": "There are 2 stations in a row between Anna and Ben. Neighbors share Bell pairs. The states of 7 qubits should go from Anna to Ben. How many Bell pairs are used up along the way?",
+      "answer": 21,
+      "unit": "pairs",
+      "hints": [
+        {
+          "text": "How many links are there from Anna to Ben?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are 3 links, and each of them uses up one pair for each state: 3 × 7 = 21.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 14,
+          "feedback": "Two stations make three links."
+        },
+        {
+          "answer": 7,
+          "feedback": "Each link needs its own pairs."
+        }
+      ]
+    },
+    {
+      "id": "check-third",
+      "type": "choice",
+      "skills": ["science.quantum.teleport-state"],
+      "prompt": "Anna has teleported an unknown state to Ben. Now Cleo wants the same state from Anna. What can Anna do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She takes a second Bell pair and repeats the steps.",
+          "feedback": "What state is her message qubit in now?"
+        },
+        {
+          "id": "b",
+          "text": "She calls Cleo with the same two bits.",
+          "feedback": "The bits are only the repair. They do not hold the state."
+        },
+        {
+          "id": "c",
+          "text": "Nothing: the state is no longer on her side."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did the measurement do to Anna’s qubit?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Her measurement destroyed the state on her side. Only Ben has it, and he can’t copy it either.",
+      "difficulty": 3.7,
+      "sources": ["teleport"]
+    },
+    {
+      "id": "check-build",
+      "type": "task",
+      "skills": ["science.quantum.entangled-pairs", "science.quantum.test-entanglement"],
+      "prompt": "Build a pair of a new kind, and prove its link, with no hints.",
+      "explanation": "H and CNOT make 00 and 11. An X on qubit 2 makes the results in Z different. A Z on qubit 1 turns the phase, so the results in X differ, too.",
+      "difficulty": 3.7,
+      "points": 3,
+      "goal": "The board and the tiles are on the work table. Both qubits start as 0. Build a pair whose results are always *different* in Z and always *different* in X.\n\n1. Lay the tiles. You may try out both directions.\n2. Switch the machine on when the pair is right.\n3. Set both qubits to X.\n4. Switch the machine on again to prove it. If it is still on, switch it off first.",
+      "materials": [
+        {
+          "id": "test-board",
+          "name": "Quantum board",
+          "equipment": "quantum-board",
+          "values": {
+            "qubits": 2,
+            "seed": 12,
+            "read-controls": 1,
+            "target-01": 1,
+            "target-10": 1,
+            "target-10-phase": 180
+          }
+        },
+        {
+          "id": "t-h",
+          "name": "H tile",
+          "equipment": "gate-h"
+        },
+        {
+          "id": "t-x",
+          "name": "X tile",
+          "equipment": "gate-x"
+        },
+        {
+          "id": "t-z",
+          "name": "Z tile",
+          "equipment": "gate-z"
+        },
+        {
+          "id": "t-cnot",
+          "name": "CNOT tile",
+          "equipment": "gate-cnot"
+        }
+      ],
+      "stages": [
+        {
+          "id": "make-stage",
+          "title": "Build and prove",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "run-singlet",
+              "instruction": "Build the pair, and switch the machine on.",
+              "action": "switch-on",
+              "target": "test-board",
+              "check": {
+                "type": "range",
+                "property": "match",
+                "min": 0.999,
+                "max": 1
+              },
+              "feedback": "Measure in Z and in X. In which direction are the results still equal? Which gate changes the digits, and which one the phase?"
+            },
+            {
+              "id": "t-x-one",
+              "instruction": "Set the direction of qubit 1 to X.",
+              "action": "set",
+              "target": "test-board",
+              "check": {
+                "type": "equals",
+                "property": "read-1",
+                "value": "x"
+              },
+              "feedback": "Choose X for qubit 1."
+            },
+            {
+              "id": "t-x-two",
+              "instruction": "Set the direction of qubit 2 to X.",
+              "action": "set",
+              "target": "test-board",
+              "check": {
+                "type": "equals",
+                "property": "read-2",
+                "value": "x"
+              },
+              "feedback": "Choose X for qubit 2."
+            },
+            {
+              "id": "run-prove",
+              "instruction": "Switch on to prove it.",
+              "action": "switch-on",
+              "target": "test-board",
+              "check": {
+                "type": "range",
+                "property": "chance-00",
+                "min": 0,
+                "max": 0.001
+              },
+              "feedback": "In X, the results should always differ. Leave the tiles as they are."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

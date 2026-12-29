@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "waves-and-signals-check",
-  "minutes": 30,
+  "minutes": 31,
   "title": "Show what you can do",
-  "summary": "Twenty-four questions about waves, materials and signals.",
+  "summary": "Twenty-five questions about waves, materials and signals.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -484,6 +484,68 @@
       ],
       "explanation": "Violet bends the most, and red bends the least.",
       "difficulty": 1.3
+    },
+    {
+      "id": "check-fiber",
+      "type": "task",
+      "skills": ["science.waves.wave-materials"],
+      "prompt": "Show how light gets out of the core of a fiber, with no hints.",
+      "explanation": "This ray hits the edge closer to straight on, so its slant is too small. Light gets into the cladding and is lost.",
+      "difficulty": 1.25,
+      "points": 3,
+      "goal": "Cut the cable open. Set the step in which a ray is not trapped in the core. It leaves the core. Look closely at the part that it gets into first.",
+      "materials": [
+        {
+          "id": "test-cable",
+          "name": "Fiber optic cable",
+          "equipment": "study-model",
+          "model": "fiber-cable"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the cable open.",
+              "action": "set",
+              "target": "test-cable",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-lost",
+              "instruction": "Set the step in which a ray is not trapped in the core.",
+              "action": "set",
+              "target": "test-cable",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "In which step does a ray not get to the other end?"
+            },
+            {
+              "id": "t-cladding",
+              "instruction": "The ray leaves the core. Look closely at the part that it gets into first.",
+              "action": "inspect",
+              "target": "test-cable-cladding",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "What lies right around the core?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-analog",

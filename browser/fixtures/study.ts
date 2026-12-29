@@ -28,6 +28,9 @@ const KIND = {
   'field-station': 'science',
   'test-hall': 'science',
   'research-lab': 'science',
+  'grid-control': 'science',
+  cleanroom: 'science',
+  'hydro-station': 'science',
 } as const
 const NAMED: readonly string[] = NAMED_ROOMS
 const guide = new EnvironmentGuide(

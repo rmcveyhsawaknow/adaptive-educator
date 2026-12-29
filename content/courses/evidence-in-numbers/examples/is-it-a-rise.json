@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "is-it-a-rise",
+  "title": "Did unemployment in our city really rise?",
+  "industry": "government",
+  "skills": ["social-studies.economics.official-statistics"],
+  "scenario": "A city asks a sample of its workers each year. About 5% have no job. This year, the number is a little higher, and the mayor wants to know from which size on a change means something.",
+  "input": {
+    "ask": "How many workers are asked each year?",
+    "options": [
+      {
+        "label": "1,000",
+        "result": 1.6,
+        "familiar": 0,
+        "says": "With few answers, only a jump from 5% to about 6.6% would stand out."
+      },
+      {
+        "label": "4,000",
+        "result": 0.8,
+        "familiar": 0,
+        "says": "Four times as many answers make the margin half as wide."
+      },
+      {
+        "label": "16,000",
+        "result": 0.4,
+        "familiar": 0,
+        "says": "Now a change of half a point would mean something."
+      },
+      {
+        "label": "64,000",
+        "result": 0.2,
+        "familiar": 0,
+        "says": "Even small changes show up. But the survey costs much more."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Smallest change that is more than noise, in points"
+  },
+  "method": {
+    "name": "Work out the margin",
+    "about": "Margin of a difference between two samples, for a rate near 5% and a confidence of 90%."
+  },
+  "familiar": {
+    "name": "Trust every change",
+    "about": "If the number is higher, it rose."
+  },
+  "leavesOut": [
+    "People who do not answer may differ from those who do.",
+    "A change can be real and still be too small to matter.",
+    "The survey must be done in the same way each year."
+  ],
+  "numbers": "made-up"
+}

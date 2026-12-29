@@ -1,0 +1,289 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "small-percent-large-future",
+  "title": "Small percent, large future",
+  "summary": "See what a few percent a year do in one lifetime.",
+  "skills": ["social-studies.economics.growth-causes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-tariff",
+        "type": "choice",
+        "skills": ["social-studies.economics.trade-gains"],
+        "prompt": "A tariff raises the price of a good. Which group gets *none* of the money that buyers now pay on top?",
+        "options": [
+          {
+            "id": "a",
+            "text": "home makers of the good",
+            "feedback": "They sell for more."
+          },
+          {
+            "id": "b",
+            "text": "the government",
+            "feedback": "It gets the tax on imports."
+          },
+          {
+            "id": "c",
+            "text": "other companies that need the good"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who sells, who taxes, who buys?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They are buyers, too, and pay more.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A head start for Ghana",
+      "body": "In 1960, Ghana had just become independent, and South Korea was recovering from a war. Income per person was about \\$1,100 in Ghana and \\$1,040 in South Korea, both in dollars of 2010. In 2025, it was about \\$2,260 in Ghana. In South Korea, it was about \\$37,600. A child born in 1960 has seen all of it.",
+      "sources": ["fred-korea", "fred-ghana"]
+    },
+    {
+      "id": "curve",
+      "type": "image",
+      "title": "The same start",
+      "image": {
+        "src": "media/growth.svg",
+        "alt": "Two curves from the same start over 65 years. At 5.7% a year, the value ends about 36 times as high. At 1.1% a year, it ends about twice as high."
+      },
+      "body": "Such a gap does not need a miracle in any one year. South Korea grew by about 5.7% a year on average, and Ghana by about 1.1%. Growth builds on growth: *end = start × (1 + rate)ⁿ*, for *n* years. That is **compound growth**.",
+      "sources": ["fred-korea", "fred-ghana"]
+    },
+    {
+      "id": "seventy",
+      "type": "text",
+      "title": "The rule of 70",
+      "body": "There is a quick way to think about it. Divide 70 by the percent. This tells you about how many *years it takes to double*. It is the **rule of 70**.\n\n- At 7%: 10 years.\n- At 2%: 35 years.\n- At 1%: 70 years.\n\nSo a politician who promises “only one percent more” promises a lot. The difference between 1% and 2% is a doubling in one lifetime or in half of one."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Income per person is \\$2,000. It grows by 5% a year. About how high is it after 42 years? (The numbers are made up.)",
+      "work": [
+        "Doubling time: 70 ÷ 5 = 14 years.",
+        "42 ÷ 14 = 3 doublings.",
+        "2,000 × 2 × 2 × 2 = 16,000."
+      ],
+      "answer": "About \\$16,000. The exact formula, 2,000 × 1.05⁴², gives about \\$15,500. The rule is close enough for a quick check."
+    },
+    {
+      "id": "poverty",
+      "type": "text",
+      "title": "What it means for people",
+      "body": "Growth is more than a number in a table. In 1990, about 43% of all people lived on less than \\$3 a day, counted in today’s way. In 2025, it was about 10%. In China alone, growth lifted about 940 million people over this line. But it was not China alone: in the rest of the world, the part fell from 33% to 12%. An average still hides who got how much. Two countries with the same income per person can have very different numbers of poor people.",
+      "sources": ["owid-poverty"]
+    },
+    {
+      "id": "try-seventy",
+      "type": "check",
+      "title": "How long to double?",
+      "item": {
+        "id": "double-time",
+        "type": "numeric",
+        "skills": ["social-studies.economics.growth-causes"],
+        "prompt": "An economy grows by 3.5% a year. By the rule of 70, how many years does it take to double?",
+        "answer": 20,
+        "unit": "years",
+        "hints": [
+          {
+            "text": "Divide 70 by the percent.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "70 ÷ 3.5 = 20.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 245,
+            "feedback": "Divide, and do not multiply."
+          },
+          {
+            "answer": 0.05,
+            "feedback": "It is the other way around: 70 ÷ 3.5."
+          },
+          {
+            "answer": 2000,
+            "feedback": "Use 3.5, and not 0.035."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "double-count",
+          "type": "numeric",
+          "skills": ["social-studies.economics.growth-causes"],
+          "prompt": "An economy doubles every 20 years. How many times as large is it after 60 years?",
+          "answer": 8,
+          "unit": "times",
+          "hints": [
+            {
+              "text": "How many doublings fit into 60 years?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60 ÷ 20 = 3 doublings, and 2 × 2 × 2 = 8.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "This is the number of doublings."
+            },
+            {
+              "answer": 6,
+              "feedback": "Each doubling starts from the new size. So multiply 2 × 2 × 2."
+            }
+          ]
+        },
+        {
+          "id": "rate-back",
+          "type": "numeric",
+          "skills": ["social-studies.economics.growth-causes"],
+          "prompt": "Income per person went from \\$4,000 to \\$16,000 in 28 years. By the rule of 70, how many percent did it grow each year?",
+          "answer": 5,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How many times did it double?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It doubled twice, so once in 14 years. 70 ÷ 14 = 5.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 2.5,
+              "feedback": "It doubled twice in 28 years, and not once."
+            },
+            {
+              "answer": 14,
+              "feedback": "This is the doubling time. Divide 70 by it."
+            },
+            {
+              "answer": 10.7,
+              "feedback": "Growth builds on growth, so do not divide the 300% by 28."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "title": "Who catches up?",
+      "item": {
+        "id": "catch-up",
+        "type": "choice",
+        "skills": ["social-studies.economics.growth-causes"],
+        "prompt": "Country A has twice the income of country B. A grows by 2% a year, and B by 4%. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "B never catches up, because it is always behind.",
+            "feedback": "B doubles twice while A doubles once."
+          },
+          {
+            "id": "b",
+            "text": "B catches up after about 35 years."
+          },
+          {
+            "id": "c",
+            "text": "B catches up after about two years.",
+            "feedback": "Think about how long a doubling takes."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How often does each one double in 35 years?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In 35 years, A doubles once, and B doubles twice. That makes up for the gap.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "small-percent",
+          "type": "choice",
+          "skills": ["social-studies.economics.growth-causes"],
+          "prompt": "Why does the difference between 1% and 2% growth matter?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Over decades, it adds up to a much larger gap."
+            },
+            {
+              "id": "b",
+              "text": "It doubles income within the first year or two.",
+              "feedback": "In the first year, it is hardly felt."
+            },
+            {
+              "id": "c",
+              "text": "It matters only for countries that are already rich.",
+              "feedback": "The arithmetic is the same for all."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of 70 years, and not of one.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After 70 years, 1% has doubled income once, and 2% has doubled it twice.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "average-hides",
+          "type": "choice",
+          "skills": ["social-studies.economics.growth-causes"],
+          "prompt": "Income per person in a country doubles. What can you *not* conclude?",
+          "options": [
+            {
+              "id": "a",
+              "text": "that the country makes more for each person than before",
+              "feedback": "This is what the number says."
+            },
+            {
+              "id": "b",
+              "text": "that it could pay for more schools and hospitals than before",
+              "feedback": "With twice the income, it could."
+            },
+            {
+              "id": "c",
+              "text": "that its poorest families now have twice as much"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does an average hide?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An average can rise even if only a few get richer.",
+          "difficulty": 3.4,
+          "sources": ["owid-poverty"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Where growth comes from”. What did South Korea do, and can others copy it?"
+    }
+  ]
+}

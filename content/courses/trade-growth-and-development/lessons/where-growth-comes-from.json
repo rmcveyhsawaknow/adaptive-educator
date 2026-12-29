@@ -1,0 +1,294 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-growth-comes-from",
+  "title": "Where growth comes from",
+  "summary": "Take growth apart: tools, skills, ideas and rules.",
+  "skills": ["social-studies.economics.growth-causes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-seventy",
+        "type": "numeric",
+        "skills": ["social-studies.economics.growth-causes"],
+        "prompt": "An economy grows by 2.8% a year. By the rule of 70, how many years does it take to double?",
+        "answer": 25,
+        "unit": "years",
+        "hints": [
+          {
+            "text": "Divide 70 by the percent.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "70 ÷ 2.8 = 25.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 196,
+            "feedback": "Divide, and do not multiply."
+          },
+          {
+            "answer": 2500,
+            "feedback": "Use 2.8, and not 0.028."
+          }
+        ]
+      }
+    },
+    {
+      "id": "four",
+      "type": "text",
+      "title": "Four ingredients",
+      "body": "A country gets richer when each hour of work makes more. This is **productivity**. Four things raise it:\n\n- **Physical capital**: machines, roads, power lines.\n- **Human capital**: what people know and can do.\n- **Technology**: better ideas for using both.\n- **Institutions**: the rules of the game, such as courts, contracts and secure property.",
+      "sources": ["stl-ingredients"]
+    },
+    {
+      "id": "tools",
+      "type": "image",
+      "title": "The fifth machine",
+      "image": {
+        "src": "media/tools.svg",
+        "alt": "Graph of shirts a day against machines for one worker. 1 machine: 50 shirts. 2: 80. 3: 95. 4: 100. 5: still 100."
+      },
+      "body": "Give one worker a sewing machine, then another, and another. The first one helps a lot. The fifth one stands idle. This is called **diminishing returns**. So a poor country with few machines can grow fast by adding some. But machines alone can’t carry growth forever. Ideas can: once a better method is found, everyone can use it. (The numbers are made up.)",
+      "sources": ["stl-ingredients"]
+    },
+    {
+      "id": "korea",
+      "type": "text",
+      "title": "The Korean mix",
+      "body": "South Korea shows the mix. From 1960 to 2023, about 58% of the growth in productivity came from more capital for each worker. About 29% came from using everything *better*. Schools, a capable civil service and exports all played a part. Companies that sold abroad had to meet the quality of the world. Not all went well: in the 1970s, a push into heavy industry came with falling efficiency. And growth in productivity has slowed, from about 6.0% a year in 1962 to 1973 to 2.6% in 2009 to 2023.",
+      "sources": ["korea-growth"]
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "Two sides of a fence",
+      "body": "Why do some countries build all this, and others not? Look at Nogales. A fence cuts the city in half, between Arizona and Mexico. Climate and culture are much alike. The laws and the incomes are not. North and South Korea are an even sharper case. Three researchers won the Nobel prize in economics in 2024 for work on such **institutions**. They found that rules made to exploit most people hold back growth in the long run.",
+      "sources": ["nobel", "stl-rich"]
+    },
+    {
+      "id": "careful",
+      "type": "text",
+      "title": "Which came first?",
+      "body": "Be careful with cause and effect. Rich countries have good courts. But do courts make a country rich, or can a rich country afford good courts? The researchers used history to find out which came first. Even so, institutions are *one* important explanation and not the only one. In South Korea and China, a strong role of the government mattered, too.",
+      "sources": ["nobel", "stl-rich"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Output for each worker grew by 4.0% a year. More capital explains 1.8 points, and better schooling explains 0.7. How much is left for technology and better use? (The numbers are made up.)",
+      "work": [
+        "Explained: 1.8 + 0.7 = 2.5.",
+        "Left: 4.0 − 2.5 = 1.5 points.",
+        "Part of all growth: 1.5 ÷ 4.0 = 0.375."
+      ],
+      "answer": "1.5 points, or about 38% of the growth. Economists call this rest **total factor productivity**. It is what they can’t trace to more tools or more schooling."
+    },
+    {
+      "id": "try-rest",
+      "type": "check",
+      "title": "Take growth apart",
+      "item": {
+        "id": "growth-rest",
+        "type": "numeric",
+        "skills": ["social-studies.economics.growth-causes"],
+        "prompt": "Output for each worker grows by 5% a year. More capital explains 2.4 points, and better schooling 0.6. What percent of the growth is left for technology and better use?",
+        "answer": 40,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "First find the points that are left. Then compare them with all 5.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 − 2.4 − 0.6 = 2, and 2 ÷ 5 = 40%.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "These are the points. What part of the 5 are they?"
+          },
+          {
+            "answer": 60,
+            "feedback": "This is the part that is explained."
+          },
+          {
+            "answer": 0.4,
+            "feedback": "Write it in percent."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "next-machine",
+          "type": "numeric",
+          "skills": ["social-studies.economics.growth-causes"],
+          "prompt": "With 3 machines, a worker makes 95 shirts a day. With 4, it is 100. How many shirts does the fourth machine add?",
+          "answer": 5,
+          "unit": "shirts",
+          "hints": [
+            {
+              "text": "Compare 3 machines with 4.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "100 − 95 = 5.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 25,
+              "feedback": "This is the average for each machine. What does the *fourth* add?"
+            },
+            {
+              "answer": 100,
+              "feedback": "This is the output of all four."
+            }
+          ]
+        },
+        {
+          "id": "korea-part",
+          "type": "numeric",
+          "skills": ["social-studies.economics.growth-causes"],
+          "prompt": "Productivity grows by 4.5% a year. 60% of this comes from capital, and 30% from better use. How many points come from everything else?",
+          "answer": 0.45,
+          "unit": "points",
+          "hints": [
+            {
+              "text": "What percent is left?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "100% − 60% − 30% = 10%, and 10% of 4.5 is 0.45.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "This is the percent that is left. Now find 10% of 4.5."
+            },
+            {
+              "answer": 4.05,
+              "feedback": "This is what capital and better use explain."
+            },
+            {
+              "answer": 0.1,
+              "feedback": "This is the part as a decimal. Multiply it by 4.5."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-ingredient",
+      "type": "check",
+      "title": "What is missing?",
+      "item": {
+        "id": "which-ingredient",
+        "type": "choice",
+        "skills": ["social-studies.economics.growth-causes"],
+        "prompt": "Farmers in a country do not dare to plant trees, because someone powerful may take their land. Which ingredient is missing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "institutions"
+          },
+          {
+            "id": "b",
+            "text": "technology",
+            "feedback": "They know how to plant trees."
+          },
+          {
+            "id": "c",
+            "text": "human capital",
+            "feedback": "They have the skills."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Do they lack tools, skills, ideas or safe rules?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Nobody invests for ten years if the fruit may go to someone else.",
+        "difficulty": 2.9,
+        "sources": ["stl-ingredients"]
+      },
+      "others": [
+        {
+          "id": "match-ingredients",
+          "type": "match",
+          "skills": ["social-studies.economics.growth-causes"],
+          "prompt": "Match each example with its ingredient.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "a new bridge to the harbor",
+              "right": "physical capital"
+            },
+            {
+              "id": "p2",
+              "left": "evening classes for nurses",
+              "right": "human capital"
+            },
+            {
+              "id": "p3",
+              "left": "a better way to plan bus routes",
+              "right": "technology"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Is it a thing, a skill or an idea?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Tools, skills and ideas work best together.",
+          "difficulty": 2.4,
+          "sources": ["stl-ingredients"]
+        },
+        {
+          "id": "fast-then-slow",
+          "type": "choice",
+          "skills": ["social-studies.economics.growth-causes"],
+          "prompt": "A poor country grows by 9% a year for a while. Then growth slows to 3%. What is a likely reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Its people have forgotten how to use their machines.",
+              "feedback": "Nothing points to this."
+            },
+            {
+              "id": "b",
+              "text": "Each new machine adds less than the ones before."
+            },
+            {
+              "id": "c",
+              "text": "Its rules must have become worse in that same year.",
+              "feedback": "This is possible, but slowing is normal even with good rules."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happened with the fifth sewing machine?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Adding tools works best at the start. Later, growth depends more on new ideas.",
+          "difficulty": 3.4,
+          "sources": ["stl-ingredients", "korea-growth"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What is a dollar worth?” Goods cross borders, and so must money."
+    }
+  ]
+}

@@ -1,0 +1,416 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "send-a-state",
+  "title": "Send a state",
+  "summary": "Follow how teleportation moves a state from one qubit to another.",
+  "skills": ["science.quantum.teleport-state"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-own",
+        "type": "choice",
+        "skills": ["science.quantum.entangled-pairs"],
+        "prompt": "What can Ben learn from his halves of Bell pairs before Anna calls him?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Anna’s results in Z and in X",
+            "feedback": "His list does not tell which direction she chose, or if she measured at all."
+          },
+          {
+            "id": "b",
+            "text": "when Anna has measured",
+            "feedback": "His list looks the same before and after."
+          },
+          {
+            "id": "c",
+            "text": "nothing about what Anna has done"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does his list alone look like?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "His list alone always looks like coin flips.",
+        "difficulty": 2.7,
+        "sources": ["nist-qc"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "An unknown state",
+      "body": "You have a qubit in a state that you do not know. A friend in another city needs exactly this state. You can’t read it, because a measurement would destroy it. You can’t copy it either: no gate can do that. What now?"
+    },
+    {
+      "id": "need",
+      "type": "text",
+      "title": "A pair and a phone",
+      "body": "**Quantum teleportation** solves this. Anna and Ben need two things: a Bell pair that they shared before, and an ordinary line for two bits, such as a phone or the internet.",
+      "sources": ["teleport"]
+    },
+    {
+      "id": "steps",
+      "type": "image",
+      "title": "Step by step",
+      "image": {
+        "src": "media/send.svg",
+        "alt": "Three qubits. Message state on 1. H on 2, CNOT 2 to 3. CNOT 1 to 2, H on 1. Then a CNOT from 2 to 3, and two linked dots, a CZ, on 1 and 3."
+      },
+      "body": "Qubit 1 holds the message, shown as a question mark. Qubits 1 and 2 are with Anna, and qubit 3 is with Ben.\n\n1. H and a CNOT make a Bell pair out of qubits 2 and 3.\n2. Anna links her message to her half: a CNOT from 1 to 2, and then H on 1.\n3. Anna measures both qubits and calls Ben with the two bits.\n4. Ben repairs his qubit.\n\nThe picture shows step 4 as gates from Anna’s qubits to Ben’s. The two linked dots are a CZ. In a real network, the two bits from the phone call do this job.",
+      "sources": ["teleport", "ibm-circuits"]
+    },
+    {
+      "id": "repair",
+      "type": "text",
+      "title": "Four repairs",
+      "body": "Ben’s repair depends on the two bits:\n\n- Is the bit of **qubit 2** a 1? Then he applies **X**.\n- Is the bit of **qubit 1** a 1? Then he applies **Z**.\n\nIf both are 1, he does X and then Z. If both are 0, he does nothing. Each of the four cases comes up with 25%, whatever the message is. So the bits say nothing about the message.",
+      "sources": ["teleport"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Anna’s qubit 1 gives 1, and her qubit 2 gives 1. What does Ben do?",
+      "work": [
+        "The bit of qubit 2 is 1, so an X is needed.",
+        "The bit of qubit 1 is 1, so a Z is needed, too."
+      ],
+      "answer": "He applies X and then Z. Now his qubit is in the state that qubit 1 had at the start.",
+      "sources": ["teleport"]
+    },
+    {
+      "id": "not",
+      "type": "text",
+      "title": "Four mistakes to avoid",
+      "body": "What teleportation is *not*:\n\n- **No matter moves.** Ben’s qubit was there before. Only the state moves.\n- **It makes no copy.** Anna’s measurement destroys the state on her side.\n- **It is not faster than light.** Without the call, Ben’s qubit gives him only chance.\n- **It is not free.** Each state uses up one Bell pair and two bits.",
+      "sources": ["teleport", "nist-qc"]
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "A station on the way",
+      "image": {
+        "src": "media/station.svg",
+        "alt": "Three boxes in a row: Anna, station, Ben. Pair 1 links Anna and the station. Pair 2 links the station and Ben. Below, an arc from Anna to Ben: one long pair."
+      },
+      "body": "Why would anyone do this? In glass fiber, single photons get lost on the way. This limits a direct link to about 100 km. A quantum state can’t be amplified, because this would need copies. A station in the middle helps. It shares one pair with Anna and one with Ben, and teleports its half of the first pair through the second. Now Anna and Ben share a pair, and no photon had to go all the way.",
+      "sources": ["repeaters"]
+    },
+    {
+      "id": "try-repair",
+      "type": "check",
+      "title": "Repair the state",
+      "item": {
+        "id": "repair-z",
+        "type": "choice",
+        "skills": ["science.quantum.teleport-state"],
+        "prompt": "Anna calls: “Qubit 1 gave 1, and qubit 2 gave 0.” What does Ben do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He applies X.",
+            "feedback": "X belongs to the bit of qubit 2."
+          },
+          {
+            "id": "b",
+            "text": "He applies Z."
+          },
+          {
+            "id": "c",
+            "text": "He does nothing.",
+            "feedback": "This is right only if both bits are 0."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which gate belongs to which bit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bit of qubit 1 decides about Z. The bit of qubit 2 decides about X.",
+        "difficulty": 3.2,
+        "sources": ["teleport"]
+      },
+      "others": [
+        {
+          "id": "repair-easy",
+          "type": "choice",
+          "skills": ["science.quantum.teleport-state"],
+          "prompt": "What does Ben do when both bits are 0?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing"
+            },
+            {
+              "id": "b",
+              "text": "He waits for a second call.",
+              "feedback": "The two bits are all that he needs."
+            },
+            {
+              "id": "c",
+              "text": "He applies X and Z.",
+              "feedback": "This is for two ones."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which bit asks for X or Z here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "His qubit is already in the right state. But he only knows this after the call.",
+          "difficulty": 2.7,
+          "sources": ["teleport"]
+        },
+        {
+          "id": "repair-hard",
+          "type": "choice",
+          "skills": ["science.quantum.teleport-state"],
+          "prompt": "The phone line is dead. Ben uses his qubit without any repair. What does he have?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the right state, but later than planned",
+              "feedback": "Time does not repair it."
+            },
+            {
+              "id": "b",
+              "text": "the message, but always with 0 and 1 swapped",
+              "feedback": "This is only one of the four cases."
+            },
+            {
+              "id": "c",
+              "text": "only chance, as far as he can tell"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How often are both bits 0?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The four cases are equally likely, and only one needs no repair. He can’t tell which case he has. On average, his results are pure chance.",
+          "difficulty": 3.7,
+          "sources": ["teleport"]
+        }
+      ]
+    },
+    {
+      "id": "try-cost",
+      "type": "check",
+      "title": "What it costs",
+      "item": {
+        "id": "cost-qubits",
+        "type": "numeric",
+        "skills": ["science.quantum.teleport-state"],
+        "prompt": "Anna wants to send the states of 12 qubits. How many qubits do the Bell pairs for this have, in all?",
+        "answer": 24,
+        "unit": "qubits",
+        "hints": [
+          {
+            "text": "How many pairs are used up? How many qubits does a pair have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each state uses up one pair, and each pair has two qubits: 12 × 2 = 24.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "This is the number of pairs."
+          },
+          {
+            "answer": 36,
+            "feedback": "This counts the 12 message qubits, too."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "cost-easy",
+          "type": "numeric",
+          "skills": ["science.quantum.teleport-state"],
+          "prompt": "How many ordinary bits must Anna send to teleport the states of 5 qubits?",
+          "answer": 10,
+          "unit": "bits",
+          "hints": [
+            {
+              "text": "How many of her qubits does she measure for one state?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two bits for each state: 5 × 2 = 10.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "Each state needs two bits."
+            }
+          ]
+        },
+        {
+          "id": "cost-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.teleport-state"],
+          "prompt": "Between Anna and Ben, there are 3 stations in a row. Neighbors share one pair each. Every station teleports its half onward once. How many ordinary bits do the stations send in all?",
+          "answer": 6,
+          "unit": "bits",
+          "hints": [
+            {
+              "text": "Count the teleportations, not the pairs.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Three stations each teleport once, and each time this takes two bits: 3 × 2 = 6.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "There are four pairs, but only three teleportations."
+            },
+            {
+              "answer": 3,
+              "feedback": "Each teleportation needs two bits."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "What happens?",
+      "item": {
+        "id": "order-steps",
+        "type": "order",
+        "skills": ["science.quantum.teleport-state"],
+        "prompt": "Put the steps of a teleportation in order.",
+        "entries": [
+          {
+            "id": "s1",
+            "text": "Make a Bell pair and share it."
+          },
+          {
+            "id": "s2",
+            "text": "Link the message to Anna’s half with a CNOT."
+          },
+          {
+            "id": "s3",
+            "text": "Apply H to the message qubit."
+          },
+          {
+            "id": "s4",
+            "text": "Measure both of Anna’s qubits."
+          },
+          {
+            "id": "s5",
+            "text": "Call Ben with two bits."
+          },
+          {
+            "id": "s6",
+            "text": "Apply X or Z, if needed."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does Ben need before he can repair his qubit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without the pair, nothing can start. Without the call, Ben can’t know the repair.",
+        "difficulty": 3.2,
+        "sources": ["teleport"]
+      },
+      "others": [
+        {
+          "id": "what-easy",
+          "type": "choice",
+          "skills": ["science.quantum.teleport-state"],
+          "prompt": "What moves from Anna to Ben in a teleportation, apart from the phone call?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the qubit itself",
+              "feedback": "Ben’s qubit was there before."
+            },
+            {
+              "id": "b",
+              "text": "the state of the qubit"
+            },
+            {
+              "id": "c",
+              "text": "a copy of the state",
+              "feedback": "Anna’s state is gone afterward."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does Ben have now that Anna had before?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Ben’s qubit takes on the state. Nothing made of matter travels, and no copy remains.",
+          "difficulty": 2.7,
+          "sources": ["teleport"]
+        },
+        {
+          "id": "what-hard",
+          "type": "choice",
+          "skills": ["science.quantum.teleport-state"],
+          "prompt": "Suppose that Anna still had the message state after the teleportation. Which law would this break?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No gate copies a state."
+            },
+            {
+              "id": "b",
+              "text": "Nothing is faster than light.",
+              "feedback": "Ben still needs the call. Look at how many qubits have the state."
+            },
+            {
+              "id": "c",
+              "text": "A measurement gives 0 or 1.",
+              "feedback": "This would still hold."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many qubits would then be in this state?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There would be two qubits in the same unknown state. That is a copy, and copies are impossible.",
+          "difficulty": 3.7,
+          "sources": ["teleport"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Film and fact",
+      "body": "In films, people step into a machine and step out on another planet. List two things that real teleportation shares with this, and two that it does not."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now the lab: you test pairs, break a link with noise, and send a state yourself."
+    }
+  ]
+}

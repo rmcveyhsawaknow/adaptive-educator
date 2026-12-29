@@ -1,0 +1,286 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-longest-chain",
+  "title": "The longest chain",
+  "summary": "Put tasks in order, and find the ones that must not be late.",
+  "skills": ["practical.running-jobs.schedule-change-bill"],
+  "modalities": ["read", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "More painters",
+      "body": "Seven tasks, 23 days of work and waiting, and the family wants it all sooner. “Can we go faster?” they ask. Nadia could send more painters. It would cost a lot, and change nothing. Why?"
+    },
+    {
+      "id": "list",
+      "type": "image",
+      "title": "Days, and what comes before",
+      "image": {
+        "src": "media/tasks.svg",
+        "alt": "Tasks. A clear, 2 days. B wall, 3, after A. C wires, 2, after B. D inspection, 1, after C. E window, 9. F drywall, 4, after D and E. G paint, 2, after F."
+      },
+      "body": "For each task, write down two things: how many days it takes, and what has to be done *before* it can start. The time for the check of the insulation is part of F. Waiting is a task, too. A window that takes nine days to come stands in the list like any other work.",
+      "sources": ["cmu"]
+    },
+    {
+      "id": "network",
+      "type": "image",
+      "title": "Draw the arrows",
+      "image": {
+        "src": "media/net.svg",
+        "alt": "The tasks as boxes with their days. A 2, B 3, C 2, D 1 in a row lead to F. E 9 also leads to F. F 4 leads to G 2. E, F and G are orange."
+      },
+      "body": "Now draw it. Each arrow means “first this, then that”. Tasks without an arrow between them can go on at the same time. While Nadia waits for the window, she builds the wall.",
+      "sources": ["cmu"]
+    },
+    {
+      "id": "critical",
+      "type": "text",
+      "title": "The critical path",
+      "body": "Look for the way through the picture that takes the *longest*. This is the **critical path**. The job cannot be shorter than this chain. If a task in it is one day late, the whole job is one day late. There can also be two longest chains at once.\n\nAll other tasks have some room. This room is called **float**. It is how late a task can be, and the end still does not move.",
+      "sources": ["cmu"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Use the picture. How long does the job take, and how much float do A to D have?",
+      "work": [
+        "Upper way to F: 2 + 3 + 2 + 1 = 8 days.",
+        "Lower way to F: 9 days. So F starts after 9 days.",
+        "Then 4 + 2 more: 9 + 6 = 15."
+      ],
+      "answer": "15 days. The critical path is E, F, G. The upper way has 9 − 8 = 1 day of float. So the most important task on day 1 is a phone call: order the window!",
+      "sources": ["cmu"]
+    },
+    {
+      "id": "use",
+      "type": "text",
+      "title": "What it is good for",
+      "body": "So look at the critical path first:\n\n- Want to be faster? Make a task *in the chain* shorter. All else is wasted money.\n- Something is late? Ask: how much float does it have?\n- After each change, look again. When one chain gets shorter, another one can become the longest.",
+      "sources": ["cmu"]
+    },
+    {
+      "id": "try-length",
+      "type": "check",
+      "title": "How long does it take?",
+      "item": {
+        "id": "tile-days",
+        "type": "numeric",
+        "skills": ["practical.running-jobs.schedule-change-bill"],
+        "prompt": "Look at the bathroom job. How many days does it take?",
+        "image": {
+          "src": "media/tile-job.svg",
+          "alt": "A bathroom job. A old floor out, 1 day. B pipes, 2, after A. C wait for the tiles, 5. D lay the tiles, 3, after B and C. E fill the gaps, 1, after D."
+        },
+        "answer": 9,
+        "unit": "days",
+        "hints": [
+          {
+            "text": "What does D have to wait for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Way 1 to D: 1 + 2 = 3 days. Way 2: 5 days. Then 5 + 3 + 1 = 9 days.",
+        "difficulty": 3.2,
+        "sources": ["cmu"],
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "Some tasks go on at the same time."
+          },
+          {
+            "answer": 7,
+            "feedback": "D has to wait for the tiles, too."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "float-word",
+          "type": "choice",
+          "skills": ["practical.running-jobs.schedule-change-bill"],
+          "prompt": "A task has 3 days of float. What does this mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It takes 3 days.",
+              "feedback": "This is how long it lasts."
+            },
+            {
+              "id": "b",
+              "text": "It can be 3 days late, and the end stays."
+            },
+            {
+              "id": "c",
+              "text": "It has to start 3 days earlier than planned.",
+              "feedback": "It may start late, not early."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens to the end of the job?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Float is the room that a task has.",
+          "difficulty": 2.7,
+          "sources": ["cmu"]
+        },
+        {
+          "id": "wires-late",
+          "type": "numeric",
+          "skills": ["practical.running-jobs.schedule-change-bill"],
+          "prompt": "Look at the plan. The wires (C) take 4 days, not 2. All else stays. By how many days does the whole job get longer?",
+          "image": {
+            "src": "media/net.svg",
+            "alt": "The tasks as boxes with their days. A 2, B 3, C 2, D 1 in a row lead to F. E 9 also leads to F. F 4 leads to G 2. E, F and G are orange."
+          },
+          "answer": 1,
+          "unit": "days",
+          "hints": [
+            {
+              "text": "Work out both ways to F again.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The upper way now takes 2 + 3 + 4 + 1 = 10 days. The window takes 9. So F starts one day later.",
+          "difficulty": 3.7,
+          "sources": ["cmu"],
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "One of the two days was float."
+            },
+            {
+              "answer": 0,
+              "feedback": "The float was only 1 day."
+            },
+            {
+              "answer": 16,
+              "feedback": "This is the new length. How much longer is it?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-faster",
+      "type": "check",
+      "title": "Where does a day count?",
+      "item": {
+        "id": "faster-where",
+        "type": "choice",
+        "skills": ["practical.running-jobs.schedule-change-bill"],
+        "prompt": "The family pays extra, if the job in the plan gets one day shorter. Where should Nadia spend the money?",
+        "image": {
+          "src": "media/net.svg",
+          "alt": "The tasks as boxes with their days. A 2, B 3, C 2, D 1 in a row lead to F. E 9 also leads to F. F 4 leads to G 2. E, F and G are orange."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "on a second person to build the wall (B)",
+            "feedback": "The wall is not in the longest chain."
+          },
+          {
+            "id": "b",
+            "text": "on an earlier inspection (D)",
+            "feedback": "It is not in the longest chain."
+          },
+          {
+            "id": "c",
+            "text": "on a faster truck for the window (E)"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which tasks are orange?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only E, F and G are in the longest chain. With E at 8 days, the job takes 14.",
+        "difficulty": 3.2,
+        "sources": ["cmu"]
+      },
+      "others": [
+        {
+          "id": "paint-late",
+          "type": "choice",
+          "skills": ["practical.running-jobs.schedule-change-bill"],
+          "prompt": "Look at the plan. Paint (G) takes 2 days longer. What happens to the end of the job?",
+          "image": {
+            "src": "media/net.svg",
+            "alt": "The tasks as boxes with their days. A 2, B 3, C 2, D 1 in a row lead to F. E 9 also leads to F. F 4 leads to G 2. E, F and G are orange."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "It moves by 2 days."
+            },
+            {
+              "id": "b",
+              "text": "It stays, because paint is quick.",
+              "feedback": "Is G in the longest chain?"
+            },
+            {
+              "id": "c",
+              "text": "It moves by 1 day.",
+              "feedback": "G has no float."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is G orange?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "G is in the critical path, so it has no float.",
+          "difficulty": 2.7,
+          "sources": ["cmu"]
+        },
+        {
+          "id": "window-six",
+          "type": "numeric",
+          "skills": ["practical.running-jobs.schedule-change-bill"],
+          "prompt": "Look at the plan. Another store can bring the window in 6 days, not 9. How many days does the job take then?",
+          "image": {
+            "src": "media/net.svg",
+            "alt": "The tasks as boxes with their days. A 2, B 3, C 2, D 1 in a row lead to F. E 9 also leads to F. F 4 leads to G 2. E, F and G are orange."
+          },
+          "answer": 14,
+          "unit": "days",
+          "hints": [
+            {
+              "text": "Which way to F is longer now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Window: 6 days. Upper way: 8 days. So F starts after 8 days, and 8 + 6 = 14.",
+          "difficulty": 3.7,
+          "sources": ["cmu"],
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "The upper way takes 8 days. F has to wait for it."
+            },
+            {
+              "answer": 15,
+              "feedback": "The job does get a little shorter."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In week two, the family has a new idea. Next is “A change and a fair bill”."
+    }
+  ]
+}

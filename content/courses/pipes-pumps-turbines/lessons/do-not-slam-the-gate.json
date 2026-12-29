@@ -1,0 +1,387 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "do-not-slam-the-gate",
+  "title": "Do not slam the gate",
+  "summary": "Find the pressure that stopping water makes, and pass your numbers on.",
+  "skills": ["engineering.fluids.turbines-cavitation", "engineering.fluids.pipe-losses"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 21,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-turbine",
+        "type": "numeric",
+        "skills": ["engineering.fluids.turbines-cavitation"],
+        "prompt": "A turbine has a net head of 40 m, takes 5 m³/s, and has an efficiency of 80%. How many megawatts does the shaft get? Round to two decimal places.",
+        "answer": 1.57,
+        "unit": "MW",
+        "hints": [
+          {
+            "text": "The shaft gets less than the water gives.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$9810 \\times 5 \\times 40 \\times 0.80 = 1{,}570{,}000$ W, or 1.57 MW.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 1.96,
+            "feedback": "You left out the efficiency."
+          },
+          {
+            "answer": 2.45,
+            "feedback": "You divided by the efficiency."
+          }
+        ],
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A bang in the wall",
+      "body": "You shut a faucet with a quick flick, and somewhere in the wall, a pipe goes *bang*. A washing machine does the same, all by itself. The water was only moving slowly. What hit the pipe?"
+    },
+    {
+      "id": "wave-pic",
+      "type": "image",
+      "title": "A wave of pressure",
+      "image": {
+        "src": "media/wave.svg",
+        "alt": "A pipe runs down from a lake to a shut gate. Near the gate, the water has stopped, and its pressure is high. This zone grows toward the lake as a wave."
+      },
+      "body": "Moving water has momentum. If a gate shuts at once, the water right behind it stops, but the rest still comes. It squeezes together, and the pressure shoots up. The zone of still, squeezed water grows up the pipe, like cars that pile up at a red light. Its front runs at about the speed of sound in water. This is **water hammer**.",
+      "sources": ["hammer"]
+    },
+    {
+      "id": "joukowsky",
+      "type": "math",
+      "title": "If it shuts at once",
+      "tex": "\\Delta h = \\frac{a \\, v}{g}",
+      "spoken": "The extra head delta h equals the wave speed a, times the speed v that is lost, divided by g.",
+      "body": "$a$ is the speed of the wave. In a very stiff pipe it is a bit more than 1,400 m/s. In a thin or soft pipe it is less, because the wall gives way. $v$ is the speed of the water before the gate shuts. The length of the pipe does not matter here.",
+      "sources": ["hammer"]
+    },
+    {
+      "id": "slow-gate",
+      "type": "math",
+      "title": "If it shuts slowly",
+      "tex": "\\Delta h = \\frac{2 L v}{g \\, T}",
+      "spoken": "The extra head delta h equals two times L times v, divided by g times the closing time T.",
+      "body": "The wave runs up to the lake and comes back as a relief. This takes the time $2L \\div a$. A gate that shuts within this time is as bad as one that shuts at once. If it takes much longer, $T$ seconds, the extra head is smaller. This formula is for a gate that slows the water evenly.\n\nReal gates do not do that. Tests have shown that the pressure then rises *higher* than the formula says. So use it only for a first estimate. For the real design, engineers simulate the gate.",
+      "sources": ["valve", "hammer"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In your station, the pipe is 800 m long. The water runs at 4.24 m/s, and the wave at 1,041 m/s. What if the gates shut at once? And in 10 s?",
+      "work": [
+        "There and back: $1600 \\div 1041 = 1.54$ s.",
+        "At once: $1041 \\times 4.24 \\div 9.81 = 450$ m.",
+        "In 10 s: $2 \\times 800 \\times 4.24 \\div (9.81 \\times 10) = 69$ m."
+      ],
+      "answer": "450 m or 69 m. The lake itself stands only 230 m above the machine. At once would nearly triple the pressure in the pipe."
+    },
+    {
+      "id": "try-hammer",
+      "type": "check",
+      "title": "How hard does it hit?",
+      "item": {
+        "id": "hammer-slow",
+        "type": "numeric",
+        "skills": ["engineering.fluids.turbines-cavitation"],
+        "prompt": "A pipe is 600 m long, and the water runs at 3.0 m/s. The wave runs at 1,200 m/s. A valve shuts evenly in 8 s. How many meters of head are added? Round to whole meters.",
+        "answer": 46,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "First check whether the valve is slow or fast.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There and back takes 1 s, so 8 s are slow. $2 \\times 600 \\times 3 \\div (9.81 \\times 8) = 46$ m.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 367,
+            "feedback": "This is for a valve that shuts at once."
+          },
+          {
+            "answer": 23,
+            "feedback": "You left out the 2."
+          }
+        ],
+        "tolerance": 1
+      },
+      "others": [
+        {
+          "id": "hammer-time",
+          "type": "numeric",
+          "skills": ["engineering.fluids.turbines-cavitation"],
+          "prompt": "A pipe is 500 m long. A pressure wave runs through it at 1,000 m/s. After how many seconds is it back at the valve?",
+          "answer": 1,
+          "unit": "s",
+          "hints": [
+            {
+              "text": "The wave has to go up and come back.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There and back are 1,000 m. This takes 1 s.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 0.5,
+              "feedback": "This is only the way up."
+            },
+            {
+              "answer": 2,
+              "feedback": "You divided the wrong way around."
+            }
+          ]
+        },
+        {
+          "id": "hammer-limit",
+          "type": "numeric",
+          "skills": ["engineering.fluids.turbines-cavitation"],
+          "prompt": "A penstock is 400 m long, and the water runs at 5.0 m/s. The wave runs at 1,000 m/s. The pipe can take at most 50 m of extra head. In how many seconds may the gate shut at the soonest, by this formula? Round to one decimal place.",
+          "answer": 8.2,
+          "unit": "s",
+          "hints": [
+            {
+              "text": "Solve the formula for $T$.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$T = 2 \\times 400 \\times 5 \\div (9.81 \\times 50) = 8.2$ s. This is far longer than the 0.8 s there and back, so the formula fits.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 0.8,
+              "feedback": "This is the time of the wave. The extra head would be 510 m."
+            },
+            {
+              "answer": 4.1,
+              "feedback": "You left out the 2."
+            }
+          ],
+          "tolerance": 0.1
+        }
+      ]
+    },
+    {
+      "id": "try-what",
+      "type": "check",
+      "title": "Think it through",
+      "item": {
+        "id": "what-first",
+        "type": "choice",
+        "skills": ["engineering.fluids.turbines-cavitation"],
+        "prompt": "A gate shuts in half of the time that the wave needs there and back. You double the length of the pipe. What happens to the highest pressure at the gate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing."
+          },
+          {
+            "id": "b",
+            "text": "It doubles, because twice as much water must stop.",
+            "feedback": "Before the wave is back, the gate feels only the water that has already stopped."
+          },
+          {
+            "id": "c",
+            "text": "It halves, because the longer pipe can stretch more.",
+            "feedback": "The wave speed is the same."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which of the two formulas holds for a fast gate?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The gate was already shut before any relief came back. So the full $a v \\div g$ was reached, and it does not depend on the length.",
+        "difficulty": 3.2,
+        "sources": ["hammer"]
+      },
+      "others": [
+        {
+          "id": "what-soft",
+          "type": "choice",
+          "skills": ["engineering.fluids.turbines-cavitation"],
+          "prompt": "Two pipes carry water at the same speed. In the soft one, the wave runs more slowly. Both valves slam shut. Where is the extra pressure lower?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in the stiff pipe",
+              "feedback": "The wave runs faster there, and the head grows with $a$."
+            },
+            {
+              "id": "b",
+              "text": "It is the same in both.",
+              "feedback": "The two wave speeds are not the same."
+            },
+            {
+              "id": "c",
+              "text": "in the soft pipe"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which number in the formula is different?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The extra head is $a v \\div g$. A smaller $a$ gives less.",
+          "difficulty": 2.7,
+          "sources": ["hammer"]
+        },
+        {
+          "id": "what-pump",
+          "type": "choice",
+          "skills": ["engineering.fluids.turbines-cavitation"],
+          "prompt": "A long pipe leads up from a pump to a tank. The power fails, and the pump stops within a second. What does the pipe near the pump feel *first*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a high pressure, as at a gate that slams shut",
+              "feedback": "The water above still moves *away* from the pump."
+            },
+            {
+              "id": "b",
+              "text": "a low pressure"
+            },
+            {
+              "id": "c",
+              "text": "nothing, because no valve was shut",
+              "feedback": "The water in the pipe still has its momentum."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which way does the water move when the pump stops?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The water runs on up the pipe, but nothing follows. So the pressure falls first. When the water comes back, it can hit hard.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "tug",
+      "type": "text",
+      "title": "Two wishes",
+      "body": "For your station, the choice is 10 s. The lake stands 230 m above the machine. A full lake adds 4 m, and the closing gates add 69 m. So the pipe must hold *303 m*.\n\nSlower gates would be kinder to the pipe. But when the grid is lost, nothing holds the generator back any more. Until the gates are shut, the water drives it faster and faster. So the electrical engineers want fast gates, and the fluids engineers want slow ones. No formula settles this alone. They have to talk."
+    },
+    {
+      "id": "station-check",
+      "type": "check",
+      "title": "Check the station",
+      "item": {
+        "id": "station-mpa",
+        "type": "numeric",
+        "skills": ["engineering.fluids.turbines-cavitation"],
+        "prompt": "How many *megapascals* must the pipe of your station hold? The full lake gives 234 m of head at the machine, and the closing gates add 69 m. Use $\\rho g = 9810$ N/m³, and round to two decimal places.",
+        "answer": 2.97,
+        "unit": "MPa",
+        "hints": [
+          {
+            "text": "Pressure is $\\rho g$ times the whole head.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$234 + 69 = 303$ m. $303 \\times 9810 = 2{,}972{,}000$ Pa, or 2.97 MPa.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 2972,
+            "feedback": "This is in kilopascals."
+          },
+          {
+            "answer": 2.3,
+            "feedback": "You left out the closing gates."
+          }
+        ],
+        "tolerance": 0.01
+      },
+      "others": [
+        {
+          "id": "station-gap",
+          "type": "numeric",
+          "skills": ["engineering.fluids.turbines-cavitation"],
+          "prompt": "A gap at the seal of the runner lets 0.27 m³ slip past each second, out of 30 m³. What percent of the water slips past?",
+          "answer": 0.9,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Divide the part by the whole.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.27 \\div 30 = 0.009$, or 0.9%. If the gap wears out to twice its width, twice as much slips past.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "Check the decimal point."
+            },
+            {
+              "answer": 0.009,
+              "feedback": "Give it in percent."
+            }
+          ]
+        },
+        {
+          "id": "station-highest",
+          "type": "numeric",
+          "skills": ["engineering.fluids.turbines-cavitation"],
+          "prompt": "Somebody wants the gates of your station to shut in 6 s. The pipe is 800 m long, and the water runs at 4.24 m/s. The full lake gives 234 m of head at the machine. How high does the head get, by the formula, in meters? Round to whole meters.",
+          "answer": 349,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "Find the extra head, and add it to the lake.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2 \\times 800 \\times 4.24 \\div (9.81 \\times 6) = 115$ m. $234 + 115 = 349$ m.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 115,
+              "feedback": "This is only the extra head."
+            },
+            {
+              "answer": 303,
+              "feedback": "This is for 10 s."
+            },
+            {
+              "answer": 292,
+              "feedback": "You left out the 2."
+            }
+          ],
+          "tolerance": 1
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Meets the other disciplines",
+      "body": "You received much from others. The 200 m of height, known to 15 mm, came from “Survey and build”. The speed of 4.24 m/s came from “Fluids at rest and in motion”. The wall of 32 mm, which sets the speed of the wave, came from “Strength of materials”. The 360 turns a minute come from “Motors, generators and power”. The seal gap of 1.5 mm comes from “Design it so it can be made”. And “Heat and power” asks for 25.8 kg of cooling water a second.\n\nYou hand on:\n\n- *2.97 MPa* go to “Forces in balance” and “Strength of materials”. The pipe must hold it.\n- *52.8 MW* at the shaft while pumping go to “Design a machine”.\n- *52.2 MW* at the shaft while making power go to “Motors, generators and power”.\n- *197 m* of head, which push water past the seals, go to “Design it so it can be made”.\n- A pressure sensor for *0 to 400 m* goes to “Electronics”.\n- *Not faster than 10 s* goes to “Embedded systems”, which shuts the gates.\n\nWe left out that a real gate does not slow the water evenly, and that the wave runs back and forth many times."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, a pump rattles like a bag of marbles. You have to calm it down, and the tank must still fill in time."
+    }
+  ]
+}

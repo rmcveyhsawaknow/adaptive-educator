@@ -1,0 +1,383 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-paper-to-pegs",
+  "title": "From paper to pegs",
+  "summary": "Bring a building from the plan to the ground, square and in its place.",
+  "skills": ["engineering.civil.setting-out", "engineering.civil.levels-angles"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 24,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-north",
+        "type": "numeric",
+        "skills": ["engineering.civil.levels-angles"],
+        "prompt": "A pole has the bearing 120 degrees and the level distance 50 m. How far *north* of the instrument is it? South counts as minus. Use $\\cos 120° = -0.5$.",
+        "answer": -25,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "North goes with the cosine.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$50 \\times (-0.5) = -25$ m. So it is 25 m south.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 25,
+            "feedback": "Look at the sign. 120 degrees is beyond east."
+          },
+          {
+            "answer": 43.3,
+            "feedback": "This is how far east it is."
+          }
+        ],
+        "tolerance": 0.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One wrong peg",
+      "body": "A crew digs for three days. Then someone lays a tape across the hole. One corner is 30 cm off. Now the hole is too small on one side, and concrete is on its way. Nobody dug badly. One *peg* was wrong on the first morning."
+    },
+    {
+      "id": "setting-out",
+      "type": "text",
+      "title": "The other way around",
+      "body": "Measuring finds the numbers for a place. **Setting out** does the opposite: it finds the place for the numbers. The plan gives a corner by its east and its north. You turn this into a bearing and a distance, the instrument shows the direction, and a helper moves the prism until the distance is right. There you drive in a peg. On US sites, it is mostly called a stake."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A corner lies 24.0 m east and 18.0 m north of the instrument. Which bearing and which distance do you set?",
+      "work": [
+        "Distance: $\\sqrt{24^2 + 18^2} = \\sqrt{900} = 30.0$ m.",
+        "For the bearing, look for the angle whose tangent is east by north: $24 \\div 18 = 1.333$.",
+        "A calculator says 53.1 degrees.",
+        "Check: more east than north, so it must be more than 45 degrees."
+      ],
+      "answer": "Bearing 53.1 degrees, distance 30.0 m. If north is below zero, add 180 degrees to what the calculator says. If north is above zero and east is below, add 360."
+    },
+    {
+      "id": "try-inverse",
+      "type": "check",
+      "title": "From the plan",
+      "item": {
+        "id": "set-distance",
+        "type": "numeric",
+        "skills": ["engineering.civil.setting-out"],
+        "prompt": "A corner lies 9.0 m east and 40.0 m north of the instrument. Which level distance do you set?",
+        "answer": 41,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "East and north make a right angle.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\sqrt{9^2 + 40^2} = \\sqrt{1681} = 41$ m.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 49,
+            "feedback": "You added the two. The straight way is shorter."
+          },
+          {
+            "answer": 31,
+            "feedback": "You subtracted."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "bearing-guess",
+          "type": "choice",
+          "skills": ["engineering.civil.setting-out"],
+          "prompt": "A corner lies 5 m east and 30 m north of the instrument. Without a calculator: which bearing can be right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "about 9 degrees"
+            },
+            {
+              "id": "b",
+              "text": "about 81 degrees",
+              "feedback": "This would be almost east."
+            },
+            {
+              "id": "c",
+              "text": "about 45 degrees",
+              "feedback": "Then east and north would be equal."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is it closer to north or to east?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It lies almost north, and a little to the east. So the bearing is small.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "bearing-west",
+          "type": "numeric",
+          "skills": ["engineering.civil.setting-out"],
+          "prompt": "A corner lies 20 m *west* and 20 m north of the instrument. Which bearing do you set?",
+          "answer": 315,
+          "unit": "degrees",
+          "hints": [
+            {
+              "text": "Between which two directions does it lie?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It lies in the middle between west, 270, and north, 360: 315 degrees.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 45,
+              "feedback": "This would be 20 m *east* and 20 m north."
+            },
+            {
+              "answer": -45,
+              "feedback": "The direction is right. Bearings run from 0 to 360, so add 360."
+            },
+            {
+              "answer": 225,
+              "feedback": "This would be west and *south*."
+            }
+          ],
+          "tolerance": 0.1
+        }
+      ]
+    },
+    {
+      "id": "house-pic",
+      "type": "image",
+      "title": "Is it square?",
+      "image": {
+        "src": "media/house.svg",
+        "alt": "Plan of a pump house, a rectangle with the corners A, B, C and D. A to B is 12.00 m, and A to D is 9.00 m. Both diagonals are drawn."
+      },
+      "body": "Four pegs are in. Is the building right? Measure all sides. But four right sides are not enough: a rectangle can lean over and still keep its sides. So measure the two **diagonals**. In a true rectangle, they are equal. Here each must be $\\sqrt{12^2 + 9^2} = 15.00$ m.\n\nThis check needs only a tape. It does not depend on the instrument at all. That makes it so good.",
+      "sources": ["layout"]
+    },
+    {
+      "id": "try-diagonal",
+      "type": "check",
+      "title": "Trust, but check",
+      "item": {
+        "id": "diagonals-say",
+        "type": "choice",
+        "skills": ["engineering.civil.setting-out"],
+        "prompt": "All four sides of a building of 12 m by 9 m are right. One diagonal is 15.10 m, and the other is 14.90 m. What do you know?",
+        "options": [
+          {
+            "id": "a",
+            "text": "One of the sides is wrong.",
+            "feedback": "All four were measured and are right."
+          },
+          {
+            "id": "b",
+            "text": "The corners are not square."
+          },
+          {
+            "id": "c",
+            "text": "The tape is too long by 10 cm.",
+            "feedback": "Then both diagonals would be off in the same direction."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens when you push a frame sideways?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The shape leans to one side. So one diagonal is longer, and the other is shorter.",
+        "difficulty": 2.9,
+        "sources": ["layout"]
+      },
+      "others": [
+        {
+          "id": "diagonal-find",
+          "type": "numeric",
+          "skills": ["engineering.civil.setting-out"],
+          "prompt": "A garage is 8 m by 6 m. How long must each diagonal be?",
+          "answer": 10,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "Use Pythagoras.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\sqrt{8^2 + 6^2} = \\sqrt{100} = 10$ m.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 14,
+              "feedback": "You added the sides."
+            },
+            {
+              "answer": 7,
+              "feedback": "This is the middle of both."
+            }
+          ]
+        },
+        {
+          "id": "plan-sum",
+          "type": "choice",
+          "skills": ["engineering.civil.setting-out"],
+          "prompt": "On a plan, a wall is marked as 9.60 m in total. Its parts are marked as 3.20 m, 4.10 m and 2.50 m. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use the total, because it is one number and not three.",
+              "feedback": "You can’t know which number is wrong."
+            },
+            {
+              "id": "b",
+              "text": "Use the parts, because they are more exact.",
+              "feedback": "They add up to 9.80 m. One of the four numbers is wrong, but which?"
+            },
+            {
+              "id": "c",
+              "text": "Set nothing out, and ask the designer which number is right."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Add up the three parts.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$3.20 + 4.10 + 2.50 = 9.80$ m, not 9.60 m. The plan is wrong somewhere. A guess would only hide it.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "boards-pic",
+      "type": "image",
+      "title": "Save the corners",
+      "image": {
+        "src": "media/boards.svg",
+        "alt": "Seen from above. Four corner boards stand well outside the dig. Strings run from board to board and cross exactly above the four corners of the house."
+      },
+      "body": "Now the digging starts, and the pegs are gone within minutes. So the corners must be saved first. **Corner boards** stand outside the dig, where no machine comes. Nails on them hold strings. Where two strings cross, the corner is straight below. You can take the strings off and put them back as often as you like.",
+      "sources": ["layout"]
+    },
+    {
+      "id": "try-boards",
+      "type": "check",
+      "title": "Boards and strings",
+      "item": {
+        "id": "boards-where",
+        "type": "choice",
+        "skills": ["engineering.civil.setting-out"],
+        "prompt": "The dig will be 1 m wider than the house on each side. A crew puts its corner boards 0.5 m outside the house. What is the problem?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The boards stand where the hole will be."
+          },
+          {
+            "id": "b",
+            "text": "The boards are too far away for the strings.",
+            "feedback": "Strings can be as long as you need."
+          },
+          {
+            "id": "c",
+            "text": "The house gets 0.5 m larger.",
+            "feedback": "The nails on the boards set the size, not the place of the boards."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How far out does the hole reach?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The edge of the dig lies 1 m outside. So the boards would be dug away.",
+        "difficulty": 2.9,
+        "sources": ["layout"]
+      },
+      "others": [
+        {
+          "id": "boards-why",
+          "type": "choice",
+          "skills": ["engineering.civil.setting-out"],
+          "prompt": "Why are strings on corner boards better than pegs in the corners?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Strings are more exact than a total station.",
+              "feedback": "The strings only keep what the instrument has shown."
+            },
+            {
+              "id": "b",
+              "text": "The corners can be found again after digging."
+            },
+            {
+              "id": "c",
+              "text": "They hold back the soil.",
+              "feedback": "Boards of this kind hold only strings."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens to a peg in the corner of a hole?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The pegs are dug away. The boards stay, and so do the nails that mark the lines.",
+          "difficulty": 2.4,
+          "sources": ["layout"]
+        },
+        {
+          "id": "boards-shift",
+          "type": "numeric",
+          "skills": ["engineering.civil.setting-out"],
+          "prompt": "A string runs over the *outer* face of a wall that is 20 cm thick. Next the crew needs the *middle* of the wall. By how many centimeters do they move the nail on each of the two boards?",
+          "answer": 10,
+          "unit": "cm",
+          "hints": [
+            {
+              "text": "How far is it from the face to the middle?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The middle lies half of 20 cm further in. Both ends move by the same 10 cm, so the string stays parallel.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "This would be the inner face."
+            },
+            {
+              "answer": 5,
+              "feedback": "Each end moves by the whole way. Do not share it out."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Is it right?”. No measurement is perfect. How do you know that yours is good enough?"
+    }
+  ]
+}

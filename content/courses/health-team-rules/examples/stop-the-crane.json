@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "stop-the-crane",
+  "title": "Is it worth stopping the crane?",
+  "industry": "construction",
+  "skills": ["health.team.speak-up"],
+  "scenario": "A helper on a building site thinks that a strap on the load looks wrong. Stopping to check it, and to change it if needed, takes ten minutes. If a bad strap fails, work stops for much longer. The crew is in a hurry.",
+  "input": {
+    "ask": "What is wrong with the strap?",
+    "options": [
+      {
+        "label": "nothing, it only looks odd",
+        "result": 10,
+        "familiar": 0,
+        "says": "The check cost some time, and it was still right to ask."
+      },
+      {
+        "label": "it sits on a sharp edge",
+        "result": 10,
+        "familiar": 45,
+        "says": "The strap would have torn later, and work would have stopped anyway."
+      },
+      {
+        "label": "it is the wrong size",
+        "result": 10,
+        "familiar": 90,
+        "says": "A long repair is avoided. Nobody stood under the load."
+      },
+      {
+        "label": "it is half torn",
+        "result": 10,
+        "familiar": 240,
+        "says": "If nobody speaks up, the load falls. That could cost a life."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Minutes of work lost",
+    "unit": "minutes",
+    "better": "less"
+  },
+  "method": {
+    "name": "Speak up",
+    "about": "Say what you see, say that it worries you, and ask to stop."
+  },
+  "familiar": {
+    "name": "Keep quiet",
+    "about": "Hope that someone else has seen it."
+  },
+  "leavesOut": [
+    "Lost time is the smallest harm. People can be hurt.",
+    "It is easier to speak up where the boss says thank you for it."
+  ],
+  "numbers": "made-up"
+}

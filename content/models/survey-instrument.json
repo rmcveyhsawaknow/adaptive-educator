@@ -1,0 +1,326 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "survey-instrument",
+  "name": "Total station",
+  "kind": "machine",
+  "summary": "The instrument that surveyors set up on a tripod. It measures two angles and a distance, and from these it knows where a point is.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the housing and the telescope"
+  },
+  "groups": [
+    {
+      "id": "stand",
+      "name": "What it stands on"
+    },
+    {
+      "id": "angles",
+      "name": "What measures the angles"
+    },
+    {
+      "id": "distance",
+      "name": "What measures the distance"
+    },
+    {
+      "id": "body",
+      "name": "Housing and controls"
+    }
+  ],
+  "parts": [
+    {
+      "id": "tripod",
+      "name": "Tripod",
+      "about": "Three yellow legs with steel tips and a flat plate on top. It carries the instrument.",
+      "layer": "outside",
+      "group": "stand",
+      "sources": ["usgs", "caltrans"]
+    },
+    {
+      "id": "tribrach",
+      "name": "Tribrach",
+      "about": "A flat base between the tripod and the instrument, with three screws. Turning them tips the instrument a little, until it is level. The name is said “TRY-brack”.",
+      "layer": "outside",
+      "group": "stand",
+      "sources": ["usgs", "caltrans"]
+    },
+    {
+      "id": "bubble",
+      "name": "Round bubble",
+      "about": "A small round glass with a green liquid, on the tribrach. When the bubble is in the middle, the instrument is nearly level.",
+      "layer": "outside",
+      "group": "stand",
+      "sources": ["usgs"]
+    },
+    {
+      "id": "plummet",
+      "name": "Laser plummet",
+      "about": "A red beam that points straight down from the middle of the instrument. It shows whether the instrument is above the point.",
+      "layer": "outside",
+      "group": "stand",
+      "sources": ["usgs"]
+    },
+    {
+      "id": "ground-point",
+      "name": "Known point",
+      "about": "A wooden peg in the ground with a nail in its top. Its position is known, and the nail marks it.",
+      "layer": "outside",
+      "group": "stand",
+      "sources": ["caltrans"]
+    },
+    {
+      "id": "housing",
+      "name": "Housing",
+      "about": "The gray case with two upright arms. The telescope hangs between them. The case turns left and right on the tribrach.",
+      "layer": "shell",
+      "group": "body",
+      "sources": ["patent"]
+    },
+    {
+      "id": "telescope-tube",
+      "name": "Telescope tube",
+      "about": "The tube that you look through. It tips up and down between the two arms.",
+      "layer": "shell",
+      "group": "body",
+      "sources": ["patent"]
+    },
+    {
+      "id": "display",
+      "name": "Display",
+      "about": "A small screen with keys on the back, where the surveyor stands. It shows the angles and the distance.",
+      "layer": "outside",
+      "group": "body",
+      "sources": ["patent"]
+    },
+    {
+      "id": "lenses",
+      "name": "Lenses",
+      "about": "Clear glass at both ends of the telescope. They make a point far away look near, and they let the light for the distance out and in.",
+      "layer": "inside",
+      "group": "distance",
+      "sources": ["patent", "coaxial"],
+      "cut": true
+    },
+    {
+      "id": "distance-unit",
+      "name": "Distance unit",
+      "about": "A small blue box under the middle of the telescope, with a slanted mirror above it. It sends out light and catches it when it comes back.",
+      "layer": "inside",
+      "group": "distance",
+      "sources": ["usgs", "patent"]
+    },
+    {
+      "id": "light",
+      "name": "Light beam",
+      "about": "Red dots that run to the prism and back.",
+      "layer": "outside",
+      "group": "distance",
+      "sources": ["usgs"]
+    },
+    {
+      "id": "prism",
+      "name": "Prism",
+      "about": "A glass corner in an orange frame, seen as six fields, on a pole with red and white bands. It throws light back to where it came from.",
+      "layer": "outside",
+      "group": "distance",
+      "sources": ["usgs", "caltrans"]
+    },
+    {
+      "id": "flat-circle",
+      "name": "Flat circle",
+      "about": "A round disk with fine marks, lying flat in the foot of the instrument. It stays still while the housing turns. So it shows how far the instrument has turned.",
+      "layer": "inside",
+      "group": "angles",
+      "sources": ["usgs", "patent"],
+      "cut": true
+    },
+    {
+      "id": "upright-circle",
+      "name": "Upright circle",
+      "about": "A round disk with fine marks, standing beside the telescope. It turns with the telescope. So it shows how far the telescope points up or down.",
+      "layer": "inside",
+      "group": "angles",
+      "sources": ["usgs", "patent"]
+    },
+    {
+      "id": "tilt-sensor",
+      "name": "Tilt sensor",
+      "about": "A small box with a liquid in the lower part of the housing. It notices if the instrument is still a tiny bit tilted, and the angles are corrected.",
+      "layer": "inside",
+      "group": "angles",
+      "sources": ["usgs"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "center",
+      "name": "Stand over the point",
+      "body": "The surveyor slides the instrument on the tripod until the red beam hits the nail. It still leans a little.",
+      "parts": ["plummet", "ground-point", "tripod", "tribrach"],
+      "at": 0.12,
+      "closeUp": "ground-point",
+      "sources": ["usgs"]
+    },
+    {
+      "id": "level",
+      "name": "Make it level",
+      "body": "The surveyor turns the three screws of the tribrach. The bubble moves to the middle, and the tilt sensor takes care of the tiny rest. Then the red beam must be checked again.",
+      "parts": ["tribrach", "bubble", "tilt-sensor"],
+      "at": 0.27,
+      "closeUp": "bubble",
+      "sources": ["usgs"]
+    },
+    {
+      "id": "turn",
+      "name": "Turn to the prism",
+      "body": "First the instrument pointed to another known point. Now the housing turns toward the prism. The flat circle shows the angle between the two.",
+      "parts": ["flat-circle", "telescope-tube", "housing", "prism"],
+      "at": 0.45,
+      "closeUp": "flat-circle",
+      "sources": ["usgs"]
+    },
+    {
+      "id": "tilt",
+      "name": "Tip the telescope",
+      "body": "The ground at the prism is higher. The telescope tips up until it points at the prism. The upright circle shows the angle: 10 degrees above level.",
+      "parts": ["upright-circle", "telescope-tube", "housing", "prism"],
+      "at": 0.57,
+      "closeUp": "upright-circle",
+      "sources": ["usgs"]
+    },
+    {
+      "id": "light",
+      "name": "Send the light",
+      "body": "The distance unit sends light through the telescope. The prism throws it back. From the light that returns, the instrument works out the distance along the beam.",
+      "parts": ["distance-unit", "lenses", "light", "prism"],
+      "at": 0.72,
+      "closeUp": "distance-unit",
+      "sources": ["usgs", "patent"]
+    },
+    {
+      "id": "read",
+      "name": "Read the result",
+      "body": "The display on the back lights up. From two angles and one distance, the instrument works out how far east, north and up the prism is.",
+      "parts": ["display", "prism", "ground-point"],
+      "at": 0.9,
+      "sources": ["usgs"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "settings": [
+    {
+      "property": "distance",
+      "name": "distance along the beam",
+      "min": 10,
+      "max": 100,
+      "step": 10,
+      "value": 50,
+      "unit": "m"
+    }
+  ],
+  "readings": [
+    {
+      "property": "level-distance",
+      "name": "level distance",
+      "setting": "distance",
+      "from": 9.85,
+      "to": 98.5,
+      "unit": "m"
+    },
+    {
+      "property": "rise",
+      "name": "how much higher the prism is",
+      "setting": "distance",
+      "from": 1.74,
+      "to": 17.4,
+      "unit": "m"
+    }
+  ],
+  "facts": [
+    {
+      "text": "The prism stands as high above its point as the telescope above its own. So the height that is shown is also the height between the two points.",
+      "sources": ["usgs"]
+    },
+    {
+      "text": "Early instruments for distances sat on top of the telescope, 10 to 15 centimeters above its line of sight. Today the light runs through the telescope itself.",
+      "sources": ["coaxial"]
+    },
+    {
+      "text": "Surveyors never point the telescope at the sun. The sun can destroy an eye behind the lens, and it can damage the instrument.",
+      "sources": ["caltrans", "sokkia"]
+    }
+  ],
+  "simplifies": [
+    "The tripod is drawn much too short. In truth, the telescope is about as high as your eyes.",
+    "The prism is drawn very near. In truth, it can be hundreds of meters away.",
+    "The shapes are our own design, and not those of a real product. Inside, many parts are left out, such as motors, battery and electronics.",
+    "The marks on the circles are drawn much wider than they are. A real circle carries a fine code that is read by light.",
+    "The light really makes its way in less than a millionth of a second. In many instruments, you can’t see it.",
+    "The tilt at the start is drawn too large, and so are the red beam, the bubble and the nail.",
+    "The upright angle is counted from the level here. Most instruments count it from straight up, so they show 80 degrees and not 10.",
+    "While the screws turn, the red beam stays on the nail here. In truth it can move off, and then the instrument is moved a little and made level again.",
+    "The slider changes the readings, and not the picture. The angle stays at 10 degrees."
+  ],
+  "sources": [
+    {
+      "id": "usgs",
+      "title": "Procedures and Best Practices for Trigonometric Leveling in the U.S. Geological Survey, Techniques and Methods 11-D3",
+      "publisher": "US Geological Survey",
+      "url": "https://pubs.usgs.gov/tm/11d3/tm11d3.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Total-station instruments are essentially electronic theodolites with an integrated EDMI",
+        "Three leveling nuts are used to differentially adjust the tribrach so that it is level",
+        "Many total stations now use visible laser plummets in lieu of the optical plummet",
+        "Angles are measured electronically by an electro-optical system that reads precise digital barcodes"
+      ]
+    },
+    {
+      "id": "patent",
+      "title": "US patent 12,123,717: Total station with compensation for misaligned optical aiming point",
+      "publisher": "United States Patent and Trademark Office",
+      "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12123717",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "an alidade 238 mounted on base 240 via a vertical rotatable connection 252",
+        "an angle sensor, such as an angular encoder or a magnetic or capacitive angle resolver"
+      ]
+    },
+    {
+      "id": "caltrans",
+      "title": "Surveys Manual, chapter 3: Survey Equipment",
+      "publisher": "California Department of Transportation",
+      "url": "https://dot.ca.gov/-/media/dot-media/programs/right-of-way/documents/ls-manual/03-surveys-a11y.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Never point the telescope directly at the sun.",
+        "Tribrachs are the detachable base for most survey instruments and many accessories."
+      ]
+    },
+    {
+      "id": "sokkia",
+      "title": "Sokkia iM-101 operator's manual, Precautions for safe operation",
+      "publisher": "Sokkia, through ManualsLib",
+      "url": "https://www.manualslib.com/manual/1372060/Sokkia-Im-101.html?page=7",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Never look at the sun through the telescope. Loss of eyesight could result."]
+    },
+    {
+      "id": "coaxial",
+      "title": "Co-axial",
+      "publisher": "GIM International",
+      "url": "https://www.gim-international.com/content/article/send/co-axial",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["all signals pass through the line-of-sight of the telescope"]
+    }
+  ]
+}

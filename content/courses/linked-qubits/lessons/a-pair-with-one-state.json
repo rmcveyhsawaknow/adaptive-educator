@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-pair-with-one-state",
+  "title": "A pair with one state",
+  "summary": "Explain what linked qubits share, and what they cannot do.",
+  "skills": ["science.quantum.entangled-pairs"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-pair",
+        "type": "choice",
+        "skills": ["science.quantum.entangled-pairs"],
+        "prompt": "Qubit 1 is in an even mix, and qubit 2 is 1. Then comes a CNOT with qubit 1 as the control. Which results come up?",
+        "options": [
+          {
+            "id": "a",
+            "text": "all four, equally often",
+            "feedback": "The CNOT links the two qubits. Follow the parts 0 and 1 of qubit 1."
+          },
+          {
+            "id": "b",
+            "text": "01 and 10"
+          },
+          {
+            "id": "c",
+            "text": "00 and 11",
+            "feedback": "This is right if qubit 2 starts in 0."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Follow both parts of the mix through the CNOT.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The parts are 01 and 11. The CNOT turns 11 into 10.",
+        "difficulty": 2.7,
+        "sources": ["ibm-circuits"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A pair of gloves",
+      "body": "Someone packs one pair of gloves into two boxes and mails them to two cities. You open yours and find the left one. You know at once what is in the other box. Is there anything strange about this?"
+    },
+    {
+      "id": "pair",
+      "type": "image",
+      "title": "A pair of qubits",
+      "image": {
+        "src": "media/pair.svg",
+        "alt": "Two qubits. H on qubit 1, then a CNOT with the dot on qubit 1 and the plus on qubit 2."
+      },
+      "body": "This circuit makes a **Bell pair**. Measure both qubits in Z. You get 00 or 11, each with 50%. So one result alone is pure chance. But once you know one result, you know the other. This also holds if the qubits are far apart.",
+      "sources": ["azure-ent", "nist-qc"]
+    },
+    {
+      "id": "own",
+      "type": "text",
+      "title": "No state of its own",
+      "body": "With the gloves, each box held a left or a right glove all along. A Bell pair is different. The *pair* has an exact state, but neither of the two qubits has a state of its own. Its sphere has no arrow, in any direction. This is what **entangled** means: only the pair as a whole can be described. In lesson 3 you will see how anyone can test this.",
+      "sources": ["azure-ent", "nist-qc"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Anna and Ben share 1,000 Bell pairs. Both measure in Z. Anna gets 0 in 512 cases. What does Ben get, and how often are the results equal?",
+      "work": [
+        "The results of a pair are always equal in Z.",
+        "So Ben gets 0 in the same 512 cases, and 1 in the other 488."
+      ],
+      "answer": "Equal in all 1,000 cases. But each list by itself looks like coin flips.",
+      "sources": ["azure-ent"]
+    },
+    {
+      "id": "no-message",
+      "type": "text",
+      "title": "Not a telephone",
+      "body": "Can Anna use this to send Ben a message faster than light? No. She can’t choose her result. And Ben’s list always looks like coin flips, whether she has measured or not. They see the link only when they *compare* their lists. For this, they need a phone call or a letter, and these are no faster than light.",
+      "sources": ["nist-qc"]
+    },
+    {
+      "id": "try-far",
+      "type": "check",
+      "title": "Far apart",
+      "item": {
+        "id": "far-seen",
+        "type": "choice",
+        "skills": ["science.quantum.entangled-pairs"],
+        "prompt": "Ben has one half of each of 500 Bell pairs, and he measures them in Z. Anna may have measured hers before, or not. What does Ben see?",
+        "options": [
+          {
+            "id": "a",
+            "text": "only zeros, if Anna has measured before",
+            "feedback": "Anna’s results are a mix of zeros and ones, too."
+          },
+          {
+            "id": "b",
+            "text": "as many zeros as ones, but only if Anna has not measured yet",
+            "feedback": "Her measurement changes nothing in his list alone."
+          },
+          {
+            "id": "c",
+            "text": "about half zeros in both cases"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What can Ben learn from his own list alone?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One half of a Bell pair gives 0 or 1 with equal chances, whatever happens to the other half.",
+        "difficulty": 3.2,
+        "sources": ["nist-qc"]
+      },
+      "others": [
+        {
+          "id": "far-easy",
+          "type": "choice",
+          "skills": ["science.quantum.entangled-pairs"],
+          "prompt": "A Bell pair gives only 00 and 11 in Z. Anna measures her qubit and gets 1. What will Ben get in Z?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1 for certain"
+            },
+            {
+              "id": "b",
+              "text": "0 or 1, equally likely",
+              "feedback": "This was right before Anna’s result was known."
+            },
+            {
+              "id": "c",
+              "text": "0 for certain",
+              "feedback": "This pair gives equal results."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which of the two results fits Anna’s 1?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Of the results 00 and 11, only 11 begins with a 1.",
+          "difficulty": 2.7,
+          "sources": ["azure-ent"]
+        },
+        {
+          "id": "far-hard",
+          "type": "choice",
+          "skills": ["science.quantum.entangled-pairs"],
+          "prompt": "Anna wants to send “yes” or “no” without a phone. For “yes”, she measures her halves in Z. For “no”, she measures them in X. Then Ben measures his in Z. Why does this fail?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Her measurement takes too long to reach Ben.",
+              "feedback": "Even a wait would not help. Look at what Ben sees."
+            },
+            {
+              "id": "b",
+              "text": "Ben gets about half zeros either way."
+            },
+            {
+              "id": "c",
+              "text": "She can only measure in the direction that Ben chooses.",
+              "feedback": "She is free to choose. But look at what Ben sees."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Write down what Ben sees for “yes” and what he sees for “no”.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In both cases, Ben’s list alone looks like coin flips. Only the comparison of both lists shows a difference.",
+          "difficulty": 3.7,
+          "sources": ["nist-qc"]
+        }
+      ]
+    },
+    {
+      "id": "try-state",
+      "type": "check",
+      "title": "What the pair shares",
+      "item": {
+        "id": "other-count",
+        "type": "numeric",
+        "skills": ["science.quantum.entangled-pairs"],
+        "prompt": "Another kind of pair gives only 01 and 10 in Z. Anna measures 800 such pairs in Z and gets 0 in 390 cases. How often does Ben get 0?",
+        "answer": 410,
+        "unit": "times",
+        "hints": [
+          {
+            "text": "What does Ben get when Anna gets 0?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The results always differ. Ben gets 0 whenever Anna gets 1: 800 − 390 = 410.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 390,
+            "feedback": "This would be right for a pair with equal results."
+          },
+          {
+            "answer": 400,
+            "feedback": "This is what to expect on average. Here you know Anna’s list."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "state-easy",
+          "type": "choice",
+          "skills": ["science.quantum.entangled-pairs"],
+          "prompt": "What can’t you give for one half of a Bell pair?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the chance of getting 0 in Z",
+              "feedback": "You can: it is 50%."
+            },
+            {
+              "id": "b",
+              "text": "the place where it is",
+              "feedback": "Its place has nothing to do with it."
+            },
+            {
+              "id": "c",
+              "text": "an arrow on its own sphere"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did each glove have that a qubit of the pair does not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the pair as a whole has an exact state. One half has no arrow of its own.",
+          "difficulty": 2.7,
+          "sources": ["azure-ent"]
+        },
+        {
+          "id": "state-hard",
+          "type": "choice",
+          "skills": ["science.quantum.entangled-pairs"],
+          "prompt": "Qubit 1 leans a little: it gives 1 with 25%. Then comes a CNOT with qubit 1 as the control. Qubit 2 was 0. What is true now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The qubits are linked, but 00 comes up more often than 11."
+            },
+            {
+              "id": "b",
+              "text": "They are not linked, because the chances are not equal.",
+              "feedback": "Unequal parts can be linked, too. Can you describe one qubit without the other?"
+            },
+            {
+              "id": "c",
+              "text": "They are linked, and 00 and 11 come up equally often.",
+              "feedback": "The CNOT does not change how often qubit 1 gives 1."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Follow the two parts. How large is each?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The parts 00 and 10 become 00 and 11, with 75% and 25%. Neither qubit has a state of its own. It is a link, but not a full Bell pair.",
+          "difficulty": 3.7,
+          "sources": ["ibm-circuits"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Explain it to a friend",
+      "body": "A friend says: “With entangled qubits, we will phone Mars without a delay.” Explain in three sentences why this does not work."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Is it really linked?”. Equal results alone do not prove anything yet."
+    }
+  ]
+}

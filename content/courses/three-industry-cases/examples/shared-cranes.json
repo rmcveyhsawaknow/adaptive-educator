@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "shared-cranes",
+  "title": "Two cranes, five lifts",
+  "industry": "construction",
+  "skills": ["science.quantum.plan-schedules"],
+  "scenario": "A building site has two cranes for five heavy lifts. The road is closed until the last one is done. On the list, the roof lift comes last. The other four take 1, 2, 2 and 3 hours, in this order.",
+  "input": {
+    "ask": "How long does the roof lift take?",
+    "options": [
+      {
+        "label": "1 hour",
+        "result": 5,
+        "familiar": 5,
+        "says": "The roof lift fits into a gap, so the order costs nothing."
+      },
+      {
+        "label": "2 hours",
+        "result": 5,
+        "familiar": 5,
+        "says": "Even now, the roof lift can wait its turn without any loss."
+      },
+      {
+        "label": "4 hours",
+        "result": 6,
+        "familiar": 7,
+        "says": "In order, the roof lift starts last and runs on while the rest stands still."
+      },
+      {
+        "label": "6 hours",
+        "result": 7,
+        "familiar": 9,
+        "says": "The longer the roof lift takes, the more it pays to start it early."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Time until all is done",
+    "unit": "hours",
+    "better": "less"
+  },
+  "method": {
+    "name": "Compare all plans",
+    "about": "Try every way to share out the jobs, and keep the one that ends first. For a quantum method, this end time takes the place of the clashes."
+  },
+  "familiar": {
+    "name": "Follow the list",
+    "about": "Each job goes to whoever is free first."
+  },
+  "leavesOut": [
+    "A laptop compares all plans of this size at once. Taking the longest job first finds the best plan here, too.",
+    "Wind can stop a crane.",
+    "Some lifts must wait for others."
+  ],
+  "numbers": "made-up"
+}

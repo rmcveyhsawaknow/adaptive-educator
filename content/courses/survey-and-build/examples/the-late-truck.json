@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-late-truck",
+  "title": "What does a late truck cost?",
+  "industry": "construction",
+  "skills": ["engineering.civil.schedule-cost-safety"],
+  "scenario": "A crew builds a small bridge. The girders are ordered and should come on day 10. Until then, the crew builds the supports, which takes 14 days. Each day that the bridge opens later costs 4,000 dollars.",
+  "input": {
+    "ask": "How late do the girders come?",
+    "options": [
+      {
+        "label": "on time",
+        "result": 0,
+        "familiar": 0,
+        "says": "They lie on the site and wait for the supports."
+      },
+      {
+        "label": "4 days late",
+        "result": 0,
+        "familiar": 16000,
+        "says": "They come just when the supports are ready. Nobody loses a day."
+      },
+      {
+        "label": "6 days late",
+        "result": 8000,
+        "familiar": 24000,
+        "says": "Now the crew waits two days for the girders."
+      },
+      {
+        "label": "9 days late",
+        "result": 20000,
+        "familiar": 36000,
+        "says": "The girders are now on the critical path, and each more day costs the full price."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Cost of the delay",
+    "unit": "dollars"
+  },
+  "method": {
+    "name": "Look at the float",
+    "about": "Only the days beyond the float move the end."
+  },
+  "familiar": {
+    "name": "Count each late day",
+    "about": "Each late day costs the full price."
+  },
+  "leavesOut": [
+    "A late truck can also block a crane that is rented by the day.",
+    "The crew might use the time for other work.",
+    "Contracts often have their own rules for delays."
+  ],
+  "numbers": "made-up"
+}

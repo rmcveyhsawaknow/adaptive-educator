@@ -1,0 +1,254 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-dose-for-this-body",
+  "title": "A dose for this body",
+  "summary": "Calculate a dose by weight, and see if it lies in the safe range.",
+  "skills": ["health.dosage.by-weight-and-time"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Five times as heavy",
+      "body": "A toddler weighs 12 kg, and a teenager weighs 60 kg. Should both get the same dose? For many medicines, the body’s weight decides. So the order comes per kilogram."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The reference for Medicine C says 10 to 15 mg for each kilogram, for one dose. A child weighs 14 kg. What is the safe range?",
+      "work": [
+        "Lowest dose: 10 mg × 14 = 140 mg.",
+        "Highest dose: 15 mg × 14 = 210 mg.",
+        "So a dose of 200 mg lies in the range, and a dose of 250 mg does not."
+      ],
+      "answer": "140 mg to 210 mg for one dose.",
+      "sources": ["openrn"]
+    },
+    {
+      "id": "range",
+      "type": "image",
+      "title": "Inside or outside?",
+      "image": {
+        "src": "media/range.svg",
+        "alt": "A line from 0 to 120 mg. The safe range from 60 to 90 mg is marked. A dot with a question mark sits at 110 mg, to the right of the range."
+      },
+      "body": "A **safe range** has a lowest and a highest dose. Drug references list it. When the ordered dose lies outside, you do not make it fit. You stop and ask the pharmacist or the person who wrote the order. There may be a reason, or there may be an error.\n\nMany references also name a **maximum dose**. It holds no matter how heavy the person is, so look for it as well.",
+      "sources": ["openrn", "rights", "openrn-range"]
+    },
+    {
+      "id": "try-range",
+      "type": "check",
+      "title": "Find the limit",
+      "item": {
+        "id": "highest-dose",
+        "type": "numeric",
+        "skills": ["health.dosage.by-weight-and-time"],
+        "prompt": "A reference says 5 to 8 mg for each kilogram, for one dose. A child weighs 15 kg. What is the highest dose in the range, in milligrams?",
+        "answer": 120,
+        "unit": "mg",
+        "hints": [
+          {
+            "text": "Which of the two numbers gives the highest dose?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 × 15 = 120. The lowest dose is 5 × 15 = 75 mg.",
+        "difficulty": 2.9,
+        "sources": ["openrn"],
+        "mistakes": [
+          {
+            "answer": 75,
+            "feedback": "This is the lowest dose."
+          },
+          {
+            "answer": 23,
+            "feedback": "Multiply, and do not add."
+          },
+          {
+            "answer": 195,
+            "feedback": "You added both ends. Use only the 8."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "simple-weight",
+          "type": "numeric",
+          "skills": ["health.dosage.by-weight-and-time"],
+          "prompt": "An order says 3 mg for each kilogram. The person weighs 50 kg. How many milligrams is that?",
+          "answer": 150,
+          "unit": "mg",
+          "hints": [
+            {
+              "text": "3 mg for each one of 50 kilograms.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 × 50 = 150.",
+          "difficulty": 2.4,
+          "sources": ["openrn"],
+          "mistakes": [
+            {
+              "answer": 53,
+              "feedback": "Multiply, and do not add."
+            },
+            {
+              "answer": 16.7,
+              "feedback": "Multiply, and do not divide."
+            }
+          ]
+        },
+        {
+          "id": "weight-lb",
+          "type": "numeric",
+          "skills": ["health.dosage.by-weight-and-time"],
+          "prompt": "An order says 6 mg for each kilogram. The child weighs 55 lb. How many milligrams is that?",
+          "answer": 150,
+          "unit": "mg",
+          "hints": [
+            {
+              "text": "The order goes by kilograms. What do you have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "55 ÷ 2.2 = 25 kg. Then 6 × 25 = 150 mg.",
+          "difficulty": 3.4,
+          "sources": ["openrn"],
+          "mistakes": [
+            {
+              "answer": 330,
+              "feedback": "You used pounds. Change them to kilograms first."
+            },
+            {
+              "answer": 726,
+              "feedback": "You multiplied by 2.2. Divide pounds by 2.2."
+            },
+            {
+              "answer": 25,
+              "feedback": "This is the weight in kilograms. One more step."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "per-day",
+      "type": "text",
+      "title": "Per dose or per day?",
+      "body": "Read to the end of the line: **per dose** or **per day**? “30 mg/kg per day in 3 doses” means that the three doses *together* come to 30 mg for each kilogram. Someone who takes it for one dose gives three times too much.\n\nThe slash means “for each”: mg/kg is read as “milligrams for each kilogram”.",
+      "sources": ["openrn-range"]
+    },
+    {
+      "id": "worked-day",
+      "type": "example",
+      "problem": "Medicine D: 30 mg/kg per day, in 3 equal doses. The child weighs 12 kg. How much is one dose?",
+      "work": [
+        "For the day: 30 × 12 = 360 mg.",
+        "In 3 doses: 360 ÷ 3 = 120 mg.",
+        "Check: 3 × 120 = 360, and 360 ÷ 12 = 30. That fits."
+      ],
+      "answer": "120 mg for one dose."
+    },
+    {
+      "id": "try-day",
+      "type": "check",
+      "title": "One dose of several",
+      "item": {
+        "id": "one-of-four",
+        "type": "numeric",
+        "skills": ["health.dosage.by-weight-and-time"],
+        "prompt": "Medicine E: 40 mg/kg per day, in 4 equal doses. The person weighs 20 kg. How many milligrams is one dose?",
+        "answer": 200,
+        "unit": "mg",
+        "hints": [
+          {
+            "text": "First the whole day, then one dose.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "40 × 20 = 800 mg a day. 800 ÷ 4 = 200 mg.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 800,
+            "feedback": "This is for the whole day."
+          },
+          {
+            "answer": 3200,
+            "feedback": "Divide by the number of doses, and do not multiply."
+          },
+          {
+            "answer": 10,
+            "feedback": "This is for one kilogram. The person weighs 20 kg."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "one-of-two",
+          "type": "numeric",
+          "skills": ["health.dosage.by-weight-and-time"],
+          "prompt": "Medicine F: 20 mg/kg per day, in 2 equal doses. The person weighs 30 kg. How many milligrams is one dose?",
+          "answer": 300,
+          "unit": "mg",
+          "hints": [
+            {
+              "text": "First the whole day, then one dose.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "20 × 30 = 600 mg a day, and half of it is 300 mg.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 600,
+              "feedback": "This is for the whole day."
+            },
+            {
+              "answer": 1200,
+              "feedback": "Divide by the number of doses, and do not multiply."
+            }
+          ]
+        },
+        {
+          "id": "misread-day",
+          "type": "choice",
+          "skills": ["health.dosage.by-weight-and-time"],
+          "prompt": "The reference says 60 mg/kg *per day*, in 3 doses. Someone calculates 60 × 10 kg = 600 mg and orders this for *each* dose. What will the child get in a day?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the right amount for a day, 600 mg",
+              "feedback": "600 mg is right for the day, and the child gets it three times."
+            },
+            {
+              "id": "b",
+              "text": "a third of the right amount",
+              "feedback": "It is more than planned, not less."
+            },
+            {
+              "id": "c",
+              "text": "three times the right amount, 1,800 mg"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How often is the 600 mg given?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "600 mg is meant for the whole day. Three such doses make 1,800 mg.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "Weight answers “how much”. Some medicines also run in slowly, over hours. Then a second question comes up: how fast?"
+    }
+  ]
+}

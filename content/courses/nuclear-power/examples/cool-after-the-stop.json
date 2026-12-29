@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "cool-after-the-stop",
+  "title": "How much cooling does the plant still need after a stop?",
+  "industry": "energy-utilities",
+  "skills": ["science.energy-systems.nuclear-safety"],
+  "scenario": "A power company plans the spare pumps for a reactor that makes 3,000 megawatts of heat. After a stop, the chain reaction is over, but the fuel in the core goes on giving off heat.",
+  "input": {
+    "ask": "How long ago was the stop?",
+    "options": [
+      {
+        "label": "just now (7%)",
+        "result": 210,
+        "familiar": 0,
+        "says": "This is as much heat as a whole small power plant gives off. Without water, the core would melt."
+      },
+      {
+        "label": "1 hour (2%)",
+        "result": 60,
+        "familiar": 0,
+        "says": "Much less, but the pumps must go on."
+      },
+      {
+        "label": "1 day (1%)",
+        "result": 30,
+        "familiar": 0,
+        "says": "Still enough to boil away a lot of water. This was the trouble at Fukushima."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Heat that must be carried away",
+    "unit": "MW"
+  },
+  "method": {
+    "name": "Count the decay heat",
+    "about": "Full power × the part that is left."
+  },
+  "familiar": {
+    "name": "Stopped means cold",
+    "about": "No splits, no heat."
+  },
+  "leavesOut": [
+    "The part that is left depends on how long the reactor ran before.",
+    "Fuel in the cooling pool needs water, too.",
+    "A plan must also work when the power lines are down."
+  ],
+  "numbers": "made-up"
+}

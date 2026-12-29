@@ -1,0 +1,1013 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "systems-check",
+  "minutes": 45,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about readings, air and refrigerant, and two tasks with your hands.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-superheat",
+      "type": "numeric",
+      "skills": ["practical.climate-systems.cycle-readings"],
+      "prompt": "The low side is at 140 psi, and the pipe to the compressor is at 61 °F. How large is the superheat, in °F?",
+      "image": {
+        "src": "media/chart.svg",
+        "alt": "Chart for R-410A. 85 psi: 24 °F. 100: 32. 120: 41. 140: 49. 260: 87. 320: 100. 340: 105. 390: 115."
+      },
+      "answer": 12,
+      "unit": "°F",
+      "hints": [
+        {
+          "text": "Use the chart first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At 140 psi, it boils at 49 °F. 61 − 49 = 12.",
+      "difficulty": 2.4,
+      "sources": ["pt"],
+      "mistakes": [
+        {
+          "answer": 79,
+          "feedback": "You subtracted a temperature from a pressure."
+        },
+        {
+          "answer": 20,
+          "feedback": "This is for 120 psi."
+        }
+      ]
+    },
+    {
+      "id": "check-subcooling",
+      "type": "numeric",
+      "skills": ["practical.climate-systems.cycle-readings"],
+      "prompt": "The high side is at 320 psi, and the pipe from the coil outdoors is at 90 °F. How large is the subcooling, in °F?",
+      "image": {
+        "src": "media/chart.svg",
+        "alt": "Chart for R-410A. 85 psi: 24 °F. 100: 32. 120: 41. 140: 49. 260: 87. 320: 100. 340: 105. 390: 115."
+      },
+      "answer": 10,
+      "unit": "°F",
+      "hints": [
+        {
+          "text": "Use the chart first. The pipe is cooler.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At 320 psi, the chart says 100 °F. 100 − 90 = 10.",
+      "difficulty": 2.9,
+      "sources": ["pt-high"],
+      "mistakes": [
+        {
+          "answer": 230,
+          "feedback": "You subtracted a temperature from a pressure."
+        },
+        {
+          "answer": -10,
+          "feedback": "The pipe is cooler than the chart says. Turn it around."
+        },
+        {
+          "answer": 15,
+          "feedback": "This is for 340 psi."
+        }
+      ]
+    },
+    {
+      "id": "check-pair",
+      "type": "choice",
+      "skills": ["practical.climate-systems.cycle-readings"],
+      "prompt": "The air flow is right. Low side 85 psi, and its pipe is at 52 °F. High side 260 psi, and its pipe is at 85 °F. What fits?",
+      "image": {
+        "src": "media/chart.svg",
+        "alt": "Chart for R-410A. 85 psi: 24 °F. 100: 32. 120: 41. 140: 49. 260: 87. 320: 100. 340: 105. 390: 115."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The valve is too tight.",
+          "feedback": "Then the subcooling would be high."
+        },
+        {
+          "id": "b",
+          "text": "The refrigerant is low."
+        },
+        {
+          "id": "c",
+          "text": "Everything is as it should be.",
+          "feedback": "Work out both differences."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Work out superheat and subcooling.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Superheat: 52 − 24 = 28, high. Subcooling: 87 − 85 = 2, low. Both coils have too little.",
+      "difficulty": 2.9,
+      "sources": ["ferguson", "pt"]
+    },
+    {
+      "id": "check-good",
+      "type": "choice",
+      "skills": ["practical.climate-systems.cycle-readings"],
+      "prompt": "Three units have enough air. Which pair of readings shows a unit that is filled just right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "superheat 0 °F, subcooling 11 °F",
+          "feedback": "Liquid may reach the compressor."
+        },
+        {
+          "id": "b",
+          "text": "superheat 11 °F, subcooling 10 °F"
+        },
+        {
+          "id": "c",
+          "text": "superheat 26 °F, subcooling 1 °F",
+          "feedback": "Both coils have too little."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which numbers are usual for each of the two?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both numbers lie near 10. Only gas goes to the compressor, and only liquid goes to the valve.",
+      "difficulty": 2.4,
+      "sources": ["ferguson"]
+    },
+    {
+      "id": "check-open",
+      "type": "choice",
+      "skills": ["practical.climate-systems.cycle-readings"],
+      "prompt": "Superheat 4 °F, subcooling 2 °F, and the air flow is right. Where do you look next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "for a leak, because the subcooling is low",
+          "feedback": "Then the superheat would be high."
+        },
+        {
+          "id": "b",
+          "text": "for too much refrigerant, because the superheat is low",
+          "feedback": "Then the subcooling would be high."
+        },
+        {
+          "id": "c",
+          "text": "at the valve, because both are low"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one fault makes both numbers low?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Low and low: the refrigerant runs through the valve too easily. It piles up nowhere, and floods the cold coil.",
+      "difficulty": 3.4,
+      "sources": ["ferguson"]
+    },
+    {
+      "id": "check-heat-mode",
+      "type": "choice",
+      "skills": ["practical.climate-systems.cycle-readings"],
+      "prompt": "A heat pump heats in winter. The coil *outdoors* is full of dirt and leaves. Which reading do you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The high side is far too high.",
+          "feedback": "The hot coil is indoors now."
+        },
+        {
+          "id": "b",
+          "text": "The low side is too low."
+        },
+        {
+          "id": "c",
+          "text": "Both sides are normal, because it is cold.",
+          "feedback": "The coil gets too little air."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which coil is the cold one now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In winter, the coil outdoors is the cold one. With little air, it takes in little heat, and its pressure drops. It is like a full filter in summer.",
+      "difficulty": 3.4,
+      "sources": ["valve", "achr-pillars"]
+    },
+    {
+      "id": "check-flow",
+      "type": "numeric",
+      "skills": ["practical.climate-systems.air-flow"],
+      "prompt": "A duct is 24 inches wide and 18 inches high. The air moves 400 feet a minute. How large is the air flow, in cfm?",
+      "answer": 1200,
+      "unit": "cfm",
+      "hints": [
+        {
+          "text": "Make feet out of the inches first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 feet × 1.5 feet = 3 square feet. 3 × 400 = 1,200 cfm.",
+      "difficulty": 2.4,
+      "sources": ["achr-air"],
+      "mistakes": [
+        {
+          "answer": 172800,
+          "feedback": "You used square inches. Divide by 144."
+        },
+        {
+          "answer": 14400,
+          "feedback": "One square foot has 144 square inches, not 12."
+        }
+      ]
+    },
+    {
+      "id": "check-width",
+      "type": "numeric",
+      "skills": ["practical.climate-systems.air-flow"],
+      "prompt": "A return duct has to carry 1,050 cfm at 700 feet a minute. It is 12 inches high. How wide does it have to be, in inches?",
+      "answer": 18,
+      "unit": "inches",
+      "hints": [
+        {
+          "text": "Find the area first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,050 ÷ 700 = 1.5 square feet, or 216 square inches. 216 ÷ 12 = 18 inches.",
+      "difficulty": 2.9,
+      "sources": ["gba-speed"],
+      "mistakes": [
+        {
+          "answer": 1.5,
+          "feedback": "This is the area in square feet."
+        },
+        {
+          "answer": 0.125,
+          "feedback": "You divided square feet by inches."
+        }
+      ]
+    },
+    {
+      "id": "check-tons",
+      "type": "choice",
+      "skills": ["practical.climate-systems.air-flow"],
+      "prompt": "A unit of 4 tons moves 1,200 cfm. Its maker asks for 400 cfm for each ton. What do you find?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has 400 cfm too much.",
+          "feedback": "Work out what 4 tons need."
+        },
+        {
+          "id": "b",
+          "text": "It is just right.",
+          "feedback": "4 × 400 is more than 1,200."
+        },
+        {
+          "id": "c",
+          "text": "It is 400 cfm short."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do 4 tons need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 × 400 = 1,600 cfm. 1,600 − 1,200 = 400.",
+      "difficulty": 2.9,
+      "sources": ["achr-air"]
+    },
+    {
+      "id": "check-heat",
+      "type": "numeric",
+      "skills": ["practical.climate-systems.air-flow"],
+      "prompt": "Air comes back to a unit at 78 °F and leaves it at 58 °F. The flow is 800 cfm. How much heat does it lose, in Btu per hour? Use 1.08, and leave out the water in the air.",
+      "answer": 17280,
+      "unit": "Btu per hour",
+      "hints": [
+        {
+          "text": "First find how much the air cools down.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "78 − 58 = 20 degrees. 1.08 × 800 × 20 = 17,280 Btu per hour.",
+      "difficulty": 3.4,
+      "sources": ["gba-heat"],
+      "mistakes": [
+        {
+          "answer": 16000,
+          "feedback": "You left out the 1.08."
+        },
+        {
+          "answer": 50112,
+          "feedback": "You used 58. Use the change in temperature."
+        },
+        {
+          "answer": 67392,
+          "feedback": "You used 78. Use the change in temperature."
+        }
+      ]
+    },
+    {
+      "id": "check-round",
+      "type": "choice",
+      "skills": ["practical.climate-systems.air-flow"],
+      "prompt": "Look at the areas. A 12-inch duct is replaced by one with 6 inches. The flow should stay the same. What happens to the speed?",
+      "image": {
+        "src": "media/rounds.svg",
+        "alt": "Three round ducts from the front. 6 inches wide: 28 square inches. 8 inches: 50. 12 inches: 113."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It becomes four times as high."
+        },
+        {
+          "id": "b",
+          "text": "It becomes twice as high.",
+          "feedback": "Compare the areas, not the widths."
+        },
+        {
+          "id": "c",
+          "text": "It stays the same.",
+          "feedback": "The same air has to get through less space."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How much smaller is the area?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "113 ÷ 28 is about 4. The same air through a quarter of the area needs four times the speed. It gets loud.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-quiet",
+      "type": "choice",
+      "skills": ["practical.climate-systems.air-flow"],
+      "prompt": "A return duct carries 1,200 cfm through 1.5 square feet, and it is loud. Which change brings it down to 600 feet a minute?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a duct of 1 square foot",
+          "feedback": "Then the air would be even faster."
+        },
+        {
+          "id": "b",
+          "text": "a duct of 2 square feet"
+        },
+        {
+          "id": "c",
+          "text": "a duct of 3 square feet",
+          "feedback": "Then it would be 400 feet a minute."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Area = flow ÷ speed.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,200 ÷ 600 = 2 square feet. Now it is 800, which is above the 700 for a return.",
+      "difficulty": 3.4,
+      "sources": ["gba-speed"]
+    },
+    {
+      "id": "check-lie",
+      "type": "choice",
+      "skills": ["practical.climate-systems.refrigerant-rules"],
+      "prompt": "You clean the fins of a unit that has a new filter. Before, the high side was at 380 psi, a bit above normal. Now it is at 260, far below. What did the dirt do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It kept the refrigerant from leaking out.",
+          "feedback": "Dust on fins does not close a hole."
+        },
+        {
+          "id": "b",
+          "text": "It helped the unit, so clean less next time.",
+          "feedback": "The dirt held the heat in."
+        },
+        {
+          "id": "c",
+          "text": "It hid that refrigerant is missing."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does dirt do to the high side? What does a leak do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The dirt pushed the pressure up, and the missing refrigerant pulled it down. Now only the second fault is left, and the leak has to be found.",
+      "difficulty": 3.2,
+      "sources": ["achr-pillars"]
+    },
+    {
+      "id": "check-pressure",
+      "type": "choice",
+      "skills": ["practical.climate-systems.refrigerant-rules"],
+      "prompt": "Which setup is right for a test with nitrogen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "cylinder, regulator, relief valve, unit"
+        },
+        {
+          "id": "b",
+          "text": "cylinder, relief valve in the wall, unit",
+          "feedback": "Nothing lowers the pressure of the cylinder."
+        },
+        {
+          "id": "c",
+          "text": "cylinder, hose, unit, with the valve just a little open",
+          "feedback": "Nothing holds back 2,000 psi."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What holds back 2,000 psi? What helps if this breaks?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The regulator lowers the pressure. If it fails, the relief valve behind it lets the gas out.",
+      "difficulty": 2.7,
+      "sources": ["esco-safety", "achr-nitrogen"]
+    },
+    {
+      "id": "check-rate",
+      "type": "numeric",
+      "skills": ["practical.climate-systems.refrigerant-rules"],
+      "prompt": "The cooling of a food store holds 150 pounds. 73 days after the last filling, 9 pounds are added. How large is the leak rate, in percent a year?",
+      "answer": 30,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "What part of a year are 73 days?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9 ÷ 150 = 0.06, and 73 ÷ 365 = 0.2. 0.06 ÷ 0.2 = 0.3, or 30%. The limit is 20%, so it has to be repaired.",
+      "difficulty": 3.2,
+      "sources": ["cfr-leak", "epa-leak"],
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "This is for 73 days. Work it out for a whole year."
+        },
+        {
+          "answer": 1.2,
+          "feedback": "Divide by the part of the year. Don’t multiply."
+        },
+        {
+          "answer": 0.3,
+          "feedback": "Give it in percent."
+        }
+      ]
+    },
+    {
+      "id": "check-scale",
+      "type": "numeric",
+      "skills": ["practical.climate-systems.refrigerant-rules"],
+      "prompt": "An empty recovery cylinder weighs 26 pounds and can hold 30 pounds. You may fill it to 80 percent. At what weight on the scale do you stop, in pounds?",
+      "answer": 50,
+      "unit": "pounds",
+      "hints": [
+        {
+          "text": "The scale weighs the cylinder, too.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "80% of 30 is 24 pounds. 24 + 26 = 50 pounds.",
+      "difficulty": 2.7,
+      "sources": ["esco-cylinder"],
+      "mistakes": [
+        {
+          "answer": 24,
+          "feedback": "The scale also weighs the cylinder."
+        },
+        {
+          "answer": 56,
+          "feedback": "This is full to the top."
+        },
+        {
+          "answer": 44.8,
+          "feedback": "Take 80 percent of what it holds, not of the whole weight."
+        }
+      ]
+    },
+    {
+      "id": "check-friend",
+      "type": "choice",
+      "skills": ["practical.climate-systems.refrigerant-rules"],
+      "prompt": "A friend moves out, and wants to take the old window unit apart. “I’ll cut the pipe and let the gas out.” What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Do it outdoors, then it is fine.”",
+          "feedback": "It is against the law there, too."
+        },
+        {
+          "id": "b",
+          "text": "“Don’t. It has to be recovered.”"
+        },
+        {
+          "id": "c",
+          "text": "“Do it slowly, with gloves on.”",
+          "feedback": "It would still get into the air."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the law say about letting it out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Letting refrigerant out on purpose is against the law, and it can freeze skin. It has to be recovered with the right equipment before the unit is scrapped. Ask the place that takes old units.",
+      "difficulty": 2.7,
+      "sources": ["epa-tech", "canutec"]
+    },
+    {
+      "id": "check-torch",
+      "type": "choice",
+      "skills": ["practical.climate-systems.refrigerant-rules"],
+      "prompt": "You have found the leak at a joint. The gauge still shows 40 psi of refrigerant. A helper lights the torch. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing. 40 psi is very little.",
+          "feedback": "There must be no refrigerant in the pipe at all."
+        },
+        {
+          "id": "b",
+          "text": "He should add nitrogen first, on top of it.",
+          "feedback": "The refrigerant has to come out first."
+        },
+        {
+          "id": "c",
+          "text": "The refrigerant has to be recovered first."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is still in the pipe?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Never heat a pipe that holds refrigerant. In a flame, some kinds turn into poisonous gas, others can burn, and the hot joint can blow out.",
+      "difficulty": 3.7,
+      "sources": ["esco-safety"]
+    },
+    {
+      "id": "check-hidden-task",
+      "type": "task",
+      "skills": ["practical.climate-systems.cycle-readings", "practical.climate-systems.refrigerant-rules"],
+      "prompt": "One of the two pressures looks perfect. Find what it hides. There are no hints.",
+      "explanation": "The dirty fins push the high side up, and the missing refrigerant and the full filter pull it down. Together, it shows 340 psi, as if nothing were wrong. Clean the fins, change the filter, and measure. What is left, 85 and 260 psi, is low refrigerant. It is work for a certified technician.",
+      "difficulty": 3.2,
+      "points": 10,
+      "sources": ["achr-pillars", "lowes", "osha-3120", "epa-cert", "cfr-tech", "esco-safety"],
+      "goal": "The room is at 80 °F, and it stays warm. The numbers for this bench are:\n\n- *No fault:* 120 and 340 psi, air out at 60 °F.\n- *Dirty outdoor coil:* 135 and 460 psi, 66 °F.\n- *Full filter:* 95 and 300 psi, 52 °F.\n- *Low refrigerant:* 85 and 260 psi, 70 °F.\n\nMore than one thing is wrong. On a real unit, only a certified technician connects gauges, or a registered apprentice with one close by. There, you also cut the power of the indoor unit before you open it, lock the cut-off, and try to start the unit. Even without power, parts inside can hold a dangerous charge. Clean the fins from outside, and leave the electrical cover closed.\n\nProtect yourself, and ask for 70 °F. Measure the air, and then both pressures. Then do the outdoor unit: cut it off, look closely at it, clean the fins, and switch it on again. Measure both pressures. Next, set the thermostat to 85 °F, change the filter, and ask for 70 °F again. Measure both pressures a last time. If the numbers now fit work for a certified technician, leave the outdoor unit without power.",
+      "materials": [
+        {
+          "id": "outdoor-unit",
+          "name": "Outdoor unit",
+          "equipment": "condenser",
+          "values": {
+            "dirty-coil": 1,
+            "low-charge": 1
+          }
+        },
+        {
+          "id": "indoor-unit",
+          "name": "Indoor unit",
+          "equipment": "air-handler",
+          "values": {
+            "blocked-filter": 1
+          }
+        },
+        {
+          "id": "wall-dial",
+          "name": "Thermostat",
+          "equipment": "thermostat"
+        },
+        {
+          "id": "power-box",
+          "name": "Cut-off switch",
+          "equipment": "cut-off"
+        },
+        {
+          "id": "glasses",
+          "name": "Safety glasses",
+          "equipment": "safety-glasses"
+        },
+        {
+          "id": "gloves",
+          "name": "Gloves",
+          "equipment": "work-gloves"
+        },
+        {
+          "id": "gauges",
+          "name": "Gauge set",
+          "equipment": "gauge-set"
+        },
+        {
+          "id": "probe",
+          "name": "Air thermometer",
+          "equipment": "air-thermometer"
+        },
+        {
+          "id": "new-filter",
+          "name": "New air filter",
+          "equipment": "air-filter"
+        },
+        {
+          "id": "brush",
+          "name": "Fin brush",
+          "equipment": "coil-brush"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-measure",
+          "title": "Measure",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-glasses",
+              "instruction": "Protect your eyes.",
+              "action": "wear",
+              "target": "glasses",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-gloves",
+              "instruction": "Protect your hands.",
+              "action": "wear",
+              "target": "gloves",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-cool",
+              "instruction": "Ask for cool air.",
+              "action": "set",
+              "target": "wall-dial",
+              "check": {
+                "type": "range",
+                "property": "cool-to",
+                "min": 70,
+                "max": 70,
+                "unit": "°F"
+              },
+              "feedback": "Which temperature does the goal name?"
+            },
+            {
+              "id": "t-air",
+              "instruction": "Measure the air.",
+              "action": "measure",
+              "target": "indoor-unit",
+              "with": "probe",
+              "check": {
+                "type": "range",
+                "property": "air-out",
+                "min": 68,
+                "max": 68,
+                "unit": "°F"
+              },
+              "feedback": "The unit has to run while you measure."
+            },
+            {
+              "id": "t-gauges",
+              "instruction": "Measure both pressures.",
+              "action": "measure",
+              "target": "outdoor-unit",
+              "with": "gauges",
+              "check": {
+                "type": "range",
+                "property": "low-side",
+                "min": 75,
+                "max": 75,
+                "unit": "psi"
+              },
+              "feedback": "The unit has to run while you measure."
+            }
+          ]
+        },
+        {
+          "id": "t-out",
+          "title": "Outdoors",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-off",
+              "instruction": "Make the outdoor unit safe.",
+              "action": "switch-off",
+              "target": "power-box",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-still",
+              "instruction": "Check that it is safe.",
+              "action": "inspect",
+              "target": "outdoor-unit",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-brush",
+              "instruction": "Clean the fins.",
+              "action": "use",
+              "target": "outdoor-unit",
+              "with": "brush",
+              "check": {
+                "type": "equals",
+                "property": "dirty-coil",
+                "value": 0
+              },
+              "feedback": "Something still keeps the heat from getting out."
+            },
+            {
+              "id": "t-on",
+              "instruction": "Let the unit run again.",
+              "action": "switch-on",
+              "target": "power-box",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-again",
+              "instruction": "Measure both pressures again.",
+              "action": "measure",
+              "target": "outdoor-unit",
+              "with": "gauges",
+              "check": {
+                "type": "range",
+                "property": "low-side",
+                "min": 60,
+                "max": 60,
+                "unit": "psi"
+              },
+              "feedback": "Are the fins clean, and does the unit run?"
+            }
+          ]
+        },
+        {
+          "id": "t-in",
+          "title": "Indoors",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-stop",
+              "instruction": "Stop the indoor fan.",
+              "action": "set",
+              "target": "wall-dial",
+              "check": {
+                "type": "range",
+                "property": "cool-to",
+                "min": 85,
+                "max": 85,
+                "unit": "°F"
+              },
+              "feedback": "Which temperature does the goal name?"
+            },
+            {
+              "id": "t-filter",
+              "instruction": "Change the filter.",
+              "action": "place",
+              "target": "new-filter",
+              "to": "indoor-unit",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-start",
+              "instruction": "Ask for cool air again.",
+              "action": "set",
+              "target": "wall-dial",
+              "check": {
+                "type": "range",
+                "property": "cool-to",
+                "min": 70,
+                "max": 70,
+                "unit": "°F"
+              },
+              "feedback": "Which temperature does the goal name?"
+            },
+            {
+              "id": "t-last",
+              "instruction": "Measure both pressures a last time.",
+              "action": "measure",
+              "target": "outdoor-unit",
+              "with": "gauges",
+              "check": {
+                "type": "range",
+                "property": "low-side",
+                "min": 85,
+                "max": 85,
+                "unit": "psi"
+              },
+              "feedback": "Is the new filter in, and does the unit run?"
+            }
+          ]
+        },
+        {
+          "id": "t-leave",
+          "title": "Leave it for the technician",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-leave-off",
+              "instruction": "Leave the outdoor unit as the numbers ask for.",
+              "action": "switch-off",
+              "target": "power-box",
+              "check": {
+                "type": "done"
+              }
+            }
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "id": "no-glasses",
+          "name": "Connecting gauges without safety glasses",
+          "severity": "danger",
+          "teaching": "Refrigerant can spray out of a hose. Put on your safety glasses first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-glasses",
+            "before": "t-gauges"
+          },
+          "sources": ["esco-safety", "canutec"]
+        },
+        {
+          "id": "no-gloves",
+          "name": "Connecting gauges without gloves",
+          "severity": "danger",
+          "teaching": "Refrigerant that sprays out can freeze skin. On a real unit, wear gloves that are made for this. On this bench, put on the pair at the gear wall.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-gloves",
+            "before": "t-gauges"
+          },
+          "sources": ["esco-safety", "canutec"]
+        },
+        {
+          "id": "no-glasses-brush",
+          "name": "Brushing the fins without safety glasses",
+          "severity": "danger",
+          "teaching": "Dust and bits of leaves fly out of the fins. Put on your safety glasses first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-glasses",
+            "before": "t-brush"
+          },
+          "sources": ["lowes"]
+        },
+        {
+          "id": "no-gloves-brush",
+          "name": "Brushing the fins without gloves",
+          "severity": "danger",
+          "teaching": "The fins have sharp edges. Put on your gloves first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-gloves",
+            "before": "t-brush"
+          },
+          "sources": ["lowes"]
+        },
+        {
+          "id": "power-on",
+          "name": "Cleaning the outdoor unit with the power on",
+          "severity": "danger",
+          "teaching": "The fan can start by itself, and there are 240 volts inside. Switch off the cut-off first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-off",
+            "before": "t-brush"
+          },
+          "sources": ["lowes", "handyman", "osha-3120"]
+        },
+        {
+          "id": "not-checked",
+          "name": "Cleaning before you know that it stands still",
+          "severity": "danger",
+          "teaching": "Look first if the fan has stopped. Only then may a hand come near.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-still",
+            "before": "t-brush"
+          },
+          "sources": ["osha-3120"]
+        },
+        {
+          "id": "fan-runs",
+          "name": "Opening the filter slot while the fan runs",
+          "severity": "caution",
+          "teaching": "The indoor fan pulls in dust and loose things. Stop it at the thermostat first. On a real unit, cut its power as well.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-stop",
+            "before": "t-filter"
+          },
+          "sources": ["handyman"]
+        }
+      ]
+    },
+    {
+      "id": "check-model-task",
+      "type": "task",
+      "skills": ["practical.climate-systems.cycle-readings"],
+      "prompt": "Show where you would measure, with no hints.",
+      "explanation": "Superheat is measured on the pipe that brings the gas to the compressor. Subcooling is measured on the pipe that brings the liquid back to the valve.",
+      "difficulty": 2.9,
+      "points": 3,
+      "sources": ["ferguson", "psu"],
+      "goal": "Set the view of the cooling system to transparent. Then look closely at two pipes: first at the one on which you measure the superheat, and last at the one on which you measure the subcooling.",
+      "materials": [
+        {
+          "id": "show",
+          "name": "Cooling system",
+          "equipment": "study-model",
+          "model": "cooling-loop"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-pipes",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "p-view",
+              "instruction": "Set the view to transparent.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings."
+            },
+            {
+              "id": "p-wide",
+              "instruction": "Look closely at the pipe for the superheat.",
+              "action": "inspect",
+              "target": "show-wide-pipe",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which pipe brings the gas to the compressor?",
+              "find": true
+            },
+            {
+              "id": "p-thin",
+              "instruction": "Look closely at the pipe for the subcooling.",
+              "action": "inspect",
+              "target": "show-thin-pipe",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which pipe brings the liquid back to the valve?",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

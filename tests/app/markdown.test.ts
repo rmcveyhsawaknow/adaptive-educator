@@ -14,6 +14,10 @@ describe('inline text', () => {
     ['3 * 4 * 5', [text('3 * 4 * 5')]],
     ['`a*b*`', [{ type: 'code', text: 'a*b*' }]],
     ['is $\\frac{1}{4}$ of', [text('is '), { type: 'math', text: '\\frac{1}{4}' }, text(' of')]],
+    ['is 1$\\frac{1}{2}$ m', [text('is '), { type: 'math', text: '1\\frac{1}{2}' }, text(' m')]],
+    ['12$\\frac{1}{2}$', [{ type: 'math', text: '12\\frac{1}{2}' }]],
+    ['take 2 $\\frac{1}{2}$', [text('take 2 '), { type: 'math', text: '\\frac{1}{2}' }]],
+    ['2$x$', [text('2'), { type: 'math', text: 'x' }]],
     ['$a*b*c$', [{ type: 'math', text: 'a*b*c' }]],
     ['costs \\$5 or \\$6', [text('costs $5 or $6')]],
     ['\\*not\\*', [text('*not*')]],
@@ -40,4 +44,28 @@ it('reads paragraphs, lists, headings and quotes', () => {
     { type: 'list', ordered: true, items: [[text('a')], [text('b')]] },
     { type: 'quote', children: [text('said')] },
   ])
+})
+
+describe('lists with empty lines between their items', () => {
+  const list = (ordered: boolean, ...items: string[]) => ({
+    type: 'list',
+    ordered,
+    items: items.map((item) => [text(item)]),
+  })
+  it.each<[string, unknown[]]>([
+    ['1. a\n\n2. b\n\n3. c', [list(true, 'a', 'b', 'c')]],
+    ['- a\n\n- b', [list(false, 'a', 'b')]],
+    ['1. a\n\n- b', [list(true, 'a'), list(false, 'b')]],
+    [
+      '1. a\n\nWait.\n\n2. b\n3. c',
+      [
+        list(true, 'a'),
+        { type: 'paragraph', children: [text('Wait.')] },
+        { ...list(true, 'b', 'c'), start: 2 },
+      ],
+    ],
+    ['1970. a', [{ type: 'paragraph', children: [text('1970. a')] }]],
+  ])('%j', (source, expected) => {
+    expect(parseMarkdown(source)).toEqual(expected)
+  })
 })

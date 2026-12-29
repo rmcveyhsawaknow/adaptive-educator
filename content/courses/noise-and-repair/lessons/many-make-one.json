@@ -1,0 +1,310 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "many-make-one",
+  "title": "Many poor qubits make a good one",
+  "summary": "Explain when more qubits lower the error, and what this costs.",
+  "skills": ["science.quantum.correct-errors"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-vote",
+        "type": "choice",
+        "skills": ["science.quantum.correct-errors"],
+        "prompt": "What do the checks of the code tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "which qubit has flipped, but not the state"
+          },
+          {
+            "id": "b",
+            "text": "the state, but not which qubit has flipped",
+            "feedback": "If they told you the state, the mix would be gone."
+          },
+          {
+            "id": "c",
+            "text": "both the state and the flipped qubit",
+            "feedback": "They only ask if two qubits are equal."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do they ask?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The question “are these two equal?” says nothing about 0 or 1.",
+        "difficulty": 3.0,
+        "sources": ["repetition"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Rain and wind",
+      "body": "An umbrella protects you from rain, but not from wind. In a storm, a large umbrella is even worse than none. What is the wind for a qubit?"
+    },
+    {
+      "id": "phase",
+      "type": "text",
+      "title": "The other error",
+      "body": "The code with 000 and 111 repairs flips. But the *phase* can flip, too, as if a Z gate had struck. The checks do not notice this. It gets even worse: there are now three qubits, and a phase flip on any one of them spoils the shared state.",
+      "sources": ["repetition"]
+    },
+    {
+      "id": "both",
+      "type": "text",
+      "title": "Protect both",
+      "body": "What to do? Put an H gate on each qubit before the noise and after it. H swaps the roles of digit and phase. Now the code repairs phase flips, but no longer digits. For both, you need a code within a code. The first one, the **Shor code**, uses 9 qubits: three groups of three. It repairs any error on any one of them.",
+      "sources": ["repetition", "nine-qubits"]
+    },
+    {
+      "id": "threshold",
+      "type": "text",
+      "title": "Help or harm?",
+      "body": "A real code has to be checked again and again, and the checks make errors as well. So do more qubits help or harm? It depends:\n\n- If each part is *worse* than a certain limit, more qubits bring in more errors than they repair.\n- If each part is *better* than this limit, each larger code lowers the error by a factor.\n\nThis limit is called the **threshold**.",
+      "sources": ["below-threshold"]
+    },
+    {
+      "id": "google",
+      "type": "text",
+      "title": "Below the threshold",
+      "body": "In 2024, a team at Google showed this with a code on a flat grid, the **surface code**. They made it larger in steps, up to 101 qubits. With each step, the error went down by a factor of about 2.1. The protected qubit held its state more than twice as long as the best single qubit in it.",
+      "sources": ["below-threshold"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A code makes 0.6% errors in each round. Each step to a larger code halves this. What is the error after two steps?",
+      "work": ["One step: 0.6% ÷ 2 = 0.3%.", "Two steps: 0.3% ÷ 2 = 0.15%."],
+      "answer": "0.15%. Ten steps would divide it by more than 1,000. This is why the threshold matters so much.",
+      "sources": ["below-threshold"]
+    },
+    {
+      "id": "try-steps",
+      "type": "check",
+      "title": "Larger codes",
+      "item": {
+        "id": "steps-factor",
+        "type": "numeric",
+        "skills": ["science.quantum.correct-errors"],
+        "prompt": "A team measures its code in two sizes. The small one makes 1.2% errors in each round, and the next size makes 0.4%. If this goes on, what will the size after that make, in percent?",
+        "answer": 0.13,
+        "tolerance": 0.005,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "By which factor did the error fall?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1.2 ÷ 0.4 = 3, so each step divides the error by 3. And 0.4 ÷ 3 is about 0.13.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": -0.4,
+            "feedback": "An error can’t be below zero. It is divided in each step."
+          },
+          {
+            "answer": 0.2,
+            "feedback": "It does not halve. By which factor did it fall from 1.2 to 0.4?"
+          },
+          {
+            "answer": 0,
+            "feedback": "It is divided in each step, so it never reaches zero."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "steps-easy",
+          "type": "choice",
+          "skills": ["science.quantum.correct-errors"],
+          "prompt": "The parts are better than the threshold. What happens if you use a larger code?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing: only the parts matter.",
+              "feedback": "The size matters, too."
+            },
+            {
+              "id": "b",
+              "text": "The protected state holds longer."
+            },
+            {
+              "id": "c",
+              "text": "More qubits always bring more errors.",
+              "feedback": "This is right if the parts are worse than the threshold."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What did the team see with each step?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Below the threshold, each step to a larger code lowers the error.",
+          "difficulty": 3.0,
+          "sources": ["below-threshold"]
+        },
+        {
+          "id": "steps-hard",
+          "type": "choice",
+          "skills": ["science.quantum.correct-errors"],
+          "prompt": "A startup has qubits that are worse than the threshold. It plans to solve this with ten times as many of them. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes things worse. Better qubits come first."
+            },
+            {
+              "id": "b",
+              "text": "It works, but it needs even more than ten times.",
+              "feedback": "Above the threshold, each step raises the error."
+            },
+            {
+              "id": "c",
+              "text": "It works, because the vote gets clearer.",
+              "feedback": "The checks bring in more errors than the vote can repair."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "On which side of the threshold are the qubits?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Above the threshold, a larger code brings in more errors than it repairs. The qubits themselves have to get better.",
+          "difficulty": 4.0,
+          "sources": ["below-threshold"]
+        }
+      ]
+    },
+    {
+      "id": "try-phase",
+      "type": "check",
+      "title": "Digit and phase",
+      "item": {
+        "id": "phase-code",
+        "type": "choice",
+        "skills": ["science.quantum.correct-errors"],
+        "prompt": "You use the code with 000 and 111. The noise on your machine is only *phase* flips. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "All errors are repaired, as with flips.",
+            "feedback": "The checks do not see a phase."
+          },
+          {
+            "id": "b",
+            "text": "The code changes nothing.",
+            "feedback": "Now three qubits can be hit in place of one."
+          },
+          {
+            "id": "c",
+            "text": "The state is lost more often."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many places are there for a phase flip now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The checks notice nothing. And a phase flip on any one of the three spoils the shared state.",
+        "difficulty": 3.5,
+        "sources": ["repetition"]
+      },
+      "others": [
+        {
+          "id": "phase-easy",
+          "type": "choice",
+          "skills": ["science.quantum.correct-errors"],
+          "prompt": "Which gates make the code repair phase flips in place of digit flips?",
+          "options": [
+            {
+              "id": "a",
+              "text": "H gates before and after the noise"
+            },
+            {
+              "id": "b",
+              "text": "X gates before and after the noise",
+              "feedback": "X swaps 0 and 1. The phase stays unprotected."
+            },
+            {
+              "id": "c",
+              "text": "no gates, but five qubits",
+              "feedback": "More qubits do not help against the wrong kind of error."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which gate turns a digit into a phase?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "H swaps the roles of digit and phase.",
+          "difficulty": 3.0,
+          "sources": ["repetition"]
+        },
+        {
+          "id": "phase-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.correct-errors"],
+          "prompt": "Each of the three qubits has a phase flip with a chance of 10%. One flip or three flips spoil the state, but two cancel. How often is the state spoiled, in percent?",
+          "answer": 24.4,
+          "tolerance": 0.04,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Add the chance for exactly one flip and the chance for three.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One flip: 3 · 0.1 · 0.9 · 0.9 = 0.243. Three flips: 0.001. Together 0.244.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 27.1,
+              "feedback": "This is the chance of at least one flip. Two flips cancel."
+            },
+            {
+              "answer": 30,
+              "feedback": "You added the three chances. Look at the cases one by one."
+            },
+            {
+              "answer": 2.8,
+              "feedback": "This is the rule for digit flips."
+            },
+            {
+              "answer": 24.3,
+              "feedback": "Add the case with three flips."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "More is better?",
+      "body": "A newspaper writes: “New chip has 1,000 qubits, so it is ten times better than the one with 100.” Which question must it answer first?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now the lab: you watch a state fade, and protect it with three qubits."
+    }
+  ]
+}

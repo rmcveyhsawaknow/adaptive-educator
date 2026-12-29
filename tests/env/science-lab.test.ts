@@ -389,7 +389,7 @@ describe('setting out', () => {
     expect(world.station).toBe('discovery-table')
     expect(world.reachable.map(({ id }) => id)).toEqual(['model', 'mystery'])
     run(world, 'travel:work-table', 'pick-up:fox', 'travel:discovery-table', 'travel:work-table')
-    expect(run(world, 'receive:fewer').message).toBe('The fox is on the fewer.')
+    expect(run(world, 'receive:fewer').message).toBe('The card “fox” is on the fewer.')
     const names = (await boxes(world)).map(({ name }) => name)
     expect(names.filter((name) => name === 'plain-box')).toHaveLength(1)
     const without = createWorld({ bay: 'discovery-table', materials: [material('model', 'food-web')] })

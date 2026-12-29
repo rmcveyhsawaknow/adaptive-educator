@@ -1,0 +1,323 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "backflow-pump",
+  "name": "Backflow preventer and booster pump",
+  "kind": "machine",
+  "summary": "The water comes from the street on the left. The backflow preventer lets it into the building, but never back. Then a pump lifts it to the upper floors. Cut it open to see the valves.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the pipes, the valves and the pump"
+  },
+  "groups": [
+    {
+      "id": "guard",
+      "name": "What stops the way back"
+    },
+    {
+      "id": "lift",
+      "name": "What lifts the water"
+    },
+    {
+      "id": "check",
+      "name": "For the tester"
+    },
+    {
+      "id": "rest",
+      "name": "The rest"
+    }
+  ],
+  "parts": [
+    {
+      "id": "street-pipe",
+      "name": "Pipe from the street",
+      "about": "It brings drinking water under pressure.",
+      "layer": "shell",
+      "group": "rest"
+    },
+    {
+      "id": "valve-one",
+      "name": "First shutoff valve",
+      "about": "A person closes it with the lever, for a test or a repair.",
+      "layer": "shell",
+      "group": "check",
+      "sources": ["wiki-rpz"]
+    },
+    {
+      "id": "housing",
+      "name": "Housing",
+      "about": "It holds both check valves. The room between them is called the zone.",
+      "layer": "shell",
+      "group": "guard",
+      "sources": ["epa"]
+    },
+    {
+      "id": "check-one",
+      "name": "First check valve",
+      "about": "Water pushes its disc open to the right. A spring closes it again. Water that wants to go left presses it shut.",
+      "layer": "inside",
+      "group": "guard",
+      "cut": true,
+      "sources": ["epa", "usc"]
+    },
+    {
+      "id": "check-two",
+      "name": "Second check valve",
+      "about": "It works like the first one. It is the first door that water from the building has to get past.",
+      "layer": "inside",
+      "group": "guard",
+      "cut": true,
+      "sources": ["epa", "usc"]
+    },
+    {
+      "id": "relief",
+      "name": "Relief valve",
+      "about": "It opens downward and lets the zone run empty. Never plug its opening. Water that comes out here is a message.",
+      "layer": "inside",
+      "group": "guard",
+      "cut": true,
+      "sources": ["epa", "usc"]
+    },
+    {
+      "id": "diaphragm",
+      "name": "Rubber diaphragm",
+      "about": "The pressure of the street pushes on it from below and holds the relief valve shut. The pressure in the zone pushes the other way.",
+      "layer": "inside",
+      "group": "guard",
+      "cut": true,
+      "sources": ["patent"]
+    },
+    {
+      "id": "sensing-line",
+      "name": "Thin pipe",
+      "about": "It brings the pressure of the street to the underside of the diaphragm.",
+      "layer": "shell",
+      "group": "guard",
+      "sources": ["patent"]
+    },
+    {
+      "id": "gauges",
+      "name": "Gauges",
+      "about": "They show the pressure before, between and behind the two check valves. They go from 0 to 100 psi.",
+      "layer": "outside",
+      "group": "check"
+    },
+    {
+      "id": "test-taps",
+      "name": "Four small taps",
+      "about": "A tester connects a gauge here to see whether each valve closes.",
+      "layer": "outside",
+      "group": "check",
+      "sources": ["wiki-rpz", "usc"]
+    },
+    {
+      "id": "valve-two",
+      "name": "Second shutoff valve",
+      "about": "Closed together with the first one, it cuts the backflow preventer off from both sides.",
+      "layer": "shell",
+      "group": "check",
+      "sources": ["wiki-rpz"]
+    },
+    {
+      "id": "join-pipe",
+      "name": "Pipe to the pump",
+      "about": "It leads into the middle of the wheel.",
+      "layer": "shell",
+      "group": "lift",
+      "sources": ["ifas"]
+    },
+    {
+      "id": "impeller",
+      "name": "Wheel of the pump",
+      "about": "Also called the impeller. Its curved blades make the water fast and throw it outward.",
+      "layer": "inside",
+      "group": "lift",
+      "cut": true,
+      "sources": ["ksb", "ifas"]
+    },
+    {
+      "id": "pump-case",
+      "name": "Pump housing",
+      "about": "The fast water slows down here, and its pressure goes up.",
+      "layer": "shell",
+      "group": "lift",
+      "sources": ["ksb"]
+    },
+    {
+      "id": "motor",
+      "name": "Electric motor",
+      "about": "It turns the wheel.",
+      "layer": "outside",
+      "group": "lift"
+    },
+    {
+      "id": "riser",
+      "name": "Pipe to the upper floors",
+      "about": "The water in it has weight. When the pump stops, this weight presses back.",
+      "layer": "shell",
+      "group": "lift",
+      "sources": ["epa"]
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "about": "Balls show where the water goes. Blue water has not passed the second check valve yet. Green water belongs to the building.",
+      "layer": "inside",
+      "group": "rest",
+      "cut": true
+    },
+    {
+      "id": "grit",
+      "name": "Grit",
+      "about": "A small stone that got stuck in the second check valve.",
+      "layer": "inside",
+      "group": "rest"
+    },
+    {
+      "id": "drain",
+      "name": "Drain in the floor",
+      "about": "It takes the water of the relief valve. There is air between them, so no dirty water can climb back.",
+      "layer": "outside",
+      "group": "guard",
+      "sources": ["usc"]
+    },
+    {
+      "id": "stand",
+      "name": "Feet and base",
+      "about": "They carry the pipes, the pump and the motor.",
+      "layer": "outside",
+      "group": "rest"
+    }
+  ],
+  "steps": [
+    {
+      "id": "flow",
+      "name": "Water flows into the building",
+      "body": "Both check valves are open. Each one costs some pressure, so the zone has less than the street. That is why the relief valve stays shut.",
+      "parts": ["check-one", "check-two", "relief", "gauges", "water"],
+      "at": 0.08,
+      "sources": ["epa", "usc"]
+    },
+    {
+      "id": "pump",
+      "name": "The pump lifts the water",
+      "body": "The water goes into the middle of the wheel. The blades throw it outward. In the housing it slows down, and its pressure goes up. Then it can climb.",
+      "parts": ["impeller", "pump-case", "motor", "riser", "water"],
+      "at": 0.18,
+      "sources": ["ksb", "ifas"]
+    },
+    {
+      "id": "rest",
+      "name": "Nobody uses water",
+      "body": "The pump stands still. The springs have closed both check valves. The zone still has less pressure than the street.",
+      "parts": ["check-one", "check-two", "gauges", "water"],
+      "at": 0.36,
+      "sources": ["epa", "usc"]
+    },
+    {
+      "id": "burst",
+      "name": "A pipe in the street breaks",
+      "body": "The street has lost its pressure. Now nothing holds the relief valve shut. It opens, the zone runs empty, and air stands between the street and the building.",
+      "parts": ["relief", "diaphragm", "check-one", "check-two", "gauges", "drain", "water"],
+      "at": 0.62,
+      "sources": ["epa", "usc"]
+    },
+    {
+      "id": "leak",
+      "name": "Grit in the second valve",
+      "body": "The water in the building has more pressure than the street, and the second valve does not close. Water leaks into the zone. The relief valve lets it out before it can reach the street.",
+      "parts": ["grit", "check-one", "check-two", "relief", "diaphragm", "water", "gauges", "drain"],
+      "at": 0.86,
+      "sources": ["epa", "usc"]
+    }
+  ],
+  "speed": {
+    "from": 0.03,
+    "to": 0.03
+  },
+  "facts": [
+    {
+      "text": "The zone always has at least 2 psi less than the street. When the difference gets too small, the relief valve opens.",
+      "sources": ["epa"]
+    },
+    {
+      "text": "A backflow preventer like this costs 10 to 20 psi of pressure. So the pump has to make up for it.",
+      "sources": ["epa"]
+    }
+  ],
+  "simplifies": [
+    "Water is not made of balls that you can see. Real water fills all of the pipe, and it has the same color everywhere.",
+    "The numbers on the gauges are examples. A real one has no fixed gauges. The tester brings them.",
+    "In some preventers, the street presses on the diaphragm from above.",
+    "A spring that helps to open the relief valve is not shown.",
+    "The valves open further here than in a real one, so that you can see it.",
+    "In many buildings, the pump stands far from the backflow preventer. Here, both stand close together.",
+    "A real pump housing gets wider on its way to the outlet. This one is round.",
+    "The seals of the shaft, the cables and the controls of the pump are missing.",
+    "Real ones come in many forms. In some, the check valves stand at a slant or hang from a hinge."
+  ],
+  "sources": [
+    {
+      "id": "epa",
+      "title": "Cross-Connection Control Manual",
+      "publisher": "US Environmental Protection Agency",
+      "url": "https://19january2021snapshot.epa.gov/sites/static/files/2015-09/documents/epa816r03002_0.pdf",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "always kept at least two pounds less than the supply pressure",
+        "Under no circumstances should plugging of the relief port be permitted",
+        "should always be indicated by a discharge of water from the relief port"
+      ]
+    },
+    {
+      "id": "usc",
+      "title": "Introduction to Cross-Connection Control",
+      "publisher": "University of Southern California, Foundation for Cross-Connection Control and Hydraulic Research",
+      "url": "https://fccchr.usc.edu/introduction.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["two independently acting approved check valves"]
+    },
+    {
+      "id": "wiki-rpz",
+      "title": "Reduced pressure zone device",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Reduced_pressure_zone_device",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Four test cocks are installed to allow an inspector to verify proper operation"]
+    },
+    {
+      "id": "patent",
+      "title": "US Patent 4,190,071: Backflow prevention devices",
+      "publisher": "Google Patents",
+      "url": "https://patents.google.com/patent/US4190071",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["a diaphragm operated pressure differential relief valve"]
+    },
+    {
+      "id": "ifas",
+      "title": "Pumps for Florida Irrigation and Drainage Systems (WI001)",
+      "publisher": "University of Florida, IFAS Extension",
+      "url": "https://ask.ifas.ufl.edu/publication/WI001",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["thrown radially outward into the pump casing"]
+    },
+    {
+      "id": "ksb",
+      "title": "How a centrifugal pump actually works",
+      "publisher": "KSB",
+      "url": "https://ksb.com/en-ca/software-and-know-how/know-how/ksb-canada-blog/how-a-centrifugal-pump-actually-works",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "increasing the velocity of the fluid leaving the impeller",
+        "Then most of this energy is converted to pressure energy in the pump volute or diffuser."
+      ]
+    }
+  ]
+}
