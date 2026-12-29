@@ -6,22 +6,22 @@ Department of education: [Maine Department of Education](https://www.maine.gov/d
 
 ## What our courses cover
 
-The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 143 evaluated courses, drafts included, as if they were published.
+The first number counts codes that are fully covered, the second counts codes that are partly covered. What is left was not checked or is not taught. "Today" counts the 137 published courses. "With all courses" counts the 181 evaluated courses, drafts included, as if they were published.
 
 | Subject        | Grades | Today          | With all courses |
 | -------------- | ------ | -------------- | ---------------- |
-| Math           | K-2    | 21 + 43 of 78  | 21 + 43 of 78    |
-| Math           | 3-5    | 61 + 52 of 114 | 61 + 52 of 114   |
-| Math           | 6-8    | 72 + 54 of 126 | 72 + 54 of 126   |
-| Math           | 9-12   | 22 + 78 of 197 | 22 + 78 of 197   |
-| English        | K-2    | 26 + 52 of 186 | 26 + 52 of 186   |
-| English        | 3-5    | 26 + 89 of 191 | 26 + 89 of 191   |
-| English        | 6-8    | 13 + 37 of 68  | 13 + 37 of 68    |
-| English        | 9-12   | 5 + 21 of 55   | 7 + 24 of 55     |
-| Science        | K-2    | 0 + 9 of 33    | 0 + 9 of 33      |
+| Math           | K-2    | 21 + 43 of 78  | 25 + 51 of 78    |
+| Math           | 3-5    | 61 + 52 of 114 | 61 + 53 of 114   |
+| Math           | 6-8    | 72 + 54 of 126 | 75 + 51 of 126   |
+| Math           | 9-12   | 22 + 78 of 197 | 44 + 113 of 197  |
+| English        | K-2    | 26 + 53 of 186 | 36 + 71 of 186   |
+| English        | 3-5    | 26 + 89 of 191 | 39 + 133 of 191  |
+| English        | 6-8    | 13 + 37 of 68  | 13 + 38 of 68    |
+| English        | 9-12   | 5 + 22 of 55   | 12 + 26 of 55    |
+| Science        | K-2    | 0 + 9 of 33    | 7 + 19 of 33     |
 | Science        | 3-5    | 24 + 21 of 45  | 24 + 21 of 45    |
 | Science        | 6-8    | 21 + 34 of 59  | 28 + 31 of 59    |
-| Science        | 9-12   | 10 + 38 of 71  | 10 + 39 of 71    |
+| Science        | 9-12   | 10 + 38 of 71  | 15 + 38 of 71    |
 | Social studies | 6-8    | 0 + 4 of 4     | 0 + 4 of 4       |
 
 Not compared: Arts, Computing and Career and technical education. No course was compared with a test of Maine itself.
