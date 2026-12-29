@@ -5,7 +5,7 @@ _Order last checked on December 28, 2026._
 ## Now
 
 - **Finish the planned courses** for kindergarten to grade 12 and the trades. The courses for grades K-2 are not written yet ([#500](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/500)). New courses about a physical thing come with a 3D study model that can be cut open.
-- **Prepare the first release**: accessibility, performance, content review and playtests ([#79](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/79)).
+- **Improve the first release**, which is [live as a preview](https://rmcveyhsawaknow.github.io/adaptive-educator/) with the courses that passed their review: accessibility, performance, content review and playtests ([#79](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/79)).
 
 ## Next
 
