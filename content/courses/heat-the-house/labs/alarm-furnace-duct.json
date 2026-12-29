@@ -13,7 +13,7 @@
     "practical.heating.ducts"
   ],
   "difficulty": 1.7,
-  "goal": "You help in a house where nobody has slept well. The large model on its own stand is there to be looked at.\n\n1. *The alarm.* A box on the wall makes noise. Look at it, and do what is right. Look at the front door to see where you are. When you may go back in, test the alarm.\n2. *Look.* Cut the large model open. Set the step in which the big fan runs. Then look closely at the part where a crack would let fumes into the air of the rooms.\n3. *The furnace.* The helpers found the cause: somebody had run a generator in the garage. It is gone, and a technician has found no fault in the vent or the metal of the furnace. The house is cold, so you may switch the furnace on and watch its start. Find the step at which it stops. Then write on the card who does the repair, and leave the furnace off.\n4. *The duct.* It sags, and it loses warm air. Put both right.\n\nThis workshop leaves some things out. In a real house:\n\n- An alarm does not sound at once when there is only a little gas. So never wait for it when you feel ill.\n- You count the people outside, and help those who cannot walk.\n- A furnace tries to start a few times before it stops for good.\n- The outside of the vent has to be looked at from the ground. Nobody climbs on a roof for this without training.\n- A duct is fastened with screws before it is sealed. You wear gloves, because its edges are sharp.\n- After ducts are sealed, a trained person checks that the fumes still leave through the vent.\n- The code of your state says how a duct is hung, and who may work on a furnace.",
+  "goal": "You help in a house where nobody has slept well. The large model on its own stand is there to be looked at.\n\n1. *The alarm.* A box on the wall makes noise. Look at it, and do what is right. Look at the front door to see where you are. When you may go back in, test the alarm.\n2. *Look.* Cut the large model open. Set the step in which the big fan runs. Then look closely at the part that has fumes on its inside, while the big fan blows the air of the rooms around its outside.\n3. *The furnace.* The helpers found the cause: somebody had run a generator in the garage. It is gone. A technician has also checked the vent and the metal of the furnace, found no fault, and says that it may run. Nobody has asked it for heat yet. The house is cold, so switch the furnace on and watch its start. Find the step at which it stops. Then write on the card who does the repair, and leave the furnace off.\n4. *The duct.* It sags, and it loses warm air. Put both right. The owner wants tape on the seam, and no paste.\n\nThis workshop leaves some things out. In a real house:\n\n- An alarm does not sound at once when there is only a little gas. So never wait for it when you feel ill.\n- You count the people outside, and help those who cannot walk.\n- A furnace tries to start a few times before it stops for good.\n- The outside of the vent has to be looked at from the ground. Nobody climbs on a roof for this without training.\n- A duct is fastened with screws before it is sealed. You wear gloves, because its edges are sharp.\n- After ducts are sealed, a trained person checks that the fumes still leave through the vent.\n- Old ducts can have asbestos on them. Nobody touches such a wrap before it was tested.\n- The code of your state says how a duct is hung, and who may work on a furnace.",
   "materials": [
     {
       "id": "model",
@@ -96,7 +96,7 @@
             "value": true
           },
           "hint": "Look closely at the front door.",
-          "feedback": "You are not in the fresh air."
+          "feedback": "Nobody looked at the door while you were outside."
         },
         {
           "id": "in",
@@ -159,13 +159,13 @@
         },
         {
           "id": "find-wall",
-          "instruction": "Look closely at the part where a crack would let fumes into the air of the rooms.",
+          "instruction": "Look closely at the part that has fumes on its inside, and the moving air of the rooms on its outside.",
           "action": "inspect",
           "target": "model-heat-tube",
           "check": {
             "type": "done"
           },
-          "hint": "Red dots are on its inside, and orange dots are on its outside.",
+          "hint": "Follow the red dots, and see where the orange dots pass them.",
           "feedback": "Which part has fumes on one side, and house air on the other?",
           "find": true
         }
@@ -279,7 +279,7 @@
         },
         {
           "id": "seal",
-          "instruction": "Close the seam with a tape that lasts.",
+          "instruction": "Close the seam with a tape that lasts. The owner wants no paste.",
           "action": "set",
           "target": "duct",
           "check": {
@@ -288,7 +288,7 @@
             "value": "foil-tape"
           },
           "hint": "Heat dries out the glue of one of them.",
-          "feedback": "This was not what lasts here, or not what the owner wants.",
+          "feedback": "The seam needs a tape that lasts in the heat. Paste lasts, too, but this owner wants tape.",
           "stays": true
         },
         {

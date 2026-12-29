@@ -56,15 +56,17 @@ export const tubeLine = (steps: number): Spot[] => {
   return line
 }
 const through: Spot[] = [...tubeLine(6), [VENT.x, VENT.y, 0], [VENT.x, VENT.top + 2, 0]]
+/** Cool air goes through the fan and up to the first row of the tube. Above it, the air is warm. */
+const BLOWN: Spot[] = [[38, FAN.y, 0], [FAN.x + 0.5, FAN.y, 0], [19.5, SHELF.y, 0], [19, TUBE.rows[0], 0]] // prettier-ignore
 export const WAYS = {
   draft: [[0.9, TUBE.rows[0], 0], ...through], // prettier-ignore
   fumes: through,
   gas: [[-7, 29, 0], [2.6, 29, 0], [2.6, 24, 0]], // prettier-ignore
-  cool: [[38, FAN.y, 0], [FAN.x, FAN.y, 0]], // prettier-ignore
-  warm: [[17.5, 12, 0], [19.5, SHELF.y, 0], [18.5, 26, 0], [21, 40, 0], [21, 57, 0]], // prettier-ignore
-  'warm-too': [[19.4, SHELF.y + 1, 0], [15, 24, 0], [13, 30, 0], [13.5, 57, 0]], // prettier-ignore
-  'thin-cool': [[38, FAN.y, 0], [FAN.x, FAN.y, 0]], // prettier-ignore
-  thin: [[17.5, 12, 0], [19.5, SHELF.y, 0], [17, 30, 0], [17.5, 57, 0]], // prettier-ignore
+  cool: BLOWN,
+  warm: [[19, 25, 0], [19.5, 29, 0], [21, 40, 0], [21, 57, 0]], // prettier-ignore
+  'warm-too': [[17.5, 25, 0], [14, 30, 0], [13.5, 57, 0]], // prettier-ignore
+  'thin-cool': BLOWN,
+  thin: [[18.5, 25, 0], [17.5, 30, 0], [17.5, 57, 0]], // prettier-ignore
 } satisfies Record<string, Spot[]>
 export type Way = keyof typeof WAYS
 export const flows = (way: Way, phase: number) => {

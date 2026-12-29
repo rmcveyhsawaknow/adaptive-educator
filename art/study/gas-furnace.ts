@@ -230,11 +230,12 @@ export function build(tier: Tier): StudySource {
   const flame = part('flame', 'flame', true)
   flame(bar([5.3, fire, 0], [12.5, fire, 0], 0.95, 0.15, round), COLORS.flame, 'flame')
   const igniter = part('igniter')
-  igniter(bar([5.9, 20.4, 0.9], [5.9, 21.9, 0.9], 0.45, 0.45, round), COLORS.sensor, 'ceramic')
+  igniter(bar([5.9, SHELF.y + 0.61, 0.9], [5.9, 21.9, 0.9], 0.45, 0.45, round), COLORS.sensor, 'ceramic')
   igniter(bar([5.9, 21.91, 0.9], [5.9, 23.4, 0.9], 0.22, 0.22, round), COLORS.igniter, 'ceramic')
   const glow = part('igniter', 'glow', true)
   glow(bar([5.9, 21.9, 0.9], [5.9, 23.5, 0.9], 0.32, 0.32, round), COLORS.glow, 'flame')
   const sensor = part('flame-sensor')
+  sensor(box([6.3, WALL - 0.01], [26.41, 26.7], [-0.6, 0.45]), COLORS.wall)
   sensor(bar([6.3, 24.9, 0], [6.3, 26.4, 0], 0.45, 0.45, round), COLORS.sensor, 'ceramic')
   sensor(bar([6.3, 23.4, 0], [6.3, 24.89, 0], 0.16, 0.16, round), COLORS.switch, 'cast')
 

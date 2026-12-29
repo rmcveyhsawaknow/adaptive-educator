@@ -135,33 +135,33 @@
       "id": "check-two-airs",
       "type": "choice",
       "skills": ["practical.heating.furnace"],
-      "prompt": "Which air goes through the filter?",
+      "prompt": "The thermostat stops its call. The flames go out, but the big fan runs on for a while. What is this good for?",
       "options": [
         {
           "id": "a",
-          "text": "the air of the rooms"
+          "text": "It brings the last heat to the rooms."
         },
         {
           "id": "b",
-          "text": "the fumes",
-          "feedback": "They leave through the vent."
+          "text": "It blows out the flames.",
+          "feedback": "House air never reaches them."
         },
         {
           "id": "c",
-          "text": "the air for the flame",
-          "feedback": "It goes through the burner."
+          "text": "It cleans the filter.",
+          "feedback": "The dust stays in the filter."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "Which fan is behind the filter?",
+          "text": "What is still hot?",
           "cost": 0.25
         }
       ],
-      "explanation": "The filter sits in front of the big fan.",
+      "explanation": "The metal is still hot, and its heat would be lost.",
       "difficulty": 1.5,
-      "sources": ["works"]
+      "sources": ["steps"]
     },
     {
       "id": "check-symptoms",
@@ -287,7 +287,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Take coats if they are at the door, but do not stay.",
+      "explanation": "The air at a window is not the air outside. Go out, then call.",
       "difficulty": 1.7,
       "sources": ["co-questions"]
     },
@@ -359,21 +359,21 @@
       "id": "check-card",
       "type": "choice",
       "skills": ["practical.heating.gas-limits"],
-      "prompt": "You are in London. A man comes to repair a gas heater. What may you ask him for?",
+      "prompt": "You are in London. Somebody comes to repair a gas heater in your home. What do you ask to see?",
       "options": [
         {
           "id": "a",
-          "text": "his Gas Safe card"
+          "text": "their Gas Safe card"
         },
         {
           "id": "b",
-          "text": "his passport",
-          "feedback": "It says nothing about gas."
+          "text": "the bill of the last repair",
+          "feedback": "It does not say who may work on gas."
         },
         {
           "id": "c",
-          "text": "a license from Texas",
-          "feedback": "It does not count there."
+          "text": "a plumber’s name on the van",
+          "feedback": "A name on a van proves nothing."
         }
       ],
       "answer": "a",
@@ -383,7 +383,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Everybody who is paid for gas work in a British home must be on the register.",
+      "explanation": "Whoever is employed for gas work in a British home must be on the register.",
       "difficulty": 1.7,
       "sources": ["britain"]
     },
@@ -535,11 +535,11 @@
         "practical.heating.ducts"
       ],
       "prompt": "Take care of another house, with no hints.",
-      "explanation": "You go outside first, and wait until the helpers let you in. The fumes came from this furnace, so it stays off. The card names a licensed person. The duct gets straps, and its seam is brushed with sealant.",
+      "explanation": "You go outside first, and wait until the helpers let you in. The fumes came from this furnace, so it stays off. A vent that is closed only in part can let a furnace burn and send fumes into the house. The card names a licensed person. The duct gets straps, and its seam is brushed with sealant.",
       "difficulty": 1.8,
       "points": 10,
       "sources": ["co-questions", "works", "duct-rules", "leaks"],
-      "goal": "Another house, another night. Work in this order:\n\n1. *The noise.* Look closely at the alarm, and do what is right. Look closely at the front door to see where you are. Then go back in.\n2. *The furnace.* This time the helpers say: the fumes came from this furnace. Its vent is blocked. Look closely at the furnace, and see that it is off. Then write on the card who takes care of it.\n3. *The duct.* It sags and leaks. The owner wants no tape on it. Look closely at the end.\n\n*You do not pass if you never go outside, or if you change any setting of the furnace. You also do not pass if you do not look whether it is off, or if the card names the wrong person.*\n\nThis workshop leaves some things out. In a real house:\n\n- An alarm does not sound at once when there is only a little gas. So never wait for it when you feel ill.\n- You count the people outside, and help those who cannot walk.\n- A furnace tries to start a few times before it stops for good.\n- The outside of the vent has to be looked at from the ground. Nobody climbs on a roof for this without training.\n- A duct is fastened with screws before it is sealed. You wear gloves, because its edges are sharp.\n- After ducts are sealed, a trained person checks that the fumes still leave through the vent.\n- The code of your state says how a duct is hung, and who may work on a furnace.",
+      "goal": "Another house, another night. Work in this order:\n\n1. *The noise.* Look closely at the alarm, and do what is right. Look closely at the front door to see where you are. Then go back in.\n2. *The furnace.* This time the helpers say: the fumes came from this furnace. A nest had closed its vent only in part, so the draft switch did not stop it. Look closely at the furnace, and see that it is off. Then write on the card who takes care of it.\n3. *The duct.* It sags and leaks. The owner wants no tape on it. Look closely at the end.\n\n*You do not pass if you never go outside, or if you change any setting of the furnace. You also do not pass if you do not look whether it is off, or if the card does not name the right person.*\n\nThis workshop leaves some things out. In a real house:\n\n- An alarm does not sound at once when there is only a little gas. So never wait for it when you feel ill.\n- You count the people outside, and help those who cannot walk.\n- A furnace tries to start a few times before it stops for good.\n- The outside of the vent has to be looked at from the ground. Nobody climbs on a roof for this without training.\n- A duct is fastened with screws before it is sealed. You wear gloves, because its edges are sharp.\n- After ducts are sealed, a trained person checks that the fumes still leave through the vent.\n- Old ducts can have asbestos on them. Nobody touches such a wrap before it was tested.\n- The code of your state says how a duct is hung, and who may work on a furnace.",
       "materials": [
         {
           "id": "t-alarm",
@@ -614,7 +614,7 @@
                 "property": "outside",
                 "value": true
               },
-              "feedback": "You are not in the fresh air."
+              "feedback": "Nobody looked at the door while you were outside."
             },
             {
               "id": "t-in",
@@ -626,7 +626,7 @@
                 "property": "place",
                 "value": "inside"
               },
-              "feedback": "You are still outside."
+              "feedback": "You did not go out and come back in."
             }
           ]
         },
@@ -647,6 +647,17 @@
               },
               "feedback": "Nobody has seen that the furnace is off.",
               "stays": true,
+              "given": [
+                {
+                  "target": "t-door",
+                  "check": {
+                    "type": "equals",
+                    "property": "outside",
+                    "value": false
+                  },
+                  "feedback": "You looked while you stood outside. Go in first."
+                }
+              ],
               "until": ["t-furnace"],
               "critical": true
             },
@@ -694,7 +705,7 @@
                 "property": "seam",
                 "value": "sealant"
               },
-              "feedback": "This was not what lasts here, or not what the owner wants.",
+              "feedback": "The seam is still open, or it has tape on it. The owner wants none.",
               "stays": true
             },
             {

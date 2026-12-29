@@ -60,6 +60,13 @@ describe('the gas furnace', () => {
       for (const [x] of WAYS[way]) expect(x, way).toBeGreaterThan(WALL + 1)
   })
 
+  it('makes the air warm at the tube, and not in the fan', () => {
+    for (const way of ['warm', 'warm-too', 'thin'] as const)
+      for (const [, y] of WAYS[way]) expect(y, way).toBeGreaterThan(TUBE.rows[0])
+    for (const way of ['cool', 'thin-cool'] as const)
+      expect(WAYS[way].at(-1)![1], way).toBeLessThanOrEqual(TUBE.rows[0])
+  })
+
   it('turns the big fan only when the tube is warm', () => {
     expect(bigFan(at('flame'))).toBe(bigFan(at('draft')))
     expect(bigFan(at('air'))).toBeGreaterThan(bigFan(at('flame')))
