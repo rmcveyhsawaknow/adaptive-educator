@@ -38,7 +38,7 @@ const pressed = step('try', 'switch-on', 'tried', true)
 const choose = (world: World, property: string, value: string) =>
   world.perform(`choose.${property}.${value}:${MOTOR}`)
 const lock = (world: World) => {
-  choose(world, 'disconnect', 'off')
+  if (world.value(MOTOR, 'disconnect') === 'on') choose(world, 'disconnect', 'off')
   world.perform('pick-up:lock')
   expect(world.perform(`receive:${MOTOR}`).done).toBe(true)
 }
@@ -91,13 +91,24 @@ describe('a hazard that asks for a press on the start button of a locked machine
     expect(other.value(MOTOR, 'cover')).toBe('open')
   })
 
-  it('does not count a press from before the power was on again', () => {
+  it('does not count a press before the lock was on', () => {
     const world = shop()
     const session = new TaskSession(world, { procedure: procedure(pressed) })
     choose(world, 'disconnect', 'off')
-    start(world)
-    choose(world, 'disconnect', 'on')
+    expect(start(world).message).toContain('Put your lock on')
     lock(world)
+    choose(world, 'cover', 'open')
+    expect(session.dangers).toEqual(['not-tried'])
+  })
+
+  it('does not count a press from before the lock came off', () => {
+    const world = shop()
+    const session = new TaskSession(world, { procedure: procedure(pressed) })
+    lock(world)
+    start(world)
+    expect(world.value(MOTOR, 'tried')).toBe(true)
+    expect(world.perform('pick-up:lock').done).toBe(true)
+    world.perform(`receive:${MOTOR}`)
     choose(world, 'cover', 'open')
     expect(session.dangers).toEqual(['not-tried'])
   })
