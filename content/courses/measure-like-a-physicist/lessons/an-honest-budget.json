@@ -244,7 +244,7 @@
       "id": "report",
       "type": "text",
       "title": "How to write it down",
-      "body": "Write the doubt with one or two digits, and cut the result at the same place: 9.80 ± 0.20, and not 9.7985 ± 0.2. And if you compare with a known value, look at the difference in units of your doubt. Is it less than about two standard uncertainties? Then the two agree.",
+      "body": "Write the doubt with one or two digits, and cut the result at the same place: 9.80 ± 0.20, and not 9.7985 ± 0.2. And if you compare with a known value, look at the difference in units of your doubt. Less than one: the two agree. More than two: they very likely differ. Between: you cannot tell yet.",
       "sources": ["guide", "expand"]
     },
     {
@@ -254,12 +254,12 @@
         "id": "agree-now",
         "type": "choice",
         "skills": ["science.physics.error-budget"],
-        "prompt": "A team finds *g* = 9.72 m/s² with a standard uncertainty of 0.05 m/s². The known value at this place is 9.81 m/s². What should they report?",
+        "prompt": "A team finds *g* = 9.77 m/s² with a standard uncertainty of 0.05 m/s². The known value at this place is 9.81 m/s². What should they report?",
         "options": [
           {
             "id": "a",
             "text": "that the known value of *g* must be wrong",
-            "feedback": "A difference of less than 2 uncertainties is no proof."
+            "feedback": "A difference of less than one uncertainty is no proof."
           },
           {
             "id": "b",
@@ -278,7 +278,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "The difference is 0.09, or 1.8 uncertainties. Such a difference is quite common.",
+        "explanation": "The difference is 0.04, or 0.8 uncertainties. Chance alone often gives this much.",
         "difficulty": 2.4,
         "sources": ["expand", "guide"]
       },
@@ -322,7 +322,7 @@
               "cost": 0.25
             }
           ],
-          "explanation": "√(0.03² + 0.03²) = 0.042 mm. The difference of 0.10 mm is more than two of these. So something is wrong in one of the labs.",
+          "explanation": "√(0.03² + 0.03²) = 0.042 mm. The difference of 0.10 mm is more than two of these. So the two do not agree. Probably one lab has an error that is not in its budget.",
           "difficulty": 2.9,
           "sources": ["combine"],
           "mistakes": [

@@ -238,14 +238,14 @@
       "id": "three",
       "type": "text",
       "title": "Three ways to feel heat",
-      "body": "For temperature, there are three common kinds:\n\n- A **thermocouple** is two wires of different metals. It covers a very wide range, but gives only some tens of microvolts for each degree. Its accuracy is about 1 to 2 °C.\n- An **RTD** is a metal wire, often platinum, whose resistance grows with heat. It is closer to a straight line than most sensors.\n- A **thermistor** is a cheap bead whose resistance falls steeply. It can be as good as 0.1 °C, but its curve is far from a line.",
-      "sources": ["heat-sensors"]
+      "body": "For temperature, there are three common kinds:\n\n- A **thermocouple** is two wires of different metals. It covers a very wide range, but gives only some tens of microvolts for each degree. A common kind is right to about 2 °C, and at high heat to about 0.75 %.\n- An **RTD** is a metal wire, often platinum, whose resistance grows with heat. It is closer to a straight line than most sensors.\n- A **thermistor** is a cheap bead whose resistance falls steeply. It can be as good as 0.1 °C, but its curve is far from a line.\n\nThe last two change their *resistance*, and not a voltage. So send a small, known current through them, and measure the voltage.",
+      "sources": ["heat-sensors", "type-k"]
     },
     {
       "id": "slow",
       "type": "text",
       "title": "Every sensor needs time",
-      "body": "Sensors also need *time*. Put a cold probe into hot water, and it creeps up. After one **time constant** τ, it has done 63 % of the way. After two, it is 86 %, and after three 95 %. A thick probe is slow, and a thin wire is fast. To choose, ask four things: the *range*, the *sensitivity*, the *accuracy*, and the *speed*.",
+      "body": "Sensors also need *time*. Put a cold probe into hot water, and it creeps up. After one **time constant** τ, it has done 63 % of the way. The rest follows from the same rule: each time constant takes 63 % of what is still missing. So after two, it is 86 %, and after three 95 %. A thick probe is slow, and a thin wire is fast. To choose, ask four things: the *range*, the *sensitivity*, the *accuracy*, and the *speed*.",
       "sources": ["slow-sensors", "heat-sensors"]
     },
     {
@@ -255,7 +255,7 @@
         "id": "pick-now",
         "type": "choice",
         "skills": ["science.physics.sensors-signals"],
-        "prompt": "You want to follow the temperature inside a kiln at 1,000 °C, to about 5 °C. Which sensor fits?",
+        "prompt": "You want to follow the temperature inside a kiln at 1,000 °C, to about 10 °C. Which sensor fits?",
         "options": [
           {
             "id": "a",
@@ -279,7 +279,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "It covers a very wide range, and an accuracy of 1 to 2 °C is good enough.",
+        "explanation": "It covers a very wide range. The other two cannot take this heat.",
         "difficulty": 2.4,
         "sources": ["heat-sensors"]
       },
