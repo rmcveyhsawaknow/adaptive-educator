@@ -76,8 +76,8 @@ export function build(tier: Tier): StudySource {
       melt(0.002, topped, foot),
       0,
       inner,
-      cone([0, 0.024, 0], 0.0052, FILL, 0.0052),
-      cone([0.0605, 0.018, 0], 0.0058, TOP_WICK, 0.0058),
+      cone([0, 0.024, 0], 0.0038, FILL, 0.0038),
+      cone([0.0605, 0.018, 0], 0.0068, TOP_WICK, 0.0068),
     ),
     half([0, -0.002, 0], [0, -1, 0]),
   )
