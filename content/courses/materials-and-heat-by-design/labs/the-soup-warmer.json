@@ -1,0 +1,527 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-soup-warmer",
+  "minutes": 34,
+  "title": "The soup warmer",
+  "summary": "Look into a bottle, build a soup warmer from a lid and wraps, test it, make it better, and plan a cold pack.",
+  "sources": ["usyd-flask", "doe-insulation", "acs-device", "eia-plastic"],
+  "guidance": ["guided", "hinted", "independent"],
+  "place": {
+    "bay": "chemistry-bench"
+  },
+  "skills": [
+    "science.energy.thermal-design",
+    "science.practices.define-and-compare",
+    "science.matter.heat-from-reactions",
+    "science.matter.new-materials"
+  ],
+  "difficulty": 0.95,
+  "goal": "A hiker wants to keep soup warm. Here, 100 mL of hot water stands for the soup. *Criterion:* after 5 minutes, it is still at 68 °C or more. *Constraint:* the lid and the wraps weigh 20 g or less.\n\nThe bottle is on its own stand. The cards, charts and the number line are on the work table. Everything else is at the bench and the safety station.\n\n1. *Learn from a bottle.* Cut the insulated bottle open. Set the step in which heat is stopped at the gap, and press Check. Then find the only place where its two walls touch.\n2. *Test 1.* Put on the goggles. Pour 100 mL of water into the beaker, put it on the hot plate, and switch the plate on. Heat it for 5 minutes. Switch the plate off, and put on the heat gloves. Take the beaker off the plate, and put only the lid on it. Let 5 minutes pass, and measure.\n3. *Test 2.* The lid alone is not enough! Take the lid off, and put the beaker back on the plate. Switch it on for 1 minute, and switch it off. Take the beaker off, and put the lid on again. Add *one* wrap. The lid weighs 15 g, the foam wrap 4 g, the wool wrap 12 g. Choose one that keeps you within 20 g. Let 5 minutes pass, and measure.\n4. *Plan a cold pack.* In made-up tests, water starts at 22 °C. With 10 g of salt it goes down to 18 °C, with 20 g to 14 °C, and with 30 g to 10 °C. The pack should get to 8 °C. Set the number line to the grams that you would test next.\n5. *Found or made?* Put each of the four cards on the chart “Found in nature” or “Made by a reaction”.",
+  "materials": [
+    {
+      "id": "bottle",
+      "name": "Insulated bottle",
+      "equipment": "study-model",
+      "model": "insulated-bottle"
+    },
+    {
+      "id": "goggles",
+      "name": "Safety goggles",
+      "equipment": "safety-goggles"
+    },
+    {
+      "id": "gloves",
+      "name": "Heat gloves",
+      "equipment": "heat-gloves"
+    },
+    {
+      "id": "plate",
+      "name": "Hot plate",
+      "equipment": "hot-plate"
+    },
+    {
+      "id": "pot",
+      "name": "Beaker",
+      "equipment": "beaker"
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "equipment": "water"
+    },
+    {
+      "id": "thermometer",
+      "name": "Thermometer",
+      "equipment": "thermometer"
+    },
+    {
+      "id": "timer",
+      "name": "Timer",
+      "equipment": "timer"
+    },
+    {
+      "id": "cork-lid",
+      "name": "Lid",
+      "equipment": "beaker-lid"
+    },
+    {
+      "id": "foam-wrap",
+      "name": "Foam wrap",
+      "equipment": "foam-wrap"
+    },
+    {
+      "id": "wool-wrap",
+      "name": "Wool wrap",
+      "equipment": "wool-wrap"
+    },
+    {
+      "id": "salt-line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 50,
+        "step": 5,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "nature",
+      "name": "Chart “Found in nature”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "made",
+      "name": "Chart “Made by a reaction”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "s-foam",
+      "name": "Card “Plastic foam of the wrap”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-cork",
+      "name": "Card “Cork of the lid”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-bag",
+      "name": "Card “Plastic of a shopping bag”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-wool",
+      "name": "Card “Wool of the wrap”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "bottle-stage",
+      "title": "Learn from a bottle",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Cut the insulated bottle open.",
+          "action": "set",
+          "target": "bottle",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open.",
+          "stays": true
+        },
+        {
+          "id": "gap-step",
+          "instruction": "Set the step in which heat is stopped at the gap, and press Check.",
+          "action": "set",
+          "target": "bottle",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 2
+          },
+          "hint": "Read the names of the steps.",
+          "feedback": "In which step does the gap stop the heat?",
+          "stays": true
+        },
+        {
+          "id": "weak-point",
+          "instruction": "Find the only place where the two walls touch. This is the weak point of the bottle.",
+          "action": "inspect",
+          "target": "bottle-neck",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Follow both walls up to the top.",
+          "feedback": "The walls do not touch here. Look higher up.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "test-one",
+      "title": "Test 1: only a lid",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "goggles-on",
+          "instruction": "Put on the safety goggles. Hot water can splash.",
+          "action": "wear",
+          "target": "goggles",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The goggles are at the safety station."
+        },
+        {
+          "id": "pour",
+          "instruction": "Pour 100 mL of water into the beaker.",
+          "action": "use",
+          "target": "pot",
+          "with": "water",
+          "check": {
+            "type": "range",
+            "property": "volume",
+            "min": 100,
+            "max": 100,
+            "unit": "mL"
+          },
+          "hint": "One pour is 50 mL.",
+          "feedback": "The beaker should hold 100 mL."
+        },
+        {
+          "id": "on-plate",
+          "instruction": "Put the beaker on the hot plate.",
+          "action": "place",
+          "target": "pot",
+          "to": "plate",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Pick up the beaker. Then use it on the hot plate.",
+          "feedback": "The beaker goes on the hot plate."
+        },
+        {
+          "id": "plate-on",
+          "instruction": "Switch the hot plate on.",
+          "action": "switch-on",
+          "target": "plate",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use the switch of the hot plate."
+        },
+        {
+          "id": "heat-five",
+          "instruction": "Heat the water for 5 minutes.",
+          "action": "use",
+          "target": "pot",
+          "with": "timer",
+          "check": {
+            "type": "range",
+            "property": "temperature",
+            "min": 79,
+            "max": 82,
+            "unit": "°C"
+          },
+          "hint": "Use the timer on the beaker 5 times. Each time, one minute passes.",
+          "feedback": "The beaker should be on the plate, with the plate on, for 5 minutes."
+        },
+        {
+          "id": "plate-off",
+          "instruction": "Switch the hot plate off.",
+          "action": "switch-off",
+          "target": "plate",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use the switch of the hot plate."
+        },
+        {
+          "id": "gloves-on",
+          "instruction": "Put on the heat gloves. Hot glass burns. Wear the gloves whenever you touch it.",
+          "action": "wear",
+          "target": "gloves",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The gloves are at the safety station."
+        },
+        {
+          "id": "lid-on",
+          "instruction": "Take the beaker off the plate and put it back in its place. Then put the lid on it.",
+          "action": "place",
+          "target": "cork-lid",
+          "to": "pot",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Pick up the beaker and put it back. Then pick up the lid, and use it on the beaker.",
+          "feedback": "The lid goes on the beaker."
+        },
+        {
+          "id": "wait-one",
+          "instruction": "Let 5 minutes pass.",
+          "action": "use",
+          "target": "pot",
+          "with": "timer",
+          "check": {
+            "type": "range",
+            "property": "temperature",
+            "min": 67,
+            "max": 68,
+            "unit": "°C"
+          },
+          "hint": "Use the timer on the beaker 5 times.",
+          "feedback": "Test 1 has only the lid, off the plate, for 5 minutes."
+        },
+        {
+          "id": "measure-one",
+          "instruction": "Measure the temperature. Does it meet the criterion of 68 °C?",
+          "action": "measure",
+          "target": "pot",
+          "with": "thermometer",
+          "check": {
+            "type": "range",
+            "property": "temperature",
+            "min": 67,
+            "max": 68,
+            "unit": "°C"
+          },
+          "hint": "Use the thermometer on the beaker.",
+          "feedback": "Test 1 has only the lid, off the plate, for 5 minutes."
+        }
+      ]
+    },
+    {
+      "id": "test-two",
+      "title": "Test 2: a lid and a wrap",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "back-on",
+          "instruction": "Just below 68 °C. So make the design better. First take the lid off, and put the beaker back on the hot plate.",
+          "action": "place",
+          "target": "pot",
+          "to": "plate",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Pick up the lid and put it back. Then put the beaker on the plate.",
+          "feedback": "The beaker goes on the hot plate, without its lid."
+        },
+        {
+          "id": "plate-on-two",
+          "instruction": "Switch the hot plate on.",
+          "action": "switch-on",
+          "target": "plate",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use the switch of the hot plate."
+        },
+        {
+          "id": "heat-one",
+          "instruction": "Heat the water for 1 minute. It gets to about 78 °C, a bit less than before.",
+          "action": "use",
+          "target": "pot",
+          "with": "timer",
+          "check": {
+            "type": "range",
+            "property": "temperature",
+            "min": 77,
+            "max": 80,
+            "unit": "°C"
+          },
+          "hint": "Use the timer on the beaker once.",
+          "feedback": "The beaker should be on the plate, with the plate on, for 1 minute."
+        },
+        {
+          "id": "plate-off-two",
+          "instruction": "Switch the hot plate off. It stays hot for a long time, so do not touch it.",
+          "action": "switch-off",
+          "target": "plate",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Use the switch of the hot plate."
+        },
+        {
+          "id": "lid-two",
+          "instruction": "Take the beaker off the plate, and put the lid on it again.",
+          "action": "place",
+          "target": "cork-lid",
+          "to": "pot",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Pick up the beaker and put it back. Then use the lid on the beaker.",
+          "feedback": "First the lid goes back on the beaker."
+        },
+        {
+          "id": "wrap-on",
+          "instruction": "Which wrap keeps you within 20 g? Put it on the beaker, too.",
+          "action": "place",
+          "target": "foam-wrap",
+          "to": "pot",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The lid weighs 15 g. How many grams are left for the wrap?",
+          "feedback": "15 g and 12 g are 27 g. This is too heavy. Take this wrap off again."
+        },
+        {
+          "id": "wait-two",
+          "instruction": "Let 5 minutes pass.",
+          "action": "use",
+          "target": "pot",
+          "with": "timer",
+          "check": {
+            "type": "range",
+            "property": "temperature",
+            "min": 70,
+            "max": 71,
+            "unit": "°C"
+          },
+          "hint": "Use the timer on the beaker 5 times.",
+          "feedback": "Test 2 has the lid and the wrap that you chose, off the plate, for 5 minutes."
+        },
+        {
+          "id": "measure-two",
+          "instruction": "Measure the temperature. Does your design meet the criterion of 68 °C now?",
+          "action": "measure",
+          "target": "pot",
+          "with": "thermometer",
+          "check": {
+            "type": "range",
+            "property": "temperature",
+            "min": 70,
+            "max": 71,
+            "unit": "°C"
+          },
+          "hint": "Use the thermometer on the beaker.",
+          "feedback": "Test 2 has the lid and one wrap, off the plate, for 5 minutes.",
+          "given": [
+            {
+              "target": "pot",
+              "check": {
+                "type": "range",
+                "property": "cover-mass",
+                "min": 19,
+                "max": 19,
+                "unit": "g"
+              },
+              "feedback": "The lid and one wrap should be on the beaker, and together they may weigh 20 g at most."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cold-pack",
+      "title": "Plan a cold pack",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "next-grams",
+          "instruction": "Which amount of salt would you test next, to get to 8 °C? Set the number line.",
+          "action": "set",
+          "target": "salt-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 35
+          },
+          "hint": "By how many degrees does each 10 g cool the water?",
+          "feedback": "From 22 to 8 °C are 14 degrees. Each 10 g give 4 degrees.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "found-or-made-stage",
+      "title": "Found or made?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-s-cork",
+          "instruction": "What is it made of, and was there a chemical reaction? Put the card on the right chart: “Cork of the lid.”",
+          "action": "place",
+          "target": "s-cork",
+          "to": "nature",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Did it grow like this, or did people turn oil or gas into something new?",
+          "feedback": "Think of where it comes from. Did it grow, or was it made from oil or gas?",
+          "find": true
+        },
+        {
+          "id": "put-s-wool",
+          "instruction": "What is it made of, and was there a chemical reaction? Put the card on the right chart: “Wool of the wrap.”",
+          "action": "place",
+          "target": "s-wool",
+          "to": "nature",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Did it grow like this, or did people turn oil or gas into something new?",
+          "feedback": "Think of where it comes from. Did it grow, or was it made from oil or gas?",
+          "find": true
+        },
+        {
+          "id": "put-s-foam",
+          "instruction": "What is it made of, and was there a chemical reaction? Put the card on the right chart: “Plastic foam of the wrap.”",
+          "action": "place",
+          "target": "s-foam",
+          "to": "made",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Did it grow like this, or did people turn oil or gas into something new?",
+          "feedback": "Think of where it comes from. Did it grow, or was it made from oil or gas?",
+          "find": true
+        },
+        {
+          "id": "put-s-bag",
+          "instruction": "What is it made of, and was there a chemical reaction? Put the card on the right chart: “Plastic of a shopping bag.”",
+          "action": "place",
+          "target": "s-bag",
+          "to": "made",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Did it grow like this, or did people turn oil or gas into something new?",
+          "feedback": "Think of where it comes from. Did it grow, or was it made from oil or gas?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.7,
+      "order": 0.15,
+      "safety": 0.15,
+      "time": 0
+    },
+    "targetMinutes": 34,
+    "passScore": 0.7
+  }
+}

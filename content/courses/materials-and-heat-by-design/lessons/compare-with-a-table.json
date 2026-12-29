@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "compare-with-a-table",
+  "title": "Compare with a table",
+  "summary": "Compare solutions point by point with a table, and explain the choice.",
+  "skills": ["science.practices.define-and-compare"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-constraint",
+        "type": "choice",
+        "skills": ["science.practices.define-and-compare"],
+        "prompt": "What is a *constraint*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a limit that the design must stay within"
+          },
+          {
+            "id": "b",
+            "text": "the name that the team gives to the design",
+            "feedback": "A name does not limit anything."
+          },
+          {
+            "id": "c",
+            "text": "the best idea that anyone in the team has had",
+            "feedback": "It holds for all ideas."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of price and weight.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Money, weight, time and safety are typical limits.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The loudest voice",
+      "body": "Three friends want to keep soup warm. Ana likes steel, Ben likes foam, and Cho likes wool. Each one talks louder than the last. Is there a better way to decide?"
+    },
+    {
+      "id": "first",
+      "type": "text",
+      "title": "First the limits",
+      "body": "Step 1: check the *constraints*. An idea that breaks a limit is out, no matter how good the rest is. A pot that costs 90 dollars is out if you have 10. You need no table for that."
+    },
+    {
+      "id": "second",
+      "type": "text",
+      "title": "Then the points",
+      "body": "Step 2: give points for each *criterion*. The points should come from tests or data, and not from a feeling. All ideas are measured in the same way. Engineers call such a list with points a scoring tool.",
+      "sources": ["te-choose"]
+    },
+    {
+      "id": "score",
+      "type": "image",
+      "title": "Weights",
+      "image": {
+        "src": "media/score.svg",
+        "alt": "Table. Warm counts 3 times, light 2 times, price once. Steel 3, 1, 1, sum 12. Foam 2, 3, 3, sum 15. Wool 1, 2, 2, sum 9."
+      },
+      "body": "Step 3: not all criteria matter equally. So each one gets a **weight**. Here, “warm” counts three times, “light” two times, and “price” once. Multiply the points by the weight, and add them up. Foam: 2 × 3 + 3 × 2 + 3 × 1 = 15. (The points are made up.) Such a table is called a *decision matrix*."
+    },
+    {
+      "id": "think",
+      "type": "text",
+      "title": "Choose the weights first",
+      "body": "Foam wins, although steel is the best at keeping warm. Is this right? It depends on the weights. Choose them *before* you see the sum. Whoever changes the weights later, until their own idea wins, is only fooling the others."
+    },
+    {
+      "id": "tradeoff",
+      "type": "text",
+      "title": "You can’t have it all",
+      "body": "Often, no idea is best at everything. When you give up a bit of one thing to get more of another, this is a **trade-off**. A good report says it openly: “We chose foam. It is not the warmest, but it is light and cheap.”"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Two ice boxes",
+      "problem": "Two boxes for ice cream. Cold counts 2 times, and price once. Box P: cold 3, price 1. Box Q: cold 1, price 3. Which one wins? What if price counted 3 times?",
+      "work": [
+        "P: 3 × 2 + 1 = 7. Q: 1 × 2 + 3 = 5.",
+        "With price times 3: P: 3 × 2 + 1 × 3 = 9. Q: 1 × 2 + 3 × 3 = 11."
+      ],
+      "answer": "With the first weights, P wins with 7 to 5. If price counted 3 times, Q would win with 11 to 9. So the team must first agree on what matters most."
+    },
+    {
+      "id": "try-matrix",
+      "type": "check",
+      "title": "Points and weights",
+      "item": {
+        "id": "sum-one",
+        "type": "numeric",
+        "skills": ["science.practices.define-and-compare"],
+        "prompt": "Safe counts 3 times, fast 2 times, and price once. A design gets 2 points for safe, 3 for fast, and 1 for price. What is its *sum*?",
+        "answer": 13,
+        "unit": "points",
+        "hints": [
+          {
+            "text": "Multiply the points by the weight. Then add.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 × 3 + 3 × 2 + 1 × 1 = 6 + 6 + 1 = 13.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "out-first",
+          "type": "choice",
+          "skills": ["science.practices.define-and-compare"],
+          "prompt": "The limit is 20 dollars. Design A costs 35 dollars and gets the most points for all the rest. What now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A wins, because it has the most points.",
+              "feedback": "Did it stay within the limit?"
+            },
+            {
+              "id": "b",
+              "text": "A is out, because it breaks the limit."
+            },
+            {
+              "id": "c",
+              "text": "A gets half of its points.",
+              "feedback": "A limit is not about points."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do you check first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Constraints come first. Then you compare what is left.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "swap-weights",
+          "type": "choice",
+          "skills": ["science.practices.define-and-compare"],
+          "prompt": "Design P wins with the agreed weights. After that, the friend who built Q says: “Let’s make price count 5 times!” Then Q would win. What is wrong with this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing, because the weights can be anything, at any time.",
+              "feedback": "Why do they want to change them now?"
+            },
+            {
+              "id": "b",
+              "text": "Price should never be in a table, because it is not science.",
+              "feedback": "Price can matter a lot."
+            },
+            {
+              "id": "c",
+              "text": "The weights would be chosen to make Q win, and not for the goal."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "When should the weights be chosen?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Weights say what matters to the users. You choose them before you know the winner.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Say why",
+      "item": {
+        "id": "explain-choice",
+        "type": "choice",
+        "skills": ["science.practices.define-and-compare"],
+        "prompt": "Which sentence explains a choice best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“B holds heat for 5 hours. A holds it for 6, but it is twice as heavy, and our hikers need light gear.”"
+          },
+          {
+            "id": "b",
+            "text": "“We chose B because all of us really liked it from the very first moment, and it looks great.”",
+            "feedback": "Liking it is not evidence."
+          },
+          {
+            "id": "c",
+            "text": "“B is the best in the whole world. We did not have to look at A or test anything, and this saved a lot of time.”",
+            "feedback": "Without a test, you can’t know."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one gives data and names what was given up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It gives data for both, names the trade-off, and says what the users need.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "tradeoff-word",
+          "type": "choice",
+          "skills": ["science.practices.define-and-compare"],
+          "prompt": "You choose a bike helmet that is a bit heavier, because it is safer. What is this called?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a constraint",
+              "feedback": "A limit is set before. This is a choice."
+            },
+            {
+              "id": "b",
+              "text": "a trade-off"
+            },
+            {
+              "id": "c",
+              "text": "a mistake",
+              "feedback": "You had a good reason."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What did you give up, and what did you get?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You gave up a bit of one thing to get more of another.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "untested",
+          "type": "choice",
+          "skills": ["science.practices.define-and-compare"],
+          "prompt": "In a table, design C gets 3 points for “keeps warm.” Nobody has tested it. The builder says: “I am sure.” What should the team do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Believe it, because the person who built it knows it best of all.",
+              "feedback": "The builder also wants to win."
+            },
+            {
+              "id": "b",
+              "text": "Give it 0 points, because the builder is not honest.",
+              "feedback": "Being sure is not the same as lying."
+            },
+            {
+              "id": "c",
+              "text": "Test C in the same way as the others, and then give the points."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where did the points of the others come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Points must come from the same test for all.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Bus or bike?",
+      "problem": "You choose between two ways to school: the bus or the bike. Write down three criteria, give each a weight, and give points. What wins? Does the result feel right?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["What matters most to you?", "If the result feels wrong, which weight was not honest?"],
+      "answer": "One answer: “Safe counts 3 times, fast 2 times, fun once. Bus: 3, 2, 1, so 9 + 4 + 1 = 14. Bike: 2, 3, 3, so 6 + 6 + 3 = 15. The bike wins by one point. This is close, so I would look again at how safe the street is.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now build your own. In the lab, you look into a bottle, build a soup warmer from a lid and wraps, test it, and make it better."
+    }
+  ]
+}
