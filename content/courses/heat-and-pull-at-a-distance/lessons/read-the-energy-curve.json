@@ -1,0 +1,210 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-the-energy-curve",
+  "title": "Read the energy curve",
+  "summary": "Predict motion and energy from a curve of the stored energy.",
+  "skills": ["science.energy.field-energy", "science.forces.far-forces"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-lift",
+        "type": "choice",
+        "skills": ["science.energy.field-energy"],
+        "prompt": "You lift a suitcase onto a rack. Where is the energy from your work now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "In the handle of the suitcase",
+            "feedback": "The handle is as before."
+          },
+          {
+            "id": "b",
+            "text": "In the gravitational field between Earth and suitcase"
+          },
+          {
+            "id": "c",
+            "text": "It is gone, because the suitcase stands still.",
+            "feedback": "Let it fall, and you get it back."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which force did you work against?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You worked against the pull of Earth.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A track for charges",
+      "body": "A roller coaster shows you where it will be fast: low down. For charges, there is no track to look at. But there is a curve that tells you the same."
+    },
+    {
+      "id": "curve",
+      "type": "image",
+      "title": "The stored energy",
+      "image": {
+        "src": "media/stored.svg",
+        "alt": "A graph of the energy in the field between like charges. At 1 cm it is 24, at 2 cm it is 12, and at 4 cm it is 6. The curve gets flatter and flatter."
+      },
+      "body": "This is the energy in the field between two like charges. Read it: at 2 cm it is half as much as at 1 cm, and at 4 cm a quarter. **The energy follows 1 ÷ r, and the force follows 1 ÷ r².** So don’t mix them up. We count the energy as zero when the balls are very far apart.",
+      "sources": ["electric-energy", "mit-fields"]
+    },
+    {
+      "id": "read",
+      "type": "example",
+      "title": "Down the curve",
+      "problem": "You hold the balls 1 cm apart and let one go. How much energy of motion does it have at 4 cm? And very far away?",
+      "work": [
+        "At 1 cm: 24 in the field, 0 in motion.",
+        "At 4 cm: 6 in the field. So 24 − 6 = 18 in motion.",
+        "Very far away: 0 in the field. So 24 in motion."
+      ],
+      "answer": "18 at 4 cm, and at most 24. Most of the speed is gained in the first centimeters, where the curve is steep.",
+      "sources": ["electric-energy"]
+    },
+    {
+      "id": "slope",
+      "type": "text",
+      "title": "Steep means strong",
+      "body": "The **steeper** the curve, the stronger the force. Near the left end it falls steeply, so the push is strong. Far to the right it is almost flat, so the push is weak. The ball always gets pushed **downhill** on the curve."
+    },
+    {
+      "id": "unlike",
+      "type": "text",
+      "title": "Pulling charges and planets",
+      "body": "For **unlike** charges, the curve goes the other way. It is lowest when they are close, and it climbs as they are pulled apart. Downhill means: toward each other. Gravity has the same kind of curve. That is why it takes so much energy to leave Earth.",
+      "sources": ["mit-fields", "lifted"]
+    },
+    {
+      "id": "small",
+      "type": "text",
+      "title": "Back to the ice",
+      "body": "And here the circle closes. Molecules in ice attract each other. To pull them out of their places, you must put energy into the electric fields between them. This is the energy of **place** from the first lesson. What looks like melting on the large scale is energy going into fields on the small one.",
+      "sources": ["phase", "internal"]
+    },
+    {
+      "id": "try-curve",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "curve-half",
+        "type": "numeric",
+        "skills": ["science.energy.field-energy"],
+        "prompt": "Two like charges 3 cm apart have 40 units of energy in their field. You let one go. How much energy of **motion** does it have when they are 6 cm apart?",
+        "answer": 20,
+        "hints": [
+          {
+            "text": "The energy follows 1 ÷ r, not 1 ÷ r².",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At twice the distance, the field holds half: 20. The other 20 are in motion.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "You took a quarter for the field. That is right for the force, not for the energy."
+          },
+          {
+            "answer": 40,
+            "feedback": "Some energy is still in the field."
+          },
+          {
+            "answer": 10,
+            "feedback": "That is a quarter. The energy follows 1 ÷ r."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "steep-part",
+          "type": "choice",
+          "skills": ["science.energy.field-energy"],
+          "prompt": "On the curve for like charges, where is the push the strongest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Where the curve is steep"
+            },
+            {
+              "id": "b",
+              "text": "Where the curve is flat",
+              "feedback": "There, a step to the side changes hardly any energy."
+            },
+            {
+              "id": "c",
+              "text": "It is equally strong everywhere",
+              "feedback": "Then the curve would be a straight line."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does the ball gain the most energy on a short way?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A steep curve means that much energy comes out on each centimeter.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "push-together",
+          "type": "numeric",
+          "skills": ["science.energy.field-energy"],
+          "prompt": "Two like charges 6 cm apart have 10 units of energy in their field. You push them together until they are 2 cm apart. How many units of energy do you have to **put in**?",
+          "answer": 20,
+          "hints": [
+            {
+              "text": "First find how much the field holds at 2 cm.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At a third of the distance, the field holds 3 times as much: 30. 30 − 10 = 20.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 30,
+              "feedback": "That is what the field holds at the end. It had 10 already."
+            },
+            {
+              "answer": 80,
+              "feedback": "You took 9 times. That is right for the force, not for the energy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Comets move around the sun on long, narrow paths. Far out they are slow, and near the sun they are very fast. Explain this with the energy in the field.\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Does the sun attract or repel the comet?",
+        "What happens to the field energy on the way in?"
+      ],
+      "answer": "The sun attracts the comet. On the way in, the force pulls it along, so energy comes out of the gravitational field. It turns into energy of motion, and the comet gets faster. On the way out, it moves against the pull. Then energy goes back into the field, and the comet slows down.",
+      "sources": ["lifted", "gravity"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now go to the lab: weigh warmth in a cup, and a push on a wire."
+    }
+  ]
+}

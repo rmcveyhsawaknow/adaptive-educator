@@ -1,0 +1,202 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "whom-does-it-fail",
+  "title": "Whom does it fail?",
+  "summary": "Test a model for each group, and redesign it with the people who use it.",
+  "skills": ["computing.design.weigh-consequences"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cluster",
+        "type": "choice",
+        "skills": ["computing.algorithms.design-and-choose"],
+        "prompt": "A museum has 9,000 photos of old stamps. Nobody has sorted them yet. It wants to find stamps that look alike. Which kind fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Learning with labels",
+            "feedback": "No photo has a label."
+          },
+          {
+            "id": "b",
+            "text": "Clusters, without labels"
+          },
+          {
+            "id": "c",
+            "text": "Learning by reward",
+            "feedback": "There is nothing to win here."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Does any photo come with an answer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The computer groups what is alike. People then look at the groups.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Right for whom?",
+      "body": "“Our program is right in 85% of cases!” That sounds good. But ask one more question: right for **whom**?"
+    },
+    {
+      "id": "by-group",
+      "type": "image",
+      "title": "What the average hides",
+      "image": {
+        "src": "media/groups.svg",
+        "alt": "A table with made-up numbers. Light skin: 90 tested, 81 right, 90%. Dark skin: 10 tested, 4 right, 40%. All: 100 tested, 85 right, 85%."
+      },
+      "body": "A made-up test of a program that finds faces in photos. Over all, it is right in 85 of 100. But look at the groups. For people with dark skin, it fails more often than not. The average hides it, because so few of them were in the test."
+    },
+    {
+      "id": "real",
+      "type": "text",
+      "title": "A real collection",
+      "body": "This is not far from real life. In one well-known collection of face photos, 83.5% of the people were white, and 77.5% were men. A program that learns from it sees few others. Since then, researchers such as Joy Buolamwini and Timnit Gebru have pushed for better collections.",
+      "sources": ["faces"]
+    },
+    {
+      "id": "unaware",
+      "type": "text",
+      "title": "Not looking does not help",
+      "body": "“Then just leave out the column for the group!” That often fails. Other columns, such as the home address or the school, can give the group away. The unfair pattern stays, and now nobody can see it. So keep the groups **for testing**, and look at each one.",
+      "sources": ["fairness"]
+    },
+    {
+      "id": "design",
+      "type": "text",
+      "title": "Design with people",
+      "body": "Fairness starts before the first line of code. **Human-centered design** goes in a circle:\n\n1. Watch and ask the people who will use it.\n2. Make a simple model, even on paper.\n3. Let them try it.\n4. Change it, and try again.\n\nAsk above all those for whom it could go wrong.",
+      "sources": ["design-process"]
+    },
+    {
+      "id": "share",
+      "type": "example",
+      "title": "Work out each group",
+      "problem": "A voice app is tested. It gets 45 of 50 adults right, and 12 of 30 children. Compare.",
+      "work": ["Adults: 45 ÷ 50 = 90%.", "Children: 12 ÷ 30 = 40%.", "Together: 57 ÷ 80 = 71%."],
+      "answer": "“Right in 71%” is true, and it hides the problem. The app works for adults, and it fails most children."
+    },
+    {
+      "id": "try-group",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "group-share",
+        "type": "numeric",
+        "skills": ["computing.design.weigh-consequences"],
+        "prompt": "A program checks passport photos. It accepts 190 of 200 good photos of people without glasses, and 30 of 50 good photos of people with glasses. What percent is right for people **with** glasses?",
+        "answer": 60,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Look only at the one group.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 ÷ 50 = 60%. For the others, it is 95%.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 88,
+            "feedback": "That is all people together: 220 of 250."
+          },
+          {
+            "answer": 95,
+            "feedback": "That is the group without glasses."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "first-fix",
+          "type": "choice",
+          "skills": ["computing.design.weigh-consequences"],
+          "prompt": "A program hears children badly. In its training data there are 4,000 adults and 20 children. What do you try first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Add many more children’s voices"
+            },
+            {
+              "id": "b",
+              "text": "Add another 4,000 voices of adults",
+              "feedback": "It knows adults well already."
+            },
+            {
+              "id": "c",
+              "text": "Leave out the 20 children",
+              "feedback": "Then it knows even less about children."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What has it seen too little of?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It can learn only what it has seen.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "paper-test",
+          "type": "choice",
+          "skills": ["computing.design.weigh-consequences"],
+          "prompt": "A clinic plans a screen where patients sign in. When should people with poor eyesight try it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Once it hangs on the wall",
+              "feedback": "Then changes are slow and costly."
+            },
+            {
+              "id": "b",
+              "text": "Not at all. A rule for font size is enough",
+              "feedback": "A rule helps. But only people show what else gets in their way."
+            },
+            {
+              "id": "c",
+              "text": "While it is still a drawing on paper"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "When is it easiest to change something?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A drawing can be changed in a minute. So you can try again and again.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Researchers from MIT worked with a chest research foundation in Pune, India, on a tool that helps to find lung diseases. They trained it with different mixes of patients on purpose. For most diseases, the mix by income made little difference. For one, it made a difference of 4 points. What do you learn from this?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Could they have known this without testing?", "What should they do with the one disease?"],
+      "answer": "An uneven mix does **not always** make a model unfair, but it can. You can’t tell by thinking. You have to test each group and each disease. For the one with a difference, they could collect more data from the group that does worse, and warn users until then.",
+      "sources": ["lungs"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Your program is ready. But what does it run on?"
+    }
+  ]
+}

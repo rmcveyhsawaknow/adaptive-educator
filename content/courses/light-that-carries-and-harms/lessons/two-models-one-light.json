@@ -1,0 +1,194 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-models-one-light",
+  "title": "Two models, one light",
+  "summary": "Choose the model that explains a test, and say where each one ends.",
+  "skills": ["science.waves.two-models-of-light"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-left",
+        "type": "numeric",
+        "skills": ["science.waves.two-models-of-light"],
+        "prompt": "To free an electron from a metal takes 2.9 eV. A photon has 4.1 eV. How much is left for the motion of the electron?",
+        "answer": 1.2,
+        "unit": "eV",
+        "hints": [
+          {
+            "text": "One photon gives all its energy to one electron.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4.1 − 2.9.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 7,
+            "feedback": "Part of the energy is used up to free the electron."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Do they not know?",
+      "body": "For the stripes, you need waves. For the electrons, you need packets. Some people say: “So scientists don’t know what light is.” Is that fair?"
+    },
+    {
+      "id": "map",
+      "type": "text",
+      "title": "Two maps of one city",
+      "body": "Think of a city. A subway map shows the lines, but not how far apart the stations are. A street map shows distances, but no trains. Neither one is wrong. Each one leaves something out. You choose the map for the **question** you have. Models of light are like that."
+    },
+    {
+      "id": "table",
+      "type": "text",
+      "title": "Which model for what?",
+      "body": "**Waves** explain how light **travels**: it bends around edges, it makes stripes, and it cancels out.\n\n**Photons** explain how light **gives off and takes up energy**: in packets, at one place, at one moment.",
+      "sources": ["two-models"]
+    },
+    {
+      "id": "one",
+      "type": "example",
+      "title": "One at a time",
+      "problem": "Now make the light so weak that only one photon is on its way at a time. What do you see behind two slits?",
+      "work": [
+        "Each photon makes one dot, at one place. That is the packet.",
+        "After thousands of dots, they form the bright and dark stripes. That is the wave."
+      ],
+      "answer": "Both at once. The photon does not meet another photon. The wave tells how **likely** each place is. Both models are parts of one theory, quantum physics.",
+      "sources": ["one-photon", "dots"]
+    },
+    {
+      "id": "camera",
+      "type": "text",
+      "title": "Both in a camera",
+      "body": "You carry both in your pocket. The lens of a phone camera works by the wave model: it bends light. The chip behind it works by photons: each one can free an electron, and the chip counts the electrons. Then the numbers are stored as bits.",
+      "sources": ["light"]
+    },
+    {
+      "id": "try-model",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "model-pairs",
+        "type": "match",
+        "skills": ["science.waves.two-models-of-light"],
+        "prompt": "Which idea explains which finding?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Two beams of light meet, and it gets dark.",
+            "right": "Waves cancel out."
+          },
+          {
+            "id": "p2",
+            "left": "Weak violet light frees electrons, but bright red light does not.",
+            "right": "Each photon has a fixed amount of energy."
+          },
+          {
+            "id": "p3",
+            "left": "A brighter violet lamp frees more electrons.",
+            "right": "More photons arrive each second."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it about travel, or about giving energy?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first is about how light travels, the other two are about how it gives off energy.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "oil-film",
+          "type": "choice",
+          "skills": ["science.waves.two-models-of-light"],
+          "prompt": "A thin film of oil on a puddle shows colors, because light from its upper side and its lower side cancels out for some colors. Which model explains it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The wave model"
+            },
+            {
+              "id": "b",
+              "text": "The photon model",
+              "feedback": "Simple packets can’t cancel out."
+            },
+            {
+              "id": "c",
+              "text": "Neither of them",
+              "feedback": "Think of crest and trough."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which model has crests and troughs?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only waves cancel out.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "which-ends",
+          "type": "choice",
+          "skills": ["science.waves.two-models-of-light"],
+          "prompt": "A telescope takes a picture of a very faint star. The picture grows dot by dot, and each dot is a photon. But the star is never a perfect point. It is a small blurred disk with rings. What does that show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The photon model alone explains it all.",
+              "feedback": "The rings come from waves that spread at the edge of the mirror."
+            },
+            {
+              "id": "b",
+              "text": "The wave model alone explains it all.",
+              "feedback": "A wave alone would make the whole picture grow evenly."
+            },
+            {
+              "id": "c",
+              "text": "You need both models."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What explains the dots? What explains the rings?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The dots speak for packets. The rings speak for waves.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "A student says: “Light is a wave when it wants to be, and a particle when it wants to be.” Say it better.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Does light change?", "What do we change?"],
+      "answer": "Light does not change, and it wants nothing. It is always the same thing. **We** ask different questions with different tests. When we ask how it spreads, the wave model gives the right answer. When we ask how it gives its energy to an electron, the photon model does.",
+      "sources": ["two-models", "one-photon"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A photon can free an electron from a metal. Can it do the same inside you?"
+    }
+  ]
+}

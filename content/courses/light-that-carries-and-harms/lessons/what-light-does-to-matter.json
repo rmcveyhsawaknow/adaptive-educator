@@ -1,0 +1,206 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-light-does-to-matter",
+  "title": "What light does to matter",
+  "summary": "Predict what a kind of radiation does when matter takes it in.",
+  "skills": ["science.waves.radiation-claims"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-color",
+        "type": "choice",
+        "skills": ["science.waves.two-models-of-light"],
+        "prompt": "What decides how much energy **one** photon has?",
+        "options": [
+          {
+            "id": "a",
+            "text": "How bright the lamp is",
+            "feedback": "That decides how many photons there are."
+          },
+          {
+            "id": "b",
+            "text": "The frequency of the light"
+          },
+          {
+            "id": "c",
+            "text": "How far away the lamp is",
+            "feedback": "Farther away, fewer photons arrive. Each is as strong as before."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of red and violet light.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Twice the frequency, twice the energy.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A scary word",
+      "body": "The word **radiation** scares many people. But the light of this screen is radiation, too. So are radio waves, the warmth of a fire and X-rays. They all are the same kind of wave. Then why is one harmless and another not?"
+    },
+    {
+      "id": "energies",
+      "type": "image",
+      "title": "Weak and strong photons",
+      "image": {
+        "src": "media/energies.svg",
+        "alt": "A table of photon energies. Phone, 2 GHz: 0.000008 eV. Visible light: 1.7 to 3.1 eV. UV light, 300 nm: 4.1 eV. X-rays: up to 60,000 eV or more."
+      },
+      "body": "Look at how much **one** photon carries. An X-ray photon can have billions of times the energy of a photon from a phone.",
+      "sources": ["matter", "light"]
+    },
+    {
+      "id": "low",
+      "type": "text",
+      "title": "They warm",
+      "body": "Radio waves, microwaves and infrared: a photon can only make molecules turn or wobble. The matter gets **warmer**. If there is a huge amount of it, as in a microwave oven, it gets hot, and heat can burn. But no single photon can break a molecule.",
+      "sources": ["matter"]
+    },
+    {
+      "id": "middle",
+      "type": "text",
+      "title": "They change",
+      "body": "Visible light: a photon can lift an electron to a higher level inside an atom. That is how your eyes and leaves work.\n\nUltraviolet: here it gets serious. These photons can change molecules, such as the DNA in your skin. The shorter the wave, the more damage one photon can do.",
+      "sources": ["matter", "sun"]
+    },
+    {
+      "id": "high",
+      "type": "text",
+      "title": "They break",
+      "body": "X-rays and gamma rays: a photon knocks an electron right out of an atom. This is called **ionizing radiation**. It can break DNA. A cell can repair a lot of damage. If it repairs it wrongly, cancer can start, often many years later.",
+      "sources": ["matter", "effects", "imaging"]
+    },
+    {
+      "id": "many",
+      "type": "example",
+      "title": "Two questions",
+      "problem": "Could many weak photons do together what one strong photon does?",
+      "work": [
+        "Remember the metal: a bright red lamp frees no electron.",
+        "Many weak photons bring a lot of energy, but spread out over all molecules."
+      ],
+      "answer": "They can **heat**, and a lot of heat does harm, too. But they can’t knock electrons out of atoms. So always ask two questions: How strong is **one** photon? And how **much** is there in all?",
+      "sources": ["matter"]
+    },
+    {
+      "id": "try-matter",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "microwave-dna",
+        "type": "choice",
+        "skills": ["science.waves.radiation-claims"],
+        "prompt": "Food in a microwave oven gets hot. Does the oven make it radioactive or knock electrons out of its atoms?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, because it uses radiation",
+            "feedback": "The word alone says nothing. How strong is one photon?"
+          },
+          {
+            "id": "b",
+            "text": "Yes, if you leave it in for a long enough time",
+            "feedback": "More photons do not make each one stronger."
+          },
+          {
+            "id": "c",
+            "text": "No, its photons only make molecules move"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How strong is one of its photons?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The food gets hot. That is all that weak photons can do.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "order-energy",
+          "type": "choice",
+          "skills": ["science.waves.radiation-claims"],
+          "prompt": "Which photon has the most energy?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An X-ray photon"
+            },
+            {
+              "id": "b",
+              "text": "A photon of red light",
+              "feedback": "Its frequency is much lower."
+            },
+            {
+              "id": "c",
+              "text": "A radio photon from a phone",
+              "feedback": "It has the least of the three."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one has the highest frequency?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "X-rays have the highest frequency of the three.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "uv-energy",
+          "type": "numeric",
+          "skills": ["science.waves.radiation-claims"],
+          "prompt": "To damage a certain molecule takes a photon with at least 4 eV. What is the **longest** wavelength that can do it, in nanometers? Use 1,240 ÷ wavelength.",
+          "answer": 310,
+          "unit": "nm",
+          "hints": [
+            {
+              "text": "At the limit, the photon has just 4 eV.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,240 ÷ 4 = 310. That is ultraviolet.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 4960,
+              "feedback": "Divide 1,240 by the energy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Sunlight that comes through the windshield of a car feels warm on your arm. Yet you hardly get a sunburn there. Explain this with different photons.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which photons make a sunburn?", "What does the glass do with them?"],
+      "answer": "Sunlight has photons of many energies. The glass lets most of the visible light through, and your skin turns it into warmth. The windshield stops the ultraviolet photons that cause most sunburns. So your arm gets warm, but hardly burns. That does not mean that glass stops everything. Some ultraviolet light, called UVA, can get through many windows, and it can harm skin, too.",
+      "sources": ["matter", "sun"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "X-rays can harm, and still doctors use them. Next, you look into the machine that makes them."
+    }
+  ]
+}

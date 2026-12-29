@@ -1,0 +1,621 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "warmth-and-a-push",
+  "minutes": 32,
+  "title": "Weigh warmth, weigh a push",
+  "summary": "Mix warm and cold on paper, test it in a cup, then map the push between two charges and the energy in their field.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.energy.warm-and-cold",
+    "science.energy.two-scales",
+    "science.forces.far-forces",
+    "science.energy.field-energy"
+  ],
+  "difficulty": 2.2,
+  "goal": "On the work table are charts, cards, two number lines, a graph and a bar chart. The cup and the metal block are in the lab, and Coulomb’s balance stands on its own stand. Do the parts in order.\n\n1. **Motion or place?** Put each card on the chart that says where most of the energy goes: “Motion of particles” or “Place of particles”.\n2. **Mix on paper.** 50 g of water at 90 °C are mixed with 150 g at 10 °C. Show the end temperature on the line “Mixture”.\n3. **Predict the cup.** An aluminum block of 233 g is at 100 °C. It counts like 50 g of water. It goes into 150 mL, which is 150 g, of water at 21 °C. Leave out the cup and the air, and show the end temperature on the line “Cup”.\n4. **Test it.** Put on the goggles. Set the water to 150 mL, and put the block into the calorimeter. It falls in after half a minute. Set the time to 3 minutes, and read the temperature with the data logger. Then set it to 10 minutes, and read again. Put the card that explains why the readings are lower than your prediction on the chart “My reason”.\n5. **Map the push.** Go to Coulomb’s balance and cut it open. On the graph, across is how far the balls are apart, and up is the **whole twist**. Both are in degrees. Set the balance to the first test, and put point A where it belongs. Do the same with the second test and point B. Coulomb never tested 12 degrees. Predict it, and put point C there.\n6. **Energy in the field.** Two like charges are held 2 cm apart. The field holds 36 units of energy. One is let go. On the chart “Energy”, set bar 1 to the field and bar 2 to the motion at 4 cm. Set bar 3 to the field and bar 4 to the motion at 6 cm. Then two **unlike** charges are pulled apart. Put the card that says what happens to the energy in their field on the chart “Unlike charges”.",
+  "materials": [
+    {
+      "id": "bustle",
+      "name": "Chart “Motion of particles”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "place-chart",
+      "name": "Chart “Place of particles”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "ice-card",
+      "name": "Card: An ice cube melts at 0 °C",
+      "equipment": "card"
+    },
+    {
+      "id": "steam-card",
+      "name": "Card: Water at 100 °C turns into steam",
+      "equipment": "card"
+    },
+    {
+      "id": "tire-card",
+      "name": "Card: Air in a tire warms up from 15 to 40 °C",
+      "equipment": "card"
+    },
+    {
+      "id": "argon-card",
+      "name": "Card: Argon gas between two window panes warms up from 5 to 20 °C",
+      "equipment": "card"
+    },
+    {
+      "id": "mixture",
+      "name": "Line “Mixture”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "predicted",
+      "name": "Line “Cup”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 0.25,
+        "start": 0,
+        "label-every": 40
+      }
+    },
+    {
+      "id": "goggles",
+      "name": "Safety goggles",
+      "equipment": "safety-goggles"
+    },
+    {
+      "id": "logger",
+      "name": "Data logger",
+      "equipment": "data-logger"
+    },
+    {
+      "id": "block",
+      "name": "Aluminum block",
+      "equipment": "metal-block",
+      "values": {
+        "metal": 1,
+        "mass": 233
+      }
+    },
+    {
+      "id": "cup",
+      "name": "Calorimeter",
+      "equipment": "calorimeter",
+      "values": {
+        "cup-heat": 40
+      }
+    },
+    {
+      "id": "reason",
+      "name": "Chart “My reason”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "leak-card",
+      "name": "Card: The cup and the air took some of it",
+      "equipment": "card"
+    },
+    {
+      "id": "gone-card",
+      "name": "Card: Some energy was used up",
+      "equipment": "card"
+    },
+    {
+      "id": "back-card",
+      "name": "Card: Some went back into the block",
+      "equipment": "card"
+    },
+    {
+      "id": "balance",
+      "name": "Coulomb’s balance",
+      "equipment": "study-model",
+      "model": "coulomb-balance"
+    },
+    {
+      "id": "push-graph",
+      "name": "Graph of the push",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 40,
+        "x-step": 2,
+        "y-from": 0,
+        "y-to": 360,
+        "y-step": 12,
+        "points": 3
+      }
+    },
+    {
+      "id": "energy",
+      "name": "Energy",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 40,
+        "step": 1
+      }
+    },
+    {
+      "id": "unlike",
+      "name": "Chart “Unlike charges”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "grows-card",
+      "name": "Card: It grows",
+      "equipment": "card"
+    },
+    {
+      "id": "shrinks-card",
+      "name": "Card: It shrinks",
+      "equipment": "card"
+    },
+    {
+      "id": "same-card",
+      "name": "Card: It stays the same",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "scales",
+      "title": "Motion or place?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-ice-card",
+          "instruction": "An ice cube melts at 0 °C. Where does most of the energy go? Put the card on the right chart.",
+          "action": "place",
+          "target": "ice-card",
+          "to": "place-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "A thermometer shows the motion.",
+          "feedback": "Ask yourself: does the temperature change?"
+        },
+        {
+          "id": "put-tire-card",
+          "instruction": "Air in a tire warms up from 15 to 40 °C. Where does most of the energy go? Put the card on the right chart.",
+          "action": "place",
+          "target": "tire-card",
+          "to": "bustle",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "A thermometer shows the motion.",
+          "feedback": "Ask yourself: does the temperature change?"
+        },
+        {
+          "id": "put-steam-card",
+          "instruction": "Water at 100 °C turns into steam. Where does most of the energy go? Put the card on the right chart.",
+          "action": "place",
+          "target": "steam-card",
+          "to": "place-chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "A thermometer shows the motion.",
+          "feedback": "Ask yourself: does the temperature change?"
+        },
+        {
+          "id": "put-argon-card",
+          "instruction": "Argon gas between two window panes warms up from 5 to 20 °C. Where does most of the energy go? Put the card on the right chart.",
+          "action": "place",
+          "target": "argon-card",
+          "to": "bustle",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "A thermometer shows the motion.",
+          "feedback": "Ask yourself: does the temperature change?"
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "title": "Mix on paper",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "show-mixture",
+          "instruction": "50 g of water at 90 °C are mixed with 150 g at 10 °C. Show the end temperature on the line “Mixture”.",
+          "action": "set",
+          "target": "mixture",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 30
+          },
+          "hint": "Count each temperature by its grams, and divide by all the grams.",
+          "feedback": "There is three times as much cold water as warm water.",
+          "stays": true
+        },
+        {
+          "id": "show-cup",
+          "instruction": "The block at 100 °C counts like 50 g of water. It goes into 150 g of water at 21 °C. Show the end temperature on the line “Cup”.",
+          "action": "set",
+          "target": "predicted",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 40.75
+          },
+          "hint": "50 × 100 + 150 × 21, and then divide by 200.",
+          "feedback": "Work it out as if you mixed 50 g and 150 g of water.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "cup-stage",
+      "title": "Test it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "goggles-on",
+          "instruction": "Put on the safety goggles.",
+          "action": "wear",
+          "target": "goggles",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are at the entrance."
+        },
+        {
+          "id": "set-water",
+          "instruction": "Set the water in the calorimeter to 150 mL.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "equals",
+            "property": "water",
+            "value": 150
+          },
+          "hint": "The water is a setting of the calorimeter.",
+          "feedback": "Not this amount yet.",
+          "stays": true
+        },
+        {
+          "id": "drop-block",
+          "instruction": "Put the aluminum block into the calorimeter.",
+          "action": "place",
+          "target": "block",
+          "to": "cup",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It goes straight from its stand into the cup.",
+          "feedback": "The block has to be in the calorimeter."
+        },
+        {
+          "id": "three-minutes",
+          "instruction": "Set the time to 3 minutes.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 3
+          },
+          "hint": "The time is a setting of the calorimeter.",
+          "feedback": "Not this time yet."
+        },
+        {
+          "id": "read-three",
+          "instruction": "Read the temperature with the data logger. Compare it with your prediction.",
+          "action": "measure",
+          "target": "cup",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "temperature",
+            "min": 39,
+            "max": 39.6,
+            "unit": "°C"
+          },
+          "hint": "Use the data logger on the calorimeter.",
+          "feedback": "The cup needs 150 mL of water, the block in it, and 3 minutes."
+        },
+        {
+          "id": "ten-minutes",
+          "instruction": "Set the time to 10 minutes.",
+          "action": "set",
+          "target": "cup",
+          "check": {
+            "type": "equals",
+            "property": "minutes",
+            "value": 10
+          },
+          "hint": "The time is a setting of the calorimeter.",
+          "feedback": "Not this time yet.",
+          "stays": true
+        },
+        {
+          "id": "read-ten",
+          "instruction": "Read the temperature again.",
+          "action": "measure",
+          "target": "cup",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "temperature",
+            "min": 37.5,
+            "max": 38.1,
+            "unit": "°C"
+          },
+          "hint": "Use the data logger on the calorimeter.",
+          "feedback": "The cup needs 150 mL of water, the block in it, and 10 minutes."
+        },
+        {
+          "id": "put-reason",
+          "instruction": "Both readings are lower than your prediction, and the second is the lowest. Why? Put a card on the chart “My reason”.",
+          "action": "place",
+          "target": "leak-card",
+          "to": "reason",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is the cup a closed system? What did you leave out?",
+          "feedback": "Energy is never used up, and it does not go from cold to hot by itself.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "push-stage",
+      "title": "Map the push",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Cut the balance open.",
+          "action": "set",
+          "target": "balance",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the model.",
+          "feedback": "This is not the cut view yet.",
+          "stays": true
+        },
+        {
+          "id": "go-first",
+          "instruction": "Set the balance to the first test.",
+          "action": "set",
+          "target": "balance",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 2
+          },
+          "hint": "The steps are a setting of the model.",
+          "feedback": "Not this step."
+        },
+        {
+          "id": "a-x",
+          "instruction": "How far are the balls apart? Set point A that far across.",
+          "action": "set",
+          "target": "push-graph",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 36
+          },
+          "hint": "Read the text of the step.",
+          "feedback": "Across is the angle between the balls."
+        },
+        {
+          "id": "a-y",
+          "instruction": "How large is the whole twist? Set point A that far up.",
+          "action": "set",
+          "target": "push-graph",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 36
+          },
+          "hint": "The knob has not been turned. Only the needle twists the wire.",
+          "feedback": "Without the knob, the twist is as large as the angle of the needle."
+        },
+        {
+          "id": "go-second",
+          "instruction": "Set the balance to the second test.",
+          "action": "set",
+          "target": "balance",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "The steps are a setting of the model.",
+          "feedback": "Not this step.",
+          "stays": true
+        },
+        {
+          "id": "b-x",
+          "instruction": "Set point B as far across as the balls are apart now.",
+          "action": "set",
+          "target": "push-graph",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": 18
+          },
+          "hint": "Read the text of the step.",
+          "feedback": "Across is the angle between the balls."
+        },
+        {
+          "id": "b-y",
+          "instruction": "Set point B as far up as the whole twist.",
+          "action": "set",
+          "target": "push-graph",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 144
+          },
+          "hint": "Add what the knob did and what the needle did.",
+          "feedback": "The knob and the needle both twist the wire."
+        },
+        {
+          "id": "c-x",
+          "instruction": "Now predict 12 degrees. Set point C 12 across.",
+          "action": "set",
+          "target": "push-graph",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 12
+          },
+          "hint": "Across is the angle between the balls.",
+          "feedback": "Set it to 12."
+        },
+        {
+          "id": "c-y",
+          "instruction": "How large would the whole twist be? Set point C that far up.",
+          "action": "set",
+          "target": "push-graph",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 324
+          },
+          "hint": "12 is one third of 36. What does that do to the push?",
+          "feedback": "The push follows the square of the distance. Compare it with the first test."
+        }
+      ]
+    },
+    {
+      "id": "field-stage",
+      "title": "Energy in the field",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "bar-one",
+          "instruction": "At the start, the like charges were 2 cm apart, and the field held 36 units. Set bar 1 to the energy in the field at 4 cm.",
+          "action": "set",
+          "target": "energy",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 18
+          },
+          "hint": "The energy follows 1 ÷ r.",
+          "feedback": "Twice the distance. The energy is not squared."
+        },
+        {
+          "id": "bar-two",
+          "instruction": "Set bar 2 to the energy of motion at 4 cm.",
+          "action": "set",
+          "target": "energy",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 18
+          },
+          "hint": "In all, there must still be 36.",
+          "feedback": "What the field has lost is in the motion now."
+        },
+        {
+          "id": "bar-three",
+          "instruction": "Set bar 3 to the energy in the field at 6 cm.",
+          "action": "set",
+          "target": "energy",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 12
+          },
+          "hint": "6 cm is three times the distance.",
+          "feedback": "The energy follows 1 ÷ r. How many times as far is it?"
+        },
+        {
+          "id": "bar-four",
+          "instruction": "Set bar 4 to the energy of motion at 6 cm.",
+          "action": "set",
+          "target": "energy",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 24
+          },
+          "hint": "In all, there must still be 36.",
+          "feedback": "What the field has lost is in the motion now."
+        },
+        {
+          "id": "put-unlike",
+          "instruction": "Two unlike charges are pulled apart. What happens to the energy in their field? Put a card on the chart “Unlike charges”.",
+          "action": "place",
+          "target": "grows-card",
+          "to": "unlike",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who does the work: you, or the force?",
+          "feedback": "They attract each other. To pull them apart, somebody has to work.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "no-goggles",
+      "name": "Hot block without goggles",
+      "severity": "caution",
+      "teaching": "The block is as hot as boiling water. Hot water can splash when it falls in. Put on the goggles first, and hold the block with tongs, never with your fingers.",
+      "sources": ["lab-manual"],
+      "rule": {
+        "type": "require-before",
+        "step": "goggles-on",
+        "before": "drop-block"
+      }
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0,
+      "safety": 0.1,
+      "time": 0
+    },
+    "targetMinutes": 32,
+    "passScore": 0.7
+  },
+  "sources": ["coulomb", "specific", "electric-energy", "heat-table", "lab-manual"],
+  "place": {
+    "room": "research-lab",
+    "bay": "chemistry"
+  }
+}
