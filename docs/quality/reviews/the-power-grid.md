@@ -1,6 +1,6 @@
 # Review of The power grid
 
-- Verdict: passed
+- Verdict: needs changes
 - Fingerprint: c88fc2b1712da532
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for college and career](https://claude.ai/code/session_012bX6k7XJjBQSG5DzTUeEDM), a Claude session and not a person. Not the author
@@ -62,3 +62,4 @@ Two points can wait and do not hold up the course. They are on the issue:
 ## Later changes
 
 - 2026-12-29, after the review: `stays` was set on the lab's steps `line-out` and `late-hour`, and `stays: false` on `set-hour`, `set-hydro`, `hold-60` and `hold-n1`, which the board changes again later. This follows the rule in #1040 that a lab must not end while a drawing was changed after its step. Nothing else changed.
+- 2026-12-29: A second review by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which did not write the course and is not a person. It found two numbers that stop a release (how long the power was out in 2003, and how long a new transformer takes) and six points to fix first. The verdict is back to “needs changes” until they are fixed. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/615#issuecomment-8182038963).
