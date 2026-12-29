@@ -6,7 +6,16 @@ import { countColors, expect, keepFrames, openFixture, test } from './helpers'
 const ROOMS = {
   'study-nook': ['desk', 'chair'],
   classroom: ['seat', 'library'],
-  workshop: ['gear-wall', 'welding-booth', 'electrical-bench', 'woodworking-bench', 'automotive-bay'],
+  workshop: [
+    'gear-wall',
+    'welding-booth',
+    'electrical-bench',
+    'woodworking-bench',
+    'automotive-bay',
+    'motor-bay',
+    'pump-bay',
+    'heat-pump-bay',
+  ],
   'science-lab': [
     'safety-station',
     'chemistry-bench',

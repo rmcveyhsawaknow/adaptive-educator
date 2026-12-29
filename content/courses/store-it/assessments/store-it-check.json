@@ -1,0 +1,609 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "store-it-check",
+  "minutes": 36,
+  "title": "Show what you can do",
+  "summary": "Sixteen questions about cells, large stores and hydrogen, and one task at the cell.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-two-ways",
+      "type": "choice",
+      "skills": ["science.energy-systems.battery-cells"],
+      "prompt": "A lithium-ion cell runs a radio. What goes through the radio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "lithium ions",
+          "feedback": "They stay inside the cell."
+        },
+        {
+          "id": "b",
+          "text": "electrons"
+        },
+        {
+          "id": "c",
+          "text": "the liquid between the layers",
+          "feedback": "It stays inside the cell."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What flows in a wire?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The ions take the way inside, and the electrons the way outside.",
+      "difficulty": 2.4,
+      "sources": ["doe-bat"]
+    },
+    {
+      "id": "check-empty",
+      "type": "choice",
+      "skills": ["science.energy-systems.battery-cells"],
+      "prompt": "What is different in an empty cell, compared with a full one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The lithium has moved to the metal oxide."
+        },
+        {
+          "id": "b",
+          "text": "There is no lithium left in it, because it was used up.",
+          "feedback": "It is all still there."
+        },
+        {
+          "id": "c",
+          "text": "It has far fewer electrons.",
+          "feedback": "Each one that left has come back at the other end."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What moved while the cell was in use?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Charging brings it back to the graphite.",
+      "difficulty": 2.9,
+      "sources": ["anl-bat"]
+    },
+    {
+      "id": "check-pack",
+      "type": "numeric",
+      "skills": ["science.energy-systems.battery-cells"],
+      "prompt": "A vacuum cleaner has 6 cells in a row, each with 3.6 volts and 2.5 ampere-hours. How many watt-hours does its battery hold?",
+      "answer": 54,
+      "unit": "Wh",
+      "hints": [
+        {
+          "text": "What adds up in a row?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 × 3.6 = 21.6 volts, and 21.6 × 2.5 = 54.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 9,
+          "feedback": "This is one cell."
+        },
+        {
+          "answer": 21.6,
+          "feedback": "These are the volts."
+        },
+        {
+          "answer": 324,
+          "feedback": "In a row, the ampere-hours do not add up."
+        },
+        {
+          "answer": 15,
+          "feedback": "You need the volts as well."
+        }
+      ]
+    },
+    {
+      "id": "check-parallel",
+      "type": "choice",
+      "skills": ["science.energy-systems.battery-cells"],
+      "prompt": "Two equal cells are joined side by side. What doubles?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the voltage",
+          "feedback": "This doubles in a row."
+        },
+        {
+          "id": "b",
+          "text": "both the voltage and the charge",
+          "feedback": "Then the energy would be four times as much."
+        },
+        {
+          "id": "c",
+          "text": "the ampere-hours"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which number stands for the amount of material?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "So the pair lasts twice as long at the same current.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-aging",
+      "type": "choice",
+      "skills": ["science.energy-systems.battery-cells"],
+      "prompt": "After years, a cell holds less than when it was new. What is a main reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its electrons have worn out from going around so many times.",
+          "feedback": "Electrons do not wear out."
+        },
+        {
+          "id": "b",
+          "text": "A film on the graphite has bound a part of the lithium."
+        },
+        {
+          "id": "c",
+          "text": "Its voltage has turned around.",
+          "feedback": "It has not."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What must be able to move in the cell?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Lithium that is bound can’t move back and forth any more.",
+      "difficulty": 3.4,
+      "sources": ["aging"]
+    },
+    {
+      "id": "check-lake",
+      "type": "numeric",
+      "skills": ["science.energy-systems.large-storage"],
+      "prompt": "A lake holds 367,000 cubic meters of water, 300 meters above the machine. Each cubic meter gives height ÷ 367 kilowatt-hours. How many megawatt-hours are in the lake, before any losses?",
+      "answer": 300,
+      "unit": "MWh",
+      "hints": [
+        {
+          "text": "First find the energy of one cubic meter.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "367,000 × 300 ÷ 367 = 300,000 kilowatt-hours.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 300000,
+          "feedback": "These are kilowatt-hours."
+        },
+        {
+          "answer": 1000,
+          "feedback": "Do not forget the height."
+        },
+        {
+          "answer": 367,
+          "feedback": "Do not forget the height."
+        },
+        {
+          "answer": 110100,
+          "feedback": "Divide by 367."
+        }
+      ]
+    },
+    {
+      "id": "check-source",
+      "type": "choice",
+      "skills": ["science.energy-systems.large-storage"],
+      "prompt": "A store gets water only from its own pumps. Its owner says: “It will produce more electricity than it uses.” Is this possible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, some energy is lost in each direction."
+        },
+        {
+          "id": "b",
+          "text": "Yes, because water falls by itself.",
+          "feedback": "Someone had to pump it up."
+        },
+        {
+          "id": "c",
+          "text": "Yes, if the upper lake is high enough above the lower one.",
+          "feedback": "Pumping it higher takes more, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where does the energy in the upper lake come from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A store moves energy to another time. It does not make any.",
+      "difficulty": 2.4,
+      "sources": ["eia-round"]
+    },
+    {
+      "id": "check-duration",
+      "type": "numeric",
+      "skills": ["science.energy-systems.large-storage"],
+      "prompt": "A battery has 150 megawatts and 450 megawatt-hours. For how many hours can it run at full power?",
+      "answer": 3,
+      "unit": "hours",
+      "hints": [
+        {
+          "text": "Which number is the tank, and which is the tap?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "450 ÷ 150 = 3.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 0.33,
+          "feedback": "It is the other way around."
+        },
+        {
+          "answer": 300,
+          "feedback": "Divide, and do not subtract."
+        }
+      ]
+    },
+    {
+      "id": "check-size",
+      "type": "numeric",
+      "skills": ["science.energy-systems.large-storage"],
+      "prompt": "A town is short of 25 megawatts for 2 hours and then of 15 megawatts for 2 hours. The store gives back 80% of what goes in. How many megawatt-hours must go in?",
+      "answer": 100,
+      "unit": "MWh",
+      "hints": [
+        {
+          "text": "How many must come out? What part is this of what goes in?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "25 × 2 + 15 × 2 = 80, and 80 ÷ 0.8 = 100.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 80,
+          "feedback": "These must come *out*."
+        },
+        {
+          "answer": 64,
+          "feedback": "More must go in than comes out."
+        },
+        {
+          "answer": 96,
+          "feedback": "Divide by 0.8. Do not add 20%."
+        },
+        {
+          "answer": 50,
+          "feedback": "Each part lasts 2 hours."
+        },
+        {
+          "answer": 40,
+          "feedback": "These are megawatts. Multiply by the hours."
+        }
+      ]
+    },
+    {
+      "id": "check-power",
+      "type": "choice",
+      "skills": ["science.energy-systems.large-storage"],
+      "prompt": "A store must cover gaps of 20, 70 and 30 megawatts, each for one hour. Which store is the smallest that can do it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "40 megawatts and 120 megawatt-hours",
+          "feedback": "It cannot cover the worst hour."
+        },
+        {
+          "id": "b",
+          "text": "70 megawatts and 70 megawatt-hours",
+          "feedback": "It would be empty before the end."
+        },
+        {
+          "id": "c",
+          "text": "70 megawatts and 120 megawatt-hours"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Check the worst hour and the sum.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The worst hour sets the power. The sum sets the energy.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-place",
+      "type": "choice",
+      "skills": ["science.energy-systems.large-storage"],
+      "prompt": "A country has high mountains, much rain, and gaps of eight hours each night. It asks for a store that lasts for many decades. What do you look at first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "flywheels, because they give back the most",
+          "feedback": "They are good for seconds and minutes."
+        },
+        {
+          "id": "b",
+          "text": "pumped water, because the place and the hours fit"
+        },
+        {
+          "id": "c",
+          "text": "compressed air, because it gives back the least",
+          "feedback": "This speaks against it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the country have that others lack?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Such stores run for 50 to 60 years. Whether a new lake is right for the valley is another question that people there must answer.",
+      "difficulty": 3.4,
+      "sources": ["um-store"]
+    },
+    {
+      "id": "check-hydrogen",
+      "type": "numeric",
+      "skills": ["science.energy-systems.hydrogen"],
+      "prompt": "An electrolysis plant needs 50 kilowatt-hours for a kilogram of hydrogen. The kilogram holds 33.3. How much of the energy is in the hydrogen? Give it in percent, and round to a whole number.",
+      "answer": 67,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "What is in it ÷ what it took.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "33.3 ÷ 50 = 0.666.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 150,
+          "feedback": "It is the other way around."
+        },
+        {
+          "answer": 33,
+          "feedback": "This is the part that is lost."
+        },
+        {
+          "answer": 66.6,
+          "feedback": "Round to a whole number."
+        },
+        {
+          "answer": 17,
+          "feedback": "This is what is lost, in kilowatt-hours."
+        },
+        {
+          "answer": 0.67,
+          "feedback": "Write it in percent."
+        }
+      ]
+    },
+    {
+      "id": "check-made",
+      "type": "choice",
+      "skills": ["science.energy-systems.hydrogen"],
+      "prompt": "How is most hydrogen made today?",
+      "options": [
+        {
+          "id": "a",
+          "text": "from fossil fuels, which gives off carbon dioxide"
+        },
+        {
+          "id": "b",
+          "text": "from water, with electric power from wind, sun and rivers",
+          "feedback": "This is still a very small part."
+        },
+        {
+          "id": "c",
+          "text": "It is pumped from wells, like oil.",
+          "feedback": "There are no large wells in use."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What was there before large wind and solar plants?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Clean hydrogen is only about 1% of all.",
+      "difficulty": 2.4,
+      "sources": ["iea-h2", "um-h2"]
+    },
+    {
+      "id": "check-back",
+      "type": "numeric",
+      "skills": ["science.energy-systems.hydrogen"],
+      "prompt": "A plant puts in 2,000 kilowatt-hours. Electrolysis keeps 60%, storing leaves 95% of that, and a fuel cell turns 50% of the rest into electricity. How many kilowatt-hours come back?",
+      "answer": 570,
+      "unit": "kWh",
+      "hints": [
+        {
+          "text": "Multiply by the part that is left, step by step.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2,000 × 0.6 × 0.95 × 0.5 = 570.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 1140,
+          "feedback": "The fuel cell is still missing."
+        },
+        {
+          "answer": 1200,
+          "feedback": "This is only the first step."
+        },
+        {
+          "answer": 600,
+          "feedback": "Do not forget the loss in storing."
+        },
+        {
+          "answer": 100,
+          "feedback": "Multiply the parts, and do not subtract the losses."
+        }
+      ]
+    },
+    {
+      "id": "check-fit",
+      "type": "choice",
+      "skills": ["science.energy-systems.hydrogen"],
+      "prompt": "Three companies want to buy the first clean hydrogen of a new plant. Who can *not* do the job with electricity alone?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a bus company with a charger at its depot",
+          "feedback": "A battery needs less electricity."
+        },
+        {
+          "id": "b",
+          "text": "a power company that needs a store for each evening",
+          "feedback": "A battery loses far less."
+        },
+        {
+          "id": "c",
+          "text": "a steel plant that wants to turn ore into iron without coal"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who needs the gas itself?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The oxygen in the ore needs something to bind to. Hydrogen can take it, and water is made.",
+      "difficulty": 2.9,
+      "sources": ["um-h2"]
+    },
+    {
+      "id": "check-announce",
+      "type": "choice",
+      "skills": ["science.energy-systems.hydrogen"],
+      "prompt": "A report says that companies have announced plants for 27 million tons of clean hydrogen a year by 2030. What is the most careful way to use this number?",
+      "options": [
+        {
+          "id": "a",
+          "text": "as what is planned, of which only a part will be built in time"
+        },
+        {
+          "id": "b",
+          "text": "as the least that will be made, because more plans will follow",
+          "feedback": "The total has shrunk, not grown."
+        },
+        {
+          "id": "c",
+          "text": "as proof that clean hydrogen is now cheaper than the usual kind",
+          "feedback": "A plan says nothing about the cost."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happened to earlier plans?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In the years before, many plans were put off or dropped.",
+      "difficulty": 3.4,
+      "sources": ["iea-h2"]
+    },
+    {
+      "id": "check-cell",
+      "type": "task",
+      "skills": ["science.energy-systems.battery-cells"],
+      "prompt": "Show in the lithium-ion cell where the lithium waits and how the electrons travel, with no hints.",
+      "explanation": "In a charged cell, the lithium is in the graphite. In step 3, “Electrons go round”, they run through the wire and the lamp. At 3 amperes, the cell gives 3.6 × 3 = 10.8 watts.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "Cut the cell open. Look closely at the layer that holds the lithium when the cell is charged. Set the step whose text tells which way the electrons take around the separator. Last, set the current so that the cell gives 10.8 watts.",
+      "materials": [
+        {
+          "id": "test-cell",
+          "name": "Lithium-ion cell",
+          "equipment": "study-model",
+          "model": "lithium-cell"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-open",
+              "instruction": "Cut the cell open.",
+              "action": "set",
+              "target": "test-cell",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-layer",
+              "instruction": "Look closely at the layer that holds the lithium when the cell is charged.",
+              "action": "inspect",
+              "target": "test-cell-graphite",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is the minus side of the cell."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step whose text tells which way the electrons take around the separator.",
+              "action": "set",
+              "target": "test-cell",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "The lamp is on in two steps. Which one explains the way of the electrons?"
+            },
+            {
+              "id": "t-current",
+              "instruction": "Set the current so that the cell gives 10.8 watts.",
+              "action": "set",
+              "target": "test-cell",
+              "check": {
+                "type": "equals",
+                "property": "current",
+                "value": 3
+              },
+              "feedback": "Read the power while you change the current."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

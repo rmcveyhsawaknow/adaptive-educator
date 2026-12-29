@@ -1,0 +1,336 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "lithium-cell",
+  "name": "Lithium-ion cell",
+  "kind": "machine",
+  "summary": "A round battery cell with a lamp and a charger. It shows how lithium moves inside while electrons go round outside, and back again.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the can"
+  },
+  "groups": [
+    {
+      "id": "roll",
+      "name": "The roll"
+    },
+    {
+      "id": "case",
+      "name": "Can and cap"
+    },
+    {
+      "id": "move",
+      "name": "What moves"
+    },
+    {
+      "id": "circuit",
+      "name": "Lamp and charger"
+    },
+    {
+      "id": "rest",
+      "name": "Stand"
+    }
+  ],
+  "settings": [
+    {
+      "property": "current",
+      "name": "current",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "value": 1,
+      "unit": "amperes"
+    }
+  ],
+  "speed": {
+    "setting": "current",
+    "from": 0.04,
+    "to": 0.1
+  },
+  "readings": [
+    {
+      "property": "power",
+      "name": "power that the cell gives",
+      "setting": "current",
+      "from": 3.6,
+      "to": 18,
+      "unit": "watts"
+    },
+    {
+      "property": "share",
+      "name": "part of the charge used in one hour",
+      "setting": "current",
+      "from": 20,
+      "to": 100,
+      "unit": "percent"
+    }
+  ],
+  "parts": [
+    {
+      "id": "graphite",
+      "name": "Graphite",
+      "about": "Black. It is the minus side of the cell. When the cell is charged, the lithium sits between its layers of carbon.",
+      "layer": "inside",
+      "group": "roll",
+      "sources": ["anl-bat", "uw-bat"]
+    },
+    {
+      "id": "copper",
+      "name": "Copper foil",
+      "about": "A thin foil that carries the graphite. It collects electrons and leads them to the can.",
+      "layer": "inside",
+      "group": "roll",
+      "sources": ["doe-bat", "mdpi-cell"]
+    },
+    {
+      "id": "separator",
+      "name": "Separator",
+      "about": "Cream. A thin sheet of plastic with tiny holes, wet with a liquid. Ions pass through it, but electrons do not. It keeps the two sides apart.",
+      "layer": "inside",
+      "group": "roll",
+      "sources": ["anl-bat", "uw-bat"]
+    },
+    {
+      "id": "oxide",
+      "name": "Metal oxide",
+      "about": "Gray. It is the plus side of the cell. It is often made with nickel, manganese and cobalt, and it takes in lithium.",
+      "layer": "inside",
+      "group": "roll",
+      "sources": ["anl-bat"]
+    },
+    {
+      "id": "aluminum",
+      "name": "Aluminum foil",
+      "about": "A thin foil that carries the metal oxide. It joins it to the cap.",
+      "layer": "inside",
+      "group": "roll",
+      "sources": ["doe-bat", "mdpi-cell"]
+    },
+    {
+      "id": "can",
+      "name": "Can",
+      "about": "Steel. It holds the roll tightly and keeps out air and water. In most round cells, it is also the minus end.",
+      "layer": "shell",
+      "group": "case",
+      "sources": ["bd-round"]
+    },
+    {
+      "id": "cap",
+      "name": "Cap",
+      "about": "The plus end. In real cells, there is a vent at a weak place, which opens if the pressure inside gets too high.",
+      "layer": "shell",
+      "group": "case",
+      "sources": ["bd-round", "nasa-vent"]
+    },
+    {
+      "id": "seal",
+      "name": "Seal",
+      "about": "A dark green ring. It closes the can and keeps the cap and the can from touching.",
+      "layer": "shell",
+      "group": "case",
+      "sources": ["nasa-vent"]
+    },
+    {
+      "id": "ions",
+      "name": "Lithium ions",
+      "about": "Violet balls. An ion of lithium has given away one electron, so it has a plus charge.",
+      "layer": "inside",
+      "group": "move",
+      "sources": ["doe-bat"]
+    },
+    {
+      "id": "electrons",
+      "name": "Electrons",
+      "about": "Yellow balls. They can’t go through the separator, so they take the way outside.",
+      "layer": "inside",
+      "group": "move",
+      "sources": ["doe-bat"]
+    },
+    {
+      "id": "wire",
+      "name": "Wire",
+      "about": "It joins the can and the cap, through the lamp or through the charger.",
+      "layer": "outside",
+      "group": "circuit"
+    },
+    {
+      "id": "switches",
+      "name": "Switches",
+      "about": "Two levers with yellow handles. One is for the lamp and one for the charger. When a lever stands up, that way is closed and electrons can pass.",
+      "layer": "outside",
+      "group": "circuit"
+    },
+    {
+      "id": "lamp",
+      "name": "Lamp",
+      "about": "It glows while the cell is in use.",
+      "layer": "outside",
+      "group": "circuit"
+    },
+    {
+      "id": "charger",
+      "name": "Charger",
+      "about": "A blue box with a plug. Its green light is on while it pushes electrons back.",
+      "layer": "outside",
+      "group": "circuit"
+    },
+    {
+      "id": "stand",
+      "name": "Stand",
+      "about": "It holds the model.",
+      "layer": "outside",
+      "group": "rest"
+    }
+  ],
+  "steps": [
+    {
+      "id": "full",
+      "name": "Charged",
+      "body": "The cell is full. The lithium sits in the graphite, on the minus side. It would be at lower energy in the metal oxide. But both switches are open, so almost nothing moves.",
+      "parts": ["graphite", "ions", "electrons", "switches"],
+      "at": 0.06,
+      "closeUp": "ions",
+      "sources": ["anl-bat"]
+    },
+    {
+      "id": "cross",
+      "name": "Ions cross over",
+      "body": "The switch of the lamp is closed. Lithium ions leave the graphite, pass through the separator and settle in the metal oxide.",
+      "parts": ["ions", "graphite", "separator", "oxide"],
+      "at": 0.25,
+      "closeUp": "ions",
+      "sources": ["anl-bat", "doe-bat"]
+    },
+    {
+      "id": "outside",
+      "name": "Electrons go round",
+      "body": "For each ion that crosses, one electron must cross as well. But the separator stops it. So it runs through the copper, the can, the wire and the lamp to the other side.",
+      "parts": ["electrons", "copper", "can", "wire", "lamp", "cap", "aluminum", "switches"],
+      "at": 0.28,
+      "sources": ["doe-bat"]
+    },
+    {
+      "id": "empty",
+      "name": "Empty",
+      "body": "Now the lithium is in the metal oxide, and the lamp is off. The lithium is not used up like fuel. It has only moved.",
+      "parts": ["ions", "oxide", "electrons", "aluminum"],
+      "at": 0.49,
+      "closeUp": "ions",
+      "sources": ["anl-bat"]
+    },
+    {
+      "id": "charge",
+      "name": "Push them back",
+      "body": "The charger drives the electrons back to the minus side, and the ions follow through the separator. This takes energy from outside, and the cell stores most of it.",
+      "parts": ["charger", "electrons", "ions", "separator", "graphite", "wire", "switches"],
+      "at": 0.74,
+      "sources": ["anl-bat", "doe-bat"]
+    }
+  ],
+  "simplifies": [
+    "In a real cell, the layers are far thinner. They form long bands that are rolled up together with many turns. Here, they are a few thick rings.",
+    "The front half of the roll is left out in every view, so that the layers can be seen.",
+    "Four ions and four electrons move here. A real cell of this kind moves many billions of billions each second.",
+    "Some of the lithium always stays in the metal oxide of a full cell, and some in the graphite of an empty one. With each cycle, a little gets stuck for good, so a real cell slowly holds less.",
+    "Here, the electrons wait in the foils. In a real cell, they are held in the graphite or in the metal oxide, and the foils only lead them in and out.",
+    "The cell is drawn much larger and wider than a real one. A cell with these readings is about 2 centimeters wide and 7 centimeters tall.",
+    "The colors help to tell the layers apart. Real metal oxide is almost black, like graphite.",
+    "The liquid fills all the tiny gaps in the roll. It is not drawn. The safety parts below the cap and the groove that holds the roll are left out.",
+    "The readings are for a cell of 5 ampere-hours at a steady 3.6 volts. In a real cell, the voltage falls while it empties, and it falls more at a high current. The power is for a cell in use, not for charging.",
+    "In drawings of circuits, the arrow for the current points the other way, from the cap through the lamp to the can.",
+    "One cell gives too little voltage for many lamps, and a real charger watches voltage and heat."
+  ],
+  "facts": [
+    {
+      "text": "A lithium-ion cell has five main parts: two sides that store lithium, a separator, a liquid, and foils that collect the current.",
+      "sources": ["doe-bat"]
+    },
+    {
+      "text": "In one large cell for cars, the band with the metal oxide is more than 3 meters long. In a smaller cell, researchers measured copper foil of a hundredth of a millimeter.",
+      "sources": ["mdpi-cell"]
+    },
+    {
+      "text": "If something goes wrong in a cell, it can heat itself more and more until it burns. This is called thermal runaway.",
+      "sources": ["ul-runaway"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "anl-bat",
+      "title": "Batteries (Science 101)",
+      "publisher": "Argonne National Laboratory",
+      "url": "https://www.anl.gov/science-101/batteries",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["prevents contact between the anode and cathode"]
+    },
+    {
+      "id": "doe-bat",
+      "title": "How Lithium-ion Batteries Work",
+      "publisher": "United States Department of Energy",
+      "url": "https://www.energy.gov/eere/articles/how-does-lithium-ion-battery-work",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "A battery is made up of an anode, cathode, separator, electrolyte, and two current collectors (positive and negative).",
+        "the anode releases lithium ions to the cathode, generating a flow of electrons from one side to the other.",
+        "Lithium ions are released by the cathode and received by the anode."
+      ]
+    },
+    {
+      "id": "mdpi-cell",
+      "title": "Design, Properties, and Manufacturing of Cylindrical Li-Ion Battery Cells: A Generic Overview",
+      "publisher": "MDPI, Batteries",
+      "url": "https://www.mdpi.com/2313-0105/9/6/309/html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["25% of the total cathode length of 3180 mm is not notched"]
+    },
+    {
+      "id": "bd-round",
+      "title": "Cylindrical Cells",
+      "publisher": "Battery Design",
+      "url": "https://www.batterydesign.net/battery-cell/formats/cylindrical-cells/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The cans for the 18650 and 21700 are made from nickel plated steel",
+        "The outside can of most cylindrical cells is connected to the anode of the jelly roll.",
+        "Cylindrical cells are designed with a number of safety features including a defined vent path/weakness."
+      ]
+    },
+    {
+      "id": "uw-bat",
+      "title": "Lithium-Ion Battery",
+      "publisher": "University of Washington, Clean Energy Institute",
+      "url": "https://www.cei.washington.edu/education/science-of-solar/battery-technology",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "between the 2D layers of graphene that make up bulk graphite",
+        "through a micro-permeable separator between the anode and cathode"
+      ]
+    },
+    {
+      "id": "nasa-vent",
+      "title": "Battery Protection (technical bulletin)",
+      "publisher": "NASA",
+      "url": "https://ntrs.nasa.gov/api/citations/20240000661/downloads/TB%2009%2002%20Battery%20Protection.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Scored Disk Vent + Top Cover", "Gasket Seal"]
+    },
+    {
+      "id": "ul-runaway",
+      "title": "What Causes Thermal Runaway?",
+      "publisher": "UL Research Institutes",
+      "url": "https://ul.org/research-updates/what-causes-thermal-runaway/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Thermal runaway is a phenomenon in which the lithium-ion cell enters an uncontrollable, self-heating state."
+      ]
+    }
+  ]
+}
