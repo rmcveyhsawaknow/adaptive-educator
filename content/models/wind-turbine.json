@@ -1,0 +1,369 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "wind-turbine",
+  "name": "Wind turbine",
+  "kind": "machine",
+  "summary": "The top of a wind turbine, cut open. It shows how the slow turning of the blades becomes the fast turning of a generator. The blades and the tower are far too short here.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half"
+  },
+  "groups": [
+    {
+      "id": "wind-side",
+      "name": "Where the wind pushes"
+    },
+    {
+      "id": "drive",
+      "name": "What turns inside"
+    },
+    {
+      "id": "electric",
+      "name": "Where the current is"
+    },
+    {
+      "id": "control",
+      "name": "What aims and stops it"
+    },
+    {
+      "id": "rest",
+      "name": "Cover, frame and tower"
+    }
+  ],
+  "parts": [
+    {
+      "id": "wind",
+      "name": "Wind",
+      "about": "Blue arrows. They come from the left. Behind the blades, they are slower and follow each other more closely. They also spread out, because slower air needs more room.",
+      "layer": "outside",
+      "group": "wind-side",
+      "sources": ["psu-betz"]
+    },
+    {
+      "id": "blades",
+      "name": "Blades",
+      "about": "Three long wings. Air flows around them and pushes them to the side. They are twisted, because the tips move faster than the roots.",
+      "layer": "outside",
+      "group": "wind-side",
+      "sources": ["doe-parts", "princeton-twist"]
+    },
+    {
+      "id": "hub",
+      "name": "Hub",
+      "about": "It joins the three blades to the main shaft and turns with them.",
+      "layer": "shell",
+      "group": "wind-side",
+      "sources": ["doe-parts"]
+    },
+    {
+      "id": "pitch-motors",
+      "name": "Blade motors",
+      "about": "Yellow. Three small motors in the hub. Each one turns a blade around its length.",
+      "layer": "inside",
+      "group": "control",
+      "sources": ["doe-parts"]
+    },
+    {
+      "id": "main-shaft",
+      "name": "Main shaft",
+      "about": "It carries the slow turning of the blades into the gearbox.",
+      "layer": "inside",
+      "group": "drive",
+      "sources": ["doe-parts"]
+    },
+    {
+      "id": "main-bearing",
+      "name": "Main bearing",
+      "about": "A ring with steel rollers. It holds the shaft and lets it turn with little friction.",
+      "layer": "inside",
+      "group": "drive",
+      "sources": ["doe-parts", "nrel-drive"]
+    },
+    {
+      "id": "gearbox",
+      "name": "Case of the gearbox",
+      "about": "It holds the gears. A ring with teeth sits inside it and does not turn.",
+      "layer": "shell",
+      "group": "drive",
+      "sources": ["nrel-drive"]
+    },
+    {
+      "id": "gears",
+      "name": "Gears",
+      "about": "Three orange gears run around a small one in the middle. A large gear then drives the fast shaft.",
+      "layer": "inside",
+      "group": "drive",
+      "sources": ["nrel-drive"]
+    },
+    {
+      "id": "fast-shaft",
+      "name": "Fast shaft",
+      "about": "It turns 12 times for each turn of the blades here. In real turbines, it is often far more.",
+      "layer": "inside",
+      "group": "drive",
+      "sources": ["doe-parts"]
+    },
+    {
+      "id": "brake",
+      "name": "Brake",
+      "about": "A steel disk with red jaws. It keeps the machine still after it has been stopped.",
+      "layer": "inside",
+      "group": "control",
+      "sources": ["doe-parts"]
+    },
+    {
+      "id": "generator-case",
+      "name": "Case of the generator",
+      "about": "Green. It holds the coils and keeps dirt out.",
+      "layer": "shell",
+      "group": "electric"
+    },
+    {
+      "id": "magnets",
+      "name": "Magnets",
+      "about": "Red and blue. They turn with the fast shaft, close to the coils.",
+      "layer": "inside",
+      "group": "electric",
+      "sources": ["eia-generators"]
+    },
+    {
+      "id": "coils",
+      "name": "Coils",
+      "about": "Copper wires that stand still. When a magnet passes, a voltage appears in them.",
+      "layer": "inside",
+      "group": "electric",
+      "sources": ["eia-generators"],
+      "cut": true
+    },
+    {
+      "id": "cable",
+      "name": "Cable",
+      "about": "It takes the electric power down through the tower.",
+      "layer": "inside",
+      "group": "electric"
+    },
+    {
+      "id": "yaw-drive",
+      "name": "Turning drive",
+      "about": "Two yellow motors and a toothed ring on the tower. They turn the whole top, so that the blades face the wind.",
+      "layer": "inside",
+      "group": "control",
+      "sources": ["doe-parts"]
+    },
+    {
+      "id": "wind-sensors",
+      "name": "Wind sensors",
+      "about": "Small cups measure how fast the wind is. A red arrow finds out where it comes from.",
+      "layer": "outside",
+      "group": "control",
+      "sources": ["doe-parts"]
+    },
+    {
+      "id": "frame",
+      "name": "Frame",
+      "about": "Strong steel beams. The bearing, the gearbox and the generator stand on it.",
+      "layer": "inside",
+      "group": "rest",
+      "sources": ["nrel-drive"]
+    },
+    {
+      "id": "nacelle",
+      "name": "Cover",
+      "about": "It keeps rain and dust away from the machine. The whole box on top of the tower is called the nacelle.",
+      "layer": "shell",
+      "group": "rest",
+      "sources": ["doe-parts"]
+    },
+    {
+      "id": "tower",
+      "name": "Tower",
+      "about": "A hollow steel tube. High above the ground, the wind is faster and steadier.",
+      "layer": "shell",
+      "group": "rest",
+      "sources": ["doe-parts"]
+    },
+    {
+      "id": "base",
+      "name": "Stand",
+      "about": "It holds the model.",
+      "layer": "outside",
+      "group": "rest"
+    }
+  ],
+  "steps": [
+    {
+      "id": "push",
+      "name": "The wind pushes",
+      "body": "Air flows around the blades and pushes them to the side. So the blades turn. The air behind them is slower, because it has given up a part of its energy.",
+      "parts": ["wind", "blades", "hub"],
+      "at": 0.1,
+      "sources": ["doe-parts", "psu-betz"]
+    },
+    {
+      "id": "turn",
+      "name": "The slow shaft turns",
+      "body": "The blades turn the main shaft. It turns slowly, but with great force. The main bearing carries its weight.",
+      "parts": ["blades", "hub", "main-shaft", "main-bearing"],
+      "at": 0.24,
+      "closeUp": "main-bearing",
+      "sources": ["doe-parts"]
+    },
+    {
+      "id": "speed-up",
+      "name": "The gears speed it up",
+      "body": "The main shaft carries three gears around a small one in the middle. The small one turns four times as fast. The next pair of gears makes it three times as fast again, so 12 times in all.",
+      "parts": ["main-shaft", "gearbox", "gears", "fast-shaft"],
+      "at": 0.38,
+      "closeUp": "gears",
+      "sources": ["doe-parts", "nrel-drive"]
+    },
+    {
+      "id": "generate",
+      "name": "Make electricity",
+      "body": "The fast shaft turns magnets inside coils of copper. This makes a voltage in the coils, and a current can flow down the cable.",
+      "parts": ["fast-shaft", "magnets", "coils", "cable"],
+      "at": 0.52,
+      "closeUp": "magnets",
+      "sources": ["eia-generators"]
+    },
+    {
+      "id": "storm",
+      "name": "Too much wind",
+      "body": "The wind sensors report a storm. Motors in the hub turn each blade until its edge points into the wind. The air flows past, and the blades stop. Then the brake holds the machine.",
+      "parts": ["wind", "wind-sensors", "pitch-motors", "hub", "blades", "brake"],
+      "at": 0.83,
+      "closeUp": "blades",
+      "sources": ["doe-parts"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "turns",
+      "name": "turns of the blades each minute",
+      "min": 5,
+      "max": 15,
+      "step": 1,
+      "value": 5
+    }
+  ],
+  "speed": {
+    "setting": "turns",
+    "from": 0.05,
+    "to": 0.15
+  },
+  "readings": [
+    {
+      "property": "generator",
+      "name": "turns of the generator each minute",
+      "setting": "turns",
+      "from": 500,
+      "to": 1500,
+      "unit": "turns"
+    },
+    {
+      "property": "tips",
+      "name": "speed of the blade tips",
+      "setting": "turns",
+      "from": 30,
+      "to": 90,
+      "unit": "meters a second"
+    }
+  ],
+  "facts": [
+    {
+      "text": "The slow shaft of a turbine with a gearbox turns about 8 to 20 times a minute.",
+      "sources": ["doe-parts"]
+    },
+    {
+      "text": "A typical turbine starts at a wind of about 7 to 11 miles an hour. It stops when the wind is faster than about 55 to 65 miles an hour.",
+      "sources": ["doe-parts"]
+    },
+    {
+      "text": "Blades of new turbines on land are often more than 170 feet (52 meters) long. Some at sea reach 351 feet (107 meters).",
+      "sources": ["doe-parts"]
+    },
+    {
+      "text": "Even a perfect turbine can take only about 59% of the energy out of the wind.",
+      "sources": ["psu-betz"]
+    },
+    {
+      "text": "In one turbine that a US laboratory tested, the generator turned about 81 times as fast as the blades.",
+      "sources": ["nrel-drive"]
+    }
+  ],
+  "simplifies": [
+    "The blades and the tower are cut short, so that the machine inside is large enough to see. Real blades are several times as long as the nacelle.",
+    "The gears here make the turning 12 times as fast. The numbers beside the model are for 100 times, as in many real turbines. Their gearbox has one more pair of gears.",
+    "The readings are for blades about 57 meters long. In a real turbine, the turns do not go up and down quite so freely.",
+    "Here magnets turn inside the coils. In many turbines with a gearbox, coils turn there as well, and in some there is no gearbox at all.",
+    "The blades stop within a moment here. Real ones take much longer.",
+    "The wind sensors are far too large, and the walls and teeth are too thick.",
+    "The ladder, the computer, the cooling and the transformer are left out.",
+    "In a storm, the wind is much faster than the arrows show. Behind blades that are turned out of it, it is hardly slowed.",
+    "The wind always comes from the same side here, so the top does not have to turn."
+  ],
+  "sources": [
+    {
+      "id": "doe-parts",
+      "title": "How a Wind Turbine Works - Text Version",
+      "publisher": "United States Department of Energy",
+      "url": "https://www.energy.gov/cmei/systems/how-wind-turbine-works-text-version",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The yaw drive rotates the nacelle on upwind turbines to keep them facing the wind",
+        "The pitch system adjusts the angle of the wind turbine's blades",
+        "the high-speed shaft connects to the gearbox and drives the generator",
+        "A turbine brake keeps the rotor from turning after it's been shut down",
+        "the main bearing supports the rotating low-speed shaft and reduces friction between moving parts"
+      ]
+    },
+    {
+      "id": "nrel-drive",
+      "title": "Gearbox Reliability Collaborative (GRC) Description and Loading",
+      "publisher": "National Renewable Energy Laboratory",
+      "url": "https://www.nrel.gov/docs/fy12osti/47773.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The gearbox has an overall ratio of 1:81.491.",
+        "It is composed of one low speed (LS) planetary stage and two parallel shaft stages.",
+        "all individual components of the drivetrain are mounted onto the bed plate or main frame."
+      ]
+    },
+    {
+      "id": "psu-betz",
+      "title": "The Actuator Disk Model (AERSP 583, lesson 2a.2)",
+      "publisher": "Pennsylvania State University, John A. Dutton e-Education Institute",
+      "url": "https://www.e-education.psu.edu/aersp583/node/471",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["The upper limit for the power coefficient"]
+    },
+    {
+      "id": "eia-generators",
+      "title": "Electricity explained: How electricity is generated",
+      "publisher": "United States Energy Information Administration",
+      "url": "https://www.eia.gov/energyexplained/electricity/how-electricity-is-generated.php",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "moving a magnet inside a coil of wire makes (induces) an electric current flow through the wire"
+      ]
+    },
+    {
+      "id": "princeton-twist",
+      "title": "Andlinger Center Energy Technology Distillate: Wind Power, article 5",
+      "publisher": "Princeton University, Andlinger Center for Energy and the Environment",
+      "url": "https://acee.princeton.edu/wp-content/uploads/2019/04/AndlingerDistillate_Article5.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "the blade tip is traveling far faster than the blade root.",
+        "In short, the blade must twist."
+      ]
+    }
+  ]
+}
