@@ -111,22 +111,26 @@
       "type": "text",
       "title": "From year to distance",
       "body": "Planets far from their star take longer for one orbit. **Kepler’s third law** says how much longer: $P^2 = a^3$. *P* is the period in years. *a* is the mean distance in **astronomical units**, or AU. One AU is the distance from the Earth to the Sun. In this simple form, it works for stars with the mass of the Sun.",
-      "sources": ["kepler"]
+      "sources": ["kepler", "kepler-units"]
     },
     {
       "id": "worked",
       "type": "example",
       "problem": "A planet of a star like the Sun has a period of 8 years. How far away is its orbit?",
-      "work": ["*Square the period:* 8 × 8 = 64.", "*Third root:* 4 × 4 × 4 = 64."],
+      "work": [
+        "*Square the period:* 8 × 8 = 64.",
+        "*Cube root:* 4 × 4 × 4 = 64.",
+        "*On a calculator:* a cube root is the power 1/3, so type 64^(1/3)."
+      ],
       "answer": "4 AU, four times as far as the Earth from the Sun.",
-      "sources": ["kepler"]
+      "sources": ["kepler-units"]
     },
     {
       "id": "wobble",
       "type": "text",
       "title": "The star wobbles",
       "body": "A planet pulls on its star, so the star **wobbles** a little. It comes closer, then moves away. You know how to see this: its lines move toward blue, then toward red. The heavier the planet, the stronger the wobble. So the wobble tells the *mass*.",
-      "sources": ["wobble", "spectra"]
+      "sources": ["wobble", "spectra", "density"]
     },
     {
       "id": "density-pic",
@@ -134,7 +138,7 @@
       "title": "Rock or gas?",
       "image": {
         "src": "media/three-worlds.svg",
-        "alt": "A table with mass, width and density, for the Earth, planet A and planet B. The Earth has 1 for all of them."
+        "alt": "Table of mass, width and density, in Earths. Earth: 1, 1, 1. Planet A: 8, 2, 1. Planet B: 8, 4, 0.13."
       },
       "body": "Mass and width together give the **density**: mass ÷ (width × width × width), all counted in Earths. Planet A is as dense as the Earth, so it may be of rock and iron. Planet B has the same mass, but is far too light for its size. It must have a thick cover of gas. The numbers are made up.",
       "sources": ["density"]
@@ -144,7 +148,7 @@
       "type": "text",
       "title": "Not too hot, not too cold",
       "body": "How warm is it there? You know the inverse-square law. Twice as far away, a planet gets a quarter of the light. But a star with 4 times the luminosity makes up for it. Where water could be liquid on the surface, we speak of the **habitable zone**. It only says that water is *possible*. It does not say that someone lives there.",
-      "sources": ["brightness", "wobble"]
+      "sources": ["brightness", "zone"]
     },
     {
       "id": "orbit-check",
@@ -158,13 +162,13 @@
         "unit": "days",
         "hints": [
           {
-            "text": "Third power of the distance, then the square root.",
+            "text": "Distance × distance × distance, then the square root.",
             "cost": 0.25
           }
         ],
         "explanation": "0.25 × 0.25 × 0.25 = 0.0156. The square root is 0.125 years. 0.125 × 365 = 46.",
         "difficulty": 2.9,
-        "sources": ["kepler"],
+        "sources": ["kepler-units"],
         "mistakes": [
           {
             "answer": 6,
@@ -186,7 +190,7 @@
             {
               "id": "a",
               "text": "planet A",
-              "feedback": "Close planets run fast on a short way."
+              "feedback": "Close planets run fast on a short path."
             },
             {
               "id": "b",
@@ -205,9 +209,9 @@
               "cost": 0.25
             }
           ],
-          "explanation": "It has a longer way, and also moves more slowly.",
+          "explanation": "It has a longer path, and also moves more slowly.",
           "difficulty": 2.4,
-          "sources": ["kepler"]
+          "sources": ["kepler-units"]
         },
         {
           "id": "orbit-hard",
@@ -217,7 +221,7 @@
           "answer": 0.125,
           "hints": [
             {
-              "text": "Take the width three times.",
+              "text": "Width × width × width.",
               "cost": 0.25
             }
           ],
