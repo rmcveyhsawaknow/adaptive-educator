@@ -42,8 +42,8 @@
       "equipment": "card"
     },
     {
-      "id": "soup-card",
-      "name": "Card: Soup warms up from 20 to 70 °C",
+      "id": "argon-card",
+      "name": "Card: Argon gas between two window panes warms up from 5 to 20 °C",
       "equipment": "card"
     },
     {
@@ -219,10 +219,10 @@
           "feedback": "Ask yourself: does the temperature change?"
         },
         {
-          "id": "put-soup-card",
-          "instruction": "Soup warms up from 20 to 70 °C. Where does most of the energy go? Put the card on the right chart.",
+          "id": "put-argon-card",
+          "instruction": "Argon gas between two window panes warms up from 5 to 20 °C. Where does most of the energy go? Put the card on the right chart.",
           "action": "place",
-          "target": "soup-card",
+          "target": "argon-card",
           "to": "bustle",
           "check": {
             "type": "equals",
@@ -583,18 +583,31 @@
       ]
     }
   ],
-  "hazards": [],
+  "hazards": [
+    {
+      "id": "no-goggles",
+      "name": "Hot block without goggles",
+      "severity": "caution",
+      "teaching": "The block is as hot as boiling water. Hot water can splash when it falls in. Put on the goggles first, and hold the block with tongs, never with your fingers.",
+      "sources": ["lab-manual"],
+      "rule": {
+        "type": "require-before",
+        "step": "goggles-on",
+        "before": "drop-block"
+      }
+    }
+  ],
   "rubric": {
     "weights": {
-      "accuracy": 1,
+      "accuracy": 0.9,
       "order": 0,
-      "safety": 0,
+      "safety": 0.1,
       "time": 0
     },
     "targetMinutes": 32,
     "passScore": 0.7
   },
-  "sources": ["coulomb", "specific", "electric-energy"],
+  "sources": ["coulomb", "specific", "electric-energy", "heat-table", "lab-manual"],
   "place": {
     "room": "research-lab",
     "bay": "chemistry"

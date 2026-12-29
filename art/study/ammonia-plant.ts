@@ -1,6 +1,13 @@
 // A small plant that makes ammonia: a reactor with iron, a cooler, a drum for the liquid and a pump that sends the rest
 // round again. All pipes lie in the plane of the cut. How the gas moves is in ammonia-plant-motion.ts.
-import { BufferAttribute, BufferGeometry, IcosahedronGeometry, SphereGeometry, Vector3 } from 'three'
+import {
+  BufferAttribute,
+  BufferGeometry,
+  IcosahedronGeometry,
+  OctahedronGeometry,
+  SphereGeometry,
+  Vector3,
+} from 'three'
 import {
   AGAIN,
   againAt,
@@ -212,8 +219,11 @@ export function build(tier: Tier): StudySource {
       'dark-steel',
       COLORS.tray,
     )
-    const size = by(0.0042, 0.0025, 0.002)
-    for (let layer = 0; layer < by(1, 3, 4); layer++)
+    // Eight faces each are enough on the low tier
+    const grain = (radius: number) =>
+      by(0, 1, 1) ? new IcosahedronGeometry(radius, 0) : new OctahedronGeometry(radius, 0)
+    const size = by(0.0034, 0.0025, 0.002)
+    for (let layer = 0; layer < by(2, 3, 4); layer++)
       for (let ring = 0; ring * size * 2 < REACTOR.inner - size * 1.4; ring++) {
         const count = Math.max(1, Math.floor(ring * PI))
         for (let i = 0; i < count; i++) {
@@ -222,7 +232,7 @@ export function build(tier: Tier): StudySource {
           // None in the plane of the cut, where the gas goes by
           if (Math.abs(z) < size * 1.15) continue
           iron(
-            new IcosahedronGeometry(size * (0.9 + 0.2 * next()), 0)
+            grain(size * (0.9 + 0.2 * next()))
               .rotateX(next() * 3)
               .rotateY(next() * 3)
               .translate(REACTOR.x + x, y + size * (0.95 + layer * 1.5), z),
@@ -387,7 +397,7 @@ export function build(tier: Tier): StudySource {
     }
     poses.lever = {
       position: new Vector3(0.126, 0.0375, 0),
-      rotation: turned('y', (tapAt(phase) * PI) / 2),
+      rotation: turned('y', ((1 - tapAt(phase)) * PI) / 2),
     }
     poses.wheel = { position: new Vector3(PUMP.x, TOP, 0), rotation: turned('z', phase * 24 * PI) }
     return poses

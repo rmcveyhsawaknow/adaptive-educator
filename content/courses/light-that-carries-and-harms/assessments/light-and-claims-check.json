@@ -173,7 +173,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Both have happened to real collections.",
+      "explanation": "Digital copies are exact, and reading does not wear them out. But one mistake can erase them, and formats go out of use.",
       "difficulty": 2.5
     },
     {
@@ -211,31 +211,31 @@
       "id": "check-stripe-model",
       "type": "choice",
       "skills": ["science.waves.two-models-of-light"],
-      "prompt": "Laser light falls through two narrow slits. There are bright and dark stripes on the wall. Which model explains the dark ones?",
+      "prompt": "Two loudspeakers play the same tone. At one spot in the room, you hear almost nothing. Which finding about light is like this?",
       "options": [
         {
           "id": "a",
-          "text": "Waves from both slits cancel out."
+          "text": "Two slits make dark stripes on a screen."
         },
         {
           "id": "b",
-          "text": "Photons from both slits push each other away.",
-          "feedback": "Photons do not push each other."
+          "text": "Violet light frees electrons from a metal.",
+          "feedback": "That is about how light gives off energy."
         },
         {
           "id": "c",
-          "text": "Electrons block the light.",
-          "feedback": "There are no electrons in the way."
+          "text": "Weak light makes single dots on a chip.",
+          "feedback": "Dots are a sign of packets."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "What can make light plus light dark?",
+          "text": "What makes sound plus sound silent?",
           "cost": 0.25
         }
       ],
-      "explanation": "Crest meets trough.",
+      "explanation": "In both cases, crest meets trough, and the waves cancel out.",
       "difficulty": 1.8
     },
     {
@@ -574,18 +574,19 @@
         }
       ],
       "explanation": "A lot of weak photons can heat. And ultraviolet rays get through clouds.",
-      "difficulty": 2.8
+      "difficulty": 2.8,
+      "sources": ["sun", "wireless", "matter"]
     },
     {
       "id": "check-tube",
       "type": "task",
       "skills": ["science.waves.radiation-claims"],
       "prompt": "Show what you know about the X-ray tube, with no hints.",
-      "explanation": "At 70 kilovolts, no photon has more than 70 keV. In the last step, the hard bars take in more X-rays than the soft block, as bones do.",
+      "explanation": "At 110 kilovolts, no photon has more than 110 keV. In the last step, the hard bars take in more X-rays than the soft block, as bones do.",
       "difficulty": 2.3,
       "points": 2,
       "sources": ["tube", "medical"],
-      "goal": "The model shows an X-ray tube over a test block. Set the view to transparent. Set the voltage at which no photon has more than **70 keV**. Then set the step in which the picture is taken. Look closely at the part that takes in **more** X-rays than the soft block and leaves pale stripes on the plate.",
+      "goal": "The model shows an X-ray tube over a test block. Set the view to transparent. Set the voltage at which no photon has more than **110 keV**. Then set the step in which the picture is taken. Look closely at the part that takes in **more** X-rays than the soft block and leaves pale stripes on the plate.",
       "materials": [
         {
           "id": "works",
@@ -614,13 +615,13 @@
             },
             {
               "id": "t-volts",
-              "instruction": "Set the voltage at which no photon has more than 70 keV.",
+              "instruction": "Set the voltage at which no photon has more than 110 keV.",
               "action": "set",
               "target": "works",
               "check": {
                 "type": "equals",
                 "property": "voltage",
-                "value": 70
+                "value": 110
               },
               "feedback": "One electron gives at most all its energy to one photon."
             },
@@ -638,7 +639,7 @@
             },
             {
               "id": "t-hard",
-              "instruction": "Look closely at the part that takes in more X-rays than the soft block.",
+              "instruction": "Look closely at the part that takes in more X-rays than the soft block and leaves pale stripes on the plate.",
               "action": "inspect",
               "target": "works-hard",
               "check": {

@@ -130,7 +130,7 @@ export function build(tier: Tier): StudySource {
     COLORS.glass,
   )
   body('window')(
-    new CylinderGeometry(0.0095, 0.0095, 0.0014, by(16, 32, 52)).translate(HIT[0], AXIS - belly - 0.001, 0),
+    new CylinderGeometry(0.012, 0.012, 0.0014, by(16, 32, 52)).translate(HIT[0], AXIS - belly - 0.001, 0),
     'machined',
     COLORS.window,
   )

@@ -14,7 +14,7 @@ const COLORS = {
   ink: 0x23272b,
   brass: 0xc9a24a,
   dark: 0x4a5056,
-  silver: 0xdfe3e6,
+  silver: 0x8d979e,
   shellac: 0xa8552a,
   pith: 0xf6e7b8,
   still: 0xd9542f,
@@ -121,7 +121,7 @@ export function build(tier: Tier): StudySource {
   // --- The wire, with three small flags that show how it is twisted ---
   const bottom = LEVEL + 0.0062
   body('wire')(
-    bar([0, bottom, 0], [0, HEAD - 0.006, 0], 0.0005, 0.0005, by(5, 8, 12)),
+    bar([0, bottom, 0], [0, HEAD - 0.006, 0], 0.0007, 0.0007, by(5, 8, 12)),
     'machined',
     COLORS.silver,
   )
