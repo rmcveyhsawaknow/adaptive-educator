@@ -1735,6 +1735,30 @@ describe('the lab of maintenance step by step', () => {
   })
 })
 
+describe('the lab of motors and controls', () => {
+  const lab = () => startLab('motors-and-controls', 'it-does-not-hold')
+
+  it.each(['goggles', 'lock', 'try', 'still', 'dead'])(
+    'keeps hands out of the panel without the step: %s',
+    async (missing) => {
+      const { session, upTo, attempt } = await lab()
+      upTo(missing)
+      attempt('wires')
+      expect(session.isDone('wires')).toBe(false)
+    },
+  )
+
+  it('does not hold at first, and does at the end', async () => {
+    const { world, session, upTo } = await lab()
+    upTo('cut-open')
+    expect(session.isDone('first-start')).toBe(true)
+    expect(world.value('conveyor', 'on')).toBe(false)
+    upTo('amps')
+    expect(world.value('conveyor', 'on')).toBe(true)
+    expect(session.isDone('holds')).toBe(true)
+  })
+})
+
 describe('the lab of electrical work after the first circuit', () => {
   const lab = () => startLab('electrical-work-after-the-first-circuit', 'the-breaker-that-will-not-stay-on')
 
