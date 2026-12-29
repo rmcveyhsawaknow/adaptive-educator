@@ -1,7 +1,7 @@
 # Review of Weather, water and climate
 
 - Verdict: passed
-- Fingerprint: b1247c2b2c56f4e9
+- Fingerprint: 86a345d3c07921d1
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -42,3 +42,4 @@ The state evaluation found these after the first review.
 
 - 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#985](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/985) and [#990](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/990). They have to be fixed and checked before the course can pass again.
 - 2026-12-29, [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). The change was read in full, with the points from [#985](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/985). The check has a floor for each skill, and there are new open questions with a sample answer. Every lab was played in code at all levels of help, with the steps in another order, with wrong cards and with earlier settings undone. The labs that changed, the lessons and the check were played in 3D and flat.
+- 2026-12-29, [#1161](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1161), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1148](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1148). What changed: in the lab, the plants and the slope of the river bank now have to stay as the learner set them. Bare sand, a slope of 8 degrees, a slope of 2 degrees, and bare sand with a slope of 8 degrees were each set after the last look, and the lab did not end. The labs were played in 3D and flat.

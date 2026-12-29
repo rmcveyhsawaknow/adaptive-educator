@@ -1,7 +1,7 @@
 # Review of Charges, fields and magnets
 
 - Verdict: passed
-- Fingerprint: 3655e28cbd533aa5
+- Fingerprint: e340aab12eefba5a
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-29: the final test now asks for at least one right answer about each skill ([#1175](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1175)). Only the `parts` block was added. Each part names one skill of the course, and one right question reaches its floor. No question, answer or safety text changed. The test was played again in 3D and in the flat view, and it ends with a result for each part.
