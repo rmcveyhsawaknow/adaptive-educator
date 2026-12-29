@@ -1,0 +1,471 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "no-gaps",
+  "title": "No gaps",
+  "summary": "Check that the parts of the power station fit together, and find the one that does not.",
+  "skills": [
+    "engineering.systems.flow-down",
+    "engineering.systems.interfaces",
+    "engineering.systems.reliability-risk"
+  ],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-tree",
+        "type": "numeric",
+        "skills": ["engineering.systems.reliability-risk"],
+        "prompt": "A lift stops if both of its motors fail, or if its controller fails. Each motor fails with a chance of 0.20, and the controller with 0.05. How large is the chance that it stops, in percent? Give one decimal place.",
+        "answer": 8.8,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Which failures must come together?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both motors: 0.04. Nothing happens: $0.96 \\times 0.95 = 0.912$. So the chance is 8.8%.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 0.2,
+            "feedback": "With OR, one of them is enough."
+          },
+          {
+            "answer": 39.2,
+            "feedback": "Both motors must fail. This is an AND."
+          },
+          {
+            "answer": 9,
+            "feedback": "Not quite: both could happen at once."
+          }
+        ],
+        "tolerance": 0.06
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Everything on your table",
+      "body": "All engineering courses in this app work on one machine: a **pumped-storage power station**. (It is made up. Its numbers fit each other.) At night, it pumps water up to a lake. In the evening, the water comes down and lights a town. Each course worked out one piece. Now all of the pieces lie on *your* table. Do they fit?"
+    },
+    {
+      "id": "wishes",
+      "type": "text",
+      "title": "The top of the tree",
+      "body": "“Think like an engineer” wrote down what the town needs. The station must give 50 MW for 6 hours. It must be full again in less than 8 hours. And at least 70% of the energy must come back. This is the top of the tree. Each number below it was worked out by one of the disciplines."
+    },
+    {
+      "id": "try-round",
+      "type": "check",
+      "title": "Does enough come back?",
+      "item": {
+        "id": "round-trip",
+        "type": "numeric",
+        "skills": ["engineering.systems.flow-down"],
+        "prompt": "In the evening, the station gives 305 MWh to the grid. At night, it takes 406 MWh to fill the lake again. What percentage of the energy comes back? Round to a whole number.",
+        "answer": 75,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "What comes out, compared with what goes in?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$305 \\div 406 = 0.75$. The town asked for 70%, so there is a margin of 5 points.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 133,
+            "feedback": "Divide what comes out by what goes in."
+          },
+          {
+            "answer": 25,
+            "feedback": "This is what is lost."
+          }
+        ],
+        "tolerance": 0.5
+      },
+      "others": [
+        {
+          "id": "round-refill",
+          "type": "numeric",
+          "skills": ["engineering.systems.flow-down"],
+          "prompt": "The lake takes 648,000 m³. The pump lifts 24 m³ each second. In how many hours is the lake full?",
+          "answer": 7.5,
+          "unit": "hours",
+          "hints": [
+            {
+              "text": "First find the seconds.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$648{,}000 \\div 24 = 27{,}000$ s, or 7.5 hours. The town asked for less than 8.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 27000,
+              "feedback": "These are seconds."
+            },
+            {
+              "answer": 450,
+              "feedback": "These are minutes."
+            }
+          ]
+        },
+        {
+          "id": "round-worn",
+          "type": "numeric",
+          "skills": ["engineering.systems.flow-down"],
+          "prompt": "After 20 years, the pump-turbine has worn from 90% to 86%, both when it pumps and when it generates. The round trip was 75%. What is it now, in percent? Give one decimal place.",
+          "answer": 68.5,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How many times does the energy go through this machine in one round?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The water passes it twice: $75 \\times (86/90)^2 = 68.5$%. The margin is gone, and the station no longer meets the wish of the town.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 71.7,
+              "feedback": "The energy goes through it *twice*."
+            },
+            {
+              "answer": 67,
+              "feedback": "The shares multiply. Do not take away points."
+            },
+            {
+              "answer": 71,
+              "feedback": "The shares multiply, and it is used twice."
+            }
+          ],
+          "tolerance": 0.1
+        }
+      ]
+    },
+    {
+      "id": "follow-worked",
+      "type": "example",
+      "problem": "Follow one number through the list. Fluid engineers hand 52.8 MW to the shaft, and electrical engineers 360 turns a minute. Which torque must the shaft carry? (It is 9,550 times the kilowatts, divided by the turns a minute.)",
+      "work": ["52.8 MW are 52,800 kW.", "$9{,}550 \\times 52{,}800 \\div 360 = 1{,}400{,}000$ N·m."],
+      "answer": "1.40 MN·m. If either team changes its number, the shaft is wrong, though no one has touched it."
+    },
+    {
+      "id": "hand-pic",
+      "type": "image",
+      "title": "Who hands what to whom",
+      "image": {
+        "src": "media/hand-overs.svg",
+        "alt": "A table of hand-overs. Fluids to mechanical 52.8 MW, to civil 27 m of water. Electrical to mechanical 360 rpm. Mechanical to computer 1.7 times, and two more."
+      },
+      "body": "Here is a part of the list of hand-overs. For each one, two courses must use the *same* number. The five disciplines make 10 pairs, and something crosses in each pair. So no place in the list may be empty. A part can also change *later*. Then you go through the list again."
+    },
+    {
+      "id": "try-gap",
+      "type": "check",
+      "title": "A line is missing",
+      "item": {
+        "id": "gap-gates",
+        "type": "choice",
+        "skills": ["engineering.systems.interfaces"],
+        "prompt": "Fluid engineers say: “The gates may not close faster than in 10 s, or the pressure gets too high.” In the list, this goes only to the civil engineers, who hold the pipe bend. Who else must get this number?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nobody. The bend is what the pressure pushes on.",
+            "feedback": "Who makes the gates move?"
+          },
+          {
+            "id": "b",
+            "text": "The computer engineers, who close the gates"
+          },
+          {
+            "id": "c",
+            "text": "Only the town",
+            "feedback": "The town does not move the gates."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which part decides how fast the gates close?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The program closes the gates. If it does not know the limit, it will close them as fast as it can.",
+        "difficulty": 3.5,
+        "sources": ["interface"]
+      },
+      "others": [
+        {
+          "id": "gap-speed",
+          "type": "choice",
+          "skills": ["engineering.systems.interfaces"],
+          "prompt": "Electrical engineers chose 360 turns a minute. Which other team needs this number?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mechanical, for the shaft"
+            },
+            {
+              "id": "b",
+              "text": "No other team",
+              "feedback": "The shaft joins the generator and the turbine."
+            },
+            {
+              "id": "c",
+              "text": "Civil, for the height of the dam",
+              "feedback": "The height of the water does not follow from the speed."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What turns at this speed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The torque follows from the power and the speed, and the shaft must carry it.",
+          "difficulty": 3.0,
+          "sources": ["interface"]
+        },
+        {
+          "id": "gap-silent",
+          "type": "choice",
+          "skills": ["engineering.systems.interfaces"],
+          "prompt": "The list says: “The speed sensors send 360 pulses a second at normal speed.” Mechanical and computer engineers both agree. Which important line is still missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The color of the sensor cable",
+              "feedback": "It does not change what the signal means."
+            },
+            {
+              "id": "b",
+              "text": "The number of homes in the town",
+              "feedback": "It is not part of this interface."
+            },
+            {
+              "id": "c",
+              "text": "What no pulses at all should mean"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Think of the lines that most people forget.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "No pulses could mean that the shaft stands still, or that a wire is broken. The program must know which one to believe.",
+          "difficulty": 4.0,
+          "sources": ["interface"]
+        }
+      ]
+    },
+    {
+      "id": "change",
+      "type": "text",
+      "title": "It even fits on the same bolts",
+      "body": "Then a small change comes in. The current of the machine is measured with a transformer that turns 3,000 A into 5 A. The maker cannot deliver it. Another one offers a model for 2,000 A to 5 A. “It is even more exact,” says the buyer, “and it fits on the same bolts.” In the list, the relay trips the station at 6.3 A. Would you sign?",
+      "sources": ["interface"]
+    },
+    {
+      "id": "try-relay",
+      "type": "check",
+      "title": "Would you sign?",
+      "item": {
+        "id": "relay-new",
+        "type": "numeric",
+        "skills": ["engineering.systems.interfaces"],
+        "prompt": "When it pumps, the machine draws 2,506 A. The new transformer turns 2,000 A into 5 A. How large is the current in the relay in *normal* work, in amperes? Give two decimal places.",
+        "answer": 6.27,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "Which share of 2,000 A is 2,506 A?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$2{,}506 \\times 5 \\div 2{,}000 = 6.27$ A. The relay trips at 6.3 A. So the smallest change stops the station, though nothing is wrong.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 4.18,
+            "feedback": "This is for the old transformer."
+          },
+          {
+            "answer": 1002.4,
+            "feedback": "Take 5 of each 2,000 A."
+          }
+        ],
+        "tolerance": 0.006
+      },
+      "others": [
+        {
+          "id": "relay-old",
+          "type": "numeric",
+          "skills": ["engineering.systems.interfaces"],
+          "prompt": "The old transformer turns 3,000 A into 5 A. The machine draws 2,506 A. How large is the current in the relay, in amperes? Give two decimal places.",
+          "answer": 4.18,
+          "unit": "A",
+          "hints": [
+            {
+              "text": "Which share of 3,000 A is 2,506 A?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2{,}506 \\times 5 \\div 3{,}000 = 4.18$ A. The relay trips at 6.3 A, about 1.5 times as much.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 1503.6,
+              "feedback": "Take 5 of each 3,000 A."
+            }
+          ],
+          "tolerance": 0.006
+        },
+        {
+          "id": "relay-setting",
+          "type": "numeric",
+          "skills": ["engineering.systems.interfaces"],
+          "prompt": "“Then we set the relay higher,” says the buyer. But look at the transformer itself. It is made for 2,000 A, and the machine draws 2,506 A for hours. What percentage of its rating does it carry? Round to a whole number.",
+          "answer": 125,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Compare the current with the one that it is made for.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2{,}506 \\div 2{,}000 = 1.25$. It would be loaded too much all the time. A new setting does not cure that. Ask its maker, or send it back.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 80,
+              "feedback": "Divide the other way around."
+            },
+            {
+              "answer": 25,
+              "feedback": "This is how much is *too much*."
+            }
+          ],
+          "tolerance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-vote",
+      "type": "check",
+      "title": "Two of three",
+      "item": {
+        "id": "vote-sensors",
+        "type": "numeric",
+        "skills": ["engineering.systems.reliability-risk"],
+        "prompt": "Three sensors watch the speed. The station is stopped if at least two of them say “too fast”. In an emergency, each one works with a chance of 0.98. What is the chance that at least two work, in percent? Give two decimal places.",
+        "answer": 99.88,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "In which cases do at least two work? How many ways are there to lose just one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All three work: $0.98^3 = 0.9412$. Exactly two: $3 \\times 0.98^2 \\times 0.02 = 0.0576$. Together 0.9988. One broken sensor does no harm. The tests in “Software engineering” showed the same.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 94.12,
+            "feedback": "Two of three are enough."
+          },
+          {
+            "answer": 96.04,
+            "feedback": "Three sensors make more pairs than one."
+          },
+          {
+            "answer": 98,
+            "feedback": "This is for one sensor."
+          }
+        ],
+        "tolerance": 0.011
+      },
+      "others": [
+        {
+          "id": "vote-why",
+          "type": "choice",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "Why does the station ask for two of three sensors, and not just for one of three?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Two sensors measure more exactly than one.",
+              "feedback": "It is about “yes” or “no”, not about digits."
+            },
+            {
+              "id": "b",
+              "text": "One faulty sensor could stop it."
+            },
+            {
+              "id": "c",
+              "text": "Three sensors are cheaper than two.",
+              "feedback": "They cost more."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What if one sensor cries for no reason?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two of three stands against both faults: a sensor that stays silent, and one that cries for nothing.",
+          "difficulty": 3.0
+        },
+        {
+          "id": "vote-common",
+          "type": "numeric",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "By chance, at least two of the three sensors fail in 12 of 10,000 emergencies. All three hang on one cable, and it is cut in 40 of 10,000. In how many of 10,000 emergencies does the vote fail in all, if you simply add the two?",
+          "answer": 52,
+          "hints": [
+            {
+              "text": "Does the cable care how good the sensors are?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$12 + 40 = 52$. The cable is the largest risk. Three cables on three ways would help more than better sensors.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "The cable counts as well."
+            },
+            {
+              "answer": 28,
+              "feedback": "Both make things worse, so add them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Meets the other disciplines",
+      "body": "Now see how it all fits in. You saw a part of the list, and followed some of its numbers to the teams that need them. **Fluid**, **mechanical**, **electrical**, **civil** and **computer** engineers make *10 pairs*, and in each pair something crosses. “Software engineering” gave you tests for a broken sensor. “Networks and industrial control” gave you a trip that works without the network. You hand on a list of interfaces with *no gaps*. It waits for you in the capstone, where you build and start the whole station."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Show what you can do”. Nine questions, and one task in a pumping station."
+    }
+  ]
+}

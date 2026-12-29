@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-brake-that-came-late",
+  "title": "The brake that came late",
+  "industry": "automotive",
+  "skills": ["engineering.systems.interfaces", "engineering.systems.flow-down"],
+  "scenario": "A car should brake by itself when someone steps onto the road. At 14 m/s, it still rolls 14 m before the brakes bite, because the parts hand the signal on one after another. The camera takes 0.3 s, the network 0.2 s, the computer 0.1 s, and the brake 0.4 s.",
+  "input": {
+    "ask": "Which change do you ask for?",
+    "options": [
+      {
+        "label": "A camera that is twice as fast",
+        "result": 11.9,
+        "familiar": 7,
+        "says": "It helps, but the other parts still take their time."
+      },
+      {
+        "label": "A brake that is twice as fast",
+        "result": 11.2,
+        "familiar": 7,
+        "says": "It takes away the largest share of the time."
+      },
+      {
+        "label": "A computer that is twice as fast",
+        "result": 13.3,
+        "familiar": 7,
+        "says": "It is already the fastest part of the chain."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Way before the brakes bite",
+    "unit": "m",
+    "better": "less"
+  },
+  "method": {
+    "name": "Add up the chain",
+    "about": "Add the times of all parts, and multiply by the speed."
+  },
+  "familiar": {
+    "name": "Twice as fast is twice as good",
+    "about": "Take it that a part that is twice as fast cuts the whole way in half."
+  },
+  "leavesOut": [
+    "A brake that bites earlier may also bite when nothing is there.",
+    "A camera that sees farther gives more time than any faster part.",
+    "On ice, the way after the brakes bite is what counts."
+  ],
+  "numbers": "made-up"
+}

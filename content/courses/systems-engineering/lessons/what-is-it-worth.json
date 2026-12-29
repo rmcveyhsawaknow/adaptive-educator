@@ -1,0 +1,480 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-is-it-worth",
+  "title": "What is it worth?",
+  "summary": "Compare risks, and choose where the next step helps most.",
+  "skills": ["engineering.systems.reliability-risk"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-side",
+        "type": "numeric",
+        "skills": ["engineering.systems.reliability-risk"],
+        "prompt": "Two sensors are side by side, and one is enough. They work with a chance of 0.90 and 0.60. What is the chance that at least one works, in percent?",
+        "answer": 96,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "What is the chance that both fail?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.1 \\times 0.4 = 0.04$. $1 - 0.04 = 0.96$.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 54,
+            "feedback": "This is the chance that both work."
+          },
+          {
+            "answer": 75,
+            "feedback": "Do not take the average."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Forty worries",
+      "body": "You have 10,000 dollars, and a list of 40 things that could go wrong. One is likely, but it only costs an hour. One is very rare, but it would burn down the house. Where does your money go?"
+    },
+    {
+      "id": "risk",
+      "type": "text",
+      "title": "How likely, how bad?",
+      "body": "A **risk** has two sides: how *likely* it is, and how *bad* it would be. Many teams put both into a table. In the worst corner, likely and very bad, no one may simply go on. The danger must be made smaller, or someone at the very top must sign for it. First ask if you can get rid of the danger by a different design. Then come guards and other devices, then warnings. Rules and training come last, because people forget.",
+      "sources": ["matrix"]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Which step comes first?",
+      "item": {
+        "id": "order-tank",
+        "type": "choice",
+        "skills": ["engineering.systems.reliability-risk"],
+        "prompt": "A cleaning machine uses a liquid that can burn. The team wants to lower the risk of a fire. Which step is best, if it can be done?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A sign: “No open fire”",
+            "feedback": "People overlook signs. Can the danger go away?"
+          },
+          {
+            "id": "b",
+            "text": "A device that puts out a fire",
+            "feedback": "Good, but the fire has already begun."
+          },
+          {
+            "id": "c",
+            "text": "A liquid that cannot burn"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which step still helps if everyone makes a mistake?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Then the danger is gone. No one has to notice a sign, and no device has to work.",
+        "difficulty": 3.5,
+        "sources": ["matrix"]
+      },
+      "others": [
+        {
+          "id": "order-first",
+          "type": "choice",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "One danger happens each month and costs 100 dollars. Another one happens about once in 10 years and would cost a life. Which one do you deal with first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The rare one"
+            },
+            {
+              "id": "b",
+              "text": "The monthly one",
+              "feedback": "And how bad is it?"
+            },
+            {
+              "id": "c",
+              "text": "Neither one",
+              "feedback": "Both can be made smaller."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look at both sides of the risk.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "How bad it is counts as much as how often it happens. A life cannot be paid for.",
+          "difficulty": 3.0,
+          "sources": ["matrix"]
+        },
+        {
+          "id": "order-guard",
+          "type": "choice",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "A saw has a guard. Workers often take it off, because they cannot see the cut. The boss wants to train them once more. What is the better next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A second sign on the saw",
+              "feedback": "They know the danger already. Why do they take it off?"
+            },
+            {
+              "id": "b",
+              "text": "A guard they can see through"
+            },
+            {
+              "id": "c",
+              "text": "A fine for each worker without a guard",
+              "feedback": "It treats the person, not the cause."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Why do they take it off?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The design makes people take it off. A better design removes the reason. It stands above training in the list.",
+          "difficulty": 4.0,
+          "sources": ["matrix"]
+        }
+      ]
+    },
+    {
+      "id": "expected",
+      "type": "text",
+      "title": "What a risk costs",
+      "body": "If only money is at stake, you can work with the **expected loss**: the chance, times the cost. A breakdown has a chance of 2% a year and would cost 500,000 dollars. On average, this is 10,000 dollars a year. A guard that takes the whole risk away is worth up to this much a year. For harm to people, this sum is not enough. There, laws and limits come first."
+    },
+    {
+      "id": "try-expected",
+      "type": "check",
+      "title": "Is the wall worth it?",
+      "item": {
+        "id": "expected-guard",
+        "type": "numeric",
+        "skills": ["engineering.systems.reliability-risk"],
+        "prompt": "A flood would cost a workshop 300,000 dollars. The chance is 4% a year. A wall lowers it to 1%, and costs 5,000 dollars a year. How many dollars a year does the wall save on average, after its own cost?",
+        "answer": 4000,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "What does the flood cost on average, before and after?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Before: 12,000 dollars a year. After: 3,000. It takes away 9,000, and costs 5,000. So it saves 4,000.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 9000,
+            "feedback": "Take away the cost of the wall."
+          },
+          {
+            "answer": 7000,
+            "feedback": "A chance of 1% is still left."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "expected-one",
+          "type": "numeric",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "A part breaks with a chance of 5% a year. Each time, it costs 8,000 dollars. How many dollars a year is this on average?",
+          "answer": 400,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "What would 100 such years cost?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.05 \\times 8{,}000 = 400$.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 1600,
+              "feedback": "5% is 5 of 100."
+            },
+            {
+              "answer": 40000,
+              "feedback": "5% is 0.05."
+            }
+          ]
+        },
+        {
+          "id": "expected-choose",
+          "type": "numeric",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "A machine that stands still costs 2,000 dollars an hour. It fails 3 times a year, and each repair takes 10 hours. With a spare part on the shelf, a repair takes 4 hours. What is the most that you should pay for the spare part, per year, in dollars?",
+          "answer": 36000,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "How many hours does the spare part save in a year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each repair is 6 hours shorter. $3 \\times 6 \\times 2{,}000 = 36{,}000$ dollars.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 60000,
+              "feedback": "The repair still takes 4 hours."
+            },
+            {
+              "answer": 24000,
+              "feedback": "This is what is left. How much is *saved*?"
+            },
+            {
+              "answer": 12000,
+              "feedback": "It fails 3 times a year."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tree-pic",
+      "type": "image",
+      "title": "What would it take?",
+      "image": {
+        "src": "media/tree-of-faults.svg",
+        "alt": "A fault tree. At the top: no water. Below it, OR joins two things: no power, 0.01, and an AND. The AND joins pump A, 0.05, and pump B, 0.05."
+      },
+      "body": "For a whole system, you draw a **fault tree**. At the top stands what must not happen. Then you ask: what could cause this? *AND* means that all of them must happen, so you multiply. *OR* means that one is enough. The chance that none of them happens is $(1 - p_1) \\cdot (1 - p_2)$, and the rest is your answer.",
+      "sources": ["tree"]
+    },
+    {
+      "id": "tree-worked",
+      "type": "example",
+      "problem": "Work out the tree in the picture.",
+      "work": [
+        "Both pumps: $0.05 \\times 0.05 = 0.0025$.",
+        "Nothing happens: $0.9975 \\times 0.99 = 0.9875$.",
+        "$1 - 0.9875 = 0.0125$."
+      ],
+      "answer": "1.25%. Most of it comes from the power, not from the pumps."
+    },
+    {
+      "id": "try-tree",
+      "type": "check",
+      "title": "A wet cellar",
+      "item": {
+        "id": "tree-pumps",
+        "type": "numeric",
+        "skills": ["engineering.systems.reliability-risk"],
+        "prompt": "A cellar gets wet if both pumps fail, *or* if the power is out. In a bad storm, each pump fails with a chance of 0.30, and the power with 0.20. How large is the chance of a wet cellar, in percent? Give one decimal place.",
+        "answer": 27.2,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Which failures must come together?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both pumps: 0.09. Nothing happens: $0.91 \\times 0.80 = 0.728$. So the chance is 0.272, or 27.2%.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 1.8,
+            "feedback": "With OR, one of them is enough."
+          },
+          {
+            "answer": 60.8,
+            "feedback": "Both pumps must fail. This is an AND."
+          },
+          {
+            "answer": 29,
+            "feedback": "Do not just add them: both could happen at once."
+          }
+        ],
+        "tolerance": 0.06
+      },
+      "others": [
+        {
+          "id": "tree-gate",
+          "type": "choice",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "A plane has two engines, and it can fly with one. How do you join “engine 1 fails” and “engine 2 fails” below “no thrust”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "With AND"
+            },
+            {
+              "id": "b",
+              "text": "With OR",
+              "feedback": "Then one broken engine would be enough."
+            },
+            {
+              "id": "c",
+              "text": "It does not matter.",
+              "feedback": "Try it: what if only one fails?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is one failure enough?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only if both fail is there no thrust.",
+          "difficulty": 3.0,
+          "sources": ["tree"]
+        },
+        {
+          "id": "tree-best",
+          "type": "choice",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "“No water” happens if both pumps fail (0.05 each) or if the power is out (0.01). You can improve one thing. What helps most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A third pump with 0.05",
+              "feedback": "The pumps cause only 0.0025 of the 0.0125."
+            },
+            {
+              "id": "b",
+              "text": "A battery for outages"
+            },
+            {
+              "id": "c",
+              "text": "New pumps with 0.02 each",
+              "feedback": "The pumps cause only a fifth of it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which branch of the tree is the largest?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The power alone causes 0.01 of the 0.0125. It has no second way.",
+          "difficulty": 4.0,
+          "sources": ["tree"]
+        }
+      ]
+    },
+    {
+      "id": "false",
+      "type": "text",
+      "title": "The boy who cried wolf",
+      "body": "Alarms are a risk, too. A leak is rare: say, on 5 of 1,000 days. The alarm finds every leak. But on 2% of the *other* days, it also goes off, for nothing. That is about 20 days. So 25 alarms, and only 5 are real. Four out of five are false. After a few weeks, nobody runs anymore. The rarer the event, the better the alarm must be."
+    },
+    {
+      "id": "try-false",
+      "type": "check",
+      "title": "Real or false?",
+      "item": {
+        "id": "false-leak",
+        "type": "numeric",
+        "skills": ["engineering.systems.reliability-risk"],
+        "prompt": "A pipe leaks on 4 of 2,000 days, and the alarm finds all of them. On 1% of the other days, it goes off for nothing. The alarm goes off now. What is the chance that there is a leak, in percent? Round to a whole number.",
+        "answer": 17,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "How many alarms are there in all? How many of them are real?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1% of 1,996 days are about 20 false alarms. So $4 \\div 24 = 0.17$.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 99,
+            "feedback": "This is the share of quiet days without an alarm."
+          },
+          {
+            "answer": 20,
+            "feedback": "Count the real alarms among *all* of them."
+          },
+          {
+            "answer": 100,
+            "feedback": "It finds all leaks. But are all alarms leaks?"
+          }
+        ],
+        "tolerance": 0.6
+      },
+      "others": [
+        {
+          "id": "false-count",
+          "type": "numeric",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "In a year, a fire alarm goes off 50 times. Only 2 of them are real fires. When it goes off, what is the chance of a real fire, in percent?",
+          "answer": 4,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How many of the 50 are real?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2 \\div 50 = 0.04$.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "2 of 50 is not 2 of 100."
+            },
+            {
+              "answer": 96,
+              "feedback": "This is the chance that it is false."
+            }
+          ]
+        },
+        {
+          "id": "false-two",
+          "type": "numeric",
+          "skills": ["engineering.systems.reliability-risk"],
+          "prompt": "A machine fails on 10 of 1,000 days. An alarm finds 9 of these 10. On 99 of the 990 good days, it goes off for nothing. Now you add a second check of another kind. It confirms all 9 real cases, but only 9 of the 99 false ones. An alarm that both confirm goes off. What is the chance that it is real, in percent?",
+          "answer": 50,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How many alarms are left after the second check?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "9 real and 9 false ones are left. $9 \\div 18 = 0.5$. With the first check alone, it was 8%.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "This is for the first check alone."
+            },
+            {
+              "answer": 90,
+              "feedback": "This is the share of the faults that it finds."
+            }
+          ],
+          "tolerance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Last: “No gaps”. You check the list of our power station, the work of all the other courses."
+    }
+  ]
+}

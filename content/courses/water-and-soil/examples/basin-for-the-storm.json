@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "basin-for-the-storm",
+  "title": "How large must the storm basin of the new district be?",
+  "industry": "construction",
+  "skills": ["science.ecology.watersheds"],
+  "scenario": "A builder turns 200,000 square meters of meadow into homes. A basin has to hold the water that runs off in a storm of 50 millimeters. Old plans count on 20% running off, as on the meadow. Streets and roofs raise this share.",
+  "input": {
+    "ask": "What share of the rain will run off?",
+    "options": [
+      {
+        "label": "20%",
+        "result": 2000,
+        "familiar": 2000,
+        "says": "If the ground stayed as it is, the old plan would do."
+      },
+      {
+        "label": "35%",
+        "result": 3500,
+        "familiar": 2000,
+        "says": "Gardens and trees between the homes keep the share low."
+      },
+      {
+        "label": "55%",
+        "result": 5500,
+        "familiar": 2000,
+        "says": "The old basin would run over long before the storm ends."
+      },
+      {
+        "label": "80%",
+        "result": 8000,
+        "familiar": 2000,
+        "says": "With nearly everything paved, the basin must be four times as large."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Water that the basin must hold",
+    "unit": "m³"
+  },
+  "method": {
+    "name": "Use the share after building",
+    "about": "Area × rain × share that will run off."
+  },
+  "familiar": {
+    "name": "Use the share of the meadow",
+    "about": "Area × rain × 20%."
+  },
+  "leavesOut": [
+    "Wet ground lets even more run off.",
+    "A larger storm can come.",
+    "Basins fill up with mud and must be cleaned."
+  ],
+  "numbers": "made-up"
+}

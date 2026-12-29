@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "fish-for-the-permit",
+  "title": "How many trout live in the lake?",
+  "industry": "government",
+  "skills": ["science.ecology.mark-recapture"],
+  "scenario": "A state agency decides how many trout may be caught. It marks 200 fish. Later, it catches 180, and 40 of them have a mark. Some marks fall off.",
+  "input": {
+    "ask": "What part of the marks has fallen off by then?",
+    "options": [
+      {
+        "label": "none",
+        "result": 900,
+        "familiar": 900,
+        "says": "If all marks hold, the simple estimate is right."
+      },
+      {
+        "label": "10%",
+        "result": 810,
+        "familiar": 900,
+        "says": "The simple estimate is already too high."
+      },
+      {
+        "label": "25%",
+        "result": 675,
+        "familiar": 900,
+        "says": "The agency would allow too much fishing."
+      },
+      {
+        "label": "40%",
+        "result": 540,
+        "familiar": 900,
+        "says": "Now the simple estimate is far too high. A better mark is needed."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Estimate of the trout",
+    "unit": "trout"
+  },
+  "method": {
+    "name": "Count only the marks that are left",
+    "about": "200 × part that is left × 180 ÷ 40."
+  },
+  "familiar": {
+    "name": "Take all marks as still there",
+    "about": "200 × 180 ÷ 40."
+  },
+  "leavesOut": [
+    "Fish may swim in or out of the lake.",
+    "Marked fish may be shy of the net.",
+    "How many trout may be caught also depends on how fast they grow."
+  ],
+  "numbers": "made-up"
+}

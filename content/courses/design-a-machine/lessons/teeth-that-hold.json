@@ -1,0 +1,401 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "teeth-that-hold",
+  "title": "Teeth that hold",
+  "summary": "Find the push on a tooth, and choose teeth that are large enough.",
+  "skills": ["engineering.mechanical.shafts-bearings-gears"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ratio",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.shafts-bearings-gears"],
+        "prompt": "A motor turns at 900 rpm. In its gearbox, 16 teeth drive 64, and on the same shaft 20 teeth drive 50. How fast does the last shaft turn, in rpm?",
+        "answer": 90,
+        "unit": "rpm",
+        "hints": [
+          {
+            "text": "How do two steps work together?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The steps are 4 and 2.5, together 10. $900 \\div 10 = 90$ rpm.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 138.5,
+            "feedback": "The ratios multiply. They do not add up."
+          },
+          {
+            "answer": 138,
+            "feedback": "The ratios multiply. They do not add up."
+          },
+          {
+            "answer": 139,
+            "feedback": "The ratios multiply. They do not add up."
+          },
+          {
+            "answer": 225,
+            "feedback": "There is a second step."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One broken tooth",
+      "body": "You press the gas, there is a crack, and the car no longer moves. In the gearbox lies one broken tooth. The gears had hundreds of teeth. But at each moment, only one or two of them carried all of the load. How large must a tooth be?"
+    },
+    {
+      "id": "module-eq",
+      "type": "math",
+      "title": "The size of a tooth",
+      "tex": "D = m \\cdot N",
+      "spoken": "D equals m times big N.",
+      "body": "The size of a tooth has a name, the **module** $m$, in millimeters. A gear with $N$ teeth of module $m$ has the diameter $D$. This is not the outer edge. It is the circle where the two gears roll on each other. Two gears can only work together if they have the same module.",
+      "sources": ["gears", "gearing"]
+    },
+    {
+      "id": "push-pic",
+      "type": "image",
+      "title": "One push, two levers",
+      "image": {
+        "src": "media/one-push.svg",
+        "alt": "A small gear drives a large one. A red arrow shows one push F between them. Its lever is the small radius r on one gear, and the large radius R on the other."
+      },
+      "body": "Where the gears meet, one tooth pushes the other with the force $F$. Both feel the same push. But the large gear has a longer lever, so it gets more torque. Torque is force times radius, so $F = T \\div r$, or $2T \\div D$.",
+      "sources": ["gearing"]
+    },
+    {
+      "id": "force-worked",
+      "type": "example",
+      "problem": "A small gear has 20 teeth of module 3. It carries 45 N·m. How large is the push on its teeth?",
+      "work": ["$D = 3 \\times 20 = 60$ mm, or 0.060 m.", "$F = 2 \\times 45 \\div 0.060 = 1{,}500$."],
+      "answer": "1,500 N, as much as the weight of two adults. It rests on a tooth that is thinner than a pencil."
+    },
+    {
+      "id": "try-force",
+      "type": "check",
+      "title": "Push on a tooth",
+      "item": {
+        "id": "force-tooth",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.shafts-bearings-gears"],
+        "prompt": "A small gear has 25 teeth of module 4. It carries 90 N·m. How large is the push on its teeth, in newtons?",
+        "answer": 1800,
+        "unit": "N",
+        "hints": [
+          {
+            "text": "First find the diameter, in meters.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$D = 4 \\times 25 = 100$ mm. $F = 2 \\times 90 \\div 0.100 = 1{,}800$ N.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 900,
+            "feedback": "The lever is the radius, not the diameter."
+          },
+          {
+            "answer": 1.8,
+            "feedback": "Turn the millimeters into meters."
+          },
+          {
+            "answer": 450,
+            "feedback": "The lever is the radius: half the diameter."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "force-diameter",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "A gear has 24 teeth of module 2.5. How large is its diameter $D$, in millimeters?",
+          "answer": 60,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "The module is the share of each tooth in the diameter.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2.5 \\times 24 = 60$ mm.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 9.6,
+              "feedback": "Multiply the two numbers."
+            }
+          ]
+        },
+        {
+          "id": "force-large",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "The teeth of two gears push each other with 2,400 N. The module is 5, and the large gear has 40 teeth. How large is the torque on the large gear, in N·m?",
+          "answer": 240,
+          "unit": "N·m",
+          "hints": [
+            {
+              "text": "The same push acts on both gears. How long is the lever of the large one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$D = 200$ mm, so the lever is 0.100 m. $2{,}400 \\times 0.100 = 240$ N·m.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 480,
+              "feedback": "The lever is the radius, not the diameter."
+            },
+            {
+              "answer": 240000,
+              "feedback": "Turn the millimeters into meters."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lewis-eq",
+      "type": "math",
+      "title": "A tooth is a beam",
+      "tex": "\\sigma = \\frac{F}{m \\cdot b \\cdot Y}",
+      "spoken": "sigma equals F over m times b times Y.",
+      "body": "A tooth is a short, stiff beam that sticks out of the gear. The push bends it, and it breaks at its **root**. Wilfred Lewis put this into a formula. $b$ is the width of the gear. $Y$ is a number for the shape of the tooth. With newtons and millimeters, the stress comes out in MPa.",
+      "sources": ["gears", "gearing"]
+    },
+    {
+      "id": "y-pic",
+      "type": "image",
+      "title": "The shape of the tooth",
+      "image": {
+        "src": "media/tooth-table.svg",
+        "alt": "Shape factor Y by number of teeth. 17 teeth: 0.29. 20: 0.31. 26: 0.34. 30: 0.36. 50: 0.40."
+      },
+      "body": "Teeth on a small gear are thinner at the root. So $Y$ is smaller, and the small gear is the weak one of a pair. For a real gear, you also add factors for shocks, speed and exact making. And the surface of the teeth needs a check of its own. We leave both out here.",
+      "sources": ["shapes", "gears"]
+    },
+    {
+      "id": "try-stress",
+      "type": "check",
+      "title": "Will the tooth hold?",
+      "item": {
+        "id": "stress-tooth",
+        "type": "numeric",
+        "skills": ["engineering.mechanical.shafts-bearings-gears"],
+        "prompt": "Teeth of module 5 on a gear with 26 teeth carry 3,400 N. The gear is 40 mm wide, and $Y$ is 0.34. How large is the stress at the root, in MPa?",
+        "answer": 50,
+        "unit": "MPa",
+        "hints": [
+          {
+            "text": "Stay with newtons and millimeters.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$3{,}400 \\div (5 \\times 40 \\times 0.34) = 50$ MPa.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 5.8,
+            "feedback": "$Y$ belongs below the line."
+          },
+          {
+            "answer": 5.78,
+            "feedback": "$Y$ belongs below the line."
+          },
+          {
+            "answer": 17,
+            "feedback": "You left out the shape of the tooth."
+          },
+          {
+            "answer": 9.6,
+            "feedback": "$m$ is the module, not the number of teeth."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "stress-wider",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "The stress in a tooth is 60 MPa in a gear that is 20 mm wide. You make it 30 mm wide, and nothing else changes. How large is the stress now, in MPa?",
+          "answer": 40,
+          "unit": "MPa",
+          "hints": [
+            {
+              "text": "The same push is shared by more steel.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The width is 1.5 times as large. $60 \\div 1.5 = 40$ MPa.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 90,
+              "feedback": "A wider tooth has *less* stress."
+            }
+          ]
+        },
+        {
+          "id": "stress-module",
+          "type": "numeric",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "A small gear with 20 teeth must carry 80 N·m. Its width should be 10 times the module, and $Y$ is 0.31. The stress may be 100 MPa. Then $m^3 = 2T \\div (10 \\cdot N \\cdot Y \\cdot \\sigma)$, with $T$ in N·mm and $m$ in mm. You can buy modules of 2, 2.5, 3 and 4. Which is the smallest that holds?",
+          "answer": 3,
+          "hints": [
+            {
+              "text": "80 N·m are 80,000 N·mm. Then take the cube root, and go up to the next size.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$160{,}000 \\div (10 \\times 20 \\times 0.31 \\times 100) = 25.8$. The cube root is 2.96. So 2.5 is too small, and you take 3.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 2.96,
+              "feedback": "You cannot buy this one. Take the next size up."
+            },
+            {
+              "answer": 2.5,
+              "feedback": "It is a bit too small. Go up, not down."
+            },
+            {
+              "answer": 25.8,
+              "feedback": "Take the cube root."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lean",
+      "type": "scene",
+      "title": "Why the teeth lean",
+      "cue": "show",
+      "target": "two-stage-gearbox",
+      "model": "two-stage-gearbox",
+      "view": "cutaway",
+      "step": "teeth-push",
+      "body": "The red arrows show the push. In the second step, it is much larger, because the shaft turns more slowly. Look at the teeth. They lean. So more than one pair is always at work, and the gears run more quietly.",
+      "sources": ["gearing", "course"]
+    },
+    {
+      "id": "try-lean",
+      "type": "check",
+      "title": "The price of quiet",
+      "item": {
+        "id": "lean-price",
+        "type": "choice",
+        "skills": ["engineering.mechanical.shafts-bearings-gears"],
+        "prompt": "You replace straight teeth by leaning ones. The gearbox gets quieter. What new load must you now plan for?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A larger torque from the motor",
+            "feedback": "The motor stays the same."
+          },
+          {
+            "id": "b",
+            "text": "A second push on each tooth from behind",
+            "feedback": "Teeth push only from one side."
+          },
+          {
+            "id": "c",
+            "text": "A push along the shaft"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which way does a leaning tooth want to slide?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Leaning teeth slide off each other a little, like a wedge. So they push both shafts sideways, and the bearings must hold that.",
+        "difficulty": 3.5,
+        "sources": ["course"]
+      },
+      "others": [
+        {
+          "id": "lean-where",
+          "type": "choice",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "A tooth is loaded far too much. Where does it break off?",
+          "options": [
+            {
+              "id": "a",
+              "text": "At its root"
+            },
+            {
+              "id": "b",
+              "text": "At its tip",
+              "feedback": "The tip has hardly any bending."
+            },
+            {
+              "id": "c",
+              "text": "In the middle of its width",
+              "feedback": "Is this where a beam bends most?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does a diving board bend most?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The tooth is a beam that is held at one end. There, the bending is largest.",
+          "difficulty": 3.0,
+          "sources": ["gearing"]
+        },
+        {
+          "id": "lean-second",
+          "type": "choice",
+          "skills": ["engineering.mechanical.shafts-bearings-gears"],
+          "prompt": "In a gearbox with two steps, the second pair always gets a larger module and wider teeth. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Because it turns faster",
+              "feedback": "It turns more slowly."
+            },
+            {
+              "id": "b",
+              "text": "It carries the same power at a lower speed."
+            },
+            {
+              "id": "c",
+              "text": "Because oil reaches it first",
+              "feedback": "Oil does not decide how strong a tooth must be."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How do torque and speed go together?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The same power at a lower speed means more torque, and so a larger push.",
+          "difficulty": 4.0,
+          "sources": ["gearing"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Thick enough to turn”. The gears push. The shafts must take it."
+    }
+  ]
+}
