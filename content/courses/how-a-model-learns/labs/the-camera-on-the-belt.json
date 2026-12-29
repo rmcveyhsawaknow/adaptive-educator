@@ -1,0 +1,390 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-camera-on-the-belt",
+  "minutes": 30,
+  "title": "The camera on the belt",
+  "summary": "Train a tiny model by hand, set aside a fair test, choose a threshold by its cost, and see how a language model draws.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "computing.models.train-test",
+    "computing.models.judge-errors",
+    "computing.models.language-models"
+  ],
+  "difficulty": 3.2,
+  "sources": ["g-divide", "g-threshold", "g-metrics", "g-gloss", "why-hall"],
+  "goal": "A made-up workshop casts metal parts. A camera looks for broken ones. Do parts 1 to 4 in order.\n\n1. *Train and test.* The model says: minutes = w × grams. A part of 5 grams cools in 20 minutes. Set the line to the w without an error. Then put each of the four sets of photos on “Fair test” or “No fair test”. Parts 1 to 300 were used for training, and parts 301 to 350 for choosing the best version.\n2. *Errors.* 20 of 500 parts are broken. Threshold 0.3: 19 caught, 1 missed, 96 false alarms. Threshold 0.6: 16 caught, 4 missed, 24 false alarms. Threshold 0.9: 8 caught, 12 missed, 2 false alarms. For the threshold 0.6, set one line to the recall and one to the precision, both in percent.\n3. *Costs.* A false alarm costs 2 dollars. For garden gates, a miss costs 30 dollars. For ladders, it costs 100. Put the threshold with the lowest cost on “For gates”, and the best one for ladders on “For ladders”. Each threshold has two cards.\n4. *Words.* A language model gives the next word: “steel” 60%, “iron” 32%, “cheese” 8%. It draws 50 times. Set the line to how often you expect “cheese”. Then put each of the three tasks on “Fine to use” or “Check elsewhere first”.",
+  "materials": [
+    {
+      "id": "l-w",
+      "name": "Line “The number w”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "l-recall",
+      "name": "Line “Recall in percent”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "l-precision",
+      "name": "Line “Precision in percent”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "l-cheese",
+      "name": "Line “Times cheese”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 20,
+        "step": 1,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "fair",
+      "name": "Chart “Fair test”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "unfair",
+      "name": "Chart “No fair test”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "gates",
+      "name": "Chart “For gates”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "ladders",
+      "name": "Chart “For ladders”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "fine",
+      "name": "Chart “Fine to use”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "check",
+      "name": "Chart “Check elsewhere first”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p-train",
+      "name": "Card “Photos of parts 1 to 300”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-side",
+      "name": "Card “New photos of part 12, from the other side”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-choose",
+      "name": "Card “Photos of parts 301 to 350”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-new",
+      "name": "Card “Photos of parts 351 to 500, never used”",
+      "equipment": "card"
+    },
+    {
+      "id": "g3",
+      "name": "Card “Gates: 0.3”",
+      "equipment": "card"
+    },
+    {
+      "id": "g6",
+      "name": "Card “Gates: 0.6”",
+      "equipment": "card"
+    },
+    {
+      "id": "g9",
+      "name": "Card “Gates: 0.9”",
+      "equipment": "card"
+    },
+    {
+      "id": "l3",
+      "name": "Card “Ladders: 0.3”",
+      "equipment": "card"
+    },
+    {
+      "id": "l6",
+      "name": "Card “Ladders: 0.6”",
+      "equipment": "card"
+    },
+    {
+      "id": "l9",
+      "name": "Card “Ladders: 0.9”",
+      "equipment": "card"
+    },
+    {
+      "id": "t-ideas",
+      "name": "Card “Ten ideas for the name of a gate”",
+      "equipment": "card"
+    },
+    {
+      "id": "t-load",
+      "name": "Card “The load that a certain ladder can bear”",
+      "equipment": "card"
+    },
+    {
+      "id": "t-letter",
+      "name": "Card “A friendlier version of a letter that you wrote”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "train-it",
+      "title": "Train and test",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "t-w",
+          "instruction": "The model says: minutes = w × grams. A part of 5 grams cools in 20 minutes. Set the line to the w that makes the error zero.",
+          "action": "set",
+          "target": "l-w",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 4
+          },
+          "hint": "w × 5 should be 20.",
+          "feedback": "20 ÷ 5.",
+          "stays": true
+        },
+        {
+          "id": "t-train",
+          "instruction": "Parts 1 to 300 were used for training. Are their photos a fair test? Put the card on the right chart.",
+          "action": "place",
+          "target": "p-train",
+          "to": "unfair",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Has the model met these parts before, or were they used for choosing?",
+          "feedback": "A fair test uses parts that the model has never met and that nobody has used for a choice."
+        },
+        {
+          "id": "t-side",
+          "instruction": "Part 12 was in training. Are new photos of it, from the other side, a fair test? Put the card on the right chart.",
+          "action": "place",
+          "target": "p-side",
+          "to": "unfair",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Has the model met these parts before, or were they used for choosing?",
+          "feedback": "A fair test uses parts that the model has never met and that nobody has used for a choice."
+        },
+        {
+          "id": "t-choose",
+          "instruction": "With parts 301 to 350, someone chose the best of six versions. Are their photos a fair test now? Put the card on the right chart.",
+          "action": "place",
+          "target": "p-choose",
+          "to": "unfair",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Has the model met these parts before, or were they used for choosing?",
+          "feedback": "A fair test uses parts that the model has never met and that nobody has used for a choice."
+        },
+        {
+          "id": "t-new",
+          "instruction": "Parts 351 to 500 were never used. Are their photos a fair test? Put the card on the right chart.",
+          "action": "place",
+          "target": "p-new",
+          "to": "fair",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Has the model met these parts before, or were they used for choosing?",
+          "feedback": "A fair test uses parts that the model has never met and that nobody has used for a choice."
+        }
+      ]
+    },
+    {
+      "id": "count-it",
+      "title": "Errors",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "c-recall",
+          "instruction": "20 of 500 parts are broken. At the threshold 0.6, the camera catches 16, misses 4 and gives 24 false alarms. Set the line to its recall, in percent.",
+          "action": "set",
+          "target": "l-recall",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 80
+          },
+          "hint": "Of all broken parts, how many are caught?",
+          "feedback": "16 ÷ 20.",
+          "stays": true
+        },
+        {
+          "id": "c-precision",
+          "instruction": "At the same threshold, there are 16 right alarms and 24 false ones. Set the line to the precision, in percent.",
+          "action": "set",
+          "target": "l-precision",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 40
+          },
+          "hint": "Of all alarms, how many are right?",
+          "feedback": "16 ÷ 40.",
+          "stays": true
+        }
+      ]
+    },
+    {
+      "id": "price-it",
+      "title": "Costs",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "c-gates",
+          "instruction": "Threshold 0.3: 19 caught, 1 missed, 96 false alarms. Threshold 0.6: 16 caught, 4 missed, 24 false alarms. Threshold 0.9: 8 caught, 12 missed, 2 false alarms. A false alarm costs 2 dollars. For gates, a miss costs 30 dollars. Put the best threshold on “For gates”.",
+          "action": "place",
+          "target": "g6",
+          "to": "gates",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Work out misses × price of a miss + false alarms × 2 for each threshold.",
+          "feedback": "Compare all three sums. The lowest one wins, and not the one with the fewest errors."
+        },
+        {
+          "id": "c-ladders",
+          "instruction": "Threshold 0.3: 19 caught, 1 missed, 96 false alarms. Threshold 0.6: 16 caught, 4 missed, 24 false alarms. Threshold 0.9: 8 caught, 12 missed, 2 false alarms. A false alarm costs 2 dollars. For ladders, a miss costs 100 dollars. Put the best threshold on “For ladders”.",
+          "action": "place",
+          "target": "l3",
+          "to": "ladders",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Work out misses × price of a miss + false alarms × 2 for each threshold.",
+          "feedback": "Compare all three sums. The lowest one wins, and not the one with the fewest errors."
+        }
+      ]
+    },
+    {
+      "id": "draw-it",
+      "title": "Words",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "w-cheese",
+          "instruction": "A language model gives the next word: “steel” 60%, “iron” 32%, “cheese” 8%. It draws 50 times. Set the line to how often you expect “cheese”.",
+          "action": "set",
+          "target": "l-cheese",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 4
+          },
+          "hint": "8% of 50.",
+          "feedback": "0.08 × 50.",
+          "stays": true
+        },
+        {
+          "id": "w-ideas",
+          "instruction": "Someone asks the model for ten ideas for a name. Put the card on the right chart.",
+          "action": "place",
+          "target": "t-ideas",
+          "to": "fine",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you see for yourself, in a short time, if it is right?",
+          "feedback": "Use it where you can check the result. A rare fact without a source is where a model errs most."
+        },
+        {
+          "id": "w-load",
+          "instruction": "Someone asks the model how much load a certain ladder can bear. Put the card on the right chart.",
+          "action": "place",
+          "target": "t-load",
+          "to": "check",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you see for yourself, in a short time, if it is right?",
+          "feedback": "Use it where you can check the result. A rare fact without a source is where a model errs most."
+        },
+        {
+          "id": "w-letter",
+          "instruction": "Someone asks the model for a friendlier version of their own letter. Put the card on the right chart.",
+          "action": "place",
+          "target": "t-letter",
+          "to": "fine",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you see for yourself, in a short time, if it is right?",
+          "feedback": "Use it where you can check the result. A rare fact without a source is where a model errs most."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 30,
+    "passScore": 0.8
+  }
+}

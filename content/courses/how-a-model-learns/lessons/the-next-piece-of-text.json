@@ -1,0 +1,290 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-next-piece-of-text",
+  "title": "The next piece of text",
+  "summary": "See how a language model writes: one piece at a time, by probability.",
+  "skills": ["computing.models.language-models"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-cost",
+        "type": "choice",
+        "skills": ["computing.models.judge-errors"],
+        "prompt": "A miss is much worse than a false alarm. How do you set the threshold?",
+        "options": [
+          {
+            "id": "a",
+            "text": "low"
+          },
+          {
+            "id": "b",
+            "text": "high",
+            "feedback": "Then more would be missed."
+          },
+          {
+            "id": "c",
+            "text": "where the accuracy is highest",
+            "feedback": "Accuracy counts both errors alike."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What makes it easier to raise the alarm?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With a low one, few are missed, and the price is more false alarms.",
+        "difficulty": 2.4,
+        "sources": ["g-threshold"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Finish the sentence",
+      "body": "“The soup is still too …” You have already thought of the next word. You didn’t look it up. You have heard a hundred thousand sentences, and this is how they go on. A **language model** does something like it, and nothing but this. How can it answer questions, then?"
+    },
+    {
+      "id": "next",
+      "type": "image",
+      "title": "One piece after the other",
+      "image": {
+        "src": "media/next.svg",
+        "alt": "“The soup is still too …” Next word: hot 62%, salty 21%, thin 9%, loud 1%."
+      },
+      "body": "The model gives each possible next piece of text a probability. Then one is chosen and added, and everything starts again with the longer text. (These numbers are made up.)\n\nA piece is called a **token**. It can be a word, a part of a word, or a single character.",
+      "sources": ["g-llm", "g-trans"]
+    },
+    {
+      "id": "training",
+      "type": "text",
+      "title": "Trained by guessing",
+      "body": "You can train it without anyone writing down answers. Take a text, hide a piece, and let the model guess. The right answer stands in the text itself. With each miss, billions of numbers change a little. You know this circle from “Learning is less error”.\n\nTo guess well, it must pick up a lot: grammar, facts, the way a proof goes. Afterwards, a second training makes it answer questions in a helpful way.",
+      "sources": ["g-trans", "g-gloss"]
+    },
+    {
+      "id": "context",
+      "type": "text",
+      "title": "What it sees",
+      "body": "What the model sees when it guesses is its **context**: your question, the talk so far, and texts that you gave it. The size is limited. What has dropped out of it doesn’t count any more.\n\nIn a long text, not every piece is equally important. In “The dog didn’t cross the street because it was tired”, the word “it” means the dog. Modern networks weigh, for each piece, how much every other piece matters to it.",
+      "sources": ["g-llm", "g-trans"]
+    },
+    {
+      "id": "dice",
+      "type": "text",
+      "title": "It draws",
+      "body": "Mostly, the program doesn’t always take the likeliest piece. It draws, with the probabilities as weights. A setting called **temperature** says how freely. That is why the same question can get two different answers.\n\nFor a poem, this is nice. For the dose of a medicine, it is a warning: the second answer is not a second opinion.",
+      "sources": ["g-gloss"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A model gives “hot” 60%, “salty” 30% and “thin” 10%. Someone asks 200 times for the next word. How often does “thin” come up, if the program draws? And if it always takes the likeliest word?",
+      "work": [
+        "If it draws: 10% of 200 is about 20 times.",
+        "If it always takes the likeliest: 0 times. It says “hot” each time."
+      ],
+      "answer": "About 20 times, or never. The model is the same in both cases. Only the way of choosing differs."
+    },
+    {
+      "id": "try-next",
+      "type": "check",
+      "title": "Chances of text",
+      "item": {
+        "id": "two-pieces",
+        "type": "numeric",
+        "skills": ["computing.models.language-models"],
+        "prompt": "After “Good”, the model gives “morning” 50%. After “Good morning”, it gives “everyone” 20%. With what chance, in percent, does the text go on with “morning everyone”, if the program draws?",
+        "answer": 10,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Both have to happen, one after the other.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.5 × 0.2 = 0.1.",
+        "difficulty": 3.2,
+        "sources": ["g-llm"],
+        "mistakes": [
+          {
+            "answer": 70,
+            "feedback": "Chances that follow each other are multiplied."
+          },
+          {
+            "answer": 30,
+            "feedback": "They are not subtracted."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "draw-count",
+          "type": "numeric",
+          "skills": ["computing.models.language-models"],
+          "prompt": "A model gives “tea” 70%, “coffee” 25% and “sand” 5%. The program draws 400 times. About how often does “sand” come up?",
+          "answer": 20,
+          "unit": "times",
+          "hints": [
+            {
+              "text": "Multiply.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5% of 400.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "This is the percent."
+            },
+            {
+              "answer": 0,
+              "feedback": "It is unlikely, not impossible."
+            }
+          ]
+        },
+        {
+          "id": "long-chain",
+          "type": "numeric",
+          "skills": ["computing.models.language-models"],
+          "prompt": "An answer has 5 facts. Each is right with a chance of 90%, independently of the others. With what chance are all 5 right, in percent? Round to a whole number.",
+          "answer": 59,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Multiply 0.9 by itself, once for each fact.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.9 × 0.9 × 0.9 × 0.9 × 0.9 ≈ 0.59.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 90,
+              "feedback": "This is the chance for one of them."
+            },
+            {
+              "answer": 50,
+              "feedback": "You subtracted 10 for each fact. Multiply instead."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-how",
+      "type": "check",
+      "title": "How does it write?",
+      "item": {
+        "id": "what-does",
+        "type": "choice",
+        "skills": ["computing.models.language-models"],
+        "prompt": "What does a language model do in each step?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It looks up the answer in a list of facts.",
+            "feedback": "It has no such list."
+          },
+          {
+            "id": "b",
+            "text": "It gives possible next pieces a probability."
+          },
+          {
+            "id": "c",
+            "text": "It searches the internet for the sentence.",
+            "feedback": "Some programs add a search. The model itself doesn’t."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the picture show next to each word?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From this, one piece is chosen, and then the next step begins.",
+        "difficulty": 2.7,
+        "sources": ["g-llm"]
+      },
+      "others": [
+        {
+          "id": "forgot-start",
+          "type": "choice",
+          "skills": ["computing.models.language-models"],
+          "prompt": "In a very long chat, the program suddenly ignores a rule that you gave at the start. What is a likely reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It has learned from your chat that the rule is wrong.",
+              "feedback": "While it answers, its numbers don’t change."
+            },
+            {
+              "id": "b",
+              "text": "The rule is no longer in its context."
+            },
+            {
+              "id": "c",
+              "text": "It has decided to act against you.",
+              "feedback": "It decides nothing. It goes on with a text."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the model see when it guesses?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What is not in the context has no influence. Give the rule once more.",
+          "difficulty": 3.2,
+          "sources": ["g-llm"]
+        },
+        {
+          "id": "two-answers",
+          "type": "choice",
+          "skills": ["computing.models.language-models"],
+          "prompt": "You ask the same question about a law three times. Two answers say 30 days, and one says 60. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "look into the law itself"
+            },
+            {
+              "id": "b",
+              "text": "take 30 days, because the majority is right",
+              "feedback": "All three come from the same model."
+            },
+            {
+              "id": "c",
+              "text": "ask a fourth time",
+              "feedback": "This is one more draw from the same model."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Are the three answers independent of each other?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Three draws from the same model are no independent witnesses. But that they differ is a useful warning.",
+          "difficulty": 3.7,
+          "sources": ["g-gloss"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The model goes on with a text so that it *sounds* right. Mostly, it is right as well. And if not? Next is “Smooth and wrong”."
+    }
+  ]
+}
