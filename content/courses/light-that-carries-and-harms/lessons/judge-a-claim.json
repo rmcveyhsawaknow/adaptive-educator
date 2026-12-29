@@ -1,0 +1,252 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "judge-a-claim",
+  "title": "Judge a claim",
+  "summary": "Test claims about phones, sunlight and X-rays with physics and sources.",
+  "skills": ["science.waves.radiation-claims", "science.waves.digital-or-not"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-xray",
+        "type": "choice",
+        "skills": ["science.waves.radiation-claims"],
+        "prompt": "An X-ray tube runs at 70 kilovolts. How much energy can **one** of its photons have at most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "70 eV",
+            "feedback": "A kilovolt is 1,000 volts."
+          },
+          {
+            "id": "b",
+            "text": "70,000 eV"
+          },
+          {
+            "id": "c",
+            "text": "There is no limit",
+            "feedback": "One electron gives at most all it has."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How much energy does one electron bring along?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One electron can give at most its whole energy to one photon.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three loud claims",
+      "body": "“Your phone is cooking your brain!” “The sun is natural, so it can’t hurt you!” “X-rays are poison!” You can find each of these online. All three are wrong, but each in its own way. How do you find out?"
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "Four questions",
+      "body": "Ask four questions:\n\n1. **Which radiation is it?** How strong is one photon?\n2. **How much of it is there?**\n3. **Who says so?** Do they sell something? Do they show their data?\n4. **What kind of study is it?** How many people? Compared with whom? Have others found the same?"
+    },
+    {
+      "id": "phone",
+      "type": "example",
+      "title": "Test the first claim",
+      "problem": "“Your phone is cooking your brain.”",
+      "work": [
+        "Which? Radio waves, far too weak to damage DNA. They can only warm.",
+        "How much? The spot where you hold the phone gets a little warmer. The whole body does not get measurably warmer.",
+        "Studies? Phone use has grown enormously. Brain cancers have not become more common."
+      ],
+      "answer": "The claim does not hold up. But be exact: most studies found no harm, a few were not clear, and research goes on. “No harm has been shown” is not the same as “it is proven that there is none”.",
+      "sources": ["phones", "wireless"]
+    },
+    {
+      "id": "sun",
+      "type": "example",
+      "title": "Test the second claim",
+      "problem": "“The sun is natural, so it can’t hurt you.”",
+      "work": [
+        "Which? Sunlight has ultraviolet photons that can change DNA.",
+        "How much? It depends on the time of day, the place and the clouds.",
+        "“Natural” says nothing about the energy of a photon."
+      ],
+      "answer": "Wrong. Ultraviolet rays from the sun cause sunburn and can cause skin cancer.",
+      "sources": ["sun"]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Words that hide something",
+      "body": "Watch out for words that hide something. “**Linked to**” is not “causes”. “Doubles the risk” can mean from 1 in a million to 2 in a million. And one single study is a start, not proof."
+    },
+    {
+      "id": "try-claim",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "fiveg-claim",
+        "type": "choice",
+        "skills": ["science.waves.radiation-claims"],
+        "prompt": "A video says: “5G is a much higher frequency than 4G, so it breaks your DNA.” What is the best answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Even 5G photons are thousands of times too weak for that."
+          },
+          {
+            "id": "b",
+            "text": "It is true, because a higher frequency means more energy for each photon.",
+            "feedback": "More, yes. But is it enough?"
+          },
+          {
+            "id": "c",
+            "text": "Nobody can know anything about it.",
+            "feedback": "The energy of a photon can be worked out."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "More energy than before: is that enough?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5G uses up to about 80 billion waves a second. Visible light has about 5,000 times as many, and even it does not break DNA like X-rays.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "who-says",
+          "type": "choice",
+          "skills": ["science.waves.radiation-claims"],
+          "prompt": "A website says that phones make people ill. It sells a sticker that is supposed to stop the rays. What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Buy the sticker, just to be on the safe side.",
+              "feedback": "First find out whether the claim is true."
+            },
+            {
+              "id": "b",
+              "text": "Look for studies by people who sell nothing."
+            },
+            {
+              "id": "c",
+              "text": "Believe it, because it has many comments.",
+              "feedback": "Many comments are not data."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who gains something if you believe it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Whoever sells the cure has a reason to make you afraid.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "one-study",
+          "type": "choice",
+          "skills": ["science.waves.radiation-claims"],
+          "prompt": "A study asks 40 people with a tumor how much they used their phones ten years ago. They say: a lot. What is the biggest problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tumors have nothing to do with phones.",
+              "feedback": "That is what the study wants to find out."
+            },
+            {
+              "id": "b",
+              "text": "Ten years is too long for a study.",
+              "feedback": "A long time can be good. Something else is weak."
+            },
+            {
+              "id": "c",
+              "text": "There is nobody to compare them with, and people don’t remember well."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What would you need to know about healthy people?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Perhaps healthy people used their phones just as much. And someone who is ill looks for a cause.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "several",
+      "type": "check",
+      "title": "Good signs",
+      "item": {
+        "id": "good-signs",
+        "type": "multi",
+        "skills": ["science.waves.radiation-claims"],
+        "prompt": "Which of these make a claim about radiation **more** believable? Pick every right answer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Several teams in different countries found the same."
+          },
+          {
+            "id": "b",
+            "text": "It says “scientists have proven it” and names no one.",
+            "feedback": "Then you can’t check it."
+          },
+          {
+            "id": "c",
+            "text": "It says how much radiation it is about."
+          },
+          {
+            "id": "d",
+            "text": "It was shared very often.",
+            "feedback": "Loud is not the same as true."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Which ones give you something to check?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You can check a claim that names numbers, and that others have tested.",
+        "difficulty": 2.8
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Find a claim about radiation that you have heard, or take this one: “A lamp with blue light harms the eyes, so screens are dangerous.” Go through the four questions. What do you still need to find out?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "How strong is one photon of blue light?",
+        "How much light comes from a screen, next to daylight?"
+      ],
+      "answer": "For the example: a blue photon has about 2.8 eV. That is visible light, and it does not ionize. How much? A screen is far weaker than the sky on a bright day. I still need studies that measured eyes after years of screen use, and I would check who paid for them. Until then I would say: the claim makes a big jump from a strong lamp to a screen.",
+      "sources": ["matter", "light"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now go to the lab, and test signals, models and claims yourself."
+    }
+  ]
+}

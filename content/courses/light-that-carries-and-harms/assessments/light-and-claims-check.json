@@ -1,0 +1,655 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "light-and-claims-check",
+  "minutes": 36,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about signals, light and radiation, and one task at the X-ray tube.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "parts": [
+    {
+      "id": "signals",
+      "title": "Messages in bits",
+      "domains": ["science.waves.digital-or-not"],
+      "floor": 0.16
+    },
+    {
+      "id": "models",
+      "title": "Two models of light",
+      "domains": ["science.waves.two-models-of-light"],
+      "floor": 0.16
+    },
+    {
+      "id": "claims",
+      "title": "Radiation and claims",
+      "domains": ["science.waves.radiation-claims"],
+      "floor": 0.16
+    }
+  ],
+  "items": [
+    {
+      "id": "check-bits",
+      "type": "numeric",
+      "skills": ["science.waves.digital-or-not"],
+      "prompt": "Look at the signal. Above the dashed line means 1, below it means 0. The places count 8, 4, 2 and 1. Which number is it?",
+      "image": {
+        "src": "media/t-signal.svg",
+        "alt": "A wavy signal in four parts, with a dashed line at 2.5 volts. Parts one and four stay above the line, parts two and three below it."
+      },
+      "answer": 9,
+      "hints": [
+        {
+          "text": "First make four bits.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1, 0, 0, 1: 8 + 1 = 9.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "Above the line means 1."
+        },
+        {
+          "answer": 1001,
+          "feedback": "Those are the bits. Now add up what the places count."
+        }
+      ]
+    },
+    {
+      "id": "check-noise",
+      "type": "choice",
+      "skills": ["science.waves.digital-or-not"],
+      "prompt": "A weak hiss gets into two recordings, one analog and one digital. Why can the digital one be cleaned?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its noise is always weaker than the other one.",
+          "feedback": "Both get the same hiss."
+        },
+        {
+          "id": "b",
+          "text": "It is known that only 0 or 1 was sent."
+        },
+        {
+          "id": "c",
+          "text": "Digital recordings have no voltage.",
+          "feedback": "They have one, too. How is it read?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the receiver know about the signal?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Every value is moved back to 0 or 1.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "check-vote",
+      "type": "numeric",
+      "skills": ["science.waves.digital-or-not"],
+      "prompt": "Each bit is sent three times. You receive 0 1 1, then 1 1 0, then 0 0 1, then 0 0 0. The places count 8, 4, 2 and 1. Which number was sent?",
+      "answer": 12,
+      "hints": [
+        {
+          "text": "First take the vote in each group.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "By vote: 1, 1, 0, 0. 8 + 4 = 12.",
+      "difficulty": 2.0,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "You read it from the wrong end. The first bit counts 8."
+        }
+      ]
+    },
+    {
+      "id": "check-question",
+      "type": "choice",
+      "skills": ["science.waves.digital-or-not"],
+      "prompt": "A library wants to know whether to store old newspapers as digital files. Which question can a **test** answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Can readers still make out the small print?"
+        },
+        {
+          "id": "b",
+          "text": "Do modern libraries need to have so many computers?",
+          "feedback": "That is not about how well the papers are kept."
+        },
+        {
+          "id": "c",
+          "text": "Is paper more beautiful?",
+          "feedback": "That is a matter of taste."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one can you check with readers and files?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can show the files to readers and check.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-digital",
+      "type": "multi",
+      "skills": ["science.waves.digital-or-not"],
+      "prompt": "Which are real **risks** when something is stored only digitally? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each copy is a little worse than the one before.",
+          "feedback": "Digital copies are exact."
+        },
+        {
+          "id": "b",
+          "text": "One mistake can erase everything."
+        },
+        {
+          "id": "c",
+          "text": "In 30 years, no machine may open the format."
+        },
+        {
+          "id": "d",
+          "text": "The bits fade a little more each time they are read.",
+          "feedback": "Reading does not change them."
+        }
+      ],
+      "answers": ["b", "c"],
+      "hints": [
+        {
+          "text": "Which ones are true for digital files?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both have happened to real collections.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "check-sudden",
+      "type": "choice",
+      "skills": ["science.waves.digital-or-not"],
+      "prompt": "You drive away from a TV station. The digital picture stays perfect for a long time and then breaks up. Why so suddenly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The station switches off far away.",
+          "feedback": "It sends the same everywhere."
+        },
+        {
+          "id": "b",
+          "text": "Digital waves can travel only up to a fixed distance.",
+          "feedback": "They get weaker bit by bit, like analog ones."
+        },
+        {
+          "id": "c",
+          "text": "At some point, noise makes many bits wrong."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens when noise pushes values over the middle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "As long as each value stays on its side of the middle, nothing is lost. After that, a lot is lost at once.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "check-stripe-model",
+      "type": "choice",
+      "skills": ["science.waves.two-models-of-light"],
+      "prompt": "Laser light falls through two narrow slits. There are bright and dark stripes on the wall. Which model explains the dark ones?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Waves from both slits cancel out."
+        },
+        {
+          "id": "b",
+          "text": "Photons from both slits push each other away.",
+          "feedback": "Photons do not push each other."
+        },
+        {
+          "id": "c",
+          "text": "Electrons block the light.",
+          "feedback": "There are no electrons in the way."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can make light plus light dark?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Crest meets trough.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "check-left",
+      "type": "numeric",
+      "skills": ["science.waves.two-models-of-light"],
+      "prompt": "Look at the graph. The line shows the fastest electrons that light frees from a metal. How many eV does it take just to **free** an electron?",
+      "image": {
+        "src": "media/t-electrons.svg",
+        "alt": "A graph. The line starts at 3 eV across and 0 up. It climbs evenly through the dots at 4 and 1, at 5 and 2, and at 7 and 4."
+      },
+      "answer": 3,
+      "unit": "eV",
+      "hints": [
+        {
+          "text": "Where is the energy of the fastest electron zero?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A photon of 3 eV leaves nothing for motion.",
+      "difficulty": 2.3,
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "That is what is left with a photon of 4 eV."
+        },
+        {
+          "answer": 5,
+          "feedback": "That is what is left with a photon of 8 eV."
+        }
+      ]
+    },
+    {
+      "id": "check-bright-red",
+      "type": "choice",
+      "skills": ["science.waves.two-models-of-light"],
+      "prompt": "Red light frees no electrons from a metal. What do you have to change so that some come out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use many more red lamps of the same kind.",
+          "feedback": "Each photon stays too weak."
+        },
+        {
+          "id": "b",
+          "text": "Wait much longer.",
+          "feedback": "An electron does not save up photons."
+        },
+        {
+          "id": "c",
+          "text": "Use light with a higher frequency."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What makes a single photon stronger?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each photon then has more energy.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-photon",
+      "type": "numeric",
+      "skills": ["science.waves.two-models-of-light"],
+      "prompt": "To free an electron from a metal takes 2.3 eV. Light of 310 nm shines on it. How much energy do the fastest electrons have? Use 1,240 ÷ wavelength.",
+      "answer": 1.7,
+      "unit": "eV",
+      "hints": [
+        {
+          "text": "First find the energy of one photon.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,240 ÷ 310 = 4.0 eV. 4.0 − 2.3 = 1.7 eV.",
+      "difficulty": 2.8,
+      "mistakes": [
+        {
+          "answer": 4,
+          "feedback": "That is the photon. It takes 2.3 eV to get out."
+        },
+        {
+          "answer": 6.3,
+          "feedback": "Take away what it takes to get out."
+        }
+      ]
+    },
+    {
+      "id": "check-single",
+      "type": "choice",
+      "skills": ["science.waves.two-models-of-light"],
+      "prompt": "Light so weak that only one photon is on its way at a time falls through two slits. After many hours, what is on the film?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Two bright spots, one behind each of the slits",
+          "feedback": "That is what small balls would do."
+        },
+        {
+          "id": "b",
+          "text": "Many dots that together form stripes"
+        },
+        {
+          "id": "c",
+          "text": "One dot in the middle",
+          "feedback": "Each photon makes its own dot."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does one photon make? What do many make?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each photon arrives as one dot. The wave says how likely each place is.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "check-models",
+      "type": "multi",
+      "skills": ["science.waves.two-models-of-light"],
+      "prompt": "Which statements about the two models of light are true? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each model explains some tests that the other can’t."
+        },
+        {
+          "id": "b",
+          "text": "One of them must be thrown away.",
+          "feedback": "Both are useful, each for its own questions."
+        },
+        {
+          "id": "c",
+          "text": "Light changes from wave to particle on its way.",
+          "feedback": "Light stays the same. We ask different questions."
+        },
+        {
+          "id": "d",
+          "text": "The photon model explains why color matters for freeing electrons."
+        }
+      ],
+      "answers": ["a", "d"],
+      "hints": [
+        {
+          "text": "Which tests does each model explain?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A model is chosen for the question.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-warm",
+      "type": "choice",
+      "skills": ["science.waves.radiation-claims"],
+      "prompt": "What can infrared light from a stove do to your hand?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Knock electrons out of its atoms",
+          "feedback": "Its photons are too weak."
+        },
+        {
+          "id": "b",
+          "text": "Warm it"
+        },
+        {
+          "id": "c",
+          "text": "Nothing, because you can’t see it",
+          "feedback": "You can feel it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you feel in front of a stove?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Its photons make molecules move.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "check-ionize",
+      "type": "choice",
+      "skills": ["science.waves.radiation-claims"],
+      "prompt": "Why are X-rays used so carefully, but nobody worries about the light of a reading lamp?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One X-ray photon can break a molecule."
+        },
+        {
+          "id": "b",
+          "text": "X-rays do not come from nature like light.",
+          "feedback": "Some X-rays come from space. That is not the point."
+        },
+        {
+          "id": "c",
+          "text": "The lamp gives off no radiation.",
+          "feedback": "Light is radiation, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Compare the energy of one photon.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A photon of visible light is thousands of times weaker.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-uv",
+      "type": "numeric",
+      "skills": ["science.waves.radiation-claims"],
+      "prompt": "To change a certain molecule in the skin takes a photon with at least 4 eV. A lamp gives off light of 248 nm. How many eV does one photon have? Use 1,240 ÷ wavelength.",
+      "answer": 5,
+      "unit": "eV",
+      "hints": [
+        {
+          "text": "Divide 1,240 by the wavelength.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,240 ÷ 248 = 5.0. That is enough.",
+      "difficulty": 2.3,
+      "mistakes": [
+        {
+          "answer": 4,
+          "feedback": "That is what it takes. What does the lamp give?"
+        },
+        {
+          "answer": 0.2,
+          "feedback": "Divide 1,240 by the wavelength, not the other way round."
+        }
+      ]
+    },
+    {
+      "id": "check-gain",
+      "type": "choice",
+      "skills": ["science.waves.radiation-claims"],
+      "prompt": "When is an X-ray picture worth its small risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Always, because the dose is small",
+          "feedback": "Without a gain, even a small risk is too much."
+        },
+        {
+          "id": "b",
+          "text": "Never, because X-rays ionize",
+          "feedback": "Then broken bones would be missed."
+        },
+        {
+          "id": "c",
+          "text": "When it helps to decide what to do next"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is the picture for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Then the gain is larger than the small risk.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-headline",
+      "type": "choice",
+      "skills": ["science.waves.radiation-claims"],
+      "prompt": "A headline says: “Wi-Fi doubles the risk of a rare illness!” What do you need to know first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How large the risk was before"
+        },
+        {
+          "id": "b",
+          "text": "How fast the Wi-Fi is",
+          "feedback": "The speed says nothing about the risk."
+        },
+        {
+          "id": "c",
+          "text": "How many people read the headline",
+          "feedback": "Many readers do not make it true."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Doubles from what to what?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Twice a tiny risk is still a tiny risk. And you need to know how it was measured.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "check-claims",
+      "type": "multi",
+      "skills": ["science.waves.radiation-claims"],
+      "prompt": "Which claims hold up? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "A strong radar beam could burn you, although it does not ionize."
+        },
+        {
+          "id": "b",
+          "text": "A microwave oven makes food radioactive.",
+          "feedback": "Its photons only make molecules move."
+        },
+        {
+          "id": "c",
+          "text": "Clouds do not stop all ultraviolet rays."
+        },
+        {
+          "id": "d",
+          "text": "Radiation is always dangerous.",
+          "feedback": "Visible light is radiation, too."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Ask how strong one photon is, and how much there is in all.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A lot of weak photons can heat. And ultraviolet rays get through clouds.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "check-tube",
+      "type": "task",
+      "skills": ["science.waves.radiation-claims"],
+      "prompt": "Show what you know about the X-ray tube, with no hints.",
+      "explanation": "At 70 kilovolts, no photon has more than 70 keV. In the last step, the hard bars take in more X-rays than the soft block, as bones do.",
+      "difficulty": 2.3,
+      "points": 2,
+      "sources": ["tube", "medical"],
+      "goal": "The model shows an X-ray tube over a test block. Set the view to transparent. Set the voltage at which no photon has more than **70 keV**. Then set the step in which the picture is taken. Look closely at the part that takes in **more** X-rays than the soft block and leaves pale stripes on the plate.",
+      "materials": [
+        {
+          "id": "works",
+          "name": "X-ray tube",
+          "equipment": "study-model",
+          "model": "x-ray-tube"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Set the view to transparent.",
+              "action": "set",
+              "target": "works",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings of the model."
+            },
+            {
+              "id": "t-volts",
+              "instruction": "Set the voltage at which no photon has more than 70 keV.",
+              "action": "set",
+              "target": "works",
+              "check": {
+                "type": "equals",
+                "property": "voltage",
+                "value": 70
+              },
+              "feedback": "One electron gives at most all its energy to one photon."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which the picture is taken.",
+              "action": "set",
+              "target": "works",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "First the X-rays must get out of the case. What happens after that?"
+            },
+            {
+              "id": "t-hard",
+              "instruction": "Look closely at the part that takes in more X-rays than the soft block.",
+              "action": "inspect",
+              "target": "works-hard",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It stands for the bones."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

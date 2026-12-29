@@ -1,0 +1,209 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "light-as-a-wave",
+  "title": "Light as a wave",
+  "summary": "Use the wave model to explain bright and dark stripes.",
+  "skills": ["science.waves.two-models-of-light"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "discovery-table"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-question",
+        "type": "choice",
+        "skills": ["science.waves.digital-or-not"],
+        "prompt": "Which question about digital books can be **tested**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Are digital books nicer to read in bed than others?",
+            "feedback": "Everybody has their own taste."
+          },
+          {
+            "id": "b",
+            "text": "Do readers make fewer notes in digital books?"
+          },
+          {
+            "id": "c",
+            "text": "Will paper always exist?",
+            "feedback": "Nobody can check this now."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one can you answer by counting or measuring?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You can count the notes.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Light plus light",
+      "body": "Add light to light, and it gets brighter. That is what you would expect. But in 1801, Thomas Young saw places where light plus light made **darkness**."
+    },
+    {
+      "id": "model",
+      "type": "text",
+      "title": "What a model must do",
+      "body": "A **model** is a way to picture something that you can’t see directly. A good one explains what you see, and it predicts what you have not seen yet. Let us test the first: light is a wave, like the waves on a pond."
+    },
+    {
+      "id": "slits",
+      "type": "text",
+      "title": "Two slits",
+      "body": "Send light of one color through two very narrow slits. From each slit, waves spread out. At some places on the screen, crest meets crest. There the waves make each other stronger, and it is bright. At other places, crest meets trough. There they cancel out, and it is dark. This is called **interference**.",
+      "sources": ["two-slits"]
+    },
+    {
+      "id": "stripes",
+      "type": "image",
+      "title": "A prediction that comes true",
+      "image": {
+        "src": "media/stripes.svg",
+        "alt": "Two dark screens with bright stripes at equal distances. With blue light the stripes are close together. With red light they are farther apart."
+      },
+      "body": "The wave model also predicts how **wide apart** the stripes are. Red light has a longer wave than blue light. So with red, you must go farther to the side until crest meets crest again. That is just what you see.",
+      "sources": ["two-slits"]
+    },
+    {
+      "id": "balls",
+      "type": "example",
+      "title": "Try the other model",
+      "problem": "Could tiny balls make these stripes?",
+      "work": [
+        "Balls that fly through two slits would land in two heaps.",
+        "Two balls that hit the same spot make two hits, never zero."
+      ],
+      "answer": "No. Simple balls can’t cancel out. So the stripes speak for the wave model.",
+      "sources": ["two-models"]
+    },
+    {
+      "id": "try-wave",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "dark-stripe",
+        "type": "choice",
+        "skills": ["science.waves.two-models-of-light"],
+        "prompt": "Light falls through two slits. You are at a **dark** stripe. What happens there?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No light gets there, because the wall is in the way.",
+            "feedback": "Cover one slit, and light arrives there."
+          },
+          {
+            "id": "b",
+            "text": "Waves from both slits arrive, and they cancel out."
+          },
+          {
+            "id": "c",
+            "text": "The light is swallowed by the screen.",
+            "feedback": "The screen is the same everywhere."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What arrives from each slit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Crest meets trough. That is why it gets **brighter** there when you cover one slit.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "longer-wave",
+          "type": "choice",
+          "skills": ["science.waves.two-models-of-light"],
+          "prompt": "You change from green light to red light, which has a longer wave. What do the stripes do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They move farther apart."
+            },
+            {
+              "id": "b",
+              "text": "They move closer together.",
+              "feedback": "That would happen with a shorter wave."
+            },
+            {
+              "id": "c",
+              "text": "They disappear.",
+              "feedback": "Red light makes stripes, too."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Compare red and blue in the picture.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You must go farther to the side until crest meets crest again.",
+          "difficulty": 1.8
+        },
+        {
+          "id": "same-spot",
+          "type": "choice",
+          "skills": ["science.waves.two-models-of-light"],
+          "prompt": "At one place on the screen, the way from slit A is exactly **half a wave** longer than the way from slit B. What do you see there?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A bright stripe",
+              "feedback": "Then crests would meet crests."
+            },
+            {
+              "id": "b",
+              "text": "It depends on how bright the lamp is.",
+              "feedback": "A brighter lamp does not change where the stripes are."
+            },
+            {
+              "id": "c",
+              "text": "A dark stripe"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What arrives from A when a crest arrives from B?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Half a wave later, a trough arrives with each crest.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Stand in a doorway with your back to the wall. You can hear people around the corner, but you can’t see them. Sound and light are both waves. So what makes the difference?\n\nWrite or say your own answer first. Then compare.",
+      "work": [
+        "Sound waves are about a meter long. How long are light waves?",
+        "How large is the doorway next to each of them?"
+      ],
+      "answer": "Waves spread out around an opening when it is not much larger than their wavelength. Sound waves are about as long as a door is wide, so they go around the corner. Light waves are shorter than a thousandth of a millimeter. For them, the door is huge, and they go almost straight on. You need a very narrow slit to see light spread."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The wave model looks great. Next, it fails."
+    }
+  ]
+}
