@@ -1,8 +1,8 @@
 # Review of Chemistry: bonds and rates
 
 - Verdict: passed
-- Fingerprint: bb0744b6691f5ca9
-- Reviewed: 2026-12-28
+- Fingerprint: 46016fc94cf437cd
+- Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
@@ -11,10 +11,10 @@
 - [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. A few right facts go beyond their source. They are named in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/300#issuecomment-8162517837)
 - [x] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. HS-PS1-1, HS-PS1-3, HS-PS1-5 and HS-PS2-6
-- [x] Reading level, text length and new words fit the age band. Grade 2.5 to 4.0 by Flesch-Kincaid
+- [x] Reading level, text length and new words fit the age band. Grade -1.1 to 4.0 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
 - [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. Nothing in the lab can hurt. The advice on carbon monoxide, alkali metals, alcohol and hot wax was read again
-- [x] Assessment items cover every skill at three difficulties, and none gives away another. Six to nine questions for each skill, and one task with the converter
+- [x] Assessment items cover every skill at three difficulties, and none gives away another. Six to ten questions for each skill, the task included
 - [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
 - [x] The whole course was finished in 3D
 - [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - The study model of a catalytic converter has its own review.
 - 2026-12-28: three industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen. The example on wires calls its numbers made up, but they are the real values. That can wait.
+- 2026-12-29: corrections after the state evaluation (#1064, #1065). Every change was read again, every new source was opened, and the whole course was played again in 3D and in flat view. Verdict in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/300#issuecomment-8183026077).
