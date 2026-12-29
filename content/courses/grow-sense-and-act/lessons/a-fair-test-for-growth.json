@@ -1,0 +1,309 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-fair-test-for-growth",
+  "title": "A fair test for growth",
+  "summary": "Read growth experiments, and say what their data can and can’t explain.",
+  "skills": ["science.life.growth-factors"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-genes",
+        "type": "choice",
+        "skills": ["science.life.growth-factors"],
+        "prompt": "Why do scientists like to test pieces that come from *one* plant?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pieces need no light.",
+            "feedback": "They need what every plant needs."
+          },
+          {
+            "id": "b",
+            "text": "All the pieces have the same genes."
+          },
+          {
+            "id": "c",
+            "text": "Pieces always grow to the same size.",
+            "feedback": "This depends on the place."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do the pieces share?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the genes are the same, any difference must come from the environment.",
+        "difficulty": 0.45
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three pots",
+      "body": "Three pots stand on a shelf. The plants in them come from one parent plant, so they have the same genes. After a month, one is as long as a ruler, and one is no longer than a finger. What did this?"
+    },
+    {
+      "id": "pots",
+      "type": "image",
+      "title": "What was different?",
+      "image": {
+        "src": "media/pots.svg",
+        "alt": "Table with made-up numbers. Pot A: 12 hours of light, 40 mL of water, 30 cm high. Pot B: 6 h, 40 mL, 18 cm. Pot C: 6 h, 20 mL, 9 cm."
+      },
+      "body": "Look at the table. The numbers are made up. Light is in hours a day, and water is in milliliters a day. Which two pots differ in only *one* thing?"
+    },
+    {
+      "id": "one-change",
+      "type": "text",
+      "title": "One change at a time",
+      "body": "Compare A and B. Only the light is different. So the light explains why A is taller. Now compare B and C. Only the water is different. So the water explains why B is taller. What you change is called a **variable**."
+    },
+    {
+      "id": "two-changes",
+      "type": "text",
+      "title": "Two changes",
+      "body": "What about A and C? Both light and water are different. A is much taller, but you can’t tell from these two pots how much is due to light and how much to water. This is not a fair comparison."
+    },
+    {
+      "id": "several",
+      "type": "text",
+      "title": "More than one cause",
+      "body": "Growth has several causes *at the same time*. A plant in the dark does not get tall and strong just because you water it more. And a calf with good food still grows slowly if it is sick. So ask which things matter, and not which *one* thing matters."
+    },
+    {
+      "id": "how-many",
+      "type": "text",
+      "title": "One pot is not enough",
+      "body": "One pot can always be odd. Perhaps a bug ate its roots. So use many pots for each group, and compare the *average*. The more plants show the same thing, the stronger the evidence."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A student feeds two groups of young fish. Group 1 gets a lot of food in warm water. Group 2 gets little food in cold water. Group 1 grows more. The student says: “Food made the difference.” Is this right?",
+      "work": [
+        "What is different? The food *and* the water.",
+        "So which one explains the growth? You can’t tell.",
+        "How could you repair the test? Keep the water the same, and change only the food."
+      ],
+      "answer": "The data do not show this. Two variables changed at once. In a better test, both groups live in water of the same temperature, and only the food is different."
+    },
+    {
+      "id": "try-pairs",
+      "type": "check",
+      "title": "Is it fair?",
+      "item": {
+        "id": "which-pair",
+        "type": "choice",
+        "skills": ["science.life.growth-factors"],
+        "prompt": "Four trays of grass come from the same seeds. Tray 1: sun, watered. Tray 2: shade, watered. Tray 3: sun, dry. Tray 4: shade, dry. Which two trays show what *water* does?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1 and 2",
+            "feedback": "Here, the light is different."
+          },
+          {
+            "id": "b",
+            "text": "1 and 4",
+            "feedback": "Here, both are different."
+          },
+          {
+            "id": "c",
+            "text": "1 and 3"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What must be the same in both trays?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Trays 1 and 3 both stand in the sun. Only the water is different.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "find-variable",
+          "type": "choice",
+          "skills": ["science.life.growth-factors"],
+          "prompt": "Two groups of beans get the same light and water. One group gets warm soil, and the other gets cold soil. What is the variable that was changed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the warmth of the soil"
+            },
+            {
+              "id": "b",
+              "text": "the number of hours of light",
+              "feedback": "It is the same for both."
+            },
+            {
+              "id": "c",
+              "text": "the kind of plant",
+              "feedback": "Both are beans."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is different between the groups?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the soil is different.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "odd-pot",
+          "type": "choice",
+          "skills": ["science.life.growth-factors"],
+          "prompt": "In one group, five plants get 20, 21, 19, 20 and 5 cm high. What is the best next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Say that this group grows 5 cm high.",
+              "feedback": "Four plants tell you something else."
+            },
+            {
+              "id": "b",
+              "text": "Throw the small plant away, tell no one, and use the other four.",
+              "feedback": "Always say what you leave out, and why."
+            },
+            {
+              "id": "c",
+              "text": "Look at the small plant for a reason, and test more plants."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which number does not fit? What could you do about it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One odd value can come from a bug or a broken root. More plants show if it happens again.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-data",
+      "type": "check",
+      "title": "Read the data",
+      "item": {
+        "id": "read-pots",
+        "type": "choice",
+        "skills": ["science.life.growth-factors"],
+        "prompt": "Look at the table. What do pots B and C show?",
+        "image": {
+          "src": "media/pots.svg",
+          "alt": "Table with made-up numbers. Pot A: 12 hours of light, 40 mL of water, 30 cm high. Pot B: 6 h, 40 mL, 18 cm. Pot C: 6 h, 20 mL, 9 cm."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "More light makes the plants grow taller.",
+            "feedback": "B and C get the same light."
+          },
+          {
+            "id": "b",
+            "text": "More water made the plant grow taller here."
+          },
+          {
+            "id": "c",
+            "text": "Water does not matter for growth at all here.",
+            "feedback": "B got more water. Which one is taller?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is different between B and C?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both got 6 hours of light. B got twice as much water, and it grew 18 cm and not 9.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "taller-by",
+          "type": "numeric",
+          "skills": ["science.life.growth-factors"],
+          "prompt": "Look at the table. By how many centimeters is pot A taller than pot B?",
+          "image": {
+            "src": "media/pots.svg",
+            "alt": "Table with made-up numbers. Pot A: 12 hours of light, 40 mL of water, 30 cm high. Pot B: 6 h, 40 mL, 18 cm. Pot C: 6 h, 20 mL, 9 cm."
+          },
+          "answer": 12,
+          "unit": "cm",
+          "hints": [
+            {
+              "text": "Read the last column.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "30 − 18 = 12.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "new-pot",
+          "type": "choice",
+          "skills": ["science.life.growth-factors"],
+          "prompt": "Look at the table. You want to know what water does in *strong* light. Which pot do you add?",
+          "image": {
+            "src": "media/pots.svg",
+            "alt": "Table with made-up numbers. Pot A: 12 hours of light, 40 mL of water, 30 cm high. Pot B: 6 h, 40 mL, 18 cm. Pot C: 6 h, 20 mL, 9 cm."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "12 hours of light and 20 mL of water"
+            },
+            {
+              "id": "b",
+              "text": "6 hours of light and 60 mL of water",
+              "feedback": "This is not strong light."
+            },
+            {
+              "id": "c",
+              "text": "9 hours of light and 30 mL of water a day",
+              "feedback": "Then two things differ from pot A."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which pot gets strong light already? Change only the water.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Compare it with pot A. Both get 12 hours of light, and only the water is different.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Plan your own",
+      "problem": "Plan a test: does music help plants to grow? Say what you change, what you keep the same, and what you measure.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Which genes would you choose?", "How many plants does each group need?"],
+      "answer": "One answer: “I take 20 seedlings from one plant. Ten hear music for an hour a day, and ten do not. Light, water, soil and warmth are the same. After four weeks, I compare the average height of both groups.”"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Plants react slowly. You can react in less than a second. Next, find out how."
+    }
+  ]
+}
