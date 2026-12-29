@@ -1,0 +1,315 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-right-medicine",
+  "title": "The right medicine in the bottle",
+  "summary": "Compare names, strengths and codes, and know what a scanner can’t see.",
+  "skills": ["practical.pharma-work.error-checks"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A label that did not match",
+      "body": "An older man was taken to the hospital three times in six weeks because his blood sugar was dangerously low. He did not have diabetes. At last, his family brought in all of his bottles. One had a label for a blood pressure medicine. Inside were tablets that lower blood sugar.\n\nThe label was right, and what was in the bottle was wrong.",
+      "sources": ["psnet-label"]
+    },
+    {
+      "id": "rare",
+      "type": "text",
+      "title": "About 16 in 1,000",
+      "body": "Such mistakes are rare for each bottle and common in all. A review of 62 studies, most of them from hospital pharmacies, put the share of fillings with some error at about 1.6%. The studies differ a lot, so take it as a rough size. In a pharmacy that fills 250 orders a day, it would come to about 4 a day. Careful people need checks that still work on a tired day.",
+      "sources": ["error-rate"]
+    },
+    {
+      "id": "twins",
+      "type": "text",
+      "title": "Twins on the shelf",
+      "body": "Many medicines have names that look or sound alike. For known pairs, the US Food and Drug Administration asks makers to use **tall man letters**, which make the part that differs stand out:\n\n- hydr**ALAZINE** and hydr**OXY**zine\n- bu**PROP**ion and bus**PIR**one\n\nStrengths have twins, too: 5 mg and 50 mg can stand side by side in the same colors. So compare three things each time: the *name*, the *strength* and the *form*.",
+      "sources": ["fda-tall"]
+    },
+    {
+      "id": "code",
+      "type": "image",
+      "title": "A number for each package",
+      "image": {
+        "src": "media/code.svg",
+        "alt": "A made-up code in three parts: 98765, the labeler. 123, the product. 01, the package."
+      },
+      "body": "In the United States, the medicines that are listed with the Food and Drug Administration have a **National Drug Code**, or NDC. You find it on most packages in a pharmacy. It has three parts. They stand for the company that labels it (*labeler*), for the *product*, and for the *package* size and type. Another strength is another product. The code here is made up.\n\nToday it has 10 digits. From 7 March 2033, a new format has 12. Other countries use other codes.",
+      "sources": ["cfr-207-33", "cfr-207-35", "fda-ndc"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The computer asks for 98765-123-01. In your hand is a bottle with 98765-132-01. Is it the right one?",
+      "work": [
+        "Labeler: 98765 and 98765. The same company.",
+        "Product: 123 and 132. *Two digits have changed places.*",
+        "Package: 01 and 01. The same.",
+        "The same company, but another product. It could be another strength or another medicine."
+      ],
+      "answer": "No. Put it back in its place and get the right one.",
+      "sources": ["cfr-207-33", "cfr-207-35"]
+    },
+    {
+      "id": "try-code",
+      "type": "check",
+      "title": "Digit by digit",
+      "item": {
+        "id": "code-compare",
+        "type": "choice",
+        "skills": ["practical.pharma-work.error-checks"],
+        "prompt": "The order needs 98765-406-10. Which package do you take?",
+        "options": [
+          {
+            "id": "a",
+            "text": "98765-460-10",
+            "feedback": "Compare the middle part digit by digit."
+          },
+          {
+            "id": "b",
+            "text": "98765-406-10"
+          },
+          {
+            "id": "c",
+            "text": "98756-406-10",
+            "feedback": "Compare the first part digit by digit."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Read it in three parts, digit by digit.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All three parts have to agree. One pair of swapped digits is another product or another company.",
+        "difficulty": 2.9,
+        "sources": ["cfr-207-33"]
+      },
+      "others": [
+        {
+          "id": "code-part",
+          "type": "choice",
+          "skills": ["practical.pharma-work.error-checks"],
+          "prompt": "Two packages have the same labeler and product code, but another package code. What differs?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the size or type of the package"
+            },
+            {
+              "id": "b",
+              "text": "the medicine inside, or how strong it is",
+              "feedback": "That is in the product code."
+            },
+            {
+              "id": "c",
+              "text": "the company",
+              "feedback": "That is in the labeler code."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which of the three parts differs?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The last part stands for the package, for example 100 tablets in place of 500.",
+          "difficulty": 2.4,
+          "sources": ["cfr-207-33", "cfr-207-35"]
+        },
+        {
+          "id": "tall-man",
+          "type": "choice",
+          "skills": ["practical.pharma-work.error-checks"],
+          "prompt": "Two bottles say “medoRINol” and “medoXAnol” (made-up names). Why are some letters large?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They show which of the two medicines is stronger.",
+              "feedback": "They say nothing on strength."
+            },
+            {
+              "id": "b",
+              "text": "They are the part that you have to say out loud to the patient.",
+              "feedback": "They are there for the eye."
+            },
+            {
+              "id": "c",
+              "text": "They show the part in which the two names differ."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do both names share?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The eye jumps over the parts that are the same. Large letters stop it where the names differ.",
+          "difficulty": 3.4,
+          "sources": ["fda-tall"]
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "type": "image",
+      "title": "Compare at every handover",
+      "image": {
+        "src": "media/checks.svg",
+        "alt": "Four times to compare. Five boxes in a row, joined by arrows: order, stock, label, review, person."
+      },
+      "body": "You compare the same facts again and again as the bottle moves on:\n\n1. the order with the *stock bottle*, by its code\n2. the stock bottle with the *label* that you print\n3. the filled bottle at the *pharmacist’s* review\n4. the bag with the *person* who picks it up\n\nA **barcode scanner** compares the codes without getting tired. Showing a picture of the right tablet on the screen catches still more errors.",
+      "sources": ["psnet-label", "bls-tech"]
+    },
+    {
+      "id": "try-scan",
+      "type": "check",
+      "title": "What a scanner can’t see",
+      "item": {
+        "id": "scan-limit",
+        "type": "choice",
+        "skills": ["practical.pharma-work.error-checks"],
+        "prompt": "The scanner beeps “right” for a stock bottle. Which mistake can it *not* see?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The bottle holds another strength than the order.",
+            "feedback": "The strength belongs to the product code, so the scanner notices."
+          },
+          {
+            "id": "b",
+            "text": "The bottle holds the product of another company than the order.",
+            "feedback": "The code has another first part, so the scanner notices."
+          },
+          {
+            "id": "c",
+            "text": "Someone put the wrong tablets into it yesterday."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the scanner read?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The scanner reads the code on the outside. It can’t look into the bottle. That is why someone also compares the tablets with the picture.",
+        "difficulty": 2.9,
+        "sources": ["psnet-label", "cfr-207-35"]
+      },
+      "others": [
+        {
+          "id": "scan-refuse",
+          "type": "choice",
+          "skills": ["practical.pharma-work.error-checks"],
+          "prompt": "The scanner refuses a bottle. You are in a hurry. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Type the code in by hand so that it goes on.",
+              "feedback": "Then you switch off the check that has just caught something."
+            },
+            {
+              "id": "b",
+              "text": "Scan another bottle that works, and fill from the first one.",
+              "feedback": "Then the check says nothing about what you fill."
+            },
+            {
+              "id": "c",
+              "text": "Stop, and compare the bottle with the order."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Why does the scanner refuse?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A refusal is the check doing its work. If the bottle seems right and still won’t scan, the pharmacist decides.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "return-stock",
+          "type": "choice",
+          "skills": ["practical.pharma-work.error-checks"],
+          "prompt": "A bag was not picked up, and its tablets should go back to the shelf. What is the greatest danger?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They could end up in the bottle of another medicine."
+            },
+            {
+              "id": "b",
+              "text": "The tablets could lose their color while they lie in the bag.",
+              "feedback": "That is no reason why the wrong medicine gets into a bottle."
+            },
+            {
+              "id": "c",
+              "text": "The label could be hard to peel off.",
+              "feedback": "A label is a nuisance, and here people can be harmed."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What will the scanner say later, if two medicines are in one bottle?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Once the wrong tablets are in a stock bottle, each later order from it can go wrong, and each scan says “right”. Your workplace has rules for returns. Follow them, and ask the pharmacist.",
+          "difficulty": 3.4,
+          "sources": ["ismp-best"]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "type": "check",
+      "item": {
+        "id": "back-days",
+        "type": "numeric",
+        "skills": ["practical.pharma-work.pharmacy-math"],
+        "prompt": "From the last lesson: “1 tablet twice a day, Disp 28.” How many days of supply is that?",
+        "answer": 14,
+        "unit": "days",
+        "hints": [
+          {
+            "text": "How many are used in a day?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 a day, and 28 ÷ 2 = 14.",
+        "difficulty": 2.4,
+        "sources": ["tx-days"],
+        "mistakes": [
+          {
+            "answer": 28,
+            "feedback": "The person takes 2 a day."
+          },
+          {
+            "answer": 56,
+            "feedback": "Divide, and do not multiply."
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "The pharmacist checks everything at the end. So why should the technician check as well? Think of two nets, one behind the other, each with a few holes."
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "One handover is left, and it is the last chance to notice something: the counter."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "scan-at-the-store",
+  "title": "Is it worth scanning each box in the store room?",
+  "industry": "retail",
+  "skills": ["practical.pharma-work.error-checks"],
+  "scenario": "An online shop packs 2,000 parcels a day. Without a scan, the wrong item gets into about 1 parcel in 100, because many boxes look alike. A scanner can notice many of these mistakes. The manager wants to know how many wrong parcels are left.",
+  "input": {
+    "ask": "What share of the wrong items does the scan catch?",
+    "options": [
+      {
+        "label": "0%, the scanner is switched off",
+        "result": 20,
+        "familiar": 20,
+        "says": "Without a check, both ways give the same."
+      },
+      {
+        "label": "50%, only some boxes are scanned",
+        "result": 10,
+        "familiar": 20,
+        "says": "Every box that skips the scan is a gap."
+      },
+      {
+        "label": "90%",
+        "result": 2,
+        "familiar": 20,
+        "says": "Most mistakes stop at the packing table."
+      },
+      {
+        "label": "95%",
+        "result": 1,
+        "familiar": 20,
+        "says": "What is left are boxes with the wrong thing inside. No scan of the outside can find those."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Wrong parcels in a day",
+    "unit": "parcels",
+    "better": "less"
+  },
+  "method": {
+    "name": "Scan each box",
+    "about": "Compare the code on the box with the order."
+  },
+  "familiar": {
+    "name": "Look at the name",
+    "about": "The packer reads the name on the box, and nothing else."
+  },
+  "leavesOut": [
+    "Scanning takes a few seconds for each parcel.",
+    "A code can be stuck on the wrong box.",
+    "Some mistakes are made by the customer."
+  ],
+  "numbers": "made-up"
+}
