@@ -306,8 +306,12 @@ describe('coverage of a state', () => {
       .map(({ path, message }) => `${path}: ${message}`)
   }
 
+  // Each of these reads all of content/, so they are two tests: a slow machine needs seconds for one.
   it('passes with counts that fit', () => {
     expect(problemsOf({})).toEqual([])
+  })
+
+  it('passes with nothing covered under older standards', () => {
     expect(problemsOf({ covered: [], part: [], courses: undefined, older: true })).toEqual([])
   })
 
