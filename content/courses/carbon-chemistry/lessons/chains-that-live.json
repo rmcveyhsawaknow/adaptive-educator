@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "chains-that-live",
+  "title": "Chains that live",
+  "summary": "Compare nylon, protein, starch and DNA, and explain how water can cut them.",
+  "skills": ["science.chemistry.polymers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-units",
+        "type": "numeric",
+        "skills": ["science.chemistry.polymers"],
+        "prompt": "A chain of polyethylene has 7,000 units with 28 g/mol each. What is its molar mass, in kg/mol?",
+        "answer": 196,
+        "unit": "kg/mol",
+        "hints": [
+          {
+            "text": "Multiply, then turn g into kg.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7,000 × 28 = 196,000 g/mol = 196 kg/mol.",
+        "difficulty": 2.9,
+        "sources": ["ethylene"],
+        "mistakes": [
+          {
+            "answer": 196000,
+            "feedback": "This is in g/mol."
+          },
+          {
+            "answer": 250,
+            "feedback": "Multiply. Do not divide."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Silk, nylon, hair",
+      "body": "Silk, nylon and your hair have something in common: the same kind of bond, again and again. Worms made it first, long before chemists did. What is it?"
+    },
+    {
+      "id": "two-ends",
+      "type": "image",
+      "title": "Two ends each",
+      "image": {
+        "src": "media/two-ended.svg",
+        "alt": "Four boxes in a row, A, B, A, B, joined by red lines. A has an acid group at both ends. B has an alcohol or amine group at both ends."
+      },
+      "body": "Take a molecule with an acid group at *both* ends, and one with an alcohol or an amine at both ends. Each join lets one molecule of water go. This is **condensation polymerization**. With an alcohol, you get a *polyester*, such as PET in bottles. With an amine, you get a *polyamide*, such as nylon.",
+      "sources": ["nylon", "polyester"]
+    },
+    {
+      "id": "protein",
+      "type": "text",
+      "title": "Twenty kinds of units",
+      "body": "**Proteins** are polyamides, too. Their units are **amino acids**, which have an amine at one end and an acid at the other. There are 20 kinds, and their *order* decides how the chain folds and what it does. In a protein, the amide bond is called a **peptide bond**.",
+      "sources": ["nylon", "cells"]
+    },
+    {
+      "id": "sugar",
+      "type": "text",
+      "title": "One sugar, two materials",
+      "body": "**Starch** and **cellulose** are both chains of the same sugar, glucose. Only the way in which the units are joined is different. Starch chains coil, and your body can cut them. Cellulose chains are straight, lie side by side, and form tough fibers. You cannot digest them. In **DNA**, the backbone is sugar and phosphate, and the order of four bases carries the message.",
+      "sources": ["cells", "fiber"]
+    },
+    {
+      "id": "cut",
+      "type": "text",
+      "title": "Cut by water",
+      "body": "Chains that formed by losing water can be cut by *adding* water. This is what your stomach does with protein, with the help of acid and enzymes. It is also why recyclers must *dry* PET before they melt it. Hot, wet PET gets shorter chains, and then it is brittle. Polyethylene has only C–C bonds in its chain. Water cannot cut it. This makes it last, in a pipe as well as in the sea.",
+      "sources": ["nylon", "polyester", "wet-pet"]
+    },
+    {
+      "id": "cuts",
+      "type": "math",
+      "title": "Few cuts, short chains",
+      "tex": "n_{\\text{after}} = \\frac{n}{\\text{cuts} + 1}",
+      "spoken": "The average number of units after the cuts is n divided by the number of cuts for each chain plus one.",
+      "body": "Few cuts do a lot. One cut in the chain makes two pieces, and the average is only *half* as long. Three cuts make four pieces. This is why a trace of water can ruin a batch."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A nylon unit from one acid (146 g/mol) and one amine (116 g/mol) loses two molecules of water (18 g/mol). What is the mass of one unit? What do 100 units weigh?",
+      "work": ["146 + 116 = 262.", "262 − 2 × 18 = 226 g/mol.", "100 × 226 = 22,600 g/mol."],
+      "answer": "226 g/mol for a unit, and 22.6 kg/mol for 100 of them.",
+      "sources": ["nylon"]
+    },
+    {
+      "id": "try-cut",
+      "type": "check",
+      "title": "Cut a chain",
+      "item": {
+        "id": "pet-cuts",
+        "type": "numeric",
+        "skills": ["science.chemistry.polymers"],
+        "prompt": "Chains of PET have 120 units on average. In a wet melt, each chain is cut 3 times. How many units does an average piece have?",
+        "answer": 30,
+        "hints": [
+          {
+            "text": "How many pieces do three cuts make?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Three cuts make four pieces. 120 ÷ 4 = 30.",
+        "difficulty": 2.9,
+        "sources": ["wet-pet"],
+        "mistakes": [
+          {
+            "answer": 40,
+            "feedback": "Cut a string three times. How many pieces do you have?"
+          },
+          {
+            "answer": 117,
+            "feedback": "A cut takes no unit away. It makes two chains out of one."
+          },
+          {
+            "answer": 360,
+            "feedback": "The pieces get shorter."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-bond",
+          "type": "choice",
+          "skills": ["science.chemistry.polymers"],
+          "prompt": "Which bond joins the units of nylon, silk and hair?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the ester bond",
+              "feedback": "That is the one in PET."
+            },
+            {
+              "id": "b",
+              "text": "the C=C double bond",
+              "feedback": "A growing polyethylene chain needs it, but it is gone afterward."
+            },
+            {
+              "id": "c",
+              "text": "the amide bond"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which group holds nitrogen?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "N is bonded to C=O. In proteins, it is called a peptide bond.",
+          "difficulty": 2.4,
+          "sources": ["nylon"]
+        },
+        {
+          "id": "unit-mass",
+          "type": "numeric",
+          "skills": ["science.chemistry.polymers"],
+          "prompt": "One unit of PET forms from an acid (166 g/mol) and an alcohol (62 g/mol), with an acid or OH group at both ends. What is the mass of one unit in the chain, in g/mol?",
+          "answer": 192,
+          "unit": "g/mol",
+          "hints": [
+            {
+              "text": "How many molecules of water leave for each pair?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "166 + 62 = 228. Each unit has two ester bonds, so it lost two molecules of water: 228 − 36 = 192.",
+          "difficulty": 3.4,
+          "sources": ["polyester"],
+          "mistakes": [
+            {
+              "answer": 228,
+              "feedback": "Something leaves at each join."
+            },
+            {
+              "answer": 210,
+              "feedback": "Each pair makes two joins: one inside, and one to the next pair."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "used",
+      "type": "text",
+      "title": "Where this is used",
+      "body": "**Drug makers** build and copy proteins as medicines. **Recyclers** measure how long the chains still are. **Bakers** use enzymes that cut starch. *What our simple picture leaves out:* most plastics also hold colors, softeners and other additives, and these often decide how a product behaves."
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A compost heap turns paper into soil in months, but not a polyethylene bag. Which bonds make the difference?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab “The unlabeled bottles”. You find out what is in four of them, and weigh a molecule."
+    }
+  ]
+}

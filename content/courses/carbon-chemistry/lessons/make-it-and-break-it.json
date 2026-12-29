@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "make-it-and-break-it",
+  "title": "Make it and break it",
+  "summary": "Make an ester, calculate how much you get, and break it again.",
+  "skills": ["science.chemistry.organic-reactions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-oxidation",
+        "type": "choice",
+        "skills": ["science.chemistry.organic-reactions"],
+        "prompt": "You want butanone, CH₃–CO–CH₂–CH₃. Which alcohol do you oxidize?",
+        "options": [
+          {
+            "id": "a",
+            "text": "butan-1-ol",
+            "feedback": "OH at the end gives an aldehyde and then an acid."
+          },
+          {
+            "id": "b",
+            "text": "butan-2-ol"
+          },
+          {
+            "id": "c",
+            "text": "2-methylpropan-2-ol, a tertiary alcohol",
+            "feedback": "A tertiary alcohol is not oxidized."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where is C=O in butanone?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "C=O forms at the carbon that holds OH. It has to be the second one.",
+        "difficulty": 2.9,
+        "sources": ["oxidation"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The smell of pears",
+      "body": "The smell of pears, bananas or pineapple in candy often comes from a single ester. How do you make one, and why does the bottle smell of vinegar after some years?"
+    },
+    {
+      "id": "ester",
+      "type": "image",
+      "title": "Join, and lose water",
+      "image": {
+        "src": "media/make-an-ester.svg",
+        "alt": "An acid with COOH and an alcohol with OH give an ester with COO, and water. The arrows point both ways."
+      },
+      "body": "Warm an acid and an alcohol with a few drops of concentrated sulfuric acid, the catalyst. OH of the acid and H of the alcohol leave together as *water*, and the rest joins. A reaction that joins two molecules and lets a small one go is a **condensation**.",
+      "sources": ["ester"]
+    },
+    {
+      "id": "shift",
+      "type": "text",
+      "title": "Get more than two thirds",
+      "body": "This reaction is slow, and it goes both ways. If you start with equal amounts, about two thirds turn into the ester. Do you want more? Use what you know about equilibrium. Take *too much* of the cheaper partner. Or take away a product: boil off the ester, or bind the water.",
+      "sources": ["ester"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You heat 12.0 g of ethanoic acid (60 g/mol) with 23.0 g of ethanol (46 g/mol). You get 13.2 g of ethyl ethanoate (88 g/mol). What is the yield?",
+      "work": [
+        "Acid: 12.0 ÷ 60 = 0.200 mol. Ethanol: 23.0 ÷ 46 = 0.500 mol. They react one to one, so the acid runs out first.",
+        "At most: 0.200 mol × 88 g/mol = 17.6 g.",
+        "13.2 ÷ 17.6 = 0.75."
+      ],
+      "answer": "75%. The extra ethanol pushes it past two thirds.",
+      "sources": ["ester"]
+    },
+    {
+      "id": "hydrolysis",
+      "type": "text",
+      "title": "Break it again",
+      "body": "To break an ester with water is called **hydrolysis**. With an *acid* as the catalyst, it is the same equilibrium from the other side. With a *base*, it runs to the end, because the acid turns into its salt and cannot go back. This is how **soap** is made: fats are esters, and a strong base breaks them into glycerol and salts of long acids.",
+      "sources": ["hydrolysis"]
+    },
+    {
+      "id": "try-ester",
+      "type": "check",
+      "title": "How much do you get?",
+      "item": {
+        "id": "ester-mass",
+        "type": "numeric",
+        "skills": ["science.chemistry.organic-reactions"],
+        "prompt": "You make an ester from 9.2 g of methanoic acid (46 g/mol) and plenty of ethanol. The ester has 74 g/mol, and the yield is 70%. How many grams do you get? Give one decimal.",
+        "answer": 10.4,
+        "unit": "g",
+        "hints": [
+          {
+            "text": "First the amount of acid. Then the most that can form.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9.2 ÷ 46 = 0.20 mol. 0.20 × 74 = 14.8 g at most. 70% of it is 10.4 g.",
+        "difficulty": 2.9,
+        "sources": ["ester"],
+        "mistakes": [
+          {
+            "answer": 14.8,
+            "feedback": "This is for a yield of 100%."
+          },
+          {
+            "answer": 6.4,
+            "feedback": "Go over to moles first. The ester is heavier than the acid."
+          },
+          {
+            "answer": 21.1,
+            "feedback": "Multiply by 0.70, and do not divide."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "name-ester",
+          "type": "choice",
+          "skills": ["science.chemistry.organic-reactions"],
+          "prompt": "Which two substances do you need for methyl propanoate?",
+          "options": [
+            {
+              "id": "a",
+              "text": "propan-1-ol and methanoic acid",
+              "feedback": "The first word comes from the alcohol."
+            },
+            {
+              "id": "b",
+              "text": "methanol and propanoic acid"
+            },
+            {
+              "id": "c",
+              "text": "methanol and propanone",
+              "feedback": "A ketone does not form esters like this."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "The first word comes from the alcohol, the second from the acid.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "*Methyl* comes from methanol, and *propanoate* from propanoic acid.",
+          "difficulty": 2.4,
+          "sources": ["ester"]
+        },
+        {
+          "id": "base-or-acid",
+          "type": "choice",
+          "skills": ["science.chemistry.organic-reactions"],
+          "prompt": "Oil and fat stick in a kitchen drain. Drain cleaner holds sodium hydroxide. Why does it work better than vinegar?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The base breaks the esters to the end, and the salts dissolve."
+            },
+            {
+              "id": "b",
+              "text": "The base makes water so heavy that the fat floats up and drifts away.",
+              "feedback": "Fat stays in the drain unless it reacts. What is fat made of?"
+            },
+            {
+              "id": "c",
+              "text": "The base makes new esters that are liquid.",
+              "feedback": "To make esters, you need an acid and an alcohol."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which kind of compound is fat?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Fats are esters. A base turns them into glycerol and soap, and this cannot run back.",
+          "difficulty": 3.4,
+          "sources": ["hydrolysis"]
+        }
+      ]
+    },
+    {
+      "id": "safe",
+      "type": "text",
+      "title": "Keep safe",
+      "body": "Sodium hydroxide and concentrated sulfuric acid burn skin and eyes badly. Work with them only in a lab with a trained teacher, with goggles and gloves. Never mix a drain cleaner with anything else."
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "An old bottle of aspirin smells of vinegar. Which bond broke, and what did it need for this?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “One long chain”. What if a molecule can join at both ends, again and again?"
+    }
+  ]
+}

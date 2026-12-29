@@ -1,0 +1,213 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "add-swap-remove",
+  "title": "Add, swap, remove",
+  "summary": "Predict the product of an addition, a substitution, an elimination and an oxidation.",
+  "skills": ["science.chemistry.organic-reactions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-test",
+        "type": "choice",
+        "skills": ["science.chemistry.functional-groups"],
+        "prompt": "Bromine water loses its color in a liquid. The liquid gives no bubbles with a carbonate. What does it most likely have?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a C=C double bond"
+          },
+          {
+            "id": "b",
+            "text": "a carboxylic acid group",
+            "feedback": "Then it would bubble."
+          },
+          {
+            "id": "c",
+            "text": "only C–C and C–H bonds",
+            "feedback": "These hardly react with bromine water."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What takes bromine out of the water?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Bromine adds to the double bond, and its color is gone.",
+        "difficulty": 2.4,
+        "sources": ["tests"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One gas, many products",
+      "body": "Ethene is a gas. From it, factories make drinking alcohol, bags, antifreeze and vinegar. How do you get from one small molecule to all of these? With very few moves."
+    },
+    {
+      "id": "moves",
+      "type": "image",
+      "title": "Three moves",
+      "image": {
+        "src": "media/three-moves.svg",
+        "alt": "Three rows. Add: C=C and X–Y give X–C–C–Y. Swap: C–X and Y give C–Y and X. Remove: X–C–C–Y gives C=C and X–Y."
+      },
+      "body": "**Addition**: two parts join a double bond, one on each carbon. **Substitution**: one group takes the place of another. **Elimination**: two parts leave neighboring carbons, and a double bond forms. Elimination is addition run backward.",
+      "sources": ["halides", "swap", "water-off"]
+    },
+    {
+      "id": "markovnikov",
+      "type": "text",
+      "title": "Which carbon gets the H?",
+      "body": "When H and Br add to propene, CH₃–CH=CH₂, there are two ways. In fact, mostly one product forms: CH₃–CHBr–CH₃. The rule of thumb is called **Markovnikov’s rule**: H goes to the carbon that *already has more H*. The reason is the step in between. The carbon that waits for Br is positive for a moment. It is more stable when it has more carbon neighbors.",
+      "sources": ["halides"]
+    },
+    {
+      "id": "rivals",
+      "type": "text",
+      "title": "Two rivals",
+      "body": "Hydroxide, OH⁻, can do two things to CH₃–CHBr–CH₃. It can take the place of Br, and make an alcohol. Or it can pull off an H, and make an alkene. Often both happen. *Water* as the solvent and mild heat favor the swap. *Ethanol* as the solvent, more hydroxide and more heat favor removing.",
+      "sources": ["swap"]
+    },
+    {
+      "id": "oxidation",
+      "type": "text",
+      "title": "From wine to vinegar",
+      "body": "Alcohols can be **oxidized**: they lose H, or gain O. A *primary* alcohol, with OH at the end of a chain, gives an aldehyde, and then an acid. A *secondary* one, with OH inside the chain, gives a ketone. A *tertiary* one does not react. This is what happens when wine turns into vinegar: bacteria oxidize ethanol to ethanoic acid.",
+      "sources": ["oxidation"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You have propene, and you want propanone. Which two steps can you take?",
+      "work": [
+        "Propanone has O on the middle carbon. So first bring OH there.",
+        "*Add* water, H and OH, with an acid as the catalyst. H goes to the end carbon, which has more H. OH goes to the middle: propan-2-ol.",
+        "This is a secondary alcohol. *Oxidize* it: propanone."
+      ],
+      "answer": "Add water, then oxidize.",
+      "sources": ["halides", "oxidation"]
+    },
+    {
+      "id": "try-product",
+      "type": "check",
+      "title": "Predict the product",
+      "item": {
+        "id": "predict-addition",
+        "type": "choice",
+        "skills": ["science.chemistry.organic-reactions"],
+        "prompt": "HCl adds to but-1-ene, CH₃–CH₂–CH=CH₂. Which product forms most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "CH₃–CH₂–CH₂–CH₂Cl",
+            "feedback": "Here, H went to the carbon with fewer H."
+          },
+          {
+            "id": "b",
+            "text": "CH₃–CH₂–CHCl–CH₃"
+          },
+          {
+            "id": "c",
+            "text": "CH₃–CHCl–CH₂–CH₃ together with H₂",
+            "feedback": "It is the same as one of the others. And nothing leaves in an addition."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which carbon of the double bond has more H?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "H goes to the end carbon, which has two H. Cl goes to the next one: 2-chlorobutane.",
+        "difficulty": 2.9,
+        "sources": ["halides"]
+      },
+      "others": [
+        {
+          "id": "which-move",
+          "type": "choice",
+          "skills": ["science.chemistry.organic-reactions"],
+          "prompt": "CH₃–CH₂–OH → CH₂=CH₂ + H₂O. Which move is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "addition",
+              "feedback": "Count: one molecule turns into two."
+            },
+            {
+              "id": "b",
+              "text": "substitution",
+              "feedback": "Nothing takes the place of OH."
+            },
+            {
+              "id": "c",
+              "text": "elimination"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is new on the right side?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "H and OH leave neighboring carbons, and a double bond forms.",
+          "difficulty": 2.4,
+          "sources": ["water-off"]
+        },
+        {
+          "id": "two-steps",
+          "type": "choice",
+          "skills": ["science.chemistry.organic-reactions"],
+          "prompt": "You want ethanoic acid, and you have bromoethane, CH₃–CH₂–Br. Which way leads there?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Swap Br for OH, and then oxidize the alcohol fully."
+            },
+            {
+              "id": "b",
+              "text": "Remove HBr to get ethene, and then add HCl to it.",
+              "feedback": "This gives chloroethane."
+            },
+            {
+              "id": "c",
+              "text": "Oxidize bromoethane, and then add water.",
+              "feedback": "First you need a group that can be oxidized."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which compound can be oxidized to an acid?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Substitution gives ethanol, a primary alcohol. It is oxidized to ethanal, and on to ethanoic acid.",
+          "difficulty": 3.4,
+          "sources": ["swap", "oxidation"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A maker of plastics wants an alkene and gets a lot of alcohol. What would you change first?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Make it and break it”. You join two molecules, and learn why the reaction stops half-way."
+    }
+  ]
+}

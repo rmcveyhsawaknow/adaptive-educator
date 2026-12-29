@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "tablets-in-the-heat",
+  "title": "How long do the tablets keep in a warm warehouse?",
+  "industry": "pharma-life-sciences",
+  "skills": ["science.chemistry.functional-groups", "science.chemistry.organic-reactions"],
+  "scenario": "A drug maker in Kenya sells tablets whose active part is an ester. Damp air slowly breaks it. The company has to choose how the tablets are packed for 24 months in a warm warehouse. At most 5% may break down.",
+  "input": {
+    "ask": "How is the packet made?",
+    "options": [
+      {
+        "label": "paper bag",
+        "result": 34,
+        "familiar": 34,
+        "says": "Far too much of the ester has met water. The whole batch must be thrown away."
+      },
+      {
+        "label": "plastic bottle",
+        "result": 11,
+        "familiar": 11,
+        "says": "Water still creeps through the wall, too slowly for anyone to notice in time."
+      },
+      {
+        "label": "bottle with a bag that binds water",
+        "result": 4,
+        "familiar": 11,
+        "says": "Just below the limit. The first plan missed this chance."
+      },
+      {
+        "label": "aluminum foil",
+        "result": 2,
+        "familiar": 11,
+        "says": "Hardly any water gets in."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Medicine that breaks down in 24 months",
+    "unit": "%",
+    "better": "less"
+  },
+  "method": {
+    "name": "Look for the group first",
+    "about": "An ester is cut by water. So keep the water out, and test how much gets in."
+  },
+  "familiar": {
+    "name": "Pack all tablets in the same way",
+    "about": "The plastic bottle has worked for other tablets without an ester. So use it, or paper when it is cheaper."
+  },
+  "leavesOut": [
+    "The price of each kind of packet.",
+    "Light and heat, which also break some medicines.",
+    "How often a patient opens the bottle."
+  ],
+  "numbers": "made-up"
+}

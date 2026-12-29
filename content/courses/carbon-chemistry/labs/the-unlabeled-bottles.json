@@ -1,0 +1,382 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-unlabeled-bottles",
+  "minutes": 40,
+  "title": "The unlabeled bottles",
+  "summary": "Name the groups in four unknown liquids, weigh the molecules of an acid by titration, plan an ester, and look into a plastic.",
+  "place": {
+    "bay": "chemistry"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.chemistry.functional-groups",
+    "science.chemistry.organic-reactions",
+    "science.chemistry.polymers"
+  ],
+  "difficulty": 2.4,
+  "goal": "Do parts 1 to 5 in order. The cards, the charts and the number lines are on the work table. The bottles and all numbers are made up.\n\n1. *Four bottles.* These are the results for the bottles. Put each card on the chart of its group.\n   - *Bottle A:* a strong band at 1715 and a very broad one from 2500 to 3300. It bubbles with a carbonate.\n   - *Bottle B:* a broad band at 3340, and none near 1700. Dichromate turns green.\n   - *Bottle C:* a strong band at 1717, and no O–H. An orange solid with 2,4-DNPH, and no silver mirror.\n   - *Bottle D:* a strong band at 1742, and no O–H. Nothing happens with 2,4-DNPH or dichromate.\n2. *Weigh a molecule.* Put on the goggles. The flask holds 0.132 g of the acid from bottle A in 25.0 mL of water. The burette holds sodium hydroxide with 0.100 mol/L. Choose phenolphthalein. Find the *smallest* volume that gives a pale pink, to 0.05 mL. Read it with the data logger.\n3. *Which acid?* One molecule of the acid takes up one OH⁻. Set the line “Mass of one mole” to your result, in g/mol. Then put the card “The acid” on the chart with its name. Methanoic acid has 46 g/mol, ethanoic acid 60, propanoic acid 74, and butanoic acid 88.\n4. *Plan an ester.* You heat 15.0 g of this acid with plenty of ethanol (46 g/mol). The ester has 88 g/mol. You expect a yield of 80%. Set the line “Ester” to the grams that you will get.\n5. *Look inside a plastic.* Go to the model, and cut it open. A chain of polyethylene is 2.04 µm long when it is pulled straight, and each unit adds 0.255 nm. Set the number of its units. Then set the step in which the second bond opens. Last, look closely at the chain that ties two ordered regions together.",
+  "materials": [
+    {
+      "id": "goggles",
+      "name": "Safety goggles",
+      "equipment": "safety-goggles"
+    },
+    {
+      "id": "logger",
+      "name": "Data logger",
+      "equipment": "data-logger"
+    },
+    {
+      "id": "burette",
+      "name": "Burette and pH meter",
+      "equipment": "titrator",
+      "values": {
+        "acid": 2,
+        "concentration": 88,
+        "volume": 25,
+        "base-concentration": 100
+      }
+    },
+    {
+      "id": "mass-line",
+      "name": "Line “Mass of one mole”",
+      "equipment": "number-line",
+      "values": {
+        "to": 120,
+        "step": 1,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "ester-line",
+      "name": "Line “Ester”",
+      "equipment": "number-line",
+      "values": {
+        "to": 30,
+        "step": 0.1,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "acids",
+      "name": "Chart “Carboxylic acid”",
+      "equipment": "chart"
+    },
+    {
+      "id": "alcohols",
+      "name": "Chart “Alcohol”",
+      "equipment": "chart"
+    },
+    {
+      "id": "ketones",
+      "name": "Chart “Ketone”",
+      "equipment": "chart"
+    },
+    {
+      "id": "esters",
+      "name": "Chart “Ester”",
+      "equipment": "chart"
+    },
+    {
+      "id": "bottle-a",
+      "name": "Card “Bottle A”",
+      "equipment": "card"
+    },
+    {
+      "id": "bottle-b",
+      "name": "Card “Bottle B”",
+      "equipment": "card"
+    },
+    {
+      "id": "bottle-c",
+      "name": "Card “Bottle C”",
+      "equipment": "card"
+    },
+    {
+      "id": "bottle-d",
+      "name": "Card “Bottle D”",
+      "equipment": "card"
+    },
+    {
+      "id": "methanoic",
+      "name": "Chart “Methanoic acid”",
+      "equipment": "chart"
+    },
+    {
+      "id": "ethanoic",
+      "name": "Chart “Ethanoic acid”",
+      "equipment": "chart"
+    },
+    {
+      "id": "propanoic",
+      "name": "Chart “Propanoic acid”",
+      "equipment": "chart"
+    },
+    {
+      "id": "butanoic",
+      "name": "Chart “Butanoic acid”",
+      "equipment": "chart"
+    },
+    {
+      "id": "acid",
+      "name": "Card “The acid”",
+      "equipment": "card"
+    },
+    {
+      "id": "model",
+      "name": "Polymer chain",
+      "equipment": "study-model",
+      "model": "polymer-chain"
+    }
+  ],
+  "stages": [
+    {
+      "id": "bottle-stage",
+      "title": "Four bottles",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-a",
+          "instruction": "Put the card “Bottle A” on the chart of its group.",
+          "action": "place",
+          "target": "bottle-a",
+          "to": "acids",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for C=O near 1700 first. Then look for O–H. Then use the tests to rule out.",
+          "feedback": "Go through the results of this bottle once more. Which groups are ruled out?"
+        },
+        {
+          "id": "put-b",
+          "instruction": "Put the card “Bottle B” on the chart of its group.",
+          "action": "place",
+          "target": "bottle-b",
+          "to": "alcohols",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for C=O near 1700 first. Then look for O–H. Then use the tests to rule out.",
+          "feedback": "Go through the results of this bottle once more. Which groups are ruled out?"
+        },
+        {
+          "id": "put-c",
+          "instruction": "Put the card “Bottle C” on the chart of its group.",
+          "action": "place",
+          "target": "bottle-c",
+          "to": "ketones",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for C=O near 1700 first. Then look for O–H. Then use the tests to rule out.",
+          "feedback": "Go through the results of this bottle once more. Which groups are ruled out?"
+        },
+        {
+          "id": "put-d",
+          "instruction": "Put the card “Bottle D” on the chart of its group.",
+          "action": "place",
+          "target": "bottle-d",
+          "to": "esters",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for C=O near 1700 first. Then look for O–H. Then use the tests to rule out.",
+          "feedback": "Go through the results of this bottle once more. Which groups are ruled out?"
+        }
+      ]
+    },
+    {
+      "id": "titrate-stage",
+      "title": "Weigh a molecule",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "goggles-on",
+          "instruction": "Put on the safety goggles.",
+          "action": "wear",
+          "target": "goggles",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The goggles are at the entrance."
+        },
+        {
+          "id": "choose-indicator",
+          "instruction": "Choose phenolphthalein as the indicator.",
+          "action": "set",
+          "target": "burette",
+          "check": {
+            "type": "equals",
+            "property": "indicator",
+            "value": "phenolphthalein"
+          },
+          "hint": "The indicator is a setting of the burette.",
+          "feedback": "Set the indicator to phenolphthalein."
+        },
+        {
+          "id": "exact",
+          "instruction": "Find the smallest volume at which the liquid is pale pink.",
+          "action": "set",
+          "target": "burette",
+          "check": {
+            "type": "range",
+            "property": "added",
+            "min": 22,
+            "max": 22
+          },
+          "hint": "Go up in steps of 5 mL until it is pink. Then go back, and get closer in small steps.",
+          "feedback": "It has to be pale pink. With 0.05 mL less, it has to be clear."
+        },
+        {
+          "id": "read-end",
+          "instruction": "Read this volume with the data logger.",
+          "action": "measure",
+          "target": "burette",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "added",
+            "min": 22,
+            "max": 22
+          },
+          "hint": "The burette must stand at the first pale pink.",
+          "feedback": "Set the burette to the first pale pink again. Then read it."
+        }
+      ]
+    },
+    {
+      "id": "acid-stage",
+      "title": "Which acid?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-mass",
+          "instruction": "Set the line “Mass of one mole” to your result, in g/mol.",
+          "action": "set",
+          "target": "mass-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 59,
+            "max": 61
+          },
+          "hint": "How many mmol of base went in? There was just as much acid.",
+          "feedback": "Divide 0.132 g by the moles: your volume in L times 0.100."
+        },
+        {
+          "id": "name-acid",
+          "instruction": "Put the card “The acid” on the chart with its name.",
+          "action": "place",
+          "target": "acid",
+          "to": "ethanoic",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare your result with the four masses.",
+          "feedback": "Which mass is nearest to yours?"
+        }
+      ]
+    },
+    {
+      "id": "ester-stage",
+      "title": "Plan an ester",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-ester",
+          "instruction": "Set the line “Ester” to the grams that you will get.",
+          "action": "set",
+          "target": "ester-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 17.5,
+            "max": 17.7
+          },
+          "hint": "First the moles of acid. Then the most that can form. Then 80% of it.",
+          "feedback": "15.0 ÷ 60 × 88 × 0.80."
+        }
+      ]
+    },
+    {
+      "id": "model-stage",
+      "title": "Look inside a plastic",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-model",
+          "instruction": "Go to the model, and cut it open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cutaway."
+        },
+        {
+          "id": "set-units",
+          "instruction": "Set the number of units in the chain.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "chain-units",
+            "value": 8000
+          },
+          "hint": "2.04 µm are 2,040 nm. How many units of 0.255 nm fit in?",
+          "feedback": "Divide 2,040 by 0.255."
+        },
+        {
+          "id": "opens-step",
+          "instruction": "Set the step in which the second bond opens.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 2
+          },
+          "hint": "Go through the steps one by one. When does the first molecule reach the end of the chain?",
+          "feedback": "It comes right after the free molecules."
+        },
+        {
+          "id": "find-tie",
+          "instruction": "Look closely at the chain that ties two ordered regions together.",
+          "action": "inspect",
+          "target": "model-one-chain",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It has its own color, and runs through the tangle.",
+          "feedback": "Which chain runs from the left region to the right one?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 40,
+    "passScore": 0.7
+  },
+  "sources": ["tests", "infrared", "ester", "cell"]
+}
