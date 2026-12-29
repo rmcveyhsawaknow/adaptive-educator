@@ -1,6 +1,6 @@
 # Review of Energy, environment and the price of carbon
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: a45513a8a4b52556
 - Reviewed: 2026-12-29
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k7XJjBQSG5DzTUeEDM). Not the author
@@ -76,3 +76,4 @@ What was checked and is right, because past reviews found mistakes of this kind:
 ## Later changes
 
 None since `e4de2ba7`.
+- 2026-12-29: A [reviewer in another session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is a Claude session and not a person, read and played the whole course at the same fingerprint and found points that stop a release. They are in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/639#issuecomment-8197730236). The verdict is `changes needed` until they are fixed.

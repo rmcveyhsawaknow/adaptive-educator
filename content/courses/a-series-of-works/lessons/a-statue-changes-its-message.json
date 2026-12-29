@@ -1,0 +1,223 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-statue-changes-its-message",
+  "title": "A statue changes its message",
+  "summary": "Interpret a work with evidence from the work itself and from its time.",
+  "skills": ["arts.responding.interpret-in-context"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "message"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-crop",
+        "type": "choice",
+        "skills": ["arts.responding.interpret-in-context"],
+        "prompt": "A news site cuts a photo so that only one angry face is left. What has it changed?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing, because the face is real",
+            "feedback": "It is real. But what about all the other faces?"
+          },
+          {
+            "id": "b",
+            "text": "What people will believe about the scene"
+          },
+          {
+            "id": "c",
+            "text": "Only the size of the picture on the screen",
+            "feedback": "Then the story would stay the same."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does a viewer not know now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The frame tells us what counts, and hides the rest.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What does she say?",
+      "body": "A woman holds up a light. She wears a crown with seven spikes. A broken chain lies at her feet. You know her: the Statue of Liberty. What does she *say*? Ask three people, and compare the answers."
+    },
+    {
+      "id": "three",
+      "type": "image",
+      "title": "One statue, three messages",
+      "image": {
+        "src": "media/statue.svg",
+        "alt": "A table. 1877, US Congress: friendship with France. 1886, the president: American ideals. Later, many people: a welcome to immigrants."
+      },
+      "body": "The statue has not moved. But look at what people saw in it. The US Supreme Court told this story in 2009, to show that the message of a monument “may change over time”.",
+      "sources": ["monuments"]
+    },
+    {
+      "id": "interpret",
+      "type": "text",
+      "title": "Two legs",
+      "body": "To **interpret** a work means to say what it means, and why you think so. A good interpretation stands on two legs:\n\n- **Evidence in the work:** what can everybody see? The light, the chain, the size, the material.\n- **Evidence from its context:** when, where, for whom and why was it made? What has happened since?\n\nWithout the first leg, you could say anything. Without the second, you miss half."
+    },
+    {
+      "id": "context",
+      "type": "text",
+      "title": "The light in the harbor",
+      "body": "The harbor of New York is a context, too. A light in a harbor shows ships the way in. So the same light can stand for an idea, or for “welcome”. It depends on who looks, and from where: from a palace, or from the deck of a ship.",
+      "sources": ["monuments"]
+    },
+    {
+      "id": "wall",
+      "type": "scene",
+      "title": "A wall of names",
+      "cue": "focus",
+      "target": "memorial-wall",
+      "body": "Walk up to the drawing of the Vietnam Veterans Memorial. In the work: two dark walls, thousands of names, no hero, no flag. In the context: a war that many remember with pain. Some people fought against the plan. In the end, a flag and a statue of three soldiers were added nearby. Many felt that this changed the whole.",
+      "sources": ["monuments", "wall-plan"]
+    },
+    {
+      "id": "one-more",
+      "type": "text",
+      "title": "Several are good, not all",
+      "body": "There is often more than one good interpretation. But not each one is good. “The wall is an ad for black stone” fits neither the names nor the place. Ask of each reading: how much of the evidence does it explain?"
+    },
+    {
+      "id": "homeless",
+      "type": "example",
+      "title": "Bronze at the door",
+      "problem": "In front of a school for social workers in Cleveland, there is a bronze work by George Segal from 1989. It is called “The Homeless”. How can you interpret it?",
+      "work": [
+        "In the work: figures of bronze, which lasts for centuries.",
+        "In the context: the title names people without a home. The work was moved here later, to the door of a school whose students will help people in need.",
+        "The university calls it a daily reminder."
+      ],
+      "answer": "Perhaps it says: these people should not be forgotten, so don’t walk past. The new place adds something, too. In front of a bank, the same work might sound like a reproach.",
+      "sources": ["homeless"]
+    },
+    {
+      "id": "try-evidence",
+      "type": "check",
+      "title": "Which leg is it?",
+      "item": {
+        "id": "two-legs",
+        "type": "match",
+        "skills": ["arts.responding.interpret-in-context"],
+        "prompt": "A poster from 1943 shows a woman worker who bends her strong arm. Match each piece of evidence with where it comes from.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Her sleeve is rolled up.",
+            "right": "in the work"
+          },
+          {
+            "id": "p2",
+            "left": "It hung in one factory for a few weeks.",
+            "right": "context: its time and place"
+          },
+          {
+            "id": "p3",
+            "left": "Around 1980, people began to use it as a sign for strong women.",
+            "right": "context: what happened since"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Could you know it from looking only?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You can see the first one. You have to find out the other two.",
+        "difficulty": 2.0,
+        "sources": ["we-can"]
+      },
+      "others": [
+        {
+          "id": "best-reading",
+          "type": "choice",
+          "skills": ["arts.responding.interpret-in-context"],
+          "prompt": "A town square has an empty stone base. The statue of a general was taken down there, and nobody put up a new one. Which interpretation is best supported?",
+          "options": [
+            {
+              "id": "a",
+              "text": "He lost his honor, and nobody has replaced him."
+            },
+            {
+              "id": "b",
+              "text": "The town is saving money for a larger statue of him.",
+              "feedback": "Then why was the first one taken down?"
+            },
+            {
+              "id": "c",
+              "text": "It is a work of art about emptiness, planned from the start.",
+              "feedback": "A statue stood there first. What does this tell you?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one explains most of what we know?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It explains the base, the missing statue, and why nothing new stands there.",
+          "difficulty": 2.5
+        },
+        {
+          "id": "leg-missing",
+          "type": "choice",
+          "skills": ["arts.responding.interpret-in-context"],
+          "prompt": "A painting shows a table with one plate and two empty chairs. “It is about loneliness, because it is.” What is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A better title for the painting",
+              "feedback": "A title would not support the claim."
+            },
+            {
+              "id": "b",
+              "text": "The name of the person who bought it",
+              "feedback": "That would be a small part of the context."
+            },
+            {
+              "id": "c",
+              "text": "Evidence, such as the chairs"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What would you ask this speaker?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Because it is” gives no reason. Point at something that others can see.",
+          "difficulty": 1.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Choose a statue, a memorial or a mural near you. Interpret it in four sentences: two pieces of evidence from the work, and two from its context.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["When was it put up, and by whom?", "What do people do there today?"],
+      "answer": "For example, the bronze miner in our town. He looks down, not up, and his lamp is switched on. The company that owned the mine paid for him in 1955. The mine closed in 1988, and today people lay flowers there on the day of the accident. So I read him as a sign of thanks that turned into a sign of loss."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Two people see the same evidence, and still feel different things. Next, you find out why."
+    }
+  ]
+}

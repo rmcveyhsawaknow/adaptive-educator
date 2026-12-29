@@ -34,8 +34,8 @@ const courses = [...library.courses].filter(([id]) => id !== 'sample-fractions')
  */
 function wordsInFormulas(value: unknown): string[] {
   if (typeof value === 'string')
-    return [...value.matchAll(/(?<!\\)\$((?:[^$\\]|\\.)*)\$/gs)]
-      .map(([, tex = '']) => tex)
+    return [...value.matchAll(/(?<!\\)(\$\$?)((?:[^$\\]|\\.)*)\1/gs)]
+      .map(([, , tex = '']) => tex)
       .filter((tex) =>
         /(?<![A-Za-z])[a-z]{3,}/.test(tex.replaceAll(/\\(?:text|begin|end)\{[^}]*\}|\\[A-Za-z]+/g, '')),
       )
@@ -2769,6 +2769,21 @@ describe('the labs that were left after the state evaluation (#1148)', () => {
     ['rocks-maps-and-energy', 'test-the-pattern', 'model', 'view', 'complete'],
     ['maps-that-show-why', 'a-town-and-the-world', 'school', 'down', 6],
     ['maps-that-show-why', 'a-town-and-the-world', 'globe', 'layer', 'climate'],
+    ['shapes-sorting-lengths', 'shape-and-length-shop', 'rope-line', 'at', 90],
+    ['light-warmth-and-a-push', 'light-and-push', 'torch', 'view', 'complete'],
+    ['light-warmth-and-a-push', 'light-and-push', 'torch', 'step', 1],
+    ['light-warmth-and-a-push', 'light-and-push', 'push-box', 'ground', 'ice'],
+    ['made-for-living-there', 'test-and-sort', 'bean', 'view', 'complete'],
+    ['made-for-living-there', 'test-and-sort', 'test-plant', 'light', 0],
+    ['made-for-living-there', 'test-and-sort', 'test-plant', 'days', 0],
+    ['made-for-living-there', 'test-and-sort', 'test-plant', 'water', 60],
+    ['our-days-our-land-our-earth', 'hill-light-water', 'hill', 'view', 'complete'],
+    ['our-days-our-land-our-earth', 'hill-light-water', 'hill', 'step', 1],
+    ['how-do-we-know', 'ask-the-past', 'clay-lamp', 'view', 'complete'],
+    ['how-do-we-know', 'ask-the-past', 'clay-lamp', 'step', 1],
+    ['make-it-trade-it', 'load-the-ship', 'big-ship', 'boxes', 1],
+    ['make-it-trade-it', 'load-the-ship', 'big-ship', 'view', 'complete'],
+    ['make-it-trade-it', 'load-the-ship', 'big-ship', 'step', 1],
   ]
   it.each(SLIPS)('%s, %s: %s has to be right at the end', async (course, lab, target, property, wrong) => {
     const { session, world, upTo, attempt } = await startLab(course, lab)

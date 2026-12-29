@@ -2,7 +2,7 @@
 // from. The shapes come from human-body.bin.gz, which human-body-source.ts makes, so this only gives them color,
 // thickness and as much detail as the tier can carry.
 import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { resolve } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { MeshoptSimplifier } from 'meshoptimizer'
 import { BufferAttribute, BufferGeometry, Color, Vector3 } from 'three'
@@ -43,7 +43,7 @@ export const BONES = [
 
 /** Reads the shapes that human-body-source.ts, bending-arm-source.ts or human-organs-source.ts stored. */
 export function stored(file = 'human-body.bin.gz'): Map<string, Mesh> {
-  const packed = gunzipSync(readFileSync(join(import.meta.dirname, file)))
+  const packed = gunzipSync(readFileSync(resolve(import.meta.dirname, file)))
   const bytes = packed.buffer.slice(packed.byteOffset, packed.byteOffset + packed.length)
   const size = new DataView(bytes).getUint32(0, true)
   const list = JSON.parse(new TextDecoder().decode(bytes.slice(4, 4 + size))) as {

@@ -1,0 +1,226 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "keep-the-trail",
+  "title": "Keep the trail",
+  "summary": "Document how an idea grows from a first note to a finished work.",
+  "skills": ["arts.visual.plan-series"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "place": {
+    "bay": "near-and-far"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-frame",
+        "type": "choice",
+        "skills": ["arts.visual.plan-series"],
+        "prompt": "“Six doors in our street, one each week until May.” Which part of a plan is this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The frame"
+          },
+          {
+            "id": "b",
+            "text": "The question",
+            "feedback": "What do we want to find out? It does not say."
+          },
+          {
+            "id": "c",
+            "text": "The reason",
+            "feedback": "It does not say why the doors matter."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Does it say what, how, or how much?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says where, how many and until when.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "How did you do that?",
+      "body": "A visitor points at your best picture. “How did you come up with that?” You think. There was a bad photo, then a rainy day, then … you have forgotten. The way to the work is gone. What a pity, because the way was the interesting part."
+    },
+    {
+      "id": "inside",
+      "type": "scene",
+      "title": "A painting keeps its trail",
+      "cue": "show",
+      "target": "framed-painting",
+      "model": "framed-painting",
+      "view": "cutaway",
+      "body": "Some works keep their own trail. Look at this painting, cut open. Under the bright colors lie quiet ones. Under those lies a sketch."
+    },
+    {
+      "id": "sketch",
+      "type": "scene",
+      "title": "The first thought",
+      "cue": "show",
+      "target": "framed-painting",
+      "model": "framed-painting",
+      "view": "cutaway",
+      "step": "draw",
+      "body": "Here is the painting at an early stage. There are only thin lines on a pale ground. Nobody sees them later. But they show what the painter wanted at first. If the lines and the colors don’t match, the painter had a new idea on the way."
+    },
+    {
+      "id": "journal",
+      "type": "text",
+      "title": "You keep it yourself",
+      "body": "Most works don’t keep a trail. So you do it, in a **journal**. A guide from MIT says that a journal helps in two ways: you find things out, and later you can show how you got there. Yours can hold words, sketches, photos and maps. It may be full of doubts and questions.",
+      "sources": ["journals"]
+    },
+    {
+      "id": "trail",
+      "type": "image",
+      "title": "Three lines are enough",
+      "image": {
+        "src": "media/trail.svg",
+        "alt": "A journal. March 3: 12 photos of a bench, nobody sits. March 5, 7 a.m.: people stand by it. March 9: only the gap, and the gap is the new theme."
+      },
+      "body": "Each line has a **date**, what you *tried*, and what you *saw*. The third line shows a turn: the bench was the start, but the gap became the theme."
+    },
+    {
+      "id": "turns",
+      "type": "text",
+      "title": "Write down the turns",
+      "body": "The turns matter most. For each one, write *why*. “I left out the bench, because the empty space says more.” Keep the works that failed, too. They show what you decided against. A trail with only good pictures is not a trail. It is an ad."
+    },
+    {
+      "id": "turn",
+      "type": "example",
+      "title": "Which note helps?",
+      "problem": "Which of these notes will help you in a year? A: “Worked on the series. Went well.” B: “April 2. Photos from the side: too friendly. From above, the people look like dots. Better, because my question is about crowds.”",
+      "work": [
+        "A: no date, no try, no reason.",
+        "B: a date, two tries, and a reason that points back to the question."
+      ],
+      "answer": "B. It shows a turn and why it happened."
+    },
+    {
+      "id": "try-trail",
+      "type": "check",
+      "title": "Put the trail in order",
+      "item": {
+        "id": "order-trail",
+        "type": "order",
+        "skills": ["arts.visual.plan-series"],
+        "prompt": "These notes come from one journal without dates. Put them in order, from the first idea to the finished work.",
+        "entries": [
+          {
+            "id": "e1",
+            "text": "Which places in our school belong to nobody? I walk around and look."
+          },
+          {
+            "id": "e2",
+            "text": "I like three places best: the stairs, the back door and the gap by the lockers."
+          },
+          {
+            "id": "e3",
+            "text": "The stairs are too dark in a photo. So I draw all three places in chalk."
+          },
+          {
+            "id": "e4",
+            "text": "The three drawings hang at the places that they show."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must happen before you can like three of them?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It goes from looking to choosing, then from a problem to a new way, and to the finished series.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "best-note",
+          "type": "choice",
+          "skills": ["arts.visual.plan-series"],
+          "prompt": "Lea changed her series from color to black and white. Which note belongs in her journal?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Black and white today. Looks much better now!",
+              "feedback": "Better for what? In a year, she will not know."
+            },
+            {
+              "id": "b",
+              "text": "The red coat took all eyes. I want them on hands."
+            },
+            {
+              "id": "c",
+              "text": "I used the camera of my sister for all of the pictures.",
+              "feedback": "That is a fact, but it does not explain the turn."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which note gives the reason for the turn?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It says what was wrong, and what she wants instead.",
+          "difficulty": 2.5
+        },
+        {
+          "id": "keep-failed",
+          "type": "choice",
+          "skills": ["arts.visual.plan-series"],
+          "prompt": "What should happen to the pictures that did not work?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Keep some, with a note on why they failed."
+            },
+            {
+              "id": "b",
+              "text": "Delete them at once, so that only good ones remain.",
+              "feedback": "Then the trail loses its turns."
+            },
+            {
+              "id": "c",
+              "text": "Show all of them on the wall, next to the good ones.",
+              "feedback": "A journal is the place for them, not the wall."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do they tell you about your way?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They show what was tried, and what the choice was.",
+          "difficulty": 1.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Think of something that you made: a drawing, a meal, a video. Write three lines of a journal for it: what you tried, what you saw, and one turn with its reason.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["A turn: at which point did you change your mind?", "Use the word “because”."],
+      "answer": "For example, a video about my dog. Try 1: I filmed him from my height. He looked small and silly. Try 2: from the floor. Turn: I kept the camera on the floor for the whole video, because now we see the world as he does. The video changed from “funny dog” to “a day in dog height”."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You can plan a series and keep its trail. Now go to the lab, and plan one with Jun. After that, art leaves your desk and goes to a place."
+    }
+  ]
+}

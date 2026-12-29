@@ -163,26 +163,26 @@
       "id": "check-tenth",
       "type": "numeric",
       "skills": ["practical.concrete.order"],
-      "prompt": "A form holds 8 cubic yards. You order a tenth more. How many cubic yards do you order?",
-      "answer": 8.8,
+      "prompt": "A form holds 8 cubic yards. You add a tenth, and round up to a quarter of a yard. How many cubic yards do you order?",
+      "answer": 9,
       "unit": "yd³",
       "hints": [
         {
-          "text": "What is a tenth of 8?",
+          "text": "First add a tenth of 8. Which quarter comes next?",
           "cost": 0.25
         }
       ],
-      "explanation": "A tenth of 8 is 0.8. 8 + 0.8 = 8.8.",
+      "explanation": "A tenth of 8 is 0.8, and 8 + 0.8 = 8.8. The next quarter of a yard above it is 9.",
       "difficulty": 1.2,
       "sources": ["volume"],
       "mistakes": [
         {
-          "answer": 80,
-          "feedback": "You multiplied by ten."
+          "answer": 8.8,
+          "feedback": "The tenth is in it. Now round up to a quarter of a yard."
         },
         {
-          "answer": 0.8,
-          "feedback": "This is only the extra."
+          "answer": 8.75,
+          "feedback": "You rounded down. Then a part of the tenth is missing."
         },
         {
           "answer": 18,
@@ -565,7 +565,8 @@
             "depth": 6,
             "box": 1,
             "water": 0,
-            "ladder": 1
+            "ladder": 1,
+            "soil": 3
           }
         },
         {
@@ -657,7 +658,9 @@
                   },
                   "feedback": "Trench A has a box and a ladder, and a trained person has looked at it today. It stays open."
                 }
-              ]
+              ],
+              "stays": true,
+              "until": ["trench-a"]
             }
           ]
         },
