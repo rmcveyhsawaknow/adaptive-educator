@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "people-who-protect",
+  "title": "People who protect a place",
+  "summary": "See how three communities use science to take care of water, land and forest.",
+  "skills": ["science.earth.protect-resources"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-fresh",
+        "type": "choice",
+        "skills": ["science.earth.where-water-is"],
+        "prompt": "About how many of 100 cups of water on Earth are fresh?",
+        "options": [
+          {
+            "id": "a",
+            "text": "97",
+            "feedback": "This is the salty part."
+          },
+          {
+            "id": "b",
+            "text": "50",
+            "feedback": "It is far less than half."
+          },
+          {
+            "id": "c",
+            "text": "3"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "It is the short bar.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "About 3 cups are fresh, and most of that is ice.",
+        "difficulty": -0.5,
+        "sources": ["usgs-where"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "How do you keep water clean?",
+      "body": "A city of eight million people needs a lot of clean water. New York could build a huge filter for it. That would cost billions of dollars. The city found another way.",
+      "sources": ["dec-nyc"]
+    },
+    {
+      "id": "hills",
+      "type": "image",
+      "title": "Where the water comes from",
+      "image": {
+        "src": "media/hills-to-city.svg",
+        "alt": "Rain falls on hills with woods and farms. The water runs into a lake. From there, a pipe leads to a city."
+      },
+      "body": "Most of its water comes from far away. It falls as rain on hills with woods and farms. The land where the water of a lake or river comes from is called a **watershed**. What gets on the land gets into the water.",
+      "sources": ["dec-nyc", "usgs-shed"]
+    },
+    {
+      "id": "nyc",
+      "type": "text",
+      "title": "Protect the land first",
+      "body": "So the city protects the *land*. It buys land in the hills, so that nobody builds there. It helps farmers to keep dirt out of the streams.",
+      "sources": ["nyc-land"]
+    },
+    {
+      "id": "germs",
+      "type": "text",
+      "title": "Clean, but not yet safe",
+      "body": "Now most of the water is so clean that it needs no filter. But the city still kills the germs in it. So never drink straight from a stream or lake. It can make you sick.",
+      "sources": ["nyc-report"]
+    },
+    {
+      "id": "niger",
+      "type": "text",
+      "title": "Trees in the fields",
+      "body": "In Niger, in West Africa, the wind blew soil from dry fields. Farmers there noticed something in the ground. The *roots* of old trees were still alive.",
+      "sources": ["usgs-niger"]
+    },
+    {
+      "id": "niger-trees",
+      "type": "text",
+      "title": "What the trees do",
+      "body": "So they let small trees grow back between their crops. The trees slow the wind and hold the soil. Now the fields give more grain.",
+      "sources": ["usgs-niger"]
+    },
+    {
+      "id": "menominee",
+      "type": "text",
+      "title": "A forest that stays",
+      "body": "The Menominee are a Native nation in Wisconsin. They have cut wood in their forest since 1854. They measure the trees, and cut no more than what grows back. Today, *more* wood stands there than at the start.",
+      "sources": ["usfs-menominee"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What do the three communities have in common?",
+      "work": [
+        "They looked closely at how the place works: water runs downhill, roots hold soil, trees grow back.",
+        "They made a plan that fits this.",
+        "They check if it works."
+      ],
+      "answer": "Each one uses a science idea to protect something that it needs. We call such a thing a **resource**: clean water, good soil or wood.",
+      "sources": ["dec-nyc", "usgs-niger", "usfs-menominee"]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Why does the plan work?",
+      "item": {
+        "id": "why-land",
+        "type": "choice",
+        "skills": ["science.earth.protect-resources"],
+        "prompt": "Why does New York protect woods that are far from the city?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Its water comes from there."
+          },
+          {
+            "id": "b",
+            "text": "Its people need the wood.",
+            "feedback": "The plan is about something else that comes from the hills."
+          },
+          {
+            "id": "c",
+            "text": "It wants to build houses there.",
+            "feedback": "It buys the land so that nobody builds there."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Follow the rain down the hill.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Rain runs over this land and into the lakes. Clean land makes clean water.",
+        "difficulty": 0,
+        "sources": ["dec-nyc"]
+      },
+      "others": [
+        {
+          "id": "idea-to-plan",
+          "type": "match",
+          "skills": ["science.earth.protect-resources"],
+          "prompt": "Match each science idea with the plan that uses it.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "Roots hold soil.",
+              "right": "Let trees grow in the fields."
+            },
+            {
+              "id": "p2",
+              "left": "Rain washes dirt downhill.",
+              "right": "Keep the land by the streams clean."
+            },
+            {
+              "id": "p3",
+              "left": "A forest grows back slowly.",
+              "right": "Cut only as much as grows."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What does each plan stop from happening?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each plan starts with something that people found out about the place.",
+          "difficulty": -0.5,
+          "sources": ["dec-nyc", "usgs-niger", "usfs-menominee"]
+        },
+        {
+          "id": "cut-more",
+          "type": "choice",
+          "skills": ["science.earth.protect-resources"],
+          "prompt": "A forest grows 50 new truckloads of wood each year. People cut 70 truckloads each year. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The forest stays the same.",
+              "feedback": "Compare 70 with 50."
+            },
+            {
+              "id": "b",
+              "text": "The forest gets smaller each year."
+            },
+            {
+              "id": "c",
+              "text": "The forest grows faster to keep up.",
+              "feedback": "Trees need years to grow. Cutting does not make up for that."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is more cut, or does more grow back?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each year, 20 truckloads more are cut than grow back. (These numbers are made up.)",
+          "difficulty": 0.5,
+          "sources": ["usfs-menominee"]
+        }
+      ]
+    },
+    {
+      "id": "try-new",
+      "type": "check",
+      "title": "A new place",
+      "item": {
+        "id": "dirty-lake",
+        "type": "choice",
+        "skills": ["science.earth.protect-resources"],
+        "prompt": "After rain, the lake of a town turns brown. The hill above it has no plants. Which plan fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Take water out of the lake at night.",
+            "feedback": "The soil still washes in."
+          },
+          {
+            "id": "b",
+            "text": "Put a sign at the lake.",
+            "feedback": "A sign does not hold the soil."
+          },
+          {
+            "id": "c",
+            "text": "Plant grass and trees on the hill."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where does the brown color come from?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The brown color is soil. Roots hold soil on the hill.",
+        "difficulty": 0,
+        "sources": ["usgs-shed", "usgs-niger"]
+      },
+      "others": [
+        {
+          "id": "two-sources",
+          "type": "choice",
+          "skills": ["science.earth.protect-resources"],
+          "prompt": "You want to know if a plan for a river works. Which two facts together tell you the most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how clean the water was before, and how clean it is now"
+            },
+            {
+              "id": "b",
+              "text": "how long the river is, and what its old name means",
+              "feedback": "This does not tell if anything has changed."
+            },
+            {
+              "id": "c",
+              "text": "how much money the plan cost, and which people paid",
+              "feedback": "This matters, too. But it does not tell if the water is cleaner."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you need to see a change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "To see a change, compare *before* and *after*.",
+          "difficulty": 0.5,
+          "sources": ["dec-nyc"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your plan",
+      "problem": "Think of something that people share in your place, such as a park, a river or clean air. What could harm it? What plan could protect it?\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Name the resource.", "Say what harms it.", "Name a science idea, and a plan that uses it."],
+      "answer": "One answer: “Our park has a pond. Trash and dirt wash in after rain. Water runs downhill. So we can plant bushes around the pond and put a trash can at the top of the path. Then we check the water each month.”",
+      "sources": ["usgs-shed"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you send damp air over a mountain and make a graph of the fresh water of the Earth."
+    }
+  ]
+}
