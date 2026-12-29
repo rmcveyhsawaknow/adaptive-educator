@@ -1,0 +1,370 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "front-wheel",
+  "name": "Front wheel of a car",
+  "kind": "machine",
+  "summary": "One front wheel, seen from the front of the car and cut open. See how it goes up and down, turns to the side and is driven, all at the same time.",
+  "tilt": 0.3,
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the wheel and of what holds it"
+  },
+  "groups": [
+    {
+      "id": "carries",
+      "name": "Carries the car"
+    },
+    {
+      "id": "steers",
+      "name": "Steers the wheel"
+    },
+    {
+      "id": "drives",
+      "name": "Drives the wheel"
+    },
+    {
+      "id": "rolls",
+      "name": "Rolls and brakes"
+    },
+    {
+      "id": "rest",
+      "name": "Car and road"
+    }
+  ],
+  "parts": [
+    {
+      "id": "spring",
+      "name": "Coil spring",
+      "about": "The blue spring. It carries the weight of this corner of the car. It is squeezed hard, even when the car stands still.",
+      "layer": "outside",
+      "group": "carries",
+      "cut": true,
+      "sources": ["haynes-suspension"]
+    },
+    {
+      "id": "damper",
+      "name": "Shock absorber",
+      "about": "The orange tube inside the spring. It is joined to the wheel and goes up and down with it.",
+      "layer": "shell",
+      "group": "carries",
+      "sources": ["haynes-suspension"]
+    },
+    {
+      "id": "oil",
+      "name": "Oil",
+      "about": "Yellow oil fills the tube. It can pass the piston only through small holes.",
+      "layer": "inside",
+      "group": "carries",
+      "sources": ["kyb"]
+    },
+    {
+      "id": "piston",
+      "name": "Piston and rod",
+      "about": "The bright rod hangs on the car. The dark piston at its lower end sits in the oil.",
+      "layer": "inside",
+      "group": "carries",
+      "sources": ["kyb"]
+    },
+    {
+      "id": "arm",
+      "name": "Lower arm",
+      "about": "The green arm with two legs. It swings up and down on its hinges at the car, and keeps the lower end of the wheel in its place.",
+      "layer": "outside",
+      "group": "carries",
+      "cut": true,
+      "sources": ["haynes-suspension"]
+    },
+    {
+      "id": "ball-joint",
+      "name": "Ball joint",
+      "about": "The golden ball at the outer end of the lower arm. It lets the wheel go up and down, and also turn to the side.",
+      "layer": "inside",
+      "group": "steers",
+      "sources": ["yourmechanic"]
+    },
+    {
+      "id": "knuckle",
+      "name": "Knuckle",
+      "about": "The gray iron piece in the middle. The shock absorber, the lower arm and the tie rod are all joined to it.",
+      "layer": "shell",
+      "group": "steers"
+    },
+    {
+      "id": "tie-rod",
+      "name": "Tie rod",
+      "about": "The green-blue rod behind the wheel, with a ball at each end. It pushes and pulls the knuckle.",
+      "layer": "outside",
+      "group": "steers",
+      "sources": ["haynes-steering"]
+    },
+    {
+      "id": "rack",
+      "name": "Rack",
+      "about": "A straight bar with teeth. It slides to the left and to the right.",
+      "layer": "outside",
+      "group": "steers",
+      "sources": ["rack-ratio"]
+    },
+    {
+      "id": "pinion",
+      "name": "Pinion",
+      "about": "The small golden gear on the rack. The steering wheel turns it through a long shaft.",
+      "layer": "outside",
+      "group": "steers",
+      "sources": ["haynes-steering"]
+    },
+    {
+      "id": "gearbox",
+      "name": "Gearbox side",
+      "about": "The dark drum at the left. Here the turning comes out of the gearbox.",
+      "layer": "shell",
+      "group": "drives"
+    },
+    {
+      "id": "shaft",
+      "name": "Drive shaft",
+      "about": "The purple shaft between the gearbox and the wheel.",
+      "layer": "inside",
+      "group": "drives",
+      "sources": ["cv-tech"]
+    },
+    {
+      "id": "joints",
+      "name": "Joint housings",
+      "about": "Two light purple cups, one at each end of the shaft.",
+      "layer": "shell",
+      "group": "drives",
+      "sources": ["cv-tech"]
+    },
+    {
+      "id": "balls",
+      "name": "Balls in the joints",
+      "about": "Golden balls between the shaft and the cup. They pass the turning on, also when the shaft stands at an angle.",
+      "layer": "inside",
+      "group": "drives",
+      "sources": ["cv-tech"]
+    },
+    {
+      "id": "boots",
+      "name": "Rubber boots",
+      "about": "Black sleeves with folds. They keep the grease in, and dirt and water out.",
+      "layer": "shell",
+      "group": "drives",
+      "sources": ["napa"]
+    },
+    {
+      "id": "hub",
+      "name": "Hub",
+      "about": "The bright piece that turns inside the knuckle. The wheel is fastened to its five bolts.",
+      "layer": "inside",
+      "group": "rolls"
+    },
+    {
+      "id": "disc",
+      "name": "Brake disc",
+      "about": "Two gray rings with air between them. They turn with the wheel.",
+      "layer": "shell",
+      "group": "rolls",
+      "sources": ["brembo"]
+    },
+    {
+      "id": "caliper",
+      "name": "Brake caliper",
+      "about": "The red clamp over the disc, with two golden pads. It squeezes the disc and does not turn.",
+      "layer": "outside",
+      "group": "rolls"
+    },
+    {
+      "id": "wheel",
+      "name": "Wheel",
+      "about": "The bright metal wheel.",
+      "layer": "shell",
+      "group": "rolls"
+    },
+    {
+      "id": "tire",
+      "name": "Tire",
+      "about": "Black rubber, filled with air.",
+      "layer": "shell",
+      "group": "rolls"
+    },
+    {
+      "id": "car",
+      "name": "Pieces of the car",
+      "about": "Dark blue-gray. The spring pushes against the upper one. The lower arm hangs on the lower one.",
+      "layer": "outside",
+      "group": "rest",
+      "cut": true
+    },
+    {
+      "id": "road",
+      "name": "Road",
+      "about": "A gray plate. It lifts the wheel, as a bump does.",
+      "layer": "outside",
+      "group": "rest",
+      "cut": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "carry",
+      "name": "The spring carries",
+      "body": "The car presses down on the spring, and the spring presses on the wheel. So the spring is squeezed, although nothing moves.",
+      "parts": ["spring", "car", "knuckle", "tire"],
+      "at": 0.03,
+      "sources": ["haynes-suspension"]
+    },
+    {
+      "id": "bump",
+      "name": "Over a bump",
+      "body": "The road lifts the wheel. The lower arm swings up, and the spring gets shorter. The car above hardly moves.",
+      "parts": ["spring", "arm", "tire", "road"],
+      "at": 0.135,
+      "sources": ["edmunds"]
+    },
+    {
+      "id": "calm",
+      "name": "Calm down",
+      "body": "The spring pushes the wheel back. Now the oil has to squeeze through the holes in the piston. This slows the spring down, so that it does not go on bouncing.",
+      "parts": ["damper", "oil", "piston", "spring"],
+      "at": 0.21,
+      "sources": ["edmunds", "kyb"]
+    },
+    {
+      "id": "steer",
+      "name": "Steer",
+      "body": "The small gear turns and moves the rack. The tie rod takes the knuckle along, and the wheel turns around the ball joint.",
+      "parts": ["pinion", "rack", "tie-rod", "knuckle", "ball-joint"],
+      "at": 0.43,
+      "sources": ["haynes-steering", "rack-ratio"]
+    },
+    {
+      "id": "drive",
+      "name": "Drive in a curve",
+      "body": "The shaft turns the wheel, although the wheel points to the side. The balls in the outer joint pass the turning on at the same speed.",
+      "parts": ["shaft", "joints", "balls", "hub", "wheel"],
+      "at": 0.82,
+      "sources": ["cv-tech"]
+    }
+  ],
+  "speed": {
+    "from": 0.03,
+    "to": 0.03
+  },
+  "facts": [
+    {
+      "text": "The spring stores energy, and the shock absorber turns it into heat.",
+      "sources": ["edmunds"]
+    },
+    {
+      "text": "The outer joint wears out sooner than the inner one, because it works at greater angles.",
+      "sources": ["cv-tech"]
+    },
+    {
+      "text": "Brake discs have to be changed on both sides of the car, even when only one is too thin.",
+      "sources": ["brembo"]
+    }
+  ],
+  "simplifies": [
+    "This is one common way to build it. Other cars have two arms, or the spring stands beside the shock absorber.",
+    "The shock absorber stands upright here. On a real car, it leans in at the top, and so does the line that the wheel turns around.",
+    "The bearing between knuckle and hub, the nut at the end of the shaft, the brake hose and the bar that joins both front wheels are left out.",
+    "The holes in the piston are drawn much larger. Real ones have small valves.",
+    "The tube is full of oil here. Real ones also hold some gas, because the rod needs room.",
+    "The rack and its gear lie open here. In a car, they sit in a closed housing, and a rubber boot covers each end.",
+    "The body of the car is only a few pieces here.",
+    "The bump lifts a flat plate under the wheel. A real wheel rolls over it.",
+    "The wheel turns to the side on the spot, and turns slowly when it is driven. In a car, the wheel turns many times in a second.",
+    "The rubber boot at the outer joint stays with the shaft here. A real one bends.",
+    "The colors only tell the parts apart. Most of these parts are black or gray."
+  ],
+  "sources": [
+    {
+      "id": "haynes-suspension",
+      "title": "How does a car’s suspension work?",
+      "publisher": "Haynes",
+      "url": "https://us.haynes.com/blogs/tips-tutorials/how-does-car-suspension-work",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Most modern car suspension systems use steel coil springs"]
+    },
+    {
+      "id": "haynes-steering",
+      "title": "How does a car’s steering system work?",
+      "publisher": "Haynes",
+      "url": "https://us.haynes.com/blogs/tips-tutorials/how-does-car-s-steering-system-work",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["is located at either end of the rack"]
+    },
+    {
+      "id": "rack-ratio",
+      "title": "How Car Steering Works: Rack-and-pinion Steering",
+      "publisher": "HowStuffWorks",
+      "url": "https://auto.howstuffworks.com/steering2.htm",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "It converts the rotational motion of the steering wheel into the linear motion needed to turn the wheels"
+      ]
+    },
+    {
+      "id": "kyb",
+      "title": "Shocks and Your Vehicle",
+      "publisher": "KYB",
+      "url": "https://kyb.com/resources/shock-strut-basics/shocks-and-your-vehicle/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["the shock valving slows and stabilizes the movements"]
+    },
+    {
+      "id": "edmunds",
+      "title": "Suspension: springs and shock absorbers",
+      "publisher": "Edmunds",
+      "url": "https://www.edmunds.com/ownership/techcenter/articles/43855/article.html",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["converting the up and down oscillations of the spring into thermal energy"]
+    },
+    {
+      "id": "yourmechanic",
+      "title": "How to Check a Front End Assembly",
+      "publisher": "YourMechanic",
+      "url": "https://www.yourmechanic.com/article/how-to-check-a-front-end-assembly",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["A good tie rod will have no movement"]
+    },
+    {
+      "id": "cv-tech",
+      "title": "CV Joint Tech: Overview of Joint Design and Service Tips",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://www.vehicleservicepros.com/industry-news/article/53089704/cv-joint-tech-overview-of-joint-design-and-service-tips",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Typical inboard CV joints provide a plunge movement of about 50mm"]
+    },
+    {
+      "id": "napa",
+      "title": "What Is a Constant Velocity Joint?",
+      "publisher": "NAPA",
+      "url": "https://knowhow.napaonline.com/what-is-a-constant-velocity-joint/",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": ["Worn constant velocity joints are most often identified by a clicking sound"]
+    },
+    {
+      "id": "brembo",
+      "title": "Minimum brake rotor thickness",
+      "publisher": "Brembo",
+      "url": "https://www.bremboparts.com/america/en/support/maintenance/minimum-brake-rotor-thickness-212337",
+      "accessed": "2026-12-29",
+      "use": "reference",
+      "quotes": [
+        "Reduced thickness reduces the heat dissipation capacity of the rotor and its mechanical strength"
+      ]
+    }
+  ]
+}
