@@ -1,0 +1,1134 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "panel-check",
+  "minutes": 45,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about loads, protection and drawings, and two tasks with your hands.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-neutral",
+      "type": "numeric",
+      "skills": ["practical.building-power.load-calculation"],
+      "prompt": "Side one of a panel carries 52 A, and side two carries 37 A, all at 120 volts. How much does the neutral carry, in amps?",
+      "answer": 15,
+      "unit": "A",
+      "hints": [
+        {
+          "text": "The two sides work against each other.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "52 − 37 = 15 A.",
+      "difficulty": 2.4,
+      "sources": ["fhb-organize"],
+      "mistakes": [
+        {
+          "answer": 89,
+          "feedback": "The sides work against each other. Do not add them."
+        },
+        {
+          "answer": 44.5,
+          "feedback": "This is the middle. Find the difference."
+        }
+      ]
+    },
+    {
+      "id": "check-main",
+      "type": "choice",
+      "skills": ["practical.building-power.load-calculation"],
+      "prompt": "A helper has switched off the main breaker, and wants to clean the dust off the lugs above it. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Go on, but use a dry brush.”",
+          "feedback": "The lugs are live."
+        },
+        {
+          "id": "b",
+          "text": "“Wait a minute until they have lost their charge.”",
+          "feedback": "They are fed all the time."
+        },
+        {
+          "id": "c",
+          "text": "“Stop. They are still live.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the main breaker cut off?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The lugs come before the main breaker. Only the power company can cut them off here.",
+      "difficulty": 2.4,
+      "sources": ["fhb-panel", "iaei-basics"]
+    },
+    {
+      "id": "check-load",
+      "type": "numeric",
+      "skills": ["practical.building-power.load-calculation"],
+      "prompt": "Lights, kitchen, laundry and fixed things of a home add up to 28,000 VA. The air conditioner needs 4,000 VA, and the heating 3,000 VA. How large is the load, in VA? Take the first 10,000 VA in full, and 40% of the rest.",
+      "answer": 21200,
+      "unit": "VA",
+      "hints": [
+        {
+          "text": "Heating and cooling never run together.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10,000 + 40% of 18,000 = 17,200. Plus 4,000 for cooling, the larger one: 21,200 VA.",
+      "difficulty": 2.9,
+      "sources": ["morgan-hill", "maricopa"],
+      "mistakes": [
+        {
+          "answer": 24200,
+          "feedback": "Take heating or cooling, not both."
+        },
+        {
+          "answer": 17200,
+          "feedback": "Heating or cooling is still missing."
+        },
+        {
+          "answer": 20200,
+          "feedback": "Take the larger one of the two."
+        },
+        {
+          "answer": 32000,
+          "feedback": "Only 40% of the part above 10,000 counts."
+        }
+      ]
+    },
+    {
+      "id": "check-square",
+      "type": "numeric",
+      "skills": ["practical.building-power.load-calculation"],
+      "prompt": "A home has 2,400 square feet. How much do its lights and outlets count, in VA, with 3 VA for each square foot?",
+      "answer": 7200,
+      "unit": "VA",
+      "hints": [
+        {
+          "text": "Multiply.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2,400 × 3 = 7,200 VA.",
+      "difficulty": 2.9,
+      "sources": ["morgan-hill", "ecm-2026"],
+      "mistakes": [
+        {
+          "answer": 4800,
+          "feedback": "This is for 2 VA, as in the 2026 edition."
+        },
+        {
+          "answer": 800,
+          "feedback": "Multiply by 3. Do not divide."
+        }
+      ]
+    },
+    {
+      "id": "check-wire",
+      "type": "choice",
+      "skills": ["practical.building-power.load-calculation"],
+      "prompt": "The load of a home is 163 A. The panels on sale are for 150 A and for 200 A. Which copper wire from the meter is right?",
+      "image": {
+        "src": "media/sizes.svg",
+        "alt": "Wire size (AWG) for a home. 100 A: copper 4, aluminum 2. 125 A: 2, 1/0. 150 A: 1, 2/0. 200 A: 2/0, 4/0."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "2/0"
+        },
+        {
+          "id": "b",
+          "text": "4/0",
+          "feedback": "This is aluminum for 200 A."
+        },
+        {
+          "id": "c",
+          "text": "1",
+          "feedback": "This is for 150 A, and that is too small."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which panel is large enough?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "163 A is more than 150, so the service has to be 200 A. For copper, this is 2/0.",
+      "difficulty": 2.9,
+      "sources": ["elliott"]
+    },
+    {
+      "id": "check-car",
+      "type": "choice",
+      "skills": ["practical.building-power.load-calculation"],
+      "prompt": "A home has a load of 88 A on a service of 100 A. The owner wants a car charger with 48 A. What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put in a breaker of 60 A, because there is a free place.",
+          "feedback": "The wires from the meter would carry too much."
+        },
+        {
+          "id": "b",
+          "text": "Work out the load again. The service is too small."
+        },
+        {
+          "id": "c",
+          "text": "It works, if the car is charged at night.",
+          "feedback": "The owner may forget. The wires have to be safe at any time."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Does it fit into 100 A?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "88 + 48 = 136 A, far more than 100. A larger service, a smaller charger or a device that shares the power could help.",
+      "difficulty": 3.4,
+      "sources": ["kopperfield", "morgan-hill"]
+    },
+    {
+      "id": "check-bathroom",
+      "type": "choice",
+      "skills": ["practical.building-power.fault-protection"],
+      "prompt": "Which protection does an outlet beside a bathroom sink need for the people who use it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a larger breaker",
+          "feedback": "It would notice even less."
+        },
+        {
+          "id": "b",
+          "text": "an AFCI alone",
+          "feedback": "It protects from fire."
+        },
+        {
+          "id": "c",
+          "text": "a GFCI"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where could the current go?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Water and bare feet give the current a way to the ground. A GFCI notices what is missing.",
+      "difficulty": 2.4,
+      "sources": ["cpsc-gfci", "osha-gfci"]
+    },
+    {
+      "id": "check-afci",
+      "type": "choice",
+      "skills": ["practical.building-power.fault-protection"],
+      "prompt": "A nail has almost cut one wire of a bedroom cable. Sparks jump when the lamp is on. Which device is made to notice this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "an AFCI"
+        },
+        {
+          "id": "b",
+          "text": "a GFCI",
+          "feedback": "All the current still comes back."
+        },
+        {
+          "id": "c",
+          "text": "a normal breaker",
+          "feedback": "The current is no larger than the lamp needs."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is strange about this current?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The AFCI knows the pattern of sparks. This protects the home from fire.",
+      "difficulty": 2.9,
+      "sources": ["cpsc-afci"]
+    },
+    {
+      "id": "check-minutes",
+      "type": "choice",
+      "skills": ["practical.building-power.fault-protection"],
+      "prompt": "A breaker trips at once when the vacuum cleaner is switched on, but only with this one. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put in a new breaker.",
+          "feedback": "It stays on with everything else."
+        },
+        {
+          "id": "b",
+          "text": "Stop using the cleaner, and have it checked."
+        },
+        {
+          "id": "c",
+          "text": "Open the wall behind the outlet, and look at the wires.",
+          "feedback": "The outlet works with other things."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What changes when it trips?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The fault comes and goes with the cleaner, so it is in the cleaner.",
+      "difficulty": 2.4,
+      "sources": ["uw-reset"]
+    },
+    {
+      "id": "check-touch",
+      "type": "choice",
+      "skills": ["practical.building-power.fault-protection"],
+      "prompt": "Which of these can hurt a person although the GFCI works?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a hand on a live case, feet on wet concrete",
+          "feedback": "Current is missing, so it trips."
+        },
+        {
+          "id": "b",
+          "text": "a hair dryer that falls into a full sink",
+          "feedback": "Often current leaks away, and it trips."
+        },
+        {
+          "id": "c",
+          "text": "one hand on hot, the other one on neutral"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "When does all of the current come back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Between hot and neutral, nothing is missing. So switch off and test, even with a GFCI.",
+      "difficulty": 3.4,
+      "sources": ["osha-gfci"]
+    },
+    {
+      "id": "check-cuts",
+      "type": "numeric",
+      "skills": ["practical.building-power.fault-protection"],
+      "prompt": "A circuit has 32 boxes in a row, and one fault. Each cut leaves half. How many cuts do you need at most?",
+      "answer": 5,
+      "unit": "cuts",
+      "hints": [
+        {
+          "text": "Halve 32 until one is left.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "32, 16, 8, 4, 2, 1. Five cuts.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 16,
+          "feedback": "After the first cut, 16 are left. Go on."
+        },
+        {
+          "answer": 6,
+          "feedback": "Count the cuts, not the numbers."
+        },
+        {
+          "answer": 4,
+          "feedback": "This is for 16 boxes."
+        }
+      ]
+    },
+    {
+      "id": "check-metal",
+      "type": "choice",
+      "skills": ["practical.building-power.fault-protection"],
+      "prompt": "The bare wire of a metal tool box has come off. A hot wire touches the box. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The box is live, and the breaker stays on."
+        },
+        {
+          "id": "b",
+          "text": "The breaker trips at once.",
+          "feedback": "There is no easy way back."
+        },
+        {
+          "id": "c",
+          "text": "The box is safe, because nothing trips.",
+          "feedback": "That is the danger."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which way does the current have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bare wire is the easy way back that makes the breaker trip. Without it, the next hand is the way.",
+      "difficulty": 3.4,
+      "sources": ["fhb-ground"]
+    },
+    {
+      "id": "check-legend",
+      "type": "choice",
+      "skills": ["practical.building-power.electrical-plan"],
+      "prompt": "You find a sign on a plan that looks like one from your last job. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use what you know from the last job.",
+          "feedback": "Offices use different signs."
+        },
+        {
+          "id": "b",
+          "text": "Look it up in the legend of this set."
+        },
+        {
+          "id": "c",
+          "text": "Ask the owner what he wants there.",
+          "feedback": "The legend is the place to look."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who decides what a sign means?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the legend of this set counts.",
+      "difficulty": 2.4,
+      "sources": ["drawer"]
+    },
+    {
+      "id": "check-home-run",
+      "type": "choice",
+      "skills": ["practical.building-power.electrical-plan"],
+      "prompt": "An arrow on a plan is marked KP-9. Which breaker is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the fifth one on the left in panel KP"
+        },
+        {
+          "id": "b",
+          "text": "the ninth one on the left in panel KP",
+          "feedback": "On the left are only odd numbers."
+        },
+        {
+          "id": "c",
+          "text": "the fourth one on the right in panel KP",
+          "feedback": "On the right are even numbers."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Count odd numbers from the top.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Left: 1, 3, 5, 7, 9. The fifth one.",
+      "difficulty": 2.4,
+      "sources": ["drawer", "se-number"]
+    },
+    {
+      "id": "check-bar-b",
+      "type": "numeric",
+      "skills": ["practical.building-power.electrical-plan"],
+      "prompt": "Look at panel LP. A new light with 300 VA goes on place 8. How much load is then on the bar of places 3 and 4, in VA?",
+      "image": {
+        "src": "media/schedule.svg",
+        "alt": "Panel LP in VA. 1 lights 900, 3 lights 600, 5 outlets 1,200, 7 outlets 1,500. 2 and 4 saw, 1,800 each. 6 dust fan 1,000. 8 spare."
+      },
+      "answer": 4200,
+      "unit": "VA",
+      "hints": [
+        {
+          "text": "Rows 2 and 4 are on the same bar.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Places 3, 4, 7 and 8: 600 + 1,800 + 1,500 + 300 = 4,200 VA.",
+      "difficulty": 2.9,
+      "sources": ["fhb-organize", "se-number"],
+      "mistakes": [
+        {
+          "answer": 3900,
+          "feedback": "The new light is missing."
+        },
+        {
+          "answer": 2400,
+          "feedback": "Row 4 is on this bar, too."
+        },
+        {
+          "answer": 4900,
+          "feedback": "This is the other bar."
+        }
+      ]
+    },
+    {
+      "id": "check-spare",
+      "type": "choice",
+      "skills": ["practical.building-power.electrical-plan"],
+      "prompt": "A panel has two places left: 10 and 12. You need 240 volts for a compressor. Does it fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because 10 and 12 are on different bars."
+        },
+        {
+          "id": "b",
+          "text": "No, because both have even numbers.",
+          "feedback": "This only means that both are on the right."
+        },
+        {
+          "id": "c",
+          "text": "No, because one of them has to be on the left.",
+          "feedback": "A double breaker sits on one side."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which places lie one above the other?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10 and 12 lie one above the other. The bars take turns, so there are 240 volts between them.",
+      "difficulty": 2.9,
+      "sources": ["fhb-organize", "interplay"]
+    },
+    {
+      "id": "check-feeder",
+      "type": "choice",
+      "skills": ["practical.building-power.electrical-plan"],
+      "prompt": "Look at the one-line diagram. The 60 A breaker in MP is off and locked. What do you still do before you work in LP?",
+      "image": {
+        "src": "media/oneline.svg",
+        "alt": "One-line diagram. Meter, 200 amps, to main panel MP. A 60-amp breaker in MP feeds the shop panel LP with 3 wires and ground. LP feeds saw, dust fan and outlets."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing. The drawing shows only one feeder.",
+          "feedback": "A drawing can be old or wrong."
+        },
+        {
+          "id": "b",
+          "text": "Switch off the meter as well.",
+          "feedback": "MP feeds other parts of the building."
+        },
+        {
+          "id": "c",
+          "text": "Test the bars of LP with a meter that you have checked."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What proves that a panel is dead?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A second feeder may have been added later. Only the test proves that it is dead.",
+      "difficulty": 3.4,
+      "sources": ["cfr-333", "fluke-isolation"]
+    },
+    {
+      "id": "check-eighty",
+      "type": "numeric",
+      "skills": ["practical.building-power.electrical-plan"],
+      "prompt": "Lights in a store burn twelve hours a day. A breaker for 20 A may be filled to 80 percent only. How many lamps with 0.8 A each may be on it?",
+      "answer": 20,
+      "unit": "lamps",
+      "hints": [
+        {
+          "text": "First find 80% of 20 A.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "80% of 20 A is 16 A. 16 ÷ 0.8 = 20 lamps.",
+      "difficulty": 3.4,
+      "sources": ["iaei-loads"],
+      "mistakes": [
+        {
+          "answer": 25,
+          "feedback": "This fills the breaker to 100 percent."
+        },
+        {
+          "answer": 16,
+          "feedback": "This is the current. How many lamps make 16 A?"
+        },
+        {
+          "answer": 12.8,
+          "feedback": "Divide by 0.8. Do not multiply."
+        }
+      ]
+    },
+    {
+      "id": "check-fault-task",
+      "type": "task",
+      "skills": ["practical.building-power.fault-protection"],
+      "prompt": "A garage outlet makes its breaker trip. Find the reason, and prove that it is fixed. There are no hints.",
+      "explanation": "The bare ground wire was on the brass screw, together with the hot wire. The breaker tripped at once. With the bare wire on green, hot to ground shows 120 volts, and the breaker stays on.",
+      "difficulty": 2.9,
+      "points": 10,
+      "sources": ["cfr-333", "cfr-335", "fluke-isolation", "osha-group"],
+      "goal": "A breaker does not stay on. The note about its garage outlet says: *black on brass, white on silver, bare on brass.*\n\nProtect yourself, lock the breaker, and prove the board dead. Connect the outlet, wire it as in the note, tighten the screws, take off your lock, and switch on once. When it trips, make the board safe again and prove it. Correct the wire, tighten the screws, and take off your lock. Switch on, and measure the outlet.\n\n“Prove it dead” always means three tests: the test outlet, the board, and the test outlet again. Only this simulated bench lets you build a mistake on purpose. Never do it with real wires.",
+      "materials": [
+        {
+          "id": "board",
+          "name": "Practice board",
+          "equipment": "practice-board",
+          "values": {
+            "wired": 1
+          }
+        },
+        {
+          "id": "panel",
+          "name": "Breaker",
+          "equipment": "breaker"
+        },
+        {
+          "id": "meter",
+          "name": "Multimeter",
+          "equipment": "multimeter"
+        },
+        {
+          "id": "glasses",
+          "name": "Safety glasses",
+          "equipment": "safety-glasses"
+        },
+        {
+          "id": "lock",
+          "name": "Safety lock",
+          "equipment": "breaker-lock"
+        },
+        {
+          "id": "test-outlet",
+          "name": "Test outlet",
+          "equipment": "test-point"
+        },
+        {
+          "id": "driver",
+          "name": "Screwdriver",
+          "equipment": "screwdriver"
+        },
+        {
+          "id": "garage",
+          "name": "Garage outlet",
+          "equipment": "outlet"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-ready",
+          "title": "Make it dead",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-glasses",
+              "instruction": "Protect your eyes.",
+              "action": "wear",
+              "target": "glasses",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-lock",
+              "instruction": "Make sure that the breaker stays off.",
+              "action": "place",
+              "target": "lock",
+              "to": "panel",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-meter",
+              "instruction": "Test the meter.",
+              "action": "measure",
+              "target": "test-outlet",
+              "with": "meter",
+              "check": {
+                "type": "range",
+                "property": "voltage",
+                "min": 110,
+                "max": 130,
+                "unit": "V"
+              },
+              "feedback": "Which outlet always has power?"
+            },
+            {
+              "id": "t-dead",
+              "instruction": "Test the board.",
+              "action": "measure",
+              "target": "board",
+              "with": "meter",
+              "check": {
+                "type": "range",
+                "property": "voltage-at-feed",
+                "min": 0,
+                "max": 1,
+                "unit": "V"
+              },
+              "feedback": "There is still voltage on the board."
+            },
+            {
+              "id": "t-again",
+              "instruction": "Test the meter again.",
+              "action": "measure",
+              "target": "test-outlet",
+              "with": "meter",
+              "check": {
+                "type": "range",
+                "property": "voltage",
+                "min": 110,
+                "max": 130,
+                "unit": "V"
+              },
+              "feedback": "Which outlet always has power?"
+            }
+          ]
+        },
+        {
+          "id": "t-try",
+          "title": "Try it once",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-connect",
+              "instruction": "Connect the garage outlet.",
+              "action": "connect",
+              "target": "garage",
+              "to": "board",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-hot",
+              "instruction": "Wire black as in the note.",
+              "action": "set",
+              "target": "garage",
+              "check": {
+                "type": "equals",
+                "property": "hot-to",
+                "value": "brass"
+              },
+              "feedback": "Read the note in the goal."
+            },
+            {
+              "id": "t-neutral",
+              "instruction": "Wire white as in the note.",
+              "action": "set",
+              "target": "garage",
+              "check": {
+                "type": "equals",
+                "property": "neutral-to",
+                "value": "silver"
+              },
+              "feedback": "Read the note in the goal."
+            },
+            {
+              "id": "t-bare",
+              "instruction": "Wire the bare wire as in the note.",
+              "action": "set",
+              "target": "garage",
+              "check": {
+                "type": "equals",
+                "property": "ground-to",
+                "value": "brass"
+              },
+              "feedback": "Read the note in the goal."
+            },
+            {
+              "id": "t-tight",
+              "instruction": "Tighten the screws.",
+              "action": "use",
+              "target": "board",
+              "with": "driver",
+              "check": {
+                "type": "equals",
+                "property": "tight",
+                "value": true
+              },
+              "feedback": "Some screws are still loose."
+            },
+            {
+              "id": "t-unlock",
+              "instruction": "Take off your lock.",
+              "action": "pick-up",
+              "target": "lock",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-power",
+              "instruction": "Switch on once.",
+              "action": "switch-on",
+              "target": "panel",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": false
+              },
+              "feedback": "It should have tripped with the outlet as it came."
+            }
+          ]
+        },
+        {
+          "id": "t-fix",
+          "title": "Find the reason",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-lock-two",
+              "instruction": "Make sure that the breaker stays off.",
+              "action": "place",
+              "target": "lock",
+              "to": "panel",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-meter-two",
+              "instruction": "Test the meter.",
+              "action": "measure",
+              "target": "test-outlet",
+              "with": "meter",
+              "check": {
+                "type": "range",
+                "property": "voltage",
+                "min": 110,
+                "max": 130,
+                "unit": "V"
+              },
+              "feedback": "Which outlet always has power?"
+            },
+            {
+              "id": "t-dead-two",
+              "instruction": "Test the board.",
+              "action": "measure",
+              "target": "board",
+              "with": "meter",
+              "check": {
+                "type": "range",
+                "property": "voltage-at-feed",
+                "min": 0,
+                "max": 1,
+                "unit": "V"
+              },
+              "feedback": "There is still voltage on the board."
+            },
+            {
+              "id": "t-again-two",
+              "instruction": "Test the meter again.",
+              "action": "measure",
+              "target": "test-outlet",
+              "with": "meter",
+              "check": {
+                "type": "range",
+                "property": "voltage",
+                "min": 110,
+                "max": 130,
+                "unit": "V"
+              },
+              "feedback": "Which outlet always has power?"
+            },
+            {
+              "id": "t-correct",
+              "instruction": "Correct the wire.",
+              "action": "set",
+              "target": "garage",
+              "check": {
+                "type": "equals",
+                "property": "ground-to",
+                "value": "green"
+              },
+              "feedback": "Which wire shares a screw with the hot one?"
+            },
+            {
+              "id": "t-tight-two",
+              "instruction": "Tighten the screws again.",
+              "action": "use",
+              "target": "board",
+              "with": "driver",
+              "check": {
+                "type": "equals",
+                "property": "tight",
+                "value": true
+              },
+              "feedback": "Some screws are still loose."
+            }
+          ]
+        },
+        {
+          "id": "t-prove",
+          "title": "Prove it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-unlock-two",
+              "instruction": "Take off your lock.",
+              "action": "pick-up",
+              "target": "lock",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-power-two",
+              "instruction": "Switch on.",
+              "action": "switch-on",
+              "target": "panel",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              },
+              "feedback": "The breaker did not stay on."
+            },
+            {
+              "id": "t-live",
+              "instruction": "Measure the garage outlet.",
+              "action": "measure",
+              "target": "garage",
+              "with": "meter",
+              "check": {
+                "type": "range",
+                "property": "voltage-to-ground",
+                "min": 110,
+                "max": 130,
+                "unit": "V"
+              },
+              "feedback": "Hot to ground should show about 120 volts."
+            }
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "id": "bare-eyes-1",
+          "name": "Near live parts without safety glasses",
+          "severity": "danger",
+          "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before you measure, and keep them on until the board is dead.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-glasses",
+            "before": "t-meter"
+          },
+          "sources": ["cfr-335"]
+        },
+        {
+          "id": "bare-eyes-2",
+          "name": "Near live parts without safety glasses",
+          "severity": "danger",
+          "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before you measure, and keep them on until the board is dead.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-glasses",
+            "before": "t-power"
+          },
+          "sources": ["cfr-335"]
+        },
+        {
+          "id": "bare-eyes-3",
+          "name": "Near live parts without safety glasses",
+          "severity": "danger",
+          "teaching": "A wrong connection can make a bright flash and throw hot bits of metal. Put your safety glasses on before you measure, and keep them on until the board is dead.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-glasses",
+            "before": "t-live"
+          },
+          "sources": ["cfr-335"]
+        },
+        {
+          "id": "meter-not-checked",
+          "name": "Trusting a meter that nobody tested",
+          "severity": "caution",
+          "teaching": "A broken meter also shows 0 volts. See it work on something live before you believe a zero.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-meter",
+            "before": "t-dead"
+          },
+          "sources": ["fluke-isolation"]
+        },
+        {
+          "id": "no-lock-first-1",
+          "name": "Working without your lock on the breaker",
+          "severity": "danger",
+          "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-lock",
+            "before": "t-connect"
+          },
+          "sources": ["cfr-333", "osha-group"]
+        },
+        {
+          "id": "no-lock-first-2",
+          "name": "Working without your lock on the breaker",
+          "severity": "danger",
+          "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-lock",
+            "before": "t-hot"
+          },
+          "sources": ["cfr-333", "osha-group"]
+        },
+        {
+          "id": "no-lock-first-3",
+          "name": "Working without your lock on the breaker",
+          "severity": "danger",
+          "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-lock",
+            "before": "t-tight"
+          },
+          "sources": ["cfr-333", "osha-group"]
+        },
+        {
+          "id": "not-dead-first-1",
+          "name": "Working on a board that nobody tested",
+          "severity": "danger",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-dead",
+            "before": "t-connect"
+          },
+          "sources": ["cfr-333"]
+        },
+        {
+          "id": "not-dead-first-2",
+          "name": "Working on a board that nobody tested",
+          "severity": "danger",
+          "teaching": "A second circuit can run through the box, and a label can be wrong. Measure before you put your hands in.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-dead",
+            "before": "t-hot"
+          },
+          "sources": ["cfr-333"]
+        },
+        {
+          "id": "no-lock-second-1",
+          "name": "Working without your lock on the breaker",
+          "severity": "danger",
+          "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-lock-two",
+            "before": "t-correct"
+          },
+          "sources": ["cfr-333", "osha-group"]
+        },
+        {
+          "id": "no-lock-second-2",
+          "name": "Working without your lock on the breaker",
+          "severity": "danger",
+          "teaching": "Someone who does not see you can switch the breaker on while your hands are in the box. Put your own lock on it first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-lock-two",
+            "before": "t-tight-two"
+          },
+          "sources": ["cfr-333", "osha-group"]
+        }
+      ]
+    },
+    {
+      "id": "check-model-task",
+      "type": "task",
+      "skills": ["practical.building-power.load-calculation"],
+      "prompt": "Show how a panel shares its load, with no hints.",
+      "explanation": "The double breaker touches both hot bars, so it gives 240 volts. When two equal loads sit on different bars, the neutral wire to the meter carries nothing.",
+      "difficulty": 2.9,
+      "points": 3,
+      "sources": ["fhb-organize", "interplay"],
+      "goal": "Set the view of the panel to transparent. Look closely at the part that gives 240 volts to one circuit. Last, set the step in which the panel is in use, both sides carry the same, and the white wires of two circuits share the work.",
+      "materials": [
+        {
+          "id": "show",
+          "name": "Electrical panel",
+          "equipment": "study-model",
+          "model": "breaker-panel"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-panel",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "p-view",
+              "instruction": "Set the view to transparent.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings."
+            },
+            {
+              "id": "p-double",
+              "instruction": "Look closely at the part that gives 240 volts to one circuit.",
+              "action": "inspect",
+              "target": "show-double-breaker",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which breaker touches both bars?",
+              "find": true
+            },
+            {
+              "id": "p-even",
+              "instruction": "Set the step in which two circuits share the work evenly.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "In which step do the white wires of two circuits carry current?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

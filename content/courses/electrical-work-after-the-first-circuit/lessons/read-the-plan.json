@@ -1,0 +1,288 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-the-plan",
+  "title": "Read the plan",
+  "summary": "Find out from a drawing what goes where, and which circuit feeds it.",
+  "skills": ["practical.building-power.electrical-plan"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two days lost",
+      "body": "Sam gets a drawing and starts at once. He sees a circle with two lines and puts in an outlet for 120 volts. Two days later, the baker comes with a mixer for 240 volts. The circle on this drawing had one more line. Where should Sam have looked first?"
+    },
+    {
+      "id": "legend-read",
+      "type": "image",
+      "title": "Legend first",
+      "image": {
+        "src": "media/legend.svg",
+        "alt": "Legend. Circle with two lines: 120-volt outlet. Circle with S: table saw, 240 V. Blue line: on the same circuit. Blue arrow: goes back to the panel."
+      },
+      "body": "Read a set of drawings in this order:\n\n1. **The notes.** They hold rules for the whole job, such as the kind of wire and the height of the outlets.\n2. **The legend.** It says what each sign means. Offices use different signs, so only the legend of *this* set counts.\n3. **The one-line diagram.** It shows how the power gets to each panel.\n4. **The plan.** It shows where things go.\n5. **The panel schedule.** It lists each circuit.",
+      "sources": ["drawer"]
+    },
+    {
+      "id": "plan-read",
+      "type": "image",
+      "title": "Follow the arrow home",
+      "image": {
+        "src": "media/plan.svg",
+        "alt": "Plan of a workshop. Two outlets on circuit 5 with an arrow marked LP-5. Two outlets on circuit 7, arrow LP-7. A round sign with S and 2/4 at the right."
+      },
+      "body": "This is a small workshop. A blue line joins things on the same circuit. The arrow is called a **home run**. It says: from here, the wires go back to the panel. *LP-5* means panel LP, circuit 5.\n\nThe number beside a sign is its circuit. The saw has two numbers, 2/4. So it uses two places in the panel, and gets 240 volts.\n\nThe lines do not show the real way of the pipe. They only show what belongs together. The electrician chooses the way.",
+      "sources": ["drawer", "interplay"]
+    },
+    {
+      "id": "one-line",
+      "type": "image",
+      "title": "The way of the power",
+      "image": {
+        "src": "media/oneline.svg",
+        "alt": "One-line diagram. Meter, 200 amps, to main panel MP. A 60-amp breaker in MP feeds the shop panel LP with 3 wires and ground. LP feeds saw, dust fan and outlets."
+      },
+      "body": "A one-line diagram draws a whole feeder as one single line. Read it from the meter down. Here, the shop panel LP hangs on a 60 A breaker in the main panel MP. So to make *all* of LP dead, you lock this breaker in MP.",
+      "sources": ["drawer"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You have to change the left outlet at the bottom of the plan. Which breaker do you lock?",
+      "work": [
+        "The outlet has the number 5.",
+        "The arrow of its line says LP-5. So look for panel LP, not MP.",
+        "In LP, odd numbers are on the left: 1, 3, 5. It is the third one from the top."
+      ],
+      "answer": "Lock breaker 5 in panel LP. Then test the outlet, because a drawing can be wrong.",
+      "sources": ["drawer", "se-number", "cfr-333"]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Read the signs",
+      "item": {
+        "id": "two-numbers",
+        "type": "choice",
+        "skills": ["practical.building-power.electrical-plan"],
+        "prompt": "The saw is marked 2/4. What does this tell you?",
+        "image": {
+          "src": "media/plan.svg",
+          "alt": "Plan of a workshop. Two outlets on circuit 5 with an arrow marked LP-5. Two outlets on circuit 7, arrow LP-7. A round sign with S and 2/4 at the right."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "It uses circuit 2 today and circuit 4 later.",
+            "feedback": "Both are in use at the same time."
+          },
+          {
+            "id": "b",
+            "text": "Its plug fits two kinds of outlets.",
+            "feedback": "The numbers are places in the panel."
+          },
+          {
+            "id": "c",
+            "text": "It gets 240 volts from two places in the panel."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How does a panel make 240 volts?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Places 2 and 4 lie one above the other, on different bars. Between them, there are 240 volts.",
+        "difficulty": 2.9,
+        "sources": ["drawer", "interplay"]
+      },
+      "others": [
+        {
+          "id": "count-outlets",
+          "type": "numeric",
+          "skills": ["practical.building-power.electrical-plan"],
+          "prompt": "How many outlets does circuit 7 feed on this plan?",
+          "image": {
+            "src": "media/plan.svg",
+            "alt": "Plan of a workshop. Two outlets on circuit 5 with an arrow marked LP-5. Two outlets on circuit 7, arrow LP-7. A round sign with S and 2/4 at the right."
+          },
+          "answer": 2,
+          "unit": "outlets",
+          "hints": [
+            {
+              "text": "Look at the numbers beside the signs.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two circles have a 7, and one blue line joins them.",
+          "difficulty": 2.4,
+          "sources": ["drawer"],
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "Two of them belong to circuit 5."
+            },
+            {
+              "answer": 1,
+              "feedback": "Look at both ends of the line."
+            }
+          ]
+        },
+        {
+          "id": "line-way",
+          "type": "choice",
+          "skills": ["practical.building-power.electrical-plan"],
+          "prompt": "A new helper wants to run the pipe in a curve, “because the blue line has a curve”. What do you say?",
+          "image": {
+            "src": "media/plan.svg",
+            "alt": "Plan of a workshop. Two outlets on circuit 5 with an arrow marked LP-5. Two outlets on circuit 7, arrow LP-7. A round sign with S and 2/4 at the right."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "“The line only shows what belongs together.”"
+            },
+            {
+              "id": "b",
+              "text": "“Right. The drawing has to be followed.”",
+              "feedback": "The curve is not the way of the pipe."
+            },
+            {
+              "id": "c",
+              "text": "“No, the pipe has to run on the floor.”",
+              "feedback": "The plan does not say this."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the job of this line?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The curves keep the lines apart on paper. Where the pipe runs, the crew decides, within the notes and the code.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "try-one-line",
+      "type": "check",
+      "title": "Follow the power",
+      "item": {
+        "id": "strap-lp",
+        "type": "choice",
+        "skills": ["practical.building-power.electrical-plan"],
+        "prompt": "You open panel LP for the first time. Neutral bar and ground bar are tied with a strap. What do you do?",
+        "image": {
+          "src": "media/oneline.svg",
+          "alt": "One-line diagram. Meter, 200 amps, to main panel MP. A 60-amp breaker in MP feeds the shop panel LP with 3 wires and ground. LP feeds saw, dust fan and outlets."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Leave it, because each panel needs such a strap to be safe.",
+            "feedback": "Only the first one does."
+          },
+          {
+            "id": "b",
+            "text": "Tell the electrician in charge. It has to come out."
+          },
+          {
+            "id": "c",
+            "text": "Put a second one beside it, to be safe.",
+            "feedback": "This makes it worse."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is LP the first panel after the meter?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "LP hangs on MP, so it is a second panel. Here, neutral and ground have to stay apart.",
+        "difficulty": 2.9,
+        "sources": ["fhb-ground"]
+      },
+      "others": [
+        {
+          "id": "lp-dead",
+          "type": "choice",
+          "skills": ["practical.building-power.electrical-plan"],
+          "prompt": "All of panel LP has to be dead. Which breaker do you lock?",
+          "image": {
+            "src": "media/oneline.svg",
+            "alt": "One-line diagram. Meter, 200 amps, to main panel MP. A 60-amp breaker in MP feeds the shop panel LP with 3 wires and ground. LP feeds saw, dust fan and outlets."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "the 60 A breaker in MP"
+            },
+            {
+              "id": "b",
+              "text": "breaker 1 in LP",
+              "feedback": "It cuts off one circuit only."
+            },
+            {
+              "id": "c",
+              "text": "the saw’s breaker in LP",
+              "feedback": "The bars of LP would still be live."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does the power for LP come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The feeder of LP starts at the 60 A breaker in MP. Lock it there, and test in LP.",
+          "difficulty": 2.4,
+          "sources": ["drawer", "cfr-333"]
+        },
+        {
+          "id": "notes-first",
+          "type": "choice",
+          "skills": ["practical.building-power.electrical-plan"],
+          "prompt": "On the plan, an outlet has no height. The legend says nothing about it. Where do you look next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in the panel schedule of LP",
+              "feedback": "It lists loads and breakers."
+            },
+            {
+              "id": "b",
+              "text": "in the one-line diagram",
+              "feedback": "It shows how the power runs."
+            },
+            {
+              "id": "c",
+              "text": "in the general notes"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where are the rules for the whole job?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Rules for the whole job, such as the height of outlets, stand in the notes.",
+          "difficulty": 3.4,
+          "sources": ["drawer"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "One sheet is left: the list of circuits. Use it in “The panel schedule”."
+    }
+  ]
+}

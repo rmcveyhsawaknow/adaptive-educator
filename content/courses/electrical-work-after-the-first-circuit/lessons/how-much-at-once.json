@@ -1,0 +1,315 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-much-at-once",
+  "title": "How much at once?",
+  "summary": "Work out the load of a home, and choose its service and its wires.",
+  "skills": ["practical.building-power.load-calculation"],
+  "modalities": ["read", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-dryer",
+        "type": "choice",
+        "skills": ["practical.building-power.load-calculation"],
+        "prompt": "A heater runs on 240 volts, with no part for 120 volts. How much of its 19 A does the neutral carry?",
+        "options": [
+          {
+            "id": "a",
+            "text": "9.5 A",
+            "feedback": "It does not share in half."
+          },
+          {
+            "id": "b",
+            "text": "19 A",
+            "feedback": "It comes back on the other hot wire."
+          },
+          {
+            "id": "c",
+            "text": "0 A"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which two wires does it use?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With 240 volts, the current goes out on one hot wire and back on the other.",
+        "difficulty": 2.4,
+        "sources": ["fhb-organize"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Never all at once",
+      "body": "Add up all the things in a home, and you may get 200 amps. But nobody bakes, washes, dries, cools and showers at the same second. So how large does the service have to be?"
+    },
+    {
+      "id": "volt-amps",
+      "type": "text",
+      "title": "Volts times amps",
+      "body": "A load is counted in **volt-amperes**, or VA: volts times amps. For a heater, one VA is one watt. A motor needs more VA than watts, because its current and its voltage are not in step.",
+      "sources": ["maricopa"]
+    },
+    {
+      "id": "method",
+      "type": "text",
+      "title": "Six steps",
+      "body": "Cities have a worksheet for this. The most common way is called the *optional method*. In the 2023 edition of the NEC, it goes like this:\n\n1. **Lights and outlets:** 3 VA for each square foot of living space.\n2. **Kitchen and laundry:** 1,500 VA for each of two or more kitchen circuits, and 1,500 VA for the laundry.\n3. **Fixed things:** range, dryer, water heater, dishwasher, as their labels say.\n4. Add 1 to 3. Take the first 10,000 VA in full, and **40%** of the rest.\n5. Add heating *or* cooling, whichever is larger, in full.\n6. Divide by 240 volts.",
+      "sources": ["morgan-hill", "maricopa"]
+    },
+    {
+      "id": "edition",
+      "type": "text",
+      "title": "The numbers can change",
+      "body": "The 2026 edition changed two of these numbers. Now it is 2 VA for each square foot, and the first 8,000 VA in full. Homes have better lamps today.\n\nSo ask first: *which edition counts here?* In this course, we use 3 VA and 10,000 VA, unless a task says something else.",
+      "sources": ["ecm-2026", "kopperfield"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A home has 1,800 square feet, two kitchen circuits and a laundry. Its range needs 10,000 VA, the dryer 5,000, the water heater 4,500 and the dishwasher 1,200. The air conditioner needs 5,000 VA. How large is the load?",
+      "work": [
+        "Lights: 1,800 × 3 = 5,400 VA. Kitchen and laundry: 3 × 1,500 = 4,500 VA.",
+        "Fixed: 10,000 + 5,000 + 4,500 + 1,200 = 20,700 VA. Together: 30,600 VA.",
+        "10,000 + 40% of 20,600 = 10,000 + 8,240 = 18,240 VA.",
+        "With the air conditioner: 23,240 VA. ÷ 240 V = 96.8 A."
+      ],
+      "answer": "The home needs about 97 amps. A service of 100 amps is just enough, with little left for later.",
+      "sources": ["morgan-hill", "maricopa"]
+    },
+    {
+      "id": "wires",
+      "type": "image",
+      "title": "Copper or aluminum",
+      "image": {
+        "src": "media/sizes.svg",
+        "alt": "Wire size (AWG) for a home. 100 A: copper 4, aluminum 2. 125 A: 2, 1/0. 150 A: 1, 2/0. 200 A: 2/0, 4/0."
+      },
+      "body": "Now choose the wire. This table is only for wires that carry the *whole* load of one home. A smaller number means a thicker wire, and 2/0 (say “two aught”) is thicker than 1.\n\nAluminum is lighter and cheaper than copper, but it needs a thicker wire for the same current. Hot places and long pipes full of wires can ask for more.",
+      "sources": ["elliott"]
+    },
+    {
+      "id": "try-load",
+      "type": "check",
+      "title": "Work out the load",
+      "item": {
+        "id": "load-rest",
+        "type": "numeric",
+        "skills": ["practical.building-power.load-calculation"],
+        "prompt": "Lights, kitchen, laundry and fixed things add up to 34,000 VA. How much counts, before heating and cooling, in VA?",
+        "answer": 19600,
+        "unit": "VA",
+        "hints": [
+          {
+            "text": "Only the part above 10,000 is cut.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10,000 + 40% of 24,000 = 10,000 + 9,600 = 19,600 VA.",
+        "difficulty": 2.9,
+        "sources": ["morgan-hill"],
+        "mistakes": [
+          {
+            "answer": 13600,
+            "feedback": "The first 10,000 VA count in full."
+          },
+          {
+            "answer": 24400,
+            "feedback": "You used 60%. Take 40% of the rest."
+          },
+          {
+            "answer": 9600,
+            "feedback": "Add the first 10,000 again."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "small-home",
+          "type": "numeric",
+          "skills": ["practical.building-power.load-calculation"],
+          "prompt": "A home has 1,200 square feet, two kitchen circuits and one laundry circuit. How much do steps 1 and 2 add up to, in VA?",
+          "answer": 8100,
+          "unit": "VA",
+          "hints": [
+            {
+              "text": "How many circuits have 1,500 VA?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,200 × 3 = 3,600. 3 × 1,500 = 4,500. Together 8,100 VA.",
+          "difficulty": 2.4,
+          "sources": ["morgan-hill"],
+          "mistakes": [
+            {
+              "answer": 5100,
+              "feedback": "Count both kitchen circuits and the laundry."
+            },
+            {
+              "answer": 6600,
+              "feedback": "The laundry counts as well."
+            },
+            {
+              "answer": 3600,
+              "feedback": "This is only the lights and outlets."
+            }
+          ]
+        },
+        {
+          "id": "all-steps",
+          "type": "numeric",
+          "skills": ["practical.building-power.load-calculation"],
+          "prompt": "Steps 1 to 3 add up to 40,000 VA. The heat pump needs 8,000 VA for heating and 6,000 VA for cooling. How large is the load, in amps?",
+          "answer": 125,
+          "unit": "A",
+          "hints": [
+            {
+              "text": "Heating and cooling never run together.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10,000 + 12,000 = 22,000. Plus 8,000 for heating, the larger one: 30,000. ÷ 240 = 125 A.",
+          "difficulty": 3.4,
+          "sources": ["morgan-hill", "maricopa"],
+          "mistakes": [
+            {
+              "answer": 150,
+              "feedback": "Take heating or cooling, not both."
+            },
+            {
+              "answer": 116.7,
+              "feedback": "Take the larger one of the two."
+            },
+            {
+              "answer": 250,
+              "feedback": "Divide by 240 volts, not by 120."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-wire",
+      "type": "check",
+      "title": "Choose the wire",
+      "item": {
+        "id": "wire-138",
+        "type": "choice",
+        "skills": ["practical.building-power.load-calculation"],
+        "prompt": "The load of a home is 138 A. It gets a service of 150 A, with aluminum wires. Which size is right?",
+        "image": {
+          "src": "media/sizes.svg",
+          "alt": "Wire size (AWG) for a home. 100 A: copper 4, aluminum 2. 125 A: 2, 1/0. 150 A: 1, 2/0. 200 A: 2/0, 4/0."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "1",
+            "feedback": "This is copper for 150 A."
+          },
+          {
+            "id": "b",
+            "text": "1/0",
+            "feedback": "This is good for 125 A only."
+          },
+          {
+            "id": "c",
+            "text": "2/0"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Find the row for 150 A.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In the row for 150 A, aluminum is 2/0.",
+        "difficulty": 2.9,
+        "sources": ["elliott"]
+      },
+      "others": [
+        {
+          "id": "subpanel-trap",
+          "type": "choice",
+          "skills": ["practical.building-power.load-calculation"],
+          "prompt": "A crew wants to feed a shop with 100 A, and takes copper 4 from this table. Why does the inspector stop them?",
+          "image": {
+            "src": "media/sizes.svg",
+            "alt": "Wire size (AWG) for a home. 100 A: copper 4, aluminum 2. 125 A: 2, 1/0. 150 A: 1, 2/0. 200 A: 2/0, 4/0."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Copper is not allowed for a shop.",
+              "feedback": "The metal is not the problem."
+            },
+            {
+              "id": "b",
+              "text": "The table is for the whole load of a home."
+            },
+            {
+              "id": "c",
+              "text": "The table is for aluminum only.",
+              "feedback": "It has both."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the text above the table say?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A home never uses everything at once, so its wires may be a little thinner. A shop can run at full load for hours. It needs another table.",
+          "difficulty": 3.4,
+          "sources": ["elliott"]
+        },
+        {
+          "id": "new-edition",
+          "type": "choice",
+          "skills": ["practical.building-power.load-calculation"],
+          "prompt": "A city changes from the 2023 to the 2026 edition. What happens to the load of a home with 2,500 square feet?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It grows, because there are more devices.",
+              "feedback": "Compare 3 VA and 2 VA."
+            },
+            {
+              "id": "b",
+              "text": "It stays the same, because nothing in the home has changed.",
+              "feedback": "The way of counting has changed."
+            },
+            {
+              "id": "c",
+              "text": "It gets smaller, because each square foot counts less."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Work out step 1 in both ways.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Step 1 drops from 7,500 to 5,000 VA. The home is the same, but the rule for counting is new.",
+          "difficulty": 3.4,
+          "sources": ["ecm-2026", "kopperfield"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now the wires are thick enough. Next, in “Four kinds of trouble”, you choose what protects them, and the people."
+    }
+  ]
+}

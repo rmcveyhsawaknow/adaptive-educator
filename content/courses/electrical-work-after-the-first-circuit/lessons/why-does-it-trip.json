@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "why-does-it-trip",
+  "title": "Why does it trip?",
+  "summary": "Find the fault behind a breaker that will not stay on, with the power off.",
+  "skills": ["practical.building-power.fault-protection"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-gfci",
+        "type": "choice",
+        "skills": ["practical.building-power.fault-protection"],
+        "prompt": "Current leaks from a pump into wet ground: 0.02 A. Which device cuts the power?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a GFCI"
+          },
+          {
+            "id": "b",
+            "text": "a breaker for 15 A",
+            "feedback": "0.02 A is far too little for it."
+          },
+          {
+            "id": "c",
+            "text": "an AFCI without other parts",
+            "feedback": "It looks for sparks."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How small is 0.02 A?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A GFCI trips at about 0.005 A. The others do not notice so little.",
+        "difficulty": 2.4,
+        "sources": ["osha-gfci"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three times is not a test",
+      "body": "A breaker trips. A man pushes it back on. It trips. He pushes it again, and holds it with his thumb. What is the breaker trying to tell him?"
+    },
+    {
+      "id": "listen",
+      "type": "text",
+      "title": "Listen to the breaker",
+      "body": "*When* it trips is your first clue:\n\n- **At once**, even with everything unplugged: a short circuit or a ground fault in the wires.\n- **At once, when one thing is switched on:** the fault is in that thing.\n- **After some minutes:** too much load.\n\nYou may switch a breaker on again *once*, after everything on it is off. If it trips again, leave it off. Never put in a larger breaker to make it stop. Then the wire would burn before the breaker trips.",
+      "sources": ["uw-reset", "digikey"]
+    },
+    {
+      "id": "dead-first",
+      "type": "text",
+      "title": "Dead, and proven",
+      "body": "Before a hand goes into a box:\n\n1. Switch off, and put your own lock and tag on it.\n2. Test your meter on something live.\n3. Test the box: hot to neutral, hot to ground, neutral to ground. All have to show 0.\n4. Test your meter again.\n\nIn 1990, two electricians looked for a ground fault that kept tripping a breaker in a hotel. The main breaker was off, and the covers were open. For a reason that nobody knows, one of them switched the main back on. He touched a live bar and died. *A lock and a test before the work* could have saved him.",
+      "sources": ["cfr-333", "fluke-isolation", "osha-group", "niosh"]
+    },
+    {
+      "id": "halves",
+      "type": "text",
+      "title": "Half, and half again",
+      "body": "Then cut the problem in half. Take the wires apart in the middle of the circuit. Is the fault in the first half, or in the second one? Prove it with the meter: with the power off, set it to ohms. A good wire pair with nothing on it shows no path at all. Close to 0 ohms means that two wires touch.\n\nEach cut leaves half as much to search. With 8 boxes, 3 cuts are enough."
+    },
+    {
+      "id": "second-panel",
+      "type": "text",
+      "title": "Tied together only once",
+      "body": "One fault hides well: the strap between neutral and ground. In the main panel, it has to be there. In a **second panel**, it must not be. If neutral and ground meet twice, the bare wires carry current all day. Then metal boxes and pipes can become live when a neutral opens. So in a second panel, keep the two bars apart.",
+      "sources": ["fhb-ground"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A circuit has 8 outlets in a row. The breaker trips at once, even with nothing plugged in. How do you find the bad box?",
+      "work": [
+        "Off, lock, test. Open box 4, and take the wires to box 5 apart.",
+        "Ohms toward box 5: no path. So boxes 5 to 8 are fine. The fault is in 1 to 4.",
+        "Next cut after box 2, then after box 1 or 3."
+      ],
+      "answer": "After 3 cuts, one box is left. Fix it, close everything, and only then switch on.",
+      "sources": ["cfr-333"]
+    },
+    {
+      "id": "try-when",
+      "type": "check",
+      "title": "When does it trip?",
+      "item": {
+        "id": "bigger-breaker",
+        "type": "choice",
+        "skills": ["practical.building-power.fault-protection"],
+        "prompt": "The wires are made for 20 A. The owner asks for a 30 A breaker, “so that it stops tripping”. What would happen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The wires would carry 30 A safely.",
+            "feedback": "They are made for 20."
+          },
+          {
+            "id": "b",
+            "text": "Nothing would change at all.",
+            "feedback": "It would trip later."
+          },
+          {
+            "id": "c",
+            "text": "The wires could overheat before it trips."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the breaker protect?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The breaker protects the wire. If it is larger than the wire, nothing protects the wire.",
+        "difficulty": 2.9,
+        "sources": ["digikey", "uw-reset"]
+      },
+      "others": [
+        {
+          "id": "ten-minutes",
+          "type": "choice",
+          "skills": ["practical.building-power.fault-protection"],
+          "prompt": "In an office, a 20 A breaker trips each morning after ten minutes. Two heaters and a coffee machine run. What fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a short circuit in the wall",
+              "feedback": "Then it would trip at once."
+            },
+            {
+              "id": "b",
+              "text": "an overload"
+            },
+            {
+              "id": "c",
+              "text": "a loose neutral bar",
+              "feedback": "This does not trip a breaker."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "At once, or after a while?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Too much current for some minutes: the heat trips it. Some of the load has to move to another circuit.",
+          "difficulty": 2.4,
+          "sources": ["digikey"]
+        },
+        {
+          "id": "cuts",
+          "type": "numeric",
+          "skills": ["practical.building-power.fault-protection"],
+          "prompt": "A row of 16 boxes has one fault. Each cut leaves half. How many cuts do you need at most to find the box?",
+          "answer": 4,
+          "unit": "cuts",
+          "hints": [
+            {
+              "text": "Halve 16 until one is left.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "16, 8, 4, 2, 1. Four cuts.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "After the first cut, 8 boxes are left. Go on."
+            },
+            {
+              "answer": 16,
+              "feedback": "This is one after the other. Halving is faster."
+            },
+            {
+              "answer": 5,
+              "feedback": "Count the cuts, not the numbers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Dead first",
+      "item": {
+        "id": "order-dead",
+        "type": "order",
+        "skills": ["practical.building-power.fault-protection"],
+        "prompt": "You want to open a box of a circuit that trips. Put the steps in order.",
+        "entries": [
+          {
+            "id": "off",
+            "text": "Switch the breaker off."
+          },
+          {
+            "id": "lock",
+            "text": "Put your own lock and tag on it."
+          },
+          {
+            "id": "meter",
+            "text": "Test the meter on something live."
+          },
+          {
+            "id": "box",
+            "text": "Test the box, all three pairs."
+          },
+          {
+            "id": "again",
+            "text": "Test the meter once more."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What has to be true before you can believe a zero?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First cut off, then keep it off, then prove it. The second test of the meter shows that the zero was true.",
+        "difficulty": 2.9,
+        "sources": ["cfr-333", "fluke-isolation", "osha-group"]
+      },
+      "others": [
+        {
+          "id": "strap-two",
+          "type": "choice",
+          "skills": ["practical.building-power.fault-protection"],
+          "prompt": "A clamp meter shows 3 A in the bare wire that feeds a second panel. Nothing trips. What do you look for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a place where neutral and ground are tied together"
+            },
+            {
+              "id": "b",
+              "text": "a hot wire that touches metal",
+              "feedback": "Then the breaker would trip."
+            },
+            {
+              "id": "c",
+              "text": "a bare wire that is too thin",
+              "feedback": "It should carry nothing at all."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When does a bare wire carry current?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Part of the neutral current takes the bare wire. The strap in the second panel has to come out.",
+          "difficulty": 2.4,
+          "sources": ["fhb-ground"]
+        },
+        {
+          "id": "hotel",
+          "type": "choice",
+          "skills": ["practical.building-power.fault-protection"],
+          "prompt": "What would have protected the electrician in the hotel best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "thicker rubber shoes, a helmet and safety glasses",
+              "feedback": "He touched a live bar with his body."
+            },
+            {
+              "id": "b",
+              "text": "a lock on the main breaker, and a test before the work"
+            },
+            {
+              "id": "c",
+              "text": "a second person who watches the panel",
+              "feedback": "There was one. He turned around for a moment."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would have kept the bar dead?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Nobody could have switched it on without thinking, not even he himself. And a test shows whether a bar is live.",
+          "difficulty": 3.4,
+          "sources": ["niosh", "cfr-333"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "So far, you knew where the wires run. On a large job, a drawing tells you. Read it in “Read the plan”."
+    }
+  ]
+}

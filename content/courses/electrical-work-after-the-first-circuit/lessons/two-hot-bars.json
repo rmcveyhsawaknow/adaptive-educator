@@ -1,0 +1,251 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-hot-bars",
+  "title": "Two hot bars",
+  "summary": "See where the power comes in, and why each side of a panel gets its share.",
+  "skills": ["practical.building-power.load-calculation"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Bright here, dim there",
+      "body": "The lights in the kitchen get brighter when the heater starts, and those in the hall get dim. “Bad lamps,” says the owner. Kaya, an apprentice in her second year, thinks of one single wire instead. Which one?"
+    },
+    {
+      "id": "simulation",
+      "type": "text",
+      "title": "Before you start",
+      "body": "This course prepares you for an apprenticeship or a technical program. It does not give you a license. This simulation teaches ideas, steps and safety. It does not replace hands-on training with a qualified teacher.\n\n**Never open a real panel by yourself.** Most states ask for a license for this work. Apprentices do it under a licensed electrician.\n\nThe rules here come from the National Electrical Code, or NEC. Each state or city chooses which edition counts, and can add rules of its own.",
+      "sources": ["bls", "ecm-2026"]
+    },
+    {
+      "id": "look-live",
+      "type": "scene",
+      "title": "Two bars that take turns",
+      "cue": "show",
+      "target": "breaker-panel",
+      "model": "breaker-panel",
+      "view": "cutaway",
+      "step": "live",
+      "body": "Three thick wires come from the meter: two hot ones and a neutral. Each hot wire feeds one bare metal bar. Between a hot bar and the neutral, there are 120 volts. Between the two hot bars, there are 240. The tongues of the bars take turns, row by row.",
+      "sources": ["fhb-panel", "fhb-organize"]
+    },
+    {
+      "id": "main-off",
+      "type": "scene",
+      "title": "Off is not dead",
+      "cue": "show",
+      "target": "breaker-panel",
+      "model": "breaker-panel",
+      "view": "cutaway",
+      "step": "main-off",
+      "body": "Now look at the main breaker when it is off. The bars are dead, but the lugs and the wires from the meter **stay live**. In a home like this, only the power company can cut them off. So “I turned off the main” does not mean that the panel is safe.",
+      "sources": ["fhb-panel", "iaei-basics"]
+    },
+    {
+      "id": "neutral",
+      "type": "image",
+      "title": "What the neutral carries",
+      "image": {
+        "src": "media/sides.svg",
+        "alt": "Two hot sides of a panel. Side one carries 30 amps, and side two carries 18 amps. Both come back to the neutral. The current in the neutral is unknown."
+      },
+      "body": "The two sides work against each other. When one pushes, the other pulls. So the neutral wire carries only the **difference** between them:\n\n*30 A − 18 A = 12 A*\n\nWith 240 volts, the current goes out on one hot wire and comes back on the other. It does not use the neutral at all.",
+      "sources": ["fhb-organize"]
+    },
+    {
+      "id": "open",
+      "type": "text",
+      "title": "When the neutral is loose",
+      "body": "What if the neutral wire from the meter comes loose? Then the two sides are in one line, with 240 volts over both. The side with *little* load gets too much voltage, and the other one too little. Lamps get bright on one side and dim on the other. This can destroy devices and start a fire. It is a reason to call the power company at once."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Side one: a toaster with 10 A and a heater with 12 A, both 120 V. Side two: a kettle with 12 A at 120 V. A dryer takes 20 A at 240 V. What do the three wires from the meter carry?",
+      "work": [
+        "Side one: 10 + 12 + 20 = 42 A.",
+        "Side two: 12 + 20 = 32 A.",
+        "Neutral: 22 − 12 = 10 A. The dryer here uses 240 V only, so it does not count."
+      ],
+      "answer": "The hot wires carry 42 A and 32 A, and the neutral carries 10 A.",
+      "sources": ["fhb-organize"]
+    },
+    {
+      "id": "try-neutral",
+      "type": "check",
+      "title": "Share the load",
+      "item": {
+        "id": "which-slot",
+        "type": "choice",
+        "skills": ["practical.building-power.load-calculation"],
+        "prompt": "A new double breaker for a water heater needs 240 volts. There are free places in rows 3 and 4 on the left, and in row 5 on the right. Where does it go?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in rows 3 and 4 on the left"
+          },
+          {
+            "id": "b",
+            "text": "in row 4 on the left and row 5 on the right",
+            "feedback": "A double breaker is one piece, and sits on one side."
+          },
+          {
+            "id": "c",
+            "text": "in row 5 on the right, with both wires on it",
+            "feedback": "One row touches one bar only."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which places touch both bars?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two rows, one above the other, touch both bars. So there are 240 volts between the two wires.",
+        "difficulty": 2.9,
+        "sources": ["fhb-organize", "interplay"]
+      },
+      "others": [
+        {
+          "id": "neutral-two",
+          "type": "numeric",
+          "skills": ["practical.building-power.load-calculation"],
+          "prompt": "Side one carries 26 A and side two carries 41 A, all at 120 volts. How much does the neutral carry, in amps?",
+          "answer": 15,
+          "unit": "A",
+          "hints": [
+            {
+              "text": "The two sides work against each other.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "41 − 26 = 15 A. Only the difference comes back on the neutral.",
+          "difficulty": 2.4,
+          "sources": ["fhb-organize"],
+          "mistakes": [
+            {
+              "answer": 67,
+              "feedback": "The sides work against each other. Do not add them."
+            },
+            {
+              "answer": 33.5,
+              "feedback": "This is the middle. Find the difference."
+            }
+          ]
+        },
+        {
+          "id": "move-load",
+          "type": "choice",
+          "skills": ["practical.building-power.load-calculation"],
+          "prompt": "Side one carries 60 A, and side two carries 20 A. You may move one circuit with 15 A or one with 20 A from side one to side two. What is best for the neutral?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Move neither of them.",
+              "feedback": "The neutral carries 40 A now."
+            },
+            {
+              "id": "b",
+              "text": "Move the one with 15 A.",
+              "feedback": "45 and 35 still leaves 10 A."
+            },
+            {
+              "id": "c",
+              "text": "Move the one with 20 A."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Work out both sides after each move.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60 − 20 = 40, and 20 + 20 = 40. Both sides are equal, and the neutral carries nothing.",
+          "difficulty": 3.4,
+          "sources": ["fhb-organize"]
+        }
+      ]
+    },
+    {
+      "id": "try-off",
+      "type": "check",
+      "title": "Kaya’s wire",
+      "item": {
+        "id": "kaya-lamps",
+        "type": "choice",
+        "skills": ["practical.building-power.load-calculation"],
+        "prompt": "Kitchen lamps get bright when the heater in the hall starts. The lamps in the hall get dim. What does Kaya think of?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a breaker that is too large",
+            "feedback": "A breaker does not change the voltage."
+          },
+          {
+            "id": "b",
+            "text": "too many lamps in the kitchen",
+            "feedback": "Then these would not get brighter."
+          },
+          {
+            "id": "c",
+            "text": "a loose neutral wire"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which wire keeps both sides at 120 volts?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One side gets too much and the other too little. This is the sign of a neutral that has come loose. She calls for help at once.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "lugs-live",
+          "type": "choice",
+          "skills": ["practical.building-power.load-calculation"],
+          "prompt": "The main breaker is off. Which parts of this panel can still hurt you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "all bars, because they hold their charge",
+              "feedback": "Without the main breaker, they are cut off."
+            },
+            {
+              "id": "b",
+              "text": "the lugs and the wires from the meter"
+            },
+            {
+              "id": "c",
+              "text": "nothing at all, because the main cuts everything",
+              "feedback": "It cuts what comes *after* it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What comes before the main breaker?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The main breaker cuts off what comes after it. The lugs come before it.",
+          "difficulty": 2.4,
+          "sources": ["fhb-panel", "iaei-basics"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “How much at once?”, you find out how thick the wires from the meter have to be."
+    }
+  ]
+}

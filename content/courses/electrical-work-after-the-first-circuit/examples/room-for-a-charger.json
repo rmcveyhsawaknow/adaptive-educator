@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "room-for-a-charger",
+  "title": "Is there room for a car charger?",
+  "industry": "construction",
+  "skills": ["practical.building-power.load-calculation"],
+  "scenario": "A family with a 100 A service wants to charge a car at home. By the worksheet, the home needs 70 A today. The electrician has to say which charger fits, before they buy one.",
+  "input": {
+    "ask": "How strong is the charger?",
+    "options": [
+      {
+        "label": "16 A",
+        "result": 86,
+        "familiar": 100,
+        "says": "It fits, and a night is enough for most days."
+      },
+      {
+        "label": "24 A",
+        "result": 94,
+        "familiar": 100,
+        "says": "It fits, but hardly anything can come later."
+      },
+      {
+        "label": "32 A",
+        "result": 102,
+        "familiar": 100,
+        "says": "Just above the service. This is too much."
+      },
+      {
+        "label": "48 A",
+        "result": 118,
+        "familiar": 100,
+        "says": "Far too much. The service would have to grow first."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Load of the home",
+    "unit": "A",
+    "better": "less"
+  },
+  "method": {
+    "name": "Work out the load",
+    "about": "Add the charger to the load from the worksheet."
+  },
+  "familiar": {
+    "name": "Look for a free place",
+    "about": "There is a free place in the panel, so guess that the service is just full."
+  },
+  "leavesOut": [
+    "Some chargers share the power and slow down when the oven is on.",
+    "The city may use another edition of the code.",
+    "The power company has to agree as well."
+  ],
+  "numbers": "made-up"
+}
