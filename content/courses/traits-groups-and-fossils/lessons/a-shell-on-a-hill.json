@@ -1,0 +1,320 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-shell-on-a-hill",
+  "title": "A shell on a hill",
+  "summary": "Use fossils to find out what a place was like long ago.",
+  "skills": ["science.life.fossils-past"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-place",
+        "type": "choice",
+        "skills": ["science.life.traits-place"],
+        "prompt": "Two seeds have the same parents. One plant grows tall and one stays short. What can be the cause?",
+        "options": [
+          {
+            "id": "a",
+            "text": "One of them has other parents.",
+            "feedback": "They have the same parents."
+          },
+          {
+            "id": "b",
+            "text": "One of them got less light."
+          },
+          {
+            "id": "c",
+            "text": "One of them was planted by a child.",
+            "feedback": "It does not matter who plants a seed."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What was not the same for the two?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The environment can change how a plant grows.",
+        "difficulty": -1.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A strange find",
+      "body": "You walk up a dry hill. The sea is many miles away. Then you see a sea shell in the rock. How did it get here?"
+    },
+    {
+      "id": "sea",
+      "type": "scene",
+      "title": "Long, long ago",
+      "cue": "focus",
+      "target": "shell-in-rock",
+      "model": "shell-in-rock",
+      "view": "complete",
+      "step": "alive",
+      "body": "Let’s go back in time. This place was under the sea. Animals with hard shells swam here. They looked a bit like squid.",
+      "sources": ["nps-ammonite"]
+    },
+    {
+      "id": "mud",
+      "type": "scene",
+      "title": "Under the mud",
+      "cue": "focus",
+      "target": "shell-in-rock",
+      "model": "shell-in-rock",
+      "view": "cutaway",
+      "step": "buried",
+      "body": "An animal died and sank. Its soft parts rotted. But mud covered the hard shell. It was safe there.",
+      "sources": ["nhm-fossils"]
+    },
+    {
+      "id": "stone",
+      "type": "scene",
+      "title": "Mud turns to rock",
+      "cue": "focus",
+      "target": "shell-in-rock",
+      "model": "shell-in-rock",
+      "view": "cutaway",
+      "step": "stone",
+      "body": "More and more layers came on top. The mud turned to rock, and the shell turned to stone. Now it is a **fossil**. A fossil is what is left of something that lived long ago.",
+      "sources": ["nhm-fossils", "nps-stone", "nps-fossils"]
+    },
+    {
+      "id": "found",
+      "type": "scene",
+      "title": "Out in the open",
+      "cue": "focus",
+      "target": "shell-in-rock",
+      "model": "shell-in-rock",
+      "view": "complete",
+      "step": "found",
+      "body": "Much later, rain and a river wore the rock away. The fossil came out. So the shell did not go to the hill. The hill was the bottom of the sea once!",
+      "sources": ["nhm-fossils"]
+    },
+    {
+      "id": "layers",
+      "type": "text",
+      "title": "Read the layers",
+      "body": "The lowest layer is the oldest. Mud piles up from the bottom to the top. So a fossil in a low layer is older than one in a layer above it.",
+      "sources": ["usgs-layers"]
+    },
+    {
+      "id": "butte",
+      "type": "image",
+      "title": "Clues in Wyoming",
+      "image": {
+        "src": "media/lake-fossils.svg",
+        "alt": "Table of fossils and where each one lived. Fish: in a lake. Turtle: in or near water. Palm leaf: on warm land. Crocodile: in warm water."
+      },
+      "body": "Fossil Butte is in Wyoming. Today it is dry there, with grass and small bushes. But look at the fossils that people found.",
+      "sources": ["nps-butte", "nps-butte-life"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What was this place in Wyoming like 52 million years ago?",
+      "work": [
+        "Fish and turtles need water. So there was a lake.",
+        "Palms and crocodiles need warm air. So it was warm.",
+        "No one saw it. But the fossils fit together."
+      ],
+      "answer": "There was a warm lake with palms around it. The fossils are the evidence.",
+      "sources": ["nps-butte", "nps-butte-life"]
+    },
+    {
+      "id": "try-past",
+      "type": "check",
+      "title": "What was it like?",
+      "item": {
+        "id": "desert-fish",
+        "type": "choice",
+        "skills": ["science.life.fossils-past"],
+        "prompt": "People find many fossils of fish in a desert. What is the best explanation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The fish came over the sand.",
+            "feedback": "Fish can’t live out of water."
+          },
+          {
+            "id": "b",
+            "text": "Birds dropped all of them there.",
+            "feedback": "A bird may drop one fish, but not so many."
+          },
+          {
+            "id": "c",
+            "text": "Water covered this place once."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does a fish need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Fish live in water. So this place was a lake or a sea when they lived.",
+        "difficulty": -1.3,
+        "sources": ["nps-butte"]
+      },
+      "others": [
+        {
+          "id": "fossil-is",
+          "type": "choice",
+          "skills": ["science.life.fossils-past"],
+          "prompt": "What is a fossil?",
+          "options": [
+            {
+              "id": "a",
+              "text": "what is left of something that lived long ago"
+            },
+            {
+              "id": "b",
+              "text": "any old stone that has a nice shape or a pretty color",
+              "feedback": "A nice shape is not enough. It must come from something that was alive."
+            },
+            {
+              "id": "c",
+              "text": "an animal that is asleep in the rock",
+              "feedback": "It died a very long time ago."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Was it ever alive?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Shells, bones, leaves and even footprints can become fossils.",
+          "difficulty": -1.8,
+          "sources": ["nps-fossils"]
+        },
+        {
+          "id": "two-layers",
+          "type": "choice",
+          "skills": ["science.life.fossils-past"],
+          "prompt": "A cliff has a layer with ferns on top. Below it is a layer with sea shells. What happened here?",
+          "options": [
+            {
+              "id": "a",
+              "text": "First there was land, and then the sea came.",
+              "feedback": "Which layer is older, the upper or the lower one?"
+            },
+            {
+              "id": "b",
+              "text": "First there was a sea, and then there was land."
+            },
+            {
+              "id": "c",
+              "text": "Ferns grew in the sea.",
+              "feedback": "Ferns grow on land."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "The lowest layer is the oldest.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The lower layer is older. So the sea came first.",
+          "difficulty": -0.8,
+          "sources": ["usgs-layers"]
+        }
+      ]
+    },
+    {
+      "id": "try-clues",
+      "type": "check",
+      "title": "Fossils as clues",
+      "item": {
+        "id": "clue-place",
+        "type": "match",
+        "skills": ["science.life.fossils-past"],
+        "prompt": "Match each fossil with the place where it lived.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "sea shell",
+            "right": "salt water"
+          },
+          {
+            "id": "p2",
+            "left": "tooth of a polar bear",
+            "right": "cold land with ice"
+          },
+          {
+            "id": "p3",
+            "left": "palm leaf",
+            "right": "warm land"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Where would you look for each one today?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Look at where such living things are found today. That helps to tell what a place was like.",
+        "difficulty": -1.3,
+        "sources": ["nps-butte"]
+      },
+      "others": [
+        {
+          "id": "mammoth",
+          "type": "choice",
+          "skills": ["science.life.fossils-past"],
+          "prompt": "You find a fossil leaf from a palm in a very cold place. What do you conclude?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Palms like the cold.",
+              "feedback": "Palms grow in warm places today."
+            },
+            {
+              "id": "b",
+              "text": "Someone made the leaf of stone.",
+              "feedback": "It is a real fossil."
+            },
+            {
+              "id": "c",
+              "text": "This place was warm once."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where do palms grow today?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A place can change over a very long time.",
+          "difficulty": -0.8,
+          "sources": ["nps-butte"]
+        }
+      ]
+    },
+    {
+      "id": "own-words",
+      "type": "example",
+      "title": "Your own words",
+      "problem": "A child says: “The shell is on the hill, so someone took it there.” What do you say? Use the model.\n\nWrite or say your own answer first. Then compare.",
+      "work": ["Where is the shell? It is *inside* the rock.", "What was the rock before?"],
+      "answer": "The shell is stuck in the rock. The rock was mud at the bottom of the sea. The shell was in this mud. So the sea was here, and no one took the shell to the hill.",
+      "sources": ["nhm-fossils"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you open the block and drill into a cliff. Which place was there first?"
+    }
+  ]
+}
