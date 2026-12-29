@@ -3,7 +3,7 @@
 - Verdict: changes needed
 - Fingerprint: 6dbdb0d8c03f0011
 - Reviewed: 2026-12-29
-- Reviewer: a separate agent, REPLACE-PR. Not the maker
+- Reviewer: a separate agent, #1263. Not the maker
 
 ## Points
 
