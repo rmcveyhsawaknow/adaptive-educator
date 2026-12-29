@@ -1,0 +1,289 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "beetles-with-a-dot",
+  "title": "Beetles with a dot",
+  "summary": "Estimate how many animals live in a place by marking some and catching again.",
+  "skills": ["science.ecology.mark-recapture"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-strata",
+        "type": "numeric",
+        "skills": ["science.ecology.count-organisms"],
+        "prompt": "A pasture has 500 dry and 100 wet square meters. Frames show 3 dandelions for each square meter where it is dry, and 7 where it is wet. How many dandelions do you estimate?",
+        "answer": 2200,
+        "unit": "dandelions",
+        "hints": [
+          {
+            "text": "Estimate each part on its own.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 × 500 = 1,500, and 7 × 100 = 700. Together: 2,200.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 3000,
+            "feedback": "You used the average of 3 and 7. But the two parts are not equally large."
+          },
+          {
+            "answer": 6000,
+            "feedback": "Multiply each density by its own area."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "You can’t count what hides",
+      "body": "How many fish live in a lake? You can’t lay a frame over them. But there is a simple trick. Catch some, mark them, and let them go. Come back later, catch again, and look how many of them carry your mark."
+    },
+    {
+      "id": "marks",
+      "type": "image",
+      "title": "One in five",
+      "image": {
+        "src": "media/marks.svg",
+        "alt": "First day: 40 dots, all red, for 40 fish caught and marked. Second day: 50 dots, 10 of them red, for 50 fish caught, 10 of them marked."
+      },
+      "body": "On the first day, you mark 40 fish. On the second day, 10 of the 50 in your net carry the mark. That is one in five. If the net shows the lake fairly, then one in five of *all* fish is marked. And you know how many are marked: 40. So 40 is one fifth of all, and there are about 200. (The numbers are made up.)"
+    },
+    {
+      "id": "formula",
+      "type": "text",
+      "title": "The formula",
+      "body": "As a formula, *N = M × C ÷ R*:\n\n- **M** is how many you *marked* on the first day,\n- **C** is how many you *caught* on the second day,\n- **R** is how many of these were *recaptured*, with a mark.\n\nThis is the **Lincoln–Petersen** estimate. Check yourself with common sense: if hardly any animal has a mark, there must be many. So a small R gives a large N.",
+      "sources": ["idaho-marks", "krebs"]
+    },
+    {
+      "id": "chapman",
+      "type": "text",
+      "title": "A small repair",
+      "body": "When few marked animals are caught again, the formula tends to give too much. If R is zero, it gives nothing at all. **Chapman’s** version repairs this: *N = (M + 1) × (C + 1) ÷ (R + 1) − 1*. For the lake: 41 × 51 ÷ 11 − 1 = 189. A manual for fish surveys in Michigan uses it. Once at least seven marked animals are caught again, it is hardly ever too high or too low *on average*. But a single estimate can still be far off, by luck.",
+      "sources": ["mich-fish", "krebs", "idaho-marks"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A team marks 60 toads. A week later, it catches 75 toads, and 18 of them are marked. How many toads live there? Use both formulas. (The numbers are made up.)",
+      "work": ["Lincoln–Petersen: 60 × 75 ÷ 18 = 250.", "Chapman: 61 × 76 ÷ 19 − 1 = 243."],
+      "answer": "About 250, or 243 with the repair. The true number could well be 200 or 300. An honest report gives a range, and not only one number."
+    },
+    {
+      "id": "chance",
+      "type": "text",
+      "title": "The luck of the net",
+      "body": "Why a range? Because the second catch is a matter of chance. With 16 marked toads instead of 18, you would have written 281. With 20, it would have been 225. Nothing in the pond has changed, only your luck. The more marked animals you meet again, the less luck matters. So it pays to mark many."
+    },
+    {
+      "id": "try-lp",
+      "type": "check",
+      "title": "How many are there?",
+      "item": {
+        "id": "lp-one",
+        "type": "numeric",
+        "skills": ["science.ecology.mark-recapture"],
+        "prompt": "You mark 80 crickets. Later, you catch 90, and 24 of them are marked. How many crickets are there by the Lincoln–Petersen estimate?",
+        "answer": 300,
+        "unit": "crickets",
+        "hints": [
+          {
+            "text": "Which part of the second catch is marked?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "80 × 90 ÷ 24 = 300.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 146,
+            "feedback": "Do not add up the two catches and take away the marked ones. Many crickets were never caught."
+          },
+          {
+            "answer": 21.3,
+            "feedback": "Multiply M by C first. Then divide by R."
+          },
+          {
+            "answer": 7200,
+            "feedback": "Divide by the 24 marked ones."
+          },
+          {
+            "answer": 170,
+            "feedback": "Many crickets were never caught."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "lp-easy",
+          "type": "numeric",
+          "skills": ["science.ecology.mark-recapture"],
+          "prompt": "You mark 50 snails. Later, one in four of the snails you find is marked. How many snails are there?",
+          "answer": 200,
+          "unit": "snails",
+          "hints": [
+            {
+              "text": "Are the 50 marked snails all of them, or only a part?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "50 is one fourth of all, so 4 × 50 = 200.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 12.5,
+              "feedback": "50 is one fourth of *all*. So all are more than 50."
+            },
+            {
+              "answer": 54,
+              "feedback": "Multiply. Do not add."
+            }
+          ]
+        },
+        {
+          "id": "chapman-one",
+          "type": "numeric",
+          "skills": ["science.ecology.mark-recapture"],
+          "prompt": "You mark 29 newts. Later, you catch 34, and 6 are marked. How many newts are there by Chapman’s formula?",
+          "answer": 149,
+          "unit": "newts",
+          "hints": [
+            {
+              "text": "Add 1 to each of the three numbers, and take away 1 at the end.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "30 × 35 ÷ 7 − 1 = 149.",
+          "difficulty": 3.4,
+          "sources": ["mich-fish"],
+          "mistakes": [
+            {
+              "answer": 150,
+              "feedback": "Take away 1 at the end."
+            },
+            {
+              "answer": 164.3,
+              "feedback": "This is the Lincoln–Petersen estimate."
+            },
+            {
+              "answer": 164,
+              "feedback": "This is the Lincoln–Petersen estimate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-sense",
+      "type": "check",
+      "title": "Think before you divide",
+      "item": {
+        "id": "few-marks",
+        "type": "choice",
+        "skills": ["science.ecology.mark-recapture"],
+        "prompt": "Two ponds, 100 marked frogs in each. In the second catch, half of the frogs in pond A are marked, and one in ten in pond B. Which pond has more frogs?",
+        "options": [
+          {
+            "id": "a",
+            "text": "pond A, because more marked frogs were found there",
+            "feedback": "The marked ones are the same number in both ponds."
+          },
+          {
+            "id": "b",
+            "text": "pond B, because the marks are lost in a larger crowd"
+          },
+          {
+            "id": "c",
+            "text": "both have the same, because 100 were marked in each",
+            "feedback": "The marked ones are the same number. And the others?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "100 is half of what? 100 is a tenth of what?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Pond A has about 200 frogs, and pond B about 1,000.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "which-c",
+          "type": "choice",
+          "skills": ["science.ecology.mark-recapture"],
+          "prompt": "You mark 30 mice. On the second night, you catch 40 mice, and 12 have a mark. Which number is C?",
+          "options": [
+            {
+              "id": "a",
+              "text": "30",
+              "feedback": "This is M, the marked ones."
+            },
+            {
+              "id": "b",
+              "text": "12",
+              "feedback": "This is R, those caught again with a mark."
+            },
+            {
+              "id": "c",
+              "text": "40"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "C stands for the second *catch*.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "C is the whole second catch, with and without a mark.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "no-recap",
+          "type": "choice",
+          "skills": ["science.ecology.mark-recapture"],
+          "prompt": "You mark 15 lizards. A week later, you catch 12, and none has a mark. What can you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "There are probably many more than 15, but the data can’t tell how many."
+            },
+            {
+              "id": "b",
+              "text": "There are exactly 27 lizards, the 15 and the 12.",
+              "feedback": "Many may never have been caught."
+            },
+            {
+              "id": "c",
+              "text": "There are no marked lizards left, so all 15 have died.",
+              "feedback": "They may just be hard to meet in a large crowd."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Would you expect to meet one again in a small group?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Mark more, and try again. With R = 0, any estimate rests on almost nothing.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When the marks lie”. The formula is simple. The animals do not always play along."
+    }
+  ]
+}

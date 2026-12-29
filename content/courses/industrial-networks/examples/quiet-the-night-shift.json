@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "quiet-the-night-shift",
+  "title": "Quiet the night shift",
+  "industry": "food-beverage",
+  "skills": ["engineering.computer.plant-supervision"],
+  "scenario": "A dairy has 300 sensors with alarms, and 1,440 alarms a day. Two sensors that chatter cause 864 of them. Another 30 sensors cause 288, and nobody has to do anything about those. The operator can handle one or two in 10 minutes.",
+  "input": {
+    "ask": "What do you change?",
+    "options": [
+      {
+        "label": "A deadband for the two sensors",
+        "result": 4,
+        "familiar": 9.9,
+        "says": "It is an hour of work, and most of the noise is gone."
+      },
+      {
+        "label": "Turn the 30 needless ones into notes",
+        "result": 8,
+        "familiar": 9,
+        "says": "More sensors, but far less noise was theirs."
+      },
+      {
+        "label": "Both",
+        "result": 2,
+        "familiar": 8.9,
+        "says": "Now an operator can take each alarm seriously."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Alarms left in 10 minutes",
+    "better": "less"
+  },
+  "method": {
+    "name": "Count the alarms",
+    "about": "Take away the alarms that these sensors cause, and share the rest over the day."
+  },
+  "familiar": {
+    "name": "Count the sensors",
+    "about": "Guess that each sensor causes the same number of alarms."
+  },
+  "leavesOut": [
+    "Before an alarm is removed, someone must check that no action was tied to it.",
+    "A sensor that chatters may be about to fail.",
+    "After a failure, far more alarms come at once."
+  ],
+  "numbers": "made-up"
+}

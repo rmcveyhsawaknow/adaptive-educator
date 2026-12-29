@@ -1,0 +1,259 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-wish-many-limits",
+  "title": "One wish, many limits",
+  "summary": "Break one requirement down until each part has its own limit.",
+  "skills": ["engineering.systems.flow-down"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Water, day and night",
+      "body": "A village in Kenya writes to you: “We want water from the tap, day and night, from the sun alone.” It is a good wish. But you cannot send it to the maker of a pump. The maker asks: “How many liters a second?” Between the wish and this answer lies a job that has a name. It is called **systems engineering**."
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course can do",
+      "body": "This course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs."
+    },
+    {
+      "id": "tree-pic",
+      "type": "image",
+      "title": "From a wish to a part",
+      "image": {
+        "src": "media/tree.svg",
+        "alt": "A tree of requirements. At the top: water, 24 hours. Below it: pump 3 L/s, tank 60 m³, power 9 kW. Below the pump: motor 5 kW. Below power: battery."
+      },
+      "body": "You break the wish down, step by step. The whole system needs water for 24 hours. So the pump must give 3 L/s while the sun shines, and the tank must hold enough for the night. The pump needs a motor, and so on. In the end, each part has a limit that one team can build to and test. We say that the requirement **flows down**.",
+      "sources": ["design", "handbook"]
+    },
+    {
+      "id": "try-trace",
+      "type": "check",
+      "title": "Follow it up the tree",
+      "item": {
+        "id": "trace-orphan",
+        "type": "choice",
+        "skills": ["engineering.systems.flow-down"],
+        "prompt": "In the list for a new bus, you find: “The door motor must run at -60 °C.” You follow it up the tree. No requirement above it asks for this. What do you do first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep it. More is always better.",
+            "feedback": "It costs money and weight. Who asked for it?"
+          },
+          {
+            "id": "b",
+            "text": "Delete it at once.",
+            "feedback": "Perhaps the one above it is missing."
+          },
+          {
+            "id": "c",
+            "text": "Ask where it comes from."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What could a limit without a parent mean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A limit without a parent is either a waste, or a sign that something above it was forgotten. You must find out which.",
+        "difficulty": 3.5,
+        "sources": ["design"]
+      },
+      "others": [
+        {
+          "id": "trace-up",
+          "type": "choice",
+          "skills": ["engineering.systems.flow-down"],
+          "prompt": "A pump maker asks: “Why 3 L/s, and not 2?” Where do you find the answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One step up in the tree"
+            },
+            {
+              "id": "b",
+              "text": "In the list of the maker",
+              "feedback": "The maker knows what a pump can do, not what you need."
+            },
+            {
+              "id": "c",
+              "text": "In the limits of the motor",
+              "feedback": "The motor follows from the pump, not the other way around."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where did the 3 L/s come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each limit has a reason. It is the requirement above it.",
+          "difficulty": 3.0,
+          "sources": ["design"]
+        },
+        {
+          "id": "trace-down",
+          "type": "choice",
+          "skills": ["engineering.systems.flow-down"],
+          "prompt": "A tree says: “The water must be safe to drink.” Below it, there are limits for the pump, the tank and the power. Each part meets its limits. Why can the whole system still fail?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Because a tree always has mistakes",
+              "feedback": "Which one is in *this* tree?"
+            },
+            {
+              "id": "b",
+              "text": "No part has a limit that makes the water safe."
+            },
+            {
+              "id": "c",
+              "text": "Because three parts are too few",
+              "feedback": "The number does not matter. What do they promise?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Go through the parts. Who makes the water safe?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The requirement has no children that carry it. Everyone did their job, and nobody did this one.",
+          "difficulty": 4.0,
+          "sources": ["design"]
+        }
+      ]
+    },
+    {
+      "id": "chain-pic",
+      "type": "image",
+      "title": "A chain of shares",
+      "image": {
+        "src": "media/chain.svg",
+        "alt": "Four boxes in a row: panel, inverter, motor, pump. The panel gives 2.0 kW. The inverter hands on 95%, the motor 90%, the pump 70%. 1.2 kW reach the water."
+      },
+      "body": "Some limits must be *shared out*. Here, each box hands on only a part of the power that it gets. So the shares **multiply**: $0.95 \\times 0.90 \\times 0.70 = 0.60$. Of 2.0 kW, 1.2 kW reach the water. If one box gets worse, another must get better."
+    },
+    {
+      "id": "chain-worked",
+      "type": "example",
+      "problem": "A pump must put 3 kW into the water. The pump hands on 75%, its motor 80%. How much power must the motor get?",
+      "work": ["Both together hand on $0.75 \\times 0.80 = 0.60$.", "$3 \\div 0.60 = 5$."],
+      "answer": "5 kW. You go *up* the chain, so you divide."
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "Up the chain",
+      "item": {
+        "id": "chain-need",
+        "type": "numeric",
+        "skills": ["engineering.systems.flow-down"],
+        "prompt": "A battery truck needs 60 kW at its wheels. The gears hand on 98%, the motor 95%, and the electronics 90%. How many kilowatts must the battery give? Give one decimal place.",
+        "answer": 71.6,
+        "unit": "kW",
+        "hints": [
+          {
+            "text": "Which share of the battery’s power gets to the wheels?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.98 \\times 0.95 \\times 0.90 = 0.838$. $60 \\div 0.838 = 71.6$ kW.",
+        "difficulty": 3.5,
+        "mistakes": [
+          {
+            "answer": 50.3,
+            "feedback": "The battery must give *more* than the wheels get."
+          },
+          {
+            "answer": 70.2,
+            "feedback": "Do not add up the losses. The shares multiply, and you divide."
+          },
+          {
+            "answer": 72.3,
+            "feedback": "The shares multiply. They do not add up to 17%."
+          }
+        ],
+        "tolerance": 0.06
+      },
+      "others": [
+        {
+          "id": "chain-two",
+          "type": "numeric",
+          "skills": ["engineering.systems.flow-down"],
+          "prompt": "A charger hands on 90% of the power. The battery behind it hands on 90% of that. What percentage gets through both?",
+          "answer": 81,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "The second one works with what the first one leaves.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.9 \\times 0.9 = 0.81$.",
+          "difficulty": 3.0,
+          "mistakes": [
+            {
+              "answer": 80,
+              "feedback": "The second 10% are taken from a smaller amount."
+            },
+            {
+              "answer": 90,
+              "feedback": "There are two of them."
+            },
+            {
+              "answer": 180,
+              "feedback": "It cannot be more than 100."
+            }
+          ]
+        },
+        {
+          "id": "chain-limit",
+          "type": "numeric",
+          "skills": ["engineering.systems.flow-down"],
+          "prompt": "At least 72% of the power must get through a chain of three parts. The first hands on 96%, and the second 90%. What percentage must the third one hand on at least? Give one decimal place.",
+          "answer": 83.3,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "What do the first two leave over?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.72 \\div (0.96 \\times 0.90) = 0.72 \\div 0.864 = 0.833$. This is the limit that you write into its order.",
+          "difficulty": 4.0,
+          "mistakes": [
+            {
+              "answer": 86,
+              "feedback": "The losses do not add up. The shares multiply."
+            },
+            {
+              "answer": 62.2,
+              "feedback": "Divide 0.72 by the two shares."
+            },
+            {
+              "answer": 80,
+              "feedback": "The first one loses something as well."
+            }
+          ],
+          "tolerance": 0.06
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A budget with a margin”. Not everything multiplies. Time, weight and errors add up."
+    }
+  ]
+}
