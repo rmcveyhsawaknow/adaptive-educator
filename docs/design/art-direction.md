@@ -162,9 +162,9 @@ Build from code first. Use a model file only when the shape is hard to make with
 
 1. Put the source at `art/models/<name>.glb`. If a script makes it, keep the script in `art/`.
 2. Run `npm run assets`. It joins parts, drops detail too small to see, shortens vertex data, turns textures into WebP and writes `public/assets/models/<name>.glb`.
-3. Add an entry to `art/manifest.json` with author, license, source, changes and the scenes that load it. The check fails without one.
+3. Add `art/manifest/<name>.json` with `author`, `license`, `source`, `changes` and the `scenes` that load it. `art/manifest.json` holds the entries of older models. Do not add to it, because every pull request with a model would conflict there. The check fails without one.
 4. If someone else made it, add a row to [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md) and follow the [licensing policy](../licensing.md).
-5. Run `npm run check:assets`, and commit the source, the result and the manifest.
+5. Run `npm run check:assets`, and commit the source, the result and the entry.
 
 Allowed licenses are CC0, public domain, CC BY, MIT and Apache 2.0. Load models with three.js `GLTFLoader`. No decoder is needed.
 
