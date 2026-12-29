@@ -1,7 +1,7 @@
 # Review of Plan the job
 
 - Verdict: passed
-- Fingerprint: c2489ab24cda13c9
+- Fingerprint: 738c1c2b35c8d1e2
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,3 +33,4 @@ Nothing had to be fixed before release.
 ## Later changes
 
 - 2026-12-29, [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). The change was read in full. The check has a floor for each skill, and there are new open questions with a sample answer. Every lab was played in code at all levels of help, with the steps in another order, with wrong cards and with earlier settings undone. The labs that changed, the lessons and the check were played in 3D and flat.
+- 2026-12-29, [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd), with the points from [#1041](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1041) and [#1042](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/1042). What changed: in the lab, the three strips are now measured first, in any order, and the real lengths follow. No other step changed. The lab was played in code at all levels of help and in 3D and flat. No safety text changed.
