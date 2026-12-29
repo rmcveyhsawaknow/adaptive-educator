@@ -1,8 +1,8 @@
 # Review of the study model Human heart
 
 - Verdict: passed
-- Fingerprint: cb0ff38de72afe9c
-- Reviewed: 2026-12-28
+- Fingerprint: e9ebcdd6af0c960b
+- Reviewed: 2026-12-29
 - Reviewer: a second agent that did not make the model, for the pull request 533
 
 ## Points
@@ -51,4 +51,4 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 ## Later changes
 
-None yet.
+- 2026-12-29, [#962](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/962), rechecked by the Quality team, not the author: The shapes did not change. Sources that may not be cited were replaced. Each new page was opened, and the quotes are on it. The text of the heart muscle now says that a wall is as thick as the force it needs, and no longer that the left ventricle has the thickest wall. Fact 3 changed with its source. The links to OpenStax under “Compared with” tell what the first review used. They were not opened again.
