@@ -1,15 +1,15 @@
 # Review of Below zero
 
-- Verdict: changes needed
-- Fingerprint: 1963504aec4720b0
+- Verdict: passed
+- Fingerprint: 19a0b7748e34599d
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
 ## Points
 
-- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. The NRICH, National Park Service (Badwater) and WMO pages were read. The four OpenStax links were not opened, because OpenStax does not allow use with AI. Their facts were checked with Illustrative Mathematics Grade 6 Units 4 and 7, and Grade 7 Unit 5 instead. Please change the links to those pages when the course is next edited. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/261#issuecomment-8169316233)
-- [ ] Every answer, wrong option, number and lab range was worked out again
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. The NRICH, National Park Service (Badwater) and WMO pages were read. The pages of Illustrative Mathematics for Grade 6 Units 4 and 7 and Grade 7 Units 4 and 5 were read. They replace the OpenStax links. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/261#issuecomment-8169316233)
+- [x] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. 6.NS.A.1, 6.NS.C.5 to C.8 and 7.NS.A.1 to A.3
 - [x] Reading level, text length and new words fit the age band. Grade 0.9 to 2.5 by Flesch-Kincaid
 - [x] People, places, jobs and examples are fair and varied, taken together
@@ -27,7 +27,6 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Not checked
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
-- The OpenStax links were not opened, because OpenStax does not allow use with AI. Other sources carry the same facts.
 - On the board of the 3D room, a mixed number such as 1½ shows as "11/2", and it is read aloud as "11 over 2". The course is right. The app has to fix it: [#860](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/860).
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
@@ -35,3 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 ## Later changes
 
 - 2026-12-29: verdict withdrawn. The state evaluation found faults that this review missed. They are in [#990](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/990). They have to be fixed and checked before the course can pass again.
+- 2026-12-29, [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). The change was read in full. The check has a floor for each skill, and there are new open questions with a sample answer. Every lab was played in code at all levels of help, with the steps in another order, with wrong cards and with earlier settings undone. The labs that changed, the lessons and the check were played in 3D and flat. One point can wait. In the lesson "Up and down the line", the sample answer speaks of multiplying two negative numbers, which a later lesson teaches.

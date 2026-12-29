@@ -1,14 +1,14 @@
 # Review of Rocks, plates and deep time
 
 - Verdict: passed
-- Fingerprint: dbb3e251806e4a2c
+- Fingerprint: a3d249befae73160
 - Reviewed: 2026-12-29
 - Reviewer: [Grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). Not the author
 - Owner sign-off: not needed. This is not a trades course
 
 ## Points
 
-- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. All other pages were read, among them the USGS, the National Park Service, NOAA, the British Geological Survey, the Kansas Geological Survey, the University of Georgia, Columbia, the American Museum of Natural History and the Met. The National Geographic page on continental drift was not opened, because its terms do not allow use with AI. The USGS pages "Historical perspective" and "Wegener's Puzzling Evidence" carry the same facts and can take its place. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/273#issuecomment-8169335826)
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages. The other pages were read, among them the USGS, the National Park Service, NOAA, the British Geological Survey, the Kansas Geological Survey, the University of Georgia, Columbia, the American Museum of Natural History and the Met. The National Geographic page was replaced by pages of the USGS, the University of California Museum of Paleontology and the Geological Society, and these were read. More is in the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/273#issuecomment-8169335826)
 - [x] Every answer, wrong option, number and lab range was worked out again
 - [x] Every standard named is taught and tested, and quoted only where its license allows. MS-ESS1-4, MS-ESS2-1 and MS-ESS2-3
 - [x] Reading level, text length and new words fit the age band. Grade 1.6 to 2.9 by Flesch-Kincaid
@@ -27,10 +27,9 @@ Nothing had to be fixed before release.
 ## Not checked
 
 - Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
-- The National Geographic page was not opened, because its terms do not allow use with AI. Other sources carry the same facts.
 - No teacher has read the course.
 - No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
 
 ## Later changes
 
-None.
+- 2026-12-29, [#1005](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1005), rechecked by the [grades 6 to 8 review team](https://claude.ai/code/session_012bX6k8tCbuAB5SoSeFwKKd). The change was read in full. The check has a floor for each skill, and there are new open questions with a sample answer. Every lab was played in code at all levels of help, with the steps in another order, with wrong cards and with earlier settings undone. The labs that changed, the lessons and the check were played in 3D and flat. The new pages of the U.S. Geological Survey, the University of California Museum of Paleontology and the Geological Society were read.
