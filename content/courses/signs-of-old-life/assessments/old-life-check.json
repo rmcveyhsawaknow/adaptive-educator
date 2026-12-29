@@ -42,7 +42,7 @@
       "id": "check-mine-share",
       "type": "choice",
       "skills": ["science.life.fossil-record"],
-      "prompt": "Look at the chart. (It is made up.) In which layer were *all four* kinds found, or is there none?",
+      "prompt": "Look at the chart. (It is made up.) Which kinds are found in the *top* layer?",
       "image": {
         "src": "media/mine.svg",
         "alt": "Chart of five layers, layer 1 lowest. Kind A is in layers 3 to 5, B in 1 to 3, C in 1 to 5, and D only in 2."
@@ -50,27 +50,27 @@
       "options": [
         {
           "id": "a",
-          "text": "in layer 2",
-          "feedback": "A is not in this layer yet."
+          "text": "A and C"
         },
         {
           "id": "b",
-          "text": "in layer 3",
-          "feedback": "D is not in this layer any more."
+          "text": "B and C",
+          "feedback": "The bar of B ends in layer 3."
         },
         {
           "id": "c",
-          "text": "There is none."
+          "text": "C and D",
+          "feedback": "D is only in layer 2."
         }
       ],
-      "answer": "c",
+      "answer": "a",
       "hints": [
         {
-          "text": "Where is D? Is A there, too?",
+          "text": "The top layer is layer 5.",
           "cost": 0.25
         }
       ],
-      "explanation": "D is only in layer 2, and A starts in layer 3.",
+      "explanation": "Only the bars of A and C reach layer 5.",
       "difficulty": 1.35
     },
     {
@@ -112,7 +112,7 @@
       "id": "check-mine-claim",
       "type": "choice",
       "skills": ["science.life.fossil-record"],
-      "prompt": "Look at the chart. (It is made up.) A student says: “D lived only for a short time everywhere on Earth.” What would be needed to support this?",
+      "prompt": "Look at the chart. (It is made up.) A student says: “B died out all over the Earth at the time of layer 3.” What would be needed to support this?",
       "image": {
         "src": "media/mine.svg",
         "alt": "Chart of five layers, layer 1 lowest. Kind A is in layers 3 to 5, B in 1 to 3, C in 1 to 5, and D only in 2."
@@ -130,7 +130,7 @@
         {
           "id": "c",
           "text": "more fossils of C from layer 5",
-          "feedback": "C says nothing about D."
+          "feedback": "C says nothing about B."
         }
       ],
       "answer": "b",
@@ -140,40 +140,39 @@
           "cost": 0.25
         }
       ],
-      "explanation": "One cliff can miss much. If D shows up only at this level in many places, the claim gets strong.",
+      "explanation": "One cliff can miss much. If B ends at this level in many places, the claim gets strong.",
       "difficulty": 1.8
     },
     {
       "id": "check-predict-dig",
       "type": "choice",
       "skills": ["science.life.fossil-record"],
-      "prompt": "You want to find an animal between early whales, which walked, and whales of today. Whales walked about 50 million years ago. What is the best plan?",
+      "prompt": "In a made-up cliff, layer 1 is the lowest. Kind P has long legs and ends in layer 3. Kind Q looks much like P, but has no legs. It starts in layer 6. What would you look for to find a kind between them?",
       "options": [
         {
           "id": "a",
-          "text": "Look in rock from a desert that is 200 million years old.",
-          "feedback": "This is far too old, and it was no sea."
+          "text": "an animal with short legs in layer 8 or 9",
+          "feedback": "These layers are younger than the first Q."
         },
         {
           "id": "b",
-          "text": "Look at many whales of today, and compare all of them with a dog or a cat.",
-          "feedback": "They have no hind legs that you can see."
+          "text": "an animal with even longer legs in layer 4 or 5",
+          "feedback": "The legs should get shorter."
         },
         {
           "id": "c",
-          "text": "Look in rock from the sea that is a bit younger than 50 million years."
+          "text": "an animal with short legs in layer 4 or 5"
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "When did it live, and where?",
+          "text": "What lies between long legs and no legs? Which layers lie between 3 and 6?",
           "cost": 0.25
         }
       ],
-      "explanation": "The time and the place both have to fit.",
-      "difficulty": 1.35,
-      "sources": ["uf-whales"]
+      "explanation": "Both the time and the traits have to lie between P and Q.",
+      "difficulty": 1.35
     },
     {
       "id": "check-new-kinds",
@@ -277,7 +276,7 @@
       "id": "check-buds-picture",
       "type": "choice",
       "skills": ["science.life.body-evidence"],
-      "prompt": "Look at the drawing. What do the *early* embryos show that the later animals do not?",
+      "prompt": "Look at the drawing. What do the two *early* embryos suggest?",
       "image": {
         "src": "media/buds.svg",
         "alt": "Drawing. Early embryos: a lizard has two limb buds in view, and a snake has one near the tail. Later, the lizard has four legs and the snake has none."
@@ -317,7 +316,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The front legs of a frog and a lizard have the same row of bones."
+          "text": "The front leg of a lizard and the wing of a bird have the same row of bones."
         },
         {
           "id": "b",
@@ -346,36 +345,39 @@
       "sources": ["ucmp-limbs", "ucmp-baer"]
     },
     {
-      "id": "check-cave-fish",
+      "id": "check-embryos-xyz",
       "type": "choice",
       "skills": ["science.life.body-evidence"],
-      "prompt": "A fish in a dark cave is blind. Its embryo starts to build eyes, and then stops. What is the best explanation?",
+      "prompt": "Look at the drawing of three embryos. (They are made up.) What can you conclude from it?",
+      "image": {
+        "src": "media/embryos-xyz.svg",
+        "alt": "Drawing. Early, embryos X, Y and Z all have a tail and arches. A week later, X and Z have pointed fins, and Y has round limb buds."
+      },
       "options": [
         {
           "id": "a",
-          "text": "The embryo sees that it is dark, and it gives up its eyes.",
-          "feedback": "An embryo does not decide this."
+          "text": "X and Y are the closest relatives, because they look alike at the start.",
+          "feedback": "All three look alike at the start."
         },
         {
           "id": "b",
-          "text": "The fish will get its eyes back when it is old.",
-          "feedback": "The grown fish is blind."
+          "text": "Z will turn into Y when it gets older.",
+          "feedback": "No kind turns into another one."
         },
         {
           "id": "c",
-          "text": "Its ancestors lived in light and had eyes that worked."
+          "text": "X and Z are probably the closest relatives, because they stay alike for longer."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "Who could have used eyes?",
+          "text": "Which drawings tell them apart: the early or the later ones?",
           "cost": 0.25
         }
       ],
-      "explanation": "A start that is not finished makes sense if the ancestors finished it.",
-      "difficulty": 1.8,
-      "sources": ["nichd-cavefish"]
+      "explanation": "At the start, all three look alike, so this does not help. Later, X and Z still share more.",
+      "difficulty": 1.8
     },
     {
       "id": "check-flippers",
@@ -412,31 +414,31 @@
       "id": "check-turtle-ribs",
       "type": "choice",
       "skills": ["science.life.body-evidence"],
-      "prompt": "A fossil turtle from very old rock has a shell on its belly, but only wide ribs on its back. Turtles of today have a full shell. What does the fossil show?",
+      "prompt": "A turtle from very old rock has a shell on its belly, but only wide ribs on its back. Turtles of today have a full shell. Many scientists say that it is a *transitional* fossil. Which fact supports them?",
       "options": [
         {
           "id": "a",
-          "text": "a step between animals without a shell and turtles of today"
+          "text": "It has some traits of the turtles of today, but not all of them."
         },
         {
           "id": "b",
-          "text": "that turtles lose their shell when it gets too heavy for them",
-          "feedback": "A fossil of one animal does not show this."
+          "text": "It has the very same shell as the turtles that live in the sea today.",
+          "feedback": "Its back has only wide ribs."
         },
         {
           "id": "c",
-          "text": "that it is not related to turtles of today",
-          "feedback": "It has a shell on its belly."
+          "text": "It was found in very old rock.",
+          "feedback": "Age alone does not show a mix of traits."
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "Which parts are there, and which are still missing?",
+          "text": "What makes a fossil stand between two groups?",
           "cost": 0.25
         }
       ],
-      "explanation": "It has some traits of turtles, but not yet all of them.",
+      "explanation": "A mix of older and newer traits is what a transitional fossil shows. Some scientists do not agree. They think that its ancestors had a full shell.",
       "difficulty": 1.8,
       "sources": ["ls-turtle"]
     },
@@ -444,10 +446,10 @@
       "id": "check-codon-table",
       "type": "choice",
       "skills": ["science.life.gene-changes"],
-      "prompt": "Look at the table. In a gene copy, CCU changes to CCA. What happens to the protein?",
+      "prompt": "Look at the table. In a gene copy, AAG changes to AAA. What happens to the protein?",
       "image": {
         "src": "media/codons.svg",
-        "alt": "Table. CCU stands for Pro. CCA stands for Pro. CAU stands for His. UAA means stop."
+        "alt": "Table. AAA stands for Lys. AAG stands for Lys. AAU stands for Asn. UAA means stop."
       },
       "options": [
         {
@@ -457,8 +459,8 @@
         },
         {
           "id": "b",
-          "text": "It gets the amino acid His.",
-          "feedback": "This would need CAU."
+          "text": "It gets the amino acid Asn.",
+          "feedback": "This would need AAU."
         },
         {
           "id": "c",
@@ -472,7 +474,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Both codons stand for Pro.",
+      "explanation": "Both codons stand for Lys.",
       "difficulty": 1.35,
       "sources": ["ncbi-code"]
     },
@@ -483,22 +485,22 @@
       "prompt": "Look at the table. In three plants, one codon near the *start* of a gene copy has changed. In which plant does the protein most likely no longer work?",
       "image": {
         "src": "media/codons.svg",
-        "alt": "Table. CCU stands for Pro. CCA stands for Pro. CAU stands for His. UAA means stop."
+        "alt": "Table. AAA stands for Lys. AAG stands for Lys. AAU stands for Asn. UAA means stop."
       },
       "options": [
         {
           "id": "a",
-          "text": "Plant 1: CCU is now CCA.",
-          "feedback": "Both stand for Pro."
+          "text": "Plant 1: AAA is now AAG.",
+          "feedback": "Both stand for Lys."
         },
         {
           "id": "b",
-          "text": "Plant 2: CAU is now UAA."
+          "text": "Plant 2: AAA is now UAA."
         },
         {
           "id": "c",
-          "text": "Plant 3: CCA is now CCU.",
-          "feedback": "Both stand for Pro."
+          "text": "Plant 3: AAG is now AAA.",
+          "feedback": "Both stand for Lys."
         }
       ],
       "answer": "b",
@@ -516,18 +518,53 @@
       "id": "check-chain-model",
       "type": "task",
       "skills": ["science.life.gene-changes"],
-      "prompt": "Show where the building blocks of a protein are joined, with no hints.",
-      "explanation": "While the chain grows, one amino acid after the other is added. Their order comes from the codons of the copy.",
+      "prompt": "Show how one swapped letter changes a protein, with no hints.",
+      "explanation": "The ribosome reads the codon CAU in place of CCU, so the chain gets His in place of Pro. One letter was enough.",
       "difficulty": 0.9,
       "points": 1,
-      "sources": ["ml-making"],
-      "goal": "Make the model of the cell transparent. Set the step in which the chain grows, and press Check. Then look closely at the chain of building blocks that grows.",
+      "sources": ["ml-making", "ncbi-code"],
+      "goal": "First, make the model of the cell transparent. Set the step in which the chain grows, and press Check. Then look closely at the chain that grows. Now the tiles: the codons CCU and CCA stand for Pro, and CAU stands for His. The copy of a gene reads CCU, and *one* letter is swapped. On the rack, lay the codon that puts His in place of Pro.",
       "materials": [
         {
           "id": "test-cell",
           "name": "Cell that builds a protein",
           "equipment": "study-model",
           "model": "gene-to-protein"
+        },
+        {
+          "id": "test-rack",
+          "name": "Rack",
+          "equipment": "row"
+        },
+        {
+          "id": "tile-a",
+          "name": "Tile “A”",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 1,
+            "capital": 1
+          },
+          "quantity": 1
+        },
+        {
+          "id": "tile-u",
+          "name": "Tile “U”",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 21,
+            "capital": 1
+          },
+          "quantity": 1
+        },
+        {
+          "id": "tile-c",
+          "name": "Tile “C”",
+          "equipment": "letter-tile",
+          "values": {
+            "letter": 3,
+            "capital": 1
+          },
+          "quantity": 2
         }
       ],
       "stages": [
@@ -564,13 +601,25 @@
             },
             {
               "id": "t-chain",
-              "instruction": "Look closely at the chain of building blocks that grows.",
+              "instruction": "Look closely at the chain that grows.",
               "action": "inspect",
               "target": "test-cell-amino-acids",
               "check": {
                 "type": "done"
               },
               "feedback": "What gets longer by one ball after the other?"
+            },
+            {
+              "id": "t-codon",
+              "instruction": "Lay the codon that puts His in place of Pro.",
+              "action": "set",
+              "target": "test-rack",
+              "check": {
+                "type": "equals",
+                "property": "spells",
+                "value": "cau"
+              },
+              "feedback": "Which codon stands for His?"
             }
           ]
         }
@@ -612,20 +661,20 @@
       "id": "check-lost-letters",
       "type": "choice",
       "skills": ["science.life.gene-changes"],
-      "prompt": "A gene copy reads CCU CAU CCU. The first letter gets lost. Which codon is read *first* now?",
+      "prompt": "A gene copy reads GCA UUC GGA. The first letter gets lost. Which codon is read *first* now?",
       "options": [
         {
           "id": "a",
-          "text": "CUC"
+          "text": "CAU"
         },
         {
           "id": "b",
-          "text": "CCU",
-          "feedback": "The first C is gone."
+          "text": "GCA",
+          "feedback": "The first G is gone."
         },
         {
           "id": "c",
-          "text": "CAU",
+          "text": "UUC",
           "feedback": "Start with the letters that come right after the lost one."
         }
       ],
@@ -636,7 +685,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Without the first C, the letters are CUCAUCCU. The first three are CUC.",
+      "explanation": "Without the first G, the letters are CAUUCGGA. The first three are CAU.",
       "difficulty": 1.8
     },
     {
@@ -745,7 +794,7 @@
         {
           "id": "b",
           "text": "It needs no tests, because it is always safe.",
-          "feedback": "Each new food or medicine has to be tested."
+          "feedback": "No way of changing genes is safe every time. It has to be checked."
         },
         {
           "id": "c",
@@ -796,34 +845,34 @@
       "difficulty": 1.35
     },
     {
-      "id": "check-wheat-field",
+      "id": "check-two-sources",
       "type": "choice",
       "skills": ["science.life.chosen-traits"],
-      "prompt": "All the farmers of a valley change to one kind of wheat, because it gives the most grain. What is the largest risk?",
+      "prompt": "(The sources are made up.) Source 1 counted on 60 farms: a chicken that is bred to grow fast needs less feed. Source 2, a vet school, examined 500 of these chickens: many can hardly walk. What do both tell you *together*?",
       "options": [
         {
           "id": "a",
-          "text": "The wheat will turn back into wild grass after a few years.",
-          "feedback": "This does not happen in a few years."
+          "text": "One of the sources must be wrong, because they do not say the same.",
+          "feedback": "They looked at different things."
         },
         {
           "id": "b",
-          "text": "The grain will no longer fit into the mills.",
-          "feedback": "This has nothing to do with genes."
+          "text": "The chickens are healthy, because they grow so fast.",
+          "feedback": "Read source 2 again."
         },
         {
           "id": "c",
-          "text": "One disease could destroy the harvest of the whole valley."
+          "text": "The choice saves feed, but it can harm the birds."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "What do all the plants have in common?",
+          "text": "What did each one look at?",
           "cost": 0.25
         }
       ],
-      "explanation": "If all the plants are alike, they share the same weakness.",
+      "explanation": "Both can be true. One tells of a gain, and the other one tells who pays for it.",
       "difficulty": 1.8
     },
     {
