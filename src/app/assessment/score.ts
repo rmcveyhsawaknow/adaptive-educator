@@ -1,6 +1,8 @@
 // Deterministic scoring for every item type. No page code, so it can be tested and reused anywhere.
 import type { Item } from '../../schema/content.ts'
 
+export type TaskStep = Extract<Item, { type: 'task' }>['stages'][number]['steps'][number]
+
 /** What the learner answered. Plain data, so an unfinished assessment can be saved. */
 export type Response =
   | { type: 'choice'; picked: string }
@@ -90,6 +92,15 @@ export function scoreItem(item: Item, response: Response | undefined): number {
       return steps.filter((step) => passed.has(step.id)).length / steps.length
     }
   }
+}
+
+/** The critical steps of a practical task that are not right. Without them the assessment is not passed. */
+export function criticalMissed(item: Item, response: Response | undefined): TaskStep[] {
+  if (item.type !== 'task') return []
+  const passed = response?.type === 'task' ? response.passed : []
+  return item.stages.flatMap(({ steps }) =>
+    steps.filter(({ id, critical }) => critical && !passed.includes(id)),
+  )
 }
 
 /** The chance of a right answer by guessing (docs/adaptive/model.md, section 1). */

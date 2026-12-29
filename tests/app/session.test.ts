@@ -8,7 +8,7 @@ import {
 } from '../../src/app/assessment/session'
 import type { NewEvent } from '../../src/app/storage/event-log'
 import { eventSchema } from '../../src/app/storage/schema'
-import type { Assessment } from '../../src/schema/content'
+import type { Assessment, Item } from '../../src/schema/content'
 
 const assessment: Assessment = JSON.parse(
   readFileSync('content/courses/sample-fractions/assessments/unit-check.json', 'utf8'),
@@ -67,6 +67,35 @@ describe('an assessment across disciplines', () => {
     expect(result.parts).toBeUndefined()
     expect(result.completed).not.toHaveProperty('floorMissed')
   })
+})
+
+it('is not passed without a critical step of a practical task, whatever the points', () => {
+  const [question] = assessment.items
+  const task = structuredClone(assessment.items.find(({ type }) => type === 'task')!) as Extract<
+    Item,
+    { type: 'task' }
+  >
+  const steps = task.stages.flatMap((stage) => stage.steps)
+  steps[0]!.critical = true
+  const ids = steps.map(({ id }) => id)
+  const finish = (passed: string[] | undefined, tasks = true) => {
+    const items = [{ ...question!, points: 9 }, task]
+    const { session, events } = start({ assessment: { ...assessment, passScore: 0.5, items }, tasks })
+    session.respond({ type: 'choice', picked: 'b' })
+    session.next()
+    if (passed) session.respond({ type: 'task', passed })
+    return { ...session.handIn(), completed: events.at(-1) }
+  }
+  expect(finish(ids)).toMatchObject({ passed: true })
+  expect(finish(ids).critical).toBeUndefined()
+  const missed = finish(ids.slice(1))
+  expect(missed.score).toBeGreaterThan(0.8)
+  expect(missed).toMatchObject({ passed: false, critical: [{ id: ids[0] }] })
+  // So the portfolio does not list it as passed.
+  expect(missed.completed).toMatchObject({ floorMissed: true })
+  expect(finish(undefined).passed).toBe(false)
+  // Where the task cannot be done, nobody asks for it.
+  expect(finish(undefined, false).passed).toBe(true)
 })
 
 describe('a fixed assessment', () => {

@@ -4,7 +4,17 @@ import type { Assessment, Item } from '../../schema/content.ts'
 import type { EventPlace } from '../../engine/events.ts'
 import { scoreParts, type PartResult } from '../../engine/parts.ts'
 import type { NewEvent } from '../storage/event-log.ts'
-import { earnedPoints, fits, guessChance, isEmpty, pointsFor, scoreItem, type Response } from './score.ts'
+import {
+  criticalMissed,
+  earnedPoints,
+  fits,
+  guessChance,
+  isEmpty,
+  pointsFor,
+  scoreItem,
+  type Response,
+  type TaskStep,
+} from './score.ts'
 
 export interface Answer {
   response?: Response
@@ -68,6 +78,8 @@ export interface AssessmentResult {
   skills: { skill: string; score: number }[]
   /** One for each discipline, when the assessment has several. */
   parts?: PartResult[]
+  /** Critical steps that are not right, such as a lock on a breaker. With one of these it is not passed. */
+  critical?: TaskStep[]
 }
 
 export interface SessionOptions {
@@ -388,8 +400,22 @@ export class AssessmentSession {
         this.assessment.parts,
         items.map(({ item, earned }) => ({ skills: item.skills, earned, possible: pointsFor(item) })),
       )
-    const passed = this.#adaptive ? undefined : enough && (parts ?? []).every(({ reached }) => reached)
-    this.#result = { items, earned, possible, score, passed, skills, ...(parts && { parts }) }
+    const critical = this.#adaptive
+      ? []
+      : items.flatMap(({ item, answer }) => criticalMissed(item, answer.response))
+    // Reaching the pass score is not enough then.
+    const held = critical.length > 0 || (parts ?? []).some(({ reached }) => !reached)
+    const passed = this.#adaptive ? undefined : enough && !held
+    this.#result = {
+      items,
+      earned,
+      possible,
+      score,
+      passed,
+      skills,
+      ...(parts && { parts }),
+      ...(critical.length && { critical }),
+    }
     this.#since = undefined
     this.#record({
       verb: 'completed',
@@ -397,7 +423,7 @@ export class AssessmentSession {
       seconds: round(this.#sitting),
       ...(!this.#adaptive && { score: Math.min(1, score) }),
       // The score alone would say that it was passed.
-      ...(parts?.some(({ reached }) => !reached) && { floorMissed: true as const }),
+      ...(held && { floorMissed: true as const }),
     })
     return this.#result
   }
