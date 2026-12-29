@@ -86,6 +86,7 @@ const MILESTONES: Record<string, Pick<Sorted, 'When' | 'Subject' | 'Industry'>> 
   M14: { When: 'Next', Subject: 'Practical skills', Industry: 'Construction and infrastructure' },
   M15: { When: 'Next', Subject: 'Health and pharma', Industry: 'Health and life sciences' },
   M16: { When: 'Next', Subject: 'Computing', Industry: 'Computing, data and quantum' },
+  M17: { When: 'Next', Subject: 'Practical skills', Industry: 'Business and finance' },
 }
 
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i)
