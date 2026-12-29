@@ -1,0 +1,246 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "three-places",
+  "title": "Three places",
+  "summary": "Compare what lives in a desert, a pond and a rain forest.",
+  "skills": ["science.life.compare-places"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-hooks",
+        "type": "choice",
+        "skills": ["science.life.pollen-and-seeds"],
+        "prompt": "A seed has tiny hooks. How does it travel?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in the wind",
+            "feedback": "Hooks do not help it fly."
+          },
+          {
+            "id": "b",
+            "text": "on the fur of an animal"
+          },
+          {
+            "id": "c",
+            "text": "in the belly of a bird",
+            "feedback": "Birds eat sweet berries."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do hooks hold on to?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The hooks hold on to fur.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Who lives where?",
+      "transcript": "Would you look for a frog in a dry desert? Would you look for a cactus in a pond? Every place has its own plants and animals."
+    },
+    {
+      "id": "places",
+      "type": "image",
+      "title": "Look and count",
+      "image": {
+        "src": "media/three-places.svg",
+        "alt": "A desert with a few plants and a snake, a pond with a frog, a fish and a duck, and a rain forest with many plants and animals."
+      },
+      "body": "In the dry **desert** there are few plants. The pond has frogs, fish and ducks. The **rain forest** has the most kinds.",
+      "sources": ["ucmp-desert", "nps-pond", "asu-rain"]
+    },
+    {
+      "id": "desert",
+      "type": "text",
+      "title": "In the desert",
+      "body": "A cactus keeps water in its thick stem. Many small animals of the desert hide in the day. They come out at night, when it is cool.",
+      "sources": ["nps-plants", "ucmp-desert"]
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "So many kinds",
+      "body": "More than half of all kinds of plants and animals live in rain forests. It is warm, and it rains a lot.",
+      "sources": ["asu-rain"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You count kinds of living things. At a pond you find 12 kinds. On a dry field you find 5. What can you say?",
+      "work": ["12 is more than 5.", "You looked at both places in the same way."],
+      "answer": "The pond has more kinds."
+    },
+    {
+      "id": "try-place",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-more-kinds",
+        "type": "choice",
+        "skills": ["science.life.compare-places"],
+        "prompt": "Look at the picture. Which place has the most kinds of living things?",
+        "image": {
+          "src": "media/three-places.svg",
+          "alt": "A desert with a cactus and a snake, a pond with a frog, a fish, a duck and reeds, and a rain forest with trees, a flower, a bird, a snake, a frog and a bee."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "the desert",
+            "feedback": "Count the kinds there. Is there a place with more?"
+          },
+          {
+            "id": "b",
+            "text": "the pond",
+            "feedback": "Count the kinds there. Is there a place with more?"
+          },
+          {
+            "id": "c",
+            "text": "the rain forest"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Count the kinds, not how many there are.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It has trees, a flower, a bird, a snake, a frog and a bee.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "fish-place",
+          "type": "choice",
+          "skills": ["science.life.compare-places"],
+          "prompt": "Where do you find a fish?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in a pond"
+            },
+            {
+              "id": "b",
+              "text": "in a dry desert",
+              "feedback": "A fish needs water all around it."
+            },
+            {
+              "id": "c",
+              "text": "up in a tree",
+              "feedback": "A fish needs water all around it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does a fish need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A fish lives in water.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "count-kinds",
+          "type": "choice",
+          "skills": ["science.life.compare-places"],
+          "prompt": "One field has 20 birds, all of one kind. One field has 3 kinds of birds. Which one has more kinds?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the field with 20 birds",
+              "feedback": "There are a lot of birds. But how many kinds?"
+            },
+            {
+              "id": "b",
+              "text": "the field with 3 kinds"
+            },
+            {
+              "id": "c",
+              "text": "They are the same.",
+              "feedback": "1 kind and 3 kinds is not the same."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Do you count birds or kinds?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "20 birds of one kind are just one kind.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "try-match",
+      "type": "check",
+      "title": "Who lives where?",
+      "item": {
+        "id": "who-where",
+        "type": "match",
+        "skills": ["science.life.compare-places"],
+        "prompt": "Who lives where? Find the pairs.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "a cactus",
+            "right": "in a dry desert"
+          },
+          {
+            "id": "p2",
+            "left": "a frog with wet skin",
+            "right": "at a pond"
+          },
+          {
+            "id": "p3",
+            "left": "a monkey",
+            "right": "in a rain forest"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who needs very little rain?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each one lives where it gets what it needs.",
+        "difficulty": -1.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "example",
+      "title": "Think about it",
+      "problem": "Why are there few plants in a desert? Say your own answer first. Then read on.",
+      "work": ["What do plants need? Water and light.", "What does a desert not have much of?"],
+      "answer": "There is a lot of light, but there is hardly any water.",
+      "sources": ["ucmp-desert"]
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Find two places outside, such as grass and a bush. Count the kinds of living things in each."
+    },
+    {
+      "id": "lab",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you test a plant and sort seeds and animals."
+    }
+  ]
+}
