@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "same-top-heart-rate",
+  "title": "Who can use the most oxygen?",
+  "industry": "sports-recreation",
+  "skills": ["science.biology.heart-lungs"],
+  "scenario": "A cycling team in Colombia tests four riders at full effort. All four reach a heart rate of 200. The coach wants to know how much oxygen each body can use. In this example, a liter of blood carries 200 milliliters of oxygen, and the muscles take three quarters of it.",
+  "input": {
+    "ask": "How much does the heart pump with each beat?",
+    "options": [
+      {
+        "label": "100 milliliters",
+        "result": 3,
+        "familiar": 3,
+        "says": "This rider is new to the sport. For someone like this, the rule of thumb fits."
+      },
+      {
+        "label": "125 milliliters",
+        "result": 3.75,
+        "familiar": 3,
+        "says": "Some training has made the heart pump more with each beat. The heart rate does not show it."
+      },
+      {
+        "label": "150 milliliters",
+        "result": 4.5,
+        "familiar": 3,
+        "says": "Half as much again as the beginner, with the same heart rate."
+      },
+      {
+        "label": "175 milliliters",
+        "result": 5.25,
+        "familiar": 3,
+        "says": "This is a top athlete. By the heart rate alone, nobody would have noticed."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Oxygen that the body can use",
+    "unit": "liters per minute",
+    "better": "more"
+  },
+  "method": {
+    "name": "Multiply rate, stroke and oxygen",
+    "about": "Heart rate times stroke volume gives the liters of blood. Multiply by the oxygen that is taken from each liter."
+  },
+  "familiar": {
+    "name": "Go by the highest heart rate",
+    "about": "The coach knows that a beginner with 200 beats a minute uses 3 liters of oxygen. So everyone with 200 beats gets the same number."
+  },
+  "leavesOut": [
+    "How well the legs use the oxygen, and how much power they make from it.",
+    "The amount of hemoglobin, which differs from rider to rider.",
+    "Sleep, food and mood on the day of the race."
+  ],
+  "numbers": "made-up"
+}

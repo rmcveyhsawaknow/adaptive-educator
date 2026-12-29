@@ -33,6 +33,8 @@ At night the station pumps water up to a small reservoir. In the evening the wat
 | Rotor and shaft                                  | Rotor 110 t, balance grade G 6.3, shaft 0.60 m, clearance in the guide bearing 0.30 mm on the radius           |
 | Turning energy                                   | 4 s of the 60 MVA rating                                                                                       |
 | Overspeed limit                                  | 1.7 times the normal speed                                                                                     |
+| A speed sensor says “too fast”                   | At 1.2 times the normal speed                                                                                  |
+| The relay for the current trips                  | At 1.5 times the current in normal work                                                                        |
 | Gates                                            | Close in 10 s                                                                                                  |
 | Cooling water                                    | Warms by 10 K, 4,186 J for each kg and K                                                                       |
 | Dam                                              | Earth, 30 m high, 27 m of water, crest 8 m wide and 300 m long, slopes 3 to 1 upstream and 2.5 to 1 downstream |
@@ -76,6 +78,8 @@ At night the station pumps water up to a small reservoir. In the evening the wat
 | Out-of-balance force               | 26 kN, 6 times a second                                                        | balance grade G 6.3                                        |
 | Current                            | 2,377 A generating and 2,506 A pumping at 13.8 kV, 237 A to the grid at 138 kV | power factor 0.9                                           |
 | Relay current                      | 3.96 A generating, 4.18 A pumping                                              | current transformer 3000 to 5                              |
+| Speed for “too fast”               | 432 rpm                                                                        | 1.2 times 360 rpm                                          |
+| Relay trips at                     | 6.3 A                                                                          | 1.5 times 4.18 A                                           |
 | Heat to carry away                 | 1.08 MW, 25.8 kg/s of water warmed by 10 K                                     | 2% of the motor's power                                    |
 | Water against 1 m of dam           | 3.58 MN, acting 9.0 m above the base                                           | 27 m of water                                              |
 | Weight of 1 m of dam               | 54.3 MN on a base of 173 m                                                     | section × 20 kN/m³                                         |

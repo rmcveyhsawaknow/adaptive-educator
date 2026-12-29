@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-slow-sink",
+  "title": "The slow sink",
+  "summary": "Find out why a sink is slow or leaks, and prove that your repair holds.",
+  "skills": ["practical.tools.troubleshoot", "practical.working.quality-check"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-height",
+        "type": "numeric",
+        "skills": ["science.forces.pressure"],
+        "prompt": "A gauge at the bottom of a house shows 70 psi. No water runs. How much pressure is there 20 feet higher? Use 0.43 psi for each foot.",
+        "answer": 61.4,
+        "unit": "psi",
+        "hints": [
+          {
+            "text": "Higher up, there is less.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "20 × 0.43 = 8.6, and 70 − 8.6 = 61.4 psi.",
+        "difficulty": 0.9,
+        "sources": ["elevation"],
+        "mistakes": [
+          {
+            "answer": 78.6,
+            "feedback": "You added. Higher up there is less."
+          },
+          {
+            "answer": 8.6,
+            "feedback": "This is the difference."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "All of them are wet",
+      "body": "There is a puddle in the cupboard under the sink. Five pipes and hoses meet there, and all of them are wet. Dev wants to tighten every nut he can find. How could he find the *one* that leaks?"
+    },
+    {
+      "id": "two-kinds",
+      "type": "text",
+      "title": "Always, or only sometimes?",
+      "body": "Ask one question first: *when* does it leak?\n\n- The pipes that *bring* water are always under pressure. They leak day and night.\n- Most of the drain is empty when nobody uses the sink. So it mostly leaks when water runs. Only the bend always holds water. A leak low in it can drip at any time.\n\nSo dry everything with a towel, and lay dry paper below. Wait ten minutes without using the sink. Is the paper wet? Then it is most likely a pipe that brings water. Look at the bottom of the bend, too. Is it dry? Now let the water run, and look again."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Dev dries everything. After ten minutes, the paper is dry. He runs the faucet for a minute: still dry. Then he fills the sink and pulls the plug. Now a drop hangs on the *upper* nut of the bend. Where is the fault?",
+      "work": [
+        "No drop while the sink was not in use. So the pipes under pressure are tight.",
+        "No drop while the faucet ran. So a little water in the drain does no harm.",
+        "A drop when the whole sink drained, and only at the upper nut. Water reaches it only when the pipe is full."
+      ],
+      "answer": "The upper joint of the bend leaks. He looks at its washer first. He did not touch the other four."
+    },
+    {
+      "id": "try-leak",
+      "type": "check",
+      "title": "Where does it leak?",
+      "item": {
+        "id": "meter",
+        "type": "choice",
+        "skills": ["practical.tools.troubleshoot"],
+        "prompt": "Nobody uses any water in the house. You read the water meter, and two hours later it shows more. What do you know?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A drain is leaking.",
+            "feedback": "Water in a drain has already gone through the meter."
+          },
+          {
+            "id": "b",
+            "text": "Water gets out where there is pressure."
+          },
+          {
+            "id": "c",
+            "text": "The meter is broken.",
+            "feedback": "That is possible, but it is not the first thing to think of."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which pipes have water in them all the time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It can be a pipe, a faucet or a toilet. EPA, the US agency that protects the environment, tells people to do this test. Next, find out where.",
+        "difficulty": 1.7,
+        "sources": ["epa-leak"]
+      },
+      "others": [
+        {
+          "id": "one-or-all",
+          "type": "choice",
+          "skills": ["practical.tools.troubleshoot"],
+          "prompt": "The kitchen sink drains slowly. The shower and the other sink are fine. Where is the block?",
+          "options": [
+            {
+              "id": "a",
+              "text": "near the kitchen sink"
+            },
+            {
+              "id": "b",
+              "text": "in the main drain of the house",
+              "feedback": "Then the others would be slow, too."
+            },
+            {
+              "id": "c",
+              "text": "in the pipe that brings the water",
+              "feedback": "That does not make a drain slow."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do all the drains share?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only one sink is slow. So the block is in the part that only this sink uses.",
+          "difficulty": 1.2
+        },
+        {
+          "id": "toilet-dye",
+          "type": "choice",
+          "skills": ["practical.tools.troubleshoot"],
+          "prompt": "The meter turns although nobody uses water. You close the small valve at the toilet, and it stops. What is the best next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Dig up the pipe in front of the house.",
+              "feedback": "The meter stopped. So this pipe is tight."
+            },
+            {
+              "id": "b",
+              "text": "Change all the valves in the bathroom.",
+              "feedback": "You know already where it is."
+            },
+            {
+              "id": "c",
+              "text": "Put food coloring in the tank of the toilet."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is behind the valve that you closed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The leak is behind this valve. If color shows up in the bowl within 10 minutes, water runs from the tank into the bowl. Flush right after the test, so that the color leaves no stain.",
+          "difficulty": 2.2,
+          "sources": ["epa-leak"]
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "type": "text",
+      "title": "Before you open it",
+      "body": "Know these things before you open a drain:\n\n- **Never put chemical drain cleaner into it first, and never mix cleaners.** Drain cleaner burns skin at once, and can take a person’s sight. If you open the bend, it runs onto your hands. Has someone already used it? Then don’t open the drain. Call a plumber, and tell them.\n- **If some gets into an eye or on skin,** rinse at once with running water for at least 20 minutes. Call Poison Help, 1-800-222-1222, and get medical help.\n- **Hot water burns.** At 140 °F, six seconds are enough. Test with cold or warm water.\n- **Know where the main valve is.** If a pipe breaks, this is the one to close.\n- **Is there a machine under the sink that grinds scraps?** An adult cuts its power first, at the plug or the breaker. The switch on the wall is not enough.",
+      "sources": ["medline", "poison", "adph", "cpsc", "toh-emergency", "toh-disposal"]
+    },
+    {
+      "id": "look-open",
+      "type": "scene",
+      "title": "Open the bend",
+      "cue": "show",
+      "target": "sink-trap",
+      "model": "sink-trap",
+      "view": "complete",
+      "step": "open",
+      "body": "A slow sink often has its block in the bend. This is how it comes off:\n\n1. Close the valves under the sink. Turn on the faucet until no more water comes.\n2. Put on rubber gloves, and put a bucket below the bend.\n3. Loosen both nuts, and take the bend down.\n4. Now nothing keeps the sewer gas back. Push a rag into the pipe at the wall. Open a window, and keep flames away.\n5. Clean the bend over the bucket, with a brush.\n6. Look at the two **washers**, the soft rings in the joints. Put new ones in if they are worn.\n7. Take the rag out, and put the bend back. Start the nuts by hand. Too much force can crack them.\n8. Open the valves, fill the sink, and drain it. Look at both nuts.",
+      "sources": ["ifixit", "toh", "angi", "homedepot", "ndsu"]
+    },
+    {
+      "id": "test-card",
+      "type": "image",
+      "title": "Dry is not yet tight",
+      "image": {
+        "src": "media/card.svg",
+        "alt": "Job card with plan and what was found. Pipe: 18 3/8 and 18 3/8 in. Pushed in: 1 in, both. At the start: 60 and 60 psi. After 10 min: 60 and 45 psi."
+      },
+      "body": "Is a joint tight when it looks dry? Not always. A small leak shows only with time. So plumbers put the new pipe under pressure, close the valve, and wait. Then they read the gauge again, and compare it with the plan. The code says how long. North Carolina asks for at least 15 minutes at 80 psi. Our bench takes 60 psi and ten minutes.\n\nA closed valve keeps the pressure in the pipe. So let the water out before you take a joint apart.\n\nHere, all looks right, except for the last line. The pressure has fallen from 60 to 45 psi. Somewhere, water gets out.",
+      "sources": ["ncosfm"]
+    },
+    {
+      "id": "try-check",
+      "type": "check",
+      "title": "Is the job done?",
+      "item": {
+        "id": "card-next",
+        "type": "choice",
+        "skills": ["practical.working.quality-check"],
+        "prompt": "Look at the job card. What is right?",
+        "image": {
+          "src": "media/card.svg",
+          "alt": "Job card with plan and what was found. Pipe: 18 3/8 and 18 3/8 in. Pushed in: 1 in, both. At the start: 60 and 60 psi. After 10 min: 60 and 45 psi."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "It is good enough, because most lines fit.",
+            "feedback": "One wrong line is a leak in the wall."
+          },
+          {
+            "id": "b",
+            "text": "Open the valve again, so that the gauge shows 60.",
+            "feedback": "Then you hide the leak."
+          },
+          {
+            "id": "c",
+            "text": "Let the water out, and look at both joints."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which line does not fit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The pressure falls, so a joint leaks. The length and the depth fit. A ring may be damaged by a sharp edge.",
+        "difficulty": 0.9
+      },
+      "others": [
+        {
+          "id": "why-wait",
+          "type": "choice",
+          "skills": ["practical.working.quality-check"],
+          "prompt": "Why do you read the gauge a second time after ten minutes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A small leak needs time to show."
+            },
+            {
+              "id": "b",
+              "text": "The gauge has to warm up.",
+              "feedback": "It shows the pressure at once."
+            },
+            {
+              "id": "c",
+              "text": "The water gets heavier.",
+              "feedback": "Its weight does not change."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What would a very small leak do to the gauge?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A drop every few seconds is easy to miss. The gauge does not miss it.",
+          "difficulty": 0.4
+        },
+        {
+          "id": "which-proof",
+          "type": "choice",
+          "skills": ["practical.working.quality-check"],
+          "prompt": "Dev put a new washer into the joint at the bend. Which test proves that the leak is gone?",
+          "options": [
+            {
+              "id": "a",
+              "text": "He runs the faucet for a few seconds.",
+              "feedback": "It did not leak then before, either."
+            },
+            {
+              "id": "b",
+              "text": "He fills the sink, and drains it."
+            },
+            {
+              "id": "c",
+              "text": "He tightens the nut once more, as hard as he can.",
+              "feedback": "This is no test. It can even crack the nut."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "When did the drop show up before?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Test the job under the same conditions that showed the fault. It leaked when the sink was full.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now go to the bench. In “A line that holds”, you cut, join and test a pipe, and set a drain."
+    }
+  ]
+}

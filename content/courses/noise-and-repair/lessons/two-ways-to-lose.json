@@ -1,0 +1,316 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-ways-to-lose",
+  "title": "Two ways to lose a state",
+  "summary": "Tell apart how a qubit loses energy and how it loses its phase.",
+  "skills": ["science.quantum.losing-a-state"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-arrow",
+        "type": "choice",
+        "skills": ["science.quantum.losing-a-state"],
+        "prompt": "A qubit has its arrow at phase 0 on the equator. In which direction is its result certain?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Z",
+            "feedback": "In Z, it gives 0 or 1 with equal chances."
+          },
+          {
+            "id": "b",
+            "text": "Y",
+            "feedback": "Y runs through phase 90 and phase 270."
+          },
+          {
+            "id": "c",
+            "text": "X"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which line runs through phase 0?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The two ends of X are at phase 0 and phase 180.",
+        "difficulty": 2.7,
+        "sources": ["pauli"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Nothing lasts",
+      "body": "You spin a coin on a table. After a while, it wobbles, and then it lies flat. A qubit does not hold its state forever, either. But it has *two* ways to lose it. Which ones could they be?"
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "Two ways",
+      "image": {
+        "src": "media/two-ways.svg",
+        "alt": "Two spheres. Left: the arrow pointed down to 1 and now points up to 0. Right: the arrow on the equator has shrunk to less than half."
+      },
+      "body": "- **Losing energy.** In most qubits, the state 1 has more energy than 0. Sooner or later, a qubit in 1 gives this energy away and falls to 0.\n- **Losing the phase.** Small, changing disturbances turn the phase a little, now this way, now that way. Soon nobody knows it anymore. The arrow on the equator gets shorter, until nothing is left of it. Losing energy shortens this arrow, too.",
+      "sources": ["engineers-guide"]
+    },
+    {
+      "id": "fall",
+      "type": "image",
+      "title": "T1 and T2",
+      "image": {
+        "src": "media/fall.svg",
+        "alt": "Share of qubits still in 1. At the start 100%, after 1 lifetime 37%, after 2 lifetimes 14%, after 3 lifetimes 5%."
+      },
+      "body": "Many qubits start in 1. How many are still there later? The number falls by the *same factor* in equal times. The time after which 37% are left is called **T1**. After the same time again, 37% *of these* are left, or 14%. The loss of the phase has its own time, **T2**.",
+      "sources": ["engineers-guide", "benchmark"]
+    },
+    {
+      "id": "measure",
+      "type": "text",
+      "title": "Two tests",
+      "body": "How do you measure these times?\n\n- **T1:** set the qubit to 1, wait, and measure in *Z*. Do this for many waiting times.\n- **T2:** take the arrow to the equator, wait, turn it back, and measure. This is the same as asking in *X*.\n\nIn Z, you would not notice the loss of the phase at all. The counts are 50 to 50 before and after.",
+      "sources": ["benchmark", "pauli"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A qubit starts at phase 0 on the equator. After a wait, 80% of the results in X are 0. How long is the arrow now?",
+      "work": [
+        "With a full arrow, it would be 100%. With no arrow, 50%.",
+        "80% is 30 points above 50%.",
+        "30 of 50 points are 60%."
+      ],
+      "answer": "The arrow has 60% of its length.",
+      "sources": ["pauli"]
+    },
+    {
+      "id": "echo",
+      "type": "text",
+      "title": "An echo",
+      "body": "Part of the loss can be undone. If something turns the phase by the *same* amount all the time, flip the qubit halfway through the wait. Then the second half turns back what the first half did. This is called an **echo**. It does not help against disturbances that change quickly.",
+      "sources": ["engineers-guide", "benchmark"]
+    },
+    {
+      "id": "try-fall",
+      "type": "check",
+      "title": "How much is left?",
+      "item": {
+        "id": "fall-two",
+        "type": "numeric",
+        "skills": ["science.quantum.losing-a-state"],
+        "prompt": "After 60 microseconds, 50% of the qubits are still in 1. How many percent are still in 1 after 180 microseconds?",
+        "answer": 12.5,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "The share falls by the same factor every 60 microseconds.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "This is three times as long: 0.5 · 0.5 · 0.5 = 0.125.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 0,
+            "feedback": "Each time, only half of the *remaining* ones fall."
+          },
+          {
+            "answer": 25,
+            "feedback": "This is after 120 microseconds."
+          },
+          {
+            "answer": 16.67,
+            "feedback": "The share halves again and again. It does not fall in proportion to time."
+          },
+          {
+            "answer": 16.7,
+            "feedback": "The share does not fall in proportion to time. It halves again and again."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "fall-easy",
+          "type": "choice",
+          "skills": ["science.quantum.losing-a-state"],
+          "prompt": "A qubit in the state 0 is left alone, and it can only lose energy. What is its state after a long time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "still 0"
+            },
+            {
+              "id": "b",
+              "text": "1",
+              "feedback": "For this, it would have to gain energy."
+            },
+            {
+              "id": "c",
+              "text": "0 or 1, equally likely",
+              "feedback": "It has no energy to lose."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which of the two states has less energy?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0 is the state with the least energy, so there is nothing to lose.",
+          "difficulty": 2.7,
+          "sources": ["engineers-guide"]
+        },
+        {
+          "id": "fall-hard",
+          "type": "choice",
+          "skills": ["science.quantum.losing-a-state"],
+          "prompt": "A qubit in an even mix loses only its phase, and no energy. You measure in Z after a long wait. What do you see?",
+          "options": [
+            {
+              "id": "a",
+              "text": "only 0, because the state is lost",
+              "feedback": "This would happen if it lost its energy."
+            },
+            {
+              "id": "b",
+              "text": "still half zeros and half ones"
+            },
+            {
+              "id": "c",
+              "text": "a slow change from 50% to 37%",
+              "feedback": "37% belongs to the length of the arrow, not to counts in Z."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does Z ask about?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The phase does not show in Z. So the counts look as if nothing had happened.",
+          "difficulty": 3.7,
+          "sources": ["pauli"]
+        }
+      ]
+    },
+    {
+      "id": "try-which",
+      "type": "check",
+      "title": "Which test?",
+      "item": {
+        "id": "which-test",
+        "type": "choice",
+        "skills": ["science.quantum.losing-a-state"],
+        "prompt": "A lab wants to know how long its qubit keeps the *phase*. Which test fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Set it to 1, wait, and measure in Z.",
+            "feedback": "This shows how it loses energy."
+          },
+          {
+            "id": "b",
+            "text": "Set it to an even mix, wait, and measure in Z.",
+            "feedback": "The counts would be 50 to 50 all the time."
+          },
+          {
+            "id": "c",
+            "text": "Set it to an even mix, wait, and measure in X."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "In which direction is the result certain at the start?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At the start, X gives 0 for certain. The more phase is lost, the closer it gets to 50%.",
+        "difficulty": 3.2,
+        "sources": ["benchmark", "pauli"]
+      },
+      "others": [
+        {
+          "id": "which-easy",
+          "type": "choice",
+          "skills": ["science.quantum.losing-a-state"],
+          "prompt": "What does T1 tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how long a gate takes",
+              "feedback": "A gate is much shorter than T1."
+            },
+            {
+              "id": "b",
+              "text": "how fast a qubit loses its energy"
+            },
+            {
+              "id": "c",
+              "text": "how often a reading is wrong",
+              "feedback": "This has nothing to do with waiting."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What falls to 37% in this time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After the time T1, 37% of the qubits that started in 1 are still there.",
+          "difficulty": 2.7,
+          "sources": ["engineers-guide"]
+        },
+        {
+          "id": "which-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.losing-a-state"],
+          "prompt": "A qubit starts at phase 0. After 40 microseconds, 68% of the results in X are 0. How long is the arrow, in percent of its full length?",
+          "answer": 36,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How far above 50% is the share? Compare with the largest distance.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "68% is 18 points above 50%. And 18 ÷ 50 = 0.36.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 68,
+              "feedback": "This is the share of 0. A qubit with no arrow would still give 50%."
+            },
+            {
+              "answer": 18,
+              "feedback": "Compare these 18 points with 50 points."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Compare",
+      "body": "An ice cube melts, and a perfume spreads through a room. Which one is more like losing energy, and which one is more like losing a phase? Where does the picture fail?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “How noisy is it?”. You measure the errors of gates, and not only of waiting."
+    }
+  ]
+}

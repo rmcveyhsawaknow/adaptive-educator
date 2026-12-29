@@ -1,0 +1,439 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "algorithm-check",
+  "minutes": 32,
+  "title": "Show what you can do",
+  "summary": "Eleven questions about queries, searches and periods, and one search to run.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-balanced",
+      "type": "choice",
+      "skills": ["science.quantum.ask-many-inputs"],
+      "prompt": "A box with 2 input digits gives 1, 1, 0, 0 for its four inputs. Which kind is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "balanced"
+        },
+        {
+          "id": "b",
+          "text": "constant",
+          "feedback": "Then all answers would be the same."
+        },
+        {
+          "id": "c",
+          "text": "neither",
+          "feedback": "Count the zeros and the ones."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many zeros and ones are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Half of the answers are 0, and half are 1.",
+      "difficulty": 2.7,
+      "sources": ["deutsch-jozsa"]
+    },
+    {
+      "id": "check-certain",
+      "type": "numeric",
+      "skills": ["science.quantum.ask-many-inputs"],
+      "prompt": "A box with 7 input digits is constant or balanced. How many queries may an ordinary computer need to be certain?",
+      "answer": 65,
+      "unit": "queries",
+      "hints": [
+        {
+          "text": "How many inputs are there? What is half of them, and one more?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are 128 inputs. The first 64 answers may all be the same, and the next one decides.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 64,
+          "feedback": "All of these could be the same, even in a balanced box."
+        },
+        {
+          "answer": 128,
+          "feedback": "You can stop earlier."
+        },
+        {
+          "answer": 1,
+          "feedback": "This is what the quantum circuit needs."
+        }
+      ]
+    },
+    {
+      "id": "check-limits",
+      "type": "choice",
+      "skills": ["science.quantum.ask-many-inputs"],
+      "prompt": "A box is constant or balanced. An error of one in a thousand is allowed. How large is the lead of the quantum circuit now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "as large as before, because the box is the same",
+          "feedback": "How sure must the ordinary computer be now?"
+        },
+        {
+          "id": "b",
+          "text": "small: about eleven random queries do it, too"
+        },
+        {
+          "id": "c",
+          "text": "even larger, because errors slow down only the ordinary computer",
+          "feedback": "The ordinary computer gains from this rule."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How likely are eleven equal answers from a balanced box?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A balanced box gives eleven equal answers in only about 1 of 1,000 cases, like eleven equal coin flips.",
+      "difficulty": 3.7,
+      "sources": ["deutsch-jozsa"]
+    },
+    {
+      "id": "check-sign",
+      "type": "choice",
+      "skills": ["science.quantum.quantum-search"],
+      "prompt": "After the mark, before the spread, you measure by mistake. Which result comes up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the marked one, for certain",
+          "feedback": "Its chance has not grown yet."
+        },
+        {
+          "id": "b",
+          "text": "never the marked one, because its amount is negative",
+          "feedback": "The chance is the square of the amount."
+        },
+        {
+          "id": "c",
+          "text": "any of them, equally likely"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is the square of a negative amount?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The mark changes only a sign, and the square does not notice.",
+      "difficulty": 2.7,
+      "sources": ["grover"]
+    },
+    {
+      "id": "check-mirror",
+      "type": "numeric",
+      "skills": ["science.quantum.quantum-search"],
+      "prompt": "After the mark, the average of all amounts is 0.121. An amount that is *not* marked is 0.125. What is it after the spread?",
+      "answer": 0.117,
+      "tolerance": 0.0005,
+      "hints": [
+        {
+          "text": "Take twice the average, and subtract the old amount.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 · 0.121 − 0.125 = 0.117.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 0.367,
+          "feedback": "Subtract the old amount. It is positive here."
+        },
+        {
+          "answer": 0.004,
+          "feedback": "This is the distance to the average."
+        }
+      ]
+    },
+    {
+      "id": "check-longer",
+      "type": "numeric",
+      "skills": ["science.quantum.quantum-search"],
+      "prompt": "A search takes 30 rounds. Then the list becomes 16 times as long. About how many rounds does it take now?",
+      "answer": 120,
+      "tolerance": 2,
+      "unit": "rounds",
+      "hints": [
+        {
+          "text": "The rounds grow with the root of the length.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "√16 = 4, and 4 · 30 = 120.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 480,
+          "feedback": "The rounds grow more slowly than the list."
+        },
+        {
+          "answer": 34,
+          "feedback": "Multiply by the root of 16."
+        }
+      ]
+    },
+    {
+      "id": "check-pays",
+      "type": "choice",
+      "skills": ["science.quantum.quantum-search"],
+      "prompt": "A firm has a list of 100 million customers, sorted by number. It looks up customers by number all day. What do you advise?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Grover’s search, because the list is very long",
+          "feedback": "How many steps does halving take?"
+        },
+        {
+          "id": "b",
+          "text": "Stay with halving the sorted list."
+        },
+        {
+          "id": "c",
+          "text": "Grover’s search, but only on a machine without errors",
+          "feedback": "Even then, it would need 8,000 rounds."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is there an order that you can use?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Halving finds an entry in about 27 steps. Grover’s search needs about 8,000 rounds.",
+      "difficulty": 3.7
+    },
+    {
+      "id": "check-period",
+      "type": "numeric",
+      "skills": ["science.quantum.find-periods"],
+      "prompt": "Start with 1, and multiply by 13 again and again. The remainders after dividing by 35 are 1, 13, 29, 27, 1, 13, and so on. How long is the period?",
+      "answer": 4,
+      "unit": "steps",
+      "hints": [
+        {
+          "text": "Count the steps from one 1 to the next.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "After four steps, the row is back at 1.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "Count the steps, not the numbers."
+        },
+        {
+          "answer": 6,
+          "feedback": "This is how many numbers are printed."
+        }
+      ]
+    },
+    {
+      "id": "check-split",
+      "type": "numeric",
+      "skills": ["science.quantum.find-periods"],
+      "prompt": "You split 221 with the start number 8. The period is 8, and after half of it, the remainder is 118. What is the larger factor of 221 that you find?",
+      "answer": 17,
+      "hints": [
+        {
+          "text": "Go one down and one up from 118.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One down and one up: 117 and 119. 117 shares the factor 13 with 221, and 119 shares the factor 17.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 13,
+          "feedback": "This is the smaller one."
+        },
+        {
+          "answer": 119,
+          "feedback": "Which factor does 119 share with 221?"
+        }
+      ]
+    },
+    {
+      "id": "check-later",
+      "type": "choice",
+      "skills": ["science.quantum.find-periods"],
+      "prompt": "A clinic says: “No machine can break our code today, so we will change it when one can.” What is wrong with this for data that must stay secret for 30 years?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Someone can store the data now, and read them later."
+        },
+        {
+          "id": "b",
+          "text": "Such machines exist already, but they are kept secret.",
+          "feedback": "Nothing shows this. The problem is there even without such a machine today."
+        },
+        {
+          "id": "c",
+          "text": "New codes will not work on machines that are so old.",
+          "feedback": "The problem is with the data that are sent today."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What can a listener do with data that they can’t read yet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Whoever stores the data today only has to wait. So the change has to come long before the machine.",
+      "difficulty": 3.7,
+      "sources": ["post-quantum"]
+    },
+    {
+      "id": "check-why-period",
+      "type": "choice",
+      "skills": ["science.quantum.find-periods"],
+      "prompt": "Why is a quantum computer good at finding a period?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It writes down the whole circle at once and reads it.",
+          "feedback": "It can read only one result."
+        },
+        {
+          "id": "b",
+          "text": "It guesses the period, and checks it.",
+          "feedback": "Guessing would take far too long."
+        },
+        {
+          "id": "c",
+          "text": "Results that do not fit the period cancel."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does a good quantum algorithm do with wrong answers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A mix of all steps meets itself. Only what repeats with the period adds up.",
+      "difficulty": 3.2,
+      "sources": ["hope-hype", "shor"]
+    },
+    {
+      "id": "check-search",
+      "type": "task",
+      "skills": ["science.quantum.quantum-search"],
+      "prompt": "Run a search by yourself, with no hints.",
+      "explanation": "There are 16 results. 0.8 · √16 is about 3, so three rounds are best. The chance of the secret result is then 96%.",
+      "difficulty": 3.7,
+      "points": 3,
+      "goal": "The board and the tiles are on the work table. The board has four qubits, so there are 16 results. Each mark tile marks the same secret result. Make an even mix of all results, and lay the *best* number of rounds. There are more tiles than you need. Then switch the machine on, and put the card with the secret result on the chart.",
+      "materials": [
+        {
+          "id": "test-board",
+          "name": "Quantum board",
+          "equipment": "quantum-board",
+          "values": {
+            "qubits": 4,
+            "seed": 17,
+            "hide-chances": 1
+          }
+        },
+        {
+          "id": "t-chart",
+          "name": "Chart “Secret”",
+          "equipment": "chart",
+          "only": true
+        },
+        {
+          "id": "t-0110",
+          "name": "Card “0110”",
+          "equipment": "card"
+        },
+        {
+          "id": "t-1001",
+          "name": "Card “1001”",
+          "equipment": "card"
+        },
+        {
+          "id": "t-1011",
+          "name": "Card “1011”",
+          "equipment": "card"
+        },
+        {
+          "id": "t-h",
+          "name": "H tile",
+          "equipment": "gate-h",
+          "quantity": 4
+        },
+        {
+          "id": "t-mark",
+          "name": "Mark tile",
+          "equipment": "gate-mark",
+          "quantity": 5,
+          "values": {
+            "result": 9,
+            "hidden": 1
+          }
+        },
+        {
+          "id": "t-spread",
+          "name": "Spread tile",
+          "equipment": "gate-spread",
+          "quantity": 5
+        }
+      ],
+      "stages": [
+        {
+          "id": "find-stage",
+          "title": "Search and read",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "run-best",
+              "instruction": "Lay the mix and the best number of rounds, and switch the machine on.",
+              "action": "switch-on",
+              "target": "test-board",
+              "check": {
+                "type": "range",
+                "property": "chance-1001",
+                "min": 0.96,
+                "max": 0.963
+              },
+              "feedback": "Is there an H on each qubit? Count the rounds: 0.8 times the root of the number of results."
+            },
+            {
+              "id": "t-put",
+              "instruction": "Put the card with the secret result on the chart “Secret”.",
+              "action": "place",
+              "target": "t-1001",
+              "to": "t-chart",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 1
+              },
+              "feedback": "Which result came up most often?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
