@@ -1,7 +1,7 @@
 # Review of Factors, patterns and order
 
 - Verdict: passed
-- Fingerprint: 5e512546087728a7
+- Fingerprint: 45edc4d1082d6ff8
 - Reviewed: 2026-12-29
 - Reviewer: [Reviewer for grades 3 to 5](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -34,3 +34,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 - 2026-12-29: The test now needs at least one right answer in each skill. “Think about it” now shows a model answer in several lessons. The names of parentheses, brackets and braces are now the ones used in the US. Every lesson, the labs and the test were played to the end in 3D, and in flat view with the keyboard. Every new number and answer was worked out again. Rechecked by a [Claude session](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), not a person. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/240#issuecomment-8174177447).
 - 2026-12-29: Rechecked after [#1037](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1037) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. The lesson “Follow the rule” has two new steps on patterns in the times table with three questions, and the test has one more question. Every new number, answer, wrong option and picture was checked. The new parts teach and test 3.OA.D.9. Measured reading grade: 0.1 to 1.4, and the limit is 3. All lessons and the test were played to the end in 3D, and in flat view with the keyboard. No lab changed, so the labs were not played again. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/240#issuecomment-8178772429).
+- 2026-12-29: Rechecked after [#1072](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/1072) by the [Claude session that reviews courses](https://claude.ai/code/session_012bX6k6N6oe8vCGCFrG5A6s), which is not the author and not a person. Only words in the lab “Tiles and towers” changed: leave the trays as they are, and “try another number”. Each changed lab was played to the end in 3D, and in flat view with the keyboard. See the [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/240#issuecomment-8180504602).
