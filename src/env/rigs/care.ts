@@ -221,6 +221,8 @@ const PATIENT: Record<string, string> = {
   'training-manikin': 'first',
   'second-bed': 'second',
   'second-manikin': 'second',
+  'bedside-record': 'first',
+  'second-record': 'second',
 }
 const FIRST_GLOVE: Record<string, string> = {
   fingertips: 'You pull at the fingertips. The glove stretches, and its outside snaps against your wrist.',
@@ -276,7 +278,9 @@ export function simulateCare(world: World): void {
     }
     soil((after = 'gloves'))
     const isRight = !bin || Number(world.value(bin.id, 'mistakes')) === 0
-    if (bin) world.setValue(bin.id, 'removed', isRight ? 'cleanly' : 'not-cleanly')
+    if (bin && world.value(bin.id, 'second-glove') !== 'not-yet')
+      world.setValue(bin.id, 'removed', isRight ? 'cleanly' : 'not-cleanly')
+    else if (bin) world.setValue(bin.id, 'first-glove', 'not-yet')
     const said = isRight
       ? 'You did not touch their outside with your skin. Clean your hands now all the same.'
       : gloves
@@ -287,8 +291,10 @@ export function simulateCare(world: World): void {
   }
 
   /** The patient that a deed touches. Looking is not touching. */
-  const touched = (deed: { action: string; target: string; to?: string }) => {
+  const touched = (deed: { action: string; target: string; to?: string; with?: string }) => {
     if (['travel', 'inspect', 'wear', 'pick-up'].includes(deed.action)) return undefined
+    // Breaths are counted by watching.
+    if (deed.with && world.value(deed.with, 'counting') === 'breathing') return undefined
     const place = world.placeOf(deed.target)
     return PATIENT[kindOf(deed.to)] ?? (place.at === 'on' ? undefined : PATIENT[kindOf(deed.target)])
   }
@@ -302,9 +308,12 @@ export function simulateCare(world: World): void {
     return asked.filter((cover) => first(cover) && !wears(cover))
   }
 
-  world.addGuard((deed) => {
-    // A lesson can hide something that was worn. It is gone then, as if it had been taken off.
+  // A lesson can hide something that was worn. It is gone then, as if it had been taken off.
+  world.subscribe((outcome) => {
+    if (outcome) return
     for (const id of [...lastWorn]) if (world.placeOf(id).at !== 'worn') takeOff(id, coverOf(kindOf(id))!)
+  })
+  world.addGuard((deed) => {
     const { action, target, property, value } = deed
     if (action === 'travel') return null
     const kind = kindOf(target)
@@ -359,6 +368,7 @@ export function simulateCare(world: World): void {
         : off === 2 && {
             message: 'You still hold the used gloves. Take them off to drop them in the bin first.',
           }
+    if (action === 'pick-up' && isHalfOff) return isHalfOff
     const patient = touched(deed)
     if (patient) {
       if (isHalfOff) return isHalfOff

@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-the-nameplate",
+  "title": "Read the nameplate",
+  "summary": "Read the plate of a motor, and tell if it works too hard.",
+  "skills": ["practical.motor-control.how-motors-turn"],
+  "modalities": ["read", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-four",
+        "type": "numeric",
+        "skills": ["practical.motor-control.how-motors-turn"],
+        "prompt": "A motor has 4 poles and runs on 60 hertz. How fast does its field turn, in rpm?",
+        "answer": 1800,
+        "unit": "rpm",
+        "hints": [
+          {
+            "text": "120 times the frequency, divided by the poles.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "120 × 60 ÷ 4 = 1,800 rpm.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 900,
+            "feedback": "Did you use 60 instead of 120?"
+          },
+          {
+            "answer": 7200,
+            "feedback": "Now divide by 4."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The same one, please",
+      "body": "A motor has burned out, and the plant stands still. “Get me the same one, fast!” Which one is the same? Size and color do not tell. Nadia wipes the dirt from a small metal plate."
+    },
+    {
+      "id": "plate",
+      "type": "image",
+      "title": "What the plate says",
+      "image": {
+        "src": "media/plate.svg",
+        "alt": "Nameplate of a motor: HP 10, PH 3, V 460, HZ 60, A 14, RPM 1750, SF 1.15, EFF 90."
+      },
+      "body": "- HP: the power that the *shaft* gives, in horsepower\n- V and A: volts, and the amps it takes at full load\n- PH and HZ: phases and frequency\n- RPM: how fast the shaft turns at full load\n- SF: the service factor\n- EFF: the efficiency, in percent\n\nThe amps at full load are often called **FLA**, full-load amps. Remember this number. Later you set a dial to it.",
+      "sources": ["abb-plate"]
+    },
+    {
+      "id": "volts",
+      "type": "text",
+      "title": "460 or 480?",
+      "body": "The plate says 460 volts, but the supply is 480. Is this wrong? No. Motors are built to run with up to 10 percent more or less than on the plate. The plate leaves some room for what gets lost in long wires.",
+      "sources": ["abb-plate"]
+    },
+    {
+      "id": "factor",
+      "type": "text",
+      "title": "A little more, at a price",
+      "body": "A **service factor** of 1.15 means: this motor can give 15 percent more than its horsepower. It can bear this, but it runs hotter and wears out sooner. So do not plan with it.",
+      "sources": ["abb-plate"]
+    },
+    {
+      "id": "power",
+      "type": "math",
+      "title": "What it takes",
+      "tex": "P_{in} = \\frac{HP \\cdot 746}{\\text{efficiency}}",
+      "spoken": "power in equals horsepower times 746, divided by the efficiency",
+      "body": "One horsepower is 746 watts. The motor takes more than it gives, because some turns into heat."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Look at the plate above. How much power does this motor take at full load, in kilowatts?",
+      "work": [
+        "It gives: 10 × 746 = 7,460 watts.",
+        "It takes: 7,460 ÷ 0.90 = 8,289 watts.",
+        "8,289 ÷ 1,000 = 8.3 kilowatts."
+      ],
+      "answer": "About 8.3 kilowatts. Of this, 0.8 kilowatts turn into heat."
+    },
+    {
+      "id": "start",
+      "type": "text",
+      "title": "A thirsty start",
+      "body": "When a motor starts, it takes **6 to 7 times** its full-load amps for a short time. This is normal. If the shaft is stuck, the current stays that high. Then the coils get too hot in seconds.",
+      "sources": ["wiki-motor"]
+    },
+    {
+      "id": "phase",
+      "type": "text",
+      "title": "Two phases are not enough",
+      "body": "The worst thing for this motor is to lose **one of its three phases**, for example by a blown fuse. While it runs, it often goes on, with too much current in the other wires, until it burns out. At rest, it hums and does not start, and burns out quickly.",
+      "sources": ["nidec", "digikey-phase"]
+    },
+    {
+      "id": "try-plate",
+      "type": "check",
+      "title": "Read the plate",
+      "item": {
+        "id": "works-hard",
+        "type": "choice",
+        "skills": ["practical.motor-control.how-motors-turn"],
+        "prompt": "You measure 17 amps at the motor with this plate. It has run like this all day. What do you say?",
+        "image": {
+          "src": "media/plate.svg",
+          "alt": "Nameplate of a motor: HP 10, PH 3, V 460, HZ 60, A 14, RPM 1750, SF 1.15, EFF 90."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "“Fine. The service factor allows 15 percent.”",
+            "feedback": "15 percent more than 14 is only 16.1."
+          },
+          {
+            "id": "b",
+            "text": "“Fine. Motors take 6 times as much.”",
+            "feedback": "Only for a short time, at the start."
+          },
+          {
+            "id": "c",
+            "text": "“Too much. Find out what holds it back.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the plate allow?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "17 is about 21 percent more than 14. The motor gets too hot. Look for a stuck belt, a bad bearing or a lost phase.",
+        "difficulty": 2.9,
+        "sources": ["abb-plate"]
+      },
+      "others": [
+        {
+          "id": "which-amps",
+          "type": "choice",
+          "skills": ["practical.motor-control.how-motors-turn"],
+          "prompt": "Which number on the plate tells what this motor takes at full load?",
+          "image": {
+            "src": "media/plate.svg",
+            "alt": "Nameplate of a motor: HP 10, PH 3, V 460, HZ 60, A 14, RPM 1750, SF 1.15, EFF 90."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "A 14"
+            },
+            {
+              "id": "b",
+              "text": "HP 10",
+              "feedback": "This is what the shaft gives."
+            },
+            {
+              "id": "c",
+              "text": "SF 1.15",
+              "feedback": "This tells how much more it can give."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which letter stands for amps?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "14 amps are its full-load amps, or FLA.",
+          "difficulty": 2.4,
+          "sources": ["abb-plate"]
+        },
+        {
+          "id": "take-power",
+          "type": "numeric",
+          "skills": ["practical.motor-control.how-motors-turn"],
+          "prompt": "A motor gives 20 HP at an efficiency of 0.92. How much does it take, in kilowatts? Round to one decimal place.",
+          "answer": 16.2,
+          "unit": "kW",
+          "hints": [
+            {
+              "text": "It takes more than it gives.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "20 × 746 = 14,920 watts. 14,920 ÷ 0.92 = 16,217 watts, or 16.2 kilowatts.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 14.9,
+              "feedback": "This is what it gives. It takes more."
+            },
+            {
+              "answer": 13.7,
+              "feedback": "Divide by the efficiency."
+            },
+            {
+              "answer": 16217,
+              "feedback": "Write it in kilowatts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-signs",
+      "type": "check",
+      "title": "What is wrong?",
+      "item": {
+        "id": "hums",
+        "type": "choice",
+        "skills": ["practical.motor-control.how-motors-turn"],
+        "prompt": "A motor hums and does not turn, so it is switched off again. A qualified person measures before the contactor, just after the fuses: 480 volts between A and C. A to B gives 0, and B to C gives 0. What is wrong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The motor has too few poles.",
+            "feedback": "It ran before with the same poles."
+          },
+          {
+            "id": "b",
+            "text": "Wire B has no power. A fuse may have blown."
+          },
+          {
+            "id": "c",
+            "text": "All is well. It only needs a push to get going.",
+            "feedback": "It has lost a phase."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which letter is in both bad pairs?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both pairs with B in them show 0. So B is missing. It was right to switch the motor off at once, because it takes a very high current. And why not measure while it hums? Then wire B can show a voltage that comes back through the coils.",
+        "difficulty": 2.9,
+        "sources": ["digikey-phase"]
+      },
+      "others": [
+        {
+          "id": "start-amps",
+          "type": "numeric",
+          "skills": ["practical.motor-control.how-motors-turn"],
+          "prompt": "A motor has 14 full-load amps. At the start, it takes 6 times as much. How many amps is this?",
+          "answer": 84,
+          "unit": "A",
+          "hints": [
+            {
+              "text": "Multiply.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "14 × 6 = 84 amps.",
+          "difficulty": 2.4,
+          "sources": ["wiki-motor"],
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "Multiply, do not add."
+            }
+          ]
+        },
+        {
+          "id": "swap-motor",
+          "type": "choice",
+          "skills": ["practical.motor-control.how-motors-turn"],
+          "prompt": "The old motor: 10 HP, 1,750 rpm. In the store lies a motor with 10 HP and 1,165 rpm. All else is the same. Can Nadia use it for the same pump?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No. It turns too slowly, and the pump moves too little."
+            },
+            {
+              "id": "b",
+              "text": "Yes. The horsepower is what counts.",
+              "feedback": "What happens to the pump at a lower speed?"
+            },
+            {
+              "id": "c",
+              "text": "Yes. The pump will pull it up to speed.",
+              "feedback": "The pump is driven. It does not pull."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do 1,750 and 1,165 tell you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,165 rpm belongs to a motor with 6 poles. The pump would run at two thirds of its speed.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A motor needs something that starts it, stops it and watches over it. Next, in “A switch with a magnet”, you cut one open."
+    }
+  ]
+}
