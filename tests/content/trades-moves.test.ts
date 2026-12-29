@@ -1067,3 +1067,39 @@ describe('a loose joint, brake discs and a trouble code', () => {
     if (task) expect(task.passed).not.toContain(`${p}hub-look`)
   })
 })
+
+describe('a conduit, and a box that has to be dead', () => {
+  const PLACES = [
+    ['bend-prove-and-pull', ''],
+    ['check-conduit-task', 't-'],
+  ] as const
+  it.each(PLACES)('sees each move that comes too early in %s', async (id, p) => {
+    for (const [at, move, name] of [
+      ['page', 'size', /before looking up/],
+      ['glasses-on', 'meter-first', /without safety glasses/],
+      ['lock-on', 'dead', /no lock/],
+      ['lock-on', 'wires', /nobody has proved dead/],
+      ['meter-again', 'wires', /nobody has proved dead/],
+    ] as const) {
+      const { session, task, to, attempt } = await start('conduit-and-the-code', id)
+      to(p + at)
+      attempt(p + move)
+      expect((task ?? session).alarm?.name, move).toMatch(name)
+    }
+  })
+  it.each(PLACES)('does not accept a wrong turn, a wrong mark or a small tube in %s', async (id, p) => {
+    for (const late of ['size', 'second', 'roll']) {
+      const { session, world, to, act, attempt } = await start('conduit-and-the-code', id)
+      to(p + late)
+      world.pointAt('conduit')
+      if (late === 'second') world.set('conduit', 'mark-2', 60)
+      if (late === 'roll') act('conduit', 'set', 'roll', 'nearly-half')
+      for (const step of ['size', 'first', 'second', 'angle', 'bend-one', 'roll', 'bend-two'])
+        if (step !== late && !session.isDone(p + step)) attempt(p + step)
+      if (late !== 'roll') attempt(`${p}check`)
+      for (const step of ['glasses-on', 'lock-on', 'meter-first', 'dead', 'meter-again', 'wires', 'final'])
+        attempt(p + step)
+      expect(session.isDone(`${p}final`), late).toBe(false)
+    }
+  })
+})

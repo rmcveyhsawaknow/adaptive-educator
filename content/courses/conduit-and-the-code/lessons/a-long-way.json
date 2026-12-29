@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-long-way",
+  "title": "A long way to the pump",
+  "summary": "Work out how much voltage a long wire uses up.",
+  "skills": ["practical.electrical.voltage-drop"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-strap",
+        "type": "choice",
+        "skills": ["practical.electrical.grounding"],
+        "prompt": "A live wire touches a steel case, and the breaker opens at once. Which way did the current take?",
+        "options": [
+          {
+            "id": "a",
+            "text": "green wire, strap, white wire"
+          },
+          {
+            "id": "b",
+            "text": "green wire, rods, earth",
+            "feedback": "This way lets too little current through."
+          },
+          {
+            "id": "c",
+            "text": "through the air to the transformer",
+            "feedback": "Air does not carry it."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which way is made of metal all along?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is a way of metal all along. So the current is very large.",
+        "difficulty": 2.0,
+        "sources": ["to-earth"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A tired pump",
+      "body": "A farm has a pump at the far end of a field. At the house, there are 120 volts. At the pump, it starts slowly and gets hot. The wire is not broken. It is only *long*."
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Voltage that never arrives",
+      "body": "Copper is a good way for current, but not a perfect one. Each foot of wire has a little **resistance**. So a part of the voltage is used up on the way, and turns into heat. This is called **voltage drop**.\n\nA machine needs a least voltage to work well. With too little, a motor can start badly and get too hot.",
+      "sources": ["drop", "drop-two"]
+    },
+    {
+      "id": "loop",
+      "type": "image",
+      "title": "There and back",
+      "image": {
+        "src": "media/loop.svg",
+        "alt": "A panel with 120 volts feeds a pump that takes 12 amps. The current goes 100 feet there in one wire, and 100 feet back in another."
+      },
+      "body": "How long is the wire here? *200 feet*, and not 100. The current goes there *and back*. This is the mistake that most people make.",
+      "sources": ["drop-two"]
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "Three steps",
+      "body": "Work it out in three steps:\n\n1. **Length:** the way there and back, in feet.\n2. **Resistance:** 1,000 feet of copper wire have about 3 ohms with gauge 14, 2 ohms with gauge 12, and 1.2 ohms with gauge 10.\n3. **Drop:** amps × ohms = volts.\n\nWith metric wires, you do the same with meters and the ohms of 1,000 meters.",
+      "sources": ["drop", "drop-two"]
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "How much is too much?",
+      "body": "How much may get lost? A note in the US code names 3 percent for one circuit. It is good advice, and mostly *not* a must. At 120 volts, 3 percent are 3.6 volts.\n\nIs it more? Then take a *thicker* wire, or bring the machine closer.",
+      "sources": ["drop", "use-code"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The pump in the picture takes 12 amps. It is 100 feet from the panel. The wire has gauge 12. Is the drop below 3 percent of 120 volts?",
+      "work": [
+        "There and back: 200 feet.",
+        "2 ohms for 1,000 feet, so 0.4 ohms for 200 feet.",
+        "12 × 0.4 = 4.8 volts.",
+        "4.8 ÷ 120 = 0.04, or 4 percent. That is more than 3."
+      ],
+      "answer": "No. Gauge 10 is better: 0.24 ohms, 2.88 volts, 2.4 percent.",
+      "sources": ["drop", "drop-two"]
+    },
+    {
+      "id": "try-drop",
+      "type": "check",
+      "title": "Volts that get lost",
+      "item": {
+        "id": "drop-volts",
+        "type": "numeric",
+        "skills": ["practical.electrical.voltage-drop"],
+        "prompt": "A heater takes 10 amps. It is 75 feet from the panel, and the wire has gauge 12, with 2 ohms for 1,000 feet. How many volts get lost?",
+        "answer": 3,
+        "unit": "V",
+        "hints": [
+          {
+            "text": "Start with the length there and back.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There and back: 150 feet, so 0.3 ohms. 10 × 0.3 = 3 volts.",
+        "difficulty": 2.0,
+        "sources": ["drop-two"],
+        "mistakes": [
+          {
+            "answer": 1.5,
+            "feedback": "You counted only one way."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "percent",
+          "type": "numeric",
+          "skills": ["practical.electrical.voltage-drop"],
+          "prompt": "A wire uses up 6 of 120 volts. How many percent are lost?",
+          "answer": 5,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Divide the loss by the whole.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 ÷ 120 = 0.05, or 5 percent.",
+          "difficulty": 1.5,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "You divided the other way round."
+            }
+          ]
+        },
+        {
+          "id": "far",
+          "type": "numeric",
+          "skills": ["practical.electrical.voltage-drop"],
+          "prompt": "You may lose 3.6 volts. A light takes 5 amps, and its wire has 3 ohms for 1,000 feet. How many feet away may the light be?",
+          "answer": 120,
+          "unit": "ft",
+          "hints": [
+            {
+              "text": "How many ohms may the whole loop have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3.6 ÷ 5 = 0.72 ohms. 0.72 ÷ 3 × 1,000 = 240 feet there and back. So 120 feet one way.",
+          "difficulty": 2.5,
+          "sources": ["drop-two"],
+          "mistakes": [
+            {
+              "answer": 240,
+              "feedback": "This is there and back."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "What helps?",
+      "item": {
+        "id": "thicker",
+        "type": "choice",
+        "skills": ["practical.electrical.voltage-drop"],
+        "prompt": "The drop is too large. Which wire helps?",
+        "options": [
+          {
+            "id": "a",
+            "text": "gauge 14 instead of 12",
+            "feedback": "A larger number means a thinner wire."
+          },
+          {
+            "id": "b",
+            "text": "gauge 10 instead of 12"
+          },
+          {
+            "id": "c",
+            "text": "the same gauge in another color",
+            "feedback": "The color changes nothing."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one is thicker?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A smaller number means a thicker wire, and less resistance.",
+        "difficulty": 1.5,
+        "sources": ["drop"]
+      },
+      "others": [
+        {
+          "id": "double-load",
+          "type": "choice",
+          "skills": ["practical.electrical.voltage-drop"],
+          "prompt": "The same wire now feeds a machine that takes twice the current. What happens to the drop?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It doubles."
+            },
+            {
+              "id": "b",
+              "text": "It stays the same.",
+              "feedback": "More current uses up more voltage."
+            },
+            {
+              "id": "c",
+              "text": "It becomes half as large.",
+              "feedback": "More current means a larger drop."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look at step 3.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Amps × ohms: twice the amps, twice the volts.",
+          "difficulty": 2.0,
+          "sources": ["drop"]
+        },
+        {
+          "id": "double-both",
+          "type": "choice",
+          "skills": ["practical.electrical.voltage-drop"],
+          "prompt": "A machine moves twice as far away, and takes half the current. The wire is the same. What happens to the drop?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It doubles.",
+              "feedback": "The current is smaller, too."
+            },
+            {
+              "id": "b",
+              "text": "It is four times as large.",
+              "feedback": "One doubles, the other halves."
+            },
+            {
+              "id": "c",
+              "text": "It stays the same."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens to the ohms, and to the amps?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Twice the ohms and half the amps give the same volts.",
+          "difficulty": 2.5,
+          "sources": ["drop"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now it is your turn. In the lab, you choose a tube, bend it to the mark, and make sure that the box is dead."
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-way-back",
+  "title": "The way back",
+  "summary": "See where current goes when a wire comes loose.",
+  "skills": ["practical.electrical.grounding"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-shall",
+        "type": "choice",
+        "skills": ["practical.electrical.code-rule"],
+        "prompt": "A rule says: “The box shall be covered.” What does it mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It would be nice to cover it.",
+            "feedback": "“Shall” is stronger."
+          },
+          {
+            "id": "b",
+            "text": "It must be covered."
+          },
+          {
+            "id": "c",
+            "text": "It will be covered later by somebody else.",
+            "feedback": "It is not about the future."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which word tells you how strong the rule is?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Shall” means must.",
+        "difficulty": 1.5,
+        "sources": ["use-code"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The rod beside the house",
+      "body": "A copper rod stands in the earth beside many houses. Ask what it is for, and most people say: “It makes the breaker trip when something goes wrong.” That is not true. And believing it can kill."
+    },
+    {
+      "id": "normal",
+      "type": "scene",
+      "title": "All is well",
+      "cue": "show",
+      "target": "service-ground",
+      "model": "service-ground",
+      "view": "cutaway",
+      "step": "normal",
+      "body": "Current runs in a loop. It comes from the **transformer** on the pole, through the black wire to the motor, and back through the white wire. It always has to come *back to the transformer*.\n\nHere the green wire carries nothing. It waits.",
+      "sources": ["to-earth"]
+    },
+    {
+      "id": "fault",
+      "type": "scene",
+      "title": "A wire comes loose",
+      "cue": "show",
+      "target": "service-ground",
+      "model": "service-ground",
+      "view": "cutaway",
+      "step": "fault",
+      "body": "Now the black wire has come loose. It touches the steel case. The green wire is joined to the case. It gives the current an easy way back: green wire, **strap**, white wire, transformer.\n\nAn easy way means a *very large* current.",
+      "sources": ["basics", "to-earth"]
+    },
+    {
+      "id": "trip",
+      "type": "scene",
+      "title": "The breaker opens",
+      "cue": "show",
+      "target": "service-ground",
+      "model": "service-ground",
+      "view": "cutaway",
+      "step": "trip",
+      "body": "The breaker sees this large current and opens. The case is dead again. It took only a moment.",
+      "sources": ["basics", "to-earth"]
+    },
+    {
+      "id": "no-strap",
+      "type": "scene",
+      "title": "Without the strap",
+      "cue": "show",
+      "target": "service-ground",
+      "model": "service-ground",
+      "view": "cutaway",
+      "step": "no-strap",
+      "body": "What if the strap is missing? Then the current can only go back through the *earth*. That is a poor way, so only a little current flows. It is far too little to trip the breaker.\n\nSo the case stays live. Whoever touches it can get a shock that kills. The red marks show it.",
+      "sources": ["to-earth", "jumper"]
+    },
+    {
+      "id": "strap",
+      "type": "text",
+      "title": "One small strip of metal",
+      "body": "The code calls this strap the **main bonding jumper**. One guide says that it is probably the most important connection in the whole system.\n\nIn a house in the US, neutral and ground are joined at *one* place only: where the power comes in. They are joined nowhere else in the house. Other countries do some of this in another way.",
+      "sources": ["basics", "field-guide"]
+    },
+    {
+      "id": "rods",
+      "type": "scene",
+      "title": "What the rods do",
+      "cue": "show",
+      "target": "service-ground",
+      "model": "service-ground",
+      "view": "cutaway",
+      "step": "lightning",
+      "body": "So what are the rods for? For lightning, and for high voltage that comes from outside. They lead much of it into the earth.\n\nOne guide names two rods, 8 feet long and at least 6 feet apart. That is about 2.4 and 1.8 meters.",
+      "sources": ["basics", "field-guide"]
+    },
+    {
+      "id": "dig",
+      "type": "text",
+      "title": "Before a rod goes in",
+      "body": "Before anybody drives a rod into the ground, somebody has to know what lies there. In the US, call *811* at least two full working days before. It is free. They mark public lines. Private lines on your own land are not marked.",
+      "sources": ["dig"]
+    },
+    {
+      "id": "live",
+      "type": "text",
+      "title": "Off, and still live",
+      "body": "And one warning about the panel. Even with the main breaker off, some parts *stay live*: the thick wires from the street, and the place where they end. Only the power company can cut that power. So the cover of a panel is for licensed people.",
+      "sources": ["panels"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A black wire of 120 volts touches a steel case. The way back through the green wire has 0.4 ohms. The way through the rods and the earth has 60 ohms. The breaker opens above 20 amps. What happens in each case?",
+      "work": [
+        "Current is voltage divided by resistance.",
+        "Green wire: 120 ÷ 0.4 = 300 amps. The breaker opens at once.",
+        "Earth only: 120 ÷ 60 = 2 amps. The breaker stays closed."
+      ],
+      "answer": "With the green wire, the breaker opens. With the earth alone, the case stays live.",
+      "sources": ["to-earth"]
+    },
+    {
+      "id": "try-way",
+      "type": "check",
+      "title": "Which way?",
+      "item": {
+        "id": "earth-amps",
+        "type": "numeric",
+        "skills": ["practical.electrical.grounding"],
+        "prompt": "A live wire of 120 volts touches a steel fence post. The way back through the earth has 40 ohms. How many amps flow?",
+        "answer": 3,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "Divide volts by ohms.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "120 ÷ 40 = 3 amps. A breaker of 15 or 20 amps does not open.",
+        "difficulty": 2.0,
+        "sources": ["to-earth"],
+        "mistakes": [
+          {
+            "answer": 4800,
+            "feedback": "You multiplied. Divide."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "green-normal",
+          "type": "choice",
+          "skills": ["practical.electrical.grounding"],
+          "prompt": "A washing machine works as it should. How much current does its green wire carry?",
+          "options": [
+            {
+              "id": "a",
+              "text": "none"
+            },
+            {
+              "id": "b",
+              "text": "as much as the black wire",
+              "feedback": "The white wire takes that one back."
+            },
+            {
+              "id": "c",
+              "text": "half of it",
+              "feedback": "The way back is the white wire."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When does the green wire have a job?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The green wire only works when there is a fault.",
+          "difficulty": 1.5,
+          "sources": ["basics"]
+        },
+        {
+          "id": "third-rod",
+          "type": "choice",
+          "skills": ["practical.electrical.grounding"],
+          "prompt": "In an old shop, the strap is missing. Somebody wants to drive in a third rod instead. Does it solve the problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, more rods make the earth a good way back.",
+              "feedback": "It stays a poor way."
+            },
+            {
+              "id": "b",
+              "text": "No, the breaker still would not open."
+            },
+            {
+              "id": "c",
+              "text": "Yes, but only in wet soil.",
+              "feedback": "Wet soil is still far worse than copper."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How good is the way through the earth?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Current from a fault needs a way of metal back to the transformer.",
+          "difficulty": 2.5,
+          "sources": ["to-earth", "jumper"]
+        }
+      ]
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "What does what?",
+      "item": {
+        "id": "rod-job",
+        "type": "choice",
+        "skills": ["practical.electrical.grounding"],
+        "prompt": "What are the rods beside a house for?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They trip the breaker when a wire comes loose.",
+            "feedback": "The strap and the green wire do this."
+          },
+          {
+            "id": "b",
+            "text": "They bring power to the house from the earth.",
+            "feedback": "No power comes from the earth."
+          },
+          {
+            "id": "c",
+            "text": "They lead lightning into the earth."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of the last step of the model.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They also help against high voltage from outside.",
+        "difficulty": 1.5,
+        "sources": ["basics"]
+      },
+      "others": [
+        {
+          "id": "main-off",
+          "type": "choice",
+          "skills": ["practical.electrical.grounding"],
+          "prompt": "The main breaker is off. A friend wants to take off the cover of the panel to clean it. What do you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Stop. Some parts in there are still live.”"
+            },
+            {
+              "id": "b",
+              "text": "“Go on. Without the main breaker, nothing in there has power.”",
+              "feedback": "The wires from the street still have power."
+            },
+            {
+              "id": "c",
+              "text": "“Use a dry brush, then nothing can happen.”",
+              "feedback": "Nobody without a license should be in there."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does the power come in?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The wires from the street end in the panel. The main breaker does not switch them off.",
+          "difficulty": 2.0,
+          "sources": ["panels"]
+        },
+        {
+          "id": "two-places",
+          "type": "choice",
+          "skills": ["practical.electrical.grounding"],
+          "prompt": "In a house in the US, where is the neutral joined to the ground?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at each outlet",
+              "feedback": "Then current would run in the green wires all the time."
+            },
+            {
+              "id": "b",
+              "text": "at the rods and at every box in the wall",
+              "feedback": "Only one place is right."
+            },
+            {
+              "id": "c",
+              "text": "only where the power comes in"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many places does the lesson name?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With one place only, the green wires carry nothing when all is well.",
+          "difficulty": 2.5,
+          "sources": ["field-guide"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The current comes back safely. But on a long way, some voltage gets lost. In “A long way to the pump”, you find out how much."
+    }
+  ]
+}
